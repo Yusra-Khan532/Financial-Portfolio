@@ -45,7 +45,8 @@ const Panel = () => { const r = usePresetRoute(); return <PresetPanel route={r} 
 const Page = () => { const r = usePresetRoute(); return r.id ? <PresetPage route={r} basics={<span>basics</span>} /> : <Panel />; };
 const mount = (qs = "") => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/advanced-score-screener" + qs]}><Page /><Where /></MemoryRouter></QueryClientProvider>);
 const loc = () => screen.getByTestId("loc").textContent || "";
-const rowSyms = () => [...screen.getByRole("table").querySelectorAll("tbody tr")].map((r) => r.querySelector("b")?.textContent);   // task #243: three heading rows
+// task #659 (fault 17): the name is shown first now, so a row is read by the code in its company link
+const rowSyms = () => [...screen.getByRole("table").querySelectorAll("tbody tr")].map((r) => r.querySelector("td.psx3-co a")?.getAttribute("href")?.split("/").pop());   // task #243: three heading rows
 
 describe("grouped panel", () => {
   it("orders the groups as the spec does, the page's Prism views last, and opens the first group", async () => {
@@ -104,7 +105,7 @@ describe("screen view", () => {
     expect(rowSyms()).toEqual(["AAA", "BBB", "CCC"]);
     expect(screen.getByText("86 match")).toBeTruthy();
     expect(screen.getByText("showing 3")).toBeTruthy();
-    expect(screen.getByText(/as of 31 Oct 2026/)).toBeTruthy();
+    expect(screen.getByText(/as of the 31 Oct close/)).toBeTruthy();       // task #659 (fault 32): one way to write the date
     expect(screen.queryByText(/price and day change: latest/)).toBeNull();          // task #269: said only when the prices are newer than the list
     fireEvent.click(screen.getByRole("button", { name: "About Highest-rated large caps" }));      // task #325 D2 (file 25, 1 row 8): the description and the rules behind the i
     expect(document.querySelector(".psx-ip")!.textContent).toBe("What it listsCard textHow this screen worksRule one");
@@ -118,8 +119,8 @@ describe("screen view", () => {
     detail.large = [200, { ...DETAIL, priceDay: "2026-11-02" }];
     mount("?preset=large");
     await screen.findByRole("table");
-    expect(screen.getByText(/as of 31 Oct 2026/)).toBeTruthy();
-    expect(screen.getByText("price and day change: latest, 2 Nov 2026")).toBeTruthy();
+    expect(screen.getByText(/as of the 31 Oct close/)).toBeTruthy();       // task #659 (fault 32)
+    expect(screen.getByText("price and day change: latest, 2 Nov")).toBeTruthy();
   });
   it("sorts the shown rows client-side, missing values last", async () => {
     mount("?preset=large");
@@ -151,7 +152,7 @@ describe("screen view", () => {
       facets: { sizes: { Large: 2 }, sectors: [], strong: 2, anyRating: 2, new: 0, ahead: 0, nse: 1, bse: 1 } }];
     mount("?preset=large");
     await screen.findByRole("table");
-    expect(screen.getByText("Delta Small Ltd")).toBeTruthy(); expect(screen.getByText("BSE only, code 543914")).toBeTruthy();
+    expect(screen.getByText("Delta Small")).toBeTruthy();   /* task #659 (fault 17): without Ltd */ expect([...document.querySelectorAll("td.psx3-co .psx-cn > small")].at(-1)?.textContent).toMatch(/BSE 543914$/);   // task #659 (fault 17): size, then the code (a BSE code says BSE)
     fireEvent.click(screen.getByRole("button", { name: /More filters/ }));                    // task #243 (P4): NSE-listed only sits in More filters and runs on the server
     fireEvent.click(screen.getByRole("checkbox", { name: /NSE-listed only/ }));
     await waitFor(() => expect(calls.at(-1)).toContain("nse=1"));
@@ -176,7 +177,7 @@ describe("screen view", () => {
   it("an unknown screen id gets a calm message; Clear screen returns to the panel", async () => {
     mount("?preset=nope");
     expect(await screen.findByText("We could not find that screen")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Clear screen ✕" }));
+    fireEvent.click(screen.getByRole("button", { name: "Clear screen" }));   // task #659 (P1): no lone ✕
     expect(loc()).toBe("/advanced-score-screener?all=1");   // task #659 (A1): Clear names the all-companies page (the bare address opens Top rated)
     expect(await screen.findByRole("button", { name: /Top rated/ })).toBeTruthy();
   });
@@ -214,11 +215,11 @@ describe("a company listed only on the BSE", () => {
       { symbol: "530001", name: null, prism: 70, ret1y: 5, mcap: 800, badges: [] },
     ] }];
     mount("?preset=large");
-    await screen.findByText("Valiant Communications Ltd");
-    expect(rowSyms()).toEqual(["AAA", "Valiant Communications Ltd", "530001"]);                       // the title is the name; with no name on file the code stays
+    await screen.findByText("Valiant Communications");          // task #659 (fault 17): the name without Ltd
+    expect([...screen.getByRole("table").querySelectorAll("tbody tr td.psx3-co b")].map((b) => b.textContent)).toEqual(["Alpha", "Valiant Communications", "530001"]);   // the title is the name; with no name on file the code stays
     const table = screen.getByRole("table");
-    expect(within(table).getAllByText("Valiant Communications Ltd")).toHaveLength(1);                // the name is not printed twice (title and small line)
-    expect((within(table).getByText("Valiant Communications Ltd").closest("a") as HTMLAnchorElement).getAttribute("href")).toBe("/stocks/526775");
+    expect(within(table).getAllByText("Valiant Communications")).toHaveLength(1);                // the name is not printed twice (title and small line)
+    expect((within(table).getByText("Valiant Communications").closest("a") as HTMLAnchorElement).getAttribute("href")).toBe("/stocks/526775");
     expect(within(table).getByText("530001").getAttribute("title")).toMatch(/name is not in our data/);   // a blank has its reason
   });
 });
@@ -277,7 +278,7 @@ describe("results page by 25 (issue 30.b)", () => {
   });
   it("a Top 10 list or a short list has no pager", async () => {
     mount("?preset=large");
-    await screen.findByText("Alpha Ltd");
+    await screen.findByText("Alpha");
     expect(screen.queryByRole("navigation", { name: "Pages of this screen" })).toBeNull();
     expect(screen.queryByRole("button", { name: /Export/ })).toBeNull();
   });

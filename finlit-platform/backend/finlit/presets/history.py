@@ -270,6 +270,12 @@ async def record(store, fr, results: Sequence[Tuple[Any, List[str], dict]]) -> d
         await conn.execute("DELETE FROM screen_snapshots WHERE session < $1", cut)
         await conn.execute("DELETE FROM screen_runs WHERE session < $1", cut)
         await conn.execute("DELETE FROM gainers WHERE session < $1", cut)
+    if sessions_done:   # task #659 (fault 15): a list saved outside the nightly run (an on-demand run) is in the next menu, not after the kept copy's time runs out
+        try:
+            from .api import forget_menu
+            forget_menu()
+        except Exception:
+            pass
     return {"historyScreens": sessions_done, "spellsOpened": spells_opened, "spellsClosed": spells_closed}
 
 
@@ -337,18 +343,25 @@ async def gainers(store, fr, bench: Dict[str, float]) -> dict:
                 rows = []
                 for sym, d in first.items():
                     sp = d["sp"]
-                    c0, c1 = sp["close_added"], price.get(sym)
+                    on = await conn.fetchval("SELECT count(*) FROM screen_spells WHERE preset_id=$1 AND chips=$2 AND symbol=$3 AND left_on IS NULL", sp["preset_id"], sp["chips"], sym)
+                    gone = await conn.fetchrow("SELECT left_on, close_left FROM screen_spells WHERE preset_id=$1 AND chips=$2 AND symbol=$3 AND added_on=$4 AND left_on IS NOT NULL "
+                                               "ORDER BY left_on DESC LIMIT 1", sp["preset_id"], sp["chips"], sym, sp["added_on"])
+                    left = gone["left_on"] if gone else None
+                    # Task #659 (the owner's decision of 18 Dec 2026): a company that has left its list counts only up to the close of the day it left, marked with
+                    # that date; it no longer runs on with the price after it left. A company back on the list runs on as before.
+                    stop = left if (not on and left is not None and left <= session) else None
+                    c0 = sp["close_added"]
+                    c1 = (float(gone["close_left"]) if gone["close_left"] is not None else None) if stop else price.get(sym)
                     since = _pct(c0, c1)
                     if since is None or since < MIN_RISE or since > SPLIT_UP * 10:
                         continue
-                    best = await conn.fetchval("SELECT max(close) FROM screen_snapshots WHERE symbol=$1 AND session > $2 AND session <= $3", sym, sp["added_on"], session)
-                    on = await conn.fetchval("SELECT count(*) FROM screen_spells WHERE preset_id=$1 AND chips=$2 AND symbol=$3 AND left_on IS NULL", sp["preset_id"], sp["chips"], sym)
-                    left = await conn.fetchval("SELECT max(left_on) FROM screen_spells WHERE preset_id=$1 AND chips=$2 AND symbol=$3 AND added_on=$4", sp["preset_id"], sp["chips"], sym, sp["added_on"])
+                    best = await conn.fetchval("SELECT max(close) FROM screen_snapshots WHERE symbol=$1 AND session > $2 AND session <= $3", sym, sp["added_on"], stop or session)
                     i = fr.t.pos.get(sym)
-                    b0, b1 = _bench_at(bench, sp["added_on"].isoformat()), _bench_at(bench, session.isoformat())
+                    b0, b1 = _bench_at(bench, sp["added_on"].isoformat()), _bench_at(bench, (stop or session).isoformat())
                     rows.append({"symbol": sym, "name": fr.t.name[i] if i is not None else sym, "joined": sp["added_on"].isoformat(), "screen": names.get(sp["preset_id"]), "screenId": sp["preset_id"],
                                  "others": d["other"], "closeJoined": round(c0, 2) if c0 else None, "since": since, "bench": _pct(b0, b1),
                                  "highest": _pct(c0, max(best, c1) if best else c1), "stillOn": bool(on), "leftOn": None if on else (left.isoformat() if left else None),
+                                 "gainTo": stop.isoformat() if stop else session.isoformat(), "stopped": bool(stop),
                                  "sector": fr.t.sector_label[i] if i is not None else None, "market_cap": fr.get(i, "market_cap") if i is not None else None})
                 rows.sort(key=lambda r: (-r["since"], r["symbol"]))
                 rows = rows[:GAINERS_MAX]

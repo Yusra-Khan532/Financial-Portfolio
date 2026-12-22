@@ -5,6 +5,8 @@ import { PresetPanel } from "./PresetPanel";
 import { ScreensStrip } from "./ScreensStrip";
 import { ADVANCED_DESC, ScreenerHead } from "../ScreenerHead";
 import { ScreenView } from "./ScreenView";
+import { LoadingRows } from "./LoadingRows";
+import "../../../styles/screener659p7.css";
 import type { PresetRoute } from "./usePresetRoute";
 import { PLAN_FOR_PRISM } from "../../../lib/planGates";
 import { useScreenerDateLine } from "../../../lib/proscreen";
@@ -22,6 +24,6 @@ export function PresetPage({ route, basics }: { route: PresetRoute; basics?: Rea
       </ScreenerHead>
       <ScreensStrip route={route} oneLine={track} />
       {basics && <PresetPanel route={route} hideGroups basics={basics} basicsActive={false} />}
-      <div className="psx-main"><ScreenView key={route.id ?? ""} route={route} track={track} /></div>
+      <div className="psx-main">{route.id ? <ScreenView key={route.id} route={route} track={track} /> : <section className="psx-screen card"><LoadingRows /></section>}</div>
     </div>);
 }

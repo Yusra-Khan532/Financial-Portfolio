@@ -9,6 +9,7 @@
 // Retry refetches the given query; with none given, every query on the page that is still waiting or failed, or (none) the page itself.
 import { useContext, useEffect, useState, type HTMLAttributes, type ReactNode } from "react";
 import { QueryClientContext, type QueryClient } from "@tanstack/react-query";
+import { Link, useInRouterContext } from "react-router";
 import "../styles/loadstate660.css";
 
 export const SLOW_MS = 10_000;
@@ -50,15 +51,24 @@ export function SlowNote({ retry, className = "" }: { retry?: () => unknown; cla
   return <span className={("ls-note " + className).trim()} role="status">{again ? <Again /> : <>Taking longer than usual. <button type="button" className="ls-retry" onClick={go}>Retry</button></>}</span>;
 }
 
-export function LoadFailed({ retry, what, className = "" }: { retry?: () => unknown; /** what did not load, when the place does not say it */ what?: string; className?: string }) {
-  const [go, again] = useRetry(retry);
-  return <span className={("ls-note ls-failed " + className).trim()} role="alert">{what ? `Couldn't load ${what}.` : "Couldn't load this."} {again ? <Again /> : <button type="button" className="ls-retry" onClick={go}>Retry</button>}</span>;
+/** Task #660 (38-2, the 13 Dec v2 pack: "Error boxes link to /status"): "See site status" beside a failure's Retry, so a reader can see whether a part
+ *  of the site is down. A router link inside the app; a plain link where a box is drawn outside the router. */
+export function StatusLink() {
+  const routed = useInRouterContext();
+  return routed ? <Link to="/status" className="ls-status">See site status</Link> : <a href="/status" className="ls-status">See site status</a>;
 }
 
-/** Just the Retry button, for a failure line that already says what did not load. */
-export function RetryButton({ retry }: { retry?: () => unknown }) {
+export function LoadFailed({ retry, what, className = "", status = true }: { retry?: () => unknown; /** what did not load, when the place does not say it */ what?: string; className?: string;
+  /** "See site status" after Retry (task #660, 38-2); false in a row of small cards, where the page's own failure line carries it */ status?: boolean }) {
   const [go, again] = useRetry(retry);
-  return again ? <Again /> : <button type="button" className="ls-retry" onClick={go}>Retry</button>;
+  return <span className={("ls-note ls-failed " + className).trim()} role="alert">{what ? `Couldn't load ${what}.` : "Couldn't load this."} {again ? <Again /> : <button type="button" className="ls-retry" onClick={go}>Retry</button>}{status && <> <StatusLink /></>}</span>;
+}
+
+/** Just the Retry button, for a failure line that already says what did not load; with "See site status" after it (task #660, 38-2: every failure
+ *  line that offers Retry also points to /status; `status={false}` leaves it out where the line sits inside a link or a small cell). */
+export function RetryButton({ retry, status = true }: { retry?: () => unknown; status?: boolean }) {
+  const [go, again] = useRetry(retry);
+  return <>{again ? <Again /> : <button type="button" className="ls-retry" onClick={go}>Retry</button>}{status && <> <StatusLink /></>}</>;
 }
 
 /** A waiting line that adds "Taking longer than usual." and Retry after 10 s. `as` keeps the caller's element (a <p> in a card). */

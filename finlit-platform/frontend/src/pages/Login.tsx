@@ -12,10 +12,19 @@ import { useDocTitle } from "../lib/title";
 import { DEMO } from "../lib/demo";
 import { planAddsLine } from "../lib/mobileNav";
 
+/** Task #660 (37-g2): the checks a field gets when the member leaves it (the same rules the form checks on submit). */
+export const EMAIL_OK = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
+export const FIELD_MSG = { mobile: "Enter a valid 10-digit Indian mobile number.", email: "Enter an email address like you@example.com." } as const;
+/** Task #660 (37-g4): what the Portfolio tab shows, for a signed-out visitor who tapped it. Describes; never advises. */
+export const PORTFOLIO_PREVIEW = ["Your stocks today: prices, the day's move and your alerts", "Scores and labels of the companies you follow", "Results and filings of what you own and watch, in one place"];
+
 export function Login() {
-  useDocTitle("Sign in", "Sign in to your FinLit account or create one free: alerts, saved screens and your own dashboard.");
   const [params, setParams] = useSearchParams();
   const mode = params.get("mode") === "signup" ? "signup" : "signin";
+  // task #660 (37-g3): the tab title follows the tab (it read "Sign in" on Create account)
+  useDocTitle(mode === "signup" ? "Create account" : "Sign in", "Sign in to your FinLit account or create one free: alerts, saved screens and your own dashboard.");
+  const forPortfolio = params.get("for") === "portfolio";
+  const [bad, setBad] = useState<{ mobile?: boolean; email?: boolean }>({});
   const next = safeNext(params.get("next"));
   const nav = useNavigate();
   const { refresh, user } = useAuth();
@@ -64,6 +73,7 @@ export function Login() {
   const busy = login.isPending || register.isPending;
 
   if (DEMO) return <Navigate to="/dashboard" replace />;
+  if (user && !sent && forPortfolio) return <Navigate to={next} replace />;   // task #660 (37-g4): signed in already, Portfolio opens at once
   if (user && !sent) return <div className="login"><div className="wrap state"><h1 className="ui-title">You are signed in</h1><p className="muted">{user.email}</p><Link className="btn primary" to={next}>Continue</Link></div></div>;
 
   return (
@@ -73,7 +83,12 @@ export function Login() {
         <div className="login-l">
           <div className="eyebrow" style={{ marginBottom: 14 }}>Members' area</div>
           <h1 className="ui-title ui-title--marketing">Your research<br /><em>Your way</em></h1>   {/* task #526: two lines, Y capital, no comma or full stop */}
-          <p className="lede-xl">A free account saves what you follow and keeps your plan, your colours and your dashboard exactly as you left them, on any device.</p>
+          {forPortfolio ? (
+            <div className="login-pv" aria-labelledby="login-pv-h">
+              <p className="login-pv-h" id="login-pv-h"><b>Portfolio</b> is your own page, kept in your account. Sign in or create a free account to open it. It shows:</p>
+              <ul>{PORTFOLIO_PREVIEW.map((x) => <li key={x}><Icon name="check" />{x}</li>)}</ul>
+            </div>
+          ) : <p className="lede-xl">A free account saves what you follow and keeps your plan, your colours and your dashboard exactly as you left them, on any device.</p>}
           <ul className="trustl">
             <li><span className="fi"><Icon name="wallet" /></span><div><b>Alerts and screens that follow you</b><span>Your alerts, saved screens and settings are kept in your account, not just this browser. {planAddsLine()}</span></div></li>
             <li><span className="fi"><Icon name="quality" /></span><div><b>Your own dashboard</b><span>Choose the widgets and the colour palette. Change them any time.</span></div></li>
@@ -99,9 +114,15 @@ export function Login() {
               <h2 style={{ font: "400 28px var(--serif)", margin: "16px 0 6px" }}>{mode === "signup" ? "Create your free account" : needCode ? "Two-step check" : "Welcome back"}</h2>
               <p className="muted" style={{ margin: "0 0 18px" }}>{mode === "signup" ? "Free forever on the Free plan. No card needed." : needCode ? "Enter the 6-digit code from your authenticator app." : "Sign in to open your alerts, dashboard and plan."}</p>
               {mode === "signup" && <label>Name <span className="faint">(optional)</span><input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} /></label>}
-              {mode === "signup" && <label>Mobile number<input type="tel" inputMode="tel" autoComplete="tel" required placeholder="98765 43210" value={mobile} onChange={(e) => setMobile(e.target.value)} maxLength={16} /></label>}
+              {mode === "signup" && <label>Mobile number<input type="tel" inputMode="tel" autoComplete="tel" required placeholder="98765 43210" value={mobile}
+                onChange={(e) => { setMobile(e.target.value); if (bad.mobile && isMobile(e.target.value)) setBad((b) => ({ ...b, mobile: false })); }}
+                onBlur={() => setBad((b) => ({ ...b, mobile: !!mobile.trim() && !isMobile(mobile) }))} aria-invalid={bad.mobile || undefined} aria-describedby={bad.mobile ? "lg-mob-err" : undefined} maxLength={16} />
+                {bad.mobile && <small className="login-err" id="lg-mob-err" role="alert">{FIELD_MSG.mobile}</small>}</label>}
               {!needCode && <>
-                <label>Email address<input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" required /></label>
+                <label>Email address<input type="email" autoComplete="email" value={email} placeholder="you@example.com" required
+                  onChange={(e) => { setEmail(e.target.value); if (bad.email && EMAIL_OK(e.target.value)) setBad((b) => ({ ...b, email: false })); }}
+                  onBlur={() => setBad((b) => ({ ...b, email: mode === "signup" && !!email.trim() && !EMAIL_OK(email) }))} aria-invalid={bad.email || undefined} aria-describedby={bad.email ? "lg-mail-err" : undefined} />
+                  {bad.email && <small className="login-err" id="lg-mail-err" role="alert">{FIELD_MSG.email}</small>}</label>
                 <PasswordField value={password} onChange={setPassword} autoComplete={mode === "signup" ? "new-password" : "current-password"} hint={mode === "signup"} />
               </>}
               {needCode && <label>Authenticator code<input inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={8} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} autoFocus required /></label>}

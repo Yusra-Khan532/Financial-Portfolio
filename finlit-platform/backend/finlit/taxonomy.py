@@ -101,6 +101,39 @@ def classify(symbol: str, basic: Any = None, industry: Any = None, sector: Any =
     return {**_levels(None, "macro_sector"), "source": None, "note": f"Not classified: {why}."}
 
 
+# Task #750 (search pack 05, D-01): older provider names that are not one of NSE's names at any level, each with the macro sector it belongs to
+# (the search pack's cleanSector map). Keys are `key()` spellings.
+MACRO_ALIAS: Dict[str, str] = {
+    key("Industries"): "Industrials", key("Capital Goods-Non Electrical Equipment"): "Industrials", key("FMCG"): "Fast Moving Consumer Goods",
+    key("Hotels & Restaurants"): "Consumer Discretionary", key("Mining & Mineral products"): "Commodities", key("Miscellaneous"): "Diversified",
+    key("Real Estate Investment Trusts"): "Financial Services", key("Telecom Equipment & Infra Services"): "Telecommunication",
+}
+
+
+def macro_of(name: Any) -> Optional[str]:
+    """One of NSE's 12 macro sectors for a name given at any level (macro sector, sector, industry or basic industry, any case or stray spacing:
+    " Industrials", "SERVICES", "Banks", "Sugar"), else for a known older provider name (MACRO_ALIAS); None when it cannot be placed, never a made-up name."""
+    k = key(name)
+    if not k:
+        return None
+    by = tree()["by"]
+    for level in LEVELS:
+        hit = by[level].get(k)
+        if hit:
+            return hit["macro_sector"]
+    return MACRO_ALIAS.get(k)
+
+
+def industry_name(name: Any) -> Optional[str]:
+    """NSE's own spelling of one of its 59 industries ("Paper Forest and Jute Products" -> "Paper, Forest & Jute Products"), or the name as given when it
+    is not one of them (NSE's quote pages use the same names; None for a blank)."""
+    k = key(name)
+    if not k:
+        return None
+    hit = tree()["by"]["industry"].get(k)
+    return hit["industry"] if hit else str(name).strip()
+
+
 def levels_index() -> dict:
     """The four lists with their parents and NSE codes, for /api/taxonomy (counts are added from the database)."""
     t = tree()

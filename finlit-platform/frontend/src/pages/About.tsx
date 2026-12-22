@@ -4,12 +4,14 @@ import { FOUNDER, PILLARS, PRINCIPLES } from "../content/site";
 import { Icon } from "../lib/icons";
 import { Reveal } from "../components/Reveal";
 import { useDocTitle } from "../lib/title";
+import "../styles/markethead660.css";   // task #660 (37-ph1): the title is 32 px on a phone
+import TRUST from "../content/trust.json";   // task #679 (S11): the three trust pages, linked from About ("How we publish")
 
 export function About() {
   useDocTitle("About", "FinLit Ventures is a small Indian research and planning company. Meet Nishant Jain (IIT Kanpur, CFA Level I, NISM Research Analyst certificate) and read how we think.");
   return (
     <>
-      <section className="pagehead"><div className="aurora" style={{ opacity: 0.6 }} /><div className="wrap"><PageArt kind="about" /><div className="eyebrow">About FinLit</div><h1 className="ui-title ui-title--marketing">A small team that likes explaining things.</h1><p>FinLit is an Indian stock and mutual fund research platform: company filings explained in plain English.</p></div></section>
+      <section className="pagehead mh660"><div className="aurora" style={{ opacity: 0.6 }} /><div className="wrap"><PageArt kind="about" /><div className="eyebrow">About FinLit</div><h1 className="ui-title ui-title--marketing">A small team that likes explaining things.</h1><p>FinLit is an Indian stock and mutual fund research platform: company filings explained in plain English.</p></div></section>
       <section className="sec" style={{ paddingTop: 16 }}><div className="wrap founder">
         <Reveal><img src={FOUNDER.photo} alt={`Portrait of ${FOUNDER.name}`} width="560" height="700" /></Reveal>
         <Reveal delay={100}><div className="eyebrow">Who leads the research</div><div className="sec-h" style={{ margin: "8px 0 0" }}><h2 className="ui-h2--marketing">{FOUNDER.name}</h2><p>{FOUNDER.role}</p></div><div className="cred">{FOUNDER.credentials.map((c) => <span className="chip gold" key={c}>{c}</span>)}</div><p className="muted">{FOUNDER.bio}</p><a className="btn" href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></Reveal>
@@ -22,6 +24,10 @@ export function About() {
         <Reveal className="sec-h"><div className="eyebrow">How we work</div><h2 className="ui-h2--marketing">Three habits</h2></Reveal>
         <div className="cards3">{PRINCIPLES.map((p, i) => <Reveal key={p.title} delay={i * 70}><div className="feat" style={{ "--ac": "var(--gold)" } as React.CSSProperties}><span className="num">0{i + 1}</span><h3>{p.title}</h3><p>{p.text}</p></div></Reveal>)}</div>
         <div style={{ marginTop: 32, textAlign: "center" }}><Link className="btn primary lg" to="/why-we-exist">Why we started FinLit <Icon name="arrow" /></Link></div>
+      </div></section>
+      <section className="sec alt"><div className="wrap">
+        <Reveal className="sec-h"><div className="eyebrow">How we publish</div><h2 className="ui-h2--marketing">Our standards</h2></Reveal>
+        <div className="cards3">{TRUST.about.map((t, i) => <Reveal key={t.to} delay={i * 70}><Link className="feat" to={t.to} style={{ "--ac": `var(--c${i + 1})`, height: "100%", display: "block", color: "inherit", textDecoration: "none" } as React.CSSProperties}><h3>{t.label}</h3><p>{t.text}</p></Link></Reveal>)}</div>
       </div></section>
     </>
   );

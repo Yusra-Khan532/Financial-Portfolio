@@ -11,18 +11,21 @@ export type WidgetPref = { id: string; on: boolean; size: WidgetSize };
 export type Prefs = { palette: PaletteId; density: Density; alerts: boolean; screenAlerts: boolean; profitGap: boolean; rotationCorner: boolean; rotationRank: boolean; digest: boolean; dashboard: WidgetPref[]; /** industries watched from an industry page ("Add to watch"): their Sector Rotation alerts come too */ sectorWatch: string[]; /** which version of the dashboard layout `dashboard` follows (task #195: 2) */ dashV: number;
   /** task #248: which portfolios the dashboard's Step 1 reads, per kind ("all", or portfolio ids) */ dashPortfolios: DashPortfolios;
   /** task #251: themes followed on Discover (slugs); stored with the account, no alert reads them yet */ followThemes: string[];
-  /** task #333: Sector Pulse "Alert me", one entry per alert: "<state|box|top5>:<sectors|industries>:<slug>" (finlit/sector_alerts.py) */ sectorAlerts: string[];
+  /** task #333: Sector Pulse "Alert me", one entry per alert: "<state|box|top5|flag|bounce|top3|week>:<sectors|industries>:<slug>" (finlit/sector_alerts.py; flag, bounce, top3 and week: task #753) */ sectorAlerts: string[];
   /** task #277: views of a page opened once ("mi:equity"); a view not in it shows "Not opened yet" */ viewsSeen: string[];
   /** task #315: Word of the Day bookmarks (glossary term ids, newest first, at most 200); shown on the dashboard under "Your bookmark" */ wordBookmarks: string[];
   /** task #315: the India date (YYYY-MM-DD) the member last opened the Word of the Day; the header's gold dot shows until today's is opened */ wordSeen: string;
 
   /** task #316: the dashboard's own choices, saved with the account like the Showing bar */ dashUi: DashUi;
   /** task #349 PR 2: FinLit AI keeps this member's questions for 180 days (Silver and Gold); false keeps nothing new. Older saved prefs: true */ aiMemory: boolean;
+  /** task #831 (FinLit AI D10): the weekday morning brief and its trend alerts (the bell, /brief); false: none is built. Older saved prefs: true */ morningBrief: boolean;
   /** task #388 (developer file 36, change 9): blocks of a page the member hid ("eq:grid", the Equity portfolio's Share by share grid); remembered on every device */ hiddenBlocks: string[];
   /** F&O Academy (Learn, 27 Nov 2026): lessons marked done (lesson ids), quiz scores "<lesson>:<best score>:<questions>", and the lesson opened last
    *  ("Continue where you left off"). Kept in this browser and with the account like the Word of the Day bookmarks (lib/academy.ts) */ academyDone: string[]; academyQuiz: string[]; academyLast: string;
   /** task #499 (developer file 43, Part G): where the menu sits, the side menu (the default) or the top bar; saved with the account so it follows the member,
-   *  and kept in this browser too so the menu never flashes in the wrong place while the account loads */ navPosition: NavPosition;
+   *  and kept in this browser too so the menu never flashes in the wrong place while the account loads. Task #660 (SW-8, the 13 Dec v2 pack: "top-menu-only
+   *  was agreed"; "make top bar the default"): the top bar is the default; `navV` 2 marks a choice made since, so a "side" saved before (when the side menu
+   *  was the default and every save carried it) moves to the top bar once, and a member who picks "At the side" again keeps it */ navPosition: NavPosition; navV: number;
   /** task #616 (dashboard packs of 8 Dec, pack 00): the dashboard's sections, persona, width, Compact / Detailed, "In plain words" and the tour, saved with the account */ dashLayout: FdLayout };
 export type NavPosition = "side" | "top";
 /** Task #316 (dashboard file 22): the section shown, the portfolio of "Your portfolios at a glance", the Global markets region, the sort of "Your investments today",
@@ -94,8 +97,10 @@ export const DASH_V = 3;
 export function to609(dash: WidgetPref[]): WidgetPref[] {
   return dash.map((w) => (w.id === "filings" && w.size === "half" ? { ...w, size: "full" } : w));
 }
+/** Task #660 (SW-8): the menu-position version. Prefs saved before it chose "side" by default, not by the member, and move to the top bar once. */
+export const NAV_V = 2;
 const defaultLayout = (): WidgetPref[] => WIDGETS.map((w) => ({ id: w.id, on: !w.off, size: w.size }));
-const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "side", dashLayout: FD_DEFAULT };
+const DEFAULTS: Prefs = { palette: "gold", density: "comfortable", alerts: true, screenAlerts: true, profitGap: true, rotationCorner: true, rotationRank: false, digest: false, dashboard: defaultLayout(), sectorWatch: [], sectorAlerts: [], dashV: DASH_V, dashPortfolios: { equity: "all", mf: "all", etf: "all" }, followThemes: [], viewsSeen: [], wordBookmarks: [], wordSeen: "", dashUi: DASH_UI_DEFAULT, aiMemory: true, morningBrief: true, hiddenBlocks: [], academyDone: [], academyQuiz: [], academyLast: "", navPosition: "top", navV: NAV_V, dashLayout: FD_DEFAULT };
 
 const KEY = "finlit-prefs-v1";
 const SIZES: readonly WidgetSize[] = ["quarter", "third", "half", "full"];
@@ -135,7 +140,7 @@ export const setBlockHidden = (id: string, hidden: boolean) => { const xs = stat
 /** An F&O Academy lesson id, and a quiz score "<lesson>:<best>:<of>" (backend PrefsIn.academyDone / academyQuiz use the same patterns). */
 export const LESSON_ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
 export const QUIZ_SCORE = /^[a-z0-9][a-z0-9-]{0,47}:[0-9]:[1-9]$/;
-export const SECTOR_ALERT = /^(state|box|top5):(sectors|industries):[a-z0-9][a-z0-9-]{0,79}$/;
+export const SECTOR_ALERT = /^(state|box|top5|flag|bounce|top3|week):(sectors|industries):[a-z0-9][a-z0-9-]{0,79}$/;
 function normalise(raw: Partial<Prefs> | null | undefined): Prefs {
   return { palette: isPalette(raw?.palette) ? raw!.palette! : "gold", density: raw?.density === "compact" ? "compact" : "comfortable", alerts: raw?.alerts !== false, screenAlerts: raw?.screenAlerts !== false, profitGap: raw?.profitGap !== false, rotationCorner: raw?.rotationCorner !== false, rotationRank: raw?.rotationRank === true, digest: raw?.digest === true, dashboard: (raw?.dashV ?? 0) >= DASH_V ? normaliseLayout(raw?.dashboard) : (raw?.dashV ?? 0) >= 2 ? to609(normaliseLayout(raw?.dashboard)) : migrateLayout(raw?.dashboard), dashV: DASH_V, sectorWatch: [...new Set((Array.isArray(raw?.sectorWatch) ? raw!.sectorWatch : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(x)))].slice(0, 60),
     dashPortfolios: { equity: pfChoice(raw?.dashPortfolios?.equity), mf: pfChoice(raw?.dashPortfolios?.mf), etf: pfChoice(raw?.dashPortfolios?.etf) } , followThemes: [...new Set((Array.isArray(raw?.followThemes) ? raw!.followThemes : []).filter((x): x is string => typeof x === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(x)))].slice(0, 40),
@@ -147,12 +152,14 @@ function normalise(raw: Partial<Prefs> | null | undefined): Prefs {
 
     dashUi: normaliseDashUi(raw?.dashUi),
     aiMemory: raw?.aiMemory !== false,
+    morningBrief: raw?.morningBrief !== false,
     hiddenBlocks: [...new Set((Array.isArray(raw?.hiddenBlocks) ? raw!.hiddenBlocks : []).filter((x): x is string => typeof x === "string" && BLOCK_ID.test(x)))].slice(0, 40),
     // F&O Academy: older saved prefs have none of the three; they load as nothing done yet
     academyDone: [...new Set((Array.isArray(raw?.academyDone) ? raw!.academyDone : []).filter((x): x is string => typeof x === "string" && LESSON_ID.test(x)))].slice(0, 120),
     academyQuiz: [...new Map((Array.isArray(raw?.academyQuiz) ? raw!.academyQuiz : []).filter((x): x is string => typeof x === "string" && QUIZ_SCORE.test(x) && +x.split(":")[1] <= +x.split(":")[2]).map((x) => [x.split(":")[0], x] as const)).values()].slice(0, 120),
     academyLast: typeof raw?.academyLast === "string" && LESSON_ID.test(raw.academyLast) ? raw.academyLast : "",
-    navPosition: raw?.navPosition === "top" ? "top" : "side",   // task #499: older saved prefs have none: the side menu
+    // task #499: where the menu sits; task #660 (SW-8): the top bar unless the member chose the side menu since the top bar became the default (navV 2)
+    navPosition: (raw?.navV ?? 0) >= NAV_V && raw?.navPosition === "side" ? "side" : "top", navV: NAV_V,
     dashLayout: normaliseFdLayout(raw?.dashLayout) };   // task #616: older saved prefs have none: the Long-term investor layout
 }
 /** Saved prefs (this browser's or the account's), cleaned; a field an older save does not have takes its default. */

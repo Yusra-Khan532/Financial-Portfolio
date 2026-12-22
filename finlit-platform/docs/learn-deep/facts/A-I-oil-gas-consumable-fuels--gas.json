@@ -1,0 +1,2441 @@
+{
+ "doc_id": "A-I-oil-gas-consumable-fuels--gas",
+ "industry": "Gas",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T09:12:32+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Gas",
+  "column": "industry",
+  "value": "Gas",
+  "industry": null,
+  "split_by": "basic_industry",
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-I-oil-gas-consumable-fuels--gas",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "torrent_gas",
+    "name": "Torrent Gas Private Limited",
+    "cin": null,
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Torrent Investments Pvt Ltd (TIPL), per Crisil Ratings' rationale of 5 Jun 2023",
+    "what": "A special-purpose vehicle of Torrent Investments, set up in 2018 to implement and operate city gas distribution networks.",
+    "aliases": [
+     "Torrent Gas",
+     "TGPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "hpcl_lng",
+    "name": "HPCL LNG Limited",
+    "cin": null,
+    "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Hindustan Petroleum Corporation Ltd (100%)",
+    "what": "A wholly owned subsidiary of HPCL that operates an LNG regasification terminal at Chhara, Gujarat, on a tolling model.",
+    "aliases": [
+     "HPLNG",
+     "HPCL Shapoorji Energy"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "torrent_gas",
+    "measure": "revenue",
+    "label": "Torrent Gas group: revenue, FY22 (₹1,020 Cr), Crisil Ratings 5 Jun 2023 (read 21 Dec 2026 14:34 IST)",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 1020,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TorrentGasPrivateLimited_June%2005,%202023_RR_320660.html",
+    "page": null,
+    "quote": "Key Financial Indicators - (CRISIL Ratings-adjusted) - TGG Particulars Unit 202 2 2021 Revenue Rs crore 1020 312 PAT Rs crore 121 12"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "net_profit",
+    "label": "Torrent Gas group: profit after tax, FY22 (₹121 Cr), Crisil Ratings 5 Jun 2023 (read 21 Dec 2026 14:34 IST)",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 121,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TorrentGasPrivateLimited_June%2005,%202023_RR_320660.html",
+    "page": null,
+    "quote": "Key Financial Indicators - (CRISIL Ratings-adjusted) - TGG Particulars Unit 202 2 2021 Revenue Rs crore 1020 312 PAT Rs crore 121 12"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "revenue_fy21",
+    "label": "Torrent Gas group: revenue, FY21 (₹312 Cr), Crisil Ratings 5 Jun 2023 (read 21 Dec 2026 14:34 IST)",
+    "period": "FY21",
+    "period_end": "2021-03-31",
+    "value": 312,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TorrentGasPrivateLimited_June%2005,%202023_RR_320660.html",
+    "page": null,
+    "quote": "Key Financial Indicators - (CRISIL Ratings-adjusted) - TGG Particulars Unit 202 2 2021 Revenue Rs crore 1020 312 PAT Rs crore 121 12"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "geographical_areas",
+    "label": "Torrent Gas group: geographical areas (17), Crisil Ratings 5 Jun 2023 (read 21 Dec 2026 14:34 IST)",
+    "period": "Jun 2023",
+    "period_end": "2023-06-05",
+    "value": 17,
+    "unit": "geographical areas",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TorrentGasPrivateLimited_June%2005,%202023_RR_320660.html",
+    "page": null,
+    "quote": "Today, TGG is present in 17 GAs through seven entities with total area under authorisation exceeding 1.25 lakh square kilometre"
+   },
+   {
+    "company": "torrent_gas",
+    "measure": "equity_infused",
+    "label": "Torrent Gas: equity infused by its parent to Mar 2023 (₹1,675 Cr), Crisil Ratings 5 Jun 2023 (read 21 Dec 2026 14:34 IST)",
+    "period": "Mar 2023",
+    "period_end": "2023-03-31",
+    "value": 1675,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TorrentGasPrivateLimited_June%2005,%202023_RR_320660.html",
+    "page": null,
+    "quote": "As of March 2023, TIPL has infused around Rs 1,675 crore of equity in TGPL"
+   },
+   {
+    "company": "hpcl_lng",
+    "measure": "operating_income",
+    "label": "HPCL LNG: operating income, FY25 (₹6.17 Cr), Crisil Ratings 29 Apr 2026 (read 21 Dec 2026 14:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6.17,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+    "page": null,
+    "quote": "Key Financial Indicators Particulars Unit 2025 2024 Operating income Rs crore 6.17 NA Profit after tax (PAT) Rs crore -109.25 -10.34"
+   },
+   {
+    "company": "hpcl_lng",
+    "measure": "net_profit",
+    "label": "HPCL LNG: profit after tax, FY25 (−₹109.25 Cr), Crisil Ratings 29 Apr 2026 (read 21 Dec 2026 14:34 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -109.25,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+    "page": null,
+    "quote": "Key Financial Indicators Particulars Unit 2025 2024 Operating income Rs crore 6.17 NA Profit after tax (PAT) Rs crore -109.25 -10.34"
+   },
+   {
+    "company": "hpcl_lng",
+    "measure": "terminal_capacity_mmtpa",
+    "label": "HPCL LNG: regasification terminal capacity (5 MMTPA), Crisil Ratings 29 Apr 2026 (read 21 Dec 2026 14:34 IST)",
+    "period": "Apr 2026",
+    "period_end": "2026-04-29",
+    "value": 5,
+    "unit": "million tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+    "page": null,
+    "quote": "HPLNG operates a 5 MMTPA LNG regasification terminal at Chhara, Gujarat."
+   },
+   {
+    "company": "hpcl_lng",
+    "measure": "project_cost",
+    "label": "HPCL LNG: terminal project cost (about ₹4,744 Cr), Crisil Ratings 29 Apr 2026 (read 21 Dec 2026 14:34 IST)",
+    "period": "Apr 2026",
+    "period_end": "2026-04-29",
+    "value": 4744,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+    "page": null,
+    "quote": "The project cost (with the cost overrun) is around Rs 4,744 crore"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "gas_production_oct26",
+    "label": "India's gross natural gas production, Oct 2026 provisional (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "Oct 2026",
+    "value": 2738,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 2,
+    "quote": "Gross Production of natural gas for the month of October 2026 (P) was 2738 MMSCM which was lower by 7.3% compared with the corresponding month of the previous year."
+   },
+   {
+    "measure": "gas_production_fall_oct26",
+    "label": "Fall in gross gas production, Oct 2026 on Oct 2025 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "Oct 2026",
+    "value": 7.3,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 2,
+    "quote": "Gross Production of natural gas for the month of October 2026 (P) was 2738 MMSCM which was lower by 7.3% compared with the corresponding month of the previous year."
+   },
+   {
+    "measure": "lng_imports_oct26",
+    "label": "LNG imports, Oct 2026 provisional (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "Oct 2026",
+    "value": 3037,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 2,
+    "quote": "Total Import of LNG (Provisional) during the month of Oct 2026 (P) was 3037 MMSCM as per prorated DGCIS data."
+   },
+   {
+    "measure": "gas_available_oct26",
+    "label": "Natural gas available for sale, Oct 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "Oct 2026",
+    "value": 5275,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 2,
+    "quote": "Natural Gas available for Sale during Oct 2026 (P) was 5275 MMSCM (P) (decrease of 7.42% over the corresponding month of the previous year) and Total Gas Consumption based on Availability during Oct 2026 (P) was 5730 MMSCM (P) (decrease of 6.90% over the corresponding month of the previous year)."
+   },
+   {
+    "measure": "gas_available_change_oct26",
+    "label": "Change in gas available for sale, Oct 2026 on Oct 2025 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "Oct 2026",
+    "value": -7.42,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 2,
+    "quote": "Natural Gas available for Sale during Oct 2026 (P) was 5275 MMSCM (P) (decrease of 7.42% over the corresponding month of the previous year) and Total Gas Consumption based on Availability during Oct 2026 (P) was 5730 MMSCM (P) (decrease of 6.90% over the corresponding month of the previous year)."
+   },
+   {
+    "measure": "gas_consumption_oct26",
+    "label": "Total gas consumption, Oct 2026 provisional (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "Oct 2026",
+    "value": 5730,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 2,
+    "quote": "Natural Gas available for Sale during Oct 2026 (P) was 5275 MMSCM (P) (decrease of 7.42% over the corresponding month of the previous year) and Total Gas Consumption based on Availability during Oct 2026 (P) was 5730 MMSCM (P) (decrease of 6.90% over the corresponding month of the previous year)."
+   },
+   {
+    "measure": "gas_consumption_change_oct26",
+    "label": "Change in gas consumption, Oct 2026 on Oct 2025 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "Oct 2026",
+    "value": -6.9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 2,
+    "quote": "Natural Gas available for Sale during Oct 2026 (P) was 5275 MMSCM (P) (decrease of 7.42% over the corresponding month of the previous year) and Total Gas Consumption based on Availability during Oct 2026 (P) was 5730 MMSCM (P) (decrease of 6.90% over the corresponding month of the previous year)."
+   },
+   {
+    "measure": "cgd_share_oct26",
+    "label": "City gas distribution's share of gas consumption, Oct 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "Oct 2026",
+    "value": 26.6,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 2,
+    "quote": "The major consumers share was Fertilizer (28.9%), CGD (26.6%), Power (12.25%), Refinery (5%), Petrochemicals (5%) and others (22.75%)."
+   },
+   {
+    "measure": "fertilizer_share_oct26",
+    "label": "Fertiliser's share of gas consumption, Oct 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "Oct 2026",
+    "value": 28.9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 2,
+    "quote": "The major consumers share was Fertilizer (28.9%), CGD (26.6%), Power (12.25%), Refinery (5%), Petrochemicals (5%) and others (22.75%)."
+   },
+   {
+    "measure": "power_share_oct26",
+    "label": "Power's share of gas consumption, Oct 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "Oct 2026",
+    "value": 12.25,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 2,
+    "quote": "The major consumers share was Fertilizer (28.9%), CGD (26.6%), Power (12.25%), Refinery (5%), Petrochemicals (5%) and others (22.75%)."
+   },
+   {
+    "measure": "cgd_consumption_fy26",
+    "label": "City gas distribution's gas consumption, FY26 provisional (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "FY26",
+    "value": 16516,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 4,
+    "quote": "CGD 15051 16516 9.7% 21.1% 23.9% 1370 1583 26.6% 15.6% 1573 0.6%"
+   },
+   {
+    "measure": "cgd_consumption_fy25",
+    "label": "City gas distribution's gas consumption, FY25 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "FY25",
+    "value": 15051,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 4,
+    "quote": "CGD 15051 16516 9.7% 21.1% 23.9% 1370 1583 26.6% 15.6% 1573 0.6%"
+   },
+   {
+    "measure": "cgd_growth_fy26",
+    "label": "Growth in city gas consumption, FY26 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "FY26",
+    "value": 9.7,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 4,
+    "quote": "CGD 15051 16516 9.7% 21.1% 23.9% 1370 1583 26.6% 15.6% 1573 0.6%"
+   },
+   {
+    "measure": "cgd_share_fy26",
+    "label": "City gas distribution's share of gas consumption, FY26 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "FY26",
+    "value": 23.9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 4,
+    "quote": "CGD 15051 16516 9.7% 21.1% 23.9% 1370 1583 26.6% 15.6% 1573 0.6%"
+   },
+   {
+    "measure": "fertilizer_consumption_fy26",
+    "label": "Fertiliser sector's gas consumption, FY26 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "FY26",
+    "value": 19649,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 4,
+    "quote": "Fertilizer 20483 19649 -4.1% 28.8% 28.5% 1782 1721 28.9% -3.4% 1683 2.3%"
+   },
+   {
+    "measure": "power_consumption_fy26",
+    "label": "Power sector's gas consumption, FY26 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "FY26",
+    "value": 7960,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 4,
+    "quote": "Power 8892 7960 -10.5% 12.5% 11.5% 534 730 12.3% 36.7% 919 -20.6%"
+   },
+   {
+    "measure": "gas_consumption_fy26",
+    "label": "Total sectoral gas consumption, FY26 provisional (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "FY26",
+    "value": 69048,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 4,
+    "quote": "Total 71196 69048 -3.0% 100.0% 100.0% 5871 5955 100.0% 1.4% 5842 1.9%"
+   },
+   {
+    "measure": "gas_consumption_fy25",
+    "label": "Total sectoral gas consumption, FY25 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "FY25",
+    "value": 71196,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 4,
+    "quote": "Total 71196 69048 -3.0% 100.0% 100.0% 5871 5955 100.0% 1.4% 5842 1.9%"
+   },
+   {
+    "measure": "gas_consumption_change_fy26",
+    "label": "Change in sectoral gas consumption, FY26 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "FY26",
+    "value": -3.0,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+    "page": 4,
+    "quote": "Total 71196 69048 -3.0% 100.0% 100.0% 5871 5955 100.0% 1.4% 5842 1.9%"
+   },
+   {
+    "measure": "cng_stations_sep26",
+    "label": "CNG stations in India, 30 Sep 2026 provisional (PPAC, from PNGRB's authorised areas) (read 21 Dec 2026 14:33 IST)",
+    "period": "30 Sep 2026",
+    "value": 9266,
+    "unit": "stations",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+    "page": null,
+    "quote": "Grand Total 9266 17845271 57472 23133"
+   },
+   {
+    "measure": "png_domestic_sep26",
+    "label": "Domestic piped gas connections in India, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "30 Sep 2026",
+    "value": 17845271,
+    "unit": "connections",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+    "page": null,
+    "quote": "Grand Total 9266 17845271 57472 23133"
+   },
+   {
+    "measure": "png_commercial_sep26",
+    "label": "Commercial piped gas connections, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "30 Sep 2026",
+    "value": 57472,
+    "unit": "connections",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+    "page": null,
+    "quote": "Grand Total 9266 17845271 57472 23133"
+   },
+   {
+    "measure": "png_industrial_sep26",
+    "label": "Industrial piped gas connections, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "30 Sep 2026",
+    "value": 23133,
+    "unit": "connections",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+    "page": null,
+    "quote": "Grand Total 9266 17845271 57472 23133"
+   },
+   {
+    "measure": "png_domestic_delhi_sep26",
+    "label": "Domestic piped gas connections in Delhi, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "30 Sep 2026",
+    "value": 2032500,
+    "unit": "connections",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+    "page": null,
+    "quote": "National Capital Territory of Delhi (UT) 459 2032500 5213 1939"
+   },
+   {
+    "measure": "png_domestic_maharashtra_sep26",
+    "label": "Domestic piped gas connections in Maharashtra, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "30 Sep 2026",
+    "value": 4568001,
+    "unit": "connections",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+    "page": null,
+    "quote": "Maharashtra 1252 4568001 6886 1484"
+   },
+   {
+    "measure": "png_domestic_gujarat_sep26",
+    "label": "Domestic piped gas connections in Gujarat, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "30 Sep 2026",
+    "value": 4030167,
+    "unit": "connections",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+    "page": null,
+    "quote": "Gujarat 1099 4030167 26703 6027"
+   },
+   {
+    "measure": "cng_stations_jan25",
+    "label": "CNG stations in India, 31 Jan 2025 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "31 Jan 2025",
+    "value": 7594,
+    "unit": "stations",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+    "page": null,
+    "quote": "Grand Total 7594 14436658 45119 20287"
+   },
+   {
+    "measure": "png_domestic_jan25",
+    "label": "Domestic piped gas connections, 31 Jan 2025 (PPAC) (read 21 Dec 2026 14:33 IST)",
+    "period": "31 Jan 2025",
+    "value": 14436658,
+    "unit": "connections",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+    "page": null,
+    "quote": "Grand Total 7594 14436658 45119 20287"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 12,
+  "companies_100cr_plus": 11,
+  "total_value_cr": 338357,
+  "total_value_text": "3,38,357",
+  "top5_share_pct": 88.9,
+  "top10_share_pct": 100.0,
+  "no_longer_listed": [
+   {
+    "symbol": "GSPL",
+    "into": "GUJGASLTD",
+    "why": "Gujarat State Petronet was amalgamated into Gujarat Gas (now Gujarat Energy) under the composite scheme, effective 1 May 2026; its shares were suspended from trading from 12 May 2026.",
+    "source": "GSPL's letter to its shareholders of 30 Apr 2026, filed with BSE, page 3 ('trading in the equity shares of the GSPL shall be suspended with effect from May 12, 2026'): https://www.bseindia.com/xml-data/corpfiling/AttachHis/6e123e66-6b6a-4a97-bd27-ddcfa9b1cd7f.pdf; effective date: Gujarat Gas' letter of 1 May 2026: https://www.bseindia.com/xml-data/corpfiling/AttachHis/897e38a9-2666-498b-8ba7-cb70badbfea8.pdf"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
+  "median_pe": 11.0,
+  "median_pb": 1.7,
+  "median_roe": 11.8,
+  "median_roce": 12.6,
+  "median_operating_margin": 10.2,
+  "median_sales_cagr": 19.7,
+  "median_profit_cagr": 6.6,
+  "median_return_1y": -0.2,
+  "median_dividend_yield": 0.7,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 13.8,
+  "with_pe_ttm": 8,
+  "rose_1y": 4,
+  "fell_1y": 5,
+  "with_return_1y": 9,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 11,
+  "pe_stored_differs": [
+   {
+    "symbol": "GUJENERGY",
+    "pe_stored": 9.33,
+    "pe_ttm": 10.05,
+    "differs_pct": -7.2
+   }
+  ],
+  "split": {
+   "by": "NSE's basic industry (FinLit's classification table)",
+   "total": 12,
+   "rows": [
+    {
+     "label": "LPG/CNG/PNG/LN G Supplier",
+     "companies": 9,
+     "value_cr": 164929,
+     "value_text": "1,64,929",
+     "share_of_value_pct": 48.7,
+     "median_pe_ttm": 13.8,
+     "with_pe_ttm": 6,
+     "symbols": [
+      "ATGL",
+      "PETRONET",
+      "GUJENERGY",
+      "IGL",
+      "MGL",
+      "GSPLTRANS",
+      "CONFIPET",
+      "IRMENERGY",
+      "AXIOMGAS"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Gas Transmission/Marketing",
+     "companies": 2,
+     "value_cr": 122284,
+     "value_text": "1,22,284",
+     "share_of_value_pct": 36.1,
+     "median_pe_ttm": 9.7,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "GAIL",
+      "INDIFRA"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Trading - Gas",
+     "companies": 1,
+     "value_cr": 51144,
+     "value_text": "51,144",
+     "share_of_value_pct": 15.1,
+     "median_pe_ttm": 38.4,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "AEGISLOG"
+     ],
+     "left_out_of_value": []
+    }
+   ],
+   "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included.",
+   "level": "basic_industry"
+  },
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 8,
+   "revenue": [
+    61499.8,
+    60741.9,
+    62586.5,
+    68940.2,
+    77440.6
+   ],
+   "net_profit": [
+    4015.9,
+    3835.3,
+    4268.5,
+    7894.1,
+    7095.2
+   ],
+   "revenue_text": [
+    "61,500",
+    "60,742",
+    "62,586",
+    "68,940",
+    "77,441"
+   ],
+   "net_profit_text": [
+    "4,016",
+    "3,835",
+    "4,268",
+    "7,894",
+    "7,095"
+   ],
+   "revenue_yoy_pct": 25.9,
+   "revenue_qoq_pct": 12.3,
+   "net_profit_yoy_pct": 76.7,
+   "net_profit_qoq_pct": -10.1,
+   "op_margin_pct": [
+    10.4,
+    9.9,
+    8.9,
+    17.0,
+    13.7
+   ]
+  },
+  "quarter_profit_grew": 6,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "GAIL",
+   "isin": "INE129A01019",
+   "name": "GAIL (India) Ltd",
+   "market_cap": 122277.13,
+   "pe": 9.74,
+   "pb": 1.27,
+   "roe": 13.05,
+   "roce": 12.66,
+   "dividend_yield": 2.95,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 19.86,
+   "profit_cagr": 4.32,
+   "operating_margin": 10.08,
+   "return_1y": 10.61,
+   "ret_3m": 8.73,
+   "ret_6m": 6.84,
+   "pct_from_high": 9.02,
+   "sector": "Gas Transmission/Marketing",
+   "market_cap_text": "1,22,277",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "Gas Transmission/Marketing",
+   "ttm_net_profit": 12625.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.68,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 36.1
+  },
+  {
+   "symbol": "ATGL",
+   "isin": "INE399L01023",
+   "name": "Adani Total Gas Ltd",
+   "market_cap": 55996.84,
+   "pe": 87.23,
+   "pb": 10.92,
+   "roe": 12.4,
+   "roce": 12.28,
+   "dividend_yield": 0.05,
+   "debt_to_equity": 0.45,
+   "sales_cagr": 29.14,
+   "profit_cagr": 7.22,
+   "operating_margin": 13.35,
+   "return_1y": -11.65,
+   "ret_3m": -22.18,
+   "ret_6m": -29.02,
+   "pct_from_high": 40.78,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "55,997",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 641.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 87.23,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 16.5
+  },
+  {
+   "symbol": "AEGISLOG",
+   "isin": "INE208C01025",
+   "name": "Aegis Logistics Ltd",
+   "market_cap": 51144.21,
+   "pe": 38.8,
+   "pb": 7.76,
+   "roe": 20.01,
+   "roce": 18.91,
+   "dividend_yield": 0.45,
+   "debt_to_equity": 0.46,
+   "sales_cagr": 16.74,
+   "profit_cagr": 32.09,
+   "operating_margin": 24.06,
+   "return_1y": 101.83,
+   "ret_3m": 4.05,
+   "ret_6m": 46.27,
+   "pct_from_high": 4.64,
+   "sector": "Trading - Gas",
+   "market_cap_text": "51,144",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "Trading - Gas",
+   "ttm_net_profit": 1332.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.39,
+   "pe_stored_vs_ttm_pct": 1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 15.1
+  },
+  {
+   "symbol": "PETRONET",
+   "isin": "INE347G01014",
+   "name": "Petronet LNG Ltd",
+   "market_cap": 50115.0,
+   "pe": 10.88,
+   "pb": 2.08,
+   "roe": 19.13,
+   "roce": 23.64,
+   "dividend_yield": 2.99,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 10.82,
+   "profit_cagr": 5.89,
+   "operating_margin": 18.42,
+   "return_1y": 26.51,
+   "ret_3m": 16.22,
+   "ret_6m": 17.97,
+   "pct_from_high": 5.39,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "50,115",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 4633.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.81,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 14.8
+  },
+  {
+   "symbol": "GUJENERGY",
+   "isin": "INE844O01030",
+   "name": "Gujarat Energy Ltd",
+   "market_cap": 21264.99,
+   "pe": 9.33,
+   "pb": 0.84,
+   "roe": 11.06,
+   "roce": 12.62,
+   "dividend_yield": 3.92,
+   "debt_to_equity": 0.17,
+   "sales_cagr": 19.45,
+   "profit_cagr": 9.58,
+   "operating_margin": 10.19,
+   "return_1y": -41.15,
+   "ret_3m": -3.63,
+   "ret_6m": -39.99,
+   "pct_from_high": 28.02,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "21,265",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 2115.6,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.05,
+   "pe_stored_vs_ttm_pct": -7.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 6.3
+  },
+  {
+   "symbol": "IGL",
+   "isin": "INE203G01027",
+   "name": "Indraprastha Gas Ltd",
+   "market_cap": 20287.42,
+   "pe": 20.43,
+   "pb": 1.76,
+   "roe": 8.63,
+   "roce": 8.44,
+   "dividend_yield": 3.28,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 26.83,
+   "profit_cagr": 5.73,
+   "operating_margin": 5.13,
+   "return_1y": -25.7,
+   "ret_3m": -1.96,
+   "ret_6m": -14.32,
+   "pct_from_high": 27.25,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "20,287",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 997.9,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.33,
+   "pe_stored_vs_ttm_pct": 0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.0
+  },
+  {
+   "symbol": "MGL",
+   "isin": "INE002S01010",
+   "name": "Mahanagar Gas Ltd",
+   "market_cap": 11053.23,
+   "pe": 16.76,
+   "pb": 1.68,
+   "roe": 10.03,
+   "roce": 12.5,
+   "dividend_yield": 2.68,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.5,
+   "profit_cagr": -18.82,
+   "operating_margin": 9.35,
+   "return_1y": -0.21,
+   "ret_3m": 3.49,
+   "ret_6m": -7.54,
+   "pct_from_high": 10.7,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "11,053",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 659.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.75,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.3
+  },
+  {
+   "symbol": "GSPLTRANS",
+   "isin": "INE1TUG01013",
+   "name": "GSPL Transmission Ltd",
+   "market_cap": 3205.6,
+   "pe": 11.03,
+   "pb": 0.47,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 35.76,
+   "sector": "Oil, Gas & Consumable Fuels",
+   "market_cap_text": "3,206",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "CONFIPET",
+   "isin": "INE552D01024",
+   "name": "Confidence Petroleum India Ltd",
+   "market_cap": 1933.64,
+   "pe": 10.56,
+   "pb": 1.24,
+   "roe": 11.77,
+   "roce": 14.71,
+   "dividend_yield": 0.17,
+   "debt_to_equity": 0.67,
+   "sales_cagr": 40.38,
+   "profit_cagr": 13.55,
+   "operating_margin": 4.62,
+   "return_1y": 73.67,
+   "ret_3m": -36.73,
+   "ret_6m": -14.3,
+   "pct_from_high": 37.55,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "1,934",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "IRMENERGY",
+   "isin": "INE07U701015",
+   "name": "IRM Energy Ltd",
+   "market_cap": 927.95,
+   "pe": 10.96,
+   "pb": 0.9,
+   "roe": 8.18,
+   "roce": 11.85,
+   "dividend_yield": 0.66,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 10.12,
+   "profit_cagr": -21.19,
+   "operating_margin": 10.28,
+   "return_1y": -17.35,
+   "ret_3m": -15.03,
+   "ret_6m": -13.8,
+   "pct_from_high": 38.37,
+   "sector": "LPG/CNG/PNG/LNG Supplier",
+   "market_cap_text": "928",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": 85.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.79,
+   "pe_stored_vs_ttm_pct": 1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "AXIOMGAS",
+   "isin": "INE16J201028",
+   "name": "Axiom Gas Engineering Ltd",
+   "market_cap": 143.85,
+   "pe": 15.22,
+   "pb": 4.32,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 20.21,
+   "profit_cagr": 71.91,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 28.6,
+   "sector": "Oil Gas & Consumable Fuels",
+   "market_cap_text": "144",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "INDIFRA",
+   "isin": "INE0PS301014",
+   "name": "Indifra Ltd",
+   "market_cap": 6.82,
+   "pe": 9.87,
+   "pb": 0.45,
+   "roe": 4.54,
+   "roce": 5.53,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 48.55,
+   "profit_cagr": 0.0,
+   "operating_margin": 2.59,
+   "return_1y": -41.38,
+   "ret_3m": -23.67,
+   "ret_6m": -29.17,
+   "pct_from_high": 41.2,
+   "sector": "Oil Gas & Consumable Fuels",
+   "market_cap_text": "7",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "Gas Transmission/Marketing",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "GAIL",
+   "name": "GAIL (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    35657.2,
+    35302.8,
+    35705.5,
+    41350.2,
+    47301.0
+   ],
+   "operating_profit": [
+    3460.3,
+    2927.0,
+    1453.4,
+    7097.9,
+    6991.6
+   ],
+   "net_profit": [
+    1972.4,
+    1756.2,
+    1484.7,
+    4665.4,
+    4719.7
+   ],
+   "other_income": [
+    236.5,
+    338.1,
+    791.4,
+    132.5,
+    172.9
+   ],
+   "total_income": [
+    35893.8,
+    35640.8,
+    36496.9,
+    41482.7,
+    47473.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 32.7,
+   "revenue_qoq_pct": 14.4,
+   "net_profit_yoy_pct": 139.3,
+   "op_margin_pct": [
+    9.7,
+    8.3,
+    4.1,
+    17.2,
+    14.8
+   ],
+   "revenue_text": [
+    "35,657",
+    "35,303",
+    "35,705",
+    "41,350",
+    "47,301"
+   ],
+   "net_profit_text": [
+    "1,972",
+    "1,756",
+    "1,485",
+    "4,665",
+    "4,720"
+   ],
+   "other_income_text": [
+    "237",
+    "338",
+    "791",
+    "132",
+    "173"
+   ],
+   "total_income_text": [
+    "35,894",
+    "35,641",
+    "36,497",
+    "41,483",
+    "47,474"
+   ],
+   "total_income_yoy_pct": 32.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    92874,
+    145875,
+    133500,
+    142291,
+    142094
+   ],
+   "net_profit_yearly": [
+    12256,
+    5616,
+    9899,
+    12450,
+    7582
+   ],
+   "operating_profit_yearly": [
+    15152,
+    7488,
+    14296,
+    15432,
+    11510
+   ],
+   "op_margin_yearly_pct": [
+    16.3,
+    5.1,
+    10.7,
+    10.8,
+    8.1
+   ],
+   "revenue_cagr_4y_pct": 11.2,
+   "ttm_net_profit": 12625.91,
+   "pe_ttm": 9.68
+  },
+  {
+   "symbol": "ATGL",
+   "name": "Adani Total Gas Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1576.4,
+    1639.2,
+    1694.6,
+    1906.8,
+    2109.7
+   ],
+   "operating_profit": [
+    295.4,
+    305.1,
+    300.9,
+    270.1,
+    327.5
+   ],
+   "net_profit": [
+    163.5,
+    158.7,
+    168.3,
+    141.7,
+    173.3
+   ],
+   "other_income": [
+    8.7,
+    9.0,
+    12.1,
+    13.0,
+    14.0
+   ],
+   "total_income": [
+    1585.1,
+    1648.2,
+    1706.7,
+    1919.8,
+    2123.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 33.8,
+   "revenue_qoq_pct": 10.6,
+   "net_profit_yoy_pct": 6.0,
+   "op_margin_pct": [
+    18.7,
+    18.6,
+    17.8,
+    14.2,
+    15.5
+   ],
+   "revenue_text": [
+    "1,576",
+    "1,639",
+    "1,695",
+    "1,907",
+    "2,110"
+   ],
+   "net_profit_text": [
+    "163",
+    "159",
+    "168",
+    "142",
+    "173"
+   ],
+   "other_income_text": [
+    "9",
+    "9",
+    "12",
+    "13",
+    "14"
+   ],
+   "total_income_text": [
+    "1,585",
+    "1,648",
+    "1,707",
+    "1,920",
+    "2,124"
+   ],
+   "total_income_yoy_pct": 34.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3206,
+    4683,
+    4816,
+    5412,
+    6409
+   ],
+   "net_profit_yearly": [
+    509,
+    546,
+    668,
+    654,
+    656
+   ],
+   "operating_profit_yearly": [
+    773,
+    870,
+    1104,
+    1133,
+    1195
+   ],
+   "op_margin_yearly_pct": [
+    24.1,
+    18.6,
+    22.9,
+    20.9,
+    18.6
+   ],
+   "revenue_cagr_4y_pct": 18.9,
+   "ttm_net_profit": 641.98,
+   "pe_ttm": 87.23
+  },
+  {
+   "symbol": "AEGISLOG",
+   "name": "Aegis Logistics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2294.0,
+    1725.4,
+    2594.4,
+    2356.9,
+    2213.3
+   ],
+   "operating_profit": [
+    290.7,
+    297.1,
+    624.2,
+    713.6,
+    434.3
+   ],
+   "net_profit": [
+    179.6,
+    176.8,
+    410.4,
+    484.4,
+    260.6
+   ],
+   "other_income": [
+    96.0,
+    80.7,
+    87.3,
+    106.3,
+    98.4
+   ],
+   "total_income": [
+    2390.0,
+    1806.1,
+    2681.7,
+    2463.2,
+    2311.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -3.5,
+   "revenue_qoq_pct": -6.1,
+   "net_profit_yoy_pct": 45.1,
+   "op_margin_pct": [
+    12.7,
+    17.2,
+    24.1,
+    30.3,
+    19.6
+   ],
+   "revenue_text": [
+    "2,294",
+    "1,725",
+    "2,594",
+    "2,357",
+    "2,213"
+   ],
+   "net_profit_text": [
+    "180",
+    "177",
+    "410",
+    "484",
+    "261"
+   ],
+   "other_income_text": [
+    "96",
+    "81",
+    "87",
+    "106",
+    "98"
+   ],
+   "total_income_text": [
+    "2,390",
+    "1,806",
+    "2,682",
+    "2,463",
+    "2,312"
+   ],
+   "total_income_yoy_pct": -3.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4631,
+    8627,
+    7046,
+    6764,
+    8333
+   ],
+   "net_profit_yearly": [
+    358,
+    463,
+    569,
+    663,
+    898
+   ],
+   "operating_profit_yearly": [
+    534,
+    672,
+    923,
+    1098,
+    1452
+   ],
+   "op_margin_yearly_pct": [
+    11.5,
+    7.8,
+    13.1,
+    16.2,
+    17.4
+   ],
+   "revenue_cagr_4y_pct": 15.8,
+   "ttm_net_profit": 1332.23,
+   "pe_ttm": 38.39
+  },
+  {
+   "symbol": "PETRONET",
+   "name": "Petronet LNG Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    11009.1,
+    11163.8,
+    9442.1,
+    5557.8,
+    7202.2
+   ],
+   "operating_profit": [
+    1116.7,
+    1198.3,
+    1861.2,
+    1535.2,
+    1661.7
+   ],
+   "net_profit": [
+    830.3,
+    869.6,
+    1370.7,
+    1137.1,
+    1256.4
+   ],
+   "other_income": [
+    233.7,
+    213.6,
+    200.2,
+    207.5,
+    233.0
+   ],
+   "total_income": [
+    11242.8,
+    11377.4,
+    9642.3,
+    5765.4,
+    7435.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -34.6,
+   "revenue_qoq_pct": 29.6,
+   "net_profit_yoy_pct": 51.3,
+   "op_margin_pct": [
+    10.1,
+    10.7,
+    19.7,
+    27.6,
+    23.1
+   ],
+   "revenue_text": [
+    "11,009",
+    "11,164",
+    "9,442",
+    "5,558",
+    "7,202"
+   ],
+   "net_profit_text": [
+    "830",
+    "870",
+    "1,371",
+    "1,137",
+    "1,256"
+   ],
+   "other_income_text": [
+    "234",
+    "214",
+    "200",
+    "208",
+    "233"
+   ],
+   "total_income_text": [
+    "11,243",
+    "11,377",
+    "9,642",
+    "5,765",
+    "7,435"
+   ],
+   "total_income_yoy_pct": -33.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    43169,
+    59899,
+    52729,
+    50982,
+    43495
+   ],
+   "net_profit_yearly": [
+    3438,
+    3464,
+    3652,
+    3973,
+    3913
+   ],
+   "operating_profit_yearly": [
+    5249,
+    4854,
+    5205,
+    5524,
+    5335
+   ],
+   "op_margin_yearly_pct": [
+    12.2,
+    8.1,
+    9.9,
+    10.8,
+    12.3
+   ],
+   "revenue_cagr_4y_pct": 0.2,
+   "ttm_net_profit": 4633.92,
+   "pe_ttm": 10.81
+  },
+  {
+   "symbol": "GUJENERGY",
+   "name": "Gujarat Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3978.9,
+    3865.1,
+    6002.4,
+    9771.4,
+    9857.3
+   ],
+   "operating_profit": [
+    447.2,
+    447.3,
+    608.8,
+    1380.7,
+    844.1
+   ],
+   "net_profit": [
+    279.8,
+    266.8,
+    351.2,
+    999.2,
+    498.3
+   ],
+   "other_income": [
+    71.3,
+    54.6,
+    158.8,
+    193.0,
+    139.5
+   ],
+   "total_income": [
+    4050.2,
+    3919.7,
+    6161.2,
+    9964.4,
+    9996.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 147.7,
+   "revenue_qoq_pct": 0.9,
+   "net_profit_yoy_pct": 78.1,
+   "op_margin_pct": [
+    11.2,
+    11.6,
+    10.1,
+    14.1,
+    8.6
+   ],
+   "revenue_text": [
+    "3,979",
+    "3,865",
+    "6,002",
+    "9,771",
+    "9,857"
+   ],
+   "net_profit_text": [
+    "280",
+    "267",
+    "351",
+    "999",
+    "498"
+   ],
+   "other_income_text": [
+    "71",
+    "55",
+    "159",
+    "193",
+    "140"
+   ],
+   "total_income_text": [
+    "4,050",
+    "3,920",
+    "6,161",
+    "9,964",
+    "9,997"
+   ],
+   "total_income_yoy_pct": 146.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16787,
+    17306,
+    16293,
+    17185,
+    24425
+   ],
+   "net_profit_yearly": [
+    1287,
+    1528,
+    1144,
+    1148,
+    2019
+   ],
+   "operating_profit_yearly": [
+    2076,
+    2392,
+    1876,
+    1880,
+    3052
+   ],
+   "op_margin_yearly_pct": [
+    12.4,
+    13.8,
+    11.5,
+    10.9,
+    12.5
+   ],
+   "revenue_cagr_4y_pct": 9.8,
+   "ttm_net_profit": 2115.6,
+   "pe_ttm": 10.05
+  },
+  {
+   "symbol": "IGL",
+   "name": "Indraprastha Gas Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4446.0,
+    4489.0,
+    4584.6,
+    5043.4,
+    5615.4
+   ],
+   "operating_profit": [
+    441.1,
+    470.9,
+    421.1,
+    293.9,
+    -31.7
+   ],
+   "net_profit": [
+    386.3,
+    392.0,
+    340.5,
+    239.5,
+    25.9
+   ],
+   "other_income": [
+    94.9,
+    89.2,
+    100.2,
+    101.9,
+    136.0
+   ],
+   "total_income": [
+    4540.9,
+    4578.2,
+    4684.8,
+    5145.4,
+    5751.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.3,
+   "revenue_qoq_pct": 11.3,
+   "net_profit_yoy_pct": -93.3,
+   "op_margin_pct": [
+    9.9,
+    10.5,
+    9.2,
+    5.8,
+    -0.6
+   ],
+   "revenue_text": [
+    "4,446",
+    "4,489",
+    "4,585",
+    "5,043",
+    "5,615"
+   ],
+   "net_profit_text": [
+    "386",
+    "392",
+    "341",
+    "239",
+    "26"
+   ],
+   "other_income_text": [
+    "95",
+    "89",
+    "100",
+    "102",
+    "136"
+   ],
+   "total_income_text": [
+    "4,541",
+    "4,578",
+    "4,685",
+    "5,145",
+    "5,751"
+   ],
+   "total_income_yoy_pct": 26.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8485,
+    15603,
+    15457,
+    16467,
+    17846
+   ],
+   "net_profit_yearly": [
+    1502,
+    1640,
+    1985,
+    1718,
+    1550
+   ],
+   "operating_profit_yearly": [
+    1881,
+    2040,
+    2364,
+    1973,
+    1844
+   ],
+   "op_margin_yearly_pct": [
+    22.2,
+    13.1,
+    15.3,
+    12.0,
+    10.3
+   ],
+   "revenue_cagr_4y_pct": 20.4,
+   "ttm_net_profit": 997.9,
+   "pe_ttm": 20.33
+  },
+  {
+   "symbol": "MGL",
+   "name": "Mahanagar Gas Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2256.4,
+    2267.9,
+    2258.9,
+    2598.9,
+    2778.1
+   ],
+   "operating_profit": [
+    337.9,
+    352.1,
+    260.0,
+    342.8,
+    304.8
+   ],
+   "net_profit": [
+    191.4,
+    201.2,
+    129.9,
+    193.0,
+    135.6
+   ],
+   "other_income": [
+    29.0,
+    29.6,
+    29.1,
+    30.4,
+    23.6
+   ],
+   "total_income": [
+    2285.4,
+    2297.5,
+    2288.0,
+    2629.3,
+    2801.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.1,
+   "revenue_qoq_pct": 6.9,
+   "net_profit_yoy_pct": -29.1,
+   "op_margin_pct": [
+    15.0,
+    15.5,
+    11.5,
+    13.2,
+    11.0
+   ],
+   "revenue_text": [
+    "2,256",
+    "2,268",
+    "2,259",
+    "2,599",
+    "2,778"
+   ],
+   "net_profit_text": [
+    "191",
+    "201",
+    "130",
+    "193",
+    "136"
+   ],
+   "other_income_text": [
+    "29",
+    "30",
+    "29",
+    "30",
+    "24"
+   ],
+   "total_income_text": [
+    "2,285",
+    "2,298",
+    "2,288",
+    "2,629",
+    "2,802"
+   ],
+   "total_income_yoy_pct": 22.6,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6914,
+    7979,
+    9065
+   ],
+   "net_profit_yearly": [
+    1276,
+    1041,
+    841
+   ],
+   "operating_profit_yearly": [
+    1844,
+    1570,
+    1451
+   ],
+   "op_margin_yearly_pct": [
+    26.7,
+    19.7,
+    16.0
+   ],
+   "ttm_net_profit": 659.71,
+   "pe_ttm": 16.75
+  },
+  {
+   "symbol": "GSPLTRANS",
+   "name": "GSPL Transmission Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    289.6
+   ],
+   "operating_profit": [
+    169.1
+   ],
+   "net_profit": [
+    99.5
+   ],
+   "other_income": [
+    49.4
+   ],
+   "total_income": [
+    338.9
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1245
+   ],
+   "net_profit_yearly": [
+    291
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CONFIPET",
+   "name": "Confidence Petroleum India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "IRMENERGY",
+   "name": "IRM Energy Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    281.8,
+    288.7,
+    304.0,
+    354.8,
+    363.6
+   ],
+   "operating_profit": [
+    26.7,
+    29.6,
+    30.1,
+    61.8,
+    47.3
+   ],
+   "net_profit": [
+    12.6,
+    14.0,
+    12.8,
+    33.8,
+    25.4
+   ],
+   "other_income": [
+    5.5,
+    6.3,
+    5.4,
+    5.3,
+    4.7
+   ],
+   "total_income": [
+    287.3,
+    295.0,
+    309.4,
+    360.0,
+    368.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 29.0,
+   "revenue_qoq_pct": 2.5,
+   "net_profit_yoy_pct": 102.5,
+   "op_margin_pct": [
+    9.5,
+    10.3,
+    9.9,
+    17.4,
+    13.0
+   ],
+   "revenue_text": [
+    "282",
+    "289",
+    "304",
+    "355",
+    "364"
+   ],
+   "net_profit_text": [
+    "13",
+    "14",
+    "13",
+    "34",
+    "25"
+   ],
+   "other_income_text": [
+    "6",
+    "6",
+    "5",
+    "5",
+    "5"
+   ],
+   "total_income_text": [
+    "287",
+    "295",
+    "309",
+    "360",
+    "368"
+   ],
+   "total_income_yoy_pct": 28.2,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    957,
+    1056,
+    1160
+   ],
+   "net_profit_yearly": [
+    86,
+    45,
+    53
+   ],
+   "operating_profit_yearly": [
+    149,
+    96,
+    112
+   ],
+   "op_margin_yearly_pct": [
+    15.6,
+    9.1,
+    9.7
+   ],
+   "ttm_net_profit": 85.98,
+   "pe_ttm": 10.79
+  },
+  {
+   "symbol": "AXIOMGAS",
+   "name": "Axiom Gas Engineering Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2024"
+   ],
+   "revenue": [
+    21.2
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    2.2
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    58,
+    75,
+    90,
+    101
+   ],
+   "net_profit_yearly": [
+    2,
+    6,
+    8,
+    9
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "INDIFRA",
+   "name": "Indifra Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2023"
+   ],
+   "revenue": [
+    0.6
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    0.0
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12,
+    17
+   ],
+   "net_profit_yearly": [
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -3.2,
+    -1.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "13 listed companies, worth ₹3.66 lakh Cr. Profit rose 77% in Jul–Sep 2026, but almost all of it was GAIL; city gas companies' profits fell because the price of domestic gas allotted to them is capped at $7 while costlier imported gas fills the gap.",
+     "text": "Companies 13 11 with full data, 100% of value Total market value ₹3.66 lakh Cr Largest 5 hold 85% · 11 Dec 2026 Net profit, Jul–Sep 2026 +77.5% 9 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 11.8× Companies with a profit Median 1-year move −6.8% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "GAIL's profit more than doubled; city gas profits fell as cheap domestic gas fell short.",
+     "text": "30 Oct GAIL : standalone profit ₹4,650 Cr; FinLit shows +139%. Oct Indraprastha Gas : profit ₹24 Cr against ₹385 Cr as gas costs rose faster than CNG prices. Nov Domestic gas i price: $12.00 calculated, capped at $7.00 per mmBtu. PPAC Oct Brent crude averaged $124.77, lifting LNG prices linked to crude. PPAC"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that carry, import and sell natural gas; GAIL is the largest by value.",
+     "text": "GAIL owns most long-distance pipelines and earns a Pipeline tariff i , plus marketing and petrochemicals. Petronet imports LNG i . City gas i companies (IGL, MGL, Adani Total Gas) sell CNG and piped gas; they get cheap APM gas i for homes and CNG, but supply is falling, so they buy costlier gas for the rest. Who does what Company What it does GAIL (India) Gas pipelines and marketing; petrochemicals; state-owned Adani Total Gas City gas (Adani Total Gas) Petronet LNG LNG import terminals Aegis Logistics LPG and gas logistics Gujarat Energy Gas trading and LNG (Gujarat) Indraprastha Gas City gas in Delhi NCR Gujarat State Petronet Gas pipelines in Gujarat; city gas Mahanagar Gas City gas in Mumbai IRM Energy City gas"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "Pipelines and marketing lead by value; revenue rose 28% overall.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Pipelines and marketing GAIL (India) , Gujarat State Petronet ₹1.46 lakh Cr +32.6% ₹4,720 Cr +139.3% City gas Adani Total Gas , Indraprastha Gas , Mahanagar Gas , IRM Energy ₹0.92 lakh Cr +26.9% ₹360 Cr −52.2% LNG and gas trading Petronet LNG , Aegis Logistics , Gujarat Energy , Confidence Petroleum India ₹1.24 lakh Cr +17.8% ₹2,084 Cr +59.1% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E LPG/CNG/PNG/LN G Supplier 9 4 ₹1.54 lakh Cr +18.0% +17.7% 15.8× Gas Transmission/Marketing 3 2 ₹1.46 lakh Cr +32.6% +139.3% 12.4× Trading - Gas 1 1 ₹49,052 Cr −3.5% +45.1% 36.9× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Brent averaged $124.77 in October; domestic gas is capped at $7 against a $12 formula price.",
+     "text": "Measure Latest Period What it tells you Brent crude $124.77 a barrel Oct 2026 average $64.75 a year earlier Domestic gas price i $12.00 calculated; $7.00 cap Nov 2026 Per mmBtu, ONGC and Oil India gas IGL daily sales above 10 mmscmd Jul–Sep 2026 First time Sources: PPAC ; Office of the Economic Adviser; company filings."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Operating margin was 13.8% against 10.3%.",
+     "text": "Pipeline tariff i . Regulated pipeline income. Gas marketing. Buying and selling gas at a spread. City gas i margins. CNG and piped-gas prices minus gas cost. LNG i terminals. Regasification fees."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Brent averaged $124.77 in October.",
+     "text": "Indicator Latest Period What it means here Doc Crude oil $124.77 Oct 2026 Prices Crude oil Fuel demand See doc Monthly Consumption Fuel demand Rupee See doc Daily Revenue Rupee Source: PPAC."
+    },
+    {
+     "key": "read",
+     "title": "How to read a gas company",
+     "lead": "Read volumes and margin per unit; city gas margins depend on the gas allotment.",
+     "text": "Check What it tells you Volumes (mmscmd) Demand Margin per unit Pricing against gas cost APM share of supply Cost risk Pipeline use GAIL, GSPL Median P/E here is 11.8×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "5 of 10 stocks are above their 50-day average and 3 trade within 10% of their 52-week high; the median stock is 24.1% below its high and moved −6.1% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 5 of 10 11 Dec 2026 Within 10% of 52-week high 3 of 11 11 Dec 2026 Median from 52-week high −24.1% Latest price Median 3-month move −6.1% Weekly closes Value-weighted 3 months +6.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can city gas companies pass on higher costs? IGL's profit fell from ₹385 Cr to ₹24 Cr.",
+     "text": "Supporting Pressuring Record CNG volumes at IGL Domestic gas allotment falling Price rises possible CNG competes with petrol and EVs GAIL marketing gains Crude-linked LNG costs What would answer it: CNG prices and Oct–Dec margins."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 9 companies that reported, revenue rose 27.5% and net profit rose 77.5%. Profit grew at 7 of 9; the median company's sales grew 29.0%.",
+     "text": "Companies reported 9 of 11 Jul–Sep 2026 Revenue +27.5% ₹79,676 Cr combined Operating profit +69.0% Margin 13.8% (was 10.3%) Net profit +77.5% ₹7,164 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY GAIL (India) ₹47,301 Cr +32.6% +102.0% 14.8% ₹4,720 Cr +139.3% Adani Total Gas ₹2,110 Cr +33.8% +10.9% 15.5% ₹173 Cr +6.0% Petronet LNG ₹7,202 Cr −34.6% +48.8% 23.1% ₹1,256 Cr +51.3% Aegis Logistics ₹2,213 Cr −3.5% +49.4% 19.6% ₹261 Cr +45.1% Gujarat Energy ₹9,857 Cr +147.7% +88.7% 8.6% ₹498 Cr +78.1% Indraprastha Gas ₹5,615 Cr +26.3% −107.2% -0.6% ₹26 Cr −93.3% Mahanagar Gas ₹2,778 Cr +23.1% – 11.0% ₹136 Cr −29.1% Confidence Petroleum India ₹2,235 Cr +127.4% – 7.2% ₹69 Cr +237.4% IRM Energy ₹364 Cr +29.0% – 13.0% ₹25 Cr +102.5% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 11 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "GAIL (India) is the largest at ₹1.31 lakh Cr, 36% of the group's value; the top five hold 85%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year GAIL (India) Gas pipelines and marketing 1,30,549 10.4× 13.1% +32.6% +18.2% Adani Total Gas City gas (Adani Total Gas) 59,032 92.3× 12.4% +33.8% −8.4% Petronet LNG LNG import terminals 51,090 11.2× 19.1% −34.6% +28.8% Aegis Logistics LPG and gas logistics 49,052 36.9× 20.0% −3.5% +92.4% Gujarat Energy Gas trading and LNG (Gujarat) 22,247 9.3× 11.1% +147.7% −40.7% Indraprastha Gas City gas in Delhi NCR 21,172 20.4× 8.6% +26.3% −19.6% Gujarat State Petronet Gas pipelines in Gujarat 15,674 14.4× 8.8% – −17.2% Mahanagar Gas City gas in Mumbai 10,604 16.0× 10.0% +23.1% −5.2% GSPL Transmission None 3,200 11.0× – – – Confidence Petroleum India None 2,076 11.5× 11.8% +127.4% +89.8% IRM Energy City gas 1,011 11.8× 8.2% +29.0% −14.3% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 11 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 17.0% (+1.15 pts in a year) and domestic institutions 14.9% (+0.06 pts); promoters hold 53.8%.",
+     "text": "Foreign institutions 17.0% +1.15 pts in a year Domestic institutions 14.9% +0.06 pts in a year Promoters 53.8% −1.33 pts in a year Over the year, foreign investors added most at Gujarat Energy (+8.24 pts); cut most at Indraprastha Gas (−7.48 pts); domestic institutions added most at Gujarat Energy (+6.37 pts). Company Promoter Change Foreign Change Domestic Change GAIL (India) 51.85% −0.03 pts 16.59% +2.87 pts 17.98% −2.00 pts Adani Total Gas 74.80% 0.00 pts 12.84% −0.04 pts 6.38% +0.14 pts Petronet LNG 50.00% 0.00 pts 25.98% −2.05 pts 14.21% +2.56 pts Aegis Logistics 58.10% 0.00 pts 19.13% +2.25 pts 4.01% −2.25 pts Gujarat Energy 38.94% −21.95 pts 11.94% +8.24 pts 21.34% +6.37 pts Indraprastha Gas 45.00% 0.00 pts 9.73% −7.48 pts 30.08% +6.00 pts Gujarat State Petronet 37.63% 0.00 pts 15.54% +0.79 pts 25.48% −0.32 pts Mahanagar Gas 32.50% 0.00 pts 23.46% −0.14 pts 22.26% −0.63 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 10 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Gas pricing, pipeline tariffs and taxes are set by the government and regulators.",
+     "text": "Rule What it does Source APM gas price i Formula price with a $7 cap. Ministry of Petroleum Pipeline tariffs i Set by PNGRB. PNGRB Cess and royalties Taxes on crude production. Ministry of Finance"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Price swings, gas allotment and taxes would show first.",
+     "text": "Risk The number that would show it early Crude prices Realisation Gas allotment City gas costs Taxes Producer margins Output Volumes"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 13 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did city gas profits fall? Cheap domestic gas is capped and falling, so companies buy costlier gas; IGL's profit fell to ₹24 Cr from ₹385 Cr. What is APM gas? Gas from older domestic fields, priced by formula with a $7 cap. Who sets pipeline tariffs? PNGRB, the regulator."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "PPAC Ministry of Petroleum and Natural Gas PNGRB Company results for Jul–Sep 2026 on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Profit up. +77.5%. Source: FinLit. Brent. $124.77 in October. Source: PPAC. City gas squeezed. IGL ₹24 Cr against ₹385 Cr. Source: IGL. Gas cap. $7 against $12. Source: PPAC."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +27.5%, operating profit +69.0%, net profit +77.5% on a year earlier, across 9 companies; operating margin 13.8% against 10.3%.",
+     "text": "Revenue ₹79,676 Cr +27.5% YoY Operating profit ₹10,228 Cr +69.0% YoY Operating margin 13.8% was 10.3% Net profit ₹7,164 Cr +77.5% YoY Profit grew at 7 of 9 Year on year In a loss 0 of 9 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +12.6% and operating profit −9.4%. FinLit quarterly results data. Figures cover 11 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 11 companies side by side. ROE runs from 8.2% to 20.0%, median 11.4%; median P/E 11.8×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year GAIL (India) 1,30,549 10.4× 1.35× 7.5× 13.1% 12.7% 0.16 8.1% 19.9% +18.2% Adani Total Gas 59,032 92.3× 11.45× 48.7× 12.4% 12.3% 0.45 18.6% 29.1% −8.4% Petronet LNG 51,090 11.2× 2.15× 6.9× 19.1% 23.6% 0.00 12.3% 10.8% +28.8% Aegis Logistics 49,052 36.9× 7.39× 20.1× 20.0% 18.9% 0.46 17.4% 16.7% +92.4% Gujarat Energy 22,247 9.3× 0.84× 6.6× 11.1% 12.6% 0.17 12.5% 19.4% −40.7% Indraprastha Gas 21,172 20.4× 1.76× 13.3× 8.6% 8.4% 0.00 10.3% 26.8% −19.6% Gujarat State Petronet 15,674 14.4× 1.27× 5.2× 8.8% 12.5% 0.00 14.9% 7.7% −17.2% Mahanagar Gas 10,604 16.0× 1.60× 7.8× 10.0% 12.5% 0.00 16.0% – −5.2% GSPL Transmission 3,200 11.0× 0.47× – – – – – – – Confidence Petroleum India 2,076 11.5× 1.35× 4.8× 11.8% 14.7% 0.67 7.4% 40.4% +89.8% IRM Energy 1,011 11.8× 0.96× 5.4× 8.2% 11.8% 0.04 9.7% – −14.3% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 11 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 89% of the group's ₹2.77 lakh Cr of annual revenue, against 85% of its market value. GAIL (India) sells the most (51%).",
+     "text": "GAIL dominates pipelines; Petronet LNG imports; IGL, MGL and Adani Total Gas lead city gas. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr GAIL (India) 1,42,094 51.3% 7,582 5.3% 12.7% 19.9% Petronet LNG 43,495 15.7% 3,913 9.0% 23.6% 10.8% Gujarat Energy 24,425 8.8% 2,019 8.3% 12.6% 19.4% Gujarat State Petronet 18,068 6.5% 1,111 6.1% 12.5% 7.7% Indraprastha Gas 17,846 6.4% 1,550 8.7% 8.4% 26.8% Mahanagar Gas 9,065 3.3% 841 9.3% 12.5% – Aegis Logistics 8,333 3.0% 898 10.8% 18.9% 16.7% Adani Total Gas 6,409 2.3% 656 10.2% 12.3% 29.1% Confidence Petroleum India 4,705 1.7% 93 2.0% 14.7% 40.4% GSPL Transmission 1,245 0.4% 291 23.3% – – IRM Energy 1,160 0.4% 53 4.6% 11.8% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 11 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "5 of 10 companies with a figure hold more cash than debt; median debt is 0.10× equity. Most stretched: GAIL (India), with net debt 1.6× a year's operating profit.",
+     "text": "Pipelines and terminals carry moderate debt; city gas companies hold cash. Company Debt / equity Net debt / EBITDA ROCE ROE GAIL (India) 0.16× 1.6× 12.7% 13.1% Adani Total Gas 0.45× 1.6× 12.3% 12.4% Petronet LNG 0.00× Net cash 23.6% 19.1% Aegis Logistics 0.46× Net cash 18.9% 20.0% Gujarat Energy 0.17× 0.7× 12.6% 11.1% Indraprastha Gas 0.00× Net cash 8.4% 8.6% Gujarat State Petronet 0.00× Net cash 12.5% 8.8% Mahanagar Gas 0.00× Net cash 12.5% 10.0% Confidence Petroleum India 0.67× 1.3× 14.7% 11.8% IRM Energy 0.04× 0.1× 11.8% 8.2% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 11 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "IGL's profit fell from ₹385 Cr to ₹24 Cr: gas costs, regulated prices and volumes drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Gas costs City gas margins APM cap $7 Volumes CNG, piped gas IGL above 10 mmscmd Pipeline tariffs GAIL, GSPL PNGRB LNG prices Petronet, traders Crude-linked"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "GAIL's profit jumped; IGL's fell 94%.",
+     "text": "Company What management said When GAIL Standalone profit ₹4,650 Cr; revenue ₹45,924 Cr. Results, 30 Oct 2026 Indraprastha Gas Profit ₹24 Cr against ₹385 Cr as gas costs rose faster than CNG prices; daily sales above 10 mmscmd for the first time. Results, Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 11.8×, median P/B 1.35×, median EV/EBITDA 7.2×. Lowest P/B: GSPL Transmission (0.47×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield GAIL (India) 10.4× 1.35× 7.5× 2.77% Adani Total Gas 92.3× 11.45× 48.7× 0.05% Petronet LNG 11.2× 2.15× 6.9× 2.93% Aegis Logistics 36.9× 7.39× 20.1× 0.48% Gujarat Energy 9.3× 0.84× 6.6× 3.75% Indraprastha Gas 20.4× 1.76× 13.3× 3.14% Gujarat State Petronet 14.4× 1.27× 5.2× 1.86% Mahanagar Gas 16.0× 1.60× 7.8× 2.80% GSPL Transmission 11.0× 0.47× – 0.00% Confidence Petroleum India 11.5× 1.35× 4.8× 0.16% IRM Energy 11.8× 0.96× 5.4× 0.61% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 17.0% (+1.15 pts in a year) and domestic institutions 14.9% (+0.06 pts); promoters hold 53.8%.",
+     "text": "Over the year, foreign investors added most at Gujarat Energy (+8.24 pts); cut most at Indraprastha Gas (−7.48 pts); domestic institutions added most at Gujarat Energy (+6.37 pts). Company Promoter Change Foreign Change Domestic Change GAIL (India) 51.85% −0.03 pts 16.59% +2.87 pts 17.98% −2.00 pts Adani Total Gas 74.80% 0.00 pts 12.84% −0.04 pts 6.38% +0.14 pts Petronet LNG 50.00% 0.00 pts 25.98% −2.05 pts 14.21% +2.56 pts Aegis Logistics 58.10% 0.00 pts 19.13% +2.25 pts 4.01% −2.25 pts Gujarat Energy 38.94% −21.95 pts 11.94% +8.24 pts 21.34% +6.37 pts Indraprastha Gas 45.00% 0.00 pts 9.73% −7.48 pts 30.08% +6.00 pts Gujarat State Petronet 37.63% 0.00 pts 15.54% +0.79 pts 25.48% −0.32 pts Mahanagar Gas 32.50% 0.00 pts 23.46% −0.14 pts 22.26% −0.63 pts GSPL Transmission 38.94% – 10.83% – 24.21% – Confidence Petroleum India 60.26% +4.37 pts 3.14% +2.17 pts 0.02% −0.01 pts IRM Energy 50.74% +0.67 pts 1.75% +0.18 pts 1.71% −3.27 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 85% of the group's ₹3.66 lakh Cr; GAIL (India) alone holds 36%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year GAIL (India) 1,30,549 35.7% ₹1,42,094 Cr Adani Total Gas 59,032 16.1% ₹6,409 Cr Petronet LNG 51,090 14.0% ₹43,495 Cr Aegis Logistics 49,052 13.4% ₹8,333 Cr Gujarat Energy 22,247 6.1% ₹24,425 Cr Indraprastha Gas 21,172 5.8% ₹17,846 Cr Gujarat State Petronet 15,674 4.3% ₹18,068 Cr Mahanagar Gas 10,604 2.9% ₹9,065 Cr GSPL Transmission 3,200 0.9% ₹1,245 Cr Confidence Petroleum India 2,076 0.6% ₹4,705 Cr IRM Energy 1,011 0.3% ₹1,160 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 11 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −6.1%; over a year −6.8%, against +17.7% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high GAIL (India) +5.6% +13.5% +18.2% −2.2% Adani Total Gas −6.1% −10.5% −8.4% −37.6% Petronet LNG +8.2% +21.2% +28.8% −3.6% Aegis Logistics +19.7% +10.8% +92.4% −8.5% Gujarat Energy +5.9% −8.8% −40.7% −24.7% Indraprastha Gas +4.4% −3.4% −19.6% −24.1% Gujarat State Petronet +11.1% −14.7% −17.2% −23.4% Mahanagar Gas −8.2% −1.8% −5.2% −14.3% GSPL Transmission −5.2% – – −35.9% Confidence Petroleum India +2.2% −28.4% +89.8% −32.9% IRM Energy +3.0% −12.6% −14.3% −32.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 11 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "GAIL (India) ₹1,30,549 Cr Gas pipelines and marketing; petrochemicals; state-owned Jul–Sep 2026: revenue ₹47,301 Cr ( +32.6% ), operating profit ₹6,992 Cr ( +102.0% ), net profit ₹4,720 Cr ( +139.3% ). P/E 10.4×, ROE 13.1%, debt/equity 0.16, 1 year +18.2% . Open the company report Adani Total Gas ₹59,032 Cr City gas (Adani Total Gas) Jul–Sep 2026: revenue ₹2,110 Cr ( +33.8% ), operating profit ₹328 Cr ( +10.9% ), net profit ₹173 Cr ( +6.0% ). P/E 92.3×, ROE 12.4%, debt/equity 0.45, 1 year −8.4% . Open the company report Petronet LNG ₹51,090 Cr LNG import terminals Jul–Sep 2026: revenue ₹7,202 Cr ( −34.6% ), operating profit ₹1,662 Cr ( +48.8% ), net profit ₹1,256 Cr ( +51.3% ). P/E 11.2×, ROE 19.1%, debt/equity 0.00, 1 year +28.8% . Open the company report Aegis Logistics ₹49,052 Cr LPG and gas logistics Jul–Sep 2026: revenue ₹2,213 Cr ( −3.5% ), operating profit ₹434 Cr ( +49.4% ), net profit ₹261 Cr ( +45.1% ). P/E 36.9×, ROE 20.0%, debt/equity 0.46, 1 year +92.4% . Open the company report Gujarat Energy ₹22,247 Cr Gas trading and LNG (Gujarat) Jul–Sep 2026: revenue ₹9,857 Cr ( +147.7% ), operating profit ₹844 Cr ( +88.7% ), net profit ₹498 Cr ( +78.1% ). P/E 9.3×, ROE 11.1%, debt/equity 0.17, 1 year −40.7% . Open the company report Indraprastha Gas ₹21,172 Cr City gas in Delhi NCR Jul–Sep 2026: revenue ₹5,615 Cr ( +26.3% ), operating profit ₹−32 Cr ( −107.2% ), net profit ₹26 Cr ( −93.3% ). P/E 20.4×, ROE 8.6%, debt/equity 0.00, 1 year −19.6% . Open the company report Gujarat State Petronet ₹15,674 Cr Gas pipelines in Gujarat; city gas P/E 14.4×, ROE 8.8%, debt/equity 0.00, 1 year −17.2% . Open the company report Mahanagar Gas ₹10,604 Cr City gas in Mumbai Jul–Sep 2026: revenue ₹2,778 Cr ( +23.1% ), operating profit ₹305 Cr (–), net profit ₹136 Cr ( −29.1% ). P/E 16.0×, ROE 10.0%, debt/equity 0.00, 1 year −5.2% . Open the company report GSPL Transmission ₹3,200 Cr . P/E 11.0×, ROE –, debt/equity –, 1 year –. Open the company report Confidence Petroleum India ₹2,076 Cr . Jul–Sep 2026: revenue ₹2,235 Cr ( +127.4% ), operating profit ₹161 Cr (–), net profit ₹69 Cr ( +237.4% ). P/E 11.5×, ROE 11.8%, debt/equity 0.67, 1 year +89.8% . Open the company report IRM Energy ₹1,011 Cr City gas Jul–Sep 2026: revenue ₹364 Cr ( +29.0% ), operating profit ₹47 Cr (–), net profit ₹25 Cr ( +102.5% ). P/E 11.8×, ROE 8.2%, debt/equity 0.04, 1 year −14.3% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "City gas margins fell as gas costs rose; producers depend on Brent at $124.77.",
+     "text": "Risk Most exposed Why Prices All Brent Regulation Gas sellers APM cap Volumes Producers Output"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Pipelines look steadiest; city gas margins depend on gas allotment and prices.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Pipelines Tariffs Volumes Throughput City gas Volumes Gas costs Margin per unit LNG Imports Prices Terminal use Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: monthly PPAC data, Oct–Dec results.",
+     "text": "Late Dec 2026 PPAC monthly data · PPAC Prices and consumption. Jan–Feb 2027 Oct–Dec results · Companies Margins."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did city gas profits fall? Cheap domestic gas is capped and falling, so companies buy costlier gas; IGL's profit fell to ₹24 Cr from ₹385 Cr. What is APM gas? Gas from older domestic fields, priced by formula with a $7 cap. Who sets pipeline tariffs? PNGRB, the regulator."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "APM gas Domestic gas from older fields, priced by a government formula with a ceiling, and allotted first to households and city gas companies. Pipeline tariff The fee a pipeline owner charges to carry gas, set by the regulator PNGRB. LNG Liquefied natural gas, imported by ship and turned back into gas at terminals such as Petronet's Dahej. City gas Companies that sell CNG for vehicles and piped gas to homes and factories in their licensed cities."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 11 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources PPAC Ministry of Petroleum and Natural Gas PNGRB Company results for Jul–Sep 2026 on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

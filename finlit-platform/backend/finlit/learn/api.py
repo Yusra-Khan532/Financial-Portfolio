@@ -7,7 +7,10 @@
                                         {"redirect": <its industry's address>}
     GET  /api/learn/search?q=           docs and companies, ranked as spec 7 says, with plain-word synonyms
     GET  /api/learn/entity?symbol=|name= the doc of a company or an industry name (company page E1, screener E2): link, first line, count, state
-    GET  /api/learn/ai?id=&q=           FinLit AI's read of a doc (ask/site_pages 'learn_docs'): the sections this plan opens, each with its citation
+    GET  /api/learn/ai?id=&q=           FinLit AI's read of a doc (ask/site_pages 'learn_docs'): the sections this plan opens, each with its citation,
+                                        and with a question the pieces of the doc (Quick view and Full report) that answer it best (task #760)
+    GET  /api/learn/pieces?q=&id=&symbols=&limit=  FinLit AI's search of every Learn doc's pieces (task #760, plan B2): the best pieces this plan
+                                        opens, each with its doc, section, heading, as-of date, citation and link (learn/search.py)
     PUT/DELETE /api/learn/follow/{doc_id}  follow a doc (signed in; CSRF)
 """
 from __future__ import annotations
@@ -21,16 +24,19 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
+from pydantic import BaseModel, Field
 
 from .. import jsonx
 from .. import macro as macro_mod
 from .. import flows as flows_mod
 from .. import p2a_flags
-from ..auth.routes import Ctx, fail, secure_ctx
+from ..auth.routes import Ctx, admin_ctx, fail, secure_ctx, user_ctx
 from ..auth.service import current
-from . import access, chunker, content, live, loader, tree
+from . import access, chunker, content, figures, live, loader, pack, quickview, tree
+from . import search as piece_search
 
 router = APIRouter(prefix="/api/learn")
+admin = APIRouter(prefix="/api/admin/learn")       # task #764: the deep reports' live figures and the section versions (administrators)
 FLAG = "learn_docs"
 DISCLAIMER = "Information only, not investment advice."
 WPM = 230                      # spec 6.3: prose at 230 words a minute, plus 2 seconds per table row
@@ -102,6 +108,24 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
     if not rows:
         return None
     built = content.head(doc_id, view)
+    # task #890 (A14, step e): a deep report's Quick view is composed from its Full report's own sections (one text, one data date), keeping the
+    # Quick view's live blocks; see learn/quickview.py
+    one = view == "quick" and doc_id in pack.deep_ids()
+    full_rows = await conn.fetch("SELECT * FROM doc_section WHERE doc_id = $1 AND view = 'full' AND is_current ORDER BY section_no", doc_id) if one else []
+    if one and full_rows:
+        built = dict(built, as_of=content.head(doc_id, "full").get("as_of") or built.get("as_of"))
+    secs = _secs(rows)
+    if one and full_rows:
+        d = tree.by_id().get(doc_id) or {}
+        to = _published(d) if d else None
+        secs = quickview.compose(_secs(full_rows), secs, f"{to}?view=full" if to else None)
+    out = {"doc_id": doc_id, "title": head["title"] or head["name"], "eb": built.get("eb") or head["eyebrow"], "sub": built.get("sub"),
+           "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs,
+           "as_of": built.get("as_of"), "questions": built.get("questions") or []}
+    return await _filled(conn, doc_id, out, built)
+
+
+def _secs(rows) -> List[Dict[str, Any]]:
     secs = []
     for r in rows:
         s = {"key": r["section_key"], "title": r["title"], "short": r["short_title"], "access": r["access"], "lead": r["answer_line"],
@@ -114,9 +138,17 @@ async def stored_doc(conn, doc_id: str, view: str) -> Optional[Dict[str, Any]]:
         if r["held"]:
             s["held"] = True
         secs.append(s)
-    return {"doc_id": doc_id, "title": head["title"] or head["name"], "eb": built.get("eb") or head["eyebrow"], "sub": built.get("sub"),
-            "meta": built.get("meta"), "type": built.get("type"), "template": built.get("template"), "sections": secs,
-            "as_of": built.get("as_of"), "questions": built.get("questions") or []}
+    return secs
+
+
+async def _filled(conn, doc_id: str, out: Dict[str, Any], built: Dict[str, Any]) -> Dict[str, Any]:
+    if figures.has_marks(out):      # task #764 (plan A5): a deep report's price-moved figures from the night's figures (the ones FinLit AI read)
+        figs = await figures.read(conn, doc_id)
+        figures.fill_doc(out, figs, built.get("as_of"))
+        # task #766 (the team's comparison, point 2: "Data as of 16 Dec" over figures dated 17 Dec): the page's date is the date of the figures it
+        # shows, the night's when they were filled, else the date they were written on
+        out["figures_as_of"] = (figs or {}).get("as_of") or built.get("as_of")
+    return out
 
 
 async def _last_visit(conn, user_id: Optional[str], doc_id: str) -> Optional[datetime]:
@@ -342,7 +374,7 @@ def breadcrumb(d: Dict[str, Any]) -> List[Dict[str, Any]]:
     return out
 
 
-async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool = True) -> Optional[Dict[str, Any]]:
+async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool = True, app: Any = None) -> Optional[Dict[str, Any]]:
     doc = await stored_doc(conn, d["doc_id"], view)
     if not doc:
         return None
@@ -350,6 +382,10 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
     last = await _last_visit(conn, ctx.user_id, d["doc_id"])
     out = access.payload(doc, plan, last.date().isoformat() if last else None, ai=access.ai_on(ctx), admin=access.is_admin(ctx))
     src = Sources(conn)
+    if d["doc_id"] in pack.deep_ids():      # task #890 (A14, step d): what changed since the report's last version, from the section versions
+        from . import whatchanged
+        # step e: a deep report's Quick view carries the Full report's text (learn/quickview.py), so both views list the Full report's revisions
+        out["changed"] = await whatchanged.for_doc(conn, d["doc_id"], "full", out["sections"])
     dates: List[str] = []
     for s in out["sections"]:
         kind = s.pop("live", None)
@@ -364,19 +400,34 @@ async def doc_payload(conn, d: Dict[str, Any], view: str, ctx: Ctx, record: bool
             s["lead"] = access.signin_lead(doc) if (kind == "for_you" and not ctx.user_id) else live.lead_for(kind, data, d)
         if kind not in ("changes", "hub_feed", "calendar"):         # event days, not data dates
             dates += live.as_of_dates({"x": data} if data else {})
+    # task #845 (plan C4): "Since you last read": the sections rewritten or added and the What changed lines published since this member's last read
+    from . import tellme
+    since = await tellme.since(conn, ctx.user_id, d["doc_id"], view, {x["key"]: x["title"] for x in out["sections"]})
+    from . import highlights        # task #890 (A14, step b): the Key highlights box, built by code from the night's figures and facts
+    out["highlights"] = await highlights.for_doc(conn, d)
     if record and ctx.user_id:
         await conn.execute("""INSERT INTO doc_visit (member_id, doc_id, last_seen) VALUES ($1, $2, now())
                               ON CONFLICT (member_id, doc_id) DO UPDATE SET last_seen = now()""", ctx.user_id, d["doc_id"])
+        await tellme.record_read(conn, ctx.user_id, d["doc_id"], view)
     following = bool(ctx.user_id and await conn.fetchval("SELECT 1 FROM doc_follow WHERE member_id = $1 AND doc_id = $2", ctx.user_id, d["doc_id"]))
+    # task #890 (A14, step a): a deep report's charts, from the figures FinLit keeps for it, on the sections open to this reader; its Quick view
+    # carries the Full report's sections (step e, learn/quickview.py), so it carries their charts too
+    if view == "full" or d["doc_id"] in pack.deep_ids():
+        from . import charts
+        try:
+            charts.attach(out["sections"], await charts.for_doc(conn, app, d))
+        except Exception:   # the report is served without its charts rather than not at all
+            import logging
+            logging.getLogger(__name__).exception("report charts: %s not built", d["doc_id"])
     out.update({
         "view": view, "to": _published(d), "slug": d["slug"], "level": d["level"], "family": d["family"], "has_full": bool(d.get("full_report")),
         # rework point 5: one data date, the hub's and every sector-family doc's; an economy, index or tool-guide doc's figures are the pack's, dated by
         # its text (task #723), so its as-of date is the text's own and its meta line names the release and the source
-        "as_of": (live.data_date() or (max(dates) if dates else None)) if d["family"] == "A" else (doc.get("as_of") or live.data_date()),
+        "as_of": doc.get("figures_as_of") or ((live.data_date() or (max(dates) if dates else None)) if d["family"] == "A" else (doc.get("as_of") or live.data_date())),
         "refresh": d.get("refresh") or ("Nightly (Sector Pulse); text reviewed twice a year" if d["family"] == "A" else None),
         "group": content.GROUP_OF.get(d["doc_id"]) or d.get("group"),
         "reading": reading(out["sections"]), "questions": questions(doc, d) if out["ai_on"] else [], "related": related(d),
-        "breadcrumb": breadcrumb(d), "signed_in": bool(ctx.user_id), "following": following, "disclaimer": DISCLAIMER,
+        "breadcrumb": breadcrumb(d), "signed_in": bool(ctx.user_id), "following": following, "disclaimer": DISCLAIMER, "since": since,
     })
     return out
 
@@ -393,7 +444,7 @@ async def get_doc(request: Request, path: str = "", view: str = "quick"):
         return _json({"redirect": d["canonical"]})
     view = "full" if view == "full" and d.get("full_report") else "quick"
     async with request.app.state.store.pool.acquire() as conn:
-        out = await doc_payload(conn, d, view, ctx)
+        out = await doc_payload(conn, d, view, ctx, app=request.app)
     if out is None:
         raise fail(404, "not_found", "There is no doc at this address yet.")
     return _json(out)
@@ -466,7 +517,8 @@ async def _hub_public(store) -> Dict[str, Any]:
             "moving_plat": {"locked": False, "groups": [{"code": k, "word": live.PULSE_WORD.get(k, k), "industries": v} for k, v in groups.items()]},
             "as_of": as_of, "families": fam, "published": live_n,
             "indices": [{"doc_id": x["doc_id"], "name": x["name"], "to": _published(x)} for x in docs if x["family"] == "C"],
-            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D"]}
+            # published guides only (21 Dec 2026: a written guide kept unpublished, tree.UNPUBLISHED, is not listed without a link)
+            "tools": [{"doc_id": x["doc_id"], "name": x["name"], "group": x.get("group") or "", "to": _published(x)} for x in docs if x["family"] == "D" and _published(x)]}
 
 
 async def hub_public(request: Request) -> Dict[str, Any]:
@@ -532,7 +584,8 @@ async def hub(request: Request):
         "pulse_date": (b or {}).get("date"),
         "indices": pub["indices"],
         "tools": pub["tools"],
-        "also": [{"name": "Glossary", "to": "/glossary"}, {"name": "F&O Academy", "to": "/learn/fno-academy"},
+        # task #751 D1: F&O Academy is no longer listed under Learn (its pages stay at /learn/fno-academy)
+        "also": [{"name": "Glossary", "to": "/glossary"},
                  {"name": "Market state", "to": tree.by_id()["B29"]["slug"]}, {"name": "Indian economy hub", "to": tree.by_id()["B01"]["slug"]},
                  {"name": "Economic calendar", "to": tree.by_id()["B02"]["slug"]}],
         "starters": ["What changed in the Indian economy this month?", "How does the repo rate reach bank shares?", "What does CPI inflation measure?"],
@@ -587,6 +640,31 @@ def rank_docs(q: str, companies: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return [h[4] for h in hits][:12]
 
 
+async def _unlisted_results(request: Request, q: str, room: int) -> List[Dict[str, Any]]:
+    """Task #806 (FinLit AI A12b): the unlisted companies whose name or alias matches, each opening its industry doc like a listed company, its
+    line saying it is unlisted (finlit/unlisted/api.py find). `symbol` is only the list's key here ("unlisted:<key>"), never a stock symbol."""
+    if room <= 0:
+        return []
+    from ..unlisted.api import find
+    try:
+        async with request.app.state.store.pool.acquire() as conn:
+            hits = await find(conn, q, room)
+    except Exception:                       # the unlisted table not answering never hides the docs and the listed companies
+        import logging
+        logging.getLogger(__name__).warning("learn search: the unlisted companies could not be read", exc_info=True)
+        return []
+    out: List[Dict[str, Any]] = []
+    for h in hits:
+        near = _nearest(h["docId"])
+        if not near:
+            continue
+        coming = _coming(near)
+        out.append({"kind": "company", "symbol": f"unlisted:{h['key']}", "name": h["name"], "title": h["name"], "to": _hub_to(near),
+                    "coming": coming, "unlisted": True,
+                    "sub": f"Unlisted ({h['ownershipWords']}) · " + (f"its doc, {near['name']}, is coming" if coming else f"opens its doc: {near['name']}")})
+    return out
+
+
 @router.get("/search")
 async def search(request: Request, q: str = ""):
     await _open(request)
@@ -606,6 +684,7 @@ async def search(request: Request, q: str = ""):
                 coming = _coming(near)
                 comps.append({"kind": "company", "symbol": r["symbol"], "name": r["name"], "title": r["name"], "to": _hub_to(near), "coming": coming,
                               "sub": f"Its doc, {near['name']}, is coming" if coming else f"Opens its doc: {near['name']}"})
+        comps += await _unlisted_results(request, q.strip(), 8 - len(comps))
     return _json({"q": q, "results": rank_docs(q, comps)}, headers={"Cache-Control": "private, max-age=60", "Vary": "Cookie"})
 
 
@@ -677,10 +756,20 @@ async def ai_read(request: Request, id: str = "", q: str = ""):
         docs, _ = chunker.route(q, None, _syn())
         d = tree.by_slug().get(docs[0]) if docs else None
     if not d or d.get("phase") != 1:
-        return _json({"found": False, "docs": [{"name": x["name"], "to": _published(x)} for x in tree.phase1() if not x.get("canonical")][:60]})
+        found: Dict[str, Any] = {"found": False, "docs": [{"name": x["name"], "to": _published(x)} for x in tree.phase1() if not x.get("canonical")][:60]}
+        if q:
+            # task #760: no doc named, but the question may be answered somewhere in the library: the best pieces of every doc this plan opens
+            async with request.app.state.store.pool.acquire() as conn:
+                found["pieces"] = await _pieces(conn, q, access.doc_plan(ctx), None, 6)
+            if found["pieces"]:
+                found["rule"] = PIECE_RULE
+        return _json(found)
     if d.get("canonical"):
         d = tree.by_slug()[d["canonical"]]
     async with request.app.state.store.pool.acquire() as conn:
+        # task #760: the pieces of this doc, Quick view and Full report, that answer the question best: the Full report's text reaches FinLit AI
+        # (the sections below are the Quick view's, each cut at 220 words, so a deep report's company snapshots and risks never did)
+        best = await _pieces(conn, q, access.doc_plan(ctx), [d["doc_id"]], 5) if q else []
         out = await doc_payload(conn, d, "quick", ctx, record=False)
         if out is None:
             return _json({"found": False})
@@ -706,10 +795,95 @@ async def ai_read(request: Request, id: str = "", q: str = ""):
             CITES[f"{out['to']}#{s['key']}"] = out.get("as_of") or ""
         while len(CITES) > 500:
             CITES.popitem(last=False)
+        kpi_table = None
+        try:    # task #763 (FinLit AI A2): the industry's KPIs from its companies' filings, beside the doc's own text
+            from ..ask import kpis as kpi_mod
+            key = kpi_mod.INDUSTRY.get(d.get("industry") or "")
+            if key:
+                kpi_table = kpi_mod.compact_industry(await kpi_mod.for_industry(conn, key, limit=25), limit=25)
+                if not kpi_table["companies"]:
+                    kpi_table = None
+        except Exception:
+            import logging
+            logging.getLogger(__name__).warning("learn ai: the industry KPIs could not be read", exc_info=True)
         await conn.execute("INSERT INTO doc_question_log (member_plan, question, routed_doc_id, sections_used, asked_from) VALUES ($1, $2, $3, $4, $5)",
                            access.doc_plan(ctx), (q or "")[:500], d["doc_id"], pick, "section:" + d["doc_id"] + "#" + pick[0] if pick else "page:" + d["doc_id"])
     return _json({"found": True, "doc": out["title"], "doc_id": d["doc_id"], "as_of": out.get("as_of"), "link": out["to"], "sections_picked": pick,
-                  "sections": rows, "rule": "Name the doc, the section and the as-of date; give the figures as the page shows them; describe, never advise."})
+                  "sections": rows, **({"pieces": best} if best else {}), **({"kpis": kpi_table} if kpi_table else {}),
+                  "rule": "Name the doc, the section and the as-of date; give the figures as the page shows them; describe, never advise."
+                          + (" " + PIECE_RULE if best else "") + (" " + kpi_mod.RULE if kpi_table else "")})
+
+
+PIECE_RULE = ("pieces: the parts of the docs (each sub-heading, company profile or question of a section) that answer the question best, Full "
+              "reports included, in order; read them first and cite each by its cite line.")
+
+
+PIECE_LINKS: "OrderedDict[str, List[Dict[str, str]]]" = OrderedDict()     # question -> the links of its best pieces, for the answer's chips
+
+
+def _qkey(q: Any) -> str:
+    return " ".join(str(q or "").lower().split())[:300]
+
+
+def remember_pieces(q: str, got: List[Dict[str, Any]]) -> None:
+    """The first two pieces a question found, kept (500 questions at most) so the answer's "Read on FinLit" chips open those exact sections. This
+    memory is shared by everyone in the process, so it holds only what every plan may see: a free piece's citation, and for a paid piece the doc and
+    section (the locked stub every plan sees) without the piece's own heading."""
+    if got:
+        PIECE_LINKS[_qkey(q)] = [{"to": g["link"], "label": g["cite"] if g.get("access") == "free"
+                                  else piece_search.cite_of(g["doc"], g["section"], "", g.get("as_of"))} for g in got[:2]]
+        PIECE_LINKS.move_to_end(_qkey(q))
+        while len(PIECE_LINKS) > 500:
+            PIECE_LINKS.popitem(last=False)
+
+
+def piece_chips(q: Any) -> List[Dict[str, str]]:
+    """The chips of the pieces a question found (task #760), [] when it found none in this process."""
+    return list(PIECE_LINKS.get(_qkey(q)) or [])
+
+
+async def _pieces(conn, q: str, plan: str, doc_ids: Optional[List[str]], limit: int) -> List[Dict[str, Any]]:
+    """The best pieces for a question (learn/search.py), never raising: a failed search leaves the answer to the sections."""
+    try:
+        qv, model = piece_search.query_vector(q)
+        got = await piece_search.search(conn, q, plan, doc_ids=doc_ids, limit=limit, qv=qv, model=model)
+        remember_pieces(q, got)
+        return got
+    except Exception:
+        import logging
+        logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)
+        return []
+
+
+@router.get("/pieces")
+async def pieces(request: Request, q: str = "", id: str = "", symbols: str = "", limit: int = 6):
+    """FinLit AI's search of the Learn docs' pieces (task #760): only what this member's plan opens (paid text never reaches a plan that cannot open
+    it), each piece with its citation and link. `id` narrows to one doc (its address), `symbols` to the pieces about those companies."""
+    ctx = await _open(request)
+    q = (q or "")[:300]
+    if len(q.strip()) < 2 and not symbols.strip():
+        return _json({"pieces": [], "searched": "nothing asked"})
+    docs = None
+    if id:
+        p = "/" + id.strip().strip("/").split("?")[0].split("#")[0]
+        d = tree.by_slug().get(p)
+        if d is None or d.get("phase") != 1:
+            return _json({"pieces": [], "searched": "no doc at this address"})
+        docs = [(tree.by_slug()[d["canonical"]] if d.get("canonical") else d)["doc_id"]]
+    syms = [x.strip().upper() for x in symbols.split(",") if x.strip()][:5] or None
+    qv = None
+    async with request.app.state.store.pool.acquire() as conn:
+        try:
+            qv, model = piece_search.query_vector(q)
+            got = await piece_search.search(conn, q, access.doc_plan(ctx), doc_ids=docs, limit=max(1, min(10, limit)), qv=qv, model=model, symbols=syms)
+            remember_pieces(q, got)
+        except Exception:
+            import logging
+            logging.getLogger(__name__).warning("learn pieces: the search failed", exc_info=True)
+            got = []
+    return _json({"pieces": got, "searched": "one doc" if docs else "every Learn doc", "meaning": qv is not None,
+                  "rule": "Cite each piece by its cite line (doc › section › heading · as-of date); give the figures as the piece shows them; "
+                          "describe, never advise."})
 
 
 @router.put("/follow/{doc_id}")
@@ -737,7 +911,7 @@ def chips(args: Dict[str, Any]) -> List[Dict[str, str]]:
     p = "/" + str(args.get("id") or "").strip().strip("/").split("?")[0].split("#")[0]
     d = tree.by_slug().get(p)
     if not d or d.get("phase") != 1:
-        return [{"to": "/learn", "label": "FinLit Learn"}]
+        return piece_chips(args.get("query")) or [{"to": "/learn", "label": "FinLit Learn"}]
     d = tree.by_slug()[d["canonical"]] if d.get("canonical") else d
     q = str(args.get("query") or "")
     named = re.findall(r"[‘'\"“]([^’'\"”]{3,80})[’'\"”]", q)
@@ -750,4 +924,155 @@ def chips(args: Dict[str, Any]) -> List[Dict[str, str]]:
         if any(n.lower() == s["title"].lower() for n in named):
             to = f"{d['slug']}#{s['key']}"
             out.append({"to": to, "label": cite_label(built["title"], s["title"], CITES.get(to))})
+    if not out and not named:      # task #760: no section named: the pieces of this doc the question found, else the doc
+        out = [c for c in piece_chips(q) if c["to"].split("?")[0].split("#")[0] == d["slug"]]
     return out or [{"to": d["slug"], "label": f"From {built['title']}"}]
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #764 (plan A5)
+@admin.get("/versions")
+async def admin_versions(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Section versions measured now (rows, old rows, sizes, the archive), the last nightly run's result (and what it took out while the switch
+    learn_version_trim is on), and each deep report's live figures: the date they are of and when they were worked out."""
+    from . import versions
+    async with request.app.state.store.pool.acquire() as conn:
+        now = await versions.measure(conn)
+        last = await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", versions.META_KEY)
+        figs = await conn.fetch("SELECT doc_id, industry, as_of, made_at, (SELECT count(*) FROM jsonb_object_keys(figures -> 'companies')) AS companies "
+                                "FROM doc_figures ORDER BY doc_id")
+        switch = await versions.switch_on(conn)
+    return _json({"switch": switch, "now": now, "lastNight": jsonx.loads(last) if isinstance(last, (str, bytes)) else last,
+                  "figures": [{"docId": r["doc_id"], "industry": r["industry"], "asOf": r["as_of"].isoformat() if r["as_of"] else None,
+                               "madeAt": r["made_at"].isoformat(), "companies": r["companies"]} for r in figs]},
+                 headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #766 (point 7)
+async def held_sections(conn) -> Dict[str, Any]:
+    """Every Learn section held from members now, with the open check results that hold it, and each deep report's sections as stored against
+    its file (a section of the file the page does not send, held or missing, is named). The team's comparison of 18 Dec 2026 found the Banks
+    Full report sending 15 of its 17 sections live while the same file and code send 17 locally; this says why at once."""
+    rows = await conn.fetch("SELECT doc_id, view, section_key, title, version, as_of FROM doc_section WHERE is_current AND held "
+                            "ORDER BY doc_id, view, section_no")
+    why = await conn.fetch("SELECT doc_id, view, section_key, level, rule, detail, run_at FROM check_result WHERE resolved_at IS NULL "
+                           "ORDER BY doc_id, view, section_key, level, run_at DESC")
+    reasons: Dict[Tuple[str, str, Optional[str]], List[Dict[str, Any]]] = {}
+    for r in why:
+        reasons.setdefault((r["doc_id"], r["view"], r["section_key"]), []).append(
+            {"level": r["level"], "rule": r["rule"], "detail": r["detail"], "runAt": r["run_at"].isoformat() if r["run_at"] else None})
+    held = [{"docId": r["doc_id"], "view": r["view"], "key": r["section_key"], "title": r["title"], "version": r["version"],
+             "asOf": r["as_of"].isoformat() if r["as_of"] else None,
+             "reasons": reasons.get((r["doc_id"], r["view"], r["section_key"]), [])} for r in rows]
+    deep = []
+    for doc_id in sorted(pack.deep_ids()):
+        want = [s["key"] for s in (pack.doc(doc_id, "full") or {}).get("sections") or []]
+        got = await conn.fetch("SELECT section_key, held FROM doc_section WHERE doc_id = $1 AND view = 'full' AND is_current", doc_id)
+        have = {r["section_key"]: r["held"] for r in got}
+        deep.append({"docId": doc_id, "fileSections": len(want), "sent": sum(1 for k in want if k in have and not have[k]),
+                     "held": [k for k in want if have.get(k)], "missing": [k for k in want if k not in have]})
+    return {"held": held, "deep": deep}
+
+
+@admin.get("/held")
+async def admin_held(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Task #766 (point 7): the held Learn sections with their reasons, and each deep report's sections as stored against its file."""
+    async with request.app.state.store.pool.acquire() as conn:
+        out = await held_sections(conn)
+    return _json(out, headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #802 (plan C1)
+@admin.get("/facts")
+async def admin_facts(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Every doc's nightly facts as kept: when they were worked out, and the docs whose written figures moved (what moved, and since when), the
+    newest first: the list the rewrite step (C3) starts from."""
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT doc_id, level, grp, as_of, digest, moved, moved_at, made_at FROM doc_facts ORDER BY moved_at DESC NULLS LAST, doc_id")
+    out = [{"docId": r["doc_id"], "level": r["level"], "group": r["grp"], "asOf": r["as_of"].isoformat() if r["as_of"] else None,
+            "madeAt": r["made_at"].isoformat(), "movedAt": r["moved_at"].isoformat() if r["moved_at"] else None,
+            "moved": jsonx.loads(r["moved"]) if isinstance(r["moved"], (str, bytes)) else r["moved"]} for r in rows]
+    return _json({"docs": len(out), "moved": sum(1 for x in out if x["movedAt"]), "items": out}, headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #838 (plan C3)
+class RewriteIn(BaseModel):
+    doc_id: str = Field(pattern=r"^A-[ISBM]-[a-z0-9\-]{3,160}$")
+    view: str = Field(default="full", pattern=r"^(quick|full)$")
+    section_key: str = Field(pattern=r"^[a-z0-9_\-]{1,40}$")
+    lead: str = Field(default="", max_length=600)
+    body_html: str = Field(min_length=1, max_length=60000)
+    written_by: str = Field(min_length=1, max_length=120)
+    facts_digest: Optional[str] = Field(default=None, pattern=r"^[0-9a-f]{64}$")
+
+
+@admin.get("/rewrites/queue")
+async def admin_rewrite_queue(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """The Full reports flagged by the nightly facts and the sections still to rewrite (plan C3)."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        items = await rewrites.queue(conn)
+    return _json({"docs": len(items), "sections": sum(len(x["sections"]) for x in items), "items": items}, headers={"Cache-Control": "no-store"})
+
+
+@admin.get("/rewrites/brief/{doc_id}")
+async def admin_rewrite_brief(request: Request, doc_id: str, ctx: Ctx = Depends(admin_ctx)):
+    """What a writer needs to rewrite one doc's flagged sections: what moved, tonight's facts, the sections' text and the rules."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        b = await rewrites.brief(conn, doc_id)
+    if not b:
+        raise fail(404, "not_found", "No Full report with nightly facts by that id.")
+    return _json(b, headers={"Cache-Control": "no-store"})
+
+
+@admin.post("/rewrites")
+async def admin_rewrite_submit(request: Request, body: RewriteIn, ctx: Ctx = Depends(admin_ctx)):
+    """One rewritten section: audited, then published (laid over at the next learn-docs run) or held with its reasons, never shown."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        out = await rewrites.submit(conn, body.doc_id, body.section_key, body.lead, body.body_html, body.written_by, body.view, body.facts_digest)
+    return _json(out, headers={"Cache-Control": "no-store"})
+
+
+@admin.get("/rewrites")
+async def admin_rewrites(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """Every rewrite kept, newest first: published, held (with its reasons) and superseded."""
+    from . import rewrites
+    async with request.app.state.store.pool.acquire() as conn:
+        rows = await rewrites.listing(conn)
+    return _json({"items": rows, "held": sum(1 for r in rows if r["status"] == "held")}, headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #845 (plan C4)
+class WatchIn(BaseModel):
+    kind: str = Field(pattern=r"^(company|topic)$")
+    value: str = Field(min_length=1, max_length=60)
+
+
+@router.get("/watch")
+async def my_watches(request: Request, ctx: Ctx = Depends(user_ctx)):
+    """The member's "tell me when": the documents they follow, and the companies and topics they watch in Learn's updates."""
+    from . import tellme
+    async with request.app.state.store.pool.acquire() as conn:
+        items = await tellme.watches(conn, ctx.user_id)
+        docs = [{"docId": r["doc_id"], "name": r["name"], "to": r["canonical_slug"] or r["slug"]} for r in await conn.fetch(
+            "SELECT f.doc_id, d.name, d.slug, d.canonical_slug FROM doc_follow f JOIN doc d USING (doc_id) WHERE f.member_id = $1 ORDER BY f.created_at",
+            ctx.user_id)]
+    return _json({"watches": items, "docs": docs, "max": tellme.MAX_WATCHES}, headers={"Cache-Control": "no-store"})
+
+
+@router.put("/watch")
+async def add_watch(request: Request, body: WatchIn, ctx: Ctx = Depends(secure_ctx)):
+    from . import tellme
+    async with request.app.state.store.pool.acquire() as conn:
+        w, why = await tellme.add_watch(conn, ctx.user_id, body.kind, body.value)
+    if not w:
+        raise fail(400, "watch_refused", why or "That could not be added.")
+    return _json({"watch": w}, headers={"Cache-Control": "no-store"})
+
+
+@router.delete("/watch/{watch_id}")
+async def remove_watch(request: Request, watch_id: int, ctx: Ctx = Depends(secure_ctx)):
+    async with request.app.state.store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM learn_watch WHERE id = $1 AND member_id = $2", watch_id, ctx.user_id)
+    return _json({"removed": True}, headers={"Cache-Control": "no-store"})

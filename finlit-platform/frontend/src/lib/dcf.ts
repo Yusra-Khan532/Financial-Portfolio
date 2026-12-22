@@ -52,7 +52,7 @@ export type DcfResult = {
 export type Issue = { field: keyof DcfInputs | "model"; text: string; fix?: "shares" };
 export type DcfOutcome = { result: DcfResult | null; errors: Issue[]; warnings: Issue[] };
 
-import { grp, trueMinus } from "./calcFormat";
+import { countC, grp, trueMinus } from "./calcFormat";
 
 const finite = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 /** Task #732 (QA Q19): a typed figure inside a message, with the true minus sign: "(−5%)", never "(-5%)". */
@@ -125,6 +125,13 @@ export function compute(i: DcfInputs): DcfResult {
   };
 }
 
+/** How many times a figure multiplies, in words a reader can take in (task #660 T: the audit saw a 40-digit multiplier): "3.7×", "12.35 lakh times",
+ *  and above a lakh crore (10^12) "more than a lakh crore times", never the full digits. */
+export function timesText(m: number): string {
+  if (!Number.isFinite(m) || m >= 1e12) return "more than a lakh crore times";
+  return m >= 1e5 ? `${countC(m, 2)} times` : `${grp(m, 1)}×`;
+}
+
 /** Assumptions that are allowed but deserve a second look; shown beside the result, never instead of it. */
 export function warnings(i: DcfInputs, res: DcfResult): Issue[] {
   const w: Issue[] = [];
@@ -136,7 +143,7 @@ export function warnings(i: DcfInputs, res: DcfResult): Issue[] {
   if (i.r < 9) w.push({ field: "r", text: `A ${n(i.r)}% discount rate is below what Indian equities usually need (cost of equity is typically 11% to 14%: the 10-year government bond yield plus an equity risk premium).` });
   if (i.r > 20) w.push({ field: "r", text: `A ${n(i.r)}% discount rate is very high for a listed Indian company; check it.` });
   for (const [k, label] of [["g1", "years 1–5"], ["g2", "years 6–10"]] as const)
-    if (i[k] > 30) w.push({ field: k, text: `${n(i[k])}% a year for five years (${label}) means FCF multiplies by ${grp(Math.pow(1 + i[k] / 100, 5), 1)}×; few companies sustain that.` });
+    if (i[k] > 30) w.push({ field: k, text: `${n(i[k])}% a year for five years (${label}) means FCF multiplies by ${timesText(Math.pow(1 + i[k] / 100, 5))}; few companies sustain that.` });
   if (i.g2 > i.g1 + 5) w.push({ field: "g2", text: "Growth in years 6–10 is well above years 1–5; growth usually slows as a business matures." });
   if (!exit && i.g2 < i.gT) w.push({ field: "g2", text: "Growth in years 6–10 is below the terminal growth: the model then speeds up again after year 10." });
   if (res.tvShare > 75) w.push({ field: "model", text: `${res.tvShare.toFixed(0)}% of the enterprise value comes from the terminal value (beyond year 10): the result rests mostly on the terminal assumptions.` });

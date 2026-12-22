@@ -66,13 +66,14 @@
 .fd .fd-ib:hover:not(:disabled) { background: var(--surface-3); }
 .fd .fd-ib:disabled { opacity: .4; cursor: default; }
 .fd .fd-seg { display: inline-flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: 0; padding: 3px; border: 1px solid var(--border); border-radius: var(--ui-r-pill); background: var(--surface-2); }
-.fd .fd-seg button { appearance: none; border: 0; background: transparent; color: var(--ink-2); font: inherit; font-weight: 600; font-size: var(--fs-13); padding: 6px 13px; border-radius: var(--ui-r-pill); cursor: pointer; white-space: nowrap; }
+.fd .fd-seg button { appearance: none; flex-shrink: 0; border: 0; background: transparent; color: var(--ink-2); font: inherit; font-weight: 600; font-size: var(--fs-13); padding: 6px 13px; border-radius: var(--ui-r-pill); cursor: pointer; white-space: nowrap; }   /* flex-shrink 0: #748 rework (point 15), a button never shrinks under its words so two never overlap; a long row scrolls */
 .fd .fd-seg button[aria-pressed="true"], .fd .fd-seg button.on { background: var(--ink); color: var(--surface); }
 
 /* ---------- the top box (pack: hero2) ---------- */
 .fd .fd-head { display: block; margin: 0 0 14px; padding: 16px 20px 14px; background: var(--surface); border: 1px solid var(--border); --r-ctl: 20px; border-radius: var(--r-ctl); }
-.fd .fd-h-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.fd .fd-h-title { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.fd .fd-h-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; }
+.fd .fd-h-title { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 0 auto; max-width: 100%; }   /* task 748 rework (point 14): the greeting never shrinks into "Good eveni…"; when it and the tools do not fit one row, the tools move under it */
+.fd .fd-h-top > .fd-tools { margin-left: auto; }
 .fd .fd-head h1 { margin: 0; font-family: var(--fd-serif); font-size: var(--ui-fs-30); line-height: 36px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
 .fd .fd-open { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-12); font-weight: 600; color: var(--green); white-space: nowrap; padding: 3px 10px 3px 8px; border-radius: var(--ui-r-pill);
   background: color-mix(in srgb, var(--green) 8%, transparent); border: 1px solid color-mix(in srgb, var(--green) 22%, transparent); }
@@ -177,6 +178,7 @@
 .fd .fd-hd { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px 12px; margin-bottom: 14px; }
 .fd .fd-hdt { flex: 1 1 320px; min-width: 0; display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0 12px; cursor: pointer; --r-ctl: 10px; border-radius: var(--r-ctl); }
 .fd .fd-hdt-t { flex: 1; min-width: 200px; }
+.fd .fd-card.half .fd-hdt { flex-basis: 220px; }   /* task 748 rework (17 Dec, point 13): in a half card the chip and the menu stay on the title row, as in the preview */
 .fd .fd-card h2.fd-serif { margin: 0; display: flex; align-items: baseline; gap: 8px; font-family: var(--fd-serif); font-size: var(--ui-fs-h2); line-height: 32px; font-weight: 600; letter-spacing: -.005em; color: var(--ink); }
 .fd .fd-card h2.fd-serif:focus { outline: none; }
 .fd .fd-no { color: var(--gold); font-weight: 500; }
@@ -421,7 +423,7 @@
 .fd .fd-share > span { width: 70px; height: 6px; --r-ctl: 9px; border-radius: var(--r-ctl); background: var(--surface-2); overflow: hidden; }
 .fd .fd-share > span > i { display: block; height: 100%; }
 .fd .fd-fine { margin: 8px 2px 0; font-size: var(--fs-12); color: var(--faint); }
-.fd .fd-ss { display: none; }
+.fd .fd-ss { display: none !important; }   /* task #748 rework (17 Dec): phone-only copies; ".fd .fd-tbl .s2" and ".fd-an small" outranked the plain rule, so Today and "up · down" showed twice on desktop */
 
 .fd .fd-tbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 10px; }
 .fd .fd-tbar .fd-srch { flex: 1 1 260px; max-width: 340px; height: 38px; padding: 0 10px; border: 1px solid var(--border); --r-ctl: 12px; border-radius: var(--r-ctl); background: var(--surface); }
@@ -476,13 +478,18 @@
 .fd .fd-sigpop .fd-kt { font-size: var(--fs-14); color: var(--ink); }
 .fd .fd-sigpop .fd-btn { justify-self: start; margin-top: 4px; }
 
-.fd .fd-movers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.fd .fd-movers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }   /* #748 rework (point 16): every card the same height, on a phone too */
+.fd .fd-mvk > * { min-width: 0; }   /* a long name ends in "…" inside its card; the % stays in view */
+.fd .fd-udt > span { white-space: nowrap; }   /* "62 up" and "51 down" never break inside (point 16) */
 .fd .fd-mvk { display: grid; gap: 2px; padding: 11px 14px; background: var(--surface-3); border: 1px solid var(--border-soft); --r-ctl: 12px; border-radius: var(--r-ctl); color: var(--ink); text-decoration: none; min-width: 0; transition: border-color .15s; }
 .fd .fd-mvk:hover { border-color: var(--border-strong); }
 .fd .fd-mvk .fd-kt { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; }
 .fd .fd-mvk .fd-ki { font-size: var(--fs-12); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fd .fd-mvk .tr { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: var(--fs-12); margin-top: 4px; white-space: nowrap; }
-.fd .fd-mvk .tr > span:not(.fd-tr) { color: var(--muted); }
+.fd .fd-mvk .tr .fd-trp { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.fd .fd-mvk .tr .fd-trp > span:not(.fd-tr) { color: var(--muted); }
+.fd .fd-mvk .fd-kn { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fd .fd-mvk .fd-kt > span:last-child { flex: none; }
 .fd-tok .fd-dl-a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 4px; color: var(--ink); text-decoration: none; }
 .fd-tok .fd-dl-a small { display: block; font-size: var(--fs-12); color: var(--muted); }
 .fd-tok .fd-dl-a:hover b { text-decoration: underline; }
@@ -504,7 +511,7 @@
   .fd .fd-pfm { left: 0; right: auto; }
   .fd .fd-mtabs { flex-wrap: nowrap; }
   .fd .fd-hs { display: none !important; }
-  .fd .fd-ss { display: inline; } .fd small.fd-ss, .fd .fd-tbl .s2.fd-ss, .fd .fd-pill2.fd-ss { display: block; }
+  .fd .fd-ss { display: inline !important; } .fd small.fd-ss, .fd .fd-tbl .s2.fd-ss, .fd .fd-pill2.fd-ss { display: block !important; }
   .fd .fd-pill2 { margin-top: 4px; }
   .fd .fd-tbl .fd-nm small { white-space: normal; max-width: none; overflow: visible; }   /* the company line wraps, so Value and Today stay on screen */
   .fd .fd-tbl :is(th, td) { padding: 9px 8px; }
@@ -592,6 +599,9 @@
 .fd .fd-itb td.l .fd-nm { flex-direction: column; gap: 4px; color: inherit; text-decoration: none; }
 .fd .fd-itb td.l a.fd-nm:hover b { text-decoration: underline; }
 .fd .fd-ichg { font-size: var(--fs-12); color: var(--faint); }
+/* #748 rework (17 Dec, point 11): the state pills, the arrow and the read centred as in the preview; the arrow column narrow. */
+.fd .fd-itb th.fd-iar, .fd .fd-itb td.fd-iar { width: 18px; padding-left: 0; padding-right: 0; }
+.fd .fd-itb :is(th, td):not(.l) { text-align: center !important; }
 .fd .fd-st { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--ui-r-pill); background: color-mix(in srgb, var(--fd-dot, var(--faint)) 16%, var(--fd-card)); color: var(--text); font-size: var(--fs-12); font-weight: 600; white-space: nowrap; }
 .fd .fd-st i { width: 8px; height: 8px; border-radius: 50%; background: var(--fd-dot, var(--faint)); }
 .fd-drw .fd-arow { appearance: none; width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px 2px; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
@@ -615,7 +625,6 @@
   .fd .fd-atb tbody td { padding: 0; border: 0; }
   .fd .fd-atb tbody td:nth-child(1) { grid-area: type; } .fd .fd-atb tbody td:nth-child(2) { grid-area: stock; } .fd .fd-atb tbody td:nth-child(3) { grid-area: what; }
   .fd .fd-atb tbody td:nth-child(5) { grid-area: date; } .fd .fd-atb tbody td:nth-child(6) { display: none; }
-  .fd .fd-atb td.l .fd-nm { flex-direction: row; flex-wrap: wrap; gap: 0 6px; align-items: baseline; }
   .fd .fd-abar { gap: 8px; }
   .fd .fd-aord { width: 100%; justify-content: space-between; }
 }
@@ -757,15 +766,18 @@
 
 /* ---------- Task #616 (pack 05): Dividends ---------- */
 .fd .fd-inc-k { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.fd .fd-inc-k > div { min-width: 0; display: grid; gap: 4px; align-content: start; padding: 14px 16px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--fd-soft); }
-.fd .fd-inc-k small { font-size: var(--fs-12); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.fd .fd-inc-k > div { min-width: 0; display: grid; gap: 4px; align-content: start; padding: 12px 14px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--fd-soft); }
+/* task #748 rework (17 Dec): the pack's plain 12 px label, the (i) kept on the same line as its last word; no capitals */
+.fd .fd-inc-k small { font-size: var(--fs-12); font-weight: 400; color: var(--faint); white-space: nowrap; }
 .fd .fd-inc-k b { font-size: var(--fs-20); font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: anywhere; }
-.fd .fd-inc-k span { font-size: var(--fs-13); color: var(--muted); line-height: 1.4; }
-.fd .fd-incb { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: end; height: 76px; padding: 4px 0 0; border-bottom: 1px solid var(--fd-line); }
-.fd .fd-incb > span { min-width: 0; display: grid; justify-items: center; align-content: end; gap: 4px; height: 100%; }
-.fd .fd-incb i { display: block; width: min(100%, 22px); border-radius: var(--ui-r-mark) var(--ui-r-mark) 0 0; background: var(--gold); }
-.fd .fd-incb i.fd-z { background: var(--fd-line); }
-.fd .fd-incb small { font-size: var(--fs-12); color: var(--faint); line-height: 1.3; white-space: nowrap; }
+.fd .fd-inc-k span { font-size: var(--fs-12); color: var(--faint); line-height: 1.4; }
+.fd .fd-inc-k b { white-space: nowrap; }
+.fd .fd-incs { width: 100%; min-width: 0; }
+.fd .fd-incs svg { display: block; }
+.fd .fd-incs .fd-ic-gl { stroke: var(--fd-line); stroke-width: 1; }
+.fd .fd-incs .fd-ic-ax { font-size: var(--ui-fs-11); fill: var(--faint); }
+.fd .fd-incs .fd-ic-v { font-size: var(--ui-fs-11); font-weight: 600; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.fd .fd-incs .fd-ic-b { fill: var(--gold); } .fd .fd-incs .fd-ic-z { fill: var(--border); }
 .fd .fd-inc-g { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 20px; align-items: start; }   /* Task 748 (pack 01 §08): 38 / 62 */
 .fd .fd-inc-side { display: grid; gap: 12px; min-width: 0; }
 .fd .fd-inc-next { padding: 12px 14px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--surface-2); }
@@ -773,13 +785,12 @@
 .fd .fd-inc-ch { min-width: 0; }
 .fd .fd-inc-ch .fd-wsh { margin-top: 0; }
 .fd .fd-inc-u { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--faint); }
-.fd .fd-incb b { font-size: var(--ui-fs-11); font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; line-height: 1; }
 .fd .fd-inc-c .fd-nr { display: grid; justify-items: end; gap: 2px; }
 .fd .fd-inc-c .fd-nr small { font-size: var(--ui-fs-11-5); color: var(--muted); white-space: nowrap; }
-.fd .fd-inc-k small .fd-info { text-transform: none; vertical-align: -3px; }
+.fd .fd-inc-k small .fd-info { vertical-align: -3px; margin-left: 2px; }
 .fd .fd-inc-c a { min-height: 52px; }
 @media (max-width: 899px) { .fd .fd-inc-g { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 420px) { .fd .fd-inc-k { grid-template-columns: 1fr; } .fd .fd-incb { gap: 3px; } .fd .fd-incb small { font-size: var(--ui-fs-11); } }
+@media (max-width: 420px) { .fd .fd-inc-k { grid-template-columns: 1fr; } }
 
 /* ---------- Task #616 (pack 06): Your funds this week ---------- */
 .fd .fd-fstk { display: grid; }
@@ -952,22 +963,23 @@
 
 /* ---------- Task #616 (pack 09): FII / DII flows ---------- */
 .fd .fd-fl { --fd-fii: var(--c1); --fd-dii: var(--k4); }   /* the chart blue and amber of the theme (light and dark) */
-.fd .fd-fl-tk { margin: 0 0 12px; }
-.fd .fd-fl-x { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.fd .fd-fl-big { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px 16px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--fd-soft); }
-.fd .fd-fl-big small { font-size: var(--fs-13); font-weight: 600; color: var(--text); }
-.fd .fd-fl-big b { font-size: var(--fs-24); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.fd .fd-fl-big > span { font-size: var(--fs-13); color: var(--muted); }
-.fd .fd-fl-svg { display: block; width: 100%; height: auto; margin-top: 14px; cursor: crosshair; touch-action: pan-y; border-radius: var(--ui-r-mark); }
+.fd .fd-fl-x { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.fd .fd-fl-big { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 10px 14px; border: 1px solid var(--fd-line); border-radius: var(--r-ctl); background: var(--fd-soft); }
+.fd .fd-fl-big small { font-size: var(--fs-12); color: var(--muted); }
+.fd .fd-fl-big b { font-size: var(--fs-20); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fd .fd-fl-big > span { font-size: var(--fs-12); color: var(--muted); }
+.fd .fd-fl-cw { margin-top: 6px; min-width: 0; overflow: hidden; }
+.fd .fd-fl-svg { display: block; cursor: crosshair; touch-action: pan-y; border-radius: var(--ui-r-mark); }
 .fd .fd-fl-svg:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .fd .fd-fl-svg:focus:not(:focus-visible) { outline: none; }   /* a tap or click reads a day without drawing a ring; the keyboard still gets one */
-.fd .fd-fl-z { stroke: var(--fd-line); stroke-width: 1; }
+.fd .fd-fl-z { stroke: var(--faint); stroke-width: 1; }
+.fd .fd-fl-gl { stroke: var(--fd-line); stroke-width: 1; }
+.fd .fd-fl-ta { font-size: var(--ui-fs-11); fill: var(--faint); font-variant-numeric: tabular-nums; }
 .fd .fd-fl-svg .fd-fl-fii { fill: var(--fd-fii); }
 .fd .fd-fl-svg .fd-fl-dii { fill: var(--fd-dii); }
 .fd .fd-fl-hi { fill: var(--fd-soft); }
 .fd .fd-fl-dim { opacity: .35; }
-.fd .fd-fl-ax { display: flex; justify-content: space-between; margin-top: 4px; font-size: var(--fs-12); color: var(--muted); }
-.fd .fd-fl-lg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 8px 0 0; min-height: 22px; font-size: var(--fs-13); color: var(--muted); }
+.fd .fd-fl-lg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 10px 0 0; min-height: 22px; font-size: var(--fs-13); color: var(--muted); }
 .fd .fd-fl-lg .fd-fl-n { margin-left: auto; }   /* Task 748 (pack 01 §09): the 10 / 30 sessions switch */
 .fd .fd-fl-n button { padding: 3px 9px; font-size: var(--fs-12); }
 .fd .fd-fl-lg span { display: inline-flex; align-items: center; gap: 6px; }
@@ -975,7 +987,8 @@
 .fd .fd-fl-lg i.fd-fl-fii { background: var(--fd-fii); }
 .fd .fd-fl-lg i.fd-fl-dii { background: var(--fd-dii); }
 .fd .fd-fl-ro { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-.fd .fd-fl-tot { margin: 10px 0 0; font-size: var(--fs-14); }
+.fd .fd-fl-tot { margin: 6px 0 0; font-size: var(--fs-13); }
+.fd .fd-fl-ft { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; }
 .fd .fd-fl-tot b { font-variant-numeric: tabular-nums; }
 .fd .fd-fl-tot small { color: var(--muted); font-size: var(--fs-12); }
 .fd .fd-fl-nw { white-space: nowrap; }   /* a figure and its "Cr" (and a total with its name) never break apart */
@@ -997,7 +1010,11 @@
 .fd .fd-gm-tabs button b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .fd .fd-gm-tabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); }
 .fd .fd-gm-t tr.fd-gm-stale td, .fd .fd-gm-t tr.fd-gm-stale td b { color: var(--faint); }   /* a stale feed is greyed, its day move a dash */
-.fd .fd-gm-tw { margin-top: 12px; overflow-x: auto; }   /* on a phone the six columns scroll inside the card, never the page */
+.fd .fd-gm-tw { margin-top: 12px; overflow-x: auto; }
+/* task 748 rework (17 Dec, point 13): beside a taller FII / DII card the link sits at the card's foot, level with the flows link, not under a short table */
+.fd .fd-gm { flex: 1; display: flex; flex-direction: column; }
+.fd .fd-gm > .fd-ft { margin-top: auto; }
+.fd .fd-gm > .fd-gm-tw { margin-bottom: 16px; }   /* on a phone the six columns scroll inside the card, never the page */
 .fd .fd-gm-t { width: 100%; border-collapse: collapse; font-size: var(--fs-13); }
 .fd .fd-gm-t th { padding: 6px 4px; border-bottom: 1px solid var(--fd-line); text-align: right; font-size: var(--ui-fs-11-5); font-weight: 600; color: var(--faint); white-space: nowrap; }
 .fd .fd-gm-t th button { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
@@ -1033,13 +1050,13 @@
 .fd .fd-ht-sel select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .fd .fd-ht-sel svg { position: absolute; right: 10px; pointer-events: none; color: var(--muted); }
 .fd .fd-ht .fd-ht-grid { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 6px; border-radius: 0; overflow: visible; }   /* above the site heatmap's .hmx .hmx-grid */
-.fd .fd-ht-grid .fd-ht-tile { min-height: 56px; padding: 8px; border-radius: var(--r-ctl); text-decoration: none; }
-.fd .fd-ht-grid .fd-ht-tile b { font-size: var(--fs-13); color: inherit; }
+.fd .fd-ht .fd-ht-grid .fd-ht-tile { min-height: 56px; padding: 8px; border-radius: var(--r-ctl); text-decoration: none; }
+.fd .fd-ht .fd-ht-grid .fd-ht-tile b { font-size: var(--fs-12); font-weight: 700; color: inherit; }   /* the pack's tile name: 12 px bold, so a full ticker fits a 98 px tile (".fd-ht" outranks dashboard.css's 14 px) */
 .fd .fd-ht-grid .fd-ht-tile em { color: inherit; }
 .fd .fd-ht-grid .fd-ht-tile.nm { background: var(--surface-2); color: var(--muted); }   /* a move that cannot be read never reads as flat */
 .fd .fd-ht-grid .fd-ht-tile.fd-ht-held { box-shadow: inset 0 0 0 2px var(--ink); }
 .fd .fd-ht-hd { display: flex; align-items: center; max-width: 100%; min-width: 0; }   /* the held dot sits beside the name, never inside its cut */
-.fd .fd-ht-hd .fd-ht-dot { flex: none; margin-left: 3px; line-height: 1; color: inherit; }
+.fd .fd-ht-hd .fd-ht-dot { position: absolute; top: 5px; right: 6px; font-size: var(--ui-fs-11); line-height: 1; color: inherit; }   /* task 748 rework (point 7): the held dot in the tile's corner, as the preview, so the name has the tile's whole width */
 .fd .fd-ht-dot { margin-left: 5px; font-style: normal; font-size: var(--ui-fs-11); }
 .fd .fd-ht.fd-ht-c .fd-ht-grid { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 5px; }
 .fd .fd-ht-c .fd-ht-grid .fd-ht-tile { min-height: 42px; padding: 5px 7px; }
@@ -1067,7 +1084,7 @@
   .fd .fd-ht-tools .fd-ht-scope select { max-width: none; width: 100%; }
   .fd .fd-ht-row2 { flex: 1 1 auto; }
   .fd .fd-ht .fd-ht-grid { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
-  .fd .fd-ht-grid .fd-ht-tile { min-height: 48px; padding: 6px 4px 6px 6px; }
+  .fd .fd-ht .fd-ht-grid .fd-ht-tile { min-height: 48px; padding: 6px 4px 6px 6px; }
   .fd .fd-ht-grid .fd-ht-tile b { letter-spacing: -.01em; }
   .fd .fd-ht-grid .fd-ht-tile b, .fd .fd-ht-grid .fd-ht-tile em { font-size: var(--ui-fs-11); }
   .fd .fd-ht.fd-ht-c .fd-ht-grid { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); }
@@ -1101,10 +1118,29 @@
 .fd .fd-mk-seg button { min-width: 28px; min-height: 28px; }
 .fd button.fd-wrecent { appearance: none; display: flex; align-items: center; gap: 4px; width: 100%; min-height: 36px; background: transparent; border: 0; border-top: 1px solid var(--fd-line); color: var(--gold); font: inherit; font-size: var(--fs-13); font-weight: 600; text-align: left; cursor: pointer; }
 .fd button.fd-wrecent:hover { text-decoration: underline; }
-.fd .fd-h-act > :not(.fd-tourb) { height: 28px; min-height: 28px; }   /* the setup chip: the top box stays two rows, about 117 px (06 E2) */
+.fd .fd-h-act > :not(.fd-tourb) { height: 28px; min-height: 28px; }
+/* #748 rework (17 Dec, point 14; pack 01 §1.3): the setup chip "Setup 2/5 ▬ Continue ×" on one line, the tour on one line */
+.fd .fd-setup { gap: 0; padding: 0 4px 0 0; white-space: nowrap; }
+.fd .fd-setup-go { appearance: none; display: inline-flex; align-items: center; gap: 8px; height: 100%; border: 0; background: transparent; color: inherit; font: inherit; padding: 0 6px 0 12px; cursor: pointer; white-space: nowrap; }
+.fd .fd-setup-go .fd-setup-bar { width: 56px; height: 5px; }
+.fd .fd-setup-c { color: var(--gold); font-weight: 600; }
+.fd .fd-setup-x { appearance: none; border: 0; background: transparent; color: var(--faint); font-size: var(--ui-fs-15); line-height: 1; padding: 2px 6px; cursor: pointer; --r-ctl: 6px; border-radius: var(--r-ctl); }
+.fd .fd-setup-x:hover { color: var(--ink); background: var(--surface-2); }
+.fd .fd-tourb { white-space: nowrap; }
+@media (max-width: 640px) {
+  .fd .fd-h-nm { display: none; }   /* a phone shows the greeting alone, so it fits beside the market pill */
+  .fd .fd-head h1 { white-space: nowrap; }
+  .fd .fd-cbtn > span { display: none; }   /* Customise becomes its icon (it keeps its label for screen readers) */
+  .fd .fd-cbtn { width: 34px; padding: 0; justify-content: center; }
+  .fd .fd-setup-go .fd-setup-bar { display: none; }
+}   /* the setup chip: the top box stays two rows, about 117 px (06 E2) */
 .fd .fd-mk-bph { display: flex; align-items: center; gap: 6px; }
 .fd .fd-mk-bph .fd-mk-bp { flex: 1 1 auto; min-width: 0; }
 .fd .fd-mk-g { align-items: stretch; }   /* 06 E5: the chart card and the index column end on one line */
 .fd .fd-mk-c { display: flex; flex-direction: column; }
 .fd .fd-mk-c > .fd-mk-st { margin-top: auto; }
 .fd .fd-mk-c > .fd-mk-attr { margin-bottom: 12px; }
+
+/* Task #748 (team, 18 Dec 2026, point 3): the heatmap's List view names the company first, the code on the small line; a long name ends in "…" (full name on hover). */
+.fd .fd-ht-nm a { display: inline-block; max-width: min(260px, 52vw); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+.fd .fd-ht-nm small { font-weight: 400; }

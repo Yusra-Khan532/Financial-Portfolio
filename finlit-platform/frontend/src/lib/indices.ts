@@ -18,6 +18,12 @@ export type IndexHistory = {
   stats: { pe: Stat | null; pb: Stat | null; dy: Stat | null };
 };
 
+/** Task #748 rework (17 Dec 2026): an index level is live only while the market is open AND the row is today's Dhan reading. Until Dhan answers,
+ *  the feed holds FinEdge's last close (16 Dec's on the morning of 17 Dec), which reads "close of 16 Dec", never "live". */
+export const isLive = (feed: IndexFeed | null | undefined, row: IndexRow | null | undefined): boolean => !!feed?.marketOpen && row?.source === "dhan";
+/** The Nifty 50 row of the feed. */
+export const niftyOf = (feed: IndexFeed | null | undefined): IndexRow | undefined => feed?.items?.find((r) => r.code === "NIF50");
+
 /** Refreshed every minute while the page is open; the server keeps a saved copy, so this answers at once. */
 export const useIndices = (enabled = true) =>
   useQuery<IndexFeed, ApiError>({ queryKey: ["indices"], queryFn: () => apiGet("/api/indices"), enabled, staleTime: 30_000, refetchInterval: 60_000, retry: 1 });

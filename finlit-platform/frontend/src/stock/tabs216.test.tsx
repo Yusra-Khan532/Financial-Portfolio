@@ -99,7 +99,10 @@ describe("shared fixes found while checking", () => {
 describe("sections bar company chip (README 1.8)", () => {
   it("200 px past the bar the company bar folds away and \"RELIANCE ₹… ▲ +…%\" shows at the left, linking back to the top; phones hide the change", () => {
     const p = src("StockPage.tsx"), c = css("report216.css");
-    expect(p).toContain("setFolded(bt < -70); if (bt < 130) setStuck(true); else if (bt > 200) setStuck(false);");
+    // the bar sticks, then 200 px past the point where it sticks the company bar folds into the chip (barState; the old reading of the header's
+    // ".idr" row never fired once that row was gone: minibarTrigger.test.tsx)
+    expect(p).toContain("export const FOLD_AFTER = 200, UNFOLD_BELOW = 140;");
+    expect(p).toContain("return { stuck, folded: wasFolded ? past > UNFOLD_BELOW : past > FOLD_AFTER };");
     expect(p).toContain("<MiniBar s={s} on={stuck && !folded} />");
     expect(p).toMatch(/\{stuck && folded && <a className="sn-co" href="#top" title="Back to the top"/);
     // task #246: the chip leads with the company's short name for a BSE-only company (its code in the title); an NSE symbol is unchanged

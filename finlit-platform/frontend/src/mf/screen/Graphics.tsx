@@ -42,6 +42,8 @@ function ZoomNote() {
 }
 
 const W = 420, H = 240, L = 44, R = 12, T = 12, B = 30;
+/* Task #660 part S (30-ph1): a y label on the floor of the chart (the "0%" when no fund lost money) sits just above the axis line, so it no longer meets
+   the x axis's "0%" at the corner (6 x 8 px on a phone), and an x label on the chart's left edge starts there instead of centring over the corner. */
 export function RiskReturn({ data }: { data?: ScreenFacets["scatter"] }) {
   const [hot, setHot] = useState<number | null>(null);
   const pts = data?.points ?? [];
@@ -59,8 +61,8 @@ export function RiskReturn({ data }: { data?: ScreenFacets["scatter"] }) {
       <p className="faint mfs-sc-cap">Each dot is a fund{data && data.eligible > data.shown ? `: the ${nf(data.shown, 0)} largest of the ${nf(data.eligible, 0)} that have both figures.` : ` (${nf(pts.length, 0)} funds with both figures).`}</p>
       <div className="mfs-sc-box">
         <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Volatility and 3-year return of ${pts.length} funds in the result, coloured by fund type`} className="mfs-sc">
-          {yt.map((v) => <g key={"y" + v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} className={v === 0 ? "ax0" : "gr"} /><text x={L - 6} y={Y(v) + 3.5} textAnchor="end">{axisPct(v)}</text></g>)}
-          {xt.map((v) => <g key={"x" + v}><line x1={X(v)} x2={X(v)} y1={T} y2={H - B} className="gr" /><text x={X(v)} y={H - B + 14} textAnchor="middle">{axisPct(v)}</text></g>)}
+          {yt.map((v) => <g key={"y" + v}><line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} className={v === 0 ? "ax0" : "gr"} /><text x={L - 6} y={Y(v) + (Y(v) > H - B - 10 ? -4 : 3.5)} textAnchor="end">{axisPct(v)}</text></g>)}
+          {xt.map((v) => <g key={"x" + v}><line x1={X(v)} x2={X(v)} y1={T} y2={H - B} className="gr" /><text x={X(v)} y={H - B + 14} textAnchor={X(v) - L < 10 ? "start" : "middle"}>{axisPct(v)}</text></g>)}
           {pts.map((p, i) => { const [code, name, ret, vol] = p; return (
             <Link key={code} to={`/funds/${code}`} aria-label={`${name}, ${TYPE_LABEL[typeOf(p)]}: return ${signed(ret)} a year over 3 years, volatility ${nf(vol, 1)}%`}
               onMouseEnter={() => setHot(i)} onMouseLeave={() => setHot((h) => (h === i ? null : h))} onFocus={() => setHot(i)} onBlur={() => setHot((h) => (h === i ? null : h))}>

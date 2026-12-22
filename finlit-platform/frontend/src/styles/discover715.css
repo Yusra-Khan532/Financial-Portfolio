@@ -169,15 +169,16 @@
 .d715 .d7-tc-hit { position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; background: none; cursor: pointer; border-radius: var(--r-ctl); }
 .d715 .d7-tc-hit:focus-visible { outline: 2px solid var(--d-link); outline-offset: 2px; }
 .d715 .d7-tc-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; min-width: 0; }
-.d715 .d7-tc h3, .d715 .d7-gc h3, .d715 .d7-mc h3 { font-size: var(--ui-fs-h3); font-weight: 700; line-height: 1.25; min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* task #715 send-back of 17 Dec 2026: a card name wraps to as many lines as it needs (2 at most in practice), never cut with "…" */
+.d715 .d7-tc h3, .d715 .d7-gc h3, .d715 .d7-mc h3 { font-size: var(--ui-fs-h3); font-weight: 700; line-height: 1.25; min-width: 0; overflow-wrap: anywhere; }
 .d715 .d7-tc-n { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
 .d715 .d7-tc-n b { font-size: var(--fs-20); font-variant-numeric: tabular-nums; }
-.d715 .d7-tc-n span { font-size: var(--fs-12); color: var(--d-ink2); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.d715 .d7-tc-f { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 2px; }
-.d715 .d7-tc-f.d7-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.d715 .d7-tc-n span { font-size: var(--fs-12); color: var(--d-ink2); min-width: 0; overflow-wrap: anywhere; }
+/* every figure in full (send-back of 17 Dec: "−10.…", "+140.4%"): the columns are at least one figure wide, and a narrow card puts them on a second row instead of cutting */
+.d715 .d7-tc-f { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--d7-figw, 60px), 1fr)); gap: 4px; margin-top: auto; padding-top: 2px; }   /* at the foot of the card, so the figures of a row line up when one name takes 2 lines */
 .d715 .d7-tc-f span { display: flex; flex-direction: column; min-width: 0; }
 .d715 .d7-tc-f small { font-size: var(--ui-fs-11); color: var(--d-mut); }
-.d715 .d7-tc-f .d7-v { font-size: var(--fs-13); overflow: hidden; text-overflow: ellipsis; }
+.d715 .d7-tc-f .d7-v { font-size: var(--fs-13); }
 .d715 .d7-tc.none { justify-content: center; border-style: dashed; }
 
 /* stage bar and its hover box */
@@ -231,7 +232,7 @@
 .d715 .d7-fd { font-weight: 600; white-space: nowrap; }
 .d715 .d7-fb { display: flex; flex-direction: column; min-width: 0; }
 .d715 .d7-ev { font-style: normal; font-size: var(--ui-fs-11); font-weight: 700; color: var(--ui-d715-ev-ink); }
-.d715 .d7-ft { color: var(--d-ink2); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.d715 .d7-ft { color: var(--d-ink2); overflow-wrap: anywhere; }   /* #715 sweep: a filing line in full */
 .d715 .d7-chk { background: var(--d-card); border: 1px solid var(--d-line); border-radius: var(--r-ctl); padding: 10px 12px; }
 .d715 .d7-chk ul { margin: 6px 0 0; padding-left: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 24px; font-size: var(--fs-13); }
 .d715 .d7-pfoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
@@ -276,7 +277,7 @@
 .d715 .d7-gbar { display: block; height: 7px; border-radius: var(--ui-r-pill); background: var(--ui-d715-track); overflow: hidden; }
 .d715 .d7-gbar i { display: block; height: 100%; background: var(--ui-d715-gbar); border-radius: var(--ui-r-pill); }
 .d715 .d7-gm { font-size: var(--fs-13); color: var(--d-ink2); }
-.d715 .d7-gl { font-size: var(--fs-12); color: var(--d-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d715 .d7-gl { font-size: var(--fs-12); color: var(--d-ink2); overflow-wrap: anywhere; }   /* #715 sweep: the latest names wrap, never "…" */
 .d715 .d7-fcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .d715 .d7-fcard { border: 1px solid var(--d-line); border-radius: var(--r-ctl); padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; font-size: var(--fs-13); min-width: 0; overflow-wrap: anywhere; }
 .d715 .d7-fcard span { color: var(--d-ink2); }
@@ -294,7 +295,7 @@
 .d715 .d7-smap-w { overflow-x: auto; border: 1px solid var(--d-line); border-radius: var(--r-ctl); background: var(--d-card); overscroll-behavior-x: contain; }
 .d715 .d7-smap { width: 100%; min-width: 1100px; border-collapse: collapse; table-layout: fixed; font-size: var(--fs-13); }
 .d715 .d7-smap th { font-size: var(--ui-fs-11); font-weight: 600; padding: 8px 2px; vertical-align: bottom; text-align: center; word-break: normal; overflow-wrap: anywhere; hyphens: none; line-height: 1.2; white-space: normal; border-bottom: 1px solid var(--d-line); }
-.d715 .d7-smap th.d7-smap-m { width: 156px; text-align: left; padding-left: 12px; font-size: var(--fs-13); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d715 .d7-smap th.d7-smap-m { width: 156px; text-align: left; padding-left: 12px; font-size: var(--fs-13); overflow-wrap: anywhere; }
 .d715 .d7-smap thead th.d7-smap-m { font-size: var(--fs-12); }
 .d715 .d7-smap td { text-align: center; padding: 0; border-bottom: 1px solid var(--d-line2); height: 30px; }
 .d715 .d7-smap td a { display: flex; align-items: center; justify-content: center; height: 30px; text-decoration: none; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -396,7 +397,7 @@
 @media (max-width: 1180px) {
   .d715 .d7-itbl .c-rd { width: 19%; } .d715 .d7-itbl .c-ind { width: 18%; } .d715 .d7-itbl .c-th { width: 14%; } .d715 .d7-itbl .c-up { width: 16%; } .d715 .d7-itbl .c-n { width: 12%; }
   .d715 .d7-stbl .c-up { width: 16%; } .d715 .d7-stbl .c-mac { width: 15%; } .d715 .d7-stbl .c-th { width: 16%; }
-  .d715 .d7-jump { width: 280px; }
+  .d715 .d7-jump { width: 300px; }   /* #715 sweep: "Jump to a theme or company" in full at 1024 px */
   .d715 .d7-tcap { display: none; }
   .d715 .d7-tab { padding: 0 6px; font-size: var(--fs-13); }
   .d715 .d7-p3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -417,6 +418,11 @@
   .d715 .d7-tw { overflow-x: auto; }
   .d715 .d7-tbl { min-width: 760px; }
   .d715 .d7-tbl thead th { position: static; }
+}
+/* #715 sweep: five tabs in 728 px; the count goes under its label so "What changed 8 groups" stays inside its tab (the phone keeps its pills) */
+@media (min-width: 761px) and (max-width: 900px) {
+  .d715 .d7-tab { flex: 1 1 auto; flex-wrap: wrap; align-content: center; gap: 0 4px; height: 46px; line-height: 1.2; }
+  .d715 .d7-tab small { flex-basis: 100%; text-align: center; }
 }
 
 /* 12. phone */
@@ -443,13 +449,14 @@
   .d715 .d7-tab.d7-feat.on { background: var(--ui-d715-sel); color: var(--ui-d715-sel-ink); border-color: var(--ui-d715-sel); }
   .d715 .d7-tab.d7-feat:not(.on) { color: var(--d-ink); }
   .d715 .d7-tbar { margin-bottom: 6px; }
-  .d715 .d7-tbar-r { width: 100%; flex-wrap: nowrap; }
-  .d715 .d7-tbar-r .d7-sel { flex: 1 1 auto; }
+  .d715 .d7-tbar-r { width: 100%; flex-wrap: wrap; }
+  .d715 .d7-tbar-r .d7-sel { flex: 1 1 100%; order: 3; }   /* #715 sweep: the sort list has its own row, so its value ("Most in a long-term uptrend") is never cut */
+  .d715 .d7-tbar-r .d7-sel select { flex: 1; }
   .d715 .d7-sel select { font-size: var(--fs-16); }
   .d715 .d7-sel > span { display: none; }
   .d715 .d7-seg button { padding: 5px 9px; min-height: 30px; }
   .d715 .d7-skey { font-size: var(--fs-12); gap: 3px 9px; margin-bottom: 8px; }
-  .d715 .d7-skey.d7-skph { flex-wrap: nowrap; gap: 8px; white-space: nowrap; overflow: hidden; }
+  .d715 .d7-skey.d7-skph { flex-wrap: wrap; gap: 4px 6px; white-space: nowrap; font-size: var(--ui-fs-11); }   /* #715 sweep: the key and its (i) on one line at 375 px, never clipped (a narrower phone wraps) */
   .d715 .d7-skey.d7-skph .d7-i { margin-left: auto; }
   .d715 .d7-grid { gap: 8px; margin-bottom: 8px; }
   .d715 .d7-tc { padding: 10px; gap: 4px; }
@@ -483,3 +490,18 @@
 .d715 .d7-faq > header { --ui-fs-h2: var(--fs-18); }
 .d715 .d7-tbl thead tr.d7-ch th { white-space: normal; }
 .d715 .d7-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Task #660 (11-2): on a phone the i's, "How it works" and the "Sign in" link keep their look and get a 44 px tap area (was 32, 18 and 17 px). */
+@media (max-width: 640px) {
+  .d715 .d7-i::after { top: calc(50% - var(--ui-ctl-h) / 2); bottom: calc(50% - var(--ui-ctl-h) / 2); left: calc(50% - var(--ui-ctl-h) / 2); right: calc(50% - var(--ui-ctl-h) / 2); }
+  /* the stage key's five words are wider than a 347 px row: its i was pushed past the row's end and clipped (off screen, tap 26 × 20 live);
+     a little less space between the words keeps it on one line at 375 px, and it may take a second line on a narrower phone, so the i stays on screen
+     with its 44 px tap area */
+  .d715 .d7-skey.d7-skph { flex-wrap: wrap; gap: 2px 5px; overflow: visible; }
+  /* the i's 44 px tap area reaches 22 px below its middle, past the row's 8 px gap: the theme card's button took its bottom 5 px (44 × 39 on live,
+     18 Dec). 14 px under the key keeps the whole 44 × 44 the i's own. */
+  .d715 .d7-skey.d7-skph { margin-bottom: 14px; }
+  .d715 .d7-skey.d7-skph span { gap: 3px; }
+  .d715 .d7-howl, .d715 .d7-nb-s a { position: relative; }
+  .d715 .d7-howl::after, .d715 .d7-nb-s a::after { content: ""; position: absolute; left: -4px; right: -4px; top: calc(50% - var(--ui-ctl-h) / 2); bottom: calc(50% - var(--ui-ctl-h) / 2); }
+}

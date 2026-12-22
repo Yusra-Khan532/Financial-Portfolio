@@ -10,7 +10,7 @@
 // contract in model.ts. No sample data; a field the API does not send shows the pack's blank with its reason.
 // Kept from the page before (tasks #297, #307, #329, #631): ?view=now (the dashboard, the default), ?view=all (every IPO since 2020, now the Listed
 // tab's second scope, the old view unchanged), ?view=deals (bulk & block deals and the anchor lock-ins: since task #727 on News & filings,
-// /news?desk=deals, where this address now leads, its filters kept), ?open=<id> (opens that IPO's details), /ipo/all and /deals (redirects), the GMP record
+// /markets/block-bulk-deals since task #751, where this address now leads, its filters kept), ?open=<id> (opens that IPO's details), /ipo/all and /deals (redirects), the GMP record
 // ("What GMP said vs what actually listed", under Listed), the seven-week timeline (under Upcoming), Add to Google Calendar, the IPO report links.
 // The address also keeps the tab and the filters (tab, q, type, ex, sort, dir), so a view can be shared.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -43,6 +43,7 @@ import "../styles/ipo-all-compact.css";
 import "../styles/ipo-calendar.css";
 import "../styles/ipo-views.css";
 import "./ipo-dashboard.css";
+import "./ipo660ab.css";
 
 export type View = "now" | "all" | "deals";
 /** The view the address asks for; otherwise the dashboard. */

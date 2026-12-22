@@ -13,6 +13,7 @@ import { VisitCounter } from "./lib/visits";
 import { SplashDone } from "./lib/splash";
 import "@fontsource-variable/inter/wght.css";
 import { aliasInter } from "./lib/interAlias";
+import { keepServerPage } from "./lib/serverPage";
 import "@fontsource-variable/source-serif-4/wght.css";
 import "./styles/typescale.css";
 import "./styles/finlit.css";
@@ -51,6 +52,7 @@ import "./styles/mobile-app.css";   // the phone app (docs/MOBILE-APP.md): secti
 import "./styles/social-follow.css";   // task #549: Follow on LinkedIn and Follow on Instagram in every footer (after mobile-app.css)
 import "./styles/ask-check.css";
 import "./styles/ask-engine.css";
+import "./styles/research-reports.css";
 // Task #553: the one header (components/header), after every page sheet so the older global button, link and focus rules do not reach into it; every
 // rule is .flh-scoped. overlay.css and the premium layer stay last: they style no part of the header.
 import "./styles/flh.css";
@@ -76,10 +78,10 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
     void client.prefetchQuery({ queryKey: ["ipo-history"], queryFn: () => apiGet("/api/ipos/history"), staleTime: 600_000 });
     void client.prefetchQuery({ queryKey: ["ipos", false], queryFn: () => apiGet<{ ipos: unknown[] }>("/api/ipos").then((d) => d.ipos), staleTime: 120_000 });
   }
-  // Bulk & block deals (/news?desk=deals since task #727; /ipo?view=deals and /deals lead there): the list and the summary for the filters in the
+  // Bulk & block deals (/markets/block-bulk-deals since task #751; /news?desk=deals, /ipo?view=deals and /deals lead there): the list and the summary for the filters in the
   // address, under the keys lib/deals.ts uses
   const sp0 = new URLSearchParams(window.location.search);
-  if (/^\/(ipo\/?|deals\/?|news\/?)$/.test(path) && (path.startsWith("/deals") || (path.startsWith("/news") ? sp0.get("desk") === "deals" : sp0.get("view") === "deals"))) {
+  if (/^\/(ipo\/?|deals\/?|news\/?|markets\/block-bulk-deals\/?)$/.test(path) && (path.startsWith("/deals") || path.startsWith("/markets/") || (path.startsWith("/news") ? sp0.get("desk") === "deals" : sp0.get("view") === "deals"))) {
     const f = filtersFromParams(new URLSearchParams(window.location.search));
     void client.prefetchQuery({ queryKey: ["deals", listPath(f)], queryFn: () => apiGet(listPath(f)), staleTime: 300_000 });
     if (!f.client) void client.prefetchQuery({ queryKey: ["deals-summary", summaryPath(f)], queryFn: () => apiGet(summaryPath(f)), staleTime: 300_000 });
@@ -87,6 +89,7 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
 }
 
 aliasInter();   // task #631 DS3: plain "Inter" is the same variable build as "Inter Variable"
+keepServerPage();   // task #758: the server's text for this page, shown if the app cannot load its own data (lib/serverPage)
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={client}>

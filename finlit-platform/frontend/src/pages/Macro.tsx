@@ -10,8 +10,15 @@ import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
 import { dateIN, fmtMonth, MINUS, nf } from "../lib/format";
 import { niceTicks } from "../lib/etf";
-import { RANGES, align, corrWords, correlation, cut, fmt, frac, heat, signed, toCsv, useMacro, type Card, type Macro, type Pt, type RangeKey, type SeriesOut } from "../lib/macro";
+import { RANGES, alignedCut, corrWords, correlation, cut, fmt, frac, heat, signed, toCsv, useMacro, type Card, type Macro, type Pt, type RangeKey, type SeriesOut } from "../lib/macro";
 import "../styles/macro.css";
+import "../styles/macro660ab.css";
+import { Info } from "../components/Info";
+
+/** Task #660 part R (23-i3): the i on the reserves heading, with the pack's text. */
+const RESERVES_TIP = { key: "mc-reserves", label: "Forex reserves components", what: "What makes up India's reserves: foreign currency, gold, SDRs, IMF position." };
+/** Task #660 part R (23-ph1): the indicator cards a phone shows before "Show all". */
+const PHONE_CARDS = 6;
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
 
 const TONE = { up: "var(--loss)", down: "var(--gain)", flat: "var(--muted)" } as const;
@@ -225,8 +232,7 @@ function Compare({ m }: { m: Macro }) {
   const keys = COMPARE.filter((k) => m.series[k]);
   const [a, setA] = useState("cpi"), [b, setB] = useState("repo"), [range, setRange] = useState<RangeKey>("10Y");
   const months = RANGES.find((r) => r[0] === range)![1], ida = useId(), idb = useId();
-  const pa = cut(m.series[a]?.points || [], months), pb = cut(m.series[b]?.points || [], months);
-  const r = a === b ? null : correlation(align(pa, pb));
+  const r = a === b ? null : correlation(alignedCut(m.series[a]?.points || [], m.series[b]?.points || [], months));
   const sel = (id: string, v: string, set: (s: string) => void, label: string) => <label htmlFor={id}>{label}<select id={id} value={v} onChange={(e) => set(e.target.value)}>{keys.map((k) => <option key={k} value={k}>{m.series[k].label}</option>)}</select></label>;
   return (
     <section className="mc-panel" aria-labelledby="mcCmp">
@@ -270,7 +276,7 @@ function Reserves({ m }: { m: Macro }) {
   const t = w.reserves.total, parts: [string, string, string][] = [["fca", "Foreign currency assets", "var(--k1)"], ["gold", "Gold", "var(--gold)"], ["sdr", "SDRs", "var(--k3)"], ["imf", "Reserve position in the IMF", "var(--k7)"]];
   return (
     <section className="mc-panel" aria-labelledby="mcRes">
-      <div className="mc-ph"><h2 id="mcRes">What the reserves are made of</h2><span className="mc-chip">Week ended {dateIN(w.reservesAsOf)}</span></div>
+      <div className="mc-ph"><h2 id="mcRes" className="mc-hi">What the reserves are made of<Info g={RESERVES_TIP} /></h2><span className="mc-chip">Week ended {dateIN(w.reservesAsOf)}</span></div>
       <div className="mc-stack" role="img" aria-label={parts.map(([k, l]) => `${l} ${nf((w.reserves[k].usd / t.usd) * 100, 1)} per cent`).join(", ")}>{parts.map(([k, , c]) => <i key={k} style={{ width: `${(w.reserves[k].usd / t.usd) * 100}%`, background: c }} />)}</div>
       <div className="mc-tw"><table data-pin-head className="mc-t"><thead><tr><th className="fp-l">Component</th><th>US$ bn</th><th>Share</th><th>Week</th><th>Since end-March</th><th>Year</th></tr></thead>
         <tbody>{parts.map(([k, l, c]) => { const x = w.reserves[k]; return <tr key={k}><th scope="row" className="fp-l"><i style={{ background: c }} />{l}</th><td>{nf(x.usd / 1000, 2)}</td><td>{nf((x.usd / t.usd) * 100, 1)}%</td><td className={x.weekUsd < 0 ? "neg" : "pos"}>{x.weekUsd < 0 ? MINUS : "+"}{nf(Math.abs(x.weekUsd) / 1000, 2)}</td><td className={x.fyUsd < 0 ? "neg" : "pos"}>{x.fyUsd < 0 ? MINUS : "+"}{nf(Math.abs(x.fyUsd) / 1000, 2)}</td><td className={x.yearUsd < 0 ? "neg" : "pos"}>{x.yearUsd < 0 ? MINUS : "+"}{nf(Math.abs(x.yearUsd) / 1000, 2)}</td></tr>; })}
@@ -296,11 +302,13 @@ export function MacroPage() {
   useDocTitle("India macro insights", "India macro insights: CPI and WPI inflation, GDP growth, industrial production, unemployment, the RBI repo rate, forex reserves, the rupee and bank credit, from MoSPI and the RBI, with full history.");
   const q = useMacro();
   const [tab, setTab] = useState("inflation");
+  const [allCards, setAllCards] = useState(false);
   const open = (k: string) => {
     const t = ({ cpi: "inflation", wpi: "inflation", gdp: "growth", iip: "industry", unemployment: "industry", repo: "rates", real_rate: "real", fx_reserves: "reserves", usdinr: "rupee", brent_d: "brent", copper_m: "metals", aluminium_m: "metals", natgas_m: "gas", credit_yoy: "inflation" } as Record<string, string>)[k] || "inflation";
     setTab(t); document.getElementById("history")?.scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   };
   const m = q.data;
+  const nCards = m ? m.cards.length + (!m.cards.some((c) => c.key === "brent_d") && m.brent && m.brent.status !== "ok" ? 1 : 0) + Object.keys(m.metals ?? {}).length : 0;
   return (
     <div className="mc-page">
       <PageHeader wrap plan="free" title="India macro insights" art="macro" links={["/fii-dii", "/ipo"]}
@@ -312,7 +320,8 @@ export function MacroPage() {
         {q.isError && <div className="mc-panel" role="alert"><h2>The macro data is not available yet</h2><p className="mc-note">It loads every night from MoSPI and the RBI. {(q.error as { status?: number })?.status === 503 ? "The first load has not finished; please check back soon." : "Please try again in a moment."}</p><button type="button" className="btn" onClick={() => q.refetch()}>Try again</button></div>}
         {m && <>
           {m.insights.length > 0 && <section className="mc-ins" aria-label="What the latest numbers say">{m.insights.slice(0, 4).map((i) => <div key={i.key} className={"t-" + i.tone}><h2>{i.title}</h2><p>{i.text}</p></div>)}</section>}
-          <section className="mc-grid" aria-label="Latest figures">{m.cards.map((c) => <StatCard key={c.key} c={c} onOpen={open} />)}{!m.cards.some((c) => c.key === "brent_d") && m.brent && m.brent.status !== "ok" && <BrentEmpty b={m.brent} />}{Object.entries(m.metals ?? {}).map(([k, v]) => <MetalEmpty key={k} label={v.label} reason={v.reason} />)}</section>
+          <section className={"mc-grid" + (allCards ? " all" : "")} id="mc-cards" aria-label="Latest figures">{m.cards.map((c) => <StatCard key={c.key} c={c} onOpen={open} />)}{!m.cards.some((c) => c.key === "brent_d") && m.brent && m.brent.status !== "ok" && <BrentEmpty b={m.brent} />}{Object.entries(m.metals ?? {}).map(([k, v]) => <MetalEmpty key={k} label={v.label} reason={v.reason} />)}</section>
+          {nCards > PHONE_CARDS && <button type="button" className="mc-more" aria-expanded={allCards} aria-controls="mc-cards" onClick={() => setAllCards((v) => !v)}>{allCards ? `Show the first ${PHONE_CARDS} only` : `Show all ${nCards} indicators`}</button>}
           <div id="sector-impact"><MacroSectorImpact /></div>
           <History m={m} openId={tab} setOpenId={setTab} />
           <TargetWatch m={m} />

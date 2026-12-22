@@ -95,7 +95,7 @@ describe("task #548: first load as the pack draws it", () => {
     await waitFor(() => expect(heads()).toHaveLength(4));
     expect(document.querySelector(".mfc-cpanel")).toBeNull();
     expect(document.querySelectorAll("tr.mfc-mr")).toHaveLength(0);
-    expect([...document.querySelectorAll(".mfc-gtg")].map((b) => b.getAttribute("aria-expanded"))).toEqual(["false", "false", "false", "false", "false"]);
+    expect([...document.querySelectorAll(".mfc-gtg")].map((b) => b.getAttribute("aria-expanded"))).toEqual(["false", "false", "false", "false", "false", "false"]);   // task #751 B1: Fund details is the sixth
     expect(document.querySelector(".mfc-leads")?.textContent).toMatch(/Leads on/);
     // a group opens its rows and the chart beside the table
     fireEvent.click(screen.getByRole("button", { name: /Returns/ }));

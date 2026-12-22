@@ -15,9 +15,10 @@ import { useWatchlist } from "../../../lib/watchlist";
 import type { Row } from "../../../lib/screener";
 import { MINUS } from "../../../lib/format";
 import { shortLabel, coTitle } from "../../../lib/companyLabel";
+import { coOf } from "../../../lib/fdNames";
 import { SCOPE_GROUPS, scopeRows } from "../../../lib/fdScopes";
 import { byId, priceDay, resolve } from "../heatmapLogic";
-import { LEGEND, MINE, SORTS, WATCH, capCells, cr, foot, heatLabel, hmStep, idxKey, isHeatScope, pc, sortFor, symCells, tipFor, toCell, type HCell, type Sort, type View } from "../../../lib/fdHeat";
+import { LEGEND, MINE, SORTS, WATCH, capCells, cr, foot, heatCols, heatLabel, heatMin, heatNeed, hmStep, idxKey, isHeatScope, pc, sortFor, symCells, tipFor, toCell, type HCell, type Sort, type View } from "../../../lib/fdHeat";
 import { SeeAll, useFdDrawer } from "./Kit";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
@@ -52,6 +53,8 @@ export const resetHeatPrefs = () => { cur = null; };
 export type HeatState = { p: P; set: (x: Partial<P>) => void; hasMine: boolean; hasWatch: boolean; all: HCell[]; cells: HCell[]; total: number; basis: "list" | "cap" | "none" | "yours";
   label: string; held: Set<string>; counts: Map<string, number>; rows: readonly Row[]; names?: ReadonlyMap<string, string> };
 const tileName = (c: HCell) => shortLabel(c, 14);
+/** Task #748 (18 Dec, point 3): the List view names each company (no "Ltd"), the code on its small line; a tile is too tight and keeps its code. */
+const listName = (c: HCell) => coOf(c.symbol, c.name).name;
 /** One state for the tools, the note and the body. `full`: the expanded view, every member. `names`: company names from Your money, so a
  *  holding the price universe lacks (a BSE code) still shows its company (pack 05 D-05). */
 export function useHeat(rows: readonly Row[], full = false, names?: ReadonlyMap<string, string>): HeatState {
@@ -73,7 +76,7 @@ export function useHeat(rows: readonly Row[], full = false, names?: ReadonlyMap<
     return { cells: scopeRows(scope, rows, members).map(toCell), basis: "list" };
   }, [scope, heldList, wlList, rows, members, names]);
   const capped = useMemo(() => capCells(res.cells, scope, full), [res, scope, full]);
-  const cells = useMemo(() => sortFor(capped.cells, p0.hmSort, tileName), [capped, p0.hmSort]);
+  const cells = useMemo(() => sortFor(capped.cells, p0.hmSort, p0.hmView === "list" ? listName : tileName), [capped, p0.hmSort, p0.hmView]);   // A to Z by the name the view shows
   // 07 options rule 3: the count beside each choice is its members with a price today
   const counts = useMemo(() => { const m = new Map<string, number>(), priced = (r: Row) => (r.price ?? 0) > 0 && r.change_pct != null;
     for (const g of SCOPE_GROUPS) for (const [k] of g.options) m.set(k, scopeRows(k, rows, members).filter(priced).length);
@@ -151,8 +154,30 @@ function Tile({ c, held }: { c: HCell; held: boolean }) {
   );
 }
 
+/** The grid's columns by the pack's rule (heatCols), worked out from the grid's own width and kept current as it changes. */
+/** The width the widest tile name needs (lib/fdHeat heatNeed). The text is measured, not its box, so a wider tile never asks for a wider tile. */
+function nameNeed(grid: HTMLElement): number {
+  const tile = grid.querySelector<HTMLElement>(".fd-ht-tile"); if (!tile) return 0;
+  const ts = getComputedStyle(tile), r = document.createRange();
+  const widths = [...grid.querySelectorAll<HTMLElement>(".fd-ht-tile b")].map((b) => { r.selectNodeContents(b); return r.getBoundingClientRect().width; });
+  return heatNeed(widths, parseFloat(ts.paddingLeft) || 0, parseFloat(ts.paddingRight) || 0);
+}
+function useHeatGrid(n: number, compact: boolean, view: string, names: string) {
+  // a callback ref: the grid first appears after "Loading…", so the measuring starts when the grid itself is drawn
+  const [el, ref] = useState<HTMLDivElement | null>(null), [cols, setCols] = useState<number | null>(null);
+  useEffect(() => {
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const fit = () => { const w = el.clientWidth; if (!w) return; const gap = parseFloat(getComputedStyle(el).columnGap) || 6;
+      setCols(heatCols(w, n, Math.max(heatMin(window.innerWidth < 640, compact), nameNeed(el)), gap)); };
+    fit(); const ro = new ResizeObserver(fit); ro.observe(el);
+    let live = true; document.fonts?.ready.then(() => { if (live) fit(); });   // the names' widths change once the web font is in
+    return () => { live = false; ro.disconnect(); };
+  }, [el, n, compact, view, names]);
+  return { ref, style: cols ? { gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` } : undefined };
+}
+
 export function HeatBody({ s, loading, failed = false, asOf, compact, full = false }: { s: HeatState; loading: boolean; failed?: boolean; asOf: string | null; compact: boolean; full?: boolean }) {
-  const { p, cells, all, total, held, basis, label } = s, day = priceDay(asOf), open = useOpenHeat(s.rows, s.names);
+  const { p, cells, all, total, held, basis, label } = s, day = priceDay(asOf), open = useOpenHeat(s.rows, s.names), grid = useHeatGrid(cells.length, compact, p.hmView, cells.map((c) => c.symbol).join());
   if (loading) return <Waiting className="fd-wnone">Loading today's moves…</Waiting>;
   if (failed) return <p className="fd-wnone">Today's prices could not be loaded. <RetryButton /></p>;
   if (!cells.length) return <p className="fd-wnone">{basis === "none" ? `NSE's published list of the ${label} stocks has not been loaded yet; it is fetched with the nightly index refresh. Every other choice here is ready.` : "No traded stocks for this group today."}</p>;
@@ -162,7 +187,7 @@ export function HeatBody({ s, loading, failed = false, asOf, compact, full = fal
   return (
     <div className={"fd-ht" + (compact ? " fd-ht-c" : "")}>
       {p.hmView === "grid" ? <div className="hmx">
-        <div className="hmx-grid fd-ht-grid" role="list" aria-label={`${label} stocks by the day's move`} id={full ? "fd-ht-tiles-m" : "fd-ht-tiles"} data-n={cells.length}>
+        <div className="hmx-grid fd-ht-grid" role="list" aria-label={`${label} stocks by the day's move`} id={full ? "fd-ht-tiles-m" : "fd-ht-tiles"} data-n={cells.length} ref={grid.ref} style={grid.style}>
           {cells.map((c) => <Tile key={c.symbol} c={c} held={isHeld(c)} />)}
         </div>
       </div> : <>
@@ -170,7 +195,8 @@ export function HeatBody({ s, loading, failed = false, asOf, compact, full = fal
           <caption className="sr-only">{label}: each stock's move today, {SORTS.find(([v]) => v === p.hmSort)?.[1].toLowerCase()}</caption>
           <thead><tr><th scope="col">Stock</th><th scope="col" className="fd-hs">Industry</th><th scope="col" className="n">Today</th><th scope="col" className="n fd-hs">Market value</th></tr></thead>
           <tbody>{rowsShown.map((c) => <tr key={c.symbol}>
-            <td><Link to={`/stocks/${encodeURIComponent(c.symbol)}`} title={coTitle(c)}><b>{shortLabel(c, 22)}</b></Link>{isHeld(c) && <span className="fd-tag fd-ht-tag">Held</span>}</td>
+            <td><span className="fd-nm fd-ht-nm"><span><Link to={`/stocks/${encodeURIComponent(c.symbol)}`} title={coOf(c.symbol, c.name).full}><b>{listName(c)}</b></Link>{isHeld(c) && <span className="fd-tag fd-ht-tag">Held</span>}</span>
+              {coOf(c.symbol, c.name).code && <small className="fd-fa">{coOf(c.symbol, c.name).code}</small>}</span></td>
             <td className="fd-hs">{c.ind || MINUS}</td>
             <td className={"n" + (c.move == null ? "" : c.move > 0 ? " fd-up" : c.move < 0 ? " fd-dn" : "")}>{pc(c.move)}</td>
             <td className="n fd-hs">{cr(c.cap)}</td></tr>)}</tbody>

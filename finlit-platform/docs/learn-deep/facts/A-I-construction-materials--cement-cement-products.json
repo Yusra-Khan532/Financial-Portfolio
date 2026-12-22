@@ -1,0 +1,4949 @@
+{
+ "doc_id": "A-I-construction-materials--cement-cement-products",
+ "industry": "Cement & Cement Products",
+ "path": null,
+ "as_of": "2026-12-17",
+ "fetched_at": "2026-12-18T05:11:57+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this industry: use its words.",
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "aggregate": {
+  "companies": 46,
+  "companies_100cr_plus": 35,
+  "total_value_cr": 680330,
+  "total_value_text": "6,80,330",
+  "top5_share_pct": 86.6,
+  "top10_share_pct": 95.3,
+  "total_value_cr_with_overlap": 920843,
+  "total_value_text_with_overlap": "9,20,843",
+  "overlap": [
+   {
+    "leave_out": "GRASIM",
+    "inside": "ULTRACEMCO",
+    "why": "Grasim Industries is the holding company of UltraTech Cement: its consolidated results and its market value include UltraTech's.",
+    "source": "FinLit pack v44, cement ('Holding company of UltraTech'); Grasim Industries' consolidated results"
+   },
+   {
+    "leave_out": "INDIACEM",
+    "inside": "ULTRACEMCO",
+    "why": "The India Cements is a subsidiary of UltraTech Cement (promoters 75.0%, Sep 2026): UltraTech's consolidated results include it.",
+    "source": "FinLit pack v44, cement ('UltraTech subsidiary'); FinLit shareholding data"
+   },
+   {
+    "leave_out": "ACC",
+    "inside": "AMBUJACEM",
+    "why": "ACC is a subsidiary of Ambuja Cements, being merged into it: Ambuja's consolidated results include ACC's.",
+    "source": "FinLit pack v44, cement ('being merged into Ambuja'); Ambuja Cements' consolidated results"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
+  "median_pe": 28.6,
+  "median_pb": 1.9,
+  "median_roe": 4.6,
+  "median_roce": 6.5,
+  "median_operating_margin": 6.5,
+  "median_sales_cagr": 8.9,
+  "median_profit_cagr": -1.9,
+  "median_return_1y": -25.4,
+  "median_dividend_yield": 0.3,
+  "median_debt_to_equity": 0.5,
+  "median_pe_ttm": 24.5,
+  "with_pe_ttm": 23,
+  "rose_1y": 5,
+  "fell_1y": 27,
+  "with_return_1y": 32,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 25,
+  "pe_stored_differs": [
+   {
+    "symbol": "SHREECEM",
+    "pe_stored": 54.42,
+    "pe_ttm": 53.17,
+    "differs_pct": 2.4
+   },
+   {
+    "symbol": "JKCEMENT",
+    "pe_stored": 41.58,
+    "pe_ttm": 40.7,
+    "differs_pct": 2.2
+   },
+   {
+    "symbol": "ACC",
+    "pe_stored": 25.06,
+    "pe_ttm": 23.62,
+    "differs_pct": 6.1
+   },
+   {
+    "symbol": "RAMCOCEM",
+    "pe_stored": 30.9,
+    "pe_ttm": 29.57,
+    "differs_pct": 4.5
+   },
+   {
+    "symbol": "BIRLACORPN",
+    "pe_stored": 12.83,
+    "pe_ttm": 12.54,
+    "differs_pct": 2.3
+   },
+   {
+    "symbol": "MANGLMCEM",
+    "pe_stored": 25.48,
+    "pe_ttm": 24.54,
+    "differs_pct": 3.8
+   },
+   {
+    "symbol": "ORIENTCEM",
+    "pe_stored": 12.69,
+    "pe_ttm": 11.9,
+    "differs_pct": 6.6
+   },
+   {
+    "symbol": "UDAICEMENT",
+    "pe_stored": 201.06,
+    "pe_ttm": 136.61,
+    "differs_pct": 47.2
+   },
+   {
+    "symbol": "KCP",
+    "pe_stored": 11.16,
+    "pe_ttm": 10.7,
+    "differs_pct": 4.3
+   },
+   {
+    "symbol": "SAURASHCEM",
+    "pe_stored": 57.4,
+    "pe_ttm": 59.79,
+    "differs_pct": -4.0
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 19,
+   "revenue": [
+    55313.8,
+    59678.4,
+    70071.7,
+    66297.4,
+    62907.2
+   ],
+   "net_profit": [
+    4314.9,
+    3390.6,
+    7600.2,
+    5104.5,
+    2494.1
+   ],
+   "revenue_text": [
+    "55,314",
+    "59,678",
+    "70,072",
+    "66,297",
+    "62,907"
+   ],
+   "net_profit_text": [
+    "4,315",
+    "3,391",
+    "7,600",
+    "5,104",
+    "2,494"
+   ],
+   "revenue_yoy_pct": 13.7,
+   "revenue_qoq_pct": -5.1,
+   "net_profit_yoy_pct": -42.2,
+   "net_profit_qoq_pct": -51.1,
+   "op_margin_pct": [
+    16.8,
+    15.8,
+    18.7,
+    18.0,
+    14.4
+   ],
+   "left_out": [
+    "ACC",
+    "GRASIM",
+    "INDIACEM"
+   ],
+   "with_overlap": {
+    "companies": 22,
+    "revenue_text": [
+     "1,02,262",
+     "1,11,588",
+     "1,29,548",
+     "1,21,841",
+     "1,19,843"
+    ],
+    "net_profit_text": [
+     "5,996",
+     "4,829",
+     "9,856",
+     "7,424",
+     "2,392"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
+  },
+  "quarter_profit_grew": 6,
+  "quarter_profit_fell": 13,
+  "quarter_in_loss": 3
+ },
+ "companies": [
+  {
+   "symbol": "ULTRACEMCO",
+   "name": "UltraTech Cement Ltd",
+   "market_cap": 355235.74,
+   "pe": 40.36,
+   "pb": 4.83,
+   "roe": 11.96,
+   "roce": 12.86,
+   "dividend_yield": 1.99,
+   "debt_to_equity": 0.39,
+   "sales_cagr": 14.63,
+   "profit_cagr": 8.37,
+   "operating_margin": 14.49,
+   "return_1y": 4.42,
+   "ret_3m": 11.95,
+   "ret_6m": 5.95,
+   "pct_from_high": 8.01,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "3,55,236",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 8801.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.36,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 52.2,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "GRASIM",
+   "name": "Grasim Industries Ltd",
+   "market_cap": 211510.87,
+   "pe": 43.67,
+   "pb": 2.0,
+   "roe": 4.58,
+   "roce": 4.11,
+   "dividend_yield": 0.32,
+   "debt_to_equity": 2.36,
+   "sales_cagr": 18.09,
+   "profit_cagr": 2.9,
+   "operating_margin": 10.63,
+   "return_1y": 11.47,
+   "ret_3m": -0.83,
+   "ret_6m": -0.63,
+   "pct_from_high": 8.92,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "2,11,511",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 4906.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 43.11,
+   "pe_stored_vs_ttm_pct": 1.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "AMBUJACEM",
+   "name": "Ambuja Cements Ltd",
+   "market_cap": 85626.8,
+   "pe": 30.52,
+   "pb": 1.43,
+   "roe": 4.7,
+   "roce": 2.93,
+   "dividend_yield": 0.58,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 7.02,
+   "profit_cagr": 11.2,
+   "operating_margin": 6.19,
+   "return_1y": -36.29,
+   "ret_3m": -10.02,
+   "ret_6m": -19.13,
+   "pct_from_high": 39.83,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "85,627",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 2803.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 30.54,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 12.6,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "SHREECEM",
+   "name": "Shree Cement Ltd",
+   "market_cap": 84194.43,
+   "pe": 54.42,
+   "pb": 3.61,
+   "roe": 6.64,
+   "roce": 9.3,
+   "dividend_yield": 0.3,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 9.22,
+   "profit_cagr": -5.27,
+   "operating_margin": 9.87,
+   "return_1y": -10.59,
+   "ret_3m": 8.68,
+   "ret_6m": -4.1,
+   "pct_from_high": 16.88,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "84,194",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 1583.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 53.17,
+   "pe_stored_vs_ttm_pct": 2.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 12.4,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "JKCEMENT",
+   "name": "JK Cement Ltd",
+   "market_cap": 38985.89,
+   "pe": 41.58,
+   "pb": 5.42,
+   "roe": 13.04,
+   "roce": 11.67,
+   "dividend_yield": 0.4,
+   "debt_to_equity": 1.01,
+   "sales_cagr": 15.74,
+   "profit_cagr": 6.94,
+   "operating_margin": 12.21,
+   "return_1y": -6.65,
+   "ret_3m": 3.02,
+   "ret_6m": 7.85,
+   "pct_from_high": 17.29,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "38,986",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 958.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.7,
+   "pe_stored_vs_ttm_pct": 2.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 5.7,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "DALBHARAT",
+   "name": "Dalmia Bharat Ltd",
+   "market_cap": 24946.27,
+   "pe": 51.88,
+   "pb": 1.41,
+   "roe": 2.72,
+   "roce": 3.69,
+   "dividend_yield": 0.67,
+   "debt_to_equity": 0.53,
+   "sales_cagr": 7.07,
+   "profit_cagr": -1.54,
+   "operating_margin": 10.74,
+   "return_1y": -34.26,
+   "ret_3m": -19.78,
+   "ret_6m": -20.53,
+   "pct_from_high": 41.16,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "24,946",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 490.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 50.91,
+   "pe_stored_vs_ttm_pct": 1.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.7,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "ACC",
+   "name": "ACC Ltd",
+   "market_cap": 20844.43,
+   "pe": 25.06,
+   "pb": 1.07,
+   "roe": 4.27,
+   "roce": 5.72,
+   "dividend_yield": 0.68,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.96,
+   "profit_cagr": 2.78,
+   "operating_margin": 5.25,
+   "return_1y": -33.88,
+   "ret_3m": -5.64,
+   "ret_6m": -9.78,
+   "pct_from_high": 38.4,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "20,844",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 882.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.62,
+   "pe_stored_vs_ttm_pct": 6.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": null,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "RAMCOCEM",
+   "name": "The Ramco Cements Ltd",
+   "market_cap": 17979.5,
+   "pe": 30.9,
+   "pb": 2.32,
+   "roe": 7.5,
+   "roce": 9.67,
+   "dividend_yield": 0.33,
+   "debt_to_equity": 0.49,
+   "sales_cagr": 11.28,
+   "profit_cagr": -2.27,
+   "operating_margin": 6.03,
+   "return_1y": -19.3,
+   "ret_3m": -7.78,
+   "ret_6m": -6.01,
+   "pct_from_high": 37.32,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "17,980",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 607.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.57,
+   "pe_stored_vs_ttm_pct": 4.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 2.6,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "JSWCEMENT",
+   "name": "JSW Cement Ltd",
+   "market_cap": 16772.06,
+   "pe": 22.21,
+   "pb": 2.48,
+   "roe": 11.17,
+   "roce": 9.34,
+   "dividend_yield": 0.4,
+   "debt_to_equity": 0.65,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 14.12,
+   "return_1y": 2.14,
+   "ret_3m": 4.18,
+   "ret_6m": -2.77,
+   "pct_from_high": 14.18,
+   "sector": "Construction Materials",
+   "market_cap_text": "16,772",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 759.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.09,
+   "pe_stored_vs_ttm_pct": 0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.5,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "NUVOCO",
+   "name": "Nuvoco Vistas Corporation Ltd",
+   "market_cap": 11729.02,
+   "pe": 28.58,
+   "pb": 1.24,
+   "roe": 4.34,
+   "roce": 6.51,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.54,
+   "sales_cagr": 5.03,
+   "profit_cagr": 82.95,
+   "operating_margin": 8.81,
+   "return_1y": -7.7,
+   "ret_3m": 5.98,
+   "ret_6m": 5.99,
+   "pct_from_high": 17.59,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "11,729",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 414.8,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.28,
+   "pe_stored_vs_ttm_pct": 1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.7,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "INDIACEM",
+   "name": "The India Cements Ltd",
+   "market_cap": 8158.06,
+   "pe": 67.37,
+   "pb": 0.81,
+   "roe": 1.2,
+   "roce": 2.09,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.16,
+   "sales_cagr": -0.11,
+   "profit_cagr": null,
+   "operating_margin": 6.46,
+   "return_1y": -40.38,
+   "ret_3m": -25.23,
+   "ret_6m": -31.87,
+   "pct_from_high": 46.24,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "8,158",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 122.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 66.6,
+   "pe_stored_vs_ttm_pct": 1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "JKLAKSHMI",
+   "name": "JK Lakshmi Cement Ltd",
+   "market_cap": 6826.11,
+   "pe": 21.78,
+   "pb": 1.71,
+   "roe": 7.83,
+   "roce": 9.25,
+   "dividend_yield": 1.19,
+   "debt_to_equity": 0.67,
+   "sales_cagr": 7.42,
+   "profit_cagr": 0.33,
+   "operating_margin": 9.3,
+   "return_1y": -30.39,
+   "ret_3m": 7.32,
+   "ret_6m": -7.79,
+   "pct_from_high": 32.2,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "6,826",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 309.55,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.05,
+   "pe_stored_vs_ttm_pct": -1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "STARCEMENT",
+   "name": "Star Cement Ltd",
+   "market_cap": 6345.58,
+   "pe": 19.1,
+   "pb": 1.95,
+   "roe": 10.22,
+   "roce": 13.29,
+   "dividend_yield": 1.27,
+   "debt_to_equity": 0.21,
+   "sales_cagr": 17.03,
+   "profit_cagr": 16.02,
+   "operating_margin": 13.56,
+   "return_1y": -27.87,
+   "ret_3m": -13.3,
+   "ret_6m": -25.06,
+   "pct_from_high": 35.36,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "6,346",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 338.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.77,
+   "pe_stored_vs_ttm_pct": 1.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "BIRLACORPN",
+   "name": "Birla Corporation Ltd",
+   "market_cap": 6279.39,
+   "pe": 12.83,
+   "pb": 0.84,
+   "roe": 6.58,
+   "roce": 7.78,
+   "dividend_yield": 1.53,
+   "debt_to_equity": 0.38,
+   "sales_cagr": 7.31,
+   "profit_cagr": -2.42,
+   "operating_margin": 9.17,
+   "return_1y": -23.61,
+   "ret_3m": 0.76,
+   "ret_6m": -17.01,
+   "pct_from_high": 27.12,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "6,279",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 500.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.54,
+   "pe_stored_vs_ttm_pct": 2.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.9,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "PRSMJOHNSN",
+   "name": "Prism Johnson Ltd",
+   "market_cap": 5036.08,
+   "pe": 21.04,
+   "pb": 2.74,
+   "roe": 9.71,
+   "roce": 12.59,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 5.73,
+   "profit_cagr": -15.7,
+   "operating_margin": 3.61,
+   "return_1y": -23.48,
+   "ret_3m": -11.73,
+   "ret_6m": -15.13,
+   "pct_from_high": 35.78,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "5,036",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 239.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.04,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "HEIDELBERG",
+   "name": "HeidelbergCement India Ltd",
+   "market_cap": 2605.55,
+   "pe": 24.32,
+   "pb": 2.09,
+   "roe": 8.58,
+   "roce": 10.95,
+   "dividend_yield": 6.08,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 1.94,
+   "profit_cagr": -15.71,
+   "operating_margin": 6.92,
+   "return_1y": -33.78,
+   "ret_3m": -20.6,
+   "ret_6m": -23.89,
+   "pct_from_high": 36.48,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "2,606",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 108.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.1,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "MANGLMCEM",
+   "name": "Mangalam Cement Ltd",
+   "market_cap": 2504.86,
+   "pe": 25.48,
+   "pb": 2.6,
+   "roe": 10.21,
+   "roce": 8.99,
+   "dividend_yield": 0.17,
+   "debt_to_equity": 0.96,
+   "sales_cagr": 6.26,
+   "profit_cagr": 3.42,
+   "operating_margin": 8.23,
+   "return_1y": 24.77,
+   "ret_3m": -8.27,
+   "ret_6m": 11.8,
+   "pct_from_high": 18.63,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "2,505",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 102.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.54,
+   "pe_stored_vs_ttm_pct": 3.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.4,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "ORIENTCEM",
+   "name": "Orient Cement Ltd",
+   "market_cap": 2287.57,
+   "pe": 12.69,
+   "pb": 1.09,
+   "roe": 8.55,
+   "roce": 10.04,
+   "dividend_yield": 0.45,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 3.75,
+   "profit_cagr": 9.53,
+   "operating_margin": 10.68,
+   "return_1y": -27.2,
+   "ret_3m": -5.84,
+   "ret_6m": -8.97,
+   "pct_from_high": 38.14,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "2,288",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 192.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.9,
+   "pe_stored_vs_ttm_pct": 6.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "UDAICEMENT",
+   "name": "Udaipur Cement Works Ltd",
+   "market_cap": 2028.59,
+   "pe": 201.06,
+   "pb": 2.53,
+   "roe": 1.26,
+   "roce": 5.99,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.02,
+   "sales_cagr": 16.51,
+   "profit_cagr": -8.25,
+   "operating_margin": 9.42,
+   "return_1y": -1.66,
+   "ret_3m": 20.31,
+   "ret_6m": null,
+   "pct_from_high": 3.65,
+   "sector": "Construction Materials",
+   "market_cap_text": "2,029",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 14.85,
+   "ttm_quarters": [
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
+   "pe_ttm": 136.61,
+   "pe_stored_vs_ttm_pct": 47.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "KCP",
+   "name": "KCP Ltd",
+   "market_cap": 1894.94,
+   "pe": 11.16,
+   "pb": 1.07,
+   "roe": 9.62,
+   "roce": 9.89,
+   "dividend_yield": 0.68,
+   "debt_to_equity": 0.43,
+   "sales_cagr": 8.49,
+   "profit_cagr": 1.28,
+   "operating_margin": 9.62,
+   "return_1y": -19.52,
+   "ret_3m": -6.28,
+   "ret_6m": -10.76,
+   "pct_from_high": 21.81,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "1,895",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 177.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.7,
+   "pe_stored_vs_ttm_pct": 4.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "SAGCEM",
+   "name": "Sagar Cements Ltd",
+   "market_cap": 1777.64,
+   "pe": null,
+   "pb": 1.11,
+   "roe": -2.27,
+   "roce": 0.15,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.07,
+   "sales_cagr": 14.08,
+   "profit_cagr": null,
+   "operating_margin": 0.18,
+   "return_1y": -35.03,
+   "ret_3m": -5.63,
+   "ret_6m": -17.61,
+   "pct_from_high": 40.35,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "1,778",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "SANGHIIND",
+   "name": "Sanghi Industries Ltd",
+   "market_cap": 1288.79,
+   "pe": null,
+   "pb": 2.1,
+   "roe": -100.88,
+   "roce": -7.02,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 1.77,
+   "profit_cagr": null,
+   "operating_margin": -20.55,
+   "return_1y": -15.94,
+   "ret_3m": -25.06,
+   "ret_6m": -22.13,
+   "pct_from_high": 27.65,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "1,289",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": -424.25,
+   "ttm_quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "SHREDIGCEM",
+   "name": "Shree Digvijay Cement Coltd",
+   "market_cap": 855.53,
+   "pe": null,
+   "pb": 2.42,
+   "roe": -2.49,
+   "roce": 2.49,
+   "dividend_yield": 1.73,
+   "debt_to_equity": 1.4,
+   "sales_cagr": 8.3,
+   "profit_cagr": -14.28,
+   "operating_margin": 1.97,
+   "return_1y": -38.05,
+   "ret_3m": -19.13,
+   "ret_6m": -19.78,
+   "pct_from_high": 36.88,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "856",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": -8.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "NCLIND",
+   "name": "NCL Industries Ltd",
+   "market_cap": 756.37,
+   "pe": 6.48,
+   "pb": 0.79,
+   "roe": 13.16,
+   "roce": 10.5,
+   "dividend_yield": 2.09,
+   "debt_to_equity": 0.26,
+   "sales_cagr": 0.55,
+   "profit_cagr": -8.09,
+   "operating_margin": 8.81,
+   "return_1y": -15.67,
+   "ret_3m": -2.22,
+   "ret_6m": -13.91,
+   "pct_from_high": 21.49,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "756",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 116.67,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.48,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "DECCANCE",
+   "name": "Deccan Cements Ltd",
+   "market_cap": 708.78,
+   "pe": null,
+   "pb": 0.86,
+   "roe": -2.25,
+   "roce": 2.59,
+   "dividend_yield": 0.1,
+   "debt_to_equity": 0.8,
+   "sales_cagr": 20.61,
+   "profit_cagr": 280.05,
+   "operating_margin": 3.16,
+   "return_1y": -33.1,
+   "ret_3m": -12.16,
+   "ret_6m": -11.94,
+   "pct_from_high": 37.28,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "709",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": -18.44,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "VISAKAIND",
+   "name": "Visaka Industries Ltd",
+   "market_cap": 684.67,
+   "pe": 4.13,
+   "pb": 0.74,
+   "roe": 17.82,
+   "roce": 22.79,
+   "dividend_yield": 2.78,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 7.91,
+   "profit_cagr": -5.06,
+   "operating_margin": 7.91,
+   "return_1y": 22.1,
+   "ret_3m": -12.88,
+   "ret_6m": 1.85,
+   "pct_from_high": 24.05,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "685",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 165.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.13,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "SAURASHCEM",
+   "name": "Saurashtra Cement Ltd",
+   "market_cap": 537.53,
+   "pe": 57.4,
+   "pb": 0.54,
+   "roe": 0.93,
+   "roce": 0.74,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": 19.85,
+   "profit_cagr": -27.56,
+   "operating_margin": 0.5,
+   "return_1y": -42.19,
+   "ret_3m": -10.92,
+   "ret_6m": -21.61,
+   "pct_from_high": 43.49,
+   "sector": "Construction Materials",
+   "market_cap_text": "538",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": 8.99,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 59.79,
+   "pe_stored_vs_ttm_pct": -4.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "BIGBLOC",
+   "name": "Bigbloc Construction Ltd",
+   "market_cap": 453.05,
+   "pe": 461.57,
+   "pb": 3.37,
+   "roe": 0.73,
+   "roce": 4.48,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.49,
+   "sales_cagr": 22.49,
+   "profit_cagr": null,
+   "operating_margin": 3.51,
+   "return_1y": -49.1,
+   "ret_3m": -23.35,
+   "ret_6m": -35.51,
+   "pct_from_high": 59.98,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "453",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "SHIVACEM",
+   "name": "Shiva Cement Ltd",
+   "market_cap": 378.17,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 0.47,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 68.13,
+   "profit_cagr": 40.63,
+   "operating_margin": 1.6,
+   "return_1y": null,
+   "ret_3m": -19.0,
+   "ret_6m": null,
+   "pct_from_high": 48.41,
+   "sector": "Construction Materials",
+   "market_cap_text": "378",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "ACL",
+   "name": "Andhra Cements Ltd",
+   "market_cap": 353.87,
+   "pe": null,
+   "pb": 20.82,
+   "roe": -362.81,
+   "roce": -4.38,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 71.7,
+   "sales_cagr": 436.02,
+   "profit_cagr": -20.01,
+   "operating_margin": -8.58,
+   "return_1y": -49.29,
+   "ret_3m": -12.69,
+   "ret_6m": -30.51,
+   "pct_from_high": 49.49,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "354",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "APCL",
+   "name": "Anjani Portland Cement Ltd",
+   "market_cap": 244.98,
+   "pe": null,
+   "pb": 0.67,
+   "roe": -8.5,
+   "roce": -1.5,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.74,
+   "sales_cagr": -13.18,
+   "profit_cagr": null,
+   "operating_margin": -2.81,
+   "return_1y": -32.82,
+   "ret_3m": -16.1,
+   "ret_6m": -23.97,
+   "pct_from_high": 43.66,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "245",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "UCL",
+   "name": "Ushanti Colour Chem Ltd",
+   "market_cap": 179.35,
+   "pe": 115.03,
+   "pb": 5.61,
+   "roe": 4.87,
+   "roce": 10.75,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.13,
+   "sales_cagr": 77.95,
+   "profit_cagr": null,
+   "operating_margin": 4.38,
+   "return_1y": null,
+   "ret_3m": -41.04,
+   "ret_6m": -14.26,
+   "pct_from_high": 50.33,
+   "sector": "Construction Materials",
+   "market_cap_text": "179",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "SKCIL",
+   "name": "Shri Keshav Cements & Infra Ltd",
+   "market_cap": 140.5,
+   "pe": null,
+   "pb": 2.09,
+   "roe": -32.47,
+   "roce": 3.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 3.18,
+   "sales_cagr": 14.93,
+   "profit_cagr": -5.0,
+   "operating_margin": 5.67,
+   "return_1y": null,
+   "ret_3m": -5.49,
+   "ret_6m": -38.73,
+   "pct_from_high": 63.36,
+   "sector": "Construction Materials",
+   "market_cap_text": "140",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "539620",
+   "name": "Kanoria Energy & Infrastructure Ltd",
+   "market_cap": 138.63,
+   "pe": null,
+   "pb": 1.52,
+   "roe": -1.7,
+   "roce": 7.66,
+   "dividend_yield": 0.31,
+   "debt_to_equity": 1.17,
+   "sales_cagr": 0.16,
+   "profit_cagr": -42.46,
+   "operating_margin": 6.42,
+   "return_1y": -21.01,
+   "ret_3m": -3.2,
+   "ret_6m": 0.55,
+   "pct_from_high": 25.66,
+   "sector": "Construction Materials",
+   "market_cap_text": "139",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "530977",
+   "name": "Shri Keshav Cements & Infra Ltd",
+   "market_cap": 134.83,
+   "pe": null,
+   "pb": 1.81,
+   "roe": -32.47,
+   "roce": 3.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 3.18,
+   "sales_cagr": 14.93,
+   "profit_cagr": -5.0,
+   "operating_margin": 5.67,
+   "return_1y": -58.33,
+   "ret_3m": -17.87,
+   "ret_6m": -48.53,
+   "pct_from_high": 64.83,
+   "sector": "Construction Materials",
+   "market_cap_text": "135",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": null,
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": null,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "500322",
+   "name": "Panyam Cements & Mineral Inds Ltd",
+   "market_cap": 81.01,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 1.56,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 115.18,
+   "profit_cagr": 12.75,
+   "operating_margin": 0.0,
+   "return_1y": -30.15,
+   "ret_3m": -17.2,
+   "ret_6m": -19.21,
+   "pct_from_high": 32.62,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "81",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "BVCL",
+   "name": "Barak Valley Cements Ltd",
+   "market_cap": 78.86,
+   "pe": 20.21,
+   "pb": 0.64,
+   "roe": 3.15,
+   "roce": 7.32,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.27,
+   "sales_cagr": 7.63,
+   "profit_cagr": -29.1,
+   "operating_margin": 4.77,
+   "return_1y": -16.0,
+   "ret_3m": -11.62,
+   "ret_6m": -13.94,
+   "pct_from_high": 35.07,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "79",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "KAKATCEM",
+   "name": "Kakatiya Cement Sugar & Industries Ltd",
+   "market_cap": 73.07,
+   "pe": null,
+   "pb": 0.4,
+   "roe": -14.89,
+   "roce": -13.8,
+   "dividend_yield": 3.19,
+   "debt_to_equity": 0.11,
+   "sales_cagr": -8.48,
+   "profit_cagr": null,
+   "operating_margin": -23.98,
+   "return_1y": -34.32,
+   "ret_3m": -21.4,
+   "ret_6m": -30.37,
+   "pct_from_high": 41.87,
+   "sector": "Cement & Cement Products",
+   "market_cap_text": "73",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
+  },
+  {
+   "symbol": "530265",
+   "name": "Sainik Finance & Industries Ltd",
+   "market_cap": 40.78,
+   "pe": 8.7,
+   "pb": 0.83,
+   "roe": 9.55,
+   "roce": 11.69,
+   "dividend_yield": 1.33,
+   "debt_to_equity": null,
+   "sales_cagr": -4.08,
+   "profit_cagr": null,
+   "operating_margin": 92.25,
+   "return_1y": 11.21,
+   "ret_3m": 8.99,
+   "ret_6m": -6.33,
+   "pct_from_high": 21.88,
+   "sector": "Construction Materials",
+   "market_cap_text": "41",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "502133",
+   "name": "Hemadri Cements Ltd",
+   "market_cap": 33.94,
+   "pe": null,
+   "pb": 1.2,
+   "roe": -18.02,
+   "roce": -2.0,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": -37.7,
+   "profit_cagr": null,
+   "operating_margin": -6.56,
+   "return_1y": -32.14,
+   "ret_3m": 8.95,
+   "ret_6m": -25.58,
+   "pct_from_high": 40.76,
+   "sector": "Construction Materials",
+   "market_cap_text": "34",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "531797",
+   "name": "Scan Projects Ltd",
+   "market_cap": 33.73,
+   "pe": 42.04,
+   "pb": 4.79,
+   "roe": 11.41,
+   "roce": 14.83,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 38.85,
+   "profit_cagr": 87.78,
+   "operating_margin": 6.52,
+   "return_1y": 34.09,
+   "ret_3m": -4.6,
+   "ret_6m": -12.31,
+   "pct_from_high": 16.71,
+   "sector": "Construction Materials",
+   "market_cap_text": "34",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "518011",
+   "name": "Keerthi Industries Ltd",
+   "market_cap": 31.64,
+   "pe": null,
+   "pb": 2.64,
+   "roe": -89.75,
+   "roce": -46.62,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.8,
+   "sales_cagr": -16.62,
+   "profit_cagr": null,
+   "operating_margin": -37.25,
+   "return_1y": -46.28,
+   "ret_3m": -8.53,
+   "ret_6m": -19.18,
+   "pct_from_high": 47.37,
+   "sector": "Construction Materials",
+   "market_cap_text": "32",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "518053",
+   "name": "Sri Chakra Cement Ltd",
+   "market_cap": 22.22,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -63.74,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -28.86,
+   "return_1y": -51.74,
+   "ret_3m": -17.03,
+   "ret_6m": -39.97,
+   "pct_from_high": 66.43,
+   "sector": "Construction Materials",
+   "market_cap_text": "22",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "BURNPUR",
+   "name": "Burnpur Cement Ltd",
+   "market_cap": 17.23,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 0.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -100.0,
+   "profit_cagr": 0.01,
+   "operating_margin": -92594.44,
+   "return_1y": null,
+   "ret_3m": -36.46,
+   "ret_6m": null,
+   "pct_from_high": 59.21,
+   "sector": "Construction Materials",
+   "market_cap_text": "17",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "531444",
+   "name": "Vardhman Concrete Ltd",
+   "market_cap": 3.65,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 4.96,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 5.92,
+   "profit_cagr": -19.71,
+   "operating_margin": -1155.97,
+   "return_1y": -51.93,
+   "ret_3m": -30.33,
+   "ret_6m": null,
+   "pct_from_high": 53.93,
+   "sector": "Construction Materials",
+   "market_cap_text": "4",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  },
+  {
+   "symbol": "526941",
+   "name": "Vaishno Cement Co Ltd",
+   "market_cap": 2.77,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -179.32,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": -0.19,
+   "operating_margin": -248250.0,
+   "return_1y": null,
+   "ret_3m": 31.85,
+   "ret_6m": -12.1,
+   "pct_from_high": 57.0,
+   "sector": "Construction Materials",
+   "market_cap_text": "3",
+   "cls_macro": "Commodities",
+   "cls_sector": "Construction Materials",
+   "nse_sector": "Commodities",
+   "cls_industry": "Cement & Cement Products",
+   "nse_industry": "Cement & Cement Products",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Cement & Cement Products"
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ULTRACEMCO",
+   "name": "UltraTech Cement Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    19606.9,
+    21829.7,
+    25799.5,
+    24648.2,
+    23295.1
+   ],
+   "operating_profit": [
+    3094.3,
+    3915.2,
+    5600.3,
+    5015.4,
+    3721.3
+   ],
+   "net_profit": [
+    1231.6,
+    1725.4,
+    2982.8,
+    2599.3,
+    1493.8
+   ],
+   "other_income": [
+    174.1,
+    135.6,
+    87.6,
+    130.3,
+    110.9
+   ],
+   "total_income": [
+    19781.1,
+    21965.3,
+    25887.0,
+    24778.5,
+    23406.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.8,
+   "revenue_qoq_pct": -5.5,
+   "net_profit_yoy_pct": 21.3,
+   "op_margin_pct": [
+    15.8,
+    17.9,
+    21.7,
+    20.3,
+    16.0
+   ],
+   "revenue_text": [
+    "19,607",
+    "21,830",
+    "25,799",
+    "24,648",
+    "23,295"
+   ],
+   "net_profit_text": [
+    "1,232",
+    "1,725",
+    "2,983",
+    "2,599",
+    "1,494"
+   ],
+   "other_income_text": [
+    "174",
+    "136",
+    "88",
+    "130",
+    "111"
+   ],
+   "total_income_text": [
+    "19,781",
+    "21,965",
+    "25,887",
+    "24,778",
+    "23,406"
+   ],
+   "total_income_yoy_pct": 18.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    52599,
+    63240,
+    70908,
+    75955,
+    88512
+   ],
+   "net_profit_yearly": [
+    7344,
+    5073,
+    7005,
+    6039,
+    8166
+   ],
+   "revenue_cagr_4y_pct": 13.9,
+   "ttm_net_profit": 8801.21,
+   "pe_ttm": 40.36
+  },
+  {
+   "symbol": "GRASIM",
+   "name": "Grasim Industries Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    39899.6,
+    44312.0,
+    51101.1,
+    48716.2,
+    50105.2
+   ],
+   "operating_profit": [
+    4871.7,
+    5949.4,
+    7783.1,
+    7772.3,
+    6179.5
+   ],
+   "net_profit": [
+    553.5,
+    1036.6,
+    1957.7,
+    2145.9,
+    -234.1
+   ],
+   "other_income": [
+    345.3,
+    265.2,
+    227.5,
+    305.1,
+    333.6
+   ],
+   "total_income": [
+    40244.8,
+    44577.2,
+    51328.7,
+    49021.3,
+    50438.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.6,
+   "revenue_qoq_pct": 2.9,
+   "net_profit_yoy_pct": -142.3,
+   "op_margin_pct": [
+    12.2,
+    13.4,
+    15.2,
+    16.0,
+    12.3
+   ],
+   "revenue_text": [
+    "39,900",
+    "44,312",
+    "51,101",
+    "48,716",
+    "50,105"
+   ],
+   "net_profit_text": [
+    "553",
+    "1,037",
+    "1,958",
+    "2,146",
+    "−234"
+   ],
+   "other_income_text": [
+    "345",
+    "265",
+    "228",
+    "305",
+    "334"
+   ],
+   "total_income_text": [
+    "40,245",
+    "44,577",
+    "51,329",
+    "49,021",
+    "50,439"
+   ],
+   "total_income_yoy_pct": 25.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    95701,
+    117627,
+    130978,
+    148478,
+    175431
+   ],
+   "net_profit_yearly": [
+    7550,
+    6827,
+    5624,
+    3706,
+    4966
+   ],
+   "revenue_cagr_4y_pct": 16.4,
+   "ttm_net_profit": 4906.16,
+   "pe_ttm": 43.11
+  },
+  {
+   "symbol": "AMBUJACEM",
+   "name": "Ambuja Cements Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9174.5,
+    10276.6,
+    10915.5,
+    9500.0,
+    9197.0
+   ],
+   "operating_profit": [
+    1760.9,
+    1353.1,
+    1463.9,
+    1589.0,
+    1271.0
+   ],
+   "net_profit": [
+    1765.7,
+    203.7,
+    1830.2,
+    577.0,
+    193.0
+   ],
+   "other_income": [
+    257.0,
+    87.3,
+    233.9,
+    169.0,
+    58.0
+   ],
+   "total_income": [
+    9431.5,
+    10364.0,
+    11149.4,
+    9669.0,
+    9255.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.2,
+   "revenue_qoq_pct": -3.2,
+   "net_profit_yoy_pct": -89.1,
+   "op_margin_pct": [
+    19.2,
+    13.2,
+    13.4,
+    16.7,
+    13.8
+   ],
+   "revenue_text": [
+    "9,174",
+    "10,277",
+    "10,915",
+    "9,500",
+    "9,197"
+   ],
+   "net_profit_text": [
+    "1,766",
+    "204",
+    "1,830",
+    "577",
+    "193"
+   ],
+   "other_income_text": [
+    "257",
+    "87",
+    "234",
+    "169",
+    "58"
+   ],
+   "total_income_text": [
+    "9,432",
+    "10,364",
+    "11,149",
+    "9,669",
+    "9,255"
+   ],
+   "total_income_yoy_pct": -1.9,
+   "years": [
+    "FY23",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    30983,
+    38937,
+    33160,
+    35045,
+    40656
+   ],
+   "net_profit_yearly": [
+    1938,
+    2583,
+    3577,
+    4167,
+    4728
+   ],
+   "revenue_cagr_4y_pct": 7.0,
+   "ttm_net_profit": 2803.85,
+   "pe_ttm": 30.54
+  },
+  {
+   "symbol": "SHREECEM",
+   "name": "Shree Cement Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4761.1,
+    4800.5,
+    6101.0,
+    6233.1,
+    5896.5
+   ],
+   "operating_profit": [
+    974.0,
+    947.3,
+    1384.0,
+    1272.2,
+    1016.3
+   ],
+   "net_profit": [
+    308.5,
+    266.7,
+    525.7,
+    529.2,
+    261.8
+   ],
+   "other_income": [
+    178.9,
+    145.5,
+    101.2,
+    211.7,
+    112.5
+   ],
+   "total_income": [
+    4940.0,
+    4946.0,
+    6202.2,
+    6444.8,
+    6009.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.8,
+   "revenue_qoq_pct": -5.4,
+   "net_profit_yoy_pct": -15.1,
+   "op_margin_pct": [
+    20.5,
+    19.7,
+    22.7,
+    20.4,
+    17.2
+   ],
+   "revenue_text": [
+    "4,761",
+    "4,801",
+    "6,101",
+    "6,233",
+    "5,897"
+   ],
+   "net_profit_text": [
+    "309",
+    "267",
+    "526",
+    "529",
+    "262"
+   ],
+   "other_income_text": [
+    "179",
+    "146",
+    "101",
+    "212",
+    "112"
+   ],
+   "total_income_text": [
+    "4,940",
+    "4,946",
+    "6,202",
+    "6,445",
+    "6,009"
+   ],
+   "total_income_yoy_pct": 21.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15010,
+    17852,
+    20521,
+    19283,
+    20943
+   ],
+   "net_profit_yearly": [
+    2332,
+    1271,
+    2396,
+    1123,
+    1744
+   ],
+   "revenue_cagr_4y_pct": 8.7,
+   "ttm_net_profit": 1583.4,
+   "pe_ttm": 53.17
+  },
+  {
+   "symbol": "JKCEMENT",
+   "name": "JK Cement Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3019.2,
+    3463.1,
+    3887.5,
+    4031.7,
+    3733.4
+   ],
+   "operating_profit": [
+    446.6,
+    557.5,
+    682.5,
+    647.7,
+    507.4
+   ],
+   "net_profit": [
+    160.5,
+    174.6,
+    332.9,
+    277.5,
+    173.0
+   ],
+   "other_income": [
+    50.9,
+    45.9,
+    41.3,
+    39.2,
+    37.9
+   ],
+   "total_income": [
+    3070.1,
+    3509.0,
+    3928.8,
+    4071.0,
+    3771.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.7,
+   "revenue_qoq_pct": -7.4,
+   "net_profit_yoy_pct": 7.8,
+   "op_margin_pct": [
+    14.8,
+    16.1,
+    17.6,
+    16.1,
+    13.6
+   ],
+   "revenue_text": [
+    "3,019",
+    "3,463",
+    "3,888",
+    "4,032",
+    "3,733"
+   ],
+   "net_profit_text": [
+    "161",
+    "175",
+    "333",
+    "277",
+    "173"
+   ],
+   "other_income_text": [
+    "51",
+    "46",
+    "41",
+    "39",
+    "38"
+   ],
+   "total_income_text": [
+    "3,070",
+    "3,509",
+    "3,929",
+    "4,071",
+    "3,771"
+   ],
+   "total_income_yoy_pct": 22.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7991,
+    9720,
+    11556,
+    11879,
+    13722
+   ],
+   "net_profit_yearly": [
+    687,
+    426,
+    791,
+    861,
+    992
+   ],
+   "revenue_cagr_4y_pct": 14.5,
+   "ttm_net_profit": 958.0,
+   "pe_ttm": 40.7
+  },
+  {
+   "symbol": "DALBHARAT",
+   "name": "Dalmia Bharat Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3417.0,
+    3506.0,
+    4245.0,
+    3890.0,
+    3563.0
+   ],
+   "operating_profit": [
+    696.0,
+    602.0,
+    902.0,
+    805.0,
+    493.0
+   ],
+   "net_profit": [
+    236.0,
+    122.0,
+    387.0,
+    188.0,
+    -207.0
+   ],
+   "other_income": [
+    66.0,
+    62.0,
+    45.0,
+    139.0,
+    46.0
+   ],
+   "total_income": [
+    3483.0,
+    3568.0,
+    4290.0,
+    4029.0,
+    3609.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.3,
+   "revenue_qoq_pct": -8.4,
+   "net_profit_yoy_pct": -187.7,
+   "op_margin_pct": [
+    20.4,
+    17.2,
+    21.2,
+    20.7,
+    13.8
+   ],
+   "revenue_text": [
+    "3,417",
+    "3,506",
+    "4,245",
+    "3,890",
+    "3,563"
+   ],
+   "net_profit_text": [
+    "236",
+    "122",
+    "387",
+    "188",
+    "−207"
+   ],
+   "other_income_text": [
+    "66",
+    "62",
+    "45",
+    "139",
+    "46"
+   ],
+   "total_income_text": [
+    "3,483",
+    "3,568",
+    "4,290",
+    "4,029",
+    "3,609"
+   ],
+   "total_income_yoy_pct": 3.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    11286,
+    13540,
+    14691,
+    13980,
+    14804
+   ],
+   "net_profit_yearly": [
+    1144,
+    1035,
+    826,
+    683,
+    1139
+   ],
+   "revenue_cagr_4y_pct": 7.0,
+   "ttm_net_profit": 490.0,
+   "pe_ttm": 50.91
+  },
+  {
+   "symbol": "ACC",
+   "name": "ACC Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5931.7,
+    6483.0,
+    7146.2,
+    5808.0,
+    5689.0
+   ],
+   "operating_profit": [
+    845.7,
+    700.0,
+    626.5,
+    457.0,
+    401.0
+   ],
+   "net_profit": [
+    1119.2,
+    404.2,
+    238.2,
+    147.0,
+    93.0
+   ],
+   "other_income": [
+    223.7,
+    57.6,
+    52.3,
+    53.0,
+    107.0
+   ],
+   "total_income": [
+    6155.4,
+    6540.6,
+    7198.5,
+    5861.0,
+    5796.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -4.1,
+   "revenue_qoq_pct": -2.0,
+   "net_profit_yoy_pct": -91.7,
+   "op_margin_pct": [
+    14.3,
+    10.8,
+    8.8,
+    7.9,
+    7.0
+   ],
+   "revenue_text": [
+    "5,932",
+    "6,483",
+    "7,146",
+    "5,808",
+    "5,689"
+   ],
+   "net_profit_text": [
+    "1,119",
+    "404",
+    "238",
+    "147",
+    "93"
+   ],
+   "other_income_text": [
+    "224",
+    "58",
+    "52",
+    "53",
+    "107"
+   ],
+   "total_income_text": [
+    "6,155",
+    "6,541",
+    "7,199",
+    "5,861",
+    "5,796"
+   ],
+   "total_income_yoy_pct": -5.8,
+   "years": [
+    "FY23",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    17419,
+    22210,
+    19959,
+    21762,
+    25962
+   ],
+   "net_profit_yearly": [
+    649,
+    885,
+    2336,
+    2402,
+    2137
+   ],
+   "revenue_cagr_4y_pct": 10.5,
+   "ttm_net_profit": 882.46,
+   "pe_ttm": 23.62
+  },
+  {
+   "symbol": "RAMCOCEM",
+   "name": "The Ramco Cements Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2238.7,
+    2105.7,
+    2610.3,
+    2273.1,
+    2462.8
+   ],
+   "operating_profit": [
+    388.0,
+    279.8,
+    370.7,
+    306.4,
+    326.3
+   ],
+   "net_profit": [
+    77.3,
+    385.6,
+    150.7,
+    31.2,
+    40.4
+   ],
+   "other_income": [
+    6.5,
+    17.2,
+    11.8,
+    6.7,
+    7.0
+   ],
+   "total_income": [
+    2245.3,
+    2122.9,
+    2622.1,
+    2279.8,
+    2469.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.0,
+   "revenue_qoq_pct": 8.3,
+   "net_profit_yoy_pct": -47.7,
+   "op_margin_pct": [
+    17.3,
+    13.3,
+    14.2,
+    13.5,
+    13.3
+   ],
+   "revenue_text": [
+    "2,239",
+    "2,106",
+    "2,610",
+    "2,273",
+    "2,463"
+   ],
+   "net_profit_text": [
+    "77",
+    "386",
+    "151",
+    "31",
+    "40"
+   ],
+   "other_income_text": [
+    "7",
+    "17",
+    "12",
+    "7",
+    "7"
+   ],
+   "total_income_text": [
+    "2,245",
+    "2,123",
+    "2,622",
+    "2,280",
+    "2,470"
+   ],
+   "total_income_yoy_pct": 10.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6004,
+    8157,
+    9376,
+    8518,
+    9029
+   ],
+   "net_profit_yearly": [
+    881,
+    315,
+    360,
+    273,
+    699
+   ],
+   "revenue_cagr_4y_pct": 10.7,
+   "ttm_net_profit": 607.94,
+   "pe_ttm": 29.57
+  },
+  {
+   "symbol": "JSWCEMENT",
+   "name": "JSW Cement Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1436.4,
+    1621.2,
+    1895.0,
+    1896.4,
+    1912.2
+   ],
+   "operating_profit": [
+    267.5,
+    285.0,
+    365.1,
+    298.6,
+    277.8
+   ],
+   "net_profit": [
+    86.4,
+    142.1,
+    371.3,
+    160.6,
+    85.3
+   ],
+   "other_income": [
+    23.6,
+    86.1,
+    20.6,
+    73.8,
+    17.1
+   ],
+   "total_income": [
+    1460.1,
+    1707.4,
+    1915.6,
+    1970.2,
+    1929.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 33.1,
+   "revenue_qoq_pct": 0.8,
+   "net_profit_yoy_pct": -1.2,
+   "op_margin_pct": [
+    18.6,
+    17.6,
+    19.3,
+    15.7,
+    14.5
+   ],
+   "revenue_text": [
+    "1,436",
+    "1,621",
+    "1,895",
+    "1,896",
+    "1,912"
+   ],
+   "net_profit_text": [
+    "86",
+    "142",
+    "371",
+    "161",
+    "85"
+   ],
+   "other_income_text": [
+    "24",
+    "86",
+    "21",
+    "74",
+    "17"
+   ],
+   "total_income_text": [
+    "1,460",
+    "1,707",
+    "1,916",
+    "1,970",
+    "1,929"
+   ],
+   "total_income_yoy_pct": 32.1,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6512
+   ],
+   "net_profit_yearly": [
+    -756
+   ],
+   "ttm_net_profit": 759.41,
+   "pe_ttm": 22.09
+  },
+  {
+   "symbol": "NUVOCO",
+   "name": "Nuvoco Vistas Corporation Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2457.6,
+    2701.3,
+    3306.8,
+    3128.7,
+    2790.0
+   ],
+   "operating_profit": [
+    367.0,
+    383.7,
+    587.6,
+    568.2,
+    408.3
+   ],
+   "net_profit": [
+    36.4,
+    49.0,
+    140.7,
+    159.8,
+    65.3
+   ],
+   "other_income": [
+    3.9,
+    2.8,
+    2.6,
+    3.6,
+    2.8
+   ],
+   "total_income": [
+    2461.4,
+    2704.0,
+    3309.4,
+    3132.3,
+    2792.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.5,
+   "revenue_qoq_pct": -10.8,
+   "net_profit_yoy_pct": 79.2,
+   "op_margin_pct": [
+    14.9,
+    14.2,
+    17.8,
+    18.2,
+    14.6
+   ],
+   "revenue_text": [
+    "2,458",
+    "2,701",
+    "3,307",
+    "3,129",
+    "2,790"
+   ],
+   "net_profit_text": [
+    "36",
+    "49",
+    "141",
+    "160",
+    "65"
+   ],
+   "other_income_text": [
+    "4",
+    "3",
+    "3",
+    "4",
+    "3"
+   ],
+   "total_income_text": [
+    "2,461",
+    "2,704",
+    "3,309",
+    "3,132",
+    "2,793"
+   ],
+   "total_income_yoy_pct": 13.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    9318,
+    10586,
+    10733,
+    10357,
+    11338
+   ],
+   "net_profit_yearly": [
+    32,
+    16,
+    147,
+    22,
+    359
+   ],
+   "revenue_cagr_4y_pct": 5.0,
+   "ttm_net_profit": 414.8,
+   "pe_ttm": 28.28
+  },
+  {
+   "symbol": "INDIACEM",
+   "name": "The India Cements Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1117.0,
+    1114.3,
+    1228.7,
+    1019.4,
+    1142.0
+   ],
+   "operating_profit": [
+    81.1,
+    79.1,
+    153.1,
+    155.7,
+    144.3
+   ],
+   "net_profit": [
+    8.8,
+    -2.7,
+    59.5,
+    26.9,
+    38.8
+   ],
+   "other_income": [
+    29.0,
+    23.7,
+    25.9,
+    3.5,
+    3.7
+   ],
+   "total_income": [
+    1146.0,
+    1138.0,
+    1254.5,
+    1022.9,
+    1145.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 2.2,
+   "revenue_qoq_pct": 12.0,
+   "net_profit_yoy_pct": 340.6,
+   "op_margin_pct": [
+    7.3,
+    7.1,
+    12.5,
+    15.3,
+    12.6
+   ],
+   "revenue_text": [
+    "1,117",
+    "1,114",
+    "1,229",
+    "1,019",
+    "1,142"
+   ],
+   "net_profit_text": [
+    "9",
+    "−3",
+    "60",
+    "27",
+    "39"
+   ],
+   "other_income_text": [
+    "29",
+    "24",
+    "26",
+    "3",
+    "4"
+   ],
+   "total_income_text": [
+    "1,146",
+    "1,138",
+    "1,254",
+    "1,023",
+    "1,146"
+   ],
+   "total_income_yoy_pct": -0.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4858,
+    5608,
+    5112,
+    4149,
+    4485
+   ],
+   "net_profit_yearly": [
+    78,
+    -127,
+    -227,
+    -144,
+    -67
+   ],
+   "revenue_cagr_4y_pct": -2.0,
+   "ttm_net_profit": 122.5,
+   "pe_ttm": 66.6
+  },
+  {
+   "symbol": "JKLAKSHMI",
+   "name": "JK Lakshmi Cement Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1531.8,
+    1588.4,
+    1901.5,
+    1904.8,
+    1616.9
+   ],
+   "operating_profit": [
+    208.2,
+    205.2,
+    286.1,
+    258.7,
+    154.1
+   ],
+   "net_profit": [
+    80.9,
+    56.9,
+    124.1,
+    108.0,
+    20.6
+   ],
+   "other_income": [
+    22.7,
+    29.1,
+    38.2,
+    15.4,
+    10.0
+   ],
+   "total_income": [
+    1554.4,
+    1617.5,
+    1939.8,
+    1920.2,
+    1626.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.6,
+   "revenue_qoq_pct": -15.1,
+   "net_profit_yoy_pct": -74.6,
+   "op_margin_pct": [
+    13.6,
+    12.9,
+    15.0,
+    13.6,
+    9.5
+   ],
+   "revenue_text": [
+    "1,532",
+    "1,588",
+    "1,902",
+    "1,905",
+    "1,617"
+   ],
+   "net_profit_text": [
+    "81",
+    "57",
+    "124",
+    "108",
+    "21"
+   ],
+   "other_income_text": [
+    "23",
+    "29",
+    "38",
+    "15",
+    "10"
+   ],
+   "total_income_text": [
+    "1,554",
+    "1,618",
+    "1,940",
+    "1,920",
+    "1,627"
+   ],
+   "total_income_yoy_pct": 4.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5420,
+    6452,
+    6788,
+    6193,
+    6763
+   ],
+   "net_profit_yearly": [
+    464,
+    359,
+    472,
+    299,
+    412
+   ],
+   "revenue_cagr_4y_pct": 5.7,
+   "ttm_net_profit": 309.55,
+   "pe_ttm": 22.05
+  },
+  {
+   "symbol": "STARCEMENT",
+   "name": "Star Cement Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    810.9,
+    880.0,
+    1173.5,
+    942.9,
+    831.0
+   ],
+   "operating_profit": [
+    190.2,
+    202.5,
+    315.1,
+    194.5,
+    153.4
+   ],
+   "net_profit": [
+    72.0,
+    74.9,
+    148.1,
+    74.7,
+    40.4
+   ],
+   "other_income": [
+    3.5,
+    4.9,
+    9.1,
+    8.2,
+    10.8
+   ],
+   "total_income": [
+    814.4,
+    884.9,
+    1182.7,
+    951.1,
+    841.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 2.5,
+   "revenue_qoq_pct": -11.9,
+   "net_profit_yoy_pct": -43.8,
+   "op_margin_pct": [
+    23.5,
+    23.0,
+    26.8,
+    20.6,
+    18.5
+   ],
+   "revenue_text": [
+    "811",
+    "880",
+    "1,174",
+    "943",
+    "831"
+   ],
+   "net_profit_text": [
+    "72",
+    "75",
+    "148",
+    "75",
+    "40"
+   ],
+   "other_income_text": [
+    "3",
+    "5",
+    "9",
+    "8",
+    "11"
+   ],
+   "total_income_text": [
+    "814",
+    "885",
+    "1,183",
+    "951",
+    "842"
+   ],
+   "total_income_yoy_pct": 3.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2222,
+    2705,
+    2911,
+    3163,
+    3776
+   ],
+   "net_profit_yearly": [
+    247,
+    248,
+    295,
+    169,
+    393
+   ],
+   "revenue_cagr_4y_pct": 14.2,
+   "ttm_net_profit": 338.16,
+   "pe_ttm": 18.77
+  },
+  {
+   "symbol": "BIRLACORPN",
+   "name": "Birla Corporation Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2206.5,
+    2158.7,
+    2836.1,
+    2646.4,
+    2415.4
+   ],
+   "operating_profit": [
+    304.9,
+    292.6,
+    510.3,
+    342.3,
+    227.8
+   ],
+   "net_profit": [
+    90.5,
+    52.8,
+    294.8,
+    115.7,
+    37.5
+   ],
+   "other_income": [
+    26.9,
+    19.1,
+    39.0,
+    23.0,
+    25.8
+   ],
+   "total_income": [
+    2233.4,
+    2177.9,
+    2875.1,
+    2669.4,
+    2441.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.5,
+   "revenue_qoq_pct": -8.7,
+   "net_profit_yoy_pct": -58.6,
+   "op_margin_pct": [
+    13.8,
+    13.6,
+    18.0,
+    12.9,
+    9.4
+   ],
+   "revenue_text": [
+    "2,207",
+    "2,159",
+    "2,836",
+    "2,646",
+    "2,415"
+   ],
+   "net_profit_text": [
+    "90",
+    "53",
+    "295",
+    "116",
+    "37"
+   ],
+   "other_income_text": [
+    "27",
+    "19",
+    "39",
+    "23",
+    "26"
+   ],
+   "total_income_text": [
+    "2,233",
+    "2,178",
+    "2,875",
+    "2,669",
+    "2,441"
+   ],
+   "total_income_yoy_pct": 9.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7461,
+    8682,
+    9663,
+    9214,
+    9656
+   ],
+   "net_profit_yearly": [
+    399,
+    40,
+    421,
+    295,
+    558
+   ],
+   "revenue_cagr_4y_pct": 6.7,
+   "ttm_net_profit": 500.74,
+   "pe_ttm": 12.54
+  },
+  {
+   "symbol": "PRSMJOHNSN",
+   "name": "Prism Johnson Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1855.1,
+    1844.0,
+    2110.4,
+    1835.2,
+    1867.8
+   ],
+   "operating_profit": [
+    186.2,
+    139.7,
+    174.8,
+    220.5,
+    194.3
+   ],
+   "net_profit": [
+    2.8,
+    61.1,
+    6.4,
+    104.2,
+    205.7
+   ],
+   "other_income": [
+    10.4,
+    6.4,
+    10.1,
+    22.1,
+    9.4
+   ],
+   "total_income": [
+    1865.5,
+    1850.4,
+    2120.5,
+    1857.3,
+    1877.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.7,
+   "revenue_qoq_pct": 1.8,
+   "net_profit_yoy_pct": 7220.3,
+   "op_margin_pct": [
+    10.0,
+    7.6,
+    8.3,
+    12.0,
+    10.4
+   ],
+   "revenue_text": [
+    "1,855",
+    "1,844",
+    "2,110",
+    "1,835",
+    "1,868"
+   ],
+   "net_profit_text": [
+    "3",
+    "61",
+    "6",
+    "104",
+    "206"
+   ],
+   "other_income_text": [
+    "10",
+    "6",
+    "10",
+    "22",
+    "9"
+   ],
+   "total_income_text": [
+    "1,865",
+    "1,850",
+    "2,120",
+    "1,857",
+    "1,877"
+   ],
+   "total_income_yoy_pct": 0.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6306,
+    7361,
+    7588,
+    7310,
+    7381
+   ],
+   "net_profit_yearly": [
+    92,
+    -54,
+    181,
+    80,
+    73
+   ],
+   "revenue_cagr_4y_pct": 4.0,
+   "ttm_net_profit": 239.4,
+   "pe_ttm": 21.04
+  },
+  {
+   "symbol": "HEIDELBERG",
+   "name": "HeidelbergCement India Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    511.7,
+    574.2,
+    646.2,
+    628.1,
+    567.8
+   ],
+   "operating_profit": [
+    57.5,
+    52.9,
+    87.9,
+    66.8,
+    48.2
+   ],
+   "net_profit": [
+    24.9,
+    15.6,
+    45.2,
+    30.6,
+    16.8
+   ],
+   "other_income": [
+    9.0,
+    6.0,
+    7.2,
+    6.3,
+    6.7
+   ],
+   "total_income": [
+    520.6,
+    580.2,
+    653.5,
+    634.4,
+    574.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.0,
+   "revenue_qoq_pct": -9.6,
+   "net_profit_yoy_pct": -32.7,
+   "op_margin_pct": [
+    11.2,
+    9.2,
+    13.6,
+    10.6,
+    8.5
+   ],
+   "revenue_text": [
+    "512",
+    "574",
+    "646",
+    "628",
+    "568"
+   ],
+   "net_profit_text": [
+    "25",
+    "16",
+    "45",
+    "31",
+    "17"
+   ],
+   "other_income_text": [
+    "9",
+    "6",
+    "7",
+    "6",
+    "7"
+   ],
+   "total_income_text": [
+    "521",
+    "580",
+    "653",
+    "634",
+    "574"
+   ],
+   "total_income_yoy_pct": 10.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2297,
+    2238,
+    2366,
+    2149,
+    2330
+   ],
+   "net_profit_yearly": [
+    252,
+    99,
+    168,
+    107,
+    134
+   ],
+   "revenue_cagr_4y_pct": 0.4,
+   "ttm_net_profit": 108.13,
+   "pe_ttm": 24.1
+  },
+  {
+   "symbol": "MANGLMCEM",
+   "name": "Mangalam Cement Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    394.9,
+    421.4,
+    490.4,
+    455.2,
+    433.4
+   ],
+   "operating_profit": [
+    42.7,
+    45.0,
+    54.0,
+    53.4,
+    40.5
+   ],
+   "net_profit": [
+    20.1,
+    11.3,
+    65.2,
+    18.1,
+    7.4
+   ],
+   "other_income": [
+    9.8,
+    7.3,
+    16.3,
+    10.6,
+    9.5
+   ],
+   "total_income": [
+    404.6,
+    428.7,
+    506.7,
+    465.8,
+    442.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.7,
+   "revenue_qoq_pct": -4.8,
+   "net_profit_yoy_pct": -63.2,
+   "op_margin_pct": [
+    10.8,
+    10.7,
+    11.0,
+    11.7,
+    9.4
+   ],
+   "revenue_text": [
+    "395",
+    "421",
+    "490",
+    "455",
+    "433"
+   ],
+   "net_profit_text": [
+    "20",
+    "11",
+    "65",
+    "18",
+    "7"
+   ],
+   "other_income_text": [
+    "10",
+    "7",
+    "16",
+    "11",
+    "9"
+   ],
+   "total_income_text": [
+    "405",
+    "429",
+    "507",
+    "466",
+    "443"
+   ],
+   "total_income_yoy_pct": 9.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1566,
+    1802,
+    1725,
+    1681,
+    1758
+   ],
+   "net_profit_yearly": [
+    78,
+    17,
+    60,
+    45,
+    129
+   ],
+   "revenue_cagr_4y_pct": 2.9,
+   "ttm_net_profit": 102.06,
+   "pe_ttm": 24.54
+  },
+  {
+   "symbol": "ORIENTCEM",
+   "name": "Orient Cement Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    643.3,
+    636.1,
+    647.2,
+    604.0,
+    565.0
+   ],
+   "operating_profit": [
+    165.4,
+    89.6,
+    107.8,
+    144.0,
+    75.0
+   ],
+   "net_profit": [
+    49.1,
+    27.8,
+    55.4,
+    77.0,
+    32.0
+   ],
+   "other_income": [
+    11.8,
+    2.9,
+    6.2,
+    5.0,
+    13.0
+   ],
+   "total_income": [
+    655.2,
+    639.0,
+    653.4,
+    609.0,
+    578.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -12.2,
+   "revenue_qoq_pct": -6.5,
+   "net_profit_yoy_pct": -34.8,
+   "op_margin_pct": [
+    25.7,
+    14.1,
+    16.7,
+    23.8,
+    13.3
+   ],
+   "revenue_text": [
+    "643",
+    "636",
+    "647",
+    "604",
+    "565"
+   ],
+   "net_profit_text": [
+    "49",
+    "28",
+    "55",
+    "77",
+    "32"
+   ],
+   "other_income_text": [
+    "12",
+    "3",
+    "6",
+    "5",
+    "13"
+   ],
+   "total_income_text": [
+    "655",
+    "639",
+    "653",
+    "609",
+    "578"
+   ],
+   "total_income_yoy_pct": -11.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2725,
+    2938,
+    3185,
+    2709,
+    2793
+   ],
+   "net_profit_yearly": [
+    263,
+    123,
+    175,
+    91,
+    338
+   ],
+   "revenue_cagr_4y_pct": 0.6,
+   "ttm_net_profit": 192.23,
+   "pe_ttm": 11.9
+  },
+  {
+   "symbol": "UDAICEMENT",
+   "name": "Udaipur Cement Works Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Mar 2024",
+    "Jun 2024",
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025"
+   ],
+   "revenue": [
+    348.4,
+    324.8,
+    294.1,
+    369.3,
+    484.2
+   ],
+   "operating_profit": [
+    60.9,
+    39.0,
+    27.5,
+    59.2,
+    109.4
+   ],
+   "net_profit": [
+    19.8,
+    -10.3,
+    -18.3,
+    3.9,
+    39.6
+   ],
+   "other_income": [
+    9.7,
+    1.1,
+    0.8,
+    1.3,
+    3.3
+   ],
+   "total_income": [
+    358.0,
+    326.0,
+    294.9,
+    370.7,
+    487.5
+   ],
+   "latest_quarter": "Mar 2025",
+   "revenue_yoy_pct": 39.0,
+   "revenue_qoq_pct": 31.1,
+   "net_profit_yoy_pct": 100.1,
+   "op_margin_pct": [
+    17.5,
+    12.0,
+    9.3,
+    16.0,
+    22.6
+   ],
+   "revenue_text": [
+    "348",
+    "325",
+    "294",
+    "369",
+    "484"
+   ],
+   "net_profit_text": [
+    "20",
+    "−10",
+    "−18",
+    "4",
+    "40"
+   ],
+   "other_income_text": [
+    "10",
+    "1",
+    "1",
+    "1",
+    "3"
+   ],
+   "total_income_text": [
+    "358",
+    "326",
+    "295",
+    "371",
+    "488"
+   ],
+   "total_income_yoy_pct": 36.2,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    735,
+    876,
+    1031,
+    1164,
+    1472
+   ],
+   "net_profit_yearly": [
+    55,
+    49,
+    36,
+    61,
+    10
+   ],
+   "revenue_cagr_4y_pct": 19.0,
+   "ttm_net_profit": 14.85,
+   "pe_ttm": 136.61
+  },
+  {
+   "symbol": "KCP",
+   "name": "KCP Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    601.5,
+    614.4,
+    683.8,
+    779.3,
+    873.0
+   ],
+   "operating_profit": [
+    82.2,
+    31.6,
+    117.7,
+    64.2,
+    61.7
+   ],
+   "net_profit": [
+    33.0,
+    15.5,
+    85.1,
+    36.8,
+    39.6
+   ],
+   "other_income": [
+    11.1,
+    25.1,
+    20.1,
+    26.8,
+    38.8
+   ],
+   "total_income": [
+    612.6,
+    639.5,
+    703.9,
+    806.2,
+    911.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 45.1,
+   "revenue_qoq_pct": 12.0,
+   "net_profit_yoy_pct": 20.0,
+   "op_margin_pct": [
+    13.7,
+    5.1,
+    17.2,
+    8.2,
+    7.1
+   ],
+   "revenue_text": [
+    "602",
+    "614",
+    "684",
+    "779",
+    "873"
+   ],
+   "net_profit_text": [
+    "33",
+    "15",
+    "85",
+    "37",
+    "40"
+   ],
+   "other_income_text": [
+    "11",
+    "25",
+    "20",
+    "27",
+    "39"
+   ],
+   "total_income_text": [
+    "613",
+    "639",
+    "704",
+    "806",
+    "912"
+   ],
+   "total_income_yoy_pct": 48.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2108,
+    2254,
+    2847,
+    2529,
+    2576
+   ],
+   "net_profit_yearly": [
+    188,
+    42,
+    189,
+    147,
+    197
+   ],
+   "revenue_cagr_4y_pct": 5.1,
+   "ttm_net_profit": 177.06,
+   "pe_ttm": 10.7
+  },
+  {
+   "symbol": "SAGCEM",
+   "name": "Sagar Cements Ltd",
+   "unit": "₹ Cr",
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SANGHIIND",
+   "name": "Sanghi Industries Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025"
+   ],
+   "revenue": [
+    259.0,
+    335.2,
+    245.4,
+    284.9,
+    275.0
+   ],
+   "operating_profit": [
+    30.3,
+    36.4,
+    25.4,
+    24.9,
+    22.8
+   ],
+   "net_profit": [
+    -97.0,
+    -116.9,
+    -75.4,
+    -116.5,
+    -115.4
+   ],
+   "other_income": [
+    4.2,
+    10.7,
+    2.4,
+    4.4,
+    8.6
+   ],
+   "total_income": [
+    263.1,
+    346.0,
+    247.7,
+    289.3,
+    283.6
+   ],
+   "latest_quarter": "Dec 2025",
+   "revenue_yoy_pct": 6.2,
+   "revenue_qoq_pct": -3.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    11.7,
+    10.9,
+    10.4,
+    8.7,
+    8.3
+   ],
+   "revenue_text": [
+    "259",
+    "335",
+    "245",
+    "285",
+    "275"
+   ],
+   "net_profit_text": [
+    "−97",
+    "−117",
+    "−75",
+    "−117",
+    "−115"
+   ],
+   "other_income_text": [
+    "4",
+    "11",
+    "2",
+    "4",
+    "9"
+   ],
+   "total_income_text": [
+    "263",
+    "346",
+    "248",
+    "289",
+    "284"
+   ],
+   "total_income_yoy_pct": 7.8,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    939,
+    1129,
+    928,
+    821,
+    969
+   ],
+   "net_profit_yearly": [
+    78,
+    41,
+    -326,
+    -449,
+    -498
+   ],
+   "revenue_cagr_4y_pct": 0.8,
+   "ttm_net_profit": -424.25,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SHREDIGCEM",
+   "name": "Shree Digvijay Cement Coltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    161.3,
+    183.3,
+    208.5,
+    337.3,
+    279.3
+   ],
+   "operating_profit": [
+    19.4,
+    2.4,
+    24.9,
+    29.2,
+    -1.8
+   ],
+   "net_profit": [
+    10.2,
+    -7.0,
+    7.9,
+    6.8,
+    -16.3
+   ],
+   "other_income": [
+    1.1,
+    1.4,
+    0.2,
+    1.1,
+    0.5
+   ],
+   "total_income": [
+    162.4,
+    184.7,
+    208.7,
+    338.4,
+    279.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 73.1,
+   "revenue_qoq_pct": -17.2,
+   "net_profit_yoy_pct": -259.3,
+   "op_margin_pct": [
+    12.0,
+    1.3,
+    11.9,
+    8.7,
+    -0.6
+   ],
+   "revenue_text": [
+    "161",
+    "183",
+    "208",
+    "337",
+    "279"
+   ],
+   "net_profit_text": [
+    "10",
+    "−7",
+    "8",
+    "7",
+    "−16"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "0",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "162",
+    "185",
+    "209",
+    "338",
+    "280"
+   ],
+   "total_income_yoy_pct": 72.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    629,
+    727,
+    792,
+    725,
+    749
+   ],
+   "net_profit_yearly": [
+    55,
+    58,
+    88,
+    25,
+    25
+   ],
+   "revenue_cagr_4y_pct": 4.5,
+   "ttm_net_profit": -8.5,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NCLIND",
+   "name": "NCL Industries Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    345.1,
+    343.0,
+    399.6,
+    343.7,
+    385.9
+   ],
+   "operating_profit": [
+    49.2,
+    36.1,
+    51.0,
+    39.6,
+    37.2
+   ],
+   "net_profit": [
+    19.9,
+    13.2,
+    42.0,
+    17.4,
+    20.0
+   ],
+   "other_income": [
+    7.7,
+    7.6,
+    11.9,
+    4.1,
+    4.8
+   ],
+   "total_income": [
+    352.7,
+    350.6,
+    411.5,
+    347.8,
+    390.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.8,
+   "revenue_qoq_pct": 12.3,
+   "net_profit_yoy_pct": 0.3,
+   "op_margin_pct": [
+    14.2,
+    10.5,
+    12.8,
+    11.5,
+    9.6
+   ],
+   "revenue_text": [
+    "345",
+    "343",
+    "400",
+    "344",
+    "386"
+   ],
+   "net_profit_text": [
+    "20",
+    "13",
+    "42",
+    "17",
+    "20"
+   ],
+   "other_income_text": [
+    "8",
+    "8",
+    "12",
+    "4",
+    "5"
+   ],
+   "total_income_text": [
+    "353",
+    "351",
+    "412",
+    "348",
+    "391"
+   ],
+   "total_income_yoy_pct": 10.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1633,
+    1610,
+    1871,
+    1411,
+    1422
+   ],
+   "net_profit_yearly": [
+    94,
+    44,
+    93,
+    25,
+    95
+   ],
+   "revenue_cagr_4y_pct": -3.4,
+   "ttm_net_profit": 116.67,
+   "pe_ttm": 6.48
+  },
+  {
+   "symbol": "DECCANCE",
+   "name": "Deccan Cements Ltd",
+   "unit": "₹ Cr",
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    140.3,
+    130.8,
+    213.9,
+    219.3,
+    221.7
+   ],
+   "operating_profit": [
+    20.1,
+    11.4,
+    17.2,
+    16.9,
+    21.9
+   ],
+   "net_profit": [
+    9.1,
+    -0.6,
+    4.7,
+    -7.4,
+    -15.2
+   ],
+   "other_income": [
+    2.3,
+    1.6,
+    1.0,
+    7.1,
+    1.3
+   ],
+   "total_income": [
+    142.6,
+    132.4,
+    214.9,
+    226.5,
+    223.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 58.0,
+   "revenue_qoq_pct": 1.1,
+   "net_profit_yoy_pct": -267.7,
+   "op_margin_pct": [
+    14.4,
+    8.7,
+    8.1,
+    7.7,
+    9.9
+   ],
+   "revenue_text": [
+    "140",
+    "131",
+    "214",
+    "219",
+    "222"
+   ],
+   "net_profit_text": [
+    "9",
+    "−1",
+    "5",
+    "−7",
+    "−15"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "1",
+    "7",
+    "1"
+   ],
+   "total_income_text": [
+    "143",
+    "132",
+    "215",
+    "226",
+    "223"
+   ],
+   "total_income_yoy_pct": 56.3,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    527,
+    636
+   ],
+   "net_profit_yearly": [
+    8,
+    29
+   ],
+   "ttm_net_profit": -18.44,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "45 listed companies, worth ₹9.39 lakh Cr. Reported profit fell 59% in Jul–Sep 2026, but that is mostly one-offs: without Grasim (which double-counts UltraTech) and the tax gains and charges at Ambuja, ACC and Dalmia, profit rose 13% on revenue +17.2%.",
+     "text": "Companies 45 31 with full data, 100% of value Total market value ₹9.39 lakh Cr Largest 5 hold 84% · 11 Dec 2026 Net profit, Jul–Sep 2026 −58.9% 21 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 27.9× Companies with a profit Median 1-year move −24.9% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Cement output grew in double digits again, UltraTech gained share, and one-offs pushed several makers' profits down.",
+     "text": "19 Oct UltraTech : volumes +13.8%, EBITDA per tonne i ₹974 (+₹60), profit +21%. UltraTech filing 26–29 Oct Ambuja and ACC profit −90% and −92% against year-ago tax gains; Dalmia a loss after a ₹339 Cr charge. 13 Nov Grasim : a loss after a ₹767 Cr charge on its Canadian pulp venture. 20 Nov Cement output +15.4% in October, the fourth straight month of double-digit growth. Office of the Economic Adviser via AIR"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make cement and related products (ready-mix concrete, putty, blocks).",
+     "text": "Cement is heavy and cheap to make but costly to move, so makers are regional. Profit per tonne depends on price, fuel (coal, pet coke), power and freight. Prices firm when the industry's capacity use i is high; new capacity keeps it in check. Who does what Company What it does UltraTech Cement Largest cement maker (Aditya Birla group) Grasim Industries Holding company of UltraTech; paints, fibres, chemicals Ambuja Cements Second-largest cement maker (Adani group) Shree Cement Cement in the north and east JK Cement Grey and white cement, putty Dalmia Bharat Cement in the east, south and north-east ACC Cement (Adani group, being merged into Ambuja) The Ramco Cements Cement in the south JSW Cement Cement and slag cement (JSW group) Nuvoco Vistas Corporation Cement and ready-mix (Nirma group) The India Cements Cement in the south (UltraTech subsidiary) JK Lakshmi Cement Cement in the north and west Star Cement Cement in the north-east Birla Corporation Cement in central India"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "UltraTech is 38% of the value and Grasim 23%; the top five are 84%.",
+     "text": "Where the profit went Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth UltraTech UltraTech Cement ₹3.59 lakh Cr +18.8% ₹1,494 Cr +21.3% Adani group (Ambuja, ACC) Ambuja Cements , ACC ₹1.13 lakh Cr −1.5% ₹286 Cr −90.1% Other large makers Shree Cement , JK Cement , The Ramco Cements , JSW Cement , Nuvoco Vistas Corporation ₹1.72 lakh Cr +20.7% ₹626 Cr −6.5% Dalmia Bharat Dalmia Bharat ₹0.26 lakh Cr +4.3% Loss ₹207 Cr Loss Grasim (holds UltraTech) Grasim Industries ₹2.15 lakh Cr +25.6% Loss ₹234 Cr Loss Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Cement & Cement Products 44 31 ₹9.39 lakh Cr +17.3% −58.9% 27.9× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Cement output rose 15.4% in October 2026; UltraTech's volumes rose 13.8% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Cement output (core industries) +15.4% Oct 2026 Fourth month of double-digit growth UltraTech domestic volumes 35.94 Mt +13.8% Jul–Sep 2026 Largest maker UltraTech capacity use i 71% Jul–Sep 2026 66% a year earlier UltraTech EBITDA per tonne i ₹974 Jul–Sep 2026 +₹60 ACC volumes 9.7 Mt Jul–Sep 2026 10.0 Mt a year earlier Sources: Office of the Economic Adviser ; UltraTech ( filing ), 19 Oct 2026; ACC, 27 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Makers earn price minus fuel, power and freight per tonne; the industry's operating margin was 13.4% against 14.9%.",
+     "text": "Price. Set regionally; rises when capacity use i is high. Fuel and power. Coal, pet coke and power are the largest costs. Freight. Road and rail costs to the market. Scale. UltraTech and the Adani group buy smaller rivals. One-off items i . Tax reversals and impairments move reported profit."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Cement output rose 15.4% in October and WPI was 12.29%.",
+     "text": "Indicator Latest Period What it means here Doc Cement output +15.4% Oct 2026 Demand Core industries WPI 12.29% Oct 2026 Fuel costs WPI Government finances 57.7% of capex budget used by October Apr–Oct 2026 Infrastructure demand Government finances Sources: Office of the Economic Adviser; CGA."
+    },
+    {
+     "key": "read",
+     "title": "How to read a cement maker",
+     "lead": "Read volume and EBITDA per tonne first; reported profit this quarter was driven by one-offs.",
+     "text": "Check What it tells you EBITDA per tonne i Price against cost Volume growth Market share Capacity use i Pricing power One-off items i Tax reversals, impairments Net debt Funding of new plants Median P/E here is 27.9×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "8 of 31 stocks are above their 50-day average and 3 trade within 10% of their 52-week high; the median stock is 33.5% below its high and moved −7.9% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 8 of 31 11 Dec 2026 Within 10% of 52-week high 3 of 31 11 Dec 2026 Median from 52-week high −33.5% Latest price Median 3-month move −7.9% Weekly closes Value-weighted 3 months +2.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will price rises cover fuel costs? UltraTech said October prices were above the Jul–Sep average, but ACC's kiln fuel cost rose to ₹1.81 per 1,000 kcal from ₹1.57.",
+     "text": "Supporting Pressuring Output +15.4% in October Fuel costs up UltraTech EBITDA per tonne +₹60 New capacity adds supply Capacity use 71% at UltraTech ACC and Dalmia margins down What would answer it: EBITDA per tonne in Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 31 companies that reported, revenue rose 17.3% and net profit fell 58.9%. Profit grew at 8 of 31; the median company's sales grew 11.8%.",
+     "text": "Companies reported 31 of 31 Jul–Sep 2026 Revenue +17.3% ₹1,22,565 Cr combined Operating profit +6.5% Margin 13.4% (was 14.9%) Net profit −58.9% ₹2,463 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY UltraTech Cement ₹23,295 Cr +18.8% +20.3% 16.0% ₹1,494 Cr +21.3% Grasim Industries ₹50,105 Cr +25.6% +26.8% 12.3% ₹−234 Cr −142.3% Ambuja Cements ₹9,197 Cr +0.2% −27.8% 13.8% ₹193 Cr −89.1% Shree Cement ₹5,897 Cr +23.9% +4.3% 17.2% ₹262 Cr −15.1% JK Cement ₹3,733 Cr +23.7% +13.6% 13.6% ₹173 Cr +7.8% Dalmia Bharat ₹3,563 Cr +4.3% −29.2% 13.8% ₹−207 Cr −187.7% ACC ₹5,689 Cr −4.1% −52.6% 7.0% ₹93 Cr −91.7% The Ramco Cements ₹2,463 Cr +10.0% −15.9% 13.2% ₹40 Cr −47.7% JSW Cement ₹1,912 Cr +33.1% +3.8% 14.5% ₹85 Cr −1.2% Nuvoco Vistas Corporation ₹2,790 Cr +13.5% +11.3% 14.6% ₹65 Cr +79.2% The India Cements ₹1,142 Cr +2.2% – 12.6% ₹39 Cr +340.6% JK Lakshmi Cement ₹1,617 Cr +5.6% – 9.5% ₹21 Cr −74.6% Star Cement ₹831 Cr +2.5% – 18.5% ₹40 Cr −43.8% Birla Corporation ₹2,415 Cr +9.5% – 9.4% ₹37 Cr −58.6% Prism Johnson ₹1,868 Cr +0.7% – 10.4% ₹206 Cr +7220.3% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 31 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. The largest 15 are shown. Reported totals include Grasim, which consolidates UltraTech, so UltraTech's profit is counted twice, and Grasim took a ₹767 Cr pulp charge. Without Grasim, profit fell 50%. Ambuja and ACC's year-ago quarters included tax reversals and Dalmia took a ₹339 Cr charge; without all four, profit rose 13%."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "UltraTech Cement is the largest at ₹3.59 lakh Cr, 38% of the group's value; the top five hold 84%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year UltraTech Cement Largest cement maker (Aditya Birla group) 3,59,361 40.9× 12.0% +18.8% +7.9% Grasim Industries Holding company of UltraTech 2,15,145 43.5× 4.6% +25.6% +14.3% Ambuja Cements Second-largest cement maker (Adani group) 90,435 32.6× 4.7% +0.2% −29.5% Shree Cement Cement in the north and east 85,836 54.6× 6.6% +23.9% −8.1% JK Cement Grey and white cement, putty 38,847 41.6× 13.0% +23.7% −6.7% Dalmia Bharat Cement in the east, south and north-east 26,072 54.9× 2.7% +4.3% −27.9% ACC Cement (Adani group, being merged into Ambuja) 22,074 25.3× 4.3% −4.1% −33.4% The Ramco Cements Cement in the south 18,160 30.9× 7.5% +10.0% −19.3% JSW Cement Cement and slag cement (JSW group) 16,887 22.3× 11.2% +33.1% +6.2% Nuvoco Vistas Corporation Cement and ready-mix (Nirma group) 12,754 30.4× 4.3% +13.5% +5.6% The India Cements Cement in the south (UltraTech subsidiary) 8,961 73.2× 1.2% +2.2% −30.2% JK Lakshmi Cement Cement in the north and west 6,722 21.7× 7.8% +5.6% −28.3% Star Cement Cement in the north-east 6,685 19.8× 10.2% +2.5% −24.3% Birla Corporation Cement in central India 6,141 12.3× 6.6% +9.5% −25.5% Prism Johnson None 5,164 21.6× 9.7% +0.7% −23.0% HeidelbergCement India None 2,664 24.6× 8.6% +11.0% −33.7% Mangalam Cement None 2,508 24.6× 10.2% +9.7% +14.2% Orient Cement None 2,459 12.8× 8.6% −12.2% −26.5% Udaipur Cement Works None 2,029 201.1× 1.3% +39.0% −1.7% KCP None 1,941 11.0× 9.6% +45.1% −17.2% Sagar Cements None 1,830 – -2.3% +17.2% −35.2% Sanghi Industries None 1,289 – -100.9% +6.2% −15.9% Shree Digvijay Cement Coltd None 860 – -2.5% +73.1% −38.0% NCL Industries None 768 6.6× 13.2% +11.8% −13.6% Visaka Industries None 713 4.4× 17.8% +22.8% +20.4% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 31 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. The largest 25 are shown; the Full report lists every one."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 11.7% (−1.37 pts in a year) and domestic institutions 18.4% (+1.41 pts); promoters hold 56.4%.",
+     "text": "Foreign institutions 11.7% −1.37 pts in a year Domestic institutions 18.4% +1.41 pts in a year Promoters 56.4% +0.16 pts in a year Over the year, foreign investors added most at Deccan Cements (+4.79 pts); cut most at JK Lakshmi Cement (−3.88 pts); domestic institutions added most at JSW Cement (+4.40 pts). Company Promoter Change Foreign Change Domestic Change UltraTech Cement 58.48% −0.75 pts 12.69% −3.13 pts 20.86% +4.21 pts Grasim Industries 45.20% +2.09 pts 17.09% +0.53 pts 15.25% −2.03 pts Ambuja Cements 67.33% −0.35 pts 5.66% −0.25 pts 19.35% −0.28 pts Shree Cement 62.55% 0.00 pts 8.45% −1.88 pts 16.48% +1.83 pts JK Cement 45.66% 0.00 pts 18.35% −0.23 pts 22.33% +0.59 pts Dalmia Bharat 55.84% 0.00 pts 7.42% −1.34 pts 18.91% +1.10 pts ACC 56.69% 0.00 pts 5.75% +0.70 pts 20.97% −1.58 pts The Ramco Cements 42.56% 0.00 pts 7.18% −0.97 pts 30.06% +1.57 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 31 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Government infrastructure spending and mining and freight rules shape this industry.",
+     "text": "Rule What it does Source Union Budget capital spending ₹12.2 lakh Cr in FY27; 57.7% used by October. Ministry of Finance; CGA State mineral levies Add cost per tonne in some states. State governments GST on cement Cut to 18% from 28% in September 2025. GST Council"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Fuel costs, new capacity and slower construction would show first.",
+     "text": "Risk The number that would show it early Fuel costs EBITDA per tonne New capacity Prices Construction slows Volumes Monsoon Seasonal volumes"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 45 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did cement profits fall? Mostly one-offs: without Grasim, Ambuja, ACC and Dalmia, profit rose 13%. How fast is cement demand growing? Output rose 15.4% in October 2026. What is EBITDA per tonne? Operating profit per tonne sold; UltraTech's was ₹974 in Jul–Sep 2026."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Office of the Economic Adviser (core industries) UltraTech results release, 19 Oct 2026, on NSE Company results for Jul–Sep 2026 (ACC 27 Oct, Dalmia 26 Oct, Ambuja 29 Oct, Grasim 13 Nov) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "One-offs. Reported −58.9%; adjusted +12.7%. Source: FinLit. Demand strong. Output +15.4%. Source: OEA. Leader gained. UltraTech volumes +13.8%. Source: UltraTech. Costs up. ACC kiln fuel ₹1.81 per 1,000 kcal against ₹1.57. Source: ACC. Valuations down. Median one-year return −24.9%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +17.3%, operating profit +6.5%, net profit −58.9% on a year earlier, across 31 companies; operating margin 13.4% against 14.9%.",
+     "text": "Revenue ₹1,22,565 Cr +17.3% YoY Operating profit ₹14,602 Cr +6.5% YoY Operating margin 13.4% was 14.9% Net profit ₹2,463 Cr −58.9% YoY Profit grew at 8 of 31 Year on year In a loss 11 of 31 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −1.3% and operating profit −22.0%. FinLit quarterly results data. Figures cover 31 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 31 companies side by side. ROE runs from -362.8% to 17.8%, median 5.6%; median P/E 27.9×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year UltraTech Cement 3,59,361 40.9× 4.89× 20.5× 12.0% 12.9% 0.39 19.2% 14.6% +7.9% Grasim Industries 2,15,145 43.5× 1.99× 15.8× 4.6% 4.1% 2.36 14.1% 18.1% +14.3% Ambuja Cements 90,435 32.6× 1.53× 14.9× 4.7% 2.9% 0.00 16.1% 7.0% −29.5% Shree Cement 85,836 54.6× 3.62× 16.8× 6.6% 9.3% 0.08 22.1% 9.2% −8.1% JK Cement 38,847 41.6× 5.42× 17.8× 13.0% 11.7% 1.01 17.3% 15.7% −6.7% Dalmia Bharat 26,072 54.9× 1.49× 12.9× 2.7% 3.7% 0.53 20.8% 7.1% −27.9% ACC 22,074 25.3× 1.08× 9.0× 4.3% 5.7% 0.00 11.4% 10.0% −33.4% The Ramco Cements 18,160 30.9× 2.32× 11.5× 7.5% 9.7% 0.49 15.9% 11.3% −19.3% JSW Cement 16,887 22.3× 2.49× 14.8× 11.2% 9.3% 0.65 19.0% – +6.2% Nuvoco Vistas Corporation 12,754 30.4× 1.32× 9.0× 4.3% 6.5% 0.54 16.4% – +5.6% The India Cements 8,961 73.2× 0.88× 18.8× 1.2% 2.1% 0.16 8.8% -0.1% −30.2% JK Lakshmi Cement 6,722 21.7× 1.70× 9.3× 7.8% 9.2% 0.67 14.9% 7.4% −28.3% Star Cement 6,685 19.8× 2.02× 8.2× 10.2% 13.3% 0.21 24.8% 17.0% −24.3% Birla Corporation 6,141 12.3× 0.81× 6.3× 6.6% 7.8% 0.38 15.1% 7.3% −25.5% Prism Johnson 5,164 21.6× 2.81× 6.3× 9.7% 12.6% 0.36 9.4% 5.7% −23.0% HeidelbergCement India 2,664 24.6× 2.11× 9.5× 8.6% 10.9% 0.00 12.3% 1.9% −33.7% Mangalam Cement 2,508 24.6× 2.51× 15.7× 10.2% 9.0% 0.96 12.3% 6.3% +14.2% Orient Cement 2,459 12.8× 1.09× 5.7× 8.6% 10.0% 0.02 19.5% 3.8% −26.5% Udaipur Cement Works 2,029 201.1× 2.53× 14.9× 1.3% 6.0% 2.02 16.0% 16.5% −1.7% KCP 1,941 11.0× 1.05× 6.9× 9.6% 9.9% 0.43 13.3% 8.5% −17.2% Sagar Cements 1,830 – 1.13× 13.9× -2.3% 0.1% 1.07 11.0% 14.1% −35.2% Sanghi Industries 1,289 – 2.10× 21.4× -100.9% -7.0% 0.00 6.9% 1.8% −15.9% Shree Digvijay Cement Coltd 860 – 2.42× 23.6× -2.5% 2.5% 1.40 9.4% 8.3% −38.0% NCL Industries 768 6.6× 0.79× 5.1× 13.2% 10.5% 0.26 13.4% 0.6% −13.6% Visaka Industries 713 4.4× 0.78× 3.3× 17.8% 22.8% 0.25 8.3% 7.9% +20.4% Deccan Cements 690 – 0.85× 14.8× -2.2% 2.6% 0.80 12.1% – −34.6% Saurashtra Cement 513 56.4× 0.53× 10.3× 0.9% 0.7% 0.17 3.1% 19.9% −50.0% Bigbloc Construction 453 461.6× 3.37× 22.7× 0.7% 4.5% 1.49 6.2% 22.5% −49.1% Shiva Cement 406 – – 41.5× – 0.5% – 3.1% 68.1% – Andhra Cements 341 – 21.42× 34.4× -362.8% -4.4% 71.70 3.6% 436.0% −47.5% Anjani Portland Cement 251 – 0.71× 23.5× -8.5% -1.5% 0.74 7.4% – −27.6% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 31 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 76% of the group's ₹4.61 lakh Cr of annual revenue, against 84% of its market value. Grasim Industries sells the most (38%).",
+     "text": "UltraTech is the largest; the Adani group (Ambuja, ACC) second; Shree, JK Cement, Dalmia, Ramco, JSW and Nuvoco follow. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Grasim Industries 1,75,431 38.0% 4,966 2.8% 4.1% 18.1% UltraTech Cement 88,512 19.2% 8,166 9.2% 12.9% 14.6% Ambuja Cements 40,656 8.8% 4,728 11.6% 2.9% 7.0% ACC 25,962 5.6% 2,137 8.2% 5.7% 10.0% Shree Cement 20,943 4.5% 1,744 8.3% 9.3% 9.2% Dalmia Bharat 14,804 3.2% 1,139 7.7% 3.7% 7.1% JK Cement 13,722 3.0% 992 7.2% 11.7% 15.7% Nuvoco Vistas Corporation 11,338 2.5% 359 3.2% 6.5% – Birla Corporation 9,656 2.1% 558 5.8% 7.8% 7.3% The Ramco Cements 9,029 2.0% 699 7.7% 9.7% 11.3% Prism Johnson 7,381 1.6% 148 2.0% 12.6% 5.7% JK Lakshmi Cement 6,763 1.5% 412 6.1% 9.2% 7.4% JSW Cement 6,512 1.4% −756 -11.6% 9.3% – The India Cements 4,485 1.0% −67 -1.5% 2.1% -0.1% Star Cement 3,776 0.8% 393 10.4% 13.3% 17.0% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 31 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "3 of 31 companies with a figure hold more cash than debt; median debt is 0.46× equity. Most stretched: Grasim Industries, with net debt 9.0× a year's operating profit.",
+     "text": "Makers borrow to build and buy plants: UltraTech bought India Cements and Kesoram, and Dalmia booked acquisition costs for Jaiprakash Associates' cement assets in Apr–Jun 2026. Company Debt / equity Net debt / EBITDA ROCE ROE UltraTech Cement 0.39× 1.3× 12.9% 12.0% Grasim Industries 2.36× 9.0× 4.1% 4.6% Ambuja Cements 0.00× Net cash 2.9% 4.7% Shree Cement 0.08× 0.3× 9.3% 6.6% JK Cement 1.01× 2.5× 11.7% 13.0% Dalmia Bharat 0.53× 2.1× 3.7% 2.7% ACC 0.00× Net cash 5.7% 4.3% The Ramco Cements 0.49× 2.5× 9.7% 7.5% JSW Cement 0.65× 2.9× 9.3% 11.2% Nuvoco Vistas Corporation 0.54× 2.4× 6.5% 4.3% The India Cements 0.16× 3.3× 2.1% 1.2% JK Lakshmi Cement 0.67× 2.4× 9.2% 7.8% Star Cement 0.21× 0.6× 13.3% 10.2% Birla Corporation 0.38× 2.2× 7.8% 6.6% Prism Johnson 0.36× 0.9× 12.6% 9.7% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. The largest 15 by market value are shown. Figures cover 31 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Cement output rose 15.4% in October on housing and infrastructure; consolidation and fuel shape margins.",
+     "text": "Driver What it means for companies here The evidence so far Infrastructure Volumes Output +15.4% Housing Retail demand Trade sales Consolidation Pricing power UltraTech, Adani Fuel Costs Coal, pet coke"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "UltraTech grew volumes 13.8%; others reported one-offs.",
+     "text": "Company What management said When UltraTech Revenue +18.9% to ₹23,024 Cr; profit +21% to ₹1,494 Cr; domestic grey cement volumes +13.8% to 35.94 Mt; capacity use 71% against 66%; EBITDA per tonne ₹974 (+₹60). Results, 19 Oct 2026 Ambuja Cements Profit −90% against a year-ago quarter that included a ₹1,697 Cr income-tax reversal; operating margin 13.8% against 19.2% on fuel, freight and packaging costs. Results, 29 Oct 2026 ACC Profit ₹93 Cr against ₹1,119 Cr, which had included a ₹659 Cr tax provision reversal and ₹205 Cr of interest on a tax refund; volumes 9.7 Mt against 10.0 Mt. Results, 27 Oct 2026 Dalmia Bharat Loss ₹205 Cr against profit ₹239 Cr, after a ₹339 Cr exceptional charge; EBITDA −29%; revenue +4.3%. Results, 26 Oct 2026 Grasim Consolidated loss ₹234 Cr after a ₹767 Cr charge on its Canadian pulp venture; revenue +26% to ₹50,105 Cr. Grasim consolidates UltraTech. Results, 13 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 27.9×, median P/B 1.84×, median EV/EBITDA 14.8×. Lowest P/B: Saurashtra Cement (0.53×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield UltraTech Cement 40.9× 4.89× 20.5× 1.97% Grasim Industries 43.5× 1.99× 15.8× 0.32% Ambuja Cements 32.6× 1.53× 14.9× 0.55% Shree Cement 54.6× 3.62× 16.8× 0.29% JK Cement 41.6× 5.42× 17.8× 0.40% Dalmia Bharat 54.9× 1.49× 12.9× 0.65% ACC 25.3× 1.08× 9.0× 0.64% The Ramco Cements 30.9× 2.32× 11.5× 0.32% JSW Cement 22.3× 2.49× 14.8× 0.40% Nuvoco Vistas Corporation 30.4× 1.32× 9.0× 0.00% The India Cements 73.2× 0.88× 18.8× 0.00% JK Lakshmi Cement 21.7× 1.70× 9.3× 1.20% Star Cement 19.8× 2.02× 8.2× 1.21% Birla Corporation 12.3× 0.81× 6.3× 1.57% Prism Johnson 21.6× 2.81× 6.3× 0.00% HeidelbergCement India 24.6× 2.11× 9.5× 5.95% Mangalam Cement 24.6× 2.51× 15.7× 0.16% Orient Cement 12.8× 1.09× 5.7× 0.42% Udaipur Cement Works 201.1× 2.53× 14.9× 0.00% KCP 11.0× 1.05× 6.9× 0.66% Sagar Cements – 1.13× 13.9× 0.00% Sanghi Industries – 2.10× 21.4× 0.00% Shree Digvijay Cement Coltd – 2.42× 23.6× 1.72% NCL Industries 6.6× 0.79× 5.1× 2.06% Visaka Industries 4.4× 0.78× 3.3× 2.67% FinLit data as of 10 Dec 2026, trailing year. The largest 25 are shown."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 11.7% (−1.37 pts in a year) and domestic institutions 18.4% (+1.41 pts); promoters hold 56.4%.",
+     "text": "Over the year, foreign investors added most at Deccan Cements (+4.79 pts); cut most at JK Lakshmi Cement (−3.88 pts); domestic institutions added most at JSW Cement (+4.40 pts). Company Promoter Change Foreign Change Domestic Change UltraTech Cement 58.48% −0.75 pts 12.69% −3.13 pts 20.86% +4.21 pts Grasim Industries 45.20% +2.09 pts 17.09% +0.53 pts 15.25% −2.03 pts Ambuja Cements 67.33% −0.35 pts 5.66% −0.25 pts 19.35% −0.28 pts Shree Cement 62.55% 0.00 pts 8.45% −1.88 pts 16.48% +1.83 pts JK Cement 45.66% 0.00 pts 18.35% −0.23 pts 22.33% +0.59 pts Dalmia Bharat 55.84% 0.00 pts 7.42% −1.34 pts 18.91% +1.10 pts ACC 56.69% 0.00 pts 5.75% +0.70 pts 20.97% −1.58 pts The Ramco Cements 42.56% 0.00 pts 7.18% −0.97 pts 30.06% +1.57 pts JSW Cement 72.02% −0.31 pts 4.59% +0.46 pts 12.28% +4.40 pts Nuvoco Vistas Corporation 72.02% 0.00 pts 4.63% −0.56 pts 17.65% −0.45 pts The India Cements 75.00% −0.60 pts 3.42% +0.31 pts 12.43% +0.18 pts JK Lakshmi Cement 45.12% 0.00 pts 8.67% −3.88 pts 25.38% +2.55 pts Star Cement 58.11% +0.52 pts 1.66% −1.30 pts 2.49% −1.89 pts Birla Corporation 62.90% 0.00 pts 5.99% −0.71 pts 16.56% +0.76 pts Prism Johnson 74.87% 0.00 pts 2.83% −0.64 pts 5.59% −0.49 pts HeidelbergCement India 69.39% 0.00 pts 1.01% −0.42 pts 13.35% −0.73 pts Mangalam Cement 40.00% 0.00 pts 5.58% −0.50 pts 4.83% −2.12 pts Orient Cement 72.66% 0.00 pts 3.14% −2.78 pts 3.12% +0.95 pts Udaipur Cement Works 75.00% 0.00 pts 0.18% +0.07 pts 0.14% +0.10 pts KCP 44.39% +0.14 pts 2.23% −0.85 pts 0.56% −0.21 pts Sagar Cements 48.33% 0.00 pts 1.63% −1.21 pts 18.06% +0.66 pts Sanghi Industries 75.00% 0.00 pts 1.35% +0.65 pts 0.66% +0.25 pts Shree Digvijay Cement Coltd 63.71% +9.05 pts 0.58% +0.16 pts 1.70% −0.55 pts NCL Industries 42.50% +1.57 pts 3.42% −1.03 pts 0.03% −0.05 pts Visaka Industries 53.48% +0.24 pts 0.82% +0.64 pts 0.14% +0.11 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 84% of the group's ₹9.39 lakh Cr; UltraTech Cement alone holds 38%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year UltraTech Cement 3,59,361 38.3% ₹88,512 Cr Grasim Industries 2,15,145 22.9% ₹1,75,431 Cr Ambuja Cements 90,435 9.6% ₹40,656 Cr Shree Cement 85,836 9.1% ₹20,943 Cr JK Cement 38,847 4.1% ₹13,722 Cr Dalmia Bharat 26,072 2.8% ₹14,804 Cr ACC 22,074 2.4% ₹25,962 Cr The Ramco Cements 18,160 1.9% ₹9,029 Cr JSW Cement 16,887 1.8% ₹6,512 Cr Nuvoco Vistas Corporation 12,754 1.4% ₹11,338 Cr The India Cements 8,961 1.0% ₹4,485 Cr JK Lakshmi Cement 6,722 0.7% ₹6,763 Cr Star Cement 6,685 0.7% ₹3,776 Cr Birla Corporation 6,141 0.7% ₹9,656 Cr Prism Johnson 5,164 0.6% ₹7,381 Cr HeidelbergCement India 2,664 0.3% ₹2,330 Cr Mangalam Cement 2,508 0.3% ₹1,758 Cr Orient Cement 2,459 0.3% ₹2,793 Cr Udaipur Cement Works 2,029 0.2% ₹1,472 Cr KCP 1,941 0.2% ₹2,576 Cr Sagar Cements 1,830 0.2% ₹2,650 Cr Sanghi Industries 1,289 0.1% ₹969 Cr Shree Digvijay Cement Coltd 860 0.1% ₹749 Cr NCL Industries 768 0.1% ₹1,422 Cr Visaka Industries 713 0.1% ₹1,678 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 31 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −7.9%; over a year −24.9%, against −0.6% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high UltraTech Cement −0.5% +11.3% +7.9% −6.8% Grasim Industries −1.0% −4.9% +14.3% −7.4% Ambuja Cements −5.7% −6.3% −29.5% −36.5% Shree Cement −3.9% +3.7% −8.1% −15.3% JK Cement −1.6% +3.0% −6.7% −17.6% Dalmia Bharat −3.7% −15.4% −27.9% −38.5% ACC −4.1% −5.3% −33.4% −34.7% The Ramco Cements −3.9% −7.8% −19.3% −36.7% JSW Cement −0.5% +3.9% +6.2% −13.6% Nuvoco Vistas Corporation +4.2% +7.9% +5.6% −10.4% The India Cements −16.6% −18.2% −30.2% −41.0% JK Lakshmi Cement +15.3% +8.7% −28.3% −33.2% Star Cement −6.1% −15.3% −24.3% −31.9% Birla Corporation −0.4% −9.1% −25.5% −28.7% Prism Johnson +2.7% −7.5% −23.0% −34.1% HeidelbergCement India −2.0% −26.6% −33.7% −35.1% Mangalam Cement +1.9% −17.4% +14.2% −18.5% Orient Cement −1.5% −7.9% −26.5% −33.5% Udaipur Cement Works −3.6% +20.3% −1.7% −3.6% KCP −5.2% −7.8% −17.2% −19.9% Sagar Cements +15.9% −10.8% −35.2% −40.9% Sanghi Industries −14.9% −25.1% −15.9% −27.6% Shree Digvijay Cement Coltd −4.4% −19.1% −38.0% −36.6% NCL Industries +4.2% −5.1% −13.6% −20.3% Visaka Industries +4.4% −6.8% +20.4% −20.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 16 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "UltraTech Cement ₹3,59,361 Cr Largest cement maker (Aditya Birla group) Jul–Sep 2026: revenue ₹23,295 Cr ( +18.8% ), operating profit ₹3,721 Cr ( +20.3% ), net profit ₹1,494 Cr ( +21.3% ). P/E 40.9×, ROE 12.0%, debt/equity 0.39, 1 year +7.9% . Open the company report Grasim Industries ₹2,15,145 Cr Holding company of UltraTech; paints, fibres, chemicals Jul–Sep 2026: revenue ₹50,105 Cr ( +25.6% ), operating profit ₹6,179 Cr ( +26.8% ), net profit ₹−234 Cr ( −142.3% ). P/E 43.5×, ROE 4.6%, debt/equity 2.36, 1 year +14.3% . Open the company report Ambuja Cements ₹90,435 Cr Second-largest cement maker (Adani group) Jul–Sep 2026: revenue ₹9,197 Cr ( +0.2% ), operating profit ₹1,271 Cr ( −27.8% ), net profit ₹193 Cr ( −89.1% ). P/E 32.6×, ROE 4.7%, debt/equity 0.00, 1 year −29.5% . Open the company report Shree Cement ₹85,836 Cr Cement in the north and east Jul–Sep 2026: revenue ₹5,897 Cr ( +23.9% ), operating profit ₹1,016 Cr ( +4.3% ), net profit ₹262 Cr ( −15.1% ). P/E 54.6×, ROE 6.6%, debt/equity 0.08, 1 year −8.1% . Open the company report JK Cement ₹38,847 Cr Grey and white cement, putty Jul–Sep 2026: revenue ₹3,733 Cr ( +23.7% ), operating profit ₹507 Cr ( +13.6% ), net profit ₹173 Cr ( +7.8% ). P/E 41.6×, ROE 13.0%, debt/equity 1.01, 1 year −6.7% . Open the company report Dalmia Bharat ₹26,072 Cr Cement in the east, south and north-east Jul–Sep 2026: revenue ₹3,563 Cr ( +4.3% ), operating profit ₹493 Cr ( −29.2% ), net profit ₹−207 Cr ( −187.7% ). P/E 54.9×, ROE 2.7%, debt/equity 0.53, 1 year −27.9% . Open the company report ACC ₹22,074 Cr Cement (Adani group, being merged into Ambuja) Jul–Sep 2026: revenue ₹5,689 Cr ( −4.1% ), operating profit ₹401 Cr ( −52.6% ), net profit ₹93 Cr ( −91.7% ). P/E 25.3×, ROE 4.3%, debt/equity 0.00, 1 year −33.4% . Open the company report The Ramco Cements ₹18,160 Cr Cement in the south Jul–Sep 2026: revenue ₹2,463 Cr ( +10.0% ), operating profit ₹326 Cr ( −15.9% ), net profit ₹40 Cr ( −47.7% ). P/E 30.9×, ROE 7.5%, debt/equity 0.49, 1 year −19.3% . Open the company report JSW Cement ₹16,887 Cr Cement and slag cement (JSW group) Jul–Sep 2026: revenue ₹1,912 Cr ( +33.1% ), operating profit ₹278 Cr ( +3.8% ), net profit ₹85 Cr ( −1.2% ). P/E 22.3×, ROE 11.2%, debt/equity 0.65, 1 year +6.2% . Open the company report Nuvoco Vistas Corporation ₹12,754 Cr Cement and ready-mix (Nirma group) Jul–Sep 2026: revenue ₹2,790 Cr ( +13.5% ), operating profit ₹408 Cr ( +11.3% ), net profit ₹65 Cr ( +79.2% ). P/E 30.4×, ROE 4.3%, debt/equity 0.54, 1 year +5.6% . Open the company report The India Cements ₹8,961 Cr Cement in the south (UltraTech subsidiary) Jul–Sep 2026: revenue ₹1,142 Cr ( +2.2% ), operating profit ₹144 Cr (–), net profit ₹39 Cr ( +340.6% ). P/E 73.2×, ROE 1.2%, debt/equity 0.16, 1 year −30.2% . Open the company report JK Lakshmi Cement ₹6,722 Cr Cement in the north and west Jul–Sep 2026: revenue ₹1,617 Cr ( +5.6% ), operating profit ₹154 Cr (–), net profit ₹21 Cr ( −74.6% ). P/E 21.7×, ROE 7.8%, debt/equity 0.67, 1 year −28.3% . Open the company report Star Cement ₹6,685 Cr Cement in the north-east Jul–Sep 2026: revenue ₹831 Cr ( +2.5% ), operating profit ₹153 Cr (–), net profit ₹40 Cr ( −43.8% ). P/E 19.8×, ROE 10.2%, debt/equity 0.21, 1 year −24.3% . Open the company report Birla Corporation ₹6,141 Cr Cement in central India Jul–Sep 2026: revenue ₹2,415 Cr ( +9.5% ), operating profit ₹228 Cr (–), net profit ₹37 Cr ( −58.6% ). P/E 12.3×, ROE 6.6%, debt/equity 0.38, 1 year −25.5% . Open the company report Prism Johnson ₹5,164 Cr . Jul–Sep 2026: revenue ₹1,868 Cr ( +0.7% ), operating profit ₹194 Cr (–), net profit ₹206 Cr ( +7220.3% ). P/E 21.6×, ROE 9.7%, debt/equity 0.36, 1 year −23.0% . Open the company report HeidelbergCement India ₹2,664 Cr . Jul–Sep 2026: revenue ₹568 Cr ( +11.0% ), operating profit ₹48 Cr (–), net profit ₹17 Cr ( −32.7% ). P/E 24.6×, ROE 8.6%, debt/equity 0.00, 1 year −33.7% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Smaller makers face cost pressure and share loss; leaders face new supply.",
+     "text": "Risk Most exposed Why Fuel costs All EBITDA per tonne New capacity Smaller makers Prices Execution Expanding makers Ramp-up"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Leaders gaining volume look strongest; margins depend on price rises.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Leaders Volume share Fuel EBITDA per tonne Mid-size Regional prices Share loss Volumes Expanding makers New plants Debt Capacity use Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: core industries, Budget, Oct–Dec results.",
+     "text": "End Dec 2026 Core industries for November · Office of the Economic Adviser Cement output. Mon 1 Feb 2027 Union Budget · Ministry of Finance Capital spending. Jan 2027 Oct–Dec results · Companies Per-tonne profit."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did cement profits fall? Mostly one-offs: without Grasim, Ambuja, ACC and Dalmia, profit rose 13%. How fast is cement demand growing? Output rose 15.4% in October 2026. What is EBITDA per tonne? Operating profit per tonne sold; UltraTech's was ₹974 in Jul–Sep 2026."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "EBITDA per tonne Operating profit for each tonne of cement sold: the standard yardstick of a cement maker's pricing and costs. Capacity use Cement sold as a share of what the plants could make. Prices tend to firm when the industry runs fuller. One-off items Gains or charges that do not recur, such as a tax reversal or an impairment. They distort a quarter-on-year comparison."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 31 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources Office of the Economic Adviser (core industries) UltraTech results release, 19 Oct 2026, on NSE Company results for Jul–Sep 2026 (ACC 27 Oct, Dalmia 26 Oct, Ambuja 29 Oct, Grasim 13 Nov) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ },
+ "pack_source": "the team's pack (finlit/learn/pack.team_doc), never the deep report (task #777)",
+ "unlisted": {
+  "doc_id": "A-I-construction-materials--cement-cement-products",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "wonder",
+    "name": "Wonder Cement Limited",
+    "cin": null,
+    "basic_industry": "Cement & Cement Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes ordinary Portland and Portland pozzolana cement at integrated plants in Rajasthan, promoted by the Rajasthan-based R K group, and sells mainly in north, west and central India.",
+    "aliases": [
+     "Wonder Cement"
+    ],
+    "site": null
+   },
+   {
+    "key": "myhome",
+    "name": "My Home Industries Private Limited",
+    "cin": null,
+    "basic_industry": "Cement & Cement Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": "My Home Group",
+    "what": "The cement business of the Hyderabad-based My Home Group, with three plants in Telangana and Andhra Pradesh, selling under the MAHA Cement brand.",
+    "aliases": [
+     "My Home Industries",
+     "MAHA Cement"
+    ],
+    "site": null
+   },
+   {
+    "key": "chettinad",
+    "name": "Chettinad Cement Corporation Private Limited",
+    "cin": null,
+    "basic_industry": "Cement & Cement Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "The flagship of the Chennai-based Chettinad group, making cement in southern India and Maharashtra since 1967; it holds the listed Anjani Portland Cement as a subsidiary.",
+    "aliases": [
+     "Chettinad Cement"
+    ],
+    "site": null
+   },
+   {
+    "key": "cci",
+    "name": "Cement Corporation of India Limited",
+    "cin": null,
+    "basic_industry": "Cement & Cement Products",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (Ministry of Heavy Industries)",
+    "what": "A central public sector enterprise under the Ministry of Heavy Industries that makes cement.",
+    "aliases": [
+     "Cement Corporation of India",
+     "CCI"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "wonder",
+    "measure": "revenue",
+    "label": "Total operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7380,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131246_Wonder_Cement_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, TOI grew 4% to ₹7,380 crore, driven by ~8% volume growth to 14.07 MT"
+   },
+   {
+    "company": "wonder",
+    "measure": "net_profit",
+    "label": "Profit after tax (Brief Financials table, row 'PAT', column 'March 31, 2025 (A)')",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 505,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131246_Wonder_Cement_Limited.pdf",
+    "page": 4,
+    "quote": "505"
+   },
+   {
+    "company": "wonder",
+    "measure": "volume",
+    "label": "Cement sales volume",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 14.07,
+    "unit": "million tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131246_Wonder_Cement_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, TOI grew 4% to ₹7,380 crore, driven by ~8% volume growth to 14.07 MT"
+   },
+   {
+    "company": "wonder",
+    "measure": "capacity",
+    "label": "Cement grinding capacity",
+    "period": "as of 31 Oct 2025",
+    "period_end": "2025-10-31",
+    "value": 21.5,
+    "unit": "million tonnes per annum",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131246_Wonder_Cement_Limited.pdf",
+    "page": 2,
+    "quote": "WCL’s cement grinding capacity increased from 19.0 MTPA (March 31, 2024) to 21.5 MTPA (October 31, 2025)"
+   },
+   {
+    "company": "myhome",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (Key financial indicators table, column 'FY2025')",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 2933.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141397",
+    "page": 3,
+    "quote": "2,933.8"
+   },
+   {
+    "company": "myhome",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (Key financial indicators table, row 'PAT', column 'FY2025')",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 70.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141397",
+    "page": 3,
+    "quote": "70.9"
+   },
+   {
+    "company": "myhome",
+    "measure": "volume",
+    "label": "Cement sales volume",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7.4,
+    "unit": "million tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141397",
+    "page": 1,
+    "quote": "MHIPL reported a healthy 9% increase in volumes to 7.4 MMTPA in FY2025"
+   },
+   {
+    "company": "myhome",
+    "measure": "capacity",
+    "label": "Cement grinding capacity",
+    "period": "as of Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 12.6,
+    "unit": "million tonnes per annum",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=141397",
+    "page": 3,
+    "quote": "As of December 2025, it operates cement manufacturing plants in Andhra Pradesh and Telangana, with a combined clinker and grinding capacity of 8.9 MMTPA and 12.6 MMTPA respectively."
+   },
+   {
+    "company": "chettinad",
+    "measure": "revenue",
+    "label": "Total operating income, consolidated",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 5588,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130143_Chettinad_Cement_Corporation_Private_Limited.pdf",
+    "page": 2,
+    "quote": "consolidated total operating income (TOI) of ₹5588 crore in FY24 growing by 8% year-over-year (y-o-y)"
+   },
+   {
+    "company": "chettinad",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (Brief Financials table, row 'PAT', column 'March 31, 2024 (A)')",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 193.35,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130143_Chettinad_Cement_Corporation_Private_Limited.pdf",
+    "page": 3,
+    "quote": "193.35"
+   },
+   {
+    "company": "chettinad",
+    "measure": "volume",
+    "label": "Cement sales volume, consolidated",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 11.86,
+    "unit": "million tonnes",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130143_Chettinad_Cement_Corporation_Private_Limited.pdf",
+    "page": 2,
+    "quote": "CCCPL’s volumes (consolidated) grew by 14% in FY24 to 11.86 million tonnes (MT) from 10.41 MT in FY23."
+   },
+   {
+    "company": "chettinad",
+    "measure": "capacity",
+    "label": "Cement capacity, consolidated (clinker backed)",
+    "period": "as of 30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 22.35,
+    "unit": "million tonnes per annum",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202601130102_Anjani_Portland_Cement_Limited.pdf",
+    "page": 1,
+    "quote": "22.35 MTPA (PY: 20.10 MTPA) on a consolidated basis which, includes two integrated cement units in its subsidiaries as on September 30, 2025"
+   },
+   {
+    "company": "cci",
+    "measure": "revenue",
+    "label": "Turnover, FY25 (Ministry of Heavy Industries' Rajya Sabha answer of 1 Aug 2025, Annexure-I, column 'Turnover (in Rs Cr.) 2024-25', as released by PIB)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 325,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2151387",
+    "page": null,
+    "quote": "Cement Corporation of India Ltd. 440.31 417.05 325 95.29 95.05 31"
+   },
+   {
+    "company": "cci",
+    "measure": "net_profit",
+    "label": "Net profit (Public Enterprises Survey 2024-25, Statement B, column '2024-25', ₹ in lakhs)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3105,
+    "unit": "rupees lakh",
+    "source_kind": "regulator_table",
+    "link": "https://www.dpe.gov.in/static/uploads/2026/01/6edbe12612df5d8cd06fe6386e1cf809.pdf",
+    "page": 2,
+    "quote": "50 Cement Corporation of India Ltd. 3105 9505 9529"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ }
+}

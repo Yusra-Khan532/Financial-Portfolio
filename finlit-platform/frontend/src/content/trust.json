@@ -1,0 +1,163 @@
+{
+  "_about": "Task #679 (search pipeline S11). The words of /editorial-policy, /corrections and /data-sources (pages/Trust.tsx) and their crawler text (backend/finlit/trust_pages.json is a byte-for-byte copy; backend/tests/test_trust_pages_679.py keeps the two equal). Every line is written from the code and docs: the report gate (backend/finlit/quality.py), fund checks (docs/FUND-CHECKS.md), weekly labels (backend/finlit/peerlabels.py), the AI checks (backend/finlit/mf_ai_swot.py, backend/finlit/earnings/validate.py, docs/ASK-AI.md, frontend/src/pages/WorldMethodology.tsx), Raise a Query (docs/PAGE-FEEDBACK.md), the Global Desk corrections log (backend/finlit/world/quality_api.py), the News Journal (docs/NEWS-JOURNAL.md), the jobs and their windows (backend/finlit/jobs/registry.py, docs/JOBS.md) and the legal pages (frontend/src/pages/Legal.tsx). The market data provider is not named on these pages: it changes with the data source cut-over of 20 Dec 2026 (docs/ops/DATA-SOURCE-CUTOVER.md), and the Terms of use name market data providers in general (task #847). When one of those changes, change this file. Describe, never advise.",
+  "pages": {
+    "editorial-policy": {
+      "title": "Editorial policy",
+      "description": "How FinLit makes and checks its figures, scores and readings, how AI-written text is checked, why it never advises, and why no one pays for placement.",
+      "eyebrow": "Editorial policy",
+      "h1": "How we make and check what we publish",
+      "lead": "FinLit describes listed Indian companies, funds and markets from their filings, prices and public data. This page sets out how those figures and readings are made, how they are checked, and the rules every page follows.",
+      "answer": "FinLit's editorial policy explains how the site makes and checks what it publishes: figures from filings and public data, scores and labels from fixed rules in software, automated checks before a report goes out, dates beside every figure, checks on AI-written text, the rule to describe and never advise, and that no one pays for placement.",
+      "see": [{ "to": "/methodology", "label": "Methodology" }, { "to": "/legal/disclosures", "label": "Research disclosures" }, { "to": "/legal/terms", "label": "Terms of use" }],
+      "sections": [
+        { "heading": "What FinLit publishes", "lines": [
+          "Company reports, the FinLit Prism score, the weekly Leader, In line and Laggard labels, fund pages with the Mutual Fund Score, sector readings, market pages, calculators, Learn docs, the News Journal and the blog.",
+          "Each one describes a company, a fund or a market from its filings, its prices and public data. The sources are listed on the Data sources page."
+        ] },
+        { "heading": "Describe, never advise", "lines": [
+          "No page tells a reader what to trade, gives a price forecast or ranks what anyone ought to own. A score, a label or a reading describes a company or a fund; it is not a call to act.",
+          "Text the software writes is checked against a list of advice words before it is shown, and automated tests check the pages search engines read for the same words.",
+          "Every tool page carries the note: Information only, not investment advice. FinLit Ventures is a technology company and is not registered with SEBI or AMFI."
+        ] },
+        { "heading": "How figures, scores and labels are made", "lines": [
+          "Figures are taken from company filings, the exchanges, AMFI, the fund houses and official releases, through the sources on the Data sources page.",
+          "Scores, labels and readings are worked out by fixed rules in FinLit's software, the same rules for every company or fund. They are not reviewed one by one by an analyst, and they can be wrong or out of date.",
+          "FinLit Prism reads four parts of a company's financial health against its industry group. A company with too few inputs is marked Provisional or Not rated instead of being given a full score. The report shows the inputs it used; the weights and rules are not published.",
+          "The Methodology page links to the pages that explain how the scores, labels and readings are worked out; FinLit Prism's method is the one not published."
+        ] },
+        { "heading": "How figures are checked", "lines": [
+          "A company report is checked before it is published: the price is above zero and recent, the balance sheet balances, earnings per share agree with profit, the market value is consistent, and shareholding and segments add up to 100%. A report that fails a critical check is not published, and the last good report stays up; a lesser problem is published with a data note.",
+          "Fund figures are checked every night: the NAV against AMFI's file, the expense ratio against AMFI's cost file and, where FinLit holds a fund's full history, its 1, 3 and 5 year returns worked out again. A figure that fails is held back with its reason.",
+          "An ETF whose price sits more than 10% from its NAV shows a dash until the team has checked it against the fund house's notices; the page then says when it was checked and what was found.",
+          "These checks catch a set of known errors; they do not prove every number right. The Terms of use ask readers to verify a figure against the company's own filing before acting on it."
+        ] },
+        { "heading": "Dates and blanks", "lines": [
+          "A figure is shown with its date or its period, so a reader can see how recent it is. Market prices can be delayed and are the last close when the market is shut.",
+          "When a figure is missing, the page says why instead of guessing a number or leaving an empty space."
+        ] },
+        { "heading": "How AI-written text is checked", "lines": [
+          "Rules and FinLit's own data come first. Where a model writes text, the text is labelled, for example AI-assisted, AI-generated from fund data or AI-summarised from the transcript.",
+          "Numbers come from the data the model was given. A fund summary with a figure that is not in its input is retried once and then hidden. A quote in an earnings-call summary has to appear word for word in the transcript, or it is dropped.",
+          "Every line passes the advice-word check before it is shown; an answer from FinLit AI that reads like advice is withdrawn and replaced with a notice. FinLit AI also shows how many of its figures were found in the data it read.",
+          "On the Global Desk, cards on the largest events are read by the FinLit team before anyone sees them and are labelled AI-assisted · reviewed. No AI decides a Global Desk label."
+        ] },
+        { "heading": "Who writes", "lines": [
+          "News Journal posts are written by the FinLit team, each under its writer's name and with at least one dated source and link; nothing in the journal is written by a model.",
+          "Learn docs give every official number with its unit, period, source and the date it was read; a section that lacks one is held back. The blog's articles carry their sources and publishing date."
+        ] },
+        { "heading": "Money and conflicts", "lines": [
+          "No company, fund house or anyone else pays to appear on FinLit, to be placed higher or to change a reading. The site carries no advertising and no sponsored listings.",
+          "FinLit earns from its paid plans and from the portfolio review and planning sessions on the Services page. A company's logo on a page does not mean the company endorses, sponsors or is connected with FinLit.",
+          "Some world market charts are TradingView widgets; their links to TradingView can carry FinLit's TradingView partner code. That does not change what any page shows.",
+          "Team members may own, or may trade, securities discussed on the site; the Research disclosures page says so in full."
+        ] },
+        { "heading": "When something is wrong", "lines": [
+          "Anyone can report an error from the page it is on. The Corrections page explains how, what the team does with a report, and how fixes are recorded and dated."
+        ] }
+      ]
+    },
+    "corrections": {
+      "title": "Corrections",
+      "description": "How to report an error on FinLit, what the team does with a report, and how fixes are recorded and dated, from the Global Desk log to updated journal posts.",
+      "eyebrow": "Corrections",
+      "h1": "Report an error, and how we fix it",
+      "lead": "If a figure, a date or a line on FinLit looks wrong, tell us from the page it is on. A person reads every report. This page explains what happens next and where each kind of fix is recorded.",
+      "answer": "FinLit's corrections policy explains how to report an error: open Raise a Query on the page, choose Something is wrong and say what looks wrong, or write to the team. It then sets out what the team does with each report and how fixes are recorded and dated on the pages where they are made.",
+      "see": [{ "to": "/world/methodology", "label": "Global Desk corrections log" }, { "to": "/contact", "label": "Contact" }, { "to": "/status", "label": "Site status" }],
+      "sections": [
+        { "heading": "How to report an error", "lines": [
+          "On the page with the error, open the Feedback tab at the right edge of the screen (on a phone, Help in the Menu), choose Raise a Query, then Something is wrong, and describe it in at least 10 characters. The page's address and name go with your message, so you need not copy them.",
+          "A visitor who is not signed in leaves an email address for the reply; a member is answered through their account.",
+          "You can also write to contact@finlitventures.com or use the Contact page. Please do not send account numbers or passwords.",
+          "Under AI-written text, a thumbs-down with a reason such as Wrong data reaches the team too, and the Global Desk pages have their own Report a problem box."
+        ] },
+        { "heading": "What happens next", "lines": [
+          "Every query sent with Raise a Query is emailed to the team and kept in the team's inbox, where it is marked read and then resolved with a note, recorded with who handled it and when.",
+          "A person reads every message, and the team usually replies within one working day."
+        ] },
+        { "heading": "How a figure is put right", "lines": [
+          "The team finds where the error came from: the source's own data, the way FinLit read it, or a rule in FinLit's software. The fix is made there, so the same error does not appear on other pages.",
+          "A fault in FinLit's software gets an automated test before it is closed, so the same fault cannot return unnoticed.",
+          "Pages are rebuilt from the corrected data. A company report that fails its checks is never published; the last good report stays up until the new one passes."
+        ] },
+        { "heading": "How fixes are recorded and dated", "lines": [
+          "Global Desk: every correction is logged on its Methodology and corrections page with what was wrong, from when, what changed, when and by whom. An entry is never edited or deleted; a later entry corrects an earlier one.",
+          "News Journal: a post that is changed keeps its first publication date and shows the date it was updated, and every change is recorded.",
+          "Weekly stock labels: a wrong weekly run is replaced by a correcting run for the same week, and the earlier run is kept on record, marked as replaced, with the reason.",
+          "Fund figures: a figure that fails the nightly check is held back with its reason. An ETF price far from its NAV shows a dash until the team has checked it, and the page then says when it was checked and what was found."
+        ] },
+        { "heading": "What is not in place yet", "lines": [
+          "There is no single list of every correction across the site yet. Company reports and fund pages show the date of their data, and a corrected figure replaces the old one without a separate note on the page.",
+          "Blog articles show their publishing date; an article whose figures change is updated and rebuilt."
+        ] }
+      ]
+    },
+    "data-sources": {
+      "title": "Data sources",
+      "description": "Every source behind FinLit's figures, from NSE, BSE and SEBI to RBI, MoSPI, AMFI, NSDL and the fund houses, with what each gives and how often it is read.",
+      "eyebrow": "Data sources",
+      "h1": "Where FinLit's figures come from",
+      "lead": "Every figure on FinLit starts at a public source: a company's filing, an exchange file, a regulator's or the government's release, or a fund house's disclosure. Here is each source, what FinLit takes from it and how often it is read. Times are India time.",
+      "answer": "FinLit's Data sources page lists where every figure on the site comes from: NSE and BSE filings and price files, SEBI, RBI, MoSPI, AMFI, NSDL, the fund houses and a market data provider, plus the Global Desk's world sources. For each it says what FinLit takes and how often it is read.",
+      "see": [{ "to": "/legal/terms", "label": "Terms of use" }, { "to": "/world/sources", "label": "Global Desk sources" }, { "to": "/macro", "label": "India macro indicators" }],
+      "sections": [
+        { "heading": "Company filings: NSE and BSE", "lines": [
+          "Results filings, corporate announcements, investor presentations, earnings-call transcripts and annual reports, as each company files them with the exchanges.",
+          "New filings are read through the day; presentations, transcripts and annual reports are read through the night and early morning."
+        ] },
+        { "heading": "Financial statements and shareholding: the market data provider", "lines": [
+          "Profit and loss, balance sheet and cash flow by year and quarter, ratios, segment revenue, the quarterly shareholding pattern, dividends and corporate actions, the results calendar, IPO issue facts and each company's list of similar companies.",
+          "Read every night and early morning; new quarterly results are looked for every 25 minutes from 08:00 to 23:00."
+        ] },
+        { "heading": "Prices and indices: NSE, BSE, NSE Indices and Dhan", "lines": [
+          "The official closing price of every company comes from the NSE end-of-day price file, and from BSE's where a company has no NSE price. It is looked for every 10 minutes from 16:30 until it is published.",
+          "Prices during market hours, daily candles and the option chain come from the broker Dhan: every minute while someone is on the site, every 15 minutes otherwise.",
+          "Index membership and the Nifty 50 factsheet come from NSE Indices, read each night and morning."
+        ] },
+        { "heading": "Deals and IPO: NSE and InvestorGain", "lines": [
+          "NSE's bulk deal, block deal and short-selling files, read on weekdays every 30 minutes from 16:00 to 22:00 and again in the morning.",
+          "IPO subscription by investor category from NSE's consolidated book (bids on NSE and BSE together), and listing-day prices from the NSE and BSE price files, every 30 minutes.",
+          "The grey market premium (GMP) as InvestorGain records it, every 30 minutes: an informal and unofficial figure, not an exchange or company one."
+        ] },
+        { "heading": "Mutual funds and ETFs: AMFI and the fund houses", "lines": [
+          "AMFI: every scheme's daily NAV, NAV history since April 2006, plan and option, assets, expense ratio, exit load, benchmark and risk level, and the monthly report of flows by category. AMFI publishes NAVs by 11 pm; FinLit reads them from 21:10 and again through the night.",
+          "Fund houses: each house's monthly portfolio file, which SEBI requires, for holdings and sector and asset split. A month's file is due by the 10th of the next month and is read each night until it arrives.",
+          "Where AMFI's own history has a gap, 1, 3 and 5 year returns are taken from a public copy of AMFI's data."
+        ] },
+        { "heading": "Institutional flows: NSDL and NSE", "lines": [
+          "NSDL's official daily FPI (FII) and DII figures, read each evening from 19:10 and again the next morning, and its fortnightly FPI flows by sector.",
+          "NSE's same-day FII and DII figure whenever NSE answers, and its derivatives open interest by participant."
+        ] },
+        { "heading": "The economy: MoSPI, RBI, FBIL and CCIL", "lines": [
+          "MoSPI: consumer and wholesale inflation (CPI, WPI), quarterly GDP, industrial production (IIP) and unemployment (PLFS).",
+          "RBI: policy rates, CRR and SLR, every repo rate decision since April 2016, and the Weekly Statistical Supplement for reserves, bank credit, deposits and money supply.",
+          "Both are read each evening from 19:10 and again the next morning. The rupee's reference rate comes from FBIL and the India 10-year yield from CCIL, read through the day."
+        ] },
+        { "heading": "Regulators, news and the world: the Global Desk", "lines": [
+          "Notices from SEBI, RBI, the Press Information Bureau, NSE circulars and BSE notices, read every 5 minutes, beside central banks and official releases abroad.",
+          "World market figures (indices, yields, currencies, oil, gold) from official sources such as the US Federal Reserve, the US Treasury, the US Energy Information Administration, FRED and the World Bank, mostly hourly; news coverage every 10 minutes.",
+          "The Global Desk sources page lists every one of these with its use, how often it is read, the backup behind it, its limits and its credit line."
+        ] },
+        { "heading": "Dates, differences and logos", "lines": [
+          "Each figure is shown with its date, period or time, and a missing figure says why. A source can publish late or correct itself; FinLit then shows what the source published last.",
+          "If a figure on FinLit differs from its source, the source's own filing or release is the one to trust. Please tell us through Raise a Query.",
+          "Company and fund house logos come from the company's own website, or from Logo.dev where its site offers none, and are refreshed at night."
+        ] }
+      ]
+    }
+  },
+  "about": [
+    { "to": "/editorial-policy", "label": "Editorial policy", "text": "How figures, scores and readings are made and checked, how AI-written text is checked, and why no one pays for placement." },
+    { "to": "/corrections", "label": "Corrections", "text": "How to report an error from any page, what the team does with it, and how fixes are recorded and dated." },
+    { "to": "/data-sources", "label": "Data sources", "text": "Every source behind FinLit's figures, from NSE, BSE and SEBI to RBI, MoSPI and AMFI, and how often each is read." }
+  ],
+  "links": [
+    { "to": "/editorial-policy", "label": "Editorial policy" },
+    { "to": "/corrections", "label": "Corrections" },
+    { "to": "/data-sources", "label": "Data sources" },
+    { "to": "/methodology", "label": "Methodology" },
+    { "to": "/legal/disclosures", "label": "Research disclosures" },
+    { "to": "/about", "label": "About FinLit" }
+  ],
+  "note": "FinLit Ventures is a technology company and is not registered with SEBI or AMFI. FinLit describes companies and funds from their filings and public data; it does not recommend. Information only, not investment advice."
+}

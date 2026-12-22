@@ -1,0 +1,3 @@
+/* Task #660 part AB (13 Dec v2 pack, SW-6), the Glossary (/glossary): the search input fills its 48 px search bar, so the box a finger lands
+   on is the input itself (46 px), not a 22 px line inside the bar. Nothing on screen moves: the bar keeps its size, border and icon. */
+.gp-search input[type="search"] { align-self: stretch; height: auto; min-height: 0; padding-top: 0; padding-bottom: 0; }

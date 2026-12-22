@@ -6,7 +6,8 @@ sync(pool) runs after the migrations (Store.migrate) and whenever the package's 
   2. each published view's sections (590 views: the 373 Quick views, every page but the ten single-child sub-industries, and their 217 Full reports) into `doc_section`, run through the checks first: an error holds its section (or its Platinum block), a warning is
      kept for review; every issue goes to `check_result`. A section whose text changed gets a new version; the old one stays, not current;
   3. the dated "What changed" lines into `doc_change` (once each, by line_key), held when a line fails the checks;
-  4. FinLit AI's chunks (`ai_chunk`), rebuilt in the same transaction with the page's version, so the page and the AI never disagree.
+  4. FinLit AI's chunks (`ai_chunk`, one per section) and pieces (`ai_piece`, the sections cut at their sub-headings: task #760), rebuilt in the
+     same transaction with the page's version, so the page and the AI never disagree.
 It never raises: a failure is logged and the site keeps the docs it had. The views are built, checked and written one at a time (task #723: the pack
 holds 19 MB of text), so the sync never holds more than one doc's text at once.
 
@@ -17,13 +18,14 @@ stamped with that night's date (doc_section.as_of).
 from __future__ import annotations
 
 import asyncio
+import copy
 import logging
 from collections import Counter
 from datetime import date, datetime, time, timezone
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from .. import jsonx
-from . import checks, chunker, content, pack, templates, tree
+from . import checks, chunker, content, figures, groups, pack, templates, tree
 
 log = logging.getLogger(__name__)
 
@@ -34,6 +36,22 @@ def pack_number(v: Any) -> Optional[int]:
     """'v44' -> 44; None when there is no pack or the name has no number."""
     digits = "".join(ch for ch in str(v or "") if ch.isdigit())
     return int(digits) if digits else None
+
+
+async def _figures_for(conn, doc_id: str) -> Optional[Dict[str, Any]]:
+    """A deep report's figures for tonight: worked out from the stored scores and kept (doc_figures); when they cannot be worked out, the ones
+    kept last (None: the written figures stay). Never raises."""
+    d = tree.by_id().get(doc_id) or {}
+    g = groups.of(d)        # task #776: the doc's own group (a macro sector, sector, industry or basic industry), never its parent industry
+    try:
+        async with conn.transaction():          # a savepoint: a failed read never spoils the docs' own transaction
+            figs = await figures.compute(conn, d.get("industry") or d.get("name") or "", g)
+            if figs:
+                await figures.store(conn, doc_id, groups.key(g), figs)
+                return figs
+    except Exception:
+        log.exception("learn figures: %s not worked out; the ones kept last stay", doc_id)
+    return await figures.read(conn, doc_id)
 
 
 def checked(doc: Dict[str, Any]) -> Tuple[Dict[str, Any], List[checks.Issue]]:
@@ -49,10 +67,12 @@ def checked(doc: Dict[str, Any]) -> Tuple[Dict[str, Any], List[checks.Issue]]:
     return doc, issues
 
 
-def views() -> Iterator[Tuple[str, str, Dict[str, Any], List[checks.Issue]]]:
-    """Every published view, built and checked one at a time."""
+def views(texts: Optional[Dict[Tuple[str, str], Dict[str, Dict[str, str]]]] = None) -> Iterator[Tuple[str, str, Dict[str, Any], List[checks.Issue]]]:
+    """Every published view, built and checked one at a time. Task #838 (plan C3): `texts` are the published rewrites of results season
+    (learn/rewrites.py), laid over the pack's sections before the checks, so a rewrite is checked here as any text is and held if it fails."""
+    from . import rewrites
     for doc_id, view in content.every_view():
-        doc, issues = checked(content.stored(doc_id, view))
+        doc, issues = checked(rewrites.apply(content.stored(doc_id, view), (texts or {}).get((doc_id, view))))
         yield doc_id, view, doc, issues
 
 
@@ -87,6 +107,9 @@ def stamp_of(data_date: Optional[str]) -> datetime:
         return datetime.now(timezone.utc)
 
 
+WRITE_LOCK = 7660640   # task #766: the advisory lock one docs writer holds at a time (pg_advisory_xact_lock)
+
+
 async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str, int]:
     now = stamp_of(data_date)
     docs = tree.doc_list()
@@ -111,12 +134,23 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
             [d["parent_id"]] if d.get("parent_id") else [], bool(d.get("full_report")), bool(d.get("order_driven")), list(d.get("synonyms") or []),
             d.get("phase"), status, page.get("title") or d["name"], content.eyebrow(d, "quick"), page.get("sub"), page.get("meta"),
             content.GROUP_OF.get(d["doc_id"]) or d.get("group"), d.get("refresh"), d.get("publisher"), d.get("classification_version"), stamp)
-    counts = {"docs": len(docs), "sections": 0, "new_versions": 0, "held": 0, "changes": 0, "chunks": 0}
+    counts = {"docs": len(docs), "sections": 0, "new_versions": 0, "held": 0, "changes": 0, "chunks": 0, "pieces": 0}
     # task #723 follow-up: sanitizing and checking the pack's 590 views is about 11 s of pure CPU; done in a worker thread, so the process that loads
     # them (a new website container at start, or the nightly learn-docs job) keeps answering in the meantime instead of stalling for 11 s
-    for doc_id, view, doc, issues in await asyncio.to_thread(views):
+    from . import rewrites
+    texts = await rewrites.overlay(conn)          # task #838 (plan C3): the published rewrites, laid over their sections below
+    counts["rewritten"] = sum(len(v) for v in texts.values())
+    # task #766 (the team's comparison, point 7: the Banks Full report sent 15 of its 17 sections live): two processes writing the docs at once
+    # (a new website container at start and the nightly job, or two containers while a release rolls out) could each take a section's current
+    # row away, leaving it with none; and a section without a current row could never come back, since its next version was "1" again and that
+    # row already existed (ON CONFLICT DO NOTHING). Now one writer at a time (a lock held to the end of this transaction), and the next version
+    # is always past every version the section has ever had.
+    await conn.execute("SELECT pg_advisory_xact_lock($1)", WRITE_LOCK)
+    for doc_id, view, doc, issues in await asyncio.to_thread(views, texts):
         current = {r["section_key"]: r for r in await conn.fetch(
             "SELECT * FROM doc_section WHERE doc_id = $1 AND view = $2 AND is_current", doc_id, view)}
+        latest = {r["section_key"]: r["v"] for r in await conn.fetch(
+            "SELECT section_key, max(version) AS v FROM doc_section WHERE doc_id = $1 AND view = $2 GROUP BY section_key", doc_id, view)}
         keys = []
         for no, s in enumerate(doc["sections"], 1):
             keys.append(s["key"])
@@ -125,7 +159,7 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
             row = current.get(s["key"])
             if row and _same(row, s, no):
                 continue
-            version = (row["version"] + 1) if row else 1
+            version = max(latest.get(s["key"]) or 0, row["version"] if row else 0) + 1
             if row:
                 await conn.execute("UPDATE doc_section SET is_current = false WHERE doc_id = $1 AND view = $2 AND section_key = $3 AND is_current", doc_id, view, s["key"])
             await conn.execute(
@@ -144,6 +178,13 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
         for i in issues:
             await conn.execute("INSERT INTO check_result (doc_id, view, section_key, level, rule, detail) VALUES ($1,$2,$3,$4,$5,$6)",
                                doc_id, view, i.key, i.level, i.rule or "", i.what)
+        # task #764 (plan A5): a deep report's price-moved figures (marked in its text, learn/figures.py) are worked out from the stored scores and
+        # kept in doc_figures; the stored sections above keep the marks, so a price move never makes a new version. FinLit AI's chunks and pieces
+        # below are written from the text filled with the same figures the page shows.
+        if figures.has_marks(doc):
+            figs = await _figures_for(conn, doc_id)
+            counts["figures"] = counts.get("figures", 0) + bool(figs)
+            doc = figures.fill_doc(copy.deepcopy(doc), figs, (content.head(doc_id, view) or {}).get("as_of"))
         # FinLit AI's chunks: the same sections, the same version (spec 10.1)
         page_version = int(await conn.fetchval("SELECT coalesce(max(version), 1) FROM doc_section WHERE doc_id = $1 AND view = $2 AND is_current", doc_id, view))
         prefix = doc_id if view == "quick" else f"{doc_id}:full"
@@ -155,6 +196,21 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
                 """INSERT INTO ai_chunk (chunk_id, doc_id, view, section_key, access, as_of, answer_line, text, table_rows, sources, tokens_est, page_version)
                    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,'[]'::jsonb,$10,$11)""", rows)
         counts["chunks"] += len(rows)
+        # task #760 (plan B2): the same sections cut at their own sub-headings, for FinLit AI's search; same transaction, same page version
+        await conn.execute("DELETE FROM ai_piece WHERE doc_id = $1 AND view = $2", doc_id, view)
+        prows = [(f"{prefix}#{p['section_key']}~{p['piece_no']}", f"{prefix}#{p['section_key']}", doc_id, view, p["section_key"], p["piece_no"],
+                  p["heading"], p["access"], now, p["text"], p["table_rows"], p["symbols"], p["tokens_est"], page_version,
+                  f"{doc['title']} {p['section_title']} {p['heading']}", " ".join(p["table_rows"]),
+                  chunker.embed_sha(chunker.embed_context(doc["title"], p["section_title"], p["heading"]), chunker.embed_text(p["text"], p["table_rows"])))
+                 for p in chunker.pieces(doc, now.isoformat()) if p["access"] in ("free", "paid")]
+        if prows:
+            await conn.executemany(
+                """INSERT INTO ai_piece (piece_id, chunk_id, doc_id, view, section_key, piece_no, heading, access, as_of, text, table_rows, symbols,
+                                         tokens_est, page_version, embed_sha, tsv)
+                   VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$17,
+                           setweight(to_tsvector('english', $15), 'A') || setweight(to_tsvector('english', $10), 'B')
+                           || setweight(to_tsvector('english', $16), 'C'))""", prows)
+        counts["pieces"] = counts.get("pieces", 0) + len(prows)
     # the sections that read FinLit's data carry the night's data date, written or not this time (rework point 5)
     await conn.execute("UPDATE doc_section SET as_of = $1 WHERE is_current AND cardinality(live_block_ids) > 0 AND as_of IS DISTINCT FROM $1", now)
     for r in change_rows():
@@ -170,6 +226,12 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
 async def sync(pool, force: bool = False, data_date: Optional[str] = None) -> Dict[str, Any]:
     """Write the docs when the package's content changed (or `force`), stamped with `data_date` (the nightly data date) when given. Never raises."""
     try:
+        try:                                    # task #862: the published pipeline reports, laid over the repo seed before anything is written
+            from .autowrite import store as auto_store
+            async with pool.acquire() as conn:
+                pack.set_overlay(await auto_store.published(conn))
+        except Exception:                       # noqa: BLE001 - the seed alone, as before
+            log.exception("learn docs: the pipeline's published reports could not be read; the repo seed alone is written")
         stamp = content.content_hash()
         if not data_date:
             # task #723 follow-up: a start-up sync (a new website or job process) stamps the live sections with the board's data date, not the
@@ -232,4 +294,13 @@ async def nightly(store) -> Dict[str, Any]:
     await bump_version(store, "learn")
     if counts.get("error"):
         return {"status": "failed", "error": "the docs could not be written; the stored docs stay as they were", "data_date": data_date}
-    return {"status": "ok", "data_date": data_date, **counts}
+    from . import versions                       # task #764 (plan A5): old section versions measured, and taken out (copied first) while switched on
+    kept = await versions.nightly(store.pool)
+    from . import nightfacts                     # task #802 (plan C1): every Full report's facts from the database; a doc whose written figures moved is flagged
+    try:
+        facts = await nightfacts.run(store.pool)
+    except Exception:                            # never stops the docs' own run
+        log.exception("nightly facts not worked out")
+        facts = {"error": "not worked out"}
+    return {"status": "ok", "data_date": data_date, **counts, "facts": facts,
+            "versions": {k: kept.get(k) for k in ("switch", "rows", "older", "old_rows", "table_bytes", "trimmed", "error") if k in kept}}

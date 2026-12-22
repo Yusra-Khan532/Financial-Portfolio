@@ -40,12 +40,12 @@ section.mf-awr > h2.mf-awr-h2, section.mf-awr > h3.mf-awr-h2 { font: 700 var(--f
 .mf-awr-plot { position: relative; }
 .mf-awr-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
 .mf-awr-grid { stroke: var(--border); stroke-width: 1; }
-.mf-awr-ax { fill: var(--muted); font: 400 12px var(--sans); }
+.mf-awr-ax { fill: var(--muted); font: 400 var(--fs-12) var(--sans); }
 .mf-awr-f { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
 .mf-awr-p { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 5 4; }
 .mf-awr-u { fill: none; stroke: var(--band-lo); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .mf-awr-ring { fill: var(--s1); stroke: var(--band-lo); stroke-width: 2; }
-.mf-awr-lab { fill: var(--text); font: 600 12px var(--sans); } .mf-awr-lab.mute { fill: var(--muted); font-weight: 500; }
+.mf-awr-lab { fill: var(--text); font: 600 var(--fs-12) var(--sans); } .mf-awr-lab.mute { fill: var(--muted); font-weight: 500; }
 .mf-awr-cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
 .mf-awr-dot { fill: var(--text); stroke: var(--s1); stroke-width: 2; }
 .mf-awr-tip { position: absolute; top: 0; transform: translateX(-50%); display: grid; gap: 2px; padding: 6px 9px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl);
@@ -126,3 +126,9 @@ section.mf-awr > :is(h2, h3.mf-awr-t) .mf-awr-hide:focus-visible { outline: 2px 
 .mf-awr.mf-awr-hidden .mf-awr-src { margin-top: 2px; }
 /* the chart's enlarge arrow (moved into the chart's own corner so it stays clear of Hide) gets its own strip, so it never covers the "This fund" label */
 #aum-watch.mf-awr [data-ct-panel] .cz { padding-top: 40px; }
+
+/* Task #660 part S (31-d3): the figures table opens on the latest 12 months; this button shows all of them (or the latest 12 again) */
+.mf-awr-all { display: inline-flex; align-items: center; min-height: 36px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: transparent; color: var(--text); font: 500 var(--fs-12) var(--sans); cursor: pointer; }
+.mf-awr-all:hover { background: var(--s2); }
+.mf-awr-all:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 640px) { .mf-awr-all { min-height: 44px; } }

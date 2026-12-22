@@ -1,0 +1,46 @@
+/* Task #660 part Z (the UI/UX pack of 13 Dec 2026): the Dashboard rows still open on the live site after task #748, measured on 18 Dec 2026.
+   Scoped to the Dashboard's own classes (.fd, and .fd-tok for its side panel); loaded after components/dashboard/fd/fd.css. Nothing here undoes
+   a #748 decision (docs/design/dashboard-748/CHECKLIST.md). */
+
+/* 01-1: a tile's "Taking longer than usual. Retry" sits above the tile's own "go to the section" button, so Retry can be pressed */
+.fd .fd-bt .ls-note { position: relative; z-index: 2; }
+
+/* 01-ph4: the five figures' lines are short sentences: they wrap instead of being cut with "…" (a phone has no hover to read a cut line) */
+.fd .fd-blab { white-space: normal; align-items: flex-start; }
+.fd .fd-blab > span:first-child { overflow: visible; text-overflow: clip; }
+.fd .fd-bv, .fd .fd-bs { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }
+
+/* 01-n3: the Your money tab counts and the All table's second lines at full strength (4.5:1 or more in light and dark; they were 3.68 and 4.14) */
+.fd .fd-mtabs button small { opacity: 1; }
+.fd .fd-tbl .s2 { opacity: 1; }
+
+/* 01-ph5: a tab whose book is still loading shows "…" in place of its count */
+.fd .fd-mtabs .fd-tbusy { font-weight: 600; letter-spacing: .08em; }
+
+/* 01-5: "Share of total" centred, as the #748 preview draws it (reference/source/styles.css:137, :147) */
+.fd .fd-atbl :is(th, td).fd-shc { text-align: center !important; }
+.fd .fd-atbl .fd-shc .fd-share { justify-content: center; }
+
+/* 01-ab4: in Customise the section's name is the switch's label (a tap on it turns the section on or off), and the switch keeps its 38 x 22 look
+   with a 44 px tall tap area */
+.fd-tok .fd-cust .fd-tgl > label { flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; align-items: center; cursor: pointer; }
+.fd-tok .fd-cust .fd-tgl.off > label { color: var(--faint); }
+.fd-tok .fd-cust .fd-sw::before { content: ""; position: absolute; inset: -11px -3px; }
+
+/* 01-g1: a phone held sideways (the site's short screen, under 500 px tall: lib/stuckBars.ts): the section bar scrolls with the page instead of
+   sticking under the header, so scrolling up brings back the site's header and bottom bar only (it was header + section bar + bottom bar, 48.9%
+   of a 740 x 360 screen). Every other size keeps #748's sticky bar (C9). */
+@media (max-height: 499.98px) and (max-width: 1024px) and (orientation: landscape) {
+  .fd .fd-sbar { position: static; }
+}
+
+/* 01-4 (the rest, against #748's own floor, C8 / E2): the setup chip "Setup 2/5 Continue ×" is 28 px tall, but its Continue button was 26 px inside
+   the chip's border and its × 22 x 19. Continue gets a 28 px tap area, the × 28 x 28 (44 px tall on a phone); neither changes its look. The × area
+   never reaches over Continue (it grows up, down and to the right only). */
+.fd .fd-setup-go { position: relative; }
+.fd .fd-setup-go::before { content: ""; position: absolute; inset: -1px 0; }
+.fd .fd-setup-x { position: relative; }
+.fd .fd-setup-x::before { content: ""; position: absolute; inset: -5px -6px -4px 0; }
+@media (max-width: 640px) {
+  .fd .fd-setup-x::before { inset: -13px -14px -13px 0; }
+}

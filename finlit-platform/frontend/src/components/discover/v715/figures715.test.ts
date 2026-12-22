@@ -156,7 +156,7 @@ describe("What changed, your names, the jump search and the links", () => {
     const by = new Map([["A1", { s: "A1", n: "Alpha Ltd", th: "T1" }], ["B1", { s: "B1", n: "Beta Ltd", th: "T1" }], ["C1", { s: "C1", n: "Gamma Ltd", th: "T2" }]]);
     const y = yourNames(["A1", "B1", "C1", "Z9", "A1"], by, (t) => "Label " + t, () => "Zeta Limited");
     expect([y.total, y.placed, y.themes]).toEqual([4, 3, 2]);
-    expect(y.boxes[0]).toEqual({ theme: "T1", label: "Label T1", names: [{ s: "A1", n: "Alpha" }, { s: "B1", n: "Beta" }] });
+    expect(y.boxes[0]).toEqual({ theme: "T1", label: "Label T1", names: [{ s: "A1", n: "Alpha", f: "Alpha Ltd" }, { s: "B1", n: "Beta", f: "Beta Ltd" }] });
     expect(y.notPlaced).toEqual(["Zeta"]);
   });
   it("jump: up to 3 themes and 5 companies, the ones that start with the words first", () => {
@@ -165,7 +165,8 @@ describe("What changed, your names, the jump search and the links", () => {
     const j = jump("spa", figs, [{ s: "AEROSPA", n: "Aero Ltd", th: "a" }, ...rows], (t) => t.toUpperCase());
     expect(j.themes.map((t) => t.kind === "theme" && t.label)).toEqual(["Space Tech", "Defence & Aerospace"]);
     expect(j.cos).toHaveLength(5);
-    expect(j.cos[0]).toEqual({ kind: "co", s: "SP0", n: "Spaceco 0", theme: "B" });
+    expect(j.cos[0]).toEqual({ kind: "co", s: "SP0", n: "Spaceco 0", full: "Spaceco 0 Ltd", theme: "B" });
+    expect(jump("spaceco 0 ltd", figs, rows, String).cos.map((c) => c.kind === "co" && c.s)).toEqual(["SP0"]);   // the search finds the full registered name
     expect(jump("  ", figs, rows, String)).toEqual({ themes: [], cos: [] });
   });
   it("links into All companies", () => {

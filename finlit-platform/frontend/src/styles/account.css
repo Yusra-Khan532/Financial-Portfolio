@@ -448,3 +448,9 @@ table.sr-only { display: block; max-width: 1px; max-height: 1px; contain: strict
 }
 /* Task #310 G (08-dark-theme.md, 2): the selected account tab in dark takes the one selected colour, not the gold gradient */
 :root[data-theme="dark"] .acct-tabs a.on { color: var(--ui-on-fg); background: var(--ui-on-bg); }
+
+/* task #660 T (15-ph2): on a phone the Annual reports type chips sit in one row that scrolls sideways (8 chips wrapped into 4 rows, 157 px) */
+@media (max-width: 720px) {
+  .ipo-bar2 > .fchips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; scrollbar-width: thin; overscroll-behavior-x: contain; }
+  .ipo-bar2 > .fchips > .chip-b { flex: none; white-space: nowrap; }
+}

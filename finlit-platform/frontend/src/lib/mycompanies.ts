@@ -16,7 +16,9 @@ export const recents = {
 
 export function useMyCompanies() {
   const { user } = useAuth();
-  const q = useQuery<{ companies: MyCompany[] }, ApiError>({ queryKey: ["my-companies"], queryFn: () => apiGet("/api/me/companies"), enabled: !!user, staleTime: 300_000, retry: false });
+  // task #660 (01-n2): the layout reads this list and the Dashboard reads it again once its page code arrives; after an error answer the second
+  // reader asked the server a second time (GET /api/me/companies twice on one open). An answer, good or not, now serves every reader of the page.
+  const q = useQuery<{ companies: MyCompany[] }, ApiError>({ queryKey: ["my-companies"], queryFn: () => apiGet("/api/me/companies"), enabled: !!user, staleTime: 300_000, retry: false, retryOnMount: false });
   const symbols = useMemo(() => {
     const out: string[] = [];
     for (const s of [...(q.data?.companies || []).map((c) => c.symbol), ...recents.get()]) if (!out.includes(s)) out.push(s);
@@ -27,11 +29,12 @@ export function useMyCompanies() {
 
 /** Quietly warms the first few of my companies once the app is idle, so opening one is instant. Only companies already stored are asked for
  *  (an unprepared one would start a build nobody is waiting for). */
-export function useWarmMyCompanies() {
+/** `on` false (task #659, fault 15: the Advanced stock screener) warms nothing on that page; the reports warm once the member leaves it. */
+export function useWarmMyCompanies(on = true) {
   const qc = useQueryClient();
   const { companies } = useMyCompanies();
   // "ready" comes with the member's own company list, so the 118 KB search list is not fetched just to warm reports.
-  const key = companies.filter((c) => c.ready).map((c) => c.symbol).slice(0, 8).join(",");
+  const key = on ? companies.filter((c) => c.ready).map((c) => c.symbol).slice(0, 8).join(",") : "";
   useEffect(() => {
     const todo = key.split(",").filter((s) => s && !qc.getQueryData(["stock", s, ""]));
     if (!todo.length) return;

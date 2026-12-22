@@ -4,7 +4,7 @@
 // everyone). Tracked investors and every portfolio page are part of Gold, and the server sends them only to Gold (finlit/superinvestors.py).
 // Pages: /superinvestors, /superinvestors/<tracked-key>, /superinvestors/name/<name-key>. Describes, never advises. Styles: styles/superinvestors.css.
 import { useEffect, useMemo, useState } from "react";
-import { Waiting } from "../components/LoadState";   // task #660 (SW-28): a wait says when it is slow, with Retry
+import { RetryButton, Waiting } from "../components/LoadState";   // task #660 (SW-28): a wait says when it is slow, with Retry; (SW-2) a failure offers Retry
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { PageHeader } from "../components/PageHeader";
@@ -18,6 +18,8 @@ import { PLAN_FOR_SUPERINVESTORS } from "../lib/planGates";
 import type { Moved, TrackedPage, TrackedTab } from "../superinvestors/types";
 import { Cards, LatestMoves, TheyAgree, Tiles } from "../superinvestors/TrackedTab";
 import { InvestorBody } from "../superinvestors/InvestorBody";
+import { Info } from "../components/Info";
+import { SI_TIPS } from "../superinvestors/heads";
 import { FollowButton, FollowingAlerts, YourStocks, useFollows } from "../superinvestors/Follow";
 import { dateFormat, shownSign } from "../lib/format";
 import { useTraitsFlag } from "../p2/traits/api";   // Phase 2 pack 03 (flag p2_traits)
@@ -83,14 +85,15 @@ export function SuperinvestorsPage() {
     <>
       <PageHeader wrap eyebrow="Research" plan="gold" title="Superinvestor portfolios" links={["/research", "/screener", "/plans"]} description={DESCRIPTION} />
       <div className="wrap si">
+        <div className="sx-tabrow">{/* task #660 (12-i1): an i says what each list is */}
         <div className="si-tabs sx-tabs" role="tablist" aria-label="Which list">
           {([["tracked", "Tracked investors", t.data?.tiles.tracked ?? 26], ["all", "All named holders", allCount]] as const).map(([k, label, n]) => (
             <button key={k} type="button" role="tab" aria-selected={tab === k} className={"si-tab" + (tab === k ? " on" : "")} onClick={() => setTab(k)}>
               {label}{n != null && <small> {n.toLocaleString("en-IN")}</small>}</button>))}
-        </div>
+        </div><Info g={SI_TIPS.tabs} /></div>
         {tab === "tracked" ? <Gate tier={PLAN_FOR_SUPERINVESTORS} title="Superinvestor portfolios" points={GATE}>
           {!gold ? <Outline /> : t.isPending ? <Waiting className="si-wait" role="status">Loading the tracked investors…</Waiting>
-            : t.isError ? <p className="formerr" role="alert">The tracked investors could not be loaded ({t.error.status || "network"}). Please try again in a moment.</p>
+            : t.isError ? <p className="formerr" role="alert">The tracked investors could not be loaded ({t.error.status || "network"}). <RetryButton retry={() => t.refetch()} /></p>
             : <div className="si-body">
               <Tiles t={t.data.tiles} since={t.data.since} />
               <LatestMoves d={t.data} names={names} onSince={setSince} />
@@ -132,7 +135,7 @@ function AllNamed({ q }: { q: ReturnType<typeof useQuery<SiList, ApiError>> }) {
   }, [inTab, find]);
   const shown = all || find ? list : list.slice(0, FIRST);
   if (q.isPending) return <Waiting className="si-wait" role="status">Loading the investors…</Waiting>;
-  if (q.isError) return <p className="formerr" role="alert">The list could not be loaded ({q.error.status || "network"}). Please try again in a moment.</p>;
+  if (q.isError) return <p className="formerr" role="alert">The list could not be loaded ({q.error.status || "network"}). <RetryButton retry={() => q.refetch()} /></p>;
   const d = q.data;
   return <>
     <p className="sx-allnote">{ALL_NOTE}</p>
@@ -209,7 +212,7 @@ function OneInvestor({ byName }: { byName: boolean }) {
           : moved ? <p className="si-wait sx-moved" role="status">{moved.name}'s names are grouped on one page. Opening it…</p>
           : <Gate tier={PLAN_FOR_SUPERINVESTORS} title="Superinvestor portfolios" points={GATE}>
             {gold && q.isPending && <Waiting className="si-wait" role="status">Loading the portfolio…</Waiting>}
-            {gold && q.isError && <p className="formerr" role="alert">The portfolio could not be loaded ({q.error.status || "network"}). Please try again in a moment.</p>}
+            {gold && q.isError && <p className="formerr" role="alert">The portfolio could not be loaded ({q.error.status || "network"}). <RetryButton retry={() => q.refetch()} /></p>}
             {d && d.kind_of_page === "tracked" ? <InvestorBody p={d} names={names} />
               : d ? <>{d.tracked && <p className="sx-allnote">This name is one of the names <Link to={`${BASE}/${d.tracked.key}`}>{d.tracked.name}</Link> files under; that page groups them all.</p>}<Portfolio p={d} brief={brief} /></>
               : !gold ? <Portfolio brief={brief} /> : null}

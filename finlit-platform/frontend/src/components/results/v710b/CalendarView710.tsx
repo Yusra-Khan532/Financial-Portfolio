@@ -11,7 +11,9 @@ import { addDays, isRealDay, useQuarterResults, type QResp, type QRow } from "..
 import { useResultsCalendar, useResultsCalendarMine, type CalDayOut } from "../../../lib/resultsCalendar";
 import { I7, TipScope, useNarrow } from "./Tip710";
 import { TIPS } from "./texts710b";
-import { coSub, coTitle, dShort, dayCounts, dayLine, dayListTitle, dayState, dueNextLine, initials, monthCells, monthTitle, money, pct, tone } from "./logic710b";
+import { coFull, coSub, coTitle, dShort, dayCounts, dayLine, dayListTitle, dayState, dayTitle, dueNextLine, initials, monthCells, monthTitle, money, pct, tone } from "./logic710b";
+import { dayName, metLine } from "../v710/format";
+import { RetryButton, Waiting } from "../../LoadState";
 import "../../../styles/results710b.css";
 
 const DISCLAIMER = "Reported figures from company filings to NSE; verdicts compare each company with its industry this quarter. Not a recommendation. Information only, not investment advice.";
@@ -38,12 +40,13 @@ function Result({ r }: { r: DRow }) {
 /** One company of the selected day (01 §12): figures in → Revenue, Net profit, the result and "Open the report →"; not out yet → the board meeting line. */
 function DayRow({ r, locked, phone }: { r: DRow; locked: boolean; phone: boolean }) {
   const name = coTitle(r), out = r.status === "declared" && r.hasNumbers;
-  const meet = r.status === "due" ? `Board meeting ${dShort(r.date)} · results due` : `Board meeting ${dShort(r.date)} · figures not out yet`;
+  const met = metLine(r);   // send-back point 7: "Board met 14 Dec · figures not filed yet" once the meeting date has passed
+  const meet = r.status === "due" ? `Board meeting ${dShort(r.date)} · results due` : met ?? `Board meeting ${dShort(r.date)} · figures not out yet`;
   const logo = <span className="b7-lg" style={{ background: tint(name) }} aria-hidden="true">{initials(name)}</span>;
-  const text = <div className="b7-co-t"><div className="b7-l1"><span className="b7-nm" title={r.name}>{name}</span>{r.cap && <span className="b7-sz">{r.cap}</span>}</div><div className="b7-l2" title={coSub(r)}>{coSub(r)}</div></div>;
+  const text = <div className="b7-co-t"><div className="b7-l1"><span className="b7-nm" title={coFull(r)}>{name}</span>{r.cap && <span className="b7-sz">{r.cap}</span>}</div><div className="b7-l2" title={coSub(r)}>{coSub(r)}</div></div>;
   const co = <div className="b7-co">{logo}{text}</div>;
   if (phone) return <article className="b7-card"><div className="b7-pc-top st">{logo}{text}
-    <span className="b7-pc-r">{!out ? <span className="b7-nofig">{r.status === "due" ? "Results due" : "Figures not out yet"}</span> : locked || r.locked ? <span className="b7-paid">Paid plans</span> : <Result r={r} />}</span></div>
+    <span className="b7-pc-r">{!out ? <span className="b7-nofig">{r.status === "due" ? "Results due" : met ? "Not filed yet" : "Figures not out yet"}</span> : locked || r.locked ? <span className="b7-paid">Paid plans</span> : <Result r={r} />}</span></div>
     {out && !(locked || r.locked) && <div className="b7-pc-kv two"><div className="k-rev"><span>Revenue ₹ Cr</span><b>{money(r.revenue)}</b><i className={tone(r.revenueYoY)}>{pct(r.revenueYoY)}</i></div>
       <div className="k-np"><span>Net profit ₹ Cr</span><b>{money(r.netProfit)}</b><i className={r.loss ? "dn" : tone(r.profitYoY)}>{r.loss && r.profitYoY == null ? "Loss" : pct(r.profitYoY)}</i></div></div>}
     {!out && <p className="b7-kmeet">{meet}</p>}
@@ -102,15 +105,15 @@ function Body({ c, kpi }: { c: CalViewData; kpi: QResp | undefined }) {
     <button type="button" className="b7-pg" onClick={goToday}>Today</button><button type="button" className="b7-pg" aria-label="Next month" onClick={() => setMonth(shiftMonth(month, 1))}>→</button></div>;
   const title = monthTitle(from);
   const list = <section className={phone ? "b7-pdl" : "b7-kd"} aria-label="Selected day">
-    <div className="b7-kd-h"><h3>{dayListTitle(day, counts)}</h3>{dueLine && <span className="b7-mut">{dueLine}</span>}</div>
-    {dayQ.isError ? <p className="b7-mut">The day's companies could not be loaded. Please try again shortly.</p>
-      : !dayQ.data ? <p className="b7-mut">Loading…</p>
+    <div className="b7-kd-h"><h3>{!dayQ.data && !monthQ.data ? `${dayTitle(day)} · –` : dayListTitle(day, counts)}</h3>{dueLine && <span className="b7-mut">{dueLine}</span>}</div>
+    {dayQ.isError ? <p className="b7-mut" role="alert">The day's companies could not be loaded. <RetryButton retry={() => dayQ.refetch()} /></p>
+      : !dayQ.data ? <Waiting className="b7-mut" retry={() => dayQ.refetch()}>Loading…</Waiting>
       : !rows.length ? <p className="b7-mut b7-empty">{onlyMine ? "None of your watchlist companies on this day." : "No results on this day. Pick a day with a coloured mark."}</p>
       : <>{rows.map((r) => <DayRow key={r.symbol} r={r} locked={locked} phone={phone} />)}
         {total > rows.length && <p className="b7-mut b7-more">The {rows.length} largest by market value are listed; {total.toLocaleString("en-IN")} companies are on this day.</p>}</>}
   </section>;
   return <>
-    {monthQ.isError && <p className="formerr">The calendar could not be loaded. Please try again shortly.</p>}
+    {monthQ.isError && <p className="formerr" role="alert">The calendar could not be loaded. <RetryButton retry={() => monthQ.refetch()} /></p>}
     {phone ? <section className="b7-pk" aria-label="Results calendar">
       <div className="b7-pk-h"><h2 className="b7-serif">{title} <I7 id="cal" tip={TIPS.cal} label="About the results calendar" /></h2>{nav}</div>
       <div className="b7-pk-o">{sw}</div>
@@ -127,7 +130,7 @@ function Body({ c, kpi }: { c: CalViewData; kpi: QResp | undefined }) {
           return <button key={d} type="button" className={"b7-cal" + (st ? " " + st : "") + (d === today ? " today" : "") + (d === day ? " sel" : "")} aria-pressed={d === day}
             aria-label={`${+d.slice(8)} ${title.split(" ")[0]}${line ? ", " + line : ""}`} onClick={() => setDay(d)}>
             <span className="b7-cn">{+d.slice(8)}</span>{line && <span className="b7-cc">{line}</span>}
-            {names.slice(0, 2).map((x) => <span key={x} className="b7-cnm" title={x}>{x}</span>)}{cn.n > 2 && <span className="b7-cm">+{(cn.n - 2).toLocaleString("en-IN")} more</span>}</button>; })}
+            {names.slice(0, 2).map((x) => <span key={x} className="b7-cnm" title={x}>{dayName(x)}</span>)}{cn.n > 2 && <span className="b7-cm">+{(cn.n - 2).toLocaleString("en-IN")} more</span>}</button>; })}
       </div>
       <p className="b7-key"><span><i className="b7-sw2 k-done" aria-hidden="true" />Declared: results out</span><span><i className="b7-sw2 k-await" aria-hidden="true" />Meeting held, figures awaited</span>
         <span><i className="b7-sw2 k-due" aria-hidden="true" />Due: board meeting ahead</span><span><i className="b7-sw2 k-today" aria-hidden="true" />Today</span><span><i className="b7-sw2 k-sel" aria-hidden="true" />Selected day</span></p>

@@ -47,8 +47,10 @@ INSTRUCTION = ("[The member is linked to this company as <member_relation> says.
                "number of shares it gives; a company with no quantity saved is on their list, not held: say \"<company> is on your Equity "
                "portfolio (no quantity saved)\".]")
 
-KIND_WORDS = {"state": "when its state changes", "box": "when it moves to another box", "top5": "when it enters or leaves the top 5"}
-SECTOR_ALERT = re.compile(r"^(state|box|top5):(sectors|industries):([a-z0-9][a-z0-9-]{0,79})$")
+KIND_WORDS = {"state": "when its state changes", "box": "when it moves to another box", "top5": "when it enters or leaves the top 5",
+              "flag": "when a stock in it makes a new 1-year high", "bounce": "when it starts bouncing back", "top3": "when it enters the top 3",
+              "week": "a weekly summary"}
+SECTOR_ALERT = re.compile(r"^(state|box|top5|flag|bounce|top3|week):(sectors|industries):([a-z0-9][a-z0-9-]{0,79})$")
 
 
 # ------------------------------------------------------------------------------------------------------------------ words and numbers

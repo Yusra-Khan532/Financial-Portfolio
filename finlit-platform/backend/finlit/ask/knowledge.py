@@ -78,7 +78,7 @@ TOPICS: Dict[str, Dict[str, Any]] = {
         "Bollinger Bands", "Volume and delivery volume", "VWAP", "OBV", "Support and resistance", "Relative strength vs a benchmark",
         "Bulk and block deals", "Futures open interest", "Put-call ratio", "Circuit limits"],
         "read": "Technical readings describe past prices and trading; they do not predict the next move. FinLit's own technical view is in Prism. "
-                "Bulk and block deals come from NSE's files (the get_bulk_block_deals tool; the Bulk & block deals desk of News & filings, /news?desk=deals): who traded, how much, "
+                "Bulk and block deals come from NSE's files (the get_bulk_block_deals tool; the Block and Bulk Deals page in Markets, /markets/block-bulk-deals): who traded, how much, "
                 "at what price, each trade counted once; they describe trades, not intentions."},
     "funds": {"title": "Mutual funds and ETFs", "measures": [
         "NAV", "AUM", "Expense ratio (TER)", "Exit load", "Benchmark", "Direct vs Regular", "Growth vs IDCW", "Portfolio turnover",
@@ -333,7 +333,7 @@ SYSTEM_RULES = """How to answer finance questions (the team's finance reference,
 - For what a measure means, or which measures matter for a sector, use get_finance_framework (and lookup_glossary for FinLit's own wording); then read the company's figures with FinLit's tools.
 - Use the sector's own measures: banks (NIM, CASA, GNPA/NNPA, PCR, CRAR, credit cost), NBFCs (AUM growth, asset quality, capital adequacy, cost of funds), insurers (VNB, embedded value, solvency, combined ratio), IT (constant-currency growth, margins, attrition, deal wins), and so on. For banks, debt/equity and EBITDA are not meaningful.
 - Never judge a valuation ratio alone: a P/E, P/B or EV/EBITDA is read against growth, quality, peers and the company's own history.
-- Never mix standalone and consolidated figures; say which one each figure is. Give the source and the period of each figure.
+- Never mix standalone and consolidated figures; say which one each figure is. Every profit, EPS and P/E figure names its basis ("standalone net profit", "consolidated net profit"); when the company files both, give both (get_financials returns the second as otherBasis). Give the source and the period of each figure.
 - Keep facts apart from estimates and your own reasoning ("the filing shows ...", "this suggests ..."). Never invent a filing, a news item or a FinLit score; say plainly when data is missing.
 - Web sources, in this order: primary (NSE, BSE, SEBI, RBI, MOSPI, AMFI, Nifty Indices, the company's own reports), then secondary sites (Moneycontrol, Screener, Trendlyne and others), checked against filings for important figures.
 - By kind of question (the team's source directory): the economy from FinLit's India economy page, then RBI, MOSPI, the Department of Economic Affairs, IMF, World Bank, FRED, OECD and BIS; a company's financials from FinLit's company page, then Moneycontrol, Screener, Tickertape, Trendlyne, NSE and BSE; daily news from FinLit's News & filings, then Moneycontrol, Mint, Economic Times, Business Standard, Reuters and CNBC; terms from FinLit's glossary, then Investopedia, CFI, CFA Institute, Khan Academy and NISM; valuation methods from Damodaran, Morningstar, Multpl, GuruFocus and SSRN; rules from SEBI and RBI; mutual funds from FinLit's fund pages, then AMFI; a sector from its own body (IRDAI, CDSCO, US FDA, CEA, IEA, Indian Bureau of Mines, USGS, RERA, NHB, SIAM, ACMA, NASSCOM, NABARD)."""

@@ -34,7 +34,7 @@ async def test_non_gold_gets_names_but_no_values(app, anon):  # noqa: F811
     r = await anon.get("/api/screener/presets")
     body = r.json()
     cards = [c for g in body["groups"] for c in g["presets"]]
-    assert r.status_code == 200 and len(cards) == 58 and (await anon.get("/api/screener/presets?tab=basic")).json()["groups"] and all(c["locked"] and c["count"] is None for c in cards) and cards[0]["name"]   # 45: task #243 (pack L12) leaves out PSU stocks, which cannot run yet; round 3a adds 8 screens, round 3b the 6 Sectors screens; task #262 adds Highest-rated micro caps; task #325 B adds Fresh close above a base; task #555 adds Strong stocks in healthy sectors; task #659 the 4 All-rounders screens
+    assert r.status_code == 200 and len(cards) == 57 and (await anon.get("/api/screener/presets?tab=basic")).json()["groups"] and all(c["locked"] and c["count"] is None for c in cards) and cards[0]["name"]   # 45: task #243 (pack L12) leaves out PSU stocks, which cannot run yet; round 3a adds 8 screens, round 3b the 6 Sectors screens; task #262 adds Highest-rated micro caps; task #325 B adds Fresh close above a base; task #555 adds Strong stocks in healthy sectors; task #659 the 4 All-rounders screens, less the Prism views Uptrend on both views (merged into the Trend one)
     names = [g["name"] for g in body["groups"]]       # task #243 (pack R2): the featured groups first, then Prism views and the rest
     # task #659 (the brief's group order): All-rounders third, then Sectors, Growth and Themes; the featured groups first, Ownership last
     assert names == ["Top rated", "Momentum", "All-rounders", "Sectors", "Growth", "Themes", "Prism views", "Setups", "Chart patterns", "Top gainers",
@@ -135,7 +135,7 @@ async def test_the_basic_tab_is_retired_and_every_screen_is_on_prism_for_gold(ap
     adv = (await silver.get("/api/screener/presets")).json()
     assert old.json()["tab"] == "advanced" and old.json()["groups"] == adv["groups"]
     cards = [c for g in adv["groups"] for c in g["presets"]]
-    assert len(cards) == 58 and all(c["tab"] == "advanced" and c["locked"] for c in cards) and not any(c["id"].startswith("basic-") for c in cards)
+    assert len(cards) == 57 and all(c["tab"] == "advanced" and c["locked"] for c in cards) and not any(c["id"].startswith("basic-") for c in cards)      # task #659: bothtech merged into both-views-positive
     for pid in ("basic-top-large", "basic-emerging-tech", "basic-iq-upgrades", "basic-gainers-day"):
         assert (await gold.get(f"/api/screener/presets/{pid}")).status_code == 404, pid
     assert (await silver.get("/api/screener/presets/highest-rated-large")).status_code == 403          # the Prism screens are Gold
@@ -265,10 +265,13 @@ async def test_the_list_gives_each_card_its_first_three_its_figure_and_who_joine
         await conn.execute("INSERT INTO screen_runs (preset_id, chips, session, registry, n, list_hash) VALUES ($1, $2, $3::date - 1, $4, $5, 'x')", p.id, ckey, session, reg, len(syms) - 2)
         await conn.executemany("INSERT INTO screen_snapshots (preset_id, chips, session, symbol, rank, close, row) VALUES ($1, $2, $3::date - 1, $4, $5, NULL, '{}'::jsonb)",
                                [(p.id, ckey, session, s, i) for i, s in enumerate(syms[2:])])
+    from finlit.presets.api import forget_menu
+    forget_menu()                                       # task #659 (fault 15): the menu is kept ready-made; this test writes the saved lists by hand, so it drops the kept copy
     again = card((await gold.get("/api/screener/presets")).json())
     assert again["joined"] == 2 and "rulesUpdated" not in again       # the same count the open screen gives: on the latest list, not on the one before
     async with store.pool.acquire() as conn:            # the rules changed between the two lists: the card says so and gives no joined figure
         await conn.execute("UPDATE screen_runs SET registry = registry + 1 WHERE preset_id = $1 AND chips = $2 AND session = $3::date - 1", p.id, ckey, session)
+    forget_menu()
     ruled = card((await gold.get("/api/screener/presets")).json())
     assert ruled.get("rulesUpdated") is True and "joined" not in ruled
     top = [c for g in (await gold.get("/api/screener/presets")).json()["groups"] for c in g["presets"] if c["id"] == "highest-rated-large"][0]

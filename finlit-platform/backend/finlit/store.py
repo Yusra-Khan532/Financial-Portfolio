@@ -25,7 +25,7 @@ import os
 from . import jsonx
 import redis.asyncio as aioredis
 
-from .snapshot import SNAPSHOT_VERSION
+from .snapshot import LENDER_OP, SNAPSHOT_VERSION
 from .config import Settings, get_settings
 
 
@@ -46,9 +46,19 @@ def house_dates(body: bytes, etag: str) -> Tuple[bytes, str]:
     return fixed, (etag[:-1] + '-d"') if etag.endswith('"') else etag + "-d"
 
 
+def _guarded(section: str, hit: Tuple[bytes, str]) -> Tuple[bytes, str]:
+    """Task #907: a stored financials section with every period that copies an earlier one's figures shown blank, with its reason
+    (normalize/duplicates.py), so a report built before the check is served guarded too; its etag gains "-p" only when something changed. The
+    stored row and its Redis copy are left exactly as they are (the nightly rebuild stores the guarded section itself)."""
+    if section != "financials":
+        return hit
+    from .normalize.duplicates import guard_body
+    return guard_body(bytes(hit[0]), hit[1])
+
+
 log = logging.getLogger("finlit.store")
 MIGRATIONS = Path(__file__).parent / "migrations"
-SEARCH_KEY = "search-index:v3"   # v3 (23 Nov 2026, task #336): the list carries each company's NSE industry (`industries`, `ind`); v2 added `bseId`. A new key makes every server build it at once
+SEARCH_KEY = "search-index:v4"   # v4 (17 Dec 2026, task #750): NSE's 12 macro sectors and industries from the stored classification; v3 (23 Nov 2026, task #336): the list carries each company's NSE industry (`industries`, `ind`); v2 added `bseId`. A new key makes every server build it at once
 STOCK_TTL = 6 * 3600
 SEARCH_TTL = 6 * 3600   # the name list (~350 KB read from Postgres to build); a load or a universe refresh drops it sooner
 QUOTE_SYMBOLS_KEY = "quotes:symbols"   # who the minute-by-minute quote job updates: the list changes when a report is first loaded or pruned, not every minute
@@ -260,12 +270,89 @@ def describe_error(exc: BaseException) -> str:
     return text[:300]
 
 
+# The website's database connections (18 Dec 2026). A member's two-step sign-in answered "The member database is temporarily unavailable": the
+# website's pool kept no connection while it was quiet (min_size 0, closed after 30 s, a rule made for the Neon database, which had to be able to
+# sleep), so the first request after a quiet half-minute had to open a new connection, and on the 2 GB server under memory pressure (272 MB free, swap
+# in use) opening one took longer than the 5 s the website waits (`acquire_timeout`). Measured live the same morning: the first sign-in after 45 s of
+# quiet took 43 s, 60 s+ and 16 s; the next one at once 3, 25 and 1.4 s. Now, on our own database server (not a serverless host):
+#   - the website keeps WEB_WARM_CONNECTIONS (2) connections open and in use every WEB_WARM_EVERY_S, and closes idle ones only after WEB_IDLE_S;
+#   - a website request that cannot get a connection within acquire_timeout tries once more, for up to WEB_ACQUIRE_RETRY_S, before it answers 503.
+WEB_IDLE_S = 300.0
+WEB_WARM_CONNECTIONS = 2
+WEB_WARM_EVERY_S = 20.0
+WEB_ACQUIRE_RETRY_S = 15.0
+ACQUIRE_RETRY_ERRORS: Tuple[type, ...] = (asyncio.TimeoutError, TimeoutError, OSError, asyncpg.exceptions.CannotConnectNowError,
+                                          asyncpg.exceptions.TooManyConnectionsError, asyncpg.exceptions.ConnectionDoesNotExistError)
+
+
+def serverless_host(url: str) -> bool:
+    """A database that sleeps when unused and is billed per awake hour (Neon): it must not be kept awake by warm connections."""
+    from urllib.parse import urlsplit
+    host = (urlsplit(url).hostname or "").lower()
+    return host.endswith(".neon.tech") or "neon" in host.split(".")[0]
+
+
+class _PatientAcquire:
+    """`async with pool.acquire() as conn` and `await pool.acquire()` with one more, longer try when the first wait runs out or connecting fails."""
+    __slots__ = ("pool", "first", "conn")
+
+    def __init__(self, pool: "_Pool", first: float):
+        self.pool, self.first, self.conn = pool, first, None
+
+    async def _get(self):
+        try:
+            return await asyncpg.pool.Pool.acquire(self.pool, timeout=self.first)
+        except ACQUIRE_RETRY_ERRORS as exc:
+            logging.getLogger("finlit.store").warning("no database connection within %.0f s (%s): trying once more for up to %.0f s",
+                                                      self.first, type(exc).__name__, WEB_ACQUIRE_RETRY_S)
+            return await asyncpg.pool.Pool.acquire(self.pool, timeout=WEB_ACQUIRE_RETRY_S)
+
+    def __await__(self):
+        return self._get().__await__()
+
+    async def __aenter__(self):
+        self.conn = await self._get()
+        return self.conn
+
+    async def __aexit__(self, *exc):
+        conn, self.conn = self.conn, None
+        await self.pool.release(conn)
+
+
 class _Pool(asyncpg.pool.Pool):
-    """asyncpg's pool, but a request waiting for a free connection gives up after `acquire_timeout` seconds instead of waiting forever."""
-    __slots__ = ("acquire_timeout",)
+    """asyncpg's pool, but a request waiting for a free connection gives up after `acquire_timeout` seconds instead of waiting forever (once more,
+    for up to WEB_ACQUIRE_RETRY_S, when `patient` is set: the website)."""
+    __slots__ = ("acquire_timeout", "patient")
 
     def acquire(self, *, timeout=None):
+        if timeout is None and self.acquire_timeout is not None and getattr(self, "patient", False):
+            return _PatientAcquire(self, self.acquire_timeout)
         return super().acquire(timeout=self.acquire_timeout if timeout is None else timeout)
+
+
+async def keep_warm(pool: asyncpg.pool.Pool, n: int = WEB_WARM_CONNECTIONS, every: float = WEB_WARM_EVERY_S) -> None:
+    """Keeps n connections of the website's pool open: every `every` seconds n connections are taken at once and used for SELECT 1, so the pool
+    never falls back to none while the site is quiet. Never raises; ends when cancelled (the app's shutdown)."""
+    log = logging.getLogger("finlit.store")
+    failed = False
+
+    async def one():
+        async with pool.acquire(timeout=WEB_ACQUIRE_RETRY_S) as conn:
+            await conn.fetchval("SELECT 1")
+
+    while True:
+        try:
+            await asyncio.gather(*(one() for _ in range(n)))
+            if failed:
+                log.warning("the website's warm database connections are back")
+            failed = False
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            if not failed:
+                log.warning("could not keep the website's database connections warm (%s); trying again every %.0f s", type(exc).__name__, every)
+            failed = True
+        await asyncio.sleep(every)
 
 
 def _redis(url: str) -> aioredis.Redis:
@@ -317,8 +404,10 @@ class Store:
     # ------------------------------------------------------------ lifecycle
 
     @classmethod
-    async def connect(cls, settings: Optional[Settings] = None, migrate: bool = False, acquire_timeout: Optional[float] = None, idle_seconds: float = IDLE_CONNECTION_SECONDS) -> "Store":
-        """`acquire_timeout`: the API passes a few seconds so a stalled database answers 503 instead of hanging; jobs wait as long as needed."""
+    async def connect(cls, settings: Optional[Settings] = None, migrate: bool = False, acquire_timeout: Optional[float] = None, idle_seconds: float = IDLE_CONNECTION_SECONDS,
+                      patient: bool = False) -> "Store":
+        """`acquire_timeout`: the API passes a few seconds so a stalled database answers 503 instead of hanging; jobs wait as long as needed.
+        `patient`: the website's pool, which tries once more before a 503 (see WEB_ACQUIRE_RETRY_S)."""
         settings = settings or get_settings()
         dsn, extra = prepare_dsn(settings.database_url)
         # min_size=0 and a 30 s idle lifetime: asyncpg never closes the last "floor" connection of a pool (min_size>=1), so a web server or a job pool with
@@ -328,6 +417,7 @@ class Store:
                      loop=None, connect=None, setup=None, init=None, reset=None, max_inactive_connection_lifetime=idle_seconds, command_timeout=command_timeout(), timeout=connect_timeout(),
                      server_settings={**SERVER_SETTINGS, **extra.pop("server_settings", {}), "application_name": connection_label()}, **extra)
         pool.acquire_timeout = acquire_timeout
+        pool.patient = patient
         await pool
         redis = _redis(settings.redis_url)
         store = cls(pool, redis)
@@ -992,24 +1082,73 @@ class Store:
               "LEFT JOIN (SELECT DISTINCT symbol FROM index_members) ix ON ix.symbol = c.symbol "
               "LEFT JOIN LATERAL (SELECT market_cap AS mc FROM scores WHERE symbol = c.symbol AND market_cap IS NOT NULL ORDER BY updated_at DESC LIMIT 1) m ON true")
 
+    # A stored report the code says must be rebuilt whatever its age (s = its summary row, r = ranked): saved without a price (half-loaded), built by
+    # older code (SNAPSHOT_VERSION), or (task #789) a lender other than a bank built before its operating profit was struck after interest (#1845).
+    # pending_symbols selects these and, since 21 Dec 2026, takes them before the merely stale (the lender reports were still waiting days after
+    # #1954: the nightly budget went to the top-ranked companies first, every night), once: a rebuild already attempted since the report was built
+    # waits its turn in the rotation.
+    # task #789: a lender other than a bank whose stored report was built before its operating profit was struck after interest (#1845)
+    LENDER_STALE = ("(coalesce((s.body::jsonb -> 'iqInputs' ->> 'lender')::boolean, false) "  # nosec B608 - fixed SQL (code constants only)
+                    f"AND coalesce((s.body::jsonb -> 'meta' ->> 'lenderOp')::int, 0) < {LENDER_OP} "
+                    "AND NOT EXISTS (SELECT 1 FROM company_classification c WHERE c.symbol = r.symbol AND c.industry = 'Banks'))")
+    REBUILD = ("((s.body::jsonb -> 'quote' ->> 'price') IS NULL "  # nosec B608 - fixed SQL (code constants only)
+               f"OR coalesce((s.body::jsonb -> 'meta' ->> 'version')::int, 0) < {SNAPSHOT_VERSION} "
+               f"OR {LENDER_STALE})")
+
     async def pending_symbols(self, statement: str = "consolidated", older_than_hours: int = 24, limit: Optional[int] = None) -> List[str]:
         """The companies to load or refresh, most important first: members of the NIFTY index lists (NIFTY 50 ... NIFTY 500, midcap and
         smallcap lists), then by market cap. `limit` is the size of that whole set (INGEST_LIMIT): only its companies are ever loaded by
-        the bulk jobs, missing ones before stale ones. Companies outside it are loaded only when someone opens their report."""
+        the bulk jobs. Order (21 Dec 2026): the code-driven rebuilds (REBUILD), then the rest oldest first by the later of its build and its last
+        attempt (never built nor attempted first), then rank. Companies outside it are loaded only when someone opens their report."""
         pinned = [*await self.pinned_symbols(), *await self.viewed_symbols()] if limit is not None else []   # what members use, and what anyone opened lately, outside the top set is refreshed too
         async with self.pool.acquire() as conn:
             rows = await conn.fetch(
                 f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
                 "SELECT r.symbol FROM ranked r LEFT JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary' "
-                "WHERE (r.rn <= $3 OR r.symbol = ANY($4::text[])) AND (s.symbol IS NULL OR s.generated_at < now() - make_interval(hours => $2) "
-                "OR (s.body::jsonb -> 'quote' ->> 'price') IS NULL "   # a report saved without a price (half-loaded) is reloaded at once
+                # the financials section's presence only (primary-key look-up): a report with a summary but no financials is half-stored
+                "LEFT JOIN LATERAL (SELECT true AS held FROM snapshots f WHERE f.symbol = r.symbol AND f.statement = $1 AND f.section = 'financials') f ON true "
+                "LEFT JOIN LATERAL (SELECT status, started_at FROM ingest_runs x WHERE x.symbol = r.symbol AND x.statement = $1 "
+                "ORDER BY x.started_at DESC LIMIT 1) la ON true "   # the last attempt (ingest_runs_symbol_idx)
+                # task #789 (21 Dec 2026, the coordinator's option b): a lender's report built before #1845 is rebuilt even outside the top set (about
+                # 406 of the 571 Finance companies are outside the top 2,500), once each, after the whole top set (ordered first below)
+                f"WHERE (r.rn <= $3 OR r.symbol = ANY($4::text[]) OR (s.symbol IS NOT NULL AND {self.LENDER_STALE})) AND (s.symbol IS NULL OR s.generated_at < now() - make_interval(hours => $2) "
                 "OR (jsonb_array_length(coalesce(s.body::jsonb -> 'dataQuality' -> 'missing', '[]'::jsonb)) > 0 AND s.generated_at < now() - interval '3 hours') "   # a part the provider failed to send: ask again
-                f"OR coalesce((s.body::jsonb -> 'meta' ->> 'version')::int, 0) < {SNAPSHOT_VERSION}) "   # built by older code: rebuild
+                "OR f.held IS NULL "   # 21 Dec 2026 (Bikaji, Dodla, EIFFL answered "busy"): a summary but no financials section is built again, whatever its age
+                f"OR {self.REBUILD}) "
                 # refused by the accuracy checks within the refresh window: asked again once per window, not first in every run (14 Nov 2026: 105 rebuilds a day)
-                "AND NOT EXISTS (SELECT 1 FROM (SELECT status, started_at FROM ingest_runs x WHERE x.symbol = r.symbol AND x.statement = $1 ORDER BY x.started_at DESC LIMIT 1) last "
-                "WHERE last.status = 'rejected' AND last.started_at > now() - make_interval(hours => $2)) "
-                "ORDER BY (s.symbol IS NOT NULL), r.rn", statement, older_than_hours, limit or 100000, pinned)
+                "AND NOT coalesce(la.status = 'rejected' AND la.started_at > now() - make_interval(hours => $2), false) "
+                # task #789 follow-up and C2's rotation (21 Dec 2026; C2 measured ranks 1-500 at a median 46 h and up to 243 h old): 1) the reports the
+                # code says must be rebuilt (bounded sets, each once), unless already attempted since that report was built; 2) everything else oldest
+                # first by the later of its build and its last attempt, a company never built nor attempted first of all ('-infinity'); then rank. So
+                # the night's budget no longer re-reads the top-ranked companies while a low-ranked lender waits for days, and a company that keeps
+                # failing (about 20% of the top set has no page) waits its turn instead of going first every night.
+                f"ORDER BY (r.rn <= $3 OR r.symbol = ANY($4::text[])) DESC, (s.symbol IS NOT NULL AND {self.REBUILD} AND (la.started_at IS NULL OR la.started_at <= s.generated_at)) DESC, "
+                # a summary without a financials section, not yet attempted since that summary was built, goes with the never-built ones ('-infinity')
+                "coalesce(CASE WHEN s.symbol IS NOT NULL AND f.held IS NULL AND (la.started_at IS NULL OR la.started_at <= s.generated_at) THEN NULL "
+                "ELSE greatest(s.generated_at, la.started_at) END, '-infinity'::timestamptz), r.rn",
+                statement, older_than_hours, limit or 100000, pinned)
         return [r["symbol"] for r in rows]
+
+    async def lender_rebuilds_pending(self, statement: str = "consolidated", limit: Optional[int] = None) -> Dict[str, int]:
+        """Task #789: how many non-bank lenders' stored reports are still on the basis before #1845 (no lenderOp), inside the top set (the first
+        `limit` by rank) and outside it: ingest-all logs it before and after each run, so the morning check reads a count."""
+        async with self.pool.acquire() as conn:
+            row = await conn.fetchrow(
+                f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
+                f"SELECT count(*) FILTER (WHERE r.rn <= $2) AS top, count(*) FILTER (WHERE r.rn > $2) AS outside FROM ranked r "
+                f"JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary' WHERE {self.LENDER_STALE}",
+                statement, limit or 100000)
+        return {"top": int(row["top"] or 0), "outside": int(row["outside"] or 0)}
+
+    async def financials_missing(self, statement: str = "consolidated", limit: Optional[int] = None) -> int:
+        """How many companies of the top set (the first `limit` by rank) have a stored summary but no financials section: ingest-all logs it
+        before and after each run (21 Dec 2026: Bikaji, Dodla and EIFFL answered "busy" for their financials)."""
+        async with self.pool.acquire() as conn:
+            return int(await conn.fetchval(
+                f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
+                "SELECT count(*) FROM ranked r JOIN snapshots s ON s.symbol = r.symbol AND s.statement = $1 AND s.section = 'summary' "
+                "WHERE r.rn <= $2 AND NOT EXISTS (SELECT 1 FROM snapshots f WHERE f.symbol = r.symbol AND f.statement = $1 AND f.section = 'financials')",
+                statement, limit or 100000) or 0)
 
     # ------------------------------------------------------------------ members' own companies (kept stored, kept fresh, opened instantly)
     USER_KEEP = 100          # companies remembered per member (most recent first)
@@ -1113,8 +1252,50 @@ class Store:
     PRUNE_STMT_S = 120               # time limit of one prune statement (the pool's default is 10 s, made for page requests)
     PRUNE_BUDGET_S = 20 * 60         # no new batch after this long: the job's limit is 30 minutes; what is left goes the next night
 
+    # for #899 (21 Dec 2026, the coordinator's decision, launch 25 Dec): the run of 20 Dec dropped the reports of 240 companies outside the top set,
+    # among them 206 of ₹100 Cr or more (Bikaji, Dodla, Mrs Bectors, JBM Auto, Protean), whose pages then had scores but no financials. Prune never
+    # drops a company (i) of PRUNE_KEEP_MCAP_CR (₹1,000 Cr) or more, (ii) with results in its feed in the last PRUNE_KEEP_RESULTS_DAYS (30) days, or
+    # (iii) inside the group of a Learn doc with a Full report (a deep report's latest results are read from the stored reports). Kept companies are
+    # counted by reason in the run's status (kept_by_guard).
+    PRUNE_KEEP_MCAP_CR = float(os.getenv("PRUNE_KEEP_MCAP_CR", "1000"))
+    PRUNE_KEEP_RESULTS_DAYS = 30
+
+    async def prune_guard(self, conn: Any, symbols: List[str], timeout: Optional[float] = None, keep_mcap_cr: Optional[float] = None) -> Dict[str, str]:
+        """For #899: of `symbols` (the companies prune would drop), the ones it keeps, with the first reason that holds: "mcap", "results" or
+        "report". Never raises for the report part (logged; the other two still hold)."""
+        if not symbols:
+            return {}
+        mcap = self.PRUNE_KEEP_MCAP_CR if keep_mcap_cr is None else keep_mcap_cr
+        kept: Dict[str, str] = {}
+        rows = await conn.fetch(
+            "SELECT c.symbol FROM unnest($1::text[]) AS c(symbol) "
+            "LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = c.symbol AND market_cap IS NOT NULL ORDER BY updated_at DESC LIMIT 1) m ON true "
+            "LEFT JOIN listing_quotes l ON l.symbol = c.symbol "
+            "WHERE greatest(coalesce(m.market_cap, 0), coalesce(l.market_cap, 0)) >= $2", symbols, mcap, timeout=timeout)
+        for r in rows:
+            kept[r["symbol"]] = "mcap"
+        rest = [s for s in symbols if s not in kept]
+        if rest:
+            for r in await conn.fetch("SELECT DISTINCT symbol FROM feed_items WHERE symbol = ANY($1::text[]) AND kind = 'result' "
+                                      "AND item_date >= current_date - $2::int", rest, self.PRUNE_KEEP_RESULTS_DAYS, timeout=timeout):
+                kept.setdefault(r["symbol"], "results")
+        rest = [s for s in symbols if s not in kept]
+        if rest:
+            try:
+                from .learn import groups, nightfacts
+                docs = [groups.of(d) for d in nightfacts.full_report_docs()]
+                cls = {r["symbol"]: dict(r) for r in await conn.fetch(
+                    "SELECT symbol, macro_sector, sector, industry, basic_industry FROM company_classification WHERE symbol = ANY($1::text[])", rest,
+                    timeout=timeout)}
+                for sym in rest:
+                    if any(groups.member(g, cls.get(sym)) for g in docs):
+                        kept.setdefault(sym, "report")
+            except Exception:
+                log.exception("prune guard: the deep reports' companies could not be read; the other reasons still hold")
+        return kept
+
     async def prune(self, keep_top: int, keep_viewed_days: int = 21, price_days: int = 0, feed_days: int = 400,
-                    budget_s: Optional[float] = None) -> Dict[str, Any]:
+                    budget_s: Optional[float] = None, keep_mcap_cr: Optional[float] = None, guard: bool = True) -> Dict[str, Any]:
         """Keep the free database inside its storage limit: drop the stored reports and daily prices of companies outside the top `keep_top` that
         nobody opened in `keep_viewed_days` (they are rebuilt in seconds if someone asks again), daily prices older than `price_days`, old feed rows
         and the ingest log. A company's small score row stays (the screeners list and score every company); only scores of companies that left the
@@ -1157,6 +1338,12 @@ class Store:
                     f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
                     "SELECT DISTINCT s.symbol FROM snapshots s LEFT JOIN ranked r ON r.symbol = s.symbol "
                     "WHERE (r.rn IS NULL OR r.rn > $1) AND NOT (s.symbol = ANY($2::text[]))", keep_top, recent, timeout=T)]
+                kept = await self.prune_guard(conn, drop, timeout=T, keep_mcap_cr=keep_mcap_cr) if guard else {}     # for #899: never these
+                by: Dict[str, int] = {}
+                for why in kept.values():
+                    by[why] = by.get(why, 0) + 1
+                out["kept_by_guard"] = by
+                drop = [sym for sym in drop if sym not in kept]
                 gone: List[str] = []
                 try:
                     for i in range(0, len(drop), self.PRUNE_CHUNK):
@@ -1234,6 +1421,16 @@ class Store:
     # ------------------------------------------------------------ reads (API)
 
     async def get_section(self, symbol: str, statement: str, section: str) -> Optional[Tuple[bytes, str]]:
+        """A stored section as served. Task #789 (data faults): a financials section passes normalize/sanity.py's guard (a likely unit slip or a
+        revenue below zero shown blank with its reason; a stale newest quarter flagged with its date); the stored row and its Redis copy stay as
+        they are, and the etag changes only when something did."""
+        hit = await self._section_stored(symbol, statement, section)
+        if hit is None or section != "financials":
+            return hit
+        from .normalize.sanity import guard_body
+        return guard_body(bytes(hit[0]), hit[1])
+
+    async def _section_stored(self, symbol: str, statement: str, section: str) -> Optional[Tuple[bytes, str]]:
         key = stock_key(symbol, statement)
         try:
             body, etag = await self.redis.hmget(key, [section, f"{section}:etag"])
@@ -1241,7 +1438,7 @@ class Store:
             log.warning("redis read failed (%s): reading %s from Postgres", type(exc).__name__, _loggable(key))
             body = etag = None
         if body is not None and etag is not None:
-            return house_dates(body, etag.decode())
+            return _guarded(section, house_dates(body, etag.decode()))
         async with self.pool.acquire() as conn:
             row = await conn.fetchrow(
                 "SELECT body, etag FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = $3",
@@ -1259,7 +1456,7 @@ class Store:
                 pass             # the cache is busy or down: the page is served from Postgres all the same
             except Exception:    # never fail a read over the cache, but a fault that is not Redis's must be seen, not swallowed
                 log.exception("cache write-back of %s failed", _loggable(key))
-        return house_dates(body, row["etag"])
+        return _guarded(section, house_dates(body, row["etag"]))
 
     async def get_etag(self, symbol: str, statement: str, section: str) -> Optional[str]:
         try:
@@ -1312,6 +1509,7 @@ class Store:
                 """SELECT c.symbol, c.name, c.nse_code, c.bse_code,
                           EXISTS(SELECT 1 FROM snapshots s WHERE s.symbol = c.symbol AND s.section = 'summary') AS ready,
                           COALESCE(NULLIF(m.macro_sector, ''), NULLIF(m.sector, ''), NULLIF(c.sector, '')) AS sector,
+                          NULLIF(k.macro_sector, '') AS cls_macro, NULLIF(k.industry, '') AS cls_industry,
                           COALESCE(NULLIF(l.market_cap, 0), x.market_cap)::float8 AS mcap,
                           COALESCE((SELECT n.isin FROM dhan_instruments n WHERE n.exch = 'NSE' AND n.symbol = c.nse_code AND c.nse_code <> '' AND n.isin IS NOT NULL
                                      ORDER BY (n.series = 'EQ') DESC, n.series LIMIT 1),
@@ -1321,6 +1519,7 @@ class Store:
                             ORDER BY b.symbol LIMIT 1) AS bse_id
                    FROM companies c
                    LEFT JOIN listing_quotes l ON l.symbol = c.symbol
+                   LEFT JOIN company_classification k ON k.symbol = c.symbol
                    LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = c.symbol AND market_cap > 0 ORDER BY updated_at DESC LIMIT 1) x ON true
                    LEFT JOIN LATERAL (SELECT macro_sector, sector FROM scores WHERE symbol = c.symbol AND model = 'v1'
                                       ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) m ON true
@@ -1421,20 +1620,33 @@ class Store:
         return status
 
 
+def _get(row, name: str):
+    """A column of a database row, or None when the row does not carry it (a test hands plain rows)."""
+    try:
+        return row[name]
+    except (KeyError, IndexError):
+        return None
+
+
 def _search_body(rows) -> Tuple[bytes, bytes]:
     """The search list's JSON and its gzip copy from the companies query (runs in a worker thread: Store.search_index)."""
     from .looplag import off_loop
     off_loop("search index body")
+    # Task #750 (search pack 05, D-01 and D-02): the sector is one of NSE's 12 macro sectors and the industry one of NSE's industries, read first from the
+    # stored classification (company_classification, task #192: placed for about 5,800 companies), else from NSE's quote pages (industry) or the older
+    # mixed field mapped to its macro sector (" Industrials", "SERVICES", "Banks" -> Financial Services). A name that cannot be placed is unknown (-1),
+    # never shown as a sector of its own. Before: 32 sector names (duplicates, stray spaces, one-company groups) and 3,248 companies without industry.
+    from .taxonomy import industry_name, macro_of, quote_pages
+    sec_of = [_get(r, "cls_macro") or macro_of(r["sector"]) for r in rows]
     counts: dict = {}
-    for r in rows:
-        if r["sector"]:
-            counts[r["sector"]] = counts.get(r["sector"], 0) + 1
+    for v in sec_of:
+        if v:
+            counts[v] = counts.get(v, 0) + 1
     sectors = sorted(counts, key=lambda k: (-counts[k], k))      # code 0 = the sector with most companies
     code = {name: i for i, name in enumerate(sectors)}
-    # task #336: each company's NSE industry (NSE's quote pages, the classification Sector Pulse groups by), as a table of names and a code per row
-    from .taxonomy import quote_pages
+    # task #336: each company's NSE industry (the classification Sector Pulse groups by), as a table of names and a code per row
     nse_ind = quote_pages()
-    ind_of = [nse_ind.get(str(r["symbol"]).upper()) or nse_ind.get(str(r["nse_code"] or "").upper()) for r in rows]
+    ind_of = [_get(r, "cls_industry") or industry_name(nse_ind.get(str(r["symbol"]).upper()) or nse_ind.get(str(r["nse_code"] or "").upper())) for r in rows]
     icount: dict = {}
     for v in ind_of:
         if v:
@@ -1443,7 +1655,7 @@ def _search_body(rows) -> Tuple[bytes, bytes]:
     icode = {name: i for i, name in enumerate(industries)}
     ind = [icode.get(v, -1) if v else -1 for v in ind_of]     # -1: industry not known
     out, sec, mc, isin, bse_id = [], [], [], [], []
-    for r in rows:
+    for r, sector in zip(rows, sec_of):
         isin.append(r["isin"] or "")
         bid = (r["bse_id"] or "").strip().upper()
         bse_id.append(bid if bid and bid not in (r["symbol"], r["nse_code"], r["bse_code"]) else "")   # only when it adds a name the row lacks      # the current ISIN: the exchanges' (NSE, else BSE), else the funds' disclosure files ("" when none knows it); task #128
@@ -1451,7 +1663,7 @@ def _search_body(rows) -> Tuple[bytes, bytes]:
         if r["nse_code"] and r["nse_code"] != r["symbol"]:
             row.append(r["nse_code"])
         out.append(row)
-        sec.append(code.get(r["sector"], -1))                       # -1: sector not known
+        sec.append(code.get(sector, -1) if sector else -1)          # -1: sector not known
         mc.append(int(math.ceil(r["mcap"])) if r["mcap"] and r["mcap"] > 0 else 0)   # market value in rupees crore, rounded up (every band edge is a whole number, so the band is unchanged); 0: not known
     body = dumps({"fields": ["symbol", "name", "bse", "ready", "nse"], "rows": out, "sectors": sectors, "sec": sec, "mc": mc, "isin": isin, "bseId": bse_id,
                   "industries": industries, "ind": ind})

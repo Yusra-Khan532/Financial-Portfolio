@@ -26,6 +26,8 @@ import { TabGroup } from "../components/TabGroup";
 import { ForecastCard } from "./ForecastCard";
 import { CfCharts, PlCharts, PriceStats } from "./MoreCharts";
 import { Defer } from "./Defer";
+import { TIP_52W } from "./reportTips";
+import { flaggedNotes, staleNote, withheldNotes } from "./sanityNotes789";   // task #789
 import { HEADING, sectionNo } from "../lib/sectionNav";
 
 /** Section header (task #216, compact): the number large (40 px; 32 on phones), a thin rule, the eyebrow with the plan badge, the title (24 px), and under it
@@ -35,6 +37,7 @@ import "../styles/insights.css";
 import { PLAN_FOR_REPORT_EXTRAS } from "../lib/planGates";
 import { partOf } from "../lib/planNames";
 import { capFirst } from "../lib/dots";
+import { PeriodCut } from "./PeriodCut";   // task #660 (13-ph3)
 export type HeadCount = { n: number; label: string; tone: "red" | "amb" | "pos" };
 /** Task #312 (developer file 20, the check): "above its 200-day average, which suggests the longer trend is healthy" sat beside FinLit's long-term view
  *  of a downtrend (Reliance, 22 Nov: −32, "Bounce in a downtrend"). Above the 200-day average while the 50-day average is still below it is a rise after a
@@ -123,7 +126,7 @@ export function PriceSection({ s, symbol, ratios }: { s: Summary; symbol: string
       <div className="grid g3">
         <div className="card acc acc-key span2">
           <div className="stats">
-            {[["52W high", s.range52.high == null ? "—" : "₹" + nf(s.range52.high)], ["52W low", s.range52.low == null ? "—" : "₹" + nf(s.range52.low)], [intra ? "Since the open" : "Range change", chg == null ? "—" : signed(chg)], ["vs 200-day average", t?.vsEma200Pct == null ? "—" : signed(t.vsEma200Pct)]].map(([k, v]) => <div className="stat" key={k}><div className="k">{k}</div><div className={"v " + (k === "Range change" || k === "Since the open" || k.startsWith("vs") ? (v.includes("▼") ? "neg" : v.includes("▲") ? "pos" : "") : "")}>{v}</div></div>)}
+            {[["52W high", s.range52.high == null ? "—" : "₹" + nf(s.range52.high)], ["52W low", s.range52.low == null ? "—" : "₹" + nf(s.range52.low)], [intra ? "Since the open" : "Range change", chg == null ? "—" : signed(chg)], ["vs 200-day average", t?.vsEma200Pct == null ? "—" : signed(t.vsEma200Pct)]].map(([k, v]) => <div className="stat" key={k}><div className="k">{k}{k.startsWith("52W") && <Info g={TIP_52W} />}</div><div className={"v " + (k === "Range change" || k === "Since the open" || k.startsWith("vs") ? (v.includes("▼") ? "neg" : v.includes("▲") ? "pos" : "") : "")}>{v}</div></div>)}
           </div>
           <ChartZoom label="Price chart" className="cz-r">
           <div className="tools">
@@ -208,6 +211,11 @@ export function yearGaps(periods: string[]): string[] {
     if (Number.isFinite(a) && Number.isFinite(b) && b - a > 1) out.push(b - a === 2 ? `FY${String(a + 1).padStart(2, "0")}` : `FY${String(a + 1).padStart(2, "0")} to FY${String(b - 1).padStart(2, "0")}`);
   }
   return out;
+}
+
+/** Task #907: one line per period shown blank because its figures were exactly an earlier period's ("Mar 2026: same figures as Mar 2025; being checked"). */
+export function blankedNotes(t?: Pick<Table, "blanked"> | null): string[] {
+  return (t?.blanked || []).map((b) => `No figures shown for ${b.period}: ${b.reason.charAt(0).toLowerCase()}${b.reason.slice(1)} against the company's own filing, so nothing on this page is worked out from it.`);
 }
 
 export function FinancialsSection({ f: page }: { f?: Financials }) {
@@ -296,8 +304,10 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
       {!chosen && wasAutomatic(sym) && basis === "standalone" && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Showing standalone accounts ({f.yearly.pl.periods.length} years) because this company's consolidated accounts cover far fewer. Press Consolidated to see the group's accounts.</p>}
       {shownBasis && shownBasis !== basis && chosen && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>This section now shows {shownBasis} accounts; the rest of this page uses {basis} accounts.</p>}
       {f.yearly.pl.periods.length > 0 && f.yearly.pl.periods.length < 5 && (chosen || !wasAutomatic(sym)) && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Only {f.yearly.pl.periods.length} year{f.yearly.pl.periods.length === 1 ? "" : "s"} of {shownBasis} statements are available for this company (it may be newly listed, or have started publishing these accounts recently).</p>}
+      {blankedNotes(tbl).map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>{t}</p>)}
       {kind !== "q" && yearGaps(tbl.periods).map((g) => <p key={g} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>No {shownBasis} figures for {g} in our data sources: the columns on either side are not consecutive years.</p>)}
       {(kind === "bs" || kind === "cf") && tbl.periods.length > 0 && tbl.periods.length < f.yearly.pl.periods.length && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Our data sources hold {tbl.periods.length} year{tbl.periods.length === 1 ? "" : "s"} of this statement for this company, against {f.yearly.pl.periods.length} years of profit and loss.</p>}
+      {kind !== "bs" && kind !== "cf" && [...(kind === "q" ? [staleNote(tbl)] : []), ...withheldNotes(tbl), ...flaggedNotes(tbl)].filter(Boolean).map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>{t}</p>)}
       {/* task #216 (README 3.6): the statement switch is the report's tab group ("3 views · Profit & loss shown here"); it wraps the section's own switch, so no Next view */}
       <TabGroup label="Statement" value={kind === "q" ? "pl" : kind} onChange={(k) => setStmt(k as "pl" | "bs" | "cf")} next={false}
         hint={`${{ pl: "Profit & loss", bs: "Balance sheet", cf: "Cash flow" }[kind === "q" ? "pl" : kind]} shown here`}
@@ -316,11 +326,11 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
           : kind === "bs" ? <><span><i style={{ background: "var(--c1)" }} />Equity + reserves</span><span><i style={{ background: "var(--c2)" }} />Borrowings</span><span><i style={{ background: "var(--c4)" }} />Other liabilities</span></>
             : <><span><i style={{ background: "var(--c3)" }} />Operating</span><span><i style={{ background: "var(--c2)" }} />Investing</span><span><i style={{ background: "var(--c4)" }} />Financing</span><span><i className="ln" style={{ background: "var(--c1)" }} />Free cash flow</span></>}</div>
         </ChartZoom>
-        <div className="fin-tbl" style={{ marginTop: 24 }}><HScroll className="" label="table"><table>
+        <div className="fin-tbl" style={{ marginTop: 24 }}><PeriodCut periods={tbl.periods.length} tail={kind === "q" ? 3 : kind === "cf" ? 1 : 2}><HScroll className="" label="table"><table>
           <thead><tr><th className="fp-l">₹ Cr</th>{tbl.periods.map((p, i) => <th key={p} className={i === last ? "latest" : ""}>{p}</th>)}{kind === "q" ? <><th>vs last qtr</th><th>vs year ago</th></> : kind !== "cf" && <th>vs last year</th>}<th>Trend</th></tr></thead>
           <tbody>{rows.map(([k, label, tot]) => { const v = tbl.rows[k], y = yoy(v), y4 = kind === "q" ? yoy(v, 4) : null; const cell = (g: number | null) => <td className={g == null ? "" : g >= 0 ? "pos" : "neg"}>{g == null ? "—" : signed(g, 1)}</td>; return (
             <tr key={k} className={tot ? "tot" : ""} data-row-key={k}><td className="fp-l">{kind === "bs" || kind === "cf" ? label : <InfoTerm g={PL_INFO[k]}>{PL_LABEL[k] ?? label}</InfoTerm>}</td>{v.map((x, i) => <td key={i} className={i === last ? "latest" : ""}>{plCell(k, x)}</td>)}{kind === "q" ? <>{cell(y)}{cell(y4)}</> : kind !== "cf" && cell(y)}<td><Spark values={v} color="var(--muted)" w={76} h={24} /></td></tr>); })}</tbody>
-        </table></HScroll></div>
+        </table></HScroll></PeriodCut></div>
       </div>
       {/* developer file 41: the old Chart lab's charts of the statement shown (yearly), on the same accounts as the table. Developer file 47 (founder,
           27 Nov 2026: "remove balance sheet in charts"): the balance sheet has its table only. */}

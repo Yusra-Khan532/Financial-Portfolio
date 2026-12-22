@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const st = vi.hoisted(() => ({ status: 200, body: null as unknown, calls: [] as string[] }));
 vi.mock("../lib/api", async (orig) => { const m = await orig<typeof import("../lib/api")>(); return { ...m, apiGet: vi.fn(async (p: string) => { st.calls.push(p); if (st.status !== 200) throw new m.ApiError(st.status, { status: "off" }); return st.body; }) }; });
 import { MacroSectorImpact } from "./MacroSectorImpact";
+import { InfoProvider } from "./Info";
 import { MacroBackdrop } from "../stock/MacroBackdrop";
 
 const sec = (key: string, name: string, score: number, label: string, reasons: string[]) => ({ key, name, score, label, raw: 0, reasons });
@@ -43,5 +44,22 @@ describe("macro backdrop", () => {
     const { container } = wrap(<MacroSectorImpact />);
     await screen.findByText("Private banks");
     expect(container.textContent).not.toMatch(/\b(buy|sell|hold|reduce|avoid|accumulate|target|best)\b/i);
+  });
+});
+
+// Task #660 part R (23-1, 23-i1, 23-i2): the Score, Label and Top reasons columns each carry the shared i with the row's words; no cell is blank.
+describe("task #660 R: the sector table explains its columns", () => {
+  it("Score (line at 50), Label and Top reasons each have the shared i, and every cell has something in it", async () => {
+    wrap(<InfoProvider><MacroSectorImpact /></InfoProvider>);
+    await screen.findByText("Private banks");
+    const th = [...document.querySelectorAll("thead th")];
+    const withI = th.filter((h) => h.querySelector("button.info")).map((h) => h.querySelector("button.info")!.getAttribute("aria-label"));
+    expect(withI).toEqual(["What is Score (line at 50)?", "What is Label?", "What is Top reasons?"]);
+    fireEvent.click(screen.getByRole("button", { name: "What is Score (line at 50)?" }));
+    expect(screen.getByRole("tooltip").textContent).toContain("How today's economy suits this sector, 0–100; above 50 helps, below 50 hurts. Not a view on any company.");
+    fireEvent.click(screen.getByRole("button", { name: "What is Label?" }));
+    expect(screen.getByRole("tooltip").textContent).toContain("Plain word for the score band.");
+    const blank = [...document.querySelectorAll("tbody td")].filter((c) => !c.textContent!.trim() && !c.querySelector(".msi-bar > i"));   // the score bar is drawn, not written
+    expect(blank).toHaveLength(0);
   });
 });

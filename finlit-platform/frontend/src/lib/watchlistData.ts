@@ -158,6 +158,9 @@ export function useWatchData({ symbols, meta, view, open, gold, signedIn }: { sy
   return {
     stocks,
     loadingQuotes: summaries.some((q) => q.isLoading),
+    // task #660 (SW-2, Watchlists part): no price arrived because every price call failed (the page says so; never "0 up, 0 down"); Retry asks again
+    quotesFailed: summaries.length > 0 && summaries.every((q) => q.isError && q.data === undefined),
+    retryQuotes: () => { for (const q of summaries) if (q.isError || q.isPending) void q.refetch(); },
     err: {
       quote: (s: string) => summaries[symbols.indexOf(s)]?.isError ? () => summaries[symbols.indexOf(s)].refetch() : null,
       lead: (s: string) => leads[symbols.indexOf(s)]?.isError && list.isError ? () => { leads[symbols.indexOf(s)].refetch(); list.refetch(); } : null,

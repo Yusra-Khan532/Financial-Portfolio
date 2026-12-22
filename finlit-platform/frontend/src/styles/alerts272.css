@@ -22,3 +22,32 @@
 
 /* a list alert's card: the list's name where a stock's ticker would be */
 .alx-listname { font: 700 var(--fs-13) var(--sans); padding: 4px 10px; border-radius: var(--r-ctl); background: var(--s3); color: var(--text); }
+
+/* ---- Task #660 (part V, Alerts) ---- */
+/* 07-ab2: the Create alert bar stays in view at the bottom of the sheet, over the form as it scrolls */
+.alx-drawer .alx-foot, .alx-modal .alx-foot { position: sticky; bottom: 0; z-index: 2; margin-inline: -22px; padding: 10px 22px; background: var(--s1); border-top: 1px solid var(--border-strong); }
+/* 07-g1 / 07-g2: why Create alert is off, and a target that cannot be used */
+.alx-why { flex-basis: 100%; font-size: var(--fs-13); color: var(--muted); }
+.alx-bad { font-size: var(--fs-13); color: var(--loss); font-weight: 600; }
+.alx-form .alx-val input[aria-invalid="true"] { border-color: var(--loss); }
+/* 07-ab3: the heading takes focus when the sheet opens; no ring for that programmatic focus */
+.alx-mh h2:focus { outline: none; }
+.alx-mh h2:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* 07-i: each Quick alert tile has an i in its lower right corner, beside (not inside) the tile's button */
+.alx-qw { position: relative; display: grid; }
+.alx-qw > .alx-q { padding-right: 38px; }
+.alx-qinfo { position: absolute; right: 10px; bottom: 10px; display: inline-flex; }
+/* 07-ph1: under 760 px the 13 types sit two to a row, the short line and the picture left out (the i still explains each) */
+@media (max-width: 760px) {
+  .alx-quick .alx-qg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .alx-quick .alx-q { min-height: 64px; padding: 10px 34px 10px 12px; align-items: flex-start; }
+  .alx-quick .alx-q.is-new { padding-top: 36px; }
+  .alx-quick .alx-q small, .alx-quick .alx-qi { display: none; }
+  .alx-quick .alx-q b { font-size: var(--fs-13); line-height: 1.3; }
+  .alx-quick .alx-q em:not(.alx-qn) { position: static; display: block; margin-top: 4px; }
+  .alx-qinfo { right: 6px; bottom: 6px; }
+}
+/* task #660 (SW-2, Alerts part): the failed line holds Retry and the site status link; the waiting line sits under the skeleton */
+.alx .alx-err { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.alx .alx-err .alx-stl { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.alx .alx-wait { margin: 8px 0 0; font-size: var(--fs-13); }

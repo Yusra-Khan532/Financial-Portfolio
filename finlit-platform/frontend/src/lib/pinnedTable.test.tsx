@@ -124,7 +124,11 @@ describe("task #660: the tables of N-07 opt in, and the copy is mounted once", (
     ["mf/AumWatch.tsx", "<table data-pin-head>"],                                   // the fund page's 35-month table
     ["mf/report/OtherHoldings.tsx", '<table data-pin-head className="msr-oh-debt">'],
     ["mf/screen/Results.tsx", '<table data-pin-head className={"mfs-table"'],
-    // pages/Ipo.tsx: task #716 (the IPO dashboard pack) draws the Listed table in its own 680px box with a sticky 38px header, so it does not pin a copy
+    // task #660 part R (27-2): the IPO dashboard's Listed table (task #716) sits in a 680px box whose own sticky header leaves with the box when the
+    // page scrolls, so it pins a copy too (#716 had dropped the attribute)
+    ["ipoDashboard/Listed.tsx", '<table data-pin-head className="ipd-t" id="ipd-listed">'],
+    // task #660 part R (24-d4): Global Desk sources' table view
+    ["components/world/SourcesParts.tsx", '<table data-pin-head className="wd-table">'],
     // components/ipo/LockinCalendar.tsx: task #727 moved the anchor lock-ins to News & filings' deals desk (newsFilings/DealsDesk.tsx), in its own
     // scrolling box with a sticky header like the pack's deals table, so it does not pin a copy
     ["components/MacroSectorImpact.tsx", '<table data-pin-head className="msi-t">'],

@@ -6,7 +6,7 @@
 //              coloured view tiles and the "Everything, seen 4 ways" progress line; prefs.viewsSeen is left as it is stored).
 //   NextView   at the end of each view, a card that leads on (All together → Equity → Mutual funds → ETFs → All together).
 // Describes the member's lists; never advises. Styles: styles/mi7.css (class prefix mi7-), styles/mi391.css (mi391-).
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { nf } from "../lib/format";
 import { chg, rupees, type AllInvestments, type Kind, type KindMoney, type Tab } from "../lib/myInvest";
@@ -51,9 +51,13 @@ function Menu({ label, items, more }: { label: ReactNode; items: { to: string; t
     </span>);
 }
 
+/** Why "Add quantities" cannot open yet (task #660, 02-g1). */
+export const qtyWhy = (loading: boolean) => (loading ? "Waiting for your holdings to load" : "Your holdings could not be read");
+
 export function TopCard({ d, money, allMoney, accs, cur, onPick, openQty, loading }: { d?: AllInvestments; money: Record<Kind | "all", KindMoney> | null;
   /** developer file 33: every account together, for the All accounts row (money is the picked account's when one is picked) */ allMoney?: Record<Kind | "all", KindMoney> | null;
   accs: AccRow[]; cur: string; onPick: (id: string) => void; openQty: () => void; loading: boolean }) {
+  const whyId = useId();
   const m = money?.all, [moreOpen, setMoreOpen] = useState(false);
   const counts = d ? `${nf(d.counts.shares, 0)} share${d.counts.shares === 1 ? "" : "s"} · ${capFirst(nf(d.counts.funds, 0))} fund${d.counts.funds === 1 ? "" : "s"} · ${capFirst(nf(d.counts.etfs, 0))} ETF${d.counts.etfs === 1 ? "" : "s"}` : loading ? "Reading your three lists…" : "";
   const n = m?.n ?? 0, have = m ? m.n - m.missing.length : 0, all = n > 0 && have === n;
@@ -83,7 +87,9 @@ export function TopCard({ d, money, allMoney, accs, cur, onPick, openQty, loadin
         </div>
         <div className="mi7-acts">
           <HideAmountsButton />
-          <button type="button" className="btn primary" disabled={!d} onClick={openQty}>{d?.byValue ? "Edit quantities" : "Add quantities"}</button>
+          {/* task #660 (02-g1): a disabled button says why, on screen (phones have no hover) */}
+          <button type="button" className="btn primary" disabled={!d} aria-describedby={d ? undefined : whyId} onClick={openQty}>{d?.byValue ? "Edit quantities" : "Add quantities"}</button>
+          {!d && <small className="mi7-why" id={whyId}>{qtyWhy(loading)}</small>}
           <Menu label="Import ▾" items={[{ to: "/holdings", text: "Shares: broker file on the Equity portfolio" }, { to: "/mf-portfolio?tab=import", text: "Mutual funds: CAS or statement on the MF portfolio" }, { to: "/etf-portfolio?tab=import", text: "ETFs: broker file on the ETF portfolio" }]} />
           <Menu label="⋯" more items={[{ to: "/holdings", text: "Equity portfolio" }, { to: "/mf-portfolio", text: "MF portfolio" }, { to: "/etf-portfolio", text: "ETF portfolio" }, { to: "#faq", text: "How it is counted" }]} />
           <span className="mi7-count" aria-live="polite">{counts}</span>

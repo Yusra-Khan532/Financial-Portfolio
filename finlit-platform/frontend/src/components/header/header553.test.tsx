@@ -88,7 +88,7 @@ describe("the bar: logo, widths, theme, labels (points 1, 6 to 12)", () => {
     expect([logo.getAttribute("href"), logo.getAttribute("aria-label")]).toEqual(["/", "FinLit Ventures home"]);
     // task #660 (13 Dec add-on, point 4): both lockups are in the header and flh.css shows the one for :root[data-theme], whatever set the theme
     const imgs = [...logo.querySelectorAll("img")].map((i) => [i.dataset.lockup, i.getAttribute("src"), i.getAttribute("height")]);
-    expect(imgs).toEqual([["light", "/brand/finlit-lockup-light.svg", "38"], ["dark", "/brand/finlit-lockup-dark.svg", "38"]]);
+    expect(imgs).toEqual([["light", "/brand/finlit-lockup-light.svg?v=901", "38"], ["dark", "/brand/finlit-lockup-dark.svg?v=901", "38"]]);   // task #900: ?v=901 (Cloudflare had kept the old light file under ?v=900)
     const css = readFileSync(join(__dirname, "../../styles/flh.css"), "utf8").replace(/\s+/g, " ");
     expect(css).toContain('.flh .flh-logo img[data-lockup="dark"], .flh-pm .flh-pm-logo img[data-lockup="dark"] { display: none; }');
     expect(css).toContain(':root[data-theme="dark"] .flh .flh-logo img[data-lockup="light"], :root[data-theme="dark"] .flh-pm .flh-pm-logo img[data-lockup="light"] { display: none; }');
@@ -215,7 +215,18 @@ describe("hover intent, the click guard and Esc (points 13 to 16)", () => {
     expect(row.getAttribute("href")).toBe("/sectors");
     fireEvent.mouseEnter(row);
     expect(p.querySelector(".flh-foot p")!.textContent).toMatch(/^Sector Pulse: Which NSE industries/);
-    expect(p.textContent).toContain("Moved here from Markets");   // the Sectors group moved to Research
+    expect(p.textContent).toContain("Sector Rotation");   // the Sectors group moved to Research
+    expect(p.textContent).not.toContain("Moved here from Markets");   // task #660 (SW-9): the "moved" label is gone
+  });
+  it("task #660 (SW-9): an open menu closes once the page scrolls (it stayed open while the pointer rested on the bar)", () => {
+    show("/");
+    fireEvent.click(btn("research"), { detail: 1 });
+    expect(panel("research")).toBeTruthy();
+    act(() => { Object.defineProperty(window, "scrollY", { configurable: true, value: 10 }); dispatchEvent(new Event("scroll")); });
+    expect(panel("research")).toBeTruthy();   // a nudge of the wheel keeps it
+    act(() => { Object.defineProperty(window, "scrollY", { configurable: true, value: 400 }); dispatchEvent(new Event("scroll")); });
+    expect(panel("research")).toBeNull();
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
   });
 });
 
@@ -228,8 +239,8 @@ describe("where you are (point 17: aria-current)", () => {
     fireEvent.click(btn("mine"), { detail: 1 });
     expect([...panel("mine")!.querySelectorAll('[aria-current="page"]')].map((a) => a.getAttribute("href"))).toEqual(["/dashboard"]);
   });
-  it("/sharpe-ratio-calculator is Research's; /results and (task #709) /timeline are Results & news'", () => {
-    for (const [path, id] of [["/timeline", "news"], ["/sharpe-ratio-calculator", "research"], ["/results", "news"]] as const) {
+  it("/sharpe-ratio-calculator is Research's; /results and (task #752: /timeline leads there) /news are Results & news'", () => {
+    for (const [path, id] of [["/news", "news"], ["/sharpe-ratio-calculator", "research"], ["/results", "news"]] as const) {
       show(path);
       expect(cur(), path).toEqual([id]);
       fireEvent.click(btn(id), { detail: 1 });
@@ -390,7 +401,8 @@ describe("the phone: header, bottom bar and phone menu (points 30 to 37, 62)", (
     width = 390; show("/sharpe-ratio-calculator");
     const bb = screen.getByRole("navigation", { name: "Quick links" });
     expect([...bb.children].map((c) => c.textContent)).toEqual(["Home", "Research", "Markets", "Portfolio", "Menu"]);
-    expect([...bb.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/", "/research", "/markets", "/dashboard"]);
+    // task #660 (37-g4): signed out, Portfolio opens the sign-in with a preview of what it shows (it went through the dashboard's loader)
+    expect([...bb.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual(["/", "/research", "/markets", st.me.user ? "/dashboard" : "/login?next=%2Fdashboard&for=portfolio"]);
     expect([...bb.querySelectorAll('[aria-current="page"]')].map((a) => a.textContent)).toEqual(["Research"]);
     cleanup(); show("/dashboard");
     expect(document.querySelector('.flh-bb [aria-current="page"]')!.textContent).toBe("Portfolio");

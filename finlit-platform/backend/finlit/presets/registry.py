@@ -30,7 +30,7 @@ from typing import Dict, List, Mapping, Optional, Tuple
 from .seed import slug
 from .theme_map import SUBTHEMES as THEME_SUBS
 
-REGISTRY_VERSION = 19      # 19: task #659 (the All-rounders group; 13 ready-made screens now match their names; Result and Institutions columns); 18: task #555 (pack v6: Strong stocks in healthy sectors; Prism change and the other lists on every row); 17: task #283 (the Basic tab, built on the retired FinLit IQ, removed; Sector themes ranks unrated companies by market cap, not by the IQ); 16: task #243 round 3a (13 new screens; F&O and liquidity on every row); 15: no "breakout" (the group is New highs, task #64 14 Nov N-12), "parts" not "pillars", the screen-score line without how it is built (N-36); 14: Prism basics served, Sector themes on the NSE industries, plain order notes, lender cut-off at or above; 13: Top gainers; 12: the Chart patterns group (11 scans, both tabs); 11: fixes 9 to 14 (each input ranked once, every company that passes, Quality for lenders, FinLit IQ on Basic); 10: the Breakouts group on the version 2 rules (task #64); 9: sizes by rupee market cap, a Rs 1,000 Cr floor on every Advanced list, Sector themes on NSE industries, full ratings only by default on Rating upgrades; 7: the Setups group (pre-breakout; breakout then pulled back); 6: caps, tags and sector themes read the Sector LABEL (not the macro sector or the Industry); the two valuation views split at 50; the screens page by 25
+REGISTRY_VERSION = 20      # 20: task #660 (each screen shows the figure it picks on; whole sessions; Top gainers named for what they hold); 19: task #659 (the All-rounders group; 13 ready-made screens now match their names; Result and Institutions columns); 18: task #555 (pack v6: Strong stocks in healthy sectors; Prism change and the other lists on every row); 17: task #283 (the Basic tab, built on the retired FinLit IQ, removed; Sector themes ranks unrated companies by market cap, not by the IQ); 16: task #243 round 3a (13 new screens; F&O and liquidity on every row); 15: no "breakout" (the group is New highs, task #64 14 Nov N-12), "parts" not "pillars", the screen-score line without how it is built (N-36); 14: Prism basics served, Sector themes on the NSE industries, plain order notes, lender cut-off at or above; 13: Top gainers; 12: the Chart patterns group (11 scans, both tabs); 11: fixes 9 to 14 (each input ranked once, every company that passes, Quality for lenders, FinLit IQ on Basic); 10: the Breakouts group on the version 2 rules (task #64); 9: sizes by rupee market cap, a Rs 1,000 Cr floor on every Advanced list, Sector themes on NSE industries, full ratings only by default on Rating upgrades; 7: the Setups group (pre-breakout; breakout then pulled back); 6: caps, tags and sector themes read the Sector LABEL (not the macro sector or the Industry); the two valuation views split at 50; the screens page by 25
 DISCLAIMER = "A screen narrows a list. It is not a recommendation."
 BANNED_WORDS = ("best", "buy", "multibagger", "sell", "top pick", "undervalued gem")   # in names and card text, never (spec p2: names describe, never advise)
 MCAP1000 = ("market_cap >= 1000", "Market cap Rs 1,000 Cr or more")
@@ -149,6 +149,8 @@ SECTOR = Col("sector", "Sector", "text", "left")
 R3M = Col("ret_3m", "3-month return", "pct")
 R6M = Col("ret_6m", "6-month return", "pct")
 W52 = Col("pct_from_high", "Down from 52-week high", "pct_down")
+# task #660 (09-s10): a screen that picks on how far the price is from its high shows it under "This screen" (PICK_STD), in the All-rounders' words
+W52_PICK = Col("pct_from_high", "From high", "pct_down")
 RSC = Col("rank_score", "Rank score", "score")
 SUBT = Col("sub_theme", "Sub-theme", "text", "left")
 TOP_COLS = (RANK, STOCK, SECTOR, PRISM, PLABEL, FUND, VAL, QUAL, RISK, STS, LTS, R3M, R6M, R1Y, W52, MCAP, RSC)
@@ -178,6 +180,13 @@ def size_range(bucket: str) -> str:
     cr = lambda v: f"{v:,.0f}"
     return {"Large": f"above ₹{cr(LARGE_ABOVE)} Cr", "Mid": f"₹{cr(MID_FROM)}–{cr(LARGE_ABOVE)} Cr", "Small": f"₹{cr(SMALL_FROM)}–{cr(MID_FROM)} Cr",
             "Micro": f"below ₹{cr(SMALL_FROM)} Cr"}[bucket]
+
+
+# Task #659 (the owner's decision of 18 Dec 2026): one "Uptrend on both views" screen with a size filter. Pick any of the four sizes; none picked is the
+# list's default, large and mid caps. All four picked is the old "All caps" list and keeps its stored history (engine.chip_key).
+SIZE_CHIPS = tuple(Chip(f"size-{b.lower()}", b, f"{b} caps: a market value {size_range(b)}. Pick several to see any of them.", False, _m(size=b), (f"Size: {b.lower()} caps.",))
+                   for b in ("Large", "Mid", "Small", "Micro"))
+SIZE_IDS = tuple(c.id for c in SIZE_CHIPS)
 
 
 def _size_words(bucket: str) -> str:
@@ -212,7 +221,7 @@ PRESETS: List[Preset] = [
     # task #258 (SPEC §5): "Highest-rated micro caps" joins Top rated once the data has a Micro size (task #262); hidden, never an empty card, until then
     *([_top(4, "Micro", "micro")] if has_size("Micro") else []),
 
-    Preset("momentum-leaders", "Momentum leaders", "trend", "Rated stocks in an uptrend near their 52-week high, ranked by 3-, 6- and 12-month returns against the market.", "rules",
+    Preset("momentum-leaders", "Momentum leaders", "trend", "Rated stocks in an uptrend near their 52-week high, ranked by 3-, 6- and 12-month returns against the market. Stocks up more than 300% in a year are left out.", "rules",
            _m(zmin=50, rated=1, lt=20),
            "Below 52-week high <= 15\n3-month return > 0\n6-month return > 0\nMarket cap >= 1000",
            (("prism_st_score >= 0", "Short-term technical view 0 or more"), RUN_GUARD),
@@ -225,14 +234,16 @@ PRESETS: List[Preset] = [
 
     Preset("at-52-week-high", "Near a 52-week high", "trend", "Within 5% of the 52-week high with a positive short-term view.", "rules",
            _m(rated=1, zmin=50, st=20), "Below 52-week high <= 5", (), (("prism_st_score", "desc"), ("prism_final", "desc")), 25,
-           with_status((STOCK, STS, LTS, W52, R3M, R6M, PRISM, SECTOR, MCAP)), (),
+           with_status((STOCK, W52_PICK, STS, LTS, R3M, R6M, PRISM, SECTOR, MCAP)), (),
            ("Rated or provisional by Prism with a score of 50 or more.", "No more than 5% below the 52-week high.", "Short-term technical view +20 or more.", "Ranked by the short-term view."),
            False, None, ("provisional",), "p10 (At a 52-week high)"),
 
-    Preset("both-views-positive", "Uptrend on both views: large and mid caps", "trend", "Large and mid caps whose short-term and long-term technical views are both positive.", "rules",
+    # Task #659 (the owner's decision of 18 Dec 2026): the two "Uptrend on both views" screens are one, with a size filter (this one and the Prism views
+    # copy, `bothtech`, whose old address opens this screen at all four sizes: MERGED_INTO). Both lists' stored history is kept.
+    Preset("both-views-positive", "Uptrend on both views", "trend", "Companies whose short-term and long-term technical views are both positive; pick the sizes to see.", "rules",
            _m(rated=1, st=20, lt=20), "", (("is_large_mid = 1", "Large or mid cap"),), (("prism_final", "desc"),), 25,
-           with_status((STOCK, PRISM, STS, LTS, ST, LT, R6M, W52, SECTOR, MCAP)), (ALL_CAPS,),
-           ("Rated or provisional by Prism.", "Short-term and long-term technical views both +20 or more.", "Large and mid caps by default; the All caps chip adds small caps.", "Ranked by Prism score."),
+           with_status((STOCK, PRISM, STS, LTS, ST, LT, R6M, W52, SECTOR, MCAP)), SIZE_CHIPS,
+           ("Rated or provisional by Prism.", "Short-term and long-term technical views both +20 or more.", "Large and mid caps unless you pick sizes: Large, Mid, Small or Micro, any of them.", "Ranked by Prism score."),
            False, None, ("provisional",), "p10 (merged with F&O stocks)"),
 
     # task #659 (RULE-CHANGES 5): sales growth in most years and over 3 years, and profit growth too; Prism 50 or more
@@ -273,31 +284,31 @@ PRESETS: List[Preset] = [
 
     Preset("quality-off-highs", "Quality off its highs", "value-income", "High quality, 25%+ below the 52-week high.", "rules",
            _m(rated=1, zqmin=75, zfmin=65, zrmin=50), "Below 52-week high >= 25", (), (("prism_final", "desc"), ("prism_quality", "desc")), 25,
-           with_status((STOCK, PRISM, QUAL, FUND, RISK, STS, LTS, W52, R6M, SECTOR, MCAP)), (TURNING_UP,),
+           with_status((STOCK, W52_PICK, PRISM, QUAL, FUND, RISK, STS, LTS, R6M, SECTOR, MCAP)), (TURNING_UP,),
            ("Prism Quality 75 or more, Growth & Profitability 65 or more, Risk 50 or more.", "At least 25% below the 52-week high.", "Both technical views are shown; the Turning up chip keeps names whose short-term view is 0 or more.", "Ranked by Prism score."),
            False, None, ("provisional",), "p12 (Quality off its highs)"),
 
     Preset("value-with-quality", "Value with quality", "value-income", "Companies with a lower valuation that also score well on quality, risk and growth & profitability.", "rules",
            _m(rated=1, zvmin=75, zqmin=60, zrmin=60, zfmin=50), "", (), (("prism_valuation", "desc"), ("prism_final", "desc")), 25,
-           with_status((STOCK, VAL, QUAL, RISK, FUND, PRISM, STS, LTS, R6M, SECTOR, MCAP)), (),
+           with_status((STOCK, Col("pe", "P/E", "num1"), Col("pe_vs_median_5y", "P/E vs 5-yr", "pct"), VAL, QUAL, RISK, FUND, PRISM, STS, LTS, R6M, SECTOR, MCAP)), (),
            ("Prism Valuation 75 or more, Quality 60 or more, Risk 60 or more, Growth & Profitability 50 or more.", "Ranked by Valuation, highest first (a higher Valuation score means a lower valuation)."),
            False, None, ("provisional",), "p13 (Value with quality)"),
 
     Preset("low-risk-compounders", "Low-risk compounders", "safety", "Companies that score high on risk, quality and growth & profitability together.", "rules",
            _m(rated=1, zrmin=80, zqmin=75, zfmin=65), "", (), (("prism_final", "desc"),), 25,
-           with_status((STOCK, PRISM, RISK, QUAL, FUND, STS, LTS, R6M, SECTOR, MCAP)), (),
+           with_status((STOCK, Col("volatility", "Volatility", "num1"), Col("max_drawdown", "Worst fall", "pct"), PRISM, RISK, QUAL, FUND, STS, LTS, R6M, SECTOR, MCAP)), (),
            ("Prism Risk 80 or more (a higher Risk score means lower risk), Quality 75 or more, Growth & Profitability 65 or more.", "Ranked by Prism score."),
            False, None, ("provisional",), "p13 (Low-risk compounders)"),
 
     # task #659 (RULE-CHANGES 12): the yearly price swings themselves, cut at about the calmest 15% of rated companies (LOW_VOL_CUT); Prism 50 or more
-    Preset("low-volatility", "Low-volatility names", "safety", f"Yearly price swings of {LOW_VOL_CUT}% or less (about the calmest 15%); Prism 50 or more.", "rules", _m(rated=1, zmin=50), "",
+    Preset("low-volatility", "Low-volatility names", "safety", f"Yearly price swings of {LOW_VOL_CUT}% or less (about the calmest 15% of rated companies), and a Prism score of 50 or more as well.", "rules", _m(rated=1, zmin=50), "",
            ((f"volatility <= {LOW_VOL_CUT}", f"Yearly price swings {LOW_VOL_CUT}% or less"),),
            (("prism_risk", "desc"), ("prism_final", "desc")), 25, with_status((STOCK, Col("high_over_low", "52-week range", "pct"), Col("volatility", "Volatility", "num1"), PRISM, RISK, QUAL, STS, LTS, R6M, SECTOR, MCAP)), (),
            (f"Yearly price swings (volatility) {LOW_VOL_CUT}% or less and Prism score 50 or more.", "Ranked by the Prism Risk part."), False, None, ("provisional",), "p13 (Low-volatility names)"),
 
     Preset("higher-risk-list", "Higher-risk list", "safety", "Companies with more warning signs than usual. Read the company page before acting.", "rules",
            _m(rated=1), "", (("prism_risk < 40 or prism_final < 35 or (pct_from_high >= 40 and prism_lt_score <= -50)", "Risk below 40, or Prism below 35, or 40% or more below the high with a long-term view of -50 or lower"),),
-           (("prism_risk", "asc"), ("prism_final", "asc")), 25, with_status((STOCK, RISK, PRISM, PLABEL, W52, LTS, R6M, SECTOR, MCAP)), (),
+           (("prism_risk", "asc"), ("prism_final", "asc")), 25, with_status((STOCK, Col("risk_why", "Why on it", "text", "left"), RISK, PRISM, PLABEL, W52, LTS, R6M, SECTOR, MCAP)), (),
            ("Rated or provisional by Prism.", "Prism Risk below 40, or Prism score below 35, or 40% or more below the 52-week high with a long-term technical view of -50 or lower.", "Ranked by the Risk part, lowest first. This is a caution list, not a recommendation."),
            False, None, ("provisional",), "p14 (Higher-risk list)"),
 
@@ -317,12 +328,12 @@ PRESETS: List[Preset] = [
 # Rules of the design package's 3_screeners/setup-scans (setupScans.js, "full" rules: they run on the nightly price fields of screener/price_fields.py).
 # The page shows what a card finds and why, never how it ranks: the rank score stays on the server.
 S_HIGH = Col("pct_from_high", "Down from 52-week high (%)", "pct_down")
-S_DSH = Col("days_since_high", "Sessions since the high", "num1")
+S_DSH = Col("days_since_high", "Sessions since the high", "num0")      # task #660 (09-s4): whole sessions
 S_R10 = Col("range_10d", "10-session range (%)", "num1")
 S_ATR = Col("atr_ratio", "Volatility against the longer run", "num1")
 S_V10 = Col("vol_ratio_10_50", "Volume, last 10 against 50 sessions", "num1")
 S_RSI = Col("rsi14", "RSI (14 days)", "num1")
-S_BAGE = Col("breakout_age", "Sessions since it last closed above its range", "num1")
+S_BAGE = Col("breakout_age", "Sessions since it last closed above its range", "num0")
 S_BLEV = Col("breakout_level", "Top of the range it closed above (Rs)", "num1")
 S_VSB = Col("vs_breakout", "Against that range top (%)", "num1")
 S_BVOL = Col("breakout_vol_ratio", "Volume on the day it closed above its range", "num1")
@@ -339,7 +350,7 @@ def _between(field: str, lo: float, hi: float, label: str) -> Tuple[str, str]:
 import os as _os
 VOLUME_TESTS = _os.environ.get("BHAV_VOLUME", "on").lower() != "off"   # fix 8: the volume is NSE's full-day figure (finlit/bhav_volume.py), so the two volume tests (breakout day, value traded) are on; BHAV_VOLUME=off switches them off
 FULL_YEAR = ("missing(ret_1y) = 0", "A full year of prices")
-S_B2AGE = Col("b2_age", "Sessions since a recent close above its range", "num1")
+S_B2AGE = Col("b2_age", "Sessions since a recent close above its range", "num0")
 S_B2LEV = Col("b2_level", "Range top it closed above, recent 25 sessions (Rs)", "num1")
 S_B2VS = Col("b2_vs_level", "Against that recent range top (%)", "num1")
 S_B2PULL = Col("b2_pullback", "Below the highest close since (%)", "num1")
@@ -358,6 +369,11 @@ E9_RULES = (FULL_YEAR, ("vs_ema50 > 0 and ema_stack = 1", "In an uptrend: price 
             ("ema9_above4 = 1", "The last four closes were each above the 9-day average"), ("vs_ema9 <= 3 and ema9_near4 = 1", "Within 3% of the 9-day average now, and never more than 4% above it in the last four sessions"),
             ("ema9_touch4 = 1", "Touched the 9-day average in the last four sessions"), ("range_4d <= 6", "The last four sessions moved within a 6% range")) \
            + ((("turnover20_cr >= 1", "At least Rs 1 Cr traded a day on average"),) if VOLUME_TESTS else ())
+# Task #659, the owner's decision of 18 Dec 2026: the list keeps the rules above and adds three, so a stock far under its high (HINDPETRO, 23% under it on
+# 17 Dec) or a wide, jumpy range is not read as consolidating. Built on the list day's own figures (fault 1, presets/freshfields.py).
+E9_TIGHTER = (("pct_from_high <= 15", "Within 15% of its 52-week high"), ("ret_6m > 0", "Six-month return above zero"),
+              ("range4_adr <= 2", "The last four sessions moved within twice its usual daily range (the 20-day average)"))
+E9_RULES = E9_RULES + E9_TIGHTER
 SETUP_BLOCK = "Needs the 9-day average signal, which the nightly price job does not store yet; turns on once it does."
 
 SETUPS_ADV: List[Preset] = [
@@ -380,7 +396,8 @@ SETUPS_ADV: List[Preset] = [
                        ("prism_lt_score > -20", "Long-term technical view not a downtrend")),     # task #325 (file 25, 2.2): 24% of the list was in a long-term downtrend
            (("rank_score", "desc"), ("prism_st_score", "desc")), 25, with_status((STOCK, S_V9, S_R4, S_TURN, S_E20, S_RSI, STS, LTS, PRISM, SECTOR, MCAP)), (),
            ("Rated or provisional by Prism (a Provisional rating is badged); a full year of prices; market cap Rs 1,000 Cr or more.", "In an uptrend: price above its 50-day average, with the 9-day above the 20-day above the 50-day.",
-            "Holding just above the 9-day average: four closes above it, within 3% of it now, a touch of it in the last four sessions, and a range of 6% or less.", S_NOTE),
+            "Holding just above the 9-day average: four closes above it, within 3% of it now, a touch of it in the last four sessions, and a range of 6% or less.",
+            "Near its high and rising: within 15% of the 52-week high, a six-month return above zero, and a four-session range no wider than twice its usual daily range.", S_NOTE),
            False, None, ("provisional",), "setup scans", "advanced", (("-range_4d", 0.5), ("prism_st_score", 0.5))),
 ]
 # ------------------------------------------------------------------------------------------------------------------------------ Chart patterns (task #64, both tabs)
@@ -407,8 +424,10 @@ QUICK_VIEWS: List[Preset] = [
     Preset("strongsafe", "Strong and safe", "prism-basics", "Strong on FinLit Prism, with a Risk part that reads lower risk.", "rules", _m(zmin=80, zrmin=65, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
     Preset("fairvalue", "Growth at a reasonable valuation", "prism-basics", "Strong Growth & Profitability, with a fair valuation.", "rules", _m(zfmin=65, zvmin=50, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
     Preset("weakvalue", "Growth with a stretched valuation", "prism-basics", "Strong Growth & Profitability, with a weak valuation.", "rules", _m(zfmin=65, zvbelow=50, rated=1), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
-    Preset("bothtech", "Uptrend on both views", "prism-basics", "Both of Prism's technical views, short term and long term, in an uptrend.", "rules", _m(st=20, lt=20), "", (), _BASICS_ORDER, 25, _BASICS_COLS),
 ]
+# Task #659 (the owner's decision of 18 Dec 2026): a retired screen's id -> (the screen that replaced it, the chips that give its list). Its address and API
+# calls open that screen; its stored history is kept and still read under its own id.
+MERGED_INTO: Dict[str, Tuple[str, Tuple[str, ...]]] = {"bothtech": ("both-views-positive", SIZE_IDS)}
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the Basic tab (retired)
@@ -476,10 +495,11 @@ def _new(pid: str, name: str, group: str, tab: str, rules, rank, cols, pf: Optio
 NEW_ADV: List[Preset] = [
     _new("strong-results", "Strong results, sound rating", "growth", "advanced", R_STRONG_RES + (MCAP1000,), (("q_profit_yoy", "desc"), ("prism_final", "desc")), (C_VERDICT, C_SG, C_PG), SOUND55),
     _new("dividend-payers", "Dividend payers, sound rating", "value-income", "advanced", R_DIVIDEND + (MCAP1000,), (("dividend_yield", "desc"), ("prism_final", "desc")), (C_DY, C_DYRS), SOUND_ADV),
-    # task #659 (RULE-CHANGES 11): a turnaround starts from a weak patch: the Prism score a month ago under 55, higher now (40 or more), profit up 50% or more
+    # task #659 (RULE-CHANGES 11): a turnaround starts from a weak patch: the Prism score a month ago under 55, higher now (40 or more), profit up 50% or more.
+    # Fault 10 (17 Dec 2026: ABCAPITAL 52.4 to 52.4, GRINFRA 48.3 to 48.3 were listed): higher means up 1 point or more, not a change too small to show
     _new("turnarounds", "Turnarounds", "value-income", "advanced", (("q_profit_yoy >= 50", "Profit up 50% or more against the same quarter last year"),
                                                                     ("prism_month_ago < 55", "Prism score under 55 a month ago"),
-                                                                    ("prism_final > prism_month_ago", "Prism score higher now than a month ago"), MCAP1000),
+                                                                    ("prism_month_rise >= 1", "Prism score up 1 point or more on a month ago"), MCAP1000),
          (("prism_st_score", "desc"), ("prism_final", "desc")), (C_PG, Col("prism_change", "Prism change", "num1"), C_SG), _m(rated=1, zmin=40)),
     _new("rating-downgrades", "Rating downgrades", "safety", "advanced", ((f"prism_band_down = 1 or prism_change <= -{SHARP_FALL}", f"Prism score down a band, or score down {SHARP_FALL} points or more"), MCAP1000),
          (("prism_change", "asc"), ("prism_final", "desc")), (C_PB, C_PBR, C_PBD, C_PCH), _m(rated=1)),
@@ -499,7 +519,7 @@ PRESETS = PRESETS + NEW_ADV
 # puts the sr_* fields on each company). A company outside every counted group has no reading and fails these rules: it is never guessed.
 C_SFLAG = Col("sr_flag", "Leader flag", "text", "left")
 C_SQ = Col("sr_q6m_name", "Place in its industry by 6-month return", "text", "left")
-C_SR4 = Col("sr_rank_4w", "Industry ranks climbed in 4 weeks", "num1")
+C_SR4 = Col("sr_rank_4w", "Industry ranks climbed in 4 weeks", "num0")
 C_SSET = Col("sr_setups", "List it is on", "text", "left")
 R_SEC_LEADING = ("sr_ag = 1 or sr_up = 1", "Industry Ahead and gaining on Sector Rotation, or Bouncing back, Bouncing back after a deep fall or Rising together on Sector Pulse")
 R_SEC_LEADER = ("sr_lead = 1", "Peer label Leader")
@@ -529,10 +549,10 @@ SECTOR_ADV: List[Preset] = [
                    ("st_up = 1", "Short-term technical view Uptrend or Strong uptrend")),
                   (("prism_st_score", "desc"), ("sr_tailwinds", "desc")), (Col("sh_place6", "Place in ind.", "num0"), R126), _m()), own_sector=("sr_pulse",)),
     _new("sector-early-leaders", "Early leaders in weak sectors", "sectors", "advanced",
-         (("sr_flagged = 1", "A Sector Pulse leader flag: a 52-week closing high while its industry is still well below its own high (Full flag or Early flag)"),),
+         (("sr_flagged = 1", "A Sector Pulse leader flag: set a 52-week closing high recently while its industry is still well below its own high (Full flag or Early flag)"),),
          (("sr_tailwinds", "desc"), ("prism_st_score", "desc")), (C_SFLAG,), _m()),
     _new("sector-setups-behind", "Setups with the sector behind them", "sectors", "advanced",
-         (("sr_on_setup = 1", "On one of the 3 Setups or 11 Chart patterns lists tonight"), R_SEC_LEADING),
+         (("sr_on_setup = 1", "On a Setups list or one of the 12 Chart patterns lists tonight"), R_SEC_LEADING),
          (("sr_tailwinds", "desc"), ("prism_st_score", "desc")), (C_SSET,), _m()),
     # task #659 (RULE-CHANGES 8): Leaders only, in industries that climbed 6 or more places in 4 weeks, not in a long-term downtrend
     _replace(_new("sector-turning-up", "Leaders in sectors turning up", "sectors", "advanced",
@@ -592,14 +612,18 @@ COMBINED_ADV: List[Preset] = [
 AR_IDS = tuple(p.id for p in COMBINED_ADV)
 PRESETS = PRESETS + COMBINED_ADV
 
+# task #660 (09-s10): standard columns that a screen picks on, shown under "This screen" in its own words (engine.own_columns)
+PICK_STD: Dict[str, Tuple[str, ...]] = {"at-52-week-high": ("pct_from_high",), "quality-off-highs": ("pct_from_high",)}
+
 # Top gainers (Today, This week, This month): companies our screens listed, ranked by the rise since the day they joined. Stored nightly (presets/history.py).
-GAIN_WIN = (("day", "Today", "Companies that joined a screen of this page at the previous close, ranked by how far the price has risen since."),
-            ("week", "This week", "Companies that joined a screen of this page at one of the last 5 closes, ranked by how far the price has risen since."),
-            ("month", "This month", "Companies that joined a screen of this page at one of the last 21 closes, ranked by how far the price has risen since."))
+# task #660 (09-s31): the name says what the list holds (companies that joined, by the gain since), not a day's top movers
+GAIN_WIN = (("day", "Joined today: gain since", "Companies that joined a screen of this page at the previous close, ranked by how far the price has risen since; a company that has left its list counts up to the close of the day it left."),
+            ("week", "Joined this week: gain since", "Companies that joined a screen of this page at one of the last 5 closes, ranked by how far the price has risen since; a company that has left its list counts up to the close of the day it left."),
+            ("month", "Joined this month: gain since", "Companies that joined a screen of this page at one of the last 21 closes, ranked by how far the price has risen since; a company that has left its list counts up to the close of the day it left."))
 GAIN_COLS = (Col("joined", "Joined", "text", "left"), Col("screen", "Screen it came from", "text", "left"), Col("closeJoined", "Close when it joined", "num1"), Col("since", "Since it joined", "pct"),
              Col("bench", "NIFTY 500, same days", "pct"), Col("highest", "Highest close since", "pct"), Col("stillOn", "Still on it", "text", "left"))
 GAINERS: List[Preset] = [
-    Preset(f"gainers-{w}", f"Top gainers: {name}", "top-gainers", text, "gainers", _m(), "", (), (), 20, (RANK, STOCK) + GAIN_COLS + (SECTOR, MCAP), (), (), False, None, (), "top gainers", "advanced")
+    Preset(f"gainers-{w}", name, "top-gainers", text, "gainers", _m(), "", (), (), 20, (RANK, STOCK) + GAIN_COLS + (SECTOR, MCAP), (), (), False, None, (), "top gainers", "advanced")
     for w, name, text in GAIN_WIN]
 PRESETS = PRESETS + GAINERS
 

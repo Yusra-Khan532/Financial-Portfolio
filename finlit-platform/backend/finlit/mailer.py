@@ -46,11 +46,12 @@ log = logging.getLogger("finlit.mailer")
 FROM_NAME = "FinLit Ventures"
 FROM_ADDRESS = "contact@finlitventures.com"
 DISCLAIMER = "FinLit Ventures describes companies and funds from their filings and prices; this is not a recommendation. Information only, not investment advice."
-# Task #553 (the team's developer pack of 6 Dec 2026: "replace the logo in e-mails"): the designed ("html") mail opens with the FinLit lockup, the
-# pack's PNG for mail clients (01-logo/finlit-lockup-light@1x.png, 1212 x 367, served from the site's /brand/), drawn 160 x 48 on the white mail.
+# Task #553 (the team's developer pack of 6 Dec 2026: "replace the logo in e-mails"): the designed ("html") mail opens with the FinLit lockup, a PNG
+# for mail clients served from the site's /brand/. Task #900 (21 Dec 2026): the PNG is the team's new light logo (finlit-lockup-light@1x.png, 1250 x 367,
+# made by frontend/scripts/make-logo-900.py), drawn 163 x 48 on the white mail; ?v=900 so mail clients' image caches fetch the new picture.
 # It is the only mail with a picture: personal notes, plain mails and the sign-in mails (auth/mailer.py) are text only and stay so.
-LOGO_URL = "https://finlitventures.com/brand/finlit-lockup-light@1x.png"
-LOGO_W, LOGO_H = 160, 48
+LOGO_URL = "https://finlitventures.com/brand/finlit-lockup-light@1x.png?v=900"
+LOGO_W, LOGO_H = 163, 48
 LOGO_HTML = (f'<p style="margin:0 0 22px"><a href="https://finlitventures.com" style="text-decoration:none"><img src="{LOGO_URL}" width="{LOGO_W}" '
              f'height="{LOGO_H}" alt="FinLit Ventures" style="display:block;border:0;outline:none;width:{LOGO_W}px;height:{LOGO_H}px"></a></p>')
 RATE_PER_SECOND = 8            # below the account's 14 a second, so other mail from the account still has room
@@ -350,6 +351,13 @@ def personal(body: str, name: Optional[str]) -> str:
     return body.replace("{name}", first_name(name)).strip() if "{name}" in body else body.strip()
 
 
+def unsubscribe_headers(unsub_url: str) -> Dict[str, str]:
+    """The one-click unsubscribe headers (RFC 8058) of every mail that is not an account mail: the signed link and a mailto. Task #668: the
+    member mails sent through auth/mailer.py (finlit/member_mail.py) carry the same two."""
+    return {"List-Unsubscribe": f"<{unsub_url}>, <mailto:{FROM_ADDRESS}?subject={quote('unsubscribe')}>",
+            "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}
+
+
 def build_message(subject: str, body: str, why: str, to: str, name: Optional[str], unsub_url: str,
                   button_text: Optional[str] = None, button_url: Optional[str] = None, fmt: str = "html",
                   from_name: Optional[str] = None, from_address: Optional[str] = None) -> EmailMessage:
@@ -375,8 +383,8 @@ def build_message(subject: str, body: str, why: str, to: str, name: Optional[str
         m.set_content(f"{text}\n\n{PERSONAL_FOOT}\n" if PERSONAL_FOOT else f"{text}\n")
         return m
     foot = f"{why.strip()}\nUnsubscribe: {unsub_url}\n{DISCLAIMER}\nFinLit Ventures · {FROM_ADDRESS} · https://finlitventures.com"
-    m["List-Unsubscribe"] = f"<{unsub_url}>, <mailto:{FROM_ADDRESS}?subject={quote('unsubscribe')}>"
-    m["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
+    for k, v in unsubscribe_headers(unsub_url).items():
+        m[k] = v
     m.set_content(f"{text}\n\n--\n{foot}\n")
     if fmt == "plain":
         return m

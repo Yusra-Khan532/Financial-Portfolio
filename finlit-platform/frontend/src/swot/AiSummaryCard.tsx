@@ -9,6 +9,7 @@ import { Icon } from "../lib/icons";
 import { useAuthMaybe } from "../lib/auth";
 import { DEMO } from "../lib/demo";
 import { ApiError } from "../lib/api";
+import { Waiting } from "../components/LoadState";
 import {
   HORIZONS, KIND_NAME, QUADS, QUAD_NAME, QUAD_ONE, dayText, pageOf, readGoal, saveGoal, sendFeedback, updatedText, useSwot,
   type Goal, type Point, type Quad, type Summary, type SwotKind,
@@ -183,7 +184,8 @@ export function AiSummaryCard({ start, sig, addAction }: { start: SwotKind; sig?
         {(["combined", "mf", "eq"] as SwotKind[]).filter((t) => tabs.includes(t)).map((t) => (
           <button key={t} type="button" role="tab" aria-selected={kind === t} className="aisw-tab" onClick={() => setKind(t)}>{KIND_NAME[t]}</button>))}
       </div>}
-      {q.isPending && <p className="aisw-wait" aria-busy="true">Reading your holdings and working out the summary…</p>}
+      {/* task #660 (02-2): after 10 s the wait says so, with Retry (it stayed on this line with no end) */}
+      {q.isPending && <Waiting className="aisw-wait" aria-busy="true" retry={() => q.refetch()}>Reading your holdings and working out the summary…</Waiting>}
       {q.isError && <p className="aisw-note" role="alert">The summary could not be worked out just now. <button type="button" className="aisw-b" onClick={() => void q.refetch()}>Try again</button></p>}
       {s && s.status === "empty" && <div className="aisw-empty"><p>{s.message ?? "Add your holdings to get a summary."}</p>{addAction}</div>}
       {s && s.status !== "empty" && <>

@@ -1,7 +1,7 @@
 // Task #276 (shared portfolio parts, §3 "Edit | Sell"): under each holding, in the live dialog (acc-dlg). Edit lists the buys (quantity, average buy price,
 // bought on) with + Add a buy and "Remove from this portfolio"; Sell previews which buys the sale uses (first in, first out, lib/ledger) and the booked gain;
 // Sell is greyed out while there is no quantity. Charges, taxes and dividends are not included. Describes; never advice.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import type { Holding } from "../../lib/portfolio";
 import { ledgerOf, pfOf } from "../../lib/ledger";
 import { dfmt, inr, qf, sinr, tone } from "../money";
@@ -15,8 +15,9 @@ export type PfOpt = { id: string; name: string };
 /** "Edit | Sell" under a holding's name. Sell is greyed out (still focusable, with the reason) until there is a quantity to sell. */
 export function EditSell({ name, held, onEdit, onSell, sell = "Sell" }: { name: string; held: number; onEdit: () => void; onSell: () => void;
   /** task #389 (developer file 32, Your funds 1): the MF page's button reads "Record a sale" (it records a sale made elsewhere; FinLit places no orders) */ sell?: string }) {
+  const why = useId();   // task #660 (05-g1): the reason Sell is greyed out is on screen, not only in a hover title (phones have none)
   return <span className="ptk-es"><button type="button" onClick={onEdit} aria-label={`Edit ${name}`}>Edit</button><i aria-hidden="true">|</i>
-    <button type="button" aria-disabled={held <= 0} title={held <= 0 ? "Add a buy first" : undefined} aria-label={sell === "Sell" ? (held <= 0 ? `Sell ${name}: add a buy first` : `Sell ${name}`) : held <= 0 ? `${sell} of ${name}: add a buy first` : `${sell} of ${name}`} onClick={() => { if (held > 0) onSell(); }}>{sell}</button></span>;
+    <button type="button" aria-disabled={held <= 0} aria-describedby={held <= 0 ? why : undefined} aria-label={sell === "Sell" ? (held <= 0 ? `Sell ${name}: add a buy first` : `Sell ${name}`) : held <= 0 ? `${sell} of ${name}: add a buy first` : `${sell} of ${name}`} onClick={() => { if (held > 0) onSell(); }}>{sell}</button>{held <= 0 && <small className="ptk-es-why" id={why}>Add a buy first</small>}</span>;
 }
 
 function useEsc(onClose: () => void) { useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, [onClose]); }

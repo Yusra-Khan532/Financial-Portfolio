@@ -48,14 +48,16 @@ def test_the_file_holds_the_head_to_head_as_the_tasks_give_it():
     assert d["baseline"]["finlit"] == {"pass": 7, "partial": 9, "fail": 10} and d["baseline"]["iris"] == {"pass": 12, "partial": 9, "fail": 5}
     assert sum(d["baseline"]["finlit"].values()) == sum(d["baseline"]["iris"].values()) == d["baseline"]["prompts"] == 26
     ids = [p["id"] for p in d["prompts"]]
-    assert len(ids) == len(set(ids)) and len(ids) <= 26
+    assert len(ids) == len(set(ids))
+    # task #873: the owner's 30 industry prompts of 20 Dec (set "M6") are in the file too, counted apart; the 6 Dec head-to-head is at most 26
+    assert len([p for p in d["prompts"] if p.get("set") != "M6"]) <= 26
     assert {"Q5", "S4", "S2", "S10", "Q7", "S3", "T1", "T2", "Q9", "T4", "N3"} <= set(ids)
     by = {p["id"]: p for p in d["prompts"]}
     for k, q in VERBATIM.items():
         assert by[k]["prompt"] == q and by[k]["wording"].startswith("original")
     for p in d["prompts"]:
         assert p["wording"].startswith(("original", "from the task text")) and p["task"].startswith("#") and p["baseline"] in irischeck.VERDICTS
-        assert p["group"] in ("company", "market-wide")
+        assert p["group"] in ("company", "market-wide") or (p.get("set") == "M6" and p["group"] == "industry")   # task #873
         for pat in p.get("must", []) + p.get("must_not", []):
             re.compile(pat)
     assert d["rule"]["pass"] > d["rule"]["partial"] > 0
@@ -63,7 +65,8 @@ def test_the_file_holds_the_head_to_head_as_the_tasks_give_it():
 
 def test_every_prompt_becomes_a_scored_row():
     rows = irischeck.rows()
-    assert len(rows) == len(irischeck.data()["prompts"]) and all(r["intent"] and r["freshness"] and r["bucket"] for r in rows)
+    # B8 (task #799): the Iris prompts, then the question bank's 87 (group "bank")
+    assert len(rows) == len(irischeck.data()["prompts"]) + len(irischeck.data()["bank"]["ids"]) and all(r["intent"] and r["freshness"] and r["bucket"] for r in rows)
     assert [r["id"] for r in irischeck.rows(["T1", "Q5"])] == ["Q5", "T1"]
     assert irischeck.rows(["nope"]) == []
     q5 = irischeck.rows(["Q5"])[0]
@@ -139,7 +142,7 @@ async def test_an_iris_run_is_scored_with_a_verdict_per_prompt(app, monkeypatch)
     s10 = "Bajaj Finance's Q2 FY27 Stage 3 assets and their coverage were not disclosed."
     enable(app, ByQuestion({"Reliance": q5, "Bajaj": s10}))
     a = await admin_with_mfa(app, "iris-admin@example.com")
-    assert (await a.get("/api/admin/ask-check")).json()["sets"]["iris"] == len(irischeck.data()["prompts"])
+    assert (await a.get("/api/admin/ask-check")).json()["sets"]["iris"] == len(irischeck.rows())    # B8 (task #799): the Iris prompts and the bank's
     r = await a.post("/api/admin/ask-check", json={"style": "v1", "qset": "iris", "only": ["Q5", "S10"]})
     assert r.status_code == 202 and r.json()["questions"] == 2
     run_id = r.json()["id"]

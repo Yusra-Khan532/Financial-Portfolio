@@ -5,7 +5,7 @@
 // one hovered day). Solid dot: a new rating that day; hollow dot: the earlier rating still holds. The business scores move
 // in steps, only when Prism re-rates the company; the technical views update every trading evening. Gold, like the report. Describes how the scores moved; it
 // never forecasts and is not a recommendation.
-import { useContext, useMemo, useState } from "react";
+import { useContext, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../lib/icons";
 import { dateIN, MINUS } from "../lib/format";
 import { useGold } from "../lib/premium";
@@ -21,13 +21,29 @@ const COLOR: Record<Series, string> = { final: "var(--text)", ["fundamental"]: "
  *  long-term view is the slower of the two technical lines. Dashed lines are drawn last, on top. */
 const DASHED = new Set<Series>(["fundamental", "longTerm"]);
 const swatch = (s: Series) => (DASHED.has(s) ? `repeating-linear-gradient(90deg, ${COLOR[s]} 0 5px, transparent 5px 8px)` : COLOR[s]);
-const W = 720, L = 42, R = 16, HOVER_R = 6.5;   // task #502 C3: the hovered day's dots grow to r 6.5
+const W0 = 720, L = 42, R = 16, HOVER_R = 6.5;   // task #502 C3: the hovered day's dots grow to r 6.5
+/** Task #725 rework (17 Dec 2026, phone 375 px): the chart is drawn at its card's own width, so it never runs past the card and its 12 px axis text
+ *  stays 12 px (a 720-wide drawing scaled into a 317 px card would shrink the text to about 5 px; the old phone rule kept it 560 px wide and hid the
+ *  right part, the latest days and lines, behind a sideways scroll). Measured before paint and on every resize, the enlarge window included. */
+function useBoxWidth(fallback: number): [React.RefObject<HTMLDivElement | null>, number] {
+  const ref = useRef<HTMLDivElement | null>(null), [w, setW] = useState(fallback);
+  useLayoutEffect(() => {
+    const el = ref.current; if (!el) return;
+    const read = (v: number) => { const r = Math.round(v); if (r >= 200) setW(r); };   // jsdom and a hidden panel measure 0: keep the last width
+    read(el.getBoundingClientRect().width);
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(([e]) => read(e.contentRect.width)); ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, w];
+}
 const fmt = (v: number | null, signed = false) => (v == null ? MINUS : (signed && v > 0 ? "+" : "") + String(Math.round(v * 10) / 10).replace("-", MINUS));
 
 /** The figure a line shows on a day: a technical view's reading that evening; a business score's rating in force that day (with the day it was rated). */
 const figure = (history: HistPoint[], p: HistPoint, s: Series, signed: boolean) => (signed ? (valueOf(p, s) == null ? null : { value: valueOf(p, s)!, day: p.day, exact: true }) : figureOn(history, s, p.day));
 
 function Panel({ points, history, series, lo, hi, ticks, h, marks, label, signed, mid, day, setDay }: { points: HistPoint[]; history: HistPoint[]; series: Series[]; lo: number; hi: number; ticks: number[]; h: number; marks: string[]; label: string; signed: boolean; mid?: number; day: string | null; setDay: (d: string | null) => void }) {
+  const [box, W] = useBoxWidth(W0);
   const T = marks.length ? 24 : 10, B = 22, days = points.map((p) => Date.parse(p.day)), t0 = days[0], t1 = days[days.length - 1];
   const x = (d: string) => L + (t1 === t0 ? (W - L - R) / 2 : ((Date.parse(d) - t0) / (t1 - t0)) * (W - L - R));
   const y = (v: number) => T + (1 - (v - lo) / (hi - lo)) * (h - T - B);
@@ -42,14 +58,24 @@ function Panel({ points, history, series, lo, hi, ticks, h, marks, label, signed
   // which re-rating days get the word "Re-rated": from the newest back, each needs about 64 units clear of the one kept after it, so the words never overlap
   const labelled = new Set<string>(); let room = Infinity;
   for (let i = marks.length - 1; i >= 0; i--) { const xd = x(marks[i]); if (room - xd >= 64) { labelled.add(marks[i]); room = xd; } }
-  const axis = axisIndexes(n, 10), last = axis.length - 1;   // every recorded day gets its date while ten or fewer fit; more, ten spread evenly
+  // every recorded day gets its date while they fit (ten at most, about one per 56 px); more, spread evenly. Task #725 rework: the days sit by date
+  // (a weekend leaves a gap), so a date is then kept only where it clears the next kept one by 8 px, newest first: no two dates ever touch on a phone
+  const wide = (i: number) => dateIN(points[i].day, { day: "numeric", month: "short" }).length * 6.8;   // 12 px text: about 6.8 px a character
+  const span = (i: number, at: "start" | "middle" | "end") => { const xi = x(points[i].day), w = wide(i); return at === "start" ? [xi, xi + w] : at === "end" ? [xi - w, xi] : [xi - w / 2, xi + w / 2]; };
+  const axis = (() => {
+    const cand = axisIndexes(n, Math.max(2, Math.min(10, Math.floor((W - L - R) / 56))));
+    if (cand.length < 2) return cand;
+    const keep = [cand[cand.length - 1]]; let edge = span(keep[0], "end")[0];
+    for (let k = cand.length - 2; k >= 0; k--) { const [a, b] = span(cand[k], k === 0 ? "start" : "middle"); if (b + 8 <= edge) { keep.unshift(cand[k]); edge = a; } }
+    return keep;
+  })(), last = axis.length - 1;
   const key = (e: React.KeyboardEvent<SVGSVGElement>) => {
     const to = e.key === "ArrowRight" ? Math.min(n - 1, (hover ?? -1) + 1) : e.key === "ArrowLeft" ? Math.max(0, (hover ?? n) - 1) : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : null;
     if (to != null) { e.preventDefault(); setHover(to); }
   };
   return (
-    <div className="scm-panel">
-      <svg viewBox={`0 0 ${W} ${h}`} role="img" tabIndex={0} aria-label={`${label}, ${n} days recorded. Use the left and right arrow keys to read each day.`} onPointerMove={move} onPointerLeave={() => setHover(null)}
+    <div className="scm-panel" ref={box}>
+      <svg viewBox={`0 0 ${W} ${h}`} width={W} height={h} role="img" tabIndex={0} aria-label={`${label}, ${n} days recorded. Use the left and right arrow keys to read each day.`} onPointerMove={move} onPointerLeave={() => setHover(null)}
         onKeyDown={key} onFocus={() => setHover((c) => c ?? n - 1)} onBlur={() => setHover(null)}>
         {ticks.map((g) => <g key={g}><line x1={L} x2={W - R} y1={y(g)} y2={y(g)} stroke="var(--border)" strokeWidth={g === 0 && signed ? 1.2 : 0.6} /><text x={L - 6} y={y(g) + 3} textAnchor="end" className="scm-ax">{fmt(g)}</text></g>)}
         {mid != null && <line className="scm-mid" x1={L} x2={W - R} y1={y(mid)} y2={y(mid)} stroke="var(--text)" strokeOpacity=".55" strokeWidth="1" strokeDasharray="4 4" />}
@@ -70,7 +96,7 @@ function Panel({ points, history, series, lo, hi, ticks, h, marks, label, signed
             {v.map((d) => { const on = !!hp && hp.day === d.p.day;   // task #502 C3: no <title> (the browser drew it as a second box over the lines); the hovered day's dots grow
               return <circle key={d.p.day} className={"scm-dot" + (d.f.exact ? "" : " carried") + (on ? " is-on" : "")} cx={x(d.p.day)} cy={y(d.f.value)} r={on ? HOVER_R : dr} fill={d.f.exact ? COLOR[s] : "var(--bg)"} stroke={d.f.exact ? "var(--bg)" : COLOR[s]} strokeWidth={d.f.exact ? 1.3 : 1.8} />; })}
             <circle cx={x(end.p.day)} cy={y(end.f.value)} r={dr + 2.4} fill="none" stroke={COLOR[s]} strokeWidth="1.4" /></g>; })}
-        {axis.map((i, k) => <text key={points[i].day} x={x(points[i].day)} y={h - 5} textAnchor={axis.length > 1 && k === 0 ? "start" : axis.length > 1 && k === last ? "end" : "middle"} className="scm-ax">{dateIN(points[i].day, { day: "numeric", month: "short" })}</text>)}
+        {axis.map((i, k) => <text key={points[i].day} x={x(points[i].day)} y={h - 5} textAnchor={axis.length > 1 && i === 0 ? "start" : axis.length > 1 && k === last ? "end" : "middle"} className="scm-ax">{dateIN(points[i].day, { day: "numeric", month: "short" })}</text>)}
         {hp && <line className="scm-guide" x1={x(hp.day)} x2={x(hp.day)} y1={T} y2={h - B} />}
       </svg>
       {/* task #502 C3: no box over the lines. The date shows in the chart's heading and the values in its legend; a screen reader hears the same, here */}

@@ -181,7 +181,7 @@ describe("S1, S3, S4 in the report's card; the Prism page keeps its own drawing"
     const d = html(<FundamentalSection r={rating()} parts={partsOf(rating()).parts} report />);
     const rt = d.querySelector(".pcx-rc > .pcx-rt")!;
     expect([...rt.children].map((c) => c.className)).toEqual(["pcx-cap", "pcx-bo", "pzb"]);
-    expect(rt.querySelector(".pcx-cap")!.textContent).toMatch(/^Prism score/);
+    expect(rt.querySelector(".pcx-cap")!.textContent).toMatch(/^Prism Fundamental/);   // task #750 W-01
     expect(d.querySelector("p.pcx-pk")!.innerHTML).toBe("<b>Made of four pillars</b><span>each is one arc of the ring</span>");
     expect(d.textContent).not.toContain("Fundamental components");
     expect(d.textContent).not.toContain("/ 100");

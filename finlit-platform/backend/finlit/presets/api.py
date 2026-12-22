@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 from ..screener.data import get_table
 from . import engine, history, savedlists, service
-from .registry import AR_ADDED, AR_GROUP, AR_IDS, ALL, BY_ID, DISCLAIMER, FEATURED_GROUPS, GROUPS, WORDS, Preset, render_card
+from .registry import AR_ADDED, AR_GROUP, AR_IDS, ALL, BY_ID, DISCLAIMER, FEATURED_GROUPS, GROUPS, MERGED_INTO, WORDS, Preset, render_card
 from .registry import chip_by_id as registry_chip
 from .sectorread import CORNER_NAMES
 
@@ -114,8 +114,15 @@ def _card(p: Preset, gold: bool, cached: dict | None) -> dict:
             "about": _about(p), "isNew": _is_new(p), **({"meta": _meta(p), "keyCol": p.meta.get("keyCol")} if p.meta else {})}
 
 
+def _stored_as(pid: str, p: Preset, active) -> tuple:
+    """Task #659: (the screen id, the chip key) a list's stored history is read under. A merged screen's old id reads its own history, kept as it was
+    (it was stored with no chips); every other screen reads its own."""
+    return (pid, engine.chip_key([])) if pid in MERGED_INTO else (p.id, engine.chip_key(active))
+
+
 async def _resolve(request: Request, pid: str):
-    p = BY_ID.get(pid)
+    merged = MERGED_INTO.get(pid)        # task #659: a screen merged into another answers as that screen, with the chips that give its old list
+    p = BY_ID.get(merged[0] if merged else pid)
     if p is None:
         raise fail(404, "not_found", "No such screen.")
     ctx = await current(request)
@@ -125,7 +132,7 @@ async def _resolve(request: Request, pid: str):
         raise fail(409, "blocked" if p.kind == "blocked" else "not_a_server_screen",
                    p.blocked_reason or "This quick view is handled by the page itself.", blockedReason=p.blocked_reason)
     try:
-        active = engine.resolve_chips(p, request.query_params.getlist("chip") or None)
+        active = engine.resolve_chips(p, request.query_params.getlist("chip") or (list(merged[1]) if merged else None))
     except engine.UnknownChip as exc:
         raise fail(422, "unknown_chip", str(exc))
     return p, ctx, active
@@ -394,12 +401,54 @@ def _first3(p: Preset, cached: dict | None, table) -> List[dict]:
     return out
 
 
+# Task #659 (fault 15): the menu of screens is kept ready-made. Building it reads every list's stored result, the universe table and the joins of the
+# last close (11 to 20 seconds on a busy night), so one copy per tab and plan level is kept for MENU_TTL seconds; an older copy is still served at
+# once while a fresh one is built in the background, so no member waits for the build after the first. The nightly refresh clears it (forget_menu).
+MENU_TTL = 120.0
+_MENU: Dict[tuple, tuple] = {}
+_MENU_BUSY: set = set()
+
+
+def forget_menu() -> None:
+    """Drop the kept menus (called after the nightly lists are written, and by tests)."""
+    _MENU.clear()
+
+
+async def _menu(store, tab: str, gold: bool) -> dict:
+    import asyncio
+    import time
+    key = (id(store), tab, gold)
+    hit = _MENU.get(key)
+    now = time.monotonic()
+    if hit and now - hit[0] < MENU_TTL:
+        return hit[1]
+    if hit:                      # stale: serve the kept copy now, build a fresh one once in the background
+        if key not in _MENU_BUSY:
+            _MENU_BUSY.add(key)
+
+            async def again():
+                try:
+                    _MENU[key] = (time.monotonic(), await _build_menu(store, tab, gold))
+                except Exception:
+                    log.warning("the menu of screens was not rebuilt", exc_info=True)
+                finally:
+                    _MENU_BUSY.discard(key)
+            asyncio.get_running_loop().create_task(again())
+        return hit[1]
+    body = await _build_menu(store, tab, gold)
+    _MENU[key] = (time.monotonic(), body)
+    return body
+
+
 @router.get("")
 async def listing(request: Request):
     ctx = await current(request)
     tab = _tab_of(request)
     gold = _allowed(ctx, tab)
-    store = request.app.state.store
+    return _json(await _menu(request.app.state.store, tab, gold))
+
+
+async def _build_menu(store, tab: str, gold: bool) -> dict:
     by_group = {g: [] for g, _ in GROUPS}
     as_of = None
     found = []
@@ -453,10 +502,10 @@ async def listing(request: Request):
                 else:
                     card["joined"] = j
     market = await _kept(store, "market_line") if gold else None      # task #555: the broad market line over the Sectors and Momentum cards (Gold, like the counts)
-    return _json({"tab": tab, "asOf": as_of, "market": market if isinstance(market, dict) else None,
-                  "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
-                              "isNew": _new_since(GROUP_ADDED.get(g))}
-                             for g, n in GROUPS if by_group[g]]})
+    return {"tab": tab, "asOf": as_of, "market": market if isinstance(market, dict) else None,
+            "groups": [{"id": g, "name": n, "featured": g in FEATURED_GROUPS, "presets": by_group[g], **GROUP_EXTRA.get(g, {}),
+                        "isNew": _new_since(GROUP_ADDED.get(g))}
+                       for g, n in GROUPS if by_group[g]]}
 
 
 # Task #555 (pack v6): what the nightly job keeps in preset_meta for the page (the lists each company is on, the broad market line), read at most once a minute
@@ -500,7 +549,7 @@ GROUP_EXTRA: Dict[str, dict] = {"sectors": {
                        "The peer label compares a company with the others in its industry: Leader, In line or Laggard.",
               "use": ["Pick a screen by the question it answers: leaders in strong industries, the first stocks to rise in weak ones, or setups with the industry behind them.",
                       "Columns adds any of the five readings, one at a time, to any Advanced screen.",
-                      "The sector reading comes from a weekly run: the page says which date it is from."]}},
+                      "The sector reading comes from the daily Sector Pulse and Sector Rotation run (daily since 5 Dec): the page says which date it is from."]}},
     # Task #659 (SPEC-all-rounders 1 and 4, presets.json): the All-rounders group's words, word for word; no Columns button and no Top 10 chip on its screens
     AR_GROUP: {"intro": WORDS["group"]["intro"], "commonHowItWorks": list(WORDS["commonHowItWorks"]), "footer": WORDS["footer"], "summaryStrip": WORDS["summaryStrip"],
                "listText": WORDS["listText"], "listTextInfo": WORDS["listTextInfo"], "waitingForIndex": WORDS["waitingForIndex"], "onHowManyColumn": dict(WORDS["onHowManyColumn"]),
@@ -961,8 +1010,57 @@ async def detail(request: Request, pid: str):
     body = _page(request, body, table)
     if p.kind not in ("themes", "gainers"):
         with_also_on(body.get("rows") or [], p.id, await _kept(request.app.state.store, "also_on"))
+        body = with_figures(body, table, request.query_params.get("fig"), ctx.plan if ctx.authed else "basic")
     await service.log_usage(request.app.state.store, p.id, "open")
     return _json({k: v for k, v in body.items() if k not in API_ONLY})
+
+
+# task #660 (09-s11): any figure of the Query builder's list as a column of an open screen (Columns > Any figure). Up to FIG_MAX keys, each one the reader's
+# plan is shown in the Query builder (screener/catalog: offered and allowed); the value is the latest in the screener table, whatever day the list shows.
+FIG_MAX = 8
+FIG_BAND = "Your figures"
+FIG_FORMAT = {"%": "pct", "x": "num2", "Cr": "cr", "Rs": "num2", "d": "num0", "n": "num0", "pts": "num1", "flag": "text"}
+
+
+def fig_keys(raw: Optional[str], plan: str) -> List[str]:
+    """The figure keys asked for (`fig=roe,pe`), in order, without repeats or unknown, retired or locked ones, at most FIG_MAX."""
+    from ..screener.catalog import BY_KEY as FIG_BY_KEY, CATALOG, allowed as fig_allowed, offered as fig_offered
+    known = {m.key for m in CATALOG}
+    out: List[str] = []
+    for k in (raw or "").split(","):
+        k = k.strip()
+        m = FIG_BY_KEY.get(k)
+        if not k or k in out or k not in known or m is None or not fig_offered(plan, m.group) or not fig_allowed(plan, m.tier):
+            continue
+        out.append(k)
+        if len(out) >= FIG_MAX:
+            break
+    return out
+
+
+def fig_format(m) -> str:
+    f = FIG_FORMAT.get(m.unit, "num1")
+    return "num0" if f in ("num1", "num2") and m.digits == 0 else "num1" if f == "num2" and m.digits == 1 else f
+
+
+def with_figures(body: dict, table, raw: Optional[str], plan: str) -> dict:
+    """The answer with the figures asked for: a column each (band "Your figures", after the screen's own) and each row's value from the screener table."""
+    keys = fig_keys(raw, plan)
+    if not keys:
+        return body
+    from ..screener.catalog import BY_KEY as FIG_BY_KEY
+    have = {c.get("key") for c in body.get("columns") or []}
+    cols = [{"key": k, "label": FIG_BY_KEY[k].label, "format": fig_format(FIG_BY_KEY[k]), "align": "right", "band": FIG_BAND} for k in keys if k not in have]
+    rows = []
+    for r in body.get("rows") or []:
+        r = dict(r)
+        at = table.pos.get(r.get("symbol")) if table is not None else None
+        for c in cols:
+            k = c["key"]
+            v = _num(table.cols[k][at]) if at is not None and k in table.cols else None
+            r[k] = ("Yes" if v else "No") if c["format"] == "text" and v is not None else v
+        rows.append(r)
+    return {**body, "columns": list(body.get("columns") or []) + cols, "rows": rows, "figures": keys}
 
 
 PRICE_SESSIONS = {"3M": 63, "6M": 126, "1Y": 252}
@@ -981,11 +1079,21 @@ async def prices_route(request: Request, pid: str):
     syms = [x.strip().upper() for x in (request.query_params.get("symbols") or "").split(",") if x.strip()][:PRICES_MAX]
     store = request.app.state.store
     out: Dict[str, Optional[dict]] = {}
+    # Task #659, fault 5 (the team's check of 17 Dec 2026: 818 of 1,322 list companies showed "Chart is being prepared" while their own page had a chart):
+    # the exchange candles the company page and the chart-pattern scans are drawn from come first, then the series the pattern job keeps.
+    from .. import candles as exch
+    try:
+        chart = await exch.bulk(store, syms, 400) if syms else {}
+    except Exception:
+        log.warning("chart wall: exchange candles not read", exc_info=True)
+        chart = {}
     for sym in syms:
-        try:
-            sr = await candles_mod.series(store, sym)
-        except Exception:
-            sr = None
+        sr = chart.get(sym)
+        if not sr or len(sr.get("t") or []) < 2:
+            try:
+                sr = await candles_mod.series(store, sym)
+            except Exception:
+                sr = None
         t = (sr or {}).get("t") or []
         if len(t) < 2:
             out[sym] = None
@@ -1001,15 +1109,17 @@ async def history_route(request: Request, pid: str):
     if p.kind == "gainers":
         return _json({"id": p.id, "sessions": await history.gainer_sessions(request.app.state.store, p.tab, p.id.rsplit("-", 1)[-1])})
     store = request.app.state.store      # task #243 (pack P3, L7): every saved list with joined / left, and the trading days with no saved list
-    sl = await savedlists.load(store, p.id, engine.chip_key(active))
+    hid, key = _stored_as(pid, p, active)
+    sl = await savedlists.load(store, hid, key)
     return _json({"id": p.id, "sessions": savedlists.sessions_view(sl, await history._bench(store, _date.today()))})
 
 
 @router.get("/{pid}/left")
 async def left_route(request: Request, pid: str):
     p, ctx, active = await _resolve(request, pid)
-    store, key = request.app.state.store, engine.chip_key(active)      # task #243 (pack P8, L9, L15): follows the date picked, only from saved lists
-    sl = await savedlists.load(store, p.id, key)
+    store = request.app.state.store      # task #243 (pack P8, L9, L15): follows the date picked, only from saved lists
+    hid, key = _stored_as(pid, p, active)
+    sl = await savedlists.load(store, hid, key)
     if not sl.days:
         return _json({"id": p.id, "date": None, "left": [], "counts": {"on": 0, "upto": 0, "after": 0}})
     day = _as_on(request) or sl.days[-1]
@@ -1018,7 +1128,7 @@ async def left_route(request: Request, pid: str):
     mode = request.query_params.get("mode") or "on"
     if mode not in ("on", "upto", "after"):
         raise fail(422, "bad_mode", "mode must be on, upto or after.")
-    reasons = await savedlists.reasons_for(store, p.id, key)
+    reasons = await savedlists.reasons_for(store, hid, key)
     rows = savedlists.left_rows(sl, day, mode, reasons)
     for r in rows:
         r["sessions"] = r["lists_on"]       # the older name the page read
@@ -1047,18 +1157,19 @@ async def record_route(request: Request, pid: str):
         raise fail(422, "bad_scope", "scope must be all or top10.")
     if scope == "top10" and not p.top10:
         raise fail(409, "no_top10", "This list has no top 10.")
-    store, key = request.app.state.store, engine.chip_key(active)
+    store = request.app.state.store
+    hid, key = _stored_as(pid, p, active)
     bench = await history._bench(store, _date.today())
     async with store.pool.acquire() as conn:
-        last = await conn.fetchval("SELECT max(session) FROM screen_runs WHERE preset_id=$1 AND chips=$2", p.id, key)
+        last = await conn.fetchval("SELECT max(session) FROM screen_runs WHERE preset_id=$1 AND chips=$2", hid, key)
     if last is None:
         return _json({"id": p.id, "name": p.name, "scope": scope, "top10": bool(p.top10), "first": None, "latest": None, "bench_last": None, "points": [],
                       "segments": [], "summary": None, "changes": [], "members": [], "names": {}})
     bench_last = max((d for d in bench if d <= last.isoformat()), default="none")
 
     async def make():
-        return {"id": p.id, "name": p.name, **record.build_record(await record.load(store, p.id, key), bench, scope, bool(p.top10))}
-    return _json(await record.cached(store, f"{p.id}:{key}:{scope}:{last.isoformat()}:{bench_last}", make))
+        return {"id": p.id, "name": p.name, **record.build_record(await record.load(store, hid, key), bench, scope, bool(p.top10))}
+    return _json(await record.cached(store, f"{hid}:{key}:{scope}:{last.isoformat()}:{bench_last}", make))
 
 
 async def _list_alert(request: Request, pid: str):

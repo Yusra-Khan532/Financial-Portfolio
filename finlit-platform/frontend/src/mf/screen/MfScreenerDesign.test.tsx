@@ -37,6 +37,8 @@ import { flowRows, axisPct, flowHelp, RISK_RETURN_HELP } from "./Graphics";
 import { GROUPS, findGroup, planOn } from "./Panel";
 import { DEFAULTS } from "../../lib/mfScreen";
 import { SORTS } from "../../lib/mfScreenDefs";
+// task #660 part S: a heading now holds its i (an "i" button) and, for a phone, an aria-hidden short word; the heading's name is the rest
+const headText = (th: Element) => { const c = th.cloneNode(true) as Element; c.querySelectorAll(".info, [aria-hidden=true]").forEach((x) => x.remove()); return c.textContent!; };
 
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
 const Where = () => <output data-testid="loc">{useLocation().search}</output>;
@@ -54,6 +56,7 @@ afterEach(() => { cleanup(); vi.useRealTimers(); });
 describe("task #131: the Mutual Fund Screener as the team's design", () => {
   it("C-1 the 11 presets (task #356: in five labelled rows); the one that is on is dark and its filters show as chips; clicking again turns it off", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
+    fireEvent.click(screen.getByRole("button", { name: /^Preset screens/ }));   // task #751 A4: the presets open on request
     expect(document.querySelectorAll(".mfs-presets .mfs-preset")).toHaveLength(11);
     expect([...document.querySelectorAll(".mfs-pgrp .mfs-pg")].map((x) => x.textContent)).toEqual(["Equity", "Debt", "Index and themes", "Hybrid", "Mutual Fund Score"]);
     fireEvent.click(screen.getByRole("button", { name: /Defence and aerospace funds/ }));
@@ -219,7 +222,7 @@ describe("task #131: the Mutual Fund Screener as the team's design", () => {
   });
   it("the table's columns carry the pack's names, and each fund reads 'house · Plan · Option' then its category (task #453: the NAV has its own column)", async () => {
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
-    const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => th.textContent!.replace(/[▲▼]/g, "").trim());
+    const heads = [...document.querySelectorAll(".mfs-table thead th")].map((th) => headText(th).replace(/[▲▼]/g, "").trim());
     expect(heads.slice(1)).toEqual(["Mutual Fund Score", "NAV", "1 year", "3 yrs a year", "5 yrs a year", "Expense", "Size", "Volatility 3 yrs", "Biggest fall", "Rank 3 yrs"]);   // task #530: no SIP XIRR columns (task #484 had added them)
     const cell = document.querySelector(".mfs-table tbody th.mfs-n")!;
     expect(cell.querySelectorAll("small")[0].textContent).toMatch(/^Alpha Mutual Fund/);

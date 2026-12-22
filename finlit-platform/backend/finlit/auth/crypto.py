@@ -17,13 +17,17 @@ from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
 from cryptography.fernet import Fernet, InvalidToken
 
-_hasher = PasswordHasher()  # argon2id with the library's recommended (RFC 9106 low-memory) parameters
+# argon2id at OWASP's recommended setting (m = 19 MiB, t = 2, p = 1; OWASP Password Storage Cheat Sheet) since 18 Dec 2026. Before, the library's
+# RFC 9106 "low-memory" default took 64 MiB for every sign-in (two hashes for an unknown e-mail); on the 2 GB server under memory pressure each one
+# had to find 64 MiB, and sign-ins took 16 to 60 s (measured live). A hash made with the old setting still verifies (argon2 keeps its own
+# parameters in the hash) and is remade with this one at the member's next sign-in (needs_rehash, auth/routes.py).
+_hasher = PasswordHasher(time_cost=2, memory_cost=19 * 1024, parallelism=1)
 _dummy: Optional[str] = None
 
 
 def dummy_hash() -> str:
     """A real argon2 hash to check unknown accounts against (so a wrong email takes as long as a wrong password). Made on first use, not at import:
-    every worker job imports this module, and hashing needs ~64 MB of working memory."""
+    every worker job imports this module, and hashing needs ~19 MB of working memory."""
     global _dummy
     if _dummy is None:
         _dummy = _hasher.hash("timing-equaliser-not-a-real-password")
@@ -32,7 +36,7 @@ _sems: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Semaphore]"
 
 
 def _sem() -> asyncio.Semaphore:
-    """At most four hashes at once: each uses ~64 MB, so a login flood cannot exhaust memory."""
+    """At most four hashes at once: each uses ~19 MB, so a login flood cannot exhaust memory."""
     loop = asyncio.get_running_loop()
     if loop not in _sems:
         _sems[loop] = asyncio.Semaphore(4)

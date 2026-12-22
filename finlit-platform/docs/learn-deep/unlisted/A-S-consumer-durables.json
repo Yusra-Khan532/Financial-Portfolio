@@ -1,0 +1,351 @@
+{
+ "doc_id": "A-S-consumer-durables",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "gnb",
+   "name": "Godrej & Boyce Manufacturing Company Limited",
+   "cin": null,
+   "basic_industry": "Household Appliances",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Godrej Enterprises Group",
+   "what": "The Godrej Enterprises Group's operating company, making Godrej refrigerators, washing machines and air conditioners, furniture and interiors, locks, security and storage products, and industrial equipment.",
+   "aliases": [
+    "Godrej & Boyce",
+    "Godrej and Boyce Manufacturing Company Limited"
+   ],
+   "site": null
+  },
+  {
+   "key": "bhima",
+   "name": "Bhima Jewels Private Limited",
+   "cin": null,
+   "basic_industry": "Gems, Jewellery And Watches",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A family-owned jewellery retailer running large-format Bhima showrooms in Kerala and other South Indian states.",
+   "aliases": [
+    "Bhima Jewels",
+    "Bhima Jewellers"
+   ],
+   "site": null
+  },
+  {
+   "key": "usha",
+   "name": "Usha International Limited",
+   "cin": null,
+   "basic_industry": "Consumer Electronics",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Siddharth Shriram group",
+   "what": "The Siddharth Shriram group's flagship company, selling Usha fans, sewing machines, air and water coolers, water heaters and kitchen appliances.",
+   "aliases": [
+    "Usha International"
+   ],
+   "site": null
+  },
+  {
+   "key": "paragon",
+   "name": "Paragon Polymer Products Private Limited",
+   "cin": null,
+   "basic_industry": "Footwear",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The main company of the Paragon footwear group, making non-leather footwear such as flip-flops, slippers, sandals and casual shoes in Kerala, Karnataka, Tamil Nadu and Telangana.",
+   "aliases": [
+    "Paragon Polymer Products",
+    "Paragon Footwear"
+   ],
+   "site": null
+  },
+  {
+   "key": "duroflex",
+   "name": "Duroflex Limited",
+   "cin": null,
+   "basic_industry": "Furniture, Home Furnishing",
+   "ownership": [
+    "private",
+    "ipo_candidate"
+   ],
+   "parent": null,
+   "what": "A mattress and home furnishing maker selling Duroflex and Sleepyhead mattresses, furniture and pillows; it filed a draft offer document with SEBI in October 2025.",
+   "aliases": [
+    "Duroflex"
+   ],
+   "site": null
+  },
+  {
+   "key": "joyalukkas",
+   "name": "Joyalukkas India Limited",
+   "cin": null,
+   "basic_industry": "Gems, Jewellery And Watches",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A family-owned jewellery retailer, promoted by Joy Alukkas Varghese, selling mainly 22-carat gold jewellery through its showrooms, most of them in South India.",
+   "aliases": [
+    "Joyalukkas India",
+    "Joyalukkas"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "gnb",
+   "measure": "revenue",
+   "label": "Operating income, standalone (ICRA)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 21595.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+   "page": 4,
+   "quote": "Operating income (Rs. crore) 19,563.9 21595.5"
+  },
+  {
+   "company": "gnb",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (ICRA)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 503.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+   "page": 4,
+   "quote": "PAT (Rs. crore) 568.6 503.6"
+  },
+  {
+   "company": "gnb",
+   "measure": "revenue",
+   "label": "Operating income, standalone (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 19563.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145939",
+   "page": 4,
+   "quote": "Operating income (Rs. crore) 19,563.9 21595.5"
+  },
+  {
+   "company": "bhima",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2025 (unaudited)",
+   "period_end": "2025-03-31",
+   "value": 4908.82,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140916_Bhima_Jewels_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 3,650.52 4,908.82 1,071.94"
+  },
+  {
+   "company": "bhima",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge)",
+   "period": "FY2025 (unaudited)",
+   "period_end": "2025-03-31",
+   "value": 105.66,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140916_Bhima_Jewels_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 63.26 105.66 NA"
+  },
+  {
+   "company": "bhima",
+   "measure": "showrooms",
+   "label": "Showrooms",
+   "period": "Jun 2025",
+   "period_end": "2025-06-30",
+   "value": 19,
+   "unit": "showrooms",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140916_Bhima_Jewels_Private_Limited.pdf",
+   "page": 3,
+   "quote": "As of June 2025, BJPL operates 19 showrooms across South India"
+  },
+  {
+   "company": "usha",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 2556,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,649 2,556 763"
+  },
+  {
+   "company": "usha",
+   "measure": "net_profit",
+   "label": "Profit after tax (CareEdge)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": -53,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 17 -53 NA"
+  },
+  {
+   "company": "usha",
+   "measure": "revenue",
+   "label": "Total operating income (CareEdge)",
+   "period": "Apr-Jun 2026 (unaudited)",
+   "period_end": "2026-06-30",
+   "value": 763,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202609150941_Usha_International_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,649 2,556 763"
+  },
+  {
+   "company": "paragon",
+   "measure": "revenue",
+   "label": "Total operating income, combined (CareEdge)",
+   "period": "FY2025 (unaudited)",
+   "period_end": "2025-03-31",
+   "value": 1659.24,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507120759_Paragon_Polymer_Products_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 1,585.53 1,659.24"
+  },
+  {
+   "company": "paragon",
+   "measure": "net_profit",
+   "label": "Profit after tax, combined (CareEdge)",
+   "period": "FY2025 (unaudited)",
+   "period_end": "2025-03-31",
+   "value": 64.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507120759_Paragon_Polymer_Products_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT -21.14 64.20"
+  },
+  {
+   "company": "paragon",
+   "measure": "capacity",
+   "label": "Manufacturing capacity",
+   "period": "Jul 2025",
+   "period_end": "2025-07-01",
+   "value": 16.5,
+   "unit": "crore pairs a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202507120759_Paragon_Polymer_Products_Private_Limited.pdf",
+   "page": 3,
+   "quote": "with a combined manufacturing capacity of 16.5 crore pairs per annum"
+  },
+  {
+   "company": "duroflex",
+   "measure": "revenue",
+   "label": "Revenue from operations, restated consolidated",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 11342.5,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761219007321_1021.pdf",
+   "page": 21,
+   "quote": "Revenue from operations 2,925.19 11,342.50 10,952.96 10,574.87"
+  },
+  {
+   "company": "duroflex",
+   "measure": "net_profit",
+   "label": "Profit for the year, restated consolidated",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 471.63,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2025/1761219007321_1021.pdf",
+   "page": 21,
+   "quote": "Profit / (Loss) for the period / year 56.39 471.63 112.00 (154.74)"
+  },
+  {
+   "company": "joyalukkas",
+   "measure": "revenue",
+   "label": "Operating income (Crisil Ratings-adjusted)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 16903,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_January%2024_%202025_RR_361580.html",
+   "page": null,
+   "quote": "Operating income | Rs.Crore | 16,903 | 14,513"
+  },
+  {
+   "company": "joyalukkas",
+   "measure": "revenue",
+   "label": "Operating income (Crisil Ratings-adjusted)",
+   "period": "FY2023",
+   "period_end": "2023-03-31",
+   "value": 14513,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_January%2024_%202025_RR_361580.html",
+   "page": null,
+   "quote": "Operating income | Rs.Crore | 16,903 | 14,513"
+  },
+  {
+   "company": "joyalukkas",
+   "measure": "net_profit",
+   "label": "Adjusted profit after tax (Crisil Ratings)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 1020,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_January%2024_%202025_RR_361580.html",
+   "page": null,
+   "quote": "Adjusted profit after tax (PAT) | Rs.Crore | 1,020 | 899"
+  },
+  {
+   "company": "joyalukkas",
+   "measure": "debt",
+   "label": "Debt (Crisil Ratings; gold-on-loan counted as short-term debt)",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 1707,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_January%2024_%202025_RR_361580.html",
+   "page": null,
+   "quote": "Also, debt increased to Rs 1,707 crore from Rs 1,668 crore to support higher sales and fund inventory in new stores."
+  },
+  {
+   "company": "joyalukkas",
+   "measure": "showrooms",
+   "label": "Showrooms (Crisil Ratings)",
+   "period": "December 2024",
+   "period_end": "2024-12-31",
+   "value": 98,
+   "unit": "showrooms",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/JoyalukkasIndiaLimited_January%2024_%202025_RR_361580.html",
+   "page": null,
+   "quote": "The company is a leading retailer of 22-carat jewellery in India, with 98 showrooms as of December 2024."
+  }
+ ],
+ "totals": []
+}

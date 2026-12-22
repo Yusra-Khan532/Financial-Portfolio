@@ -19,6 +19,10 @@ describe("task #417: the working's tabs as boxed buttons", () => {
     expect(row).not.toMatch(/border-bottom|overflow-x/);   // the old look: a 1px line under underlined tabs, scrolled sideways on a phone
     expect(css).not.toContain(".dcx-tabs::-webkit-scrollbar");
   });
+  it("task #660 T (19-ph1) changes the phone only: at 720 px and under the five tabs sit in one row that scrolls, its scrollbar kept in view", () => {
+    expect(css).toMatch(/@media \(max-width:720px\)\{[^@]*\.dcx \.dcx-tabs\{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;/);
+    expect(css).not.toMatch(/\.dcx-tabs\{[^}]*scrollbar-width:none/);
+  });
   it("each tab is a box: its own border, corner, surface and shadow, from the site's tokens", () => {
     const b = rule(".dcx-tabs button");
     for (const d of ["border:1px solid var(--border-strong)", "border-radius:var(--r-ctl)", "background:var(--s2)", "box-shadow:var(--ui-row-shadow)", "color:var(--text)", "min-height:var(--ui-ctl-h-sm)"]) expect(b).toContain(d);

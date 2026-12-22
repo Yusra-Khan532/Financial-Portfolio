@@ -55,7 +55,7 @@ describe("task #740: the screener's filters are the shared filter bar, at the to
     mount(); await screen.findAllByText("Alpha Mid Cap Fund");
     expect(bar().classList.contains("fbar")).toBe(true);
     expect(bar().compareDocumentPosition(document.getElementById("mfs-results")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(document.querySelector(".mfs-presets")!.compareDocumentPosition(bar()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();   // the presets stay first, as before
+    expect(document.querySelector(".mfs-pbar751")!.compareDocumentPosition(bar()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();   // the presets stay first, as before (task #751 A4: as their folded line)
     expect(screen.queryByRole("complementary", { name: "Filters" })).toBeNull();
     expect(document.querySelector(".mfs-layout, .mfs-side, .mfs-showf, .scr-split")).toBeNull();
     // the row reads as /funds' row: Search, then the drop-downs and the segmented Plan and Option, then More filters, Reset and Hide filters

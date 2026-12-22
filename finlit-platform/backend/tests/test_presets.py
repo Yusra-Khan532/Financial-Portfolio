@@ -37,7 +37,7 @@ def syms(body):
 # ---------------------------------------------------------------------------------------------------------------- registry
 def test_registry_shape_names_and_rules():
     live = [p for p in ADVANCED if p.status == "live" and p.kind not in ("pattern", "gainers")]       # the eleven Chart patterns screens are checked in their own test
-    assert len(live) == 39 and [p.id for p in ADVANCED if p.status == "blocked"] == ["psu-stocks"] and len(QUICK_VIEWS) == 4
+    assert len(live) == 39 and [p.id for p in ADVANCED if p.status == "blocked"] == ["psu-stocks"] and len(QUICK_VIEWS) == 3        # task #659: bothtech merged into both-views-positive
     assert len({p.id for p in ALL}) == len(ALL)
     for p in ALL:
         text = (p.name + " " + p.card_text).lower()
@@ -62,8 +62,8 @@ def test_registry_shape_names_and_rules():
                                          "sector-strong-healthy",   # task #555 (pack v6, part B)
                                          "sector-leaders-leading", "sector-rebound-leaders", "sector-early-leaders", "sector-setups-behind", "sector-turning-up", "sector-results-leading",   # round 3b
                                          "combined-quality-momentum", "combined-growth-fair-price", "combined-low-risk-leaders", "combined-strong-results-setup"]   # task #659
-    assert [p.id for p in QUICK_VIEWS] == ["strongsafe", "fairvalue", "weakvalue", "bothtech"] and "weak valuation" in BY_ID["weakvalue"].card_text      # 14 Nov N-35: the mock-up's order
-    assert [p.name for p in QUICK_VIEWS] == ["Strong and safe", "Growth at a reasonable valuation", "Growth with a stretched valuation", "Uptrend on both views"]   # task #325 (file 25, 6: renamed, approved 22 Nov)
+    assert [p.id for p in QUICK_VIEWS] == ["strongsafe", "fairvalue", "weakvalue"] and "weak valuation" in BY_ID["weakvalue"].card_text      # 14 Nov N-35: the mock-up's order
+    assert [p.name for p in QUICK_VIEWS] == ["Strong and safe", "Growth at a reasonable valuation", "Growth with a stretched valuation"]     # task #659: the fourth merged into both-views-positive   # task #325 (file 25, 6: renamed, approved 22 Nov)
     assert True and not any(re.search(r"\d", p.card_text) for p in QUICK_VIEWS)      # N-31: words, no cut-offs
     for p in PRESETS:     # a blocked card says it in plain words, never a developer's note
         if p.status == "blocked":
@@ -385,12 +385,12 @@ def test_blocked_screens_do_not_run():
 
 def test_prism_basics_are_served_like_every_other_screen():
     """SC-10: the four Prism basics run on the server (so they get history, As on and a place in Top gainers), including "Uptrend on both technical views"."""
-    assert [p.id for p in QUICK_VIEWS] == ["strongsafe", "fairvalue", "weakvalue", "bothtech"] and all(p.kind == "rules" for p in QUICK_VIEWS)
+    assert [p.id for p in QUICK_VIEWS] == ["strongsafe", "fairvalue", "weakvalue"] and all(p.kind == "rules" for p in QUICK_VIEWS)
     rows = [mrow("SAFE"), mrow("UP"), mrow("DOWN"), mrow("CHEAP")]
     prism = {"SAFE": pz(final=85, risk=70, st=0, lt=0), "UP": pz(final=50, risk=30, st=25, lt=40), "DOWN": pz(final=50, risk=30, st=25, lt=10), "CHEAP": pz(final=50, fund=70, val=40, risk=30, st=0, lt=0)}
     fr = frame(rows, prism)
     assert syms(engine.run(fr, BY_ID["strongsafe"])) == ["SAFE"]
-    assert syms(engine.run(fr, BY_ID["bothtech"])) == ["UP"]
+    assert syms(engine.run(fr, BY_ID["both-views-positive"], ["size-large", "size-mid", "size-small", "size-micro"])) == ["UP"]     # task #659: the merged screen at all sizes
     assert syms(engine.run(fr, BY_ID["weakvalue"])) == ["CHEAP"]
 
 

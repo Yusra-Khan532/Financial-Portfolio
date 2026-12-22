@@ -154,7 +154,7 @@ table.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--mu
 .sx-kv dd{margin:0;font-variant-numeric:tabular-nums;font-weight:600;font-size:var(--fs-14)}
 .sx-kv dd small{font-weight:400;color:var(--muted);font-size:var(--fs-12);display:block}
 .sx-mini{display:flex;flex-wrap:wrap;gap:4px}
-.sx-fol{display:inline-flex;align-items:center;gap:5px;font:600 var(--fs-12)/16px var(--sans);color:var(--text);background:var(--s1);border:1px solid var(--border-strong);border-radius:var(--ui-r-pill);padding:5px 10px;cursor:pointer;white-space:nowrap;min-height:30px}
+.sx-fol{display:inline-flex;align-items:center;gap:5px;font:600 var(--fs-12)/16px var(--sans);color:var(--text);background:var(--s1);border:1px solid var(--border-strong);border-radius:var(--ui-r-pill);padding:5px 14px;cursor:pointer;white-space:nowrap;min-height:40px}   /* #660 12-ab2: was 30 px tall; 44 on a phone below */
 .sx-fol svg{width:16px;height:16px;--flic-w:1.5px}
 .sx-fol[aria-pressed=true]{background:var(--ui-on-bg);border-color:var(--ui-on-bg);color:var(--ui-on-fg)}
 
@@ -206,3 +206,38 @@ table.si-t thead th { font-size: var(--fs-12); font-weight: 600; color: var(--mu
 .sx-eye .sx-fol{text-transform:none;letter-spacing:0}
 .sx-ov{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 10px 4px 0}
 .sx-spark{display:block;color:var(--gold-deep,var(--gold))}
+
+/* Task #660 (12-i1, 12-d3, 12-ph2): the tabs with their i; sortable headings (the label is a button); on a phone the tables become cards. */
+.sx-tabrow{display:flex;align-items:center;gap:8px;margin:0 0 16px;border-bottom:1px solid var(--border)}
+.sx-tabrow .si-tabs{margin:0;border-bottom:0}
+.sx-sort{display:inline-flex;align-items:center;gap:3px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:inherit;cursor:pointer}
+.sx-sort i{font-style:normal;font-size:var(--fs-12)}
+.sx-psort{margin:0 0 10px}
+.sx-pkey{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 10px;font-size:var(--fs-12);color:var(--muted)}
+.sx-pkey>span{display:inline-flex;align-items:center;gap:2px}
+.sx-pl{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.sx-pc{padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--s1)}
+.sx-pc-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-weight:600}
+.sx-pc-h a{color:var(--text)}
+.sx-pc-h small{font-size:var(--fs-12);font-weight:400;color:var(--muted)}
+.sx-pc-p{margin-left:auto;font-weight:400}   /* the FinLit Prism tag at the right of the title line */
+/* two pairs a row, the label over its value (a card was one pair a line, 171 to 297 px tall) */
+.sx-pc-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:6px 0 0}
+.sx-pc-kv>div{min-width:0;font-size:var(--fs-13);line-height:18px}
+.sx-pc-kv>div.w{grid-column:1/-1}
+.sx-pl3 .sx-pc-kv{grid-template-columns:repeat(3,minmax(0,1fr))}   /* Stocks they agree on: short figures, three a row (the card was 231 to 282 px tall) */
+.sx-pc-kv dt{color:var(--muted);font-size:var(--fs-12);line-height:16px}
+.sx-pc-kv dd{margin:0;min-width:0}
+.sx-pc-kv .sx-ov{margin:0 10px 0 0}
+.sx-pc-kv dd small{display:block;color:var(--muted);font-size:var(--fs-12)}
+
+/* Task #660 (12-ab2, 12-ph1): Follow is 44 px tall on a phone; the investor and company links and "Show N more" keep their look with a 44 px tap area. */
+@media (max-width: 760px) {
+  .si .sx-fol { min-height: var(--ui-ctl-h); }
+  .si .si-t a, .si .sx-link, .si .sx-card a, .si .sx-pc a { position: relative; }
+  .si .si-t a::after, .si .sx-link::after, .si .sx-card a::after, .si .sx-pc a::after { content: ""; position: absolute; left: -2px; right: -2px; top: calc(50% - var(--ui-ctl-h) / 2); bottom: calc(50% - var(--ui-ctl-h) / 2); }
+  /* a list of investors that wraps: 28 px lines, so one name's tap area does not reach the middle of the name on the next line */
+  .si .sx-pc-kv .sx-who a { display: inline-block; padding: 5px 0; }
+  /* the alert choices: the whole label (box and words) is the target, 44 px tall (the box alone was 16 × 16) */
+  .si .sx-al label { display: inline-flex; align-items: center; gap: 6px; min-height: var(--ui-ctl-h); }
+}

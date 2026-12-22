@@ -96,17 +96,19 @@ describe("task #616 pack 05 · the card", () => {
     expect(screen.getByText("before tax")).toBeTruthy();
     expect(screen.getByText("₹440")).toBeTruthy();
     expect(screen.getByText("from 2 of your 4 companies")).toBeTruthy();
-    const bars = document.querySelectorAll(".fd-incb > span");
+    const bars = document.querySelectorAll(".fd-incs rect.fd-ic-b");   // #748 rework (17 Dec, point 8): an SVG chart with its y-axis and grid lines
     expect(bars.length).toBe(9);
-    expect(document.querySelectorAll(".fd-incb i.fd-z").length).toBe(6);
-    expect(document.querySelector(".fd-incb")!.getAttribute("aria-label")).toContain("Jul 1");
+    expect(document.querySelectorAll(".fd-incs rect.fd-ic-z").length).toBe(6);
+    expect(document.querySelector(".fd-incs")!.getAttribute("aria-label")).toContain("Jul 1");
+    expect(document.querySelectorAll(".fd-incs line.fd-ic-gl").length).toBeGreaterThan(1);
+    expect([...document.querySelectorAll(".fd-incs text.fd-ic-ax")].map((x) => x.textContent)).toContain("0");
     expect(screen.getByText(/₹3 a share/)).toBeTruthy();   // task #748: "₹x a share", the date box and "≈ ₹ you receive"
     const rel = screen.getByText("₹3 a share").closest("li")!;
     expect(rel.querySelector(".fd-dbox")!.textContent).toBe("20 Jan");
     expect(rel.querySelector(".fd-nr small")!.textContent).toBe("≈ ₹120 you receive");
     expect(document.querySelector(".fd-inc-g > .fd-inc-side")).toBeTruthy();
     expect(document.querySelector(".fd-inc-g > .fd-inc-ch")).toBeTruthy();
-    expect([...document.querySelectorAll(".fd-incb b")].map((b) => b.textContent)).toEqual(["1", "1", "1"]);   // value labels
+    expect([...document.querySelectorAll(".fd-incs text.fd-ic-v")].map((b) => b.textContent)).toEqual(["1", "1", "1"]);   // value labels
     expect(screen.getByText(/the amount is in the filing/)).toBeTruthy();
     const link = screen.getByRole("link", { name: /Dividends on Equity portfolio/ });
     expect(link.getAttribute("href")).toBe("/holdings#dividends");
@@ -167,6 +169,6 @@ describe("task #616 pack 05 · wiring and styles", () => {
     expect(rules.length).toBeGreaterThan(8);
     for (const r of rules) for (const sel of r.replace(/^@media[^{]*\{/, "").split("{")[0].split(",")) if (sel.trim()) expect(sel.trim().startsWith(".fd ")).toBe(true);
     const cls = new Set([...block.matchAll(/\.(fd-[a-z0-9-]+)/g)].map((m) => m[1]));
-    for (const c of ["fd-inc-k", "fd-incb", "fd-z", "fd-inc-c"]) expect(cls.has(c)).toBe(true);
+    for (const c of ["fd-inc-k", "fd-incs", "fd-inc-c"]) expect(cls.has(c)).toBe(true);
   });
 });

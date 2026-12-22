@@ -7,7 +7,7 @@
 //   Kept from the deals page that was on /ipo (so nothing is lost and every old link opens the same thing): the period (today, 7, 30, 90 days, a year
 //   or two dates), the value filter, short selling as a kind, paging, a client's own card (every deal by one client, net per share, alerts on new
 //   deals), the stock's company report link, the anchor lock-ins ahead, what bulk and block deals are, the source and the note.
-// Every filter is in the address (desk=deals&q=…&period=…&client=…), so a view can be shared. Describes what was traded; never advises.
+// Every filter is in the address (q=…&period=…&client=…), so a view can be shared. Task #751 E1: the desk is the Markets page /markets/block-bulk-deals. Describes what was traded; never advises.
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { apiUrl } from "../lib/api";
@@ -16,6 +16,7 @@ import {
   countLine, crIn, csvPath, dayIn, filtersFromParams, MINS, NO_FILTERS, paramsFromFilters, PERIODS, periodLabel, useClientDeals, useDealList, useDealSummary, useIpoDeals,
   type Deal, type DealFilters, type SortKey,
 } from "../lib/deals";
+import { Info } from "../components/Info";
 import { DealFollow } from "../components/DealFollow";
 import { DEAL_EXPLAIN, DEAL_TIPS } from "./content";
 import { cr0, cr2 } from "./model";
@@ -242,22 +243,26 @@ function ClientCard({ k, onClose }: { k: string; onClose: () => void }) {
 }
 
 /** The anchor lock-ins ending in the next 45 days, with the deals in each share over the last 30 days (moved with the deals from /ipo?view=deals). */
+/** Task #660 part R (27-d2): the lock-ins show the first LOCKIN_FIRST (soonest first) and a Show all; 27-i3: the i on the heading. */
+const LOCKIN_FIRST = 20;
+const LOCKIN_TIP = { key: "fn-lockin", label: "Anchor lock-in ends", what: "Date when big early investors may sell their IPO shares." };
 function Lockins({ onPick }: { onPick: (sym: string) => void }) {
   const q = useIpoDeals();
+  const [all, setAll] = useState(false);
   const rows = q.data?.lockinsAhead;
   if (q.isError) return <div className="fn-card fn-client"><h3 className="fn-h3">Anchor lock-in ends ahead</h3><p className="fn-p fn-f12 fn-t2">The lock-ins could not be loaded just now.</p></div>;
   if (!rows) return null;
   return (
     <section className="fn-card fn-client" aria-labelledby="fn-lk-h">
       <div className="fn-rch" style={{ alignItems: "baseline", flexWrap: "wrap" }}>
-        <h3 id="fn-lk-h" className="fn-h3">Anchor lock-in ends ahead <span className="fn-num fn-t3">{rows.length}</span></h3>
+        <h3 id="fn-lk-h" className="fn-h3 fn-lk-h">Anchor lock-in ends ahead<Info g={LOCKIN_TIP} /> <span className="fn-num fn-t3">{rows.length}</span></h3>
         <span className="fn-f11 fn-t3">next 45 days, with the bulk and block deals in each share over the last 30 days</span>
       </div>
       {rows.length ? <div className="fn-tw fn-tw--lk fn-scr">
         <table className="fn-dt2 fn-lk">
           <caption className="fn-sr">Anchor lock-in ends in the next 45 days</caption>
           <thead><tr><th scope="col">Ends</th><th scope="col" className="fn-stick">Company</th><th scope="col">Lock-in</th><th scope="col">Deals, last 30 days</th></tr></thead>
-          <tbody>{rows.map((r) => (
+          <tbody>{(all ? rows : rows.slice(0, LOCKIN_FIRST)).map((r) => (
             <tr key={r.id + r.what}>
               <td className="fn-num">{dayIn(r.date)}</td>
               <td className="fn-stick"><Link className="fn-symb fn-co" to={`/ipo/${r.id}`}>{r.name}</Link><span className="fn-sub2">{r.symbol}</span></td>
@@ -267,6 +272,8 @@ function Lockins({ onPick }: { onPick: (sym: string) => void }) {
             </tr>))}</tbody>
         </table>
       </div> : <p className="fn-p fn-f12 fn-t3">No anchor lock-in ends in the next 45 days.</p>}
+      {rows.length > LOCKIN_FIRST && <div className="fn-lk-more"><span className="fn-f12 fn-t3">{all ? `All ${nf(rows.length)} shown` : `The first ${LOCKIN_FIRST} of ${nf(rows.length)}, soonest first`}</span>
+        <button type="button" className="fn-btn fn-sm" aria-expanded={all} onClick={() => setAll((v) => !v)}>{all ? `Show the first ${LOCKIN_FIRST} only` : `Show all ${nf(rows.length)}`}</button></div>}
     </section>
   );
 }

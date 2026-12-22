@@ -9,6 +9,8 @@ import { useUI } from "../lib/ui";
 import type { SearchRow } from "../lib/api";
 import { FilterNote, SearchFilters, useIndexFilter } from "./SearchFilters";
 import { useUniverse } from "../lib/screener";
+import { useWhatsApp, waBlocked } from "../lib/whatsapp";
+import "../styles/whatsapp.css";
 import { askBrowserPermission, browserPermission, useAlertLists, useAlerts, useCurrentValue, type Channel, type Created } from "../lib/alerts";
 import { DEFAULT_FILING_KINDS, FILING_KINDS, GROUPS, LIVE_NOTE, METRICS, OP_LABEL, TIER_LABEL, describe, fixedTarget, fmtValue, isEvent, tierLocked, type Op } from "../lib/alertCatalog";
 import { coTitle, subLine, titleOf } from "../lib/companyLabel";
@@ -51,6 +53,17 @@ export function StockPicker({ value, onChange, id }: { value: string; onChange: 
 /** list / kinds (task #272): "Applies to: A list" and the Discover kinds of "A filing Discover sorts as…". */
 export type Preset = Partial<{ symbol: string; metric: string; op: Op; value: number; keyword: string; list: string; kinds: string[] }>;
 const num = (s: string) => (s.trim() === "" || isNaN(Number(s)) ? null : Number(s));
+// task #660 (07-g1): targets that cannot be zero or negative (a price, a size, a multiple, a number of days), and those that cannot be negative
+const ABOVE_ZERO = new Set(["price", "market_cap", "q_revenue", "volume_x", "result_soon"]);
+const NOT_NEGATIVE = new Set(["move_abs", "from_high52", "from_low52", "rsi14", "dividend_yield", "prism_final"]);
+/** Why a typed target cannot be used, or null when it can. */
+export function targetProblem(metric: string, v: number | null): string | null {
+  if (v == null) return null;
+  if (ABOVE_ZERO.has(metric) && v <= 0) return metric === "price" ? "Enter a price above ₹0." : metric === "result_soon" ? "Enter 1 day or more." : "Enter a value above 0.";
+  if (NOT_NEGATIVE.has(metric) && v < 0) return "Enter 0 or more.";
+  if ((metric === "rsi14" || metric === "prism_final") && v > 100) return "Enter a value from 0 to 100.";
+  return null;
+}
 
 export function AlertComposer({ preset, onDone, compact }: { preset?: Preset; onDone?: (a: Created) => void; compact?: boolean }) {
   const { user } = useAuth();
@@ -80,7 +93,7 @@ export function AlertComposer({ preset, onDone, compact }: { preset?: Preset; on
   const m = METRICS[metric];
   const locked = tierLocked(m.tier, plan), tierName = TIER_LABEL[m.tier];
   const used = alerts.filter((a) => a.status !== "done").length;
-  const current = useCurrentValue(scope === "list" ? "" : symbol, metric, rows);
+  const cur = useCurrentValue(scope === "list" ? "" : symbol, metric, rows), current = cur.value;
   const filing = metric === "discover_filing";
 
   // a new preset (a quick-alert tile, or "Set alert" from a stock page) replaces the form
@@ -102,9 +115,12 @@ export function AlertComposer({ preset, onDone, compact }: { preset?: Preset; on
     else setVal(String(m.sample * (metric === "rsi14" && op === "above" ? 70 / 30 : 1)));
   }, [metric, op, current, touched]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const { wa } = useWhatsApp();
+  const waNo = waBlocked(wa);
   const toggle = async (c: Channel) => {
     if (c === "app") return;
     if (ch.includes(c)) { setCh(ch.filter((x) => x !== c)); return; }
+    if (c === "whatsapp" && waNo) { toast(waNo + "."); return; }
     if (c === "browser") {
       const p = browserPermission();
       if (p === "unsupported") { toast("This browser cannot show notifications. In-app alerts still work."); return; }
@@ -117,7 +133,11 @@ export function AlertComposer({ preset, onDone, compact }: { preset?: Preset; on
   const fixed = fixedTarget(metric, op);
   const v = fixed ?? (isEvent(metric) ? (metric === "result_soon" ? num(val) : null) : num(val));
   const target = scope === "list" ? !!pickedList : !!symbol;
-  const ready = target && !locked && (filing ? kinds.length > 0 : metric === "news_keyword" ? kw.trim().length >= 2 : metric === "new_filing" ? true : v != null);
+  const bad = fixed == null ? targetProblem(metric, v) : null;
+  const ready = target && !locked && !bad && (filing ? kinds.length > 0 : metric === "news_keyword" ? kw.trim().length >= 2 : metric === "new_filing" ? true : v != null);
+  // task #660 (07-g2): say why Create alert is off, next to the button (linked to it by aria-describedby); a wrong target is also said under the field
+  const why = ready || locked ? null : !target ? (scope === "list" ? "Pick a list to create the alert." : "Pick a stock to create the alert.")
+    : bad ? bad : filing ? "Pick at least one kind of filing." : metric === "news_keyword" ? "Type a word or phrase of 2 letters or more." : "Enter a target to create the alert.";
   const who = scope === "list" ? (pickedList?.label ?? "") : symbol;
   const sentence = who && ready ? `${who}: ${describe({ metric, op, value: v, keyword: kw.trim().toLowerCase(), kinds, digest })}` : null;
 
@@ -185,16 +205,19 @@ export function AlertComposer({ preset, onDone, compact }: { preset?: Preset; on
       {metric === "news_keyword" && (
         <div className="alx-row"><label htmlFor="alx-kw">Word or phrase</label><input id="alx-kw" value={kw} maxLength={40} placeholder={m.text} onChange={(e) => setKw(e.target.value)} /></div>
       )}
-      {fixed != null && symbol && <p className="alx-cur">{current != null ? <>Currently <b>{fmtValue(metric, current)}</b></> : "The day's price band is not available for this stock right now, so this alert cannot fire until it is."}</p>}
+      {fixed != null && symbol && <p className="alx-cur">{current != null ? <>Currently <b>{fmtValue(metric, current)}</b></> : cur.state === "loading" ? "Reading the day's price band…" : "The day's price band is not available for this stock right now, so this alert cannot fire until it is."}</p>}
       {fixed == null && (!isEvent(metric) || metric === "result_soon") ? (
         <div className="alx-row">
           <label htmlFor="alx-val">{metric === "result_soon" ? "Days ahead" : "Target value"}{m.unit && m.unit !== "days" ? <> <span className="alx-u">({m.unit === "₹" ? "₹" : m.unit})</span></> : null}</label>
           <div className="alx-val">
             {m.unit === "₹" && <span className="alx-pre">₹</span>}
-            <input id="alx-val" inputMode="decimal" value={val} placeholder={m.unit === "Cr" ? "e.g. 5,000" : "e.g. 30"} onChange={(e) => { setVal(e.target.value.replace(/[^0-9.\-]/g, "")); setTouched(true); }} />
+            <input id="alx-val" inputMode="decimal" value={val} placeholder={m.unit === "Cr" ? "e.g. 5,000" : "e.g. 30"} aria-invalid={!!bad || undefined} aria-describedby={bad ? "alx-val-why" : undefined}
+              onChange={(e) => { setVal(e.target.value.replace(ABOVE_ZERO.has(metric) || NOT_NEGATIVE.has(metric) ? /[^0-9.]/g : /[^0-9.\-]/g, "")); setTouched(true); }} />
             {m.unit && m.unit !== "₹" && <span className="alx-suf">{m.unit}</span>}
           </div>
-          {symbol && !isEvent(metric) && <small className="alx-cur">{current != null ? <>Currently <b>{fmtValue(metric, current)}</b></> : "Current value is not available for this stock."}</small>}
+          {bad && <small className="alx-bad" id="alx-val-why" role="alert">{bad}</small>}
+          {symbol && !isEvent(metric) && cur.state !== "none" && <small className="alx-cur" aria-live="polite">{current != null ? <>Currently <b>{fmtValue(metric, current)}</b></>
+            : cur.state === "loading" ? "Reading the current value…" : cur.state === "error" ? "The current value could not be read just now. The alert still works." : "This stock has no current value for this metric yet."}</small>}
         </div>
       ) : null}
 
@@ -202,6 +225,8 @@ export function AlertComposer({ preset, onDone, compact }: { preset?: Preset; on
         <legend>Notify via</legend>
         <label className="alx-ck is-on is-fixed"><input type="checkbox" checked readOnly disabled /><span><Icon name="bell" />In-app</span></label>
         <label className={"alx-ck" + (ch.includes("browser") ? " is-on" : "")}><input type="checkbox" checked={ch.includes("browser")} onChange={() => toggle("browser")} /><span><Icon name="activity" />Browser</span></label>
+        {wa?.available && <label className={"alx-ck" + (ch.includes("whatsapp") ? " is-on" : "") + (waNo ? " is-soon" : "")} title={waNo ?? "Also send this alert to your WhatsApp"}>
+          <input type="checkbox" checked={ch.includes("whatsapp")} disabled={!!waNo} onChange={() => toggle("whatsapp")} /><span><Icon name="chat" />WhatsApp{waNo && <em className="alx-why">{waNo}</em>}</span></label>}
         <label className="alx-ck is-soon" title="Coming with the FinLit app"><input type="checkbox" disabled /><span><Icon name="panel" />Mobile app<em>Soon</em></span></label>
       </fieldset>
 
@@ -236,12 +261,20 @@ export function AlertComposer({ preset, onDone, compact }: { preset?: Preset; on
       {made && <div className="alx-ok" role="status"><b>Alert saved.</b> {made.alreadyMet ? <>It is already true right now ({fmtValue(made.metric, made.current)}), so you will hear when it next crosses.</> : "We will tell you when it fires."} <Link to="/alerts">View my alerts</Link></div>}
 
       <div className="alx-foot">
-        <button className="btn primary" type="submit" disabled={!ready || create.isPending}><Icon name="bell" /><span>{create.isPending ? "Saving…" : "Create alert"}</span></button>
+        <button className="btn primary" type="submit" disabled={!ready || create.isPending} aria-describedby={why ? "alx-why" : undefined}><Icon name="bell" /><span>{create.isPending ? "Saving…" : "Create alert"}</span></button>
         <span className="alx-count">{used} of {limit} alerts used</span>
+        {why && <small className="alx-why" id="alx-why">{why}</small>}
       </div>
       <p className="alx-fine">{LIVE_NOTE}</p>
     </form>
   );
+}
+
+/** Task #660 (07-ab3): where focus goes when the form opens. With the stock already filled in, or on a touch screen, the sheet's heading takes it (a
+ *  field would raise the phone keyboard over the form); otherwise the first field, so a keyboard user can type the stock straight away. */
+export function focusSheet(box: HTMLElement | null, filled: boolean) {
+  const touch = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  (filled || touch ? box?.querySelector<HTMLElement>(".alx-mh h2") : box?.querySelector<HTMLElement>("#alx-stock, select, input"))?.focus();
 }
 
 /** Dialog form used from stock pages and lists, so an alert is one click away wherever a company appears. */
@@ -251,17 +284,17 @@ export function AlertModal({ open, onClose, preset }: { open: boolean; onClose: 
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    addEventListener("keydown", k); const t = setTimeout(() => ref.current?.querySelector<HTMLElement>("select, input")?.focus(), 40);
+    addEventListener("keydown", k); const t = setTimeout(() => focusSheet(ref.current, !!preset?.symbol || !!preset?.list), 40);   // task #660 (07-ab3)
     const prev = document.body.style.overflow; document.body.style.overflow = "hidden";
     return () => { removeEventListener("keydown", k); clearTimeout(t); document.body.style.overflow = prev; };
-  }, [open, onClose]);
+  }, [open, onClose]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!open) return null;
   // Portalled to <body>: a dialog must not live inside the hero/band that re-themes --s1/--s2 (that made it see-through).
   return createPortal(
     <>
       <div className="scrim" onClick={onClose} />
       <div className="alx-modal" role="dialog" aria-modal="true" aria-label="Create a new alert" ref={ref}>
-        <div className="alx-mh"><h2><Icon name="bell" />Create new alert</h2><button className="alx-x" onClick={onClose} aria-label="Close">✕</button></div>
+        <div className="alx-mh"><h2 tabIndex={-1}><Icon name="bell" />Create new alert</h2><button className="alx-x" onClick={onClose} aria-label="Close">✕</button></div>
         <AlertComposer preset={preset} compact onDone={() => setTimeout(onClose, 1600)} />
       </div>
     </>,

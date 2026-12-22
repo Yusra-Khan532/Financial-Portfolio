@@ -10,7 +10,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Row } from "../lib/screener";
 
-const st = vi.hoisted(() => ({ key: "gold" as string, gold: true, toast: vi.fn(), create: vi.fn(), remove: vi.fn(), alerts: [] as unknown[], fail: new Set<string>(), changed: false }));
+const st = vi.hoisted(() => ({ key: "gold" as string, gold: true, toast: vi.fn(), create: vi.fn(), remove: vi.fn(), alerts: [] as unknown[], fail: new Set<string>(), hold: new Set<string>(), changed: false }));
 const ROWS = [
   { symbol: "SBIN", name: "State Bank Of India", sector: "Banks", price: 1136.65, market_cap: 1049215, pe: 11.62, pb: 1.52, roe: 13.05, dividend_yield: 1.52, change_pct: -0.13 },
   { symbol: "RELIANCE", name: "Reliance Industries Ltd", sector: "Refineries", price: 1396.2, market_cap: 1889413, pe: 22.6, pb: 1.97, roe: 8.7, dividend_yield: 0.44, change_pct: 1.62 },
@@ -62,7 +62,8 @@ vi.mock("../lib/api", async (orig) => {
   const real = await orig<typeof import("../lib/api")>();
   const get = async (path: string) => {
     const p = path.split("?")[0];
-    if (st.fail.has(p)) throw new real.ApiError(500, {});
+    if (st.fail.has(p)) throw new real.ApiError(st.fail.has("503") ? 503 : 500, {});
+    if (st.hold.has(p)) return new Promise(() => undefined);   // task #660 (SW-2): a call that never answers
     if (p === "/api/screener/membership" && !st.gold) throw new real.ApiError(403, {});
     if (p === "/api/leadership/list" && st.changed) {   // card 4: the record says SBIN's label changed in the latest weekly run (task #409)
       const l = API[p] as { rows: Record<string, object> };
@@ -84,11 +85,11 @@ vi.mock("../lib/whatChanged", async (orig) => ({ ...(await orig<typeof import(".
   useChanges: (s: string[]) => ({ data: s.length ? { days: 90, events: [], companies: [{ s: "RELIANCE", n: "Reliance Industries Ltd", ev: { rating: { n: 4, d: "2026-11-04", t: "Credit Rating", l: "https://example.org/r.pdf", dates: ["2026-11-04"] }, fundraise: { n: 2, d: "2026-10-01", t: "Allotment of Securities", l: null, dates: ["2026-10-01"] } } }], notPlaced: [{ s: "SBIN", n: "State Bank Of India" }] } : undefined, isLoading: false, isError: false, refetch: () => undefined }),
   useLastVisit: () => "2026-11-25T10:00:00Z" }));
 vi.mock("../lib/alerts", async (orig) => ({ ...(await orig<typeof import("../lib/alerts")>()), useAlerts: () => ({ alerts: st.alerts, limit: 300, create: { mutateAsync: st.create, isPending: false }, remove: { mutateAsync: st.remove, isPending: false } }) }));
-import { WatchlistPage } from "./Watchlist";
+import { PX_FAILED, WatchlistPage } from "./Watchlist";
 import { watch } from "../lib/watchlist";
 
 beforeEach(() => {
-  localStorage.clear(); watch.reset(); st.gold = true; st.toast.mockClear(); st.create.mockReset(); st.remove.mockReset(); st.alerts = []; st.fail = new Set(); st.changed = false; st.key = "gold";
+  localStorage.clear(); watch.reset(); st.gold = true; st.toast.mockClear(); st.create.mockReset(); st.remove.mockReset(); st.alerts = []; st.fail = new Set(); st.hold = new Set(); st.changed = false; st.key = "gold";
   watch.replace({ lists: [{ id: "main", name: "My watchlist", symbols: ["SBIN", "RELIANCE"] }, { id: "h", name: "h", symbols: [] }, { id: "k", name: "k", symbols: [] }],
     meta: { SBIN: { added: Date.parse("2026-11-23T06:00:00Z"), addedPrice: 1132.65 }, RELIANCE: { added: Date.parse("2026-11-25T06:00:00Z"), addedPrice: 1373.9 } } });
 });
@@ -147,7 +148,7 @@ describe("Watchlists (task #408): the page as the pack draws it", () => {
     for (const t of ["₹1,136.65", "−0.13%", "+0.35%", "from 23 Nov", "+18.7%", "3 months +8.6%", "7.9% below high", "Flat, turning up", "Short ↗ · Long →", "4 screens"]) expect(r).toContain(t);
     expect($('tr.wl-r[data-s="RELIANCE"]').textContent).toContain("Falling but bouncing");
     click($('[data-view="prism"]'));
-    expect(heads().sort()).toEqual(["Actions", "Company", "G&P", "Long term", "Prism", "Qual.", "RiskStrong = safer", "Short term", "Val.Strong = cheaper", "Vs its peers"].sort());
+    expect(heads().sort()).toEqual(["Actions", "Company", "G&P", "Long term", "Prism", "Qual.", "Risk", "Short term", "Val.", "Vs its peers"].sort());   // task #660 (06-d3): the legend left the headers (it reads in the group's i)
     expect($$("#wl-t thead th.wl-gh").map((t) => t.textContent)).toEqual(["FinLit Prism · Fundamental scorei", "Technical viewi", "Against peers"]);
     expect($('tr.wl-r[data-s="SBIN"]').textContent).toContain("61Average");
     expect($('tr.wl-r[data-s="RELIANCE"]').textContent).toContain("Laggard*4 of 6 peers");
@@ -432,5 +433,107 @@ describe("task #660 (06-ab5, P1): Delete this list asks first", () => {
     click(screen.getByRole("button", { name: "Yes, delete" }));
     expect(watch.get().lists.map((l) => l.id)).toEqual(["h", "k"]);
     expect(st.toast).toHaveBeenCalledWith("Deleted “My watchlist”.");
+  });
+});
+
+// Task #660 (part V, Watchlists): the i's of four columns (06-i1..i4), the Prism legend moved into the group's i (06-d3), the new list's Create button
+// (06-ab4), the phone card and chart (06-4, 06-ph1), the tiles and chips on a phone (06-2, 06-ph2).
+describe("task #660: Watchlists", () => {
+  const sheet = () => readFileSync(resolve(__dirname, "../styles/watchlist-408.css"), "utf8");
+  it("06-i1..i4: 52-week range, Trend, Your target and Since added each have the site's i, which opens its text on tap", async () => {
+    await open();
+    for (const [name, text] of [["52-week range", "Where today's price sits between the lowest and highest close of the last 52 weeks."], ["Trend", "Short-term price direction over the last few weeks: up, sideways or down. Describes the past."],
+      ["Your target", "A price you set. FinLit alerts you when the share reaches it."], ["Since added", "Price change since you added the share to this list."]]) {
+      const th = $$("#wl-t thead th").find((t) => t.textContent!.replace(/i$/, "").trim() === name)!;
+      const i = th.querySelector("button.info") as HTMLElement;
+      expect(i.getAttribute("aria-label")).toBe(`About ${name}`);
+      fireEvent.click(i);
+      expect(document.body.textContent).toContain(text);
+      fireEvent.keyDown(window, { key: "Escape" });
+    }
+  });
+  it("06-i: when the columns turn into cards, a key line keeps every i in view", async () => {
+    await open();
+    const keys = $(".wl-keys");
+    expect(keys.getAttribute("aria-label")).toBe("What the figures mean");
+    expect($$(".wl-keys .wl-key").map((k) => k.textContent!.replace(/i$/, ""))).toEqual(expect.arrayContaining(["Since added", "Your target", "52-week range", "Trend"]));
+    expect(sheet()).toMatch(/\.wl-keys\{display:none;/);
+    expect(sheet()).toMatch(/@container \(max-width:1060px\)\{\.wl-keys\{display:flex\}\}/);
+  });
+  it("06-d3: the Prism view's headers carry no legend; the group's i says which way is strong", async () => {
+    await open();
+    click($('[data-view="prism"]'));
+    expect($$("#wl-t thead th").map((t) => t.textContent).join("|")).not.toMatch(/Strong = /);
+    const g = $$("#wl-t thead th.wl-gh").find((t) => t.querySelector("button.info"))!;
+    fireEvent.click(g.querySelector("button.info")!);
+    expect(document.body.textContent).toContain("Valuation: strong = cheaper. Risk: strong = safer.");
+  });
+  it("06-ab4: the new-list box has a Create button that makes the list", async () => {
+    await open();
+    click(screen.getByRole("button", { name: "+ New list" }));
+    fireEvent.change(screen.getByLabelText("New list name"), { target: { value: "Pharma" } });
+    click(screen.getByRole("button", { name: "Create" }));
+    expect(watch.get().lists.map((l) => l.name)).toContain("Pharma");
+  });
+  it("06-ph1 and 06-4: on a phone the chart waits behind a button, and Details shows the 52-week range and the trend the card leaves out", async () => {
+    const mm = window.matchMedia;
+    window.matchMedia = ((q: string) => ({ matches: q.includes("760"), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof window.matchMedia;
+    try {
+      await open();
+      click($('[data-x="SBIN"]'));
+      await act(async () => { await new Promise((x) => setTimeout(x, 30)); });
+      const b = $('#wlx-SBIN [data-chart="SBIN"]');
+      expect(b.textContent).toBe("Show the price chart");
+      expect($("#wlx-SBIN svg.wl-pc, #wlx-SBIN .wl-chart svg")).toBeNull();
+      const kv = $("#wlx-SBIN .wl-xph").textContent!;
+      expect(kv).toContain("52-week range₹933.85 to ₹1,234.80");
+      expect(kv).toContain("Trend");
+      click(b);
+      expect($('#wlx-SBIN [data-chart="SBIN"]')).toBeNull();
+    } finally { window.matchMedia = mm; }
+  });
+  it("06-2, 06-4, 06-ph2: equal tiles; on a phone the card hides the logo, 1 month, range and trend, the actions are 44 px; the group chips wrap in their row", () => {
+    const css = sheet();
+    expect(css).toMatch(/\.wl-wc \.wc-tiles\{display:grid;grid-template-columns:repeat\(var\(--wl-tn,4\),minmax\(0,1fr\)\)\}/);
+    expect(css).toMatch(/\.wl-t\.v-price tr\.wl-r>td:is\(\[data-k="m1"\],\[data-k="rng"\],\[data-k="tr"\]\)\{display:none\}/);
+    expect(css).toMatch(/\.wp \.wl-list \.wl-xb\{width:44px;height:44px;padding:0\}/);
+    expect(css).toMatch(/\.wl-ctl \.wl-grp\{display:flex;flex-wrap:wrap;width:100%/);
+  });
+});
+
+// Task #660 (SW-2, Watchlists part; the coordinator's row): with the price calls held, "Loading prices…" stayed for ever with no note; with them failing
+// (503) the Today line said "2 stocks · 0 up, 0 down" and nothing on the page said the prices had failed, or pointed to the site status.
+describe("task #660 (SW-2, Watchlists part): a held or failed price call", () => {
+  const draw = () => render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><MemoryRouter initialEntries={["/watchlist"]}><WatchlistPage /></MemoryRouter></QueryClientProvider>);
+  it("a held call shows 'Loading prices…', then after 10 s the slow note with Retry", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      st.hold = new Set(["/api/stocks/SBIN", "/api/stocks/RELIANCE"]);
+      draw();
+      const wait = await screen.findByText("Loading prices…", { selector: "p.wl-wait" });
+      expect(wait.getAttribute("role")).toBe("status");
+      expect(wait.textContent).not.toContain("Taking longer");
+      await act(async () => { vi.advanceTimersByTime(10_000); });
+      expect(wait.textContent).toContain("Taking longer than usual.");
+      expect(within(wait).getByRole("button", { name: "Retry" })).toBeTruthy();
+      expect($("#wl-td-now").textContent).toBe("Loading prices… Taking longer than usual.");
+    } finally { vi.useRealTimers(); }
+  });
+  it("every price call failing says so, with Retry and the site status; never '0 up, 0 down'", async () => {
+    st.fail = new Set(["503", "/api/stocks/SBIN", "/api/stocks/RELIANCE"]);
+    draw();
+    const err = await screen.findByText(PX_FAILED, { selector: "p.wl-err" }, { timeout: 5000 });
+    expect(err.getAttribute("role")).toBe("alert");
+    expect(within(err).getByRole("link", { name: "See the site status" }).getAttribute("href")).toBe("/status");
+    expect(within(err).getAllByRole("link").filter((a) => a.getAttribute("href") === "/status")).toHaveLength(1);   // one status link, not the shared Retry's as well
+    expect($("#wl-td-now").textContent).toBe("2 stocks · " + PX_FAILED);
+    expect(document.body.textContent).not.toMatch(/0 up, 0 down/);
+    const { apiGet } = await import("../lib/api");
+    const before = (apiGet as unknown as { mock: { calls: unknown[][] } }).mock.calls.filter((c) => c[0] === "/api/stocks/SBIN").length;
+    st.fail = new Set();
+    fireEvent.click(within(err).getByRole("button", { name: "Retry" }));
+    await screen.findByText("₹1,136.65", undefined, { timeout: 5000 });
+    expect((apiGet as unknown as { mock: { calls: unknown[][] } }).mock.calls.filter((c) => c[0] === "/api/stocks/SBIN").length).toBeGreaterThan(before);
+    expect(screen.queryByText(PX_FAILED)).toBeNull();
   });
 });

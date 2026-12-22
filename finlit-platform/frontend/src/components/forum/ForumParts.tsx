@@ -1,6 +1,6 @@
 // The forum's building blocks, shared by the forum pages (/forum) and the "Community discussions" section of each company report:
 // writing gates, the composer, discussion cards and lists, and the Reddit-style thread with nested comments.
-import { useContext, createContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useContext, createContext, useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError, apiGet, useQuotesFor } from "../../lib/api";
@@ -53,12 +53,21 @@ export function useCompanyQuotes(symbols: string[]) {
 
 /** Task #216 (README 3.19): the company report shows a "Join the conversation" header above the join form; the forum pages do not. */
 export const JoinHead = createContext(false);
+/** Why "Join the discussion" cannot be pressed yet, in words (null when it can): the name rule of lib/forum validHandle and the guidelines box. */
+export function joinWhy(handle: string, accepted: boolean): string | null {
+  const name = validHandle(handle) ? null : !handle.trim() ? "pick a public name" : "use a name of 3 to 20 letters, numbers or _ that starts with a letter";
+  if (!name && accepted) return null;
+  return `To join, ${[name, accepted ? null : "tick the guidelines box"].filter(Boolean).join(" and ")}.`;
+}
+
 /** Choose the public name (once) and accept the guidelines. */
 function JoinForm() {
   const head = useContext(JoinHead);
   const qc = useQueryClient();
   const [handle, setHandle] = useState(""), [ok, setOk] = useState(false);
   const m = useMutation({ mutationFn: () => send("POST", "/api/forum/profile", { handle, accept: ok }), onSuccess: () => qc.invalidateQueries({ queryKey: ["forum", "me"] }) });
+  // task #660 (13-g3): a disabled "Join the discussion" says why, beside it (it gave no reason)
+  const why = joinWhy(handle, ok), whyId = useId();
   return (
     <>{head && <div className="fo-joinh"><span className="fo-joinh-i" aria-hidden="true">✦</span><div><b>Join the conversation</b><span>Pick a public name once, then post, reply and vote.</span></div></div>}
     <form className="fo-form" onSubmit={(e: FormEvent) => { e.preventDefault(); m.mutate(); }}>
@@ -66,7 +75,8 @@ function JoinForm() {
         <input value={handle} onChange={(e) => setHandle(e.target.value)} maxLength={20} autoComplete="off" /></label>
       <label className="fo-check"><input type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />
         <span>I have read the <Link to="/forum/guidelines">community guidelines</Link> and understand nothing here is investment advice.</span></label>
-      <button className="btn primary" disabled={!validHandle(handle) || !ok || m.isPending}>Join the discussion</button>
+      <button className="btn primary" disabled={!!why || m.isPending} aria-describedby={why ? whyId : undefined}>Join the discussion</button>
+      {why && <p className="fo-why" id={whyId}>{why}</p>}
       {m.isError && <div className="fo-err" role="alert">{msg(m.error)}</div>}
     </form></>
   );

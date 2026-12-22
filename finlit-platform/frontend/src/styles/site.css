@@ -215,6 +215,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { filter: drop-shadow(0 0 2p
 .skeleton { background: linear-gradient(90deg, var(--s2) 0, var(--s3) 40%, var(--s2) 80%); background-size: 200% 100%; animation: none; border-radius: var(--r-ctl); }
 @keyframes sk { to { background-position: -200% 0; } }
 .state { text-align: center; padding: 80px 20px; } .state h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); margin: 0 0 8px; } .state p { color: var(--muted); }
+.state.server-note { padding: 24px 20px 0; }   /* task #758: the short line above the server's text for a report that could not load */
 .legal { max-width: 760px; margin: 0 auto; line-height: 1.75; } .legal h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); margin: 2em 0 .4em; } .legal p, .legal li { color: var(--muted); }
 .admin-t { width: 100%; border-collapse: collapse; } .admin-t td, .admin-t th { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: var(--fs-14); }
 @media print { .tape, .ai-fab, .ai, footer { display: none !important; } }
@@ -226,6 +227,24 @@ input[type="range"]:focus-visible::-moz-range-thumb { filter: drop-shadow(0 0 2p
 .login-card { padding: 30px; } .trustl { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; }
 .trustl li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; } .trustl .fi { width: 40px; height: 40px; border-radius: var(--r-ctl); display: grid; place-items: center; background: var(--gold-soft); color: var(--gold); } .trustl b { display: block; } .trustl span:not(.fi) { color: var(--muted); font-size: var(--fs-14); }
 @media (max-width: 900px) { .login-in { grid-template-columns: 1fr; } .login-l .trustl { display: none; } }
+/* task #660 (37-g2): a field's message when the member leaves it with a wrong value */
+.login .login-err { display: block; margin-top: 6px; color: var(--loss); font-size: var(--fs-13); font-weight: 600; }
+.login .form input[aria-invalid="true"] { border-color: var(--loss); }
+/* task #660 (37-g4): what Portfolio shows, for a signed-out visitor who tapped it */
+.login-pv { margin: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--s1); }
+.login-pv-h { margin: 0 0 8px; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--muted); } .login-pv-h b { color: var(--text); }
+.login-pv ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.login-pv li { display: flex; gap: 8px; align-items: flex-start; font-size: var(--fs-14); line-height: var(--lh-14); color: var(--text); }
+.login-pv li svg { flex: none; width: 16px; height: 16px; margin-top: 3px; color: var(--gain); }
+/* task #660 (37-g3): on a phone the form starts higher: a 28 px title, no long lede over it (the card says the same), less padding */
+@media (max-width: 640px) {
+  .login { align-items: start; padding: 16px 0 24px; }
+  .login-l h1.ui-title--marketing { font-size: var(--fs-28); line-height: var(--lh-28); margin-bottom: 8px; }
+  .login-l .lede-xl { display: none; }
+  .login-l .eyebrow { margin-bottom: 8px !important; }
+  .login-in { gap: 16px; }
+  .login-card { padding: 20px; }
+}
 .two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 32px; } @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
 
 

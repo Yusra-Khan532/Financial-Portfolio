@@ -16,7 +16,7 @@ describe("task #216 round 1: removals", () => {
   it("the header has no Download button or menu (and no PDF, HTML or CSV export)", () => {
     const hero = visible(read("Hero.tsx"));
     expect(hero).not.toMatch(/download/i); expect(hero).not.toContain("dl-menu"); expect(hero).not.toMatch(/Research note · PDF|Offline copy · HTML|Data · CSV/);
-    for (const label of ["Set alert", "Watching", "Value (DCF)", "Share"]) expect(hero).toContain(label);
+    for (const label of ["Set alert", "<ReportWatch", "Value (DCF)", "Share"]) expect(hero).toContain(label);   // task #660 (06-ab2): the watch button is ReportWatch ("Add to watchlist" / "On watchlist ✓")
   });
   it("no section of the report offers a download: no \"Download CSV\" in 09 or 12, no \"Download table (CSV)\" in 10", () => {
     for (const f of files(__dirname)) expect(visible(readFileSync(f, "utf8")), f).not.toMatch(/>[^<{]*download|["'`][^"'`]*\bdownload\b[^"'`]*["'`]/i);

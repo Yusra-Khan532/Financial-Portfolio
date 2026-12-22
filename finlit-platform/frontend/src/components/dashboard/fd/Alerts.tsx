@@ -20,9 +20,11 @@ import { useSectorHistory } from "../../../lib/sectorHistory";
 import { COLOUR, WORD } from "../../../lib/pulsePack";
 import { forYou, pct, yourGroups, type HeldShare, type YourGroup } from "../../../lib/yourSectors";
 import type { StateKey } from "../../../lib/sectorHistory";
+import { nseName } from "../../../lib/groupNames";
 import { Icon } from "../../../lib/icons";
-import { codeLabel } from "../../../lib/fdWeek";
-import { alertSummary, bucketOf, BUCKETS, fired, groupAlerts, isNew, KIND_TAG, orderGroups, stateRead, whenWord, type AGroup, type AKind, type AOrder, type Fired } from "../../../lib/fdAlerts";
+import { useCo } from "../../../lib/fdNames";
+import { CoName } from "./CoName";   // task #748 (18 Dec): the company name first, the code on the small line
+import { alertSummary, bucketOf, BUCKETS, fired, groupAlerts, indMove, isNew, KIND_TAG, orderGroups, quarterOf, rankLine, stateRead, whenWord, type AGroup, type AKind, type AOrder, type Fired } from "../../../lib/fdAlerts";
 import { DrawerList, DrawerSearch, SeeAll, useFdDrawer } from "./Kit";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
 
@@ -94,18 +96,24 @@ function Chip({ k }: { k: StateKey | null }) {
 }
 
 const nameOf = (g: AGroup, h: Held) => (g.sym ? h.names.get(g.sym)?.name ?? null : null);
-const labelOf = (g: AGroup, h: Held) => (g.sym ? codeLabel(g.sym, nameOf(g, h)) : g.head);
+/** The panel row's small line: profit and revenue when the alert gives them, else its own line. */
+const lineOf = (x: AGroup) => (x.profit != null ? `Profit ${pc0(x.profit)}${x.rev != null ? ` · revenue ${pc0(x.rev)}` : ""}` : panelLine(x));
 const tagCls = (k: AKind) => "fd-tag fd-atag " + (k === "res" ? "a" : k === "ind" ? "b" : k === "mine" ? "g" : "");
+
+/** The panel's one line for a group without profit figures: an industry move as "Now <state> · Rank n of N industries", else the alert's line. */
+const panelLine = (x: AGroup) => { const mv = x.kind === "ind" ? indMove(x.items[0]) : null; return mv ? [mv.line, rankLine(mv)].filter(Boolean).join(" · ") : x.head; };
 
 /** What happened: profit and revenue when the alert gives them (profit coloured by its sign), else the alert's own line; and its note. */
 function What({ g }: { g: AGroup }) {
   const n = g.items.length;
-  const note = (g.kind === "res" ? "Latest quarter, year on year" : KIND_TAG[g.kind]) + (n > 1 ? ` · ${n} alerts` : "");
+  const mv = g.kind === "ind" ? indMove(g.items[0]) : null;
+  const note = (g.kind === "res" ? `${quarterOf(g.at)}, year on year` : mv ? rankLine(mv) ?? KIND_TAG[g.kind] : KIND_TAG[g.kind]) + (n > 1 ? ` · ${n} alerts` : "");
   return (
     <span className="fd-aw">
       {g.profit != null || g.rev != null
         ? <b>{g.profit != null && <span className={tone(g.profit)}>Profit {pc0(g.profit)}</span>}{g.profit != null && g.rev != null && <span className="fd-fa"> · </span>}{g.rev != null && <span className="fd-fa">revenue {pc0(g.rev)}</span>}</b>
-        : <b className="fd-a1">{g.head}</b>}
+        : mv?.now ? <b className="fd-a1"><span className="fd-fa">Now</span> {mv.now}</b>
+        : <b className="fd-a1">{mv?.line ?? g.head}</b>}
       <small>{note}</small>
     </span>
   );
@@ -121,7 +129,7 @@ function Detail({ g, h, onBack }: { g: AGroup; h: Held; onBack: () => void }) {
   return (
     <div className="fd-adt">
       <button type="button" className="fd-btn fd-sm" onClick={onBack} data-fd-first=""><span aria-hidden="true">← </span>All alerts</button>
-      <p className="fd-adt-h"><span className={tagCls(g.kind)}>{KIND_TAG[g.kind]}</span><b>{labelOf(g, h)}</b>{name && g.sym && name !== labelOf(g, h) && <small>{name}</small>}</p>
+      <p className="fd-adt-h"><span className={tagCls(g.kind)}>{KIND_TAG[g.kind]}</span>{g.sym ? <span className="fd-nm"><CoName sym={g.sym} name={name} /></span> : <b>{g.head}</b>}</p>
       <ul className="fd-adt-l">{g.items.map((f) => (
         <li key={f.id}><span className="fd-fa">{whenWord(f.at)}</span><b>{f.title}</b>{f.body && <span>{f.body}</span>}{f.link && <Link to={f.link}>Open <span aria-hidden="true">→</span></Link>}</li>))}</ul>
       {g.sym && <Link className="fd-hgo" to={`/stocks/${encodeURIComponent(g.sym)}`}>Company report <span aria-hidden="true">→</span></Link>}
@@ -131,13 +139,13 @@ function Detail({ g, h, onBack }: { g: AGroup; h: Held; onBack: () => void }) {
 
 /** The side panel: every alert, searchable, in groups by holding size (Biggest holding) or by day (Newest); a row opens its detail. */
 function AllAlerts({ groups, order, h, start }: { groups: AGroup[]; order: AOrder; h: Held; start?: string }) {
-  const [sel, setSel] = useState<string | null>(start ?? null);
+  const [sel, setSel] = useState<string | null>(start ?? null), co = useCo();
   const g = sel ? groups.find((x) => x.key === sel) : undefined;
   if (g) return <Detail g={g} h={h} onBack={() => setSel(null)} />;
   const rows = groups.map((x) => ({ key: x.key, group: order === "held" ? bucketOf(x.sym ? h.value.get(x.sym) : undefined) : whenWord(x.at),
-    search: [x.sym, nameOf(x, h), x.head, KIND_TAG[x.kind]].filter(Boolean).join(" "),
+    search: [x.sym, nameOf(x, h), x.sym ? co(x.sym, nameOf(x, h)).full : null, x.head, KIND_TAG[x.kind]].filter(Boolean).join(" "),
     node: <button type="button" className="fd-arow" onClick={() => setSel(x.key)}><span className={tagCls(x.kind)}>{KIND_TAG[x.kind]}</span>
-      <span className="fd-an2"><b>{labelOf(x, h)}</b><small>{x.profit != null ? `Profit ${pc0(x.profit)}${x.rev != null ? ` · revenue ${pc0(x.rev)}` : ""}` : x.head}</small></span>
+      <span className="fd-an2">{x.sym ? <CoName sym={x.sym} name={nameOf(x, h)} line={lineOf(x)} /> : <><b>{x.head}</b><small>{lineOf(x)}</small></>}</span>
       <span className="fd-fa">{whenWord(x.at)}</span><span aria-hidden="true">›</span></button> }));
   if (order === "held") rows.sort((a, b) => BUCKETS.indexOf(a.group as (typeof BUCKETS)[number]) - BUCKETS.indexOf(b.group as (typeof BUCKETS)[number]));
   return <DrawerList rows={rows} placeholder="Search alerts by stock or what happened" noun="alerts" />;
@@ -164,7 +172,7 @@ export function AlertsBody({ d, h }: { d: AlertsData; h: Held }) {
         <div className="fd-sumc fd-sumc1"><span className="k">Results</span><b>{s.res}</b>
           {resN > 0 ? <><span className="fd-udb" aria-hidden="true"><i className="u" style={{ width: `${(s.up / resN) * 100}%` }} /><i className="d" style={{ width: `${(s.down / resN) * 100}%` }} /></span>
             <small><span className="fd-up">{s.up} profit up</span> · <span className="fd-dn">{s.down} down</span></small></> : <small>{s.res ? "Profit change not in the alert" : "None this time"}</small>}</div>
-        <div className="fd-sumc"><span className="k">Industry moves</span><b>{s.ind}</b><small>Sector Rotation alerts</small></div>
+        <div className="fd-sumc"><span className="k">Industry moves</span><b>{s.ind}</b><small>{s.ind ? "in industries you hold" : "none this month"}</small></div>
         <div className="fd-sumc"><span className="k">Set by you</span>{own ? <><b>{own}</b><small>{n.mine} triggered</small></> : <><b>0</b><small><Link to="/alerts">Create one</Link></small></>}</div>
         <div className="fd-sumc"><span className="k">Newest</span><b>{s.newest ? whenWord(s.newest) : MINUS}</b><small>{s.newest ? s.newestSub : "No alert has triggered yet"}</small></div>
       </div>}
@@ -182,7 +190,7 @@ export function AlertsBody({ d, h }: { d: AlertsData; h: Held }) {
             <tbody>{list.slice(0, SHOW).map((g) => (
               <tr key={g.key} className="fd-clk" tabIndex={0} onClick={() => open(g.key)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(g.key); } }}>
                 <td className="l"><span className={tagCls(g.kind)}>{KIND_TAG[g.kind]}</span></td>
-                <td className="l"><span className="fd-nm"><b>{labelOf(g, h)}</b>{nameOf(g, h) && <small>{nameOf(g, h)}</small>}</span></td>
+                <td className="l"><span className="fd-nm">{g.sym ? <CoName sym={g.sym} name={nameOf(g, h)} /> : <b>{g.head}</b>}</span></td>
                 <td className="l"><What g={g} /></td>
                 <td className="fd-hs"><Hold g={g} h={h} /></td>
                 <td className="fd-fa">{whenWord(g.at)}</td>
@@ -199,13 +207,13 @@ const READ = { up: ["fd-up", "▲ Improved"], down: ["fd-dn", "▼ Weakened"], m
 function IndRows({ rows, total }: { rows: YourGroup[]; total: number }) {
   return (
     <div className="fd-tbl fd-itb"><table aria-label="Your industries that changed state">
-      <thead><tr><th scope="col" className="l">Industry</th><th scope="col">Your share</th><th scope="col" className="l fd-hs">Last week</th><th scope="col" className="fd-hs"><span className="fd-sr">to</span></th><th scope="col" className="l fd-hs">This week</th><th scope="col" className="l fd-hs">Read</th></tr></thead>
+      <thead><tr><th scope="col" className="l">Industry</th><th scope="col">Your share</th><th scope="col" className="fd-hs">Last week</th><th scope="col" className="fd-hs fd-iar"><span className="fd-sr">to</span></th><th scope="col" className="fd-hs">This week</th><th scope="col" className="fd-hs">Read</th></tr></thead>
       <tbody>{rows.map((g) => { const r = READ[stateRead(g.was, g.key)]; return (
         <tr key={g.row.slug}>
-          <td className="l"><Link to={`/sectors/${g.row.slug}`} className="fd-nm"><b>{g.row.name}</b><span className="fd-ss fd-ichg"><Chip k={g.was} /> → <Chip k={g.key} /></span></Link></td>
+          <td className="l"><Link to={`/sectors/${g.row.slug}`} className="fd-nm"><b>{nseName(g.row.name)}</b><span className="fd-ss fd-ichg"><Chip k={g.was} /> → <Chip k={g.key} /></span></Link></td>
           <td>{total > 0 ? pct((g.value / total) * 100) : MINUS}</td>
-          <td className="l fd-hs"><Chip k={g.was} /></td><td className="fd-hs fd-fa" aria-hidden="true">→</td><td className="l fd-hs"><Chip k={g.key} /></td>
-          <td className={"l fd-hs " + r[0]}>{r[1]}</td></tr>); })}</tbody></table></div>
+          <td className="fd-hs"><Chip k={g.was} /></td><td className="fd-hs fd-fa fd-iar" aria-hidden="true">→</td><td className="fd-hs"><Chip k={g.key} /></td>
+          <td className={"fd-hs " + r[0]}>{r[1]}</td></tr>); })}</tbody></table></div>
   );
 }
 

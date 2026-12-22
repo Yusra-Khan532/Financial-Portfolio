@@ -36,7 +36,7 @@ describe("Fundamental section", () => {
   it("counts a technical part as part of the score when the model sends one", () => {
     const r = rating({ parts: { fundamental: 55, valuation: 42, quality: 79, risk: 88, technical: 44 } });
     const t = text(fund(r));
-    expect(t).toContain("Prism score"); expect(t).toContain("The score combines the components shown"); expect(t).not.toContain("not included in this score");
+    expect(t).toContain("Prism Fundamental"); expect(t).not.toContain("Prism score"); expect(t).toContain("The score combines the components shown"); expect(t).not.toContain("not included in this score");
     expect(fund(r).match(/class="pcx-arc/g)).toHaveLength(5);
   });
 });
@@ -45,7 +45,7 @@ describe("Technical section", () => {
   const draw = (t: unknown, r = rating()) => renderToStaticMarkup(<TechnicalSection a={parseTechnical(t)} report={rep(r, t)} />);
   it("shows both horizons with our captions, scores, words, scale labels, signals and the alignment", () => {
     const h = draw((tech as Record<string, unknown>).mixed), t = text(h);
-    for (const w of ["Technical short term", "5–20 sessions", "6–18 months", "−35", "+23", "Downtrend", "Uptrend", "Strong downtrend", "Sideways", "Strong uptrend", "14 of 14 signals available", "13 of 13 signals available", "Trend alignment", "Dip in an uptrend", "The short-term trend is down, while the long-term trend is up."]) expect(t).toContain(w);
+    for (const w of ["Technical short term", "5–20 sessions", "6–18 months", "−35", "+23", "Downtrend", "Uptrend", "Strong downtrend", "Sideways", "Strong uptrend", "All 14 signals available", "All 13 signals available", "Trend alignment", "Dip in an uptrend", "The short-term trend is down, while the long-term trend is up."]) expect(t).toContain(w);
     expect(h).toContain("pcx-sc");
   });
   it("says Not available for a horizon without a score, and hides the alignment", () => {

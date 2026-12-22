@@ -274,6 +274,16 @@ app_limit_mb() {  # the website container's memory ceiling in MB: APP_MEM_LIMIT 
 
 handoff_need_mb() { echo $(( $(app_limit_mb) + ${HANDOFF_RESERVE_MB:-300} )); }   # app-b's whole ceiling plus a reserve
 
+# 18 Dec 2026: swap is not room to run in. With 2 GB of swap, memory + swap passed the check above even with under 200 MB of RAM free (01:00 UTC,
+# Prism's night run): app-b ran from swap, the disk was busy 99% of the time, the restarted app did not answer in time, both website containers stayed
+# up (both builds answered by turns) and every job's database call timed out. So the RAM alone (MemAvailable) must also hold HANDOFF_RAM_MB
+# (default 400, what a starting website container takes); with less, the in-place restart below is used, as for too little memory and swap.
+ram_mb() {   # RAM the server has free now (MemAvailable), in MB (empty when it cannot be read)
+  [ -r "${MEMINFO:-/proc/meminfo}" ] || return 0
+  awk '/^MemAvailable:/ {print int($2 / 1024)}' "${MEMINFO:-/proc/meminfo}"
+}
+handoff_ram_mb() { local v; v="$(envval HANDOFF_RAM_MB 2>/dev/null)"; v="${HANDOFF_RAM_MB:-$v}"; case "$v" in ''|*[!0-9]*) echo 400 ;; *) echo "$v" ;; esac; }
+
 retire_b() {  # app-b finishes the requests it is answering (stop_grace_period) and goes; only called once `app` answers
   [ -n "$(svc_cid app-b)" ] || return 0
   drain app-b
@@ -283,7 +293,7 @@ retire_b() {  # app-b finishes the requests it is answering (stop_grace_period) 
 }
 
 handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the current settings, and visitors never met a closed door on the way
-  local want free need
+  local want free need ram ram_need
   want="$(image_id "$IMAGE:current")"
   if ! svc_up app || { [ -n "$(svc_cid app-b)" ] && ! ping_in app; }; then
     # nothing to keep serving from `app` (a new server; it was stopped; or a handover failed at step 2 and app-b is the one serving): (re)start it.
@@ -303,13 +313,20 @@ handoff_app() {  # handoff_app [force] -> `app` runs finlit-app:current with the
     return 0
   fi
   info "app runs build ${have_img:7:12} with settings ${have_hash:0:12}; wanted: build ${want:7:12} with settings ${wanted_hash:0:12}${1:+ ($1)}"
-  free="$(free_mb)"; need="$(handoff_need_mb)"
-  if [ -n "$free" ] && [ "$free" -lt "$need" ]; then
-    info "WARNING: only ${free} MB of memory and swap are free, under the ${need} MB a second website container needs (its $(app_limit_mb) MB ceiling + ${HANDOFF_RESERVE_MB:-300} MB):"
+  free="$(free_mb)"; need="$(handoff_need_mb)"; ram="$(ram_mb)"; ram_need="$(handoff_ram_mb)"
+  if { [ -n "$free" ] && [ "$free" -lt "$need" ]; } || { [ -n "$ram" ] && [ "$ram" -lt "$ram_need" ]; }; then
+    if [ -n "$free" ] && [ "$free" -lt "$need" ]; then
+      info "WARNING: only ${free} MB of memory and swap are free, under the ${need} MB a second website container needs (its $(app_limit_mb) MB ceiling + ${HANDOFF_RESERVE_MB:-300} MB):"
+    else
+      info "WARNING: only ${ram} MB of RAM is free, under the ${ram_need} MB a second website container needs to run outside swap (HANDOFF_RAM_MB):"
+    fi
     info "         no app-b; restarting app in place, so visitors wait (Caddy holds their requests) until it answers"
     dc up -d --no-deps --no-build --force-recreate app || return 1
     wait_app app || return 1
     record_settings
+    # an app-b left by an earlier handover cut off at step 2 (18 Dec 2026: it stayed up for hours next to app, on a server already short of RAM) goes
+    # too, once app answers on this build
+    if [ -n "$(svc_cid app-b)" ]; then sleep "$HANDOFF_SETTLE_S"; retire_b; fi
     return 0
   fi
   say "Zero-downtime handover, step 1 of 3: app-b starts on the new build; app keeps serving every visitor${free:+ ($free MB of memory and swap free, $need MB needed)}"
@@ -488,6 +505,9 @@ cmd_deploy() {
   # cannot start never stops the deploy: the site is already up at this point.
   dc up -d --no-deps gatus || echo "note: the uptime checker (gatus) did not start; the site is not affected" >&2
   if grep -qE '^COMPOSE_PROFILES=.*kuma' "$ENV_FILE" 2>/dev/null; then dc up -d --no-deps uptime-kuma || echo "note: uptime-kuma did not start" >&2; fi
+  # WhatsApp alerts (docs/WHATSAPP.md): the WAHA gateway only when the env file has COMPOSE_PROFILES=...whatsapp. Never stops the deploy; when it is
+  # already running with the same image and settings, compose leaves it (and the linked WhatsApp session) untouched.
+  if grep -qE '^COMPOSE_PROFILES=.*whatsapp' "$ENV_FILE" 2>/dev/null; then dc up -d --no-deps waha || echo "note: the WhatsApp gateway (waha) did not start; alerts stay in the bell and e-mail" >&2; fi
   echo "$commit" > "$STATE/current_commit"
   front_door || info "WARNING: the front door did not answer on this server (see above); the website container itself answers"
   edge_warm || true
@@ -532,7 +552,21 @@ cmd_jobs() {
     local since
     since="$(cat "$STATE/jobs_pending_since" 2>/dev/null || true)"
     case "$since" in ''|*[!0-9]*) since="$(date +%s)"; echo "$since" > "$STATE/jobs_pending_since" ;; esac
-    verdict="$(jobs_gate check "jobs-$want" --since "$since")"
+    # 21 Dec 2026 (for #881): the jobs container moves at most once every JOBS_MOVE_SPACING_MIN (240) minutes (deploy_gate.py); a commit since its
+    # last move whose message says [jobs-urgent] lets this move skip that spacing (it still waits for the running long jobs; `force` skips the gate)
+    local urgent="" last started
+    last="$(cat "$STATE/jobs_commit" 2>/dev/null || true)"
+    if [ -n "$last" ]; then
+      if git -C "$SRC" log --format=%B "$last..HEAD" 2>/dev/null | grep -F '[jobs-urgent]' >/dev/null; then urgent="--urgent"; fi   # grep reads it all: with pipefail an early exit would fail git (SIGPIPE)
+    else
+      # 21 Dec 2026 (for #881): no move recorded yet (the record began with this script; the move before it ran the older one), so the commits made
+      # since the running jobs container started (a merge's commit time is when it was merged): a [jobs-urgent] among them counts. Without a
+      # start time it is never urgent (the safe side).
+      started="$(docker inspect -f '{{.State.StartedAt}}' "$(printf '%s\n' "$running" | head -n 1)" 2>/dev/null | head -n 1 || true)"
+      case "$started" in *.*) started="${started%%.*}+00:00" ;; esac      # docker gives UTC with nanoseconds: 2026-12-21T04:30:40.123456789Z
+      if [ -n "$started" ] && git -C "$SRC" log --since="$started" --format=%B 2>/dev/null | grep -F '[jobs-urgent]' >/dev/null; then urgent="--urgent"; fi
+    fi
+    verdict="$(jobs_gate check "jobs-$want" --since "$since" $urgent)"
     case "$verdict" in
       wait:*)
         rm -f "$STATE/jobs_gate_silent_since"
@@ -560,6 +594,7 @@ cmd_jobs() {
   fi
   dc up -d --no-deps --no-build --force-recreate jobs
   echo "$want" > "$STATE/jobs_code"
+  git -C "$SRC" rev-parse HEAD > "$STATE/jobs_commit" 2>/dev/null || rm -f "$STATE/jobs_commit"   # where the next [jobs-urgent] search starts
   rm -f "$STATE/jobs_pending" "$STATE/jobs_gate_silent_since" "$STATE/jobs_pending_since"
   jobs_gate release >/dev/null 2>&1 || true   # long jobs may start again (the flag also expires by itself)
   info "the jobs container runs the new code (job code $want)"

@@ -33,9 +33,42 @@ def _read(path: str) -> Optional[str]:
         return None
 
 
-def free_memory_mb(root: str = "/sys/fs/cgroup", meminfo: str = "/proc/meminfo") -> tuple:
-    """(free MB, source). The container's memory limit minus what it uses, not counting page cache the kernel can drop (cgroup v2, then v1); without
-    a limit, the machine's MemAvailable."""
+# THE SERVER'S MEMORY, NOT ONLY THE CONTAINER'S (18 Dec 2026). The gate read only the jobs container's own room (its 800 MB limit minus what it used).
+# The containers' limits add up to about 3.4 GB on a server with 1.9 GB of memory, so the jobs container could show 500 MB free while the server had
+# 159 MB: at 06:50 IST the prism job (2 workers, about 250 MB each) started into that, the load rose to 21 on 2 CPUs, swap reached 1.6 GB, the
+# website's database and Redis checks timed out and a member's sign-in answered "The member database is temporarily unavailable". Now the gate takes
+# the smaller of the container's room and the server's MemAvailable less HOST_RESERVE_MB, kept for the website, the database and Redis. /proc/meminfo
+# inside a container shows the server's own figures. A job that waits says so ("waiting for memory: N MB free"); a job bigger than the server ever has
+# free still starts alone (supervisor._blocker), so nothing is ever skipped.
+HOST_RESERVE_MB = int(os.getenv("JOBS_HOST_RESERVE_MB", "250"))
+
+
+def host_available_mb(meminfo: str = "/proc/meminfo") -> Optional[int]:
+    """The server's MemAvailable in MB, or None when it cannot be read."""
+    for line in (_read(meminfo) or "").splitlines():
+        if line.startswith("MemAvailable:"):
+            try:
+                return int(line.split()[1]) // 1024
+            except (IndexError, ValueError):
+                return None
+    return None
+
+
+def free_memory_mb(root: str = "/sys/fs/cgroup", meminfo: str = "/proc/meminfo", reserve_mb: Optional[int] = None) -> tuple:
+    """(free MB, source). The container's memory limit minus what it uses, not counting page cache the kernel can drop (cgroup v2, then v1), and never
+    more than the server's MemAvailable less `reserve_mb` (HOST_RESERVE_MB); without a limit, the server's MemAvailable less the reserve. The source
+    says which one set the figure ("cgroup2", "cgroup1", "host", "meminfo")."""
+    reserve = HOST_RESERVE_MB if reserve_mb is None else reserve_mb
+    host = host_available_mb(meminfo)
+    room, src = _container_room_mb(root)
+    if room is None:
+        return (max(host - reserve, 0), "meminfo") if host is not None else (99999, "unknown")
+    if host is not None and host - reserve < room:
+        return max(host - reserve, 0), "host"
+    return room, src
+
+
+def _container_room_mb(root: str) -> tuple:
     cands = ((f"{root}/memory.max", f"{root}/memory.current", f"{root}/memory.stat", "inactive_file", "cgroup2"),
              (f"{root}/memory/memory.limit_in_bytes", f"{root}/memory/memory.usage_in_bytes", f"{root}/memory/memory.stat", "total_inactive_file", "cgroup1"))
     for max_p, cur_p, stat_p, key, src in cands:
@@ -47,10 +80,7 @@ def free_memory_mb(root: str = "/sys/fs/cgroup", meminfo: str = "/proc/meminfo")
                 if k == key and v.isdigit():
                     inactive = int(v)
             return max(int(mx) - int(cur) + inactive, 0) // 1048576, src
-    for line in (_read(meminfo) or "").splitlines():
-        if line.startswith("MemAvailable:"):
-            return int(line.split()[1]) // 1024, "meminfo"
-    return 99999, "unknown"
+    return None, "unknown"
 
 
 def oom_kills(root: str = "/sys/fs/cgroup") -> Optional[int]:
@@ -181,6 +211,33 @@ PEAKS_SQL = (
     "WHERE peak_rss_mb IS NOT NULL AND peak_rss_mb > 0 AND started_at > now() - make_interval(days => $1) "
     "AND (status IN ('ok', 'partial') OR (status = 'killed' AND (counts->>'cause' = 'oom' "
     "OR (counts->>'cause' IS NULL AND reason LIKE 'killed by SIGKILL%out of memory%'))))) t WHERE rn <= $2 ORDER BY job, rn")
+
+
+# 18 Dec 2026 (light jobs between run-alone jobs): how long each job's good runs take, so a light job may start while a run-alone job waits
+# for memory only when it will have finished before that wait would end (supervisor._between_ok)
+DURATIONS_SQL = (
+    "SELECT job, duration_s FROM (SELECT job, duration_s, row_number() OVER (PARTITION BY job ORDER BY id DESC) AS rn FROM job_runs "
+    "WHERE duration_s IS NOT NULL AND duration_s > 0 AND status IN ('ok', 'partial') AND started_at > now() - make_interval(days => $1)) t "
+    "WHERE rn <= $2 ORDER BY job, rn")
+
+
+def runtime_s(durations: Sequence[float], q: float = WEIGHT_PERCENTILE, headroom: float = WEIGHT_HEADROOM) -> Optional[float]:
+    """The 95th percentile of a job's recent good run times, plus 10%; None without at least 3 runs (no guess). Pure: tested."""
+    xs = sorted(float(d) for d in durations if d and d > 0)
+    if len(xs) < 3:
+        return None
+    i = min(len(xs) - 1, max(0, int(round(q * (len(xs) - 1)))))
+    return xs[i] * headroom
+
+
+async def recent_durations(pool: Any, days: int = WEIGHT_DAYS, runs: int = WEIGHT_RUNS) -> Dict[str, list]:
+    """{job: [seconds, newest first]} of its recent good runs, from job_runs."""
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(DURATIONS_SQL, days, runs)
+    out: Dict[str, list] = {}
+    for r in rows:
+        out.setdefault(r["job"], []).append(float(r["duration_s"]))
+    return out
 
 
 async def recent_peaks(pool: Any, days: int = WEIGHT_DAYS, runs: int = WEIGHT_RUNS) -> Dict[str, list]:

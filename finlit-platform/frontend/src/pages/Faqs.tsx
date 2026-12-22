@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
+import { PhoneFold } from "../components/PhoneFold";
 import { HUB_FAQS as PAGE_FAQS, faqHref } from "../lib/pageFaqs";   // task #660: without the sets of pages that are off the site   // task #656: the PDF-built sets plus the fund page's four questions
 import { FaqAccordion, FaqPlan } from "../components/PageFaqs";
 import { useDocTitle } from "../lib/title";
@@ -22,6 +23,10 @@ export function FaqsPage() {
     return { m, n };
   }, [qry]); // eslint-disable-line react-hooks/exhaustive-deps
   const searching = hits.n >= 0;
+  // task #660 (SW-7 / 38-ph1, the 13 Dec v2 pack: "FAQ 22 screens long (collapse sections)"): on a phone each page's set is one closed row (its name
+  // and how many questions) that opens on a tap; the set a link points to (/faq#<set>, /faq#faq-<set>-<n>) starts open, and a search shows every match open
+  const { hash } = useLocation();
+  const target = /^#(?:faq-)?(.+?)(?:-\d+)?$/.exec(hash)?.[1] ?? "";
   return (
     <div className="wrap pfq-hub">
       <header className="pfq-hub-h card">
@@ -40,8 +45,13 @@ export function FaqsPage() {
           <h2 className="pfq-sech">{s}</h2>
           {PAGE_FAQS.filter((f) => f.section === s && (!searching || hits.m.has(f.id))).map((f) => (
             <div key={f.id} id={f.id} className="pfq-pg">
-              <div className="pfq-pgh"><h3><Link to={faqHref(f)}>{f.title}</Link> <small>{f.items.length} questions</small></h3><FaqPlan plan={f.plan} /></div>
-              <FaqAccordion faq={f} level={4} only={searching ? hits.m.get(f.id) : undefined} force={searching} />
+              {searching ? <>
+                <div className="pfq-pgh"><h3><Link to={faqHref(f)}>{f.title}</Link> <small>{f.items.length} questions</small></h3><FaqPlan plan={f.plan} /></div>
+                <FaqAccordion faq={f} level={4} only={hits.m.get(f.id)} force />
+              </> : <PhoneFold page="faq" id={f.id} title={f.title} line={`${f.items.length} questions`} startOpen={target === f.id}>
+                <div className="pfq-pgh"><h3><Link to={faqHref(f)}>{f.title}</Link> <small>{f.items.length} questions</small></h3><FaqPlan plan={f.plan} /></div>
+                <FaqAccordion faq={f} level={4} />
+              </PhoneFold>}
             </div>
           ))}
         </section>

@@ -9,7 +9,7 @@
  },
  "commonHowItWorks": [
   "Every All-rounders screen starts from companies with a full Prism score that is not Weak, a full year of prices, a price of ₹30 or more and at least ₹1.5 Cr traded a day, with the price above its 200-day average and the 50-day average above the 200-day. Include provisional adds companies rated on a shorter history, with their badge.",
-  "The Nifty 500’s 6-month return is the yardstick for “ahead of the market”."
+  "The NIFTY 500’s 6-month return is the yardstick for “ahead of the market”."
  ],
  "presets": [
   {
@@ -17,7 +17,7 @@
    "name": "Quality momentum",
    "group": "combined",
    "number": 1,
-   "cardText": "Sound quality and growth, ahead of the Nifty 500 over 6 months, close to the 52-week high, with a setup or chart pattern in the last 5 sessions.",
+   "cardText": "Sound quality and growth, ahead of the NIFTY 500 over 6 months, close to the 52-week high, with a setup or chart pattern in the last 5 sessions.",
    "parts": [
     {
      "n": 1,
@@ -27,7 +27,7 @@
     {
      "n": 2,
      "title": "Against the market",
-     "text": "6-month return ahead of the Nifty 500."
+     "text": "6-month return ahead of the NIFTY 500."
     },
     {
      "n": 3,
@@ -119,7 +119,7 @@
    "name": "Low-risk leaders",
    "group": "combined",
    "number": 3,
-   "cardText": "Low risk, sound quality and modest debt, leading its industry peers and ahead of the Nifty 500 over 6 months, close to the 52-week high, with calmer daily moves than most.",
+   "cardText": "Low risk, sound quality and modest debt, leading its industry peers and ahead of the NIFTY 500 over 6 months, close to the 52-week high, with calmer daily moves than most.",
    "parts": [
     {
      "n": 1,
@@ -129,7 +129,7 @@
     {
      "n": 2,
      "title": "Against the market",
-     "text": "6-month return ahead of the Nifty 500 and in the top quarter of its industry, with calmer day-to-day moves than most actively traded companies."
+     "text": "6-month return ahead of the NIFTY 500 and in the top quarter of its industry, with calmer day-to-day moves than most actively traded companies."
     },
     {
      "n": 3,
@@ -170,7 +170,7 @@
    "name": "Strong results with a setup",
    "group": "combined",
    "number": 4,
-   "cardText": "On the Strong results list with sound growth, ahead of the Nifty 500 over 6 months, with a setup or chart pattern in the last 5 sessions.",
+   "cardText": "On the Strong results list with sound growth, ahead of the NIFTY 500 over 6 months, with a setup or chart pattern in the last 5 sessions.",
    "parts": [
     {
      "n": 1,
@@ -180,7 +180,7 @@
     {
      "n": 2,
      "title": "Against the market",
-     "text": "6-month return ahead of the Nifty 500."
+     "text": "6-month return ahead of the NIFTY 500."
     },
     {
      "n": 3,
@@ -221,7 +221,7 @@
  "listText": "{count} pass · new list",
  "summaryStrip": "{healthyOrStrong} rated Healthy or Strong · {leaders} lead their peers · {industries} industries",
  "footer": "On how many shows how many of the four All-rounders screens a company is on, and which. A screen narrows a list. It is not a recommendation.",
- "waitingForIndex": "Waiting for today's Nifty 500 close",
+ "waitingForIndex": "Waiting for today's NIFTY 500 close",
  "listTextInfo": "Refreshed after every close. Its record starts on launch day.",
  "onHowManyColumn": {
   "header": "On how many",
@@ -395,7 +395,7 @@
    "id": "turnarounds",
    "name": "Turnarounds",
    "group": "Value and income",
-   "cardText": "Profit up 50% or more on a year ago, with a Prism score that was under 55 a month ago and has risen since (40 or more now).",
+   "cardText": "Profit up 50% or more on a year ago, with a Prism score that was under 55 a month ago and has risen by 1 point or more since (40 or more now).",
    "ownColumns": [
     "Profit growth",
     "Prism change",

@@ -1,8 +1,14 @@
-"""FinLit AI: section chunks and question routing (spec section 10; the pack's reference/chunker.py, ported).
+"""FinLit AI: section chunks, smaller pieces and question routing (spec section 10; the pack's reference/chunker.py, ported).
 
 chunks(doc, as_of) -> one chunk per section with doc_id, section, access, as_of, sources, the one-line answer, prose without tables and table rows as
 "label · value · date" lines, so the AI reads only the sections it needs and can cite them. route(question) -> (doc slugs, section keys) from the
 synonyms, the company -> doc map and the question words.
+
+pieces(doc, as_of) -> the same sections cut at their own sub-headings (task #760, docs/finlit-ai/PLAN.md B2): each <h3>/<h4> part, each drop-down
+(<details>: a company profile, a question and its answer) is one piece, and a part still longer than MAX_WORDS is cut between paragraphs. In the
+risk and driver sections each row of the table is one piece, with the industry's name and the table's header row (task #844). Each piece
+keeps its doc, section, heading, access and as-of date, so a search can return the one company snapshot or the one risk a question is about instead
+of a 1,500-word section, and still cite it exactly.
 """
 from __future__ import annotations
 
@@ -44,6 +50,255 @@ def chunks(doc: Dict[str, Any], as_of: str, sources_by_section: Optional[Dict[st
             "tokens_est": (len(lead.split()) + len(prose.split()) + sum(len(r.split()) for r in rows)) * 4 // 3,
         })
     return out
+
+
+MAX_WORDS = 320          # a part longer than this is cut between paragraphs ...
+PART_WORDS = 220         # ... into parts of about this many words
+MIN_WORDS = 20           # a part shorter than this (a one-line intro) joins the next part of its section
+TABLE_ROWS = 12          # a long table is cut into runs of this many rows, each with the table's header row again
+_BOUNDARY = re.compile(r"<(h3|h4)\b[^>]*>([\s\S]*?)</\1>|<details\b[^>]*>([\s\S]*?)</details>", re.I)
+_BLOCK_END = re.compile(r"(</p>|</table>|</ul>|</ol>|</dl>|</div>|<br\s*/?>)", re.I)
+_SYMBOL = re.compile(r"href=[\"']/stocks/([A-Za-z0-9&._-]{1,24})[\"'/?#]")
+
+
+def _plain(html: str) -> str:
+    return " ".join(re.sub(r"<[^>]+>", " ", html or "").split())
+
+
+def _words(prose: str, rows: List[str]) -> int:
+    return len(prose.split()) + sum(len(r.split()) for r in rows)
+
+
+def parts_of(html: str) -> List[Tuple[Optional[str], str]]:
+    """A section's body as (heading, html) parts, in page order: the text before the first sub-heading (heading None), each <h3>/<h4> with what
+    follows it up to the next boundary, and each <details> on its own (heading = its <summary>). Text after a drop-down and before the next heading
+    stays with the last heading. Pure: tested."""
+    html = html or ""
+    out: List[Tuple[Optional[str], str]] = []
+    heading: Optional[str] = None
+    buf: List[str] = []
+    pos = 0
+    for m in _BOUNDARY.finditer(html):
+        buf.append(html[pos:m.start()])
+        if m.group(1):                                  # a sub-heading: what came before is one part; a new part starts
+            out.append((heading, "".join(buf)))
+            heading, buf = _plain(m.group(2)) or None, []
+        else:                                           # a drop-down is a whole part of its own
+            out.append((heading, "".join(buf)))
+            buf = []
+            inner = m.group(3)
+            sm = re.search(r"<summary\b[^>]*>([\s\S]*?)</summary>", inner, re.I)
+            title = _plain(sm.group(1)) if sm else ""
+            out.append((title or heading, inner[sm.end():] if sm else inner))
+        pos = m.end()
+    buf.append(html[pos:])
+    out.append((heading, "".join(buf)))
+    return out
+
+
+def _table_runs(html: str) -> List[str]:
+    """A block holding a table of more than TABLE_ROWS body rows, cut into the text before the table and runs of TABLE_ROWS rows, each run a table of
+    its own with the header row repeated (so a row is never read without its column names). Any other block comes back whole."""
+    m = re.search(r"<table\b[^>]*>([\s\S]*?)</table>", html, re.I)
+    if not m:
+        return [html]
+    trs = re.findall(r"<tr\b[^>]*>[\s\S]*?</tr>", m.group(1), re.I)
+    head = [t for t in trs if "<th" in t.lower() and "<td" not in t.lower()]
+    body = [t for t in trs if t not in head]
+    if len(body) <= TABLE_ROWS:
+        return [html]
+    out = [html[:m.start()]] if _plain(html[:m.start()]) else []
+    for i in range(0, len(body), TABLE_ROWS):
+        out.append("<table>" + "".join(head) + "".join(body[i:i + TABLE_ROWS]) + "</table>")
+    if _plain(html[m.end():]):
+        out.append(html[m.end():])
+    return out
+
+
+def _long_table(html: str) -> bool:
+    """Whether a part holds a table of more than TABLE_ROWS body rows (cut even when the part is short in words: the section chunks keep only the
+    first TABLE_ROW_LIMIT rows of a table, the pieces keep them all)."""
+    for t in re.findall(r"<table\b[^>]*>([\s\S]*?)</table>", html, re.I):
+        if sum(1 for tr in re.findall(r"<tr\b[^>]*>[\s\S]*?</tr>", t, re.I) if "<td" in tr.lower()) > TABLE_ROWS:
+            return True
+    return False
+
+
+def _split_long(html: str) -> List[str]:
+    """A long part cut between paragraphs, tables and lists into runs of about PART_WORDS words (never inside a paragraph; a long table between its
+    rows, with its header row again). A last run shorter than a third of PART_WORDS joins the run before it."""
+    blocks, pos = [], 0
+    for m in _BLOCK_END.finditer(html):
+        if m.group(1).lower() == "</div>" or m.group(1).lower().startswith("<br"):
+            continue
+        blocks += _table_runs(html[pos:m.end()])
+        pos = m.end()
+    if html[pos:].strip():
+        blocks += _table_runs(html[pos:])
+    # task #777: a list longer than a run (a report's "Not covered here, and why") is cut between its items, never inside one
+    cut: List[str] = []
+    for b in blocks:
+        if "<table" not in b.lower() and re.search(r"</li>", b, re.I) and _words(*_text(b)) > PART_WORDS:
+            items = re.split(r"(?<=</li>)", b, flags=re.I)
+            cut += [x for x in items if x.strip()]
+        else:
+            cut.append(b)
+    blocks = cut
+    runs: List[str] = []
+    cur, n, has_table = "", 0, False
+    for b in blocks:
+        prose, rows = _text(b)
+        w = _words(prose, rows)
+        table = "<table" in b.lower()
+        if cur and (n + w > PART_WORDS or (table and has_table)):      # two runs of one table never share a piece
+            runs.append(cur)
+            cur, n, has_table = "", 0, False
+        cur, n, has_table = cur + b, n + w, has_table or table
+    if cur:
+        if runs and n < PART_WORDS // 3 and not (has_table and "<table" in runs[-1].lower()):
+            runs[-1] += cur
+        else:
+            runs.append(cur)
+    return runs or [html]
+
+
+# Task #844 (PLAN B2): in these sections each risk and each driver is its own piece: a question about one risk finds it. In a pack page each is a
+# row of a table (Risk · Most exposed · Why; Driver · What it means · The evidence), cut into one piece per row read with its column names; in a
+# deep report (docs/learn-deep/STANDARD.md) each is an <h3> with its text, one piece per heading, never joined to its neighbour.
+ITEM_SECTIONS = ("risk", "drivers")
+
+
+def item_rows(html: str) -> Optional[Tuple[str, str, List[Tuple[str, str]]]]:
+    """A part that is one table of items: (the text outside the table, the table's header row, [(the item's name, its row as written)]), else None
+    (no table, more than one table, no header row, or fewer than two rows). Each row keeps its own HTML, so its words and company links are as on
+    the page. Pure: tested."""
+    m = re.findall(r"<table\b[^>]*>([\s\S]*?)</table>", html or "", re.I)
+    if len(m) != 1:
+        return None
+    trs = re.findall(r"<tr\b[^>]*>[\s\S]*?</tr>", m[0], re.I)
+    head = [t for t in trs if "<th" in t.lower() and "<td" not in t.lower()]
+    items = []
+    for tr in trs:
+        if tr in head:
+            continue
+        cells = [_plain(c) for c in re.findall(r"<td[^>]*>([\s\S]*?)</td>", tr, re.I)]
+        if cells and cells[0]:
+            items.append((cells[0], tr))
+    if len(head) != 1 or len(items) < 2:
+        return None
+    outside = _plain(re.sub(r"<table\b[\s\S]*?</table>", " ", html, flags=re.I))
+    return outside, head[0], items
+
+
+def _join(first: Tuple[Optional[str], str], second: Tuple[Optional[str], str]) -> Tuple[Optional[str], str]:
+    """Two parts made one: the first part's heading leads (else the second's), and a second heading that differs stays in the text, in bold, so no
+    word of the page is lost (a short question of a FAQ joined to the next one keeps both questions)."""
+    (h1, a), (h2, b) = first, second
+    head = h1 or h2
+    if h2 and h2 != head:
+        b = f"<p><b>{h2}</b></p>" + b          # h2 is text of the page's own HTML already (entities as written there)
+    return head, a + b
+
+
+def pieces(doc: Dict[str, Any], as_of: str) -> List[Dict[str, Any]]:
+    """Every readable section of the doc cut into pieces (see the module text). A section with no sub-headings and no more than MAX_WORDS words is one
+    piece, the whole section. Held and still-being-written sections are skipped, as in chunks(). Pure: tested."""
+    out: List[Dict[str, Any]] = []
+    for i, s in enumerate(doc["sections"], 1):
+        if s.get("held") or s.get("writing"):
+            continue
+        lead = _plain(s.get("lead") or "")
+        made: List[Tuple[Optional[str], str]] = []
+        for heading, html in parts_of(s.get("body_html") or ""):
+            prose, rows = _text(html)
+            if not prose and not rows:
+                continue
+            if _words(prose, rows) > MAX_WORDS or _long_table(html):
+                runs = _split_long(html)
+                made += [(heading, r) for r in runs]
+            else:
+                made.append((heading, html))
+        if not made:
+            made = [(None, "")]
+        # a short part (a one-line intro, a stray sentence) joins the part after it in the same section, keeping the first heading it has
+        merged: List[Tuple[Optional[str], str]] = []
+        carry: Optional[Tuple[Optional[str], str]] = None
+        for heading, html in made:
+            if carry is not None:
+                heading, html = _join(carry, (heading, html))
+                carry = None
+            prose, rows = _text(html)
+            # in a risks or drivers section a part under its own heading is one risk or driver: it stays its own piece however short
+            # (task #844; a deep report writes each one as <h3> and text, not as a table row)
+            own_item = s["key"] in ITEM_SECTIONS and heading is not None
+            if _words(prose, rows) < MIN_WORDS and len(made) > 1 and not own_item:
+                carry = (heading, html)
+                continue
+            merged.append((heading, html))
+        if carry is not None:
+            if merged:
+                merged[-1] = _join(merged[-1], carry)
+            else:
+                merged.append(carry)
+        if s["key"] in ITEM_SECTIONS:        # each risk or driver its own piece (task #844)
+            split: List[Tuple[Optional[str], str]] = []
+            headed = sum(1 for h, _ in merged if h) >= 2          # a deep report: each risk or driver an <h3> and its text
+            for heading, html in merged:
+                # only a section that is one table of risks or drivers; a part under its own sub-heading is already one risk or driver,
+                # and a table inside it lists companies, not items
+                got = item_rows(html) if heading is None and len(merged) == 1 else None
+                if got is None:
+                    # a deep report's risk or driver says which industry and section it is about, as a table row's piece does, so
+                    # "The rupee: exporters gain." is not read as the rupee of another industry (task #844, B7's note)
+                    pre = f"<p>{doc['title']}, {s['title']}: {heading}.</p>" if headed and heading else ""
+                    split.append((heading, pre + html))
+                    continue
+                outside, head, items = got
+                for j, (name, tr) in enumerate(items):
+                    pre = f"<p>{outside}</p>" if j == 0 and outside else ""
+                    # the row says which industry it is about, so "Rupee" in Textiles is not read as "Rupee" in IT (a short row has no other
+                    # context), and it is read with its column names (the header row again)
+                    split.append((name, f"{pre}<p>{doc['title']}, {s['title']}: {name}.</p><table>{head}{tr}</table>"))
+            merged = split
+        total = len(merged)
+        titles = [h or s["title"] for h, _ in merged]
+        seen: Dict[str, int] = {}
+        for n, (heading, html) in enumerate(merged, 1):
+            prose, rows = _text(html)
+            if n == 1 and lead:
+                prose = (lead + " " + prose).strip()
+            title = titles[n - 1]
+            seen[title] = seen.get(title, 0) + 1
+            if titles.count(title) > 1:
+                title = f"{title} (part {seen[title]})"
+            out.append({
+                "piece_id": f"{doc['doc_id']}#{s['key']}~{n}", "piece_no": n, "pieces_in_section": total,
+                "doc_id": doc["doc_id"], "doc_title": doc["title"], "section_no": i, "section_key": s["key"], "section_title": s["title"],
+                "heading": title, "access": s["access"], "as_of": as_of, "text": prose, "table_rows": rows,
+                "symbols": sorted(set(m.upper() for m in _SYMBOL.findall(html))),
+                "tokens_est": _words(prose, rows) * 4 // 3,
+            })
+    return out
+
+
+def embed_context(doc_title: str, section_title: str, heading: str) -> str:
+    """A piece's context line for our own vectors, in words the model reads: 'FinLit Learn: IT - Software › Risks › 2. AI price cuts on routine
+    work' (a heading equal to its section's title is said once). Pure: tested."""
+    parts = [x for x in (doc_title, section_title, heading) if x]
+    parts = [x for i, x in enumerate(parts) if i == 0 or x != parts[i - 1]]
+    return "FinLit Learn: " + " › ".join(parts)
+
+
+def embed_text(text: str, table_rows: Optional[List[str]]) -> str:
+    rows = [t for t in (table_rows or []) if t]
+    return (text or "") + ("\n" + "\n".join(rows) if rows else "")
+
+
+def embed_sha(context: str, text: str) -> str:
+    """The first 16 hex of the sha1 of what our model reads for a piece (context line and text): kept on the piece by the loader and on its vector
+    by the own-embed job, so a piece the loader rewrote is embedded again and an unchanged one never is. Pure: tested."""
+    import hashlib
+    return hashlib.sha1((context + "\n" + text).encode("utf-8"), usedforsecurity=False).hexdigest()[:16]
 
 
 # Plain words -> doc slugs (spec 7: "retail inflation" to CPI, "factory output" to IIP, "tariffs" to Trade policy). doc.synonyms (the pack's

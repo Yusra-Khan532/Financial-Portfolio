@@ -1,0 +1,37 @@
+/* Task #660 part AB (13 Dec v2 pack), the India economy page (/macro), scoped under .mc-page:
+   SW-21 the reserves table (Component, US$ bn, Share, Week, Since end-March, Year) fits its half-width box at 1440 px with every column:
+         a long name or heading may take two lines, and the figures have 8 px side padding in the two-box row (it was 12 px), so the table
+         no longer scrolls sideways (637 px in a 543 px box). Figures stay on one line and centred as before.
+   SW-25 the latest-figure cards no longer end with a short row (14 cards were 4 + 4 + 4 + 2). The cards sit on 12 columns and the last rows
+         share the width by count, so rows are even or differ by one and every row fills the width: from 1200 px 4 a row (14 → 4 + 4 + 3 + 3,
+         13 → 4 + 3 + 3 + 3, 15 → 4 + 4 + 4 + 3), from 900 px 3 a row (14 → 3 + 3 + 3 + 3 + 2), from 641 px 2 a row; under 900 px an odd last card
+         takes the whole row. A phone keeps its two a row and its "Show all" fold. */
+.mc-page .mc-t thead th, .mc-page .mc-t tbody th { white-space: normal; }
+.mc-page .mc-t tbody th { min-width: 8em; }
+.mc-page .mc-t thead th:not(:first-child) { min-width: 4.5em; }
+@media (min-width: 1100px) {
+  .mc-page .mc-cols .mc-t td, .mc-page .mc-cols .mc-t thead th:not(:first-child) { padding-left: 8px; padding-right: 8px; }
+}
+
+@media (min-width: 1200px) {
+  .mc-page section.mc-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .mc-page section.mc-grid > * { grid-column: span 3; }
+  .mc-page section.mc-grid > :nth-child(4n + 1):nth-last-child(3), .mc-page section.mc-grid > :nth-child(4n + 1):nth-last-child(3) ~ *,
+  .mc-page section.mc-grid > :nth-child(4n + 1):nth-last-child(6), .mc-page section.mc-grid > :nth-child(4n + 1):nth-last-child(6) ~ *,
+  .mc-page section.mc-grid > :nth-child(4n + 1):nth-last-child(9), .mc-page section.mc-grid > :nth-child(4n + 1):nth-last-child(9) ~ *,
+  .mc-page section.mc-grid > :first-child:nth-last-child(5), .mc-page section.mc-grid > :first-child:nth-last-child(5) ~ * { grid-column: span 4; }
+  .mc-page section.mc-grid > :first-child:nth-last-child(2), .mc-page section.mc-grid > :first-child:nth-last-child(2) ~ *,
+  .mc-page section.mc-grid > :nth-child(4):nth-last-child(2), .mc-page section.mc-grid > :nth-child(4):nth-last-child(2) ~ * { grid-column: span 6; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .mc-page section.mc-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .mc-page section.mc-grid > * { grid-column: span 2; }
+  .mc-page section.mc-grid > :nth-child(3n + 1):nth-last-child(2), .mc-page section.mc-grid > :nth-child(3n + 1):nth-last-child(2) ~ *,
+  .mc-page section.mc-grid > :nth-child(3n + 1):nth-last-child(4), .mc-page section.mc-grid > :nth-child(3n + 1):nth-last-child(4) ~ * { grid-column: span 3; }
+}
+@media (min-width: 641px) and (max-width: 899px) {
+  .mc-page section.mc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 899px) {
+  .mc-page section.mc-grid > :nth-child(odd):last-child { grid-column: 1 / -1; }
+}

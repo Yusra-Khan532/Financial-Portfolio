@@ -429,3 +429,18 @@
   .cdw .cdw-modal__bar, .cdw .cdw-modal__foot { padding: 12px 16px; }
   .cdw .cdw-modal__deck, .cdw .cdw-modal__brief { padding: 16px; }
 }
+
+/* Task #660 (26-i): each card's i for its Deck and AI summary labels, beside the card's button (a button cannot hold another), in line with the labels */
+.cdw .cdw-dk { position: relative; display: flex; width: 100%; min-width: 0; }
+.cdw .cdw-dk > .cdw-deck .cdw-row { padding-right: 30px; }
+.cdw .cdw-dkinfo { position: absolute; right: 18px; bottom: 21px; display: inline-flex; transition: transform var(--cdw-t) ease; }
+.cdw .cdw-dk:has(> .cdw-deck:is(:hover, :focus-visible)) > .cdw-dkinfo { transform: translateY(-3px); }   /* rides up with the card */
+
+/* Task #660 (SW-n10, live check 18 Dec): on a phone a day row with a long label ("Yesterday · Thu, 17 Dec", 175 px) plus the always-shown
+   "Show only this day" (145 px) and the count was one line 375 px wide in its 347 px column: "1 call" squeezed to 20 px and cut at the screen's edge.
+   The row may wrap (the button and the count go to a second line only when they do not fit); the count keeps its words on one line. */
+@media (max-width: 720px) {
+  .cdw .cdw-day { flex-wrap: wrap; row-gap: 4px; }
+  .cdw .cdw-day__rule { min-width: 12px; }
+  .cdw .cdw-day > .cdw-num { white-space: nowrap; }
+}

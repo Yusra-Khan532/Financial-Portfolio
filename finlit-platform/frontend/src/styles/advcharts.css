@@ -265,3 +265,9 @@ line.adv-gl { stroke: var(--border); stroke-width: 1; }
 /* Task #336: the company picker's Filters panel and its suggestion list sat level with the chart's draw layer (the pencil, z 6 to 8) that comes later on the page,
    so the pencil covered the panel's Done button. While either is open the picker is lifted above the chart, still under the site header (z 40). */
 .adv-combo:has(.sf-panel, ul) { z-index: 20; }
+
+/* task #660 T (18-ph2): on a phone the drop-down lines (How these measures are defined, What we cannot chart and why, N left out: why, Your own pair …)
+   keep their place and look with a 44 px tap area (they were 22 px tall) */
+@media (max-width: 720px) {
+  .adv details:not(.adv-allstats) > summary { box-sizing: border-box; min-height: 44px; padding-block: 11px; margin-block: -11px; }
+}

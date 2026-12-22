@@ -12,7 +12,8 @@ import { addDays, useQuarterResults, type QResp } from "../../../lib/qresults";
 import { months } from "../../../lib/quarterTiles";
 import { mondayOf, yoursTile, type CalDayOut, type DatesState } from "../../../lib/resultsCalendar";
 import type { CalFeed } from "../../CalendarSync";
-import { count, dShort, inGroup, pct, updatedText, weekLabel } from "./format";
+import { RetryButton, Waiting } from "../../LoadState";
+import { dayName, count, dShort, inGroup, pct, updatedText, weekLabel } from "./format";
 import { I, Menu, useTips } from "./Tip";
 import { beatTip, decTip, dueTip, mineTip, proTip, quarterMonth, revTip, type NextDue, type PrevFig, type SizeFigs, type Tip } from "./tips";
 
@@ -55,7 +56,7 @@ export function AddToCalendar({ compact }: { compact?: boolean }) {
       <Link role="menuitem" to={login} onClick={close}>Apple or Outlook (.ics file)</Link>
       <Link role="menuitem" to={login} onClick={close}>Copy the calendar link</Link>
       <p className="r7-menu-n">Sign in to add results and IPO dates to your calendar.</p>
-    </> : !d ? <p className="r7-menu-n">{q.isError ? "Your calendar link is not available just now. Please try again shortly." : "Preparing your calendar link…"}</p> : <>
+    </> : !d ? <p className="r7-menu-n">{q.isError ? <>Your calendar link is not available just now. <RetryButton retry={() => q.refetch()} /></> : <Waiting as="span" retry={() => q.refetch()}>Preparing your calendar link…</Waiting>}</p> : <>
       <a role="menuitem" href={d.google} target="_blank" rel="noopener noreferrer" onClick={close} title={d.email ? `Opens Google Calendar as ${d.email}` : undefined}>Google Calendar</a>
       <a role="menuitem" href={d.webcal} onClick={close}>Apple or Outlook (.ics file)</a>
       <button role="menuitem" type="button" onClick={() => copy(close)}>Copy the calendar link</button>
@@ -64,11 +65,11 @@ export function AddToCalendar({ compact }: { compact?: boolean }) {
 }
 
 /** Pack 01 §1: the header card (74 px). On a phone: title and short quarter, the shorter line, the update on its own line, the links on one row. */
-export function ResultsHead({ kpi, onQuarter, phone }: { kpi: QResp | undefined; onQuarter: (key: string) => void; phone: boolean }) {
+export function ResultsHead({ kpi, onQuarter, phone, failed = false }: { kpi: QResp | undefined; onQuarter: (key: string) => void; phone: boolean; /** the quarter could not be read: "–", not "Loading…" */ failed?: boolean }) {
   const q = kpi?.quarter, qs = kpi?.quarters ?? [];
   const title = `Results${q ? ` · ${q.fiscal}` : ""}`;
   const sel = <select className="r7-qs" aria-label="Quarter" value={q?.key ?? ""} onChange={(e) => onQuarter(e.target.value)} disabled={!qs.length}>
-    {!qs.length && <option value="">Loading…</option>}
+    {!qs.length && <option value="">{failed ? "–" : "Loading…"}</option>}
     {qs.map((x) => <option key={x.key} value={x.key}>{phone ? x.fiscal : quarterOption(x)}</option>)}</select>;
   const up = updatedText(kpi?.updatedAt);
   if (phone) return (
@@ -103,7 +104,7 @@ export function declaredWeeks(days: { date: string; n: number }[], today: string
 /** The next day with a board meeting ahead, and its biggest company. */
 export function nextDue(ahead: CalDayOut[] | undefined, today: string): NextDue {
   const d = (ahead ?? []).filter((x) => x.due && x.date > today && x.n > 0).sort((a, b) => a.date.localeCompare(b.date))[0];
-  return d ? { date: d.date, name: d.names[0] ?? `${count(d.n)} ${d.n === 1 ? "company" : "companies"}` } : null;
+  return d ? { date: d.date, name: d.names[0] ? dayName(d.names[0]) : `${count(d.n)} ${d.n === 1 ? "company" : "companies"}` } : null;
 }
 
 const SIZES = ["Large", "Mid", "Small", "Micro"] as const;
@@ -126,7 +127,7 @@ const TipView = ({ tip, onClose }: { tip: Tip; onClose: () => void }) => <>
   {tip.foot && <p className="r7-tip-f">{tip.foot}</p>}
 </>;
 
-type StripProps = { kpi: QResp; today: string; ahead: CalDayOut[] | undefined; dueWeek: number; mine: MineInfo; phone: boolean; onMine: () => void };
+type StripProps = { kpi: QResp; today: string; ahead: CalDayOut[] | undefined; dueWeek: number | null; mine: MineInfo; phone: boolean; onMine: () => void };
 
 /** Pack 01 §2: one box, five equal cells (a swipe row of tiles on a phone; a tile opens its i as a bottom sheet). */
 export function Summary({ kpi, today, ahead, dueWeek, mine, phone, onMine }: StripProps) {
@@ -154,7 +155,7 @@ export function Summary({ kpi, today, ahead, dueWeek, mine, phone, onMine }: Str
   const tone = (v: number | null | undefined) => (v == null ? "mut" : v > 0 ? "up" : v < 0 ? "dn" : "");
   const cells: { id: string; k: string; v: ReactNode; vc: string; unit: string; sub: ReactNode; Body: (p: { onClose: () => void }) => ReactNode; bar?: number }[] = [
     { id: "dec", k: "Declared so far", v: count(t.declared), vc: "up", unit: `of ${count(t.companies)}`, bar: share,
-      sub: `${share}% · ${dueWeek ? `${count(dueWeek)} due ${phone ? "soon" : "in 7 days"}` : `none due ${phone ? "soon" : "in 7 days"}`}`, Body: DecBody },
+      sub: `${share}% · ${dueWeek == null ? `– due ${phone ? "soon" : "in 7 days"}` : dueWeek ? `${count(dueWeek)} due ${phone ? "soon" : "in 7 days"}` : `none due ${phone ? "soon" : "in 7 days"}`}`, Body: DecBody },
     { id: "mine", k: "Your companies", v: yt.value, vc: yt.tone === "good" ? "up" : "", unit: yt.unit,
       sub: who ? (phone ? who : <button type="button" className="r7-lnk sm" onClick={onMine}>{who} →</button>) : phone ? "None added yet" : <Link className="r7-lnk sm" to="/watchlist">Add a watchlist →</Link>, Body: MineBody },
     { id: "rev", k: "Typical revenue growth", v: locked ? "–" : pct(t.medianRevenueYoY), vc: tone(t.medianRevenueYoY), unit: "vs a year ago", sub: locked ? lockSub : `Middle of ${count(t.nRevenue)} companies`, Body: RevBody },

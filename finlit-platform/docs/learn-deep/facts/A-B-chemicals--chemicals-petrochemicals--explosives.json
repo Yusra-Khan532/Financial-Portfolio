@@ -1,0 +1,1196 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--explosives",
+ "industry": "Chemicals & Petrochemicals",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T15:35:10+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Explosives",
+  "column": "basic_industry",
+  "value": "Explosives",
+  "industry": "Chemicals & Petrochemicals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: TimeoutError"
+ },
+ "results_not_stored": [
+  {
+   "symbol": "544369",
+   "name": "Beezaasan Explotech Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "GOCLCORP",
+   "name": "GOCL Corporation Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-chemicals--chemicals-petrochemicals--explosives",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "cdet",
+    "name": "CDET Explosive Industries Private Limited",
+    "cin": null,
+    "basic_industry": "Explosives",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Promoted by Mr. Ashok Rathi and family",
+    "what": "Makes detonators and cartridge and bulk explosives at Wardha, Maharashtra, for mining and infrastructure, in India and abroad; incorporated in 1998, it holds 50.01% of Raja Explosives, a cartridge explosives maker.",
+    "aliases": [
+     "CDET Explosive Industries",
+     "CDET Explosives Industries",
+     "CDET"
+    ],
+    "site": null
+   },
+   {
+    "key": "eel",
+    "name": "Economic Explosives Limited",
+    "cin": null,
+    "basic_industry": "Explosives",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Solar Industries India Limited (wholly owned)",
+    "what": "Makes detonators and a range of defence products; incorporated in 1995, a wholly owned subsidiary of Solar Industries India, whose results include it.",
+    "aliases": [
+     "Economic Explosives",
+     "EEL"
+    ],
+    "site": null
+   },
+   {
+    "key": "mil",
+    "name": "Munitions India Limited",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Ministry of Defence, Government of India",
+    "what": "A defence public sector enterprise set up on 1 Oct 2021 from the erstwhile Ordnance Factory, making ammunition, explosives and pyrotechnics for the army, navy, air force and paramilitary forces.",
+    "aliases": [
+     "Munitions India",
+     "MIL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "cdet",
+    "measure": "revenue",
+    "label": "Operating income, consolidated, audited (Key financial indicators) (read 21 Dec 2026 18:19 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 415.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 3,
+    "quote": "Operating income 466.2 415.3"
+   },
+   {
+    "company": "cdet",
+    "measure": "revenue_prev",
+    "label": "Operating income, consolidated, audited, a year earlier (read 21 Dec 2026 18:19 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 466.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 3,
+    "quote": "Operating income 466.2 415.3"
+   },
+   {
+    "company": "cdet",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated, audited (read 21 Dec 2026 18:19 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 69.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 3,
+    "quote": "PAT 65.8 69.1"
+   },
+   {
+    "company": "cdet",
+    "measure": "net_profit_prev",
+    "label": "Profit after tax, consolidated, audited, a year earlier (read 21 Dec 2026 18:19 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 65.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 3,
+    "quote": "PAT 65.8 69.1"
+   },
+   {
+    "company": "cdet",
+    "measure": "op_margin",
+    "label": "Operating profit (OPBDITA) as a share of operating income, consolidated (read 21 Dec 2026 18:19 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 24.3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 3,
+    "quote": "OPBDITA/OI (%) 20.8% 24.3%"
+   },
+   {
+    "company": "cdet",
+    "measure": "op_margin_prev",
+    "label": "Operating profit (OPBDITA) as a share of operating income, consolidated, a year earlier (read 21 Dec 2026 18:19 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 20.8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 3,
+    "quote": "OPBDITA/OI (%) 20.8% 24.3%"
+   },
+   {
+    "company": "cdet",
+    "measure": "export_share",
+    "label": "Exports as a share of total sales (read 21 Dec 2026 18:19 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 13,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 2,
+    "quote": "Exports constituted 13% of the company’s total sales in FY2025."
+   },
+   {
+    "company": "cdet",
+    "measure": "top5_customers",
+    "label": "Share of total sales from the top five customers (read 21 Dec 2026 18:19 IST)",
+    "period": "8M FY25",
+    "period_end": "2024-11-30",
+    "value": 41,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 2,
+    "quote": "with the top five customers accounting for 41% of the total sales during 8M FY2025"
+   },
+   {
+    "company": "cdet",
+    "measure": "cash",
+    "label": "Cash and liquid investments, provisional (read 21 Dec 2026 18:19 IST)",
+    "period": "As on 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 123.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 3,
+    "quote": "healthy cash and liquid investments of around Rs. 123.9 crore (provisional), as on March 31, 2025"
+   },
+   {
+    "company": "cdet",
+    "measure": "capacity_detonators",
+    "label": "Installed capacity for detonators (about, million units) (read 21 Dec 2026 18:19 IST)",
+    "period": "Sep 2025",
+    "period_end": "2025-09-04",
+    "value": 100,
+    "unit": "million units",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 3,
+    "quote": "CDET has a manufacturing unit in Wardha (Maharashtra) with an installed capacity of ~100 million units for detonators and 30,000 MTPA for cartridge explosives and bulk explosives each."
+   },
+   {
+    "company": "cdet",
+    "measure": "capacity_explosives",
+    "label": "Installed capacity for cartridge explosives and for bulk explosives, each (MTPA) (read 21 Dec 2026 18:19 IST)",
+    "period": "Sep 2025",
+    "period_end": "2025-09-04",
+    "value": 30000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 3,
+    "quote": "CDET has a manufacturing unit in Wardha (Maharashtra) with an installed capacity of ~100 million units for detonators and 30,000 MTPA for cartridge explosives and bulk explosives each."
+   },
+   {
+    "company": "cdet",
+    "measure": "licensed_detonators",
+    "label": "Licensed capacity for detonators (million a year) (read 21 Dec 2026 18:19 IST)",
+    "period": "Sep 2025",
+    "period_end": "2025-09-04",
+    "value": 200,
+    "unit": "million units",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 3,
+    "quote": "CDET has a licensed capacity to manufacture 200 million detonators per annum and 60,000 MTPA of explosives."
+   },
+   {
+    "company": "cdet",
+    "measure": "licensed_explosives",
+    "label": "Licensed capacity for explosives (MTPA) (read 21 Dec 2026 18:19 IST)",
+    "period": "Sep 2025",
+    "period_end": "2025-09-04",
+    "value": 60000,
+    "unit": "tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 3,
+    "quote": "CDET has a licensed capacity to manufacture 200 million detonators per annum and 60,000 MTPA of explosives."
+   },
+   {
+    "company": "cdet",
+    "measure": "raja_stake",
+    "label": "CDET's holding in Raja Explosives Private Limited (Annexure II) (read 21 Dec 2026 18:19 IST)",
+    "period": "Sep 2025",
+    "period_end": "2025-09-04",
+    "value": 50.01,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=137449",
+    "page": 5,
+    "quote": "Raja Explosives Private Limited 50.01% Full consolidation"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 5,
+  "companies_100cr_plus": 5,
+  "total_value_cr": 187981,
+  "total_value_text": "1,87,981",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 79.8,
+  "median_pb": 10.3,
+  "median_roe": 13.8,
+  "median_roce": 17.7,
+  "median_operating_margin": 9.2,
+  "median_sales_cagr": 19.3,
+  "median_profit_cagr": 58.0,
+  "median_return_1y": 69.8,
+  "median_dividend_yield": 0.1,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 79.6,
+  "with_pe_ttm": 3,
+  "rose_1y": 4,
+  "fell_1y": 1,
+  "with_return_1y": 5,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 5,
+  "pe_stored_differs": [
+   {
+    "symbol": "PREMEXPLN",
+    "pe_stored": 103.39,
+    "pe_ttm": 106.73,
+    "differs_pct": -3.1
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    2275.1,
+    2757.9,
+    3285.1,
+    3954.1,
+    3824.7
+   ],
+   "net_profit": [
+    369.0,
+    458.1,
+    562.6,
+    663.7,
+    637.2
+   ],
+   "revenue_text": [
+    "2,275",
+    "2,758",
+    "3,285",
+    "3,954",
+    "3,825"
+   ],
+   "net_profit_text": [
+    "369",
+    "458",
+    "563",
+    "664",
+    "637"
+   ],
+   "revenue_yoy_pct": 68.1,
+   "revenue_qoq_pct": -3.3,
+   "net_profit_yoy_pct": 72.7,
+   "net_profit_qoq_pct": -4.0,
+   "op_margin_pct": [
+    24.9,
+    26.4,
+    25.5,
+    26.2,
+    27.1
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "SOLARINDS",
+   "isin": "INE343H01029",
+   "name": "Solar Industries India Ltd",
+   "market_cap": 180165.7,
+   "pe": 79.76,
+   "pb": 23.53,
+   "roe": 29.5,
+   "roce": 33.01,
+   "dividend_yield": 0.06,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 31.36,
+   "profit_cagr": 43.43,
+   "operating_margin": 25.98,
+   "return_1y": 69.81,
+   "ret_3m": 7.73,
+   "ret_6m": 12.53,
+   "pct_from_high": 12.02,
+   "sector": "Explosives",
+   "market_cap_text": "1,80,166",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Explosives",
+   "ttm_net_profit": 2263.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 79.6,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 95.8
+  },
+  {
+   "symbol": "PREMEXPLN",
+   "isin": "INE863B01029",
+   "name": "Premier Explosives Ltd",
+   "market_cap": 2958.49,
+   "pe": 103.39,
+   "pb": 9.53,
+   "roe": 9.21,
+   "roce": 11.88,
+   "dividend_yield": 0.09,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 20.6,
+   "profit_cagr": null,
+   "operating_margin": 9.22,
+   "return_1y": 12.56,
+   "ret_3m": -20.26,
+   "ret_6m": -28.1,
+   "pct_from_high": 33.69,
+   "sector": "Explosives",
+   "market_cap_text": "2,958",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Explosives",
+   "ttm_net_profit": 27.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 106.73,
+   "pe_stored_vs_ttm_pct": -3.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "506528",
+   "isin": "INE881E01017",
+   "name": "Keltech Energies Ltd",
+   "market_cap": 1712.0,
+   "pe": 56.23,
+   "pb": 10.26,
+   "roe": 18.25,
+   "roce": 19.37,
+   "dividend_yield": 0.01,
+   "debt_to_equity": 0.17,
+   "sales_cagr": 19.3,
+   "profit_cagr": 72.52,
+   "operating_margin": 7.13,
+   "return_1y": 337.82,
+   "ret_3m": 39.93,
+   "ret_6m": 199.08,
+   "pct_from_high": 11.47,
+   "sector": "Chemicals",
+   "market_cap_text": "1,712",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Explosives",
+   "ttm_net_profit": 30.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 55.98,
+   "pe_stored_vs_ttm_pct": 0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "544369",
+   "isin": "INE13VU01016",
+   "name": "Beezaasan Explotech Ltd",
+   "market_cap": 1606.09,
+   "pe": 101.57,
+   "pb": 14.03,
+   "roe": 13.82,
+   "roce": 17.74,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.25,
+   "sales_cagr": -1.59,
+   "profit_cagr": 1.14,
+   "operating_margin": 8.37,
+   "return_1y": 303.85,
+   "ret_3m": 66.57,
+   "ret_6m": 224.79,
+   "pct_from_high": 0.0,
+   "sector": "Chemicals",
+   "market_cap_text": "1,606",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Explosives",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "GOCLCORP",
+   "isin": "INE077F01035",
+   "name": "GOCL Corporation Ltd",
+   "market_cap": 1538.24,
+   "pe": 5.44,
+   "pb": 0.49,
+   "roe": 8.9,
+   "roce": 11.19,
+   "dividend_yield": 9.67,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -52.78,
+   "profit_cagr": 80.83,
+   "operating_margin": 87.08,
+   "return_1y": -1.63,
+   "ret_3m": -29.93,
+   "ret_6m": -24.58,
+   "pct_from_high": 32.76,
+   "sector": "Explosives",
+   "market_cap_text": "1,538",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Explosives",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "SOLARINDS",
+   "name": "Solar Industries India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2082.2,
+    2548.3,
+    3052.8,
+    3668.2,
+    3518.9
+   ],
+   "operating_profit": [
+    552.8,
+    708.2,
+    826.0,
+    1015.2,
+    1005.8
+   ],
+   "net_profit": [
+    345.0,
+    446.2,
+    547.6,
+    652.5,
+    617.0
+   ],
+   "other_income": [
+    29.2,
+    25.1,
+    44.5,
+    8.5,
+    15.4
+   ],
+   "total_income": [
+    2111.4,
+    2573.4,
+    3097.2,
+    3676.7,
+    3534.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 69.0,
+   "revenue_qoq_pct": -4.1,
+   "net_profit_yoy_pct": 78.9,
+   "op_margin_pct": [
+    26.5,
+    27.8,
+    27.1,
+    27.7,
+    28.6
+   ],
+   "revenue_text": [
+    "2,082",
+    "2,548",
+    "3,053",
+    "3,668",
+    "3,519"
+   ],
+   "net_profit_text": [
+    "345",
+    "446",
+    "548",
+    "653",
+    "617"
+   ],
+   "other_income_text": [
+    "29",
+    "25",
+    "44",
+    "9",
+    "15"
+   ],
+   "total_income_text": [
+    "2,111",
+    "2,573",
+    "3,097",
+    "3,677",
+    "3,534"
+   ],
+   "total_income_yoy_pct": 67.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3948,
+    6923,
+    6070,
+    7540,
+    9838
+   ],
+   "net_profit_yearly": [
+    441,
+    757,
+    875,
+    1209,
+    1678
+   ],
+   "operating_profit_yearly": [
+    747,
+    1289,
+    1369,
+    1960,
+    2622
+   ],
+   "op_margin_yearly_pct": [
+    18.9,
+    18.6,
+    22.6,
+    26.0,
+    26.7
+   ],
+   "revenue_cagr_4y_pct": 25.6,
+   "ttm_net_profit": 2263.45,
+   "pe_ttm": 79.6
+  },
+  {
+   "symbol": "PREMEXPLN",
+   "name": "Premier Explosives Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    75.6,
+    81.4,
+    89.2,
+    102.6,
+    145.3
+   ],
+   "operating_profit": [
+    6.5,
+    11.7,
+    -0.4,
+    5.9,
+    17.2
+   ],
+   "net_profit": [
+    17.8,
+    6.1,
+    6.6,
+    3.1,
+    12.0
+   ],
+   "other_income": [
+    23.1,
+    0.4,
+    12.8,
+    1.8,
+    2.5
+   ],
+   "total_income": [
+    98.6,
+    81.8,
+    102.0,
+    104.3,
+    147.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 92.2,
+   "revenue_qoq_pct": 41.7,
+   "net_profit_yoy_pct": -32.6,
+   "op_margin_pct": [
+    8.6,
+    14.3,
+    -0.4,
+    5.7,
+    11.9
+   ],
+   "revenue_text": [
+    "76",
+    "81",
+    "89",
+    "103",
+    "145"
+   ],
+   "net_profit_text": [
+    "18",
+    "6",
+    "7",
+    "3",
+    "12"
+   ],
+   "other_income_text": [
+    "23",
+    "0",
+    "13",
+    "2",
+    "3"
+   ],
+   "total_income_text": [
+    "99",
+    "82",
+    "102",
+    "104",
+    "148"
+   ],
+   "total_income_yoy_pct": 49.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    199,
+    202,
+    272,
+    417,
+    388
+   ],
+   "net_profit_yearly": [
+    5,
+    7,
+    28,
+    29,
+    46
+   ],
+   "operating_profit_yearly": [
+    21,
+    26,
+    58,
+    58,
+    39
+   ],
+   "op_margin_yearly_pct": [
+    10.5,
+    12.8,
+    21.5,
+    13.9,
+    9.9
+   ],
+   "revenue_cagr_4y_pct": 18.2,
+   "ttm_net_profit": 27.72,
+   "pe_ttm": 106.73
+  },
+  {
+   "symbol": "506528",
+   "name": "Keltech Energies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    117.3,
+    128.2,
+    143.1,
+    183.3,
+    160.5
+   ],
+   "operating_profit": [
+    8.2,
+    9.4,
+    10.7,
+    13.8,
+    13.1
+   ],
+   "net_profit": [
+    6.2,
+    5.8,
+    8.4,
+    8.1,
+    8.2
+   ],
+   "other_income": [
+    2.9,
+    1.4,
+    1.1,
+    1.4,
+    2.1
+   ],
+   "total_income": [
+    120.2,
+    129.6,
+    144.2,
+    184.6,
+    162.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 36.9,
+   "revenue_qoq_pct": -12.4,
+   "net_profit_yoy_pct": 33.1,
+   "op_margin_pct": [
+    7.0,
+    7.4,
+    7.4,
+    7.5,
+    8.2
+   ],
+   "revenue_text": [
+    "117",
+    "128",
+    "143",
+    "183",
+    "161"
+   ],
+   "net_profit_text": [
+    "6",
+    "6",
+    "8",
+    "8",
+    "8"
+   ],
+   "other_income_text": [
+    "3",
+    "1",
+    "1",
+    "1",
+    "2"
+   ],
+   "total_income_text": [
+    "120",
+    "130",
+    "144",
+    "185",
+    "163"
+   ],
+   "total_income_yoy_pct": 35.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    355,
+    563,
+    449,
+    488,
+    532
+   ],
+   "net_profit_yearly": [
+    7,
+    12,
+    19,
+    25,
+    29
+   ],
+   "operating_profit_yearly": [
+    16,
+    26,
+    32,
+    36,
+    41
+   ],
+   "op_margin_yearly_pct": [
+    4.4,
+    4.6,
+    7.2,
+    7.4,
+    7.7
+   ],
+   "revenue_cagr_4y_pct": 10.6,
+   "ttm_net_profit": 30.58,
+   "pe_ttm": 55.98
+  },
+  {
+   "symbol": "544369",
+   "name": "Beezaasan Explotech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GOCLCORP",
+   "name": "GOCL Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "5 listed companies; FinLit covers 1, worth ₹1.81 lakh Cr. Solar Industries' revenue rose 69% and profit +78.9% in Jul–Sep 2026, led by defence. The median stock trades at 80.6× earnings and is up 61% in a year.",
+     "text": "Companies 5 1 with full data Total market value ₹1.81 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +78.9% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 80.6× Companies with a profit Median 1-year move +61.4% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Solar Industries' profit rose 79% on defence and international sales; its order book stood at ₹20,178 Cr.",
+     "text": "3 Nov Solar Industries : revenue ₹3,519 Cr (+69%); profit ₹617 Cr (+79%); margin 28.5% against 26.5%; order book i ₹20,178 Cr, of which defence ₹17,568 Cr. 3 Nov Defence sales more than doubled in Apr–Sep (+109%); the company expects to beat its FY27 guidance. Nov Premier Explosives : revenue +92.2%, profit −32.6% (FinLit). 20 Nov Coal output, the biggest user of mining explosives, rose 23.1% in October. Office of the Economic Adviser"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of industrial explosives for mining and construction, and of ammunition, rockets and drones for defence.",
+     "text": "Solar Industries makes bulk and packaged explosives and detonators for coal and mineral mines and infrastructure, sells abroad, and makes defence products such as ammunition, rocket propellants and drones. Premier Explosives makes explosives and defence and space products. Explosives are licensed by PESO; ammonium nitrate i is the main raw material. Who does what Company What it does Solar Industries India Explosives, ammunition, drones"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Solar Industries is the only company here with FinLit data, so the table below sets out its figures, with Premier Explosives for comparison.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Explosives and defence Solar Industries India ₹1.81 lakh Cr +69.0% ₹617 Cr +78.9% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Solar Industries in numbers Measure Jul–Sep 2026 Change What it shows Reported Revenue ₹3,519 Cr +69% Domestic, international, defence 3 Nov Profit ₹617 Cr +79% Margin 28.5% (26.5%) 3 Nov Order book i ₹20,178 Cr – At 30 Sep 2026 3 Nov Defence orders ₹17,568 Cr – Most of the order book 3 Nov Coal India and Singareni orders ₹2,610 Cr – Mining explosives 3 Nov Defence sales, Apr–Sep – +109% More than doubled 3 Nov Premier Explosives Revenue +92.2% Profit −32.6% Explosives, defence and space; no sub-industry in FinLit FinLit Sources: Solar Industries results, Jul–Sep 2026, on NSE ; FinLit for Premier Explosives."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Coal output rose 23.1% in October 2026, and Solar's defence orders stood at ₹17,568 Cr.",
+     "text": "Measure Latest Period What it tells you Coal output, core index +23.1% Oct 2026 Mining explosives demand Iron ore output +26.4% Oct 2026 Mining activity Cement output +15.4% Oct 2026 Limestone mining, construction Solar order book i ₹20,178 Cr 30 Sep 2026 Visibility Coal India and Singareni orders ₹2,610 Cr 30 Sep 2026 Mining contracts Sources: Office of the Economic Adviser , core industries, October 2026; Solar Industries, 3 Nov 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Explosives makers earn on volumes supplied to mines; defence orders bring larger, longer contracts at higher margins. Operating margin was 28.6% against 26.5%.",
+     "text": "Mining volumes. Coal and mineral output set demand. Mining contracts. Orders from Coal India and Singareni. Defence. Ammunition, propellants and drones under long contracts; the order book i gives visibility. Costs. Ammonium nitrate i prices drive raw-material costs."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an explosives and defence company",
+     "lead": "Read the order book and the defence share first, then mining volumes and costs.",
+     "text": "Check What it tells you Order book i Visibility Defence share of sales Margin mix Coal output Mining demand Ammonium nitrate prices i Main raw material Working capital Defence payments can be slow Median P/E here is 80.6×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 11.4% below its high and moved −10.1% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −11.4% Latest price Median 3-month move −10.1% Weekly closes Value-weighted 3 months −10.1% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can defence keep growing this fast? Defence sales rose 109% in Apr–Sep, and defence orders stand at ₹17,568 Cr.",
+     "text": "Supporting Pressuring Defence orders ₹17,568 Cr Defence orders arrive unevenly Coal output +23.1% Raw-material costs International sales Delivering large contracts on time What would answer it: defence revenue and new orders in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 69.0% and net profit rose 78.9%. Profit grew at 1 of 1; the median company's sales grew 69.0%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +69.0% ₹3,519 Cr combined Operating profit +81.9% Margin 28.6% (was 26.5%) Net profit +78.9% ₹617 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Solar Industries India ₹3,519 Cr +69.0% +81.9% 28.6% ₹617 Cr +78.9% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Solar Industries India is the largest at ₹1.81 lakh Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Solar Industries India Explosives, ammunition, drones 1,81,387 80.6× 29.5% +69.0% +61.4% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 6.1% (−0.98 pts in a year) and domestic institutions 13.6% (+0.66 pts); promoters hold 73.2%.",
+     "text": "Foreign institutions 6.1% −0.98 pts in a year Domestic institutions 13.6% +0.66 pts in a year Promoters 73.2% 0.00 pts in a year Company Promoter Change Foreign Change Domestic Change Solar Industries India 73.15% 0.00 pts 6.13% −0.98 pts 13.55% +0.66 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "PESO licenses explosives; the Ministry of Defence buys and approves defence exports.",
+     "text": "Rule What it does Source Explosives licensing Manufacture, storage and transport rules. PESO Defence procurement Buying from Indian makers. Ministry of Defence Defence exports Export authorisations. Department of Defence Production Coal Output plans for Coal India and others. Ministry of Coal"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Uneven defence orders, raw-material prices and plant safety would show first.",
+     "text": "Risk The number that would show it early Defence order timing Order inflow Ammonium nitrate prices Margins Plant safety Incidents and shutdowns Export approvals International sales"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 5 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did Solar Industries' profit rise 79%? Revenue rose 69%, led by defence and international sales, and the margin widened to 28.5%. How big is Solar's order book? ₹20,178 Cr at 30 Sep 2026, of which ₹17,568 Cr is defence. What else does Solar make? Besides explosives, ammunition, rocket propellants and drones for defence."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Office of the Economic Adviser : core industries, October 2026 PESO Ministry of Defence Solar Industries, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +69.0%, profit +78.9%. Source: FinLit. Solar Industries. Profit +79%; order book ₹20,178 Cr. Source: Solar Industries. Defence. Apr–Sep defence sales +109%. Source: Solar Industries. Mining. Coal output +23.1% in October. Source: Office of the Economic Adviser. Valuation. Median P/E 80.6×; median one-year return +61.4%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +69.0%, operating profit +81.9%, net profit +78.9% on a year earlier, across 1 companies; operating margin 28.6% against 26.5%.",
+     "text": "Revenue ₹3,519 Cr +69.0% YoY Operating profit ₹1,006 Cr +81.9% YoY Operating margin 28.6% was 26.5% Net profit ₹617 Cr +78.9% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −4.1% and operating profit −0.9%. FinLit quarterly results data. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 80.6×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Solar Industries India 1,81,387 80.6× 23.76× 50.0× 29.5% 33.0% 0.22 26.6% 31.4% +61.4% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹9,838 Cr of annual revenue. Solar Industries India sells the most (100%).",
+     "text": "Solar Industries is the largest listed explosives maker; Premier Explosives is much smaller. In defence, both compete with state-owned Munitions India and private makers. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Solar Industries India 9,838 100.0% 1,678 17.1% 33.0% 31.4% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 79%: defence, mining and exports drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Defence Ammunition, drones Apr–Sep sales +109% Mining Coal and minerals Coal output +23.1% Exports International explosives Growing Infrastructure Tunnels, roads Cement output +15.4%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Solar Industries expects to beat its FY27 guidance.",
+     "text": "Company What management said When Solar Industries Revenue ₹3,519 Cr (+69%); profit ₹617 Cr (+79%); order book ₹20,178 Cr; expects to beat FY27 guidance. Results, 3 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 80.6×, median P/B 23.76×, median EV/EBITDA 50.0×. Lowest P/B: Solar Industries India (23.76×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Solar Industries India 80.6× 23.76× 50.0× 0.05% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 6.1% (−0.98 pts in a year) and domestic institutions 13.6% (+0.66 pts); promoters hold 73.2%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Solar Industries India 73.15% 0.00 pts 6.13% −0.98 pts 13.55% +0.66 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Solar Industries India holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Solar Industries India 1,81,387 100.0% ₹9,838 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −10.1%; over a year +61.4%, against +61.4% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Solar Industries India +5.7% −10.1% +61.4% −11.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Solar Industries India ₹1,81,387 Cr Explosives, ammunition, drones Jul–Sep 2026: revenue ₹3,519 Cr ( +69.0% ), operating profit ₹1,006 Cr ( +81.9% ), net profit ₹617 Cr ( +78.9% ). P/E 80.6×, ROE 29.5%, debt/equity 0.22, 1 year +61.4% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Uneven defence orders, raw-material prices and plant safety would show first.",
+     "text": "Risk Most exposed Why Defence order timing Companies here Order inflow Ammonium nitrate prices Companies here Margins Plant safety Companies here Incidents and shutdowns Export approvals Companies here International sales"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Defence orders give visibility; delivery timing and costs decide each quarter.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Defence Order book Uneven timing Defence revenue Mining explosives Coal output Raw-material prices Volumes Exports New markets Approvals International sales Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; core-sector data monthly.",
+     "text": "Monthly Core industries · Office of the Economic Adviser Coal output. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did Solar Industries' profit rise 79%? Revenue rose 69%, led by defence and international sales, and the margin widened to 28.5%. How big is Solar's order book? ₹20,178 Cr at 30 Sep 2026, of which ₹17,568 Cr is defence. What else does Solar make? Besides explosives, ammunition, rocket propellants and drones for defence."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Order book The value of orders won but not yet delivered. Ammonium nitrate The main raw material for mining explosives; its price drives explosives makers' costs."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 5 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Office of the Economic Adviser : core industries, October 2026 PESO Ministry of Defence Solar Industries, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

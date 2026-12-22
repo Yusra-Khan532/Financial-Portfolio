@@ -75,3 +75,21 @@ export function foot(cells: readonly Cell[]): { up: number; down: number; flat: 
   const b = breadth(cells);
   return { up: b.up, down: b.down, flat: b.flat, none: b.none, move: b.weighted };
 }
+
+/** Task #748 rework (17 Dec 2026, the pack's fitHeat, 04 §11): as many columns as fit at the minimum tile width, then that count or one fewer,
+ *  whichever leaves the last row fuller (a full last row wins). Live's CSS auto-fill gave 11 tiles of 100 px at 1440, cutting 15 Nifty 50 tickers. */
+export function heatCols(width: number, n: number, min: number, gap: number): number {
+  const mx = Math.max(2, Math.floor((width + gap) / (min + gap)));
+  let best = mx, bestR = Infinity;
+  // one fewer only while 3 or more remain (2 a row on a phone is 25 rows)
+  for (let c = mx; c >= Math.max(Math.min(3, mx), mx - 1); c--) { const r = n % c ? c - (n % c) : 0; if (r < bestR) { bestR = r; best = c; } if (!r) break; }
+  return best;
+}
+/** The minimum tile width (01 §11): 98 px desktop / 64 px phone; Compact 86 / 58. */
+export const heatMin = (phone: boolean, compact: boolean) => (phone ? (compact ? 58 : 64) : compact ? 86 : 98);
+/** Task #748 (the 06 rerun of 18 Dec 2026): the width the widest name needs, so no ticker is cut. Compact's 58 and 86 px tiles cut ten-letter tickers
+ *  ("BHAR…", "POWE…", 30 of the Nifty 50 at 390 px). Each name needs its own text width and the tile's side padding; the held dot stays in the
+ *  tile's corner, as the preview has it. The grid then uses the larger of this and heatMin. */
+export function heatNeed(widths: readonly number[], padL: number, padR: number): number {
+  return widths.length ? Math.ceil(Math.max(...widths) + padL + padR) : 0;
+}

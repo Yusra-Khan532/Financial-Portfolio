@@ -1,0 +1,39 @@
+/* Task #660 part S (the 13 Dec v2 pack, rows 32-2, 32-ph2, 32-g1): the ETF list (/etfs). Scoped to the list (.etf-list); tokens only, light and dark. */
+.etf-list .etf-table thead .etf-hsh { display: none; }
+
+@media (max-width: 640px) {
+  /* 32-2 / 32-ph2: headings on one line. "Price vs NAV" and "Traded a day" took three lines and "Expense ratio" two; the phone shows "vs NAV", "Traded"
+     and "Expense", the full name kept in the heading for screen readers (drawn off screen) */
+  .etf-list .etf-table thead .etf-hl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .etf-list .etf-table thead .etf-hsh { display: inline; }
+  .etf-list .etf-table thead th.num, .etf-list .etf-table thead .etf-sort { white-space: nowrap; }
+  /* compact rows (73-116 px, median 99): the symbol and the price share one line under the name, and a long name takes two lines at most (whole in
+     its hover title and on the ETF's page) */
+  .etf-list .etf-table .etf-sub { flex-wrap: nowrap; }
+  .etf-list .etf-table .etf-name a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* 32-g1: the floating Tools button (bottom right, 48 px) covered "Next 40 →" at the right end of the pager when the page scrolled up. The two buttons
+     sit centred with the count under them, so the pager ends left of the Tools button's lane */
+  .etf-list .etf-pager { justify-content: center; column-gap: 12px; row-gap: 6px; }
+  .etf-list .etf-pager > span { order: 3; flex-basis: 100%; text-align: center; }
+}
+
+/* Task #660 (SW-21, the 13 Dec v2 pack: "default columns fit the page width on a 1440 px desktop; wrap long text cells to two lines"): at 1440 the
+   default columns were 1,319 px in the 1,202 px card (117 px sideways), held wide by one-line headings ("Price vs NAV", "Traded a day"), a long
+   category and the reason under a dash ("Under 5 years (not available)"). Those three may take a second line; the figures stay on one. */
+@media (min-width: 1100px) {
+  .etf-list .etf-table thead th { white-space: normal; }
+  .etf-list .etf-table td.etf-c-category { white-space: normal; }
+  .etf-list .etf-table .etf-bwhy { white-space: normal; max-width: 9em; }
+}
+/* Task #660 (SW-6): on a phone the sort buttons were 14-19 px tall (their tap area 37-40 px); a transparent tap area 15 px above and below (44 px), the look unchanged.
+   The heading row is 44 px at least, so the tap area stays inside it. */
+@media (max-width: 640px) {
+  :root .etf-list .etf-table thead tr:last-child > th { height: 44px; }
+  .etf-list .etf-table thead .etf-sort { position: relative; }
+  .etf-list .etf-table thead .etf-sort::after { content: ""; position: absolute; inset: -15px -4px; }
+  /* 18 Dec live check: a 14 px button plus 15 px each way is exactly the 44 px row, so the table's scroll box (above) and the row edge cut it at a
+     sub-pixel offset: 41-43 px of real tap on five of the six headings. The row is 48 px and the tap area 16 px each way (46 px), whole inside it. */
+  :root .etf-list .etf-table thead tr:last-child > th { height: 48px; }
+  .etf-list .etf-table thead .etf-sort::after { inset: -16px -4px; }
+}

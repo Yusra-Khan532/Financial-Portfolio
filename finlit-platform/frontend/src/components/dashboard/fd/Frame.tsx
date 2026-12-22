@@ -3,20 +3,22 @@
 // Compact / Detailed, Customise, the tour and Setup), Today in five figures, the sticky numbered section bar, the first-visit tour and the
 // before-the-open strip. Each figure says where it is from and when; a figure that is not there yet says why. Describes; never advises.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Icon } from "../../../lib/icons";
 import { apiGet } from "../../../lib/api";
-import { useIndices } from "../../../lib/indices";
+import { useIndexCloses as useIndexClosesShared } from "../../../lib/fdMarket";
+import { isLive, useIndices } from "../../../lib/indices";
 import { useFlows } from "../../../lib/flows";
 import { inr } from "../../../lib/flowsMath";
 import { useIpos } from "../../../lib/ipo";
-import { useFeed, who } from "../../../lib/feed";
+import { feedKey, useFeed, who } from "../../../lib/feed";
 import type { WorldRow } from "../../../lib/worldRows";
 import { useUniverse } from "../../../lib/screener";
 import { MINUS, nf } from "../../../lib/format";
 import { istToday } from "../../../lib/dashboard";
 import { FD_BY, FD_OWN_NAME, FD_PEOPLE, FD_PERSON_IDS, FD_TOUR, type FdId, type FdLayout, type FdPerson } from "../../../lib/fdLayout";
 import { FdInfo } from "./Kit";
+import { Waiting } from "../../LoadState";   // task #660 (01-1): a tile's waiting line says when it is slow and offers Retry, as the boxes do
 
 const sign = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "");
 const pct = (v: number | null | undefined) => (v == null ? MINUS : sign(v) + nf(Math.abs(v), 2) + "%");
@@ -49,15 +51,15 @@ export function useFdSize(): [(el: HTMLElement | null) => void, "s" | "m" | "l"]
 /** Task #748: the two-row top box. Row 1: the greeting and the market pill; Layout, Compact | Detailed and Customise in one group, all 34 px tall.
  *  Row 2, under a fine line: "Tue, 15 Dec · Live 10:25 IST · 114 shares · 7 funds · 4 ETFs · 2 followed" (numbers bold), the 30-second tour and the
  *  setup chip. On a phone the date and "followed" are dropped (fd.css). */
-export function FdHead({ greeting, line, open, layout, onPerson, onDensity, onCustomise, onTour, setup }: {
-  greeting: string; /** the parts of row 2, each `{ b, t }`: b in bold, then t */ line: { b?: string | number; t: string }[]; open: boolean | null; layout: FdLayout;
+export function FdHead({ greeting, name, line, open, layout, onPerson, onDensity, onCustomise, onTour, setup }: {
+  greeting: string; /** the member's first name: after the greeting on wide screens; a phone shows the greeting alone (pack 01 §1.3) */ name?: string | null; /** the parts of row 2, each `{ b, t }`: b in bold, then t */ line: { b?: string | number; t: string }[]; open: boolean | null; layout: FdLayout;
   onPerson: (k: FdPerson | "own") => void; onDensity: (d: FdLayout["density"]) => void; onCustomise: () => void; onTour: () => void; setup: ReactNode;
 }) {
   return (
     <header className="fd-head" id="fd-head">
       <div className="fd-h-top">
         <div className="fd-h-title">
-          <h1 className="ui-title fd-serif">{greeting}</h1>
+          <h1 className="ui-title fd-serif">{greeting}{name && <span className="fd-h-nm">, {name}</span>}</h1>
           {open != null && <span className={"fd-open" + (open ? "" : " closed")}><i aria-hidden="true" />{open ? "Market open" : "Market closed"}</span>}
         </div>
         <div className="fd-tools">
@@ -133,10 +135,8 @@ function Tile({ to, label, value, sub, art, info, hide, on }: { to: FdId; label:
   );
 }
 
-type CloseRow = { d: string; c: number };
 /** The index's daily closes (FinLit's own, /api/indices/{code}/history). */
-export const useIndexCloses = (code: string) =>
-  useQuery({ queryKey: ["index-closes", code], queryFn: () => apiGet<{ rows: CloseRow[] }>(`/api/indices/${encodeURIComponent(code)}/history`).then((r) => r.rows), staleTime: 600_000, retry: 1 });
+export const useIndexCloses = (code: string) => useIndexClosesShared(code);   // task #748 rework: the chart's own query, asked once (lib/fdMarket)
 
 /** The money tile reads section 01's own figures and the alerts tile section 02's own counts, so a tile and its section never disagree. */
 export type TileMoney = { today: number | null; todayPct: number | null; rose: number; shares: number; known: number; loading: boolean; /** the total of every holding */ total?: number | null;
@@ -160,15 +160,19 @@ export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
 }) {
   const idx = useIndices(), f = useFlows().data, ipos = useIpos().data;
   const today = istToday();
-  const res = useFeed("result", { symbols: follow, scoped: true, limit: 40, upcoming: true });
-  const resAll = useFeed("result", { limit: 40, upcoming: true });
+  const resMine = { symbols: follow, scoped: true, limit: 40, upcoming: true }, resAny = { limit: 40, upcoming: true };
+  const res = useFeed("result", resMine);
+  const resAll = useFeed("result", resAny);
+  // task #660 (01-1): Retry asks again even while the first request still hangs (a refetch alone would wait on that request: there is no data yet)
+  const qc = useQueryClient();
+  const askResults = async () => { for (const o of [resMine, resAny]) await qc.cancelQueries({ queryKey: feedKey("result", o), exact: true }); await Promise.all([res.refetch(), resAll.refetch()]); };
   const closes = useIndexCloses("NIF50").data;
   const breadth = useBreadthFromUniverse();
   // 1. your money today: section 01's total row, and how many of your shares are up
   const money = m.today != null ? <><span className={tone(m.today)}>{rupees(m.today)}</span> <small className={tone(m.today)}>{m.todayPct != null ? pct(m.todayPct) : ""}</small></> : MINUS;
   // 2. the Nifty 50: live (or the close it shows), its last closes and the whole market's up and down counts
   const n50 = idx.data?.items?.find((r) => r.code === "NIF50");
-  const asOf = idx.data?.asOf ?? null, live = !!idx.data?.marketOpen;
+  const asOf = n50?.date ?? idx.data?.asOf ?? null, live = isLive(idx.data, n50);   // task #748 rework: yesterday's close is never labelled live
   const last = [...(closes || []).slice(-20).map((r) => r.c), ...(n50?.close != null && live ? [n50.close] : [])];
   // 4. results today (yours first, then the whole market) and IPOs closing today
   const todayRes = (list: typeof res.data) => (list || []).filter((i) => i.date === today);
@@ -176,7 +180,7 @@ export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
   const open = (ipos || []).filter((i) => i.status === "open"), closing = open.filter((i) => i.closeDate === today);
   const resValue = mineRes.length ? `${mineRes.length} of your ${mineRes.length === 1 ? "companies reports" : "companies report"} today` : closing.length ? `IPO closing today: ${closing.length}`
     : open.length ? `IPO open now: ${open.length}` : anyRes.length ? `${anyRes.length} results today` : ipos ? "No results or IPO today" : MINUS;
-  const resSub = res.isLoading ? "Loading results…" : mineRes.length ? mineRes.slice(0, 2).map(who).join(" · ") + (mineRes.length > 2 ? ` · ${mineRes.length - 2} more` : "")
+  const resSub = res.isLoading ? <Waiting as="span" retry={askResults}>Loading results…</Waiting> : mineRes.length ? mineRes.slice(0, 2).map(who).join(" · ") + (mineRes.length > 2 ? ` · ${mineRes.length - 2} more` : "")
     : follow.length ? "No results from your stocks today" : anyRes.length ? `${anyRes.length} in the whole market` : "No results today";
   // 5. FII and DII on the latest day with a figure, how long each has bought or sold, and the last 12 sessions of FII
   const l = f?.latest, rf = f?.streaks?.fii, rd = f?.streaks?.dii, bars = (f?.days || []).slice(-12).map((d) => d.fii?.net ?? 0);
@@ -186,13 +190,13 @@ export function FiveFigures({ money: m, alerts: al, follow, shown, onGo }: {
     <div className="fd-brief-w">
       <span className="fd-bh">Today in five figures</span>
       <nav className="fd-brief" id="fd-five" aria-label="Today in five figures">
-        {shown("money") && <Tile to="money" on={onGo} hide label="Your money today" value={money} sub={moneySub(m)}
+        {shown("money") && <Tile to="money" on={onGo} hide label="Your money today" value={money} sub={m.loading && moneySub(m) === "Loading prices…" ? <Waiting as="span">Loading prices…</Waiting> : moneySub(m)}
           info={<FdInfo about="Your money today" text={`Shares and ETFs at live prices; funds at the NAV of ${m.navOn ?? "their latest day"}.`} />} />}
         {shown("market") && <Tile to="market" on={onGo} label={live ? "Nifty 50 · live" : `Nifty 50${asOf ? " · close of " + dm(asOf) : ""}`} art={<Spark v={last} />}
           value={n50?.close != null ? <>{nf(n50.close, 2)} <small className={tone(n50.changePct)}>{pct(n50.changePct)}</small></> : MINUS}
-          sub={breadth ? <>Whole market: {breadth.up.toLocaleString("en-IN")} up · {breadth.dn.toLocaleString("en-IN")} down</> : idx.isLoading ? "Loading…" : "Not in today's index feed"} />}
+          sub={breadth ? <>Whole market: {breadth.up.toLocaleString("en-IN")} up · {breadth.dn.toLocaleString("en-IN")} down</> : idx.isLoading ? <Waiting as="span" retry={() => idx.refetch()}>Loading…</Waiting> : "Not in today's index feed"} />}
         {shown("alerts") && <Tile to="alerts" on={onGo} label="Alerts" value={al.ready && !al.failed ? `${al.nNew} new` : MINUS}
-          sub={!al.ready ? "Loading…" : al.failed ? "Could not be loaded" : `${al.month} this month · ${al.own} set by you`} />}
+          sub={!al.ready ? <Waiting as="span">Loading…</Waiting> : al.failed ? "Could not be loaded" : `${al.month} this month · ${al.own} set by you`} />}
         {shown("news") && <Tile to="news" on={onGo} label="Results and IPO" value={resValue} sub={resSub} />}
         {shown("flows") && <Tile to="flows" on={onGo} label={`FII · DII${l ? " · " + dm(l.d) : ""}`} art={<Bars v={bars} />}
           value={l ? <><span className={tone(l.fii.net)}>{crore(l.fii.net).replace(/ Cr$/, "")}</span> · <span className={tone(l.dii?.net)}>{crore(l.dii?.net).replace(/ Cr$/, "")}</span> <small className="fd-fa">Cr</small></> : MINUS}

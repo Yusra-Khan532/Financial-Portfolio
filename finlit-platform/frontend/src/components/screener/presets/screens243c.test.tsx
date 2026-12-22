@@ -50,8 +50,8 @@ describe("a new screen", () => {
     render(<Card p={p} group={g} on={false} planName="Gold" onPick={() => {}} />);
     const btn = screen.getByRole("button");
     expect(btn.querySelector(".rms-m")).toBeNull();
-    expect(btn.querySelector(".rms-new")!.textContent).toBe("NEW");
-    expect(btn.querySelector(".rms-t")!.textContent).toBe("Promoter buying, sound ratingNEW");
+    expect(btn.querySelector(".rms-new")!.textContent).toBe("New");   // task #659 (fault 35): sentence case
+    expect(btn.querySelector(".rms-t")!.textContent).toBe("Promoter buying, sound ratingNew");
   });
   it("its only saved list shows the first-list pill, and Left the list says none yet", () => {
     const s = [{ date: "2026-11-19", count: 10, joined: null, left: null, prev: null, rulesUpdated: false, status: "first" as const, saved: true }];

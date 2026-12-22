@@ -9,6 +9,7 @@
 /* Corners, type, widths and controls. `:root[data-theme]` gives these the same weight as the older theme layers' blocks, and
    loading later makes them win (calm.css used to set --r-card: 16px here). */
 :root, :root[data-theme] {
+  --ui-wa-qr-bg: #fff;   /* Console > WhatsApp: a QR code is scanned only on white, in both themes (styles/whatsapp.css) */
   /* Task #508: every (i) button, wherever it is, reads clearly: the letter in the secondary text colour, the ring in the same colour at 72%
      (about 4.5:1 on the light site and 7:1 on the dark one, against 2.1:1 and 2.5:1 before). --muted changes with the theme, so these follow it. */
   --ui-info-ink: var(--muted);
@@ -26,7 +27,7 @@
   /* Type: the existing --fs-12 to --fs-40 scale (typescale.css) stays, and --fs-page-title stays there too (32px, 28px on a phone).
      One size is added for marketing titles. */
   --ui-fs-64: 64px;  --ui-lh-64: 68px;
-  --ui-fs-title-read: var(--fs-40);          /* legal, glossary, learn, blog, FAQ */
+  --ui-fs-title-read: var(--fs-32);          /* legal, glossary, learn, blog, FAQ; task #660 (SW-11, the 13 Dec v2 pack: "H1 32/500 serif") was 40 */
   --ui-fs-title-marketing: var(--ui-fs-64);  /* home, about, plans, services */
   --ui-fs-h2: var(--fs-24);
   --ui-fs-h2-marketing: var(--fs-40);
@@ -364,12 +365,12 @@
    countdown line 2) are read only through --r-card, --r-ctl and --ui-r-mark on its own parts, as --ui-r-logo above. */
 :root {
   --ui-fli-bg-l: #f7f3ea; --ui-fli-glow-l: rgba(201, 162, 78, .30); --ui-fli-sheen-l: #e9c977;
-  --ui-fli-1-l: #4FAE7F; --ui-fli-2-l: #2B8A5E; --ui-fli-3-l: #1F6B49; --ui-fli-a-l: #C9A24E; --ui-fli-t-l: #1C1A15; --ui-fli-v-l: #1F6B49;
+  --ui-fli-1-l: #8EDDB4; --ui-fli-2-l: #52AF80; --ui-fli-3-l: #2E8B5E; --ui-fli-a-l: #C9A24E; --ui-fli-t-l: #0C2A1F; --ui-fli-v-l: #2E8B5E;   /* task #900: the logo PNGs' colours */
   --ui-fli-bg-d: radial-gradient(90% 70% at 70% 10%, rgba(93, 153, 127, .28), rgba(23, 49, 37, 0) 70%), #173125; --ui-fli-glow-d: rgba(212, 178, 106, .34); --ui-fli-sheen-d: #fff3cf;
-  --ui-fli-1-d: #8EDDB2; --ui-fli-2-d: #4FAE7F; --ui-fli-3-d: #2B8A5E; --ui-fli-a-d: #D4B26A; --ui-fli-t-d: #F3EEE2; --ui-fli-v-d: #8EDDB2;
+  --ui-fli-1-d: #8EDDB4; --ui-fli-2-d: #52AF80; --ui-fli-3-d: #2E8B5E; --ui-fli-a-d: #D4B26A; --ui-fli-t-d: #F3EFE4; --ui-fli-v-d: #8EDDB4;
   --ui-fli-comet: #fff5d6;
   --ui-fls-gold: #e2c27a; --ui-fls-ink: #f6f1e4; --ui-fls-mute: #c3cfc6; --ui-fls-btn-ink: #1d1608;
-  --ui-fls-m1: #8EDDB2; --ui-fls-m2: #4FAE7F; --ui-fls-m3: #2B8A5E; --ui-fls-ma: #E2C27A;
+  --ui-fls-m1: #8EDDB4; --ui-fls-m2: #52AF80; --ui-fls-m3: #2E8B5E; --ui-fls-ma: #D4B26A;   /* task #900: the dark logo PNG's mark */
   --ui-fls-card: radial-gradient(120% 140% at 0% 0%, rgba(226, 194, 122, .16), rgba(226, 194, 122, 0) 46%) padding-box, linear-gradient(160deg, #18352a 0%, #0e1f17 62%, #0b1812 100%) padding-box, linear-gradient(125deg, rgba(233, 201, 119, .95), rgba(233, 201, 119, .18) 38%, rgba(233, 201, 119, .1) 60%, rgba(233, 201, 119, .7)) border-box;
   --ui-fls-shadow: 0 30px 70px -18px rgba(6, 18, 12, .6), 0 10px 24px -10px rgba(6, 18, 12, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
   --ui-fls-sheen: linear-gradient(100deg, rgba(255, 240, 200, 0), rgba(255, 240, 200, .16), rgba(255, 240, 200, 0));
@@ -459,4 +460,61 @@
 :root[data-theme="dark"] { --ui-t726-bar-shadow: rgba(0, 0, 0, .35); }
 /* Task #532 (dev pack 44c): the type steps of the company report's top area that the scale above does not have (11, 11.5, 12.5, 15 and 17 px: the
    Prism box's chips, labels and pillar names, the compact component cards). Used only under .co-report (task532b.css). */
+/* Task #750 (global search panel, the search developer pack of 16 Dec 2026, reference/design_tokens.css): the panel's own colours, prefixed --ui-gsp-
+   so nothing else changes; light and dark values are the pack's, word for word. Used only by styles/gsp750.css (.gsp), which maps them to its
+   short local names (--surface, --ink...). The pack's 10.5 / 10 / 9.5 / 8.5 / 23 px sizes are added to the size scale for the same panel. */
+:root { --ui-fs-8-5: 8.5px; --ui-fs-9-5: 9.5px; --ui-fs-10: 10px; --ui-fs-10-5: 10.5px; --ui-fs-23: 23px; }
+:root, :root[data-theme="light"] {
+  --ui-gsp-bg: #f5f0e4; --ui-gsp-surface: #fdfbf6; --ui-gsp-surface-2: #efe8d7; --ui-gsp-soft: #f7f3ea; --ui-gsp-hover: #f6efe0; --ui-gsp-sel: #f1e6c8;
+  --ui-gsp-border: #ddd3bd; --ui-gsp-border-soft: #e9e1cf; --ui-gsp-border-strong: #b09d72;
+  --ui-gsp-ink: #1c1a15; --ui-gsp-ink-2: #4a463b; --ui-gsp-muted: #5f574a; --ui-gsp-faint: #6a6354;
+  --ui-gsp-gold: #7a5b16; --ui-gsp-gold-2: #c9a24e; --ui-gsp-gold-bg: #fbf0d4;
+  --ui-gsp-green: #1f6b49; --ui-gsp-green-2: #1f7a55; --ui-gsp-green-bg: #e8efe6;
+  --ui-gsp-red: #a12e26; --ui-gsp-red-2: #a12e26; --ui-gsp-red-bg: #fbe4e4;
+  --ui-gsp-amber: #8f5400; --ui-gsp-amber-bg: #fbeedd; --ui-gsp-teal: #12727a; --ui-gsp-teal-bg: #e2f0f0;
+  --ui-gsp-on-accent: #fff; --ui-gsp-mark: #f6e3a8; --ui-gsp-scrim: rgba(28, 24, 14, .42);
+  --ui-gsp-s-strong: #17583b; --ui-gsp-s-healthy: #1f6b49; --ui-gsp-s-average: #7a5b16; --ui-gsp-s-weak: #8f4a0e; --ui-gsp-s-poor: #a12e26;
+  --ui-gsp-shadow-lg: 0 24px 64px rgba(28, 26, 21, .22), 0 2px 6px rgba(28, 26, 21, .08);
+  --ui-gsp-lgL: 90%; --ui-gsp-lgT: 28%; --ui-gsp-lg-edge: rgba(0, 0, 0, .04); --ui-gsp-focus: #6d5bd0;
+  --ui-gsp-logo-tile: #fff;   /* a company logo's tile: white in both themes (pack 03), so a dark or transparent logo stays visible */
+  --ui-gsp-pri: #1c1a15; --ui-gsp-pri-ink: #fdfbf6; --ui-gsp-pri-hover: #34302a; --ui-gsp-tip: #1c1a15; --ui-gsp-tip-ink: #fdfbf6; --ui-gsp-on-strong: #fff;
+  --ui-gsp-act-shadow: rgba(0, 0, 0, .25); --ui-gsp-act-lift: 0 -10px 14px -12px rgba(0, 0, 0, .25);
+  --ui-gsp-tile-rest: 0 1px 2px rgba(28, 26, 21, .05); --ui-gsp-tile-lift: 0 12px 28px -10px rgba(28, 26, 21, .22);
+  --ui-gsp-tile-shadow: rgba(28, 26, 21, .05); --ui-gsp-tile-shadow-hover: rgba(28, 26, 21, .22);
+}
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  --ui-gsp-bg: #173125; --ui-gsp-surface: #0d1b15; --ui-gsp-surface-2: #14241d; --ui-gsp-soft: #14241d; --ui-gsp-hover: #172b22; --ui-gsp-sel: #20382d;
+  --ui-gsp-border: #254135; --ui-gsp-border-soft: #1f382d; --ui-gsp-border-strong: #39604f;
+  --ui-gsp-ink: #f3eee2; --ui-gsp-ink-2: #dce4de; --ui-gsp-muted: #c3d0c7; --ui-gsp-faint: #a6b8ad;
+  --ui-gsp-gold: #e8c46a; --ui-gsp-gold-2: #c6a76a; --ui-gsp-gold-bg: #2c2814;
+  --ui-gsp-green: #4ade80; --ui-gsp-green-2: #22764f; --ui-gsp-green-bg: #0f3a2a;
+  --ui-gsp-red: #fca5a5; --ui-gsp-red-2: #c2343d; --ui-gsp-red-bg: #4a1d24;
+  --ui-gsp-amber: #fdba74; --ui-gsp-amber-bg: #4a2a12; --ui-gsp-teal: #7cc7d2; --ui-gsp-teal-bg: #13343a;
+  --ui-gsp-on-accent: #0d1b15; --ui-gsp-mark: #5a4a1a; --ui-gsp-scrim: rgba(0, 0, 0, .62);
+  --ui-gsp-s-strong: #4ade80; --ui-gsp-s-healthy: #86d9a8; --ui-gsp-s-average: #e8c46a; --ui-gsp-s-weak: #fdba74; --ui-gsp-s-poor: #fca5a5;
+  --ui-gsp-shadow-lg: 0 24px 64px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .4);
+  --ui-gsp-lgL: 24%; --ui-gsp-lgT: 84%; --ui-gsp-lg-edge: rgba(255, 255, 255, .06); --ui-gsp-focus: #a78bfa;
+  --ui-gsp-logo-tile: #fff;
+  --ui-gsp-pri: #e8c46a; --ui-gsp-pri-ink: #1c1a15; --ui-gsp-pri-hover: #f2d58c; --ui-gsp-tip: #f3eee2; --ui-gsp-tip-ink: #0d1b15; --ui-gsp-on-strong: #fff;
+  --ui-gsp-act-shadow: rgba(0, 0, 0, .25); --ui-gsp-act-lift: 0 -10px 14px -12px rgba(0, 0, 0, .25);
+  --ui-gsp-tile-rest: 0 1px 2px rgba(0, 0, 0, .3); --ui-gsp-tile-lift: 0 14px 30px -12px rgba(0, 0, 0, .7);
+  --ui-gsp-tile-shadow: rgba(0, 0, 0, .3); --ui-gsp-tile-shadow-hover: rgba(0, 0, 0, .7);
+}
+/* Task #751 A2 (Chinmay Jain, 16 Dec 2026: "Make the top section slider (01 Score ... 09 Facts) dark in light mode"): the fund page's section bar takes,
+   in light mode only, the colours its own dark theme already uses (styles/mfreport546.css, :root[data-theme="dark"] .msr): the bar #0C1B16, its
+   border #30483B, the open section's pill #1e3b30 with the mint outline #8FD9B5, hover #193329, labels #A1B5A9 (8.2:1 on the bar), the open and hovered
+   label #E8F0EA, the numbers #a6e4c6. Used only by styles/mfreport751.css; dark mode keeps its own values. */
+:root { --ui-t751-bar: #0C1B16; --ui-t751-bar-bd: #30483B; --ui-t751-on: #1e3b30; --ui-t751-ring: #8FD9B5; --ui-t751-hover: #193329;
+  --ui-t751-t2: #A1B5A9; --ui-t751-t1: #E8F0EA; --ui-t751-num: #a6e4c6; }
+/* Task #751 A4 / E3: the "Hide ▴" of an opened panel in the colour of the questions line's "Show ▾" (styles/ai-top.css .pfq-card .pfq-show). */
+:root { --ui-t751-show: #0E6471; }
+:root[data-theme="dark"] { --ui-t751-show: #7CC7D2; }
+/* Task #779 (FinLit AI plan D17): the series colours of the charts under a FinLit AI answer (styles/ask-charts.css), in a colour-blind-safe order,
+   checked with the data-viz palette validator (lightness band, chroma, CVD separation, normal-vision floor, contrast): light = --chart-1, --chart-4,
+   --chart-2 on #FFFFFF; dark #3B82F6, #D97706, #0D9488 on #121317 (the dark --chart-1/4/2 are too light for the band). */
+:root { --ui-achart-1: var(--chart-1); --ui-achart-2: var(--chart-4); --ui-achart-3: var(--chart-2); }
+:root[data-theme="dark"] { --ui-achart-1: #3B82F6; --ui-achart-2: #D97706; --ui-achart-3: #0D9488; }
+
 :root { --ui-fs-11: 11px; --ui-fs-11-5: 11.5px; --ui-fs-12-5: 12.5px; --ui-fs-15: 15px; --ui-fs-17: 17px; }
+

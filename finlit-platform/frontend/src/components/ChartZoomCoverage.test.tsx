@@ -32,6 +32,8 @@ const ZOOM = [
   "components/lab/OIFlow.tsx",   // Trading Lab > Option Pulse > OI Flow: OI change by strike and the strike-by-time heat map
   "components/academy/PayoffWidget.tsx",   // Learn > F&O Academy: the payoff diagram of each structure at expiry
   "components/academy/GreeksExplorer.tsx", // Learn > F&O Academy: the Greeks explorer (Black-Scholes, across prices and days left)
+  "components/AskChart.tsx",   // FinLit AI: the charts under an answer, drawn from the figures it read (task #779)
+  "learn/ReportCharts.tsx",    // FinLit Learn: a deep report's charts (task #890); the share bars carry the arrow, the others are AskChart's
   // company page
   "charts/MiniBars.tsx", "charts/PriceChart.tsx", "charts/IntradayChart.tsx", "charts/FinChart.tsx", "charts/LineChart.tsx", "charts/RoeLines.tsx", "charts/Waterfall.tsx", "charts/Radar.tsx", "charts/ScenarioChart.tsx",
   "stock/Sections.tsx", "stock/Sections2.tsx", "stock/Sections3.tsx", "stock/MoreCharts.tsx", "stock/SegmentMix.tsx", "stock/ProfitReality.tsx", "stock/RevenueCash.tsx",
@@ -123,7 +125,7 @@ const EXEMPT: Record<string, string> = {
   "components/LogoLoader.tsx": "logo animation", "landing/OpeningAnimation.tsx": "the opening animation of the logo (task #553), no data", "landing/LaunchSoon.tsx": "the logo mark in the Launching soon pop-up (task #553), no data", "components/Assistant.tsx": "icon in the chat header", "pages/Feedback.tsx": "a decorative line in the side panel, no data", "components/TierEmblem.tsx": "plan emblem", "lib/icons.tsx": "icons",
   "components/AppShell.tsx": "icons", "components/Layout.tsx": "icons", "components/header/icons.tsx": "the icons of the header, its menus, the bottom bar and the phone menu, and FinLit's model mark (task #553)", "components/Notifications.tsx": "the bell icon of the header (task #553)", "components/PageFaqs.tsx": "icon", "components/QueryRules.tsx": "icons", "components/BasketsView.tsx": "the drop-down's chevron (developer file 40)", "components/SearchFilters.tsx": "icons",
   "components/SplitDivider.tsx": "panel divider handle", "components/screener/FilterGroup.tsx": "icons", "components/AiFeedback.tsx": "icons (copy, thumbs)", "components/screener/RuleTopics.tsx": "icons (chevrons)", "components/screener/PageParts.tsx": "small completeness ring in a summary strip", "components/screener/RatioDrawer.tsx": "small spread chart of one ratio inside the Custom ratio drawer",
-  "components/search/SearchOverlay.tsx": "icons", "components/search/parts.tsx": "sparklines and icons in search rows", "components/search/prismParts.tsx": "score ring in a search row",
+  "components/search/SearchOverlay.tsx": "the search panel (task #750): its icons come from gspParts.tsx", "components/search/parts.tsx": "sparklines and icons in search rows", "components/search/prismParts.tsx": "score ring in a search row",
   "components/prism/pzr/Hero.tsx": "score ring and scale: one figure", "components/prism/pzr/Landing.tsx": "decorative mark", "components/prism/shared/PartTile.tsx": "score tile ring",
   "components/prism/shared/PrismGlyph.tsx": "glyph", "components/rotation/Parts.tsx": "corner glyphs and a sparkline in a table row",
   "mf/ScoreCard.tsx": "score ring: one figure", "pages/Blog594.tsx": "the blog's card icons and the hero drawing (task #594, the handoff's build.py ICONS), no chart", "pages/Compare.tsx": "score ring; its radar charts carry the arrow (charts/Radar.tsx)", "pages/FundScoreScreener.tsx": "score ring",
@@ -137,16 +139,13 @@ const EXEMPT: Record<string, string> = {
 };
 delete EXEMPT["pages/Fundamentals.tsx.exempt"];
 // task #727: News & filings is the team's pack (newsFilings/): its drawings are icons and small bars with their figures written beside them
-EXEMPT["newsFilings/DeskBar.tsx"] = "icons only: the LATEST mark and the ticker's pause and play (task #727, the News & filings pack); no chart";
-EXEMPT["newsFilings/Feed.tsx"] = "icons only: Surprise me's dice, the search magnifier, the new-filings arrow, the read tick, the bookmark and the quick-look chevron (task #727); the day's topic mix is a 120px bar of six coloured parts with each part's count in its tooltip";
-EXEMPT["newsFilings/NewsFilingsPage.tsx"] = "the read ring (one figure, written beside it: N of M worth a look read) and the Catch me up and alerts icons (task #727); no chart";
-EXEMPT["newsFilings/Overlays.tsx"] = "icons only: the drawer's previous, next, close and star, the catch-up close and the caught-up tick (task #727); no chart";
-EXEMPT["newsFilings/Rail.tsx"] = "the streak bolt icon and the remove cross (task #727); the deals snapshot's bought and sold bars have both figures written under them";
-EXEMPT["newsFilings/MarketNews.tsx"] = "only the empty state's newspaper icon (task #727); no chart";
+// task #752: the News & filings page of the new pack: its drawings are small marks with their figures beside them, each tick and square a button
+EXEMPT["newsFilings/NewsFilingsPage.tsx"] = "the tone tape (one 2 px tick per filing, each a button that opens it, its counts in the chips above), the Filing pulse (a grid of buttons, each square's count in its label and tooltip) and the reader's three-step tone gauge (task #752); no chart to enlarge";
 EXEMPT["newsFilings/DealsDesk.tsx"] = "the search magnifier (task #727); the bought / sold bars and the value bars sit beside their written figures in the pack's cards and table";
 EXEMPT["pages/Funds.tsx"] = "the Mutual Funds list page: only the wishlist star icon of its Wishlist button; the scheme report (/funds/<code>) moved to mf/report (task #546)";
 EXEMPT["components/dashboard/fd/Flows.tsx"] = "the 30-session FII and DII bars inside the dashboard's FII / DII flows card, with a hover, tap and arrow-key readout (task #616, pack 09); the full charts are on the FII / DII page, which the card's menu opens";
 EXEMPT["components/dashboard/fd/Global.tsx"] = "an 88 x 26 one-month line in each row of the dashboard's Global markets table, with the month's start and end written in the row's tooltip (task #616, pack 10); the full lines are on World markets, which the card opens";
+EXEMPT["components/dashboard/fd/Income.tsx"] = "the 12-month payouts bar chart inside the dashboard's Dividends card, each month's count written above its bar and in its tooltip (task #748 rework, 17 Dec: the pack's y-axis and grid lines); the full dividends view is on the Equity portfolio page; no enlarge arrow in the pack";
 EXEMPT["components/dashboard/fd/Sections.tsx"] = "only the fold chevron in each numbered section's head (task #748); no chart";
 EXEMPT["mf/report/charts.tsx"] = "the scheme report as the FinLit-MF-Report pack draws it (task #546): the NAV line, the weekly score lines, the top-10 map and the asset ring each sit in a collapsible section with every figure written beside them (range buttons, the week table, the names list, the legend); no enlarge arrow in the pack";
 EXEMPT["mf/report/ui.tsx"] = "the scheme report's score ring (one figure) and the lock icon (task #546); no chart";
@@ -175,6 +174,7 @@ EXEMPT["p1/track/RecordChart.tsx"] = "Screen track record (task #621, pack 01): 
 // + and −) and every panel chart sits in the chart panel beside the table, whose rows write every figure; the pack has no enlarge arrow
 for (const f of ["mf/compare548/charts.tsx", "mf/compare548/ui.tsx", "mf/compare548/Matrix.tsx", "mf/compare548/Page.tsx", "mf/compare548/Panel.tsx"]) EXEMPT[f] = "the compare page as the design pack FinLit-MF-Compare draws it (task #548): its own zoom on the ₹100 chart, the panel charts beside a table that writes every figure; no enlarge arrow in the pack";
 EXEMPT["components/p2/breadth/BreadthBand.tsx"] = "Sector Pulse's market breadth band as Phase 2 pack 01 draws it (task #632): the year chart has its own Chart, Average and Period switches and a tooltip on every day, the five figures and the size table write every number beside it; no enlarge arrow in the pack";
+EXEMPT["components/search/gspParts.tsx"] = "the search panel's icons, score rings and trend rings (one figure each, written beside it), and the 1-year line and 52-week bar inside the preview card with their figures written under them (task #750, search developer pack of 16 Dec); no enlarge arrow in the pack";
 EXEMPT["components/discover/v715b/AllCompanies715.tsx"] = "only the lock, chevron and search icons of Discover's All companies table and filter bar (task #715, Discover developer pack of 13 Dec), no chart";
 
 const files = (() => {

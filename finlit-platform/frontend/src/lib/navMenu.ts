@@ -59,7 +59,7 @@ export const sectionById = (id: string): MenuSection | undefined => RAIL.find((s
 
 /** The pack's NEW badge (data/pages.json `badge: "new"`): All my investments, ETF portfolio, Company timeline (News sentiments since task #480). A page with the day it was added (lib/nav `added`, task #542 item 17: 14 days)
  *  drops it on that day by itself. Other pages' own launch tags stay where they were (the header menus for visitors, the phone sheet). */
-export const MENU_NEW: ReadonlySet<string> = new Set(["/my-investments", "/etf-portfolio", "/timeline"]);
+export const MENU_NEW: ReadonlySet<string> = new Set(["/my-investments", "/etf-portfolio"]);   // task #752: /timeline is part of /news now
 export const showsNew = (p: Pick<NavItem, "to" | "added">, now: number = Date.now()) => MENU_NEW.has(p.to) && isNew(p, now);   // task #542 item 17: 14 days from the day added
 
 /** Every page with an address, in menu order: the 46 pages of the ten sections (the Pages tab with nothing typed, "46 pages" today). */
@@ -68,6 +68,8 @@ export const PAGES: MenuPage[] = SECTIONS.flatMap((s) => s.pages);
  *  (side menu, flyouts, All pages, top bar) but still open by their address, so typing their name in search still finds them (founder: menus only). */
 export const UNLISTED: MenuPage[] = [
   { to: "/xirr-calculator", label: "XIRR calculator", sub: "The yearly return on SIPs, lump sums and withdrawals made on different dates", icon: "percent", gid: "calc" },
+  // task #751 D1: F&O Academy is off the Learn menu and the Learn hub; the page still opens at its address, so typing its name still finds it
+  { to: "/learn/fno-academy", label: "F&O Academy", sub: "Futures and options in short lessons, with quizzes, payoff diagrams and a costs calculator", icon: "book", gid: "learn" },
 ];
 /** What a typed search looks through: the Dashboard too (the pack's ALL list), and the unlisted pages; Help has no address and is not a page. */
 export const SEARCHABLE: MenuPage[] = [{ ...DASHBOARD, gid: "dash" }, ...PAGES, ...UNLISTED];
@@ -102,6 +104,11 @@ export function currentPage(path: string): string | null {
   for (const p of PAGES) if (isHere(path, p)) return p.to;
   return isHere(path, DASHBOARD) ? DASHBOARD.to : null;
 }
+
+/** Task #710 send-back of 17 Dec 2026, point 6 (team's answer A): the "Results, IPO & news" group's rail entry names the page you are on: "Results" on
+ *  /results, "IPO" on /ipo, its usual "News" on /news and everywhere else. Same icon, same place, nothing added; every other group keeps its short name. */
+export const RAIL_PAGE_NAME: Record<string, Record<string, string>> = { news: { "/results": "Results", "/ipo": "IPO" } };
+export const railLabel = (s: { id: string; short: string }, page: string | null): string => (page && RAIL_PAGE_NAME[s.id]?.[page]) || s.short;
 
 /** Hover timings (pack Part D, E and F; reference/hover-intent.js). Task #553 (HEADER-SPEC "Menus"): the header's menus ("top:" ids) open after 90 ms,
  *  close 160 ms after the pointer leaves the button and the panel, and ignore a click within 450 ms of a hover-open; the side menu keeps its own. */

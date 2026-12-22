@@ -10,7 +10,7 @@ import { safeUrl } from "./safe";   // security: only http(s) when a notificatio
 import { LIMITS, METRICS, TIER_LABEL, describe, fmtValue, isEvent, tierLocked, type Op } from "./alertCatalog";
 import type { Row } from "./screener";
 
-export type Channel = "app" | "email" | "browser";
+export type Channel = "app" | "email" | "browser" | "whatsapp";
 export type AlertRow = {
   id: string; symbol: string; metric: string; label: string; unit: string; op: Op; value: number | null; keyword: string | null; channels: Channel[];
   repeat: "once" | "every"; status: "active" | "paused" | "done"; note: string | null; lastValue: number | null; met: boolean | null;
@@ -156,6 +156,15 @@ export function useAlerts(rows?: Row[]) {
   });
   useEffect(() => { if (DEMO && rows?.length) demoSeed(rows); }, [rows]);
   const refresh = () => { qc.invalidateQueries({ queryKey: alertKeys.alerts }); qc.invalidateQueries({ queryKey: alertKeys.notices }); };
+  type List = { alerts: AlertRow[]; limit: number; basketAlerts?: number };
+  const optimistic = async (change: (xs: AlertRow[]) => AlertRow[]) => {
+    if (DEMO) return undefined;
+    await qc.cancelQueries({ queryKey: alertKeys.alerts });
+    const before = qc.getQueryData<List>(alertKeys.alerts);
+    if (before) qc.setQueryData<List>(alertKeys.alerts, { ...before, alerts: change(before.alerts) });
+    return { before };
+  };
+  const rollback = (ctx?: { before?: List }) => { if (ctx?.before) qc.setQueryData(alertKeys.alerts, ctx.before); };
   const create = useMutation({
     mutationFn: (b: NewAlert): Promise<Created> => DEMO ? Promise.resolve().then(() => demoCreate(plan, rows || [], b)) : apiSend<Created>("POST", "/api/alerts", b),
     onSuccess: refresh,
@@ -165,15 +174,21 @@ export function useAlerts(rows?: Row[]) {
       if (DEMO) { demo.alerts = demo.alerts.map((a) => a.id === id ? { ...a, ...p, met: p.status === "active" || p.value !== undefined ? null : a.met, ...(p.status === "active" && a.status === "done" ? { firedCount: 0 } : {}) } : a); demo.alerts = demo.alerts.map((a) => a.id === id && a.met === null && a.value != null && !isEvent(a.metric) ? { ...a, met: isMet(a.op, a.lastValue ?? demoValue(rows?.find((r) => r.symbol === a.symbol), a.symbol, a.metric) ?? 0, a.value) } : a); save(); return Promise.resolve(null); }
       return apiSend("PATCH", `/api/alerts/${id}`, p);
     },
-    onSuccess: refresh,
+    // task #660 (07-ab5): the card changes at once (Pause took 4–5 s with no sign); a failure puts the list back as it was
+    onMutate: ({ id, ...p }) => optimistic((xs) => xs.map((a) => (a.id === id ? { ...a, ...(p as Partial<AlertRow>) } : a))),
+    onError: (_e, _v, ctx) => rollback(ctx),
+    onSettled: refresh,
   });
   const remove = useMutation({
     mutationFn: (id: string) => { if (DEMO) { demo.alerts = demo.alerts.filter((a) => a.id !== id); save(); return Promise.resolve(null); } return apiSend("DELETE", `/api/alerts/${id}`); },
-    onSuccess: refresh,
+    onMutate: (id: string) => optimistic((xs) => xs.filter((a) => a.id !== id)),
+    onError: (_e, _v, ctx) => rollback(ctx),
+    onSettled: refresh,
   });
   const alerts = DEMO ? d.alerts : q.data?.alerts ?? NO_ALERTS;
   // task #621 part F: saved baskets' alerts that are on (each one of the plan's alerts; shown on the Alerts page while p1_baskets_log is on)
-  return { alerts, limit: DEMO ? LIMITS[plan] : q.data?.limit ?? LIMITS[plan], basketAlerts: DEMO ? 0 : q.data?.basketAlerts ?? 0, loading: !DEMO && q.isLoading, error: q.error, create, patch, remove };
+  // task #660 (SW-2): `failed` when the list never arrived (not a refetch that failed over a list on screen); `refetch` for the page's Retry
+  return { alerts, limit: DEMO ? LIMITS[plan] : q.data?.limit ?? LIMITS[plan], basketAlerts: DEMO ? 0 : q.data?.basketAlerts ?? 0, loading: !DEMO && q.isLoading, error: q.error, failed: !DEMO && q.isError && q.data === undefined, refetch: q.refetch, create, patch, remove };
 }
 
 export function useNotices() {
@@ -197,7 +212,7 @@ export function useNotices() {
     try { await apiSend("DELETE", "/api/notifications"); } catch { /* ignore */ }
   }, [qc]);
   // task #732 (QA Q02): `ready` once the server's list has arrived; before it, `items` is an empty stand-in, not "no notices"
-  return { items, unread, markRead, clear, loading: !DEMO && q.isLoading, ready: DEMO || q.data !== undefined };
+  return { items, unread, markRead, clear, loading: !DEMO && q.isLoading, ready: DEMO || q.data !== undefined, failed: !DEMO && q.isError && q.data === undefined, refetch: q.refetch };
 }
 
 /** Task #616 rework (11 Dec 2026): the member's triggered alerts only (GET /api/notifications?kind=alert), for the dashboard's Alerts section and its
@@ -236,10 +251,16 @@ export function useCurrentValue(symbol: string, metric: string, rows?: Row[]) {
     queryKey: alertKeys.value(symbol, metric), enabled: !!symbol && !ev && !!user && !DEMO, staleTime: 60_000, retry: 0,
     queryFn: () => apiGet<{ value: number | null }>(`/api/alerts/value?symbol=${encodeURIComponent(symbol)}&metric=${encodeURIComponent(metric)}`, { cache: "reload" }).then((r) => r.value),
   });
-  if (ev || !symbol) return null;
-  if (DEMO) return demoValue(rows?.find((r) => r.symbol === symbol), symbol, metric);
-  return q.data ?? null;
+  // task #660 (07-ab4): the form tells "still reading" and "could not be read" apart from "the stock has no value", instead of saying "not available"
+  // for all three. `state`: "none" (nothing to read), "loading", "error" (the request failed, e.g. the plan does not include the metric), or "ready".
+  if (ev || !symbol) return { value: null, state: "none" as const };
+  if (DEMO) return { value: demoValue(rows?.find((r) => r.symbol === symbol), symbol, metric), state: "ready" as const };
+  if (!user) return { value: null, state: "none" as const };
+  if (q.isError) return { value: null, state: "error" as const };
+  if (q.isPending) return { value: null, state: "loading" as const };
+  return { value: q.data ?? null, state: "ready" as const };
 }
+export type CurrentValue = ReturnType<typeof useCurrentValue>;
 
 // ---------------------------------------------------------------- browser notifications
 export const browserSupport = () => typeof Notification !== "undefined";

@@ -2,11 +2,11 @@
 // so a page is named, grouped and ordered the same way everywhere. Each entry is [path, label, one line about it, icon].
 // `gold` marks tools that need the Gold plan (shown as a small tag, never hidden: locked tools stay visible behind an unlock card).
 
-export type NavItem = { to: string; label: string; sub: string; icon: string; gold?: boolean; end?: boolean; not?: string; /** the day the page was added (IST) */ added?: string;
+export type NavItem = { to: string; label: string; sub: string; icon: string; gold?: boolean; end?: boolean; not?: string | string[]; /** the day the page was added (IST) */ added?: string;
   /** Task #553: one of FinLit's own models (header-menus.json `finlitModel`): the header menus draw the small prism mark after its name */ model?: boolean };
 export type NavGroup = { title?: string; items: NavItem[] };
 
-const i = (to: string, label: string, sub: string, icon: string, o: { gold?: boolean; end?: boolean; not?: string; added?: string; model?: boolean } = {}): NavItem => ({ to, label, sub, icon, ...o });
+const i = (to: string, label: string, sub: string, icon: string, o: { gold?: boolean; end?: boolean; not?: string | string[]; added?: string; model?: boolean } = {}): NavItem => ({ to, label, sub, icon, ...o });
 
 /** Task #542 item 17: every "New" tag on the site shows for 14 days from the day the page or feature was added (India time): the day added and the
  *  14 days after it, the rule the screens' cards already follow on the server (presets/api.py _new_since); then it drops by itself (task #136 used
@@ -61,7 +61,7 @@ export const MENU: MenuGroup[] = [
     i("/documents", "Annual reports & presentations", "Annual reports and investor presentations of listed companies", "layers"),
   ] },
   // Task #553 (header-menus.json, HEADER-SPEC "Research"): Sector Pulse and Sector Rotation moved from Markets to their own Sectors group, shown in
-  // Research (a soft green box with "Moved here from Markets"); one group, so the side menu, the header, the phone menu and the footer place them alike
+  // Research (a soft green box; task #660 SW-9 took its "Moved here from Markets" label off); one group, so the side menu, the header, the phone menu and the footer place them alike
   { id: "sectors", title: "Sectors", line: "Industries below trend, recovering or pulling ahead", short: "Sectors", icon: "activity", items: [
     // task #411 (bug 2): Sector Rotation (/sectors/rotation) has its own item, so Sector Pulse is not marked there; its industry pages stay under it
     i("/sectors", "Sector Pulse", "Which NSE industries are below trend, bouncing back or losing steam, read by FinLit after every close", "activity", { not: "/sectors/rotation", gold: true, model: true }),
@@ -91,6 +91,8 @@ export const MENU: MenuGroup[] = [
     i("/markets", "Markets today", "The Nifty 50, India’s indices, sector mood, FII and DII money, IPO and results this week", "activity", { end: true }),
     i("/premium/markets", "Market events & index", "Index moves and the events behind them", "activity", { gold: true }),
     i("/fii-dii", "FII & DII flows", "Institutional buying and selling, streaks and history", "bars"),
+    // task #751 E1 (Chinmay Jain, 16 Dec 2026: 'Create a new page in the Markets section named "Block and Bulk Deals"'): the deals moved here from News & filings
+    i("/markets/block-bulk-deals", "Block and Bulk Deals", "NSE's bulk and block deals: bought and sold, the largest this week, every trade", "table", { added: "2026-12-18" }),
     i("/macro", "India economy", "Inflation, growth, interest rates and reserves", "activity"),
     i("/learn#economy", "Economy docs", "Inflation, growth, the RBI, the rupee and the budget, each explained with its latest figure", "book", { added: "2026-12-10" }),   // task #640 (spec 8 "Menus")
     // Task #568 (the owner, 7 Dec 2026: "We want to put the global desk sources here in this market option"): the Global Desk's public Sources page
@@ -104,24 +106,24 @@ export const MENU: MenuGroup[] = [
     i("/concalls", "Concall monitor", "Earnings call investor presentations, AI summaries and upcoming result meets", "play", { added: "2026-11-21" }),   // task #278 (after the pack): joins the group whose line describes it
     i("/ipo", "IPO", "Issues open now and upcoming, and every IPO since 2020: listing, subscription, GMP and returns", "activity"),   // task #329: one page for the IPO calendar and All IPOs
     i("/news", "News & filings", "Exchange filings and headlines", "notes", { not: "/news/journal" }),   // task #535: the journal has its own item
-    // task #470: the filings, news and presentations with their filters and the tone of their wording; task #709 (Chinmay Jain, 13 Dec 2026: "remove it
-    // from analyse a company section and add it to the news section in the menu"): moved here from Analyse a company, right after News & filings
-    i("/timeline", "News sentiments", "Filings, news and presentations with filters, and their sentiment", "notes", { added: "2026-11-29" }),
+    // task #752: News sentiments (task #470, #709) is part of News & filings now (/timeline leads there); Bulk & block deals have their own page again
     // task #535: world and market news written by the FinLit team, beside the live exchange feed
     i("/news/journal", "News Journal", "World and market news written by the FinLit team, with sources", "pencil", { added: "2026-12-05" }),   // task #553: the pen of header-menus.json
   ] },
   { id: "funds", title: "Mutual funds & ETFs", line: "Find, screen and compare funds and ETFs", short: "Mutual funds", icon: "pie", items: [
-    i("/funds", "Mutual funds", "NAV, returns, fund size and risk for every scheme", "pie", { not: "/funds/screener" }),   // task #411 (bug 2, the same cause): the fund screener has its own item
+    i("/funds", "Mutual funds", "NAV, returns, fund size and risk for every scheme", "pie", { not: ["/funds/screener", "/funds/compare"] }),   // task #411 (bug 2, the same cause): the fund screener has its own item; task #751: so has the compare page
     i("/funds/screener", "Mutual fund screener", "Filter every fund by type, cost, returns, risk and portfolio", "layers"),
+    // task #751 B1 (Chinmay Jain, 16 Dec 2026: 'Add "Compare funds" to the Mutual funds menu'): the compare page of task #548, at its own address
+    i("/funds/compare", "Compare funds", "Put 2 to 4 schemes side by side: returns, risk, score, costs and holdings", "compare", { added: "2026-12-18" }),
     i("/etfs", "ETFs", "Exchange-traded funds: price, returns and risk", "bars"),
     // task #550: where fund money went last month and how sector fund groups have done, from AMFI's data (free)
     i("/sip-pulse", "SIP Pulse", "Where fund money went last month and how sector funds have done", "activity", { added: "2026-12-06" }),
   ] },
-  { id: "learn", title: "Learn", line: "Glossary, F&O lessons, bookmarks, research notes, the forum", short: "Learn", icon: "book", items: [
+  { id: "learn", title: "Learn", line: "Glossary, bookmarks, research notes, the forum", short: "Learn", icon: "book", items: [
     i("/learn", "Sector and economy docs", "India's industries and economy explained, each section opening with a one-line answer", "book", { end: true, added: "2026-12-10" }),   // task #640: first in Learn (spec 8)
     i("/glossary", "Glossary", "Terms in plain words, with formulas", "book"),
-    // MarketPulse ideas, item 6 (founder, 26 Nov 2026): lessons with quizzes, inside Learn; open to everyone like the rest of Learn
-    i("/learn/fno-academy", "F&O Academy", "Futures and options in short lessons, with quizzes, payoff diagrams and a costs calculator", "book", { added: "2026-11-29" }),
+    // Task #751 D1 (Chinmay Jain, 16 Dec 2026: "Remove F&O Academy from Learn"): its row (MarketPulse ideas, item 6) left the Learn group; the page, its
+    // lessons and its address /learn/fno-academy stay, and search still finds it (lib/navMenu.ts UNLISTED)
     i("/glossary#your-bookmarks", "Your bookmark", "The words you bookmarked from Word of the Day, beside the glossary", "book"),   // task #315 (the team's name); task #748 moved it to the glossary
     // founder, 25 Nov 2026: the two Sector Pulse and Sector Rotation guides are off the Learn menu (and Find a page); they stay at their
     // addresses and open from the "full guide" link on Sector Pulse and Sector Rotation
@@ -130,7 +132,7 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "apps", title: "Apps & add-ons", line: "FinLit in your browser and in your AI assistant", short: "Apps", icon: "spark", items: [
     i("/browser-extension", "Browser extension", "Look up terms and scores on any web page", "spark"),
-    i("/mcp", "Connect AI assistants", "Free, read-only data for Claude, ChatGPT and Cursor", "spark"),
+    // 21 Dec 2026 (the owner): Connect AI assistants (/mcp) is for administrators only until its plan is decided, so it is off the menu
   ] },
 ];
 const G = (id: string) => MENU.find((g) => g.id === id)!;
@@ -139,9 +141,8 @@ const titled = (id: string): NavGroup => ({ title: G(id).title, items: G(id).ite
 /** Find a page (task #282): a page matches on its name, its one line, its group's heading, and these short aliases (old names and plan words). */
 export const ALIASES: Record<string, string[]> = {
   "/documents": ["documents", "annual report", "presentation"],
-  "/timeline": ["company timeline", "timeline", "sentiment", "announcements", "exchange filings", "corporate announcements"],   // task #470; task #480: the old name finds it
+  "/news": ["news sentiments", "company timeline", "timeline", "sentiment", "tone", "announcements", "exchange filings", "corporate announcements"],   // task #752: News sentiments merged here (its words find it)
   "/advanced-score-screener": ["advanced", "prism screener", "advanced screener"],
-  "/mcp": ["mcp", "claude", "chatgpt"],
   "/query-builder": ["my baskets", "saved queries"],   // founder, 25 Nov 2026: My baskets is on the Query builder page ("baskets" is already in its line)
 };
 export function menuMatch(q: string, it: NavItem, g?: { title: string }): boolean {
@@ -176,8 +177,9 @@ const withScore = (g: HeaderGroup): HeaderGroup => ({ ...g, items: g.items.flatM
 
 export const HEADER_MENUS: HeaderMenu[] = [
   { id: "mine", label: "My portfolio", line: G("mine").line, width: 400, left: -8, cols: [[{ items: [DASHBOARD] }, hg("mine")]] },
+  // task #660 (SW-9, the 13 Dec v2 pack: "remove the 'moved' label"): the Sectors box keeps its soft green, without "Moved here from Markets"
   { id: "research", label: "Research", line: "Find stocks, read one company in depth, read the sectors, compare and value.", width: 1140, left: -140,
-    cols: [[hg("find")], [hg("company")], [hg("sectors", { highlight: true, badge: "Moved here from Markets" }), hg("compare")], [hg("calc")]] },
+    cols: [[hg("find")], [hg("company")], [hg("sectors", { highlight: true }), hg("compare")], [hg("calc")]] },
   { id: "markets", label: "Markets", line: "The index, institutional money and the economy.", width: 430, left: -8, movedOut: true, cols: [[hg("markets")]] },
   { id: "news", label: "Results & news", line: G("news").line, width: 430, left: -8, cols: [[hg("news")]] },
   { id: "funds", label: "MF & ETF", line: "Find, screen and compare mutual funds and ETFs", width: 430, left: -8, cols: [[withScore(hg("funds"))]] },
@@ -195,7 +197,9 @@ export const HEADER_ITEMS: NavItem[] = (() => {
 })();
 
 /** Does this address belong to the item (itself or a page under it)? `end` items match only themselves; `not` names a sibling page that has its own item. */
-export const isHere = (path: string, it: NavItem) => path === it.to || (!it.end && path.startsWith(it.to + "/") && !(it.not && (path === it.not || path.startsWith(it.not + "/"))));
+/** The addresses an item steps aside for (task #751: one item may now name more than one). */
+const notList = (it: NavItem) => (it.not == null ? [] : Array.isArray(it.not) ? it.not : [it.not]);
+export const isHere = (path: string, it: NavItem) => path === it.to || (!it.end && path.startsWith(it.to + "/") && !notList(it).some((n) => path === n || path.startsWith(n + "/")));
 /** Task #553 ("Where you are"): the header menu and the row that hold this address. The first row in menu order that matches wins (a page listed twice,
  *  /funds as Mutual funds and Mutual Fund Score, is marked once); a company's report is Research's Company report; /plans is Plans' "Compare all plans",
  *  /faq its FAQs. Null for an address no menu lists (the landing page, sign-in, a guide). */

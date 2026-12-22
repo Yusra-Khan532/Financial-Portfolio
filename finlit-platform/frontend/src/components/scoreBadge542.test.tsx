@@ -78,7 +78,7 @@ describe("item 52: signed out or on Free, the company report's first box is a lo
     const S = {} as never;
     for (const plan of ["basic", "silver"] as const) teaser(renderToStaticMarkup(<MemoryRouter><RatingCell s={S} effPlan={plan} seesAll={false} prismIn={{ kind: "loading" }} /></MemoryRouter>));
     const g = renderToStaticMarkup(<MemoryRouter><RatingCell s={S} effPlan="gold" seesAll={false} prismIn={{ kind: "report", final: 81.2, word: "Strong", status: "RATED", parts: {} } as never} /></MemoryRouter>);
-    expect(g).toContain('aria-label="FinLit Prism 81 out of 100: Strong"'); expect(g).not.toContain("See what it says");
+    expect(g).toContain('aria-label="FinLit Prism 81.2 out of 100: Strong"');   // task #660 (13-4): the company report's header shows one decimal, as its ring expect(g).not.toContain("See what it says");
   });
   it("Compare the plans goes to /plans: no link anywhere goes to /pricing", () => {
     const hits = files(ROOT).filter((f) => /["'`]\/pricing\b/.test(readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l) && !/Navigate|path=/.test(l)).join("\n")));
@@ -101,13 +101,15 @@ describe("item 53: the locked advanced-screener sample table has fixed column wi
 // Task #555 (advanced-screener v6, A4/A8) names the Prism score column "Prism Fundamental"; the pack's own words for its Prism change column say how that
 // score moved. These two descriptions are the only place the phrase may appear.
 const PACK_555 = ["Prism Fundamental score moved in the last month", "Prism Fundamental score moved over the last month"];
+// task #753: the Sector Pulse and Sector Rotation packs of 17 Dec 2026, word for word (02 texts and the preview's Standout stocks note)
+const PACK_753 = ["its Prism Fundamental score and its technicals", "Prism Fundamental score: a price flag says nothing about the business"];
 describe("item 55: one name per model", () => {
   it("no visible string calls FinLit Prism a 'Fundamental rating', 'Prism rating', 'Prism Fundamental score' or 'Cumulative fundamental score'", () => {
     const hits: string[] = [];
     for (const f of files(ROOT)) {
       const src = readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*(\/\/|\/\*|\*)/.test(l)).join("\n");
       for (const m of src.matchAll(/(["'`>])([^"'`<>\n]*(Prism rating|[Ff]undamental rating|Prism Fundamental score|Cumulative fundamental score)[^"'`<>\n]*)(?=["'`<])/g)) {
-        if (PACK_555.some((x) => m[2].includes(x))) continue;
+        if ([...PACK_555, ...PACK_753].some((x) => m[2].includes(x))) continue;
         hits.push(`${f.replace(ROOT, "")}: ${m[2].trim().slice(0, 80)}`);
       }
     }

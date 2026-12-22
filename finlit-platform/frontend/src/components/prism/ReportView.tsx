@@ -14,6 +14,7 @@ import { HistoryCharts, HistoryTables } from "./pzr/History";
 import { Technical } from "./pzr/Technical";
 import "../../styles/prism-technical.css";
 import "../../styles/prism726.css";   // task #726 (Prism report pack of 14 Dec 2026): the 20 fixes, scoped to this report (.pzr-rep, .ph-prism)
+import "../../styles/prism660x.css";   // task #660 part X (13 Dec v2 pack, 14-ph2 and 14-ph4), scoped to this report (.pzr-rep)
 import type { PrismReport } from "../../lib/prism";
 import { DiscDrop } from "../DiscDrop";
 

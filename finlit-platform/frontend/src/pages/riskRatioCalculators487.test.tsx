@@ -15,11 +15,15 @@ import { resolve } from "node:path";
 const toast = vi.fn();
 vi.mock("../lib/ui", async (orig) => ({ ...(await orig<typeof import("../lib/ui")>()), useUI: () => ({ toast }) }));
 import { SECTIONS, SharpeRatioCalculator, SortinoRatioCalculator, TIPS, defaults, fromQuery, meaning, seriesProblem, toQuery, work } from "./RiskRatioCalculators";
+import { NOTE_EXAMPLE } from "../lib/riskRatios";
 import { PageFaqs } from "../components/PageFaqs";
 import { SectionNav } from "../components/SectionNav";
 
 const SHARPE = "/sharpe-ratio-calculator", SORTINO = "/sortino-ratio-calculator";
-const page = (kind: "sharpe" | "sortino", q = "") => render(
+// task #751 C1: the page opens with an empty Returns box; these checks open it on the note's example through its share link (?d=), the same state as before
+const EX = "?d=" + NOTE_EXAMPLE.returnsPct.join(",");
+const EXT = NOTE_EXAMPLE.returnsPct.join(", ");
+const page = (kind: "sharpe" | "sortino", q = EX) => render(
   <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, enabled: false } } })}>
     <MemoryRouter initialEntries={[(kind === "sharpe" ? SHARPE : SORTINO) + q]}>{kind === "sharpe" ? <SharpeRatioCalculator /> : <SortinoRatioCalculator />}</MemoryRouter>
   </QueryClientProvider>);
@@ -70,7 +74,8 @@ describe("task #487 section 2: Understanding the Sortino ratio", () => {
     expect(t).toMatch(/least return you would accept, for example 5% a year\. Any period that earns less counts as downside/);
     expect(t).toMatch(/Higher means more excess return for each unit of downside; near zero or negative means little or none/);
     const tips = within(guide()).getAllByRole("button", { name: /^What is / }).map((b) => b.getAttribute("aria-label"));
-    expect(tips).toEqual(["What is Downside deviation?", "What is Sharpe ratio?", "What is MAR?"]);
+    // task #660 T (19-if2) changed this: "downside risk" is plain in the guide; Downside deviation keeps its one (i), on the result
+    expect(tips).toEqual(["What is Sharpe ratio?", "What is MAR?"]);
   });
   it("is closed the first time (task #732: the tour explains the page now), opens with Show guide, collapses with Hide guide, and stays as the visitor left it", () => {
     localStorage.removeItem("finlit.ratios.guide.guest");
@@ -161,7 +166,7 @@ describe("task #487 section 4: the inputs (task #486's input card, kept as the t
   it("Returns (%) / Prices or NAVs as one switch, the accepted formats behind the Returns (i), a sample placeholder, and the periods read", () => {
     page("sortino");
     expect(within(document.querySelector(".rrc-modes") as HTMLElement).getAllByRole("tab").map((t) => t.textContent)).toEqual(["Enter returns (%)", "Enter prices / NAVs"]);
-    expect(box().placeholder).toBe("e.g. 1, -2, 3, 1.5, -0.5, 2 ...");
+    expect(box().placeholder).toBe("Enter returns (%) separated by commas, e.g. 1.5, -2, 3 (+ and - allowed)");   // task #751 C1: the hint replaced the sample placeholder
     expect(screen.getByRole("button", { name: "What is Returns?" })).toBeTruthy();
     expect(screen.getByText("12 returns read.")).toBeTruthy();
     expect(within(screen.getByRole("radiogroup", { name: "Frequency" })).getAllByRole("radio").map((o) => o.textContent)).toEqual(["Monthly", "Weekly", "Daily"]);
@@ -201,7 +206,7 @@ describe("task #487 section 4: the inputs (task #486's input card, kept as the t
   it("the two downside methods are explained by their own (i)", () => {
     page("sortino");
     const row = document.querySelector(".rrc-optrow") as HTMLElement;
-    expect(within(row).getAllByRole("button", { name: /^What is / }).map((b) => b.getAttribute("aria-label"))).toEqual(["What is All periods?", "What is Periods below the MAR?"]);
+    expect(within(row).getAllByRole("button", { name: /^What is / }).map((b) => b.getAttribute("aria-label"))).toEqual(["What is All periods?", "What is Dividing by the periods below the MAR?"]);   // task #660 T (19-if2): named for the method, apart from the count of periods below the MAR on the result
     expect(TIPS.all.what).toMatch(/every period \(n\)/);
     expect(TIPS.belowOnly.what).toMatch(/larger downside deviation and a lower ratio/);
   });
@@ -237,7 +242,8 @@ describe("task #487 sections 4 and 5: the results", () => {
     for (let i = 1; i < order.length; i++) expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(res().querySelector(".rrc-m-card.key")!.textContent).toContain("Downside deviation a month");
     expect(res().querySelector(".rrc-m-card.key")!.textContent).toContain("1.0099%");
-    const labels = [...res().querySelectorAll(".rrc-m-card dt")].map((d) => d.querySelector(".rrc-term")!.firstChild!.textContent);
+    // task #660 T (19-if2): the MAR card has no (i) of its own (the rate's input carries it), so its label is plain text
+    const labels = [...res().querySelectorAll(".rrc-m-card dt")].map((d) => (d.querySelector(".rrc-term")?.firstChild ?? d).textContent);
     expect(labels).toEqual(["Downside deviation a month", "Mean return a month", "MAR a month", "Mean excess", "Ratio a month", "Below the MAR"]);
   });
   it("says what the result means, from the figures already worked out", () => {
@@ -279,7 +285,8 @@ describe("task #487 section 8: tooltips in the brief's words", () => {
     expect(TIPS.mar.what).toBe("Minimum Acceptable Return. The benchmark below which returns are treated as downside.");
     expect(TIPS.freq.what).toBe("Defines whether each observation represents a monthly, weekly or daily return.");
     page("sortino");
-    for (const n of ["Sortino ratio", "Minimum acceptable return", "Downside deviation", "Mean return", "Excess return", "MAR", "Frequency", "Minimum acceptable return (MAR) (annual)"])
+    // task #660 T (19-if2) changed this: "Minimum acceptable return" was the result card's second (i) for the MAR, which the rate's input already explains
+    for (const n of ["Sortino ratio", "Downside deviation", "Mean return", "Excess return", "MAR", "Frequency", "Minimum acceptable return (MAR) (annual)"])
       expect(screen.getAllByRole("button", { name: `What is ${n}?` }).length, n).toBeGreaterThan(0);
     // task #486's (i) on Frequency and on the rate lead with the brief's words, task #486's explanation under them
     const page487 = readFileSync(resolve(__dirname, "RiskRatioCalculators.tsx"), "utf8");
@@ -334,7 +341,7 @@ describe("task #487 sections 9 and 10: methodology, disclaimer and questions", (
 
 describe("task #487: the Sharpe page, the same way", () => {
   it("has Understanding the Sharpe ratio with its own six steps, its own (i), its own method tips, and still gives 0.4755", () => {
-    page("sharpe", "?y=5");   // task #732 (Q35): the page opens at 6% now; the note's 5% gives its 0.4755
+    page("sharpe", EX + "&y=5");   // task #732 (Q35): the page opens at 6% now; the note's 5% gives its 0.4755
     expect(within(guide()).getByRole("heading", { level: 2 }).textContent).toBe("Understanding the Sharpe ratio");
     const steps = [...guide().querySelectorAll("ol.rrc-steps > li p")].map((p) => p.textContent);
     expect(steps[2]).toBe("Enter the risk-free rate, as a yearly figure.");
@@ -372,7 +379,7 @@ describe("the return frequency as a segmented control (owner, 3 Dec 2026)", () =
   });
   for (const kind of ["sortino", "sharpe"] as const) {
     it(`on the ${kind} page, clicking each option changes the converted rate and the result, exactly as the maths says`, () => {
-      page(kind, kind === "sharpe" ? "?y=5" : "");   // task #732 (Q35): the Sharpe page opens at 6%; these are the note's figures at 5%
+      page(kind, kind === "sharpe" ? EX + "&y=5" : EX);   // task #732 (Q35): the Sharpe page opens at 6%; these are the note's figures at 5%
       for (const c of [FREQ_CASES[1], FREQ_CASES[2], FREQ_CASES[0]]) {   // Weekly, Daily, then back to Monthly
         fireEvent.click(within(group()).getByRole("radio", { name: c.label }));
         expect(checked()).toEqual([c.label]);
@@ -382,7 +389,7 @@ describe("the return frequency as a segmented control (owner, 3 Dec 2026)", () =
         expect(res().querySelector(".rrc-val")!.textContent).toBe(kind === "sortino" ? c.sortino : c.sharpe);
         expect(res().querySelector(".rrc-conv")!.textContent).toContain(`12 ${c.label.toLowerCase()} returns (m = ${c.m})`);
         // the figure shown is the library's own for that frequency
-        const w = work({ ...defaults(), m: c.m }, kind);
+        const w = work({ ...defaults(), text: EXT, m: c.m }, kind);
         expect(w.result?.ok && w.result.ratio.toFixed(4)).toBe(kind === "sortino" ? c.sortino : c.sharpe);
       }
     });
@@ -416,7 +423,7 @@ describe("the return frequency as a segmented control (owner, 3 Dec 2026)", () =
     page("sortino", "?f=52");
     expect(checked()).toEqual(["Weekly"]);
     cleanup();
-    page("sharpe", "?f=252&y=5");
+    page("sharpe", EX + "&f=252&y=5");
     expect(checked()).toEqual(["Daily"]);
     expect(res().querySelector(".rrc-val")!.textContent).toBe("6.0649");
     cleanup();
@@ -436,4 +443,17 @@ describe("the return frequency as a segmented control (owner, 3 Dec 2026)", () =
     expect(block).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/);
     expect(css).not.toMatch(/\.rrc-sel\b/);
   });
+});
+
+describe("task #660 T (19-if1, 19-if2): one (i) per measure, none on the section bar", () => {
+  for (const kind of ["sharpe", "sortino"] as const) {
+    it(`${kind}: the section bar (Calculator, Results, Period-wise breakdown, Methodology, FAQ) has no (i), and no term has two`, () => {
+      page(kind);                                                            // the guide is open here (beforeEach), so its terms count too
+      expect(document.querySelectorAll(".rrc-wrap > nav .info")).toHaveLength(0);
+      const names = [...document.querySelectorAll(".rrc-page button.info")].map((b) => b.getAttribute("aria-label"));
+      expect(names.length).toBeGreaterThan(5);
+      expect(names.filter((n, i) => names.indexOf(n) !== i), "repeated (i)").toEqual([]);
+      for (const n of ["Calculator", "Results", "Period-wise breakdown", "Methodology", "FAQ"]) expect(screen.queryByRole("button", { name: `What is ${n}?` }), n).toBeNull();
+    });
+  }
 });

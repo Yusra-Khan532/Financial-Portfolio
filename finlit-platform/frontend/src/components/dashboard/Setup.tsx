@@ -1,4 +1,4 @@
-// The "Setup 2 of 5" chip in the greeting row and the drawer with the checklist (it replaces the mid-page "Get started" card). The chip is hidden at 5 of 5.
+// The "Setup 2/5" chip in the greeting row and the drawer with the checklist (it replaces the mid-page "Get started" card). The chip is hidden at 5 of 5.
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { useAlerts } from "../../lib/alerts";
@@ -7,6 +7,7 @@ import { PLAN_FOR_WATCHLIST } from "../../lib/planGates";
 import { partOf } from "../../lib/planNames";
 
 const SEEN = "finlit-welcome-report";
+const HIDE = "fd748-setup-hidden";   // the step count at which × was pressed
 type Step = { done: boolean; t: string; d: string; to: string; cta: string; onClick?: () => void };
 
 export function useSetup(followed: number, palette: string, plan: string) {
@@ -32,12 +33,18 @@ export function SetupChip({ steps, n }: { steps: Step[]; n: number }) {
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btn.current?.focus(); } };
     document.addEventListener("keydown", k); return () => document.removeEventListener("keydown", k);
   }, [open]);
-  if (n >= steps.length) return null;
+  const [hidden, setHidden] = useState(() => { try { return localStorage.getItem(HIDE) === String(n); } catch { return false; } });
+  if (n >= steps.length || hidden) return null;
+  // Task #748 rework (17 Dec, point 14; pack 01 §1.3): "Setup 2/5 ▬ Continue ×" on one line. × hides the chip in this browser until another step is done.
+  const hide = () => { setHidden(true); try { localStorage.setItem(HIDE, String(n)); } catch { /* this visit only */ } };
   return (
     <>
-      <button ref={btn} type="button" className="dsh-chip setup" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
-        Setup {n} of {steps.length}<span className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={n} aria-label="Setup progress"><i style={{ width: `${(n / steps.length) * 100}%` }} /></span>
-      </button>
+      <span className="dsh-chip setup fd-setup">
+        <button ref={btn} type="button" className="fd-setup-go" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)} aria-label={`Setup, ${n} of ${steps.length} done. Continue`}>
+          <span>Setup <b>{n}</b>/{steps.length}</span><span className="bar fd-setup-bar" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={n} aria-label="Setup progress"><i style={{ width: `${(n / steps.length) * 100}%` }} /></span><span className="fd-setup-c">Continue</span>
+        </button>
+        <button type="button" className="fd-setup-x" aria-label="Hide the setup chip" onClick={hide}>×</button>
+      </span>
       {open && <>
         <div className="dsh-scrim" onClick={() => setOpen(false)} />
         <aside className="dsh-drawer" role="dialog" aria-modal="true" aria-label="Setup checklist">

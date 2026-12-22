@@ -100,7 +100,7 @@ HOW = {
  "shakeout": [
   "The price fell by at least one usual daily range from the previous close, and closed back above that close the same day or within three sessions, in the last five sessions.",
   "The stock is above a rising 50-day average that is above the 200-day, and was within 15% of its 6-month high before the drop.",
-  "A company leaves the list if it closes under the low of the drop. \"Went under\" says whether the low broke the 20-day or 50-day average."
+  "The low of the drop went below the 20-day or 50-day average. A company leaves the list if it closes under the low of the drop. \"Went under\" says which average the low broke."
  ],
  "fresh_breakout": [
   "The same kind of level as Daily base and Near pivot.",
@@ -461,14 +461,49 @@ async def behind(store, table, expected_day: date) -> List[str]:
     return out
 
 
-async def top_up_candles(store, settings, table, expected_day: date, budget_s: float = TOP_UP_S, fetch=None, clock=None) -> Dict[str, Any]:
+CHART_FILL_S = 240      # task #659, fault 5: the time the presets job spends on list companies that have no chart series at all
+
+
+async def chartless(store, symbols: List[str]) -> List[str]:
+    """Task #659, fault 5: the companies among `symbols` that the chart wall could not draw: no exchange candles and no kept series."""
+    from .. import candles as exch
+    have = set()
+    for k in range(0, len(symbols), 200):
+        try:
+            have.update(s for s, v in (await exch.bulk(store, symbols[k:k + 200], 120)).items() if len(v.get("t") or []) >= 2)
+        except Exception:
+            log.warning("chart series check: exchange candles not read", exc_info=True)
+    out = []
+    for sym in symbols:
+        if sym in have:
+            continue
+        try:
+            if len((await candles_mod.series(store, sym)).get("t") or []) >= 2:
+                continue
+        except Exception:
+            pass
+        out.append(sym)
+    return out
+
+
+async def fill_charts(store, settings, symbols: List[str], budget_s: float = CHART_FILL_S, fetch=None, clock=None) -> Dict[str, Any]:
+    """Task #659, fault 5: every night, the list companies with no chart series get their Dhan candles fetched and kept (the series the chart wall reads
+    after the exchange candles), so a card never stays on "Chart is being prepared". Counted, never guessed."""
+    todo = await chartless(store, sorted(set(symbols)))
+    got = await top_up_candles(store, settings, None, None, budget_s=budget_s, fetch=fetch, clock=clock, todo=todo)
+    return {"chartsMissing": len(todo), "chartsFilled": got["candlesFetched"], "chartsNotFilled": got["candlesNotFetched"]}
+
+
+async def top_up_candles(store, settings, table, expected_day: Optional[date], budget_s: float = TOP_UP_S, fetch=None, clock=None,
+                         todo: Optional[List[str]] = None) -> Dict[str, Any]:
     """Fetch the Dhan daily candles of the scanned companies that lack the close and keep them for the scans, the way the technicals job does for companies with a
     Prism report. 14 Nov 2026: about 100 of the 1,400 scanned companies have no Prism report, so their candles moved only when the ingest job reloaded them; with ingest
     behind, the scans were held back every run (1296/1400 = 92.6% against the 98% needed). Stops at `budget_s`; what is left is counted, never guessed."""
     import time
     from types import SimpleNamespace
     clock = clock or time.monotonic
-    todo = await behind(store, table, expected_day)
+    if todo is None:
+        todo = await behind(store, table, expected_day)
     got = failed = 0
     if fetch is None:
         if settings is None:
@@ -488,7 +523,7 @@ async def top_up_candles(store, settings, table, expected_day: date, budget_s: f
         try:
             c = await fetch(sym)
             rows = ((c or {}).get("stock") or {}).get("candles") or []
-            ok = bool(rows) and str(rows[-1][0])[:10] >= expected_day.isoformat() and await candles_mod.save(store.redis, sym, rows)
+            ok = bool(rows) and (expected_day is None or str(rows[-1][0])[:10] >= expected_day.isoformat()) and await candles_mod.save(store.redis, sym, rows)
         except Exception:
             log.warning("pattern scans: Dhan candles of %s not fetched", sym, exc_info=True)
             ok = False
@@ -516,11 +551,12 @@ async def scan_all(store, table, expected_day: date) -> Dict[str, Any]:
     young: Dict[str, Any] = {}
     checked = suspended = 0
     cands = [(i, sym) for i, sym in enumerate(table.symbols) if table.full[i] and mc[i] == mc[i] and mc[i] >= LIQUID_FLOOR_CR]
-    try:        # the exchange candles the charts are written from (price_sections.py), in one query; three years, for the weekly bars too
-        from .. import candles as exch
-        long = await exch.bulk(store, [sym for _, sym in cands], 1150)
-    except Exception:
-        long = {}
+    # The exchange candles the charts are written from (price_sections.py), three years, for the weekly bars too. Task #659, fault 4 (the team's check
+    # of 17 Dec 2026: Weekly base 25, 0, 28, 22, 0 on 11 to 17 Dec): this was one query for every company, and when it failed the scan went on with one
+    # year of prices, too short for a base 17 to 78 weeks old, so Weekly base read 0 with no word anywhere. Now the read goes LONG_CHUNK companies at a
+    # time, each tried again after a pause (store.retry_transient); a company whose three years could not be read gets no Weekly base hit, and when
+    # more than LONG_FAIL_SHARE of them could not be read the Weekly base list is held (the last good list is kept and the page says so).
+    long, long_failed, long_error = await read_long(store, [sym for _, sym in cands])
     exp_iso = expected_day.isoformat()
     year_ago = (expected_day - timedelta(days=YEAR_DAYS)).isoformat()
     for i, sym in cands:
@@ -575,6 +611,8 @@ async def scan_all(store, table, expected_day: date) -> Dict[str, Any]:
     for group, is_young in ((series, False), (young, True)):
         for sym, s in group.items():
             for h in pe.scan(s, ranks.get(sym), benches, young=is_young):
+                if h["pattern"] in LONG_SCANS and sym in long_failed:
+                    continue                    # fault 4: a weekly reading on one year of prices is not read as a Weekly base
                 if not rule_holds(h["pattern"], h, s.last):        # F4: the list's rule, again on the list day's close
                     rule_off.append([sym, h["pattern"]])
                     continue
@@ -583,7 +621,49 @@ async def scan_all(store, table, expected_day: date) -> Dict[str, Any]:
         log.info("pattern scans: %d companies left out (candles behind the close): %s", len(stale), stale[:50])      # the list stays in the log; the page gets a count
     if rule_off:
         log.warning("pattern scans: %d hits left out (their list's rule does not hold at the %s close): %s", len(rule_off), exp_iso, rule_off[:50])
-    return {"as_of": exp_iso, "scans": scans, "left_out": stale, "rule_off": rule_off, "checked": checked, "suspended": suspended, "bench": bool(benches), "engine": 2}
+    out = {"as_of": exp_iso, "scans": scans, "left_out": stale, "rule_off": rule_off, "checked": checked, "suspended": suspended, "bench": bool(benches), "engine": 2,
+           "longRead": {"companies": len(cands), "failed": len(long_failed), **({"error": long_error} if long_error else {})}}
+    if cands and len(long_failed) > LONG_FAIL_SHARE * len(cands):
+        out["held"] = {k: f"the three-year prices of {len(long_failed)} of {len(cands)} companies could not be read ({long_error or 'no answer'})" for k in LONG_SCANS}
+        log.error("pattern scans: %s; the last good %s list is kept", out["held"]["weekly_base"], ", ".join(LONG_SCANS))
+    return out
+
+
+LONG_SCANS = ("weekly_base",)      # task #659, fault 4: the scans that read the three-year weekly bars
+LONG_CHUNK = 200
+LONG_FAIL_SHARE = 0.05
+
+
+async def read_long(store, symbols: List[str], chunk: int = LONG_CHUNK, pause_s: float = 5.0):
+    """Task #659, fault 4: three years of exchange candles for `symbols`, `chunk` companies a query, each query tried again on a transient database error.
+    Returns ({symbol: series}, {symbols whose read failed}, the last error's name or None). Never raises."""
+    from .. import candles as exch
+    from ..store import retry_transient
+    out: Dict[str, Any] = {}
+    failed: set = set()
+    error = None
+    for k in range(0, len(symbols), chunk):
+        part = symbols[k:k + chunk]
+        try:
+            out.update(await retry_transient(lambda part=part: exch.bulk(store, part, 1150), "pattern scans: three-year candles", tries=3, pause_s=pause_s))
+        except Exception as exc:
+            failed.update(part)
+            error = type(exc).__name__
+            log.warning("pattern scans: three-year candles of %d companies not read (%s)", len(part), error, exc_info=True)
+    return out, failed, error
+
+
+def keep_held(found: Dict[str, Any], previous: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Task #659, fault 4: a list the run held (`found["held"]`) keeps the last good run's companies, with that run's date (`heldAsOf`), so it is never
+    emptied by a read that failed. A list held twice keeps the date of the run it was really found on."""
+    held = found.get("held") or {}
+    prev = previous or {}
+    for scan in held:
+        last = (prev.get("scans") or {}).get(scan)
+        if last:
+            found["scans"][scan] = last
+            found.setdefault("heldAsOf", {})[scan] = (prev.get("heldAsOf") or {}).get(scan) or prev.get("as_of")
+    return found
 
 
 async def save(store, result: Dict[str, Any], previous: Optional[Dict[str, Any]]) -> None:

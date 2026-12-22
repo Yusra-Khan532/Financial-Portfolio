@@ -68,6 +68,13 @@ export function visitPage(id: string, chips: string[]): string {
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 /** "7 Dec" from "2026-12-07". */
 export const dd = (iso: string | null | undefined): string => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso ?? ""); return m ? `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]}` : ""; };
+/** Task #659 (N11): a day that never breaks from its month ("16\u00a0Nov", never "Nov" alone on a line). */
+export const ddn = (iso: string | null | undefined): string => dd(iso).replace(" ", "\u00a0");
+/** Task #659 (N11): near-same reasons read as one (the old "rating" wording and "its Prism score weakened"). */
+const RATING_WORDS = new RegExp("\\bPrism " + "rating\\b", "gi");     // the old word, read from saved lists
+export const sameReason = (r: string): string => r.replace(RATING_WORDS, "Prism score");
+/** Task #659 (fault 46): a gap worked out from the figures as shown (one decimal), so "+1.5% vs +0.9%" reads "+0.6 pts". */
+export const shownGap = (a: number | null | undefined, b: number | null | undefined): number | null => (a == null || b == null ? null : Math.round(a * 10) / 10 - Math.round(b * 10) / 10);
 const sign = (v: number) => (v > 0 ? "+" : v < 0 ? MINUS : "");
 /** "+2.3%" / "−1.2%" with a true minus; a missing figure is a dash. A value that rounds to zero has no sign. */
 export const pct = (v: number | null | undefined, d = 1): string => (v == null || !Number.isFinite(v) ? "—" : `${Math.abs(v) < 0.5 * 10 ** -d ? "" : sign(v)}${nf(Math.abs(v), d)}%`);
@@ -99,7 +106,7 @@ export function movesOf(days: RecDay[]): Map<string, Move> {
 export const NO_REASON = "reason not recorded";
 export function reasonsOf(days: RecDay[]): [string, number][] {
   const n = new Map<string, number>();
-  for (const d of days) for (const l of d.left) { const r = l.reason || NO_REASON; n.set(r, (n.get(r) ?? 0) + 1); }
+  for (const d of days) for (const l of d.left) { const r = sameReason(l.reason || NO_REASON); n.set(r, (n.get(r) ?? 0) + 1); }
   return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 export const capFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);

@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ChartPanel, type PanelRow } from "../ChartPanel";
 import { CoLogo } from "../../CoLogo";
 import { nf, MINUS } from "../../../lib/format";
-import { titleOf } from "../../../lib/companyLabel";
+import { industryOf, shownName } from "../../../lib/screener659p7";
 import type { PresetRow } from "../../../lib/presets";
 import { chartToMark } from "../chartPanelParts";
 import { RankMark, restLine } from "./RankMark";
@@ -54,7 +54,7 @@ function ListChartLive({ rows, pick, onPick, toPanel, figure, listDay = null, fi
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(r.symbol); } }} tabIndex={on ? 0 : -1}>
               <RankMark rank={rank} top={top} />
               <CoLogo symbol={r.symbol} name={r.name} size={22} />
-              <span className="psx-lc-n"><b>{titleOf(r as never)}</b><small>{(r.sector as string) || ""}</small></span>
+              <span className="psx-lc-n"><b title={r.symbol}>{shownName(r)}</b><small>{industryOf(r)}</small></span>
               <span className="psx-lc-p">{price != null ? nf(price, 2) : MINUS}{chg != null && <small className={chg >= 0 ? "up" : "down"}>{signed(chg)}</small>}{chg == null && typeof r.ret_1d_note === "string" && <small title={r.ret_1d_note} aria-label={`Day change not shown: ${r.ret_1d_note}`}>{MINUS}</small>}</span>   {/* task #394: a blank day change says why */}
               {figure && <span className="psx-lc-f"><small title={figure.about}>{figure.label}</small>{figure.show(r)}{(() => { const t = figure.line2?.(r); return t ? <small className="fl-k2">{t}</small> : null; })()}</span>}
               {mark && <span className="psx-lc-mk"><span>{mark}</span></span>}

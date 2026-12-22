@@ -1,0 +1,31 @@
+/* Task #660 part S (the 13 Dec v2 pack, rows 34-5, 34-g1, 34-i1, 34-i2, 34-ph1): the Mutual Fund Score screener's table (/fund-score-screener). Scoped
+   to its own table (.mfu-table.scr-t) and toolbar; tokens only, light and dark alike. */
+
+/* 34-i1 / 34-i2: a heading and its i on one line */
+.mfu-table.scr-t thead .mfu-hw { display: inline-flex; align-items: center; justify-content: inherit; }
+
+/* 34-g1: the rows have no action of their own (the fund's name is the link), so they no longer show a hand that promised one (chartpanel.css and
+   tools.css give every .scr-t row a pointer, for the stock screeners whose rows open the company) */
+.mfu-table.scr-t tbody tr { cursor: default; }
+.scr-cmp-why { align-self: center; color: var(--muted); font-size: var(--fs-12); }
+
+/* 34-ph1: "All columns" only on a phone */
+.sx-bulkb .scr-cols660 { display: none; }
+
+@media (max-width: 640px) {
+  /* 34-ph1: 17 columns ran 1,418 px in a 317 px box; a phone opens with the fund, its score and the four parts, the rest behind "All columns" */
+  .sx-bulkb .scr-cols660 { display: inline-flex; }
+  .mfu-table.scr-t .scr-later { display: none; }
+  /* 34-5: the headings were cut with an ellipsis (premium.css gives every .scr-t heading button 150 px and overflow hidden), which also clipped the
+     phone's tap area to the 15 px the eye sees. The words show whole; the button keeps its look and gets a 44 px tap area */
+  .mfu-table.scr-t thead th button.mf-sort { max-width: none; overflow: visible; text-overflow: clip; white-space: nowrap; position: relative; }
+  .mfu-table.scr-t thead th button.mf-sort::after { content: ""; position: absolute; inset: -22px -6px -15px; }
+  /* the heading is 48 px tall (was 39 px, which cut that tap area to 43 px) */
+  :root .mfu-table.scr-t thead th { height: 48px; }
+}
+
+/* 34-i1 / 34-i2 at 1440: beside an i, premium.css's overflow:hidden let the heading button shrink under its words (cut with an ellipsis); it keeps its
+   whole width */
+.mfu-table.scr-t thead .mfu-hw > button.mf-sort { flex: none; min-width: max-content; }
+/* the same premium.css rule matched the i too (a button in a heading): it is drawn whole, and its phone tap area is not clipped to its 18 px circle */
+.mfu-table.scr-t thead .mfu-hw > .info { max-width: none; overflow: visible; text-overflow: clip; }

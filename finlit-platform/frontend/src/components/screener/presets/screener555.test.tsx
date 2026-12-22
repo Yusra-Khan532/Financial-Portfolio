@@ -18,6 +18,7 @@ import { usePresetRoute } from "./usePresetRoute";
 import { TrendChip, trendTitle } from "../TrendChip";
 import { resetScreenColsCache } from "../../../lib/screenCols";
 import type { PresetRow } from "../../../lib/presets";
+import { FIG_TITLE } from "./FigurePicker";
 
 const P = (id: string, name: string, group: string, o = {}) => ({ id, name, group, cardText: name + " text", count: 20, asOf: "2026-12-04", status: "live", blockedReason: null, chips: [], howItWorks: ["Rule one"], locked: false, ...o });
 const PROV = { id: "include-provisional", label: "Include provisional", default: false, description: "Also lists companies whose rating is Provisional." };
@@ -96,7 +97,7 @@ describe("A1: one click on a group opens its first list", () => {
     expect(screen.getByRole("tab", { name: /Top rated/ }).getAttribute("aria-selected")).toBe("true");
     expect(strip().querySelector(".rms-hd p")!.textContent).toBe("Lists FinLit builds after every close.");
     // task #659 (A3): the hint line is the one-line GroupLine (p1-hint)
-    expect(strip().querySelector(".p1-hint")!.textContent).toBe("Top rated has 3 lists: the first is open below. Pick another here.");
+    expect(strip().querySelector(".p1-hint")!.textContent).toBe("Top rated has 3 lists · showing Highest-rated large caps.");   // task #659 (faults 27, N17): it names the open list
     expect(strip().querySelector(".rms-cards")!.className).toContain("fl-lit");
     const on = strip().querySelector(".rms-card.is-on")!;
     expect(on.textContent).toContain("Highest-rated large caps");
@@ -106,7 +107,7 @@ describe("A1: one click on a group opens its first list", () => {
     mount();
     fireEvent.click(await screen.findByRole("tab", { name: /Sectors/ }));
     await screen.findByRole("table");
-    expect(strip().querySelector(".p1-hint")!.textContent).toBe("Sectors has 1 list: it is open below.");
+    expect(strip().querySelector(".p1-hint")!.textContent).toBe("Sectors has 1 list · showing Leaders in leading sectors.");   // task #659 (faults 27, N17)
   });
   it("a card click opens that list and ends the light-up; Clear screen and Back both return to the first load", async () => {
     mount();
@@ -116,7 +117,7 @@ describe("A1: one click on a group opens its first list", () => {
     expect(loc()).toBe("?preset=hm");
     expect(strip().querySelector(".rms-cards")!.className).not.toContain("fl-lit");
     expect(strip().querySelector(".p1-hint")!.textContent).toContain("Top rated has 3 lists");   // task #659 (A3): the hint stays above the cards
-    fireEvent.click(screen.getByRole("button", { name: "Clear screen ✕" }));
+    fireEvent.click(screen.getByRole("button", { name: "Clear screen" }));   // task #659 (P1)
     expect(loc()).toBe("?all=1");      // task #659 (A1): the bare address opens Top rated's first list, so Clear names the all-companies page
     await screen.findByText("All companies");
     expect(document.querySelector(".rms-cards")).toBeNull();
@@ -191,13 +192,12 @@ describe("A3-A5: the list's table header", () => {
     expect(heads().slice(2, 4)).toEqual(["Close (₹)", "Prism Fundamental"]);
     const pf = headRow().find((c) => c.classList.contains("fl-pf"))!;
     expect(within(pf).getByRole("button", { name: "Sort by Prism Fundamental" })).toBeTruthy();
-    // task #659 (C14): a fold button, closed on this list; it opens the pillars next to Prism Fundamental and then reads "hide the 4 pillars ←"
-    const fold = within(pf).getByRole("button", { name: /^from the 4 pillars/ });
-    expect(fold.getAttribute("aria-expanded")).toBe("false");
+    // task #659 (fault 21): no fold link in the header; the pillars stay folded on this list until Columns opens them
+    expect(within(pf).queryByRole("button", { name: /^from the 4 pillars/ })).toBeNull();
     expect(headRow().filter((c) => c.classList.contains("fl-pil"))).toHaveLength(0);
-    fireEvent.click(fold);
-    expect(within(headRow().find((c) => c.classList.contains("fl-pf"))!).getByRole("button", { name: /^hide the 4 pillars/ }).getAttribute("aria-expanded")).toBe("true");
-    expect(headRow().filter((c) => c.classList.contains("fl-pil")).map((c) => [c.textContent!.replace(/[↕\s]+$/, ""), c.classList.contains("fl-pil-a"), c.classList.contains("fl-pil-z")]))
+    fireEvent.click(screen.getByRole("button", { name: /^Columns/ })); tick("4 fundamental pillars");
+    // task #660 (09-i1): each pillar head also has an i now, so its name is read from its sort button
+    expect(headRow().filter((c) => c.classList.contains("fl-pil")).map((c) => [c.querySelector("button")!.textContent!.replace(/[↕\s]+$/, ""), c.classList.contains("fl-pil-a"), c.classList.contains("fl-pil-z")]))
       .toEqual([["Growth", true, false], ["Valuation", false, false], ["Quality", false, false], ["Risk", false, true]]);
     expect(headRow().filter((c) => c.classList.contains("fl-gs")).map((c) => heads()[headRow().indexOf(c)])).toEqual(["Close (₹)", "Prism Fundamental", "Since added"]);
     expect(headRow().filter((c) => c.classList.contains("fl-ss")).map((c) => heads()[headRow().indexOf(c)])).toEqual(["Short term"]);
@@ -253,7 +253,8 @@ describe("A8: Columns, one column at a time", () => {
       ["FinLit Prism", [["Prism change", false]]],
       ["Sector reading", [["Sector", false], ["Industry", false], ["Rotation", false], ["Pulse", false], ["Vs peers", false], ["Tailwinds", false]]],
       ["On this list", [["Also on", false]]],
-      ["Price and returns", [["Market cap", false], ["3-month return", false], ["6-month return", false], ["1-year return", false], ["Down from 52-week high", false], ["3-month chart", false]]]]);
+      ["Price and returns", [["Market cap", false], ["3-month return", false], ["6-month return", false], ["1-year return", false], ["Down from 52-week high", false], ["3-month chart", false]]],
+      [FIG_TITLE, []]]);   // task #660 (09-s11): then Any figure, a search with no figure ticked yet
     expect(panel().querySelector("label")!.querySelector("small")!.textContent).toBe("The list is already in this order");
     expect(panel().querySelector(".fl-cp-foot")!.firstChild!.textContent).toBe("Your choice stays with this screen, and for your next visit.");   // task #659 (C18)
     expect(document.body.textContent).not.toMatch(/\+4 columns|\+5 columns|Returns and 52-week high/);
@@ -299,8 +300,8 @@ describe("A8: Columns, one column at a time", () => {
     tick("Prism change"); tick("Sector"); tick("Also on");
     const cell = (sym: string, h: string) => [...table().tBodies[0].rows].find((r) => r.textContent!.includes(sym))!.cells[heads().indexOf(h)];
     expect(cell("AAA", "Prism change").querySelector(".psx3-ret")!.className).toBe("psx3-ret dn");
-    expect(cell("AAA", "Prism change").textContent).toBe("−6.4from 80 Healthy");
-    expect(cell("BBB", "Prism change").textContent).toBe("No big change");
+    expect(cell("AAA", "Prism change").textContent).toBe("−6.4from 80.0 Strong");   // task #659 (fault 11): the word of the shown score (79.96 reads 80.0 Strong)
+    expect(cell("BBB", "Prism change").querySelector("[aria-label='No big change']")!.textContent).toBe("−");   // task #659 (fault 41): a dash, the words in its label
     expect(cell("BBB", "Prism change").querySelector(".fl-steady")).toBeTruthy();
     expect(cell("AAA", "Sector").textContent).toBe("Financial Services");
     expect(cell("BBB", "Sector").textContent).toBe("RealtyConsumer Discretionary");
@@ -325,15 +326,14 @@ describe("A8: Columns, one column at a time", () => {
     const i = heads().indexOf("Sector");
     expect(heads().slice(i, i + 6)).toEqual(["Sector", "Industry", "Rotation", "Pulse", "Vs peers", "Tailwinds"]);
   });
-  it("ticking the 4 pillars in Columns opens them; unticking folds them again (task #659, C14)", async () => {
+  it("ticking the 4 pillars in Columns opens them; unticking folds them again (task #659, C14; fault 21: Columns is the one place)", async () => {
     await openList();
     fireEvent.click(screen.getByRole("button", { name: /^Columns/ }));
     tick("4 fundamental pillars");
     expect(heads()).toEqual(expect.arrayContaining(["Growth", "Valuation", "Quality", "Risk"]));
-    expect(document.querySelector(".fl-fold")!.getAttribute("aria-expanded")).toBe("true");
+    expect(document.querySelector(".fl-fold")).toBeNull();
     tick("4 fundamental pillars");
     expect(heads()).not.toContain("Growth");
-    expect(document.querySelector(".fl-fold")!.textContent).toBe("from the 4 pillars →");
     await act(async () => undefined);
   });
 });

@@ -21,7 +21,8 @@ describe("#252: the rupee symbol sits on the baseline", () => {
     expect(fin).not.toMatch(/(^|[\s}])\.rs \{[^}]*vertical-align/);
   });
   it("no stylesheet raises or lowers the rupee by a fraction of a line", () => {
-    const raised = files.filter((f) => f.endsWith(".css")).flatMap((f) => readFileSync(f, "utf8").split("}").filter((r) => /(rupee|rs|cur|inr)[^{]*\{[^]*vertical-align:\s*(-?\.?\d|super|sub|text-top)/i.test(r)).map((r) => f.replace(SRC, "") + ": " + r.trim().slice(0, 80)));
+    // whole class names only (task #753): "fi-rs-t-child" or "expande-rs" in a comment is not a rupee class
+    const raised = files.filter((f) => f.endsWith(".css")).flatMap((f) => readFileSync(f, "utf8").split("}").filter((r) => /(?<![\w-])(rupee|rs|cur|inr)(?![\w])[^{]*\{[^]*vertical-align:\s*(-?\.?\d|super|sub|text-top)/i.test(r)).map((r) => f.replace(SRC, "") + ": " + r.trim().slice(0, 80)));
     expect(raised).toEqual([]);
   });
   it("the alert composer's ₹ (and the unit after the number) are centred on the typed number, not pinned a fixed distance down", () => {

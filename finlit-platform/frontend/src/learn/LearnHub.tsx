@@ -2,12 +2,14 @@
 // Coming up), The economy now (8 tiles, the 41 economy docs by the question they answer), Industries (Map, Moving now on Platinum, A to Z, with the
 // Sector Pulse dot on every plan), Indices and tools (task #723: the 7 index docs and the 45 tool guides by area, each opening its doc), and one Ask row. Filters run in the browser over what this plan already received and last for
 // the visit only. Styles: styles/learn640.css (lk-, kh-).
+import { TellMeWhen } from "./TellMe";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { Icon } from "../lib/icons";
 import { CalendarItem, EconTiles, StateDot } from "./LiveBlock";
 import { ECON_FILTERS, STATE_CHIPS, askAi, cleanHtml, day, useLearnHub, useLearnSearch, type ChangeRow, type Hub, type HubIndustry, type SearchResult } from "./learnApi";
+import { useMedia } from "../components/header/shared";
 import "../styles/learn640.css";
 
 const BLOCKS = [["today", "Today"], ["economy", "Economy"], ["industries", "Industries"], ["indices", "Indices and tools"], ["ask-docs", "Ask FinLit AI"]] as const;
@@ -28,6 +30,7 @@ export function HubSearch() {
   const r = useLearnSearch(q);
   const rows: SearchResult[] = (r.data?.results || []).filter((x) => x.to);
   const coming: SearchResult[] = (r.data?.results || []).filter((x) => !x.to && x.coming);      // rework point 3: listed, never linked
+  const phone = useMedia(PHONE);   // task #660 (35-ph3): the long hints were cut at 375 px
   const show = !shut && q.trim().length >= 2;
   useEffect(() => { setSel(0); setShut(false); }, [q]);
   const go = (x?: SearchResult) => { if (x?.to) nav(x.to); };
@@ -40,7 +43,7 @@ export function HubSearch() {
   return (
     <div className="kh-search">
       <label className="kh-sbox"><Icon name="search" size={20} /><span className="lk-sr">Search the docs</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={key} placeholder="An industry, an indicator or a company" role="combobox"
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={key} placeholder={phone ? PH_SEARCH_PHONE : "An industry, an indicator or a company"} role="combobox"
           aria-expanded={show && rows.length > 0} aria-controls="kh-res" aria-activedescendant={show && rows[sel] ? `kh-r-${sel}` : undefined} autoComplete="off" /></label>
       {show && (
         <ul id="kh-res" className="kh-res" role="listbox">
@@ -107,6 +110,7 @@ function Today({ h }: { h: Hub }) {
                   <small>{d.holdings} held · {d.watchlist} watched</small></li>))}</ul>
                 <ShowAll n={h.for_you.docs.length} all={mineAll} set={setMineAll} /></>}
           {h.for_you.signed_in && <p className="lk-sm">Economy docs that move them: {h.for_you.economy.map((e, i) => <span key={e.name}>{i > 0 && " · "}{e.to ? <Link to={e.to}>{e.name}</Link> : e.name}</span>)}</p>}
+          {h.for_you.signed_in && <TellMeWhen />}
         </div>
         <div className="kh-card">
           <h3>What changed</h3>
@@ -160,6 +164,11 @@ function Economy({ h }: { h: Hub }) {
 }
 
 type View = "Map" | "Moving now" | "A to Z";
+/** Task #660 (35-d3): the A to Z list opened with all 59 industries (2,479 px at 1440); it shows the first 12 and "Show all (59)". A filter shows every match. */
+export const AZ_FIRST = 12;
+/** Task #660 (35-ph3): phone hints that fit their boxes at 375 px. */
+const PHONE = "(max-width: 640px)";
+export const PH_SEARCH_PHONE = "Industry, indicator or company", PH_FILTER_PHONE = "Filter industries";
 function Industries({ h }: { h: Hub }) {
   const [view, setView] = useState<View>("Map");
   const [q, setQ] = useState("");
@@ -168,6 +177,8 @@ function Industries({ h }: { h: Hub }) {
   const [state, setState] = useState<string | null>(null);
   const plat = h.plan === "plat";
   const nav = useNavigate();
+  const phone = useMedia(PHONE);
+  const [azAll, setAzAll] = useState(false);   // task #660 (35-d3): A to Z lists AZ_FIRST, then "Show all (N)"
   const held = useMemo(() => new Set(h.for_you.docs.map((d) => d.doc_id)), [h.for_you.docs]);
   const words = q.trim().toLowerCase();
   const pass = (i: HubIndustry, sector: string, macro: string) => {
@@ -192,12 +203,14 @@ function Industries({ h }: { h: Hub }) {
       <p className="lk-lead">{h.published.industries} of {h.families.industries} sector and industry docs are out{h.published.coming ? `, ${h.published.coming} more are coming` : ""}; each industry shows its Sector Pulse state{h.pulse_date ? ` as of ${day(h.pulse_date)}` : ""}.</p>
       <p className="kh-legend">{STATE_CHIPS.map((c) => <StateDot key={c.word} s={{ code: c.codes[0], word: c.word }} />)}<StateDot s={{ code: "neutral", word: "No clear signal" }} /></p>
       <div className="lk-filt kh-ifilt" role="group" aria-label="Filter the industries">
-        <label className="kh-tf"><span className="lk-sr">Filter by name</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Type to filter: industry, sector, macro-sector" /></label>
+        <label className="kh-tf"><span className="lk-sr">Filter by name</span><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={phone ? PH_FILTER_PHONE : "Type to filter: industry, sector, macro-sector"} /></label>
+        <span className="kh-ichips">{/* task #660 (35-ph3): one sideways row on a phone; no box on a wider screen */}
         {h.signed_in && <button type="button" className="lk-chip" aria-pressed={hold} onClick={() => setHold((x) => !x)}>I hold</button>}
         <button type="button" className="lk-chip" aria-pressed={big} onClick={() => setBig((x) => !x)}>20+ companies</button>
         {STATE_CHIPS.map((c) => plat
           ? <button key={c.word} type="button" className="lk-chip" aria-pressed={state === c.word} onClick={() => setState((s) => (s === c.word ? null : c.word))}>{c.word}</button>
           : <button key={c.word} type="button" className="lk-chip is-locked" onClick={() => nav("/plans")} title="State filters open on Platinum. See plans"><Icon name="lock" size={16} />{c.word}</button>)}
+        </span>
         <span className="lk-count">{hits.length} of {all.length} industries</span>
         {filtering && <button type="button" className="lk-clear" onClick={clear}>Clear</button>}
       </div>
@@ -220,7 +233,13 @@ function Industries({ h }: { h: Hub }) {
           const keep = g.industries.filter((x) => hits.some((hh) => hh.i.doc_id === x.doc_id));
           return keep.length ? <div key={g.code} className="kh-card"><h3><StateDot s={{ code: g.code, word: g.word }} /></h3><ul>{keep.map((x) => <li key={x.doc_id}><Name to={x.to} name={x.name} coming={x.coming} /><small>{x.sector}</small></li>)}</ul></div> : null;
         })}</div>))}
-      {view === "A to Z" && <ul className="kh-az">{[...hits].sort((a, b) => a.i.name.localeCompare(b.i.name)).map((x) => ind(x.i))}</ul>}
+      {view === "A to Z" && (() => {
+        const az = [...hits].sort((a, b) => a.i.name.localeCompare(b.i.name)), cut = !azAll && !filtering && az.length > AZ_FIRST;
+        return <>
+          <ul className="kh-az">{(cut ? az.slice(0, AZ_FIRST) : az).map((x) => ind(x.i))}</ul>
+          {cut && <p className="kh-azmore"><button type="button" className="lk-clear" onClick={() => setAzAll(true)}>Show all ({az.length})</button></p>}
+        </>;
+      })()}
     </section>
   );
 }
@@ -298,6 +317,6 @@ export function LearnHubPage() {
     return () => window.clearTimeout(t);
   }, [q.data, hash]);
   if (q.isLoading) return <div className="wrap lk kh" aria-busy="true" ref={top}><div className="skeleton lk-skel" /></div>;
-  if (!q.data) return <div className="wrap lk kh"><h1 className="lk-title ui-title ui-title--read">FinLit Learn</h1><p className="lk-note">The Learn hub could not be loaded. Please try again shortly.</p><p><Link to="/learn/fno-academy">F&amp;O Academy</Link> · <Link to="/glossary">Glossary</Link></p></div>;
+  if (!q.data) return <div className="wrap lk kh"><h1 className="lk-title ui-title ui-title--read">FinLit Learn</h1><p className="lk-note">The Learn hub could not be loaded. Please try again shortly.</p><p><Link to="/glossary">Glossary</Link></p></div>;
   return <HubView h={q.data} />;
 }

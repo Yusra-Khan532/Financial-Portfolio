@@ -125,9 +125,17 @@ export function SourceDetails({ s, topic }: { s: WorldSource; topic?: WorldTopic
 }
 
 // ------------------------------------------------------------------------------------------------ by topic: one card per topic with its backup chain
+/** Task #660 part R (24-3, 24-d4): a topic box lists this many sources of its chain, then "Show all N sources", so the boxes beside each other hold
+ *  the same amount and come out near the same height. A chain of one more than this is shown whole (no "Show 1 more"). */
+const CHAIN_FIRST = 3;
 /** A topic with its backup chain; `extra` is shown under the chain across the full width (Part 5: the coverage-and-tone strip). */
 export function TopicCard({ t, srcs, area, match, extra }: { t: WorldTopic; srcs: WorldSource[]; area?: WorldArea; match: (s: WorldSource) => boolean; extra?: ReactNode }) {
   const [open, setOpen] = useState<string | null>(null);
+  const [all, setAll] = useState(false);
+  // a filter that matches only a source further down the chain opens the whole chain, so the match is never hidden
+  const onlyLater = !srcs.slice(0, CHAIN_FIRST).some(match) && srcs.slice(CHAIN_FIRST).some(match);
+  const long = srcs.length > CHAIN_FIRST + 1 && !onlyLater;
+  const chain = long && !all ? srcs.slice(0, CHAIN_FIRST) : srcs;
   const serving = srcs.find((s) => s.id === t.serving) || srcs.find((s) => s.inUse);
   const live = srcs.some((s) => s.status === "active");
   const bands = [...new Set(srcs.map((s) => bandOf(s.region)))].map((b) => BANDS.find((x) => x.id === b)!.name);
@@ -145,7 +153,7 @@ export function TopicCard({ t, srcs, area, match, extra }: { t: WorldTopic; srcs
       <p className="wd-topic-meta">{area ? `${area.name} · ` : ""}{bands.join(", ")} · {srcs.length} source{srcs.length === 1 ? "" : "s"}</p>
       <p className="wd-topic-status">{status}</p>
       <ol className={`wd-chain${srcs.length > 1 ? " wd-chain-many" : ""}`} aria-label={`Sources for ${t.name}, first choice first`}>
-        {srcs.map((s, i) => {
+        {chain.map((s, i) => {
           const k = stateOf(s), on = open === s.id;
           return (
             <li key={s.id} className={`wd-link${match(s) ? "" : " wd-dim"}${on ? " wd-open" : ""}`}>
@@ -163,6 +171,8 @@ export function TopicCard({ t, srcs, area, match, extra }: { t: WorldTopic; srcs
             </li>);
         })}
       </ol>
+      {long && <button type="button" className="wd-chain-more" aria-expanded={all} onClick={() => setAll(!all)}>
+        {all ? `Show the first ${CHAIN_FIRST} only` : `Show all ${srcs.length} sources`}</button>}
       {extra}
     </li>
   );
@@ -171,8 +181,11 @@ export function TopicCard({ t, srcs, area, match, extra }: { t: WorldTopic; srcs
 // ------------------------------------------------------------------------------------------------ table: every source, sortable
 type Col = "name" | "topic" | "region" | "refresh" | "state";
 const STATE_ORDER: StateKey[] = ["serving", "standby", "today", "stale", "failing", "off", "coming"];
+/** Task #660 part R (24-d4): the table shows this many rows, then "Show more" (25 at a time) and "Show all"; the search above still finds any source. */
+const TABLE_FIRST = 25;
 export function SourceTable({ rows, topicOf, areaName }: { rows: WorldSource[]; topicOf: Map<string, WorldTopic>; areaName: (id: string) => string }) {
   const [sort, setSort] = useState<{ col: Col; asc: boolean }>({ col: "state", asc: true });
+  const [n, setN] = useState(TABLE_FIRST);
   const [open, setOpen] = useState<string | null>(null);
   const key = (s: WorldSource, c: Col): string | number => {
     const t = topicOf.get(s.id);
@@ -195,12 +208,12 @@ export function SourceTable({ rows, topicOf, areaName }: { rows: WorldSource[]; 
         {label}<span className="wd-sort-i" aria-hidden="true">{sort.col === c ? (sort.asc ? "▲" : "▼") : "↕"}</span></button></th>);
   return (
     <div className="wd-table-wrap">
-      <table className="wd-table">
+      <table data-pin-head className="wd-table">
         <caption className="sr-only">Every source, with its topic and area, region, how often and how it is read, and its state</caption>
         <thead><tr>{head("name", "Source")}{head("topic", "Topic", "wd-c-topic")}{head("region", "Region", "wd-c-region")}
           {head("refresh", "How often", "wd-c-refresh")}{head("state", "State")}</tr></thead>
         <tbody>
-          {sorted.map((s) => {
+          {sorted.slice(0, n).map((s) => {
             const t = topicOf.get(s.id), on = open === s.id;
             return [
               <tr key={s.id} className={on ? "wd-open" : ""}>
@@ -216,6 +229,10 @@ export function SourceTable({ rows, topicOf, areaName }: { rows: WorldSource[]; 
           })}
         </tbody>
       </table>
+      {sorted.length > TABLE_FIRST && <div className="wd-more-rows"><span aria-live="polite">{Math.min(n, sorted.length)} of {sorted.length} sources</span>
+        {n < sorted.length ? <span className="wd-more-b"><button type="button" className="btn" onClick={() => setN((v) => v + TABLE_FIRST)}>Show {Math.min(TABLE_FIRST, sorted.length - n)} more</button>
+          <button type="button" className="btn" onClick={() => setN(sorted.length)}>Show all {sorted.length}</button></span>
+          : <button type="button" className="btn" onClick={() => setN(TABLE_FIRST)}>Show the first {TABLE_FIRST} only</button>}</div>}
     </div>
   );
 }

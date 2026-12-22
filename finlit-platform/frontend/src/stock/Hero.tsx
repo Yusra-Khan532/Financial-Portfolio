@@ -1,18 +1,19 @@
 import { tradeTime } from "../lib/liveQuote";
-import { AlertButton } from "../components/AlertComposer";
+import { ReportAlert, ReportWatch } from "./ReportWatch";   // task #660 (06-ab2, 07-ab7)
 import { DropChev } from "../components/DropChev";
 import { LEVELS, LEVEL_LABEL } from "../lib/taxonomy";
 import { badgeView, marketCapLine, marketCapText, type Plan, type PrismInput } from "../lib/scoreBands";
 import { priceBand, useTrading } from "../lib/trading";
 import { Link } from "react-router";
 import { Icon } from "../lib/icons";
-import { MINUS, fmtDateTime, fmtUnit, nf, signed } from "../lib/format";
+import { MINUS, fmtDate, fmtDateTime, fmtUnit, nf, signed } from "../lib/format";
 import { useUI } from "../lib/ui";
 import { ThemeChips } from "./DiscoverThemes";
 import { Spark } from "../charts/Small";
 import { PrismCompare } from "./PrismCompare";
 import { ScoreMovesCard } from "./ScoreMoves";
 import { Info } from "../components/Info";
+import { TIP_CAP, TIP_CLASS } from "./reportTips";
 import { LeadLine } from "./Leadership";
 import { type Ratios, type Summary } from "../lib/api";
 import { metric } from "./derive";
@@ -69,12 +70,15 @@ export function LayoutPick({ value, onPick, hidden }: { value: ReportLayout; onP
 /** The price, its change and the last trade time (or why no price is shown). */
 function PriceBlock({ s }: { s: Summary }) {
   const q = s.quote, good = (q.change ?? 0) >= 0, cov = s.dataQuality.coverage;
+  const gone = useTrading(s.profile.symbol).data?.notTrading;   // task #789: a listing that no longer trades says so, with since when and why
   return (
     <div className="hxd-px">
       <span className="hx-price"><span className="hx-rs">₹</span>{q.price == null ? MINUS : nf(q.price)}</span>
       {q.change != null && <span className={"chip " + (good ? "up" : "down")}>{(q.change > 0 ? "+" : q.change < 0 ? MINUS : "") + nf(Math.abs(q.change))} · {capFirst(signed(q.changePct))}</span>}
       {q.price != null && tradeTime(q.asOf) && <span className="hx-asof" title="Time of the last trade in this price (NSE). It updates every 30 seconds while the market is open.">Last trade {tradeTime(q.asOf)}</span>}
       {q.price == null && cov && cov.reasons.length > 0 && <span className="cov-note" role="note">No price shown: {cov.reasons[0]}.</span>}
+      {gone && <span className="cov-note" role="note">Not trading since {fmtDate(gone.since || gone.missingSince)}: {gone.source}. Its last price and
+        market value are left out of FinLit's counts, sums and screens.</span>}
     </div>
   );
 }
@@ -89,6 +93,7 @@ export function PathLine({ symbol, fallback }: { symbol: string; fallback?: stri
   if (!c || !c.source) return <p className="tbs-path"><span title="Industry">{fallback?.trim() || "Not classified"}</span></p>;
   return (
     <p className="tbs-path" aria-label={"NSE classification: " + LEVELS.map((l) => `${LEVEL_LABEL[l]} ${c[l] ?? "not shown"}`).join(", ")}>
+      <Info g={TIP_CLASS} />
       {LEVELS.map((l, i) => <span key={l} className="tbs-lv">{i > 0 && <i aria-hidden="true">›</i>}<span title={c[l] ? LEVEL_LABEL[l] : `${LEVEL_LABEL[l]}: ${c.note ?? "not shown"}`}>{c[l] ?? "Not shown"}</span></span>)}
     </p>
   );
@@ -120,13 +125,13 @@ function CompanyColumn({ s, jump, acts }: { s: Summary; jump: (id: string) => vo
 
 export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (id: string) => void }) {
   const { toast } = useUI();
-  const { seesAll, effPlan, prismIn, watch, toggleWatch, has } = useReportHeader(s);
+  const { seesAll, effPlan, prismIn, watch, toggleWatch, canAdd, addTo, has } = useReportHeader(s);
   const p = s.profile;
   // the four buttons, drawn in the company box of either layout
   const acts = (
     <span className="hx-acts icons"><div className="actions">
-      <AlertButton symbol={s.profile.symbol} className="ui-btn ui-btn--secondary ui-btn--sm" label="Set alert" />
-      <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-pressed={watch} aria-label={watch ? "Watching" : "Watchlist"} onClick={toggleWatch}><Icon name="spark" /><span>{watch ? "Watching" : "Watchlist"}</span>{!has(PLAN_FOR_WATCHLIST) && <Icon name="lock" className="lk" />}</button>
+      <ReportAlert symbol={s.profile.symbol} className="ui-btn ui-btn--secondary ui-btn--sm" label="Set alert" />
+      <ReportWatch symbol={p.symbol} watch={watch} toggleWatch={toggleWatch} canAdd={canAdd} addTo={addTo} locked={!has(PLAN_FOR_WATCHLIST)} className="ui-btn ui-btn--secondary ui-btn--sm" />
       <Link className="ui-btn ui-btn--secondary ui-btn--sm" to={`/dcf-calculator?sym=${encodeURIComponent(s.profile.symbol)}&load=1`} title="Value this company with the DCF calculator (Gold)"><Icon name="rupee" /><span>Value (DCF)</span>{!has("gold") && <Icon name="lock" className="lk" />}</Link>
       <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-label="Copy link to this report" onClick={() => { navigator.clipboard?.writeText(location.href.split("#")[0]).then(() => toast("Link to this report copied."), () => toast(location.href)); }}><Icon name="arrow" /><span>Share</span></button>
     </div></span>
@@ -155,7 +160,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
           <div className="hxd-strip">
             <div className="hx-rate"><span className="hx-k">FinLit Prism<OwnModelMark /></span><RatingCell s={s} effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /><TechRows effPlan={effPlan} seesAll={seesAll} prismIn={prismIn} /></div>
             <div className="hxpeer"><span className="hx-k">Against peers</span><LeadLine symbol={p.symbol} jump={jump} /></div>
-            <div className="hx-cap"><span className="hx-k">Market cap</span><b title={marketCapText(p.marketCapCr) ?? undefined}>{p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : "Not reported"}</b></div>
+            <div className="hx-cap"><span className="hx-k">Market cap<Info g={TIP_CAP} /></span><b title={marketCapText(p.marketCapCr) ?? undefined}>{p.marketCapCr != null ? marketCapLine(p.marketCapCr)?.replace(/^Market cap /, "") : "Not reported"}</b></div>
             <div className="hx-list"><span className="hx-k">Listed as</span><div className="tags"><span className="tag tk">{p.nse || p.symbol}</span><span className="tag">NSE</span>{p.bse && <span className="tag mono">BSE {p.bse}</span>}</div></div>
           </div>
           <ClassPathDoc symbol={p.symbol} fallback={p.industry} />{/* task #640 (spec 8, E1): the sub-industry links its Learn doc */}
@@ -187,12 +192,14 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
           {KPI_SPEC.filter(([key]) => key !== "market_cap").map(([key, label, icon, color]) => {
             const m = metric(s, key), e = ratios?.latest[key], val = key === "market_cap" ? (s.profile.marketCapCr ?? m?.value ?? e?.value) : (m?.value ?? e?.value), unit = m?.unit ?? e?.unit, period = m?.period ?? e?.period;
             const why = val == null ? blankWhy(key, label, s.dataQuality.isBank, ratios?.blanks) : null;   // task #197: a blank tile says why
+            // task #874: a P/E says its basis (consolidated or standalone, last four quarters, profit attributable to shareholders) in place of the bare period
+            const basis = val != null ? m?.basis : undefined, basisLong = basis ? e?.note : undefined;
             return (
-              <div className="kpi" key={key} style={{ "--kc": `var(${color})` } as React.CSSProperties} title={why?.long}>
+              <div className="kpi" key={key} style={{ "--kc": `var(${color})` } as React.CSSProperties} title={why?.long ?? basisLong}>
                 <div className="kl"><Icon name={icon} /><KpiLabel label={label} i={<Info g={ratios?.glossary[key]} />} /></div>
                 <div className="v">{key === "market_cap" && val != null ? <>₹{val >= 100000 ? nf(val / 100000) : nf(val, 0)}<span className="unit">{val >= 100000 ? "L Cr" : "Cr"}</span></> : fmtUnit(val, unit)}</div>
                 {why ? <div className="s kpi-why">{why.short}<span className="sr-only">. {why.long}</span></div>
-                  : <div className="s">{period === "latest" ? "Latest" : period || ""}{key === "roe" && val != null ? " · Reported, year-end equity" : ""}</div>}
+                  : <div className="s">{basis ?? (period === "latest" ? "Latest" : period || "")}{key === "roe" && val != null ? " · Reported, year-end equity" : ""}</div>}
               </div>
             );
           })}
@@ -210,7 +217,7 @@ export function RatingCell({ s, effPlan, seesAll, prismIn }: { s: Summary; effPl
   if (v.kind === "locked") return <PrismLock />;
   if (v.kind === "none") return <span className="hx-lock" aria-busy={prismIn.kind === "loading"}>{prismIn.kind === "loading" ? "Reading the score…" : "The score could not be read just now."}</span>;
   if (v.kind === "prism-none") return <span className="hx-lock">FinLit Prism: not rated yet · <Link to={`/prism/${encodeURIComponent(s.profile.symbol)}`}>About Prism</Link></span>;
-  return <PrismBadge score={v.score} label={v.word} provisional={v.provisional} of100 size="lg" />;
+  return <PrismBadge score={v.score} label={v.word} provisional={v.provisional} of100 one size="lg" />;
 }
 
 /** Task #222 (the owner, 18 Nov: "add both technical score where the prism score is at the top"; 19 Nov pack A): under the FinLit Prism score, a dashed line,
@@ -252,6 +259,7 @@ export function ClassPath({ symbol, fallback, doc }: { symbol: string; fallback?
   if (!c || !c.source) return <div className="hx-cls"><span className="hc-s s3"><span>Industry</span><b>{fallback?.trim() || "Not classified"}</b></span>{c?.note && <span className="hc-why">{c.note.replace(/^Not classified: /, "")}</span>}</div>;
   return (
     <nav className="hx-cls" aria-label="NSE classification">
+      <span className="hc-i"><Info g={TIP_CLASS} /></span>
       {LEVELS.map((l, i) => (
         <span key={l} className="hc-w">{i > 0 && <i className="hc-a" aria-hidden="true">›</i>}
           <span className={"hc-s s" + (i + 1)} title={c[l] ? undefined : c.note ?? undefined}><span>{LEVEL_LABEL[l]}</span>{doc && c[l] && i === LEVELS.length - 1

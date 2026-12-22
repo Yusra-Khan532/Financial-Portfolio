@@ -165,6 +165,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
   const [ind, setInd] = useState(() => readInd(row.screen));
   const [cmp, setCmp] = useState<Cmp>({ nifty: false, peers: [] });
   const [menu, setMenu] = useState<null | "ind" | "cmp">(null);
+  const [more, setMore] = useState(false);      // task #660 (09-s38): the phone toolbar's "More"
   const [measure, setMeasure] = useState<{ on: boolean; a: { t: string; p: number } | null; out: string | null }>({ on: false, a: null, out: null });
   const [log, setLog] = useState(opt.log);
   const model = usePlanModel();                                  // task #283: FinLit Prism for plans that have it; no score otherwise
@@ -436,7 +437,11 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
         <span className="cp-seg" role="group" aria-label="Range">
           {RANGES.map((r) => <button type="button" key={r} className={opt.range === r ? "on" : ""} aria-pressed={opt.range === r} onClick={() => setOpt((o) => ({ ...o, range: r }))}>{r}</button>)}</span>
   </>;
+  // task #660 (09-s38): on a phone in the Advanced screener, Indicators, Compare, Log and Measure sit behind "More" (adv659.css); elsewhere `cp-xtra` is
+  // display: contents and `cp-more` is hidden (chartpanel.css), so every other chart keeps its toolbar as it was
   const lineTools = <>
+        <button type="button" className={"cp-more" + (more ? " on" : "")} aria-expanded={more} onClick={() => { setMore((v) => !v); setMenu(null); }}>{more ? "Fewer ▴" : "More ▾"}</button>
+        <span className={"cp-xtra" + (more ? " is-open" : "")}>
         <span className="cp-menu"><button type="button" className={"cp-dd" + (menu === "ind" ? " on" : "")} aria-haspopup="true" aria-expanded={menu === "ind"} onClick={() => setMenu(menu === "ind" ? null : "ind")}>Indicators ▾</button>
           {menu === "ind" && <div className="cp-pop" role="group" aria-label="Indicators">
             {LINES.map((L) => { const lock = L.k === "ema200" && hasLock("ema200"); return <label key={L.k} className={lock ? "lk" : ""}><input type="checkbox" checked={ind[L.k] && !lock} disabled={lock} onChange={() => tog(L.k)} /><i style={{ background: L.color }} />{lineLabel(L.src, L.n, weekly)}{lock ? " (paid plans)" : ""}</label>; })}
@@ -454,7 +459,7 @@ export function ChartPanel({ row, onClose, onStep, extra, inline = false, onChar
             {!peerList.length && <small className="cp-sub">Peers load with the company's report.</small>}
             {compareOn && <small className="cp-sub">Compared lines show the % change from the first bar in view.</small>}</div>}</span>
         <button type="button" className={log ? "on" : ""} aria-pressed={log} disabled={compareOn} title={compareOn ? "Percent scale is on while comparing" : "Logarithmic price scale"} onClick={() => setLog((v) => !v)}>Log</button>
-        <button type="button" className={measure.on ? "on" : ""} aria-pressed={measure.on} onClick={() => setMeasure((m) => ({ on: !m.on, a: null, out: m.on ? null : "Click the start point" }))}>Measure</button>
+        <button type="button" className={measure.on ? "on" : ""} aria-pressed={measure.on} onClick={() => setMeasure((m) => ({ on: !m.on, a: null, out: m.on ? null : "Click the start point" }))}>Measure</button></span>
         <button type="button" onClick={reset} aria-label="Reset the chart" title="Reset the chart">↺</button>
   </>;
   const hostEl = (

@@ -22,6 +22,7 @@ import { useSectorHistory, type PulseInsight } from "../../../lib/sectorHistory"
 import { COLOUR, WORD } from "../../../lib/pulsePack";
 import { allValued, yourGroups, type HeldShare } from "../../../lib/yourSectors";
 import { Icon } from "../../../lib/icons";
+import { nseName } from "../../../lib/groupNames";   // #748 rework (17 Dec, point 12): "Media, Entertainment & Publication" with its comma
 import type { Row } from "../../../lib/screener";
 import { barW, belowShare, myMix, myTree, share, stateTone, todayMoves, weekOf, type Branch, type SecMove } from "../../../lib/fdSectors";
 import { Waiting } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
@@ -84,8 +85,8 @@ export function Things({ items, title = "Things to know" }: { items: Pick<PulseI
 function MoveRow({ s, max, to }: { s: SecMove; max: number; to: string }) {
   const w = barW(s.move, max);
   return (
-    <li title={`${s.sector}: ${pc(s.move)} today, weighted by market value`}>
-      <Link to={to}>{s.sector}</Link>
+    <li title={`${nseName(s.sector)}: ${pc(s.move)} today, weighted by market value`}>
+      <Link to={to}>{nseName(s.sector)}</Link>
       <span className="fd-sc-bx" aria-hidden="true"><i className={s.move >= 0 ? "fd-up-b" : "fd-dn-b"} style={s.move >= 0 ? { left: "50%", width: `${w}%` } : { right: "50%", width: `${w}%` }} /></span>
       <b className={cls(s.move)}>{pc(s.move)}</b>
     </li>
@@ -98,7 +99,7 @@ function Moves({ rows, asOf, slugs, k }: { rows: readonly Row[]; asOf: string | 
   const to = (name: string) => (slugs.get(name) ? `/sectors/${slugs.get(name)}?show=sectors` : "/sectors");
   const n = t.list.length, folded = n > 2 * k, top = folded ? t.list.slice(0, k) : t.list, bottom = folded ? t.list.slice(-k) : [];
   const all = () => d.open({ title: `Today's move · ${n} sectors`, body: <div className="fd-sc-l fd-sc-all"><p className="fd-wsh"><b className="fd-up">{t.up} up</b> · <b className="fd-dn">{t.down} down</b></p>
-    <DrawerSearch items={t.list} noun="sectors" placeholder="Search sectors" text={(s) => s.sector} group={(s) => (s.move > 0 ? "Rising" : s.move < 0 ? "Falling" : "Flat")}
+    <DrawerSearch items={t.list} noun="sectors" placeholder="Search sectors" text={(s) => nseName(s.sector)} group={(s) => (s.move > 0 ? "Rising" : s.move < 0 ? "Falling" : "Flat")}
       render={(xs) => <ul className="fd-sc-mv">{xs.map((s) => <MoveRow key={s.sector} s={s} max={t.max} to={to(s.sector)} />)}</ul>} /><p className="fd-wfine">{foot(asOf)}</p></div> });
   return (
     <div className="fd-sc-l">
@@ -123,7 +124,7 @@ function SecTable({ list, max }: { list: Branch[]; max: number }) {
     <table className="fd-sc-t">
       <thead><tr><th scope="col">Sector</th><th scope="col" className="n fd-hs">Shares</th><th scope="col">Share of yours</th><th scope="col">Sector Pulse <FdInfo about="Sector Pulse states" text={PULSE_HELP} /></th></tr></thead>
       <tbody>{list.map((s) => <tr key={s.slug}>
-        <td><Link className="fd-sc-nm" to={`/sectors/${s.slug}?show=sectors`}><b>{s.name}</b><small>{s.kids.length || 1} {(s.kids.length || 1) === 1 ? "industry" : "industries"}<span className="fd-ss"> · {s.n} {s.n === 1 ? "share" : "shares"}</span></small></Link></td>
+        <td><Link className="fd-sc-nm" to={`/sectors/${s.slug}?show=sectors`}><b>{nseName(s.name)}</b><small>{s.kids.length || 1} {(s.kids.length || 1) === 1 ? "industry" : "industries"}<span className="fd-ss"> · {s.n} {s.n === 1 ? "share" : "shares"}</span></small></Link></td>
         <td className="n fd-hs">{s.n}</td>
         <td><span className="fd-sc-share"><span className="fd-sc-sbar" aria-hidden="true"><i style={{ width: `${max > 0 ? (s.p / max) * 100 : 0}%` }} /></span><b>{share(s.p)}</b></span></td>
         <td><Tag s={s} /></td></tr>)}</tbody>
@@ -144,7 +145,7 @@ function Yours({ compact, phone }: { compact: boolean; phone: boolean }) {
   }, [bS.data, hS.data, bI.data, hI.data, heldS.shares, heldI.shares]);
   if (!open) return <div className="fd-sc-r"><p className="fd-wnone">Sector Pulse comes with the Gold plan: each sector's state this week, and where your shares sit. <Link to="/plans">See plans →</Link></p></div>;
   const lim = phone ? 5 : compact ? 4 : 6, tree = view?.tree ?? [], max = Math.max(0, ...tree.map((x) => x.p)), below = belowShare(tree);
-  const all = () => d.open({ title: `Your ${tree.length} sectors`, wide: true, body: <div className="fd-sc-r"><DrawerSearch items={tree} noun="sectors" placeholder="Search sectors and industries" text={(b) => [b.name, ...b.kids.map((k) => k.name)].join(" ")} group={(b) => WORD[b.key]} render={(xs) => <SecTable list={xs} max={max} />} /></div> });
+  const all = () => d.open({ title: `Your ${tree.length} sectors`, body: <div className="fd-sc-r"><DrawerSearch items={tree} noun="sectors" placeholder="Search sectors and industries" text={(b) => [nseName(b.name), ...b.kids.map((k) => nseName(k.name))].join(" ")} group={(b) => WORD[b.key]} render={(xs) => <SecTable list={xs} max={max} />} /></div> });
   return (
     <div className="fd-sc-r">
       <div className="fd-sc-lh"><p className="fd-wsh">Your sectors, by share of your shares</p>{tree.length > 0 && <span className="fd-faint">{tree.length} {tree.length === 1 ? "sector" : "sectors"}</span>}</div>

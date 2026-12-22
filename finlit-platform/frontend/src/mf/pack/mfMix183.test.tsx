@@ -44,10 +44,10 @@ describe("What they own (M6, step 1)", () => {
     let level: "macro" | "sector" = "macro";
     const { rerender } = wrap(<OwnSection sp={SP} level={level} onLevel={(l) => { level = l; }} readingOf={read} gold />);
     const cell = screen.getByText("HDFCBANK").closest("td")!;
-    expect(cell.querySelectorAll(".mfm-chip")).toHaveLength(4);
+    expect(cell.querySelectorAll(".mfm-chip")).toHaveLength(3);   // task #660 (04-d2): three chips, then +N more
     expect(cell.querySelector(".mfm-chip .mfm-dot.g")).toBeTruthy();
     expect(screen.getByText("ICICIBANK").parentElement!.querySelector(".mfm-dot.b")).toBeTruthy();   // task #389: the name sits in its own span beside the dot
-    fireEvent.click(screen.getByRole("button", { name: "+2 more ▾" }));
+    fireEvent.click(screen.getByRole("button", { name: "+3 more ▾" }));
     expect(cell.querySelectorAll(".mfm-chip")).toHaveLength(6);
     expect(document.querySelector(".mfm-g tfoot")!.textContent).toMatch(/50\.0% in shares/);
     expect(screen.getByText(/The rest of the list: debt, cash and gold \(17%\), and JioBlackRock Liquid, not loaded \(33%\)\./)).toBeTruthy();

@@ -1,6 +1,6 @@
 // Task #710 (pack 02_i_button_texts.md): every i on the Results page's top and Companies view, word for word. The counts, percentages and dates inside the
 // summary texts are worked out from the API (the builders below); the wording around them is the pack's. Describes; never advice.
-import { count, dTitle, inGroup, pct, weekLabel } from "./format";
+import { dayName, count, dTitle, inGroup, pct, weekLabel } from "./format";
 
 export type TipRow = [string, string];
 export type Tip = { t: string; b: string; rows?: TipRow[]; foot?: string; wide?: boolean };
@@ -40,13 +40,14 @@ export const quarterMonth = (periodEnd: string) => MONTHS[Number(periodEnd.slice
 
 export type NextDue = { date: string; name: string } | null;
 /** "None is due in the next 7 days; the next is Sat 16 Jan, INDIACEM." / "3 are due in the next 7 days, from Mon 14 Dec." */
-export function dueSentence(dueWeek: number, firstWeekDay: string | null, next: NextDue): string {
+export function dueSentence(dueWeek: number | null, firstWeekDay: string | null, next: NextDue): string {
+  if (dueWeek == null) return "The meetings due in the next 7 days are not available just now.";   // task #660 (SW-2): not read yet, never "none"
   if (dueWeek > 0) return `${inGroup(dueWeek)} ${dueWeek === 1 ? "is" : "are"} due in the next 7 days${firstWeekDay ? `, from ${dTitle(firstWeekDay)}` : ""}.`;
   return next ? `None is due in the next 7 days; the next is ${dTitle(next.date)}, ${next.name}.` : "None is due in the next 7 days, and no later date is announced yet.";
 }
 
 /** 1. Declared so far. `caps`: each size's companies and how many have declared; `weeks`: this week, the two before it and everything earlier. */
-export function decTip(o: { awaiting: number; dueWeek: number; firstWeekDay: string | null; next: NextDue; caps: { name: string; n: number; declared: number }[]; weeks: { label: string; n: number }[] }): Tip {
+export function decTip(o: { awaiting: number; dueWeek: number | null; firstWeekDay: string | null; next: NextDue; caps: { name: string; n: number; declared: number }[]; weeks: { label: string; n: number }[] }): Tip {
   return {
     t: "Declared so far",
     b: `A company counts as declared once its board-meeting date has passed or its figures are filed. ${count(o.awaiting)} ${o.awaiting === 1 ? "has" : "have"} declared but ${o.awaiting === 1 ? "its figures are" : "their figures are"} not out yet. ${dueSentence(o.dueWeek, o.firstWeekDay, o.next)}`,
@@ -58,7 +59,7 @@ export function decTip(o: { awaiting: number; dueWeek: number; firstWeekDay: str
 export function dueTip(o: { today: string; dueWeek: number; days: { date: string; n: number; names: string[] }[]; next: NextDue }): Tip {
   const end = addDaysIso(o.today, 7), start = addDaysIso(o.today, 1);
   const b = o.dueWeek > 0 ? `${count(o.dueWeek)} board ${o.dueWeek === 1 ? "meeting" : "meetings"} on results ${o.dueWeek === 1 ? "is" : "are"} announced for ${weekLabel(start, end)}.` : `No board meetings on results are announced for ${weekLabel(start, end).replace("–", " to ")}.`;
-  const rows: TipRow[] = o.dueWeek > 0 ? o.days.map((d) => [dTitle(d.date), `${count(d.n)}${d.names.length ? " · " + d.names.join(", ") : ""}`]) : o.next ? [["Next", `${dTitle(o.next.date)} · ${o.next.name}`]] : [];
+  const rows: TipRow[] = o.dueWeek > 0 ? o.days.map((d) => [dTitle(d.date), `${count(d.n)}${d.names.length ? " · " + d.names.map(dayName).join(", ") : ""}`]) : o.next ? [["Next", `${dTitle(o.next.date)} · ${o.next.name}`]] : [];
   return { t: "Due in the next 7 days", b, rows };
 }
 const addDaysIso = (iso: string, n: number) => new Date(new Date(iso + "T00:00:00Z").getTime() + n * 86_400_000).toISOString().slice(0, 10);

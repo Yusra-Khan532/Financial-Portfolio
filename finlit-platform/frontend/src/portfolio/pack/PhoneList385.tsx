@@ -15,8 +15,9 @@ import { capFirst } from "../../lib/dots";
 type Key = "value" | "today" | "gain" | "prism";
 const CHIPS: [Key, string][] = [["value", "Value"], ["today", "Today"], ["gain", "Gain or loss"], ["prism", "Prism"]];
 
-export function PhoneList({ lines, total, lots, peerOf, model, rule, onEdit, onSell, accounts }: { lines: Line[]; total: number; lots: LotsProps; peerOf?: (s: string) => Share | undefined; model: Model; rule: CapRule;
-  onEdit: (s: string) => void; onSell: (s: string) => void; accounts: (s: string) => string | null }) {
+export function PhoneList({ lines, total, lots, peerOf, model, rule, onEdit, onSell, accounts, onRemove }: { lines: Line[]; total: number; lots: LotsProps; peerOf?: (s: string) => Share | undefined; model: Model; rule: CapRule;
+  onEdit: (s: string) => void; onSell: (s: string) => void; accounts: (s: string) => string | null;
+  /** task #660 (03-ab3): "Remove" opens the remove step straight away (row, Remove, confirm) */ onRemove?: (s: string) => void }) {
   const [key, setKey] = useState<Key>("value"), [open, setOpen] = useState<string | null>(null), [all, setAll] = useState(false);
   const get = useMemo(() => ({
     value: (l: Line) => holdingFigs(lots, l.symbol).now, today: (l: Line) => (isReady(l.ov) ? l.ov.changePct : null),
@@ -34,8 +35,10 @@ export function PhoneList({ lines, total, lots, peerOf, model, rule, onEdit, onS
         return <li key={l.symbol} className={on ? "on" : undefined}>
           <button type="button" className="eqp-row" aria-expanded={on} aria-controls={`eqp-d-${l.symbol}`} onClick={() => setOpen(on ? null : l.symbol)}>
             <b className="eqp-sym">{titleOf({ symbol: l.symbol, name: l.name || null })}</b><span className="eqp-v">{f.now == null ? MINUS : rupees(f.now)}</span>
-            <small className="eqp-nm">{nameCase(name) || l.symbol}{f.a?.qty != null ? ` · ${capFirst(f.a.qty.toLocaleString("en-IN"))} ${f.a.qty === 1 ? "share" : "shares"}` : ""}</small>
+            {/* task #660 (03-ph3): the name (up to two lines) and the quantity on its own line; they shared one cut line */}
+            <small className="eqp-nm">{nameCase(name) || l.symbol}</small>
             <span className="eqp-g">{f.gain == null ? MINUS : <><span className={Math.round(f.gain) > 0 ? "up" : Math.round(f.gain) < 0 ? "dn" : "flat"}>{rupeesSigned(f.gain)}</span> · <Pct v={f.gainPct} /></>}</span>
+            {f.a?.qty != null && <small className="eqp-q">{capFirst(f.a.qty.toLocaleString("en-IN"))} {f.a.qty === 1 ? "share" : "shares"}</small>}
             <span className="eqp-tags">{model === "prism" && sc != null && <PrismBadge score={sc} label={h?.prism?.label} size="sm" />}
               {r && <span className={"eqp-chip t-" + trendTone(r)}><i aria-hidden="true" />{r}</span>}
               <span className="eqp-td">Today <Pct v={h?.changePct ?? null} d={2} /></span></span>
@@ -48,7 +51,8 @@ export function PhoneList({ lines, total, lots, peerOf, model, rule, onEdit, onS
             {pk?.peer && <div><dt>Against its peers</dt><dd>{PEER_WORD[pk.peer.label]}, {pk.peer.rank} of {pk.peer.of}{pk.peer.vs != null ? ` · ${capFirst(pointsLine(pk.peer.vs, pk.peer.bench))}` : ""}{pk.peer.direction ? ` · ${pk.peer.direction === "gaining" ? "Gaining" : "Weakening"} lately` : ""}</dd></div>}
             {model === "prism" && h && <div><dt>Technical view</dt><dd>{r ?? MINUS}<small> · Short {signedNum(h.prism?.shortTerm?.score, 0)}, long {signedNum(h.prism?.longTerm?.score, 0)}{pk?.below52 != null ? ` · ${capFirst(pk.below52.toFixed(1))}% below its 1-year high` : ""}</small></dd></div>}
           </dl>
-          <div className="eqp-a"><button type="button" onClick={() => onEdit(l.symbol)}>Edit buys</button><button type="button" onClick={() => onSell(l.symbol)}>{RECORD_SALE}</button><Link to={`/stocks/${encodeURIComponent(l.symbol)}`}>Open report</Link></div></>}</div>
+          <div className="eqp-a"><button type="button" onClick={() => onEdit(l.symbol)}>Edit buys</button><button type="button" onClick={() => onSell(l.symbol)}>{RECORD_SALE}</button><Link to={`/stocks/${encodeURIComponent(l.symbol)}`}>Open report</Link>
+            {onRemove && <button type="button" className="eqp-rm" onClick={() => onRemove(l.symbol)}>Remove</button>}</div></>}</div>
         </li>; })}
         <li className="eqp-tot"><span>Total · {capFirst(lines.length === total ? `${total} ${total === 1 ? "share" : "shares"}` : `${lines.length} of ${total} shares`)}</span><span>{rupees(sum)}</span></li>
       </ul>

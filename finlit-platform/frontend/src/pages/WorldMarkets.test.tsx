@@ -102,7 +102,7 @@ describe("World markets page (task #588)", () => {
 
   it("GIFT Nifty: its contract, last trade, the gap to the Nifty 50's close; fresh, so no proxies", async () => {
     wrap(BOARD());
-    const g = (await screen.findByRole("heading", { level: 2, name: "GIFT Nifty" })).closest("section")!;
+    const g = (await screen.findByRole("heading", { level: 2, name: /^GIFT Nifty/ })).closest("section")!;
     expect(within(g).getByText("25,881.50")).toBeTruthy();
     expect(within(g).getByText(/NIFTY 29-Dec-2026 futures/)).toBeTruthy();
     expect(within(g).getByText(/\(5 min ago\)/)).toBeTruthy();
@@ -114,7 +114,7 @@ describe("World markets page (task #588)", () => {
   it("GIFT Nifty older than 15 minutes shows the overnight India proxies and FinLit's signal, computed by FinLit", async () => {
     wrap(BOARD({ ageMin: 40, stale: true, proxy: { label: "Overnight India proxies", line: "GIFT Nifty's last trade is more than 15 minutes old.", gauge: GAUGE,
       rows: [{ key: "inda", label: "India fund (INDA)", value: 52.59, unit: "US$", d1: 0.13, state: "closed", asOf: null, source: "Yahoo Finance", delay: "Delayed 15 min", why: null }] } }));
-    const g = (await screen.findByRole("heading", { level: 2, name: "GIFT Nifty" })).closest("section")!;
+    const g = (await screen.findByRole("heading", { level: 2, name: /^GIFT Nifty/ })).closest("section")!;
     const p = within(g).getByRole("heading", { level: 3, name: "Overnight India proxies" }).parentElement!;
     expect(within(p).getByText("India fund (INDA)")).toBeTruthy();
     expect(within(p).getByText("+0.13%")).toBeTruthy();
@@ -246,5 +246,18 @@ describe("world markets wording (lib/worldMarkets.ts)", () => {
     const others = ["world.css", "markets-today.css"].map((f) => readFileSync(join(__dirname, "../styles", f), "utf8")).join("\n");
     expect(others).not.toMatch(/\.wmk-/);
     expect(readFileSync(join(__dirname, "MarketsToday.tsx"), "utf8")).toContain('<Link to="/world/markets">All world markets</Link>');
+  });
+});
+
+// Task #660 part R (24-i1, 24-i3): the shared i on GIFT Nifty and on the Volatility tab's line, with the pack's words.
+describe("task #660 R: World markets i buttons", () => {
+  it("GIFT Nifty and the Volatility tab each carry the shared i", async () => {
+    wrap(BOARD());
+    const h = await screen.findByRole("heading", { level: 2, name: /^GIFT Nifty/ });
+    expect(within(h).getByRole("button", { name: "What is GIFT Nifty?" })).toBeTruthy();
+    cleanup();
+    const b = BOARD(); b.tabs = [...b.tabs, { id: "volatility", label: "Volatility", line: "How much markets expect, or have seen, prices swing" }];
+    wrap(b, "/world/markets?tab=volatility");
+    expect(await screen.findByRole("button", { name: "What is the Volatility tab?" })).toBeTruthy();
   });
 });

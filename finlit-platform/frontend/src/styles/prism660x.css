@@ -1,0 +1,29 @@
+/* Task #660 part X (the 13 Dec v2 pack, rows 14-ph2 and 14-ph4, on the Prism report /prism/<symbol>). Every rule is scoped to the report (.pzr-rep),
+   so the company report and every other page are untouched. Colours are theme tokens, so dark follows.
+     14-ph2  the signal filter chips (All signals / Supporting / Adverse / Neutral / Unavailable): one row that slides sideways on a phone, not three
+     14-ph4  Quarterly results: on a phone the latest quarters first, with "Show all N quarters"; a table box that slides sideways says so */
+
+/* ---------- 14-ph2 ---------- */
+@media (max-width: 860px) {
+  .pzr-rep .pzt-sigs .pzr-chipsrow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .pzr-rep .pzt-sigs .pzr-chipsrow::-webkit-scrollbar { display: none; }
+  .pzr-rep .pzt-sigs .pzr-chipsrow > * { flex: none; }
+}
+
+/* ---------- 14-ph4 ---------- */
+/* the right edge fades while more columns sit to the right (History.tsx SideScroll sets .pzx-more), with a line under the box */
+.pzr-rep .pzr-tw.pzx-more { -webkit-mask-image: linear-gradient(to right, black calc(100% - 28px), color-mix(in srgb, black 30%, transparent)); mask-image: linear-gradient(to right, black calc(100% - 28px), color-mix(in srgb, black 30%, transparent)); }
+.pzr-rep .pzx-hint { margin: 6px 2px 0; text-align: right; font: 500 var(--fs-12)/1.4 var(--sans); color: var(--muted); }
+/* "Show all N quarters" is a phone control; a wider screen shows every quarter */
+.pzr-rep .pzx-qall { display: none; }
+@media (max-width: 480px) {
+  .pzr-rep .pzx-qall { display: inline-flex; align-items: center; min-height: var(--ui-ctl-h); margin: 0 0 4px; padding: 0 2px; border: 0; background: none; color: var(--text); font: 600 var(--fs-13)/1.3 var(--sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .pzr-rep .pzx-qall:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
+  .pzr-rep .pzx-cut:not(.pzx-all) .pzx-old { display: none; }
+  /* the row names may wrap, so more of the figures fit beside the frozen first column */
+  .pzr-rep .pzx-cut .pzr-t tbody th { white-space: normal; min-width: 7em; }
+}
+@media print {
+  .pzr-rep .pzr-tw.pzx-more { -webkit-mask-image: none; mask-image: none; }
+  .pzr-rep .pzx-hint { display: none; }
+}

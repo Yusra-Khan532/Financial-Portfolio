@@ -296,9 +296,12 @@ export function CompareSec({ r }: { r: Report }) {
 const Row = ({ k, v, why, sub }: { k: string; v: React.ReactNode; why?: string | null; sub?: string | null }) => (
   <div className="msr-row"><span>{k}</span><span>{v == null || v === "" ? <><span className="msr-muted">—</span><small>{why || "Not on file."}</small></> : <>{v}{sub && <small>{sub}</small>}</>}</span></div>
 );
-function FundFaqLine() {
+/** Task #656: the site FAQ's Mutual funds set as one folded line, with "All FAQs". Task #751 A3 (Chinmay Jain, 16 Dec 2026: "Separate the FAQ from the
+ *  main content"): it is its own block at the foot of the page, after section 09 and the disclaimer, set apart by a rule; it was the last thing inside
+ *  section 09, so it showed only when that section was open. The same 12 questions, link and Show / Hide; closed at first. */
+export function FundFaqLine() {
   const [open, setOpen] = useState(false);
-  return <div className="msr-mt"><PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open, onOpen: setOpen }} allLink /></div>;
+  return <section className="msr-faqblk" aria-label="Questions about this page"><PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open, onOpen: setOpen }} allLink /></section>;
 }
 export function FactsSec({ r }: { r: Report }) {
   const { d } = r;
@@ -347,8 +350,7 @@ export function FactsSec({ r }: { r: Report }) {
         `NAV and returns: ${d.source}${d.navDate || d.dataDate ? `, data date ${dateIN((d.navDate || d.dataDate)!)} (the NAV in use)` : ""}.`].filter(Boolean).join(" ")}</p>
       {r.facts === null && !r.factsLoading && <p className="msr-small msr-muted msr-mt12">The scheme's AMFI facts could not be loaded right now.</p>}
     </Dd>
-    {/* task #656: the four "Common questions" moved to the site FAQ (Mutual funds); one folded line here opens them, with "All FAQs" */}
-    <FundFaqLine />
+    {/* task #656: the four "Common questions" moved to the site FAQ (Mutual funds); task #751 A3: their folded line is its own block at the page's foot */}
   </>);
 }
 

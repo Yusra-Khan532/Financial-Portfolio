@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { canon } from "../lib/aliases";
+import { BARS_MOVED, modeFor } from "../lib/stuckBars";   // task #660: on a phone or an upright tablet the stuck bars slide away on the way down
 import { visits } from "../lib/recentVisits";
 import { recents } from "../lib/mycompanies";
 import { useQueryClient } from "@tanstack/react-query";
@@ -14,6 +15,7 @@ import { useAuth } from "../lib/auth";
 import { Hero } from "./Hero";
 import { Defer, usualHeight } from "./Defer";
 import { ErrorBoundary } from "../components/ErrorBoundary";
+import { BankKpis } from "./BankKpis";   // task #887: a bank's own KPIs from its filings (the Industry KPI registry)
 import { FinancialsSection, PriceSection } from "./Sections";
 import { PeersSection, RatiosSection, SegmentsSection } from "./Sections3";
 import { QuarterSection, TrendsSection } from "./Sections4";
@@ -48,15 +50,32 @@ import { PhoneFold, foldAnchor, revealFold } from "../components/PhoneFold";
 import { activeSection } from "../lib/scrollSpy";
 import "../styles/task532b.css";   // task #532 (dev pack 44c): the top area in two layouts, under .co-report (after every sheet it adjusts)
 import { PreparingReport, type PreparingMode } from "./PreparingReport";
+import { ServerCopy } from "./ServerCopy";
+import { serverPage } from "../lib/serverPage";
 import { coTitle, shortLabel } from "../lib/companyLabel";
 import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio", the member's own AI summary lines about this stock
 import "../styles/task725a.css";   // task #725 part A (company report pack of 14 Dec 2026): page-wide rules and sections 01 to 10, after every sheet it adjusts
 import "../styles/task725b.css";   // task #725 part B: sections 11 to 17 (dividends, shareholding, peers, industry, macro and Global links, news, discussions)
+import "../styles/report660u.css";   // task #660 part U (13 Dec v2 pack, company report rows), under .co-report, after every sheet it adjusts
+import { ChartHelpBrief } from "../components/ChartHelp";
 
 /** Task #502 R2: where a click lands a section's top (the site header, the sticky section bar and a gap): `jump` below scrolls the heading here, and the
  *  bar marks a section once its top passes the reading line a little below it (lib/scrollSpy), never only once the top reaches the bar. */
 export const LAND = 176;
 
+/** The section bar's state from `past`, how far the page has scrolled beyond the point where the bar sticks (its bottom edge less the top of the first
+ *  thing under it; 0 or less while it is still in its place). Stuck: the slim company bar (MiniBar) slides in above the tabs. 200 px further it folds away
+ *  and the small company chip at the bar's left shows instead (task #216, README 1.8). Where task #660's bar rule applies (`compact`: a phone, an upright
+ *  tablet or a short screen, lib/stuckBars modeFor) the chip shows at once: the site header, the bar and the 50 px company bar would cover 22% of a
+ *  375 x 812 screen, over the 20% that rule allows. */
+export const FOLD_AFTER = 200, UNFOLD_BELOW = 140;
+export function barState(past: number, wasFolded = false, compact = false): { stuck: boolean; folded: boolean } {
+  const stuck = past > 0.5;
+  if (compact) return { stuck, folded: stuck };
+  // folding takes the 50 px company bar away, and the browser may move the page by as much to keep the reader's place: it opens again only 60 px back,
+  // so it never flickers open and shut at the fold
+  return { stuck, folded: wasFolded ? past > UNFOLD_BELOW : past > FOLD_AFTER };
+}
 
 /** The dot on the Earnings & cash tab: it needs the section's own models, so it is a small component of its own (drawn only once the report is there). */
 function EarnDot({ s }: { s: NonNullable<ReturnType<typeof useSummary>["data"]> }) {
@@ -106,12 +125,15 @@ export function StockPage() {
   const pReality = useProfitReality(symbol, !!s?.dataQuality.isBank);
   const found = useMemo(() => (s ? findingsOf(s, fin, !!s.dataQuality.isBank, checkItems(earningsIntel(pReality, s.profile.sector, s.profile.industry))) : null), [s, fin, pReality]);   // the red / orange dots on the tabs
   const dotOf = (id: string): "f" | "w" | null => { if (!found) return null; const only = (x: { to: string }[]) => x.filter((i) => i.to === id).length; if (id === "notes") return found.flags.length ? "f" : found.watch.length ? "w" : null; return only(found.flags) ? "f" : only(found.watch) ? "w" : null; };
-  useDocTitle(s ? `${s.profile.name} research` : `${symbol} research`, s ? `FinLit research report for ${s.profile.name}: financials, ratios, ownership and peers.` : undefined);
+  // task #758: before the report is here the title names the company (the server's title for this page, else the company list), never the bare code
+  const kept = serverPage(useLocation().pathname);
+  const listed = names.data?.rows.find((r) => r[0] === symbol)?.[1];
+  useDocTitle(s ? `${s.profile.name} research` : kept ? kept.title : `${listed ?? symbol} research`, s ? `FinLit research report for ${s.profile.name}: financials, ratios, ownership and peers.` : undefined);
 
   const [active, setActive] = useState<string | null>(null);
   const [stuck, setStuck] = useState(false);
   const [folded, setFolded] = useState(false);   // task #216 (README 1.8): 200 px past the bar the company bar folds away and a small chip shows instead
-  const idrow = useRef<HTMLDivElement>(null);
+  const idrow = useRef<HTMLDivElement>(null), secnav = useRef<HTMLDivElement>(null), wasFolded = useRef(false);
   const links = useRef<HTMLDivElement>(null);
   const pill = useRef<HTMLSpanElement>(null);
   const [edge, setEdge] = useState({ l: false, r: false });   // more sections beyond the left / right end of the bar: arrows and a fade say so
@@ -141,14 +163,21 @@ export function StockPage() {
       for (const [id] of navItems) { const h = headOf(id); if (h && !seen.has(h)) { seen.add(h); tops.push({ id, top: h.getBoundingClientRect().top }); } }   // two ids on one heading: the first keeps it
       setActive(activeSection(tops, LAND, innerHeight) ?? navItems[0]?.[0] ?? null);
     };
-    // The bar sticks once the identity row has gone 130 px above the top (also read here: the observer below does not fire on phones), and 200 px more folds it.
-    const fold = () => { const h = document.querySelector(".idr"); const bt = h ? h.getBoundingClientRect().bottom : Infinity; setFolded(bt < -70); if (bt < 130) setStuck(true); else if (bt > 200) setStuck(false); };
+    // The slim company bar and the chip: read from the section bar itself (barState). This waited for the header's ".idr" row, which the header no longer
+    // has, so neither ever showed; and the header row was the wrong signal anyway, because the bar sits below the whole header box (the Prism card, the
+    // score history and the key figures), so it opened 50 px of company bar in the middle of the page, off screen, and folded it before the bar arrived.
+    // `past` is the bar's bottom less the top of the row under it (idrow): both move together when the company bar opens, so the reading never feeds back.
+    // On a phone task #660 slides the stuck bar away with an inline `translate` (lib/stuckBars.ts): that is taken out of the reading, and the reading is
+    // taken again each time those bars have moved (BARS_MOVED), so the chip is right the moment the bar comes back.
+    const fold = () => {
+      const bar = secnav.current, under = idrow.current; if (!bar || !under) return;
+      const moved = parseFloat(bar.style.translate.split(" ")[1] ?? "") || 0;
+      const { stuck: st, folded: fo } = barState(bar.getBoundingClientRect().bottom - moved - under.getBoundingClientRect().top, wasFolded.current, modeFor(innerWidth, innerHeight) !== null);
+      wasFolded.current = fo; setStuck(st); setFolded(fo);
+    };
     const onScroll = () => { fold(); if (!tick) tick = requestAnimationFrame(upd); };
-    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); upd(); fold();
-    const hero = document.querySelector(".idr");
-    const io2 = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.bottom < 200), { rootMargin: "-130px 0px 0px 0px" });   // gone off the TOP of the screen, not merely below it
-    if (hero) io2.observe(hero);
-    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(tick); io2.disconnect(); };
+    addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); addEventListener(BARS_MOVED, fold); upd(); fold();
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); removeEventListener(BARS_MOVED, fold); cancelAnimationFrame(tick); };
   }, [s, ratios, fin, own, peers, seg, events, navItems, shown]);
 
   // developer file 47: every long table keeps its header row in view while it scrolls past (lib/stickyHeads.ts)
@@ -183,12 +212,16 @@ export function StockPage() {
     : null;
   if (mode) {
     const known = names.data?.rows.find((r) => r[0] === symbol);
-    return <PreparingReport symbol={symbol} name={err?.body.company?.name ?? known?.[1] ?? null} sector={err?.body.company?.sector} mode={mode} done={err?.body.done} total={err?.body.total} onRetry={() => sum.refetch()} />;
+    const prep = <PreparingReport symbol={symbol} name={err?.body.company?.name ?? known?.[1] ?? null} sector={err?.body.company?.sector} mode={mode} done={err?.body.done} total={err?.body.total} onRetry={() => sum.refetch()} />;
+    // task #758: the server's text for this company under the waiting card (after 4 s while a report opens, so a quick load does not flash it)
+    return kept ? <>{prep}<ServerCopy page={kept} after={mode === "loading" ? 4000 : 0} /></> : prep;
   }
   if (sum.isError || !s) {
     const st = (sum.error as ApiError | null)?.status;
     const demo = (sum.error as ApiError | null)?.body?.status === "demo";
     if (demo) return <div className="wrap state"><h2>This demo includes the RELIANCE report</h2><p>The live site opens every listed stock. Try RELIANCE to see the full report.</p><Link className="btn primary" to="/stocks/RELIANCE">Open the RELIANCE report</Link></div>;
+    // task #758: a call that failed (not a company we do not know) keeps the server's text for it instead of an empty "unavailable" page
+    if (kept && st !== 404) return <><div className="wrap state server-note"><p>The live report could not load just now. Below is what we hold on this company.</p><button className="btn" onClick={() => sum.refetch()}>Try again</button></div><ServerCopy page={kept} /></>;
     return <div className="wrap state"><h2>{st === 404 ? `We couldn't find “${symbol}”` : "This report is unavailable right now"}</h2><p>{st === 404 ? "Check the ticker, or search by company name." : "Please try again in a moment."}</p><Link className="btn primary" to="/research">Browse research</Link></div>;
   }
   // task #310 part E (05-phone.md, fix 6): on a phone every section below the header card and the Prism card is a closed row (its name and one line);
@@ -196,12 +229,13 @@ export function StockPage() {
   // (PhoneFold is used directly, never through a component made inside this render, so a section keeps its state when the page draws again)
   return (
     <OpenAccess.Provider value={showcase.includes(symbol)}>
+    <ChartHelpBrief.Provider value={true}>{/* task #660 (13-d3): the chart i's open short here */}
     <>
       <Hero s={s} ratios={ratios} jump={jump} />
       <SwotStrip symbol={s.meta.symbol} wrap="wrap" />
       {/* task #532 (developer file 44c, P1 and P2): "01 At a glance" (dev-44 R1) and the Community strip under the header are removed; "17 Discussions"
           in the section bar, with its count, still leads to the discussions */}
-      <div className={"secnav" + (stuck ? " stuck" : "")} id="secnav">
+      <div className={"secnav" + (stuck ? " stuck" : "")} id="secnav" ref={secnav}>
         <MiniBar s={s} on={stuck && !folded} />
         <div className="wrap">
           {stuck && folded && <a className="sn-co" href="#top" title="Back to the top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}>
@@ -231,7 +265,7 @@ export function StockPage() {
         <PhoneFold page="stock" {...foldOf("financials")}><Defer all={openAll} height={usualHeight("financials")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><FinancialsSection f={fin} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("trends")}><Defer all={openAll} height={usualHeight("trends")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><TrendsSection f={fin} e={events} r={ratios} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("segments")}><Defer all={openAll} height={usualHeight("segments")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><SegmentsSection seg={seg} /></ErrorBoundary></Defer></PhoneFold>
-        <PhoneFold page="stock" {...foldOf("ratios")}><Defer all={openAll} height={usualHeight("ratios")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><RatiosSection r={ratios} lender={!!s.dataQuality.isBank} sector={s.profile.sector} industry={s.profile.industry} labels={[s.profile.sector, s.profile.industry, s.profile.subIndustry]} /></ErrorBoundary></Defer></PhoneFold>
+        <PhoneFold page="stock" {...foldOf("ratios")}><Defer all={openAll} height={usualHeight("ratios")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><RatiosSection r={ratios} lender={!!s.dataQuality.isBank} sector={s.profile.sector} industry={s.profile.industry} labels={[s.profile.sector, s.profile.industry, s.profile.subIndustry]} /></ErrorBoundary>{s.dataQuality.isBank && <ErrorBoundary section="Bank KPIs"><BankKpis symbol={symbol} /></ErrorBoundary>}</Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("dividends")}><Defer all={openAll} height={usualHeight("dividends")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><DividendsSection e={events} price={q?.price} r={ratios} /></ErrorBoundary></Defer></PhoneFold>
         <PhoneFold page="stock" {...foldOf("ownership")}><Defer all={openAll} height={usualHeight("ownership")} onShow={() => setShown((n) => n + 1)}><ErrorBoundary section="This section"><OwnershipSection o={own} ins={ownIns.data} insWhy={ownInsWhy} symbol={symbol} /></ErrorBoundary></Defer></PhoneFold>
         {/* its industry, its sector and the economy */}
@@ -244,6 +278,7 @@ export function StockPage() {
       <div className="wrap"><p className="rp-plans" id="plans">The paid plans open more of every report: the scores, the checks and the full statements. <Link to="/plans">Compare the plans</Link></p></div>
       {partial && <div className="prep-toast" role="status"><i aria-hidden="true" />Ownership, peers, segments and announcements are still loading. Everything above is final.</div>}
     </>
+    </ChartHelpBrief.Provider>
     </OpenAccess.Provider>
   );
 }

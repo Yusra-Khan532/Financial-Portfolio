@@ -9,6 +9,7 @@ import { fyLabel, profitReality, type ProfitReality as PrModel } from "../lib/pr
 import { EarningsIntel } from "./EarningsIntel";
 import "../styles/profitreality.css";
 import { ChartZoom } from "../components/ChartZoom";
+import { PeriodCut } from "./PeriodCut";   // task #660 (13-ph3)
 
 /** Task #725 (change 12): a missing figure is "—" (em dash); "−" was a minus sign standing alone, which read as a negative. */
 export const NA = "—";
@@ -118,7 +119,7 @@ export function PrChart({ r, lender }: View) { const { ys, hasOneOff, hasOi } = 
       </div>
       <p className="pr-legend"><i className="rep" />Reported<i className="nrm" />Normalized</p>
       </ChartZoom>
-      <HScroll className="" label="reported and normalized profit">
+      <PeriodCut periods={ys.length}><HScroll className="" label="reported and normalized profit">
         <table className="pr-t pr-box"><thead><tr><th className="fp-l">Item</th>{ys.map((y) => <th key={y.period}>{fyLabel(y.period)}</th>)}</tr></thead>
           <tbody><FoldRows>
             <tr><td className="fp-l">Reported net profit</td>{ys.map((y) => <td key={y.period}>{sn(y.netProfit)}</td>)}</tr>
@@ -128,14 +129,14 @@ export function PrChart({ r, lender }: View) { const { ys, hasOneOff, hasOi } = 
             <tr className="tot"><td className="fp-l">Normalized profit</td>{ys.map((y) => <td key={y.period}>{sn(y.normalized)}</td>)}</tr>
             {hasOi && <tr className="sub"><td className="fp-l">Other income share of pre-tax profit</td>{ys.map((y) => <td key={y.period} className={y.otherIncomeAdjustment ? "warn" : ""}>{y.otherIncomeShare == null ? NA : nf(y.otherIncomeShare, 0) + "%"}</td>)}</tr>}
           </FoldRows></tbody></table>
-      </HScroll>
+      </HScroll></PeriodCut>
 
 
   </>); }
 export function PrCash({ r, lender }: View) { const { ys, hasCash } = dv(r, lender); return (<>
       {lender ? null : hasCash ? (<>
         <h4 className="pr-h">Cash conversion</h4>
-        <HScroll className="" label="cash conversion">
+        <PeriodCut periods={ys.length}><HScroll className="" label="cash conversion">
           <table className="pr-t pr-box"><thead><tr><th className="fp-l">Item</th>{ys.map((y) => <th key={y.period}>{fyLabel(y.period)}</th>)}</tr></thead>
             <tbody>
               <tr><td className="fp-l">Net profit</td>{ys.map((y) => <td key={y.period}>{sn(y.netProfit)}</td>)}</tr>
@@ -143,7 +144,7 @@ export function PrCash({ r, lender }: View) { const { ys, hasCash } = dv(r, lend
               <tr className="tot"><td className="fp-l">Operating cash flow / profit</td>{ys.map((y) => <td key={y.period} className={y.cashGap ? "warn" : ""}>{y.cfoToProfit == null ? NA : sn(y.cfoToProfit * 100, 0, "%")}{y.cashGap && <sup className="pr-flag" title="Below 80% of profit">⚑</sup>}</td>)}</tr>
               <tr className="sub"><td className="fp-l">Free cash flow / profit</td>{ys.map((y) => <td key={y.period}>{y.fcfToProfit == null ? NA : sn(y.fcfToProfit * 100, 0, "%")}</td>)}</tr>
             </tbody></table>
-        </HScroll>
+        </HScroll></PeriodCut>
         <div className="pr-tiles" role="list">
           {r.cumulative && <div className={"pr-tile " + (r.cumulative.ratio != null && r.cumulative.ratio < 0.8 ? "warn" : "")} role="listitem"><span className="k">{r.cumulative.years}-year total</span><b>{sn(r.cumulative.cfo)} cash vs {sn(r.cumulative.profit)} profit</b><small>{r.cumulative.ratio == null ? "Profit total is not positive" : r.cumulative.ratio < 0 ? `Operating cash flow was negative over the ${r.cumulative.years} years (${sn(r.cumulative.ratio * 100, 0, "%")} of profit)` : `Cash is ${nf(r.cumulative.ratio * 100, 0)}% of profit`}</small></div>}
           <div className={"pr-tile " + (r.gapYears >= 2 ? "warn" : "")} role="listitem"><span className="k">Years below 80% cash conversion</span><b>{r.gapYears} of {r.gapEvaluated}</b><small>{r.gapYears >= 2 ? "The gap repeats" : "Not a repeated pattern"}</small></div>
@@ -154,7 +155,7 @@ export function PrCash({ r, lender }: View) { const { ys, hasCash } = dv(r, lend
 export function PrOneOff({ r, lender }: View) { const { ys, hasOneOff } = dv(r, lender); void lender; return (<>
       {hasOneOff && (<>
         <h4 className="pr-h">One-off gains and losses</h4>
-        <HScroll className="" label="one-off items">
+        <PeriodCut periods={ys.length}><HScroll className="" label="one-off items">
           <table className="pr-t pr-box"><thead><tr><th className="fp-l">Item</th>{ys.map((y) => <th key={y.period}>{fyLabel(y.period)}</th>)}</tr></thead>
             <tbody><FoldRows>
               <tr><td className="fp-l">Exceptional items (before tax)</td>{ys.map((y) => <td key={y.period}>{y.exceptional == null ? NA : sn(y.exceptional)}</td>)}</tr>
@@ -163,21 +164,21 @@ export function PrOneOff({ r, lender }: View) { const { ys, hasOneOff } = dv(r, 
               <tr className="sub"><td className="fp-l">… % of net profit</td>{ys.map((y) => <td key={y.period}>{y.discontinuedPctNet == null ? NA : nf(y.discontinuedPctNet, 0) + "%"}</td>)}</tr>
               <tr className="tot"><td className="fp-l">15% or more of profit?</td>{ys.map((y) => <td key={y.period} className={y.oneOffFlag ? "warn" : ""}>{y.oneOffFlag ? "⚑ Yes" : "No"}</td>)}</tr>
             </FoldRows></tbody></table>
-        </HScroll>
+        </HScroll></PeriodCut>
       </>)}
 
   </>); }
 export function PrWorking({ r, lender }: View) { const { ys, hasWc } = dv(r, lender); return (<>
       {lender ? null : hasWc ? (<>
         <h4 className="pr-h">Receivables and inventory against sales</h4>
-        <HScroll className="" label="working capital growth">
+        <PeriodCut periods={ys.length}><HScroll className="" label="working capital growth">
           <table className="pr-t pr-box"><thead><tr><th className="fp-l">Yearly growth</th>{ys.map((y) => <th key={y.period}>{fyLabel(y.period)}</th>)}</tr></thead>
             <tbody>
               <tr><td className="fp-l">Revenue</td>{ys.map((y) => <td key={y.period}>{sg(y.revenueGrowth)}</td>)}</tr>
               <tr><td className="fp-l">Receivables</td>{ys.map((y) => <td key={y.period} className={y.receivablesFlag ? "warn" : ""}>{sg(y.receivablesGrowth)}{y.receivablesFlag && <sup className="pr-flag" title="10 or more points faster than revenue">⚑</sup>}</td>)}</tr>
               <tr><td className="fp-l">Inventory</td>{ys.map((y) => <td key={y.period} className={y.inventoryFlag ? "warn" : ""}>{sg(y.inventoryGrowth)}{y.inventoryFlag && <sup className="pr-flag" title="10 or more points faster than revenue">⚑</sup>}</td>)}</tr>
             </tbody></table>
-        </HScroll>
+        </HScroll></PeriodCut>
         <p className="faint pr-note">Flagged when receivables or inventory grew 10 or more points faster than revenue in the latest year, or two years running. Growth is not worked out when the earlier year is zero or missing.</p>
       </>) : <p className="faint pr-note">Receivables and inventory are not reported, so the working-capital test cannot be shown.</p>}
 

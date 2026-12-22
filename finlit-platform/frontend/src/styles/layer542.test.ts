@@ -94,16 +94,20 @@ describe("task #542 R1: every table heading is 12 px semibold, in every sheet", 
   const sheets = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? sheets(join(dir, e.name)) : e.name.endsWith(".css") ? [join(dir, e.name)] : []);
   const HIDDEN = /\.r49-yc ~ \.r49-yc thead th$/;   // a repeated year table's heading, drawn 0 px high (hidden)
+  // task #753: the Sector Pulse / Sector Rotation packs of 17 Dec 2026 (sectorPages/sector-pages.css, generated from the pack) keep the preview's group-label
+  // row above the column headings ("THE STOCK", "ITS SECTOR": 11 px bold capitals), measured against the preview by compare_live.py; its column
+  // headings are 12 px through the sheet's own --ui-fs-sp-12 (12px).
+  const PACK_753 = (f: string, s: string) => f.endsWith("sectorPages/sector-pages.css") && /tr\.grp th$/.test(s);
   it("no `thead th` rule sets a size other than 12 px or a weight other than 600", () => {
     const bad: string[] = [];
     for (const f of sheets(join(process.cwd(), "src"))) {
       const css = readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
       for (const [, sel, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-        const heads = sel.split(",").map((s) => s.trim()).filter((s) => /thead(\s*>?\s*tr[^\s,]*)?\s*>?\s*th(\.[\w-]+|:first-child|\[[^\]]*\])*( button)?$/.test(s) && !HIDDEN.test(s));
+        const heads = sel.split(",").map((s) => s.trim()).filter((s) => /thead(\s*>?\s*tr[^\s,]*)?\s*>?\s*th(\.[\w-]+|:first-child|\[[^\]]*\])*( button)?$/.test(s) && !HIDDEN.test(s) && !PACK_753(f, s));
         if (!heads.length) continue;
         for (const [, k, v] of body.matchAll(/(font-size|font-weight|font)\s*:\s*([^;]+)/g)) {
           const val = v.replace(/\s*!important/, "").trim();
-          const ok = k === "font-size" ? /fs-12\)|fs-label|fs-caption|^12px$|^inherit$/.test(val)
+          const ok = k === "font-size" ? /fs-12\)|fs-sp-12\)|fs-label|fs-caption|^12px$|^inherit$/.test(val)
             : k === "font-weight" ? /^(600|var\(--ui-fw-semibold\)|inherit)$/.test(val) || sel.includes("[scope=\"row\"]")
             : /^inherit$|^600 (var\(--fs-12\)|var\(--fs-label(, 12px)?\)|12px)(?=[\s/]|$)/.test(val);
           if (!ok) bad.push(`${relative(process.cwd(), f)}: ${heads[0]} { ${k}: ${val} }`);

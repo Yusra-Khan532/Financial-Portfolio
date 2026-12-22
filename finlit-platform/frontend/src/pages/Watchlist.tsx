@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { WhatChanged, useWhatChanged } from "../components/changes/WhatChanged";
 import { Gate } from "../components/Gate";
+import { RetryButton, Waiting, useSlow } from "../components/LoadState";
 import { PageFaqs } from "../components/PageFaqs";
 import { Scroll } from "../components/sectors/pack/Common";
 import { LIMITS, limitsFor, useAuth } from "../lib/auth";
@@ -29,7 +30,8 @@ import {
   pricesAt, quietLine, sortStocks, type GroupBy, type ListAlerts, type View,
 } from "../lib/watchlistPack";
 import { isBseCode, subLine, titleOf } from "../lib/companyLabel";
-import { WatchTable } from "../watchlist/Table";
+import { ColKey, WatchTable } from "../watchlist/Table";
+import { quarterName } from "../lib/watchlistData";
 import "../styles/sectors-pack.css";
 import "../styles/watchlist-pack.css";
 import "../styles/watchlist-408.css";
@@ -100,6 +102,8 @@ function ListAlertsCard({ list }: { list: List }) {
   );
 }
 
+export const PX_FAILED = "Prices could not be loaded.";
+
 export function WatchlistPage() {
   useDocTitle("Watchlists", "The companies you follow: what moved, what is near your target, and what is new.");
   const { has, toast, upgrade, plan } = useUI();
@@ -132,6 +136,9 @@ export function WatchlistPage() {
   const empty = syms.length === 0;
   const k = looks.length;
   const day = dayCounts(data.stocks);
+  // task #660 (SW-2, Watchlists part): waiting for prices adds the slow note after 10 s; every price call failed says so, with Retry and the site status
+  const noPx = !empty && !data.stocks.some((s) => s.px != null), pxWait = noPx && data.loadingQuotes, pxFailed = noPx && !data.loadingQuotes && data.quotesFailed;
+  const pxSlow = useSlow(pxWait);
   const pending = data.stocks.some((s) => s.pending && s.rawLabel && s.peer && s.rawLabel !== s.peer);
 
   // Task #542 (item 71): Remove on the row and "Remove N" for ticked rows: no confirm; "SYMBOL removed from LIST · Undo" for 8 seconds puts them back exactly
@@ -174,7 +181,10 @@ export function WatchlistPage() {
           {st.lists.map((l) => edit === l.id
             ? <span key={l.id} className="wp-pill"><input autoFocus defaultValue={l.name} aria-label="List name" maxLength={28} onBlur={(e) => { wl.rename(l.id, e.target.value); setEdit(null); }} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); if (e.key === "Escape") setEdit(null); }} /></span>
             : <button key={l.id} type="button" className="wp-pill" aria-pressed={l.id === list.id} onClick={() => { setLid(l.id); setCmp(new Set()); }} onDoubleClick={() => setEdit(l.id)}>{l.name} · {l.symbols.length}</button>)}
-          {naming ? <span className="wp-pill"><input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="List name" aria-label="New list name" maxLength={28} onKeyDown={(e) => { if (e.key === "Enter") newList(); if (e.key === "Escape") setNaming(false); }} onBlur={() => !name && setNaming(false)} /></span>
+          {/* task #660 (06-ab4): the new-list box has a Create button; Enter still works, Escape cancels */}
+          {naming ? <span className="wp-pill wl-newl"><input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="List name" aria-label="New list name" maxLength={28} onKeyDown={(e) => { if (e.key === "Enter") newList(); if (e.key === "Escape") setNaming(false); }}
+              onBlur={(e) => { if (!name && !(e.relatedTarget as HTMLElement | null)?.closest?.(".wl-newl")) setNaming(false); }} />
+              <button type="button" className="wl-newb" onClick={newList}>Create</button></span>
             : <button type="button" className="wp-pill" onClick={() => (st.lists.length >= MAXL ? newList() : setNaming(true))}>+ New list</button>}
           <Add rows={rows} taken={syms} onAdd={addStock} full={full} />
           <div className="wp-manage">
@@ -192,7 +202,7 @@ export function WatchlistPage() {
       <Gate tier={PLAN_FOR_WATCHLIST} title="Build your watchlist" points={["Named lists for your own themes", "What moved, what is near your target and what is new", "Alerts on targets, peer labels and filings"]}>
         <details className="wp-sec wl-today" id="wl-today" open={todayOpen} onToggle={(e) => setTodayOpen((e.target as HTMLDetailsElement).open)}>
           <summary className="wl-al-s wl-td-s"><span className="wl-al-t"><h2 id="wl-today-h">Today on {list.name}</h2>
-            <span className="wl-al-now" id="wl-td-now">{empty ? <b>No stocks yet</b> : data.loadingQuotes && !data.stocks.some((s) => s.px != null) ? "Loading prices…" : <>
+            <span className="wl-al-now" id="wl-td-now">{empty ? <b>No stocks yet</b> : pxWait ? (pxSlow ? "Loading prices… Taking longer than usual." : "Loading prices…") : pxFailed ? <><b>{syms.length} stock{syms.length === 1 ? "" : "s"}</b> · {PX_FAILED}</> : <>
               <b>{syms.length} stock{syms.length === 1 ? "" : "s"}</b> · <b>{day.up} up, {day.down} down</b>{day.day ? ` on ${day.day}` : ""}
               {k > 0 && <> · <span className="wl-nl"><span className="wl-n" id="wl-n2">{k}</span> to look at</span></>}</>}</span></span>{chev}</summary>
           <div className="wl-al-b wl-td-b">
@@ -213,7 +223,10 @@ export function WatchlistPage() {
             </div></div>
           <div className="wl-empty" id="wl-empty" hidden={!empty}><p>{EMPTY_LIST}</p></div>
           <div className="wp-tw" hidden={empty}>
-            {!empty && data.loadingQuotes && !data.stocks.some((s) => s.px != null) && uniQ.isLoading
+            {!empty && <ColKey view={view} quarter={quarterName(data.latestPeriod)} />}
+            {pxWait && <Waiting className="wl-wait" role="status" retry={data.retryQuotes}>Loading prices…</Waiting>}
+            {pxFailed && <p className="formerr wl-err" role="alert">{PX_FAILED} <RetryButton retry={data.retryQuotes} status={false} /> <Link className="wl-stl" to="/status">See the site status</Link></p>}
+            {pxWait && uniQ.isLoading
               ? <div className="wl-skel" aria-busy="true" aria-label="Loading your stocks">{syms.map((s) => <div key={s} className="skeleton" />)}</div>
               : <Scroll label={`${list.name}: your stocks, scrolls sideways`}>
                 <WatchTable stocks={stocks} view={view} group={group} sort={sort} dir={dir} open={open} shut={shut} cmp={cmp} data={data} logos={logos}

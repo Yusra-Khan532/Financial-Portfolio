@@ -8,6 +8,7 @@ import { dateIN, nf } from "../../lib/format";
 import { KIND_NAME, type HRow, type Kind } from "../../lib/mfReport";
 import { longDate, nameMatches, OH_KIND_NAME, otherHoldings, shortDate, todayIndia, type OhIssuer, type OhPaper } from "../../lib/mfOtherHoldings";
 import { tip } from "./ui";
+import { useIsPhone } from "../../components/PhoneFold";
 import "../../styles/mfOtherHoldings635.css";
 
 /** The tip of one holding: its share of the fund, industry or type, value and size rank. */
@@ -49,6 +50,14 @@ export function OtherHoldings({ rest, count, asOf }: { rest: HRow[]; count: numb
   const head = (k: Kind, sub: string) => <h4 className="msr-oh-gh">{dot(k)}{OH_KIND_NAME[k]}<span>{sub}</span></h4>;
   const matured = debt.reduce((a, x) => a + x.papers.filter((p) => p.matured).length, 0);
   const debtIssuers = new Set(debt.map((x) => x.issuer)).size;
+  // task #660 part S (31-4: on a phone the page was 17,718 px, 6,999 of them this section, 3,824 of those the Indian-share cards and the debt
+  // table): on a phone the two long groups start folded under their heading, with a button to open each; a type button or a search opens them
+  const phone = useIsPhone();
+  const [unfold, setUnfold] = useState<Kind[]>([]);
+  const foldable = phone && show === "all" && !query;
+  const folded = (k: Kind) => foldable && !unfold.includes(k);
+  const more = (k: Kind, what: string) => foldable && <button type="button" className="msr-btn msr-sm msr-oh-more" aria-expanded={!folded(k)}
+    onClick={() => setUnfold((u) => (u.includes(k) ? u.filter((x) => x !== k) : [...u, k]))}>{folded(k) ? `Show all ${what}` : "Show fewer"}</button>;
 
   return (<div className="msr-oh">
     <div className="msr-oh-top">
@@ -74,10 +83,11 @@ export function OtherHoldings({ rest, count, asOf }: { rest: HRow[]; count: numb
 
     {on("india") && sectors.length > 0 && <section className="msr-oh-grp" aria-label={OH_KIND_NAME.india}>
       {head("india", `${nIndia} · by sector`)}
-      <div className="msr-oh-cards">{sectors.map((s) => (
+      {more("india", plural(nIndia, "Indian share"))}
+      {!folded("india") && <div className="msr-oh-cards">{sectors.map((s) => (
         <div key={s.name} className="msr-oh-card">
           <h5 {...tip(s.name, `Share of the fund\t${nf(s.pct, 2)}%`, `Holdings\t${s.rows.length}`)}><span>{s.name}</span><span>{s.rows.length}</span></h5>
-          <ul>{s.rows.map((h) => <Name key={h.i} h={h} count={count} />)}</ul></div>))}</div>
+          <ul>{s.rows.map((h) => <Name key={h.i} h={h} count={count} />)}</ul></div>))}</div>}
     </section>}
 
     {small.length > 0 && <div className="msr-oh-three">{small.map(({ k, rows }) => (
@@ -86,13 +96,14 @@ export function OtherHoldings({ rest, count, asOf }: { rest: HRow[]; count: numb
 
     {on("debt") && debt.length > 0 && <section className="msr-oh-grp" aria-label={OH_KIND_NAME.debt}>
       {head("debt", `${plural(nDebt, "paper")} from ${plural(debtIssuers, "issuer")}${matured ? " · dimmed dates have already matured" : ""}`)}
-      <div className="msr-oh-tw"><table data-pin-head className="msr-oh-debt">
+      {more("debt", plural(nDebt, "debt paper"))}
+      {!folded("debt") && <div className="msr-oh-tw"><table data-pin-head className="msr-oh-debt">
         <thead><tr><th scope="col">Issuer</th><th scope="col">Kind</th><th scope="col">Papers</th><th scope="col">Matures</th></tr></thead>
         <tbody>{debt.map((x) => (<tr key={x.issuer + x.kind}>
           <th scope="row" {...tip(x.issuer, `Share of the fund\t${nf(x.pct, 2)}%`, `Papers\t${x.papers.length}`, `Kind\t${x.kind}`)}>{x.issuer}</th>
           <td className="msr-oh-kind">{x.kind}</td><td className="msr-oh-n">{x.papers.length}<span className="msr-oh-sr"> {x.papers.length === 1 ? "paper" : "papers"}</span></td>
           <td><Dates x={x} count={count} asOf={asOf} /></td></tr>))}</tbody>
-      </table></div>
+      </table></div>}
     </section>}
   </div>);
 }

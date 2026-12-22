@@ -12,7 +12,7 @@ import type { PortfolioResult } from "../holdings/types";
 
 export const DISCLAIMER = "Information only. Not investment advice. Past returns do not guarantee future returns.";
 /** The AMFI risk line every mutual fund page carries (task #130, the design pack's common rules). */
-export const AMFI_RISK_LINE = "Mutual fund investments are subject to market risks; read all scheme-related documents carefully.";
+export { AMFI_RISK_LINE } from "./amfiRisk";   // its own module since S6 (task #666): the page note reads it without this library
 export const MIRROR_LABEL = "NAV history: third-party mirror of AMFI data (api.mfapi.in)";
 
 export type Facts = { dataDate: string | null; updatedAt: string | null; source: string; disclaimer: string; excludedAmcs?: string[];
@@ -178,13 +178,15 @@ export type SortKey = "name" | "amc" | "category" | "nav" | "navDate" | "change"
 export type ColId = "amc" | "category" | "plan" | "option" | "nav" | "navDate" | "change" | "r1y" | "r3y" | "r5y" | "aum" | "ter" | "checklist" | "score";
 /** `group` puts neighbouring columns under one heading in the table ("Returns"). Task #530 (team, 6 Dec 2026: XIRR "shall only be visibile in mf portfolio"):
  *  no "SIP returns (XIRR)" columns; a saved column choice or an old link that names sip3y / sip5y drops them (readCols, parseList keep known ids only). */
-export type ColDef = { id: ColId; label: string; hint: string; sort: SortKey | null; num: boolean; group?: "ret" };
+export type ColDef = { id: ColId; label: string; hint: string; sort: SortKey | null; num: boolean; group?: "ret";
+  /** Task #660 part S (29-1): the heading on a phone, where the long one wrapped to three lines; the full name stays the button's spoken name and the i's heading. */
+  short?: string };
 export const COL_GROUPS = { ret: "Returns" } as const;
 /** The name column (with the fund house, plan and option under it) is always shown and is the link; these can be switched on and off. */
 export const COLUMNS: ColDef[] = [
   { id: "amc", label: "Fund house", hint: "The company that runs the scheme (also shown under the scheme's name)", sort: "amc", num: false },
   { id: "category", label: "Category", hint: "The group AMFI files the scheme in", sort: "category", num: false },
-  { id: "score", label: "Mutual Fund Score", hint: "Mutual Fund Score, 0 to 100 (Gold plan). Describes the fund's past health against similar funds; not a recommendation. Scores compare Direct plans with Direct plans and Regular with Regular", sort: "score", num: true },
+  { id: "score", label: "Mutual Fund Score", short: "Score", hint: "Mutual Fund Score, 0 to 100 (Gold plan). Describes the fund's past health against similar funds; not a recommendation. Scores compare Direct plans with Direct plans and Regular with Regular", sort: "score", num: true },
   { id: "plan", label: "Plan", hint: "Direct or Regular", sort: null, num: false },
   { id: "option", label: "Option", hint: "Growth or IDCW (payout)", sort: null, num: false },
   { id: "nav", label: "NAV", hint: "Net asset value of one unit, latest", sort: "nav", num: true },
@@ -194,7 +196,7 @@ export const COLUMNS: ColDef[] = [
   { id: "r3y", label: "3 yrs p.a.", hint: "Yearly rate (CAGR) over 3 years, not the three-year total", sort: "r3y", num: true, group: "ret" },
   { id: "r5y", label: "5 yrs p.a.", hint: "Yearly rate (CAGR) over 5 years: the rate that, compounded for five years, gives the total change", sort: "r5y", num: true, group: "ret" },
   { id: "aum", label: "Fund size", hint: "Assets under management (AUM), all plans of the scheme together, rupees crore", sort: "aum", num: true },
-  { id: "ter", label: "Expense ratio", hint: "Total expense ratio (TER) of this plan, percent a year", sort: "ter", num: true },
+  { id: "ter", label: "Expense ratio", short: "Expense", hint: "Total expense ratio (TER) of this plan, percent a year", sort: "ter", num: true },
   { id: "checklist", label: "Checklist", hint: "How many of five plain checks the scheme passes against its category (see the legend below the table)", sort: "checklist", num: true },
 ];
 export const DEFAULT_COLS: ColId[] = ["category", "score", "nav", "r1y", "r3y", "r5y", "aum", "ter", "checklist"];

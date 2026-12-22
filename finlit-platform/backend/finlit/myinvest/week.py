@@ -86,11 +86,9 @@ def after(text: str, filed: date) -> Optional[date]:
 
 
 def week_of(today: date) -> tuple[date, date]:
-    """Monday to Sunday of this week; on Saturday and Sunday, of the week that starts next."""
-    mon = today - timedelta(days=today.weekday())
-    if today.weekday() >= 5:
-        mon += timedelta(days=7)
-    return mon, mon + timedelta(days=6)
+    """The week ahead: today and the six days after it (the Dashboard pack of 16 Dec 2026: "15 to 21 Dec" on Tue 15 Dec). Task 748 rework
+    (17 Dec 2026): Monday to Sunday showed "14 Dec to 20 Dec" on Thu 17 Dec, a week ahead that started with days already past."""
+    return today, today + timedelta(days=6)
 
 
 def meet_kind(title: str, lead: str = "") -> Optional[str]:

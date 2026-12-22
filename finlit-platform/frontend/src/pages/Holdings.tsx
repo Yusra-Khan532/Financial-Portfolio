@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { RetryButton, Waiting } from "../components/LoadState";   // task #660 (03-6): slow waits say so; failures offer Retry, never the empty text
 import { Link, useSearchParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Gate } from "../components/Gate";
@@ -22,6 +23,7 @@ import { AddSharesDialog, CompanyCombo, rowsToChanges, suggest, type AddRow, typ
 import type { CompanyHit } from "../lib/companySearch";
 import { clearPortfolioServer, undoClearPortfolioServer } from "../lib/account";
 import { PdfImport } from "../components/PdfImport";
+import { BACK_WORDS, BrokerConsent, takeImport, useBrokerStatus } from "../portfolio/BrokerLink";   // task #816 (D14): link a broker, read-only
 import { ACCEPT, entriesAndAmountsFromFile, type Entry, type GridAmounts } from "../lib/holdingsFile";
 import { addedMessage, attachAmounts, fileNotes, newHolding, tradeRows, tradesMessage, updateHeld, type Amounts, type ImportOpts } from "../lib/importAdd";
 import { fundsFromMissing, fundsFromSkipped, stillSkipped } from "../lib/importFunds";
@@ -133,12 +135,15 @@ export function HoldingsPage() {
   // task #274 (pack change 1): the Add shares window (Add: with the picked company; Add several: empty; Import ▾: Paste a list or Upload) and the Import menu
   const [addWin, setAddWin] = useState<{ tab: AddTab; pre: CompanyHit | null } | null>(null);
   // task #274 (pack change 3): Edit | Sell under each share open these windows
-  const [esWin, setEsWin] = useState<{ what: "edit" | "sell"; symbol: string } | null>(null);
+  const [esWin, setEsWin] = useState<{ what: "edit" | "sell" | "remove"; symbol: string } | null>(null);   // task #660 (03-ab3): "remove" opens Edit at its remove step
   const [checks, setChecks] = useState<(ToCheck & Amounts)[]>([]), [skipped, setSkipped] = useState<Skipped[]>([]), [readBy, setReadBy] = useState<string | null>(null);
   // task #323: what an import read and what it could not (the file's notes), and where its ETFs went
   const [impNotes, setImpNotes] = useState<string[]>([]), [etfNote, setEtfNote] = useState(""), [etfPf, setEtfPf] = useState<string | null>(null);
   const file = useRef<HTMLInputElement>(null), [busy, setBusy] = useState(false), [pdf, setPdf] = useState<File | null>(null);
   const matcher = useMemo(() => makeMatcher(index), [index]);
+  // task #816 (FinLit AI D14): a broker link, read-only. Offered only while the server says so (switch broker_link, the app registered); its holdings
+  // come back here as ?broker=<nonce> and go through the same import as an uploaded broker file, so every line is checked before it is added.
+  const brokerStatus = useBrokerStatus(!DEMO), [brokerWin, setBrokerWin] = useState(false), brokerTaken = useRef("");
   const localBefore = useRef<PState | null>(null), addBox = useRef<HTMLInputElement>(null);   // Clear portfolio: the list as it was, if the server cannot be reached for Undo
   const mode: Mode = "eq";   // the final pages pack reads the list as equal amounts throughout
 
@@ -231,6 +236,21 @@ export function HoldingsPage() {
     if (patch) portfolio.update(mine[0].id, patch);
     return !!patch;
   };
+  useEffect(() => {   // task #816: the broker link's holdings, once the company list is loaded; or the reason it brought none
+    const nonce = params.get("broker"), back = params.get("broker_error");
+    if (!nonce && !back) return;
+    if (back) { toast(BACK_WORDS[back] ?? BACK_WORDS.broker); const n = new URLSearchParams(params); n.delete("broker_error"); setParams(n, { replace: true }); return; }
+    if (!nonce || !matcher || brokerTaken.current === nonce) return;
+    brokerTaken.current = nonce;
+    const n = new URLSearchParams(params); n.delete("broker"); setParams(n, { replace: true });
+    setBusy(true);
+    void (async () => {
+      try { const { file: f, data } = await takeImport(nonce); const r = await entriesAndAmountsFromFile(f, matcher); await add(r.entries, `${data.broker} (linked, read-only)`, true, r.amounts); }
+      catch { toast(BACK_WORDS.expired); }
+      finally { setBusy(false); }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the link's return arrives and the company list is ready; add is the page's own import
+  }, [params, matcher]);
   const add = async (entries: Entry[], from?: string, confirmNames = !!from, amounts?: GridAmounts) => {
     if (!entries.length) { toast(from ? `No shares found in ${from}. It should have a column with the ISINs or the share names (ISIN, Symbol, Stock, Instrument or Company).` : "No share names found. Put one ISIN, name or ticker per line, or paste the ISIN or Name column from your broker."); return; }
     if (!index.length) { toast("The company list is still loading. Try again in a moment."); return; }
@@ -378,8 +398,11 @@ export function HoldingsPage() {
     return { locked: !scoreOn, score: scA ? { total: scA.total ?? null, band: scA.band ?? null } : null,
       strength: model === "prism" ? { avg, word: avg == null ? null : prismWord5(avg), byValue: byValue?.prism != null, counts: words.map((w): [string, number] => [w, sc5.filter((x) => prismWord5(x.prism as number) === w).length]) } : null,
       spread: sp ? { score: Math.round(sp.score), word: sp.band, byCount: byValue?.spread && page ? page.score.score : null } : null,
-      risk: m ? { beta: m.beta, swing: m.vol, swingIndex: m.vol_nifty, bench: "NIFTY 50", byValue: !!byValue?.market, to: page?.to ?? null } : null };
-  }, [shares, byValue, page, scA, scoreOn, model, ids]);
+      risk: m ? { beta: m.beta, swing: m.vol, swingIndex: m.vol_nifty, bench: "NIFTY 50", byValue: !!byValue?.market, to: page?.to ?? null } : null,
+      // task #660 (03-6): the cards say "on its way" / "could not be loaded" + Retry instead of "Being worked out" / "Needs…" with no end
+      load: DEMO ? undefined : { score: { wait: scoreOn && sc.isPending, failed: scoreOn && sc.isError && !scA, retry: () => sc.refetch() },
+        page: { wait: state === "loading", failed: state === "error", retry: () => pg.refetch() } } };
+  }, [shares, byValue, page, scA, scoreOn, model, ids, state, sc.isPending, sc.isError]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [sixOpen, setSixOpen] = useState(false);
   // since your last visit: the visit before this one (POST /api/visits/equity-portfolio) and the filings of the last 90 days
   const wcFiled = (wcQ.q.data?.companies ?? []).filter((c) => Object.keys(c.ev).length > 0).length;
@@ -467,6 +490,7 @@ export function HoldingsPage() {
             <button type="button" role="menuitem" onClick={() => setAddWin({ tab: "search", pre: null })}><b>Add several</b><small>Several shares in one window</small></button>
             <button type="button" role="menuitem" onClick={() => setAddWin({ tab: "paste", pre: null })}><b>Import: paste a list</b><small>Names, symbols or ISINs, one a line</small></button>
             <button type="button" role="menuitem" onClick={() => setAddWin({ tab: "upload", pre: null })}><b>Import: upload a broker file or CAS</b><small>Excel, CSV or PDF; read by ISIN</small></button>
+            {brokerStatus.data?.offered && <button type="button" role="menuitem" onClick={() => setBrokerWin(true)}><b>Import: link {brokerStatus.data.broker.name}, read-only</b><small>Holdings only; checked before they are added</small></button>}
             <span className="eqx-menu-sep" role="separator" /></>} clear={<>
             <ClearPortfolio count={symbols.length} noun="share" kind="equity" className="eqx-clear" goes={["the quantities you added", "the figures worked out from them: score, diversification and risk"]}
               onClear={async () => { const before = portfolio.get(); await clearPortfolioServer(); localBefore.current = before; portfolio.reset(); }}
@@ -478,11 +502,12 @@ export function HoldingsPage() {
 
 
           {esWin && (() => { const nm = meta[esWin.symbol]?.name ?? by.get(esWin.symbol)?.name ?? esWin.symbol, tt = titleOf({ symbol: esWin.symbol, name: nm });
-            return esWin.what === "edit" ? <EditWindow p={lots} symbol={esWin.symbol} title={tt} name={nm} onClose={() => setEsWin(null)}
+            return esWin.what !== "sell" ? <EditWindow key={esWin.what + esWin.symbol} p={lots} symbol={esWin.symbol} title={tt} name={nm} onClose={() => setEsWin(null)} removeFirst={esWin.what === "remove"}
               onRemove={(pf) => { st.holdings.filter((h) => h.symbol === esWin.symbol && (pf === "all" || pfOf(h) === pf)).forEach((h) => portfolio.remove(h.id)); toast(`${tt} removed.`); }} />
               : <SellWindow p={lots} symbol={esWin.symbol} title={tt} name={nm} onClose={() => setEsWin(null)} onSave={(sale) => { portfolio.addMany([sale]); toast(`Sale of ${tt} recorded.`); }} />; })()}
           {addWin && <AddSharesDialog tab={addWin.tab} pre={addWin.pre} index={index} isin={isinOf} held={heldSet} info={coInfo} pfs={pfList} defaultPf={goTo} onClose={() => setAddWin(null)}
             onUpload={() => file.current?.click()} uploadNote={UPLOAD_NOTE} onSave={(rows) => { saveRows(rows); setAddWin(null); }} />}
+          {brokerWin && brokerStatus.data?.offered && <BrokerConsent status={brokerStatus.data} onClose={() => setBrokerWin(false)} />}
           {pdf && <PdfImport file={pdf} index={index} search={idx.data} held={symbols} heldQty={qtyBySymbol} room={Math.max(0, cap - allSymbols.length)} etf={has(PLAN_FOR_PORTFOLIO) && !DEMO} onClose={() => setPdf(null)}
             account={importAcct(goTo)}
             onAdd={(picks, info) => {   // task #191: a statement brings each share's quantity; task #323: and its average buy price, or the Rate when chosen
@@ -528,7 +553,7 @@ export function HoldingsPage() {
           </div>
           {data && data.unknown.length > 0 && <p className="pfx-warn" role="status">Not in FinLit's company list, so left out of the figures: {data.unknown.join(", ")}.</p>}
           {DEMO && <p className="pfx-note" role="status">The diversification figures are not available in the demo preview.</p>}
-          {state === "error" && <p className="pfx-warn" role="alert">{pg.error?.body?.detail || "The figures for this list could not be loaded. Try again in a moment."}</p>}
+          {state === "error" && <p className="pfx-warn" role="alert">{pg.error?.body?.detail || "The figures for this list could not be loaded."} <RetryButton retry={() => pg.refetch()} /></p>}
           {/* task #542 (item 30): the portfolio switcher and views; the shares table's stuck row starts with the same, as the page's one sticky bar */}
           <SectionsBar tab={view} all={secsLive} steps onAll={showAllSecs} step={step} onStep={(id) => goStep(id, false)} onTab={(t, then) => { setView(t); if (then) setTimeout(() => goStep(then), 120); }}
             lead={switcher} />
@@ -541,7 +566,7 @@ export function HoldingsPage() {
             <OrderWinNotice row={wcQ.notice} page="equity-portfolio" />
             <SharesTable chip={(sym) => <FilingChip row={wcQ.chip(sym)} />} themePill={(sym) => <ThemePill t={mainTheme.get(sym) ?? null} name={meta[sym]?.name ?? by.get(sym)?.name ?? sym} />}
               theme={themeF ? { label: thShares?.themes.find((t) => t.name === themeF)?.short ?? themeF, has: (sym) => mainTheme.get(sym)?.name === themeF, onClear: () => setThemeF(null) } : null}
-              stuckLead={switcher} lots={lots} editSell={{ onEdit: (sym) => setEsWin({ what: "edit", symbol: sym }), onSell: (sym) => setEsWin({ what: "sell", symbol: sym }) }} qtyOf={(sym) => qtyBySymbol.get(sym) ?? null} onQty={onQty} lines={lines} meta={meta} page={page} mode={mode} colors={colors} model={model} tab={tab} period={period} limit={cap} state={ov.isError ? "error" : ov.isPending && !DEMO ? "loading" : "ready"}
+              stuckLead={switcher} lots={lots} editSell={{ onEdit: (sym) => setEsWin({ what: "edit", symbol: sym }), onSell: (sym) => setEsWin({ what: "sell", symbol: sym }), onRemove: (sym) => setEsWin({ what: "remove", symbol: sym }) }} qtyOf={(sym) => qtyBySymbol.get(sym) ?? null} onQty={onQty} lines={lines} meta={meta} page={page} mode={mode} colors={colors} model={model} tab={tab} period={period} limit={cap} state={ov.isError ? "error" : ov.isPending && !DEMO ? "loading" : "ready"} retry={() => ov.refetch()}
               errorText={DEMO ? "Scores are not available in the demo preview." : ov.error?.body?.detail} onTab={(t) => go(t)} onPeriod={(pd) => go("financials", pd)}
               peerOf={(sym) => shareOf.get(sym)} day={day} cards={tab === "overview" ? <div className="eq-cards"><Insights items={sharesCards(shares, day).map((c) => { const m = new Map(shares.map((x) => [x.symbol, coName(x)])); return { ...c, title: namesInText(c.title, m), text: namesInText(c.text, m) }; })} scope="eq.shares" /></div> : null}
               actions={(sym) => <button className="pfx-x" aria-label={`Remove ${sym}`} title={`Remove ${sym}${cur === "all" ? "" : ` from ${pfName(cur)}`}`} onClick={() => { st.holdings.filter((h) => h.symbol === sym && (cur === "all" || pfOf(h) === cur)).forEach((h) => portfolio.remove(h.id)); toast(`${sym} removed.`); }}>×</button>} />
@@ -557,7 +582,7 @@ export function HoldingsPage() {
               plain shortName={(s, n) => shortCo(meta[s]?.name ?? n, n || s)} help={<Info about="What changed at your companies" text="Exchange filings from the last 90 days for the companies you own, grouped by kind. From Discover." how="An update is one kind of news from one company; a row may bundle several filings." />} /></Step>}
             {/* Trends, Peers and Group leaders: Gold only (FinLit Prism); Silver sees a dashed lock card for each (the pack) */}
             {model === "prism" ? <>
-              <Step id="eq-trend" title="Short- and long-term trend" line={lines385.trend}>{tr.data?.trend ? <TrendSection t={tr.data.trend} shares={shares} /> : <section className="sp-sec" aria-labelledby="eq-trend"><h2 id="eq-trend">Short- and long-term trend</h2><p className="sp-note">{tr.isError ? "The trend readings could not be loaded. Try again in a moment." : "Loading the trend readings…"}</p></section>}</Step>
+              <Step id="eq-trend" title="Short- and long-term trend" line={lines385.trend}>{tr.data?.trend ? <TrendSection t={tr.data.trend} shares={shares} /> : <section className="sp-sec" aria-labelledby="eq-trend"><h2 id="eq-trend">Short- and long-term trend</h2>{tr.isError ? <p className="sp-note" role="alert">The trend readings could not be loaded. <RetryButton retry={() => tr.refetch()} /></p> : <Waiting className="sp-note" role="status" retry={() => tr.refetch()}>Loading the trend readings…</Waiting>}</section>}</Step>
               <Step id="eq-peers" title="Against their peers" line={lines385.peers}><PeersSection shares={shares} /></Step>
               {hasLaggard && <Step id="eq-leaders" title="What if you had owned the group leader instead?" line={leaderLine || lines385.leaders}><LeadersSection shares={shares} onLine={setLeaderLine} /></Step>}
             </> : <>
@@ -578,14 +603,18 @@ export function HoldingsPage() {
             <Step id="eq-moves" title="How the list moves together" line={divFold.sectors}><DivSubTabs d={div} /></Step>
             <Step id="eq-grid" title="Share by share" line={divFold.grid}><ShareGrid d={div} eff={byValue?.spread?.effective_stocks} /></Step>
             <Step id="eq-style" title="Style tilt" line={styleLine}>{model === "prism" ? <StyleTiltPack tilt={data?.styleTilt} nameOf={nameOfSym} /> : <GoldLock id="eq-style" title="Style tilt" text="Where your list's average share ranks among all the companies FinLit Prism rates, part by part." />}</Step>
-          </> : <p className="sp-note">{state === "loading" ? "Working out the figures…" : "The diversification figures need at least two shares with a year of weekly prices."}</p>)}
+          </> : state === "loading" ? <Waiting className="sp-note" role="status" retry={() => pg.refetch()}>Working out the figures…</Waiting>
+            : state === "error" ? <p className="sp-note" role="alert">The diversification figures could not be loaded. <RetryButton retry={() => pg.refetch()} /></p>
+            : <p className="sp-note">The diversification figures need at least two shares with a year of weekly prices.</p>)}
           {view === "risk" && (page && rk.data && div ? <>
             {/* task #385 phase 2: the Risk view's steps, the weighting switch and the shared Key figures (portfolio/pack/RiskPack.tsx RiskView) */}
             <RiskView answer={rk.data} page={page} sectorOf={sectorOfRisk} shares={shares} gold={model === "prism"} nameOf={nameOfSym}
               compare={scoreOn ? { value: choices.benchmark, onChange: (v) => pick({ ...choices, benchmark: v }) } : undefined}
               value={money.n && money.withQty === money.n ? { now: money.now, name: cur === "all" ? "All accounts" : pfName(cur) } : null}
               card={cardsIn.risk ? { beta: cardsIn.risk.beta, swing: cardsIn.risk.swing, byValue: cardsIn.risk.byValue, worstFall: (byValue?.market ?? page.market.eq)?.max_fall ?? null } : null} />
-          </> : <p className="sp-note">{state === "loading" || rk.isPending ? "Working out the figures…" : rk.isError ? (rk.error?.body?.detail || "The risk figures could not be loaded. Try again in a moment.") : "The risk figures need shares with a year of weekly prices."}</p>)}
+          </> : state === "error" || rk.isError ? <p className="sp-note" role="alert">{rk.error?.body?.detail || "The risk figures could not be loaded."} <RetryButton retry={() => (rk.isError ? rk.refetch() : pg.refetch())} /></p>
+            : state === "loading" || rk.isPending ? <Waiting className="sp-note" role="status" retry={() => { void pg.refetch(); void rk.refetch(); }}>Working out the figures…</Waiting>
+            : <p className="sp-note">The risk figures need shares with a year of weekly prices.</p>)}
           {page && <Step id="eq-short" title="What this means, in short" line={inShortItems[0]?.text ?? ""}><InShort items={inShortItems} /></Step>}
           <NextView view={view} onView={(v) => setView(v, true)} />
           </div>

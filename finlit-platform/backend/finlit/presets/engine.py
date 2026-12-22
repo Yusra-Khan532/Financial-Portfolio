@@ -14,7 +14,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 from ..screener.ql import analyze, canonical
 from ..screener.qeval import Evaluator
 from . import derive, expr, listday, themes
-from .registry import AR_GROUP, AR_IDS, Col, DISCLAIMER, IDENTITY_KEYS, REGISTRY_VERSION, SHARP_FALL, SHARP_RISE, STD_ADVANCED, STD_RETURNS, STD_SECTOR, WORDS, Preset, render_card
+from .registry import AR_GROUP, AR_IDS, Col, DISCLAIMER, IDENTITY_KEYS, PICK_STD, REGISTRY_VERSION, SHARP_FALL, SHARP_RISE, STD_ADVANCED, STD_RETURNS, STD_SECTOR, WORDS, Preset, SIZE_IDS, render_card
 from .seed import THEME
 
 EXPORT_MAX = 2000        # rows kept per screen for paging (25 at a time) and for the CSV export; a screen that passes more says so
@@ -78,6 +78,9 @@ class Frame:
         self.market = listday.Market()
         self.not_traded_off: set = set()             # the companies F8 left off a list in this frame (for the job's result)
         self.market_line: Optional[dict] = None      # task #555: the broad market line (presets/modellists.py; set by build_frame)
+        self.trend_day: Optional[str] = None         # task #659 (fault 8): the day of the trend scores (set by build_frame)
+        self.nifty500_late = False                   # task #659 (fault 8): the Nifty 500 return is to the session before the list's day
+        self.fresh_note: dict = {}                   # task #659 (faults 1, 2): how many companies have price figures of the list's day (set by build_frame)
         # task #659: the Nifty 500's 6-month return on the list's day and the day of the close it is worked out to (None: no close of that day yet),
         # and the Setups and Chart patterns lists each company was on in the 4 sessions before the list's day ({symbol: {preset id}}, set by build_frame)
         self.nifty500_6m: Optional[float] = None
@@ -205,6 +208,14 @@ class Frame:
             return None if not isinstance(lab, str) else (1.0 if lab.upper() in NOT_WEAK else 0.0)
         if name == "prism_month_ago":
             return z.get("prism_before")
+        if name == "prism_month_rise":       # task #659, fault 10: the rise of the two scores as shown, one decimal each (a change of 0 is no rise)
+            now, before = z.get("prism_final"), z.get("prism_before")
+            if not isinstance(now, (int, float)) or not isinstance(before, (int, float)) or now != now or before != before:
+                return None
+            return round(round(float(now), 1) - round(float(before), 1), 1)
+        if name == "range4_adr":            # task #659 (owner's decision, 18 Dec): the four-session range in usual daily ranges (adr20, both in % of the close)
+            r4, adr = self.get(i, "range_4d"), self.get(i, "adr20")
+            return None if r4 is None or adr is None or adr <= 0 else r4 / adr
         if name == "nifty500_6m":
             return self.nifty500_6m
         if name == "adr20_median":
@@ -237,6 +248,8 @@ def resolve_chips(preset: Preset, requested: Optional[Sequence[str]]) -> List[st
     if requested is None or len(requested) == 0:
         return [c.id for c in preset.chips if c.default]
     asked = [r for r in requested if r != NO_CHIPS]
+    if "all-caps" in asked and "all-caps" not in known and set(SIZE_IDS) <= known:      # task #659: an old All caps link is the four sizes
+        asked = [r for r in asked if r != "all-caps"] + list(SIZE_IDS)
     bad = [r for r in asked if r not in known]
     if bad:
         raise UnknownChip(f"unknown chip: {bad[0]}")
@@ -244,7 +257,12 @@ def resolve_chips(preset: Preset, requested: Optional[Sequence[str]]) -> List[st
 
 
 def chip_key(active: Sequence[str]) -> str:
-    return ",".join(sorted(active)) or NO_CHIPS
+    """The key a chip set's lists are stored under. Task #659: all four sizes of the merged Uptrend on both views is the old All caps list, so it keeps
+    that list's history (stored under "all-caps")."""
+    ids = set(active)
+    if set(SIZE_IDS) <= ids:
+        ids = (ids - set(SIZE_IDS)) | {"all-caps"}
+    return ",".join(sorted(ids)) or NO_CHIPS
 
 
 class Config:
@@ -257,6 +275,7 @@ class Config:
         self.derived: List[Tuple[str, str]] = list(preset.derived)
         self.rank: Tuple[Tuple[str, str], ...] = preset.rank
         self.subs: List[str] = []
+        self.sizes: List[str] = []          # task #659: the sizes picked on a screen with a size filter (any of them)
         self.small_groups = False
         self.top = 0        # task #555: a chip that keeps only the first N of the ranked list ("Top 10 only")
         self.how: List[str] = list(preset.how_it_works)
@@ -280,10 +299,14 @@ class Config:
                 self.rank = tuple(e["rank"])
             if e.get("sub"):
                 self.subs.append(e["sub"])
+            if e.get("size"):
+                self.sizes.append(e["size"])
             self.small_groups = self.small_groups or bool(e.get("small_groups"))
             if e.get("top"):
                 self.top = int(e["top"])
             self.how += list(c.how)
+        if self.sizes:          # sizes picked: they replace the default large-and-mid rule
+            self.derived = [(r, lab) for r, lab in self.derived if r != "is_large_mid = 1"]
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ rules
@@ -351,6 +374,12 @@ def tag_rule(fr: Frame, subs: Sequence[str]) -> Rule:
     return Rule("Tagged " + THEME + (": " + " or ".join(subs) if subs else ""), ok)
 
 
+def size_rule(fr: Frame, sizes: Sequence[str]) -> Rule:
+    """Task #659: the company's size is one of those picked (the site's one size rule, finlit/sizes.py)."""
+    want = set(sizes)
+    return Rule("Size: " + " or ".join(s.lower() for s in sizes) + " cap", [fr.t.cap[i] in want for i in range(fr.t.n)])
+
+
 FLOOR_RULE = ("market_cap >= 1000", "Market cap Rs 1,000 Cr or more")
 
 
@@ -369,6 +398,8 @@ def build_rules(fr: Frame, cfg: Config) -> List[Rule]:
     rules += prism_rules(fr, cfg.prism)
     rules += [ql_rule(fr, ln) for ln in cfg.ql]
     rules += [derived_rule(fr, r, lab) for r, lab in cfg.derived]
+    if cfg.sizes:
+        rules.append(size_rule(fr, cfg.sizes))
     if needs_floor(cfg):
         rules.append(derived_rule(fr, FLOOR_RULE[0], FLOOR_RULE[1]))
     return rules
@@ -423,7 +454,7 @@ def rank_order_note(preset: Preset) -> Optional[str]:
     """What a list is ordered by, in plain words (no model detail): the Highest-rated lists by the Prism rating. A screen ordered by something
     else says nothing here (its own notes and columns carry it)."""
     if preset.id.startswith("highest-rated-"):
-        return "Ordered by the Prism score."
+        return "Ordered by rank score, FinLit's screen score: the Prism score with the long-term and short-term views."
     return None
 
 
@@ -520,8 +551,18 @@ def own_columns(preset: Preset) -> list:
         return list(preset.columns)
     if preset.group == AR_GROUP:        # task #659: the All-rounders table names its own 6 months and From high, under "This screen"
         return [c for c in preset.columns if c.key not in IDENTITY_KEYS]
-    std = {c[0] for c in standard_columns(preset)}
+    std = {c[0] for c in standard_columns(preset)} - set(PICK_STD.get(preset.id, ()))      # task #660 (09-s10): the figure it picks on stays its own
     return [c for c in preset.columns if c.key not in std and c.key not in IDENTITY_KEYS]
+
+
+def risk_why(fr: "Frame", i: int) -> Optional[str]:
+    """Task #660 (09-s10): why a company is on the Higher-risk list, in the words of its three rules (the page's key column reads the same: listKey.riskWhy)."""
+    risk, p, hi, lt = (fr.get(i, k) for k in ("prism_risk", "prism_final", "pct_from_high", "prism_lt_score"))
+    num = lambda v: isinstance(v, (int, float)) and v == v      # noqa: E731
+    out = (["Low Risk score"] if num(risk) and risk < 40 else []) + (["Low Prism score"] if num(p) and p < 35 else [])
+    if num(hi) and num(lt) and hi >= 40 and lt <= -50:
+        out.append(f"{hi:.0f}% below its high, long-term downtrend")
+    return " · ".join(out) or None
 
 
 def prism_big(z: dict) -> Optional[float]:
@@ -556,6 +597,8 @@ def _row(fr: Frame, preset: Preset, i: int, pos: int, extra: Sequence[str] = ())
             row["rank"] = pos
         elif c.key == "name":
             continue
+        elif c.key == "risk_why":
+            row["risk_why"] = risk_why(fr, i)
         elif c.key == "prism_status":
             s = fr.pz[i].get("prism_status")
             row["prism_status"] = s.title() if s in SCORED else None
@@ -697,9 +740,12 @@ def run(fr: Frame, preset: Preset, requested: Optional[Sequence[str]] = None) ->
     if preset.tab != "basic":       # task #659: the date of the newest Prism score the list reads ("Data as of") and of the Nifty 500 close
         out["dataDates"]["prism"] = max((z.get("prism_at") for z in fr.pz if isinstance(z.get("prism_at"), str)), default=None)
         out["dataDates"]["nifty500"] = fr.nifty500_day
+        out["dataDates"]["trend"] = fr.trend_day        # task #659, fault 8: the page shows it beside the price date when it is older
     if preset.needs_index or preset.group == AR_GROUP:
         out["nifty500_6m"] = fr.nifty500_6m
         out["nifty500Day"] = fr.nifty500_day
+        if fr.nifty500_late:
+            out["nifty500Late"] = True                  # task #659, fault 8: the index's close of the list's day is not out yet
     if preset.needs_index and fr.nifty500_6m is None:
         out["waiting"] = WORDS["waitingForIndex"]      # SPEC-all-rounders 7: the nightly job keeps the last list with its date; a list built now says why it is empty
     note = rank_order_note(preset)
@@ -849,6 +895,9 @@ def run_pattern(fr: Frame, preset: Preset, cfg: Config, active: Sequence[str]) -
     # Task #394 (developer file 37): the list's day is the close the scans ran on (F3); a company whose candles end before it is left off (F4), and so
     # is a company with no trade in the last five sessions (F8)
     run_day = str(run.get("as_of") or fr.as_of.isoformat())[:10]
+    held_day = (run.get("heldAsOf") or {}).get(preset.spec)       # task #659, fault 4: the last good list, kept because tonight's read failed
+    if held_day:
+        run_day = str(held_day)[:10]
     found = [i for i in range(n) if fr.symbols[i] in hits and fr.has_prism(i)]
     if preset.spec == "tight_range":        # task #659 (RULE-CHANGES 9): a tight range counts only in a long-term uptrend (Uptrend or Strong uptrend)
         found = [i for i in found if fr.get(i, "lt_up") == 1.0]
@@ -886,6 +935,11 @@ def run_pattern(fr: Frame, preset: Preset, cfg: Config, active: Sequence[str]) -
     out["newToday"] = sum(1 for r in rows if r["new"])
     out["leftOutCount"] = len([1 for s, _ in (run.get("left_out") or []) if s in {x for x in fr.symbols}])      # a count: the companies are in the server log, not sent to the browser
     out["cardText"] = preset.card_text
+    if held_day:
+        d = date.fromisoformat(run_day)
+        out["heldNote"] = (f"Kept from the {d.day} {d.strftime('%b')} close: the three-year prices this list reads could not be read at the last run. "
+                           "It is worked out again at the next run.")
+        out["notes"] = out.get("notes", []) + [out["heldNote"]]
     if not run:
         out["emptyText"] = "The nightly chart-pattern run has not been made yet. Check back after the next evening update."
     elif not rows:

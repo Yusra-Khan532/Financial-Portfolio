@@ -13,7 +13,10 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .. import acc_checks, compare_fields
 from ..advanced.derive import latest as ax_latest
+from ..normalize.common import consecutive_quarters, months_apart
+from ..normalize.duplicates import guard_financials
 from .price_fields import price_fields
+from ..normalize.sanity import negative, ratio_revenue   # task #789
 
 Num = Optional[float]
 METRICS_VERSION = 3.0   # (the setup-scan price fields, screener/price_fields.py, did NOT bump this: the nightly rebuild adds them, and a bump would put every company's advanced charts into "being prepared"); 3: advanced-chart figures (ax_*); 2: annual operating profit metrics
@@ -117,20 +120,39 @@ def quarter_block(qpl: Dict[str, Any], at: Optional[date] = None, tolerance_days
         j = i - back
         return xs[j] if 0 <= j < len(xs) else None
 
+    def apart(back: int, months: int) -> bool:   # task #907 (#810's rule): "a year ago" is the quarter 12 months back, not 4 columns back
+        j = i - back
+        return not (0 <= j < len(ends) and 0 <= i < len(ends)) or months_apart(ends[j], ends[i], months)
+    yoy, qoq = apart(4, 12), apart(1, 3)
+
     return {
         "q_revenue": at_(qrev), "q_net_profit": at_(qnp), "q_operating_profit": at_(qop), "q_eps": at_(qeps),
-        "q_sales_yoy": _growth(at_(qrev), at_(qrev, 4)), "q_profit_yoy": _growth(at_(qnp), at_(qnp, 4)),
-        "q_sales_qoq": _growth(at_(qrev), at_(qrev, 1)), "q_profit_qoq": _growth(at_(qnp), at_(qnp, 1)),
+        "q_sales_yoy": _growth(at_(qrev), at_(qrev, 4)) if yoy else None, "q_profit_yoy": _growth(at_(qnp), at_(qnp, 4)) if yoy else None,
+        "q_sales_qoq": _growth(at_(qrev), at_(qrev, 1)) if qoq else None, "q_profit_qoq": _growth(at_(qnp), at_(qnp, 1)) if qoq else None,
         "q_opm": _div(at_(qop), at_(qrev), 100), "q_npm": _div(at_(qnp), at_(qrev), 100),
         "q_period_end": _ymd(ends[i]) if 0 <= i < len(ends) else None,
     }
+
+
+_quarter_block_figures = quarter_block
+
+
+def quarter_block(qpl: Dict[str, Any], at: Optional[date] = None, tolerance_days: int = 10) -> Dict[str, Num]:   # noqa: F811
+    """Task #789 (data faults): the quarter's figures as above; when its revenue is negative (shown as reported), the margins and revenue growth
+    worked out from it are left out ("not meaningful with negative revenue", normalize/sanity.py). A negative base already gives no growth (_growth)."""
+    out = _quarter_block_figures(qpl, at, tolerance_days)
+    if negative(out.get("q_revenue")):
+        out.update(q_sales_yoy=None, q_sales_qoq=None, q_opm=None, q_npm=None)
+    return out
 
 
 def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str, Num]:
     today = today or date.today()
     out: Dict[str, Num] = {}
     summary = sections.get("summary") or {}
-    fin = sections.get("financials") or {}
+    # task #907: a period that copies an earlier one's figures is blank here too (a report stored before the check included), so no quarter figure,
+    # YoY, QoQ or TTM is worked out from it; this runs every minute for every company (screener/jobs.refresh_metrics_for)
+    fin = guard_financials(sections.get("financials") or {})[0]
     ratios = sections.get("ratios") or {}
     own = sections.get("ownership") or {}
     events = sections.get("events") or {}
@@ -154,6 +176,9 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     equity, borrow, cash, cur_a, cur_l, assets, inv, recv, fixed, invest = (_row(bs, k) for k in ("total_equity", "borrowings", "cash", "current_assets", "current_liabilities", "total_assets", "inventories", "receivables", "fixed_assets", "investments"))
     cfo_r, capex_r, fcf_r = _row(cf, "operating"), _row(cf, "capex"), _row(cf, "free_cash_flow")
     rev0, np0, op0 = _last(rev), _last(np_), _last(op)
+    # task #789: revenue as reported for the revenue figure itself; a negative one gives no ratio over sales and no growth (normalize/sanity.py)
+    rev_r = ratio_revenue(rev)
+    rr0 = _last(rev_r)
     eq0, debt0, cash0, assets0 = _last(equity), _last(borrow), _last(cash), _last(assets)
     if debt0 is None and eq0 is not None:
         debt0 = 0.0   # a balance sheet that lists no borrowings is a company with none (the provider sends nothing, not zero)
@@ -200,10 +225,10 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
         if out.get("ev_ebitda") is not None and market_cap and net_debt is not None and market_cap / f + net_debt > 0:
             out["ev_ebitda"] *= (market_cap + net_debt) / (market_cap / f + net_debt)
         pe = out["pe"]; pb = out["pb"]
-    out["ev_sales"] = _div(out["enterprise_value"], rev0)
+    out["ev_sales"] = _div(out["enterprise_value"], rr0)
     out["ev_cfo"] = _div(out["enterprise_value"], cfo0) if cfo0 and cfo0 > 0 else None
     out["price_cfo"] = _div(market_cap, cfo0) if cfo0 and cfo0 > 0 else None
-    out["sales_ps"] = _div(rev0, shares)
+    out["sales_ps"] = _div(rr0, shares)
     out["fcf_ps"] = _div(fcf0, shares)
     out["cash_ps"] = _div(cash0, shares)
     out["net_cash_ps"] = _div(-net_debt, shares) if net_debt is not None else None
@@ -240,13 +265,19 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     # so the screener, the report and the score all show the same number
     out["operating_margin"] = latest.get("opm") if latest.get("opm") is not None else latest.get("operating_margin")
     out["net_margin"] = latest.get("npm") if latest.get("npm") is not None else latest.get("net_margin")
-    opm_series = [_div(o, r, 100) for o, r in zip(op, rev)]
+    if negative(rev0):   # task #789: the latest year's revenue is negative: no margin over it ("not meaningful with negative revenue")
+        for k in ("gross_margin", "ebitda_margin", "ebit_margin", "pretax_margin", "operating_margin", "net_margin"):
+            out[k] = None
+    opm_series = [_div(o, r, 100) for o, r in zip(op, rev_r)]
     out["roe_3y"], out["roce_3y"] = _mean(hrow("roe")[-3:]), _mean(hrow("roce")[-3:])
     out["opm_3y"] = _mean(opm_series[-3:])
     out["opm_change"] = _sub(_last(opm_series), _last(opm_series, 1))
 
     # ---------------- growth
     out["sales_growth"] = latest.get("sales_growth_latest") if latest.get("sales_growth_latest") is not None else _growth(rev0, _last(rev, 1))
+    for key, back in (("sales_growth", 1), ("sales_cagr_3y", 3), ("sales_cagr_5y", 5)):   # task #789: also for a ratio view stored before the guard
+        if negative(rev0) or negative(_last(rev, back)):
+            out[key] = None
     out["profit_growth"] = latest.get("profit_growth_latest") if latest.get("profit_growth_latest") is not None else _growth(np0, _last(np_, 1))
     out["sales_cagr_3y"] = latest.get("revenue_cagr_3y") if latest.get("revenue_cagr_3y") is not None else _cagr(rev0, _last(rev, 3), 3)
     out["sales_cagr_5y"] = latest.get("revenue_cagr_5y") if latest.get("revenue_cagr_5y") is not None else (latest.get("sales_cagr") if latest.get("sales_cagr") is not None and spans.get("sales_cagr") in (None, "5Y") else _cagr(rev0, _last(rev, 5), 5))
@@ -281,12 +312,19 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     # ---------------- quarterly results
     qrev, qnp, qop, qeps = (_row(qpl, k) for k in ("revenue", "net_profit", "operating_profit", "eps"))
     out.update(quarter_block(qpl))
-    out["ttm_revenue"] = sum(qrev[-4:]) if len(qrev) >= 4 and None not in qrev[-4:] else None  # type: ignore[arg-type]
-    out["ttm_net_profit"] = sum(qnp[-4:]) if len(qnp) >= 4 and None not in qnp[-4:] else None  # type: ignore[arg-type]
-    out["ttm_eps"] = sum(qeps[-4:]) if len(qeps) >= 4 and None not in qeps[-4:] else None  # type: ignore[arg-type]
-    if len(qrev) >= 8:
+    # task #789: the last four quarters make a year only when they follow one another (a skipped quarter is no year: Allcargo, Dec 2025)
+    year = consecutive_quarters(qpl.get("periodEnds"))
+    out["ttm_revenue"] = sum(qrev[-4:]) if year and len(qrev) >= 4 and None not in qrev[-4:] else None  # type: ignore[arg-type]
+    out["ttm_net_profit"] = sum(qnp[-4:]) if year and len(qnp) >= 4 and None not in qnp[-4:] else None  # type: ignore[arg-type]
+    out["ttm_eps"] = sum(qeps[-4:]) if year and len(qeps) >= 4 and None not in qeps[-4:] else None  # type: ignore[arg-type]
+    # task #770: the same four quarters from continuing operations, where a quarter's discontinued profit is material (the rule for every ratio
+    # that judges the business; Hindustan Unilever's Oct-Dec 2025 demerger gain of Rs 4,485 Cr). The deep reports' P/E reads it every night.
+    qnc = _row(qpl, "net_profit_continuing")
+    out["ttm_net_profit_continuing"] = sum(qnc[-4:]) if year and len(qnc) >= 4 and None not in qnc[-4:] else None  # type: ignore[arg-type]
+    eight = consecutive_quarters(qpl.get("periodEnds"), 8)   # task #907: the last eight quarters against the four before only when none is skipped
+    if len(qrev) >= 8 and eight:
         out["q_sales_up"] = float(sum(1 for i in range(1, 5) if qrev[-i] is not None and qrev[-i - 4] is not None and qrev[-i] > qrev[-i - 4]))
-    if len(qnp) >= 8:
+    if len(qnp) >= 8 and eight:
         out["q_profit_up"] = float(sum(1 for i in range(1, 5) if qnp[-i] is not None and qnp[-i - 4] is not None and qnp[-i] > qnp[-i - 4]))
 
     # ---------------- health, liquidity, solvency
@@ -300,21 +338,21 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     out["current_ratio"], out["quick_ratio"] = latest.get("current_ratio"), latest.get("quick_ratio")
     out["cash_to_current_liab"] = _div(cash0, _last(cur_l))
     out["working_capital"] = _sub(_last(cur_a), _last(cur_l))
-    out["working_capital_to_sales"] = _div(out["working_capital"], rev0, 100)
+    out["working_capital_to_sales"] = _div(out["working_capital"], rr0, 100)
     out["debt_to_assets"], out["liabilities_to_assets"], out["financial_leverage"] = latest.get("debt_to_assets"), latest.get("liabilities_to_assets"), latest.get("financial_leverage")
     out["equity_ratio"] = _div(eq0, assets0, 100)
 
     # ---------------- efficiency
-    out["asset_turnover"] = latest.get("asset_turnover") if latest.get("asset_turnover") is not None else _div(rev0, assets0)
-    out["fixed_asset_turnover"] = _div(rev0, _last(fixed))
+    out["asset_turnover"] = None if negative(rev0) else latest.get("asset_turnover") if latest.get("asset_turnover") is not None else _div(rr0, assets0)
+    out["fixed_asset_turnover"] = _div(rr0, _last(fixed))
     out["inventory_days"], out["debtor_days"], out["payable_days"] = latest.get("inventory_days"), latest.get("debtor_days"), latest.get("payable_days")
     out["cash_cycle"], out["retention_ratio"] = latest.get("cash_conversion_cycle"), latest.get("retention_ratio")
     out["cfo_to_pat"] = latest.get("cfo_to_pat") if latest.get("cfo_to_pat") is not None else (_div(cfo0, np0, 100) if np0 and np0 > 0 else None)
     out["fcf_to_pat"] = latest.get("fcf_to_pat") if latest.get("fcf_to_pat") is not None else (_div(fcf0, np0, 100) if np0 and np0 > 0 else None)
-    out["capex_to_sales"], out["capex_to_cfo"] = _div(capex0, rev0, 100), _div(capex0, cfo0, 100)
+    out["capex_to_sales"], out["capex_to_cfo"] = _div(capex0, rr0, 100), _div(capex0, cfo0, 100)
     emp = _n(profile.get("employees"))
     out["employees"] = emp
-    out["sales_per_employee"] = _div(rev0, emp) if emp and emp > 0 else None
+    out["sales_per_employee"] = _div(rr0, emp) if emp and emp > 0 else None
     out["profit_per_employee"] = _div(np0, emp) if emp and emp > 0 else None
 
     # ---------------- ownership
@@ -391,12 +429,17 @@ def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str
     except Exception:   # one odd series must never stop the screener build
         logging.getLogger("finlit.screener").exception("setup price fields not computed")
     out["volatility"] = _n((stats.get("volatility") or {}).get("current"))
-    out["max_drawdown"] = _n((stats.get("drawdown") or {}).get("max"))
+    # task #660 (09-s10, Worst fall on Low-risk compounders): the snapshot's stats keep the worst fall as {"pct": -45.2, "date": ...}
+    # (analytics/pricestats.drawdown), which read as no number at all; a bare number (an older stored section) still counts. No METRICS_VERSION
+    # bump, as with the setup-scan fields: the nightly rebuild fills it in.
+    dd_max = (stats.get("drawdown") or {}).get("max")
+    out["max_drawdown"] = _n(dd_max.get("pct") if isinstance(dd_max, dict) else dd_max)
 
     # ---------------- banks
     is_bank = bool((summary.get("dataQuality") or {}).get("isBank"))
     out["is_bank"] = _flag(is_bank)
-    out["interest_to_revenue"] = _div(_last(fcost), _n(_last(_row(pl, "total_income"))) or rev0, 100)
+    ti0 = _n(_last(_row(pl, "total_income")))
+    out["interest_to_revenue"] = None if negative(ti0) else _div(_last(fcost), ti0 or rr0, 100)   # task #789: none over a negative income
 
     # ---------------- red flags
     out["flag_loss"] = _flag(np0 < 0) if np0 is not None else None

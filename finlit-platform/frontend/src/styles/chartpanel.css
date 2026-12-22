@@ -87,3 +87,6 @@ tr.cp-row > td { background: color-mix(in srgb, var(--gold) 9%, transparent); }
 .cp-key i { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; margin-right: 5px; border-radius: var(--ui-r-pill); background: var(--gold); color: var(--on-gold); font: 700 var(--fs-12)/1 var(--sans); font-style: normal; vertical-align: -5px; }
 .psx-lc-list li .psx-lc-mk { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px; margin-top: -4px; }
 .psx-lc-mk > span { display: inline-block; max-width: 100%; padding: 1px 8px; border: 1px solid var(--warn, var(--gold)); border-radius: var(--ui-r-pill); background: color-mix(in srgb, var(--warn, var(--gold)) 12%, var(--s1)); color: var(--text); font: 600 var(--fs-12)/1.5 var(--sans); white-space: normal; }
+/* task #660 (09-s38): "More" shows only on a phone in the Advanced screener (adv659.css); everywhere else the tools inside .cp-xtra sit in the bar as before */
+.cp-xtra { display: contents; }
+.cp-bar .cp-more { display: none; }

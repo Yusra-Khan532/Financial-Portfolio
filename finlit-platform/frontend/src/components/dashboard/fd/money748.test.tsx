@@ -100,7 +100,7 @@ const D = (o: Partial<MoneyData> = {}): MoneyData => {
     etfRows: [{ sym: "SILVERBEES", name: "Silver ETF", tracks: "Silver", held: true, value: 73480, chg: 0.24, rs: 176, y1: 11, y1Why: null },
       { sym: "GOLDBEES", name: "Gold ETF", tracks: "Gold", held: false, value: null, chg: 0.5, rs: null, y1: 20, y1Why: null }],
     ud: { eq: upDown(ROWS.map((r) => r.today)), mf: upDown([-0.17, 0.2]), etf: upDown([0.24]) }, nifty1y: -0.5, classes, failed: { eq: false, mf: false, etf: false }, missing: null,
-    mfHold: [], etfItems: [], periods: undefined, priced: "2026-12-16", navOn: "2026-12-14", quarter: "Sep 2026", loading: false, fundsLoading: false,
+    mfHold: [], etfItems: [], periods: undefined, priced: "2026-12-16", navOn: "2026-12-14", quarter: "Sep 2026", loading: false, fundsLoading: false, booksLoading: { mf: false, etf: false },
     counts: { all: 7, eq: 4, mf: 2, etf: 2, watch: 2, etfHeld: 1 }, ...o,
   } as unknown as MoneyData;
 };
@@ -151,7 +151,7 @@ describe("the section on the page", () => {
     expect(t.textContent).not.toMatch(/Score|trend/);
     const rows = within(t).getAllByRole("row").slice(1);
     expect(rows.map((r) => r.querySelector("td")!.textContent!.replace(/\d.*$/, ""))).toEqual(["Equity", "Mutual funds", "ETFs", "Total"]);
-    expect(rows[0].textContent).toContain("KARURVYSYA");   // the biggest rupee move among the shares
+    expect(rows[0].textContent).toContain("Karur Vysya Bank");   // task #748 (18 Dec, point 3): the biggest move names the company   // the biggest rupee move among the shares
     expect(rows[2].textContent).toContain("1 held · 1 followed");
     fireEvent.click(rows[1]); expect(onTab).toHaveBeenCalledWith("mf");
     fireEvent.keyDown(rows[2], { key: "Enter" }); expect(onTab).toHaveBeenCalledWith("etf");
@@ -171,6 +171,8 @@ describe("the section on the page", () => {
   it("§9 Moved most today has 4 cards with S and L; Compact leaves it out; §10 the four links", () => {
     const { container } = draw("all");
     expect(container.querySelectorAll(".fd-mvk")).toHaveLength(4);
+    // task #660 01-ph4: the code · industry line keeps its cut, so it carries its full words (live 18 Dec: "SUNPHARMA · Pharmaceuticals & Biotechnology" had none)
+    for (const k of container.querySelectorAll(".fd-mvk .fd-ki")) expect(k.getAttribute("title")).toBe(k.textContent);
     expect([...container.querySelectorAll(".fd-links a")].map((a) => a.getAttribute("href"))).toEqual(["/my-investments", "/holdings", "/mf-portfolio", "/etf-portfolio"]);
     cleanup();
     draw("all", { compact: true });
@@ -202,10 +204,10 @@ describe("§4 the Equity tab (E14)", () => {
     expect(screen.getAllByRole("columnheader").map((h) => h.textContent!.replace(/[↕▲▼]/g, ""))).toEqual(["Stock", "Qty", "Value", "Today", "Fundamental score", "Short-term", "Long-term"]);
     expect(screen.getAllByRole("row")).toHaveLength(1 + 6);
     const first = () => within(screen.getAllByRole("row")[1]).getAllByRole("link")[0].textContent;
-    expect(first()).toBe("S8");   // value, highest first
+    expect(first()).toBe("Co 8");   // value, highest first (task #748, 18 Dec: the name leads, S8 on the small line)
     const today = screen.getByRole("button", { name: /^Today/ });
-    fireEvent.click(today); expect(today.closest("th")!.getAttribute("aria-sort")).toBe("descending"); expect(first()).toBe("S8");
-    fireEvent.click(today); expect(today.closest("th")!.getAttribute("aria-sort")).toBe("ascending"); expect(first()).toBe("S0");
+    fireEvent.click(today); expect(today.closest("th")!.getAttribute("aria-sort")).toBe("descending"); expect(first()).toBe("Co 8");
+    fireEvent.click(today); expect(today.closest("th")!.getAttribute("aria-sort")).toBe("ascending"); expect(first()).toBe("Co 0");
     fireEvent.click(screen.getByRole("button", { name: "See all 9 shares" })); expect(onAll).toHaveBeenCalled();
     expect(screen.getByRole("link", { name: "Open Equity portfolio →" }).getAttribute("href")).toBe("/holdings");
   });

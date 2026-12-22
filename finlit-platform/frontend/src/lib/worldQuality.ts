@@ -77,6 +77,13 @@ export const labellerName = (k: string | undefined) => { const m = /^auto-(\d+)$
 export const labellerLine = (m: Record<string, number>) => Object.entries(m).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${labellerName(k)}: ${v}`).join(" · ");
 
 /** The score shown: the last live run when there is one, else the figures measured in CI; with its time, N and versions. */
+/** Task #660 (SW-15, the 13 Dec v2 pack: "'11 Dec 2026'", no ISO dates on the page): a version that starts with its date ("2026-12-10.1",
+ *  "2026-12-07.1:48735aa798") reads "10 Dec 2026 (v1)" / "7 Dec 2026 (v1, 48735aa798)"; any other version is shown as it is. */
+export function versionText(v: string | null | undefined): string {
+  const m = /^(\d{4}-\d{2}-\d{2})\.(\d+)(?::(\w+))?$/.exec(String(v ?? ""));
+  return m ? `${fmtDate(m[1])} (v${m[2]}${m[3] ? ", " + m[3] : ""})` : String(v ?? "");
+}
+
 export function shownScore(g: GoldSummary): { scores: Scores; when: string; n: number; rules: string; source: "live" | "ci" } {
   if (g.live) return { scores: g.live.metrics, when: fmtDateTime(g.live.runAt), n: g.live.stories, rules: g.live.rulesVersion, source: "live" };
   const { drivers, entities, india } = g.measured;

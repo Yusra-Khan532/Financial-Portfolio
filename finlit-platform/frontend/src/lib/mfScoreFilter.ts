@@ -3,14 +3,13 @@
 // The total takes any range from 0 to 100. A part takes only its band edges (0, 50, 70, 100): an exact part range would give the part's own figure away,
 // which the site shows only as a word (Strong 70+, Fair 50 to under 70, Weak under 50).
 import type { Glossary } from "./api";
-import { PILLAR_HELP, SCORE_BANDS } from "./mfScore";
+import { SCORE_BANDS } from "./mfScore";
 
 export type ScoreField = "total" | "perf" | "risk" | "cost" | "quality";
 export type ScoreRange = [string, string];   // [from, below] as typed: "" is open
 export const SCORE_FIELDS: ScoreField[] = ["total", "perf", "risk", "cost", "quality"];
 export const PART_EDGES = [0, 50, 70, 100];
 export const SCORE_NAME: Record<ScoreField, string> = { total: "FinLit Mutual Fund Score", perf: "Performance", risk: "Risk", cost: "Cost", quality: "Quality" };
-const PILLAR_KEY: Record<Exclude<ScoreField, "total">, string> = { perf: "performance", risk: "risk", cost: "cost", quality: "quality" };
 
 export type ScorePreset = { label: string; lo: string; hi: string };
 /** The total's presets are the model's own labels (lib/mfScore SCORE_BANDS): no gap, no overlap, each "from, to under". */
@@ -56,24 +55,24 @@ export const scoreChipLabel = (f: ScoreField, lo: string, hi: string) => {
   return `${f === "total" ? "Mutual Fund Score" : SCORE_NAME[f]}: ${p ? p.label.replace(/ (under|\d).*$/, "") + " (" + scoreRangeText(lo, hi) + ")" : scoreRangeText(lo, hi)}`;
 };
 
-/** The (i) explanations, from the methodology page (/methodology/mf-score): what it measures, what goes into it, how to read it, what higher and lower mean. */
+/** The (i) explanations, from the methodology page (/methodology/mf-score): what it measures, what goes into it, how to read it, what higher and lower mean.
+ *  Task #660 part S (row 30-d2: they were 517 to 776 characters): each is 250 characters at most; "How the score works" beside them opens the full method. */
 export const SCORE_HELP: Record<ScoreField, Glossary> = {
   total: {
     key: "mfscore.total", label: "the FinLit Mutual Fund Score",
-    what: "A total from 0 to 100 that describes a fund's health from its past NAVs, costs and holdings, against funds of the same category and plan (Direct with Direct, Regular with Regular).",
-    lines: ["It combines four parts: Performance, Risk, Cost and Quality. How much each counts depends on the fund group.", "Labels: " + SCORE_BANDS.map(([w, a, b]) => `${w} ${a}${b === 100 ? " to 100" : " to under " + b}`).join(", ") + "."],
-    read: "Higher means the fund's past figures compare better with similar funds; lower means they compare worse. A fund with 12 to 35 months of history is provisional; under 12 months it is not rated, and drops out while this filter is set.",
-    note: "Describes the fund's health; not a recommendation and not a forecast. Information only, not investment advice.",
+    what: "0 to 100 from four parts, against funds of the same category and plan.",
+    read: "Higher: past figures compare better. 12 to 35 months of history: provisional; under 12: not rated.",
+    note: "Describes the past; not advice.",
   },
-  perf: part("perf", "Returns against funds like it: over how long, and month after month.", "Strong means the fund was ahead of similar funds more of the time and over longer periods; Weak means it was behind. Past returns say little about the next year, so Performance is one of four parts."),
-  risk: part("risk", "How bumpy the ride was and how deep the falls were, against similar funds.", "Strong means a smoother ride and shallower falls than similar funds; Weak means bumpier or deeper."),
-  cost: part("cost", "How much of the return is paid away in expenses, and what it costs to leave (exit load).", "Strong means cheaper than similar funds; Weak means more of the return is paid away."),
-  quality: part("quality", "Whether the fund is proven, big enough and built soundly: age, size and how the portfolio is built.", "Strong means an established, adequately sized, soundly built fund; Weak means newer, smaller or less soundly built."),
+  perf: part("perf", "Returns against similar funds, over time and month by month.", "Strong: ahead of similar funds more often and for longer."),
+  risk: part("risk", "How bumpy the ride was and how deep the falls.", "Strong: a smoother ride and smaller falls than similar funds."),
+  cost: part("cost", "The expense ratio and the exit load.", "Strong: cheaper than similar funds."),
+  quality: part("quality", "Age, size and how the portfolio is built.", "Strong: an established, adequately sized, soundly built fund."),
 };
 function part(f: Exclude<ScoreField, "total">, what: string, read: string): Glossary {
   return {
     key: "mfscore." + f, label: `the ${SCORE_NAME[f]} part`, what: `Measures ${what.charAt(0).toLowerCase()}${what.slice(1)}`,
-    lines: [`The question it answers: ${PILLAR_HELP[PILLAR_KEY[f]]}`, "Shown as a word, never a figure: Strong 70 or more, Fair 50 to under 70, Weak under 50, so this filter picks those bands."],
-    read, note: "Each part is scored against funds of the same category and plan. A missing figure never helps a fund's score.",
+    lines: ["A word: Strong 70+, Fair 50 to under 70, Weak under 50."],
+    read, note: "Against the same category and plan.",
   };
 }

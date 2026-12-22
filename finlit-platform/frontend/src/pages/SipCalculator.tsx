@@ -17,12 +17,29 @@ import {
   requiredMonthly, rupees, short, money, times, toInput, toQuery, TAX_LIMITS, type SipState, type TaxRules,
 } from "../lib/sip";
 import "../styles/sip.css";
+import "../styles/sip660ab.css";
 import { ChartZoom, useZoomHeight } from "../components/ChartZoom";
 import { useOpenPref } from "../components/DcfIntro";
 import { useAuthMaybe } from "../lib/auth";
 import { capFirst } from "../lib/dots";
 import { RUPEE_CEILING, labelPx, rupeeTicks } from "../lib/calcFormat";
 import { CalcTour, TOURS } from "../components/CalcTour";
+import { Info } from "../components/Info";
+
+/** Task #660 T (19-4, 19-i1): one line on each input and result, as the other calculators have, through the site's shared (i). */
+export const SIP_HELP = {
+  monthly: "The amount you put in every month.",
+  monthlyStep: "The amount you put in every month in the first year. The step-up raises it once a year after that.",
+  step: "Step-up: how much you raise the SIP every year, as a percentage of the monthly amount or a fixed rupee amount.",
+  years: "How many years you keep putting money in. The value is worked out at the end of the last month.",
+  ret: "The yearly return you assume. The calculator uses the same rate every month; real returns go up and down, so it is not a promise.",
+  lump: "Money you invest once, on day one, beside the monthly amount. It grows at the same return.",
+  invested: "Everything you put in: the monthly amounts over the whole period, plus any one-time amount.",
+  gain: "What the money grew by: the expected amount minus what you put in.",
+  value: "What the plan could be worth at the end, at the return you assumed. A projection, not a forecast.",
+  real: "Inflation: how much prices rise each year. In today's money is the expected amount brought back by that rise, so it shows what it would buy now.",
+} as const;
+const help = (key: keyof typeof SIP_HELP, label: string) => <Info g={{ key: "sip-" + key, label, what: SIP_HELP[key] }} />;
 
 const reduced = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
@@ -65,8 +82,10 @@ export function staleText(s: SipState, bad: Partial<Record<BadKey, true>>, step:
 
 /** task #399: a typed input with its label and unit; no slider, so any amount inside the wide limits can be entered. A value outside them is not
  *  changed silently: the box keeps what was typed, says the range, and the calculation keeps the last valid value. */
-function Field({ label, value, onChange, min, max, prefix, suffix, hint, digits = 0, onBad }: {
+function Field({ label, value, onChange, min, max, prefix, suffix, hint, digits = 0, onBad, info }: {
   label: string; value: number; onChange: (v: number) => void; min: number; max: number; prefix?: string; suffix?: string; hint?: string; digits?: number;
+  /** task #660 T (19-i1): the field's one-line meaning, behind the shared (i) beside its label */
+  info?: keyof typeof SIP_HELP;
   /** task #631 SIP1: told when the box holds a number the calculation cannot use, so the results it feeds can say they still use the last valid value */
   onBad?: (bad: boolean) => void;
 }) {
@@ -91,7 +110,7 @@ function Field({ label, value, onChange, min, max, prefix, suffix, hint, digits 
   return (
     <div className="sip-f">
       <div className="sip-f-h">
-        <label htmlFor={id}>{label}</label>
+        <span className="sip-fl"><label htmlFor={id}>{label}</label>{info && help(info, label)}</span>
         <span className={"sip-box" + (err ? " bad" : "")}>
           {prefix && <i>{prefix}</i>}
           <input id={id} inputMode="decimal" value={text} aria-describedby={describedBy} aria-invalid={err ? true : undefined}
@@ -392,23 +411,23 @@ export function SipCalculator() {
         <section className="sip-card sip-main" aria-label="Calculator">
           <div className="sip-in">
             <ModeSwitch step={step} onChange={setMode} onRead={() => { about.set(true); document.getElementById("sipAbout")?.scrollIntoView?.({ block: "nearest" }); }} />
-            <Field label={step ? "Starting monthly investment" : "Monthly investment"} value={s.monthly} onChange={(v) => set("monthly", v)} onBad={flag("monthly")} min={LIMITS.monthlyMin} max={LIMITS.monthlyMax} prefix="₹"
+            <Field label={step ? "Starting monthly investment" : "Monthly investment"} value={s.monthly} onChange={(v) => set("monthly", v)} onBad={flag("monthly")} min={LIMITS.monthlyMin} max={LIMITS.monthlyMax} prefix="₹" info={step ? "monthlyStep" : "monthly"}
               hint={step ? "The amount in the first year; it rises by the step-up at the start of every new year." : undefined} />
             {step && (
               <div className="sip-opt sip-step">
-                <Field label={s.stepKind === "pct" ? "Annual step-up" : "Annual step-up amount"} value={s.stepValue} onChange={(v) => set("stepValue", v)} onBad={flag("stepValue")} min={0} max={s.stepKind === "pct" ? LIMITS.stepPctMax : LIMITS.stepAmountMax}
+                <Field label={s.stepKind === "pct" ? "Annual step-up" : "Annual step-up amount"} value={s.stepValue} onChange={(v) => set("stepValue", v)} onBad={flag("stepValue")} min={0} max={s.stepKind === "pct" ? LIMITS.stepPctMax : LIMITS.stepAmountMax} info="step"
                   prefix={s.stepKind === "amount" ? "₹" : undefined} suffix={s.stepKind === "pct" ? "%" : undefined} />
                 <Seg label="Step-up by" value={s.stepKind as "pct" | "amount"} onChange={(v) => { lastKind.current = v; set("stepKind", v); }} options={[["pct", "By %"], ["amount", "By ₹"]]} />
               </div>
             )}
-            <Field label="Investment period" value={s.years} onChange={(v) => set("years", Math.round(v))} onBad={flag("years")} min={1} max={LIMITS.yearsMax} suffix="years" />
-            <Field label="Expected annual return" value={s.annualReturn} onChange={(v) => set("annualReturn", v)} onBad={flag("annualReturn")} min={LIMITS.returnMin} max={LIMITS.returnMax} suffix="%" digits={2}
+            <Field label="Investment period" value={s.years} onChange={(v) => set("years", Math.round(v))} onBad={flag("years")} min={1} max={LIMITS.yearsMax} suffix="years" info="years" />
+            <Field label="Expected annual return" value={s.annualReturn} onChange={(v) => set("annualReturn", v)} onBad={flag("annualReturn")} min={LIMITS.returnMin} max={LIMITS.returnMax} suffix="%" digits={2} info="ret"
               hint="Not a promise: markets do not grow by the same amount every year." />
             <FundPicker onPick={(rate, label) => { set("annualReturn", Math.round(rate * 100) / 100); toast(`Using ${label}`); }} />
             <button type="button" className="sip-more" aria-expanded={more} onClick={() => setMore((v) => !v)}>{more ? "Fewer options" : "More options: one-time amount, timing"} <span aria-hidden="true">{more ? "−" : "+"}</span></button>
             {more && (
               <div className="sip-opts" id="sipOpts">
-                <Field label="One-time amount at the start" value={s.lumpSum} onChange={(v) => set("lumpSum", v)} onBad={flag("lumpSum")} min={0} max={LIMITS.lumpMax} prefix="₹" hint="Optional: money you already have to invest on day one." />
+                <Field label="One-time amount at the start" value={s.lumpSum} onChange={(v) => set("lumpSum", v)} onBad={flag("lumpSum")} min={0} max={LIMITS.lumpMax} prefix="₹" info="lump" hint="Optional: money you already have to invest on day one." />
                 <div className="sip-opt"><span className="sip-ol">Each instalment is paid</span>
                   <Seg label="Instalment timing" value={s.timing} onChange={(v) => set("timing", v)} options={[["end", "End of month"], ["start", "Start of month"]]} />
                   <p className="sip-hint">The formula sheet uses the end of the month. Paying at the start gives every instalment one more month of growth; many apps use it, which is why their figures run a little higher.</p></div>
@@ -424,9 +443,9 @@ export function SipCalculator() {
 
           <div className={"sip-out" + (stale ? " sip-stale" : "")}>
             {stale && <p className="sip-stale-note" role="status" data-testid="sip-stale">{stale}</p>}
-            <div className="sip-kv"><span>Invested amount</span><b title={rupees(r.invested)} aria-hidden="true">{money(invested)}</b><span className="sr-only">{money(r.invested)}</span></div>
-            <div className="sip-kv gain"><span>Wealth gained</span><b title={rupees(r.gain)} aria-hidden="true">{money(gain)}</b><span className="sr-only">{money(r.gain)}</span></div>
-            <div className="sip-big"><span>Expected amount</span><b title={rupees(r.value)} aria-hidden="true">{money(value)}</b><span className="sr-only">{money(r.value)}</span>
+            <div className="sip-kv"><span>Invested amount{help("invested", "Invested amount")}</span><b title={rupees(r.invested)} aria-hidden="true">{money(invested)}</b><span className="sr-only">{money(r.invested)}</span></div>
+            <div className="sip-kv gain"><span>Wealth gained{help("gain", "Wealth gained")}</span><b title={rupees(r.gain)} aria-hidden="true">{money(gain)}</b><span className="sr-only">{money(r.gain)}</span></div>
+            <div className="sip-big"><span>Expected amount{help("value", "Expected amount")}</span><b title={rupees(r.value)} aria-hidden="true">{money(value)}</b><span className="sr-only">{money(r.value)}</span>
               <small>after {duration(r.n)}{s.lumpSum ? `, including ${money(r.lumpValue)} from the one-time amount` : ""}{r.value >= RUPEE_CEILING ? ". More than ₹1,00,000 lakh crore; the year-by-year table has the exact figures" : ""}</small></div>
             <p className="sr-only" role="status" aria-live="polite">Expected amount {money(r.value)} after {duration(r.n)}; invested {money(r.invested)}; wealth gained {money(r.gain)}.</p>
             {s.annualReturn > 30 && <div className="sip-warn" role="note"><b>Worth a second look: allowed, but unusual.</b> {s.annualReturn.toLocaleString("en-IN", { maximumFractionDigits: 2 })}% a year, every year for {duration(r.n)}, is far above what any stock market index has returned over long periods (most have returned about 10% to 15% a year).</div>}
@@ -434,7 +453,7 @@ export function SipCalculator() {
             <p className="sip-basis">A projection at a constant {s.annualReturn.toLocaleString("en-IN", { maximumFractionDigits: 2 })}% a year, not a forecast: {s.compounding === "monthly" ? "annual return ÷ 12 as the monthly rate" : "the effective monthly rate"}, each instalment paid at the {s.timing === "end" ? "end" : "start"} of the month.{" "}
               <button type="button" className="sip-link" aria-controls="sipOpts" onClick={() => setMore(true)}>Change</button></p>
             <div className="sip-real">
-              <div><span>In today's money</span><b title={rupees(real)}>{money(real)}</b></div>
+              <div><span>In today's money{help("real", "In today's money")}</span><b title={rupees(real)}>{money(real)}</b></div>
               <InflationBox value={s.inflation} onChange={(v) => set("inflation", v)} />
             </div>
             <div className="sip-acts">

@@ -25,7 +25,8 @@ describe("task #656: the fund page's Common questions move to the site FAQ", () 
     expect(MUTUAL_FUNDS_FAQ.items.slice(-4)).toEqual(FUND_PAGE_QUESTIONS);
     const before = PAGE_FAQS.find((f) => f.id === "mutual-funds")!;
     expect(MUTUAL_FUNDS_FAQ.items).toHaveLength(before.items.length + 4);
-    expect(SITE_FAQS.filter((f) => f.id !== "mutual-funds")).toEqual(PAGE_FAQS.filter((f) => f.id !== "mutual-funds"));
+    const other = (f: { id: string }) => f.id !== "mutual-funds" && f.id !== "news-filings";   // task #752: the merged News & filings page has its own set
+    expect(SITE_FAQS.filter(other)).toEqual(PAGE_FAQS.filter(other));
   });
 
   it("/faq lists them under the Mutual funds heading", () => {
@@ -51,7 +52,9 @@ describe("task #656: the fund page's Common questions move to the site FAQ", () 
     const s = src("mf/report/sectionsB.tsx");
     expect(s).not.toContain('<h3 className="msr-h3 msr-mt">Common questions</h3>');
     expect(s).not.toContain("What is an exit load?");
-    expect(s).toContain("<FundFaqLine />");
+    // task #751 A3: the line is its own block at the page's foot (FundReport.tsx, after the disclaimer), no longer inside section 09
+    expect(s).toContain("export function FundFaqLine()");
+    expect(src("mf/report/FundReport.tsx")).toMatch(/<Disclaimer r=\{r\} \/>\n\s*<FundFaqLine \/>/);
     expect(s).toContain("<PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open, onOpen: setOpen }} allLink />");
     render(<MemoryRouter initialEntries={["/funds/122639"]}><PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open: false, onOpen: () => {} }} allLink /></MemoryRouter>);
     expect(document.querySelector("details.pfq-fold summary")!.textContent).toContain(`Questions about this page · ${MUTUAL_FUNDS_FAQ.items.length}`);

@@ -270,7 +270,12 @@ describe("Your shares (file 33)", () => {
     // task #388 (file 36, change 5): "2 accounts ▾" opens By account (round388.test.tsx has the pop-up)
     expect(document.querySelector('tr[data-sym="AAA"] .eq8a-btn')!.textContent).toBe("2 accounts ▾");
     expect(document.querySelector('tr[data-sym="BBB"] .eq8a-btn')).toBeNull();
-    expect(screen.getAllByRole("button", { name: /^Record a sale of/ })).toHaveLength(3);
+    // task #660 (03-1): Edit buys / Record a sale / Remove sit in each row's ⋯ menu (they were links under every name)
+    expect(screen.getAllByRole("button", { name: /^Actions for / })).toHaveLength(3);
+    expect(screen.queryByRole("button", { name: /^Record a sale of/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Actions for AAA" }));
+    expect(screen.getAllByRole("menuitem").map((b) => b.textContent)).toEqual(["Edit buys", "Record a sale"]);
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" }); expect(screen.queryByRole("menu")).toBeNull();
     expect(document.body.textContent).not.toMatch(/(^|\s)Sell(\s|$)/);
     expect([...document.querySelectorAll("#pf-panel thead th")].some((t) => /^Today/.test(t.textContent ?? ""))).toBe(true);
     expect(document.body.textContent).not.toContain("Monday");
@@ -342,7 +347,7 @@ describe("the phone list (file 33, Phone)", () => {
     expect(within(screen.getByRole("group", { name: "Sort the list" })).getAllByRole("button").map((b) => b.textContent)).toEqual(["Value", "Today", "Gain or loss", "Prism"]);
     expect([...document.querySelectorAll(".eqp-sym")].map((b) => b.textContent)).toEqual(["AAA", "CCC", "BBB"]);         // by value
     const first = document.querySelector(".eqp-row")!.textContent!;
-    expect(first).toMatch(/Alpha Gears Ltd · 50 shares/); expect(first).toContain("₹6,000"); expect(first).toContain("+₹800 · +15.4%"); expect(first).toMatch(/70Healthy/);   /* task #542 item 54: the one score badge */ expect(first).toContain("Rising");
+    expect(first).toMatch(/Alpha Gears Ltd.*50 shares/); expect(document.querySelector(".eqp-q")!.textContent).toBe("50 shares");   /* task #660 (03-ph3): the quantity on its own line */ expect(first).toContain("₹6,000"); expect(first).toContain("+₹800 · +15.4%"); expect(first).toMatch(/70Healthy/);   /* task #542 item 54: the one score badge */ expect(first).toContain("Rising");
     fireEvent.click(screen.getByRole("button", { name: "Gain or loss" })); expect([...document.querySelectorAll(".eqp-sym")].map((b) => b.textContent)[0]).toBe("AAA");
     fireEvent.click(document.querySelector(".eqp-row")!);
     const d = document.querySelector(".eqp-d")!.textContent!;
@@ -374,7 +379,7 @@ describe("numbers and words in the other sections", () => {
     vi.stubGlobal("fetch", vi.fn(async (u: string) => new Response(JSON.stringify(String(u).includes("visits") ? { previous: null } : data), { status: 200, headers: { "content-type": "application/json" } })));
     await act(async () => { wrap(<WhatChanged title="What changed at your companies" symbols={["AAA", "BBB"]} listName="your shares" listRef="equity" page="equity-portfolio" plain shortName={(s, n) => (s === "AAA" ? "Alpha Gears" : n)} />); });
     await screen.findByText("Alpha Gears");
-    expect(document.querySelector(".wc-tile.g")!.textContent).toMatch(/1update$/);
+    expect(document.querySelector(".wc-tile.g")!.textContent).toMatch(/1 update$/);   // task #660 (05-ph4): "1 update", not "1update"
     expect(screen.getByText("An update is one kind of news from one company. Some bundle several filings; the row then says how many.")).toBeTruthy();
     expect(document.querySelector(".wc-k small")!.textContent).toBe(" · 10 filings");
     const np = document.querySelector("details.wc-np") as HTMLDetailsElement; expect(np.open).toBe(false); expect(np.querySelector("summary")!.textContent).toMatch(/^Not in Discover yet · 1/);

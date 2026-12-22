@@ -9,7 +9,8 @@ import { useQuery } from "@tanstack/react-query";
 import { apiSend } from "../../../lib/api";
 import type { Holding } from "../../../lib/portfolio";
 import { Icon } from "../../../lib/icons";
-import { codeLabel, dm, type WeekAnswer } from "../../../lib/fdWeek";
+import { dm, type WeekAnswer } from "../../../lib/fdWeek";
+import { CoName } from "./CoName";   // task #748 (18 Dec): the company name first, the code on the small line
 import { aShare, byMonth, comingUp, COMING_SHOWN, fromLine, paidSoFar, rupees0, yearChip, type Coming, type DivAnswer } from "../../../lib/fdIncome";
 import { FdInfo, SeeAll, useFdDrawer } from "./Kit";
 import { Waiting, RetryButton } from "../../LoadState";   // task #660 (SW-28): a wait says when it is slow; a failure offers Retry
@@ -47,9 +48,36 @@ const RECV_HELP = "Shares you held before each ex-date × the amount per share d
 function ComingRow({ c, qty }: { c: Coming; qty: number }) {
   return (
     <li><Link to={`/stocks/${encodeURIComponent(c.symbol)}#dividends`}>
-      <span className="fd-wn"><b>{codeLabel(c.symbol, null)}</b><small>{c.perShare != null ? <span data-p1-keep="">{aShare(c.perShare)}</span> : "the amount is in the filing"} · {c.what}</small></span>
+      <span className="fd-wn"><CoName sym={c.symbol} line={<>{c.perShare != null ? <span data-p1-keep="">{aShare(c.perShare)}</span> : "the amount is in the filing"} · {c.what}</>} /></span>
       <span className="fd-nr"><em className="fd-dbox" title={c.filed ? "Record date, from the company's filing" : "Ex-date: hold the shares before this day to receive it"}>{dm(c.date)}</em>
         {c.perShare != null && qty > 0 && <small data-p1-hide="">≈ {rupees0(c.perShare * qty)} you receive</small>}</span></Link></li>
+  );
+}
+
+/** Round steps for the chart's scale: 0 … max in at most 5 steps of 1, 2, 5, 10, 20, 50 … */
+export function payTicks(top: number): number[] {
+  const raw = Math.max(1, top) / 5, mag = 10 ** Math.floor(Math.log10(raw)), step = Math.max(1, [1, 2, 5, 10].map((k) => k * mag).find((s) => s >= raw) ?? 10 * mag);   // whole payouts: never a step under 1
+  const out: number[] = []; for (let v = 0; v <= Math.ceil(Math.max(1, top) / step) * step + 1e-9; v += step) out.push(Math.round(v));
+  return out;
+}
+/** Payouts by month (the pack's chart, 01 §08): a y-axis with its scale and grid lines, a bar per month with its count above, the month under it,
+ *  and the month's count on hover. Task #748 rework (17 Dec 2026): the live chart had lost the scale and grid lines. */
+function PayChart({ months, top, h }: { months: { key: string; label: string; year: number; n: number }[]; top: number; h: number }) {
+  const ref = useRef<HTMLDivElement>(null), [w, setW] = useState(0);
+  useEffect(() => { const el = ref.current; if (!el) return; const f = () => setW(el.clientWidth); f();
+    if (typeof ResizeObserver === "undefined") return; const ro = new ResizeObserver(f); ro.observe(el); return () => ro.disconnect(); }, []);
+  const ticks = payTicks(top), mx = ticks[ticks.length - 1] || 1, L = 26, B = 22, T = 14, W = Math.max(240, w || 480), bw = (W - L) / Math.max(1, months.length);
+  const y = (v: number) => T + ((mx - v) * (h - T - B)) / mx;
+  return (
+    <div className="fd-incs" ref={ref} role="img" aria-label={"Payouts on your shares by month: " + months.map((m) => `${m.label} ${m.n}`).join(", ")}>
+      {<svg width={W} height={h} viewBox={`0 0 ${W} ${h}`} aria-hidden="true">
+        {ticks.map((t) => <g key={t}><line className="fd-ic-gl" x1={L} x2={W} y1={y(t)} y2={y(t)} /><text className="fd-ic-ax" x={L - 6} y={y(t) + 4} textAnchor="end">{t}</text></g>)}
+        {months.map((m, i) => <g key={m.key}><title>{`${m.label} ${m.year} · ${m.n} ${m.n === 1 ? "payout" : "payouts"} on your shares`}</title>
+          <rect className={m.n ? "fd-ic-b" : "fd-ic-b fd-ic-z"} x={L + i * bw + bw * 0.2} y={y(m.n)} width={bw * 0.6} height={Math.max(1, y(0) - y(m.n))} rx={3} />
+          {m.n > 0 && <text className="fd-ic-v" x={L + i * bw + bw / 2} y={y(m.n) - 4} textAnchor="middle">{m.n}</text>}
+          <text className="fd-ic-ax" x={L + i * bw + bw / 2} y={h - 6} textAnchor="middle">{m.label}</text></g>)}
+      </svg>}
+    </div>
   );
 }
 
@@ -82,12 +110,7 @@ export function IncomeBody({ d, compact = false }: { d: IncomeData; compact?: bo
         </div>
         <div className="fd-inc-ch">
           <p className="fd-wsh">Payouts by month <span className="fd-inc-u">(number of payouts)</span></p>
-          <div className="fd-incb" style={{ height: H }} role="img" aria-label={"Payouts on your shares by month: " + months.map((m) => `${m.label} ${m.n}`).join(", ")}>
-            {months.map((m) => (
-              <span key={m.key} title={`${m.label} ${m.year} · ${m.n} ${m.n === 1 ? "payout" : "payouts"} on your shares`}>
-                {m.n > 0 && <b>{m.n}</b>}<i style={{ height: `${Math.round((m.n / top) * (H - 44)) + 2}px` }} className={m.n ? undefined : "fd-z"} /><small>{m.label}</small>
-              </span>))}
-          </div>
+          <PayChart months={months} top={top} h={H} />
           {!d.dated && <p className="fd-wfine">Your shares have no buy dates, so each dividend this year counts as if you held the shares all year <FdInfo about="buy dates" text="Add buy dates on the Equity portfolio for exact figures." /></p>}
           {a.missing.length > 0 && <p className="fd-wfine">Dividend data is not stored yet for {a.missing.length} of your companies.</p>}
           <p className="fd-wfine">From the dividends each company announced (ex-date and amount per share) and your buy dates · to {dm(a.today)}.</p>

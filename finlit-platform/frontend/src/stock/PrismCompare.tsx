@@ -90,7 +90,7 @@ function Body({ state, symbol, statement, name }: { state: Exclude<PrismCardStat
       {/* task #312 (developer file 20, change 3): the AI summary is the first thing in the card, not a row 996 px down after both panels */}
       <PrismAiSummary symbol={symbol} name={name} r={r} parts={parts} a={parseTechnical(rep.technicalAssessment)} scoredAt={rep.completedAt || rep.createdAt} review={rep.review} />
       <div className="pcx-body" role="group" aria-label={prismSummary(r)}>
-        <FundamentalSection r={r} parts={parts} report>
+        <FundamentalSection r={r} parts={parts} report infos>
           <StatusWords r={r} symbol={symbol} />
         </FundamentalSection>
         <TechnicalSection a={parseTechnical(rep.technicalAssessment)} report={rep} onRecalculate={() => run.mutate(true)} busy={busy}
@@ -121,7 +121,7 @@ export function PrismCompare({ symbol, name, statement }: { symbol: string; name
         <OpenAccess.Provider value={false}>
           <Gate tier={PLAN_FOR_PRISM} title="Unlock FinLit Prism" points={PRISM_POINTS}>
             {head("Example")}
-            <div className="dk-body"><div className="pcx-body"><FundamentalSection r={EXAMPLE} parts={ex} example report><p className="dk-note">Example numbers, to show the layout.</p></FundamentalSection></div>
+            <div className="dk-body"><div className="pcx-body"><FundamentalSection r={EXAMPLE} parts={ex} example report infos><p className="dk-note">Example numbers, to show the layout.</p></FundamentalSection></div>
             </div>
           </Gate>
         </OpenAccess.Provider>

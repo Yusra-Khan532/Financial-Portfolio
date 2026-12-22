@@ -6,6 +6,8 @@ import type { PlFlag } from "../lib/plFlags";
 import "../styles/plflags.css";
 import { capFirst } from "../lib/dots";
 import { Icon } from "../lib/icons";
+import { Info } from "../components/Info";
+import { TIP_FLAGS } from "./reportTips";
 
 const KEY = "finlit.plflags.highlight";
 const LABEL: Record<string, string> = { revenue: "revenue", "net profit": "net_profit", "operating profit": "operating_profit" };
@@ -340,7 +342,7 @@ export function PlFlagsLayer({ f, lender = false }: { f?: Financials; lender?: b
   if (!flags.length) return null;
   const barEl = (
     <div className={"plf-bar" + (slot ? " plf-in-head" : "")} ref={bar}>
-      <span className="plf-chip" title="Revenue and profit comparisons worth a closer look">Flags · {items.length}</span>
+      <span className="plf-chip">Flags · {items.length}</span><Info g={TIP_FLAGS} />
       <span className="plf-legend"><i className="plf-sw" />highlighted rows and columns in the results tables</span>
       <button type="button" className="plf-btn" aria-pressed={on} onClick={toggle}>{on ? "Turn highlights off" : "Turn highlights on"}</button>
       <button type="button" className="plf-btn" ref={btn} aria-expanded={open} aria-controls="plf-card" onClick={() => setOpen((v) => !v)}>{open ? "Hide details" : "Show details"}</button>

@@ -9,15 +9,17 @@ import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "../../../lib/api";
 import { usePortfolio } from "../../../lib/portfolio";
 import { useNseName } from "../../../lib/taxonomy";
+import { displayName } from "../../../lib/displayName";
 import { BOX, WORD, keyOf } from "../../../lib/pulsePack";
 import { useQuarterResults, type QRow } from "../../../lib/qresults";
+import { RetryButton, Waiting } from "../../LoadState";
 import { useRotationMap, type RotationRow } from "../../../lib/rotation";
 import { useSectorBoard, type GroupRow as PulseRow } from "../../../lib/sectors";
 import { agreeOf, nameKey, type Ind } from "../pack/IndustriesView";
 import { I7, Sheet, TipScope, useNarrow, useOutside, useTipSlot } from "./Tip710";
 import { GROUPS_FOOT, TIPS } from "./texts710b";
 import {
-  FIRST_N, ISORT_DEFAULT, groupsTip, insightsOf, n0, nextISort, pct, perfRows, rpText, showAllLabel, sortGroups, tone, visibleGroups,
+  FIRST_N, ISORT_DEFAULT, comparableGroups, coFull, coTitle, groupsTip, insightsOf, n0, nextISort, pct, perfRows, rpText, showAllLabel, sortGroups, tone, visibleGroups,
   type Agree, type GroupRow, type ISort, type ISortKey, type Insight, type RotWord,
 } from "./logic710b";
 import "../../../styles/results710b.css";
@@ -81,8 +83,11 @@ function useBiggest(name: string, enabled: boolean) {
   return useQuarterResults({ industry: name, status: "declared", sort: "marketCap", dir: "desc", limit: 5 }, enabled);
 }
 type Big = { r: QRow & { verdict?: string | null }; go: () => void };
-const bigName = (r: QRow) => (/^\d+$/.test(r.symbol) && r.name ? r.name : r.symbol);
-const bigSub = (r: QRow) => (/^\d+$/.test(r.symbol) ? `BSE ${r.symbol}` : r.name);
+/** The company name first (send-back point 8, as in #246), its code on the small line. */
+const bigName = (r: QRow) => coTitle(r);
+const bigSub = (r: QRow) => (displayName(r.name) ? (/^\d+$/.test(r.symbol) ? `BSE ${r.symbol}` : r.symbol) : "");
+/** What the Companies search box gets when a company is clicked: its code, or its name for a BSE-only company (the code alone is a number). */
+const bigKey = (r: QRow) => (/^\d+$/.test(r.symbol) && r.name ? r.name : r.symbol);
 const profitText = (r: QRow) => (r.loss && r.profitYoY == null ? "Loss" : pct(r.profitYoY));
 const VLabel = ({ v }: { v: string | null | undefined }) => (v ? <span className={"b7-pill " + (VCLS[v] ?? "v-none")}>{v}</span> : <span className="b7-pill v-none">Not judged</span>);
 
@@ -95,7 +100,9 @@ function Panel({ i, g, phone, onCompany, onAll }: { i: Ind; g: GroupRow; phone: 
   const perf = perfRows(i);
   const all = <button type="button" className="b7-lnk end" onClick={onAll}>See all {n0(i.companies)} companies in {g.label} →</button>;
   const beat = i.beatShare == null ? "–" : `${Math.round(i.beatShare)}%`;
-  const bigBody = lockedRows ? <p className="b7-mut b7-lock">{LOCK_TEXT}</p> : !rows.length ? <p className="b7-mut">{q.isLoading ? "Loading…" : q.isError ? "The companies could not be loaded. Please try again shortly." : "No company in this group has declared yet."}</p> : null;
+  const bigBody = lockedRows ? <p className="b7-mut b7-lock">{LOCK_TEXT}</p> : !rows.length ? (q.isLoading ? <Waiting className="b7-mut" retry={() => q.refetch()}>Loading…</Waiting>
+    : q.isError ? <p className="b7-mut" role="alert">The companies could not be loaded. <RetryButton retry={() => q.refetch()} /></p>
+    : <p className="b7-mut">No company in this group has declared yet.</p>) : null;
   if (phone) return <div className="b7-pc-d">
     <div className="b7-dh">How its companies did <I7 id={"perf-" + i.name} tip={TIPS.perf} /></div>
     {locked ? <p className="b7-mut b7-lock">Each group's figures are part of every paid plan. {n0(i.declared)} of {n0(i.companies)} companies have declared.</p> : <>
@@ -129,7 +136,7 @@ function Panel({ i, g, phone, onCompany, onAll }: { i: Ind; g: GroupRow; phone: 
       <div className="b7-dh">Biggest companies that declared <I7 id={"big-" + i.name} tip={TIPS.big} /></div>
       {bigBody ?? <table className="b7-mini b7-big"><thead><tr><th scope="col" style={{ width: "46%", textAlign: "left" }}>Company</th><th scope="col" className="h-rev" style={{ width: "17%" }}>Revenue</th>
         <th scope="col" className="h-np" style={{ width: "17%" }}>Net profit</th><th scope="col" style={{ width: "20%" }}>Result</th></tr></thead>
-        <tbody>{rows.map((r) => <tr key={r.symbol}><th scope="row" style={{ textAlign: "left" }}><button type="button" className="b7-cob" title={r.name} onClick={() => onCompany(r)}><b>{bigName(r)}</b><small>{bigSub(r)}</small></button></th>
+        <tbody>{rows.map((r) => <tr key={r.symbol}><th scope="row" style={{ textAlign: "left" }}><button type="button" className="b7-cob" title={coFull(r)} onClick={() => onCompany(r)}><b>{bigName(r)}</b><small>{bigSub(r)}</small></button></th>
           <td className={"g-rev " + tone(r.revenueYoY)}>{pct(r.revenueYoY)}</td><td className={"g-np " + (r.loss ? "dn" : tone(r.profitYoY))}>{profitText(r)}</td><td><VLabel v={r.verdict} /></td></tr>)}</tbody></table>}
       {all}
     </div>
@@ -153,7 +160,7 @@ function Body({ inds }: { inds: Ind[] }) {
   const rq = useRotationMap(), bq = useSectorBoard();
   const rotM = useMemo(() => new Map((rq.data?.rows ?? []).map((r) => [nameKey(r.name), r])), [rq.data]);
   const pulseM = useMemo(() => new Map((bq.data?.rows ?? []).map((r) => [nameKey(r.name), r] as [string, PulseRow])), [bq.data]);
-  const shown = useMemo(() => inds.filter((i) => (i.withNumbers ?? i.declared) >= 5), [inds]);
+  const shown = useMemo(() => comparableGroups(inds), [inds]);
   const byName = useMemo(() => new Map(shown.map((i) => [i.name, i])), [shown]);
   const rows: GroupRow[] = useMemo(() => shown.map((i) => {
     const r = rotM.get(nameKey(i.name)), p = pulseM.get(nameKey(i.name));
@@ -184,7 +191,7 @@ function Body({ inds }: { inds: Ind[] }) {
     setSp(n);
     window.scrollTo?.({ top: 0 });
   };
-  const onCompany = (r: QRow) => toCompanies({ q: bigName(r), open: r.symbol });
+  const onCompany = (r: QRow) => toCompanies({ q: bigKey(r), open: r.symbol });
   const onAll = (name: string) => toCompanies({ industry: name });
   const title = `${n0(shown.length)} ${shown.length === 1 ? "group" : "groups"} with enough results to compare`;
   const gTip = { t: title, b: groupsTip(rows.map((g) => g.kind), !!bq.data), foot: GROUPS_FOOT };

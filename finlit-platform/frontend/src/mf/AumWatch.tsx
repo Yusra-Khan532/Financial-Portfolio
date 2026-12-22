@@ -31,10 +31,13 @@ export const monthLabel = (iso: string) => { const [y, m] = iso.split("-").map(N
 const signed = (x: number, d = 1) => `${x >= 0 ? "+" : "−"}${Math.abs(x).toFixed(d)}%`;
 export const crore = (x: number) => `₹${Math.round(Math.abs(x)).toLocaleString("en-IN")} Cr`;
 
+/** Task #660 part S (31-d3: "Unusual AUM move" table 35 rows, 1,369 px, no paging): the months the figures table shows first; "Show all" adds the rest. */
+const ROWS_FIRST = 12;
 /** The chart: the fund's month-end AUM and the similar funds' median, both indexed to 100 at the first month (one axis), the unusual stretch in red. */
 export function AumChart({ w }: { w: AumWatchFull }) {
   const pts = (w.series ?? []).filter((p) => p.index != null);
   const [hi, setHi] = useState<number | null>(null);
+  const [allRows, setAllRows] = useState(false);   // task #660 part S (31-d3): the figures table opens on the latest 12 months
   // drawn at the width it is shown at, so its text stays 12px: a phone gets its own narrower drawing (the 640-wide one shrank its labels into each other)
   const narrowQ = "(max-width: 640px)", [narrow, setNarrow] = useState(() => typeof matchMedia !== "undefined" && matchMedia(narrowQ).matches);
   useEffect(() => { if (typeof matchMedia === "undefined") return; const m = matchMedia(narrowQ), f = () => setNarrow(m.matches); m.addEventListener?.("change", f); return () => m.removeEventListener?.("change", f); }, []);
@@ -82,7 +85,8 @@ export function AumChart({ w }: { w: AumWatchFull }) {
       </ChartZoom>
       <details className="mf-awr-tbl"><summary>See the figures</summary>
         <table data-pin-head><thead><tr><th scope="col">Month</th><th scope="col" className="r">AUM</th><th scope="col" className="r">Index</th><th scope="col" className="r">Similar funds</th></tr></thead>
-          <tbody>{pts.map((p) => <tr key={p.month}><th scope="row">{monthLabel(p.month)}</th><td className="r">{crore(p.crore)}</td><td className="r">{(p.index as number).toFixed(1)}</td><td className="r">{p.peerIndex == null ? "–" : p.peerIndex.toFixed(1)}</td></tr>)}</tbody></table>
+          <tbody>{(allRows ? pts : pts.slice(-ROWS_FIRST)).map((p) => <tr key={p.month}><th scope="row">{monthLabel(p.month)}</th><td className="r">{crore(p.crore)}</td><td className="r">{(p.index as number).toFixed(1)}</td><td className="r">{p.peerIndex == null ? "–" : p.peerIndex.toFixed(1)}</td></tr>)}</tbody></table>
+        {pts.length > ROWS_FIRST && <button type="button" className="mf-awr-all" aria-expanded={allRows} onClick={() => setAllRows((a) => !a)}>{allRows ? `Show the latest ${ROWS_FIRST} months` : `Show all ${pts.length} months`}</button>}
       </details>
     </figure>
   );

@@ -170,8 +170,9 @@
 .d7b-fsrch:focus-within { box-shadow: inset 0 0 0 2px var(--d-link); border-radius: var(--r-ctl); }
 .d7b-fsel { display: flex; flex-direction: column; justify-content: center; gap: 0; min-width: 0; padding: 3px 10px; border-left: 1px solid var(--d-line2); }
 .d7b-fsel > span { font-size: var(--fs-12); font-weight: 600; color: var(--d-mut); line-height: 1.2; white-space: nowrap; }
-.d7b-fsel select { border: 0; background: transparent; color: var(--d-ink); font-weight: 600; max-width: 130px; min-width: 0; height: 24px; padding: 0 2px 0 0; cursor: pointer; text-overflow: ellipsis; }
-.d7b-fsel.wide select { max-width: 160px; }
+/* #715 sweep (as on Results, #710): a chosen value is never cut; each list is as wide as its value */
+.d7b-fsel select { border: 0; background: transparent; color: var(--d-ink); font-weight: 600; max-width: 100%; min-width: 0; height: 24px; padding: 0 2px 0 0; cursor: pointer; }
+@supports (field-sizing: content) { .d7b-fsel select { field-sizing: content; } }
 .d7b-fsel.bx { flex-direction: row; align-items: center; gap: 6px; border: 1px solid var(--d-edge); border-radius: var(--r-ctl); background: var(--d-card); padding: 0 6px 0 10px; }
 .d7b-fsel.bx > span { font-weight: 500; }
 .d7b-fsel.bx select { height: 32px; max-width: 220px; }
@@ -185,7 +186,7 @@
 .d7b-reset { flex: none; height: 44px; border: 1px solid var(--d-ink); border-radius: var(--r-ctl); background: var(--d-card); padding: 0 16px; font-weight: 600; cursor: pointer; color: var(--d-ink); }
 .d7b-reset:disabled { border-color: var(--d-line); color: var(--d-mut); cursor: default; background: transparent; }
 .d7b-fchip { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; border: 1px solid var(--d-ink); background: var(--d-head); border-radius: var(--ui-r-pill); padding: 2px 4px 2px 12px; font-size: var(--fs-13); font-weight: 600; max-width: 100%; }
-.d7b-fchip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d7b-fchip span { overflow-wrap: anywhere; }
 .d7b-fchip .d7b-x { width: 24px; height: 24px; font-size: var(--fs-16); }
 
 /* popovers (03 §6): 360px, one at a time, a click outside closes */
@@ -236,11 +237,11 @@
 .d7b-tcbar:has(.d7b-pop) { z-index: 20; }
 .d7b-tcard:has(.d7b-tcbar .d7b-pop) { position: relative; z-index: 15; }
 .d7b-cnt { font-size: var(--fs-13); color: var(--d-ink3); font-weight: 600; }
-.d7b-hint { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d7b-hint { flex: 1; min-width: 0; }
 .d7b-ct { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
 .d7b-ct thead { position: sticky; top: 56px; z-index: 10; }
 .d7b-ct thead th { background: var(--d-head); }
-.d7b-grp th { font-size: var(--fs-12); font-weight: 700; color: var(--d-co-ink); padding: 4px 4px 3px; text-align: center; border-top: 3px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d7b-grp th { font-size: var(--fs-12); font-weight: 700; color: var(--d-co-ink); padding: 4px 4px 3px; text-align: center; border-top: 3px solid transparent; overflow-wrap: anywhere; line-height: 1.2; }   /* #715 sweep: a group heading wraps, never "…" */
 .d7b-grp .c-pl { background: var(--d-pl-bg); color: var(--d-pl-ink); border-top-color: var(--d-pl-top); box-shadow: inset 1.5px 0 0 var(--d-pl-gf), inset 0 -1px 0 var(--d-pl-under); }
 .d7b-grp .c-fi { background: var(--d-fi-bg); color: var(--d-fi-ink); border-top-color: var(--d-fi-top); box-shadow: inset 1.5px 0 0 var(--d-fi-gf), inset 0 -1px 0 var(--d-fi-under); }
 .d7b .d7b-ct .d7b-grp .c-rd { background: var(--d-rd-bg); color: var(--d-rd-ink); border-top-color: var(--d-rd-top); box-shadow: inset 1.5px 0 0 var(--d-rd-gf), inset 0 -1px 0 var(--d-rd-under); }
@@ -275,14 +276,15 @@
 .d7b-row.open td.d7b-tdco { box-shadow: inset 3px 0 0 var(--d-brown), inset -1px 0 0 var(--d-line); }
 .d7b-cow { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .d7b-cot { min-width: 0; flex: 1; display: flex; flex-direction: column; }
-.d7b-nm { font-weight: 700; font-size: var(--fs-13); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; overflow-wrap: break-word; }
+.d7b-nm { font-weight: 700; font-size: var(--fs-13); line-height: 1.25; overflow-wrap: break-word; }
 .d7b-sym { font-size: var(--fs-12); color: var(--d-ink2); line-height: 1.3; overflow-wrap: anywhere; }
 .d7b-rb { flex: none; width: 26px; height: 26px; border: 1px solid var(--d-blue-edge); border-radius: 50%; background: var(--d-card); color: var(--d-blue); display: inline-grid; place-items: center; cursor: pointer; padding: 0; }
 .d7b-rb svg { transform: rotate(-90deg); transition: transform .12s; }
 .d7b-rb:hover { border-color: var(--d-blue); }
 .d7b-rb.on { background: var(--d-blue); border-color: var(--d-blue); color: var(--d-white); }
 .d7b-rb.on svg { transform: rotate(180deg); }
-.d7b-v1, .d7b-v2, .d7b-thl { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; }
+/* #715 sweep: names, industries and themes in the table wrap in full (no 2-line cut) */
+.d7b-v1, .d7b-v2, .d7b-thl { display: block; line-height: 1.25; overflow-wrap: break-word; }
 .d7b-v1.b { display: block; font-weight: 600; }
 .d7b-v2 { font-size: var(--fs-12); color: var(--d-ink2); margin-top: 1px; }
 .d7b-thl { font-weight: 600; color: var(--d-ink); text-decoration: none; }
@@ -291,7 +293,7 @@
 .d7b-stg { display: flex; align-items: center; font-size: var(--fs-12); color: var(--d-ink2); margin-top: 2px; }
 .d7b-evs { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; }
 .d7b-evs.l { justify-content: flex-start; }
-.d7b-ev { font-size: var(--fs-12); border: 1px solid var(--d-ev-edge); background: var(--d-ev-bg); border-radius: var(--ui-r-mark); padding: 0 6px; white-space: nowrap; color: var(--d-ev); max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.d7b-ev { font-size: var(--fs-12); border: 1px solid var(--d-ev-edge); background: var(--d-ev-bg); border-radius: var(--ui-r-mark); padding: 0 6px; color: var(--d-ev); max-width: 100%; overflow-wrap: anywhere; line-height: 1.35; }   /* #715 sweep: a narrow column wraps the chip ("10 management"), never cuts it */
 .d7b-evm { font-size: var(--fs-12); color: var(--d-ink2); white-space: nowrap; }
 .d7b-n { font-weight: 700; }
 .d7b-n.up { color: var(--d-up); } .d7b-n.dn { color: var(--d-dn); }
@@ -371,7 +373,7 @@
 .d7b-tnbar { display: flex; height: 7px; border-radius: var(--ui-r-pill); overflow: hidden; background: var(--d-line2); gap: 1px; width: 100%; }
 .d7b-tnbar i { display: block; height: 100%; }
 .d7b-cc-e { font-size: var(--fs-13); font-weight: 600; }
-.d7b-cc-names { font-size: var(--fs-12); color: var(--d-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.d7b-cc-names { font-size: var(--fs-12); color: var(--d-ink2); overflow-wrap: anywhere; max-width: 100%; }
 .d7b-ccaut { margin: 0; font-size: var(--fs-13); color: var(--d-ink2); }
 .d7b-cpanel { background: var(--d-panel); border: 1.5px solid var(--d-brown); border-radius: var(--r-card); padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .d7b-cp-h { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
@@ -455,7 +457,7 @@
 @media (max-width: 760px) {
   .d7b-cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .d7b-cc { padding: 9px 10px; }
-  .d7b-cc-t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--fs-13); }
+  .d7b-cc-t { font-size: var(--fs-13); }
   .d7b-cc-names { display: none; }
   .d7b-tkey { flex-wrap: wrap; }
   .d7b-freenote { align-items: flex-start; }

@@ -129,11 +129,11 @@ describe("A4, A5: cards fill the row and are compact", () => {
   });
   it("an All-rounders card: '1. Quality momentum', then 'NN pass' and its pill; the open one says Showing", async () => {
     await openList("?preset=combined-quality-momentum");
-    const card = screen.getByText(/^1\. Quality momentum/).closest("button")!;
+    const card = [...document.querySelectorAll<HTMLElement>(".rms-card")].find((b) => b.querySelector(".rms-t")!.textContent!.startsWith("Quality momentum"))!;      // task #659 (fault 33): no card is numbered
     expect(card.querySelector(".fl-cline .fl-pass")!.textContent).toBe("20 pass");
     expect(card.className).toContain("is-on");
     expect(card.querySelector(".fl-cta-s")!.textContent).toBe("Showing");
-    expect(document.querySelector(".p1-hint")!.textContent).toContain("All-rounders has 4 lists: the first is open below. Pick another here.");
+    expect(document.querySelector(".p1-hint")!.textContent).toContain("All-rounders has 4 lists · showing Quality momentum.");   // task #659 (faults 27, N17)
   });
 });
 
@@ -281,24 +281,11 @@ describe("C13: each list's default columns", () => {
 });
 
 describe("C14: the 4 pillars fold", () => {
-  it("the button under Prism Fundamental: aria-expanded, the two words, and the choice kept across screens", async () => {
+  // task #659 (fault 21): the fold link left the header (it made the headings tall and uneven); the pillars open and close in the Columns menu
+  it("has no fold link under Prism Fundamental", async () => {
     await openList("?preset=highest-rated-large");
-    const fold = () => document.querySelector<HTMLButtonElement>(".fl-fold")!;
-    expect(fold().getAttribute("aria-expanded")).toBe("true");
-    expect(fold().textContent).toBe("hide the 4 pillars ←");
+    expect(document.querySelector(".fl-fold")).toBeNull();
     expect(heads()).toEqual(expect.arrayContaining(["Growth", "Valuation", "Quality", "Risk"]));
-    fireEvent.click(fold());
-    expect(fold().getAttribute("aria-expanded")).toBe("false");
-    expect(fold().textContent).toBe("from the 4 pillars →");
-    expect(heads()).not.toContain("Valuation");
-    cleanup(); resetScreenColsCache();
-    await openList("?preset=hm");
-    expect(fold().getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(fold());
-    cleanup(); resetScreenColsCache();
-    await openList("?preset=momentum-leaders");
-    expect(fold().getAttribute("aria-expanded")).toBe("true");
-    expect(heads()).toContain("Valuation");
   });
 });
 
@@ -369,7 +356,7 @@ describe("D20: the List + chart key column", () => {
     expect(k.line2(row(1))).toBe("Sales growth +13.0% · Profit growth +21.0%");
     const inst = [col("inst", "Institutions", "num2", "This screen"), col("fii_chg", "Foreign institutions (points)", "num2", "This screen")] as PresetColumn[];
     expect(keySpec(d("institutions-buying", inst, "inst"), null, show)!.header).toBe("Inst. stake");
-    expect(keySpec(d("turnarounds", [col("prism_chg", "Score change", "num1", "This screen")] as PresetColumn[]), null, show)!.line2({ symbol: "X", prism_month_ago: 43, prism_final: 55 } as PresetRow)).toBe("Prism 43 → 55 in a month");
+    expect(keySpec(d("turnarounds", [col("prism_chg", "Score change", "num1", "This screen")] as PresetColumn[]), null, show)!.line2({ symbol: "X", prism_month_ago: 43, prism_final: 55 } as PresetRow)).toBe("Prism 43.0 → 55.0 in a month");   // task #659 (fault 11, N1): one decimal
   });
   it("on the page the key column's header and second line show in List + chart", async () => {
     mount("?preset=strong-results&view=list");
@@ -398,7 +385,7 @@ describe("F27, F28: no-match and empty texts", () => {
   });
   it("an empty screen says when it is checked again and offers its past lists", async () => {
     mount("?preset=fresh-results");
-    expect(await screen.findByText(CHECKED_AGAIN)).toBeTruthy();
+    expect(await screen.findByText((t) => t.startsWith(CHECKED_AGAIN))).toBeTruthy();   // task #659 (fault 50): then when it last had companies
     const past = document.querySelector(".fl-pastl")!;
     expect([...past.querySelectorAll("button")].map((b) => b.textContent)).toEqual(["9 Dec · 3 companies", "8 Dec · 2 companies"]);
     fireEvent.click(past.querySelector("button")!);
@@ -511,13 +498,9 @@ describe("B7, B10: Save screen", () => {
     await openList("?preset=momentum-leaders");
     expect(screen.queryByRole("button", { name: "Save screen" })).toBeNull();
   });
-  it("shows once a filter or a sort is on, off, with the reason on the page (not only on hover)", async () => {
+  it("stays hidden with a filter or a sort on until it works (task #659, fault 30)", async () => {
     await openList("?preset=momentum-leaders&size=Large&sort=price.asc");
-    const b = screen.getByRole("button", { name: "Save screen" }) as HTMLButtonElement;
-    expect(b.disabled).toBe(true);
-    const why = document.getElementById(b.getAttribute("aria-describedby")!)!;
-    expect(why.textContent).toBe(SAVE_OFF);
-    expect(why.closest(".psx3-tools")).not.toBeNull();
+    expect(screen.queryByRole("button", { name: "Save screen" })).toBeNull();
     expect(SAVE_OFF).not.toMatch(/\b(buy|sell|hold|target|best)\b/i);
   });
 });
@@ -596,6 +579,11 @@ describe("Lead review of the shots: the live answer shapes", () => {
     const rs = [{ symbol: "a", sr_peer: "Leader", sr_lead: 1 }, { symbol: "b", sr_peer: "In line", sr_lead: 0 }, { symbol: "c", sr_lead: 1 }] as unknown as PresetRow[];
     expect(arSummary(rs).leaders).toBe(2);
   });
+  it("17 Dec: the summary strip counts Healthy or Strong from the Prism score when a row carries no label, the word its badge shows", () => {
+    const rs = [{ symbol: "MENONBE", prism_final: 68 }, { symbol: "b", prism_final: 82 }, { symbol: "c", prism_final: 64.9 }, { symbol: "d", prism_final: 64.96 },
+      { symbol: "e", prism_final: 40, prism_label: "Healthy" }, { symbol: "f", prism_final: 90, prism_label: "Average" }, { symbol: "g" }, { symbol: "h", prism_label: "NOT RATED" }] as unknown as PresetRow[];
+    expect(arSummary(rs).sound).toBe(4);      // 68, 82, 64.96 (reads 65 Healthy, as the badge does) and the stored label Healthy; never 0 over a table of Healthy rows
+  });
   it("SPEC 4 cards: Show all NN counts the whole list, not the page of 25, and opens all of it", async () => {
     ROWS_FOR = { "combined-quality-momentum": Array.from({ length: 40 }, (_, i) => row(i)) };
     await openList("?preset=combined-quality-momentum");
@@ -635,7 +623,7 @@ describe("SPEC 4: an All-rounders screen", () => {
   it("heading with NEW and its i (card text, the three parts, how it works); 'NN pass · new list' with its i; the summary strip; no Columns; Expand; the footer", async () => {
     await openList("?preset=combined-quality-momentum");
     const h2 = document.querySelector<HTMLElement>(".psx-tt h2")!;
-    expect(h2.querySelector(".fl-hnew")!.textContent).toBe("NEW");
+    expect(h2.querySelector(".fl-hnew")!.textContent).toBe("New");   // task #659 (fault 35)
     fireEvent.click(within(h2).getByRole("button", { name: "About Quality momentum" }));
     const note = h2.querySelector<HTMLElement>("[role=note]")!;
     for (const t of ["Card text", "Fundamentals", "Against the market", "The chart", "How this screen works"]) expect(note.textContent).toContain(t);
@@ -643,7 +631,7 @@ describe("SPEC 4: an All-rounders screen", () => {
     fireEvent.click(screen.getByRole("button", { name: "About New list" }));
     expect(screen.getAllByRole("note").some((n) => n.textContent === AR_LIST_INFO)).toBe(true);
     expect(document.querySelector(".fl-arsum")!.textContent).toMatch(/^\d+ rated Healthy or Strong · \d+ lead their peers · \d+ industries$/);
-    expect(document.querySelector(".fl-arsum")!.textContent).toBe("8 rated Healthy or Strong · 6 lead their peers · 4 industries");
+    expect(document.querySelector(".fl-arsum")!.textContent).toBe("7 rated Healthy or Strong · 6 lead their peers · 4 industries");   // task #659 (P3): the word of the score to one decimal (64.6 reads Average, as its badge)
     expect(screen.queryByRole("button", { name: /^Columns/ })).toBeNull();
     expect(screen.getByRole("button", { name: /^Expand$/ })).toBeTruthy();
     expect(screen.getByText(AR_FOOTER)).toBeTruthy();
@@ -656,7 +644,7 @@ describe("SPEC 4: an All-rounders screen", () => {
     const r1 = table().tBodies[0].rows[1], at = (h: string) => r1.cells[heads().indexOf(h)].textContent;
     expect(at("Fundamentals")).toBe("Quality 61 · Growth 71");
     expect(at("From high")).toBe("1.0% below");
-    expect(at("Setup or pattern")).toBe("Daily base · +1 more");
+    expect(at("Setup or pattern")).toBe("Daily base · Flag");   // task #659 (fault 51): every list, no "+1 more"
     expect(at("On how many")).toBe("2 of 4Screens 1 · 3");
     const r0 = table().tBodies[0].rows[0];
     expect(r0.cells[heads().indexOf("From high")].textContent).toBe("At the high");
@@ -674,7 +662,7 @@ describe("SPEC 4: an All-rounders screen", () => {
     expect(arFund({ symbol: "X", prism_risk: 80, prism_quality: 70, cls_sector: "Financial Services" } as PresetRow, "combined-low-risk-leaders")).toEqual(["Risk 80 · Quality 70", "Debt to equity not used (financial)"]);
     expect(arFund({ symbol: "X", prism_fundamental: 72 } as PresetRow, "combined-strong-results-setup")).toEqual(["Growth 72", "Strong results list"]);
     expect([fromHighText(0), fromHighText(-4.25), fromHighText(null)]).toEqual(["At the high", "4.3% below", null]);
-    expect([setupsText(["VCP"]), setupsText(["VCP", "Flag", "Daily base"]), setupsText([])]).toEqual(["VCP", "VCP · +2 more", null]);
+    expect([setupsText(["VCP"]), setupsText(["VCP", "Flag", "Daily base"]), setupsText([])]).toEqual(["VCP", "VCP · Flag · Daily base", null]);   // task #659 (fault 51)
     expect(onText([1, 3])).toEqual(["2 of 4", "Screens 1 · 3"]);
   });
 });

@@ -28,6 +28,8 @@ export const screens = {
   save: (name: string, state: State, max: number, notify?: boolean) => commit([{ name, state, ...(notify === undefined ? {} : { notify }) }, ...list.filter((s) => s.name !== name)].slice(0, max)),
   setNotify: (name: string, notify: boolean) => commit(list.map((s) => (s.name === name ? { ...s, notify } : s))),
   remove: (name: string) => commit(list.filter((s) => s.name !== name)),
+  /** task #660 T (08-ab4): Undo after a delete: the screen comes back whole, at the place it had (unless one of that name was saved since) */
+  restore: (s: SavedScreen, at: number) => { if (list.some((x) => x.name === s.name)) return; const next = [...list]; next.splice(Math.max(0, Math.min(at, next.length)), 0, s); commit(next); },
   replace: (next: SavedScreen[]) => commit(next, true),
   onSave: (f: ((s: SavedScreen[]) => void) | null) => { onSave = f; },
 };

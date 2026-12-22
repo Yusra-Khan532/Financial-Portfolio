@@ -18,7 +18,12 @@ question. This module gives FinLit AI the same:
 Nothing here ever stops an answer or a job: a fault is logged and the search answers with what it has."""
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
+from ..lazymod import lazy
+
 import base64
+import asyncio
 import logging
 import re
 import time
@@ -26,7 +31,7 @@ from collections import OrderedDict
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import httpx
-import numpy as np
+np = lazy("numpy")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 
 log = logging.getLogger("finlit.ask.passages")
 
@@ -130,6 +135,28 @@ def as_matrix(rows: Sequence[bytes]) -> np.ndarray:
     n = np.linalg.norm(m, axis=1, keepdims=True)
     n[n == 0] = 1.0
     return m / n
+
+
+SIM_CHUNK = 2048             # rows turned into float32 at a time by cosine(): 2048 x 1024 x 4 bytes = 8 MB (one passage vector each)
+
+
+def cosine(rows: Sequence[bytes], qv: Any, dims: int = DIMS, chunk: int = SIM_CHUNK) -> np.ndarray:
+    """Cosine of each kept int8 vector with the unit-length question vector `qv`, `chunk` rows at a time. Pure: tested.
+
+    21 Dec 2026: as_matrix(rows) @ qv made the whole float32 matrix and two more of its size (the norm's square, the division): 60,000 passages
+    (DENSE_ROWS) took the website about 469 MB above what it held (measured), inside the app container's 500 MB limit, which the kernel enforces
+    by killing the website (its main process was killed at 466 and 482 MB on 20 Dec, 14:31 and 17:49 UTC; which request ran then was not recorded).
+    The same figures, a chunk at a
+    time: (m / |m|) . q = (m . q) / |m|, so the peak is one chunk (about 8 MB here) whatever the number of rows."""
+    q = np.asarray(qv, dtype=np.float32).reshape(-1)
+    out = np.empty(len(rows), dtype=np.float32)
+    for i in range(0, len(rows), chunk):
+        part = rows[i:i + chunk]
+        m = np.frombuffer(b"".join(part), dtype=np.int8).reshape(len(part), dims).astype(np.float32)
+        n = np.sqrt(np.einsum("ij,ij->i", m, m))
+        n[n == 0] = 1.0
+        out[i:i + len(part)] = (m @ q) / n
+    return out
 
 
 class EmbedError(RuntimeError):
@@ -243,9 +270,13 @@ async def embed_pending(store: Any, key: str, max_minutes: float = 20.0, max_doc
 _QCACHE: "OrderedDict[str, np.ndarray]" = OrderedDict()
 
 
+@_ai_feature("query_vector")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def embed_query(key: str, text: str, client: Optional[httpx.AsyncClient] = None) -> Optional[np.ndarray]:
     """The question's meaning (a query embedding), unit length; None when it cannot be had (no key, a fault): keywords answer alone."""
     if not key or not text.strip():
+        return None
+    from .. import ai_modes
+    if not ai_modes.outside("query_vector"):        # task #794 (F2): local mode: keywords and FinLit's own vectors answer
         return None
     q = text.strip()[:2000]
     if q in _QCACHE:
@@ -338,10 +369,34 @@ async def latest_links(conn: Any, symbols: Optional[Sequence[str]], kinds: Optio
     return [r["link"] for r in rows]
 
 
+def _local(feature: str) -> bool:
+    try:
+        from .. import ai_modes
+    except ImportError:                      # before task #794's switch is deployed: today's behaviour
+        return False
+    return not ai_modes.outside(feature)
+
+
+def own_query_first() -> bool:
+    """Task #808 (B1b): the question-vector AI mode (task #794, finlit/ai_modes.py) is local or off, or outside AI is off; task #809 (F4 part 3):
+    also when the passage-vector mode is, since Perplexity's question vector cannot search passages that only have our vectors. Before that
+    switch is deployed, never: Perplexity's vector stays whenever its key is set."""
+    return _local("query_vector") or _local("passage_vectors")
+
+
+def own_passages_only() -> bool:
+    """Task #809 (F4 part 3, NO-API.md row 5): the passage-vector AI mode is local or off: doc-index no longer sends passages to Perplexity; our own
+    vectors (job own-embed, B1) are the passages' meaning. Perplexity's stored vectors are kept as they are."""
+    return _local("passage_vectors")
+
+
 async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None, kinds: Optional[Sequence[str]] = None, since: Optional[Any] = None,
                  k: int = 6, key: str = "", qvec: Optional[np.ndarray] = None, until: Optional[Any] = None, latest: bool = False,
-                 rerank_key: str = "", rerank_client: Any = None, redis: Any = None, env: Optional[Dict[str, str]] = None) -> Dict[str, Any]:
+                 rerank_key: str = "", rerank_client: Any = None, redis: Any = None, env: Optional[Dict[str, str]] = None,
+                 own_qv: Optional[np.ndarray] = None, own_model: Optional[str] = None, local_rerank: bool = False) -> Dict[str, Any]:
     """The best pages for the question across the kept documents: keyword and meaning searches fused, grouped by page, each page whole.
+    With own_qv (the question's vector from our own model, task #759, ask/ownvec.py) the meaning comes from FinLit's own vectors instead of
+    Perplexity's: the retrieval test's "own" modes, and the live search once that test shows ours are not worse.
     Narrowed first by company, kind of document, filing dates and (latest) the newest document of each company and kind (task #618).
     With the Anthropic key (rerank_key), the 30 best pages are re-ordered by a reader before the best k are kept (task #622, ask/rerank.py)."""
     from . import rerank as RR
@@ -356,12 +411,22 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
             return {"pages": [], "searched": 0, "keyword": 0, "meaning": 0}
         flt, fargs = _filters(symbols, kinds, since, 2, until, links)
         kw = await _keyword(conn, q, flt, fargs)
-        qv = qvec if qvec is not None else await embed_query(key, q)
+        if own_qv is None and qvec is None and (not key or own_query_first()):
+            # task #808 (B1b, F4 part 2): our own question vector (bge-small, in the image) in place of Perplexity's when the question-vector AI
+            # mode is local or there is no Perplexity key, while the server's memory switch OWN_QUERY_VECTORS is on (learn/search.query_vector)
+            from ..learn.search import query_vector
+            own_qv, own_model = await asyncio.to_thread(query_vector, q)
+        qv = None if own_qv is not None else (qvec if qvec is not None else await embed_query(key, q))
+        if own_qv is not None and own_model:
+            from . import ownvec
+            flt1, fargs1 = _filters(symbols, kinds, since, 1, until, links)
+            ids = [str(r["id"]) for r in await conn.fetch(f"SELECT id FROM doc_passages WHERE true{flt1} ORDER BY filed DESC NULLS LAST LIMIT {DENSE_ROWS}", *fargs1)]   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
+            dense = [int(r) for r, _ in await ownvec.search(conn, "passage", own_qv, own_model, refs=ids)]
         if qv is not None:
             flt1, fargs1 = _filters(symbols, kinds, since, 1, until, links)
             rows = await conn.fetch(f"SELECT id, emb FROM doc_passages WHERE emb IS NOT NULL{flt1} ORDER BY filed DESC NULLS LAST LIMIT {DENSE_ROWS}", *fargs1)   # nosec B608 - fixed fragments (the filters of _filters, constants), every value bound
             if rows:
-                sims = as_matrix([bytes(r["emb"]) for r in rows]) @ qv
+                sims = cosine([bytes(r["emb"]) for r in rows], qv)     # a chunk at a time (21 Dec 2026: the whole matrix took ~469 MB)
                 top = np.argsort(-sims)[:CANDIDATES]
                 dense = [rows[int(i)]["id"] for i in top]
         fused = fuse(kw, dense)
@@ -370,7 +435,10 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
         found_by = {pid: ("keywords and meaning" if pid in kw and pid in dense else "keywords" if pid in kw else "meaning") for pid, _ in fused}
         hits = await conn.fetch("SELECT id, link, symbol, kind, filed, page, text FROM doc_passages WHERE id = ANY($1)", [pid for pid, _ in fused])
         by_id = {r["id"]: r for r in hits}
-        reading = (rerank_key or rerank_client is not None) and RR.settings_of(env)["on"]
+        # task #800 (F4 = B5): our own re-ranker reads the pool when the re-ranker's AI mode is local (or the retrieval test asks for it)
+        from . import ownrank
+        local = (local_rerank or ownrank.mode_is_local()) and ownrank.available()
+        reading = (rerank_key or rerank_client is not None or local) and RR.settings_of(env)["on"]
         pool = max(k, RR.POOL) if reading else k
         pages: "OrderedDict[Tuple[str, int], Dict[str, Any]]" = OrderedDict()
         best_text: Dict[Tuple[str, int], str] = {}
@@ -389,7 +457,7 @@ async def search(store: Any, query: str, symbols: Optional[Sequence[str]] = None
         if reading:      # task #622: the reader re-orders the pool; every page is kept in the order, the best k go on
             keys = list(pages)
             items = [{**pages[x], "excerpt": RR.excerpt(best_text[x], q)} for x in keys]
-            new, reranked = await RR.rerank(q, items, k, rerank_key, client=rerank_client, env=env, redis=redis)
+            new, reranked = await RR.rerank(q, items, k, rerank_key, client=rerank_client, env=env, redis=redis, local=local)
             if new is not None:
                 for i in new:
                     pages[keys[i]]["fusedRank"] = i + 1      # where the fused search had put it
@@ -411,20 +479,35 @@ async def stats(store: Any) -> Dict[str, Any]:
     return {k: int(v or 0) for k, v in dict(r).items()}
 
 
+async def embedding_due(store: Any, key: str) -> bool:
+    """True when (with the key) a passage waits for Perplexity's meaning. Never in the passage-vector local mode (task #809: our vectors come from
+    own-embed, nothing is sent to Perplexity). Database only, milliseconds."""
+    if own_passages_only() or not key:
+        return False
+    async with store.pool.acquire() as conn:
+        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 FROM doc_passages WHERE {PENDING})"))   # nosec B608 - a constant
+
+
 async def has_work(store: Any, key: str) -> bool:
     """True when a kept document has no passages, or (with the key) a passage waits for its meaning. Database only, milliseconds."""
     async with store.pool.acquire() as conn:
         if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM document_pages WHERE passages_at IS NULL)"):
             return True
-        return bool(key) and bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 FROM doc_passages WHERE {PENDING})"))   # nosec B608 - a constant
+    return await embedding_due(store, key)
 
 
+@_ai_feature("passage_vectors")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 400) -> Dict[str, Any]:
     """The doc-index job: passages for documents without them, then the meaning of passages without it; resumable (each run continues)."""
     started = time.monotonic()
     made = await index_missing(store, limit=limit, deadline=started + max_minutes * 60 * 0.4)
     left = max(1.0, max_minutes - (time.monotonic() - started) / 60)
-    emb = await embed_pending(store, key, max_minutes=left, max_docs=limit)
+    if own_passages_only():
+        # task #809 (F4 part 3): the passage-vector mode is local: the passages are cut (the keyword search's step) and their meaning comes
+        # from FinLit's own vectors (job own-embed); nothing is sent to Perplexity
+        emb: Dict[str, Any] = {"skipped": "the passage-vector AI mode is local: FinLit's own vectors (job own-embed) are the passages' meaning"}
+    else:
+        emb = await embed_pending(store, key, max_minutes=left, max_docs=limit)
     status = "partial" if emb.get("error") else "ok"     # the passages (keyword search) are the essential step; their meaning is the optional one
     return {"status": status, **({"reason": emb["error"]} if emb.get("error") else {}), "indexed": made, "embedded": emb, "totals": await stats(store),
             "seconds": round(time.monotonic() - started, 1)}
@@ -438,7 +521,8 @@ SOURCE = ("FinLit's Documents: the companies' own results filings, investor pres
 
 
 async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str = "", k: int = 6, qvec: Optional[np.ndarray] = None,
-                        rerank_key: str = "", rerank_client: Any = None, env: Optional[Dict[str, str]] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+                        rerank_key: str = "", rerank_client: Any = None, env: Optional[Dict[str, str]] = None,
+                        own_qv: Optional[np.ndarray] = None, own_model: Optional[str] = None, local_rerank: bool = False) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """The metadata-first funnel (task #618): the documents the question is about (ask/funnel.py), searched; when nothing matches there, wider
     one step at a time (the period, then the kind of document; never another company). Returns the pages and what the search was narrowed by."""
     from . import funnel as FN
@@ -450,7 +534,8 @@ async def funnel_search(store: Any, query: str, given: Dict[str, Any], key: str 
             widened.append(step)
         used = q
         got = await search(store, query, q["symbols"] or None, q["kinds"] or None, q["since"], k=k, key=key, qvec=qvec, until=q["until"],
-                           latest=q["latest"], rerank_key=rerank_key, rerank_client=rerank_client, redis=getattr(store, "redis", None), env=env)
+                           latest=q["latest"], rerank_key=rerank_key, rerank_client=rerank_client, redis=getattr(store, "redis", None), env=env,
+                           own_qv=own_qv, own_model=own_model, local_rerank=local_rerank)
         if got["pages"]:
             break
     out = FN.describe(used, widened if got["pages"] else [])
@@ -479,6 +564,25 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
                 arts = await articles_for(conn, list(dict.fromkeys(p["link"] for p in got["pages"])), limit=2)
         except Exception:
             log.warning("passages: the articles could not be read", exc_info=True)
+    kpi_list: List[Dict[str, Any]] = []
+    if got["pages"] and store is not None:
+        try:     # task #763 (FinLit AI A2): the industry KPIs of the companies the best pages come from (at most two), each with its page
+            from . import kpis
+            async with store.pool.acquire() as conn:
+                for sym in list(dict.fromkeys(str(p.get("symbol") or "") for p in got["pages"] if p.get("symbol")))[:2]:
+                    c = kpis.compact_company(await kpis.for_company(conn, sym))
+                    if c["measures"]:
+                        kpi_list.append(c)
+        except Exception:
+            log.warning("passages: the KPIs could not be read", exc_info=True)
+    learn: List[Dict[str, Any]] = []
+    if len(query.strip()) >= 2 and hasattr(gw, "json"):
+        try:     # task #760 (plan B2): the Learn docs join the same search: the best pieces of FinLit's sector and industry docs this member's plan opens
+            syms = ",".join(x for x in [str(a.get("symbol") or "")] + str(a.get("symbols") or "").split(",") if x.strip())
+            lr = await gw.json("/api/learn/pieces", {"q": query, "symbols": syms, "limit": 3})
+            learn = list((lr or {}).get("pieces") or [])[:3]
+        except Exception:
+            log.info("passages: the Learn pieces could not be read", exc_info=True)
     period = (funnel or {}).get("askedPeriod")
     notes = ["Each page is the company's own text, as filed. Cite it as [<document>, <filed date>, p.<page>]. A figure is taken from the page, never "
              "worked out from memory."]
@@ -490,9 +594,17 @@ async def search_documents(gw: Any, a: Dict[str, Any]) -> Any:
         notes.append("articles: FinLit's article of each document the pages come from, in sections, every point checked word for word against its "
                      "page. Use them for the document's overview, guidance, segments and risks; cite a point as [<document>, <filed date>, p.<page>] "
                      "like a page.")
+    if kpi_list:
+        from .kpis import RULE as KPI_RULE
+        notes.append(KPI_RULE)
     if not got["pages"]:
         notes.append("No kept page matches; read_company_document reads a document whole, search_company_filings lists the filings by quarter.")
-    return Out({"query": query, "companies": (funnel or {}).get("companies", "all"), "narrowedBy": funnel, **({"articles": arts} if arts else {}), **got},
+    if learn:
+        notes.append("learn: the parts of FinLit Learn's sector and industry docs that match (FinLit's own description of the industry and its "
+                     "companies, with its as-of date), for context around the filings. Cite each by its cite line, never as a company filing; a "
+                     "figure from the filing pages above wins over one from a Learn piece.")
+    return Out({"query": query, "companies": (funnel or {}).get("companies", "all"), "narrowedBy": funnel, **({"articles": arts} if arts else {}),
+                **got, **({"kpis": kpi_list} if kpi_list else {}), **({"learn": learn} if learn else {})},
                source=SOURCE, routes=["/documents"], notes=notes)
 
 
@@ -552,7 +664,7 @@ def sample_pages(rows: List[Dict[str, Any]], n: int) -> List[Dict[str, Any]]:
 TESTSET_KEY = "doc-search-testset"       # mf_meta: the frozen questions, so one week's numbers compare with the last (task #623)
 HISTORY_KEY = "doc-search-history"       # mf_meta: the summary of the last HISTORY_RUNS runs
 HISTORY_RUNS = 26
-MODES = ("keywords", "both", "funnel", "reranked")
+MODES = ("keywords", "both", "funnel", "reranked", "own", "own-funnel", "own-reranked", "local-reranked", "own-local-reranked")   # task #800: *local-reranked: our own re-ranker   # own*: FinLit's own vectors (task #759) in place of Perplexity's
 
 
 async def _write_question(client: Any, model: str, p: Dict[str, Any]) -> Optional[str]:
@@ -581,7 +693,7 @@ async def frozen_questions(store: Any, client: Any, model: str, n: int, deadline
                 [x["link"] for x in saved], [int(x["page"]) for x in saved])}
     keep = [x for x in saved if (x["link"], int(x["page"])) in live][:n]
     made = 0
-    if len(keep) < n:
+    if len(keep) < n and client is not None:      # task #794 (F2): with no writer (no key, local mode) only the frozen questions are asked
         async with store.pool.acquire() as conn:
             dense = bool(await conn.fetchval("SELECT EXISTS (SELECT 1 FROM doc_passages WHERE emb IS NOT NULL)"))
             rows = [dict(r) for r in await conn.fetch(
@@ -604,6 +716,7 @@ async def frozen_questions(store: Any, client: Any, model: str, n: int, deadline
     return keep, made
 
 
+@_ai_feature("retrieval_test")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int = 60, model: str = "claude-haiku-5-5", k: int = 6,
                    max_minutes: Optional[float] = None, client: Any = None) -> Dict[str, Any]:
     """The retrieval test: for each frozen question (written for one page), the search in each mode; how often that page comes back first and
@@ -613,10 +726,15 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
     from ..mf import _meta, _set_meta
     started = time.monotonic()
     deadline = started + max_minutes * 60 if max_minutes else None
-    if client is None:
+    from .. import ai_modes
+    if not ai_modes.outside("retrieval_test"):   # task #794 (F2, NO-API.md row 6): local mode: the frozen set, no writer, no outside reader
+        anthropic_key, perplexity_key, client = "", "", None
+    elif client is None and anthropic_key:
         import anthropic
         client = anthropic.AsyncAnthropic(api_key=anthropic_key, max_retries=2, timeout=60.0)
     items, made = await frozen_questions(store, client, model, n, deadline)
+    from . import ownvec
+    enc = ownvec.encoder()
     res: Dict[str, Dict[str, int]] = {}
     errors, tested, stopped = 0, 0, None
     for p in items:
@@ -626,11 +744,30 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
         tested += 1
         target = (p["link"], int(p["page"]))
         qv = await embed_query(perplexity_key, p["question"]) if perplexity_key else None     # the question's meaning once, for every mode that uses it
+        ov = enc.query(p["question"]) if enc is not None else None                            # and once from our own model (task #759)
         for mode in MODES:
             if mode == "both" and not perplexity_key:
                 continue
+            if mode.startswith("own") and ov is None:
+                continue
+            if mode.endswith("local-reranked"):      # task #800: only when the image has our re-ranker
+                from . import ownrank
+                if not ownrank.available():
+                    continue
+            elif mode.endswith("reranked") and not anthropic_key:     # task #794: no reader, so no re-ranked mode (never the funnel under its name)
+                continue
             try:
-                if mode == "funnel":
+                if mode == "own":
+                    got = await search(store, p["question"], symbols=[p["symbol"]], k=k, own_qv=ov, own_model=enc.version)
+                elif mode == "own-funnel":
+                    got, _ = await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version)
+                elif mode == "own-local-reranked":     # task #800: our vectors, then our own re-ranker (no outside call at all)
+                    got, _ = await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version, local_rerank=True)
+                elif mode == "local-reranked":         # task #800: the funnel with Perplexity's vectors when there, then our own re-ranker
+                    got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv, local_rerank=True)
+                elif mode == "own-reranked":
+                    got, _ = await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version, rerank_key=anthropic_key)
+                elif mode == "funnel":
                     got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv)
                 elif mode == "reranked":
                     got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv, rerank_key=anthropic_key)
@@ -653,8 +790,20 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
         if asked:
             summary[mode] = {"asked": asked, "firstPct": round(100 * sum(v["first"] for v in rows_) / asked, 1),
                              f"within{k}Pct": round(100 * sum(v["within"] for v in rows_) / asked, 1)}
+    learn: Optional[Dict[str, Any]] = None       # task #844 (B2): FinLit Learn's pieces on their own question set, keywords and our vectors
+    try:
+        from ..learn import evaluate as learn_eval
+        left = 300.0 if deadline is None else max(0.0, min(300.0, deadline - time.monotonic()))
+        if left > 30:
+            async with store.pool.acquire() as conn:
+                learn = await learn_eval.measure(conn, enc, max_seconds=left)
+    except Exception as e:      # the Learn part never fails the filings' test
+        log.warning("retrieval test: the Learn pieces could not be measured", exc_info=True)
+        learn = {"error": f"{type(e).__name__}"}
     out: Dict[str, Any] = {"status": "ok" if tested else "partial", "summary": summary, "byKind": res, "questions": len(items), "tested": tested,
+                           **({"learn": learn} if learn is not None else {}),
                            "newQuestions": made, "errors": errors, "coverage": await stats(store), "seconds": round(time.monotonic() - started, 1),
+                           "ownCoverage": (await ownvec.stats(store, enc.version)) if enc is not None else {"model": None, "reason": "the embedding model is not in this image"},
                            **({"stopped": stopped} if stopped else {})}
     if not items:
         out["reason"] = "no page to test yet (the doc-index job has not split any document)"
@@ -665,7 +814,10 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
                 out["previous"] = hist[-1]
             if summary:
                 from datetime import datetime, timezone
-                hist = (hist + [{"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tested": tested, "summary": summary}])[-HISTORY_RUNS:]
+                lsum = {w: {k: (learn.get(w) or {}).get(k) for k in ("sharePct", "firstPct", "wordsAvg")} for w in ("keywords", "meaning")
+                        if isinstance(learn, dict) and learn.get(w)}
+                hist = (hist + [{"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tested": tested, "summary": summary,
+                                 **({"learn": lsum} if lsum else {})}])[-HISTORY_RUNS:]
                 await _set_meta(conn, HISTORY_KEY, {"runs": hist})
     except Exception:
         log.warning("retrieval test: the history could not be kept", exc_info=True)

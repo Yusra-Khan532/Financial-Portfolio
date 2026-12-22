@@ -158,6 +158,7 @@ async def test_status_shape_healthy_and_overdue_logic(store):
     await store.redis.set(BEAT_KEY, json.dumps({"at": NOW.timestamp() - 30, "running": ["technicals"], "dbOk": True}))
     body = await jobs_status.build(store, store.redis, NOW, env)
     assert body["healthy"] is True and body["overdue"] == [] and body["supervisor"]["alive"] and body["supervisor"]["running"] == ["technicals"]
+    assert set(body["host"]) >= {"samples", "minutesUnderPressure", "limits"}   # task #542 rework: the server's last hour, figures only
     job = {j["name"]: j for j in body["jobs"]}
     assert set(job["results"]) >= {"name", "state", "reason", "lastSuccessAt", "ageHours", "slaHours", "nextDueAt", "consecutiveFailures", "late", "overdue", "disabledByConfig"}
     assert job["results"]["slaHours"] == 1.5 and job["results"]["ageHours"] == pytest.approx(0.17, abs=0.01)
@@ -376,15 +377,16 @@ async def test_status_judges_job_memory_by_the_jobs_container_not_the_website(st
     monkeypatch.setattr(resources, "container_limit_mb", lambda root="/sys/fs/cgroup": 500)   # this process: the 500 MB website container
     await store.redis.delete(BEAT_KEY)
     body = await jobs_status.build(store, store.redis, NOW, None)
-    assert {j["name"]: j for j in body["jobs"]}["ingest"]["state"] == "disabled"           # no heartbeat: the only limit known is this container's
+    # rotation-sets (600 MB): heavier than the 500 MB website container (ingest was the example until its declared weight fell to its measured 200 MB, for #881)
+    assert {j["name"]: j for j in body["jobs"]}["rotation-sets"]["state"] == "disabled"    # no heartbeat: the only limit known is this container's
     await store.redis.set(BEAT_KEY, json.dumps({"at": NOW.timestamp(), "running": [], "startedAt": NOW.timestamp(), "capacityMb": 800}))
     body = await jobs_status.build(store, store.redis, NOW, None)
     rows = {j["name"]: j for j in body["jobs"]}
-    assert rows["ingest"]["state"] != "disabled" and rows["prism"]["state"] != "disabled"
-    assert not any(d["name"] in ("ingest", "prism") for d in body["disabledByConfig"])
+    assert rows["ingest"]["state"] != "disabled" and rows["prism"]["state"] != "disabled" and rows["rotation-sets"]["state"] != "disabled"
+    assert not any(d["name"] in ("ingest", "prism", "rotation-sets") for d in body["disabledByConfig"])
     await store.redis.set(BEAT_KEY, json.dumps({"at": NOW.timestamp(), "running": [], "startedAt": NOW.timestamp(), "capacityMb": 400}))
     body = await jobs_status.build(store, store.redis, NOW, None)
-    assert {j["name"]: j for j in body["jobs"]}["ingest"]["state"] == "disabled"           # a jobs container really too small still says so
+    assert {j["name"]: j for j in body["jobs"]}["rotation-sets"]["state"] == "disabled"    # a jobs container really too small still says so
     await store.redis.delete(BEAT_KEY)
 
 

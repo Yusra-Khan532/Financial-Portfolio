@@ -23,7 +23,7 @@
 .fa-saved { margin: 8px 0 0; font-size: var(--fs-13); }
 
 /* modules and tools */
-.fa-mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fa-mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }   /* task #660 (35-2): a short module card keeps its own height (stretched, it had 58–110 px empty) */
 .fa-mod { padding: 20px; display: flex; flex-direction: column; gap: 6px; }
 .fa-mod > .muted { margin: 0 0 4px; font-size: var(--fs-13); }
 .fa-mod-p { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: var(--fs-12); color: var(--muted); }

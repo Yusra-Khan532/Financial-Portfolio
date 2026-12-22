@@ -119,7 +119,7 @@ describe("task #542: the ETF table's headings", () => {
   it("every heading with an i holds the button and the i together in one row", () => {
     open();
     const withI = [...document.querySelectorAll(".etf-table thead th")].filter((th) => th.querySelector(".info"));
-    expect(withI.length).toBeGreaterThanOrEqual(5);
+    expect(withI.length).toBeGreaterThanOrEqual(4);   // task #660 part S (32-if1): Price return's i shows once (on 1 year), not again on 5 years
     for (const th of withI) {
       const hw = th.querySelector(":scope > .etf-hw")!;
       expect(hw, th.textContent!).toBeTruthy();
@@ -134,3 +134,23 @@ describe("task #542: the ETF table's headings", () => {
   });
 });
 
+
+// Task #660 (SW-23, the 13 Dec v2 pack: "every menu closes on a click/tap anywhere outside it and on Esc"): the Columns menu stayed open until its
+// own button was pressed again.
+describe("the Columns menu closes outside and on Escape (task #660)", () => {
+  it("a press outside closes it, a press inside keeps it, and Escape closes it with the focus back on its button", () => {
+    open();
+    const btn = screen.getByRole("button", { name: /Columns/ });
+    fireEvent.click(btn);
+    expect(document.getElementById("etf-cols")).not.toBeNull();
+    fireEvent.pointerDown(document.getElementById("etf-cols")!);
+    expect(document.getElementById("etf-cols")).not.toBeNull();
+    fireEvent.pointerDown(document.body);
+    expect(document.getElementById("etf-cols")).toBeNull();
+    fireEvent.click(btn);
+    expect(document.getElementById("etf-cols")).not.toBeNull();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(document.getElementById("etf-cols")).toBeNull();
+    expect(document.activeElement).toBe(btn);
+  });
+});

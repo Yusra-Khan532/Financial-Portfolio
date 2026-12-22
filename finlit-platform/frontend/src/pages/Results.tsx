@@ -16,9 +16,11 @@ import { aheadRange, dueThisWeek, pickerDays, useResultsCalendar, type CalDayOut
 import { DashCardsProvider } from "../components/dashboard/DashCards";
 import { CalendarView } from "../components/results/v710b/CalendarView710";   // task #710 part B
 import { IndustriesView710 } from "../components/results/v710b/IndustriesView710";   // task #710 part B
+import { comparableGroups } from "../components/results/v710b/logic710b";
 import { Companies710 } from "../components/results/v710/Companies";
 import { ResultsHead, Summary, TabBox, useHeaderHeight, type MineInfo, type ResView } from "../components/results/v710/Top";
 import { TipProvider } from "../components/results/v710/Tip";
+import { RetryButton, Waiting } from "../components/LoadState";
 import { PHONE_Q, useMedia } from "../components/header/shared";
 import "../styles/sectors.css";
 import "../styles/sectors-pack.css";
@@ -30,6 +32,7 @@ import "../styles/merged-page.css";
 import "../styles/results710.css";
 
 const n0 = (v: number) => v.toLocaleString("en-IN");
+const nOrDash = (v: number | null) => (v == null ? "–" : n0(v));   // task #660 (SW-2): a count not read yet is "–", never 0
 const DISCLAIMER = "Reported figures from company filings to NSE; verdicts compare each company with its industry this quarter. Not a recommendation to buy, sell or hold any security.";
 
 export type { ResView };
@@ -72,7 +75,8 @@ function useCalendarData(kpi: QResp | undefined) {
   const mineState = mineCal.isError ? "error" as const : mineList.length > 0 && !mineCal.data ? "loading" as const : "ready" as const;
   const mineInfo: MineInfo = useMemo(() => ({ held: held.length, followed, reported: mineReported, inQuarter: mineInQuarter, dueWeek: dueMine, signedIn: !!user, state: mineState }),
     [held.length, followed, mineReported, mineInQuarter, dueMine, user, mineState]);
-  const dueWeek = dueThisWeek(ahead.data?.days ?? [], today).week;   // task #542 (M21): the same count as Market events & index
+  // task #542 (M21): the same count as Market events & index. Task #660 (SW-2): null, shown as "–", while the week ahead loads or when it failed (never a 0)
+  const dueWeek = ahead.data ? dueThisWeek(ahead.data.days ?? [], today).week : null;
   const aheadDays = ahead.data?.days as CalDayOut[] | undefined;
   return { mineInfo, ahead: aheadDays, tiles: { ahead: aheadDays }, watched, held, mine, today, picker, weekQ, dueMine, followed, dueWeek };
 }
@@ -95,19 +99,19 @@ export function ResultsPage() {
   const onMine = () => { const n = new URLSearchParams(sp); n.set("view", "companies"); n.set("scope", "watchlist"); n.delete("index"); setSp(n); };
   const st = useResultsStatus(), staleNote = staleResultsNote(st.data), delayedNote = resultsDelayedNote(useJobsStatus().data);
   const counts: Record<ResView, string | null> = {
-    calendar: `${n0(c.dueWeek)} due this week`,
-    industries: kpi?.industries ? n0(kpi.industries.length) : null,
+    calendar: phone ? `${nOrDash(c.dueWeek)} due` : `${nOrDash(c.dueWeek)} due this week`,   // a phone tab is about 115 px wide: the long form ran out of it (same-kind sweep, send-back of 17 Dec)
+    industries: kpi?.industries ? n0(comparableGroups(kpi.industries).length) : null,   // the same groups the view lists (send-back point 4)
     companies: kpi?.totals ? n0(kpi.totals.companies) : null,
   };
   return (
     <DashCardsProvider userId={user?.id ?? null}>
     <TipProvider>
     <div className={"wrap sx sp rs rsc rs-one r7 r7-page" + (phone ? " is-phone" : "")} data-testid="results-calendar">
-      <ResultsHead kpi={kpi} onQuarter={pickQuarter} phone={phone} />
+      <ResultsHead kpi={kpi} onQuarter={pickQuarter} phone={phone} failed={kpiQ.isError} />
       {staleNote && <div className="rc-stale" role="status">{staleNote}</div>}
       {delayedNote && !staleNote && <div className="rc-stale" role="status" data-testid="results-delayed">{delayedNote}</div>}
-      {kpiQ.isError && <p className="formerr">The quarter's figures could not be loaded. Please try again shortly.</p>}
-      {!kpi?.quarter ? <div className="r7-skel sm" role="status" aria-label="Loading the quarter's figures" />
+      {kpiQ.isError && <p className="formerr" role="alert">The quarter's figures could not be loaded. <RetryButton retry={() => kpiQ.refetch()} /></p>}
+      {!kpi?.quarter ? (kpiQ.isError ? null : <Waiting as="div" retry={() => kpiQ.refetch()}><div className="r7-skel sm" role="status" aria-label="Loading the quarter's figures" /></Waiting>)
         : <Summary kpi={kpi} today={c.today} ahead={c.ahead} dueWeek={c.dueWeek} mine={c.mineInfo} phone={phone} onMine={onMine} />}
       <TabBox view={view} counts={counts} onView={setView} />
       {RESULTS_VIEWS.map((v) => seen.has(v.key) && (

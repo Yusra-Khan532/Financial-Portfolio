@@ -414,3 +414,19 @@
 .dcx .dcx-soft{background:var(--loss-soft)}
 /* One standard (Layout): every number box right-aligned, the wide ones too */
 .dcx .dcx-f.fs .dcx-num input{text-align:right}
+/* task #660 T (19-6, 19-ph1), phone only: the % presets keep their 24 px look with a 44 px tap area; the five working tabs sit in one row that
+   scrolls sideways instead of wrapping into three rows (task #417 kept every tab in view by wrapping; on a phone the row asks for one line, so the
+   scrollbar stays visible to show there is more); the projection and Bear/base/bull tables keep their first column in place when they scroll */
+@media (max-width:720px){
+  .dcx .dcx-pre{row-gap:20px}
+  .dcx .dcx-pre button{position:relative}
+  .dcx .dcx-pre button::after{content:"";position:absolute;inset:-10px -2px}
+  .dcx .dcx-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:8px;scroll-padding-inline:14px}
+  .dcx .dcx-tabs button{flex:none}
+  .dcx .dcx-tw .dcx-t th:first-child,.dcx .dcx-tw .dcx-t td:first-child{position:sticky!important;left:0;z-index:1;background:var(--s1)!important;box-shadow:inset -1px 0 0 var(--border)}
+  .dcx .dcx-tw .dcx-t thead th:first-child{background:var(--s2)!important;z-index:2}
+}
+
+/* task #660 T (19-3): one button standard on the calculators: buttons are 44 px tall with the control corner (they were 28 to 32 px) */
+.dcx .dcx-acts .dcx-btn, .dcx .dcx-ih .dcx-reset { min-height: var(--ui-ctl-h); }
+.dcx-mini button { min-height: var(--ui-ctl-h); }

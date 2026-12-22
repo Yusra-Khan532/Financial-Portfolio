@@ -70,7 +70,7 @@ def _items(payload: Any, key: str) -> List[dict]:
     return payload if isinstance(payload, list) else []
 
 
-def _fy(row: dict, fy_month: int = 3) -> Optional[str]:
+def _fy(row: dict, fy_month: int = 3, year_labels: Optional[Dict[str, str]] = None) -> Optional[str]:
     """The fiscal-year label of a yearly ratio row, or None for an interim row. `fy_month` is the month the company's financial year ends
     (March for most; December for ABB, CRISIL, Castrol and others). A "Dec 2024" row of a March company is interim and dropped; the same row of
     a December company is its yearly figure and is labelled exactly as its statements are (fiscal_year_label: year ended Dec 2024 -> FY25)."""
@@ -78,17 +78,19 @@ def _fy(row: dict, fy_month: int = 3) -> Optional[str]:
     if header.upper() == "TTM":
         return "TTM"
     parsed = parse_date(f"01-{header[:3]}-{header[-4:]}") if len(header) >= 8 else None
+    if parsed and year_labels and f"{parsed.year:04d}-{parsed.month:02d}" in year_labels:   # task #789: the statements' name for that year end
+        return year_labels[f"{parsed.year:04d}-{parsed.month:02d}"]
     if parsed and parsed.month == fy_month:
         return fiscal_year_label(parsed)
     return None  # interim headers (any other month) are dropped from annual history
 
 
-def family_rows(family: str, payload: Any, fy_month: int = 3) -> Dict[str, Dict[str, Optional[float]]]:
+def family_rows(family: str, payload: Any, fy_month: int = 3, year_labels: Optional[Dict[str, str]] = None) -> Dict[str, Dict[str, Optional[float]]]:
     """-> {"TTM": {key: value}, "FY26": {...}, ...}"""
     mapping = FAMILY_MAP[family]
     out: Dict[str, Dict[str, Optional[float]]] = {}
     for row in _items(payload, "ratios"):
-        label = _fy(row, fy_month)
+        label = _fy(row, fy_month, year_labels)
         if not label:
             continue
         values = out.setdefault(label, {})
@@ -100,9 +102,12 @@ def family_rows(family: str, payload: Any, fy_month: int = 3) -> Dict[str, Dict[
 
 # Our own figures replace FinEdge's for these keys, because they are a different measure or basis from anything FinEdge sends
 # (cash conversion; liabilities over assets; dividend declared for the year over EPS; sales growth measured on the statements table shown).
-# Valuation (market cap, P/E, P/B, P/S, P/FCF, EV/EBITDA, dividend yield) is NOT in this set: FinEdge's own figure wins whenever FinEdge sends it
+# Valuation (market cap, P/B, P/S, P/FCF, EV/EBITDA, dividend yield) is NOT in this set: FinEdge's own figure wins whenever FinEdge sends it
 # (passed in as `provider`), and our calculation is only a FALLBACK for a key FinEdge sent nothing for, with a plain-words note.
-DERIVED_WINS = {"cfo_to_pat", "fcf_to_pat", "liabilities_to_assets", "dividend_payout", "revenue_cagr_3y", "revenue_cagr_5y"}
+# P/E is in it since task #874 (the owner's run of 20 Dec 2026): FinLit's own P/E (market value over the last four quarters' net profit attributable
+# to shareholders, the basis of the deep reports and the screener) wins whenever FinLit holds four quarters; snapshot._fallback_valuation leaves
+# it out otherwise, and FinEdge's dated figure then stays, labelled as the provider's.
+DERIVED_WINS = {"cfo_to_pat", "fcf_to_pat", "liabilities_to_assets", "dividend_payout", "revenue_cagr_3y", "revenue_cagr_5y", "pe"}
 RULE_PROVIDER, RULE_FALLBACK, RULE_OVERRIDE = "finedge", "fallback", "override"   # which rule produced a shown figure
 # Pairs that are different measures and should never be identical in the same period.
 DISTINCT_PAIRS = [("roe", "roce")]
@@ -111,7 +116,7 @@ DISTINCT_PAIRS = [("roe", "roce")]
 def build_ratios(payloads: Dict[str, Any], derived: Optional[Dict[str, Optional[float]]] = None,
                  derived_periods: Optional[Dict[str, str]] = None, fy_month: int = 3,
                  provider: Optional[Dict[str, Optional[float]]] = None, provider_periods: Optional[Dict[str, str]] = None,
-                 fallback_notes: Optional[Dict[str, str]] = None) -> dict:
+                 fallback_notes: Optional[Dict[str, str]] = None, year_labels: Optional[Dict[str, str]] = None) -> dict:
     """payloads: {"pr": ..., "le": ..., "li": ..., "ef": ..., "basic": ..., "gr": ...}.
     provider: FinEdge's own valuation figures (market cap, P/E, P/B ...) in display units; they win over `derived`, which only fills a gap
     (its entry then carries `fallback_notes[key]`, the plain-words reason)."""
@@ -121,7 +126,7 @@ def build_ratios(payloads: Dict[str, Any], derived: Optional[Dict[str, Optional[
     notes: List[str] = []
     by_period: Dict[str, Dict[str, Optional[float]]] = {}
     for family in ("pr", "le", "li", "ef", "basic"):
-        for period, values in family_rows(family, payloads.get(family), fy_month).items():
+        for period, values in family_rows(family, payloads.get(family), fy_month, year_labels).items():
             by_period.setdefault(period, {}).update(values)
 
     annual = sorted((p for p in by_period if p != "TTM"), key=lambda p: int(p[2:]))[-10:]

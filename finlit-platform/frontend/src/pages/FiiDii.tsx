@@ -5,20 +5,23 @@
 // estimated. Information only, not investment advice.
 import { PageHeader } from "../components/PageHeader";
 import { useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { useDocTitle } from "../lib/title";
 import { useUI } from "../lib/ui";
 import { MINUS, dateIN, datesInText, nf } from "../lib/format";
 import { useFlows, type Flows, type FlowDay, type Period, type Side, type Streak } from "../lib/flows";
 import {
-  RANGES, absorption, longDay, togetherWords, ageLabel, availability, combined, diiFeedText, windowText, commonSpan, gapText, corrWords, cumulative, diiGap, diiState, filterDays, grp, indexCorrelation, inr, isRange, level, monthGrid,
+  RANGES, sameAsShorter, absorption, longDay, togetherWords, ageLabel, availability, combined, diiFeedText, windowText, commonSpan, gapText, corrWords, cumulative, diiGap, diiState, filterDays, grp, indexCorrelation, inr, isRange, level, monthGrid,
   movingAverage, netOf, percentileOf, perDay, rangeRows, sinceMonths, sortDays, splitOf, summarize, toCsv, topRuns, totalSince, type RangeKey, type SideKey, type SortKey,
   mixOf, mixText, srcText, sumText,
 } from "../lib/flowsMath";
 import { BarChart, CAL_LEGEND, CalendarHeat, LineChart } from "../components/FlowsCharts";
 import "../styles/flows.css";
+import "../styles/flows660ab.css";
 import { ExtMark } from "../lib/icons";
 import { capFirst } from "../lib/dots";
+import { Info } from "../components/Info";
+import type { Glossary } from "../lib/api";
 
 const tone = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "gain" : "loss");
 const arrow = (v: number | null | undefined) => (v == null || v === 0 ? "" : v > 0 ? "▲ " : "▼ ");
@@ -28,14 +31,32 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 /** `sign`: a net flow, which shows + as well as − (task #542, M63c); gross buy and sell figures have none. */
 const compactCr = (v: number, sign = false) => { const a = Math.abs(v), s = v < 0 ? MINUS : sign && v > 0 ? "+" : ""; return a >= 100000 ? `${s}${nf(a / 100000, 2)}L` : a >= 10000 ? `${s}${nf(a / 1000, 1)}k` : `${s}${grp(a)}`; };
 
+/** Task #660 part R (22-i1 to 22-i4): the site's one i (components/Info.tsx), each with the pack's short text. Describes, never advises. */
+const TIP = {
+  fii: { key: "fl-fii", label: "FII / FPI", what: "Foreign investors buying Indian shares (foreign portfolio investors)." },
+  dii: { key: "fl-dii", label: "DII", what: "Indian institutions: mutual funds, insurers, banks, pension funds." },
+  src: { key: "fl-src", label: "NSE provisional vs NSDL", what: "NSE publishes same-day provisional figures; NSDL confirms them next working day." },
+  net: { key: "fl-net", label: "Net, Combined and per session", what: "Net = bought − sold. Combined = FII net + DII net. Per session = average for each trading day." },
+} satisfies Record<string, Glossary>;
+
+/** Task #660 part R (22-5, 22-ph3): on a phone the lower sections start folded to their heading, with a Show button; a link to the section (#calendar,
+ *  #table, ?day=) opens it. The fold is drawn by flows.css only under 640px, so a wider screen shows every section as before. */
+function useFold(id: string, startOpen = false) {
+  const { hash } = useLocation();
+  const [open, setOpen] = useState(() => startOpen || hash === "#" + id);
+  const cls = open ? "" : " fl-shut";
+  const btn = <button type="button" className="fl-fold" aria-expanded={open} aria-controls={id} onClick={() => setOpen((v) => !v)}>{open ? "Hide" : "Show"}</button>;
+  return { cls, btn };
+}
+
 type Ctx = { f: Flows; st: "full" | "partial" | "none"; range: RangeKey; setRange: (r: RangeKey) => void; view: "cum" | "bars"; setView: (v: "cum" | "bars") => void; day: string | null; setDay: (d: string | null) => void };
 
 // ------------------------------------------------------------------------------------------------------------- latest session
-function SideFig({ name, s, word }: { name: string; s: Side | null; word: string }) {
+function SideFig({ name, s, word, tip }: { name: string; s: Side | null; word: string; tip?: Glossary }) {
   const n = s?.net ?? null, src = srcText(s);
   return (
     <div className="fl-fig">
-      <div className="l"><span>{name}</span><span>{n == null ? "" : n > 0 ? "Net bought" : n < 0 ? "Net sold" : "Flat"}</span></div>
+      <div className="l"><span>{name}{tip && <Info g={tip} />}</span><span>{n == null ? "" : n > 0 ? "Net bought" : n < 0 ? "Net sold" : "Flat"}</span></div>
       <b className={"big " + tone(n)}>{n == null ? "—" : <>{arrow(n)}{inr(n, { sign: true })}</>}</b>
       <div className="w" style={{ color: "var(--muted)" }}>{word}</div>
       {src && <div className="fl-srcl">Source: {src}</div>}
@@ -50,17 +71,17 @@ function Latest({ f, st }: Pick<Ctx, "f" | "st">) {
     <section className="fl-panel fl-latest" aria-labelledby="flLatest">
       <div className="fl-ph"><h2 id="flLatest">Latest session</h2><span className="fl-date">{longDate(l.d)} · {capFirst(ageLabel(l.d, f.today))}</span></div>
       <div className="fl-two">
-        <SideFig name="FII / FPI" s={l.fii} word="Foreign portfolio investors, cash market" />
-        {l.dii ? <SideFig name="DII" s={l.dii} word="Domestic institutions, cash market" /> : <div className="fl-fig"><div className="l"><span>DII</span></div><b className="big">—</b><div className="w" style={{ color: "var(--muted)" }}>{st === "none" ? "Not published to us" : "No figure for this session"}</div></div>}
+        <SideFig name="FII / FPI" s={l.fii} word="Foreign portfolio investors, cash market" tip={TIP.fii} />
+        {l.dii ? <SideFig name="DII" s={l.dii} word="Domestic institutions, cash market" tip={TIP.dii} /> : <div className="fl-fig"><div className="l"><span>DII<Info g={TIP.dii} /></span></div><b className="big">—</b><div className="w" style={{ color: "var(--muted)" }}>{st === "none" ? "Not published to us" : "No figure for this session"}</div></div>}
       </div>
-      <div className="fl-comb"><span>Net combined (FII + DII)</span><b className={tone(comb)}>{comb == null ? "—" : <>{arrow(comb)}{inr(comb, { sign: true })}</>}</b></div>
+      <div className="fl-comb"><span>Net combined (FII + DII)<Info g={TIP.net} /></span><b className={tone(comb)}>{comb == null ? "—" : <>{arrow(comb)}{inr(comb, { sign: true })}</>}</b></div>
       {sp ? (
         <div className="fl-split" role="img" aria-label={`${sp.left.label} ${sp.left.pct} per cent, ${sp.right.label} ${sp.right.pct} per cent of the day's net activity`}>
           <div className="fl-split-t"><span className={sp.left.side === "buying" ? "gain" : "loss"}>{sp.left.side === "buying" ? "▲" : "▼"} {sp.left.label} {sp.left.pct}%</span><span className={sp.right.side === "buying" ? "gain" : "loss"}>{sp.right.pct}% {sp.right.label}</span></div>
           <div className="fl-split-b" aria-hidden="true"><i className={sp.left.side} style={{ width: `${sp.left.pct}%` }} /><i className={sp.right.side} style={{ width: `${sp.right.pct}%` }} /></div>
         </div>
       ) : st === "none" ? <p className="fl-na" style={{ marginTop: 14 }}>{NO_DII}</p> : null}
-      <p className="fl-foot">Provisional end-of-day figures for the trade day, in ₹ crore, cash market (trades on the exchanges; IPO and QIP allotments are not included). Net = buy − sell. Green and ▲ is buying, red and ▼ is selling.{f.coverage.awaited?.length ? ` Not shown yet: ${f.coverage.awaited.map((d) => longDay(d)).join(", ")}. ${f.coverage.awaitedReason ?? ""}` : ""}</p>
+      <p className="fl-foot"><span className="fl-tipw">Provisional<Info g={TIP.src} /></span> end-of-day figures for the trade day, in ₹ Cr, cash market (trades on the exchanges; IPO and QIP allotments are not included). Net = buy − sell. Green and ▲ is buying, red and ▼ is selling.{f.coverage.awaited?.length ? ` Not shown yet: ${f.coverage.awaited.map((d) => longDay(d)).join(", ")}. ${f.coverage.awaitedReason ?? ""}` : ""}</p>
     </section>
   );
 }
@@ -82,6 +103,10 @@ function StreakCard({ title, s, avail, days, k }: { title: string; s: Streak | n
 function Activities({ f, st, range, setRange, view, setView }: Ctx) {
   const [show, setShow] = useState<Record<string, boolean>>({ fii: true, dii: true, all: true }), [bside, setBside] = useState<SideKey>("fii");
   const rows = useMemo(() => rangeRows(f.days, range), [f.days, range]);
+  // 22-cr3: a range that starts before the data draws the same chart as the shorter one holding every session, so it is switched off and says why;
+  // a link that asks for it (?range=MAX) shows that shorter range as the one selected, since the chart is the same
+  const same = useMemo(() => sameAsShorter(f.days), [f.days]), cover = RANGES.find(([k]) => !same.has(k) && rangeRows(f.days, k).length === f.days.length)?.[0];
+  const sel = same.has(range) && cover ? cover : range, starts = f.days.length ? `Data starts ${dateIN(f.days[0].d, { day: "numeric", month: "short", year: "numeric" })}` : undefined;
   const av = useMemo(() => availability(rows), [rows]), feedFrom = f.coverage.diiFrom ?? av.dii?.from ?? null;
   const noDii = `no DII: feed starts ${feedFrom ? dateIN(feedFrom, { day: "numeric", month: "short", year: "numeric" }) : "later"}`;
   const lines = useMemo(() => [
@@ -97,8 +122,9 @@ function Activities({ f, st, range, setRange, view, setView }: Ctx) {
   const short = (d: string) => dateIN(d, { day: "numeric", month: "short", year: "numeric" });
   return (
     <section className="fl-panel" aria-labelledby="flAct" id="chart">
-      <div className="fl-ph"><h2 id="flAct">FII/DII activities {view === "cum" ? "· Cumulative net flows (₹ crore)" : "· Daily net flows (₹ crore)"}</h2>
-        <div className="fl-seg" role="radiogroup" aria-label="Range">{RANGES.map(([k]) => <button key={k} type="button" role="radio" aria-checked={range === k} className={range === k ? "on" : ""} onClick={() => setRange(k)}>{k}</button>)}</div></div>
+      <div className="fl-ph"><h2 id="flAct">FII/DII activities {view === "cum" ? "· Cumulative net flows (₹ Cr)" : "· Daily net flows (₹ Cr)"}</h2>
+        <div className="fl-seg" role="radiogroup" aria-label="Range">{RANGES.map(([k]) => <button key={k} type="button" role="radio" aria-checked={sel === k} className={sel === k ? "on" : ""} disabled={same.has(k)}
+          title={same.has(k) ? `${starts}: the same chart as ${cover}` : undefined} onClick={() => setRange(k)}>{k}</button>)}</div></div>
       <div className="fl-ctrl">
         <div className="fl-seg" role="radiogroup" aria-label="Chart type"><button type="button" role="radio" aria-checked={view === "cum"} className={view === "cum" ? "on" : ""} onClick={() => setView("cum")}>Cumulative lines</button><button type="button" role="radio" aria-checked={view === "bars"} className={view === "bars" ? "on" : ""} onClick={() => setView("bars")}>Daily net bars</button></div>
         {view === "cum"
@@ -122,7 +148,7 @@ function Activities({ f, st, range, setRange, view, setView }: Ctx) {
         {view === "bars" && <span><i className="fl-dv" style={{ width: 18, height: 4, background: "var(--gold)", marginLeft: 0, marginRight: 6 }} />20-session average of the net</span>}
       </p>
       {/* task #311 (developer file 21, row 1): what the lines mean and where DII starts; how the running totals are counted is not shown */}
-      <p className="fl-foot">{view === "cum" ? "A rising line means net buying over the period; a falling line, net selling. k is thousand crore and L is lakh crore." : "Green bars are net buying days and red bars net selling days. The gold line is the average of the latest 20 sessions, which smooths daily noise."}{st === "partial" && from ? ` DII starts on ${longDay(from)}.` : ""}</p>
+      <p className="fl-foot">{view === "cum" ? "A rising line means net buying over the period; a falling line, net selling. k is thousand Cr and L is lakh Cr." : "Green bars are net buying days and red bars net selling days. The gold line is the average of the latest 20 sessions, which smooths daily noise."}{st === "partial" && from ? ` DII starts on ${longDay(from)}.` : ""}</p>
     </section>
   );
 }
@@ -139,6 +165,7 @@ function Gauge({ label, r, days }: { label: string; r: number | null; days: numb
   );
 }
 function VsIndex({ f, st, range }: Ctx) {
+  const fold = useFold("flows-index");
   const c = f.correlation, [side, setSide] = useState<SideKey>("fii"), s: SideKey = st === "none" ? "fii" : side;
   const rows = useMemo(() => rangeRows(f.days, range), [f.days, range]);
   const idx = f.index && f.index.length ? f.index : null;
@@ -148,14 +175,14 @@ function VsIndex({ f, st, range }: Ctx) {
   const ipts = rows.map((d) => [d.d, cl.get(d.d)] as const).filter((p): p is [string, number] => p[1] != null);
   const name = c?.label || "Index";
   return (
-    <section className="fl-panel" aria-labelledby="flIdx">
-      <div className="fl-ph"><h2 id="flIdx">Flow vs {name}</h2>
+    <section className={"fl-panel" + fold.cls} aria-labelledby="flIdx" id="flows-index">
+      <div className="fl-ph"><h2 id="flIdx">Flow vs {name}</h2>{fold.btn}
         {idx && <div className="fl-seg" role="radiogroup" aria-label="Whose flow"><button type="button" role="radio" aria-checked={s === "fii"} className={s === "fii" ? "on" : ""} onClick={() => setSide("fii")}>FII</button><button type="button" role="radio" aria-checked={s === "dii"} disabled={st === "none"} className={s === "dii" ? "on" : ""} onClick={() => setSide("dii")}>DII</button></div>}</div>
       <p className="fl-note">Do institutional flows and the market move together on the same day? Correlation runs from {MINUS}1 (opposite) to +1 (together). It describes the past and does not show that one causes the other.</p>
       {idx && ipts.length > 1 && <>
         <LineChart height={280} label={`${s === "fii" ? "FII" : "DII"} cumulative net flow in rupees crore against the ${name}, over the selected range`}
           series={[{ key: "f", label: `${s === "fii" ? "FII" : "DII"} cumulative flow`, color: s === "fii" ? "var(--k1)" : "var(--k3)", pts: cum }, { key: "i", label: name, color: "var(--gold)", pts: ipts, axis: "r", fmt: (v) => nf(v, 0), dashed: true }]} />
-        <p className="fl-foot">Left axis: total flow since the start of the range (₹ crore). Right axis (dashed): the index close.{ir != null && <> Over this range, {togetherWords(ir)}.</>}</p></>}
+        <p className="fl-foot">Left axis: total flow since the start of the range (₹ Cr). Right axis (dashed): the index close.{ir != null && <> Over this range, {togetherWords(ir)}.</>}</p></>}
       {c && <div className="fl-cards" style={{ marginTop: 14 }}><Gauge label="FII flow vs index" r={c.fiiVsIndex} days={c.days} />{st === "none" ? <div className="fl-card"><span className="k">DII flow vs index</span><p style={{ marginTop: 8 }}>{NO_DII}</p></div> : <Gauge label="DII flow vs index" r={c.diiVsIndex} days={c.days} />}</div>}
     </section>
   );
@@ -177,14 +204,15 @@ function DayDetail({ f, day }: { f: Flows; day: string }) {
   );
 }
 function Calendars({ f, st, day, setDay }: Ctx) {
+  const fold = useFold("calendar", !!day);
   const sel = day && f.days.some((d) => d.d === day) ? day : f.days.length ? f.days[f.days.length - 1].d : null;
   const t1f = totalSince(f.days, "fii", 12), yr = sinceMonths(f.days, 12), t1d = commonSpan(yr), from = f.coverage.diiPublishedFrom;
   const yrGap = yr.filter((d) => d.dii?.net == null), un = yrGap.filter((d) => diiGap(d.d, from) === "unpublished").length, missing = yrGap.length - un;
   const short = (d: string) => dateIN(d, { day: "numeric", month: "short", year: "numeric" });
   const partYear = yr.length > 0 && yr[0].d === f.coverage.from;      // the data starts inside the last 12 months, so the window is "since the first day", not "1Y"
   return (
-    <section className="fl-panel" aria-labelledby="flCal" id="calendar">
-      <div className="fl-ph"><h2 id="flCal">Daily flow calendar · {capFirst(yr.length ? (partYear ? "since " : "from ") + short(yr[0].d) : "Last year")}</h2></div>
+    <section className={"fl-panel" + fold.cls} aria-labelledby="flCal" id="calendar">
+      <div className="fl-ph"><h2 id="flCal">Daily flow calendar · {capFirst(yr.length ? (partYear ? "since " : "from ") + short(yr[0].d) : "Last year")}</h2>{fold.btn}</div>
       {from && <p className="fl-note">Both are shown from {longDay(from)}.</p>}
       {st === "partial" && <p className="fl-note" id="flCalFeed"><b>{diiFeedText(f.coverage.diiFrom ?? availability(yr).dii?.from)}</b></p>}
       <p className="fl-note">One square per trading day. Deeper green is bigger net buying, deeper red bigger net selling; the scale is set by that side's own 92nd-percentile day, so a few extreme days do not wash out the rest. Select any day to read its figures.</p>
@@ -204,6 +232,7 @@ function Calendars({ f, st, day, setDay }: Ctx) {
 
 // ------------------------------------------------------------------------------------------------------------- today in context + absorption
 function Context({ f, st }: Ctx) {
+  const fold = useFold("flows-size");
   const l = f.latest; if (!l) return null;
   const mk = (name: string, s: SideKey) => {
     const v = s === "fii" ? l.fii.net : l.dii?.net ?? null, p = percentileOf(f.days, s, v);
@@ -217,17 +246,18 @@ function Context({ f, st }: Ctx) {
       </div>);
   };
   return (
-    <section className="fl-panel" aria-labelledby="flCtx">
-      <div className="fl-ph"><h2 id="flCtx">How big was the latest session?</h2></div>
+    <section className={"fl-panel" + fold.cls} aria-labelledby="flCtx" id="flows-size">
+      <div className="fl-ph"><h2 id="flCtx">How big was the latest session?</h2>{fold.btn}</div>
       <div className="fl-cards">{mk("FII", "fii")}{mk("DII", "dii")}</div>
       <p className="fl-foot">Share of all sessions in the data whose flow was smaller in the same direction (selling days are compared with selling size, buying days with buying size).</p>
     </section>
   );
 }
 function Absorb({ f, st }: Ctx) {
+  const fold = useFold("flows-absorb");
   return (
-    <section className="fl-panel" aria-labelledby="flAbs">
-      <div className="fl-ph"><h2 id="flAbs">Who is absorbing the selling?</h2></div>
+    <section className={"fl-panel" + fold.cls} aria-labelledby="flAbs" id="flows-absorb">
+      <div className="fl-ph"><h2 id="flAbs">Who is absorbing the selling?</h2>{fold.btn}</div>
       <p className="fl-note">On the days FIIs were net sellers, how much did domestic institutions buy on those same days? 100% would mean DIIs bought exactly as much as FIIs sold. This describes what happened, not why.</p>
       {st === "none" ? <p className="fl-na">{NO_DII}</p> : (
         <div className="fl-cards">{[30, 90, 365].map((n) => {
@@ -249,6 +279,7 @@ function Absorb({ f, st }: Ctx) {
 
 // ------------------------------------------------------------------------------------------------------------- streak records
 function Records({ f, st }: Ctx) {
+  const fold = useFold("flows-records");
   const list = (s: SideKey, name: string) => (["buying", "selling"] as const).map((side) => {
     const r = topRuns(f.days, s, side, 5);
     return (
@@ -260,8 +291,8 @@ function Records({ f, st }: Ctx) {
       </div>);
   });
   return (
-    <section className="fl-panel" aria-labelledby="flRec">
-      <div className="fl-ph"><h2 id="flRec">Streak records</h2></div>
+    <section className={"fl-panel" + fold.cls} aria-labelledby="flRec" id="flows-records">
+      <div className="fl-ph"><h2 id="flRec">Streak records</h2>{fold.btn}</div>
       <p className="fl-note">The longest runs of consecutive sessions in the same direction within the {f.days.length.toLocaleString("en-IN")} sessions we have ({f.coverage.from ? dateIN(f.coverage.from, { month: "short", year: "numeric" }) : ""} to {f.coverage.to ? dateIN(f.coverage.to, { month: "short", year: "numeric" }) : ""}).</p>
       <div className="fl-lb"><div style={{ display: "grid", gap: 18 }}>{list("fii", "FII")}</div>
         <div style={{ display: "grid", gap: 18 }}>{st === "none" ? <p className="fl-na">{NO_DII}</p> : list("dii", "DII")}</div></div>
@@ -271,12 +302,13 @@ function Records({ f, st }: Ctx) {
 
 // ------------------------------------------------------------------------------------------------------------- monthly and yearly
 function Monthly({ f, st }: Ctx) {
+  const fold = useFold("flows-monthly");
   const [side, setSide] = useState<SideKey>("fii"), s: SideKey = st === "none" ? "fii" : side, g = useMemo(() => monthGrid(f, s), [f, s]);
   return (
-    <section className="fl-panel" aria-labelledby="flMon">
-      <div className="fl-ph"><h2 id="flMon">Month by month and year by year</h2>
+    <section className={"fl-panel" + fold.cls} aria-labelledby="flMon" id="flows-monthly">
+      <div className="fl-ph"><h2 id="flMon">Month by month and year by year</h2>{fold.btn}
         <div className="fl-seg" role="radiogroup" aria-label="Whose flow"><button type="button" role="radio" aria-checked={s === "fii"} className={s === "fii" ? "on" : ""} onClick={() => setSide("fii")}>FII</button><button type="button" role="radio" aria-checked={s === "dii"} disabled={st === "none"} className={s === "dii" ? "on" : ""} onClick={() => setSide("dii")}>DII</button></div></div>
-      <p className="fl-note">Net flow for each calendar month in ₹ crore (k = thousand, L = lakh). Green is net buying, red is net selling; the last column is the year's total.</p>
+      <p className="fl-note">Net flow for each calendar month in ₹ Cr (k = thousand, L = lakh). Green is net buying, red is net selling; the last column is the year's total.</p>
       {st === "none" && <p className="fl-na" style={{ marginBottom: 12 }}>{NO_DII}</p>}
       <div className="fl-tw"><table data-pin-head className="fl-t fl-mg"><caption className="sr-only" style={{ position: "absolute", left: -9999 }}>Monthly net {s.toUpperCase()} flow in rupees crore by year</caption>
         <thead><tr><th scope="col">Year</th>{MONTHS.map((m) => <th key={m} scope="col">{m}</th>)}<th scope="col">Year</th></tr></thead>
@@ -291,6 +323,7 @@ function Monthly({ f, st }: Ctx) {
 
 // ------------------------------------------------------------------------------------------------------------- compare periods
 function Periods({ f, st }: Ctx) {
+  const fold = useFold("flows-periods");
   const ps = f.periods, [a, setA] = useState(ps.find((p) => p.key === "month")?.key ?? ps[0]?.key), [b, setB] = useState(ps.find((p) => p.key === "fy")?.key ?? ps[1]?.key ?? ps[0]?.key);
   if (!ps.length) return null;
   const pa = ps.find((p) => p.key === a) || ps[0], pb = ps.find((p) => p.key === b) || ps[0];
@@ -303,8 +336,8 @@ function Periods({ f, st }: Ctx) {
         <div><dt>FII gross buy / sell</dt><dd>{p.fiiBuy == null ? "—" : `${compactCr(p.fiiBuy)} / ${compactCr(p.fiiSell ?? 0)}`}</dd></div></dl></div>);
   const sel = (v: string | undefined, set: (s: string) => void, lab: string) => <label>{lab}<select value={v} onChange={(e) => set(e.target.value)}>{ps.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}</select></label>;
   return (
-    <section className="fl-panel" aria-labelledby="flPer">
-      <div className="fl-ph"><h2 id="flPer">Compare periods</h2></div>
+    <section className={"fl-panel" + fold.cls} aria-labelledby="flPer" id="flows-periods">
+      <div className="fl-ph"><h2 id="flPer">Compare periods</h2>{fold.btn}</div>
       <p className="fl-note">Each total is the sum of the daily net figures of the sessions it names (trade dates, cash market). Pick any two periods. Periods differ in length, so the per-session average is shown too. A DII total is given only when every session in the period has a DII figure; where the period starts before the DII report does, the DII figure beside it covers only the sessions from {f.coverage.diiPublishedFrom ? dateIN(f.coverage.diiPublishedFrom, { day: "numeric", month: "short", year: "numeric" }) : "its first day"}, and says so.</p>
       <div className="fl-pick">{sel(a, setA, "Period A")}{sel(b, setB, "Period B")}</div>
       <div className="fl-cmp">{card(pa)}{card(pb)}</div>
@@ -320,11 +353,12 @@ function Periods({ f, st }: Ctx) {
 // ------------------------------------------------------------------------------------------------------------- derivatives + fpi
 const PARTS = ["FII", "DII", "Pro", "Client"] as const;
 function Derivatives({ f }: Ctx) {
+  const fold = useFold("flows-fo");
   const d = f.derivatives, [p, setP] = useState<(typeof PARTS)[number]>("FII");
   const rows = d?.rows.filter((r) => r.participant === p) || [];
   return (
-    <section className="fl-panel" aria-labelledby="flDer">
-      <div className="fl-ph"><h2 id="flDer">Derivatives positioning (F&amp;O) · Participant-wise open interest</h2>
+    <section className={"fl-panel" + fold.cls} aria-labelledby="flDer" id="flows-fo">
+      <div className="fl-ph"><h2 id="flDer">Derivatives positioning (F&amp;O) · Participant-wise open interest</h2>{fold.btn}
         {d && <div className="fl-seg" role="radiogroup" aria-label="Participant">{PARTS.map((x) => <button key={x} type="button" role="radio" aria-checked={p === x} className={p === x ? "on" : ""} onClick={() => setP(x)}>{x}</button>)}</div>}</div>
       {!d ? <p className="fl-na">The exchanges' participant-wise open-interest file is not available to us right now, so there is no positioning to show.</p> : <>
         <p className="fl-note">Contracts outstanding at the close of {dateIN(d.asOf)}, split into long (bought) and short (sold). Net long means more bought than sold. This is positioning, not a view on direction.</p>
@@ -340,12 +374,13 @@ function Derivatives({ f }: Ctx) {
   );
 }
 function Fpi({ f }: Ctx) {
+  const fold = useFold("flows-fpi");
   const p = f.fpi;
   return (
-    <section className="fl-panel" aria-labelledby="flFpi">
-      <div className="fl-ph"><h2 id="flFpi">FPI flows across asset classes</h2>{p && <span className="fl-chip">NSDL · {capFirst(dateIN(p.asOf))}</span>}</div>
+    <section className={"fl-panel" + fold.cls} aria-labelledby="flFpi" id="flows-fpi">
+      <div className="fl-ph"><h2 id="flFpi">FPI flows across asset classes</h2>{fold.btn}{p && <span className="fl-chip">NSDL · {capFirst(dateIN(p.asOf))}</span>}</div>
       {!p ? <p className="fl-na">NSDL's all-asset FPI figures are not available to us right now.</p> : <>
-        <p className="fl-note">The cash-market figures above are equity only. NSDL's reporting adds what foreign portfolio investors did in debt and hybrid instruments on the latest reporting day (₹ crore).</p>
+        <p className="fl-note">The cash-market figures above are equity only. NSDL's reporting adds what foreign portfolio investors did in debt and hybrid instruments on the latest reporting day (₹ Cr).</p>
         <div className="fl-fpi">{([["Equity", p.equityNet], ["Debt", p.debtNet], ["Hybrid", p.hybridNet], ["Total", p.totalNet]] as const).map(([k, v]) => <div key={k}><span>{k}</span><b className={tone(v)}>{v == null ? "—" : <>{arrow(v)}{inr(v, { sign: true })}</>}</b><small>{v == null ? "not published" : v > 0 ? "net inflow" : v < 0 ? "net outflow" : "flat"}</small></div>)}
           {p.usdMillion != null && <div><span>Total in US$</span><b className={tone(p.usdMillion)}>{p.usdMillion < 0 ? MINUS : p.usdMillion > 0 ? "+" : ""}${grp(p.usdMillion)} mn</b><small>{p.inr != null ? `at ₹${nf(p.inr, 2)} per US$` : ""}</small></div>}</div></>}
     </section>
@@ -355,6 +390,7 @@ function Fpi({ f }: Ctx) {
 // ------------------------------------------------------------------------------------------------------------- day table
 const download = (name: string, text: string) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = name; a.click(); URL.revokeObjectURL(a.href); };
 function DayTable({ f, st }: Ctx) {
+  const fold = useFold("table");
   const { toast } = useUI(), [q, setQ] = useState(""), [key, setKey] = useState<SortKey>("d"), [asc, setAsc] = useState(false), [n, setN] = useState(20);
   const rows = useMemo(() => sortDays(filterDays(f.days, q), key, asc), [f.days, q, key, asc]);
   const th = (k: SortKey, label: string, cls = "") => (
@@ -362,11 +398,11 @@ function DayTable({ f, st }: Ctx) {
   const neg = (v: number | null | undefined) => (v != null && v < 0 ? MINUS : "");
   const csv = () => { download(`finlit-fii-dii-${f.days[0]?.d ?? "all"}-to-${f.days[f.days.length - 1]?.d ?? ""}.csv`, toCsv(f.days)); toast(`Downloaded all ${f.days.length.toLocaleString("en-IN")} sessions.`); };
   return (
-    <section className="fl-panel" aria-labelledby="flTab" id="table">
-      <div className="fl-ph"><h2 id="flTab">Day-by-day data</h2><button type="button" className="btn" onClick={csv}>Download everything (CSV)</button></div>
+    <section className={"fl-panel" + fold.cls} aria-labelledby="flTab" id="table">
+      <div className="fl-ph"><h2 id="flTab">Day-by-day data</h2>{fold.btn}<button type="button" className="btn" onClick={csv}>Download everything (CSV)</button></div>
       <div className="fl-ctrl"><label className="sr-only" htmlFor="flQ" style={{ position: "absolute", left: -9999 }}>Search sessions</label>
         <input id="flQ" className="fl-search" type="search" placeholder="Search a date: 2026-10, oct 2025, friday…" value={q} onChange={(e) => { setQ(e.target.value); setN(20); }} />
-        <span className="fl-foot" style={{ margin: 0 }} aria-live="polite">{rows.length.toLocaleString("en-IN")} of {f.days.length.toLocaleString("en-IN")} sessions · ₹ crore</span></div>
+        <span className="fl-foot" style={{ margin: 0 }} aria-live="polite">{rows.length.toLocaleString("en-IN")} of {f.days.length.toLocaleString("en-IN")} sessions · ₹ Cr</span></div>
       <div className="fl-tw"><table data-pin-head className="fl-t"><thead><tr>{th("d", "Date")}<th scope="col" className="fl-hide-sm">FII buy</th><th scope="col" className="fl-hide-sm">FII sell</th>{th("fii", "FII net")}{st !== "none" && <><th scope="col" className="fl-hide-sm">DII buy</th><th scope="col" className="fl-hide-sm">DII sell</th>{th("dii", "DII net")}{th("all", "Combined")}</>}</tr></thead>
         <tbody>{rows.slice(0, n).map((d: FlowDay) => { const c = combined(d); return (
           <tr key={d.d}><th scope="row">{dateIN(d.d, { weekday: "short", day: "numeric", month: "short", year: "numeric" })}{dayFrom(d) && <small className="fl-srcl">{dayFrom(d)}</small>}</th>
@@ -384,10 +420,11 @@ function DayTable({ f, st }: Ctx) {
 // ------------------------------------------------------------------------------------------------------------- sources and method
 const STATUS = { ok: "Up to date", stale: "Behind", unavailable: "Unavailable" } as const;
 function Sources({ f, st }: Ctx) {
+  const fold = useFold("sources");
   const c = f.coverage;
   return (
-    <section className="fl-panel fl-src" aria-labelledby="flSrc" id="sources">
-      <div className="fl-ph"><h2 id="flSrc">Sources and method</h2>{f.updatedAt && <span className="fl-chip">Refreshed {dateIN(f.updatedAt)}</span>}</div>
+    <section className={"fl-panel fl-src" + fold.cls} aria-labelledby="flSrc" id="sources">
+      <div className="fl-ph"><h2 id="flSrc">Sources and method</h2>{fold.btn}{f.updatedAt && <span className="fl-chip">Refreshed {dateIN(f.updatedAt)}</span>}</div>
       <p className="fl-note">{c.sessions.toLocaleString("en-IN")} sessions{c.from && c.to ? ` from ${dateIN(c.from)} to ${dateIN(c.to)}` : ""}. {st === "full" ? "DII figures are present for every session." : st === "partial" ? `DII figures exist for ${c.diiSessions.toLocaleString("en-IN")} of them${c.diiFrom ? `, from ${dateIN(c.diiFrom)}` : ""}. ${c.diiReason ?? "The rest are shown as gaps, never as zero."}` : "No DII figures could be obtained from the sources we are allowed to use, so every DII view says so instead of showing a number."}</p>
       <ul>{f.sources.map((s) => (
         <li key={s.id}><a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a><span><b className={`fl-badge ${s.status}`}>{STATUS[s.status]}</b>{s.lastDate ? ` · Latest ${dateIN(s.lastDate)}` : ""}</span><span>{s.covers}{s.note ? `${/[.!?]$/.test(s.covers ?? "") ? "" : "."} ${s.note}` : ""}</span></li>))}</ul>
@@ -395,7 +432,7 @@ function Sources({ f, st }: Ctx) {
       {f.bases && <div className="fl-bases" role="group" aria-label="What each source label means">{(["nse", "nsdl", "manual"] as const).map((k) => f.bases?.[k] && <p key={k}><b>{f.bases[k].label}</b>: {f.bases[k].basis}</p>)}</div>}
       <Reconcile f={f} />
       <ol className="fl-method">
-        <li><b>Net</b> is buy minus sell as published, in ₹ crore, for the cash market. Figures are provisional, end-of-day and can be revised.</li>
+        <li><b>Net</b> is buy minus sell as published, in ₹ Cr, for the cash market. Figures are provisional, end-of-day and can be revised.</li>
         <li><b>FII/FPI</b> are foreign portfolio investors; <b>DII</b> are domestic institutions (mutual funds, insurers, banks and similar).</li>
         <li><b>Cumulative lines</b> add up daily nets from the first session in the range. <b>The 20-session average</b> is the mean of the latest 20 nets.</li>
         <li><b>Calendar colours</b> scale to each side's 92nd-percentile day. <b>Percentiles</b> compare a day with every session in our data.</li>

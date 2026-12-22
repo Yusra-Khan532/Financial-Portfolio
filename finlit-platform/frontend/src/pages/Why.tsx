@@ -3,12 +3,13 @@ import { WHY } from "../content/site";
 import { Icon } from "../lib/icons";
 import { Reveal } from "../components/Reveal";
 import { useDocTitle } from "../lib/title";
+import "../styles/markethead660.css";   // task #660 (37-ph1): the title is 32 px on a phone
 
 export function Why() {
   useDocTitle("Why we exist", "Many Indian investors have SIPs and stocks but no plan. Here is why we started FinLit and what we are trying to fix.");
   return (
     <>
-      <section className="pagehead"><div className="aurora" style={{ opacity: 0.6 }} /><div className="wrap"><PageArt kind="why" /><div className="eyebrow">Why we exist</div><h1 className="ui-title ui-title--marketing">Many people invest. Few have a plan.</h1><p>Here is why we started FinLit, in a few short paragraphs.</p></div></section>
+      <section className="pagehead mh660"><div className="aurora" style={{ opacity: 0.6 }} /><div className="wrap"><PageArt kind="why" /><div className="eyebrow">Why we exist</div><h1 className="ui-title ui-title--marketing">Many people invest. Few have a plan.</h1><p>Here is why we started FinLit, in a few short paragraphs.</p></div></section>
       <section className="sec" style={{ paddingTop: 16 }}><div className="wrap">
         <Reveal><div className="hp-story">{WHY.story.map((t) => <p key={t}>{t}</p>)}</div></Reveal>
       </div></section>

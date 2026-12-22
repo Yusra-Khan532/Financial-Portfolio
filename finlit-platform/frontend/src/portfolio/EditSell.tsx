@@ -34,21 +34,23 @@ function Win({ title, sub, logo, wide, onClose, children, first = "input, select
 }
 
 // ------------------------------------------------------------------------------------------------ Edit
-export function EditWindow({ p, symbol, title, name, onClose, onRemove }: { p: LotsProps; symbol: string; title: string; name: string; onClose: () => void; onRemove: (pf: string | "all") => void }) {
+export function EditWindow({ p, symbol, title, name, onClose, onRemove, removeFirst = false }: { p: LotsProps; symbol: string; title: string; name: string; onClose: () => void; onRemove: (pf: string | "all") => void;
+  /** task #660 (03-ab3): opened from a row's "Remove": the remove step straight away; Cancel closes it */ removeFirst?: boolean }) {
   const rows = rowsOf(p.holdings, symbol, p.cur), a = aggOf(p.holdings, symbol, p.cur);
   const buys = rows.filter((r) => !r.sale), sales = rows.filter((r) => r.sale);
   const target = p.cur !== "all" ? p.cur : a && a.pfs.length === 1 ? a.pfs[0] : p.goTo;
-  const [confirm, setConfirm] = useState(false);
+  const [confirm, setConfirm] = useState(removeFirst);
   const [wrong, setWrong] = useState<Record<string, string>>({});   // task #660 (03-g1): what is wrong with a typed quantity or price, by buy
   // a share with no buys opens with one empty row (pack): the first "Add a buy" fills its name-only line
   const opened = useRef(false);
-  useEffect(() => { if (!opened.current && !buys.length) { opened.current = true; p.add(symbol, target, "buy"); } }, []);   // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!removeFirst && !opened.current && !buys.length) { opened.current = true; p.add(symbol, target, "buy"); } }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const where = p.cur === "all" ? (p.nPortfolios > 1 ? "all your portfolios" : p.pfName(DEFAULT_PF)) : p.pfName(p.cur);
   const left = a?.qty ?? 0;
   const summary = a && a.nBuys ? `${plural(left, "share")} · ${a.avg != null ? `Average ${inr(a.avg, 2)}` : "Add the buy prices for an average"} · ${a.invested != null ? `Invested ${inr(a.invested)}` : "Invested not known yet"}` : "No buys yet.";
-  if (confirm) return <Win key="remove" title={`Remove ${title}?`} onClose={() => setConfirm(false)}>
+  const back = () => (removeFirst ? onClose() : setConfirm(false));
+  if (confirm) return <Win key="remove" title={`Remove ${title}?`} onClose={back}>
     <p className="acc-dlg-p">{name} leaves {where}, and its buys and sales there are deleted. You can add it again later.</p>
-    <div className="acc-dlg-b"><button type="button" onClick={() => setConfirm(false)}>Cancel</button><button type="button" className="go" onClick={() => { onRemove(p.cur); onClose(); }}>Remove</button></div>
+    <div className="acc-dlg-b"><button type="button" onClick={back}>Cancel</button><button type="button" className="go" onClick={() => { onRemove(p.cur); onClose(); }}>Remove</button></div>
   </Win>;
   return <Win key="edit" wide first={'input[aria-label^="Quantity"]'} title={<>Edit {title} <small>{name}</small></>} logo={<CoLogo symbol={symbol} name={name} size={30} />} onClose={onClose}
     sub="Each buy with its date, quantity and price. Changes are saved as you type.">

@@ -89,6 +89,35 @@ export function headOf(a: Pick<Fired, "title" | "symbol">): string {
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
+/** Task #748 rework (17 Dec, point 11; pack 02 and the preview): an industry move reads "Now <state>" with "Rank n of N industries" under it.
+ *  Read from the Sector Rotation notice (backend rotation_alerts.message): "… moved from <a> to <b>" / "… climbed|fell n places in 4 weeks",
+ *  the rank from "(rank n of N)" or "now rank n of N" in its text. Null when the notice is not one of those. */
+export function indMove(a: Pick<Fired, "title" | "body">): { line: string; now: string | null; rank: number | null; of: number | null } | null {
+  const t = `${a.title} ${a.body}`;
+  const r = /rank (\d+) of (\d+)/i.exec(t), rank = r ? +r[1] : null, of = r ? +r[2] : null;
+  const m = /moved from (.+?) to (.+?)$/i.exec(a.title.trim());
+  if (m) return { line: `Now ${m[2]}`, now: m[2], rank, of };
+  const c = /\b(climbed|fell) (\d+) places? in (\d+) weeks/i.exec(a.title);
+  if (c) return { line: `${c[1].charAt(0).toUpperCase()}${c[1].slice(1)} ${c[2]} places in ${c[3]} weeks`, now: null, rank, of };
+  return null;
+}
+/** "Rank 2 of 37 industries" (null without a rank). */
+export const rankLine = (x: { rank: number | null; of: number | null } | null) => (x?.rank != null && x.of != null ? `Rank ${x.rank} of ${x.of} industries` : null);
+
+/** The quarter a results alert reports, as the pack names it ("Sep quarter"): the latest quarter end (Mar, Jun, Sep, Dec) before the alert's
+ *  day in India. Listed companies file within 45 days of a quarter (60 for March), so a result arriving after a quarter end is that quarter's. */
+export function quarterOf(at: string): string {
+  const d = new Date(new Date(at).getTime() + 5.5 * 3600_000);
+  const y = d.getUTCFullYear();
+  const ends = [[y, 11], [y, 8], [y, 5], [y, 2], [y - 1, 11]] as const;
+  const day = d.toISOString().slice(0, 10);
+  for (const [yy, mm] of ends) {
+    const last = new Date(Date.UTC(yy, mm + 1, 0)).toISOString().slice(0, 10);
+    if (last < day) return `${["Mar", "Jun", "Sep", "Dec"][(mm + 1) / 3 - 1]} quarter`;
+  }
+  return "Latest quarter";
+}
+
 export type AOrder = "held" | "new";
 /** Biggest holding: the value held, largest first, then newest; Newest: by date. */
 export function orderGroups(g: readonly AGroup[], order: AOrder, held: ReadonlyMap<string, number>): AGroup[] {

@@ -35,3 +35,5 @@
 @media (max-width: 760px) {
   .ia-tw { display: none; } .ia-cards { display: grid; }
 }
+/* Task #660 part R (27-5): a sort heading of Every IPO is a 40px tap target with the same look (a negative margin takes the extra height back) */
+.ia-t thead th button { display: inline-flex; align-items: center; min-height: 40px; margin-block: -12px; }

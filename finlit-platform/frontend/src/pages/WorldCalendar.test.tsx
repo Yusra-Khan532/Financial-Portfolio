@@ -191,3 +191,23 @@ describe("Economic calendar (Part 8)", () => {
     expect(await screen.findByText(/Administrators only: members see this page once the Global Desk switch is on/)).toBeTruthy();
   });
 });
+
+// Task #660 part R, signed-in views checked with fixtures (the desk answers 403 desk_closed to members): 24-d2 (the Policy meetings and PMI tiles size
+// to their own content, so the shorter one has no empty space) and 24-ph2 (the phone card: time and country on one small line, Actual / Forecast /
+// Prior side by side, the source on one line; the country chips one sideways row).
+describe("task #660 R: the calendar's tiles and phone cards", () => {
+  it("24-d2 / 24-ph2: the tiles are not stretched and the phone card rule is the compact one", async () => {
+    const { readFileSync } = await import("node:fs"); const { resolve } = await import("node:path");
+    const c = readFileSync(resolve(process.cwd(), "src/styles/world-calendar.css"), "utf8");
+    expect(c).toMatch(/\.wdc-tiles \{ align-items: start; \}/);
+    const phone = c.slice(c.lastIndexOf("@media (max-width: 759px)"));
+    expect(phone).toMatch(/\.wdc-t \.wdc-c-time, \.wdc-t \.wdc-c-cty \{ order: -2;/);
+    expect(phone).toMatch(/\.wdc-t \.wdc-c-time::before, \.wdc-t \.wdc-c-cty::before \{ display: none; \}/);
+    expect(phone).toMatch(/\.wdc-f-row\[aria-label="Countries"\] \{ flex-wrap: nowrap; overflow-x: auto;/);
+    show();
+    const pol = (await screen.findByRole("heading", { name: "Policy meetings" })).closest("section")!;
+    expect(pol.parentElement!.className).toBe("wdc-tiles");
+    const row = document.querySelector("table.wdc-t tbody tr")!;
+    expect(row.querySelector("td.wdc-c-time")!.getAttribute("data-l")).toBe("Time (IST)");   // the label is still there for screen readers and the desktop table
+  });
+});

@@ -6,6 +6,7 @@
 // Describes; never advises: "Worth a look" and "Routine" are a sorting aid from the filing type.
 import { headline, isoMinus, shortName, tidyTitle, type FeedItem } from "../lib/feed";
 import { dateFormat } from "../lib/format";
+import { toneKey } from "../newsSentiments/tone";
 import { GROUPS, MEANS, QUIZ_BANK, TONES, TOPIC_MEANS, TOPICS, type GroupId, type TopicKey } from "./content";
 
 export type Level = "key" | "std" | "rtn";
@@ -71,22 +72,25 @@ const ROUTINE_CAT = /^(esop\/esos\/esps|trading plan under pit|insider trading \
 const ROUTINE_TEXT = /\besops?\b|\besos\b|\besps\b|employee stock option|stock options?\b|restricted stock units?|trading plan|book closure/i;
 const KEY_CAT = /orders?\b|contracts?\b|acquisition|tie ?up|credit rating|buy ?back|preferential issue|disruption|strikes?\b|litigation|action\(s\) (?:taken|initiated)|demise|commencement of (?:commercial )?(?:production|operations)|insolvency|^integrated filing\W{0,3}financials?$|^financial results?$/i;
 const KEY_TEXT = /(?:resign\w*|cessation).{0,80}(?:chief financial officer|\bcfo\b)|(?:chief financial officer|\bcfo\b).{0,40}(?:resign\w*|cessation)|rbi penalty|penalty.{0,40}\brbi\b|\bbonus\b|managing director|buy ?back|fire incident|financial results/i;
-const NOT_KEY_CAT = /^clarification\W{0,3}financial results?$/i;
+const NOT_KEY_CAT = /^(?:reply to )?clarification\W{0,3}financial results?$/i;   // task #752: a company's reply to the exchange too (the pack's sample #135)
 
-/** The level (DATA-CONTRACT "Level rules"): a `routine` band always wins; then the categories and words that make a filing worth a look; then
- *  the routine categories and words, and a headline with no detail; everything else is a standard filing. */
-export function levelOf(cat: string, orig: string, band: string | null | undefined): Level {
-  if (band === "routine") return "rtn";
+/** The level (DATA-CONTRACT "Level rules"; task #752 F-11): a routine filing always is; then the categories and words that make a filing worth a
+ *  look, or wording that leans (the site's one tone scale, tone.ts); then the routine categories and words, and a headline with no detail;
+ *  everything else is a standard filing. The server counts with the same rule (finlit/filings_desk.py level_of; levelCases752.json). */
+export function levelOf(cat: string, orig: string, tone: Tone, routine: boolean): Level {
+  if (routine) return "rtn";
   const c = cat.trim();
-  if (!NOT_KEY_CAT.test(c) && (KEY_CAT.test(c) || band === "positive" || band === "clearly_positive" || band === "negative" || KEY_TEXT.test(orig))) return "key";
+  if (!NOT_KEY_CAT.test(c) && (KEY_CAT.test(c) || tone === "pos" || tone === "neg" || KEY_TEXT.test(orig))) return "key";
   if (ROUTINE_CAT.test(c) || ROUTINE_TEXT.test(orig) || noDetail(orig, c)) return "rtn";
   return "std";
 }
 
-/** The tone chip (DATA-CONTRACT `tone`): negative → Neutral–negative; positive or clearly positive → Neutral–positive; neutral → Neutral; a routine
- *  band or no score yet → none. */
-export function toneOf(band: string | null | undefined): Tone {
-  return band === "negative" ? "neg" : band === "positive" || band === "clearly_positive" ? "pos" : band === "neutral" ? "neu" : "";
+/** The tone chip (task #752 F-11): the site's one tone scale (newsSentiments/tone.ts toneKey, ±0.25) on the score; a routine filing or one with
+ *  no score yet → none. News & filings used to read the bands (±0.1) and lost "clearly negative" altogether. */
+export function toneOf(s: FeedItem["sentiment"] | null | undefined): Tone {
+  if (!s || s.band === "routine" || s.score === null || s.score === undefined) return "";
+  const k = toneKey(s.score);
+  return k === "none" ? "" : k;
 }
 
 /** The plain headline (DATA-CONTRACT "Plain headline rules"); otherwise the cleaned title (lib/feed headline, the site's one rule). */
@@ -108,9 +112,9 @@ export function plainOf(e: Pick<FeedItem, "title" | "category">, orig: string): 
 export function filingOf(e: FeedItem, days: Day[]): Filing | null {
   const d = days.findIndex((x) => x.iso === e.date);
   if (d < 0) return null;
-  const cat = (e.category || "").trim(), orig = origOf(e), tp = topicOf(e.topic), band = e.sentiment?.band ?? null;
+  const cat = (e.category || "").trim(), orig = origOf(e), tp = topicOf(e.topic), tone = toneOf(e.sentiment);
   return { id: e.id, d, date: e.date, sym: e.symbol || null, co: shortName(e.company || e.symbol || "") || "A listed company", t: plainOf(e, orig), orig, tp, g: groupOf(tp),
-    cat: cat || "Not given by the exchange", tone: toneOf(band), lv: levelOf(cat, orig, band), res: e.kind === "result", link: e.link || null };
+    cat: cat || "Not given by the exchange", tone, lv: levelOf(cat, orig, tone, e.sentiment?.band === "routine"), res: e.kind === "result", link: e.link || null };
 }
 
 // ------------------------------------------------------------------------------------------------ words and numbers

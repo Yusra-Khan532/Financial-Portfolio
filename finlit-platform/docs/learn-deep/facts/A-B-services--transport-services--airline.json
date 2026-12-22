@@ -1,0 +1,1879 @@
+{
+ "doc_id": "A-B-services--transport-services--airline",
+ "industry": "Transport Services",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T04:28:38+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Airline",
+  "column": "basic_industry",
+  "value": "Airline",
+  "industry": "Transport Services",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-services--transport-services--airline",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "airindiagroup",
+    "name": "Air India Group (Air India Ltd and Air India Express Ltd)",
+    "cin": null,
+    "basic_industry": "Airline",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Tata group",
+    "what": "The Tata group's full-service airline Air India and its low-cost arm Air India Express, which DGCA reports together as the Air India Group.",
+    "aliases": [
+     "Air India",
+     "Air India Express",
+     "Air India Group"
+    ],
+    "site": null
+   },
+   {
+    "key": "akasa",
+    "name": "SNV Aviation Pvt Ltd (Akasa Air)",
+    "cin": null,
+    "basic_industry": "Airline",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A low-cost airline that began flying on 7 Aug 2022, owned by the Jhunjhunwala and Dube families with Premji Invest, Claypond Capital and 360 ONE funds.",
+    "aliases": [
+     "Akasa Air",
+     "Akasa",
+     "SNV Aviation"
+    ],
+    "site": null
+   },
+   {
+    "key": "allianceair",
+    "name": "Alliance Air Aviation Ltd",
+    "cin": null,
+    "basic_industry": "Airline",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India",
+    "what": "A government-owned regional airline flying ATR turboprops to smaller towns, many of them on regional connectivity routes.",
+    "aliases": [
+     "Alliance Air"
+    ],
+    "site": "allianceair.in"
+   },
+   {
+    "key": "fly91",
+    "name": "Fly91",
+    "cin": null,
+    "basic_industry": "Airline",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A regional airline that DGCA lists among the scheduled domestic airlines.",
+    "aliases": [
+     "Fly91"
+    ],
+    "site": null
+   },
+   {
+    "key": "starair",
+    "name": "Star Air",
+    "cin": null,
+    "basic_industry": "Airline",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A regional airline that DGCA lists among the scheduled domestic airlines.",
+    "aliases": [
+     "Star Air"
+    ],
+    "site": null
+   },
+   {
+    "key": "indiaone",
+    "name": "IndiaOne Air",
+    "cin": null,
+    "basic_industry": "Airline",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A small regional airline that DGCA lists among the scheduled domestic airlines.",
+    "aliases": [
+     "IndiaOne Air",
+     "Indiaone Air"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "allianceair",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.45,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Pax Carried 0.45 32.63 8.93 88.05 1.39 0.75 0.02 0.73",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "allianceair",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.3,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.3 24.5 6.7 66.2 1.0 0.6 0.0 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "allianceair",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Jan-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 5.49,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "TOTAL Pax Carried 5.49 347.02 76.32 880.87 33.49 4.92 0.16 8.21",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "allianceair",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Jan-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.4,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.4 25.6 5.6 64.9 2.5 0.4 0.01 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "allianceair",
+    "measure": "load_factor",
+    "label": "Passenger load factor",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 63.0,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 17,
+    "quote": "Oct 63.0 79.6 87.1 79.9 80.5 79.9 60.5 73.9",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "airindiagroup",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 32.63,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Pax Carried 0.45 32.63 8.93 88.05 1.39 0.75 0.02 0.73",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "airindiagroup",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 24.5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.3 24.5 6.7 66.2 1.0 0.6 0.0 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "airindiagroup",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Jan-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 347.02,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "TOTAL Pax Carried 5.49 347.02 76.32 880.87 33.49 4.92 0.16 8.21",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "airindiagroup",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Jan-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 25.6,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.4 25.6 5.6 64.9 2.5 0.4 0.01 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "airindiagroup",
+    "measure": "load_factor",
+    "label": "Passenger load factor",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 79.6,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 17,
+    "quote": "Oct 63.0 79.6 87.1 79.9 80.5 79.9 60.5 73.9",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "akasa",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 8.93,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Pax Carried 0.45 32.63 8.93 88.05 1.39 0.75 0.02 0.73",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "akasa",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 6.7,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.3 24.5 6.7 66.2 1.0 0.6 0.0 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "akasa",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Jan-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 76.32,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "TOTAL Pax Carried 5.49 347.02 76.32 880.87 33.49 4.92 0.16 8.21",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "akasa",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Jan-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 5.6,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.4 25.6 5.6 64.9 2.5 0.4 0.01 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "akasa",
+    "measure": "load_factor",
+    "label": "Passenger load factor",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 87.1,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 17,
+    "quote": "Oct 63.0 79.6 87.1 79.9 80.5 79.9 60.5 73.9",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "fly91",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.75,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Pax Carried 0.45 32.63 8.93 88.05 1.39 0.75 0.02 0.73",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "fly91",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.6,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.3 24.5 6.7 66.2 1.0 0.6 0.0 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "fly91",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Jan-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 4.92,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "TOTAL Pax Carried 5.49 347.02 76.32 880.87 33.49 4.92 0.16 8.21",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "fly91",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Jan-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.4,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.4 25.6 5.6 64.9 2.5 0.4 0.01 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "fly91",
+    "measure": "load_factor",
+    "label": "Passenger load factor",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 79.9,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 17,
+    "quote": "Oct 63.0 79.6 87.1 79.9 80.5 79.9 60.5 73.9",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "indiaone",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.02,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Pax Carried 0.45 32.63 8.93 88.05 1.39 0.75 0.02 0.73",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "indiaone",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Jan-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.16,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "TOTAL Pax Carried 5.49 347.02 76.32 880.87 33.49 4.92 0.16 8.21",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "indiaone",
+    "measure": "load_factor",
+    "label": "Passenger load factor",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 60.5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 17,
+    "quote": "Oct 63.0 79.6 87.1 79.9 80.5 79.9 60.5 73.9",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "starair",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.73,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Pax Carried 0.45 32.63 8.93 88.05 1.39 0.75 0.02 0.73",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "starair",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.6,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.3 24.5 6.7 66.2 1.0 0.6 0.0 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "starair",
+    "measure": "passengers",
+    "label": "Domestic passengers carried",
+    "period": "Jan-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 8.21,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "TOTAL Pax Carried 5.49 347.02 76.32 880.87 33.49 4.92 0.16 8.21",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "starair",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Jan-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.6,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.4 25.6 5.6 64.9 2.5 0.4 0.01 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "starair",
+    "measure": "load_factor",
+    "label": "Passenger load factor",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 73.9,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 17,
+    "quote": "Oct 63.0 79.6 87.1 79.9 80.5 79.9 60.5 73.9",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "airindiagroup",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 26.8,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.4 26.8 5.6 65.4 0.6 0.5 0.0 0.7",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "akasa",
+    "measure": "market_share",
+    "label": "Share of domestic passengers",
+    "period": "Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 5.6,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.4 26.8 5.6 65.4 0.6 0.5 0.0 0.7",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "airindiagroup",
+    "measure": "cancellation_rate",
+    "label": "Flights cancelled",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.75,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 2,
+    "quote": "Spice Jet 18.00 Indiaone Air 6.99 Alliance Air 4.01 Star Air 1.89 Fly91 1.41 Air India Group 0.75 Indigo 0.40 Akasa Air 0.13",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "akasa",
+    "measure": "cancellation_rate",
+    "label": "Flights cancelled",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 0.13,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 2,
+    "quote": "Spice Jet 18.00 Indiaone Air 6.99 Alliance Air 4.01 Star Air 1.89 Fly91 1.41 Air India Group 0.75 Indigo 0.40 Akasa Air 0.13",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "allianceair",
+    "measure": "cancellation_rate",
+    "label": "Flights cancelled",
+    "period": "Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 4.01,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 2,
+    "quote": "Spice Jet 18.00 Indiaone Air 6.99 Alliance Air 4.01 Star Air 1.89 Fly91 1.41 Air India Group 0.75 Indigo 0.40 Akasa Air 0.13",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "company": "akasa",
+    "measure": "operating_income",
+    "label": "Consolidated operating income",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 6167.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517",
+    "page": 4,
+    "quote": "Operating income 4,582.7 6,167.9"
+   },
+   {
+    "company": "akasa",
+    "measure": "operating_income",
+    "label": "Consolidated operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4582.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517",
+    "page": 4,
+    "quote": "Operating income 4,582.7 6,167.9"
+   },
+   {
+    "company": "akasa",
+    "measure": "net_profit",
+    "label": "Consolidated profit after tax",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -2716.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517",
+    "page": 4,
+    "quote": "PAT -1,983.5 -2,716.0"
+   },
+   {
+    "company": "akasa",
+    "measure": "net_profit",
+    "label": "Consolidated profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -1983.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517",
+    "page": 4,
+    "quote": "PAT -1,983.5 -2,716.0"
+   },
+   {
+    "company": "akasa",
+    "measure": "op_margin",
+    "label": "Operating profit before depreciation, interest and tax over operating income (OPBDIT/OI)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -25.6,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517",
+    "page": 4,
+    "quote": "OPBDIT/OI -23.0% -25.6%"
+   },
+   {
+    "company": "akasa",
+    "measure": "fleet",
+    "label": "Leased aircraft in the fleet",
+    "period": "as of 31 Aug 2026",
+    "period_end": "2026-08-31",
+    "value": 43,
+    "unit": "aircraft",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517",
+    "page": 4,
+    "quote": "As of August 31, 2026, Akasa Air had a fleet of 43 leased aircraft."
+   },
+   {
+    "company": "akasa",
+    "measure": "order_book",
+    "label": "Aircraft on order",
+    "period": "as of 31 Aug 2026",
+    "period_end": "2026-08-31",
+    "value": 183,
+    "unit": "aircraft",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517",
+    "page": 2,
+    "quote": "currently operates 43 aircraft, with an order book of 183 additional aircraft as of August 31, 2026."
+   },
+   {
+    "company": "akasa",
+    "measure": "eclgs",
+    "label": "Bank lines sanctioned under the Emergency Credit Line Guarantee Scheme (ECLGS)",
+    "period": "H1 FY27",
+    "period_end": "2026-09-30",
+    "value": 740,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517",
+    "page": 2,
+    "quote": "the sanction of Rs. 740 crore bank lines under the ECLGS scheme in H1 FY2027"
+   },
+   {
+    "company": "akasa",
+    "measure": "fuel_share",
+    "label": "Fuel costs as a share of expenses (lower end of the range ICRA gives)",
+    "period": "FY27 to date",
+    "period_end": "2026-09-10",
+    "value": 35,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517",
+    "page": 3,
+    "quote": "Fuel costs account for 35-40% of its expenses"
+   },
+   {
+    "company": "akasa",
+    "measure": "fuel_share",
+    "label": "Fuel costs as a share of expenses (upper end of the range ICRA gives)",
+    "period": "FY27 to date",
+    "period_end": "2026-09-10",
+    "value": 40,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517",
+    "page": 3,
+    "quote": "Fuel costs account for 35-40% of its expenses"
+   },
+   {
+    "company": "akasa",
+    "measure": "destinations",
+    "label": "Destinations served",
+    "period": "Sep 2026",
+    "period_end": "2026-09-10",
+    "value": 33,
+    "unit": "destinations",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145517",
+    "page": 4,
+    "quote": "The airline currently covers 33 destinations, comprising 26 domestic and seven international locations."
+   },
+   {
+    "company": "allianceair",
+    "measure": "total_income",
+    "label": "Total revenue (operating revenue and other income)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 821.35,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://plone.allianceair.in/allianceair/en/assets/mgt-7/annual-report-for-financial-year-2024-25.pdf",
+    "page": 11,
+    "quote": "The total revenue earned during the financial year 2024-25 was Rs.821.35 Crore as against Rs. 962.55 Crore in the financial year 2023-24."
+   },
+   {
+    "company": "allianceair",
+    "measure": "net_profit",
+    "label": "Net profit after tax and comprehensive income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -682.8,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://plone.allianceair.in/allianceair/en/assets/mgt-7/annual-report-for-financial-year-2024-25.pdf",
+    "page": 11,
+    "quote": "Net Profit/(Loss) for the year after tax & (682.80) (621.90)"
+   },
+   {
+    "company": "allianceair",
+    "measure": "total_expenses",
+    "label": "Total expenses",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1504.29,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://plone.allianceair.in/allianceair/en/assets/mgt-7/annual-report-for-financial-year-2024-25.pdf",
+    "page": 11,
+    "quote": "The total expenditure has been decreased to Rs. 1504.29 Crore in the financial year 2024-25 from Rs. 1585.91 Crore"
+   },
+   {
+    "company": "allianceair",
+    "measure": "fleet",
+    "label": "Aircraft in the fleet",
+    "period": "as of 31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 21,
+    "unit": "aircraft",
+    "source_kind": "annual_report",
+    "link": "https://plone.allianceair.in/allianceair/en/assets/mgt-7/annual-report-for-financial-year-2024-25.pdf",
+    "page": 8,
+    "quote": "Our fleet of 21 aircraft comprising 18 ATR 72-600, 2 ATR 42-600,"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "domestic_passengers",
+    "label": "Passengers carried by domestic airlines",
+    "period": "Jan-Oct 2026",
+    "value": 1356.48,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 1,
+    "quote": "Passengers carried by domestic airlines during January - October 2026 were 1356.48 lakhs as against 1373.97 lakhs during the corresponding period of the previous year thereby registering an annual growth of -1.27 % and monthly growth of -5.22 %.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "domestic_passengers_growth",
+    "label": "Growth in passengers carried, Jan-Oct 2026 on Jan-Oct 2025",
+    "period": "Jan-Oct 2026",
+    "value": -1.27,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 1,
+    "quote": "thereby registering an annual growth of -1.27 % and monthly growth of -5.22 %.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "domestic_passengers",
+    "label": "Passengers carried by domestic airlines, Oct 2025 (the year-earlier month)",
+    "period": "Oct 2025",
+    "value": 140.28,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 1,
+    "quote": "140.28       132.96",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "cancellation_rate",
+    "label": "Cancellation rate of scheduled domestic airlines",
+    "period": "Oct 2026",
+    "value": 0.84,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 2,
+    "quote": "The overall cancellation rate of scheduled domestic airlines for the month of October 2026 has been 0.84 %.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "passengers",
+    "label": "Domestic passengers carried: IndiGo (listed)",
+    "period": "Oct 2026",
+    "value": 88.05,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Pax Carried 0.45 32.63 8.93 88.05 1.39 0.75 0.02 0.73",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "market_share",
+    "label": "Share of domestic passengers: IndiGo (listed)",
+    "period": "Oct 2026",
+    "value": 66.2,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.3 24.5 6.7 66.2 1.0 0.6 0.0 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "passengers",
+    "label": "Domestic passengers carried: IndiGo (listed)",
+    "period": "Jan-Oct 2026",
+    "value": 880.87,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "TOTAL Pax Carried 5.49 347.02 76.32 880.87 33.49 4.92 0.16 8.21",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "market_share",
+    "label": "Share of domestic passengers: IndiGo (listed)",
+    "period": "Jan-Oct 2026",
+    "value": 64.9,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.4 25.6 5.6 64.9 2.5 0.4 0.01 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "load_factor",
+    "label": "Passenger load factor: IndiGo (listed)",
+    "period": "Oct 2026",
+    "value": 79.9,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 17,
+    "quote": "Oct 63.0 79.6 87.1 79.9 80.5 79.9 60.5 73.9",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "passengers",
+    "label": "Domestic passengers carried: SpiceJet (listed)",
+    "period": "Oct 2026",
+    "value": 1.39,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Pax Carried 0.45 32.63 8.93 88.05 1.39 0.75 0.02 0.73",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "market_share",
+    "label": "Share of domestic passengers: SpiceJet (listed)",
+    "period": "Oct 2026",
+    "value": 1.0,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.3 24.5 6.7 66.2 1.0 0.6 0.0 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "passengers",
+    "label": "Domestic passengers carried: SpiceJet (listed)",
+    "period": "Jan-Oct 2026",
+    "value": 33.49,
+    "unit": "lakh passengers",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "TOTAL Pax Carried 5.49 347.02 76.32 880.87 33.49 4.92 0.16 8.21",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "market_share",
+    "label": "Share of domestic passengers: SpiceJet (listed)",
+    "period": "Jan-Oct 2026",
+    "value": 2.5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 3,
+    "quote": "Market Share 0.4 25.6 5.6 64.9 2.5 0.4 0.01 0.6",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "load_factor",
+    "label": "Passenger load factor: SpiceJet (listed)",
+    "period": "Oct 2026",
+    "value": 80.5,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 17,
+    "quote": "Oct 63.0 79.6 87.1 79.9 80.5 79.9 60.5 73.9",
+    "note": "Columns of the source table, in order: Alliance Air, Air India Group, Akasa Air, Indigo, Spice Jet, Fly91, Indiaone Air, Star Air.",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "cancellation_rate",
+    "label": "Flights cancelled: SpiceJet (listed)",
+    "period": "Oct 2026",
+    "value": 18.0,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 2,
+    "quote": "Spice Jet 18.00 Indiaone Air 6.99 Alliance Air 4.01",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   },
+   {
+    "measure": "cancellation_rate",
+    "label": "Flights cancelled: IndiGo (listed)",
+    "period": "Oct 2026",
+    "value": 0.4,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.dgca.gov.in/digigov-portal/?page=259/4184/servicename",
+    "page": 2,
+    "quote": "Air India Group 0.75 Indigo 0.40 Akasa Air 0.13",
+    "file": "DGCA, Data and Reports > Air Traffic > Monthly Statistics: 'traffic Data Oct 26.pdf' (served from DGCA's file store public-prd-dgca.s3.ap-south-1.amazonaws.com)"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 4,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 218168,
+  "total_value_text": "2,18,168",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 13.2,
+  "median_pb": 24.0,
+  "median_roe": -26.9,
+  "median_roce": -3.4,
+  "median_operating_margin": -1.9,
+  "median_sales_cagr": 27.1,
+  "median_profit_cagr": 7.0,
+  "median_return_1y": -17.3,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": null,
+  "with_pe_ttm": 0,
+  "rose_1y": 2,
+  "fell_1y": 2,
+  "with_return_1y": 4,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 1,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    18672.9,
+    23618.8,
+    22565.9,
+    24714.8,
+    23452.1
+   ],
+   "net_profit": [
+    -2587.9,
+    538.7,
+    -2541.9,
+    -249.4,
+    -1905.1
+   ],
+   "revenue_text": [
+    "18,673",
+    "23,619",
+    "22,566",
+    "24,715",
+    "23,452"
+   ],
+   "net_profit_text": [
+    "−2,588",
+    "539",
+    "−2,542",
+    "−249",
+    "−1,905"
+   ],
+   "revenue_yoy_pct": 25.6,
+   "revenue_qoq_pct": -5.1,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": null,
+   "op_margin_pct": [
+    3.1,
+    22.8,
+    3.6,
+    13.3,
+    8.1
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 2
+ },
+ "companies": [
+  {
+   "symbol": "INDIGO",
+   "isin": "INE646L01027",
+   "name": "InterGlobe Aviation Ltd",
+   "market_cap": 215845.04,
+   "pe": null,
+   "pb": 44.22,
+   "roe": -82.13,
+   "roce": 2.22,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.46,
+   "sales_cagr": 42.15,
+   "profit_cagr": -16.25,
+   "operating_margin": 4.22,
+   "return_1y": 9.12,
+   "ret_3m": 13.46,
+   "ret_6m": 11.38,
+   "pct_from_high": 4.19,
+   "sector": "Airline",
+   "market_cap_text": "2,15,845",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Services",
+   "nse_industry": "Transport Services",
+   "basic_industry": "Airline",
+   "ttm_net_profit": -4102.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 98.9
+  },
+  {
+   "symbol": "500285",
+   "isin": null,
+   "name": "Spicejet Ltd",
+   "market_cap": 1223.93,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -28.91,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -1.81,
+   "profit_cagr": 11.93,
+   "operating_margin": -30.09,
+   "return_1y": -76.65,
+   "ret_3m": -14.7,
+   "ret_6m": -33.97,
+   "pct_from_high": 74.77,
+   "sector": "Airline",
+   "market_cap_text": "1,224",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Services",
+   "nse_industry": "Transport Services",
+   "basic_industry": "Airline",
+   "ttm_net_profit": -1809.49,
+   "ttm_quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "FLYSBS",
+   "isin": "INE0VCK01011",
+   "name": "FlySBS Aviation Ltd",
+   "market_cap": 943.05,
+   "pe": 13.21,
+   "pb": 3.73,
+   "roe": 28.26,
+   "roce": 38.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 72.76,
+   "profit_cagr": 132.42,
+   "operating_margin": 27.01,
+   "return_1y": 7.56,
+   "ret_3m": -18.71,
+   "ret_6m": 7.1,
+   "pct_from_high": 24.3,
+   "sector": "Services",
+   "market_cap_text": "943",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Services",
+   "nse_industry": "Transport Services",
+   "basic_industry": "Airline",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "GLOBALVECT",
+   "isin": "INE792H01019",
+   "name": "Global Vectra Helicorp Ltd",
+   "market_cap": 156.1,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -9.1,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 12.04,
+   "profit_cagr": 1.98,
+   "operating_margin": -8.0,
+   "return_1y": -42.1,
+   "ret_3m": -15.26,
+   "ret_6m": -31.75,
+   "pct_from_high": 50.42,
+   "sector": "Airline",
+   "market_cap_text": "156",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Services",
+   "nse_industry": "Transport Services",
+   "basic_industry": "Airline",
+   "ttm_net_profit": -55.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "INDIGO",
+   "name": "InterGlobe Aviation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    18555.3,
+    23471.9,
+    22438.4,
+    24584.1,
+    23363.8
+   ],
+   "operating_profit": [
+    579.5,
+    5367.4,
+    810.0,
+    3267.1,
+    1907.4
+   ],
+   "net_profit": [
+    -2581.7,
+    549.8,
+    -2536.3,
+    -237.6,
+    -1878.6
+   ],
+   "other_income": [
+    1044.2,
+    1068.7,
+    1392.3,
+    1030.0,
+    948.1
+   ],
+   "total_income": [
+    19599.5,
+    24540.6,
+    23830.7,
+    25614.1,
+    24311.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.9,
+   "revenue_qoq_pct": -5.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    3.1,
+    22.9,
+    3.6,
+    13.3,
+    8.2
+   ],
+   "revenue_text": [
+    "18,555",
+    "23,472",
+    "22,438",
+    "24,584",
+    "23,364"
+   ],
+   "net_profit_text": [
+    "−2,582",
+    "550",
+    "−2,536",
+    "−238",
+    "−1,879"
+   ],
+   "other_income_text": [
+    "1,044",
+    "1,069",
+    "1,392",
+    "1,030",
+    "948"
+   ],
+   "total_income_text": [
+    "19,600",
+    "24,541",
+    "23,831",
+    "25,614",
+    "24,312"
+   ],
+   "total_income_yoy_pct": 24.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    25931,
+    54446,
+    68904,
+    80803,
+    84962
+   ],
+   "net_profit_yearly": [
+    -6162,
+    -306,
+    8172,
+    7258,
+    -2392
+   ],
+   "operating_profit_yearly": [
+    547,
+    6495,
+    16318,
+    18058,
+    11983
+   ],
+   "op_margin_yearly_pct": [
+    2.1,
+    11.9,
+    23.7,
+    22.3,
+    14.1
+   ],
+   "revenue_cagr_4y_pct": 34.5,
+   "ttm_net_profit": -4102.7,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "500285",
+   "name": "Spicejet Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+   ],
+   "revenue": [
+    1465.6,
+    1120.2,
+    792.4,
+    1408.3,
+    1398.2
+   ],
+   "operating_profit": [
+    73.0,
+    -81.9,
+    -435.4,
+    -180.8,
+    -639.1
+   ],
+   "net_profit": [
+    341.7,
+    -233.8,
+    -621.3,
+    -261.4,
+    -693.0
+   ],
+   "other_income": [
+    492.5,
+    80.8,
+    42.9,
+    137.0,
+    189.6
+   ],
+   "total_income": [
+    1958.0,
+    1201.0,
+    835.3,
+    1545.3,
+    1587.8
+   ],
+   "latest_quarter": "Mar 2026",
+   "revenue_yoy_pct": -4.6,
+   "revenue_qoq_pct": -0.7,
+   "net_profit_yoy_pct": -302.8,
+   "op_margin_pct": [
+    5.0,
+    -7.3,
+    -54.9,
+    -12.8,
+    -45.7
+   ],
+   "revenue_text": [
+    "1,466",
+    "1,120",
+    "792",
+    "1,408",
+    "1,398"
+   ],
+   "net_profit_text": [
+    "342",
+    "−234",
+    "−621",
+    "−261",
+    "−693"
+   ],
+   "other_income_text": [
+    "492",
+    "81",
+    "43",
+    "137",
+    "190"
+   ],
+   "total_income_text": [
+    "1,958",
+    "1,201",
+    "835",
+    "1,545",
+    "1,588"
+   ],
+   "total_income_yoy_pct": -18.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6604,
+    8874,
+    7085,
+    5326,
+    4719
+   ],
+   "net_profit_yearly": [
+    -1744,
+    -1513,
+    -423,
+    62,
+    -1809
+   ],
+   "operating_profit_yearly": [
+    -917,
+    -1006,
+    -644,
+    -441,
+    -1337
+   ],
+   "op_margin_yearly_pct": [
+    -13.9,
+    -11.3,
+    -9.1,
+    -8.3,
+    -28.3
+   ],
+   "revenue_cagr_4y_pct": -8.1,
+   "ttm_net_profit": -1809.49,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "FLYSBS",
+   "name": "FlySBS Aviation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GLOBALVECT",
+   "name": "Global Vectra Helicorp Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    117.6,
+    146.9,
+    127.5,
+    130.7,
+    88.3
+   ],
+   "operating_profit": [
+    6.0,
+    13.5,
+    -8.2,
+    11.6,
+    -7.3
+   ],
+   "net_profit": [
+    -6.2,
+    -11.1,
+    -5.6,
+    -11.8,
+    -26.5
+   ],
+   "other_income": [
+    14.3,
+    1.4,
+    37.8,
+    6.1,
+    2.6
+   ],
+   "total_income": [
+    131.9,
+    148.4,
+    165.3,
+    136.8,
+    90.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -24.9,
+   "revenue_qoq_pct": -32.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    5.1,
+    9.2,
+    -6.5,
+    8.9,
+    -8.3
+   ],
+   "revenue_text": [
+    "118",
+    "147",
+    "128",
+    "131",
+    "88"
+   ],
+   "net_profit_text": [
+    "−6",
+    "−11",
+    "−6",
+    "−12",
+    "−26"
+   ],
+   "other_income_text": [
+    "14",
+    "1",
+    "38",
+    "6",
+    "3"
+   ],
+   "total_income_text": [
+    "132",
+    "148",
+    "165",
+    "137",
+    "91"
+   ],
+   "total_income_yoy_pct": -31.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    332,
+    411,
+    503,
+    542,
+    521
+   ],
+   "net_profit_yearly": [
+    -5,
+    -17,
+    1,
+    -1,
+    -32
+   ],
+   "operating_profit_yearly": [
+    46,
+    41,
+    86,
+    55,
+    21
+   ],
+   "op_margin_yearly_pct": [
+    13.7,
+    10.1,
+    17.1,
+    10.1,
+    3.9
+   ],
+   "revenue_cagr_4y_pct": 11.9,
+   "ttm_net_profit": -55.03,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "4 listed companies; FinLit covers 1, worth ₹2.21 lakh Cr. IndiGo's revenue rose 26% in Jul–Sep 2026, but it lost ₹1,879 Cr as fuel costs rose 67%. FinLit shows no P/E and is up 15% in a year.",
+     "text": "Companies 4 1 with full data Total market value ₹2.21 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 – 0 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median 1-year move +15.3% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "IndiGo lost ₹1,879 Cr in Jul–Sep 2026 as fuel costs rose 67%, though revenue grew 25.9%; jet fuel was cut 17% on 1 Dec.",
+     "text": "29 Oct IndiGo : revenue ₹23,364 Cr (+25.9%); net loss ₹1,879 Cr against ₹2,582 Cr a year earlier; fuel costs +67.2% to ₹9,967 Cr; capacity i 40.8 billion seat-km (−1%). 29 Oct IndiGo said it cut capacity and managed fares to offset fuel and a weaker rupee, and expects early single-digit capacity growth in Oct–Dec. 30 Nov Domestic passengers were 132.96 lakh in October (−5.2%); IndiGo's share rose to 66.2%. DGCA 1 Dec Jet fuel for domestic flights was cut 17% to ₹1,15,009 a kilolitre in Delhi, after four monthly increases. PPAC"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Airlines carrying passengers and cargo; on the stock market this is mainly IndiGo.",
+     "text": "IndiGo (InterGlobe Aviation) is India's largest airline, with about two-thirds of domestic passengers. Air India and Air India Express (Tata group) and Akasa Air are unlisted; SpiceJet is listed but now small. Airlines' biggest costs are jet fuel and aircraft leases, both linked to the dollar, so a weaker rupee brings a foreign-exchange loss i . Who does what Company What it does InterGlobe Aviation IndiGo, India's largest airline"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "IndiGo is the only company here with FinLit data, so the table below sets out its main figures for Jul–Sep 2026.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Airlines InterGlobe Aviation ₹2.21 lakh Cr +25.9% Loss ₹1,879 Cr Loss Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. IndiGo in numbers Measure Jul–Sep 2026 Change What it shows Reported Revenue ₹23,364 Cr +25.9% Fares up, capacity down 29 Oct Net result Loss ₹1,879 Cr Loss ₹2,582 Cr a year earlier Fuel and the rupee 29 Oct Fuel costs ₹9,967 Cr +67.2% The biggest cost 29 Oct Capacity (ASK) i 40.8 billion −1% Capacity cut 29 Oct Domestic market share 66.2% 65.4% in September October, DGCA 30 Nov Sources: IndiGo results, Jul–Sep 2026, on NSE ; DGCA ."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Domestic air passengers fell 5.2% in October 2026 to 132.96 lakh; IndiGo's share rose to 66.2%.",
+     "text": "Measure Latest Period What it tells you Domestic passengers 132.96 lakh (−5.2%) Oct 2026 Air travel demand IndiGo share 66.2% Oct 2026 65.4% in September Air India group share 24.5% Oct 2026 26.8% in September Jet fuel, domestic, Delhi ₹1,15,009 per kl (−17%) From 1 Dec 2026 From ₹1,38,588 in November IndiGo capacity i −1% Jul–Sep 2026 Seats flown Sources: DGCA , October 2026 traffic data; PPAC and oil companies' price notice, 1 Dec 2026; IndiGo."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Airlines earn fares and cargo revenue on seats flown; fuel, leases and the rupee decide whether they make a profit. Operating margin was 8.2% against 3.1%.",
+     "text": "Capacity and load. Seats flown ( ASK i ) and the share filled. Fares. Revenue per passenger-kilometre. Fuel. IndiGo's fuel bill rose 67.2% in Jul–Sep 2026. Rupee. Lease and maintenance obligations are owed in dollars, so a weaker rupee brings a foreign-exchange loss i ."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an airline",
+     "lead": "Read capacity, fares and fuel together, and separate currency losses from the business result.",
+     "text": "Check What it tells you ASK i Capacity Load factor Share of seats sold Yield Fare per passenger-km Cost per seat-km excluding fuel Cost control Result excluding foreign exchange i Business result before currency moves FinLit shows no P/E here."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 0.9% below its high and moved +13.5% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 1 of 1 11 Dec 2026 Median from 52-week high −0.9% Latest price Median 3-month move +13.5% Weekly closes Value-weighted 3 months +13.5% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can fares keep up with fuel and the rupee? IndiGo's revenue rose 25.9%, but its fuel costs rose 67.2%.",
+     "text": "Supporting Pressuring Fares up, capacity cut Fuel +67.2% Jet fuel cut 17% on 1 Dec Weaker rupee Market share up to 66.2% Passengers −5.2% in October What would answer it: fuel costs and fares in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 25.9%. Profit grew at 0 of 1; the median company's sales grew 25.9%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +25.9% ₹23,364 Cr combined Operating profit +229.1% Margin 8.2% (was 3.1%) Net profit – ₹0 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY InterGlobe Aviation ₹23,364 Cr +25.9% +229.1% 8.2% ₹−1,879 Cr Loss FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "InterGlobe Aviation is the largest at ₹2.21 lakh Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year InterGlobe Aviation IndiGo, India's largest airline 2,20,999 – -82.1% +25.9% +15.3% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 19.9% (−8.55 pts in a year) and domestic institutions 33.3% (+8.65 pts); promoters hold 41.6%.",
+     "text": "Foreign institutions 19.9% −8.55 pts in a year Domestic institutions 33.3% +8.65 pts in a year Promoters 41.6% −0.02 pts in a year Company Promoter Change Foreign Change Domestic Change InterGlobe Aviation 41.56% −0.02 pts 19.89% −8.55 pts 33.31% +8.65 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "DGCA regulates safety and operations; the government sets aviation policy and oil companies price jet fuel monthly.",
+     "text": "Rule What it does Source Safety and operations Licensing, crew duty rules, traffic data. DGCA Aviation policy Regional connectivity (UDAN) and airports. Ministry of Civil Aviation Airport charges Set for major airports by the regulator. AERA Jet fuel prices Revised monthly by state oil companies. PPAC"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Fuel prices, the rupee, weaker demand and aircraft availability would show first.",
+     "text": "Risk The number that would show it early Fuel prices Fuel cost per seat-km Rupee Foreign-exchange losses Demand Passengers and load factor Aircraft availability Grounded planes"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 4 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did IndiGo lose money in Jul–Sep 2026? Fuel costs rose 67.2% and the rupee weakened; higher fares only partly offset them. How big is IndiGo's market share? 66.2% of domestic passengers in October 2026, up from 65.4% in September (DGCA). What happened to jet fuel prices? They were cut 17% on 1 Dec 2026, after four monthly increases."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "DGCA : domestic traffic, October 2026 PPAC : jet fuel prices Ministry of Civil Aviation IndiGo, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +25.9%. Source: FinLit. IndiGo. Revenue +25.9%; loss ₹1,879 Cr. Source: IndiGo. Traffic. October passengers −5.2%. Source: DGCA. Fuel. Jet fuel −17% on 1 Dec. Source: oil companies. Valuation. No P/E in FinLit; median one-year return +15.3%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +25.9%, operating profit +229.1% on a year earlier, across 1 companies; operating margin 8.2% against 3.1%.",
+     "text": "Revenue ₹23,364 Cr +25.9% YoY Operating profit ₹1,907 Cr +229.1% YoY Operating margin 8.2% was 3.1% Net profit ₹0 Cr Profit grew at 0 of 1 Year on year In a loss 1 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −5.0% and operating profit −41.6%. FinLit quarterly results data. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year InterGlobe Aviation 2,20,999 – 43.57× 15.8× -82.1% 2.2% 0.46 14.1% 42.1% +15.3% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹84,962 Cr of annual revenue. InterGlobe Aviation sells the most (100%).",
+     "text": "IndiGo carries about two-thirds of domestic passengers and the Air India group about a quarter (24.5% in October); Akasa Air and SpiceJet share most of the rest. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr InterGlobe Aviation 84,962 100.0% −2,392 -2.8% 2.2% 42.1% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 25.9%: fares, fuel and the rupee drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Fares Pricing Revenue +25.9% on 1% less capacity Fuel Jet fuel prices −17% on 1 Dec Rupee Dollar costs Foreign-exchange losses Demand Passengers −5.2% in October"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "IndiGo expects early single-digit capacity growth in Oct–Dec, after cutting capacity 1% in Jul–Sep.",
+     "text": "Company What management said When IndiGo Revenue ₹23,364 Cr (+25.9%); loss ₹1,879 Cr; fuel costs +67.2%; capacity −1%; early single-digit capacity growth expected in Oct–Dec. Results, 29 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Few companies here have a P/E, median P/B 43.57×, median EV/EBITDA 15.8×. Lowest P/B: InterGlobe Aviation (43.57×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield InterGlobe Aviation – 43.57× 15.8× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 19.9% (−8.55 pts in a year) and domestic institutions 33.3% (+8.65 pts); promoters hold 41.6%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change InterGlobe Aviation 41.56% −0.02 pts 19.89% −8.55 pts 33.31% +8.65 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; InterGlobe Aviation holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year InterGlobe Aviation 2,20,999 100.0% ₹84,962 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +13.5%; over a year +15.3%, against +15.3% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high InterGlobe Aviation +4.8% +13.5% +15.3% −0.9% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "InterGlobe Aviation ₹2,20,999 Cr IndiGo, India's largest airline Jul–Sep 2026: revenue ₹23,364 Cr ( +25.9% ), operating profit ₹1,907 Cr ( +229.1% ), net profit ₹−1,879 Cr. P/E –, ROE -82.1%, debt/equity 0.46, 1 year +15.3% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Fuel prices, the rupee, weaker demand and aircraft availability would show first.",
+     "text": "Risk Most exposed Why Fuel prices Companies here Fuel cost per seat-km Rupee Companies here Foreign-exchange losses Demand Companies here Passengers and load factor Aircraft availability Companies here Grounded planes"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Cheaper jet fuel from December helps; demand and the rupee are the swing factors.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Domestic Market share 66.2% Passengers falling Load factor International New routes Competition Yield Costs Jet fuel −17% Rupee Cost per seat-km Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: November traffic data in mid-to-late December; jet fuel prices on 1 Jan; results by 14 Feb 2027.",
+     "text": "Late Dec 2026 November traffic · DGCA Passengers and share. Fri 1 Jan 2027 Jet fuel price · Oil companies Fuel cost. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did IndiGo lose money in Jul–Sep 2026? Fuel costs rose 67.2% and the rupee weakened; higher fares only partly offset them. How big is IndiGo's market share? 66.2% of domestic passengers in October 2026, up from 65.4% in September (DGCA). What happened to jet fuel prices? They were cut 17% on 1 Dec 2026, after four monthly increases."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "ASK Available seat kilometres: seats flown multiplied by distance. The standard measure of an airline's capacity. Foreign-exchange loss A loss when the rupee weakens, because aircraft leases and maintenance obligations are owed in dollars."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources DGCA : domestic traffic, October 2026 PPAC : jet fuel prices Ministry of Civil Aviation IndiGo, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

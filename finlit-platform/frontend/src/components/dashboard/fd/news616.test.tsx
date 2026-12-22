@@ -49,6 +49,8 @@ vi.mock("../../../lib/api", async (orig) => {
   return { ...real, apiGet: async (url: string) => {
     calls.push(url);
     if (url.startsWith("/api/ipos")) return { ipos: IPOS };
+    // task #748 (18 Dec, point 3): the results calendar names companies by symbol; the universe gives their names (ANSALAPI → Ansal Properties & Infrastructure)
+    if (url === "/api/screener/universe") return { rows: [{ symbol: "TCS", name: "Tata Consultancy Services Ltd" }, { symbol: "HAMPTON", name: "Hampton Sky Realty Ltd" }, { symbol: "ANSALAPI", name: "Ansal Properties & Infrastructure Ltd" }] };
     const fin = /^\/api\/stocks\/([^/]+)\/financials/.exec(url);
     if (fin) { if (!FIN[fin[1]]) throw new Error("none"); return FIN[fin[1]]; }
     if (url.startsWith("/api/feed?kind=result")) return { items: url.includes("&symbol=") ? MINE_RES : MKT_RES };
@@ -115,14 +117,17 @@ describe("04 News, results and IPOs (task #748 P3: the Dashboard developer pack 
     expect([...grid.querySelectorAll(":scope > section")].map((x) => x.getAttribute("aria-label"))).toEqual(["Results this week", "IPO open now", "Latest filings"]);
     expect(read("components/dashboard/fd/fd.css")).toMatch(/\.fd \.fd-nw \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); gap: 16px; align-items: stretch; \}/);
     for (const x of grid.querySelectorAll(":scope > section")) { expect(x.querySelector(".fd-wi svg")).not.toBeNull(); expect(x.querySelector(".fd-wgo")).not.toBeNull(); }
-    await screen.findAllByText("RELIANCE");
+    await screen.findAllByText("Reliance Industries");
   });
   it("Your stocks: board meetings due first, then results filed, with the profit pill; 3 rows; the count in the title", async () => {
     draw("mine");
     const p = panel("Results this week");
     await within(p).findByText("+40.6%");
-    expect(names(p)).toEqual(["TCS", "TCS", "RELIANCE"]);
-    expect(lis(p)[0].textContent).toBe("TCSBoard meets on results11 Dec");
+    // task #748 (team, 18 Dec, point 3): the company name first without Ltd, the code on the small line, the full name on hover
+    await within(p).findByText("TCS · Board meets on results");
+    expect(names(p)).toEqual(["Tata Consultancy Services", "Tata Consultancy Services", "Reliance Industries"]);
+    expect(lis(p)[0].textContent).toBe("Tata Consultancy ServicesTCS · Board meets on results11 Dec");
+    expect(lis(p)[0].querySelector("b")!.getAttribute("title")).toBe("Tata Consultancy Services Ltd");
     expect(within(p).getByText("−10.0%").className).toMatch(/fd-loss/);
     expect(within(p).getByText("+40.6%").className).toMatch(/fd-gain/);
     expect(p.querySelector(".fd-nn")!.textContent).toBe("3");
@@ -132,7 +137,8 @@ describe("04 News, results and IPOs (task #748 P3: the Dashboard developer pack 
     draw("market");
     const p = panel("Results this week");
     await waitForCount(p, "4");
-    expect(names(p)).toEqual(["HAMPTON", "Sva India Ltd", "Ikoma Technologies Ltd"]);
+    await within(p).findByText("Hampton Sky Realty");
+    expect(names(p)).toEqual(["Hampton Sky Realty", "Sva India", "Ikoma Technologies"]);   // a calendar code is named; a BSE-only name loses its Ltd
     expect(within(p).getByText("Today").className).toMatch(/fd-hot/);
     fireEvent.click(within(p).getByRole("button", { name: "See all 4" }));
     const d = screen.getByRole("dialog", { name: "Results this week" });
@@ -144,8 +150,8 @@ describe("04 News, results and IPOs (task #748 P3: the Dashboard developer pack 
     const late: WeekData = { ...WEEK, market: calRows([{ date: "2026-12-07", n: 1, names: ["PASTCO"], due: false, quarter: null }, { date: "2026-12-10", n: 1, names: ["NEXTCO"], due: true, quarter: null }]), marketN: 2 };
     draw("market", ["RELIANCE"], late);
     let p = panel("Results this week");
-    await within(p).findByText("INFY");
-    expect(names(p)).toEqual(["NEXTCO", "PASTCO", "INFY"]);
+    await within(p).findByText("Infosys");
+    expect(names(p)).toEqual(["NEXTCO", "PASTCO", "Infosys"]);   // a code the universe does not know stays a code
     expect(within(p).getByText("Board met on results · figures not filed yet")).toBeTruthy();
     cleanup();
     const keep = MKT_RES.splice(0);
@@ -158,7 +164,8 @@ describe("04 News, results and IPOs (task #748 P3: the Dashboard developer pack 
   it("IPO open now (the site says IPO, never IPOs: task #544): closing today first, then by subscription; band, size, × subscribed; the note; never a grey-market premium", async () => {
     draw("mine");
     const p = panel("IPO open now");
-    await within(p).findByText("Atomberg Technologies Ltd");
+    await within(p).findByText("Atomberg Technologies");
+    expect(within(p).getByText("Atomberg Technologies").getAttribute("title")).toBe("Atomberg Technologies Ltd");   // no Ltd; the full name on hover
     expect(within(p).getByText("Mainboard · ₹120 to ₹127 · ₹733 Cr")).toBeTruthy();
     expect(within(p).getByText("Closes today").className).toMatch(/fd-hot/);
     expect(within(p).getByText("3.42× subscribed")).toBeTruthy();
@@ -205,7 +212,7 @@ describe("04 News, results and IPOs (task #748 P3: the Dashboard developer pack 
   });
   it("describes, never advises", async () => {
     draw("market");
-    await screen.findByText("HAMPTON");
+    await screen.findByText("Hampton Sky Realty");
     expect(document.body.textContent).not.toMatch(/\b(buy|sell|hold|target|best|should|recommend)\b/i);
   });
 });

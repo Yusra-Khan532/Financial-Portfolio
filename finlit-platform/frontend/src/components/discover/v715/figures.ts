@@ -5,6 +5,7 @@
 // already joined per plan; every figure here is a count or a median over those rows (a few milliseconds), so no new endpoint and no second copy of
 // plan-gated readings on the server. Describes; never advice.
 import { EVENTS, STAGES, isUp, med, type Board, type BoardTheme, type DRow, type Filing } from "../../../discovery/model";
+import { shortName } from "../../../lib/companyLabel";
 
 /** U+2212, the minus sign everywhere (04 §2). */
 export const MINUS = "−";
@@ -50,8 +51,9 @@ export function dLong(d: string | null | undefined): string {
   const m = d ? /^(\d{4})-(\d{2})-(\d{2})/.exec(d) : null;
   return m ? `${Number(m[3])} ${MON[Number(m[2]) - 1]} ${m[1]}` : "";
 }
-/** A company name as shown: without "Ltd" / "Limited". */
-export const coName = (n: string) => n.replace(/\s+(Ltd|Limited)\.?$/i, "").trim();
+/** A company name as shown: without a trailing "Ltd" / "Limited" (the page rulebook; the Dashboard's helper, lib/companyLabel shortName, #748). The full
+ *  registered name stays on hover, and search matches the full name. */
+export const coName = (n: string) => shortName(n) || n;
 /** The earnings-call topic page's slug (04 §1.2): lower case, "&" to "and", other signs to "-". */
 export const topicSlug = (label: string) => label.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -67,13 +69,23 @@ export const stageCounts = (rows: Pick<DRow, "st">[]): Stages => {
   for (const r of rows) { const i = (STAGES as readonly string[]).indexOf(r.st); c[i < 0 ? 4 : i]++; }
   return c;
 };
+/** Task #660 (11-3): a theme's name as the site writes names, in sentence case: the first word keeps its capital, the others are lower case, except
+ *  acronyms and words with a capital inside them (AI, GenAI, EV, IoT, XR, SaaS, IT, MoU) and "Industry 4.0". "Financial Services & Trading" reads
+ *  "Financial services & trading". The data keeps its names (they are keys); only what is shown changes. */
+export function themeCase(s: string): string {
+  return s.split(/(\s+)/).map((w, i) => {
+    if (i === 0 || /^\s+$/.test(w) || /^[^a-z]*$/.test(w) || /[A-Z]/.test(w.slice(1)) || /^Industry$/.test(w) && /Industry\s+4\.0/.test(s)) return w;
+    return w.charAt(0).toLowerCase() + w.slice(1);
+  }).join("");
+}
+
 /** Every theme with at least one company, in the board's names (the label is the one full name, 04 §2). */
 export function themeFigures(board: Pick<Board, "themes">, rows: DRow[]): ThemeFig[] {
   const by = new Map<string, DRow[]>();
   for (const r of rows) { const a = by.get(r.th); if (a) a.push(r); else by.set(r.th, [r]); }
   return board.themes.filter((t) => (by.get(t.name)?.length ?? 0) > 0).map((t: BoardTheme) => {
     const rs = by.get(t.name) ?? [], upN = rs.filter(isUp).length, anyLt = rs.some((r) => r.lt != null);
-    return { name: t.name, label: t.label || t.name, broad: !!t.broad, n: rs.length, also: t.also ?? 0, m3: med(rs.map((r) => r.r3m)), m1y: med(rs.map((r) => r.r1y)),
+    return { name: t.name, label: themeCase(t.label || t.name), broad: !!t.broad, n: rs.length, also: t.also ?? 0, m3: med(rs.map((r) => r.r3m)), m1y: med(rs.map((r) => r.r1y)),
       fil: t.news?.filings ?? 0, pos: t.news?.positive ?? 0, neg: t.news?.negative ?? 0, upN, up: anyLt && rs.length ? Math.round((upN * 100) / rs.length) : null,
       stages: stageCounts(rs), verify: t.verify ?? [], rows: rs };
   });
@@ -216,29 +228,29 @@ export function sectorThemeMap(rows: DRow[], figs: ThemeFig[], macros: Pick<Macr
 }
 
 // ------------------------------------------------------------------------------------------------ What changed (01 §7)
-export type EventFig = { k: string; label: string; n: number; m3: number | null; latest: Filing[]; names: string[] };
+export type EventFig = { k: string; label: string; n: number; m3: number | null; latest: Filing[]; names: string[]; full: string[] };
 export function eventFigures(board: Pick<Board, "efil">, rows: DRow[]): EventFig[] {
   return EVENTS.map((e) => {
     const rs = rows.filter((r) => (r.ev[e.k] || 0) > 0), latest = (board.efil?.[e.k] ?? []).slice(0, 3);
-    const names = [...new Set((board.efil?.[e.k] ?? []).map((f) => coName(f.n)))].slice(0, 3);
-    return { k: e.k, label: e.t, n: rs.length, m3: med(rs.map((r) => r.r3m)), latest, names };
+    const full = [...new Set((board.efil?.[e.k] ?? []).map((f) => f.n))].slice(0, 3);
+    return { k: e.k, label: e.t, n: rs.length, m3: med(rs.map((r) => r.r3m)), latest, names: full.map(coName), full };
   });
 }
 
 // ------------------------------------------------------------------------------------------------ Your names (01 §3; 04 §1.2)
-export type MineBox = { theme: string; label: string; names: { s: string; n: string }[] };
+export type MineBox = { theme: string; label: string; names: { s: string; n: string; f: string }[] };
 /** For one list (portfolio or watchlist): how many are placed, in how many themes, the boxes (most names first, then A–Z) and the names not placed. */
 export function yourNames(list: string[], by: Map<string, Pick<DRow, "s" | "n" | "th">>, labelOf: (t: string) => string, nameOf: (s: string) => string) {
   const uniq = [...new Set(list)];
   const placed = uniq.filter((s) => by.has(s)), notPlaced = uniq.filter((s) => !by.has(s));
-  const m = new Map<string, { s: string; n: string }[]>();
-  for (const s of placed) { const r = by.get(s)!; const a = m.get(r.th) ?? []; a.push({ s, n: coName(r.n) }); m.set(r.th, a); }
+  const m = new Map<string, { s: string; n: string; f: string }[]>();
+  for (const s of placed) { const r = by.get(s)!; const a = m.get(r.th) ?? []; a.push({ s, n: coName(r.n), f: r.n }); m.set(r.th, a); }
   const boxes: MineBox[] = [...m].map(([theme, names]) => ({ theme, label: labelOf(theme), names })).sort((a, b) => b.names.length - a.names.length || a.label.localeCompare(b.label));
   return { total: uniq.length, placed: placed.length, themes: boxes.length, boxes, notPlaced: notPlaced.map((s) => coName(nameOf(s))) };
 }
 
 // ------------------------------------------------------------------------------------------------ jump search (01 §1, d21)
-export type JumpHit = { kind: "theme"; name: string; label: string; n: number } | { kind: "co"; s: string; n: string; theme: string };
+export type JumpHit = { kind: "theme"; name: string; label: string; n: number } | { kind: "co"; s: string; n: string; full: string; theme: string };
 /** Up to 3 themes and 5 companies whose name (or symbol) holds the words; a name or symbol that starts with them first. */
 export function jump(q: string, figs: Pick<ThemeFig, "name" | "label" | "n">[], rows: Pick<DRow, "s" | "n" | "th">[], labelOf: (t: string) => string): { themes: JumpHit[]; cos: JumpHit[] } {
   const s = q.trim().toLowerCase();
@@ -248,7 +260,7 @@ export function jump(q: string, figs: Pick<ThemeFig, "name" | "label" | "n">[], 
     .map((t): JumpHit => ({ kind: "theme", name: t.name, label: t.label, n: t.n }));
   const cos = rows.filter((r) => r.n.toLowerCase().includes(s) || r.s.toLowerCase().includes(s))
     .sort((a, b) => Number(starts(b.n) || b.s.toLowerCase().startsWith(s)) - Number(starts(a.n) || a.s.toLowerCase().startsWith(s)) || a.n.localeCompare(b.n)).slice(0, 5)
-    .map((r): JumpHit => ({ kind: "co", s: r.s, n: coName(r.n), theme: labelOf(r.th) }));
+    .map((r): JumpHit => ({ kind: "co", s: r.s, n: coName(r.n), full: r.n, theme: labelOf(r.th) }));
   return { themes, cos };
 }
 

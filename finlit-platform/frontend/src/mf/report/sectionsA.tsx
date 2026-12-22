@@ -12,6 +12,8 @@ import { fact, type Report } from "./data";
 import { figures } from "./FundReport";
 import { BAND_COLOR, Dd, Fig, HBar, Lead, LockIcon, Ring, Seg, labelBadge, labelCls, tip } from "./ui";
 import { fundBadgeParts } from "../../components/ScoreBadge";
+import { Info } from "../../components/Info";
+import { MF_TIP } from "../../lib/mfTips";
 
 /** Task #660 L (SW-15): the score reads as the badge reads it everywhere else on the site, a whole number ("59", "59 out of 100"), not "58.9";
  *  changes ("rose 0.4 points") and the parts' points keep their decimal. */
@@ -163,7 +165,7 @@ export function TrendSec({ r }: { r: Report }) {
       sub={<>{first.label !== last.label ? `The label moved from ${first.label} to ${last.label}. ` : `The label stayed ${last.label}. `}{big}</>} />
     <div className="msr-figs">
       <Fig label={`Score since ${dateIN(first.date, { day: "numeric", month: "short" })}`} value={ptsS(delta, 1)} sub={`${whole(first.final!, first.label)} to ${whole(last.final!, last.label)}`} cls={"msr-" + (toneOf(delta) || "muted")} />
-      <Fig label="Label today" value={last.label} sub={first.label !== last.label ? `was ${first.label}` : "unchanged"} cls={labelCls(last.label)} />
+      <Fig label="Label today" g={MF_TIP.label} value={last.label} sub={first.label !== last.label ? `was ${first.label}` : "unchanged"} cls={labelCls(last.label)} />
       <Fig label={last.rankOf ? `Rank of ${last.rankOf}` : "Rank"} value={last.rank ? ordinal(last.rank) : null} why="Not ranked that week." sub={first.rank ? `was ${ordinal(first.rank)}` : ""} />
     </div>
     <div className="msr-legend">{all.map((s) => {
@@ -345,7 +347,7 @@ export function CostSec({ r }: { r: Report }) {
         ? <div className="msr-panel msr-gap-rs"><span className="msr-fl">On ₹1,00,000, Regular costs about</span><b>₹{nf(gap * 1000, 0)}</b><span className="msr-fs">a year more than Direct ({pctU(gap)} of the amount). Same holdings; the Regular plan includes the distributor's commission.</span></div>
         : <div className="msr-panel msr-gap-rs"><span className="msr-fl">Regular against Direct</span><span className="msr-fs">{gap == null ? "Both plans' expense ratios are needed to show the yearly rupee gap; one is not on file." : "The two plans cost the same."}</span></div>}
     </div>
-    <h3 className="msr-h3 msr-mt">Exit load when you redeem</h3>
+    <h3 className="msr-h3 msr-mt">Exit load when you redeem<Info g={MF_TIP.exitLoad} /></h3>{/* task #660 part S (31-i3) */}
     {ex ? (<>
       <div className="msr-timeline" role="img" style={{ gridTemplateColumns: `repeat(${ex.steps.length}, minmax(0, 1fr))` }} aria-label={"Exit load: " + ex.steps.map((s) => `${s.pct ? nf(s.pct, s.pct % 1 ? 2 : 0) + " percent" : "nil"} ${stepText(s)}`).join(", ")}>
         {ex.steps.map((s, i) => <div key={i} tabIndex={0} style={{ borderColor: s.pct === 0 ? "var(--msr-pos)" : STEP_COL[Math.min(i, 2)] }} {...tip(stepText(s).replace(/^./, (c) => c.toUpperCase()), `Exit load\t${s.pct ? nf(s.pct, s.pct % 1 ? 2 : 0) + "%" : "Nil"}`, s.to != null ? `Redeemed ${s.from ? `after day ${s.from} and ` : ""}by day ${s.to}` : `Redeemed after day ${s.from}`)}>

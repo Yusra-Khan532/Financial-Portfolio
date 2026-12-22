@@ -7,3 +7,12 @@ export function personName(name?: string | null): string {
   const n = (name || "").trim().replace(/\s+/g, " ");
   return n && n === n.toLocaleLowerCase("en-IN") ? n.split(" ").map(cap).join(" ") : n;
 }
+
+/** The member's first name with a capital letter ("pranjal kumar" is "Pranjal"; the other letters stay as typed); the part of the email before the
+ *  @ when no name was given; "" when neither exists. The Dashboard's greeting and the home page's phone door both use it (task #660, 01-6). */
+export function firstName(name?: string | null, email?: string | null): string {
+  const n = (name || "").trim().split(/\s+/)[0] || "";
+  if (n) return cap(n);
+  const e = (email || "").split("@")[0].split(/[._+-]/)[0].replace(/\d+/g, "");
+  return cap(e);
+}

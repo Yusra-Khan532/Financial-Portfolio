@@ -114,13 +114,13 @@ describe("#715 themes: Free and Gold", () => {
   });
   it("a card opens its panel under its row, with the switch and the link to all its companies; a second click closes it", async () => {
     await show();
-    fireEvent.click(screen.getByRole("button", { name: "Open Defence & Aerospace" }));
+    fireEvent.click(screen.getByRole("button", { name: "Open Defence & aerospace" }));   // task #660 (11-3): theme names in sentence case
     const panel = document.querySelector('[data-d7-panel="theme"]') as HTMLElement;
     expect(panel).toBeTruthy();
     expect(within(panel).getByRole("link", { name: "See all 3 companies →" }).getAttribute("href")).toBe("/discover/companies?theme=Defence+%26+Aerospace");
     expect(panel.textContent).toContain("Industry");
     expect(panel.textContent).toContain("Macro sector");
-    fireEvent.click(screen.getByRole("button", { name: "Close Defence & Aerospace" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close Defence & aerospace" }));
     expect(document.querySelector('[data-d7-panel="theme"]')).toBeNull();
   });
   it("Gold to Free clears the Gold-only sorts", async () => {

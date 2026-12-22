@@ -47,7 +47,8 @@ describe("29 Nov pack: the top of the page", () => {
     expect([...container.querySelectorAll("#lp-cq a, #lp-cq button")].some((b) => b.textContent!.trim() === "Start free")).toBe(true);
     // task #553: the one header's Start free (computer and phone bars, the phone menu) opens the sign-up form
     expect(src("../components/header/SiteHeader.tsx").match(/to=\{DEMO \? "\/login" : "\/login\?mode=signup"\} className="flh-btn flh-free"[^>]*>Start free<\/Link>/g)).toHaveLength(2);
-    expect(src("../components/header/PhoneMenu.tsx")).toContain('<Link to="/login?mode=signup" className="flh-pm-free" onClick={close}>Start free</Link>');
+    // task #660 (GS-3): links inside the phone menu take the menu's history entry (replace), so Back after them goes to the page before
+    expect(src("../components/header/PhoneMenu.tsx")).toContain('<Link to="/login?mode=signup" replace className="flh-pm-free" onClick={close}>Start free</Link>');
     expect(src("golive.js")).toContain("a.textContent=START.label+' →';");   // task #542 item 15: a member reads "Go to dashboard" (golive542.test)
     expect(src("golive.js")).toContain("{to:'/login?mode=signup',label:'Start free'}");
     stop();

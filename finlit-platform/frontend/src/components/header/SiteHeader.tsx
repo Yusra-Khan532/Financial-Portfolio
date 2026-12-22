@@ -25,17 +25,19 @@ import { MenuPanel, OPEN_RESEARCH, panelKeys } from "./Menus";
 import { loadPlans } from "./plansMenu";
 import { MenuSections } from "./PhoneMenu";
 import { PHONE_Q, isMac, useMedia, useMenuReader, useSearchAction } from "./shared";
+import { LOCKUP_DARK, LOCKUP_LIGHT, lockupWidth } from "../brandLogo";
 
 const PREVIEW_NAME = { basic: "Free", silver: "Paid", gold: "Gold" } as const;   // task #410: the demo preview's tiers, in the new plan words
 
-/** The lockup for the theme: /brand/finlit-lockup-<theme>.svg (01-logo, byte for byte), 38 px high on a computer, 32 px on a phone.
+/** The lockup for the theme: /brand/finlit-lockup-<theme>.svg (task #900: made from the team's PNGs, its frame holding every letter, so the "s" of
+ *  "Ventures" is never cut), 38 px high on a computer, 32 px on a phone; its width follows the file's own width : height (brandLogo.ts).
  *  Task #660 (13 Dec add-on, point 4: "the header logo stays /brand/finlit-lockup-light.svg (dark wordmark on the dark header)"): both lockups are in
  *  the page and flh.css shows the one for :root[data-theme], the same switch the header's colours follow, so the two can never disagree. */
 function Logo({ phone }: { phone: boolean }) {
-  const h = phone ? 32 : 38, w = Math.round((1212 / 367) * h * 10) / 10;
+  const h = phone ? 32 : 38, w = lockupWidth(h);
   return <Link to="/" className="flh-logo" aria-label="FinLit Ventures home">
-    <img data-lockup="light" src="/brand/finlit-lockup-light.svg" alt="" width={w} height={h} decoding="async" />
-    <img data-lockup="dark" src="/brand/finlit-lockup-dark.svg" alt="" width={w} height={h} decoding="async" />
+    <img data-lockup="light" src={LOCKUP_LIGHT} alt="" width={w} height={h} decoding="async" />
+    <img data-lockup="dark" src={LOCKUP_DARK} alt="" width={w} height={h} decoding="async" />
   </Link>;
 }
 
@@ -121,6 +123,14 @@ export function SiteHeader({ onSearch }: { onSearch?: () => void }) {
     if (!intent.open) return;
     const away = (e: PointerEvent) => { if (!(e.target as Element | null)?.closest?.(".flh-m")) intent.closeAll(); };
     addEventListener("pointerdown", away); return () => removeEventListener("pointerdown", away);
+  }, [intent.open]);   // eslint-disable-line react-hooks/exhaustive-deps
+  // task #660 (SW-9, the 13 Dec v2 pack: "close on scroll"): an open menu closes once the page scrolls 24 px, so a panel never stays over the table
+  // the reader scrolled to (it stayed open while the pointer rested on the bar)
+  useEffect(() => {
+    if (!intent.open) return;
+    const y0 = scrollY;
+    const s = () => { if (Math.abs(scrollY - y0) > 24) intent.closeAll(); };
+    addEventListener("scroll", s, { passive: true }); return () => removeEventListener("scroll", s);
   }, [intent.open]);   // eslint-disable-line react-hooks/exhaustive-deps
   const onKey = (e: React.KeyboardEvent) => {   // Esc closes and returns focus to the menu's button
     if (e.key !== "Escape") return;
