@@ -37,6 +37,11 @@ class WindowRun:
     window: str
     min_age_h: float
     not_before: Optional[Tuple[int, int]] = None
+    # 22 Dec 2026 (for #899, the coordinator: a second night ingest from 27 Dec): `until`, an IST time the run must start before, for a part of a
+    # window past midnight (NIGHT with until (4, 0) is 00:00-04:00; 23:00-23:59 is after it); `from_at`, an ISO time before which the entry is
+    # not used at all (it begins by date, with no switch)
+    until: Optional[Tuple[int, int]] = None
+    from_at: Optional[str] = None
 
 
 @dataclass(frozen=True)
@@ -195,6 +200,8 @@ def _feed_check_hours_next(t: datetime) -> datetime:
 
 
 FINEDGE_ENDS = "2026-12-26T23:59:59+05:30"   # for #899: the owner, 21 Dec 2026: FinEdge access lasts until 26 Dec (Job.due_by of its capture and export)
+INGEST_SECOND_FROM = "2026-12-27T00:00:00+05:30"   # for #899: the second night ingest run begins once FinEdge's capture has ended (registry ingest_windows)
+INGEST_SECOND_UNTIL = (4, 0)                        # it starts before 04:00 IST, so the MORNING window's jobs keep their hours
 FEED_CHECK_RAISED_UNTIL = "2026-12-21T23:59:59+05:30"   # task #773: filing-feed-check ordered at 20 until then (Job.raised)
 FEED_CHECK_HOURS = TimeRule(_feed_check_hours, _feed_check_hours_next, "starts only from 16:00 to 02:00 IST and from 08:00 to 09:00, never in the "
                             "sector job's hours")
@@ -506,6 +513,10 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
     prism_workers = max(1, int(env.get("PRISM_WORKERS", 2) or 2))
     parallel = str(env.get("INGEST_PARALLEL", 2) or 2)
     night_morning = (W("NIGHT", 18), W("MORNING", 14))
+    # 22 Dec 2026 (for #899, the coordinator: the top 2,500 rotate in about 6 days at one ingest run a night): from 27 Dec 00:00 IST, once FinEdge's
+    # capture has ended and no longer holds the night, a second ingest run between 00:00 and 04:00 IST, one hour after the last one finished (the
+    # 23:00 run is capped at NIGHT_INGEST_MAX_MIN, so the second starts at about 01:30). Nothing else changes; before that date nothing changes.
+    ingest_windows = (*night_morning, W("NIGHT", 1, until=INGEST_SECOND_UNTIL, from_at=INGEST_SECOND_FROM))
     jobs = [
         # ---------------------------------------------------------------- results and calendars: light, never paused by the admin switch, never starved
         Job("results", ("refresh-results",), priority=1, max_runtime_min=20, weight_mb=60, honours_pause=False, stall_min=15, resumable=True,
@@ -665,7 +676,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="the ten flagship companies first (first start: visitors see them before the long load)"),
         # weight_mb 200 (was 450): measured weight (for #881, 21 Dec 2026): the gate's own p95 peak over its recent runs plus 10%; a heavier run raises it again by itself (p95 174 MB over 12 runs; declared 450, it ran alone above the 426 MB idle max or held the memory others needed)
         Job("ingest", ("ingest-all", "--hours", "20", *limit, "--parallel", parallel, "--max-minutes", f"{max(10.0, ingest_cap - 15):g}"), cls="bulk", priority=20, max_runtime_min=ingest_cap, weight_mb=200,
-            windows=night_morning, sla=Sla("hours", 26), resumable=True, boot=True, owns=("daily_prices",), prerequisites=("ingest-flagship",),
+            windows=ingest_windows, sla=Sla("hours", 26), resumable=True, boot=True, owns=("daily_prices",), prerequisites=("ingest-flagship",),
             what="load or reload every company's statements (resumable; one run is capped so other bulk jobs get their turn)"),
         Job("score", ("score-all", "--max-minutes", "70"), cls="bulk", priority=30, max_runtime_min=90, weight_mb=300, windows=night_morning, sla=Sla("hours", 26), resumable=True,
             boot=True, prerequisites=("ingest",), owns=("scores",), what="The retired overall score of every listed company (kept running, not shown, task #283)"),
