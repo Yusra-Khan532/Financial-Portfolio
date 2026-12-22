@@ -213,6 +213,15 @@ data may go to one, never a member's data, exactly as for the offload runners.
 - **F5. Answers from quoted sentences**: for explain / why / what changed questions that answer cards do not cover, an answer built from the best
   pieces' own sentences, each with its source and date, figures checked (B4), describe-never-advise checks as today; measured on the question
   bank against outside mode.
+  **Built (OWN-AI, 22 Dec 2026; `backend/finlit/ask/quoted.py`, the hook `ladder._quoted` in `ladder.no_model`):** with no model, the data
+  rung answers from FinLit Learn's own sentences before it lists pieces. A sentence is quoted only when it carries three in five of the
+  question's own words (at least two), every acronym the question names (SEC, UK, GDP) and one of its proper names. Each sentence is quoted
+  word for word with its source, date and link, so every figure is the source's own. A sentence that reads like advice is never quoted, and
+  neither is a site or method section, a glossary entry for a question that is not a definition, boilerplate, or a question about "this
+  company" or the member's own holdings. A company card's figure lines follow the quotes. With nothing on the subject, the ladder goes on as
+  before. The quick reads now fetch 8 pieces (`ladder.QUOTE_POOL`); the list still shows 3. Measured on the bank with every key off: 84 of
+  596 questions get a quoted answer (local store). A hand-read of 30 quoted answers found 20 good or partly good and 10 off the subject; the
+  misses come from keyword retrieval. Tests: `backend/tests/test_quoted_answers_f5.py`.
 - **F6. Our own writer**: a small open model run on free machines through the existing offload contract (GitHub Actions first, Kaggle and an
   Always Free VM as the other routes; see "Zero budget"), for batch writing first (summaries, "What changed" prose, filing articles,
   results-season rewrites (C3)) and the nightly precomputed answers, audited like every document; then a rung in the answer ladder (B7) before
