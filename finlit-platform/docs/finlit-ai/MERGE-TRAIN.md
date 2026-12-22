@@ -1,18 +1,19 @@
 # Merge train
 
-This file is written only by the merge-train helper of the FinLit AI coordinator. It names the batch of pull requests tested together on branch `claude/merge-train` (PR #2190, "[merge train: CI only, never merge]"). That pull request exists only to run CI on several PRs merged together onto current main; it is never merged.
+This file is written only by the merge-train helper of the FinLit AI coordinator. It names the batch of pull requests tested together on branch `claude/merge-train` (PR #2190, "TRAIN 5 (never merge)"). That pull request exists only to run CI on several PRs merged together; it is never merged.
 
-- Train: 1
-- Base: 53af7ff382e81f8112ebf2d30a90c3fe9588619a (origin/main)
+- Train: 5
+- Base: f88902e76b6cda730d8787b881fc859c3f88267f (TRAIN 4 head, PR #2224; fast-forwarded from train 1's 415056e)
 - In, in merge order:
-  - #2095 3c41d12a38f73c7fdc819f3c13b1c80da709b9bf
-  - #2139 741292681354a3c10155d122a6935a18b67f3f73
-  - #2120 a34359a591525209eb5f46c2a627bf0f515cc4ad
-  - #2068 45403f5e402362ea53f3e30cb451d6eeef4a719c
-  - #2101 1597e5dd8d61851f7a7cfd9106c80d3da557bdc3
-  - #2103 c2d5c9df4d4eed573a9b85d52abce6d8d30e361d
-  - #2059 3fb3d38c2ad130ecc9c558a31b705b5627d594c3
-  - #2062 d4bd8171fbdda4e494b3b46e5583b8a342df0e7e
-  - #2084 c5733be60b8dc78ff02271aa1ceca4216d774904
-  - #2055 74e07184f8cff89c25f4f44b37b97243ade98255
-- Skipped: none
+  - #2200 4baa55cfba6a1831c1f3df4d6dd4efc77f63a826
+  - #2129 d20c36b0c648f9de2707cc6413dd2a672d19821f
+  - #2186 3a795ad848d6782b9532fb4d720060bf2740b402
+  - #2063 cdbae63e98fd75f01cc39db593d8d385a8f31d9f
+  - #2046 d6ef1254eeedc1b47c8f14b325fb0b086642b854
+  - #2060 13f5125adb6f1a0e9d906542ff6556cc26555244
+  - #2066 b4a88e96f01ee549f3e6766e2e86e30fe44dd438
+  - #2067 63d54f16ec93d9f2c3b4b51ad1c4fd9b9d9db8ac
+- Skipped (merge conflict, not resolved):
+  - #2165 5fcfcc16fc3d7e866b06d97d635ccfc5717ddf3d: .github/workflows/platform-ci.yml
+  - #2198 eafb84cb2544dedcc921906bec202e9e16df771f: finlit-platform/backend/finlit/normalize/statements.py
+- Migration numbers under finlit-platform/backend: unique; this train adds none.
