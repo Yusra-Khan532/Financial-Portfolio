@@ -6,7 +6,7 @@
 
 ## What may be kept
 
-| Kept (`public, max-age=0, s-maxage=300, must-revalidate`) | Never kept (`private, no-store`) |
+| Kept (`public, max-age=0, s-maxage=300, must-revalidate`) | Never kept (`private, no-cache`) |
 |---|---|
 | Every page in `seo.PUBLIC`: home, about, plans, glossary, screener, funds, learn, blog, legal and the rest | Every request with the session cookie or an `Authorization` header, whatever the page |
 | One company, fund, ETF, IPO, glossary term, tracked superinvestor, blog post, News Journal post, Learn doc, data story, Discover page, F&O Academy lesson, company list by letter | Every address in `seo.PRIVATE`: account, login, dashboard, portfolios, watchlists, alerts, forum, console, `/world`, `/mcp` and the rest |
@@ -16,7 +16,7 @@
 
 - `/api/*`, files (any address with a dot, so also `.md` copies and `sitemap.xml`) and `/mcp` are outside the Cloudflare rule and stay as they are.
 - An address that moved for good (301) may be kept for five minutes too (`s-maxage=300`); browsers keep it as before.
-- The code is `backend/finlit/edgecache.py`. `page_cache()` decides per page. `SharedCacheGuard` wraps the whole app and has the last word: HTML for a signed-in request, or any answer that sets a cookie, never leaves as `public`.
+- The code is `backend/finlit/edgecache.py`. `page_cache()` decides per page. `SharedCacheGuard` wraps the whole app and has the last word: HTML for a signed-in request leaves as `private, no-cache`, and any answer that sets a cookie as `private, no-store`, never as `public`.
 - The tests are `backend/tests/test_edge_cache_673.py`.
 
 ## Why it is the same for everyone (checked 22 Dec 2026)
@@ -25,6 +25,13 @@
 - **Live:** 12 pages (home, about, TCS, glossary, funds, learn, blog, discover, sectors, companies/a, research/data, screener) were each asked for as a phone, as a crawler and with a made-up session cookie. The three answers were byte for byte the same on every page. The first answer's headers were checked, and none set a cookie. No real signed-in session was used.
 - **CSP:** a fixed text with no per-visitor nonce.
 - **Vary:** `Accept-Encoding, Origin`. Cloudflare looks at `Accept-Encoding` only. A page's HTML does not depend on `Origin`.
+
+## Why `private` is enough to keep a page out
+
+- Cloudflare's documentation says `private` "[i]ndicates the response message is intended for a single user, such as a browser cache, and must not be stored by a shared cache like Cloudflare or a corporate proxy" ([Cache-Control](https://developers.cloudflare.com/cache/concepts/cache-control/), read 22 Dec 2026).
+- The Edge TTL setting in the rule obeys that header: "If a cache-control header is present on the response, follow its directives. If not, skip caching entirely" ([Cache Rules settings](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/), read 22 Dec 2026).
+- `private` must stay in the header. `no-cache` alone is not enough: with Origin Cache Control on (the default on the Free plan), the same page says Cloudflare "caches and always revalidates".
+- `no-store` is not used for pages because it can switch off the browser's instant Back, and the HTML has nothing personal in it.
 
 ## After a deploy
 
@@ -59,7 +66,7 @@ RULES (follow all of them):
 PART A. BEFORE ANY CHANGE
 1. Open https://finlitventures.com/about, open the browser console and run CHECK 1:
    for (const c of ["omit","include"]) { const r = await fetch("/about", {credentials: c, cache: "no-store"}); console.log(c, r.status, r.headers.get("cf-cache-status"), r.headers.get("cache-control"), r.headers.get("age")); }
-   Expected: "omit" shows cache-control "public, max-age=0, s-maxage=300, must-revalidate"; "include" shows "private, no-store"; both show DYNAMIC. If not, stop: the website change is not live, or I am not signed in.
+   Expected: "omit" shows cache-control "public, max-age=0, s-maxage=300, must-revalidate"; "include" shows "private, no-cache"; both show DYNAMIC. If not, stop: the website change is not live, or I am not signed in.
 2. In Cloudflare open the zone finlitventures.com > Caching > Cache Rules. Write down every existing rule (name, expression, settings, order). Look at Rules > Page Rules the same way. If any existing rule covers pages of finlitventures.com, stop and show me.
 
 PART B. TRY IT ON ONE PAGE
@@ -74,7 +81,7 @@ PART B. TRY IT ON ONE PAGE
 4. STOP. Show me the whole rule and wait for my "yes". Then deploy it.
 5. Wait 30 seconds. On https://finlitventures.com/about run CHECK 1 three times, a few seconds apart. All of this must be true:
    a. "omit": MISS first (or HIT), then HIT, and cache-control still says max-age=0. If it says max-age=14400 or any other number above 0, go to UNDO.
-   b. "include" (signed in): DYNAMIC or BYPASS every time, never HIT, and cache-control "private, no-store". If it ever says HIT, go to UNDO.
+   b. "include" (signed in): DYNAMIC or BYPASS every time, never HIT, and cache-control "private, no-cache". If it ever says HIT, go to UNDO.
 
 PART C. ALL PUBLIC PAGES
 6. Edit the same rule. Change only the expression, to this one line:
@@ -85,7 +92,7 @@ FULL EXPRESSION:
    for (const p of ["/", "/stocks/TCS", "/glossary", "/funds", "/account", "/login", "/dashboard", "/about?x=1", "/api/ping"]) for (const c of ["omit","omit","include"]) { const r = await fetch(p, {credentials: c, cache: "no-store"}); console.log(p, c, r.status, r.headers.get("cf-cache-status"), r.headers.get("cache-control")); }
    Expected:
    a. "/", "/stocks/TCS", "/glossary", "/funds": the second "omit" is HIT with max-age=0; "include" is never HIT.
-   b. "/account", "/login", "/dashboard", "/about?x=1", "/api/ping": never HIT, with "omit" or "include".
+   b. "/account", "/login", "/dashboard", "/about?x=1", "/api/ping": never HIT, with "omit" or "include". The first four show cache-control "private, no-cache"; "/api/ping" shows "no-store".
    If anything differs, go to UNDO.
 9. Open https://finlitventures.com/dashboard and one company page. I am still signed in and see my own pages as before.
 

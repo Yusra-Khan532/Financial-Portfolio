@@ -1,6 +1,6 @@
 """Task #673 (launch stage L7): Cloudflare may keep a public page for five minutes, and never anything that belongs to a person or a plan.
 
-Only a page that is the same for everyone, asked for without a session cookie, says `public`. Everything else says `private, no-store`. These tests
+Only a page that is the same for everyone, asked for without a session cookie, says `public`. Every other page says `private, no-cache`. These tests
 fail if a private page, a signed-in answer or an answer that sets a cookie ever becomes storable, and if a page's lookup starts reading the visitor."""
 import ast
 import re
@@ -57,7 +57,7 @@ async def test_every_public_page_is_storable_for_a_visitor_and_the_same_for_ever
         answers = [await site.get(path, headers=h) for h in VISITORS]
         assert [a.status_code for a in answers] == [200] * 3, path
         assert len({a.text for a in answers}) == 1, path                    # phone, crawler and member: the same bytes
-        assert [a.headers["cache-control"] for a in answers] == [edgecache.SHARED, edgecache.SHARED, edgecache.NEVER], path
+        assert [a.headers["cache-control"] for a in answers] == [edgecache.SHARED, edgecache.SHARED, edgecache.PRIVATE], path
         assert all("set-cookie" not in a.headers for a in answers), path
 
 
@@ -68,12 +68,12 @@ async def test_private_pages_queries_misses_and_failed_lookups_are_never_storabl
         r = await site.get(path)
         if r.status_code == 301:                                           # an address that moved: not a page
             continue
-        assert r.headers["cache-control"] == edgecache.NEVER, path
+        assert r.headers["cache-control"] == edgecache.PRIVATE, path
 
 
 async def test_a_token_is_as_good_as_a_cookie(site):
-    assert (await site.get("/about", headers={"authorization": "Bearer x"})).headers["cache-control"] == edgecache.NEVER
-    assert (await site.get("/about", headers={"cookie": "fl_session=x"})).headers["cache-control"] == edgecache.NEVER
+    assert (await site.get("/about", headers={"authorization": "Bearer x"})).headers["cache-control"] == edgecache.PRIVATE
+    assert (await site.get("/about", headers={"cookie": "fl_session=x"})).headers["cache-control"] == edgecache.PRIVATE
 
 
 async def test_a_moved_address_is_kept_at_the_edge_no_longer_than_a_page(site):
@@ -81,12 +81,16 @@ async def test_a_moved_address_is_kept_at_the_edge_no_longer_than_a_page(site):
     assert r.status_code == 301 and r.headers["cache-control"] == "public, max-age=86400, s-maxage=300"
 
 
+def test_a_refused_page_is_private_and_still_opens_at_once_on_back():
+    assert edgecache.PRIVATE == "private, no-cache"        # private: no shared cache may store it; no-store would switch off the browser's Back copy
+
+
 def test_a_new_kind_of_page_stays_out_until_it_is_added():
     page = seo.Rendered(200, "", "", "index", "x")
     assert edgecache.page_cache({"headers": []}, "about", page) == edgecache.SHARED
-    assert edgecache.page_cache({"headers": []}, "somewhere-new/x", page) == edgecache.NEVER
+    assert edgecache.page_cache({"headers": []}, "somewhere-new/x", page) == edgecache.PRIVATE
     for p in seo.PRIVATE + seo.PRIVATE_EXACT:                               # even if its page were ever marked for indexing
-        assert edgecache.page_cache({"headers": []}, p, page) == edgecache.NEVER, p
+        assert edgecache.page_cache({"headers": []}, p, page) == edgecache.PRIVATE, p
 
 
 def test_the_session_cookie_is_the_one_looked_for():
@@ -133,8 +137,8 @@ async def test_the_guard_has_the_last_word():
         async def cc(path, **h):
             return (await c.get(path, headers=h)).headers.get_list("cache-control")
         assert await cc("/html") == ["public, max-age=60"]
-        assert await cc("/html", **MEMBER) == [edgecache.NEVER]
-        assert await cc("/cookie") == [edgecache.NEVER]
+        assert await cc("/html", **MEMBER) == [edgecache.PRIVATE]
+        assert await cc("/cookie") == [edgecache.NEVER] == ["private, no-store"]
         assert await cc("/json", **MEMBER) == ["public, max-age=60"]        # shared data, audited in #1474; a member's browser may keep it
 
 
