@@ -7,6 +7,9 @@ Task #670, launch pipeline L4, second half. Written 22 Dec 2026. **Nothing here 
 **Recommendation: yes to Mumbai at the same server size, but not now. Do it in the week the AWS account moves to the Paid plan, by mid-March 2027 at the latest.**
 
 - That date is coming anyway. The account is on AWS's Free plan, and AWS closes such an account when its credits run out or the plan ends ([AWS](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html)). The credits were estimated to last until about late March 2027, and the plan ends on 27 April 2027 (`docs/AWS-DEPLOY.md` section 10).
+- **If the date is missed,** the site goes down, but AWS keeps the content for 90 days. Moving to the Paid plan within those 90 days reopens the account; after that everything in it is deleted for good.
+- **Moving to the Paid plan early loses no credits:** what is left is used on the next bills until it expires. AWS's own pages disagree on when that is (6 or 12 months after the account was opened), so read the date in the Billing console.
+- **The move to the Paid plan cannot be undone,** and use beyond the credits is then charged ([AWS's questions and answers](https://aws.amazon.com/free/faqs/)).
 - A server of the same size costs slightly less in Mumbai. The move itself costs about $16 to $20, once.
 - Moving earlier is possible, but it uses up the credits about two weeks sooner.
 
