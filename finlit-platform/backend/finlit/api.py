@@ -28,7 +28,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from . import botlane, scorelive   # botlane (#899): a crawler's builds go to the low queue
-from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism
+from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism, provider_end
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
 from . import prism_screen
@@ -530,6 +530,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                        expose_headers=["ETag", "Server-Timing", "Retry-After"], allow_credentials=True, max_age=600)
     app.add_middleware(HealthSafeTrustedHost, allowed_hosts=settings.allowed_hosts)
     app.add_middleware(SecurityHeadersMiddleware)
+    from .edgecache import SharedCacheGuard
+    app.add_middleware(SharedCacheGuard)   # task #673: an answer that sets a cookie, or HTML for a signed-in request, never leaves as `public`
     from .crawlers import CrawlerCount
     app.add_middleware(errortrack.ServerErrors)   # task #672: every answer of 500 or more counted by route and fingerprint ("errors today", errortrack.py)
     app.add_middleware(CrawlerCount)   # task #678: AI and search crawler visits per bot per day (crawlers.py); outside the host check and limits, so refused requests count too
@@ -1165,6 +1167,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         return Response(content=content, media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie", "Server-Timing": timing})
 
     async def serve_hit(request: Request, symbol: str, statement: str, name: str, hit, started: float) -> Response:
+        if name in ("ownership", "financials"):   # task #923: shareholding (Reg 31) and results (Reg 33) due and missing after the feed ended
+            hit = provider_end.mark_hit(name, hit, provider_end.today_ist())
         if name == "summary":
             hit = await with_isin(symbol, hit)        # task #183: the answer carries the company's ISIN (meta.isin)
         if name in RETIRED_SECTIONS:

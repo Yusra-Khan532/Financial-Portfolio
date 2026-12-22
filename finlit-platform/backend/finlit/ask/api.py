@@ -1071,6 +1071,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             linked = shape.competitors(linked)                                 # task #867: never a competitor as a source
             linked = shape.one_sources(linked)                                 # task #867: one "Sources:" line, every source once
             linked = shape.one_since(linked)                                   # task #867: one "Since you last asked" line
+            linked = shape.one_date_note(linked)                               # task #867: a repeated "date not given" is said on none
+            linked = shape.no_stance_unmeasured(linked)                        # task #867: no stance when the measure could not be made
+            linked = shape.sources_line(linked, result["tools"], TOOL_TITLES)  # task #867: FinLit's reads named when no source is
             if linked != result["text"]:
                 result["text"] = linked
                 yield sse("replace", {"text": linked})
