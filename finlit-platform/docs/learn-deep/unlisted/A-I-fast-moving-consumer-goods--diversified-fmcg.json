@@ -526,5 +526,61 @@
    "quote": "sensitive to the prices of palm stearin, which accounts for 60% of the raw material requirement"
   }
  ],
- "totals": []
+ "totals": [
+  {
+   "measure": "gst_rate_personal_care",
+   "label": "GST rate on hair oil, toilet soap bars, shampoos, toothbrushes and toothpaste from 22 Sep 2025, cut from 18% or 12% (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 06:25 IST)",
+   "period": "from 22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+   "page": 1,
+   "quote": "Reduction of GST from 18% OR 12% to 5% on a host of common man items such as, hair oil, toilet soap bars, shampoos, toothbrushes, toothpaste, Bicycles, Tableware, kitchenware, other household articles, et al"
+  },
+  {
+   "measure": "gst_rate_packaged_food",
+   "label": "GST rate on almost all packaged food items from 22 Sep 2025, cut from 12% or 18% (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 06:25 IST)",
+   "period": "from 22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+   "page": 2,
+   "quote": "Reduction of GST from 12% OR 18% to 5% on almost all of the food items such as packaged namkeens, Bhujia, Sauces, Pasta, Instant Noodles, Chocolates, Coffee, Preserved Meat, Cornflakes, Butter, Ghee, etc."
+  },
+  {
+   "measure": "gst_standard_rate",
+   "label": "GST standard rate in the two-rate structure (merit rate 5%, de-merit rate 40%) (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 06:25 IST)",
+   "period": "from 22 Sep 2025",
+   "value": 18,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+   "page": 1,
+   "quote": "a 2 rate structure with a Standard Rate of 18% and a Merit Rate of 5%; a special de-merit rate of 40% for a select few goods and services"
+  },
+  {
+   "measure": "gst_demerit_rate",
+   "label": "GST de-merit rate for a select few goods (GST Council, 56th meeting, 3 Sep 2025) (read 22 Dec 2026 06:25 IST)",
+   "period": "from 22 Sep 2025",
+   "value": 40,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+   "page": 1,
+   "quote": "a 2 rate structure with a Standard Rate of 18% and a Merit Rate of 5%; a special de-merit rate of 40% for a select few goods and services"
+  },
+  {
+   "measure": "gst_rate_cigarettes",
+   "label": "GST rate on cigarettes (heading 2402) in the tobacco sector table, moved from 28% (GST Council, 56th meeting, Annexure-II; applied from the transition date) (read 22 Dec 2026 06:25 IST)",
+   "period": "approved 3 Sep 2025",
+   "value": 40,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+   "page": 53,
+   "quote": "(28% to 40%) . No. Chapter / Heading / Description of Goods Sub-heading / Tariff item 1. 2401 *Unmanufactured tobacco; tobacco refuse [othe leaves] 2. 2402 *Cigars, cheroots, cigarillos and cigarettes, of tobacco substitutes"
+  }
+ ]
 }
