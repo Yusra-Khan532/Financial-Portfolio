@@ -106,8 +106,7 @@ class Settings:
     # alone (firewall the VPS to Cloudflare's IP ranges), otherwise anyone can spoof it.
     client_ip_header: str = field(default_factory=lambda: os.getenv("CLIENT_IP_HEADER", "").lower())
     rate_limit_per_minute: int = field(default_factory=lambda: int(os.getenv("RATE_LIMIT_PER_MINUTE", "300")))
-    # Opening a stock that has no snapshot yet costs ~21 FinEdge calls; cap how many one client can trigger.
-    queue_limit_per_hour: int = field(default_factory=lambda: int(os.getenv("QUEUE_LIMIT_PER_HOUR", "30")))
+    # Opening a stock that has no snapshot yet costs ~21 provider calls: capped in total by queue_max_pending (task #916, 22 Dec 2026: no per-visitor hourly limit).
     ondemand_wait_seconds: float = field(default_factory=lambda: float(os.getenv("ONDEMAND_WAIT_SECONDS", "9")))   # how long a request for an unstored company waits for its key numbers before the page polls
     queue_max_pending: int = field(default_factory=lambda: int(os.getenv("QUEUE_MAX_PENDING", "500")))
 

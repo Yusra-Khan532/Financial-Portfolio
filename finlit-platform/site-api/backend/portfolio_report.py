@@ -368,6 +368,14 @@ async def save_portfolio_upload(file: UploadFile):
     return parsed
 
 
+FILE_KEYS = ("sourceFileName", "storedFileName", "uploadId", "fileSize")
+
+
+def public_portfolio_view(report: dict) -> dict:
+    """The report as the website shows it: everything but the details of the uploaded file, which only administrators need."""
+    return {key: value for key, value in report.items() if key not in FILE_KEYS}
+
+
 def read_current_portfolio_report():
     if not PORTFOLIO_CURRENT_JSON.is_file():
         raise HTTPException(status_code=404, detail="No uploaded portfolio report is published yet.")
