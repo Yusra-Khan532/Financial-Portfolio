@@ -1,0 +1,158 @@
+"""Task #673 (launch stage L7): Cloudflare may keep a public page for five minutes, and never anything that belongs to a person or a plan.
+
+Only a page that is the same for everyone, asked for without a session cookie, says `public`. Everything else says `private, no-store`. These tests
+fail if a private page, a signed-in answer or an answer that sets a cookie ever becomes storable, and if a page's lookup starts reading the visitor."""
+import ast
+import re
+from pathlib import Path
+from types import SimpleNamespace
+
+import httpx
+import pytest
+from fastapi import FastAPI
+from fastapi.responses import HTMLResponse, JSONResponse
+
+from finlit import asset_archive, edgecache, seo, web
+from finlit.auth.service import cookie_name
+
+ROOT = Path(__file__).resolve().parents[2]
+SHELL = '<html><head><title>x</title></head><body><div id="root"></div></body></html>'
+MEMBER = {"cookie": "a=1; __Host-fl_session=made-up"}
+VISITORS = ({"user-agent": "Mozilla/5.0 (iPhone)", "accept-language": "hi-IN", "x-forwarded-for": "192.0.2.1", "cookie": "_ga=1; theme=dark"},
+            {"user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "accept-language": "en"},
+            {"user-agent": "Mozilla/5.0 (Windows NT 10.0)", **MEMBER})
+
+
+@pytest.fixture
+def site(tmp_path, monkeypatch):
+    (tmp_path / "index.html").write_text(SHELL)
+    seo._cache.clear()
+
+    async def company(app, symbol):
+        if symbol == "BUSY":
+            raise RuntimeError("the lookup failed")
+        return ("Example Ltd", "Banks", None, None) if symbol == "EXAMPLE" else None
+
+    async def no_example(app, tid):
+        return None
+
+    monkeypatch.setattr(web.seofacts, "page", company)
+    monkeypatch.setattr("finlit.glossary_examples.for_term", no_example)
+    seo.remember("dir:all", seo.bucket([("EXAMPLE", "Example Ltd", "Banks")]), 3600.0)
+    app = FastAPI()
+    app.state.store = SimpleNamespace(pool=None, redis=None)
+    assert web.mount_frontend(app, tmp_path)
+    yield httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
+    seo._cache.clear()
+
+
+def _pages():
+    term = next(iter(seo.TERMS))
+    looked = [f"/glossary/{term}", "/stocks/EXAMPLE", "/companies/e", f"/learn/fno-academy/{seo.fno_slugs()[0]}"]
+    return ["/" + p for p in seo.PUBLIC if p != seo.DATA_STORIES] + looked
+
+
+async def test_every_public_page_is_storable_for_a_visitor_and_the_same_for_everyone(site):
+    for path in _pages():
+        answers = [await site.get(path, headers=h) for h in VISITORS]
+        assert [a.status_code for a in answers] == [200] * 3, path
+        assert len({a.text for a in answers}) == 1, path                    # phone, crawler and member: the same bytes
+        assert [a.headers["cache-control"] for a in answers] == [edgecache.SHARED, edgecache.SHARED, edgecache.NEVER], path
+        assert all("set-cookie" not in a.headers for a in answers), path
+
+
+async def test_private_pages_queries_misses_and_failed_lookups_are_never_storable(site):
+    private = ["/" + p for p in seo.PRIVATE + seo.PRIVATE_EXACT] + ["/account/plan", "/forum/x", "/world/story/1"]
+    for path in private + ["/stocks/NOSUCH", "/stocks/BUSY", "/no-such-page", "/glossary/no-such-term", "/prism/EXAMPLE", "/funds/123456/similar",
+                           "/?a=1", "/glossary?utm_source=x", "/about?token=made-up"]:
+        r = await site.get(path)
+        if r.status_code == 301:                                           # an address that moved: not a page
+            continue
+        assert r.headers["cache-control"] == edgecache.NEVER, path
+
+
+async def test_a_token_is_as_good_as_a_cookie(site):
+    assert (await site.get("/about", headers={"authorization": "Bearer x"})).headers["cache-control"] == edgecache.NEVER
+    assert (await site.get("/about", headers={"cookie": "fl_session=x"})).headers["cache-control"] == edgecache.NEVER
+
+
+async def test_a_moved_address_is_kept_at_the_edge_no_longer_than_a_page(site):
+    r = await site.get("/score-screener", follow_redirects=False)
+    assert r.status_code == 301 and r.headers["cache-control"] == "public, max-age=86400, s-maxage=300"
+
+
+def test_a_new_kind_of_page_stays_out_until_it_is_added():
+    page = seo.Rendered(200, "", "", "index", "x")
+    assert edgecache.page_cache({"headers": []}, "about", page) == edgecache.SHARED
+    assert edgecache.page_cache({"headers": []}, "somewhere-new/x", page) == edgecache.NEVER
+    for p in seo.PRIVATE + seo.PRIVATE_EXACT:                               # even if its page were ever marked for indexing
+        assert edgecache.page_cache({"headers": []}, p, page) == edgecache.NEVER, p
+
+
+def test_the_session_cookie_is_the_one_looked_for():
+    for secure in (True, False):
+        assert edgecache.SESSION_MARK.decode() in cookie_name(SimpleNamespace(cookie_secure=secure))
+
+
+def test_the_page_code_reads_nothing_about_the_visitor():
+    """The proof that a page is the same for everyone: web.py's only reads of a request are these. A new one must be looked at here first."""
+    tree = ast.parse((ROOT / "backend/finlit/web.py").read_text())
+    read = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == "request":
+            read.add(n.attr)
+    # url: the query of a redirect; headers: below; scope: edgecache.page_cache; state: the busy mark; app: the stored data
+    assert read <= {"app", "url", "headers", "state", "scope"}, read
+    src = (ROOT / "backend/finlit/web.py").read_text()
+    assert set(re.findall(r'request\.headers\.get\("([a-z-]+)"', src)) == {"user-agent", "accept-encoding"}
+    assert src.count("request.headers") == len(re.findall(r'request\.headers\.get\("', src))
+    assert src.count("request.scope") == 1
+    learn = (ROOT / "backend/finlit/learn/site.py").read_text()
+    assert set(re.findall(r"request\.(\w+)", learn)) == {"app"} and "Ctx(), record=False" in learn   # a Learn doc as a signed-out reader gets it
+
+
+async def test_the_guard_has_the_last_word():
+    app = FastAPI()
+    app.add_middleware(edgecache.SharedCacheGuard)
+
+    @app.get("/html")
+    async def html():
+        return HTMLResponse("x", headers={"Cache-Control": "public, max-age=60"})
+
+    @app.get("/cookie")
+    async def cookie():
+        r = JSONResponse({}, headers={"Cache-Control": "s-maxage=60"})
+        r.set_cookie("x", "1")
+        return r
+
+    @app.get("/json")
+    async def js():
+        return JSONResponse({}, headers={"Cache-Control": "public, max-age=60"})
+
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        async def cc(path, **h):
+            return (await c.get(path, headers=h)).headers.get_list("cache-control")
+        assert await cc("/html") == ["public, max-age=60"]
+        assert await cc("/html", **MEMBER) == [edgecache.NEVER]
+        assert await cc("/cookie") == [edgecache.NEVER]
+        assert await cc("/json", **MEMBER) == ["public, max-age=60"]        # shared data, audited in #1474; a member's browser may keep it
+
+
+def test_the_guard_is_on_the_real_app_and_caddy_does_not_contradict_the_home_page():
+    assert "app.add_middleware(SharedCacheGuard)" in (ROOT / "backend/finlit/api.py").read_text()
+    fresh = re.search(r"^\s*@fresh path (.+)$", (ROOT / "deploy/aws/Caddyfile").read_text(), re.M).group(1).split()
+    assert "/" not in fresh and "/version.json" in fresh and "/sw.js" in fresh
+
+
+def test_a_kept_page_never_outlives_its_build_files():
+    assert edgecache.EDGE_SECONDS == 300 and asset_archive.KEEP_DAYS * 86400 > 100 * edgecache.EDGE_SECONDS
+    assert "stale" not in edgecache.SHARED and "max-age=0" in edgecache.SHARED
+
+
+def test_the_cloudflare_rule_in_the_docs_says_the_same():
+    doc = (ROOT / "docs/launch-readiness/EDGE-CACHE.md").read_text()
+    full = re.search(r"FULL EXPRESSION:\n(.+)\n", doc).group(1)
+    for part in ('http.host eq "finlitventures.com"', 'not http.cookie contains "fl_session"', 'http.request.uri.query eq ""',
+                 'not starts_with(http.request.uri.path, "/api")', 'not starts_with(http.request.uri.path, "/mcp")',
+                 'not http.request.uri.path contains "."'):
+        assert part in full, part

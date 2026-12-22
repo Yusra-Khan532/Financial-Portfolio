@@ -87,6 +87,8 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
   - Next parts, one pull request each, every one shrinking `axe-baseline.json` with before/after counts: (2) the shared shell (header search, footer social links: fixes the serious finding on 14 pages); (3) home and plans; (4) SIP calculator and calculators; (5) screener, fund, ETF and company pages; then the moderate findings.
 - [ ] L6 (workspace task #672). Error tracking with no personal data, plus a daily "errors today" mail; and real-user Core Web Vitals (first-party, CSP-safe) in the admin console. The latter also measures search stage S6 on real visitors.
 - [ ] L7 (workspace task #673). Edge caching of public HTML at Cloudflare for a few minutes. Only for answers marked `public`, and only for requests without the session cookie (the 11 Dec rule).
+  - 22 Dec 2026: the site's side is built (`backend/finlit/edgecache.py`, tests `test_edge_cache_673.py`): safe public pages say `public, max-age=0, s-maxage=300, must-revalidate`, every other page `private, no-store`. Nothing is kept until the owner adds the Cloudflare rule with the one prompt in `EDGE-CACHE.md`, which also has the page lists, the proof, the times before and the undo.
+  - Open: the owner's Cloudflare step, then the times after.
 - [ ] L8 (workspace task #674). Server alerts that reach a person: memory as well as disk, by e-mail; the chrony step for the founder; and an outside monitor that really runs every few minutes.
 - [ ] L9 (workspace task #675). Data checks: 20 random companies a day against a second source; an end-to-end splits and bonuses test; "last updated" consistent on every number block.
 

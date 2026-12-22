@@ -35,6 +35,7 @@ import "./styles/luxe.css";
 import "./styles/design-system.css";
 import { installDemo } from "./lib/demo";
 import { installResilience } from "./lib/resilience";
+import { dropFreshMark } from "./lib/freshReload";
 import { installSvgTextFit } from "./lib/svgText";
 // Loaded last so these (sidebar, earnings dialog, opaque overlays) win over the page styles above. Kept apart from the style list so a team change there never collides with it.
 import "./styles/sidebar.css";
@@ -61,6 +62,7 @@ import "./styles/overlay.css";
 import "./styles/finlit-premium.css";
 import { purgeLegacy } from "./lib/persist";
 
+dropFreshMark();   // task #673: before anything reads the address
 installDemo();
 installResilience();
 installSvgTextFit();

@@ -513,6 +513,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                        expose_headers=["ETag", "Server-Timing", "Retry-After"], allow_credentials=True, max_age=600)
     app.add_middleware(HealthSafeTrustedHost, allowed_hosts=settings.allowed_hosts)
     app.add_middleware(SecurityHeadersMiddleware)
+    from .edgecache import SharedCacheGuard
+    app.add_middleware(SharedCacheGuard)   # task #673: an answer that sets a cookie, or HTML for a signed-in request, never leaves as `public`
     from .crawlers import CrawlerCount
     app.add_middleware(CrawlerCount)   # task #678: AI and search crawler visits per bot per day (crawlers.py); outside the host check and limits, so refused requests count too
     from .looplag import RequestTag
