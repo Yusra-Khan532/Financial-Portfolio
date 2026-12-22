@@ -12001,4 +12001,7 @@ main .hh>#begin {
 
 /* Change 11: the area's one-line description sits at the top of the tools column (the area list keeps a fixed height) */
 #lp-ex .lp-ex-line{margin:-2px 10px 10px;font:400 var(--fs-14)/1.45 var(--sans);color:var(--muted)}
-
+/* task #671: the Video action for a keyboard and a screen reader, right after its row: not drawn, and it takes no room (the list's 2px gap and its own 1px are taken back); its focus shows on the row's badge */
+.lp-ex-t>button.lp-vk{display:block;height:1px;min-height:0!important;margin:-3px 0 0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lp-ex-t>button:has(+.lp-vk:focus-visible) .lp-i.has{background:var(--lpg-55)!important;border-color:color-mix(in srgb,var(--gain) 60%,transparent)!important;outline:2px solid var(--focus);outline-offset:2px}
+:root[data-theme=dark] .lp-ex-t>button:has(+.lp-vk:focus-visible) .lp-i.has{background:color-mix(in srgb,var(--gain) 10%,transparent)!important}

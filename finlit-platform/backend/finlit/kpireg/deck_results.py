@@ -1,0 +1,369 @@
+"""Task #887 (UPGRADE-PLAN.md L1a, IT, Pharma and Cement; A14): the operating KPIs a company prints in its investor presentation, results
+press release or call transcript, read by rules (no model; docs/finlit-ai/NO-API.md).
+
+These industries print their KPIs outside SEBI's results table, each on its own layout: an IT company's attrition, utilisation, headcount,
+deal wins and revenue by geography; a drug maker's US and India revenue, R&D spend and ANDA counts; a cement maker's volume, capacity, EBITDA
+and realisation per tonne. So the reader looks for two shapes only, and keeps a value only when the shape is unambiguous:
+
+- a **row** under a head of periods: the nearest line above the label that holds period heads only ("Q2 FY26  Q1 FY27  Q2 FY27  YoY",
+  "Sep-25  Jun-26  Sep-26"); the row must hold exactly one figure per head; the quarter heads give the periods, the others (YoY, QoQ, H1, 9M,
+  FY) are columns read past;
+- a **single figure**: a line (or one sentence of it) holding the label and exactly one figure, for the quarter the document reports on
+  (`reports_on(filed)`, or the quarter the sentence names; a half year, nine months or year is not a quarter and is dropped). A KPI marked
+  `rows_only` (revenue by market or region, where a lone word like "India" says nothing) is taken as a single figure only from a row (the label
+  and figures only), never from a sentence.
+
+Every value is converted to the registry's unit explicitly, from the unit printed on its line, its head or the top of its page ("₹ crore",
+"US$ bn", "million tonnes", "Rs/t", "%"), with ask/kpis.unit_factor (the model reader's tested table); a value whose unit is not clear is
+dropped. It must fall in the KPI's plausible range. A consolidated figure is preferred to a standalone one; two different figures for the same
+quarter on the same basis drop both. Each value keeps its page, the line it was copied from (with its label), its period and its basis.
+Everything dropped is counted. Lines longer than MAX_LINE are not read, and every pattern here is linear (no nested repeats; a head is checked
+piece by piece after splitting on whitespace). Pure functions: no database, no network.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from datetime import date, timedelta
+from typing import Any, Dict, List, Optional, Pattern, Sequence, Tuple
+
+from ..ask.kpis import period_of, unit_factor
+from .bank_results import _label_of, tokens_pct
+
+MAX_LINE = 1500                 # characters; a longer "line" is a page the PDF did not break, never a KPI line
+HEAD_WORDS = 6                  # words without figures a head of periods may hold besides its periods ("Revenue by market (₹ crore)")
+HEAD_LOOKBACK = 30              # lines above a label searched for its head of periods
+
+
+@dataclass(frozen=True)
+class Spec:
+    kpi: str
+    label: Pattern[str]
+    unit: str                               # the registry's unit (ask/kpis.UNITS key)
+    lo: float
+    hi: float
+    skip: Optional[Pattern[str]] = None     # a line the label matches that holds another figure
+    context: Optional[Pattern[str]] = None  # words the page must hold (a geography or market split)
+    rows_only: bool = False                 # never from a sentence
+    implied: str = ""                       # the unit the label itself says ("EBITDA/t" is per tonne), used when nothing else is printed
+
+
+def _p(rx: str) -> Pattern[str]:
+    return re.compile(rx, re.I)
+
+
+# ---------------------------------------------------------------------------------------------------- the three industries' labels
+_GEO = _p(r"geograph|region|revenue\s+(?:by|mix|split|share)|by\s+market|% of revenue|revenue\s+%|market\s+mix")
+IT_SPECS: Tuple[Spec, ...] = (
+    Spec("cc_growth", _p(r"constant\s+currency|\bcc\s+(?:terms|basis|growth|revenue)|\bin\s+cc\b"), "%", -30.0, 40.0,
+         skip=_p(r"guidance|outlook|expect|target")),
+    Spec("deal_wins", _p(r"total\s+contract\s+value|\btcv\b|deal\s+wins?|order\s+book|bookings"), "usd_mn", 1.0, 60000.0,
+         skip=_p(r"guidance|pipeline|outlook|number\s+of|\bcount\b")),
+    Spec("headcount", _p(r"total\s+(?:employees|headcount|head\s*count|workforce)|\bheadcount\b|\bhead\s*count\b|employee\s+(?:strength|count|base)"
+                         r"|number\s+of\s+employees"), "count", 20.0, 1_500_000.0,
+         skip=_p(r"net\s+add|addition|reduction|hired|hiring|fresher|women|female|trainee|attrition|utili[sz]ation")),
+    Spec("attrition", _p(r"attrition"), "%", 2.0, 45.0, skip=_p(r"guidance|outlook|target")),
+    Spec("utilisation", _p(r"utili[sz]ation"), "%", 50.0, 98.0, skip=_p(r"including\s+trainees|incl\.?\s+trainees|capacity\s+utili")),
+    Spec("geo_north_america", _p(r"north\s+america|\bamericas?\b|\bu\.?s\.?a\.?\b|united\s+states"), "%", 0.5, 100.0, context=_GEO, rows_only=True,
+         skip=_p(r"latin|south\s+america")),
+    Spec("geo_europe", _p(r"\beurope\b|continental\s+europe|\bemea\b"), "%", 0.5, 100.0, context=_GEO, rows_only=True),
+    Spec("geo_india", _p(r"\bindia\b"), "%", 0.2, 100.0, context=_GEO, rows_only=True, skip=_p(r"rest\s+of|ex[-\s]india|outside")),
+)
+
+_MARKET = _p(r"revenue|sales|formulations|business|market")
+PHARMA_SPECS: Tuple[Spec, ...] = (
+    Spec("us_revenue", _p(r"\b(?:us(?!\s*\$)|usa|u\.s\.?|united\s+states|north\s+america)\b(?:\s+(?:formulations?|generics?|business|sales|revenue|market))?"),
+         "cr", 1.0, 200_000.0, context=_MARKET, rows_only=True, skip=_p(r"\bfda\b|\bdollar|exchange|growth|grew|\banda|approval|inspection")),
+    Spec("india_revenue", _p(r"\bindia\b(?:\s+(?:formulations?|branded|business|sales|revenue|market))?|domestic\s+(?:formulations?|business|sales)"),
+         "cr", 1.0, 200_000.0, context=_MARKET, rows_only=True, skip=_p(r"growth|grew|\bipm\b|rank|market\s+share|rest\s+of|ex[-\s]india")),
+    Spec("rnd_pct", _p(r"(?:r\s*&\s*d|research\s+and\s+development|research\s+&\s+development)\s*(?:expenses?|spend|investment|cost)?\s*"
+                       r"(?:as\s+(?:a\s+)?)?(?:%|percentage|per\s*cent)\s+(?:of|to)\s+(?:sales|revenue|turnover|income)"), "%", 0.2, 40.0),
+    Spec("rnd_spend", _p(r"(?:r\s*&\s*d|research\s+and\s+development|research\s+&\s+development)\s*(?:expenses?|expenditure|spend|investment|cost)"),
+         "cr", 0.5, 50_000.0, skip=_p(r"%\s+(?:of|to)|as\s+a\s+%|percentage|capitali[sz]")),
+    Spec("anda_pending", _p(r"\bandas?\b[^.\n%]{0,40}?pending|pending\s+(?:us\s*fda\s+|usfda\s+|fda\s+)?approvals?"), "count", 0.0, 3000.0,
+         skip=_p(r"approved|received|tentative|nda\b(?!s)")),
+    Spec("anda_filed", _p(r"\bandas?\s+(?:filed|filings)|cumulative\s+(?:anda|filings)|anda\s+filings?|total\s+andas?"), "count", 1.0, 3000.0,
+         skip=_p(r"pending|approved|approval|during\s+the|this\s+quarter|in\s+the\s+quarter")),
+)
+
+CEMENT_SPECS: Tuple[Spec, ...] = (
+    Spec("volume", _p(r"(?:cement\s+)?sales\s+volumes?|(?:total\s+)?volumes?\s+(?:sold|\(\s*m)|despatch(?:es)?|dispatch(?:es)?"), "mt", 0.05, 45.0,
+         skip=_p(r"growth|grew|capacity|utili[sz]ation|clinker\s+only")),
+    Spec("capacity", _p(r"(?:installed|grinding|cement)\s+capacity"), "mtpa", 0.5, 400.0, skip=_p(r"utili[sz]ation|addition|expansion|under\s+construction"
+                                                                                                 r"|planned|upcoming|commissioned\s+during")),
+    Spec("ebitda_per_tonne", _p(r"ebitda\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b"), "rs_t", -3000.0, 6000.0, implied="rs/t"),
+    Spec("realisation", _p(r"(?:net\s+)?(?:sales\s+)?reali[sz]ations?\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b|\bnsr\b|net\s+sales\s+reali[sz]ation"),
+         "rs_t", 1500.0, 15000.0, skip=_p(r"growth|grew"), implied="rs/t"),
+)
+
+# ---------------------------------------------------------------------------------------------------- heads of periods
+_Q_HEAD = re.compile(r"(?:q([1-4])|([1-4])q)\s*['’-]?\s*fy\s*['’-]?\s*(\d{2}(?:\d{2})?)", re.I)
+_MY_HEAD = re.compile(r"(mar|jun|sept|sep|dec)[a-z]*\.?\s*['’-]?\s*(20\d{2}|\d{2})(?!\d)", re.I)
+_OTHER_HEAD = re.compile(r"(?:h[12]|9m)\s*['’-]?\s*fy\s*['’-]?\s*\d{2}(?:\d{2})?|fy\s*['’-]?\s*\d{2}(?:\d{2})?|"
+                         r"(?:y\s*-?\s*o\s*-?\s*y|q\s*-?\s*o\s*-?\s*q|growth|change|chg|var(?:iance)?)(?:\s*\(?\s*%\s*\)?)?|(?<!\S)\(?%\)?(?!\S)", re.I)
+_MONTHS = {"mar": 3, "jun": 6, "sep": 9, "sept": 9, "dec": 12}
+_FILLER = re.compile(r"[a-z₹$().,/&'’:-]+", re.I)
+
+
+def _end_of(month: int, year: int) -> date:
+    return date(year + (month == 12), month % 12 + 1, 1) - timedelta(days=1)
+
+
+def _qend(q: int, fy: int) -> date:
+    month, year = {1: (6, fy - 1), 2: (9, fy - 1), 3: (12, fy - 1), 4: (3, fy)}[q]
+    return _end_of(month, year)
+
+
+def reports_on(filed: date) -> date:
+    """The quarter a document of that day reports on: the last quarter ended before it (as kpireg/service.reports_on). Pure."""
+    d = filed - timedelta(days=1)
+    for m, day in ((12, 31), (9, 30), (6, 30), (3, 31)):
+        if date(d.year, m, day) <= d:
+            return date(d.year, m, day)
+    return date(d.year - 1, 12, 31)
+
+
+def _blank(text: str, m: "re.Match[str]") -> str:
+    return text[:m.start()] + " " * (m.end() - m.start()) + text[m.end():]
+
+
+def head_columns(line: str) -> Optional[List[Optional[date]]]:
+    """A head of periods: the line's columns, in order, each a quarter end (a quarter head: "Q2 FY27", "2QFY27", "Q2'FY27", "Sep-26",
+    "Sept'26", "Sep 2026") or None (a head read past: "YoY", "QoQ %", "H1 FY27", "9M FY27", "FY26", "Growth", "%"). None when the line is not
+    a head: it must hold at least one quarter head and nothing else but at most four words without digits ("Particulars", "(₹ crore)").
+    Checked piece by piece after splitting on whitespace, so the time is linear in the line's length. Pure: tested."""
+    if not line or len(line) > MAX_LINE:
+        return None
+    cols: List[Tuple[int, Optional[date]]] = []
+    rest = line
+    for m in list(_Q_HEAD.finditer(rest)):
+        cols.append((m.start(), _qend(int(m.group(1) or m.group(2)), int(m.group(3)[-2:]) + 2000)))
+        rest = _blank(rest, m)
+    for m in list(_MY_HEAD.finditer(rest)):
+        y = int(m.group(2)) if len(m.group(2)) == 4 else 2000 + int(m.group(2))
+        cols.append((m.start(), _end_of(_MONTHS[m.group(1).lower()], y)))
+        rest = _blank(rest, m)
+    if not cols:
+        return None
+    for m in list(_OTHER_HEAD.finditer(rest)):
+        cols.append((m.start(), None))
+        rest = _blank(rest, m)
+    words = 0
+    for piece in rest.split():
+        if re.search(r"\d", piece):
+            return None                      # a figure: a row, not a head
+        words += 1
+    if words > HEAD_WORDS:
+        return None
+    return [d for _, d in sorted(cols, key=lambda t: t[0])]
+
+
+# ---------------------------------------------------------------------------------------------------- units
+_UNIT_WORDS = re.compile(
+    r"(?:₹|rs\.?|inr|us\$|usd|\$)?\s*(?:lakh\s+crore|lakh\s+cr|crores?|cr\b|lakhs?|lacs?\b|mn\b|million|bn\b|billion)(?:\s+tonnes?|\s+tons?|\s+t\b)?"
+    r"(?:\s+per\s+annum)?|mtpa|mnt\b|mn\s*t\b|lakh\s+tonnes?|'?000\s+tonnes|thousand\s+tonnes|(?:rs\.?|inr|₹)\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b|"
+    r"per\s+tonne|bps|basis\s+points|%|per\s*cent", re.I)
+
+
+def _unit_candidates(text: str) -> List[str]:
+    """The unit phrases written in a piece of text, figures taken out first ("US$ 8.6 bn" -> "us$ bn"). Pure."""
+    plain = re.sub(r"\(?-?\d[\d,]*(?:\.\d+)?\)?", " ", text or "")
+    plain = re.sub(r"\s+", " ", plain)
+    return [m.group(0).strip() for m in _UNIT_WORDS.finditer(plain) if m.group(0).strip()]
+
+
+def _factor(spec: Spec, line_units: Sequence[str], head_units: Sequence[str], pct: bool) -> Tuple[Optional[float], str]:
+    """The factor from the unit printed to the KPI's unit, or (None, why). The line's own unit first, then the head's or the page top's; a
+    figure printed with "%" is a %. Pure."""
+    if spec.unit == "%":
+        if pct or any(u in ("%", "per cent", "percent") or "%" in u for u in list(line_units) + list(head_units)):
+            return 1.0, ""
+        if any(unit_factor("%", u) is not None for u in line_units):
+            return unit_factor("%", next(u for u in line_units if unit_factor("%", u) is not None)), ""
+        return None, "unit not clear"
+    if pct:
+        return None, "unit not clear"                  # a share or a growth figure where an amount is wanted
+    for group in ((line_units,) if spec.unit == "count" else (line_units, head_units)):   # a count takes no unit from the page
+        hits = [f for f in (unit_factor(spec.unit, u) for u in group if "%" not in u) if f is not None]
+        if hits:
+            return (hits[0], "") if len(set(hits)) == 1 else (None, "unit not clear")
+        if [u for u in group if "%" not in u]:
+            return None, "unit not clear"             # a unit is printed and it is not one this KPI takes (US$ for a ₹ amount)
+    if spec.implied:
+        return float(unit_factor(spec.unit, spec.implied) or 1.0), ""
+    if spec.unit == "count":
+        return 1.0, ""
+    return None, "unit not clear"
+
+
+# ---------------------------------------------------------------------------------------------------- the reader
+def _basis(page: str) -> str:
+    top = (page or "")[:800].lower()
+    if "consolidated" in top:
+        return "consolidated"
+    if "standalone" in top:
+        return "standalone"
+    return ""
+
+
+_BASIS_WORDS = re.compile(r"voluntary|last\s+twelve\s+months|\bltm\b|annuali[sz]ed|quarterly|excluding\s+trainees|excl\.?\s+trainees|"
+                          r"q\s*-?\s*o\s*-?\s*q|sequential|y\s*-?\s*o\s*-?\s*y|year[-\s]on[-\s]year|cumulative|including\s+clinker", re.I)
+
+
+def _basis_words(line: str) -> str:
+    seen: List[str] = []
+    for m in _BASIS_WORDS.finditer(line):
+        w = re.sub(r"\s+", " ", m.group(0).lower())
+        w = {"ltm": "last twelve months", "sequential": "qoq", "year-on-year": "yoy", "year on year": "yoy"}.get(w, w)
+        w = re.sub(r"[\s-]", "", w) if w.replace(" ", "").replace("-", "") in ("qoq", "yoy") else w
+        if w not in seen:
+            seen.append(w)
+    return ", ".join(seen)
+
+
+_PERIODS = re.compile(_Q_HEAD.pattern + "|" + _OTHER_HEAD.pattern + r"|" + _MY_HEAD.pattern + r"|\b20\d{2}\b|\b\d{1,2}(?:st|nd|rd|th)?\s+"
+                      r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*", re.I)
+
+
+_QUALIFIER = re.compile(r"\([^()\d]{0,60}\)")      # "(LTM)", "(excluding trainees)", "(₹ crore)": words in brackets without a figure
+
+
+_THOUSAND = re.compile(r"(?<![\w,.])['’]?000(?=\s+(?:tonnes?|tons?|t|units?|nos)\b)", re.I)   # "('000 tonnes)": a unit, never a figure
+
+
+def _lines(page: str) -> List[str]:
+    return [ln for ln in (_THOUSAND.sub("thousand", re.sub(r"[ \t]+", " ", x)).strip() for x in (page or "").splitlines()) if ln]
+
+
+def _sentences(line: str) -> List[str]:
+    return [s for s in re.split(r"(?<=[a-z%)])\.\s+|;\s+", line) if s.strip()]
+
+
+def read_deck(pages: Sequence[Any], filed: Optional[date], specs: Sequence[Spec]) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    """The KPIs of one presentation, press release or call transcript: (values, checks). Each value: kpi, period, period_end, value, unit,
+    basis, page, quote. Pure: tested."""
+    checks: Dict[str, int] = {}
+
+    def drop(why: str) -> None:
+        checks[why] = checks.get(why, 0) + 1
+
+    own_q = reports_on(filed) if filed else None
+    got: Dict[Tuple[str, date], Dict[str, Any]] = {}
+    clash: set = set()
+
+    def keep(spec: Spec, end: date, value: float, n: int, line: str, basis: str) -> None:
+        if filed and end > filed:
+            drop(f"{spec.kpi}: a period after the document")
+            return
+        if not (spec.lo <= value <= spec.hi):
+            drop(f"{spec.kpi}: outside the plausible range")
+            return
+        words = _basis_words(line)
+        full = "; ".join(x for x in (basis, words) if x)
+        row = {"kpi": spec.kpi, "period": _label_of(end), "period_end": end, "value": round(value, 4), "unit": spec.unit, "page": n,
+               "quote": line[:300], "basis": full}
+        cur = got.get((spec.kpi, end))
+        if cur is None:
+            got[(spec.kpi, end)] = row
+        elif cur["basis"].startswith("consolidated") == basis.startswith("consolidated"):
+            if abs(cur["value"] - row["value"]) > 1e-9:
+                clash.add((spec.kpi, end))
+        elif basis.startswith("consolidated"):
+            got[(spec.kpi, end)] = row
+
+    for n, page in enumerate((str(p or "") for p in pages), 1):
+        lines = _lines(page)
+        if not lines:
+            continue
+        basis = _basis(page)
+        top_units = _unit_candidates(page[:400])
+        for i, ln in enumerate(lines):
+            if len(ln) > MAX_LINE:
+                drop("line too long")
+                continue
+            for spec in specs:
+                m = spec.label.search(ln)
+                if not m or (spec.skip and spec.skip.search(ln)):
+                    continue
+                if spec.context and not spec.context.search(page):
+                    drop(f"{spec.kpi}: no {('market' if spec.unit == 'cr' else 'geography')} heading on the page")
+                    break
+                head, head_line = None, ""
+                for j in range(i - 1, max(-1, i - 1 - HEAD_LOOKBACK), -1):
+                    head = head_columns(lines[j])
+                    if head:
+                        head_line = lines[j]
+                        break
+                after = ln[m.end():]
+                row_vals = tokens_pct(_PERIODS.sub(" ", after))
+                # a row: no figure before its label, and after it figures only (with units, and qualifiers in brackets such as "(LTM)")
+                row_form = (bool(row_vals) and not re.search(r"\d", ln[:m.start()])
+                            and not re.search(r"[a-z]{3,}", _UNIT_WORDS.sub(" ", _QUALIFIER.sub(" ", _PERIODS.sub(" ", after))), re.I))
+                line_units = _unit_candidates(ln[:m.start()] + " " + after)
+                head_units = _unit_candidates(head_line) + top_units
+                if head and row_form:
+                    quarters = [d for d in head if d is not None]
+                    if len(row_vals) == len(quarters) != len(head) and all(d is None for d in head[len(quarters):]):
+                        head = quarters             # the heads read past (YoY, QoQ) all after the quarters and left empty on this row
+                    if len(row_vals) != len(head):
+                        drop(f"{spec.kpi}: {len(row_vals)} figures for {len(head)} columns")
+                        break
+                    for end, (v, pct) in zip(head, row_vals):
+                        if end is None or v is None:
+                            continue
+                        f, why = _factor(spec, line_units, head_units, pct)
+                        if f is None:
+                            drop(f"{spec.kpi}: {why}")
+                            continue
+                        keep(spec, end, v * f, n, ln, basis)
+                    break
+                # no head of periods: one figure, for the quarter the line names or the document reports on
+                if spec.rows_only and not row_form:
+                    drop(f"{spec.kpi}: not a row")
+                    break
+                text = ln if row_form else next((s for s in _sentences(ln) if spec.label.search(s)), ln)
+                vals = row_vals if row_form else tokens_pct(_PERIODS.sub(" ", spec.label.sub(" ", text)))
+                vals = [x for x in vals if x[0] is not None]
+                if len(vals) != 1:
+                    drop(f"{spec.kpi}: {len(vals)} figures in the line")
+                    break
+                said = period_of(text)
+                if said and not re.match(r"Q[1-4] FY\d{2}$", said[0]):
+                    drop(f"{spec.kpi}: not a quarter")
+                    break
+                end = said[1] if said else own_q
+                if end is None:
+                    drop(f"{spec.kpi}: no period")
+                    break
+                v, pct = vals[0]
+                f, why = _factor(spec, _unit_candidates(text), head_units, pct)
+                if f is None:
+                    drop(f"{spec.kpi}: {why}")
+                    break
+                keep(spec, end, v * f, n, ln, basis)
+                break
+    for k in clash:
+        got.pop(k, None)
+        drop(f"{k[0]}: two different figures for one quarter")
+    return sorted(got.values(), key=lambda r: (r["kpi"], r["period_end"])), checks
+
+
+def labels(specs: Sequence[Spec]) -> Tuple[Tuple[str, Pattern[str], float, float], ...]:
+    """The specs in the rule readers' label shape (kpi, pattern, low, high), for /api/kpi-registry/readers/sample."""
+    return tuple((s.kpi, s.label, s.lo, s.hi) for s in specs)
+
+
+IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-1", "pharma-deck-1", "cement-deck-1"
+IT_LABELS, PHARMA_LABELS, CEMENT_LABELS = labels(IT_SPECS), labels(PHARMA_SPECS), labels(CEMENT_SPECS)
+
+
+def read_it(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    return read_deck(pages, filed, IT_SPECS)
+
+
+def read_pharma(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    return read_deck(pages, filed, PHARMA_SPECS)
+
+
+def read_cement(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    return read_deck(pages, filed, CEMENT_SPECS)

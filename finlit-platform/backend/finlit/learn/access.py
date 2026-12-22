@@ -10,7 +10,7 @@ PLAN_KEYS). The spec's Free / Gold / Platinum map onto them like this (decision 
     Gold                                               -> 'gold'  every section; Platinum blocks stubbed
     Platinum (and an administrator, unless previewing a plan) -> 'plat'  everything
 FinLit AI (the Ask buttons, "comes with paid plans" on the others) follows goliveData's FinLit AI row: Combined, Gold and Platinum have it
-(60, 100 and 300 questions a month); Free, Mutual Fund + ETF and Equity Portfolio do not. It may read only the sections the plan opens.
+(60, 500 and 1000 questions a month); Free, Mutual Fund + ETF and Equity Portfolio do not. It may read only the sections the plan opens.
 """
 from __future__ import annotations
 
