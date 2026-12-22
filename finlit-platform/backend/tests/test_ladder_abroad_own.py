@@ -36,7 +36,10 @@ async def test_with_no_model_a_china_question_searches_every_doc_not_the_banks_d
     class Gw:
         async def json(self, path, params):
             asked.append(params)
-            return {"pieces": [{"text": "China's property sales fell for a fourth year.", "doc": "China", "heading": "Property",
+            # a piece on the question's subject and topic, as the China doc's are (the on-topic guard, #2192, rightly hides a line that
+            # shares one word of seven with the question)
+            return {"pieces": [{"text": "China's property sales fell for a fourth year as the crisis deepened, leaving banks and local "
+                                        "governments exposed to developers' debts.", "doc": "China", "heading": "Property",
                                 "cite": "FinLit Learn: China › Property · 22 Dec 2026", "link": "/learn/economy/china#property"}]}
     got = await ladder.no_model(Gw(), "How deep is China's property crisis, and how exposed are banks and local governments?",
                                 intro=ladder.DATA_INTRO_NO_MODEL)
