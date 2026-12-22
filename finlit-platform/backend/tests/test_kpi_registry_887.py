@@ -50,7 +50,7 @@ def test_an_industry_is_found_by_its_name_or_its_slug_at_each_level():
     assert R.find("Private Sector Bank")[1:] == ("basic_industry", "Private Sector Bank")
     assert R.find("public-sector-bank")[1:] == ("basic_industry", "Public Sector Bank")
     assert R.find("other-bank")[1:] == ("basic_industry", "Other Bank")
-    assert R.find("realty") is None
+    assert R.find("textiles-apparels") is None
     assert R.for_classification("Banks", "Private Sector Bank") is R.BANKS and R.for_classification("Media", "x") is None
 
 
@@ -328,6 +328,6 @@ async def test_the_public_routes_give_the_table_and_a_banks_block(app):  # noqa:
         rd = (await out.get("/api/kpi-registry/readers")).json()["readers"]             # what the rule readers read and dropped, counts only
         assert rd[BR.READER]["files"] == {"ok": 1, "none": 1} and rd[BR.READER]["values"]["rows"] == 15
         assert rd[__import__("finlit.kpireg.insurance_results", fromlist=["READER"]).READER]["values"]["rows"] == 0
-        assert (await out.get("/api/kpi-registry/industry/realty")).status_code == 404
+        assert (await out.get("/api/kpi-registry/industry/textiles-apparels")).status_code == 404
         assert (await out.get("/api/kpi-registry/company/bad%20sym")).status_code == 400
         assert (await out.get("/api/kpi-registry/company/RELIANCE")).json()["industry"] is None
