@@ -6,7 +6,7 @@ import json
 import os
 import time
 from datetime import datetime, timezone
-from typing import Any, Dict, Mapping, Optional
+from typing import Any, Dict, List, Mapping, Optional
 
 from fastapi import APIRouter, Request
 from fastapi.responses import Response
@@ -120,6 +120,31 @@ def near_limit(job: Job, runs: list) -> Optional[Dict[str, Any]]:
     return {"name": job.name, "usePct": int(round(min(use, 1.0) * 100)), "limitMin": job.max_runtime_min, "timedOut": timed_out}
 
 
+STARVED_SHOWN = 5
+
+
+def starved_summary(jobs, states: Dict[str, "JobState"], rows: List[Dict[str, Any]], now: datetime) -> Dict[str, Any]:
+    """22 Dec 2026 (for #899, the coordinator): how many waiting jobs count as starved (supervisor.starved_h or no_promise_overdue: past their own
+    rhythm plus the grace, or a day without a run), the longest wait, and the jobs waiting longest, so a job left behind shows on the status page.
+    Pure: tested."""
+    from .supervisor import Supervisor
+    waiting = {r["name"] for r in rows if r.get("state") in ("waiting", "due")}
+    hours: Dict[str, float] = {}
+    for j in jobs:
+        if j.name not in waiting:
+            continue
+        st = states.get(j.name)
+        w = Supervisor.starved_h(j, st, now)
+        n = Supervisor.no_promise_overdue(j, st, now)
+        h = max([x for x in (w, n) if x is not None], default=None)
+        if h is not None:
+            hours[j.name] = h
+    top = sorted(hours.items(), key=lambda kv: -kv[1])[:STARVED_SHOWN]
+    return {"count": len(hours), "oldestWaitH": round(top[0][1], 1) if top else None,
+            "oldest": [{"job": n, "waitedH": round(h, 1)} for n, h in top],
+            "rule": "a due job waiting longer than its own rhythm plus 3 hours, or a day without a run, takes the run-alone turn first, the longest wait first"}
+
+
 async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Optional[Mapping[str, str]] = None, admin: bool = False) -> Dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     env = os.environ if env is None else env
@@ -187,6 +212,7 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
                          "running": beat.get("running", []), "dbOk": beat.get("dbOk"), "startedAt": _iso(datetime.fromtimestamp(beat["startedAt"], timezone.utc)) if beat.get("startedAt") else None,
                          "version": beat.get("version")}   # the commit the jobs container runs (11 Dec 2026: is a fix already running there?)
     rows = [job_row(j, states.get(j.name) or JobState(job=j.name), now, env, bool(pause)) for j in jobs]
+    out["starved"] = starved_summary(jobs, states, rows, now)
     gate = await memory_weights(store, redis, jobs, cap if isinstance(cap, (int, float)) and cap > 0 else None)
     for r in rows:
         w = gate["jobs"].get(r["name"])
@@ -245,6 +271,15 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
     out["pause"] = {"paused": bool(pause), "until": _iso(pause.until) if pause else None, "untilIST": fmt_ist(pause.until) if pause else None,
                     "resumesAutomatically": True, "setBy": "admin" if pause else None, "legacy": bool(pause and pause.legacy),
                     "note": "Only the heavy bulk loads pause. Results, calendars, quotes, alerts and on-demand builds ignore the switch."}
+    # task #916: the company report queue, so a queue filling up is seen before visitors meet "Many reports are being prepared right now"
+    try:
+        rq = await store.queue_counts() if hasattr(store, "queue_counts") else None
+    except Exception:
+        rq = None
+    out["reportQueue"] = ({**rq, "cap": int((env if env is not None else os.environ).get("QUEUE_MAX_PENDING", "500")),   # config.Settings.queue_max_pending
+                           "note": "companies visitors wait for (their first build; the 'busy' answer starts at the cap) and background refreshes of stored "
+                                   "reports (served after every visitor, at most refreshMax); oldestVisitorSeconds is the longest current wait"}
+                          if rq is not None else {"note": "the report queue could not be read"})
     fresh: Optional[Dict[str, Any]] = None
     canary: Optional[Dict[str, Any]] = None
     try:

@@ -85,6 +85,13 @@ async def build_supervisor(settings: Any, store: Any, dry_run: bool = False) -> 
             out += await driver_review_alerts(store.pool, now)
         except Exception:   # nosec B110 - an alert check never stops the supervisor
             pass
+        try:   # launch pipeline L9 (task #675): a red data check (a wrong figure or date) reaches the admin bell the same night
+            from .. import datachecks
+            dc = await datachecks.last_result(store.pool)
+            if dc and dc.get("level") == "red":
+                out.append(("data-checks", "FinLit data checks found a wrong figure or date", datachecks.alert_text(dc)))
+        except Exception:   # nosec B110 - an alert check never stops the supervisor
+            pass
         c = await signals.get_json(CANARY_KEY)
         if c and c.get("ok") is False:
             ms = canary_mod.alert_text(c)

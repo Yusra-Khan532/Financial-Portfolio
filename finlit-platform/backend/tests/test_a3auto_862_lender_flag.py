@@ -95,21 +95,17 @@ def test_a_bank_keeps_its_flag_and_a_factory_stays_unmarked(monkeypatch):
 
 
 def _restated(pl):
-    """#2179's rule (normalize/lender_basis.restate_table, on its branch until it merges): a period whose stored operating profit is exactly the
-    old formula (revenue - (expenses - finance costs - depreciation), within 0.02) gets operating profit - finance costs."""
-    rows = pl["rows"]
-    op = list(rows["operating_profit"])
-    for i, o in enumerate(op):
-        r, e, f = rows["revenue"][i], rows["expenses"][i], (rows.get("finance_costs") or [None] * len(op))[i]
-        d = (rows.get("depreciation") or [None] * len(op))[i] or 0.0
-        if None not in (o, r, e) and f and abs(o - (r - (e - f - d))) <= 0.02:
-            op[i] = round(o - f, 2)
-    return {**pl, "rows": {**rows, "operating_profit": op}}
+    """The financials as the site serves a lender's report stored before #1845: #2179's own restatement (normalize/lender_basis.restate_table)."""
+    from finlit.normalize import lender_basis
+    table, done = lender_basis.restate_table(pl)
+    assert done            # the fixture is stored on the old basis: every period is restated
+    return table
 
 
 def test_a_lenders_margin_is_the_sites_own_after_interest_over_total_income(monkeypatch):
     """The coordinator's check: one lender's op_margin_pct from the builder against the site's figure for the same period, worked out by the
-    site's own code (analytics/derived._latest_ratio, the lender base of derived.compute) on the financials as #2179 serves them."""
+    site's own code (analytics/derived._latest_ratio, the lender base of derived.compute) on the financials as #2179 serves them
+    (lender_basis.restate_table)."""
     from finlit.analytics import derived
     facts = _facts()
     raw = json.loads(FIX.read_text(encoding="utf-8"))["items"]["LICHSGFIN"]
@@ -139,3 +135,17 @@ def test_a_lenders_margin_is_the_sites_own_after_interest_over_total_income(monk
             assert r[key][i] < 50                                            # after interest: no 90% margin
     assert facts.margin(5.0, -10.0) is None and facts.margin(5.0, 0) is None and facts.margin(None, 10.0) is None
     assert facts.margin(1.0, 3.0) == 33.3
+
+
+def test_the_batch_lender_map_is_read_onto_each_company_and_wins(monkeypatch):
+    """C2's addition (on #2179): /api/batch/stocks/financials answers {"items": ..., "lenders": {SYMBOL: {"lender": iqInputs.lender, ...}}}."""
+    facts = _facts()
+    answer = {"items": {"AIIL": {"meta": {"symbol": "AIIL"}}, "LICHSGFIN": {"meta": {"symbol": "LICHSGFIN"}}, "ACC": {"meta": {"symbol": "ACC"}}},
+              "lenders": {"AIIL": {"lender": True, "restated": ["Sep 2026"]}, "LICHSGFIN": {"lender": False}, "ACC": {"restated": []}}}
+    monkeypatch.setattr(facts, "fetch_json", lambda base, path, tries=3, sleep=None: answer)
+    fin = facts.fetch_financials("https://x", ["AIIL", "LICHSGFIN", "ACC"], [])
+    assert fin["AIIL"]["lender"] is True and fin["LICHSGFIN"]["lender"] is False and "lender" not in fin["ACC"]
+    own = "FinLit's own lender test (interest earned at least half of revenue)"
+    assert facts.lender_by({"cls_industry": "Finance", "basic_industry": "Investment Company"}, fin["AIIL"]) == own
+    assert facts.lender_by({"cls_industry": "Finance", "basic_industry": "Housing Finance Company"}, fin["LICHSGFIN"]) is None
+    assert facts.lender_by({"cls_industry": "Cement & Cement Products"}, fin["ACC"]) is None
