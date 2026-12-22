@@ -1303,6 +1303,8 @@ class Store:
     # counted by reason in the run's status (kept_by_guard).
     PRUNE_KEEP_MCAP_CR = float(os.getenv("PRUNE_KEEP_MCAP_CR", "1000"))
     PRUNE_KEEP_RESULTS_DAYS = 30
+    PRUNE_COPY_ENDPOINT = "financials:pl:annual"   # the capture's statement answer a dropped company must have (prune_guard, "no-copy")
+    PRUNE_DROPS_SHOWN = 200                         # the dropped companies named in the run result (the count is always whole)
 
     async def prune_guard(self, conn: Any, symbols: List[str], timeout: Optional[float] = None, keep_mcap_cr: Optional[float] = None) -> Dict[str, str]:
         """For #899: of `symbols` (the companies prune would drop), the ones it keeps, with the first reason that holds: "mcap", "results" or
@@ -1336,6 +1338,17 @@ class Store:
                         kept.setdefault(sym, "report")
             except Exception:
                 log.exception("prune guard: the deep reports' companies could not be read; the other reasons still hold")
+        rest = [s for s in symbols if s not in kept]
+        if rest:
+            # 22 Dec 2026 (for #899, the owner's rule "no delete without a verified copy", the coordinator after the 21 Dec prune): a company's stored
+            # report goes only when FinLit holds its statements elsewhere, the FinEdge capture's stored answer (finedge_plan state 'ok' for its
+            # annual P&L, either basis), from which it can be rebuilt with no FinEdge call (dataplatform "frozen"). Without one it stays.
+            held = {r["symbol"] for r in await conn.fetch(
+                "SELECT DISTINCT symbol FROM finedge_plan WHERE tier = ANY($2::smallint[]) AND endpoint = $3 AND state = 'ok' AND symbol = ANY($1::text[])",
+                rest, list(range(0, 10)), self.PRUNE_COPY_ENDPOINT, timeout=timeout)}
+            for sym in rest:
+                if sym not in held:
+                    kept.setdefault(sym, "no-copy")
         return kept
 
     async def prune(self, keep_top: int, keep_viewed_days: int = 21, price_days: int = 0, feed_days: int = 400,
@@ -1403,6 +1416,11 @@ class Store:
                             out["snapshots"] += int((await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", chunk, timeout=T)).split()[-1])
                             await conn.execute("DELETE FROM price_daily WHERE symbol = ANY($1::text[])", chunk, timeout=T)
                         gone += chunk
+                        why = (f"outside the kept rank {keep_top}, not opened in {keep_viewed_days} days, under the kept size, no recent results, in no "
+                               "deep report; its statements are held in the FinEdge capture")
+                        for sym in chunk:
+                            if len(out.setdefault("dropped", [])) < self.PRUNE_DROPS_SHOWN:
+                                out["dropped"].append({"symbol": sym, "reason": why})
                 finally:
                     done.extend(gone)   # what went before a failure stays gone, and its cached copies are cleared below
                     if len(gone) < len(drop):
@@ -1414,6 +1432,7 @@ class Store:
                 recent = list({*recent, *pinned})
                 await step("companies", companies, [])
             out["companies"] = len(done)
+            out["droppedCount"] = len(done)
 
             async def batched(table: str, where: str, *args: Any) -> int:
                 """Rows of `table` matching `where`, deleted PRUNE_ROWS at a time (each its own statement and commit) until none is left or time is up."""
