@@ -73,6 +73,16 @@ IDLE_KEY = "jobs:idle-free"
 STARVE_GRACE_H = 3.0
 # for #881 (21 Dec 2026): a starved job due this long that does not fit takes the run-alone turn itself (supervisor._blocker), so no job waits for ever
 STARVED_WAIT_S = 3600
+# The capture-first hours (Job.first_off_market; the coordinator's choice (A), 22 Dec 2026): 15:45 to 09:00 IST every day until the job's due_by.
+# 09:00-15:45 keeps the usual rules on every day, holidays and weekends included, so launch day's own jobs (world, Learn, docs, lists) run by day.
+CAPTURE_DAY_FROM, CAPTURE_DAY_TO = (9, 0), (15, 45)
+# In those hours these jobs, when past their promise, also go before the capture (members' daily data: reports, the screener's scores, Prism,
+# portfolio analytics, the ready-made lists, fund scores and NAVs, indices, macro, flows; and company-docs, the company pages' documents, added
+# 22 Dec 2026 at the coordinator's ask: member-facing, past its 30-hour promise it must not wait for the morning), with the same two-hour guard
+# for the capture; and
+# data-shadow (its nightly comparison, 00:00-07:00 IST, needs four clean nights before FinEdge ends) goes before it whenever it is due.
+CAPTURE_YIELDS_TO = ("ingest", "score", "prism", "portfolios", "presets", "score-mf", "mf", "indices", "macro", "flows", "company-docs")
+CAPTURE_GIVES_WAY = ("data-shadow",)
 # 22 Dec 2026 (for #899, the coordinator: listing, a 6-hour promise, 6.8 hours late at 02:10 UTC, waited behind finedge-capture's run-alone turn):
 # a job past a MARKET-FACING promise (kind active or session, or hours under MARKET_PROMISE_H) goes before a due_by job (finedge-capture, overdue
 # whenever due until FinEdge ends), which takes its turn right after. A due_by job passed over for DUE_BY_PASSED_MAX_S in a row takes the next
@@ -177,6 +187,7 @@ class Plan:
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
     demoted: List[str] = field(default_factory=list)     # due_by jobs that go after the market-facing late jobs this tick (MARKET_PROMISE_H)
     due_by_first: List[str] = field(default_factory=list)  # due_by jobs passed over for DUE_BY_PASSED_MAX_S: they take the next turn
+    night_first: List[str] = field(default_factory=list)   # due_by jobs outside market hours (Job.first_off_market): before the claim and the rest
     idle: List[str] = field(default_factory=list)        # running jobs with a progress key that sent nothing for IDLE_YIELD_S (_idle_running)
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
@@ -730,19 +741,28 @@ class Supervisor:
         deadline = {n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and self._in_deadline_hours(j, now)}
         plan.deadline = sorted(deadline)
         market_late = {n for n in plan.late_due if self._market_facing(self.jobs[n])}
-        plan.demoted, plan.due_by_first = self._demote_due_by(starved, market_late, now)
+        if any(self._off_market_first(j, now) for j in self.jobs.values()):   # capture-first hours: members' daily data and data-shadow go before it
+            market_late |= {n for n in plan.late_due if n in CAPTURE_YIELDS_TO}
+            market_late |= {n for n in CAPTURE_GIVES_WAY if n in self.jobs and verdicts[n].due and n not in self.running}
+        plan.demoted, plan.due_by_first = self._demote_due_by({n: w for n, w in starved.items() if n not in CAPTURE_GIVES_WAY}, market_late, now)
         demoted, first = set(plan.demoted), set(plan.due_by_first)
+        plan.night_first = [n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and n not in demoted and self._off_market_first(j, now)]
+        night = set(plan.night_first)
         # while a due_by job is demoted: the market-facing late jobs first, then it, then the rest by the usual order. One passed over for
         # DUE_BY_PASSED_MAX_S goes before them all (a run-alone claim included), so it is never starved. Otherwise nothing changes.
-        rank = ((lambda n: 0 if n in first else 1 if n in market_late else 2 if n in demoted else 3) if demoted or first else (lambda n: 0))
+        # outside market hours (Job.first_off_market) a due_by job goes before the claim, the starved and the batch jobs, after the above
+        rank = ((lambda n: 0 if n in first else 1 if n in market_late else 2 if n in night else 3 if n in demoted else 4)
+                if demoted or first or night else (lambda n: 0))
         # a due_by job keeps its own bound (DUE_BY_PASSED_MAX_S) and stays after the market-facing late jobs (#2155)
         starved_first = {n for n, w in starved.items() if w >= self.period_min(self.jobs[n]) / 60 + STARVE_GRACE_H + STARVED_FIRST_EXTRA_H
                          and not self.jobs[n].due_by}
-        if claim and starved_first and claim not in starved_first:
+        if claim and starved_first and claim not in starved_first and claim not in night:
             claim = None              # the claim goes back to the queue behind a job starved past the bound (STARVED_FIRST_EXTRA_H)
         # a due_by job passed over for DUE_BY_PASSED_MAX_S takes the next turn whatever is late or starved (#2155: never starved itself)
+        # inside the capture-first hours the capture also goes before a job starved past the bound (#2160): night holds it only when no
+        # market-facing job is late (else it is demoted), and the starved job gets its turn once the capture is done or at 09:00 IST
         for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in deadline, j.name not in first,
-                                                     j.name not in starved_first, j.name not in active_late, rank(j.name), j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
+                                                     j.name not in night, j.name not in starved_first, j.name not in active_late, rank(j.name), j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
@@ -760,6 +780,14 @@ class Supervisor:
         if prev and self._alone_info and prev.get("job") == self._alone_info.get("job"):
             self._alone_info["since"] = prev.get("since")          # the turn's start, not this tick's
         return plan
+
+    @staticmethod
+    def _off_market_first(job: Job, now: datetime) -> bool:
+        """True for a job with first_off_market, before its due_by, outside 09:00-15:45 IST (any day). Pure: tested."""
+        if not job.first_off_market or not job.due_by or now >= datetime.fromisoformat(job.due_by):
+            return False
+        t = ist(now)
+        return not (CAPTURE_DAY_FROM <= (t.hour, t.minute) < CAPTURE_DAY_TO)
 
     @staticmethod
     def _market_facing(job: Job) -> bool:
