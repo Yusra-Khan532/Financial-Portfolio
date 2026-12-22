@@ -291,3 +291,11 @@ def test_a_range_more_than_three_times_its_bottom_is_not_shown():
     # lead review, 13 Dec 2026: RELIANCE's three-year revenue range ran from 9.9 to 34.1 lakh crore (3.4x) and told a reader nothing
     assert A.MAX_WIDTH == 3.0
     assert A.too_wide((100.0, 301.0)) and not A.too_wide((100.0, 299.0)) and not A.too_wide(None)
+
+
+def test_an_annual_outcome_is_bucketed_by_its_end_date_whatever_its_label():
+    """#899: a September year is now labelled by the year it ends in (year to Sep 2026 = "FY26"), but the accuracy window still groups every
+    company's outcomes by April-March year, so an annual row with a stored end date goes by that date (Sep 2026 -> 2027, as its quarter does)."""
+    a = lambda end, label: BT.Row("S", "Small", "revenue", "annual", "combination", 1, "o", "o", label, 8, 1.0, 1.0, 1.0, 1.0, end)  # noqa: E731
+    assert A.outcome_fy(a("2026-09-30", "FY26")) == 2027 and A.outcome_fy(a("2026-03-31", "FY26")) == 2026
+    assert A.outcome_fy(a("", "FY26")) == 2026                              # no end date stored: by the label, as before
