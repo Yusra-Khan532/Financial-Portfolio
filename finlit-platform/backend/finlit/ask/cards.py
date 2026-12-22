@@ -984,6 +984,132 @@ async def index_high_card(gw: Any, code: str, kind: str) -> Optional[Dict[str, A
             "sources": ["get_market_overview"], "shared": False, "subject": {"kind": "market", "id": code}}
 
 
+# ------------------------------------------------------------------------------------------------ technicals (the index history, market breadth)
+# The coordinator (22 Dec 2026), from OWN-AI's no-key gap list (19 of 23 technical questions unanswered): described, never called (no buy or sell word,
+# no "uptrend means"), dated, with the basis; what FinLit does not hold is said, not guessed.
+_TREND = re.compile(r"\b(?:up[- ]?trend|down[- ]?trend|trend|daily chart|(?:50|100|200)[- ]?(?:day|dma|d)\b|moving averages?|dmas?|rsi|"
+                    r"technicals?|technically|chart)\b", re.I)
+_TREND_NOT = re.compile(r"\b(?:why|will|would|should|buy|sell|target|forecast|predict\w*|next|expect\w*|all[- ]?time|record|52[- ]?week)\b", re.I)
+_TREND_FILL = set("""is are the a an in on its it above below against where what how s view of daily chart trend uptrend downtrend up down
+moving average averages day dma dmas d rsi technical technicals technically 50 100 200 now today currently index level and or with""".split())
+
+
+def index_trend_ask(question: str) -> Optional[str]:
+    """The index code for "is Bank Nifty in an uptrend", "Nifty above its 200-day average", "Nifty RSI", when that is all it asks; None
+    otherwise (a company, a forecast, advice, an index high: index_high_ask). Pure: tested."""
+    if not question or len(question) > 120 or _TREND_NOT.search(question) or not _TREND.search(question):
+        return None
+    q = " " + " ".join(re.sub(r"[^a-z0-9 ]+", " ", question.lower().replace("'s", "")).split()) + " "
+    code = None
+    for name, c in _INDEX_NAMES:
+        if f" {name} " in q:
+            q, code = q.replace(f" {name} ", " ", 1), c
+            break
+    if not code or [w for w in q.split() if w not in _TREND_FILL]:
+        return None
+    return code
+
+
+def _rsi(closes: List[float], n: int = 14) -> Optional[float]:
+    """Wilder's RSI over n sessions; None with fewer than n + 1 closes."""
+    if len(closes) < n + 1:
+        return None
+    gains = [max(0.0, b - a) for a, b in zip(closes, closes[1:])]
+    losses = [max(0.0, a - b) for a, b in zip(closes, closes[1:])]
+    ag, al = sum(gains[:n]) / n, sum(losses[:n]) / n
+    for g, l in zip(gains[n:], losses[n:]):
+        ag, al = (ag * (n - 1) + g) / n, (al * (n - 1) + l) / n
+    return 100.0 if al == 0 else round(100 - 100 / (1 + ag / al), 1)
+
+
+def index_trend_lines(h: Dict[str, Any]) -> Optional[List[str]]:
+    """The last close against the 50- and 200-day averages, the two averages, the 14-day RSI and the 52-week range of closes, from the index
+    history's daily closes; None with fewer than 200 closes. Pure: tested."""
+    rows = sorted((r for r in (h.get("rows") or []) if isinstance(r.get("c"), (int, float)) and r.get("d")), key=lambda r: r["d"])
+    if len(rows) < 200:
+        return None
+    closes = [float(r["c"]) for r in rows]
+    last, day = closes[-1], rows[-1]["d"]
+    s50, s200 = sum(closes[-50:]) / 50, sum(closes[-200:]) / 200
+    side = lambda v: "above" if last > v else "below" if last < v else "at"          # noqa: E731
+    name = f"The {h.get('name') or h.get('code') or 'index'}"
+    lines = [f"{name} closed at {_pts(last)} on {_iso_day(day)}: {side(s50)} its 50-day average ({_pts(s50)}) and {side(s200)} its 200-day average "
+             f"({_pts(s200)}). [FinLit index history, daily closes]",
+             f"- Its 50-day average is {'above' if s50 > s200 else 'below' if s50 < s200 else 'level with'} its 200-day average."]
+    rsi = _rsi(closes)
+    if rsi is not None:
+        lines.append(f"- 14-day RSI: {rsi:.1f} (on a scale of 0 to 100).")
+    cut = (datetime.strptime(day, "%Y-%m-%d") - timedelta(days=364)).strftime("%Y-%m-%d")
+    year = [r for r in rows if r["d"] >= cut]
+    hi, lo = max(year, key=lambda r: (r["c"], r["d"])), min(year, key=lambda r: (r["c"], r["d"]))
+    where = "at the high" if hi["d"] == day else f"{(hi['c'] - last) / hi['c'] * 100:.2f}% below the high"
+    lines.append(f"- 52-week range of closes: {_pts(lo['c'])} ({_iso_day(lo['d'])}) to {_pts(hi['c'])} ({_iso_day(hi['d'])}); the last close is {where}.")
+    lines.append("- Worked out from daily closes; it describes past prices, not where they go next.")
+    return lines
+
+
+async def index_trend_card(gw: Any, code: str) -> Optional[Dict[str, Any]]:
+    h = await gw.json(f"/api/indices/{code}/history", subject="The index history")
+    lines = index_trend_lines(h or {})
+    if not lines:
+        return None
+    return {"kind": "index_trend", "text": "\n".join(lines), "pages": [{"to": "/premium/markets", "label": "Index valuations"}],
+            "sources": ["get_market_overview"], "shared": False, "subject": {"kind": "market", "id": code}}
+
+
+_BREADTH = re.compile(r"\b(?:market\s+)?breadth\b|\bstocks?\b.{0,40}\b(?:above|below|crossed|cross)\b.{0,30}\b(?:200|50|20)[- ]?(?:day|dma|d)\b", re.I)
+_BREADTH_NOT = re.compile(r"\b(?:why|will|would|should|buy|sell|target|forecast|predict\w*|next|expect\w*|nifty|sensex)\b", re.I)
+_CROSSED = re.compile(r"\b(?:which|crossed|cross|crossing|names?|list)\b", re.I)
+
+
+def breadth_ask(question: str) -> Optional[Dict[str, bool]]:
+    """{"crossed": asks which stocks crossed} for a market-breadth question ("how many stocks are above their 200-day average", "which stocks
+    crossed above their 200-day moving average today", "market breadth"); None for one company, an index (index_trend_ask) or a reason. Pure: tested."""
+    if not question or len(question) > 140 or _BREADTH_NOT.search(question) or not _BREADTH.search(question):
+        return None
+    if not re.search(r"\b(?:stocks|shares|companies|breadth)\b", question, re.I):
+        return None
+    return {"crossed": bool(_CROSSED.search(question))}
+
+
+def _share(a: Any, n: Any) -> str:
+    return f"{a / n * 100:.1f}%" if isinstance(a, int) and isinstance(n, int) and n else "—"
+
+
+def breadth_lines(b: Dict[str, Any], crossed: bool) -> Optional[List[str]]:
+    """The latest session's counts against the session before (above the 200-, 50- and 20-day averages; rose and fell; new 52-week highs and
+    lows), from Sector Pulse's breadth; for "which stocks crossed", a line that the counts name no stock. None when not shown. Pure: tested."""
+    days = [d for d in (b.get("days") or []) if isinstance(d, dict) and d.get("d")] if b.get("available") else []
+    if not days or not isinstance(days[-1].get("a200"), int) or not days[-1].get("n200"):
+        return None
+    t = days[-1]
+    p = days[-2] if len(days) > 1 else None
+    line = (f"On {_iso_day(t['d'])}, {t['a200']:,} of the {t['n200']:,} stocks with 200 sessions of prices ({_share(t['a200'], t['n200'])}) closed "
+            f"above their 200-day average")
+    if p and isinstance(p.get("a200"), int) and p.get("n200"):
+        line += f", against {p['a200']:,} of {p['n200']:,} ({_share(p['a200'], p['n200'])}) on {_iso_day(p['d'])}"
+    lines = [line + ". [FinLit market breadth, Sector Pulse's stocks]"]
+    if isinstance(t.get("a50"), int) and t.get("n"):
+        lines.append(f"- Above their 50-day average: {t['a50']:,} of {t['n']:,} ({_share(t['a50'], t['n'])})"
+                     + (f"; above their 20-day average: {t['a20']:,} ({_share(t['a20'], t['n'])})." if isinstance(t.get("a20"), int) else "."))
+    if all(isinstance(t.get(k), int) for k in ("rose", "fell", "hi52", "lo52")):
+        lines.append(f"- Rose: {t['rose']:,}, fell: {t['fell']:,}; new 52-week highs: {t['hi52']:,}, new 52-week lows: {t['lo52']:,}.")
+    if crossed:
+        net = f": the count rose by a net {t['a200'] - p['a200']:,}." if p and isinstance(p.get("a200"), int) and t["a200"] >= p["a200"] else \
+            (f": the count fell by a net {p['a200'] - t['a200']:,}." if p and isinstance(p.get("a200"), int) else ".")
+        lines.append("- FinLit's breadth counts do not name the stocks, so which ones crossed above the 200-day average is not held" + net)
+    return lines
+
+
+async def breadth_card(gw: Any, crossed: bool) -> Optional[Dict[str, Any]]:
+    b = await gw.json("/api/sectors/breadth", subject="Market breadth")
+    lines = breadth_lines(b or {}, crossed)
+    if not lines:
+        return None
+    return {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
+            "shared": False, "subject": {"kind": "market", "id": "breadth"}}
+
+
 def _num(v: float, unit: str) -> str:
     if unit == "%":
         return f"{v:.2f}%".replace("-", "−")
@@ -1099,6 +1225,12 @@ async def live_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     ih = index_high_ask(question)
     if ih:
         return passes_guard(await index_high_card(gw, *ih))
+    it = index_trend_ask(question)
+    if it:
+        return passes_guard(await index_trend_card(gw, it))
+    br = breadth_ask(question)
+    if br:
+        return passes_guard(await breadth_card(gw, br["crossed"]))
     names, symbols = await C.load(gw)
     ask = figures_ask(question, names, symbols)
     if ask is not None:
