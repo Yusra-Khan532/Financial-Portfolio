@@ -804,6 +804,20 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
             t.cancel()
 
 
+async def _cited(store: Any) -> List[str]:
+    """The companies a live deep report cites (learn/cited.py); empty when they cannot be read (the order is then the one before)."""
+    try:
+        from .learn import cited
+        pool = getattr(store, "pool", None)
+        if pool is None:
+            return sorted(cited.seed_cited())
+        async with pool.acquire() as conn:
+            return await cited.live_cited(conn)
+    except Exception:
+        log.exception("ingest-all: the deep reports' cited companies could not be read; the order without them")
+        return []
+
+
 INGEST_COMPANY_TIMEOUT_S = 150.0   # one company never holds ingest-all longer than this (as score-all)
 
 
@@ -815,7 +829,13 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     With `max_minutes` the run stops itself at that budget (looked at before every company, each company capped at INGEST_COMPANY_TIMEOUT_S) and
     ends normally, so the job is recorded as finished and the rest is taken by the next run. Without it (14 Nov 2026) every night's run tried all
     ~5,800 stale companies, reached the job's hard limit, was killed mid-chunk and never recorded a success, so the job showed overdue for days."""
-    pending = await store.pending_symbols(statement, hours, limit)
+    # 22 Dec 2026 (for #899): with a top set, the companies up to prune's kept rank that have no stored report are loaded after it
+    keep = prune_keep(os.environ) if limit is not None else None
+    # and (for #899, the coordinator) an unbuilt company a live deep report cites goes first of all, by rank (learn/cited.py)
+    first = await _cited(store) if keep else []
+    pending = await (store.pending_symbols(statement, hours, limit, keep=keep, first=first) if keep else store.pending_symbols(statement, hours, limit))
+    if first:
+        log.info("ingest-all: %d companies cited by a live deep report are looked at first when unbuilt", len(first))
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
     lenders_before = await _lenders_pending(store, statement, limit)
     fin_before = await _count(store, "financials_missing", statement, limit)

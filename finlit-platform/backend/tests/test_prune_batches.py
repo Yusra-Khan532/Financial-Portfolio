@@ -21,6 +21,10 @@ async def _fill(st, n: int, old_days: int = 0):
                                "ON CONFLICT DO NOTHING", [(f"ZZP{i:03d}", sec, "{}" * 50) for i in range(n) for sec in ("summary", "ratios")])
         await conn.executemany("INSERT INTO price_daily (symbol, day, close) VALUES ($1, $2, 1) ON CONFLICT DO NOTHING",
                                [(f"ZZP{i:03d}", today - timedelta(days=1), ) for i in range(n)])
+        # (22 Dec 2026, for #899: prune drops a company only when the FinEdge capture holds its statements: these hold a copy)
+        await conn.executemany("INSERT INTO finedge_plan (req_key, tier, endpoint, path, symbol, basis, state) VALUES ($1, 2, 'financials:pl:annual', "
+                               "'/financials', $2, 'c', 'ok') ON CONFLICT (req_key) DO UPDATE SET state = 'ok'",
+                               [(f"zzp|{i:03d}", f"ZZP{i:03d}") for i in range(n)])
         await conn.executemany("INSERT INTO price_daily (symbol, day, close) VALUES ('ZZOLD', $1, 1) ON CONFLICT DO NOTHING",
                                [(today - timedelta(days=600 + k),) for k in range(old_days)])
 
