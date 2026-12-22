@@ -134,3 +134,11 @@ async def test_card_for_gives_the_results_card(monkeypatch):
     s.redis = R()
     c = await cards.card_for(s, gw(), "What were the highlights of Tata Motors' latest quarterly results?", ["free"])
     assert c["kind"] == "results" and "₹1.08 L Cr" in c["text"]
+
+
+@pytest.mark.parametrize("q", ["What were the latest quarterly GDP results?", "How were the latest results of the stress test?",
+                               "What are the latest results of the RBI survey?", "What were the latest election results?",
+                               "What were the latest exam results?"])
+def test_results_that_are_not_a_company_quarter_are_not_this_card(q):
+    # B3's check layer (22 Dec): the economy's, a survey's or an election's "results" are not a company's quarter
+    assert not RC.asks_results(q)
