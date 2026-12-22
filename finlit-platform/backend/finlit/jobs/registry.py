@@ -473,7 +473,7 @@ LIMIT_POLICY: Dict[str, str] = {
     "whatsapp-send": "fixed: opted-in paid members only, one message each a run with a random 3 to 8 s gap, at most WHATSAPP_MEMBER_DAILY a member and WHATSAPP_DAILY_CAP in all a day; one WAHA call a member",
     "screens": "fixed: members' saved screens only; measured about 2 s",
     "digest": "fixed: members who switched the digest on; measured about 6 s",
-    "errors-mail": "fixed: three Redis reads of today's error counts (at most 300 rows) and one mail to the team; measured under 1 s",
+    "errors-mail": "fixed: three Redis reads of one day's error counts (at most 300 rows) and one mail to the team; measured under 1 s",
     "scores-live": "deadline: stops itself at --max-minutes; at most RT_PRISM_PER_RUN companies a run, what is left stays queued",
     "prune": "database: deletes old rows; measured about 9 s",
     "basket-changes": "database: each saved Query builder basket run once on the in-memory screener table (one table load, then a few milliseconds a basket) and its last run read and written; at most one bell alert a basket a day",
@@ -587,8 +587,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("whatsapp-send", ("send-whatsapp",), priority=6, max_runtime_min=10, weight_mb=60, honours_pause=False, stall_min=10,
             interval_min=5, active_hours=(7, 23), sla=Sla("none"), catchup=False, gate=Gate("WAHA_URL", "WhatsApp is not set up (WAHA_URL empty; docs/WHATSAPP.md)", kind="set"),
             what="forwards members' fresh alerts to WhatsApp (opted-in paid members; batched, paced and capped)"),
-        # task #672 (launch L6 part 2): today's errors (server 5xx and browser errors, by fingerprint; errortrack.py) mailed once to the team at 23:45 IST
-        Job("errors-mail", ("errors-mail",), priority=9, max_runtime_min=5, weight_mb=60, daily_at=(23, 45), sla=Sla("hours", 30), catchup=False,
+        # task #672 (launch L6 part 2): yesterday's errors (server 5xx and browser errors, by fingerprint; errortrack.py) mailed once to the team, from 00:10 IST
+        Job("errors-mail", ("errors-mail",), priority=9, max_runtime_min=5, weight_mb=60, daily_at=(0, 10), sla=Sla("hours", 30), catchup=False,
             deploy_hold_exempt=True, what="the day's errors list mailed to the team (one message a day)"),
         Job("screens", ("check-screens",), priority=9, max_runtime_min=15, weight_mb=80, windows=(W("MORNING", 20),), day_rule=_weekdays,
             sla=Sla("hours", 80), catchup=False, what="emails members when a company newly matches a saved screen"),
