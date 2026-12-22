@@ -35,6 +35,16 @@ async def _clear(store):
     await store.redis.delete(store.READER_FLAG, store.QUEUE_FLAG, store.LOW_QUEUE, store.LOW_FLAG)
 
 
+@pytest.fixture
+async def leaves_no_flags(store):  # noqa: F811
+    """Each test here raises the reader flag or fills the queues on purpose; nothing is left for the next test file (the bulk jobs step aside
+    while the reader flag is up, test_price_sections_394 among them)."""
+    yield
+    await _clear(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM ingest_queue")
+
+
 async def _counts(store):
     raw = await store.redis.hgetall(crawlers.day_key())
     return {k.decode(): int(v) for k, v in raw.items()}
@@ -45,7 +55,7 @@ async def _low(store):
 
 
 @pytest.mark.parametrize("ua,bot", [(GOOGLEBOT, "Googlebot"), (SEMRUSH, "other bots")])
-async def test_a_crawler_asking_for_an_unbuilt_report_queues_it_low_and_never_raises_the_reader_flag(ingested, ua, bot):  # noqa: F811
+async def test_a_crawler_asking_for_an_unbuilt_report_queues_it_low_and_never_raises_the_reader_flag(ingested, ua, bot, leaves_no_flags):  # noqa: F811
     await _clear(ingested)
     app, tr = await _app(ingested, ondemand_wait_seconds=30.0)          # a visitor would wait up to 30 s for the key numbers; a crawler does not
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test", headers={"user-agent": ua}) as http:
@@ -64,7 +74,7 @@ async def test_a_crawler_asking_for_an_unbuilt_report_queues_it_low_and_never_ra
     assert counts[f"{bot}|build"] == 1 and counts[bot] == 2 and counts[f"{bot}|api"] == 2
 
 
-async def test_a_visitor_after_a_crawler_still_gets_the_visitor_lane(ingested):  # noqa: F811
+async def test_a_visitor_after_a_crawler_still_gets_the_visitor_lane(ingested, leaves_no_flags):  # noqa: F811
     await _clear(ingested)
     app, tr = await _app(ingested, ondemand_wait_seconds=0.0)
     async with app.router.lifespan_context(app), \
@@ -77,7 +87,7 @@ async def test_a_visitor_after_a_crawler_still_gets_the_visitor_lane(ingested): 
     assert "|build" not in "".join(k for k in await _counts(ingested) if not k.startswith("Googlebot"))
 
 
-async def test_a_crawler_opening_an_old_report_refreshes_it_low_and_does_not_block_a_visitors_refresh(ingested):  # noqa: F811
+async def test_a_crawler_opening_an_old_report_refreshes_it_low_and_does_not_block_a_visitors_refresh(ingested, leaves_no_flags):  # noqa: F811
     await _clear(ingested)
     cached = await ingested.get_section("RELIANCE", "consolidated", "summary")
     summary = jsonx.loads(cached[0])
@@ -96,7 +106,7 @@ async def test_a_crawler_opening_an_old_report_refreshes_it_low_and_does_not_blo
     assert (await _counts(ingested))["Googlebot|build"] == 1
 
 
-async def test_the_store_puts_a_crawlers_build_on_the_low_queue_and_counts_it_once(store):  # noqa: F811
+async def test_the_store_puts_a_crawlers_build_on_the_low_queue_and_counts_it_once(store, leaves_no_flags):  # noqa: F811
     await _clear(store)
     token = botlane.BOT.set("PerplexityBot")
     try:
@@ -141,7 +151,7 @@ async def test_the_lane_is_set_per_request_and_the_mcp_connector_stays_on_the_vi
     assert botlane.current() is None                                   # nothing leaks out of a request
 
 
-async def test_a_build_count_fault_never_changes_the_answer_or_the_lane(store, monkeypatch):  # noqa: F811
+async def test_a_build_count_fault_never_changes_the_answer_or_the_lane(store, monkeypatch, leaves_no_flags):  # noqa: F811
     await _clear(store)
 
     async def broken(*a, **k):
@@ -161,7 +171,7 @@ def test_the_console_reads_build_counts_apart_from_the_kinds_of_address():
     assert crawlers.day_key is botlane.day_key and crawlers.KEY == botlane.KEY       # one hash a day, the same one
 
 
-async def test_the_low_queue_is_still_taken_only_when_no_visitor_waits(store):  # noqa: F811
+async def test_the_low_queue_is_still_taken_only_when_no_visitor_waits(store, leaves_no_flags):  # noqa: F811
     """Unchanged by this PR, checked here because it is what makes the crawler's lane safe: drain-queue takes the pre-warm queue only when idle."""
     from finlit import worker
     await _clear(store)
