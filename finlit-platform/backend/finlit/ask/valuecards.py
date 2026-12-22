@@ -27,7 +27,11 @@ DEBT = re.compile(r"\bhow much (?:debt|borrowings?)\b|\btotal debt\b|\bnet debt\
                   r"\bhow much (?:it|the company) owes\b|\bhow (?:indebted|leveraged)\b")
 SERVICE = re.compile(r"\bservice (?:it|its debt|the debt|that debt)\b|\brepay\w*\b|\bcan (?:it|they) (?:pay|afford)\b|\binterest (?:burden|cover\w*)\b")
 NOT = re.compile(r"\bwhy\b|\bshould\b|\bbuy\b|\bsell\b|\bworth\b|\bsafe\b|\bwill\b|\bforecast\w*\b|\btarget\b|\bgood\b|\bbad\b|\bunder ?valued\b|"
-                 r"\bover ?valued\b|\bfair value\b|\bcheap\b|\bnifty\b|\bsensex\b|\bindex\b|\bsector'?s?\b|\bindustry'?s?\b|\bmarket'?s?\b|\bwhich\b")
+                 r"\bover ?valued\b|\bfair value\b|\bcheap\b|\bnifty\b|\bsensex\b|\bindex\b|\bsector'?s?\b|\bindustry'?s?\b|\bmarket'?s?\b|\bwhich\b|"
+                 # a country's or a government's debt is not a company's (B3's check layer, 22 Dec 2026)
+                 # ("India" alone is part of many company names, so only India as the subject: "does India have", "India's debt")
+                 r"\bgovernment'?s?\b|\bcountry'?s?\b|\bnation'?s?\b|\beconomy'?s?\b|\bsovereign\b|\bfiscal\b|"
+                 r"\b(?:does|do|has|have) (?:india|the us|america|china)\b|\b(?:india|the us|america|china)'s (?:debt|borrowing\w*)\b")
 POINTS = re.compile(r"\bits?\b|\b(?:the|this) (?:company|stock|bank|business)'?s?\b")   # these asks are a company's: "does it have" is the page's
 NUMBERS = {"five": 5, "ten": 10, "fifteen": 15}
 MOST_PEERS = 5
