@@ -6,12 +6,15 @@ a company's page (card_for's page_symbol, the same body.symbol the data answer u
     that FinLit does not hold the stock's beta or its moves against the market;
   - insider trades (COM-32 "Have insiders bought or sold shares recently?"): the latest trades as filed (SEBI Form C and takeover-code filings);
   - institutions (COM-31 "Have FIIs or mutual funds been buying or selling this stock?"): what foreign and domestic institutions hold, with the
-    change over the quarter and the year, and that mutual funds are part of the domestic institutions in the pattern FinLit holds.
+    change over the quarter and the year, and that mutual funds are part of the domestic institutions in the pattern FinLit holds;
+  - the dates (COM-37 "When are the next results, and what is the record date for the dividend?"; B3, 22 Dec 2026, the coordinator's (a)): the
+    next board meeting for results from FinLit's results calendar (the provider's calendar of exchange announcements, as the Results calendar and
+    the company report's next-results line read it), and the record date from the company's own exchange filings (the words the Week ahead reads,
+    myinvest/week.record_event). What is not announced is said plainly; a date is never guessed.
 
 These data exist only for a company, so the page's company is meant even where routing.off_company reads the question as a field question; a
 question that names an index, a fund or the market as its subject, or asks more than the figures (why, should, will ...), gets no card. Which
-funds hold the most (a fund-level list), the next results date and the promoter pledge (the holding card, task #868) are not these cards: None,
-and the ladder goes on. Every line with its source and date; describes, never advises. Pure helpers tested in tests/test_page_cards.py.
+funds hold the most (a fund-level list) and the promoter pledge (the holding card, task #868) are not these cards: None, and the ladder goes on. Every line with its source and date; describes, never advises. Pure helpers tested in tests/test_page_cards.py.
 """
 from __future__ import annotations
 
@@ -30,9 +33,19 @@ KINDS = (
     ("range52", re.compile(r"\b52[- ]?(?:week|wk)s?\b|\bvolatil\w*\b|\bbeta\b|\b(?:1|one)[- ]year (?:high|low|range)\b")),
     ("dividends", re.compile(r"\bdividends?\b|\bpayout(?: ratio| history)?\b")),
 )
-# Not these cards: a fund-level list, the next results date, the promoter's pledge (the holding card), or asks beyond the figures.
-NOT = re.compile(r"\bwhich (?:mutual )?funds?\b|\bnext results?\b|\bresults? date\b|\brecord date\b|\bpledg\w*\b|\bpromoter holding\b|"
+# Not these cards: a fund-level list, the promoter's pledge (the holding card), or asks beyond the figures.
+NOT = re.compile(r"\bwhich (?:mutual )?funds?\b|\bpledg\w*\b|\bpromoter holding\b|"
                  r"\bwhy\b|\bshould\b|\bwill\b|\bwould\b|\bforecast\w*\b|\bexpect\w*\b|\btarget\b|\bgood\b|\bbad\b|\bworth\b|\bsafe\b|\brisk\w*\b")
+# The dates (COM-37 "When are the next results, and what is the record date for the dividend?"): the next board meeting for results, and a
+# record date. "When will ..." asks for a date, so `will` does not stop these as it stops the figures above; a view of the results does.
+DATES = re.compile(r"\bnext (?:quarterly |q[1-4] )?results?\b|\bresults? date\b|\bwhen\b.*\bresults? day\b|\bwhen (?:are|is|will|do|does)\b.*\bresults?\b|"
+                   r"\bboard meeting\b.*\bresults?\b|\brecord dates?\b|\bbook closure\b")
+ASKS_RECORD = re.compile(r"\brecord dates?\b|\bbook closure\b")
+NOT_DATES = re.compile(r"\bwhy\b|\bshould\b|\bgood\b|\bbad\b|\bworth\b|\bsafe\b|\brisk\w*\b|\btarget\b|\bforecast\w*\b|\bestimat\w*\b|\bbeat\b|"
+                       r"\bmiss\b|\bconsensus\b|\boptions?\b|\bimpl\w*\b|\bmoves?\b|\bguidance\b|\bexpect\w*\b|\bwhat (?:will|would)\b|\bhow (?:will|would)\b|\bwill (?:the |its )?results? be\b")
+# Dates of many companies or of the market (the results calendar's own page), or what a record date is (the Glossary).
+DATES_ELSEWHERE = re.compile(r"\bcompanies\b|\bwhich (?:stocks|companies)\b|\bthis week\b|\bnext week\b|\btoday\b|\btomorrow\b|\bseason\b|"
+                             r"\bnifty\b|\bsensex\b|\bindex\b|\betfs?\b|\bmutual funds?\b|\btax\w*\b|\bwhat is an?\b|\bmeans?\b|\bmeaning\b|\bdefin\w*\b")
 # A subject other than the page's company: an index, a fund, the market as such, many stocks, tax or rules.
 ELSEWHERE = re.compile(r"\b(?:nifty|sensex|bank nifty|index|indices|etfs?|the market's|market's|which stocks|stocks hit|this month|last month|"
                        r"taxed|tax|taxes|taxation|tds|reits?|invits?|rules?|regulations?|law|what is an?|how is it different)\b")
@@ -50,8 +63,10 @@ def norm(question: str) -> str:
 
 
 def asks_page(question: str) -> Optional[str]:
-    """The page card a question asks for: 'dividends', 'range52', 'insiders' or 'holders', or None. Pure: tested."""
+    """The page card a question asks for: 'dates', 'dividends', 'range52', 'insiders' or 'holders', or None. Pure: tested."""
     q = norm(question)
+    if q and DATES.search(q):
+        return "dates" if not NOT_DATES.search(q) and not DATES_ELSEWHERE.search(q) else None
     if not q or NOT.search(q) or ELSEWHERE.search(q):
         return None
     for kind, rx in KINDS:
@@ -173,14 +188,78 @@ def holder_lines(own: Dict[str, Any], question: str) -> List[str]:
     return out
 
 
-TITLES = {"dividends": "dividends, from its FinLit company report", "range52": "its 52-week range, from FinLit's quote",
+RESULTS_SRC = "FinLit results calendar, board meetings for results as announced to the exchanges"
+RECORD_BACK = 120     # days of the company's exchange filings read for a record date (a final dividend's record date is filed weeks ahead)
+RECORD_CATEGORIES = ("Record Date", "Dividend")
+
+
+def results_line(nxt: Any, last: Any) -> str:
+    """The next board meeting for results, or plainly that none is announced (with the last one held). Pure: tested."""
+    if nxt:
+        return f"- Next results: board meeting on {_day(nxt)} [{RESULTS_SRC}]"
+    return ("- Next results: no date announced yet" + (f"; the last board meeting for results was on {_day(last)}" if last else "") + f" [{RESULTS_SRC}]")
+
+
+def record_lines(rows: Sequence[Dict[str, Any]], today: Any, question: str) -> List[str]:
+    """The record date still to come (soonest first), else the most recent one, from the company's exchange filings (newest first); a dividend's
+    when the question asks about the dividend. Plainly none when the filings of the last RECORD_BACK days name none. Pure: tested."""
+    from ..myinvest.week import record_event
+    want_div = bool(re.search(r"\bdividends?\b", norm(question)))
+    found = []
+    for r in rows:
+        ev = record_event(r.get("category") or "", r.get("title") or "", r.get("lead") or "", r["item_date"])
+        if not ev or not ev["on"] or not ev["what"].startswith("Record date") or (want_div and ev["what"] != "Record date · dividend"):
+            continue
+        found.append((ev["on"], ev["what"], r))
+    what = "Record date for the dividend" if want_div else "Record date"
+    ahead = sorted((x for x in found if x[0] >= today), key=lambda x: x[0])
+    if ahead:
+        out = []
+        for on, ev_what, r in ahead[:2]:
+            purpose = "" if want_div or ev_what == "Record date" else f" ({ev_what.split(' · ', 1)[1]})"
+            out.append(f"- {what}{purpose}: {_day(on)} [Exchange filing of {_day(r['item_date'])}]")
+        return out
+    gone = sorted((x for x in found if x[0] < today), key=lambda x: x[0], reverse=True)
+    none = f"- {what}: none still to come in the company's exchange filings of the last {RECORD_BACK} days FinLit holds"
+    if gone:
+        on, _, r = gone[0]
+        return [none + f"; the most recent was {_day(on)} [Exchange filing of {_day(r['item_date'])}]"]
+    return [none + " [Exchange filings]"]
+
+
+async def dates_lines(store: Any, sym: str, question: str, today: Any = None) -> List[str]:
+    """The next results date and, when asked, the record date, read from feed_items (public: the results calendar and exchange filings)."""
+    from datetime import timedelta
+
+    from ..calendars import SOURCE_RESULTS, today_ist
+    from ..myinvest.week import FILING_SOURCE
+    today = today or today_ist()
+    q = norm(question)
+    lines: List[str] = []
+    async with store.pool.acquire() as conn:
+        if re.search(r"\bresults?\b", q):
+            nxt = await conn.fetchval("SELECT min(item_date) FROM feed_items WHERE kind = 'result' AND symbol = $1 AND source = $2 AND item_date >= $3",
+                                      sym, SOURCE_RESULTS, today)
+            last = None if nxt else await conn.fetchval("SELECT max(item_date) FROM feed_items WHERE kind = 'result' AND symbol = $1 AND source = $2 "
+                                                        "AND item_date < $3", sym, SOURCE_RESULTS, today)
+            lines.append(results_line(nxt, last))
+        if ASKS_RECORD.search(q):
+            rows = await conn.fetch("SELECT id, item_date, title, lead, category FROM feed_items WHERE symbol = $1 AND source = $2 AND item_date BETWEEN $3 AND $4 "
+                                    "AND (category = ANY($5::text[]) OR title ILIKE '%record date%') ORDER BY item_date DESC, id DESC LIMIT 60",
+                                    sym, FILING_SOURCE, today - timedelta(days=RECORD_BACK), today, list(RECORD_CATEGORIES))
+            lines += record_lines([dict(r) for r in rows], today, question)
+    return lines
+
+
+TITLES = {"dates": "its dates, from FinLit's results calendar and its exchange filings", "dividends": "dividends, from its FinLit company report", "range52": "its 52-week range, from FinLit's quote",
           "insiders": "insider trades, as filed with the exchange", "holders": "what institutions hold, from its shareholding pattern"}
 
 
-async def page_card(gw: Any, question: str, page_symbol: Optional[str]) -> Optional[Dict[str, Any]]:
-    """The page card for the page's company, or None: no page, another company named, another ask, or nothing FinLit holds."""
+async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: Any = None) -> Optional[Dict[str, Any]]:
+    """The page card for the page's company, or None: no page, another company named, another ask, or nothing FinLit holds. `store` (the app's,
+    for the dates: the results calendar and filings are read from feed_items, as the company report and the Week ahead read them)."""
     kind = asks_page(question)
-    if not page_symbol or kind is None:
+    if not page_symbol or kind is None or (kind == "dates" and store is None):
         return None
     names, symbols = await C.load(gw)
     if C.find(question, names, symbols, limit=1) or OTHER_NAME.search(question or ""):
@@ -188,19 +267,23 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str]) -> Optio
     sym = page_symbol.upper()
     stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
     name = ((stock or {}).get("profile") or {}).get("name") or sym
-    if kind == "dividends":
+    pages = [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}]
+    if kind == "dates":
+        lines, sources = await dates_lines(store, sym, question), ["get_company_section"]
+        pages.append({"to": "/results", "label": "Results calendar"})
+    elif kind == "dividends":
         lines = dividends_lines(await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios"),
                                 await gw.json(f"/api/stocks/{sym}/events", subject="The dividends"))
-        sources, link = ["get_ratios", "get_company_section"], f"/stocks/{sym}"
+        sources = ["get_ratios", "get_company_section"]
     elif kind == "range52":
-        lines, sources, link = range52_lines(stock, question), ["get_stock_quote"], f"/stocks/{sym}"
+        lines, sources = range52_lines(stock, question), ["get_stock_quote"]
     elif kind == "insiders":
-        lines, sources, link = insider_lines(await gw.json(f"/api/insider/{sym}", subject="The insider trades")), ["get_company_section"], f"/stocks/{sym}"
+        lines, sources = insider_lines(await gw.json(f"/api/insider/{sym}", subject="The insider trades")), ["get_company_section"]
     else:
         lines = holder_lines(await gw.json(f"/api/stocks/{sym}/ownership", subject="The shareholding"), question)
-        sources, link = ["get_shareholding"], f"/stocks/{sym}"
+        sources = ["get_shareholding"]
     if not lines:
         return None
     text = "\n".join([f"{name} ({sym}), the company of this page: {TITLES[kind]}:"] + lines)
-    return {"kind": "page", "text": text, "pages": [{"to": link, "label": f"{sym} company report"}], "sources": sources, "shared": False,
+    return {"kind": "page", "text": text, "pages": pages, "sources": sources, "shared": False,
             "subject": {"kind": "company", "id": sym}}
