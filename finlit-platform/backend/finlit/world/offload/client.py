@@ -27,11 +27,12 @@ import urllib.error
 import urllib.request
 from typing import Any, Callable, Dict, Optional
 
-from . import analogs, betas, contract, deep_writer, factors, writer
+from . import analogs, betas, contract, deep_writer, factors, sentiment_runner, writer
 
 COMPUTE: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {betas.TASK: betas.compute, factors.TASK: factors.compute, analogs.TASK: analogs.compute,
                                                                   writer.TASK: writer.compute,   # task #814 (F6): our own writer
-                                                                  deep_writer.TASK: deep_writer.run}   # task #862 (A3-auto): the deep reports' prose
+                                                                  deep_writer.TASK: deep_writer.run,   # task #862 (A3-auto): the deep reports' prose
+                                                                  sentiment_runner.TASK: sentiment_runner.compute}   # task #899: news sentiment
 RUNNERS = ("github", "kaggle", "oracle", "manual")
 WORDS = frozenset({"export", "compute", "results", "stored", "duplicate", "skipped", "failed", "not-set-up", "retry", "http", "network",
                    "rejected", "fresh", "start"} | set(RUNNERS) | set(COMPUTE))
@@ -152,7 +153,7 @@ def run(task: str, runner: str, run_id: Optional[str] = None, skip_if_fresh_h: O
         say("skipped", nothing=1)
         return 0
     say("export", symbols=len(export.get("closes") or {}), days=len(export.get("days") or []), factors=len(export.get("factors") or {}),
-        packs=len(export.get("packs") or []), seconds=fetch_s)
+        packs=len(export.get("packs") or []), items=len(export.get("items") or []), seconds=fetch_s)
     t1 = time.time()
     try:
         payload = COMPUTE[task](export)

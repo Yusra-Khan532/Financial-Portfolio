@@ -2561,6 +2561,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "score-sentiment":
             from . import sentiment as sentiment_mod
             from .mf import record_run
+            from .world.offload.sentiment_tasks import server_job_skip
+            # task #899: the offload (GitHub's free machines) scores first; this job is the fallback and scores only when those results are
+            # older than its 30-hour promise
+            res = await server_job_skip(store)
+            if res is not None:
+                await record_run(store, args.cmd, res)
+                print(json.dumps(res, default=str)[:3000])
+                return 0
             res = await sentiment_mod.score_pending(store, limit=args.limit, max_minutes=args.max_minutes)
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
