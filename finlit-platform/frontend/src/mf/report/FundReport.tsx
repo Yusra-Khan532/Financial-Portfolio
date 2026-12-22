@@ -210,6 +210,7 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
             <li><span className="msr-chip on">{d.option}</span></li>
             <li><span className="msr-chip">{d.schemeType}</span></li>
             {typeof bench.v === "string" && <li><span className="msr-chip" {...tip("Benchmark", bench.source ? `Source\t${bench.source}` : null, bench.asOf ? `As of\t${dateIN(bench.asOf)}` : null)}>Benchmark: {bench.v}</span></li>}
+            {r.factsLoading && <li className="room-kept" aria-hidden="true"><span className="msr-chip">Benchmark: NIFTY 500 TRI</span></li>}{/* task #918: its room while the facts load */}
             <li><Link className="msr-chip" to={`/funds?category=${encodeURIComponent(d.category)}`}>{categoryShort(d.category)}</Link></li>
           </ul>
           <div className="msr-price"><b title={navFull(d.nav)}>{navText(d.nav)}</b><span>NAV{d.navDate ? <>, <NavDate as="span" date={d.navDate} latest={d.navLatest} active={d.active} /></> : ""}</span></div>
