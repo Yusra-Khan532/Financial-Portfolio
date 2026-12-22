@@ -32,6 +32,14 @@ for (const f of hars) {
 }
 
 const shell = readFileSync(join(dist, "index.html"), "utf8");
+// each page's own first style sheet, as the website sends it (backend/finlit/web.py critical_shell; S6, scripts/critical-css.mjs)
+const plan = existsSync(join(dist, "critical-css.json")) ? JSON.parse(readFileSync(join(dist, "critical-css.json"), "utf8")) : null;
+function critical(html, path) {
+  const r = plan?.routes.find((x) => new RegExp(x.path).test(path));
+  const whole = `<link rel="stylesheet" crossorigin href="${plan?.full}">`;
+  if (!r || html.split(whole).length !== 2) return html;
+  return html.replace(whole, `<link rel="stylesheet" crossorigin href="${r.sheet}"><link rel="stylesheet" crossorigin data-href="${plan.full}" media="print" data-css-later><script src="${plan.later}" async></script>`);
+}
 // the live page's crawler text (the root's content) and head lines, put into this build's shell
 function page(path) {
   const live = pages.get(path);
@@ -107,7 +115,7 @@ server.on("stream", (stream, headers) => {
     return send(stream, headers, 200, type, plainBody, file, { "cache-control": cacheControl(rel) });
   }
   if (rel.startsWith("assets/") || /\.[a-z0-9]+$/i.test(rel)) return send(stream, headers, 404, "text/plain", Buffer.from("not found"), "nf", { "cache-control": "no-store" });
-  const html = Buffer.from(page(path), "utf8");
+  const html = Buffer.from(critical(page(path), path), "utf8");
   return send(stream, headers, 200, "text/html; charset=utf-8", html, "page:" + path + ":" + html.length, { "cache-control": "no-cache" });
 });
 server.listen(PORT, "127.0.0.1", () => console.log(`speed server on https://127.0.0.1:${PORT} (${api.size} API answers, ${pages.size} pages)`));

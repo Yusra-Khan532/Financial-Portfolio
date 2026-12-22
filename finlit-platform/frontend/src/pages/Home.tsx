@@ -1,5 +1,6 @@
 import { MEDIA_V } from "../landing/mediaVersion";
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useInsertionEffect, useLayoutEffect, useMemo, useState } from "react";
+import { sheetOn } from "../lib/wholeSheet";
 import { Link, useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Icon } from "../lib/icons";
@@ -59,6 +60,12 @@ export function placeTourEarly() {
 
 type QuoteRows = { fields: string[]; rows: (string | number | null)[][] };
 
+/** The element's own fade-in is over (at once when it has none; 1.5 s at most, so a stopped animation never holds anything back). */
+export function fadedIn(el: Element | null): Promise<unknown> {
+  const running = el?.getAnimations?.() ?? [];
+  return Promise.race([Promise.allSettled(running.map((a) => a.finished)), new Promise((done) => { setTimeout(done, 1500); })]);
+}
+
 /** Task #407: the landing page from the team's go-live pack (finlit-landing-golive-26nov.zip, 26 Nov 2026): hero with a company check and the product
  *  tour, "Six areas. N tools." (counted from goliveData since task #550), FinLit Scores (Prism and Mutual Fund Score), "Where would you like to begin?", the plans and the closing line. The
  *  markup is in landing/GoLiveMarkup.tsx; its interactive parts are run by landing/golive.js on the site's own data. */
@@ -71,6 +78,8 @@ export function Home() {
   const [tour] = useState(() => tourFor(typeof document !== "undefined" ? document.documentElement.dataset.theme : undefined));
   // S6 (task #666): on a phone the tour sits under the start buttons from the first paint (golive.js place() moved it there only after the page had
   // painted, so the phone first drew the "Watch FinLit" button, fetching a second poster, and showed the tour about 0.4 s later)
+  // the whole style sheet goes on as this page goes away: an insertion effect's cleanup runs before the next page is laid out or measured
+  useInsertionEffect(() => sheetOn, []);
   useLayoutEffect(() => { placeTourEarly(); return () => document.documentElement.classList.remove("lp-vph"); }, []);
   const goLiveOptions = useMemo<GoLiveOptions>(() => ({
     navigate: (to: string) => { void navigate(to); },
@@ -95,8 +104,11 @@ export function Home() {
     const code = import("../landing/golive");
     const drawn = new Promise<void>((done) => {
       const frames = () => { frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => done()); }); };
-      if (document.readyState === "complete") frames(); else window.addEventListener("load", frames, { once: true });
-      cancelWait = () => window.removeEventListener("load", frames);
+      // The page's top fades in (.hh, about half a second), and this work in the middle of it drew the fade, and the picture in it, out: wait for its
+      // end too. The load event used to come after it; with the page's own first style sheet it comes before the app has drawn (22 Dec 2026).
+      const pageIn = () => { void fadedIn(document.querySelector(".hh")).then(() => { if (!gone) frames(); }); };
+      if (document.readyState === "complete") pageIn(); else window.addEventListener("load", pageIn, { once: true });
+      cancelWait = () => window.removeEventListener("load", pageIn);
     });
     void Promise.all([code, drawn]).then(([{ initGoLive }]) => { if (!gone) stop = initGoLive(goLiveOptions); });
     return () => { gone = true; cancelWait(); cancelAnimationFrame(frame); stop?.(); };

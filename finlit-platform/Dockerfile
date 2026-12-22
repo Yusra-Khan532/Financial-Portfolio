@@ -10,6 +10,9 @@ ARG GIT_COMMIT=unknown
 RUN NODE_OPTIONS=--max-old-space-size=2048 VITE_BASE=/ APP_VERSION=$GIT_COMMIT npx vite build
 # Source maps stay on the build machine: they carry the unminified code and its comments (task #79: the Stress Lab engine was readable through them).
 RUN find dist -name '*.map' -delete && ! find dist -name '*.map' | grep -q .
+# S6 (task #666): the home page's and the company page's own first style sheets (scripts/critical-css.mjs; the website sends each page its own sheet
+# first and the whole sheet after it). A failure leaves every page on the whole sheet, as before, and removes the build manifest it reads.
+RUN node scripts/critical-css.mjs dist || (echo "critical-css failed; every page keeps the whole sheet" && rm -rf dist/.vite dist/critical-css.json)
 # S6 (task #666): a Brotli copy of each script and style sheet, sent to browsers that take br (backend/finlit/web.py precompressed): the home page's
 # first download is 369 KB instead of 450 KB with gzip. About 30 s of one core at build time; a failure only leaves the files without copies.
 RUN node scripts/precompress.mjs dist/assets || echo "precompress failed; the build files go out as before"
