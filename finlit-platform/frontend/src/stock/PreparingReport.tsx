@@ -40,7 +40,8 @@ export function PreparingReport({ symbol, name, sector, mode, done, total, onRet
         {mode === "rejected" && <p>We built this report, but one of its figures did not pass our own accuracy checks, so we are not showing it rather than show a number we cannot stand behind. The data provider answered and nothing is wrong with your connection. Our team looks at these; try again later.</p>}
         {mode === "failed" && <p>The data provider did not answer for this company. Nothing is wrong with your connection; trying again usually works.</p>}
         {mode === "gaveUp" && <p>The report is still being built. You can keep waiting or check again.</p>}
-        {mode === "busy" && <p>Yours is in the queue and will open by itself.</p>}
+        {/* task #916: the server did not queue it (busy): the page asks again by itself */}
+        {mode === "busy" && <p>Yours starts as soon as there is room. This page asks again by itself, so you can keep it open.</p>}
         {(mode === "building" || mode === "loading") && (
           <>
             <p>{mode === "loading" ? "One moment." : <>{name || symbol} is not one of the companies we keep ready in advance, so we are building its report from the latest filings right now. The first time usually takes under half a minute; after that it stays stored and opens instantly.</>}</p>

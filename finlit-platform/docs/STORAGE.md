@@ -51,6 +51,12 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `crawl:day:YYYY-MM-DD` (`finlit/crawlers.py`): one hash a day of crawler visits, per bot name, kind of address and answer class; no address, path or User-Agent | new keys; each expires 100 days after its last write. Measured on the test Redis: a day with every listed bot, every kind and every answer class is 264 fields, 6,216 bytes, so 100 days is at most about 0.6 MB | Redis (counts only; nothing is lost elsewhere if they are emptied) | revert the PR; the keys expire by themselves |
 
+**18 Dec 2026, task #672 part 1** (a new table, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `web_vitals` (migration 283, `finlit/vitals.py`): real-visitor page speed as daily counts only, per India day, page TYPE, phone or desktop, measure (LCP, INP, CLS, FCP, TTFB), rating and value bucket; no address, query, member id, IP address or browser string, and no single measurement is ever stored | new table; counts older than 180 days are deleted when an administrator opens the report (no job). Measured on the test database: 146 bytes a row with its indexes; a busy day (20 page types x 2 screens x 5 measures x 20 buckets = 4,000 rows) is about 0.6 MB, so 180 days stay under about 105 MB at most, and at today's traffic (one page load in five measured) a few MB | Postgres (aggregates only; nothing elsewhere depends on them) | revert the PR; `DROP TABLE web_vitals` and delete its `schema_migrations` row `283_web_vitals` only if the table must go |
+
 **14 Dec 2026, task #723** (the Learn docs of the analysts' pack v44; files in the app image, no server folder touched; the doc tables are refilled by the nightly `learn-docs` job, as before):
 
 | What | Done | Where it is now | Undo |
