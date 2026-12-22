@@ -20,7 +20,7 @@ afterEach(() => { cleanup(); document.head.innerHTML = ""; window.history.replac
 
 describe("the canonical address", () => {
   it.each([["/stocks/tcs", "/stocks/TCS"], ["/stocks/TCS/", "/stocks/TCS"], ["/stocks/TCS?tab=peers", "/stocks/TCS"], ["/companies/A", "/companies/a"], ["/", "/"],
-    ["/stocks/M&M", "/stocks/M&M"], ["/some-page", "/its-own-canonical"]])("%s keeps the server's %s on the first load", async (bar, sent) => {
+    ["/stocks/M&M", "/stocks/M&M"], ["/stocks/M%26M", "/stocks/M&M"], ["/some-page", "/its-own-canonical"]])("%s keeps the server's %s on the first load", async (bar, sent) => {
     const Page = await load(bar, sent);
     const { rerender } = render(<Page title="One" />);
     expect(document.title).toBe("One · FinLit");
@@ -33,7 +33,7 @@ describe("the canonical address", () => {
   it("follows an in-app navigation to the new page's one address, and goes back to the server's own", async () => {
     const Page = await load("/stocks/tcs", "/stocks/TCS");
     const { rerender } = render(<Page title="TCS" />);
-    for (const [bar, one] of [["/stocks/infy?tab=peers", "/stocks/INFY"], ["/etfs/niftybees/", "/etfs/NIFTYBEES"], ["/glossary/pe-ratio/", "/glossary/pe-ratio"],
+    for (const [bar, one] of [["/stocks/infy?tab=peers", "/stocks/INFY"], ["/etfs/niftybees/", "/etfs/NIFTYBEES"], ["/stocks/M%26MFIN", "/stocks/M&MFIN"], ["/glossary/pe-ratio/", "/glossary/pe-ratio"],
       ["/funds/119551", "/funds/119551"], ["/", "/"], ["/stocks/TCS", "/stocks/TCS"]]) {
       window.history.pushState(null, "", bar);
       rerender(<Page title={"At " + bar} />);
