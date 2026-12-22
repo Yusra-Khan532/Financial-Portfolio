@@ -16,7 +16,9 @@ import json
 import logging
 import re
 import time
-from typing import Dict, Optional, Tuple
+import gzip
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, Optional, Tuple
 
 import httpx
 from fastapi import APIRouter, Depends, Query, Request, Response
@@ -30,6 +32,12 @@ router = APIRouter(prefix="/api/premium")
 
 FRESH_SECONDS = {"markets": 300, "commodities": 900, "fundamentals": 900, "search": 3600}
 STALE_SECONDS = 24 * 3600
+# Task #923, B5 (22 Dec 2026): FinEdge's feed ends on 26 Dec 2026. Every good answer is also kept, compressed, well past the day-long copy
+# (key + ":kept"), so that once the provider stops a member sees the last figures with their date, never an error. Bounded for the 2 GB
+# server: compressed, at most KEPT_MAX_BYTES each (a bigger answer is not kept), and expiring after KEPT_SECONDS unless asked for again.
+KEPT_SECONDS = 120 * 24 * 3600
+KEPT_MAX_BYTES = 256 * 1024
+UNAVAILABLE = "This data is temporarily unavailable, and FinLit holds no earlier copy of this view. Please try again later."
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SECTIONS = ("ipo", "results", "announcements", "transcripts", "indices", "valuations")
 
@@ -103,6 +111,7 @@ async def _refresh(app, key: str, path: str, params: Dict[str, str], fresh: int,
     try:
         if status == 200:
             await redis.set(key, json.dumps({"t": time.time(), "f": fresh, "b": body.decode()}), ex=STALE_SECONDS)
+            await keep(redis, key, body)
             await redis.delete(key + ":err")
         else:
             await redis.set(key + ":err", f"provider answered {status}: " + body[:160].decode("utf-8", "replace"), ex=ERR_SECONDS)
@@ -110,6 +119,54 @@ async def _refresh(app, key: str, path: str, params: Dict[str, str], fresh: int,
     except Exception:
         pass
     return body if status == 200 else None
+
+
+async def keep(redis, key: str, body: bytes, at: Optional[float] = None) -> bool:
+    """Keeps a good answer as the last copy (task #923): compressed, with the time it was fetched. Never raises; False when not kept."""
+    try:
+        packed = gzip.compress(body)
+        if len(packed) > KEPT_MAX_BYTES:
+            return False
+        await redis.set(key + ":kept", json.dumps({"t": at or time.time()}).encode() + b"\n" + packed, ex=KEPT_SECONDS)
+        return True
+    except Exception:
+        return False
+
+
+def kept_body(raw: bytes) -> Tuple[bytes, float]:
+    """(the answer as kept, when it was fetched). Pure."""
+    head, _, packed = bytes(raw).partition(b"\n")
+    return gzip.decompress(packed), float(json.loads(head)["t"])
+
+
+def labelled(body: bytes, at: float) -> bytes:
+    """The kept answer with its date: an object answer gains `keptCopy` (its other keys untouched, so every page reads it as before); a list
+    answer is served as it is (its date goes in the headers). Pure."""
+    when = datetime.fromtimestamp(at, timezone.utc)
+    try:
+        data: Any = json.loads(body)
+    except ValueError:
+        return body
+    if not isinstance(data, dict):
+        return body
+    day = when.astimezone(timezone(timedelta(hours=5, minutes=30)))     # the date in India
+    data["keptCopy"] = {"asOf": when.isoformat(timespec="seconds"), "note": f"provider figures as of {day.day} {day.strftime('%b %Y')}",
+                        "why": "The data provider did not answer; this is the last copy FinLit kept."}
+    return json.dumps(data, ensure_ascii=False).encode()
+
+
+async def serve_kept(redis, key: str) -> Optional[Response]:
+    """The last kept copy, labelled with its date, or None when there is none."""
+    try:
+        raw = await redis.get(key + ":kept")
+        if not raw:
+            return None
+        body, at = kept_body(raw)
+    except Exception:
+        return None
+    age = int(time.time() - at)
+    return Response(content=labelled(body, at), media_type="application/json",
+                    headers={**NO_STORE, "X-Cache": "kept", "X-Data-Age": str(age), "X-Data-As-Of": datetime.fromtimestamp(at, timezone.utc).isoformat(timespec="seconds")})
 
 
 async def cached_get(request: Request, kind: str, path: str, params: Dict[str, str]) -> Response:
@@ -132,11 +189,16 @@ async def cached_get(request: Request, kind: str, path: str, params: Dict[str, s
             await redis.set(key, json.dumps({"t": time.time(), "f": fresh, "b": body.decode()}), ex=STALE_SECONDS)
         except Exception:
             pass
+        await keep(redis, key, body)
         return Response(content=body, media_type="application/json", headers={**NO_STORE, "X-Cache": "miss"})
     if status in (400, 404, 422):
         return Response(content=body, status_code=status, media_type="application/json", headers=NO_STORE)
-    # Anything else (the provider refusing our key, timing out, failing) is the provider's problem, never the member's session.
-    raise fail(502, "provider_unavailable", "This data is temporarily unavailable. Please try again in a moment.")
+    # Anything else (the provider refusing our key, timing out, failing; after 26 Dec 2026 its feed has ended) is the provider's problem, never the
+    # member's session: the last copy FinLit kept, labelled with its date (task #923, B5); only with no copy at all the friendly error, which says so
+    kept = await serve_kept(redis, key)
+    if kept is not None:
+        return kept
+    raise fail(502, "provider_unavailable", UNAVAILABLE)
 
 
 def _date(v: Optional[str]) -> Optional[str]:
