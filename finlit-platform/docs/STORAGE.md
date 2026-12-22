@@ -104,6 +104,13 @@ Every change to what the server keeps is written here: what changed, what was re
 | `company_segment_values` (migration 330, task #889): a company's revenue by segment and by geography read by rules from each results filing's segment table, one row a segment, period and document, with its share, page, line, column date and basis | new table; about 16 rows (a few hundred bytes each) per results filing of a company with segments: at most the kept results filings (about 10,000) x 16, under 200,000 rows (about 60 MB at most) | the database | `DROP TABLE company_segment_values` (the job reads the filings again) |
 | `company_segment_reads` (migration 330): one row a results filing read by the segment reader (status, blocks not read and why) | new table, a few hundred bytes a document | the database | `DROP TABLE company_segment_reads` (every filing would be read again) |
 
+**22 Dec 2026, task #923, B5** (the Gold market and fundamentals pages keep their last good answers so that after FinEdge's feed ends a member sees them with their date, never an error; `backend/finlit/premium.py`; nothing removed or moved):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Redis `prem:kept` (hash of compressed answers), `prem:kept:idx` (time index), `prem:kept:bytes` (byte count) | new keys, written at each good premium fetch; a hard total of 8 MB and 800 copies, 128 KB a copy, the oldest dropped first, every key with a 120-day TTL; worst case under 9 MB of the 256 MB `maxmemory` | Redis (no persistence: gone at a restart, filled again from the table below) | revert the PR; the keys expire by themselves |
+| `premium_kept` (migration 336): one row a premium view, its last good answer gzip-compressed with its sha256 and fetch time | new table; written only when the answer changed or a day after the last write; at most 400 rows and 4 MB of answers, 128 KB a row, the oldest pruned first; measured at its caps on Postgres 16: 350 rows, 4.19 MB of answers, 5.76 MB on disk | the database, so also in the nightly dumps | `DROP TABLE premium_kept` after the code is reverted |
+
 **21 Dec 2026, task #907** (for #907: a period whose figures are exactly an earlier period's is served blank with its reason, `docs/DUPLICATE-PERIODS.md`; no table, no migration, nothing removed or moved, the provider's raw answers in `finedge_raw` left exactly as they are):
 
 | What | Done | Where it is now | Undo |
