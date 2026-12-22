@@ -10,6 +10,8 @@
 
 **Start here:** read `docs/MAINTAINER-MAP.md` first in every session. It is the one-page map of the code, the jobs, the hosting (AWS EC2 + Caddy behind Cloudflare's proxy, seen live 24 Nov 2026; Cloudflare also gives DNS, email routing and the AMFI/exchange Worker relay), the release flow, the team workspace and the open questions, plus how every change is applied. Keep it current when any of those change.
 
+**The logo in the landing page's recordings (task #849):** The landing page's clips, preview pictures and tour videos carry the logo of task #900 since 22 Dec 2026: their header logo was replaced inside the recordings of 10 Dec by `scripts/patch-landing-logo.py` (the figures in them are still those of 10 Dec), the extension's were retaken by `scripts/record-extension-pictures.mjs`, and their addresses carry `landing/mediaVersion.ts`; the Discover and FinLit AI clips keep the 6 Dec lockup (something covers the logo in them).
+
 ## Current work order (Pranjal Jain, 17 Nov 2026): ONE task at a time, never combined
 
 - **Do only the tasks added by Pranjal Jain** in the workspace (created_by Pranjal) until told otherwise; after those, continue with the other tasks the same way.
