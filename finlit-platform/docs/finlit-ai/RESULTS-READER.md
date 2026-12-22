@@ -219,6 +219,37 @@ The reader stores what the filing says (the coordinator, 22 Dec 2026), and two t
   i.e. 1st April, 2025" (Ind AS 103, an amalgamation of group companies with appointed date 1 April 2026). That is the 1,361 crore by which its
   March 2026 reserves exceed the store's FY26. No Adani figure is stored from that column as FY26.
 
+## Cash flow: `backend/finlit/resultsread/cf.py` (step 5)
+
+The cash flow statement a filing prints at the half year (kind "H1") and the year ("FY"), by the same contract.
+
+- **Grand ties.** Operating + investing + financing = the net change in cash; the net change + cash at the beginning + any line printed
+  between (the effect of exchange rates, cash of a subsidiary acquired), wherever it is printed, = cash at the end. The three section totals
+  and the net change are kept only when both hold.
+- **Section ties.** A section's lines, with those whose label the PDF lost, add up to its total ("-" counts as nil inside a section, never
+  in a grand tie; subtotals without the word total are recognised by arithmetic). A named line is kept only when its section ties too:
+  purchase of property, plant and equipment (purchaseOfPPEClassifiedAsInvesting, or purchaseOfFixed&IntangibleAssets when the line also
+  covers intangible assets, the name `normalize/statements._capex` reads) and dividends paid (dividendsPaidClassifiedAsFinancing). The
+  operating section rarely ties line by line (adjustments, working capital and taxes print their own subtotals), so its total rests on the
+  grand ties alone, which is what the site reads.
+- **Scan marks.** A nil printed as a lone dot is read as "-"; a run of dashes after the two columns is a rule mark, not a third figure.
+  "Net change in short-term borrowings" is a financing line, never the change in cash (the change must name cash).
+- **Definitions** travel with each table: capex is the filing's purchase of property, plant and equipment, with intangible assets where the
+  filing prints them in one line.
+
+Measured on 22 Dec 2026 (tests/test_results_cf_923.py, fixtures from techmahindra.com and ultratechcement.com):
+
+| Company | Kept | Dropped | Why dropped |
+|---|---|---|---|
+| Tech Mahindra consolidated | 12 | 0 | |
+| Tech Mahindra standalone | 12 | 0 | |
+| Tata Steel consolidated | 10 | 0 | |
+| UltraTech standalone | 10 | 2 | the dividend: financing holds a figure whose other column the scan lost |
+| Tata Steel standalone | 8 | 2 | lines inside sections do not tie |
+
+The September filings give half-year cash flows; the store holds yearly ones, so the comparison with stored history comes with the March
+filings (FY columns).
+
 ## Build order (approved 22 Dec 2026)
 
 1. 23 Dec: reader v1 (this file), PR 1.

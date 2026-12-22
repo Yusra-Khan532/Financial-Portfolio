@@ -309,7 +309,7 @@ def _tie(cols: List[date], unit: Tuple[float, str], lines: Dict[str, list], tota
                 if not field or v is None:
                     continue
                 if group_ok.get(g):
-                    row[field] = row.get(field, 0.0) + v * mult
+                    row[field] = round(row.get(field, 0.0) + v * mult, 2)
                     out["counts"]["kept"] += 1
                 else:
                     out["dropped"].append({"column": end.isoformat(), "field": field, "label": lab, "value": v,
@@ -317,7 +317,7 @@ def _tie(cols: List[date], unit: Tuple[float, str], lines: Dict[str, list], tota
                     out["counts"]["dropped"] += 1
             if g in totals and totals[g][i][0] is not None:
                 if group_ok.get(g) and grand_ok.get(g):
-                    row[_TOTAL_FIELD[g]] = totals[g][i][0] * mult
+                    row[_TOTAL_FIELD[g]] = round(totals[g][i][0] * mult, 2)
                     out["counts"]["kept"] += 1
                     if unlabelled.get(g) and i == 0:
                         out["counts"]["labelInferred"] += 1
@@ -326,10 +326,10 @@ def _tie(cols: List[date], unit: Tuple[float, str], lines: Dict[str, list], tota
                                            "label": "" if unlabelled.get(g) else g, "reason": "no total of the filing bears it out"})
                     out["counts"]["dropped"] += 1
         if ties.get("assets") and assets is not None:
-            row["assets"] = assets * mult
+            row["assets"] = round(assets * mult, 2)
             out["counts"]["kept"] += 1
         if ties.get("equity_liabilities"):
-            row["equityAndLiabilities"] = el[i][0] * mult
+            row["equityAndLiabilities"] = round(el[i][0] * mult, 2)
             out["counts"]["kept"] += 1
         if "noncurrentLiabilities" in row and "currentLiabilities" in row:
             both = row["noncurrentLiabilities"] + row["currentLiabilities"]     # the two printed totals, both tied
@@ -343,7 +343,7 @@ def _tie(cols: List[date], unit: Tuple[float, str], lines: Dict[str, list], tota
                     out["counts"]["dropped"] += 1
                     both = None
             if both is not None:
-                row["liabilities"] = both
+                row["liabilities"] = round(both, 2)
         out["columns"].append({"periodEnd": end.isoformat(), "kind": KIND, "ties": ties, "row": row})
     return out
 
