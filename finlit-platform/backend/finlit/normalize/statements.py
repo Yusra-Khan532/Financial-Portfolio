@@ -12,7 +12,7 @@ import logging
 from typing import Any, Callable, Dict, List, Optional
 
 from . import duplicates
-from .common import crore, fiscal_year_label, parse_date, quarter_label, rnd, sum_present, to_number
+from .common import crore, fiscal_year_label, parse_date, quarter_label, rnd, sum_present, to_number, year_end_label
 
 Row = Dict[str, Any]
 log = logging.getLogger("finlit.statements")
@@ -71,6 +71,17 @@ def unique_years(labels: List[Optional[str]], ends: List[Any]) -> List[Optional[
     return out if len(set(named)) == len(named) else labels
 
 
+def year_labels(rows: List[Row]) -> List[Optional[str]]:
+    """#899 (22 Dec 2026): each yearly period named by the calendar year it ends in (year_end_label: Sep 2026 -> FY26), as the company names
+    it. When two periods of one table would share a name that way (a year end moved later within one calendar year: Mar 2025, then Sep 2025),
+    that table keeps the April-March names with the repeat resolved as before (fiscal_year_label + unique_years), so no label ever repeats."""
+    named = [year_end_label(r.get("period_end"), r.get("year")) for r in rows]
+    present = [x for x in named if x]
+    if len(set(present)) == len(present):
+        return named
+    return unique_years([fiscal_year_label(r.get("period_end"), r.get("year")) for r in rows], [parse_date(r.get("period_end")) for r in rows])
+
+
 def year_label_map(table: dict) -> Dict[str, str]:
     """{'2025-09': 'FY25', ...}: each yearly period's end month and its label, so a yearly ratio row of the same year end gets the same name."""
     out: Dict[str, str] = {}
@@ -97,10 +108,8 @@ def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optio
     ordered = every[-limit:]
     if period != "quarterly":
         ordered = unbroken(ordered)
-    label = (lambda r: quarter_label(r.get("period_end"))) if period == "quarterly" else (lambda r: fiscal_year_label(r.get("period_end"), r.get("year")))
-    labels = [label(r) for r in ordered]
-    if period != "quarterly":
-        labels = unique_years(labels, [parse_date(r.get("period_end")) for r in ordered])
+    label = (lambda r: quarter_label(r.get("period_end"))) if period == "quarterly" else (lambda r: year_end_label(r.get("period_end"), r.get("year")))
+    labels = [label(r) for r in ordered] if period == "quarterly" else year_labels(ordered)   # #899: a year named by the year it ends in
     table = {
         "unit": "Cr",
         "period": period,
@@ -276,7 +285,7 @@ def reconcile(rows: List[Row], tolerance: float = 0.02) -> List[dict]:
     for r in _ordered(rows):
         for check, v in reconcile_row(r, tolerance).items():
             if not v["ok"]:
-                problems.append({"period": fiscal_year_label(r.get("period_end"), r.get("year")), "check": check, "computed": v["computed"], "reported": v["reported"]})
+                problems.append({"period": year_end_label(r.get("period_end"), r.get("year")), "check": check, "computed": v["computed"], "reported": v["reported"]})
     return problems
 
 
@@ -299,7 +308,7 @@ def basis_gaps(consolidated: List[Row], standalone: List[Row], tolerance: float 
             continue
         gap = abs(a - b) / max(abs(a), abs(b))
         if gap > tolerance:
-            gaps.append({"period": fiscal_year_label(r.get("period_end"), r.get("year")), "consolidated": a, "standalone": b, "gapPct": round(gap * 100, 1)})
+            gaps.append({"period": year_end_label(r.get("period_end"), r.get("year")), "consolidated": a, "standalone": b, "gapPct": round(gap * 100, 1)})
     return gaps
 
 
