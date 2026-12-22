@@ -932,6 +932,19 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
         return None
 
 
+async def profile_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """COM: one company's profile (what it does, from its published brief) or its revenue mix by segment or geography (from its own results
+    filings), ask/profilecards.py; never kept (a brief is republished, a new quarter is filed)."""
+    from . import profilecards as PC
+    if PC.asks_profile(question) is None:
+        return None
+    try:
+        return passes_guard(await PC.profile_card(gw, question))
+    except Exception as e:       # a route that does not answer: the ladder goes on
+        log.warning("ask cards: the profile card was not read (%s)", type(e).__name__)
+        return None
+
+
 def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[str]) -> Optional[str]:
     """The measure a definition is about, when FinLit shows it for the page's company ("what is ROE?" asked on TCS's page). Pure: tested."""
     if card.get("kind") != "define" or not page_symbol:
@@ -948,7 +961,8 @@ def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[
 
 async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
-    figures (India's economy, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
+    figures (India's economy, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then its profile or revenue
+    mix (COM), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
     if not enabled() or not question or len(question) > 300:
         return None
     key = KEY.format(v=VERSION, tier=tier_of(levels), h=qhash(question))
@@ -968,6 +982,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     if card is None:
         async with store.pool.acquire() as conn:
             card = await kpi_card(gw, conn, question)
+            if card is None:
+                card = await profile_card(gw, question)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
             if card is None:
                 card = await library_card(conn, question, levels)
     if fresh and card is not None and card.get("shared"):
