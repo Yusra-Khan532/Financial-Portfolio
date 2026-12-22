@@ -141,6 +141,30 @@ A single tie can hold even when two unlabelled lines are swapped, so a row named
 
 Otherwise its figures are dropped with the reason "a row whose label the PDF lost, at a position no labelled row of this filing fixes". Each kept one is counted (`counts.labelInferred`, and `labelInferredBy` layout or ties) and the check reports the total. L&T prints its profit before exceptional items and its profit after associates without labels; both are fixed by two ties each.
 
+## XBRL, the second source (approved by the coordinator 22 Dec 2026): `backend/finlit/resultsread/xbrl.py`
+
+Why: five of the six largest companies' PDFs cannot be read by rules without guessing.
+- ITC's text has lost its row labels.
+- Airtel's and Wipro's scans have damaged figures.
+- Sun Pharma's blocks have blank cells and lost decimal points.
+- Titan consolidated's scan figures fail the ties.
+
+The Reg 33 XBRL tags every figure, so neither labels nor scans matter.
+
+The conditions:
+- Only routes that already exist: the earnings Fetcher on NSE's hosts, with robots.txt, its budget and the documented relay used only when NSE refuses the server's address. bseindia.com stays closed. Stop at the first refusal: a 403, a 429 or a dropped connection, never retried.
+- XBRL figures pass the same ties, and tags map to the same row contract; an unknown tag is dropped and counted.
+- XBRL and the PDF must agree line by line on the companies whose PDF reads cleanly. Where they disagree, neither is kept.
+- Tests use saved files only.
+
+Step 1, the probe (read-only, nothing written):
+
+`bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh compose exec -T jobs python -m finlit.worker results-xbrl-probe ITC BHARTIARTL WIPRO`
+
+For each company it asks NSE's results list once (`/api/corporates-financial-results`), then fetches its newest XBRL file once. It prints the statuses, the size, the tags and a sample of the facts. At most 5 companies and 30 requests (default 15). It cannot run from a session's container: NSE drops the container's connections, and the relay's key is only on the server.
+
+The facts parser `facts()` (defusedxml) gives every numeric fact with its period, decimals, unit and dimensions. The mapping to the row contract is written against the files the probe returns, saved as fixtures.
+
 ## Build order (approved 22 Dec 2026)
 
 1. 23 Dec: reader v1 (this file), PR 1.
