@@ -1608,10 +1608,10 @@ export const AREAS = [
     "ai",
     "FinLit AI",
     "Gold",
-    "Ask anything about a company, the market or the economy, and get a clear, direct answer, powered by Claude’s advanced model.",
+    "Ask anything about a company, the market or the economy, and get a clear, direct answer. Answers from FinLit’s own data, filings and reports, with sources.",
     [
      "Any question about the market, the economy or a company",
-     "Powered by Claude’s advanced model, explaining scores, charts and terms",
+     "Answers from FinLit’s own data, filings and reports, with sources, explaining scores, charts and terms",
      "Never gives investment advice"
     ],
     "On Gold and Platinum",
@@ -1625,8 +1625,8 @@ export const AREAS = [
       "chat"
      ],
      [
-      "Claude’s advanced model",
-      "Clear · Direct answers",
+      "FinLit’s own data",
+      "Filings · Reports · With sources",
       "spark"
      ],
      [
@@ -2859,8 +2859,8 @@ export const PLANS = {
     },
     {
      "n": "FinLit AI",
-     "line": "Ask anything about a company, the market or the economy, and get a clear, direct answer, powered by Claude’s advanced model.",
-     "k": "Ask anything · Powered by Claude’s advanced model",
+     "line": "Ask anything about a company, the market or the economy, and get a clear, direct answer. Answers from FinLit’s own data, filings and reports, with sources.",
+     "k": "Ask anything · Answers from FinLit’s own data, filings and reports, with sources",
      "added": null,
      "usp": false,
      "v": [
