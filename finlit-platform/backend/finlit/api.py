@@ -602,6 +602,19 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                                 status_code=503, headers={"Retry-After": "30", "Cache-Control": "no-store"})
         return await queued_reply(symbol, statement)
 
+    async def queue_refusal(request: Request, store: Store):
+        """Task #916: whether a new first build may start now; None when it may, else a function that makes the 429 answer for a symbol.
+        The only limit is the total cap, and it counts only the companies visitors wait for (store.visitor_queue_length; refreshes have their own lane).
+        There is no per-visitor hourly allowance (the owner, 22 Dec 2026: no hourly limit of any kind): before, the waiting page's own retries each
+        counted against 30 new companies an hour and locked the visitor out of every unstored company. The per-minute request budget
+        (RateLimitMiddleware) still applies to every API call, as before."""
+        if await store.visitor_queue_length() >= settings.queue_max_pending:
+            return lambda symbol: JSONResponse(
+                {"status": "busy", "symbol": symbol, "retryAfter": 15, "detail": "Many reports are being prepared right now. This page asks again by itself; nothing is lost by waiting."},
+                status_code=429, headers={"Retry-After": "15", "Cache-Control": "no-store"})
+        return None
+    app.state.queue_refusal = queue_refusal
+
     async def missing(request: Request, symbol: str, statement: str, name: str = "summary") -> Response:
         store: Store = app.state.store
         if name != "summary" and await store.get_section(symbol, statement, "summary") is not None:
@@ -614,7 +627,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                     return await after_wait(request, symbol, statement, name, "rejected")
             except Exception:   # nosec B110 - Redis trouble: the normal build path below
                 pass
-            # Each new stock costs ~21 upstream calls: cap per client and in total, failing closed.
+            # Each new stock costs ~21 upstream calls: capped in total (task #916: no per-visitor hourly limit).
             # Already being prepared: the page asks every few seconds while it waits, and those asks must not use up the visitor's allowance.
             pending = f"pending:{symbol.upper()}:{statement}"
             try:
@@ -623,15 +636,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 first = True
             if not first:
                 return await after_wait(request, symbol, statement, name, await wait_for_build(symbol, statement, settings.ondemand_wait_seconds))
-            ip = request.scope.get("state", {}).get("client_ip") or client_ip(request.scope, settings.client_ip_header)
-            allowed, retry = await app.state.limiter.hit("queue", ip, settings.queue_limit_per_hour, 3600, fail_open=False)
-            if not allowed or await store.queue_length() >= settings.queue_max_pending:
+            refusal = await queue_refusal(request, store)
+            if refusal is not None:
                 try:
                     await store.redis.delete(pending)
                 except Exception:   # nosec B110
                     pass
-                return JSONResponse({"status": "busy", "symbol": symbol, "detail": "Please try this stock again shortly."},
-                                    status_code=429, headers={"Retry-After": str(min(retry or 30, 60)), "Cache-Control": "no-store"})
+                return refusal(symbol)
             try:
                 await store.redis.delete(f"ingest:fail:{symbol.upper()}:{statement}")
             except Exception:   # nosec B110
@@ -900,10 +911,10 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 if (meta.get("meta") or {}).get("partial") and age > 120 and await app.state.store.redis.set(f"complete:{symbol}:{statement}", 1, nx=True, ex=600):
                     await app.state.store.enqueue(symbol, statement)
                 elif age > 24 * 3600 and await app.state.store.redis.set(f"refresh:{symbol}:{statement}", 1, nx=True, ex=3600):
-                    await app.state.store.enqueue(symbol, statement)
+                    await app.state.store.enqueue_refresh(symbol, statement)   # task #916: the refresh lane, behind every visitor who waits
                 elif age > 600 and await scorelive.report_behind_filing(app.state.store, symbol, statement, made) \
                         and await app.state.store.redis.set(f"refresh:{symbol}:{statement}", 1, nx=True, ex=600):
-                    await app.state.store.enqueue(symbol, statement)   # a result was declared that this report does not hold: rebuilt now, not at night
+                    await app.state.store.enqueue_refresh(symbol, statement)   # a result was declared that this report does not hold: rebuilt now, not at night
             except Exception:   # nosec B110
                 pass
             return False
@@ -1084,7 +1095,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             raw = body if isinstance(body, (bytes, str)) else bytes(body)
             m = re.search(rb'"version"\s*:\s*(\d+)', raw if isinstance(raw, bytes) else raw.encode())
             if m and int(m.group(1)) < SNAPSHOT_VERSION and await app.state.store.redis.set(f"repair:{symbol}:{statement}", 1, nx=True, ex=1800):
-                await app.state.store.enqueue(symbol, statement)
+                await app.state.store.enqueue_refresh(symbol, statement)   # task #916: the chart is served now, nobody waits on this rebuild
                 return
             # QA 23 Nov: a chart opened only from a screener kept the candles of the day its report was built (NRL to 20 Nov, Keltech to 18 Nov) while the
             # list showed the newest close. A report older than a day is refreshed as the full report does it (at most once an hour); the stored one is served now.
@@ -1092,7 +1103,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             if g:
                 made = datetime.fromisoformat(g.group(1).decode().replace("Z", "+00:00"))
                 if (datetime.now(made.tzinfo) - made).total_seconds() > 24 * 3600 and await app.state.store.redis.set(f"refresh:{symbol}:{statement}", 1, nx=True, ex=3600):
-                    await app.state.store.enqueue(symbol, statement)
+                    await app.state.store.enqueue_refresh(symbol, statement)
         except Exception:   # nosec B110 - a failed check never stops the chart from being served
             pass
 

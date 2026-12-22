@@ -23,6 +23,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
 from . import asset_archive, crawlers, newsjournal, sector_api, seo, seo_md, seofacts
+from .blog_articles import ARTICLES
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 from .store import TRANSIENT_DB_ERRORS
 
@@ -526,6 +527,10 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         response.headers["Cache-Control"] = _cache_control(rel)
         for key, value in SITE_HEADERS.items():
             response.headers[key] = value
+        if rel.startswith("blog/pdf/") and rel.endswith(".pdf"):   # an article's PDF is the same text: search engines are pointed at the article
+            slug = rel[len("blog/pdf/"):-len(".pdf")]
+            if any(a["slug"] == slug for a in ARTICLES):
+                response.headers["Link"] = f'<{base_of(request)}/blog/{slug}>; rel="canonical"'
         if shared_image(rel):
             response.headers["Cross-Origin-Resource-Policy"] = "cross-origin"
             response.headers["Access-Control-Allow-Origin"] = "*"

@@ -55,8 +55,16 @@ VERBS = re.compile(r"\b(buy|sell|hold|accumulate|reduce your|avoid)\b", re.I)   
 # Advice words are fine inside the disclaimer and a few fixed phrases; the scan removes those first.
 ADVICE_OK = re.compile(r"not a recommendation to buy, sell or hold[^.]*\.|buy, sell or hold any security|buy-back|buyback|sell-off|"
                        r"shareholding|holdings?\b|holders?\b|household|threshold|stakeholders?", re.I)
+WHY_THIN = re.compile(r"No figures are shown for .{1,120}? yet: ([^<]{1,200}?\.)(?:<|\s|$)")   # the reason a company page without figures gives (seofacts.why_none)
 OLD_LOGO_HINTS = ("og-finlit-1200x630", "finlit-ventures-logo", "finlit-ventures-pdf-logo")   # the 28 Nov 2026 walking-figure artwork
 NEW_LOGO_HINTS = ("finlit-lockup", "finlit-mark", "icon-512", "favicon", "apple-touch-icon")    # the 6 Dec 2026 pack (task #553)
+# Sentences a person has read (task #915, 22 Dec 2026) that say what a company, a bank or a fund does, never what a reader should do. Exact words, removed
+# before the scan, so any other sentence with one of the verbs is still listed for a person to read.
+READ_OK = re.compile("|".join(re.escape(x) for x in (
+    "Can I still sell my gold fund of funds units?", "sells bonds to the RBI and agrees to buy them back", "which buy vehicles from makers and sell and service them",
+    "covers the companies that design, build and sell finished vehicles in India", "Makers of the packs that hold food, medicines, cosmetics and goods")), re.I)
+# Moved addresses whose new page is kept out of search on purpose, with the reason (the same list as tests/test_seo_pipeline.py).
+MOVED_NOINDEX_OK = {"/sector-rotation": "Sector Rotation is for Gold members (decided 12 Dec 2026)"}
 
 
 class Page(HTMLParser):
@@ -282,7 +290,7 @@ class Audit:
                     "seo_links": len(g.hrefs), "ld_types": sorted({str(i.get("@type")) for i in items}), "ld_images": sorted(set(logos_in(items))),
                     "og_image": g.meta.get("og:image", ""), "twitter_card": g.meta.get("twitter:card", ""), "icons": icons,
                     "internal_links": sorted({h for h in g.all_hrefs if h.startswith("/") and not h.startswith("//")})})
-        clean = ADVICE_OK.sub(" ", text)
+        clean = READ_OK.sub(" ", ADVICE_OK.sub(" ", text))
         out["advice_words"] = sorted({m.group(0).lower() for m in ADVICE.finditer(clean)})
         out["verbs"] = [clean[max(0, m.start() - 70):m.end() + 40].strip() for m in VERBS.finditer(clean)][:3]
         out["sentences"] = [x.strip() for x in re.split(r"(?<=[.!?:])\s+|\s{2,}", text) if x.strip()]
@@ -362,7 +370,7 @@ class Audit:
                     r = await self.get(c, tgt)
                     g = Page()
                     g.feed(r.text)
-                    if r.status_code != 200 or "noindex" in g.meta.get("robots", ""):
+                    if r.status_code != 200 or ("noindex" in g.meta.get("robots", "") and p["path"] not in MOVED_NOINDEX_OK):
                         self.flag("medium", "moved", f"{p['path']} redirects to {p['location']}, which answers {r.status_code} {g.meta.get('robots', '')}".strip())
             # Made-up addresses must answer 404.
             for fake in FAKE:
@@ -383,7 +391,14 @@ class Audit:
             stocks = self.rnd.sample(by_type.get("stocks", []), min(40, len(by_type.get("stocks", []))))
             got = await asyncio.gather(*(self.get(c, self.base + p) for p in stocks))
             thin = [p for p, r in zip(stocks, got) if r.status_code == 200 and "How healthy is" not in r.text]
-            self.findings["company_facts"] = {"sampled": len(stocks), "with_facts": len(stocks) - len(thin), "thin": thin}
+            text = {p: r.text for p, r in zip(stocks, got)}
+            why = {p: (m.group(1) if (m := WHY_THIN.search(html.unescape(text[p]))) else "no reason given") for p in thin}
+            other = {p: r.status_code for p, r in zip(stocks, got) if r.status_code != 200}
+            self.findings["company_facts"] = {"sampled": len(stocks), "with_facts": len(stocks) - len(thin) - len(other), "thin": thin, "why": why, "not_200": other,
+                                              "symbols": [p.rsplit("/", 1)[-1] for p in stocks]}
+            silent = [p for p, w in why.items() if w == "no reason given"]
+            if silent:
+                self.flag("medium", "content", f"{len(silent)} of the thin company pages do not say why they have no figures: {', '.join(p.rsplit('/', 1)[-1] for p in silent)}")
             if stocks and len(thin) > len(stocks) // 20:
                 self.flag("high", "content", f"{len(stocks) - len(thin)} of {len(stocks)} random company pages carry the facts block; the rest are thin "
                           f"(for example {', '.join(t.rsplit('/', 1)[-1] for t in thin[:5])})")
@@ -420,7 +435,8 @@ class Audit:
                  f"- llms.txt {files['llms']['status']} ({files['llms']['chars']} characters); files: {files.get('files')}",
                  f"- hosts: {files.get('hosts', {})}",
                  f"- pages audited: {len(f['pages'])}; links and sitemap addresses checked: {f['links_checked']}",
-                 f"- company pages with the facts block: {f.get('company_facts', {}).get('with_facts')} of {f.get('company_facts', {}).get('sampled')} sampled", "",
+                 f"- company pages with the facts block: {f.get('company_facts', {}).get('with_facts')} of {f.get('company_facts', {}).get('sampled')} sampled",
+                 *(f"  - {p.rsplit('/', 1)[-1]}: {w}" for p, w in f.get("company_facts", {}).get("why", {}).items()), "",
                  "## Problems found (most serious first)", ""]
         order = {"high": 0, "medium": 1, "low": 2}
         seen = set()
