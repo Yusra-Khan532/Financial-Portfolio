@@ -11,10 +11,19 @@ let kept: ServerPage | null = null;
 
 const norm = (p: string) => p.replace(/\/+$/, "") || "/";
 
+/** The text is this address's own only when the canonical link the server sent with it says so. Offline, the service worker answers any address with
+ *  the last page it saw (public/sw.js), and that page's text must never be shown under another address (task #922). */
+function ownText(doc: Document): boolean {
+  const c = doc.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!c) return false;
+  const path = (p: string) => { try { return norm(decodeURIComponent(p)).toLowerCase(); } catch { return norm(p).toLowerCase(); } };   // /stocks/tcs is served as /stocks/TCS
+  return path(new URL(c.href, doc.location.href).pathname) === path(doc.location.pathname);
+}
+
 /** Called once in main.tsx, before the app replaces #root. */
 export function keepServerPage(doc: Document = document): void {
   const main = doc.querySelector<HTMLElement>("#root > main[data-seo]");
-  kept = main ? { path: norm(doc.location.pathname), title: doc.title.replace(/\s*\|\s*FinLit\s*$/, "").trim(), node: main.cloneNode(true) as HTMLElement } : null;
+  kept = main && ownText(doc) ? { path: norm(doc.location.pathname), title: doc.title.replace(/\s*\|\s*FinLit\s*$/, "").trim(), node: main.cloneNode(true) as HTMLElement } : null;
 }
 
 /** The server's copy of this address, if the visit started here; null on any other page. */

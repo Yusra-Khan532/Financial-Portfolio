@@ -155,6 +155,24 @@ def one_sources(text: str) -> str:
 # Task #867 (the owner's member run of 20 Dec 2026): an answer named its source "portfolio_risk, FinLit, 1 year daily to 17 Dec 2026", the internal
 # name of the tool it called. tool_names() writes each tool's own title instead ("Portfolio risk"), with or without code marks around it, wherever
 # the model wrote the name; a word that is not a tool's name is never touched. Every answer goes through it, whichever engine wrote it.
+# Task #867 (the owner's check of 22 Dec 2026): the UltraTech answer said its "Since you last asked" line twice. The note with the question asks
+# for one such line first; any later line that opens the same way is dropped (with its bullet or bold marks), so the answer says it once.
+_SINCE_LINE = re.compile(r"^\s*(?:[-•*·]\s+)?(?:\*\*|__)?\s*since you last asked\b", re.I)
+
+
+def one_since(text: str) -> str:
+    """The first "Since you last asked" line kept, every later one dropped. Pure: tested."""
+    lines = (text or "").split("\n")
+    seen, out = False, []
+    for line in lines:
+        if _SINCE_LINE.match(line):
+            if seen:
+                continue
+            seen = True
+        out.append(line)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)) if len(out) != len(lines) else text
+
+
 def tool_names(text: str, titles: Dict[str, str]) -> str:
     names = sorted((n for n in titles if "_" in n), key=len, reverse=True)       # only snake_case names: never an everyday word
     if not text or not names:
