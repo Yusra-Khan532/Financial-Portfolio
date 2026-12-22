@@ -28,7 +28,7 @@ from . import jsonx
 from . import scorelive, seofacts, snapshot, wake
 from .calendars import why as fail_reason
 from .config import Settings, get_settings
-from .finedge import ESSENTIAL_KEYS, FinEdgeClient, FinEdgeError, _has_rows, bundle_requests
+from .finedge import ESSENTIAL_KEYS, PREWARM, FinEdgeClient, FinEdgeError, _has_rows, bundle_requests
 from .normalize import market
 from .store import REFUSED_HOLD_S, Store, code_version, refused_key
 
@@ -728,6 +728,7 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
                 flag_at[0] = time.monotonic()
 
     async def lane_low(sym: str, st: str):
+        PREWARM.set(True)   # #899: nobody waits for a pre-warm build, so its FinEdge calls are not marked live (this task only)
         try:
             if not await _usable_report(store, sym, st):
                 res = await ingest_one(client, store, sym, st, low=True)   # nobody is waiting: a plain full load, at low priority
@@ -3006,6 +3007,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         async with FinEdgeClient(settings, routed=args.cmd not in ("capture-finedge", "audit-integrity", "compare-provider", "history-probe")) as client:
             if args.cmd != "drain-queue":   # every bulk job lets a visitor's report go first on the shared provider limit
                 client.yield_to = lambda: store.redis.exists(store.READER_FLAG)
+            else:                           # #899: the visitor lane marks each live FinEdge call while it is on the wire (finedge.LIVE_SET)
+                from .finedge import live_client
+                live_client(client, store.redis)
+            if args.cmd == "capture-finedge":
+                # #899 (22 Dec 2026, the coordinator's option 3): the capture gives way per request to the live calls actually in flight, not for a
+                # whole run while builds are queued (the flag above never dropped under steady traffic, and the capture made no call from 21 Dec)
+                from .finedge_capture import wire_live
+                wire_live(client, store.redis)
             if args.cmd == "capture-finedge":
                 from .finedge_capture import one_line, run as capture_run
                 from .jobs.reasons import PARTIAL_EXIT
