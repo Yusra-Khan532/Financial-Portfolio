@@ -989,6 +989,19 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
         return None
 
 
+async def page_card(gw: Any, question: str, page_symbol: Optional[str]) -> Optional[Dict[str, Any]]:
+    """A question naming no company, asked on a company's page, about figures FinLit holds only for a company (dividends, the 52-week range,
+    insider trades, institutions' holdings), answered for the page's company (ask/pagecards.py); never kept (the figures move)."""
+    from . import pagecards as PG
+    if not page_symbol or PG.asks_page(question) is None:
+        return None
+    try:
+        return passes_guard(await PG.page_card(gw, question, page_symbol))
+    except Exception as e:       # a route that does not answer: the ladder goes on
+        log.warning("ask cards: the page card was not read (%s)", type(e).__name__)
+        return None
+
+
 def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[str]) -> Optional[str]:
     """The measure a definition is about, when FinLit shows it for the page's company ("what is ROE?" asked on TCS's page). Pure: tested."""
     if card.get("kind") != "define" or not page_symbol:
@@ -1020,6 +1033,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = passes_guard(_calc_card(question))
     if card is None:
         card = glossary_card(question)
+    if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
+        card = await page_card(gw, question, page_symbol)
     if card is None:
         card = await live_card(gw, question)
     if card is None:
