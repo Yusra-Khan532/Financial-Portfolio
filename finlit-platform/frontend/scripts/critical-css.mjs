@@ -83,8 +83,9 @@ export function critical(css, index) {
 }
 
 /** css-later.js: brings the whole sheet in without holding the page or freezing it.
- *  1. Once the page has been loaded for 2.5 s and the browser is idle (or 10 s have passed), the whole sheet is fetched, still switched off
- *     (media="print"). Fetched beside the main script it took the script's share of the line; at the load itself it held up the tour's picture.
+ *  1. Once the page has loaded and the browser is idle (at the first touch or click at the latest), the whole sheet is fetched, still switched off
+ *     (media="print"). Fetched beside the main script it took the script's share of the line. Waiting 2.5 s more made
+ *     a page opened early from here wait for it (0.6 to 1.1 s later), and brought the tour's picture no sooner.
  *  2. Switching it on styles the whole page again, which freezes a slow phone for a moment, so it is never done to this page inside a tap:
  *     * the visitor leaves for another page: the app switches it on in the step that takes this page away (src/lib/wholeSheet.ts, pages/Home.tsx), so
  *       only the new page is styled, as with one sheet; the new page's code waits for the sheet to be in (lib/resilience.ts lazyPage);
@@ -116,7 +117,8 @@ export const LATER = (known) => `(function () {
     list.forEach(function (r) { r.addedNodes.forEach(function (n) { if (n.tagName === "LINK" && links.indexOf(n) < 0 && other(n.href)) open(); }); });
   }).observe(document.head, { childList: true });
   if (window.PerformanceObserver) new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (other(e.name)) open(); }); }).observe({ entryTypes: ["resource"] });
-  function soon() { setTimeout(function () { window.requestIdleCallback ? requestIdleCallback(ask, { timeout: 2000 }) : ask(); }, 2500); }
+  function soon() { setTimeout(function () { window.requestIdleCallback ? requestIdleCallback(ask, { timeout: 2000 }) : ask(); }, 0); }
+  addEventListener("pointerdown", ask, { once: true, passive: true });   // a tap may open a page
   if (document.readyState === "complete") soon();
   else { addEventListener("load", soon); setTimeout(ask, 10000); }
 })();

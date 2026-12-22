@@ -54,6 +54,8 @@ describe("the whole style sheet as the landing page is left", () => {
     expect(seen).toBe("all");
   });
   it("the landing page does so", () => {
-    expect(readFileSync("src/pages/Home.tsx", "utf8")).toContain("useInsertionEffect(() => sheetOn, []);");
+    const home = readFileSync("src/pages/Home.tsx", "utf8"), hide = home.indexOf("useInsertionEffect(() => leaveHome, []);"), on = home.indexOf("useInsertionEffect(() => sheetOn, []);");
+    expect(hide).toBeGreaterThan(0);
+    expect(on).toBeGreaterThan(hide);   // hidden first, or the browser styles the page it is about to drop
   });
 });

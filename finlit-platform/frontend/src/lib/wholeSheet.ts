@@ -26,7 +26,7 @@ export function sheetIn(): Promise<void> {
   });
 }
 
-/** Switch it on. Called as the landing page is taken away, before the next page is laid out: the browser then styles the new page once, and never the old
+/** Switch it on. Called as the landing page is taken away, once it is hidden (pages/Home.tsx leaveHome) and before the next page is laid out: the browser then styles the new page once, and never the old
  *  one again (which froze a slow phone for 0.7 to 1 s inside the tap). */
 export function sheetOn(): void {
   const l = later();

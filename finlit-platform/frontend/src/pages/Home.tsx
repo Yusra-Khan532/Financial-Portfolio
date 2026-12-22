@@ -66,6 +66,14 @@ export function fadedIn(el: Element | null): Promise<unknown> {
   return Promise.race([Promise.allSettled(running.map((a) => a.finished)), new Promise((done) => { setTimeout(done, 1500); })]);
 }
 
+/** The landing page is being removed for another page. It is hidden first: a phone's "Watch FinLit" button would otherwise show again for a moment, without
+ *  the page's own class, and its picture (65 KB) was fetched beside the code of the page being opened, which came 0.2 to 0.4 s later for it (S6, 22 Dec 2026).
+ *  Only for an insertion effect's cleanup: a layout effect's also runs when React merely hides the page, which would then stay blank. */
+export function leaveHome() {
+  const page = document.querySelector<HTMLElement>(".hh");
+  if (page) page.style.display = "none";
+}
+
 /** Task #407: the landing page from the team's go-live pack (finlit-landing-golive-26nov.zip, 26 Nov 2026): hero with a company check and the product
  *  tour, "Six areas. N tools." (counted from goliveData since task #550), FinLit Scores (Prism and Mutual Fund Score), "Where would you like to begin?", the plans and the closing line. The
  *  markup is in landing/GoLiveMarkup.tsx; its interactive parts are run by landing/golive.js on the site's own data. */
@@ -78,7 +86,9 @@ export function Home() {
   const [tour] = useState(() => tourFor(typeof document !== "undefined" ? document.documentElement.dataset.theme : undefined));
   // S6 (task #666): on a phone the tour sits under the start buttons from the first paint (golive.js place() moved it there only after the page had
   // painted, so the phone first drew the "Watch FinLit" button, fetching a second poster, and showed the tour about 0.4 s later)
-  // the whole style sheet goes on as this page goes away: an insertion effect's cleanup runs before the next page is laid out or measured
+  useInsertionEffect(() => leaveHome, []);
+  // then the whole style sheet goes on, before the next page is laid out or measured. This order: with the page still showing, the browser styled it all
+  // over again (558 of the 705 elements) just before it was dropped, and the longest task while the next page drew was twice as long
   useInsertionEffect(() => sheetOn, []);
   useLayoutEffect(() => { placeTourEarly(); return () => document.documentElement.classList.remove("lp-vph"); }, []);
   const goLiveOptions = useMemo<GoLiveOptions>(() => ({

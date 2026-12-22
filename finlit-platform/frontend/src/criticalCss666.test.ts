@@ -81,18 +81,19 @@ describe("css-later.js: the whole sheet waits, switched off", () => {
     return { on, link, loc, timers, later, arrive: () => loads.forEach((f) => f()), painted: () => { paints.forEach((f) => f()); later(0); },
       add: (href: string) => added([{ addedNodes: [{ tagName: "LINK", href }] }]), file: (name: string) => fetched({ getEntries: () => [{ name }] }) };
   };
-  const loaded = () => { const r = run(); r.on.load(); r.later(2500); r.arrive(); return r; };
-  it("is fetched a while after the load, and no tap, key or scroll switches it on", () => {
+  const loaded = () => { const r = run(); r.on.load(); r.later(0); r.arrive(); return r; };
+  it("is fetched once the page has loaded, and no tap, key or scroll switches it on", () => {
     const r = run();
     expect([r.link.href, r.timers.map((t) => t[1])]).toEqual(["", [10000]]);   // not beside the main script: the home page came 0.3 s later than with one sheet
     r.on.load();
     expect(r.link.href).toBe("");   // nor at the load itself: that held up the tour's picture
-    r.later(2500); r.arrive();
+    r.later(0); r.arrive();
     expect([r.link.href, r.link.media, r.link.ready]).toEqual([FULL, "print", true]);
-    expect(Object.keys(r.on)).toEqual(["load"]);
+    expect(Object.keys(r.on).sort()).toEqual(["load", "pointerdown"]);
+    const early = run(); early.on.pointerdown(); expect([early.link.href, early.link.media]).toEqual([FULL, "print"]);   // a tap only fetches it: it may open a page
     r.add("https://x.example/assets/SearchOverlay-2.js"); r.file("https://x.example/assets/index-1.js"); r.file("https://x.example/landing/tour.mp4"); r.painted();
     expect(r.link.media).toBe("print");   // search, FinLit AI and Word of the Day are in the page's own sheet
-    const c = run("complete"); c.later(2500); expect(c.link.href).toBe(FULL);
+    const c = run("complete"); c.later(0); expect(c.link.href).toBe(FULL);
     const slow = run(); slow.later(10000); expect(slow.link.href).toBe(FULL);
   });
   it("another part that opens over the page switches it on after the tap has been painted, never inside it", () => {
