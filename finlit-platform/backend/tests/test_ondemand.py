@@ -303,13 +303,12 @@ async def test_a_provider_that_is_down_ends_in_a_clear_failure_not_endless_waiti
     assert r.status_code == 503 and r.json()["status"] == "build_failed"
 
 
-async def test_limits_per_visitor_and_in_total_still_hold(ingested):
-    app, tr = await _app(ingested, queue_limit_per_hour=1, ondemand_wait_seconds=0.0)
+async def test_the_total_limit_still_holds(ingested):
+    # task #916: there is no per-visitor hourly limit any more; the total cap on companies visitors wait for stays
+    app, tr = await _app(ingested, ondemand_wait_seconds=0.0)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
         assert (await http.get("/api/stocks/TCS")).status_code == 202
-        r = await http.get("/api/stocks/INFY")
-        assert r.status_code == 429 and r.json()["status"] == "busy"
-    app, tr = await _app(ingested, queue_max_pending=1, queue_limit_per_hour=50, ondemand_wait_seconds=0.0)
+    app, tr = await _app(ingested, queue_max_pending=1, ondemand_wait_seconds=0.0)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
         assert (await http.get("/api/stocks/WIPRO")).status_code == 429                    # TCS is already waiting: the total cap of 1 is reached
 

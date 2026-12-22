@@ -16,7 +16,8 @@ HERE = Path(__file__).resolve().parent
 SRC = HERE.parent / "frontend" / "src" / "content" / "glossary.json"
 OUT = HERE / "data" / "glossary.json"
 SHIP = ["manifest.json", "background.js", "content.js", "site.js", "popup.html", "popup.css", "popup.js", "data/glossary.json", "lib/text.js", "lib/glossary.js", "lib/companies.js", "lib/format.js",
-        "icons/icon16.png", "icons/icon32.png", "icons/icon48.png", "icons/icon128.png"]
+        "icons/icon16.png", "icons/icon32.png", "icons/icon48.png", "icons/icon128.png",
+        "icons/finlit-lockup-light.svg", "icons/finlit-lockup-dark.svg"]
 
 
 SITE_ZIP = HERE.parent / "frontend" / "public" / "extension" / "finlit-extension.zip"
