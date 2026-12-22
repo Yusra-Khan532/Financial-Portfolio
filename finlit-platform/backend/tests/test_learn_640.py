@@ -430,7 +430,7 @@ def test_e1_shows_the_first_sentence_of_the_latest_change_as_plain_text():
     assert f("A &amp; B rose.") == "A & B rose." and f("") == ""
 
 
-def team_written_doc(keys=("money",)):
+def team_written_doc(keys=("money",), allow_deep=False):
     """The first doc (sector, then industry, then sub-industry, in the tree's order) whose Quick view the team wrote (no deep report in
     data/deep: a deep report's Quick view is composed from its Full report, #1923) and has every section in `keys`: (doc_id, path). Chosen by
     this rule, not by name, because the A3 batches keep turning named docs into deep reports (21 Dec 2026: #1888 named Forest Materials, which
@@ -441,6 +441,12 @@ def team_written_doc(keys=("money",)):
             if d.get("level") == level and d["doc_id"] not in deep and not d.get("canonical"):
                 if set(keys) <= {s.get("key") for s in (pack.doc(d["doc_id"], "quick") or {}).get("sections") or []}:
                     return d["doc_id"], d["slug"]
+    if allow_deep:                          # every such doc is now a deep report (A3 batch 10, 22 Dec 2026): the pack still holds the team's
+        for level in ("sector", "industry", "sub"):   # Quick view for it, and the caller serves that text by leaving the doc out of deep_ids()
+            for d in tree.phase1():
+                if d.get("level") == level and d["doc_id"] in deep and not d.get("canonical"):
+                    if set(keys) <= {s.get("key") for s in (pack.doc(d["doc_id"], "quick") or {}).get("sections") or []}:
+                        return d["doc_id"], d["slug"]
     raise AssertionError(f"no doc with a team-written Quick view holding {keys} is left; this test needs a new subject")
 
 
