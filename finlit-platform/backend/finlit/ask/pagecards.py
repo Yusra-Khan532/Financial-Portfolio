@@ -48,15 +48,30 @@ MANY_CALLS = re.compile(r"\bcompanies\b|\bcalls\b|\bcon-?calls\b|\btop (?:two|th
                         r"\bindustries\b|\bwhich\b")
 
 
-def call_topic(question: str) -> Optional[str]:
-    """The section a question about the last earnings call asks for ('demand', 'guidance', 'margins', 'capex', 'risks'), or None. Pure: tested."""
+# What management gives in its calls, asked without the word "call" (B3, item 2 of B3's no-card list: EST-16 "What guidance did management give
+# for revenue and margins?", COM-17 "What is the company's capex plan for the next three years, and how will it be funded?", COM-41 "What are
+# the main risks to this company's business?"): the same checked call article.
+MGMT_ASK = re.compile(r"\bwhat guidance\b|\bguidance (?:did|has|does) (?:the )?(?:management|company|it) (?:give|given|gave|have)\b|"
+                      r"\bmanagement'?s? guidance\b|\b(?:capex|capital expenditure|expansion) plans?\b|"
+                      r"\b(?:main |key |biggest )?risks to (?:this|the|its) (?:company'?s? )?business\b|\brisks (?:management|the company) (?:sees?|named|flagged)\b")
+FUNDING = re.compile(r"\bfund(?:ed|ing|s)?\b|\bdebt\b|\bborrow\w*\b|\baccruals?\b|\bequity\b|\bcash\b|\brais\w*\b|\bqip\b|\brights issue\b", re.I)
+
+
+def call_topics(question: str) -> List[str]:
+    """The sections (at most two, in TOPICS order) a question about what management said in its last call asks for: 'demand', 'guidance',
+    'margins', 'capex', 'risks'; [] when it is not such a question. Pure: tested."""
     q = norm(question)
-    if not CALL.search(q) or not SAID.search(q) or re.search(r"\bcall options?\b|\bcall writ\w*\b|\bput\b", q):
-        return None
-    for topic, rx in TOPICS:
-        if rx.search(q):
-            return topic
-    return None
+    if re.search(r"\bcall options?\b|\bcall writ\w*\b|\bput\b", q):
+        return []
+    if not (CALL.search(q) and SAID.search(q)) and not MGMT_ASK.search(q):
+        return []
+    return [topic for topic, rx in TOPICS if rx.search(q)][:2]
+
+
+def call_topic(question: str) -> Optional[str]:
+    """The first section asked (call_topics), or None. Pure: tested."""
+    t = call_topics(question)
+    return t[0] if t else None
 
 
 KINDS = (
@@ -97,7 +112,7 @@ def asks_page(question: str) -> Optional[str]:
     q = norm(question)
     if q and DATES.search(q):
         return "dates" if not NOT_DATES.search(q) and not DATES_ELSEWHERE.search(q) else None
-    if q and call_topic(q):        # what was said, forward words and all; a judgement of it is not this card
+    if q and call_topics(q):       # what was said, forward words and all; a judgement of it is not this card
         return "call" if not NOT_CALL.search(q) and not ELSEWHERE.search(q) and not MANY_CALLS.search(q) else None
     if not q or NOT.search(q) or ELSEWHERE.search(q):
         return None
@@ -349,20 +364,26 @@ CALL_SRC = "FinLit's checked article of the call transcript"
 MOST_QUOTES = 5
 
 
-def call_lines(call: Optional[Dict[str, Any]], topic: str) -> List[str]:
+def topic_words(topics: Any) -> str:
+    ts = [topics] if isinstance(topics, str) else list(topics)
+    return " and ".join(TOPIC_WORDS[t] for t in ts)
+
+
+def call_lines(call: Optional[Dict[str, Any]], topic: Any, question: str = "") -> List[str]:
     """What management said on the topic in the last earnings call FinLit has read: the transcript's own words (each point's quote), never the
     article's summary line; for demand, also the guidance points (the promise tracker's section) that speak of demand. Every quote is checked
     again here on its cited page of the transcript (call["pages"], the same normalising as the article's check): a quote not on that page is
     never shown. Plainly none when that call has no such point, or when no call has been read. Pure: tested."""
     from .articles import _norm
-    words = TOPIC_WORDS[topic]
+    topics = [topic] if isinstance(topic, str) else list(topic)
+    words = topic_words(topics)
     if not call:
         return [f"- FinLit has not read an earnings call of this company yet, so there is nothing to quote on {words} [{CALL_SRC}s]"]
     filed = _day(call.get("filed"))
     art = call.get("article") or {}
     secs = art.get("sections") or {}
-    pts = list(secs.get(topic) or [])
-    if topic == "demand":
+    pts = [p for t in topics for p in secs.get(t) or []]
+    if "demand" in topics:
         pts += [p for p in secs.get("guidance") or [] if DEMAND_WORDS.search(str((p or {}).get("quote") or ""))]
     normed = [_norm(str(t or "")) for t in call.get("pages") or []]
     out, seen = [], set()
@@ -382,6 +403,8 @@ def call_lines(call: Optional[Dict[str, Any]], topic: str) -> List[str]:
             break
     if not out:
         return [f"- The last earnings call FinLit has read (transcript filed {filed}) has no point on {words} checked on its page [{CALL_SRC}]"]
+    if "capex" in topics and re.search(r"\bfund(?:ed|ing)?\b", norm(question)) and not any(FUNDING.search(x) for x in out):
+        out.append(f"- How it is funded: none of these points of that call speaks of it [{CALL_SRC}]")
     return out
 
 
@@ -426,10 +449,10 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: A
         lines, sources = await dates_lines(store, sym, question), ["get_company_section"]
         pages.append({"to": "/results", "label": "Results calendar"})
     elif kind == "call":
-        topic = call_topic(question) or "demand"
+        topics = call_topics(question) or ["demand"]
         call = await last_call(store, sym)
-        lines, sources = call_lines(call, topic), ["search_documents"]
-        title = (f"what management said about {TOPIC_WORDS[topic]} in its last earnings call FinLit has read"
+        lines, sources = call_lines(call, topics, question), ["search_documents"]
+        title = (f"what management said about {topic_words(topics)} in its last earnings call FinLit has read"
                  + (f" (transcript filed {_day(call['filed'])})" if call else "") + (", in the transcript's own words, each found on its page" if call else ""))
     elif kind == "dividends":
         lines = dividends_lines(await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios"),
