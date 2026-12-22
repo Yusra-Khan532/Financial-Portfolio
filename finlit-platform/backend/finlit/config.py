@@ -130,6 +130,9 @@ class Settings:
     # Where the daily "errors today" mail goes (finlit/errortrack.py, job errors-mail, task #672): ERRORS_NOTIFY_EMAIL, else the same team mailbox as the
     # page queries above; "-" switches the mail off (the list stays in Console > Monitoring).
     errors_notify_email: str = field(default_factory=lambda: os.getenv("ERRORS_NOTIFY_EMAIL", "").strip())
+    # Who is mailed when the server runs short of memory or disk (finlit/hostalerts.py, task #674): HOST_ALERT_EMAIL, one address or several with
+    # commas; empty = every active administrator; "-" switches the mail off.
+    host_alert_email: str = field(default_factory=lambda: os.getenv("HOST_ALERT_EMAIL", "").strip())
     # Earnings-call summaries (finlit/earnings, docs/EARNINGS-CALLS.md). Empty key = the nightly job reports "not configured" and the site says the summaries are not available yet.
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", "").strip())
     gemini_model: str = field(default_factory=lambda: os.getenv("EARNINGS_LLM_MODEL", "").strip() or os.getenv("GEMINI_MODEL", "").strip() or "gemini-3.8-flash")

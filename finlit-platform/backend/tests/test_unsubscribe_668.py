@@ -192,8 +192,9 @@ def test_account_mails_carry_no_unsubscribe():
 
 def test_every_member_mail_goes_through_member_mail():
     """No mail goes out around the unsubscribe: a direct mailer.send(...) is allowed only for the account mails and the team's own notices
-    (a member's query, and the daily list of errors of task #672: both go to the team's address from the settings, never to a member)."""
-    allowed = {"auth/routes.py", "page_feedback.py", "member_mail.py", "errortrack.py"}
+    (a member's query and the daily list of errors of task #672, to the team's address from the settings; the server alert of task #674, to the
+    administrators only: never to a member)."""
+    allowed = {"auth/routes.py", "page_feedback.py", "member_mail.py", "errortrack.py", "hostalerts.py"}
     found = []
     for f in SRC.rglob("*.py"):
         rel = str(f.relative_to(SRC))
