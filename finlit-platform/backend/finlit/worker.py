@@ -527,9 +527,12 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             fields = await scorelive.apply_live_price(store, symbol, statement, summary)
             if fields:
                 live_scores.append(fields)
+        # handed to the follow-up BEFORE the save (22 Dec 2026): the save is where QUOTES_COMPANY_S can cut a company off, and cut off after the write
+        # reached the database the price was stored while its screener numbers were never refreshed; a follow-up for a save that did not happen only
+        # recomputes the numbers from the price held
+        touched.append((symbol, statement))
         await store.save_snapshot(symbol, statement, {"summary": summary})
         updated += 1
-        touched.append((symbol, statement))
 
     gate = asyncio.Semaphore(QUOTES_AT_ONCE)
     reached = 0
