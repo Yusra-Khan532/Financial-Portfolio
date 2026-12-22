@@ -139,3 +139,17 @@ def test_a_lenders_margin_is_the_sites_own_after_interest_over_total_income(monk
             assert r[key][i] < 50                                            # after interest: no 90% margin
     assert facts.margin(5.0, -10.0) is None and facts.margin(5.0, 0) is None and facts.margin(None, 10.0) is None
     assert facts.margin(1.0, 3.0) == 33.3
+
+
+def test_the_batch_lender_map_is_read_onto_each_company_and_wins(monkeypatch):
+    """C2's addition (on #2179): /api/batch/stocks/financials answers {"items": ..., "lenders": {SYMBOL: {"lender": iqInputs.lender, ...}}}."""
+    facts = _facts()
+    answer = {"items": {"AIIL": {"meta": {"symbol": "AIIL"}}, "LICHSGFIN": {"meta": {"symbol": "LICHSGFIN"}}, "ACC": {"meta": {"symbol": "ACC"}}},
+              "lenders": {"AIIL": {"lender": True, "restated": ["Sep 2026"]}, "LICHSGFIN": {"lender": False}, "ACC": {"restated": []}}}
+    monkeypatch.setattr(facts, "fetch_json", lambda base, path, tries=3, sleep=None: answer)
+    fin = facts.fetch_financials("https://x", ["AIIL", "LICHSGFIN", "ACC"], [])
+    assert fin["AIIL"]["lender"] is True and fin["LICHSGFIN"]["lender"] is False and "lender" not in fin["ACC"]
+    own = "FinLit's own lender test (interest earned at least half of revenue)"
+    assert facts.lender_by({"cls_industry": "Finance", "basic_industry": "Investment Company"}, fin["AIIL"]) == own
+    assert facts.lender_by({"cls_industry": "Finance", "basic_industry": "Housing Finance Company"}, fin["LICHSGFIN"]) is None
+    assert facts.lender_by({"cls_industry": "Cement & Cement Products"}, fin["ACC"]) is None

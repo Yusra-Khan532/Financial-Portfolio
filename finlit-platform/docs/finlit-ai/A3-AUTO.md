@@ -270,7 +270,8 @@ basis, with interest added back; C2's #2179 restates those on read. Second, the 
 Company, Financial Institution or Microfinance Institutions. Investment Company, Holding Company and Other Financial Services are mixed, so the
 industry name alone never marks them. Each results item says why it is marked (`lender_by`), and its operating margin is taken over total income,
 as the site does for a lender (snapshot `_opm`). The site's own test (summary `iqInputs.lender`) is used whenever the stored financials carry it
-(`lender`, or `meta.lender`). On 22 Dec 2026 no public batch route carried it: the batch financials have no flag, and the screener list drops
+(`lender`, or `meta.lender`; C2's addition on #2179 serves it as `lenders: {SYMBOL: {lender}}` beside the batch financials, and
+`fetch_financials_all` copies it onto each company). On 22 Dec 2026 no public batch route carried it: the batch financials have no flag, and the screener list drops
 `is_bank` at the public level.
 
 Measured on the stored financials of 21 Dec 2026, with #2179's restatement applied: in the 7 reports the lenders above 50% go from 45 to 7. Five of

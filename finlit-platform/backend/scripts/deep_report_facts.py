@@ -255,6 +255,11 @@ def fetch_financials_all(base: str, symbols: List[str], prepare: List[str], slee
         try:
             got = fetch_json(base, "/api/batch/stocks/financials?symbols=" + urllib.parse.quote(",".join(part), safe=","), sleep=sleep) or {}
             out.update({k: v for k, v in (got.get("items") or {}).items() if v})
+            # C2 (on #2179): the site's own lender flag (summary iqInputs.lender) beside the items, {"lenders": {SYMBOL: {"lender": bool, ...}}};
+            # copied onto the company's financials, where lender_by reads it first
+            for k, v in (got.get("lenders") or {}).items():
+                if isinstance(v, dict) and isinstance(v.get("lender"), bool) and isinstance(out.get(k), dict):
+                    out[k] = dict(out[k], lender=v["lender"])
         except FetchFailed as exc:
             failed.update({s: f"the batch call failed: {exc}" for s in part})
     rest = [s for s in dict.fromkeys(list(prepare) + list(symbols)) if s not in out and s not in failed]
