@@ -282,7 +282,42 @@ def _guarded(out: Dict[str, Any]) -> Dict[str, Any]:
     """Task #907: a period whose figures equal an earlier period's is blank with its reason, also when the site read is older than the check (the
     route serves it guarded since #907); no quarter, growth rate or four-quarter profit below is worked out from it."""
     from finlit.normalize.duplicates import guard_financials
-    return {k: (guard_financials(v)[0] if isinstance(v, dict) and not v.get("error") else v) for k, v in out.items()}
+    from finlit.normalize import sanity
+
+    def both(f: Dict[str, Any]) -> Dict[str, Any]:
+        f = guard_financials(f)[0]
+        # 22 Dec 2026: and a likely unit slip either way (IMPAL's Apr-Jun 2026 at 1/100), as the route serves it since this change
+        for part in ("yearly", "quarterly"):
+            t = (f.get(part) or {}).get("pl") if isinstance(f.get(part), dict) else None
+            if isinstance(t, dict):
+                g = sanity.guard_pl(t)[0]
+                if g is not t:
+                    f = {**f, part: {**f[part], "pl": g}}
+        y = f.get("yearly") if isinstance(f.get("yearly"), dict) else None
+        if y and isinstance(y.get("bs"), dict):   # and rule 4: a balance-sheet year in the wrong unit
+            b = sanity.guard_bs(y["bs"], y.get("pl"))[0]
+            if b is not y["bs"]:
+                f = {**f, "yearly": {**y, "bs": b}}
+        return f
+    return {k: (both(v) if isinstance(v, dict) and not v.get("error") else v) for k, v in out.items()}
+
+
+STANDALONE_RULE = ("These companies' results are their STANDALONE statements: FinLit uses the standalone set when a company has no consolidated "
+                   "statements, or its consolidated ones stop a year or more earlier (finedge.stale_reason). A company's consolidated results (its "
+                   "subsidiaries, a business sold through a subsidiary) can differ: say 'standalone' when quoting them, and never set one beside a "
+                   "consolidated figure from a filing.")
+
+
+def basis_of(f: Any) -> Optional[str]:
+    """22 Dec 2026 (A3-odd-2, Kaya: a standalone FY25 loss set against the consolidated filing): the basis of one company's stored figures
+    ("consolidated" or "standalone", from the route's meta), or None when it is not given."""
+    return ((f or {}).get("meta") or {}).get("statement") or None if isinstance(f, dict) else None
+
+
+def standalone_basis(companies: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """The aggregate's note of the companies whose results are standalone: {} when there are none."""
+    stand = [c["symbol"] for c in companies if c.get("basis") == "standalone"]
+    return {"standalone_basis": stand, "standalone_basis_rule": STANDALONE_RULE} if stand else {}
 
 
 def blanked_periods(f: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -521,6 +556,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         # the stored P/E (the screener's, often the data provider's own on its own date: task #770) beside the report's basis
         c["pe_stored_vs_ttm_pct"] = pct(c["pe"], c["pe_ttm"]) if c["pe"] and c["pe_ttm"] else None
         c["pe_stored_differs"] = bool(c["pe_stored_vs_ttm_pct"] is not None and abs(c["pe_stored_vs_ttm_pct"]) > 2)
+        # 22 Dec 2026 (A3-odd-2, Kaya): the basis of the company's stored figures, so a writer never sets a standalone loss against a consolidated result
+        c["basis"] = basis_of(fin.get(c["symbol"]))
 
     # the price-moved figures with the nightly formulas themselves (learn/figures.py), so the fact file and the night agree by construction
     grp, per_co = figures.group_of(companies), figures.companies_of(companies)
@@ -548,6 +585,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     agg["scope"] = ("Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a "
                     "profit over the last four quarters).")
     agg["with_pe"] = grp["with_pe"]
+    agg.update(standalone_basis(companies))
     agg["pe_stored_differs"] = [{"symbol": c["symbol"], "pe_stored": c["pe"], "pe_ttm": c["pe_ttm"], "differs_pct": c["pe_stored_vs_ttm_pct"]}
                                 for c in big if c["pe_stored_differs"]]
     split = None
