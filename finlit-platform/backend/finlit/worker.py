@@ -3175,7 +3175,8 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                     await _record_results_run(store, args.cmd, "failed", {}, rep, error=fail_reason(exc))
                     raise
                 print(counts)
-                await _record_results_run(store, args.cmd, "failed" if rep.get("errors") else "ok", counts, rep)
+                from .calendars import run_status as _cal_status
+                await _record_results_run(store, args.cmd, _cal_status(rep), counts, rep)   # #899 B6: "skipped" once FinEdge's access has ended
             elif args.cmd == "refresh-eod":
                 from datetime import date as _date, datetime as _dt, timezone as _tz
                 from . import eod_bhav
