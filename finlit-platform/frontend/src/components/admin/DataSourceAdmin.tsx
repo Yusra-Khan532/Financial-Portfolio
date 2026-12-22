@@ -16,7 +16,12 @@ type Ready = { dataset: string; label: string; cleanNights: number; needed: numb
 type LogRow = { id: number; at: string; actor: string | null; dataset: string; from_mode: string; to_mode: string; via: string; undo_of: number | null };
 type Diff = { night: string; source: string; req_key: string; symbol: string | null; field: string; finedge: string | null; platform: string | null; diff_pct: number | null };
 export type DataSourceState = { datasets: Dataset[]; live: string; refused: { since?: string; status?: number } | null; platformKeySet: boolean; platformUrl: string;
-  readyNights: number; readiness: Ready[]; log: LogRow[]; worstDiffs: Record<string, Diff[]>; replaces: { job: string; what: string }[] };
+  readyNights: number; readiness: Ready[]; log: LogRow[]; worstDiffs: Record<string, Diff[]>; replaces: { job: string; what: string }[];
+  priority?: { night: string; periods: PriorityRow[] } | null;
+  sources?: { night: string; datasets: Record<string, { source: string | null; status: number | null; path: string | null; note?: string }> } | null };
+// For #899 (22 Dec 2026): copied periods (served blank) asked of the platform first each night: is the platform's figure the same copy, different, or absent?
+type PriorityRow = { symbol: string; statement: string; part: string; period: string; copies: string | null; verdict: string; same: number | null; shared: number;
+  ties: boolean | null; storedCopy: boolean };
 // Part 13R: each row's category (same / differs / missing on our side / only on our side / lagging) and its reason, each part's newest period on
 // both sides, the section grid and the parts where the platform lags (finlit/compare_classify.py). Optional: an answer without them still renders.
 type Category = "same" | "differs" | "missing_ours" | "only_ours" | "lagging";
@@ -137,6 +142,8 @@ export function DataSourceAdmin() {
       </section>
 
       <Readiness r={r} />
+      <PriorityPeriods p={r.priority} />
+      <SourcesPerDataset s={r.sources} labels={Object.fromEntries(r.datasets.map((d) => [d.dataset, d.label]))} />
       <CompareView />
 
       <section className="card acct-c ds">
@@ -190,6 +197,60 @@ function NotReadyAsk({ ask, onCancel, onSwitch }: { ask: Ask; onCancel: () => vo
         </div>
       </div>
     </div>
+  );
+}
+
+const PART_LABEL: Record<string, string> = { pl_quarterly: "Quarterly profit and loss", pl_annual: "Yearly profit and loss", bs_annual: "Balance sheet", cf_annual: "Cash flow" };
+
+export function PriorityPeriods({ p }: { p: DataSourceState["priority"] }) {
+  if (!p || p.periods.length === 0) return null;
+  return (
+    <section className="card acct-c ds">
+      <h2>Copied periods asked of the platform</h2>
+      <p className="muted">Periods the data provider copied from an earlier period are shown blank on the site. Each night, before its slice, the comparison asks the FinLit Data platform for them first. Night of {p.night}. Nothing is refilled from here.</p>
+      <div className="tablewrap">
+        <table className="ds-table">
+          <thead><tr><th scope="col">Company</th><th scope="col">Statement</th><th scope="col">Period</th><th scope="col">Copies</th><th scope="col">On the platform</th><th scope="col">Its lines add up</th></tr></thead>
+          <tbody>
+            {p.periods.map((x, i) => (
+              <tr key={i} data-testid={`prio-${x.symbol}-${x.part}`}>
+                <th scope="row">{x.symbol} <span className="muted">({x.statement})</span></th>
+                <td>{PART_LABEL[x.part] ?? x.part}</td><td>{x.period}</td><td>{x.copies ?? "—"}</td>
+                <td>{x.verdict === "platform = copy" ? "the same copied figures" : x.verdict === "platform differs" ? "different figures (possibly the real ones)" : "not on the platform"}</td>
+                <td>{x.ties == null ? "—" : x.ties ? "yes" : "no"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+const SOURCE_WORDS: Record<string, string> = { platform: "its own sources", "finedge-copy": "its stored copy of FinEdge", mixed: "partly each", "not sent": "not said" };
+
+export function SourcesPerDataset({ s, labels }: { s: DataSourceState["sources"]; labels: Record<string, string> }) {
+  if (!s) return null;
+  const rows = Object.entries(s.datasets);
+  return (
+    <section className="card acct-c ds">
+      <h2>Where the platform's answers come from</h2>
+      <p className="muted">Each night one stored request per dataset is asked again of the FinLit Data platform, which says where its answer came from (X-FDP-Source). A dataset answered from its stored copy of FinEdge stops at that copy when FinEdge ends. Night of {s.night}.</p>
+      <div className="tablewrap">
+        <table className="ds-table">
+          <thead><tr><th scope="col">Dataset</th><th scope="col">The platform answers from</th><th scope="col">Answer</th></tr></thead>
+          <tbody>
+            {rows.map(([ds, v]) => (
+              <tr key={ds} data-testid={`src-${ds}`}>
+                <th scope="row">{labels[ds] ?? ds}</th>
+                <td>{v.source == null ? (v.note ?? "no answer") : (SOURCE_WORDS[v.source] ?? v.source)}</td>
+                <td>{v.status == null ? "—" : v.status}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 

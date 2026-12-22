@@ -47,6 +47,9 @@ async def _state(request: Request) -> dict:
         ready = await dsrc.readiness(conn)
         log = await dsrc.switch_log(conn)
         worst = await dsrc.worst_diffs(conn)
+        from .flows import get_meta
+        prio = await get_meta(conn, dsrc.META_PRIORITY) or {}
+        srcs = await get_meta(conn, dsrc.META_SOURCES) or {}
     rows = st["rows"]
     summary = dp.summary_of({"modes": st["modes"], "refused": st["refused"]})
     for s in summary:
@@ -62,7 +65,11 @@ async def _state(request: Request) -> dict:
     jobs = {j.name: j.what for j in build_jobs(dict(os.environ))}
     return {"datasets": summary, "live": live, "refused": st["refused"], "platformKeySet": dp.platform_configured(settings),
             "platformUrl": settings.data_platform_base_url, "readyNights": dsrc.READY_NIGHTS, "readiness": ready, "log": log, "worstDiffs": worst,
-            "replaces": [{"job": n, "what": jobs.get(n, "")} for n in dp.PLATFORM_REPLACES], "modes": list(dp.MODES)}
+            "replaces": [{"job": n, "what": jobs.get(n, "")} for n in dp.PLATFORM_REPLACES], "modes": list(dp.MODES),
+            # for #899: the latest night's verdicts on the copied periods (data_source.priority_checks), None before the first
+            "priority": ({"night": max(prio), "periods": prio[max(prio)]} if prio else None),
+            # for #899: where the platform's answer for each dataset comes from (X-FDP-Source), the latest night (data_source.source_probe)
+            "sources": ({"night": max(srcs), "datasets": srcs[max(srcs)]} if srcs else None)}
 
 
 class ModeIn(BaseModel):

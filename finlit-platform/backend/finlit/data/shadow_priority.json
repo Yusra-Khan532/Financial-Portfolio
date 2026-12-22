@@ -1,0 +1,12 @@
+{
+ "source": "Periods the provider copied from an earlier period (served blank, task #907) at companies above 5,000 Cr market cap, read on 22 Dec 2026 (docs/data-faults/2026-12-22-lists.json). Each night the data-shadow job compares these first: is the FinLit Data platform's figure for the period the same copy, a different figure (possibly the real one), or not there? (data_source.priority_checks; the coordinator, 22 Dec 2026). A period is refilled from the platform only after that and a separate, approved change.",
+ "periods": [
+  {"symbol": "TIMKEN", "statement": "consolidated", "part": "pl_quarterly", "period": "2026-03-31", "copies": "2025-03-31"},
+  {"symbol": "TIMKEN", "statement": "consolidated", "part": "bs_annual", "period": "2026-03-31", "copies": "2025-03-31"},
+  {"symbol": "TIMKEN", "statement": "consolidated", "part": "cf_annual", "period": "2026-03-31", "copies": "2025-03-31"},
+  {"symbol": "NATIONALUM", "statement": "consolidated", "part": "bs_annual", "period": "2020-03-31", "copies": "2019-03-31"},
+  {"symbol": "512065", "statement": "standalone", "part": "pl_quarterly", "period": "2026-06-30", "copies": "2024-06-30"},
+  {"symbol": "504346", "statement": "standalone", "part": "pl_annual", "period": "2023-03-31", "copies": "2022-03-31"},
+  {"symbol": "MMTC", "statement": "consolidated", "part": "pl_quarterly", "period": "2025-06-30", "copies": "2024-06-30"}
+ ]
+}
