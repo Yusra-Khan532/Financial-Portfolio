@@ -246,14 +246,14 @@ deep report for one of them also gives the doc its Full report.
 | 228 | auto | `A-B-capital-goods--industrial-manufacturing--industrial-products` | Industrial Products | sub | 193 | 5,23,903 |  |
 | 229 | auto | `A-B-oil-gas-consumable-fuels--consumable-fuels--coal` | Coal | sub | 4 | 2,55,591 |  |
 | 230 | auto | `A-B-capital-goods--industrial-products--packaging` | Packaging | sub | 102 | 52,346 |  |
-| 231 | auto | `A-B-capital-goods--industrial-products--aluminium-copper-zinc-products` | Aluminium, Copper & Zinc Products | sub | 25 | 25,208 |  |
+| 231 | auto | `A-B-capital-goods--industrial-products--aluminium-copper-zinc-products` | Aluminium, Copper & Zinc Products | sub | 25 | 25,208 | deep |
 | 232 | auto | `A-B-utilities--other-utilities--water-supply-management` | Water Supply & Management | sub | 9 | 22,128 |  |
 | 233 | auto | `A-B-metals-mining--metals-minerals-trading--trading-metals` | Trading - Metals | sub | 10 | 21,455 |  |
 | 234 | auto | `A-B-chemicals--chemicals-petrochemicals--dyes-and-pigments` | Dyes And Pigments | sub | 18 | 20,296 |  |
 | 235 | auto | `A-B-capital-goods--industrial-manufacturing--railway-wagons` | Railway Wagons | sub | 3 | 18,792 |  |
 | 236 | auto | `A-B-consumer-services--retailing--pharmacy-retail` | Pharmacy Retail | sub | 3 | 15,258 |  |
 | 237 | auto | `A-B-services--transport-services--transport-related-services` | Transport Related Services | sub | 3 | 12,086 |  |
-| 238 | auto | `A-B-consumer-services--other-consumer-services--education` | Education | sub | 31 | 11,941 |  |
+| 238 | auto | `A-B-consumer-services--other-consumer-services--education` | Education | sub | 31 | 11,941 | deep |
 | 239 | auto | `A-B-utilities--other-utilities--waste-management` | Waste Management | sub | 16 | 11,292 |  |
 | 240 | auto | `A-B-services--engineering-services--dredging` | Dredging | sub | 2 | 11,124 |  |
 | 241 | auto | `A-I-services--engineering-services` | Engineering Services | industry | 2 | 11,124 |  |
