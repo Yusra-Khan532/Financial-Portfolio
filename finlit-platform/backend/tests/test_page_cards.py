@@ -297,13 +297,19 @@ ARTICLE = {"sections": {
     "demand": [{"point": "Rural demand is recovering", "page": 4, "quote": "rural demand has started to recover in the last two months"},
                {"point": "Urban demand steady", "page": "5", "quote": "  urban demand remains   steady  "},
                {"point": "Too short", "page": 5, "quote": "demand is fine"},                                 # under four words: never quoted
-               {"point": "Same again", "page": 6, "quote": "Rural demand has started to recover in the last two months"}],   # the same words
+               {"point": "Same again", "page": 6, "quote": "Rural demand has started to recover in the last two months"},   # the same words
+               {"point": "Not on its page", "page": 4, "quote": "export demand doubled in every market we serve"}],    # fails the page check
     "guidance": [{"point": "Volume growth guided", "page": 7, "quote": "we expect volume growth of 6 to 8% in FY27"},
                  {"point": "Margin band", "page": 8, "quote": "EBITDA margin should stay in the 20 to 22% band"}]}}
+PAGES = ["Cover page", "We had a strong quarter across our businesses.", "Safe harbour.",
+         "Sanjiv: Rural demand has started to recover in the last two months, and we see it broadening.",
+         "On cities, urban demand remains steady. Demand is fine.", "Rural demand has started to recover in the last two months",
+         "Guidance: we expect volume growth of 6 to 8% in FY27.", "EBITDA margin should stay in the 20 to 22% band."]
+CALL = {"link": "https://example.com/t.pdf", "filed": "2026-11-12", "article": ARTICLE, "pages": PAGES}
 
 
 def test_the_call_quotes_are_the_transcript_words_with_page_and_date():
-    call = {"link": "https://example.com/t.pdf", "filed": "2026-11-12", "article": ARTICLE}
+    call = CALL
     assert PG.call_lines(call, "demand") == [
         "- “rural demand has started to recover in the last two months” (page 4) [Call transcript filed 12 Nov 2026]",
         "- “urban demand remains steady” (page 5) [Call transcript filed 12 Nov 2026]",
@@ -314,6 +320,16 @@ def test_the_call_quotes_are_the_transcript_words_with_page_and_date():
                                              "[FinLit's checked article of the call transcripts]"]
     # the article's own summary lines are never shown
     assert not any("Rural demand is recovering" in x for x in PG.call_lines(call, "demand"))
+
+
+def test_a_quote_not_on_its_cited_page_is_never_shown():
+    shown = "\n".join(PG.call_lines(CALL, "demand"))
+    assert "export demand doubled" not in shown                     # on no page of the transcript
+    moved = {"sections": {"demand": [{"point": "x", "page": 2, "quote": "urban demand remains steady"}]}}    # on page 5, cited as page 2
+    assert PG.call_lines(dict(CALL, article=moved), "demand") == [
+        "- The last earnings call FinLit has read (transcript filed 12 Nov 2026) has no point on demand checked on its page "
+        "[FinLit's checked article of the call transcript]"]
+    assert PG.call_lines(dict(CALL, pages=[]), "demand")[0].startswith("- The last earnings call FinLit has read")   # no pages held: nothing shown
 
 
 class CallConn:
@@ -327,7 +343,7 @@ class CallConn:
 
 async def test_the_call_card_for_the_page_company():
     from datetime import date
-    conn = CallConn({"link": "https://example.com/t.pdf", "filed": date(2026, 11, 12), "article": ARTICLE})
+    conn = CallConn({"link": "https://example.com/t.pdf", "filed": date(2026, 11, 12), "article": ARTICLE, "pages": PAGES})
     c = await PG.page_card(gw_for(), "What did management say about demand on the last earnings call?", "RELIANCE", DatesStore(conn))
     lines = c["text"].splitlines()
     assert lines[0] == ("Reliance Industries Ltd (RELIANCE), the company of this page: what management said about demand in its last earnings call FinLit "
@@ -389,10 +405,13 @@ async def test_the_last_call_is_the_newest_checked_call_article_of_the_company(a
                                                ("https://example.com/pgc-failed.pdf", "PGCALL", "Call transcript", date(2026, 12, 1), "failed"),
                                                ("https://example.com/pgc-ppt.pdf", "PGCALL", "Investor presentation", date(2026, 12, 2), "ok"),
                                                ("https://example.com/pgc-other.pdf", "PGOTHER", "Call transcript", date(2026, 12, 3), "ok")):
-            await conn.execute("INSERT INTO document_pages (link, symbol, kind, filed, pages) VALUES ($1, $2, $3, $4, '[]'::jsonb) ON CONFLICT DO NOTHING",
-                               link, sym, kind, filed)
-            await conn.execute("INSERT INTO doc_articles (link, symbol, kind, filed, status, article) VALUES ($1, $2, $3, $4, $5, $6::jsonb) ON CONFLICT DO NOTHING",
-                               link, sym, kind, filed, status, json.dumps(ARTICLE))
+            await conn.execute("INSERT INTO document_pages (link, symbol, kind, filed, pages) VALUES ($1, $2, $3, $4, $5::jsonb) "
+                               "ON CONFLICT (link) DO UPDATE SET pages = EXCLUDED.pages", link, sym, kind, filed, json.dumps(PAGES))
+            await conn.execute("INSERT INTO doc_articles (link, symbol, kind, filed, status, article) VALUES ($1, $2, $3, $4, $5, $6::jsonb) "
+                               "ON CONFLICT (link) DO UPDATE SET article = EXCLUDED.article, status = EXCLUDED.status", link, sym, kind, filed, status,
+                               json.dumps(ARTICLE))
     got = await PG.last_call(app.state.store, "PGCALL")
     assert got["link"] == "https://example.com/pgc-new.pdf" and got["filed"] == "2026-11-12" and got["article"]["sections"]["demand"]
+    assert got["pages"] == PAGES
+    assert PG.call_lines(got, "demand")[0] == "- “rural demand has started to recover in the last two months” (page 4) [Call transcript filed 12 Nov 2026]"
     assert await PG.last_call(app.state.store, "PGNONE") is None

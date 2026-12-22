@@ -288,9 +288,11 @@ MOST_QUOTES = 5
 
 
 def call_lines(call: Optional[Dict[str, Any]], topic: str) -> List[str]:
-    """What management said on the topic in the last earnings call FinLit has read: the transcript's own words (each point's quote, found on its
-    page when the article was checked), never the article's summary line; for demand, also the guidance points (the promise tracker's section)
-    that speak of demand. Plainly none when that call has no such point, or when no call has been read. Pure: tested."""
+    """What management said on the topic in the last earnings call FinLit has read: the transcript's own words (each point's quote), never the
+    article's summary line; for demand, also the guidance points (the promise tracker's section) that speak of demand. Every quote is checked
+    again here on its cited page of the transcript (call["pages"], the same normalising as the article's check): a quote not on that page is
+    never shown. Plainly none when that call has no such point, or when no call has been read. Pure: tested."""
+    from .articles import _norm
     words = TOPIC_WORDS[topic]
     if not call:
         return [f"- FinLit has not read an earnings call of this company yet, so there is nothing to quote on {words} [{CALL_SRC}s]"]
@@ -300,6 +302,7 @@ def call_lines(call: Optional[Dict[str, Any]], topic: str) -> List[str]:
     pts = list(secs.get(topic) or [])
     if topic == "demand":
         pts += [p for p in secs.get("guidance") or [] if DEMAND_WORDS.search(str((p or {}).get("quote") or ""))]
+    normed = [_norm(str(t or "")) for t in call.get("pages") or []]
     out, seen = [], set()
     for p in pts:
         quote = " ".join(str((p or {}).get("quote") or "").split()).strip(' "“”')
@@ -310,7 +313,9 @@ def call_lines(call: Optional[Dict[str, Any]], topic: str) -> List[str]:
             page = int((p or {}).get("page") or 0)
         except (TypeError, ValueError):
             page = 0
-        out.append(f"- “{quote}”" + (f" (page {page})" if page > 0 else "") + f" [Call transcript filed {filed}]")
+        if not (0 < page <= len(normed) and _norm(quote) in normed[page - 1]):
+            continue                                  # not on its cited page: never shown
+        out.append(f"- “{quote}” (page {page}) [Call transcript filed {filed}]")
         if len(out) >= MOST_QUOTES:
             break
     if not out:
@@ -319,15 +324,18 @@ def call_lines(call: Optional[Dict[str, Any]], topic: str) -> List[str]:
 
 
 async def last_call(store: Any, sym: str) -> Optional[Dict[str, Any]]:
-    """The newest call transcript FinLit has a checked article of (the article the promise tracker reads), or None."""
+    """The newest call transcript FinLit has a checked article of (the article the promise tracker reads), with its pages' text, or None."""
     import json
     async with store.pool.acquire() as conn:
-        r = await conn.fetchrow("SELECT link, filed, article FROM doc_articles WHERE symbol = $1 AND kind = 'Call transcript' AND status = 'ok' "
-                                "AND filed IS NOT NULL ORDER BY filed DESC LIMIT 1", sym)
+        r = await conn.fetchrow("SELECT a.link, a.filed, a.article, d.pages FROM doc_articles a JOIN document_pages d ON d.link = a.link "
+                                "WHERE a.symbol = $1 AND a.kind = 'Call transcript' AND a.status = 'ok' AND a.filed IS NOT NULL ORDER BY a.filed DESC LIMIT 1", sym)
     if not r:
         return None
-    art = r["article"] if isinstance(r["article"], dict) else json.loads(r["article"] or "{}")
-    return {"link": r["link"], "filed": r["filed"].isoformat() if hasattr(r["filed"], "isoformat") else r["filed"], "article": art}
+
+    def js(v: Any, empty: Any) -> Any:
+        return v if isinstance(v, (dict, list)) else json.loads(v or json.dumps(empty))
+    return {"link": r["link"], "filed": r["filed"].isoformat() if hasattr(r["filed"], "isoformat") else r["filed"], "article": js(r["article"], {}),
+            "pages": js(r["pages"], [])}
 
 
 TITLES = {"dates": "its dates, from FinLit's results calendar and its exchange filings", "dividends": "dividends, from its FinLit company report", "range52": "its 52-week range, from FinLit's quote",
