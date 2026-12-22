@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import re
 from statistics import median
-from typing import Any, Dict, List, Optional
+from datetime import datetime, timedelta, timezone
+from typing import Any, Dict, List, Optional, Tuple
 
 from .common import iso, parse_date, rnd, to_number
 
@@ -83,6 +84,60 @@ def quote(payload: Any, symbol: str) -> dict:
         "marketCapCr": rnd(data.get("market_cap")),
         "asOf": ist_timestamp(data.get("tradetime")),
     }
+
+
+_IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def _moment(value: Any) -> Optional[datetime]:
+    """A quote's time as an aware datetime: an offset as sent; no offset is Indian time; a date alone is that day's close (15:30 IST)."""
+    text = str(value or "").strip()
+    if not text:
+        return None
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if len(text) == 10:
+        dt = dt.replace(hour=15, minute=30)
+    return dt if dt.tzinfo else dt.replace(tzinfo=_IST)
+
+
+def not_older(new_as_of: Any, held_as_of: Any) -> bool:
+    """May a quote with time `new_as_of` replace one held with time `held_as_of`? Only when its time is known and not older (a held quote with no
+    time gives way; a new one with no time, or one that cannot be read, never does). Shared by the quote job (worker.fallback_not_older, #899) and
+    every report build (newest_quote, task #923). Pure."""
+    new = _moment(new_as_of)
+    if new is None:
+        return False
+    held = _moment(held_as_of)
+    return True if held is None else new >= held
+
+
+def newest_quote(live: dict, held: Optional[dict], history: dict) -> Tuple[dict, Optional[str]]:
+    """Task #923, B2 (22 Dec 2026): the quote a report build uses, and why it is not the bundle's own (None when it is).
+
+    1. The quote the stored report already holds (`held`, its summary's quote: the quote job keeps it current from Dhan) wins when the bundle's
+       quote is older or has no time. After FinEdge ends the bundle's quote is the stored copy's or the platform's, the 26 Dec price, and a rebuild
+       must never put it back over a newer one.
+    2. A quote whose day is before the last official daily candle gives way to that candle's close (its previous close the candle before; the
+       market cap moves with the price), dated with the candle's day.
+    Pure."""
+    out, why = dict(live or {}), None
+    if held and held.get("price") and (not out.get("price") or not not_older(out.get("asOf"), held.get("asOf"))):
+        out, why = {k: v for k, v in held.items() if k not in ("refPrice",)}, "held"
+    days, closes = history.get("t") or [], history.get("c") or []
+    at = _moment(out.get("asOf"))
+    if days and closes and closes[-1]:
+        last = parse_date(days[-1])
+        if last and (at is None or not out.get("price") or at.astimezone(_IST).date() < last):
+            close, prev = closes[-1], (closes[-2] if len(closes) > 1 else None)
+            cap = out.get("marketCapCr")
+            out = {**{k: out.get(k) for k in ("high52", "low52")}, "price": close, "previousClose": prev,
+                   "change": round(close - prev, 2) if prev else None, "changePct": round((close / prev - 1) * 100, 2) if prev else None,
+                   "marketCapCr": round(cap * close / out["price"], 2) if cap and out.get("price") else None, "asOf": last.isoformat()}
+            why = "candle"
+    return out, why
 
 
 # ---------------------------------------------------------------- price history

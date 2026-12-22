@@ -96,8 +96,11 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
 
     # ---------------------------------------------------------------- market
     prof = market.profile(bundle.get("profile"), bundle.get("symbol_row"))
-    live = market.quote(bundle.get("quote"), symbol)
     history = market.price_history(bundle.get("daily_quotes"))
+    # task #923, B2: never an older price than the stored report holds, nor one older than the last official candle (market.newest_quote)
+    live, quote_from = market.newest_quote(market.quote(bundle.get("quote"), symbol), bundle.get("heldQuote"), history)
+    if quote_from:
+        logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, "stored report's" if quote_from == "held" else "last candle's")
     price = live.get("price") or market.latest_close(history)
     live_day = parse_date(live.get("asOf"))
     if live_day and live_day.year < 1990:  # FinEdge sends 0001-01-01 for quotes it has no date for
