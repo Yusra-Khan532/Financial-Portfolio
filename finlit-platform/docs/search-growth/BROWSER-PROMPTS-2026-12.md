@@ -23,7 +23,7 @@
 | P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
 | P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments (P11-B) done 18 Dec 2026: 18 rows. | 30 min |
 | P13 | Structured data: Rich Results Test and Schema.org validator on 7 pages (read only) | Done 18 Dec 2026: all valid, 0 errors; Wellfound added to sameAs (task #765, PR #1736) | 30 min |
-| P7 | Chrome Web Store listing on the new logo | After code stage S9 (not live on 13 Dec 2026) | 20 min |
+| P7 | Chrome Web Store listing on the new logo (full prompt: `P7-CHROME-STORE.md`) | After code stage S9 is live (task #677, PR open 18 Dec 2026) | 20 min |
 | P12 | Monthly check | First Monday of each month | 30 min |
 
 ---
@@ -394,6 +394,8 @@ Banners skipped (if any):
 
 ## P6. AI and agent directories (FinLit's MCP server)
 
+**ON HOLD since 21 Dec 2026: do not run any part of P6.** The owner closed the MCP server to everyone but administrators until its plan is decided (task #905), so no directory can connect to it. The texts below describe the server as it was. What to do about the listings already made: `AI-ANSWERS-2026-12-22.md`, "What needs the owner".
+
 FinLit's public MCP server (`https://finlitventures.com/mcp`, 21 read-only tools, no sign-in) lets AI assistants read FinLit's data. *Checked live 13 Dec 2026:* `/mcp` answers `initialize` and lists 21 tools, all read-only; `/.well-known/mcp.json`, `/legal/privacy`, `/legal/terms` and `/brand/icon-512.png` answer 200; Claude's directory still takes submissions at claude.ai/directory/manage, on a paid Claude plan. Listing it puts FinLit inside Claude, ChatGPT and other AI tools. **Part A now. Part B after code stage S10** (which serves ChatGPT's domain check file).
 
 ```
@@ -537,7 +539,7 @@ FINAL REPORT (paste-ready): status; sync result and tool count; saved yes/no and
 
 ## P7. Chrome Web Store listing on the new logo
 
-**Run only after code stage S9 is live**: it moves the extension's icons and store pictures to the new logo and builds the new package. On 12 Dec 2026 the extension (Chrome Web Store item `kbhfebaigibcikomgkommpgfhgkmbkbo`, version 1.5.1) still showed the retired walking-figure logo.
+**The full, current prompt is `P7-CHROME-STORE.md` (18 Dec 2026, task #677): use that one; the short version below is kept for the record.** **Run only after code stage S9 is live**: it moves the extension's icons and store pictures to the new logo and builds the new package. On 12 Dec 2026 the extension (Chrome Web Store item `kbhfebaigibcikomgkommpgfhgkmbkbo`, version 1.5.1) still showed the retired walking-figure logo.
 
 ```
 You are working in my browser for FinLit's Chrome extension. I am signed in to the Google account that owns the Chrome Web Store developer account.

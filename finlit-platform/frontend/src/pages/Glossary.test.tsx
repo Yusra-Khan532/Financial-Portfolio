@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 vi.mock("../components/PageFaqs", () => ({ PageFaqs: ({ inline }: { inline?: boolean }) => (inline ? <section aria-label="Questions about this page" /> : null) }));
 import { GlossaryPage, PAGE_FW } from "./Glossary";
+import "../lib/glossary";   // the whole Glossary is in before the page draws, as App.tsx has it for /glossary (S6, task #666: lib/glossaryStore primeGlossary)
 
 afterEach(cleanup);
 const open = (path = "/glossary") => render(<MemoryRouter initialEntries={[path]}><Routes><Route path="/glossary" element={<GlossaryPage />} /><Route path="/glossary/:id" element={<GlossaryPage />} /></Routes></MemoryRouter>);

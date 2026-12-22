@@ -80,7 +80,8 @@ export const SITE = LIVE;   // pages are opened at the live address, so links an
 export async function prepare(ctx, theme, work, local, plan = "gold") {
   WORK = work; fs.mkdirSync(path.join(WORK, "cache"), { recursive: true });
   const base = local.replace(/\/$/, "");
-  await ctx.addInitScript((t) => { try { localStorage.setItem("finlit-theme", t); localStorage.setItem("finlit-cookie", "1"); sessionStorage.setItem("finlit-splash", "1"); } catch { /* none */ } }, theme);
+  await ctx.addInitScript((t) => { try { localStorage.setItem("finlit-theme", t); sessionStorage.setItem("finlit-splash", "1"); } catch { /* none */ }
+    Object.defineProperty(navigator, "globalPrivacyControl", { value: true }); }, theme);   // analytics declined (lib/analytics.ts), so no cookie banner
   await ctx.route((url) => url.hostname === "finlitventures.com", async (route) => {
     const req = route.request(), u = new URL(req.url()), p = u.pathname;
     if (!p.startsWith("/api/")) {
