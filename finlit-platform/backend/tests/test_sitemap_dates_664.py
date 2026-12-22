@@ -40,6 +40,7 @@ def test_a_hub_of_dated_pages_carries_the_day_of_its_newest_page_and_a_day_still
     assert days[f"{BASE}/learn/economy/cpi-inflation"] == "2026-12-09" and days[f"{BASE}/learn/economy/repo-rate"] == ""
     assert days[f"{BASE}/ipo/1913"] == "" and days[f"{BASE}/ipo/1800"] == "2026-11-03"                 # its listing day has not come: no change yet
     assert days[f"{BASE}/companies/e"] == ""
+    assert seo.learning_paths() and all(days[f"{BASE}/learn/paths/{x['slug']}"] == "" for x in seo.learning_paths()) and days[f"{BASE}/learn/paths"] == ""
 
 
 def test_repository_written_pages_carry_the_day_their_own_text_last_changed():

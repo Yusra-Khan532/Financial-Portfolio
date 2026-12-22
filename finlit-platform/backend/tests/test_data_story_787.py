@@ -137,6 +137,13 @@ def test_story_registry_heads_and_the_advice_guard():
     assert "18 December 2026" in t["lead"][0] and "18 December 2026" in " ".join(t["method"])
 
 
+def test_llms_txt_lists_the_data_stories_page():
+    # the list page, not one month's story, so the line stays true when the next story comes
+    llms = (Path(__file__).resolve().parents[2] / "frontend" / "public" / "llms.txt").read_text(encoding="utf-8")
+    assert "(https://finlitventures.com/research/data)" in llms
+    assert "/research/data/" not in llms
+
+
 def test_addresses_are_known_only_for_real_stories():
     assert seo.is_known("research/data") is None and seo.is_known(f"research/data/{SLUG}") is None
     for bad in ("research/data/no-such-story", "research/data/Bad_Slug", "research/data/a/b"):
