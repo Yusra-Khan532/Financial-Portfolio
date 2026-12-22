@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
 from .report_format import day_text
-from . import datastory, seo_md, seo_pages
+from . import datastory, seo_md, seo_pages, share_pictures
 from .learn import crawlhtml
 
 _SITE_ROOT = "https://finlitventures.com"
@@ -368,6 +368,7 @@ class Rendered:
     robots: str
     title: str
     location: Optional[str] = None   # task #542 (item 14): set on a 301; web.py answers with a redirect to it, the query string kept
+    card: Optional[share_pictures.Card] = None   # task #919: what this page's own share picture says (web.py /share/<page>.png)
 
 
 def moved(location: str) -> Rendered:
@@ -375,7 +376,8 @@ def moved(location: str) -> Rendered:
     return Rendered(301, "", "", "noindex", "", location)
 
 
-def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dict[str, Any]], og_type: str = "website", image: str = OG_IMAGE, extra: str = "") -> str:
+def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dict[str, Any]], og_type: str = "website", image: Optional[str] = OG_IMAGE, extra: str = "") -> str:
+    image = image or OG_IMAGE
     url = base + ("/" + path if path else "/")
     robots = "index, follow, max-image-preview:large, max-snippet:-1" if index else "noindex, nofollow"
     tags = [f"<title>{_e(title)}</title>", f'<meta name="description" content="{_e(desc)}">', f'<meta name="robots" content="{robots}">']
@@ -804,8 +806,9 @@ def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     ld = [_crumbs(base, [("Mutual funds", "/funds"), (name, f"/funds/{code}")]),
           {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "url": f"{base}/funds/{code}", "description": desc, "provider": {"@type": "Organization", "name": amc}}]
     ok = bool(row.get("active"))
-    return Rendered(200, _head(base, f"funds/{code}", title, desc, ok, ld, "article"),
-                    _body(name, facts, NAV, f"funds/{code}", lead=own + f"<p>{_e(MF_NOTE)}</p>", lead_links=used), "index" if ok else "noindex", title)
+    card = share_pictures.fund(code, row, " ".join(x for x in (row.get("plan"), row.get("option_class")) if x and x not in ("Unspecified", "Other")))
+    return Rendered(200, _head(base, f"funds/{code}", title, desc, ok, ld, "article", share_pictures.address(card)),
+                    _body(name, facts, NAV, f"funds/{code}", lead=own + f"<p>{_e(MF_NOTE)}</p>", lead_links=used), "index" if ok else "noindex", title, card=card)
 
 
 # ---------------------------------------------------------------------------------------------------------------- company pages (search growth, Phase 1)
@@ -1196,7 +1199,8 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
         intro += f" No figures are shown for {short} yet: {missing}"
     body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
                  lead=lead, lead_links=tuple(links))
-    return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article"), body, "index", title)
+    card = share_pictures.company(sym, short, codes.replace(", ", " · "), ind, f)
+    return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article", share_pictures.address(card)), body, "index", title, card=card)
 
 
 NEAR_TERMS = 6
@@ -1237,8 +1241,9 @@ def render_term(base: str, term_id: str, examples: Optional[Dict[str, Any]] = No
     lead += f"<h2>More glossary terms: {_e(t['topic'])}</h2><ul>" + "".join(f'<li><a href="/glossary/{_e(n)}">{_e(TERMS[n]["term"])}</a></li>' for n in near) + "</ul>" if near else ""
     used = used + co_links + tuple(f"/glossary/{n}" for n in near)
     lead += f"<p>{_e(TERM_NOTE)}</p>"   # the note still ends the term's own text (task #687)
-    return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"),
-                    _body(t["term"], paras, [("All glossary terms", "/glossary")] + NAV[:5], lead=lead, lead_links=used), "index", title)
+    card = share_pictures.term(term_id, t["term"], t["topic"], meaning)
+    return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article", share_pictures.address(card)),
+                    _body(t["term"], paras, [("All glossary terms", "/glossary")] + NAV[:5], lead=lead, lead_links=used), "index", title, card=card)
 
 
 TERM_EXAMPLE_NOTE = "Made-up round numbers, not a real company."   # the same words as the card (frontend/src/p1/gloss/GlossParts.tsx, EXAMPLE_NOTE)
@@ -1391,7 +1396,8 @@ def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
     dated = _learn_meta(page.get("meta") or "") or (f"Data as of {say_day(_day(page['as_of']))}" if page.get("as_of") else "")
     body = _body(name, [answer, " · ".join(x for x in (page.get("eb") or "", dated) if x)], NAV[:5], path, lead=lead,
                  lead_links=("/learn", "finlit learn"))
-    return Rendered(200, _head(base, path, title, desc, True, ld, "article"), body, "index", title)
+    card = share_pictures.learn(path, name, page.get("eb") or "", page.get("sub") or "")
+    return Rendered(200, _head(base, path, title, desc, True, ld, "article", share_pictures.address(card)), body, "index", title, card=card)
 
 
 # ---------------------------------------------------------------------------------------------------------------- the blog (task #594)

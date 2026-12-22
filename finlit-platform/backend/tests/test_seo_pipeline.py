@@ -77,6 +77,8 @@ def _every_head() -> str:
 def test_every_image_named_in_the_crawler_html_exists_and_only_known_gaps_use_the_retired_logo():
     retired = set()
     for img in _images_in(_every_head()):
+        if img.startswith("/share/"):       # task #919: a page's own picture, drawn on request (tests/test_share_pictures_919.py)
+            continue
         f = PUBLIC_DIR / img.lstrip("/")
         assert f.is_file(), f"{img} is named in the crawler HTML but is not in frontend/public"
         if hashlib.sha1(f.read_bytes(), usedforsecurity=False).hexdigest() in RETIRED_ART_SHA1:

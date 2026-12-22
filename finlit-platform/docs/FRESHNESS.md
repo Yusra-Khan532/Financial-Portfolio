@@ -8,6 +8,7 @@
 | `/assets/*` (hashed names like `index-3fa9c1.js`) | `public, max-age=31536000, immutable` | The name changes when the content changes, so a copy can never be stale |
 | A missing `/assets/*` file | `404`, `no-store` | A 404 must not be remembered |
 | `/api/*` | set per route by the API (`no-store`, `private`, short `max-age`) | Never touched by the service worker |
+| `/share/*.png` (a page's own share picture, task #919) | `max-age=604800`; `max-age=60` when the general picture goes out in its place | The address carries a hash of what the picture says, so it changes when the figures do |
 | other public files (images, manifest) | `max-age=3600` | Same name can change; refreshed within an hour |
 
 Service worker (`frontend/public/sw.js`, cache `finlit-v2`): hashed `/assets/` are cache-first (safe), other images/fonts show the cached copy and refresh it in the background, pages are network-first. It never touches `/api`. Changing `VERSION` in `sw.js` drops every cached file on all browsers at their next visit.

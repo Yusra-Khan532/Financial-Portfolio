@@ -4,7 +4,7 @@
 
 *Delivery note (27 Nov 2026): MASTER-PROMPT.md says the founder merges with "Create a merge commit". `finlit-platform/CLAUDE.md` (newer, and it wins) says work arrives as a pull request on this repository, squash-merged once every check passes. "Decide, do not ask" (owner, 18 Nov 2026) applies here as well.*
 
-*Pictures and videos in search (task #919, 22 Dec 2026): measured in `MEDIA-SEARCH-2026-12-22.md`. The blog's share pictures may now be shown by other sites and image search; alt texts needed nothing; no page qualifies for video data. Left: a share picture of its own for more page types, and an image sitemap after S4 part 3.*
+*Pictures and videos in search (task #919, 22 Dec 2026): measured in `MEDIA-SEARCH-2026-12-22.md`. The blog's share pictures may now be shown by other sites and image search; alt texts needed nothing; no page qualifies for video data. Company, fund, glossary and Learn pages have a share picture of their own (`SHARE-PICTURES-919.md`; merges from 26 Dec). Left: an image sitemap after S4 part 3.*
 
 ## Pipeline (re-audit of 12 Dec 2026): do the stages in this order
 *Pranjal Jain asked on 12 Dec 2026 for the analysis to be done again after the new logo, the design-pack pages and the moved addresses, and for a pipeline that carries the work through. The findings and their evidence are in `AUDIT-2026-12-12.md`.*

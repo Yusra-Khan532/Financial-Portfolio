@@ -18,5 +18,5 @@ FinLit's only videos are on the home page: the product tour beside the headline,
 
 ## Left for later
 
-- **A share picture of its own for more page types.** Company, fund, glossary and Learn pages all name the same logo picture. Google asks for a picture that represents the page and advises against "a generic image (for example, your site logo)" (docs/appearance/google-images, same day). It needs `seo.py`, which other open pull requests are changing.
+- **A share picture of its own for more page types.** Company, fund, glossary and Learn pages all name the same logo picture. Google asks for a picture that represents the page and advises against "a generic image (for example, your site logo)" (docs/appearance/google-images, same day). It needs `seo.py`, which other open pull requests are changing. **Done in a pull request of its own (22 Dec 2026): `SHARE-PICTURES-919.md`.**
 - **An image sitemap**, after the sitemap index (task #664 part 3).

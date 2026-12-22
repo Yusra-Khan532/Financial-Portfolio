@@ -13,12 +13,12 @@ import mimetypes
 import time
 from datetime import date, datetime, timezone
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Any, Dict, Optional
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import asset_archive, crawlers, newsjournal, sector_api, seo, seo_md, seofacts
+from . import asset_archive, crawlers, newsjournal, sector_api, seo, seo_md, seofacts, share_pictures
 from .blog_articles import ARTICLES
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 from .store import TRANSIENT_DB_ERRORS
@@ -68,6 +68,7 @@ SITE_HEADERS = {
 
 
 FUND_KIN_MAX = 6
+SHARE_QUEUE = 8     # task #919: share pictures being drawn or waiting; past it the general picture goes out
 
 
 async def fund_row(pool, code: int) -> Optional[dict]:
@@ -152,6 +153,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         asset_archive.archive_build(root / "assets", archive)
     copies = brotli_copies(root)   # S6 (task #666)
     shell: dict = {"mtime": 0.0, "text": ""}
+    sharing: Dict[str, Any] = {"one": asyncio.Lock(), "waiting": 0}   # task #919: share pictures, drawn one at a time
 
     def shell_text() -> str:
         m = index.stat().st_mtime
@@ -391,6 +393,29 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             headers["X-Robots-Tag"] = "noindex, nofollow"
         return Response(seo.inject(shell_text(), r), status_code=r.status, media_type="text/html", headers=headers)
 
+    async def share_picture(request: Request, p: str) -> Response:
+        """Task #919: a page's own share picture, /share/<page>.png (seo.py names it in the page's head). Drawn on request in a worker thread, one at a
+        time (about 10 ms); nothing is kept here, Cloudflare keeps it. While the lookup is busy, a drawing fails or more than SHARE_QUEUE wait, the site's general
+        picture goes out for a minute, so a link never shows without one. A page that has none (unknown, noindex, another kind) is a 404."""
+        headers = {**SITE_HEADERS, "Cross-Origin-Resource-Policy": "cross-origin", "Access-Control-Allow-Origin": "*"}
+        r = await rendered(request, p)
+        if r is not None and (r.card is None or r.status != 200 or r.robots != "index" or r.location or r.card.path != seo.clean(p)):
+            return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store", **SITE_HEADERS})
+        if r is not None and r.card is not None and sharing["waiting"] < SHARE_QUEUE and share_pictures.address(r.card):
+            sharing["waiting"] += 1
+            try:
+                async with sharing["one"]:
+                    body = await asyncio.to_thread(share_pictures.draw, r.card)
+                return Response(body, media_type="image/png", headers={"Cache-Control": "public, max-age=604800", **headers})
+            except Exception:
+                log.warning("share picture failed for %s", p, exc_info=True)
+            finally:
+                sharing["waiting"] -= 1
+        general = root / seo.OG_IMAGE.lstrip("/")
+        if not general.is_file():
+            return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store", **SITE_HEADERS})
+        return FileResponse(general, media_type="image/png", headers={"Cache-Control": "public, max-age=60", **headers})
+
     async def markdown_copy(request: Request, p: str) -> Response:
         """Task #678: a public page's own crawler text as Markdown (finlit/seo_md.py), at its address with ".md" added. Only a page answering
         200 that may be indexed has one; a 404, a private or noindex page, an address that moved and /prism (seo_md.NO_COPY) answer 404."""
@@ -419,6 +444,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         moved = seo.redirect_for(path, request.url.query)
         if moved is not None:               # an address that moved for good (seo.REDIRECTS, task #283): a 301, the query string dropped (kept for seo.KEEP_QUERY, task #329)
             return RedirectResponse(moved, status_code=301, headers={"Cache-Control": "public, max-age=86400", **SITE_HEADERS})
+        if path.startswith("share/") and path.endswith(".png"):   # task #919
+            return await share_picture(request, path[len("share/"):-len(".png")])
         target = (root / path).resolve()
         if path and target.is_file() and root in target.parents:
             rel = target.relative_to(root).as_posix()
