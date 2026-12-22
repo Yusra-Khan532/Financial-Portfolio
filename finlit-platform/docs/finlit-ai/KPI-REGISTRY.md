@@ -64,3 +64,9 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 
 Every industry of UPGRADE-PLAN.md L1a is in the registry (`registry.PLANNED` is empty). Coverage is measured per industry from the live table
 (`/api/kpi-registry/industry/<slug>` -> `coverage`) once the readers have run.
+
+Not comparable across companies in Autos and the ten group-5 industries (each company defines the measure for itself; read against its own
+past, never ranked or charted side by side; the coordinator, 22 Dec 2026): autos asp, ev_share; telecom arpu, churn; steel steel_ebitda_t;
+non-ferrous nf_ebitda_t; FMCG volume_growth, gross_margin, ad_spend_pct; chemicals capacity_utilisation; capital goods book_to_bill; hotels
+occupancy, arr, revpar; retail ssg. Industry-standard measures stay comparable (plant load factor, airline load factor, renewable share,
+export share, and the amounts and counts).
