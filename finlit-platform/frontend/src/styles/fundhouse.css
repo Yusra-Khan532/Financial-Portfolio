@@ -1,6 +1,8 @@
 /* Task #921 (PR B): the fund houses under /funds, and one fund house's page */
 .fh-sec { margin: 24px 0; }
 .fh-sec h2, .fh-page h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); margin: 24px 0 8px; }
+.fh-page { display: flow-root; }                       /* the first item's margin stays inside, so the list does not move when it replaces the loading rows */
+.fh-page.fh-wait { min-height: 100vh; }              /* while the list loads the footer stays below the screen, not in it and then pushed away */
 .fh-list, .fh-funds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 0 24px; }
 .fh-funds { grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); }
 .fh-list li, .fh-funds li { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: var(--fs-14); overflow-wrap: anywhere; }
