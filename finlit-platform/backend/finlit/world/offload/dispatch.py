@@ -66,9 +66,21 @@ def decide(spec: OffloadTask, f: Dict[str, Any], now: datetime, night: bool, for
     if tried and not (ok and ok["finished_at"] and ok["finished_at"] >= tonight):
         return "fallback"
     attempted = any(r["runner"] != "server" and r["status"] != "skipped" and r["created_at"] >= tonight for r in f.get("runs", []))
-    if night and not attempted and spec.runner == "github":
+    if night and not attempted and spec.runner == "github" and not before_dispatch_from(spec, now):
         return "dispatch"
     return "wait"
+
+
+def before_dispatch_from(spec: OffloadTask, now: datetime) -> bool:
+    """True while tonight's NIGHT window has not yet reached the task's dispatch_from (task #899: news-sentiment waits for 00:30 IST, the
+    repository's quietest Actions hour). Measured from the night's start (23:00 IST), so 00:30 IST comes after 23:45 IST."""
+    if spec.dispatch_from is None:
+        return False
+    from ...jobs.schedule import WINDOWS
+    start = WINDOWS["NIGHT"].start
+    h, m = spec.dispatch_from
+    want = ((h * 60 + m) - (start.hour * 60 + start.minute)) % (24 * 60)
+    return (now - night_start(now)).total_seconds() / 60 < want
 
 
 async def send(spec: OffloadTask, run_id: str, env: Mapping[str, str], client: Any = None) -> Optional[str]:
