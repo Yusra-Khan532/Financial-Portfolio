@@ -10,7 +10,7 @@ import { MARK_ARROW, MARK_BOTTOM, MARK_LEFT, MARK_RIGHT, MARK_VIEWBOX } from "./
 import { useEffect } from "react";
 import { SlowNote, useSlow } from "./LoadState";
 import { routeTitle } from "../lib/routeTitle";
-import { isCompanyReport } from "../lib/nav";
+import { isLongPage } from "../lib/nav";
 
 export function LogoMark({ play = false, className = "" }: { play?: boolean; className?: string }) {
   return (
@@ -48,10 +48,12 @@ export function PageLoading({ label = "Loading", size = "lg", route = false }: {
   const slow = useSlow(true);
   useEffect(() => { if (route) document.title = routeTitle(location.pathname); }, [route]);
   const box = <div className="ll-full"><div className="ll-stack"><LogoLoader size={size} label={label} />{slow && <SlowNote />}</div></div>;
-  // S6 (task #666): while a company report's code loads, the loader keeps a screen's height below its logo box (which does not move), so the page
+  // S6 (task #666): while a long page's code loads, the loader keeps a screen's height below its logo box (which does not move), so the page
   // note, the questions and the footer under it wait below the fold. They sat on a phone's screen and were pushed off it when the report came:
-  // a layout shift of 0.22 on /stocks/TCS (Pixel 5, 18 Dec 2026). Only the report's address: a short page would then shift the other way.
-  return route && isCompanyReport(location.pathname) ? <div className="ll-route">{box}</div> : box;
+  // a layout shift of 0.22 on /stocks/TCS (Pixel 5, 18 Dec 2026). Since 22 Dec 2026 the other kinds of page that always run past a screen too
+  // (lib/nav isLongPage: funds, the screener, the Glossary, Learn docs, IPOs, investors, the SIP calculator; 0.12 to 0.16 each). Never every page:
+  // a short one (Sector Pulse for a visitor) would then shift the other way.
+  return route && isLongPage(location.pathname) ? <div className="ll-route">{box}</div> : box;
 }
 
 /** Beside a line of text, for a small wait ("Calculating…"). */

@@ -28,7 +28,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from . import botlane, scorelive   # botlane (#899): a crawler's builds go to the low queue
-from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism
+from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism, provider_end
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
 from . import prism_screen
@@ -465,6 +465,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             from . import hostwatch
             if hostwatch.enabled():
                 hostwatch.webmem.watch_root("app.state", app.state)   # what the website holds outside its modules (finlit/webmem.py)
+                hostwatch.webmem.watch_heavy()                        # which route first loads numpy, pandas, an AI SDK... (finlit/webmem.py)
                 host_watch = asyncio.create_task(hostwatch.run(app.state.store.redis))
         db_warm = asyncio.create_task(keep_warm(app.state.store.pool)) if store is None and warm_db else None   # sign-in never waits for a new connection
         from . import ai_modes   # task #794 (F2): the AI modes read once a minute; local mode never reaches an outside AI host
@@ -530,6 +531,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                        expose_headers=["ETag", "Server-Timing", "Retry-After"], allow_credentials=True, max_age=600)
     app.add_middleware(HealthSafeTrustedHost, allowed_hosts=settings.allowed_hosts)
     app.add_middleware(SecurityHeadersMiddleware)
+    from .edgecache import SharedCacheGuard
+    app.add_middleware(SharedCacheGuard)   # task #673: an answer that sets a cookie, or HTML for a signed-in request, never leaves as `public`
     from .crawlers import CrawlerCount
     app.add_middleware(errortrack.ServerErrors)   # task #672: every answer of 500 or more counted by route and fingerprint ("errors today", errortrack.py)
     app.add_middleware(CrawlerCount)   # task #678: AI and search crawler visits per bot per day (crawlers.py); outside the host check and limits, so refused requests count too
@@ -1068,6 +1071,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 return sym, await store.get_section(sym, statement, "financials")
 
         hits = await asyncio.gather(*(one(x) for x in syms))
+        today = provider_end.today_ist()   # task #923: each company carries the results mark (Reg 33) as the single route does (serve_hit)
+        hits = [(sym, provider_end.mark_hit("financials", hit, today) if hit else None) for sym, hit in hits]
         # "financials" is the same for every plan and carries no retired score (entitlements.varies_by_plan, RETIRED_SECTIONS): the stored bytes go out as they are
         body = b'{"items":{' + b",".join(jsonx.dumps(sym) + b":" + (bytes(hit[0]) if hit else b"null") for sym, hit in hits) + b"}}"
         etag = '"' + hashlib.sha1(b"|".join((sym.encode() + b"=" + (hit[1].encode() if hit else b"-")) for sym, hit in hits)).hexdigest()[:20] + '"'  # nosec B324 - cache validator
@@ -1165,6 +1170,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         return Response(content=content, media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie", "Server-Timing": timing})
 
     async def serve_hit(request: Request, symbol: str, statement: str, name: str, hit, started: float) -> Response:
+        if name in ("ownership", "financials"):   # task #923: shareholding (Reg 31) and results (Reg 33) due and missing after the feed ended
+            hit = provider_end.mark_hit(name, hit, provider_end.today_ist())
         if name == "summary":
             hit = await with_isin(symbol, hit)        # task #183: the answer carries the company's ISIN (meta.isin)
         if name in RETIRED_SECTIONS:
