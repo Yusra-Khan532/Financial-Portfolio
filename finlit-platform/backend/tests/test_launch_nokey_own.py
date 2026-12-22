@@ -147,15 +147,18 @@ async def test_at_450_of_500_the_member_sees_50_left_and_at_the_limit_a_plain_no
                            uid, month)
     q = (await m.get("/api/ask/quota")).json()
     assert (q["limit"], q["used"], q["left"]) == (500, 450, 50)
-    done, text, ev = await _ask(m, "What is TCS's revenue and profit?", app=app)
+    # Reliance: the company the test data holds, so FinLit's own data answers and the answer is counted (a question on a company it does not hold
+    # gets the honest "not held" reply, never counted)
+    done, text, ev = await _ask(m, "What are Reliance's revenue and profit?", app=app)
     meta = dict(ev).get("meta") or {}
-    assert meta.get("limit") == 500 and meta.get("left") in (49, 50)
+    assert meta.get("limit") == 500 and done.get("fallback") == "data" and done.get("counted") is True, (meta, done)
+    assert (await m.get("/api/ask/quota")).json()["left"] == 49
     async with app.state.store.pool.acquire() as conn:
         await conn.execute("UPDATE ai_usage SET used = 500 WHERE user_id = $1 AND month = $2", uid, month)
     q = (await m.get("/api/ask/quota")).json()
     assert (q["used"], q["left"]) == (500, 0)
     await _open_limiter(app)
-    r = await m.post("/api/ask", json={"question": "How did Infosys do last quarter?"})     # a new question: a repeat within a minute is never charged
+    r = await m.post("/api/ask", json={"question": "What is Reliance's net profit and its margin?"})   # a new question: a repeat is never charged
     assert r.status_code in (200, 402), r.text[:300]
     said = _text(events_of(r.text)) if r.status_code == 200 else json.dumps(r.json())
     renew = quota.next_month(month)
