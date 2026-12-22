@@ -1379,7 +1379,9 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
     """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
     or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead."""
     from . import kpicards as KC
-    if not KC.not_comparable(question) and not KC.asks_kpi(question):
+    from . import kpitable as KT
+    table = KT.asks_table(question)
+    if not KC.not_comparable(question) and not KC.asks_kpi(question) and not table:
         return None
     try:
         names, symbols = await C.load(gw)
@@ -1387,11 +1389,28 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
         why = KC.not_ranked_card(question, n)          # a KPI each company prints on its own base is never ranked (registry: comparable)
         if why is not None:
             return passes_guard(why)
+        if table:                                      # M6 (B3, 22 Dec 2026): several companies of one industry, or an NSE group
+            t = await KT.kpi_table_card(conn, question, names, symbols)
+            if t is not None:
+                return passes_guard(t)
         if not KC.asks_kpi(question):
             return None
         return passes_guard(await KC.kpi_card(conn, question, names, symbols))
     except Exception as e:       # the registry tables missing on an older database: the ladder goes on
         log.warning("ask cards: the KPI card was not read (%s)", type(e).__name__)
+        return None
+
+
+async def profile_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """COM: one company's profile (what it does, from its published brief) or its revenue mix by segment or geography (from its own results
+    filings), ask/profilecards.py; never kept (a brief is republished, a new quarter is filed)."""
+    from . import profilecards as PC
+    if PC.asks_profile(question) is None:
+        return None
+    try:
+        return passes_guard(await PC.profile_card(gw, question))
+    except Exception as e:       # a route that does not answer: the ladder goes on
+        log.warning("ask cards: the profile card was not read (%s)", type(e).__name__)
         return None
 
 
@@ -1476,6 +1495,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     if card is None:
         async with store.pool.acquire() as conn:
             card = await kpi_card(gw, conn, question)
+            if card is None:
+                card = await profile_card(gw, question)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
             if card is None:
                 card = await library_card(conn, question, levels)
     if fresh and card is not None and card.get("shared"):
