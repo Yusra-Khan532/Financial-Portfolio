@@ -106,9 +106,7 @@ OFFICIAL = ("gov.in", "nic.in", "rbi.org.in", "sebi.gov.in", "nseindia.com", "bs
             "spglobal.com", "ec.europa.eu", "mfat.govt.nz", "finlitventures.com", "idsa.in", "eia.gov",
             # the pack v44's reference/checks.py list (task #723): industry bodies, depositories and the two sources of its new economy docs
             "gicouncil.in", "acma.in", "nasscom.in", "uscis.gov", "pharmexcil.com", "cdslindia.com", "iexindia.com", "aepcindia.com", "pngrb.gov.in",
-            "nhb.org.in", "commerce.gov", "ukmto.org", "stats.gov.cn",
-            # the concept docs (data/concepts): the ECB's own pages and the RBI's Retail Direct portal
-            "ecb.europa.eu", "rbiretaildirect.org.in")
+            "nhb.org.in", "commerce.gov", "ukmto.org", "stats.gov.cn")
 # Task #792 (plan A12a, the owner's 18 Dec rule: unlisted companies in the deep documents): the SEBI-registered credit rating agencies, whose
 # published rationales disclose an unlisted company's reported figures. Allowed as the source of an UNLISTED company's figures only (the audit's
 # unlisted check), never for a listed company's numbers or an industry figure.

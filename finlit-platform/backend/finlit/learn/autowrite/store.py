@@ -169,17 +169,7 @@ async def summary(conn, limit: int = 40) -> Dict[str, Any]:
             "rewrites": {"due": due, "late": [d for d in due if d["late"]], "rewriteDays": REWRITE_DAYS, "maxDays": MAX_DAYS,
                          "sessionReportsLate": seed_late},
             "docs": sorted(docs, key=lambda d: (d["status"] != "held", d["docId"])), "shadow": shadow_scores,
-            "counts": {s: sum(1 for d in docs if d["status"] == s) for s in ("written", "held", "published", "superseded")},
-            "coverage": _coverage()}
-
-
-def _coverage() -> Any:
-    """Step f's measure on the panel (learn/autowrite/coverage.py): questions answered over every deep report Learn serves, and the gaps."""
-    try:
-        from . import coverage
-        return coverage.summary()
-    except Exception as exc:                 # noqa: BLE001 - the panel still shows the queue and the docs; the reason is shown instead
-        return {"error": type(exc).__name__}
+            "counts": {s: sum(1 for d in docs if d["status"] == s) for s in ("written", "held", "published", "superseded")}}
 
 
 async def due_rewrites(conn, today: Optional[Any] = None) -> List[Dict[str, Any]]:

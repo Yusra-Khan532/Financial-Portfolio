@@ -6,7 +6,6 @@ from types import SimpleNamespace
 import pytest
 
 from finlit import disclosure, etf, fundcheck_api, seo
-from waits import settled
 
 
 @pytest.fixture(autouse=True)
@@ -104,7 +103,7 @@ async def test_an_older_copy_answers_at_once_while_one_rebuild_runs(app, rows):
     await etf._load(app)
     _age(app, etf.CACHE_SECONDS + 1)
     rows.gate.clear()
-    got = await settled(asyncio.gather(*(etf._load(app) for _ in range(20))))   # nobody waits for the rebuild held open here (it would hang)
+    got = await asyncio.wait_for(asyncio.gather(*(etf._load(app) for _ in range(20))), 1)   # nobody waits for the rebuild held open here
     assert {g["n"] for g in got} == {1}
     await asyncio.sleep(0)
     assert rows.calls == 2

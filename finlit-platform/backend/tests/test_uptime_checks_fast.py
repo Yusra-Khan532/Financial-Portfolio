@@ -213,12 +213,11 @@ def _request(store, etag=None):
 
 @pytest.mark.integration
 async def test_a_fund_page_past_its_ttl_is_served_at_once_and_rebuilt_after_the_answer(store):  # noqa: F811
-    builds, rebuild_may_end = [], asyncio.Event()
+    builds = []
 
     async def build():
         builds.append(1)
-        if len(builds) > 1:
-            await rebuild_may_end.wait()        # the rebuild is held open: an answer that waited for it would never come
+        await asyncio.sleep(0.05)
         return {"n": len(builds)}
 
     first = await mf.cached_json(_request(store), "detail", "118955", build)
@@ -227,12 +226,11 @@ async def test_a_fund_page_past_its_ttl_is_served_at_once_and_rebuilt_after_the_
     rk = f"mf:{await mf._version(store.redis)}:detail:" + __import__("hashlib").blake2b(b"118955", digest_size=12).hexdigest()
     assert mf.CACHE_KEEP_S - 5 < await store.redis.ttl(rk) <= mf.CACHE_KEEP_S              # kept well past the 15-minute ttl
     await store.redis.hset(rk, "built", f"{time.time() - 901:.0f}")                       # past its ttl
-    # served at once, the old copy: it comes back while the rebuild it started is still held open (before: under 0.05 s of wall clock)
-    stale = await asyncio.wait_for(mf.cached_json(_request(store), "detail", "118955", build), 120)
-    assert json.loads(stale.body) == {"n": 1} and mf._rebuilds                    # the old copy, and a rebuild in flight behind it
+    t = time.perf_counter()
+    stale = await mf.cached_json(_request(store), "detail", "118955", build)
+    assert json.loads(stale.body) == {"n": 1} and time.perf_counter() - t < 0.05          # served at once, the old copy
     again = await mf.cached_json(_request(store), "detail", "118955", build)              # a second ask while it rebuilds: not built twice
     assert json.loads(again.body) == {"n": 1}
-    rebuild_may_end.set()
     await asyncio.gather(*list(mf._rebuilds))
     assert builds == [1, 1] and not await store.redis.exists(rk + ":building")
     assert json.loads((await mf.cached_json(_request(store), "detail", "118955", build)).body) == {"n": 2}

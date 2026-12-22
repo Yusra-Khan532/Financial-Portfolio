@@ -149,33 +149,6 @@ cash flow, capex over revenue and (not for a lender) cash conversion, and a tabl
 each for its latest fiscal year, every figure the fact file's own (`sections._statement_blocks`). They cover the capex and working-capital
 aspects, the third and seventh most often missing in the first coverage run.
 
-### Rupee, rates, commodities, schemes and tax in the fact file (the coordinator, 21 Dec 2026)
-- `macro_of()` (`macro`): the rupee, the repo rate, the real rate, the reserves and credit growth, each with its latest dated value, the value
-  a year before and the change (points for a rate, % for a level), from FinLit's macro page (`/api/macro`), with each series' source; plus the
-  group's own commodity series from one code table (`COMMODITIES`: Brent, natural gas, copper, aluminium, each industry with why), never a
-  guess: an industry whose main input is not a stored series (cement, power, autos: coal, petcoke, steel) gets none.
-- `schemes_of()` (`schemes`): the central schemes whose industries include the group, from FinLit's scheme table (`/api/schemes`), an outlay
-  or period only with the release that states it. The live table was empty on 21 Dec 2026 (0 schemes, never read), so every file says so.
-- `statements_of()` adds each company's finance costs and its effective tax rate (tax over profit before tax), blank with the reason for a
-  loss, a nil profit or a tax credit.
-- Reachable, by the 21 Dec coverage run: currency and rates 128 reports (+256 questions), taxes 127 (+254, the companies' rates; the duties
-  themselves are not stored), energy and inputs 21 of 157 (+42: only the industries the table maps), schemes 0 until the table is filled.
-  Refresh an existing file with `--refresh macro,schemes,statements`.
-
-### The measure, built (21 Dec 2026)
-`learn/autowrite/coverage.py` scores every deep report Learn serves: the standard's questions for each applicable aspect (task #871's
-`aspect_meta.META`), answered when the aspect is covered with its evidence (the audit's own rule), and the question bank (596) counted by
-bucket. Each gap is a fact (the fact builder adds it), a rewrite (the writer's text was held or not written) or unaccounted (the audit
-already fails it). The Console panel shows the totals (`coverage`, kept an hour); `scripts/deep_coverage.py --out ... [--before ...]` is
-the weekly run, whose lines are posted on task #862.
-
-First run, 21 Dec 2026, 205 deep reports: 14,314 of 19,142 of the standard's questions answered (74.8%); every gap (2,414) is a fact, none a
-rewrite or unaccounted. The facts most often missing: insider and SAST trades (205 reports), ESG disclosures (192), working capital and
-cash conversion (173), energy, labour and logistics (157), organised against unorganised (153), government schemes (144), unit economics
-(143), capital spending (140), currency and interest rates (128), taxes and duties (127). Bank buckets no aspect answers: ALT 18, BND 24,
-CTY 35, EST 20, ETF 17, TRD 23 (bonds, countries, real estate, ETFs, trading and alternatives: not industry topics, so no new aspect is
-proposed for them).
-
 ## When it runs: the Sunday pass (the owner, 20 Dec 2026, 12:40 UTC)
 "Server jobs can build for Sunday. On Sunday our market is closed, so other things are closed too. Not much use of the services, the server is
 fairly free. So the job can be done there to update the documents, deep reports."
@@ -197,7 +170,7 @@ fairly free. So the job can be done there to update the documents, deep reports.
   which other jobs run (the weekly ones, the backups). The job's weight and batch size are set from those numbers, recorded here and on task
   #862. Measured below on Monday 21 Dec 2026; a Saturday night and a Sunday are still to be read.
 
-### Monday 21 Dec 2026, measured (public `/api/jobs/status`, one read every 30 minutes, 03:31 to 23:49 IST, 38 reads; from 14:03 to
+### Monday 21 Dec 2026, measured (public `/api/jobs/status`, one read every 30 minutes, 03:31 to 20:47 IST, 33 reads; from 14:03 to
 16:46 about one read an hour, where a read failed or the reader was re-armed)
 Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 Dec 2026 is a Monday, a market day (the market opens at
 09:15 IST). The readings are unchanged; what they say about Sunday is withdrawn below.
@@ -236,23 +209,18 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
 | 19:47 | 221 | 1108 | 0.59 | 226 | world-cluster |
 | 20:17 | 231 | 1379 | 1.76 | 380 | learn-docs |
 | 20:47 | 215 | 1453 | 0.55 | 380 | none |
-| 21:18 | 180 | 1098 | 0.42 | 380 | none |
-| 21:48 | 362 | 1482 | 0.60 | 380 | none |
-| 22:18 | 172 | 1314 | 0.87 | 380 | none |
-| 23:19 | 161 | 1293 | 0.25 | 380 | finedge-capture |
-| 23:49 | 270 | 1445 | 1.11 | 380 | finedge-capture |
 
-- Free memory 161 to 526 MB (median 269.5); the host's own recent samples went as low as 86 MB (04:01) and 93 MB
+- Free memory 162 to 526 MB (median 270); the host's own recent samples went as low as 86 MB (04:01) and 93 MB
   (18:16). Swap in use 0.9 to 1.6 GB all morning and up to 2.1 GB at 16:46 (filing-day, load 6.7). The memory gate's cap per job is 800 MB; its idle free fell from 350 MB before dawn to 168 MB by 10:33, read 426
   MB from 11:03 to 14:03, and 168 to 226 MB after.
 - A weekday morning is busy: discovery, technicals, data-shadow, portfolios, filing-day, ai-h2h-check, doc-articles, news-sentiment,
-  stress, world-alerts, ingest and, in the afternoon, results-light, score, company-docs, filing-day, ipo-prices and, in the evening, presets, mf-screen, world-cluster, learn-docs and, from 23:19, finedge-capture, one at a time; the quiet gap 21:30 to 23:00 IST ran no job (172 to 362 MB free), with gaps between them (04:31, 05:32 to 06:32, 10:03, 11:03). This says nothing about
+  stress, world-alerts, ingest and, in the afternoon, results-light, score, company-docs, filing-day, ipo-prices and, in the evening, presets, mf-screen, world-cluster and learn-docs, one at a time, with gaps between them (04:31, 05:32 to 06:32, 10:03, 11:03). This says nothing about
   Sunday; the earlier line "Sunday is not idle" is withdrawn.
 - Not measured: a Saturday night 23:00 to 01:00 IST (the job's own window) and a Sunday. The next ones are Saturday 26 and Sunday 27 Dec
   2026; they are read the same way and added here and on task #862 before the job's weight is changed.
 - **What this sets.** The server never writes prose (the runner does), so the job's server part is one GitHub call on Saturday night and, when
-  the results come back, the checks one report at a time (0.3 s and 75 MB a report, measured 20 Dec), under the lowest free memory seen (161
-  MB at a 30-minute read, 23:19 on a weekday with finedge-capture running; a Sunday is expected to be quieter). The job's weight stays 150 MB (two reports' checks with room) and the batch at most 12 reports a week; reports are
+  the results come back, the checks one report at a time (0.3 s and 75 MB a report, measured 20 Dec), under the lowest free memory seen (162
+  MB at a 30-minute read, on a weekday morning, which is busier than a Sunday is expected to be). The job's weight stays 150 MB (two reports' checks with room) and the batch at most 12 reports a week; reports are
   checked one by one inside the results write, never side by side. The heavy first runs (embedding many published reports) stay in the
   Sunday 21:30 to 23:00 IST gap, in batches that resume, until a Sunday is measured.
 

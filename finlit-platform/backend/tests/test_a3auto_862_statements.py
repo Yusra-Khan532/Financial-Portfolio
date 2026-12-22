@@ -42,7 +42,7 @@ def test_a_company_s_balance_sheet_and_cash_flow_come_five_years_dated_with_the_
 def test_a_lender_gets_its_statements_but_no_cash_conversion_net_debt_or_working_capital_days():
     st = DRF.statements_of(BATCH["HDFCBANK"], lender=True)
     assert st["cash_flow"]["rows"]["operating"] and st["balance_sheet"]["rows"]["total_assets"]
-    assert set(st["worked_out"]) == {"years", "rule", "capex_to_revenue_pct", "finance_costs", "effective_tax_rate_pct"}
+    assert set(st["worked_out"]) == {"years", "rule", "capex_to_revenue_pct"}
     assert DRF.statements_of({}, lender=False) is None                                  # nothing stored: no block, never zeros
 
 

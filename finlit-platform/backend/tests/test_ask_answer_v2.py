@@ -16,7 +16,6 @@ from finlit.ask import api as ask_api, blueprints, check, shape, variant
 from test_ask import FakeClient, ask, enable
 from test_auth import ORIGIN, app, login, new_client, signed_in, signup  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
-from waits import until
 
 pg = pytest.mark.integration
 
@@ -209,10 +208,11 @@ async def test_the_answer_check_runs_scores_keeps_and_can_be_stopped(app, monkey
     assert r.status_code == 202 and r.json()["questions"] == 2
     run_id = r.json()["id"]
     assert (await a.post("/api/admin/ask-check", json={"style": "v1"})).status_code == 409             # one run at a time
-    async def finished():
+    for _ in range(100):
         got = (await a.get(f"/api/admin/ask-check/{run_id}")).json()
-        return got if got["run"]["status"] != "running" else None
-    got = await until(finished, step=0.1, what="the check run finished")
+        if got["run"]["status"] != "running":
+            break
+        await asyncio.sleep(0.1)
     assert got["run"]["status"] == "done" and got["run"]["done"] == 2
     by = {x["qid"]: x for x in got["answers"]}
     assert by["co-health-reliance"]["kind"] == "company" and float(by["co-health-reliance"]["score"]) > 90

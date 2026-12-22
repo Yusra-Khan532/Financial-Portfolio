@@ -19,7 +19,6 @@ from finlit.finedge import FinEdgeClient, FinEdgeError, bundle_requests
 from test_auth import app, signed_in  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
 from test_mailer_387 import _admin
-from waits import until
 
 FKEY, PKEY = "FINEDGE-SECRET-KEY-1234", "PLATFORM-SECRET-KEY-5678"
 BASE = "https://data.finlitventures.com/compat/finedge/v1"
@@ -156,7 +155,10 @@ async def test_shadow_serves_finedge_and_compares_with_the_platform_in_the_backg
     async with FinEdgeClient(_settings(), transport=fe.transport) as c:
         got = await c.get("/dividend/TCS")
         assert got == {"data": [{"date": "2026-03-31", "value": 100}]}               # the visitor gets FinEdge's answer, untouched
-        await until(lambda: c._shadow.done, what="the shadow comparison")
+        for _ in range(100):
+            if c._shadow.done:
+                break
+            await asyncio.sleep(0.02)
     assert len(pf.seen) == 1 and pf.seen[0].headers["authorization"] == f"Bearer {PKEY}" and "token" not in str(pf.seen[0].url)
     async with clean.pool.acquire() as conn:
         n = await conn.fetchrow("SELECT compared, mismatched FROM data_source_night WHERE dataset = 'dividends' AND source = 'live'")
@@ -320,7 +322,10 @@ async def test_no_key_reaches_a_log_a_url_or_a_stored_row(clean, caplog, monkeyp
         with pytest.raises(FinEdgeError) as e:
             await c.get("/ratios/TCS", retries=0)
         assert FKEY not in str(e.value)
-        await until(lambda: c._shadow.done, what="the shadow comparison")
+        for _ in range(100):
+            if c._shadow.done:
+                break
+            await asyncio.sleep(0.02)
     for r in pf.seen:
         assert FKEY not in str(r.url) + str(dict(r.headers)) and PKEY not in str(r.url)
     assert FKEY not in caplog.text and PKEY not in caplog.text

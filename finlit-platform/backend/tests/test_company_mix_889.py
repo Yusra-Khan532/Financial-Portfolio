@@ -164,9 +164,9 @@ def test_unit_words_and_place_names():
 def test_a_hostile_line_is_read_in_linear_time():
     import time
     junk = HEAD_Q2 + "Segment revenue\n" + ("1 " * 60000) + "x\nTotal 1 2 3 4 5 6\n"
-    t = time.thread_time()              # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
+    t = time.perf_counter()
     SG.read([junk], None)
-    assert time.thread_time() - t < 1.0
+    assert time.perf_counter() - t < 1.0
 
 
 # ---------------------------------------------------------------------------------------------------- the table and its reasons (pure)

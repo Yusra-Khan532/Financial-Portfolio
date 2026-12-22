@@ -20,7 +20,6 @@ from finlit.auth.service import VIEW_AS_HEADER, Ctx
 from test_ask import FakeClient, ask, enable, store_prism, summary
 from test_auth import PW, anon, app, make_admin, new_client, signed_in  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
-from waits import settled
 
 MIGRATION = Path(memory.__file__).resolve().parent.parent / "migrations" / "135_ai_question_memory.sql"
 
@@ -439,5 +438,5 @@ async def test_drain_lets_go_of_a_write_whose_event_loop_has_ended():
     th.start()
     th.join()
     memory._pending.add(box["task"])
-    await settled(memory.drain())                    # returns at once instead of spinning (spinning would hang)
+    await aio.wait_for(memory.drain(), timeout=5)    # returns at once instead of spinning
     assert box["task"] not in memory._pending

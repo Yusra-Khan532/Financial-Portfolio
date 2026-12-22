@@ -13,7 +13,6 @@ import pytest
 from finlit import options as oc
 from finlit.config import Settings
 from finlit.dhan import IST, DhanClient, parse_instruments
-from waits import until
 
 # The 25650 strike exactly as Dhan's documentation prints it.
 DOC_CE = {"average_price": 146.99, "greeks": {"delta": 0.53871, "theta": -15.1539, "gamma": 0.00132, "vega": 12.18593}, "implied_volatility": 9.789193798280868,
@@ -386,9 +385,10 @@ async def test_a_stale_chain_is_served_with_its_time_when_dhan_fails(app, dhan):
     dhan.fail = True
     r = await gold.get("/api/options/chain?u=NIFTY&expiry=2098-10-27")
     assert r.status_code == 200 and r.json()["state"] == "refreshing" and r.json()["ageSeconds"] >= 10 * 24 * 3600 - 5
-    async def unlocked():                                                     # the background refresh fails…
-        return not await redis.exists(key + ":lock")
-    await until(unlocked, what="the refresh lock released")
+    for _ in range(40):                                                       # the background refresh fails…
+        if not await redis.exists(key + ":lock"):
+            break
+        await asyncio.sleep(0.05)
     r = await gold.get("/api/options/chain?u=NIFTY&expiry=2098-10-27")
     assert r.status_code == 200 and r.json()["state"] == "stale" and r.json()["spot"] == first["spot"]   # …the old answer stays, with its time
     n = len(dhan.paths("/optionchain"))

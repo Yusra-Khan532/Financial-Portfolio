@@ -9,32 +9,6 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
-    # CI speed (22 Dec 2026): a pull request that changes only files neither extractor ever reads (the extensions in BOTH lists of
-    # .github/scripts/codeql_scope.py NEVER_READ: documents, pictures, fonts, archives, SQL, shell, CSS) starts no CodeQL run at all, instead of two
-    # jobs that each took a runner to decide to skip. Generated from that script; tests/test_ci_scope.py checks they match. Pushes to main and the
-    # weekly run are never filtered.
-    paths-ignore:
-      - "**/*.css"
-      - "**/*.csv"
-      - "**/*.gif"
-      - "**/*.gz"
-      - "**/*.ico"
-      - "**/*.jpeg"
-      - "**/*.jpg"
-      - "**/*.md"
-      - "**/*.otf"
-      - "**/*.pdf"
-      - "**/*.png"
-      - "**/*.scss"
-      - "**/*.sh"
-      - "**/*.sql"
-      - "**/*.tsv"
-      - "**/*.ttf"
-      - "**/*.txt"
-      - "**/*.webp"
-      - "**/*.woff"
-      - "**/*.woff2"
-      - "**/*.zip"
   schedule:
     - cron: "23 5 * * 1"   # Mondays, off-peak
 

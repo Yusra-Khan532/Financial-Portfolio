@@ -10,7 +10,6 @@ import pytest
 from finlit import prism
 from test_prism import env, generate, member  # noqa: F401
 from test_integration import store  # noqa: F401
-from waits import until
 
 
 def test_gateway_and_scoring_engine_versions_match():
@@ -101,10 +100,11 @@ async def test_a_report_of_the_previous_version_stays_on_screen_and_is_rebuilt(e
     assert response.status_code == 200                                                            # on screen, not "none"
     fresh = response.json()['freshness']
     assert fresh['stale'] is True and fresh['kind'] == 'model' and fresh['refreshing'] is True     # and rebuilt behind the page
-    async def rebuilt():
-        got = json.loads((await prism._stored(app.state.store, 'RELIANCE', 'consolidated'))['report'])
-        return got if got['rating']['modelVersion'] == prism.REQUIRED_MODEL_VERSION else None
-    stored = await until(rebuilt, what="the report rebuilt on the current model")
+    for _ in range(100):
+        stored = json.loads((await prism._stored(app.state.store, 'RELIANCE', 'consolidated'))['report'])
+        if stored['rating']['modelVersion'] == prism.REQUIRED_MODEL_VERSION:
+            break
+        await asyncio.sleep(0.05)
     assert stored['rating']['modelVersion'] == prism.REQUIRED_MODEL_VERSION
     summary = await gold.get('/api/prism/reports/latest', params={'symbol': 'RELIANCE', 'view': 'summary'})
     assert summary.status_code == 200

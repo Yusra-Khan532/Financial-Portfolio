@@ -58,6 +58,6 @@ def test_ambiguous_and_implausible_research_figures_are_dropped():
 
 
 def test_a_hostile_long_line_is_read_in_linear_time():
-    started = time.thread_time()        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
+    started = time.monotonic()
     D.read_pharma(["US formulations " + "9 " * 200_000, ("anda " + "x" * 3000 + " ") * 60], FILED)
-    assert time.thread_time() - started < 2.0
+    assert time.monotonic() - started < 2.0

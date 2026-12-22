@@ -213,30 +213,6 @@ def _ai_outside_on_as_the_tests_were_written():
     ai_modes.reset()
 
 
-class rows_set_aside:
-    """async with rows_set_aside(pool, "company_classification"): the table's rows are copied, the table is emptied for the block, and afterwards
-    it holds exactly the copied rows again (whatever the block wrote is gone). For a test whose answer depends on a whole table that other tests
-    write to (22 Dec 2026: test_taxonomy's classify_all() left 5,745 classifications, and test_isin's industry list then started with
-    "Industrial Products"), and for a test that writes a whole table and must leave it as it found it."""
-
-    def __init__(self, pool, table: str):
-        assert table.replace("_", "").isalnum(), table
-        self.pool, self.table, self.rows = pool, table, []
-
-    async def __aenter__(self):
-        async with self.pool.acquire() as conn:
-            self.rows = await conn.fetch(f"SELECT * FROM {self.table}")   # nosec B608 - a table name checked above
-            await conn.execute(f"DELETE FROM {self.table}")                 # nosec B608
-        return self
-
-    async def __aexit__(self, *exc):
-        async with self.pool.acquire() as conn, conn.transaction():
-            await conn.execute(f"DELETE FROM {self.table}")                 # nosec B608
-            if self.rows:
-                await conn.copy_records_to_table(self.table, records=[tuple(r.values()) for r in self.rows], columns=list(self.rows[0].keys()))
-        return False
-
-
 @pytest.fixture(autouse=True)
 def _fresh_hot_cache():
     """The website's short-lived answer cache (finlit/hotcache.py) lives in the process: each test starts with it empty, so a list one test read is never

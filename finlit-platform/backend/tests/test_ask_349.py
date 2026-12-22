@@ -146,29 +146,18 @@ async def test_C_a_follow_up_after_an_answer_over_4000_characters_is_answered(ap
 
 # ------------------------------------------------------------------------------------------------ D / E. the deadline, the tool cut-off, the budget, pings
 
-# The deadline tests (22 Dec 2026, CI): the slow read NEVER answers (it waits on an event set only after the check), instead of sleeping 5 s
-# with a wall-clock limit of 1 to 3 s on the whole question, which a loaded runner could pass. An answer that comes back at all then proves the
-# cut-off ended the wait; one that waited for the read would hang until the 120 s guard.
-HANG_GUARD = 120.0
-
-
 class SlowGateway(FakeGateway):
-    def __init__(self, *a, **k):
-        super().__init__(*a, **k)
-        self.release = asyncio.Event()
-
     async def json(self, path, params=None, **kw):
-        await self.release.wait()
+        await asyncio.sleep(5)
         return await super().json(path, params, **kw)
 
 
 async def test_D_tools_stop_after_the_cut_off_and_the_answer_is_written_from_what_was_read(monkeypatch):
     monkeypatch.setattr(service, "TOOLS_UNTIL", 0.3)
     client = FakeClient([TOOL_ROUND, {"text": ["The ratios could not be read in time; TCS is an IT company."]}])
-    gw = SlowGateway(GW)
-    res, _ = await asyncio.wait_for(collect(client, gw), HANG_GUARD)
-    gw.release.set()
-    assert res["stop"] == "end_turn" and res["text"].startswith("The ratios could not")
+    t0 = time.monotonic()
+    res, _ = await collect(client, SlowGateway(GW))
+    assert time.monotonic() - t0 < 2 and res["stop"] == "end_turn" and res["text"].startswith("The ratios could not")
     tr = client.calls[1]["messages"][-1]["content"][0]
     assert tr["is_error"] is True and "not read in time" in tr["content"] and client.calls[1]["tool_choice"] == {"type": "none"}
 
@@ -196,10 +185,8 @@ async def test_D_text_cut_by_the_deadline_is_marked_cut_short_not_shown_as_whole
 
 
 async def test_E_reads_before_the_model_share_one_budget_and_a_late_one_is_left_out():
-    never = asyncio.Event()
-
     async def slow():
-        await never.wait()
+        await asyncio.sleep(5)
         return "late"
 
     async def fast():
@@ -207,9 +194,9 @@ async def test_E_reads_before_the_model_share_one_budget_and_a_late_one_is_left_
 
     async def broken():
         raise RuntimeError("no")
-    assert await asyncio.wait_for(ask_api.within([fast(), slow(), broken()], time.monotonic() + 0.2), HANG_GUARD) == ["ok", None, None]
-    never.set()
-    assert await ask_api.within([], 0) == []
+    t0 = time.monotonic()
+    assert await ask_api.within([fast(), slow(), broken()], time.monotonic() + 0.2) == ["ok", None, None]
+    assert time.monotonic() - t0 < 1 and await ask_api.within([], 0) == []
 
 
 class QuietClient(FakeClient):
@@ -234,17 +221,15 @@ async def test_E_a_question_gets_keep_alive_pings_and_a_slow_read_before_the_mod
     monkeypatch.setattr(ask_api, "PING_SECONDS", 0.05)
     monkeypatch.setattr(ask_api, "PREREAD_SECONDS", 0.2)
 
-    never = asyncio.Event()
-
     async def slow_named(*a, **k):
-        await never.wait()
+        await asyncio.sleep(5)
         return []
     monkeypatch.setattr(ask_api.companies, "named_in", slow_named)
     enable(app, QuietClient([{"text": ["P/E is price over earnings."]}]))
     m = await signed_in(app, "e349@example.com", plan="silver")
-    r, ev = await asyncio.wait_for(ask(m, "What does a high P/E tell us about a company?"), HANG_GUARD)
-    never.set()
-    assert ev[-1][0] == "done" and ("ping", {}) in ev
+    t0 = time.monotonic()
+    r, ev = await ask(m, "What does a high P/E tell us about a company?")
+    assert time.monotonic() - t0 < 3 and ev[-1][0] == "done" and ("ping", {}) in ev
     assert texts(ev) == "P/E is price over earnings."
 
 
