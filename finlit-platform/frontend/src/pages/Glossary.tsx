@@ -12,6 +12,7 @@ import { useDocTitle } from "../lib/title";
 import { GlossParts } from "../p1/gloss/GlossParts";
 import { EXAMPLE_TERMS, GlossExamples } from "../p1/gloss/GlossExamples";
 import { YourBookmarks } from "../components/dashboard/NewsBlocks";
+import { PathsStrip, pathOf } from "../learnpaths/LearningPaths";
 import "../styles/sectors-pack.css";
 import "../styles/glossary-pack.css";
 
@@ -53,6 +54,7 @@ const ONE_HEAD = "What it means";
 export function GlossaryPage() {
   const { id } = useParams();                                   // /glossary/<term>: one term on its own address (searchable and shareable)
   const one = id ? TERMS.find((t) => t.id === id) : undefined;
+  const inPath = one ? pathOf(one.id) : null;   // task #786: the learning path this term is a step of
   useDocTitle(one ? `${one.term}: meaning and formula` : "Glossary", one ? one.meaning.slice(0, 155) : `FinLit Glossary: ${fmtCount(TERMS.length)} investing terms in plain words, from A to Z, with formulas and how FinLit measures them.`);
   const nav = useNavigate();
   const [tab, setTab] = useState<Tab>("az"), [q, setQ] = useState(""), [topic, setTopic] = useState(""), [changed, setChanged] = useState(false);
@@ -99,7 +101,7 @@ export function GlossaryPage() {
       <header className="gp-head card" aria-labelledby="gp-title">
         <div className="gp-head-top">
           <div><p className="gp-eyebrow">{one ? "Learn · Glossary" : "Learn"}</p><h1 id="gp-title" className="ui-title ui-title--read">{one ? one.term : "Glossary"}</h1><p className="gp-desc">{DESC(C.terms)}</p></div>
-          <nav className="gp-links" aria-label="Related pages"><Link to="/blog">Insights &amp; blog →</Link><Link to="/faq">FAQs →</Link><Link to="/stocks/RELIANCE">Company report →</Link></nav>
+          <nav className="gp-links" aria-label="Related pages"><Link to="/blog">Insights &amp; blog →</Link><Link to="/faq">FAQs →</Link><Link to="/learn/paths">Learning paths →</Link><Link to="/stocks/RELIANCE">Company report →</Link></nav>
         </div>
         <label className="gp-search"><Icon name="search" /><input ref={box} type="search" value={q} onChange={(e) => { setQ(e.target.value); fresh(); if (one) nav("/glossary"); }} placeholder={SEARCH_HINT(C.terms)} aria-label="Search the glossary" /><kbd>Ctrl K</kbd></label>
         <div className="gp-tiles">{tiles(C).map((x) => <div key={x.k} className="gp-tile"><span>{x.k}</span><b>{fmtCount(x.v)}</b><small>{x.s}</small></div>)}</div>
@@ -124,7 +126,7 @@ export function GlossaryPage() {
         </aside>
 
         <section className="gp-main" aria-labelledby="gp-h">
-          {one ? <p className="gp-back"><Link to="/glossary">All {fmtCount(C.terms)} glossary terms</Link></p> : tab === "az" && !query && (<>
+          {one ? <p className="gp-back"><Link to="/glossary">All {fmtCount(C.terms)} glossary terms</Link>{inPath && <span className="lpath-in"> · Learning path: <Link to={`/learn/paths/${inPath.path.slug}`}>{inPath.path.title}</Link>, step {inPath.step} of {inPath.of}</span>}</p> : tab === "az" && !query && (<>
             <div className="gp-letters" role="group" aria-label="Letters">{LETTERS.map((l) => <button key={l} type="button" aria-pressed={letter === l} disabled={!counted[l]} onClick={() => { pickLetter(l); fresh(); }}>{l}</button>)}</div>
             <div className="gp-chips" role="group" aria-label="Show">
               <button type="button" className="gp-chip" aria-pressed={!changed} onClick={() => { setChanged(false); fresh(); }}>All terms</button>
@@ -148,6 +150,7 @@ export function GlossaryPage() {
         </section>
       </div>
 
+      {!one && <PathsStrip />}{/* task #786: the five learning paths, linked from /glossary */}
       <PageFaqs inline />
       <p className="gp-foot">{FOOT}</p>
     </div>
