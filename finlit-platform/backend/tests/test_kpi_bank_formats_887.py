@@ -198,19 +198,19 @@ def test_the_figures_only_check_is_linear_on_hostile_lines():
     assert BR.figures_only("19.20% 19.55 (0.12) 1,234.5 - NIL N.A. %") is True
     assert BR.figures_only("CET1 Ratio 17.10") is False and BR.figures_only("") is False
     hostile = "-\t0" + "\t\t0" * 50000 + "x"                          # CodeQL's case for the old pattern (exponential backtracking)
-    t = time.monotonic()
+    t = time.thread_time()              # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
     assert BR.figures_only(hostile) is False
-    assert time.monotonic() - t < 0.5
-    t = time.monotonic()
+    assert time.thread_time() - t < 0.5
+    t = time.thread_time()
     BR.read(["Particulars\n30.06.2026 31.03.2026 30.06.2025 31.03.2026\nCET1 Ratio\n" + hostile + "\n"], date(2026, 7, 20))
-    assert time.monotonic() - t < 2.0
+    assert time.thread_time() - t < 2.0
 
 
 def test_the_head_reader_is_fast_on_hostile_text():
     import time
-    t = time.monotonic()
+    t = time.thread_time()              # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
     BR.header_dates("Sep" + " " * 20000 + "x" + " q2 " + "  - " * 5000 + "y")
-    assert time.monotonic() - t < 0.5
+    assert time.thread_time() - t < 0.5
 
 
 def test_brackets_mean_negative_for_ratios_and_percentages():
@@ -223,3 +223,64 @@ def test_brackets_mean_negative_for_ratios_and_percentages():
         got = _by(BR.read([head + row], FILED)[0])
         assert got[("roa", "Q2 FY27")]["value"] == -0.24 and got[("roa", "Q1 FY27")]["value"] == -0.12 and got[("roa", "Q2 FY26")]["value"] == 1.28
     assert BR.figures_only("(0.24%) (0.12%) 1.28%") is True
+
+
+# ---------------------------------------------------------------------------------------------------- v3 (22 Dec, from the live /readers/sample pages)
+SPLIT_HEAD = """XYZ Small Finance Bank Limited
+Statement of Unaudited Financial Results for the quarter and half year ended 30 September 2026
+Rs. In Lakhs
+SI Particulars Quarter ended Half year ended Year ended
+No. 30 September 30 June 2026 30 September 30 September 30 September 31 March 2026
+2026 2025 2026 2025
+Unaudited Unaudited Unaudited Unaudited Unaudited Audited
+"""
+
+
+def test_a_head_whose_dates_the_pdf_split_over_two_lines_gives_the_columns():
+    assert BR.split_dates(SPLIT_HEAD) == [date(2026, 9, 30), date(2026, 6, 30), date(2025, 9, 30), date(2026, 9, 30), date(2025, 9, 30), date(2026, 3, 31)]
+    assert BR.head_columns(SPLIT_HEAD) == [date(2026, 9, 30), date(2026, 6, 30), date(2025, 9, 30), date(2026, 9, 30), date(2025, 9, 30), date(2026, 3, 31)]
+    page = SPLIT_HEAD + """17 Analytical Ratios and other disclosures
+(ii) Capital Adequacy Ratio - Basel II (Refer Note 7) 24.14% 23.86% 22.43% 24.14% 22.43% 22.22%
+(c)% of Gross NPA to Gross Advances 2.84% 5.40% 8.54% 2.84% 8.54% 5.41%
+(d) % of Net NPA to Net Advances 0.34% 0.83% 3.83% 0.34% 3.83% 1.77%
+"""
+    vals, checks = BR.read([page], date(2026, 10, 29))
+    got = {(v["kpi"], v["period"]): v["value"] for v in vals}
+    assert checks == {} and got[("car", "Q2 FY27")] == 24.14 and got[("gnpa", "Q1 FY27")] == 5.40 and got[("nnpa", "Q2 FY26")] == 3.83
+
+
+def test_split_dates_never_guesses_when_the_years_do_not_match_the_dates_without_one():
+    assert BR.split_dates(SPLIT_HEAD.replace("2026 2025 2026 2025", "2026 2025 2026")) == []
+    assert BR.split_dates("Quarter ended 30.09.2026 30.06.2026 30.09.2025") == []         # nothing split: the usual reader's head
+    assert BR.split_dates("30 Februa 2026") == []
+
+
+def test_cet1_printed_as_common_equity_tier_cet_1_or_scanned_as_get_1_is_read():
+    head = """ABC Bank Limited Standalone (Rs in crore)
+Quarter ended Half year ended Year ended
+30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026
+"""
+    for line in ("(a) Common Equity Tier (CET) 1 ratio 31.36 31.30 29.40 31.36 29.40 32.27", "(a) GET 1 Ratio 31.36 31.30 29.40 31.36 29.40 32.27"):
+        page = head + "(ii) Capital Adequacy ratio (%) Under Basel III 32.39 32.33 30.96 32.39 30.96 33.73\n" + line + "\n"
+        vals, checks = BR.read([page], date(2026, 10, 26))
+        got = {(v["kpi"], v["period"]): v["value"] for v in vals}
+        assert checks == {} and got[("cet1", "Q2 FY27")] == 31.36 and got[("car", "Q2 FY27")] == 32.39, line
+
+
+def test_a_note_in_brackets_and_a_dash_between_words_are_not_columns():
+    assert BR._wordless(" - Basel II (Refer Note 7) 24.14% 23.86%").split() == ["Basel", "II", "24.14%", "23.86%"]
+    assert BR._wordless(" (0.24) - 1.10 (%)").split() == ["(0.24)", "-", "1.10", "(%)"]
+
+
+def test_a_dash_between_the_label_and_its_figures_and_a_payments_banks_capital_adequacy():
+    head = """ABC Bank Limited Standalone (Rs in crore)
+Quarter ended Half year ended Year ended
+30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026
+"""
+    page = head + ("(v) Return on Assets (average) - (Annualized) 0.85% 0.45% 0.49% 0.66% 0.38% 0.53%\n"
+                   "Capital Adequacy Ratio(%) 79.89% 82.58% 77.19% 79.89% 77.19% 83.95%\n")
+    vals, checks = BR.read([page], date(2026, 10, 26))
+    got = {(v["kpi"], v["period"]): v["value"] for v in vals}
+    assert checks == {} and got[("roa", "Q2 FY27")] == 0.85 and got[("car", "Q1 FY27")] == 82.58
+    seven = head + "(v) Return on Assets - 0.85% 0.45% 0.49% 0.66% 0.38% 0.53% 0.61%\n"       # a dash and seven figures: still too many, dropped
+    assert BR.read([seven], date(2026, 10, 26)) == ([], {"roa: 8 figures for 6 columns": 1})

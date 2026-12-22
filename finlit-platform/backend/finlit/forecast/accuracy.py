@@ -155,8 +155,14 @@ def outcome_fy(r: BT.Row) -> Optional[int]:
     """The financial year (April to March; 2026 for FY26) of the row's outcome: annual rows by their label, quarterly rows by the quarter's end date
     (or its 'Sep 2026' label)."""
     if r.freq == "annual":
-        n = BT._fy(r.outcome)
-        return None if n is None else 2000 + n
+        # #899: a year is now labelled by the year it ends in (a Sep 2026 year is "FY26"), so the April-March bucket is read from its end date
+        # when stored, as for a quarter; the label (the same for March years) only when it is not
+        try:
+            e = date.fromisoformat(str(r.outcome_end)[:10])
+            return e.year + 1 if e.month >= 4 else e.year
+        except ValueError:
+            n = BT._fy(r.outcome)
+            return None if n is None else 2000 + n
     d: Optional[date] = None
     try:
         d = date.fromisoformat(str(r.outcome_end)[:10])
