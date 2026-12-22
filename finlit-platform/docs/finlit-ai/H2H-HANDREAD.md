@@ -22,10 +22,14 @@ test database's data (one company's report, no Learn docs beyond the fixtures' o
   1 of 20). That was the independent figure. Its 2 under-calls (M6-07: a label sentence "Income." cut from its text; CBK-17: "Fed" against
   "Federal Reserve") were then fixed, so it now agrees on 17 of 20, and it too is no longer independent. The remaining misses: MAC-03 and
   REG-03 (off-topic, graded partial and pass) and CBK-17 (partial, graded pass).
-* As a serve-time guard (ask/ontopic.on_topic below 0.1 = hide the answer and give the honest not-held reply): over the 40 reads it would hide
-  1 of 6 answers a person judged pass or partial (T1, which answers the question's second part in other words) and let 2 of 26 off-topic
-  answers through (MAC-03, REG-03). Tried and rejected, as worse on the same 40: reading every sentence of a line (13 of 20 on the fresh 20),
-  sentence pairs, and scoring each clause of a multi-part question (7 off-topic answers through).
+* As a serve-time guard (ask/ontopic.on_topic below 0.1 = hide the answer and give the honest not-held reply), over these 40 reads plus CBK-03
+  (read after AI-CONTENT's #2188 note; partial: it gives the RBI's next meeting, 3–5 Feb 2027): it hides 1 of 7 answers a person judged pass
+  or partial (T1, which answers the question's second part in other words) and lets 3 of 26 off-topic answers through (MAC-03, REG-03,
+  VCS-17). CBK-03 was under-called until a Learn piece's citation ("FinLit Learn: RBI monetary policy ›") counted for the subject; that let
+  VCS-17 through (its piece cites the IPO doc), a trade taken because hiding a real answer costs a member more than showing a weak one.
+  With it the fresh 20 agree on 16 of 20 (VCS-17 graded partial). Tried and rejected, as worse on the same reads: reading every sentence of a
+  line (13 of 20 on the fresh 20), sentence pairs, scoring each clause of a multi-part question (7 off-topic answers through), and taking the
+  citation's words as topic words too (6 through).
 
 Hand rule: pass = answers the question, sourced; partial = answers part of it, or a closely related figure; fail = says nothing on the
 question (an off-topic excerpt) or no answer; honest gap = says FinLit does not hold or keep what was asked.

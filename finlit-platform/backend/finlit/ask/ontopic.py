@@ -58,8 +58,14 @@ def on_topic(question: str, answer: str, named: str = "") -> float:
     for line in _body(answer):
         lead = _lead_of(line)
         if lead and not _NOT_LEAD.search(lead) and not _SOURCE_LINE.search(line) and len(_TABLE_RUN.findall(lead)) < 2:
-            best = max(best, _score(question, lead, named))
+            cite = _CITE.search(line)
+            best = max(best, _score(question, lead, named, cite.group(1) if cite else ""))
     return best
+
+
+# A pasted Learn piece's subject is its doc ("(FinLit Learn: RBI monetary policy › ..."): CBK-03's "the next meeting on 3–5 Feb 2027" names RBI
+# only there. The doc name counts for the subject, never for the topic (taken as topic words it let off-topic excerpts through).
+_CITE = re.compile(r"\((?:FinLit Learn|FinLit)\s*:?\s*([^›·)]+)")
 
 
 _SOURCE_LINE = re.compile(r"\bsources?\s*:", re.I)
@@ -141,13 +147,14 @@ def direct_of(question: str, first: str) -> float:
     return _score(question, lead)
 
 
-def _score(question: str, text: str, named: str = "") -> float:
+def _score(question: str, text: str, named: str = "", context: str = "") -> float:
     """The core of the test: the text names the question's subject (any distinctive capitalised word of it; a word the text starts the same way
     counts, "Fed" for "Federal") and enough of what it asks (a quarter of the other content words, one at least); a figure lifts it to 0.8."""
     said = _words(text)
     subject = subject_of(question) | (_words(named) if named and _DEICTIC.search(question) else set())
     distinct = subject - _GENERIC_SUBJECT or subject
-    if distinct and not any(w in said or (len(w) >= 3 and any(x.startswith(w) for x in said)) for w in distinct):
+    around = said | _words(context)
+    if distinct and not any(w in around or (len(w) >= 3 and any(x.startswith(w) for x in said)) for w in distinct):
         return 0.0
     topic = _words(question) - subject - _NOT_SUBJECT
     if not topic:

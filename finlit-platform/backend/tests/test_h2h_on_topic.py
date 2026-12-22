@@ -59,3 +59,13 @@ def test_the_page_company_counts_as_the_subject_of_the_company():
     from finlit.ask import ontopic
     assert ontopic.on_topic(q, a, named="Hindustan Unilever") >= G.ON_TOPIC
     assert ontopic.on_topic("What is TCS's revenue growth?", a, named="Hindustan Unilever") < G.ON_TOPIC     # another company asked: off topic
+
+
+def test_a_learn_piece_names_its_subject_in_its_citation():
+    # CBK-03 (hand-read partial, under-called): the RBI's next meeting date, with "RBI" only in the piece's citation
+    q = "When is the next RBI MPC, FOMC and ECB meeting?"
+    a = (INTRO + "\n- Next: the minutes on 18 Dec 2026 and the next meeting on 3–5 Feb 2027, two days after the Union Budget. (FinLit Learn: "
+         "RBI monetary policy › What comes next · 22 Dec 2026)")
+    assert G.on_topic(q, a) >= G.ON_TOPIC
+    other = INTRO + "\n- The next meeting is on 3–5 Feb 2027. (FinLit Learn: Dairy Products › Questions people ask · 22 Dec 2026)"
+    assert G.on_topic(q, other) < G.ON_TOPIC                        # another doc's piece: the subject is not named
