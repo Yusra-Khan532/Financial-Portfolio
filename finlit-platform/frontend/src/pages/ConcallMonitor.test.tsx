@@ -142,6 +142,15 @@ describe("Concall Monitor", () => {
     expect(within(w).queryByRole("button", { name: /Write it again/ })).toBeNull();
   });
 
+  it("OWN-AI (F3): a file too thin for FinLit's own rules shows the plain reason, with no 'Try again'", async () => {
+    st.user = { id: "u" }; st.plan = "gold";
+    st.fail.push(new Response(JSON.stringify({ detail: { status: "too_thin", detail: "This file has too few statements FinLit can check on their page to make a summary from, so none was made and none of your summaries was used. You can still read the file itself." } }), { status: 422 }));
+    open();
+    const w = await readSummary();
+    await waitFor(() => expect(w.textContent).toContain("too few statements FinLit can check"));
+    expect(within(w).queryByRole("button", { name: /Try again/ })).toBeNull();
+  });
+
   it("task #466: a 502 that Cloudflare wrote is never shown word for word; the member reads FinLit's sentence, can try again and can open the PDF", async () => {
     st.user = { id: "u" }; st.plan = "gold";
     const cf = { type: "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/", title: "Error 502: Bad gateway", status: 502,

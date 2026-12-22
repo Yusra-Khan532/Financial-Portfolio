@@ -380,8 +380,8 @@ async def _local_answer(request: Request, ctx: Ctx, row, link: str, cap: int, mo
             raise fail(422, "no_text", "The file is a scan with no text, so FinLit cannot summarise it; none of your summaries was used.")
         text = local_summary(row["kind"], pages)
     if not text:
-        raise fail(422, "too_thin", "FinLit's own rules found too few points in this file that check out on their page to summarise it; none of your "
-                   "summaries was used. The file itself is linked above.")
+        raise fail(422, "too_thin", "This file has too few statements FinLit can check on their page to make a summary from, so none was made and "
+                   "none of your summaries was used. You can still read the file itself.")
     n = await quota.used(store.pool, ctx.user_id, month, "summary")
     return _json({"text": text, "source": row["kind"], "link": link, "written": None, "cached": False, "local": True, "note": LOCAL_NOTE,
                   **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
