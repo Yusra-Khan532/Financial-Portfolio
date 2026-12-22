@@ -151,6 +151,8 @@ async def run(settings: Any, store: Any, gap: float = 0.0, only: Optional[List[s
                     await asyncio.sleep(max(0.0, gap - took))
     finally:
         ai_modes._state.update(saved)
+        from . import memory
+        await memory.drain()         # the question-memory rows its answers started are written in this loop, never left behind
     rec = summary(records, time.monotonic() - started)
     return {"status": "ok" if not rec["failed"] else "failed", **rec, "records": records}
 

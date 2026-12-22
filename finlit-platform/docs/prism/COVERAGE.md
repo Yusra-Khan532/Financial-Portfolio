@@ -8,11 +8,11 @@ Every file tracked in the upstream repository (`git ls-files` at upstream HEAD *
 
 | Status | Files | Meaning |
 | --- | ---: | --- |
-| `merged-identical` | 68 | a byte-identical copy exists in FinLit (checked with `cmp`) |
+| `merged-identical` | 64 | a byte-identical copy exists in FinLit (checked with `cmp`) |
 | `merged-3way` | 11 | merged with FinLit's own changes. Six (section 2): every upstream and every FinLit line proven present. Five premium files (premium_data, premium_completeness, premium_service, premium_benchmarks, premium_provider): FinLit additions on top of the verbatim import, listed under "Deliberate deviations" in section 2 (a few upstream lines are changed, not only added) |
 | `ported` | 17 | rewritten for the FinLit TypeScript site; rewritten for the FinLit TypeScript site (the FinLit file is given; deliberate deviations are marked) |
 | `equivalent-exists` | 67 | FinLit has its own implementation; the note says what (if anything) the upstream version has that FinLit lacks |
-| `not-merged` | 113 | deliberately not merged, with the reason |
+| `not-merged` | 117 | deliberately not merged, with the reason |
 | **total** | **276** | |
 
 Per directory:
@@ -26,7 +26,7 @@ Per directory:
 | `.github/workflows` |  |  |  | 1 |  | 1 |
 | `assets/team` |  |  |  | 1 | 2 | 3 |
 | `backend` | 23 | 7 |  |  |  | 30 |
-| `backend/content_uploads` | 8 |  |  |  |  | 8 |
+| `backend/content_uploads` | 4 |  |  |  | 4 | 8 |
 | `backend/portfolio_data` | 1 |  |  |  |  | 1 |
 | `backend/portfolio_data/sources` |  |  |  |  | 2 | 2 |
 | `backend/tests` | 25 | 4 |  |  |  | 29 |
@@ -178,12 +178,12 @@ For the user to decide. None of these is needed by FinLit Prism.
 | Upstream path | Status | FinLit location | Note |
 | --- | --- | --- | --- |
 | `backend/content_uploads/05aba463-c278-429c-9d35-74b5c402d0ff.png` | `merged-identical` | `site-api/backend/content_uploads/05aba463-c278-429c-9d35-74b5c402d0ff.png` | CMS upload shipped with the code (fallback for MongoDB `content_blobs`). Unchanged on both sides since 67aab4f. |
-| `backend/content_uploads/0ea1ecb5-2c2a-4a57-823e-cc18c7693381.pdf` | `merged-identical` | `site-api/backend/content_uploads/0ea1ecb5-2c2a-4a57-823e-cc18c7693381.pdf` | CMS upload shipped with the code (fallback for MongoDB `content_blobs`). Unchanged on both sides since 67aab4f. |
-| `backend/content_uploads/36403c97-4374-40ed-8f29-f50aa74c6f65.pdf` | `merged-identical` | `site-api/backend/content_uploads/36403c97-4374-40ed-8f29-f50aa74c6f65.pdf` | CMS upload shipped with the code (fallback for MongoDB `content_blobs`). Unchanged on both sides since 67aab4f. |
-| `backend/content_uploads/8aa9754b-be3c-4aa5-894c-2f1ac9138157.pdf` | `merged-identical` | `site-api/backend/content_uploads/8aa9754b-be3c-4aa5-894c-2f1ac9138157.pdf` | CMS upload shipped with the code (fallback for MongoDB `content_blobs`). Unchanged on both sides since 67aab4f. |
+| `backend/content_uploads/0ea1ecb5-2c2a-4a57-823e-cc18c7693381.pdf` | `not-merged` | - | Uploaded document. Taken out of the code on 22 Dec 2026: uploads are kept in MongoDB. |
+| `backend/content_uploads/36403c97-4374-40ed-8f29-f50aa74c6f65.pdf` | `not-merged` | - | Uploaded document. Taken out of the code on 22 Dec 2026: uploads are kept in MongoDB. |
+| `backend/content_uploads/8aa9754b-be3c-4aa5-894c-2f1ac9138157.pdf` | `not-merged` | - | Uploaded document. Taken out of the code on 22 Dec 2026: uploads are kept in MongoDB. |
 | `backend/content_uploads/bce3ac2f-d9d2-4442-af10-977bb972d6fd.png` | `merged-identical` | `site-api/backend/content_uploads/bce3ac2f-d9d2-4442-af10-977bb972d6fd.png` | CMS upload shipped with the code (fallback for MongoDB `content_blobs`). Unchanged on both sides since 67aab4f. |
 | `backend/content_uploads/ca7a96fc-6d8c-473f-8f50-c0d238305fbb.png` | `merged-identical` | `site-api/backend/content_uploads/ca7a96fc-6d8c-473f-8f50-c0d238305fbb.png` | CMS upload shipped with the code (fallback for MongoDB `content_blobs`). Unchanged on both sides since 67aab4f. |
-| `backend/content_uploads/dcfbc8a8-935b-4d2a-b164-84766a8e5745.xlsx` | `merged-identical` | `site-api/backend/content_uploads/dcfbc8a8-935b-4d2a-b164-84766a8e5745.xlsx` | CMS upload shipped with the code (fallback for MongoDB `content_blobs`). Unchanged on both sides since 67aab4f. |
+| `backend/content_uploads/dcfbc8a8-935b-4d2a-b164-84766a8e5745.xlsx` | `not-merged` | - | Uploaded document. Taken out of the code on 22 Dec 2026: uploads are kept in MongoDB. |
 | `backend/content_uploads/f4d11a2a-07bd-40e4-b265-7862cf7e102c.png` | `merged-identical` | `site-api/backend/content_uploads/f4d11a2a-07bd-40e4-b265-7862cf7e102c.png` | CMS upload shipped with the code (fallback for MongoDB `content_blobs`). Unchanged on both sides since 67aab4f. |
 
 ### `backend/portfolio_data`
@@ -196,8 +196,8 @@ For the user to decide. None of these is needed by FinLit Prism.
 
 | Upstream path | Status | FinLit location | Note |
 | --- | --- | --- | --- |
-| `backend/portfolio_data/sources/realizedPnL_EQ_2026-04-01_To_2026-09-10_BR2287.pdf` | `not-merged` | - | Personal brokerage statement (realised P&L, client code BR2287). Deliberately not added; FinLit keeps `site-api/backend/portfolio_data/sources/.gitkeep` and serves the already-generated `portfolio_data/current.json` (identical to upstream) plus admin uploads stored in MongoDB. |
-| `backend/portfolio_data/sources/realizedPnL_EQ_2026-04-01_To_2026-09-26_BR2287.pdf` | `not-merged` | - | Personal brokerage statement (realised P&L, client code BR2287). Deliberately not added; FinLit keeps `site-api/backend/portfolio_data/sources/.gitkeep` and serves the already-generated `portfolio_data/current.json` (identical to upstream) plus admin uploads stored in MongoDB. |
+| `backend/portfolio_data/sources/realizedPnL_EQ_2026-04-01_To_2026-09-10_<code>.pdf` | `not-merged` | - | Personal brokerage statement (realised P&L, client code <code>). Deliberately not added; FinLit keeps `site-api/backend/portfolio_data/sources/.gitkeep` and serves the already-generated `portfolio_data/current.json` (identical to upstream) plus admin uploads stored in MongoDB. |
+| `backend/portfolio_data/sources/realizedPnL_EQ_2026-04-01_To_2026-09-26_<code>.pdf` | `not-merged` | - | Personal brokerage statement (realised P&L, client code <code>). Deliberately not added; FinLit keeps `site-api/backend/portfolio_data/sources/.gitkeep` and serves the already-generated `portfolio_data/current.json` (identical to upstream) plus admin uploads stored in MongoDB. |
 
 ### `backend/tests`
 
@@ -285,8 +285,8 @@ For the user to decide. None of these is needed by FinLit Prism.
 
 | Upstream path | Status | FinLit location | Note |
 | --- | --- | --- | --- |
-| `frontend/public/reports/realizedPnL_EQ_2026-04-01_To_2026-09-10_BR2287.pdf` | `not-merged` | - | Personal brokerage statement published as a download upstream. Deliberately not added. |
-| `frontend/public/reports/realizedPnL_EQ_2026-04-01_To_2026-09-26_BR2287.pdf` | `not-merged` | - | Personal brokerage statement published as a download upstream. Deliberately not added. |
+| `frontend/public/reports/realizedPnL_EQ_2026-04-01_To_2026-09-10_<code>.pdf` | `not-merged` | - | Personal brokerage statement published as a download upstream. Deliberately not added. |
+| `frontend/public/reports/realizedPnL_EQ_2026-04-01_To_2026-09-26_<code>.pdf` | `not-merged` | - | Personal brokerage statement published as a download upstream. Deliberately not added. |
 
 ### `frontend/src`
 
@@ -645,17 +645,13 @@ Checked against the verbatim import (commit 6f28e02) with `git diff 6f28e02 HEAD
 
 ## 3. Byte identity
 
-`cmp` of every `merged-identical` pair (68 files):
+`cmp` of every `merged-identical` pair (64 files):
 
 ```
 OK   backend/benchmark_resolution.py == site-api/backend/benchmark_resolution.py
 OK   backend/content_uploads/05aba463-c278-429c-9d35-74b5c402d0ff.png == site-api/backend/content_uploads/05aba463-c278-429c-9d35-74b5c402d0ff.png
-OK   backend/content_uploads/0ea1ecb5-2c2a-4a57-823e-cc18c7693381.pdf == site-api/backend/content_uploads/0ea1ecb5-2c2a-4a57-823e-cc18c7693381.pdf
-OK   backend/content_uploads/36403c97-4374-40ed-8f29-f50aa74c6f65.pdf == site-api/backend/content_uploads/36403c97-4374-40ed-8f29-f50aa74c6f65.pdf
-OK   backend/content_uploads/8aa9754b-be3c-4aa5-894c-2f1ac9138157.pdf == site-api/backend/content_uploads/8aa9754b-be3c-4aa5-894c-2f1ac9138157.pdf
 OK   backend/content_uploads/bce3ac2f-d9d2-4442-af10-977bb972d6fd.png == site-api/backend/content_uploads/bce3ac2f-d9d2-4442-af10-977bb972d6fd.png
 OK   backend/content_uploads/ca7a96fc-6d8c-473f-8f50-c0d238305fbb.png == site-api/backend/content_uploads/ca7a96fc-6d8c-473f-8f50-c0d238305fbb.png
-OK   backend/content_uploads/dcfbc8a8-935b-4d2a-b164-84766a8e5745.xlsx == site-api/backend/content_uploads/dcfbc8a8-935b-4d2a-b164-84766a8e5745.xlsx
 OK   backend/content_uploads/f4d11a2a-07bd-40e4-b265-7862cf7e102c.png == site-api/backend/content_uploads/f4d11a2a-07bd-40e4-b265-7862cf7e102c.png
 OK   backend/email_service.py == site-api/backend/email_service.py
 OK   backend/financial_fields.py == site-api/backend/financial_fields.py
