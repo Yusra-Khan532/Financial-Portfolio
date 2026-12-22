@@ -28,13 +28,14 @@ from __future__ import annotations
 
 import re
 from datetime import date
-from typing import Any, Dict, List, Optional, Pattern, Sequence, Tuple
+from dataclasses import dataclass, field
+from typing import Any, Callable, Dict, List, Optional, Pattern, Sequence, Tuple
 
 from .bank_results import _FIGURE_TOKEN, _label_of, columns, figures_only, header_dates, tokens
 
 READER = "bank-pl-1"
 
-_N = r"^\s*(?:\d{1,2}\s*[.)]?\s*)?(?:\(?[a-z]{1,4}\)\s*)?"     # an optional row number ("10.", "(a)", "(ii)")
+_N = r"^\s*(?:\(?\d{1,2}\s*[.)]?\s*)?(?:\(?[a-z]{1,4}\)\s*|[ivxlc]{1,5}[.)]\s+)?"     # an optional row number ("10.", "(1)", "(a)", "(ii)", "IV.")
 
 
 def _p(rx: str) -> Pattern[str]:
@@ -80,7 +81,26 @@ TIES: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (
 UNITS = (("crore", re.compile(r"\bcrores?\b|\bcr\b\.?", re.I), 1.0), ("lakh", re.compile(r"\blakhs?\b|\blacs?\b", re.I), 0.01),
          ("thousand", re.compile(r"\bthousands?\b|'000|’000", re.I), 0.0001), ("million", re.compile(r"\bmillions?\b|\bmn\b", re.I), 0.1))
 _MAX_LINE = 1500
-_FIRST = re.compile(_N + r"interest\s+earned", re.I)
+
+
+@dataclass(frozen=True)
+class Format:
+    """A results format: its lines (in label order), the line that opens the table and the one that closes it, the lines a table must hold,
+    the lines a blank means 0 for, the lines read only for the ties, its ties, and the lines derived from others."""
+    name: str
+    lines: Tuple[Tuple[str, Pattern[str]], ...]
+    first: Pattern[str]
+    last: str
+    required: Tuple[str, ...]
+    blank_zero: Tuple[str, ...]
+    parts: Tuple[str, ...]
+    ties: Tuple[Tuple[str, str, Tuple[str, ...]], ...]
+    derived: Tuple[Tuple[str, str, str], ...] = field(default=())     # (line, plus, minus): line = plus - minus, marked derived
+    sums: Tuple[Tuple[str, Tuple[str, ...]], ...] = field(default=())  # (line, parts): when the line is not printed, the sum of its printed parts
+
+
+BANK = Format("bank", LINES, re.compile(_N + r"interest\s+earned", re.I), "net_profit", ("interest_earned", "total_income", "pbt", "pat"),
+              BLANK_IS_ZERO, tuple(x for x in PARTS if x != "employee_cost"), TIES, (("nii", "interest_earned", "interest_expended"),))
 
 
 def unit_of(text: str) -> Tuple[Optional[str], Optional[float]]:
@@ -95,7 +115,7 @@ def _basis(text: str) -> str:
     return "consolidated" if c > s else "standalone"
 
 
-def _lines(page: str) -> List[str]:
+def _lines(page: str, labels: Sequence[Tuple[str, Pattern[str]]] = LINES) -> List[str]:
     """The page's lines; a label without figures joined to the next line when that holds the rest of its label or its figures (at most four
     figure-only lines: cells the PDF put on lines of their own). Pure."""
     raw = [re.sub(r"[ \t]+", " ", ln).strip() for ln in (page or "").splitlines()]
@@ -105,8 +125,8 @@ def _lines(page: str) -> List[str]:
     while i < len(raw):
         ln = raw[i]
         has_fig = bool(ln.split()) and bool(_FIGURE_TOKEN.fullmatch(ln.split()[-1]))
-        if not has_fig and any(p.search(ln) for _, p in LINES):
-            if i + 1 < len(raw) and not figures_only(raw[i + 1]) and not any(p.search(raw[i + 1]) for _, p in LINES):
+        if not has_fig and any(p.search(ln) for _, p in labels):
+            if i + 1 < len(raw) and not figures_only(raw[i + 1]) and not any(p.search(raw[i + 1]) for _, p in labels):
                 ln = f"{ln} {raw[i + 1]}"
                 i += 1
             k = 0
@@ -143,6 +163,11 @@ def _annual(cols: Sequence[date], i: int) -> bool:
 def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """A bank results filing's profit and loss: (rows, checks). A row: {line, period, period_end, period_kind, value (Rs crore), unit_printed,
     basis, page, quote, ties, derived}. Pure: tested."""
+    return read_format(pages, filed, BANK)
+
+
+def read_format(pages: Sequence[Any], filed: Optional[date], fmt: Format) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    """A results filing's profit and loss in format `fmt`: (rows, checks), as `read` describes. Pure: tested."""
     checks: Dict[str, int] = {}
 
     def drop(why: str) -> None:
@@ -153,8 +178,8 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
     n = 0
     while n < len(texts):
         page = texts[n]
-        lines = _lines(page)
-        start = next((i for i, ln in enumerate(lines) if _FIRST.search(ln)), None)
+        lines = _lines(page, fmt.lines)
+        start = next((i for i, ln in enumerate(lines) if fmt.first.search(ln)), None)
         if start is None:
             n += 1
             continue
@@ -182,16 +207,16 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
         pi, li, block = n, start, lines
         while True:
             if li >= len(block):
-                if "net_profit" in got or pi + 1 >= len(texts) or _FIRST.search(texts[pi + 1] or ""):
+                if fmt.last in got or pi + 1 >= len(texts) or fmt.first.search(texts[pi + 1] or ""):
                     break
                 pi += 1
-                block, li = _lines(texts[pi]), 0
+                block, li = _lines(texts[pi], fmt.lines), 0
                 continue
             ln = block[li]
             li += 1
             if len(ln) > _MAX_LINE:
                 continue
-            hit = next(((key, m) for key, pat in LINES for m in [pat.search(ln)] if m), None)
+            hit = next(((key, m) for key, pat in fmt.lines for m in [pat.search(ln)] if m), None)
             if not hit:
                 continue
             key, m = hit
@@ -205,13 +230,13 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
                 bad = True
                 break
             got[key] = (vals, dec, ln, pi + 1)
-            if key == "net_profit":
+            if key == fmt.last:
                 break
         n = pi + 1
         if bad:
             continue
-        if not {"interest_earned", "total_income", "pbt", "pat"} <= set(got):
-            drop("not a bank profit and loss table")
+        if not set(fmt.required) <= set(got):
+            drop(f"not a {fmt.name} profit and loss table")
             continue
         for i, end in enumerate(cols):
             annual = _annual(cols, i)
@@ -224,20 +249,31 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
 
             def val(key: str) -> Optional[float]:
                 if key not in got:
-                    return None
+                    for line, parts_ in fmt.sums:
+                        if line == key and any(p in got for p in parts_):
+                            vs_ = [val(p) for p in parts_]
+                            return None if any(x is None for x in vs_) else sum(vs_)
+                    return 0.0 if key in fmt.blank_zero else None      # a line the format lets a company leave out: 0
                 v = got[key][0][i]
-                return 0.0 if v is None and key in BLANK_IS_ZERO else v
+                return 0.0 if v is None and key in fmt.blank_zero else v
+
+            def dec(key: str) -> int:
+                if key in got:
+                    return got[key][1]
+                return max([got[p][1] for line, ps in fmt.sums if line == key for p in ps if p in got], default=0)
 
             passed: Dict[str, List[str]] = {}
             failed = ""
-            for name, res, terms in TIES:
+            for name, res, terms in fmt.ties:
+                if res not in got and any(line == res for line, _ in fmt.sums) and all(t.lstrip("-") in dict(fmt.sums)[res] for t in terms):
+                    continue                                    # a total worked out from these very parts: no tie to claim
                 r = val(res)
                 parts = [(t.lstrip("-"), t.startswith("-")) for t in terms]
                 vs = [val(k) for k, _ in parts]
                 if r is None or any(v is None for v in vs):
                     continue
                 total = sum(-v if neg else v for v, (_, neg) in zip(vs, parts))
-                step = 10 ** -max([got[res][1]] + [got[k][1] for k, _ in parts])
+                step = 10 ** -max([dec(res)] + [dec(k) for k, _ in parts])
                 tol = max(0.5 * step * (len(parts) + 1), 0.0005 * abs(r))
                 if abs(total - r) > tol + 1e-9:
                     failed = name
@@ -247,7 +283,7 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
                 drop(f"{period} {basis}: {failed} does not tie")
                 continue
             for key, (vals, _, quote, pg) in got.items():
-                if key in PARTS and key != "employee_cost":
+                if key in fmt.parts:
                     continue
                 v = val(key)
                 if v is None:
@@ -255,9 +291,16 @@ def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[
                 out.append({"line": key, "period": period, "period_end": end, "period_kind": "year" if annual else "quarter",
                             "value": round(v * factor, 4), "unit_printed": unit, "basis": basis, "page": pg, "quote": quote[:300],
                             "ties": passed.get(key, []), "derived": False})
-            ie, ix = val("interest_earned"), val("interest_expended")
-            if ie is not None and ix is not None:
-                out.append({"line": "nii", "period": period, "period_end": end, "period_kind": "year" if annual else "quarter",
-                            "value": round((ie - ix) * factor, 4), "unit_printed": unit, "basis": basis, "page": got["interest_earned"][3],
-                            "quote": "interest earned - interest expended", "ties": [], "derived": True})
+            for line, ps in fmt.sums:
+                v = val(line)
+                if line not in got and v is not None:
+                    out.append({"line": line, "period": period, "period_end": end, "period_kind": "year" if annual else "quarter",
+                                "value": round(v * factor, 4), "unit_printed": unit, "basis": basis, "page": got[next(p for p in ps if p in got)][3],
+                                "quote": " + ".join(p.replace("_", " ") for p in ps if p in got), "ties": passed.get(line, []), "derived": True})
+            for line, plus, minus in fmt.derived:
+                a_, b_ = val(plus), val(minus)
+                if a_ is not None and b_ is not None:
+                    out.append({"line": line, "period": period, "period_end": end, "period_kind": "year" if annual else "quarter",
+                                "value": round((a_ - b_) * factor, 4), "unit_printed": unit, "basis": basis, "page": got[plus][3],
+                                "quote": f"{plus.replace('_', ' ')} - {minus.replace('_', ' ')}", "ties": [], "derived": True})
     return out, checks
