@@ -118,7 +118,8 @@ async def test_the_job_asks_every_prompt_scores_it_and_then_waits(app, monkeypat
     assert ANSWER not in text and "@" not in text and "answer" not in {k for p in body["prompts"] for k in p}
     p = body["prompts"][0]
     assert p["verdict"] in irischeck.VERDICTS and p["baseline"] in irischeck.VERDICTS and p["change"] in ("better", "same", "worse")
-    assert set(body["totals"]) == {"now", "baselineSame", "better", "worse", "groups", "rule", "bank", "m6"}   # B8: the bank prompts apart; #873: M6
+    assert set(body["totals"]) == {"now", "baselineSame", "better", "worse", "groups", "rule", "bank", "m6", "gaps"}   # B8: the bank prompts apart; #873: M6; 22 Dec: honest gaps
+    assert body["totals"]["gaps"]["now"] + body["totals"]["gaps"]["bank"] + body["totals"]["gaps"]["m6"] == sum(p["verdict"] == irischeck.GAP for p in body["prompts"])
 
     # current: nothing is asked again
     calls = len(fake.calls)
