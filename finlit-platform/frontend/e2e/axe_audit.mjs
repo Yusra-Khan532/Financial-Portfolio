@@ -1,4 +1,4 @@
-// ACCESSIBILITY AUDIT (task #671, launch pipeline L5): axe-core on the 15 main pages, light and dark, 1280 px and 390 px.
+// ACCESSIBILITY AUDIT (task #671, launch pipeline L5): axe-core on the main public pages (PAGES below), light and dark, 1280 px and 390 px.
 //   node e2e/axe_audit.mjs                          builds the demo site (VITE_DEMO=1: no backend, saved sample answers), serves it, audits, and checks
 //                                                   the result against e2e/axe-baseline.json (exit 1 on a NEW serious or critical finding)
 //   node e2e/axe_audit.mjs http://127.0.0.1:5199 [http://127.0.0.1:5200]
@@ -27,10 +27,14 @@ const BASELINE_FILE = path.join(HERE, "axe-baseline.json");
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const GUARDED = new Set(["serious", "critical"]);
 
-// The 15 main pages (the coordinator's list for L5): name, path. Ids are ones the demo build holds (sample data, no member data).
+// The 15 main pages (the coordinator's list for L5) and the public pages added since (22 Dec 2026): name, path. Ids are ones the demo build holds (sample data, no member data).
 export const PAGES = [
   ["home", "/"],
   ["company", "/stocks/RELIANCE"],
+  // the same report on a day the price rose and with no alert set: the saved sample's last day is a fall and the demo starts with alerts, so the green
+  // chip by the price and the "Set alert" button were never audited (22 Dec 2026)
+  ["company-up", "/stocks/RELIANCE", { store: { "finlit-alerts-demo-v1": { alerts: [], notices: [], seq: 1, seeded: true, drift: {} } },
+    sample: { file: "RELIANCE/summary.json", change: (s) => { s.quote.change = 14.5; s.quote.changePct = 1.21; s.quote.price = 1213; } } }],
   ["screener", "/screener"],
   ["fund", "/funds/112277"],
   ["etf", "/etfs/GOLDBEES"],
@@ -43,6 +47,11 @@ export const PAGES = [
   ["plans", "/plans"],
   ["about", "/about"],
   ["contact", "/contact"],
+  ["editorial-policy", "/editorial-policy"],
+  ["corrections", "/corrections"],
+  ["data-sources", "/data-sources"],
+  ["data-stories", "/research/data"],
+  ["data-story", "/research/data/debt-free-listed-companies-india-december-2026"],
   ["login", "/login", { api: true }],   // the demo build has no accounts and sends /login to the dashboard: a normal build, /api mocked as a signed-out visitor
 ];
 const THEMES = ["light", "dark"];
@@ -80,6 +89,12 @@ async function audit([name, p, opt], theme, [w, h]) {
     const u = new URL(route.request().url()).pathname;
     return route.fulfill({ status: u.endsWith("/auth/me") ? 401 : 404, contentType: "application/json", body: JSON.stringify({ detail: "Not signed in." }) });
   });
+  if (opt?.sample) await ctx.route(`**/demo/${opt.sample.file}`, async (route) => {   // one saved sample answer in another state
+    const res = await route.fetch(), body = await res.json();
+    opt.sample.change(body);
+    return route.fulfill({ response: res, json: body });
+  });
+  if (opt?.store) await ctx.addInitScript((o) => { for (const [k, v] of Object.entries(o)) try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } }, opt.store);
   await ctx.addInitScript((t) => {
     try { localStorage.setItem("finlit-theme", t); sessionStorage.setItem("finlit-splash", "1"); } catch { /* storage blocked */ }
   }, theme);

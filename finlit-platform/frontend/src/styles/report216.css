@@ -307,6 +307,8 @@ section.block .pr-nm b { white-space: normal; overflow: visible; text-overflow: 
 }
 /* Task #310 G: the day's change chip by the price read 4.4:1 in dark (green on its 14% green tint); a lighter tint keeps the green figure */
 :root[data-theme="dark"] .hx-d .hxd-px .chip { background: color-mix(in srgb, currentColor 8%, transparent); }
+/* Task #671: in light, on a day the price is up, the same chip read 4.36:1 (green on its 10% green tint); at 5% it reads 4.67:1 and the red one 5.68:1 */
+:root[data-theme="light"] .hx-d .hxd-px .chip { background: color-mix(in srgb, currentColor 5%, transparent); }
 
 /* Task #338: the time of the last trade beside the price, so a price from an earlier moment is never taken for the current one. */
 .hx-d .hxd-px .hx-asof { font: 500 var(--fs-12) var(--sans); color: var(--muted); white-space: nowrap; }
