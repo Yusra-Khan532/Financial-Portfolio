@@ -1722,3 +1722,11 @@ name to `shape.COMPETITOR_NAMES`. Tests: `backend/tests/test_ask_sources_867.py`
 - One "Sources:" line (the owner's signed-in check, 21 Dec 2026: an answer on TCS's dividends ended with two). `shape.one_sources` merges every
   "Sources:" line, inline or a list under a bare "Sources:", into one line where the last one stood, each source once and in the order written
   (split on ";" only, as a source's name can hold commas). Same pass as `clean_links`. Tests: `backend/tests/test_ask_one_sources_867.py`.
+- The owner's signed-in check of 22 Dec 2026, three more mends in the same pass (tests: `backend/tests/test_ask_mends_867.py`):
+  - **A repeated "date not given"** (a watchlist answer cited every name "... FinLit watchlists, date not given"): said on two names or more, it is
+    dropped from all of them (`shape.one_date_note`); said once, it stays.
+  - **No stance without a measure** (the portfolio-risk answer said its risk "cannot be measured yet" and still ended "Stance: Mixed"): an answer
+    that says its measure could not be made gives no "Stance:" line (`shape.no_stance_unmeasured`); the plain summary line under it stays.
+  - **FinLit's reads named** (that answer named no source): an answer about the member's own data (it read `get_my_*` or `portfolio_risk`) with no
+    "Sources:" line ends with one naming its FinLit reads by their titles, "Sources: FinLit: My equity portfolio, Portfolio risk"
+    (`shape.sources_line`); the web search is never named there. Other answers carry FinLit's page links as before.

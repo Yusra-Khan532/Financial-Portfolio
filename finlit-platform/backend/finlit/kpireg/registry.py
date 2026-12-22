@@ -112,6 +112,11 @@ BANKS = Industry(
 # a regulator's results format: each company chooses what it prints, so a blank is often the company's choice, and the reason says so.
 _OWN = "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
 
+# IT, pharma and cement (task #887, A14): a KPI the registry's own words say each company prints on its own basis (constant-currency growth over
+# the quarter or the year; deal value counted with or without renewals; voluntary or total attrition; utilisation with or without trainees;
+# "North America" or "the Americas" or "the US"; US or North America formulations; branded or all domestic sales; R&D on its own revenue base;
+# ANDAs cumulative or in the period; volume with or without clinker; EBITDA and realisation per tonne with or without other operating income) is
+# marked comparable=False: read against the company's own past, never ranked or put side by side (charts.kpi_pick, the report writer, the cards)
 IT = Industry(
     key="it", name="IT - Software",
     levels=(("industry", "IT - Software"), ("basic_industry", "Computers - Software & Consulting"), ("basic_industry", "Software Products")),
@@ -121,21 +126,21 @@ IT = Industry(
         Kpi("cc_growth", "Revenue growth in constant currency", "Revenue growth with currency moves taken out, over the quarter or the year, as "
             "the company prints it.", "%", (DECK, CALL), "Growth from the business itself, not from the rupee or other currencies; the "
             "company says whether it is over the quarter or the year.", _OWN + " Smaller companies that bill mostly in rupees often do not print it.",
-            sources=("cc_growth",)),
+            sources=("cc_growth",), comparable=False),
         Kpi("deal_wins", "Deal wins (total contract value)", "Total contract value of the deals signed in the quarter.", "usd_mn", (DECK, CALL),
             "Work signed for the coming years; companies count it differently (new deals only, or renewals too).",
-            _OWN + " Several companies print no deal value at all.", sources=("deal_wins",)),
+            _OWN + " Several companies print no deal value at all.", sources=("deal_wins",), comparable=False),
         Kpi("headcount", "Employees", "Total employees at the end of the quarter.", "count", (DECK, CALL, RESULTS),
             "The size of the workforce; changes show hiring or cuts.", _OWN, sources=("headcount",)),
         Kpi("attrition", "Attrition", "Employees who left over the last twelve months, as a % of employees.", "%", (DECK, CALL),
             "How many people leave; companies print voluntary or total attrition, so the basis is read with the figure.", _OWN,
-            sources=("attrition",)),
+            sources=("attrition",), comparable=False),
         Kpi("utilisation", "Utilisation", "Billed effort as a % of available effort, excluding trainees when both are printed.", "%", (DECK, CALL),
-            "How much of the workforce is on paid work.", _OWN + " Many companies stopped printing it.", sources=("utilisation",)),
+            "How much of the workforce is on paid work.", _OWN + " Many companies stopped printing it.", sources=("utilisation",), comparable=False),
         Kpi("geo_north_america", "Revenue share: North America", "Share of revenue from North America (or the Americas, or the US).", "%",
-            (DECK,), "Where the revenue comes from.", _OWN, sources=("geo_north_america",)),
+            (DECK,), "Where the revenue comes from.", _OWN, sources=("geo_north_america",), comparable=False),
         Kpi("geo_europe", "Revenue share: Europe", "Share of revenue from Europe, with the UK when printed together.", "%", (DECK,),
-            "Where the revenue comes from.", _OWN, sources=("geo_europe",)),
+            "Where the revenue comes from.", _OWN, sources=("geo_europe",), comparable=False),
         Kpi("geo_india", "Revenue share: India", "Share of revenue from India.", "%", (DECK,), "Where the revenue comes from.", _OWN,
             sources=("geo_india",)),
     ),
@@ -148,16 +153,16 @@ PHARMA = Industry(
           "company, cumulatively or in the period, as it says."),
     kpis=(
         Kpi("us_revenue", "US revenue", "Revenue from the US (or North America) formulations in the quarter.", "cr", (DECK, CALL),
-            "The size of the US generics business.", _OWN + " A company with no US business has none.", sources=("us_revenue",)),
+            "The size of the US generics business.", _OWN + " A company with no US business has none.", sources=("us_revenue",), comparable=False),
         Kpi("india_revenue", "India revenue", "Revenue from India (branded generics or domestic formulations) in the quarter.", "cr", (DECK, CALL),
-            "The size of the India business.", _OWN, sources=("india_revenue",)),
+            "The size of the India business.", _OWN, sources=("india_revenue",), comparable=False),
         Kpi("rnd_spend", "R&D spend", "Research and development expense in the quarter.", "cr", (DECK, CALL, RESULTS),
             "Money spent on new products.", _OWN, sources=("rnd_spend",)),
         Kpi("rnd_pct", "R&D spend, % of revenue", "Research and development expense as a % of revenue, as the company prints it.", "%",
-            (DECK, CALL), "Research spending against the size of the company.", _OWN, sources=("rnd_pct",)),
+            (DECK, CALL), "Research spending against the size of the company.", _OWN, sources=("rnd_pct",), comparable=False),
         Kpi("anda_filed", "ANDAs filed", "Abbreviated new drug applications filed with the US FDA, cumulative or in the period as printed.", "count",
             (DECK,), "The pipeline of US generic products.", _OWN + " Only companies selling generics in the US file ANDAs.",
-            sources=("anda_filed",)),
+            sources=("anda_filed",), comparable=False),
         Kpi("anda_pending", "ANDAs pending approval", "ANDAs awaiting US FDA approval at the end of the quarter.", "count", (DECK,),
             "US products still to be approved.", _OWN + " Only companies selling generics in the US file ANDAs.", sources=("anda_pending",)),
     ),
@@ -169,13 +174,13 @@ CEMENT = Industry(
     note="Cement companies print volume, capacity and per-tonne figures in the presentation or press release, on their own basis (with or without clinker).",
     kpis=(
         Kpi("volume", "Sales volume", "Cement (and clinker, when printed together) sold in the quarter.", "mt", (DECK, CALL, RESULTS),
-            "How much the company sold.", _OWN, sources=("volume",)),
+            "How much the company sold.", _OWN, sources=("volume",), comparable=False),
         Kpi("capacity", "Installed capacity", "Installed cement grinding capacity at the end of the quarter.", "mtpa", (DECK, CALL),
             "How much the plants can make in a year.", _OWN, sources=("capacity",)),
         Kpi("ebitda_per_tonne", "EBITDA per tonne", "Operating profit (EBITDA) per tonne sold.", "rs_t", (DECK, CALL),
-            "Profit on each tonne; companies differ on whether other operating income is in.", _OWN, sources=("ebitda_per_tonne",)),
+            "Profit on each tonne; companies differ on whether other operating income is in.", _OWN, sources=("ebitda_per_tonne",), comparable=False),
         Kpi("realisation", "Realisation per tonne", "Net sales revenue per tonne sold.", "rs_t", (DECK, CALL),
-            "The price received for each tonne, after discounts.", _OWN, sources=("realisation",)),
+            "The price received for each tonne, after discounts.", _OWN, sources=("realisation",), comparable=False),
     ),
 )
 
