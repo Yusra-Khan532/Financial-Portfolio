@@ -277,7 +277,7 @@ def holder_lines(own: Dict[str, Any], question: str) -> List[str]:
 # The page company's own KPIs (B3, 22 Dec 2026, item 1 of B3's no-card list: BNK-08 "What is the bank's CASA ratio, and why does it matter?",
 # BNK-09 "How much capital does the bank hold above the minimum (CRAR, CET1)?"): the KPI card (ask/kpicards.py) for the page's company. Two
 # extra asks are taken out before the KPI card's own check and answered from the registry: how the KPI is read ("why does it matter"), and the
-# minimum (not held: said plainly, no margin worked out). "How much capital does the bank hold" is not "hold" as in buy, sell or hold.
+# minimum (quoted from the Glossary where it holds it, with the margin a plain subtraction; else said plainly not held). "How much capital does the bank hold" is not "hold" as in buy, sell or hold.
 KPI_WHY = re.compile(r"\b(?:and )?(?:why (?:does|do) (?:it|they|this|that) matter|why (?:is|are) (?:it|they|this|that) important|why it matters|"
                      r"what does (?:it|this|that) tell (?:me|us)|why does it count)\b")
 KPI_MIN = re.compile(r"\b(?:above|over|beyond|against|versus|vs|compared with) (?:the )?(?:regulatory |rbi'?s? |rbi |required )?minimum\b")
@@ -323,7 +323,8 @@ async def kpi_page_card(store: Any, sym: str, rest: str, why: bool, minimum: boo
         asked = KC.kpis_asked(rest, ind.kpi_ids)
         if not asked or (minimum and not set(asked) & set(CAPITAL)):
             return None
-        card = KC.card(await KS.company_table(conn, sym), asked)
+        block = await KS.company_table(conn, sym)
+        card = KC.card(block, asked)
     if card is None:
         return None
     extra = []
@@ -331,9 +332,40 @@ async def kpi_page_card(store: Any, sym: str, rest: str, why: bool, minimum: boo
     if why:
         extra += [f"- Why it matters, as FinLit reads it: {defs[k].read} [FinLit KPI registry: {defs[k].name}]" for k in asked if defs[k].read]
     if minimum:
-        extra.append("- The minimum: RBI sets it, and FinLit's KPI registry does not hold the figure, so how far the ratios are above it is not "
-                     "worked out here [FinLit KPI registry]")
+        extra += minimum_lines(asked, (block or {}).get("company") or {}, defs)
     return dict(card, text="\n".join([card["text"]] + extra)) if extra else card
+
+
+# The coordinator (22 Dec 2026): the regulatory minimum is quoted only where FinLit already holds it with its source, and the margin is a plain
+# subtraction; never a number from memory. The Glossary's capital adequacy entry holds RBI's minimum (its "how"); its judging words are left out.
+GLOSSARY_MIN = {"car": ("capital adequacy ratio", re.compile(r"RBI requires[^;.]*?(\d+(?:\.\d+)?)%[^;.]*"))}
+
+
+def minimum_lines(asked: Sequence[str], row: Dict[str, Any], defs: Dict[str, Any]) -> List[str]:
+    """For each capital KPI asked: the minimum as the FinLit Glossary words it, with the filed ratio's distance from it as a plain subtraction;
+    plainly not held where the Glossary does not hold it. Pure: tested."""
+    from . import kpicards as KC
+    from .cards import GLOSSARY_SOURCE, term_of
+    out = []
+    for k in [x for x in asked if x in CAPITAL]:
+        name = defs[k].name if k in defs else k
+        got = None
+        if k in GLOSSARY_MIN:
+            word, rx = GLOSSARY_MIN[k]
+            t = term_of(word) or {}
+            got = rx.search(str(t.get("how") or ""))
+        if not got:
+            out.append(f"- {name}, the minimum: not held in FinLit's Glossary or KPI registry, so how far the ratio is above it is not worked out "
+                       f"here [FinLit KPI registry]")
+            continue
+        cells = KC._filed(row, k)
+        line = f"- {name}, the minimum: “{got.group(0).strip()}” [{GLOSSARY_SOURCE}: {t.get('term')}]"
+        if cells and isinstance(cells[0].get("value"), (int, float)):
+            v, m = float(cells[0]["value"]), float(got.group(1))
+            line += (f"; {cells[0]['quarter']}'s {cells[0]['valueText']} less that {m:g}% is {v - m:+.1f} percentage points, a plain subtraction "
+                     f"[FinLit KPI registry; {GLOSSARY_SOURCE}]")
+        out.append(line)
+    return out
 
 
 RESULTS_SRC = "FinLit results calendar, board meetings for results as announced to the exchanges"
