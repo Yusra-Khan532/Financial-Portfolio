@@ -149,6 +149,9 @@ def quarter_block(qpl: Dict[str, Any], at: Optional[date] = None, tolerance_days
 def compute(sections: Dict[str, dict], today: Optional[date] = None) -> Dict[str, Num]:
     today = today or date.today()
     out: Dict[str, Num] = {}
+    # 22 Dec 2026 (for #899): a lender's report stored before #1845 is worked out with its operating profit after interest (normalize/lender_basis.py)
+    from ..normalize.lender_basis import restate_sections
+    sections = restate_sections(sections)
     summary = sections.get("summary") or {}
     # task #907: a period that copies an earlier one's figures is blank here too (a report stored before the check included), so no quarter figure,
     # YoY, QoQ or TTM is worked out from it; this runs every minute for every company (screener/jobs.refresh_metrics_for)

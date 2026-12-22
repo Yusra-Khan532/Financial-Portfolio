@@ -11,6 +11,7 @@ import { useUI } from "../../lib/ui";
 import { useAuthMaybe } from "../../lib/auth";
 import { visits } from "../../lib/recentVisits";
 import { useDocTitle } from "../../lib/title";
+import { useKeptText } from "../../components/KeptText";
 import { dateIN, nf } from "../../lib/format";
 import { categoryShort, etfAddress, navFull, navText, rememberName } from "../../lib/mf";
 import { displayName } from "../../lib/displayName";
@@ -75,11 +76,13 @@ export function FundReportPage() {
   const { q, report: r } = useReport(code);
   const d = q.data;
   const loc = useLocation();
-  useDocTitle(d ? displayName(d.name) : "Mutual fund", d ? `${displayName(d.name)}: NAV, returns, risk, cost, holdings and the Mutual Fund Score, from AMFI and the fund house's disclosure. Information only.` : undefined);
+  const kept = useKeptText(q, "this scheme");   // task #922: the server's own text until the data is in
+  useDocTitle(d ? displayName(d.name) : kept.title ?? "Mutual fund", d ? `${displayName(d.name)}: NAV, returns, risk, cost, holdings and the Mutual Fund Score, from AMFI and the fund house's disclosure. Information only.` : undefined);
   useEffect(() => { if (d?.code && !d.etfSymbol) visits.add({ k: "mf", id: String(d.code), name: d.name.replace(/\s*[-–(]\s*(direct|regular)\b.*$/i, ""), sub: d.amc }); }, [d?.code]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (d?.etfSymbol) return <Navigate replace to={etfAddress(d.etfSymbol, loc.search, loc.hash)} />;   // task #542 (item 14): an ETF has one page
   if (!code || (q.error && q.error.status === 404)) return <div className="msr"><div className="msr-state" role="alert"><h2>We could not find this scheme</h2><p className="msr-muted">No mutual fund scheme has the code “{id}”.</p><p className="msr-mt16"><Link className="msr-btn primary" to="/funds">Search all schemes</Link></p></div></div>;
+  if (kept.view) return kept.view;
   if (q.error && !d) return <div className="msr"><div className="msr-state" role="alert"><h2>This scheme is unavailable right now</h2><p className="msr-muted">Please try again in a moment.</p><p className="msr-mt16"><button type="button" className="msr-btn" onClick={() => q.refetch()}>Try again</button></p></div></div>;
   if (q.isLoading || !r) return <div className="msr" aria-busy="true"><div className="msr-skel" style={{ height: 320 }} /><div className="msr-skel msr-mt16" style={{ height: 92 }} /><div className="msr-skel msr-mt16" style={{ height: 420 }} /></div>;
   return <Report r={r} key={r.d.code} />;
