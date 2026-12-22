@@ -267,11 +267,17 @@ async def get_quota(request: Request):
     """Whether written answers are switched on, and, for a signed-in member, the questions left this month (a visitor learns only the first)."""
     st = request.app.state.settings
     ctx = await current(request)
+    # OWN-AI PR0 (the owner, 22 Dec 2026: no outside key; FinLit relies on its own AI): "enabled" still says whether a model writes the answers; "answers"
+    # says FinLit answers a member's typed question at all (always since task #771: with no key, from its own data), so the page sends it; "mode" says
+    # which. A visitor's reply is unchanged (written answers are for members).
+    from .. import ai_modes
+    await ai_modes.load(request.app.state.store.pool)
+    served = {"answers": True, "mode": "written" if any_key(st) and ai_modes.outside("ask") else "local"}
     if not ctx.authed:
-        return JSONResponse({"enabled": any_key(st), "signedIn": False}, headers=NO_STORE)
+        return JSONResponse({"enabled": any_key(st), "signedIn": False}, headers=NO_STORE)    # a visitor learns only whether a model writes
     m, pool = quota.month_of(), request.app.state.store.pool
     n, ns = await quota.used(pool, ctx.user_id, m), await quota.used(pool, ctx.user_id, m, "summary")
-    return JSONResponse({"enabled": any_key(st), "signedIn": True, "plan": ctx.plan, **quota.status(quota.allowance(ctx), n, m),
+    return JSONResponse({"enabled": any_key(st), "signedIn": True, "plan": ctx.plan, **served, **quota.status(quota.allowance(ctx), n, m),
                          "summary": quota.status(quota.allowance(ctx, "summary"), ns, m)}, headers=NO_STORE)   # task #228: AI summaries, counted apart
 
 
