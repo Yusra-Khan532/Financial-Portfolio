@@ -131,6 +131,20 @@ def test_company_margins_chart_is_operating_profit_over_revenue_and_not_for_a_le
     assert charts.company_margins_chart(facts_of("A-I-financial-services--banks"), {}, "all") == (None, None)   # the margins note says why
 
 
+def test_a_non_bank_lender_group_draws_no_margin_chart_and_says_why():
+    """The coordinator, 22 Dec 2026: NBFCs, housing finance, microfinance and financial institutions would show 70-99% operating margins on
+    the before-interest quarters still stored for them (IRFC 99.4%, a withheld margin): no margin chart, the reason once."""
+    for doc_id in ("A-B-financial-services--finance--non-banking-financial-company", "A-B-financial-services--finance--housing-finance-company",
+                   "A-B-financial-services--finance--financial-institution", "A-B-financial-services--finance--microfinance-institutions",
+                   "A-I-financial-services--finance"):
+        d = tree.by_id()[doc_id]
+        got = asyncio.run(charts.for_doc(FakeConn(facts_of(doc_id), FIGS3), None, {"doc_id": doc_id, "industry": d.get("industry"), "name": d.get("name")}))
+        assert "profit" not in got["by_section"], doc_id                       # neither the five quarters nor the company chart
+        assert got["notes"]["profit"] == [charts.FINANCE_MARGINS], doc_id      # one reason, never repeated
+        assert "after interest" in charts.FINANCE_MARGINS
+        assert [c["id"] for c in got["by_section"]["quarter"]][0] == "quarters"   # the other charts stay
+
+
 def test_pe_chart_is_the_reports_basis_and_a_loss_or_tiny_profit_is_nm_never_a_bar():
     figs = {"as_of": "2026-12-18", "group": {"median_pe_ttm": 9.4},
             "companies": {"A": {"market_cap": 900000, "pe_ttm": 16.8}, "B": {"market_cap": 800000, "pe_ttm": 20.2},

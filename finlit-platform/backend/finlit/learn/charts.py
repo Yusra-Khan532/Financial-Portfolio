@@ -123,9 +123,22 @@ def quarters_chart(facts: Optional[Dict[str, Any]], lender: str = "") -> Tuple[O
     return chart("quarters", "bar", f"Five quarters of {'interest earned' if lender == 'all' else 'revenue'} and net profit", "₹ Cr", x, series, SRC_RESULTS, facts.get("as_of"), note), None
 
 
+# NSE industries whose companies are lenders other than banks (NBFCs, housing finance, microfinance, financial institutions): their operating
+# profit is struck after interest, the cost of their business (#1845), over total income. FinLit's nightly quarters for these companies hold
+# operating profit on the old basis (before interest) until each report is rebuilt (normalize/lender_basis.py restates a report only when it
+# is served), so a chart would show 70-99% "margins" (the coordinator, 22 Dec 2026): no margin chart, with this reason, until the stored
+# quarters are all on the after-interest basis.
+FINANCE_INDUSTRIES = ("Finance",)
+FINANCE_MARGINS = ("Margins: a lender's operating margin is after interest (the cost of its business) and over its total income. FinLit's "
+                   "stored quarters for these lenders are being restated on that basis, so no margin chart is drawn yet; the margins in this "
+                   "section's text and tables are on the after-interest basis, and a company whose margin is withheld says why.")
+
+
 def margins_chart(facts: Optional[Dict[str, Any]], lender: str = "") -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
     """Five quarters of the group's operating and net margins (sums over the same companies, each quarter), where the operating margin is a share
     of revenue. A lender's operating margin is a share of total income, which the nightly results do not hold per quarter: no chart, said so."""
+    if lender == "finance":
+        return None, FINANCE_MARGINS
     if lender:
         return None, ("Five quarters of margins: a bank's operating margin is measured against its total income, which FinLit's nightly results "
                       "do not hold quarter by quarter yet, so it is not drawn; the margins are in the text and tables of this section.")
@@ -495,6 +508,8 @@ async def for_doc(conn, app, d: Dict[str, Any], figs: Optional[Dict[str, Any]] =
     # "all": every company reports as a lender (first line: interest earned); "some": a mixed group (Financial Services), each company's own
     # first line added; "": revenue from operations
     lender = "all" if (measures.is_lender(industry) or str(m.get("revenue", "")).startswith("interest earned")) else "some" if "lender" in m else ""
+    # the margin charts' own basis: a bank or a mixed group as above; a non-bank lender group (Finance and its basic industries) has none drawn
+    margin_basis = lender or ("finance" if (d.get("industry") or d.get("name") or "") in FINANCE_INDUSTRIES else "")
     if figs is None:
         figs = await figures.read(conn, doc_id)
     top = [s for s, _ in sorted(((s, _n(c.get("share_of_value_pct")) or -1) for s, c in ((figs or {}).get("companies") or {}).items()),
@@ -519,7 +534,7 @@ async def for_doc(conn, app, d: Dict[str, Any], figs: Optional[Dict[str, Any]] =
         return growth_chart(facts, await names(), lender)
 
     async def company_margins() -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
-        return company_margins_chart(facts, await names(), lender)
+        return company_margins_chart(facts, await names(), margin_basis)
 
     async def pe() -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
         return pe_chart(figs, await names())
@@ -534,7 +549,7 @@ async def for_doc(conn, app, d: Dict[str, Any], figs: Optional[Dict[str, Any]] =
         return fn(*a)
 
     # each chart on its own: one whose store cannot be read, or whose builder fails, is left out without taking the others with it
-    makers = {"quarters": lambda: now(quarters_chart, facts, lender), "growth": growth, "margins": lambda: now(margins_chart, facts, lender),
+    makers = {"quarters": lambda: now(quarters_chart, facts, lender), "growth": growth, "margins": lambda: now(margins_chart, facts, margin_basis),
               "company_margins": company_margins, "shares": shares, "returns": returns, "valuation": valuation, "pe": pe, "kpi": kpi}
     built: Dict[str, Tuple[Optional[Dict[str, Any]], Optional[str]]] = {}
     for cid, make in makers.items():
