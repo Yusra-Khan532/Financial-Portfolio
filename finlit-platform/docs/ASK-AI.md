@@ -178,6 +178,14 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
 | 4 `have` | "what FinLit has on this": FinLit holds no figure that answers it, why that can be, nothing guessed, and the FinLit pages with the nearest figures (the companies named, the pages the question's words point to, Learn) | rung 3 found nothing to show |
 | `none` | a real dead end | the scorecard's target is 0 |
 
+**The page sends the question (OWN-AI PR0, 22 Dec 2026).** The ladder only helps if the question reaches it. With no outside key, `GET /api/ask/quota`
+said `enabled: false`, so the panel (`Assistant.tsx`) kept a paying member on the listed questions and the Prism summary said "unavailable". For a
+signed-in member `/quota` now also says `answers: true` and `mode: "local"` (no key, or the ask feature not in outside mode) or `"written"`; the panel
+and the Prism summary send on `enabled || answers`, gated by plan as before. `enabled` keeps its meaning (a model writes), and a visitor's reply is
+unchanged. An answer card that finds nothing tells a member whose plan has written answers to send it as their own question, never that written
+answers are a paid feature. Tests: `backend/tests/test_own_ai_pr0_typed_questions.py`, `frontend/src/components/AssistantPlan621.test.tsx`,
+`frontend/src/stock/PrismAiSummary.test.tsx`.
+
 - An answer from rung 3 or 4 ends with `done` carrying `engine: "finlit-data"`, `fallback` (`data` / `have`), `reason` and `counted: false`: it uses
   no question, is not cached and not kept in the question memory. A stand-in's answer is a written answer and is counted as always.
 - **Every line is describe-only**: each passes the same advice check as a written answer (`service.reads_like_advice`); figures are FinLit's own,
@@ -1715,3 +1723,11 @@ name to `shape.COMPETITOR_NAMES`. Tests: `backend/tests/test_ask_sources_867.py`
 - One "Sources:" line (the owner's signed-in check, 21 Dec 2026: an answer on TCS's dividends ended with two). `shape.one_sources` merges every
   "Sources:" line, inline or a list under a bare "Sources:", into one line where the last one stood, each source once and in the order written
   (split on ";" only, as a source's name can hold commas). Same pass as `clean_links`. Tests: `backend/tests/test_ask_one_sources_867.py`.
+- The owner's signed-in check of 22 Dec 2026, three more mends in the same pass (tests: `backend/tests/test_ask_mends_867.py`):
+  - **A repeated "date not given"** (a watchlist answer cited every name "... FinLit watchlists, date not given"): said on two names or more, it is
+    dropped from all of them (`shape.one_date_note`); said once, it stays.
+  - **No stance without a measure** (the portfolio-risk answer said its risk "cannot be measured yet" and still ended "Stance: Mixed"): an answer
+    that says its measure could not be made gives no "Stance:" line (`shape.no_stance_unmeasured`); the plain summary line under it stays.
+  - **FinLit's reads named** (that answer named no source): an answer about the member's own data (it read `get_my_*` or `portfolio_risk`) with no
+    "Sources:" line ends with one naming its FinLit reads by their titles, "Sources: FinLit: My equity portfolio, Portfolio risk"
+    (`shape.sources_line`); the web search is never named there. Other answers carry FinLit's page links as before.

@@ -143,6 +143,8 @@ class AskIn(BaseModel):
     # Task #614: the address of the FinLit page the member asked from (location.pathname), so "these results" or "this page" is read from it.
     page: Optional[str] = Field(default=None, max_length=200, pattern=r"^/[A-Za-z0-9/_&.%-]*$")
     clarified: bool = False      # task #775 (D16): the member answered a clarifying question (or chose to answer without): never asked back again
+    # The head-to-head on FinLit's own path (22 Dec 2026), with `check`, administrators only: try the answer card first, as a member gets it.
+    cards: bool = False
 
     @model_validator(mode="after")
     def by_kind(self) -> "AskIn":
@@ -267,11 +269,17 @@ async def get_quota(request: Request):
     """Whether written answers are switched on, and, for a signed-in member, the questions left this month (a visitor learns only the first)."""
     st = request.app.state.settings
     ctx = await current(request)
+    # OWN-AI PR0 (the owner, 22 Dec 2026: no outside key; FinLit relies on its own AI): "enabled" still says whether a model writes the answers; "answers"
+    # says FinLit answers a member's typed question at all (always since task #771: with no key, from its own data), so the page sends it; "mode" says
+    # which. A visitor's reply is unchanged (written answers are for members).
+    from .. import ai_modes
+    await ai_modes.load(request.app.state.store.pool)
+    served = {"answers": True, "mode": "written" if any_key(st) and ai_modes.outside("ask") else "local"}
     if not ctx.authed:
-        return JSONResponse({"enabled": any_key(st), "signedIn": False}, headers=NO_STORE)
+        return JSONResponse({"enabled": any_key(st), "signedIn": False}, headers=NO_STORE)    # a visitor learns only whether a model writes
     m, pool = quota.month_of(), request.app.state.store.pool
     n, ns = await quota.used(pool, ctx.user_id, m), await quota.used(pool, ctx.user_id, m, "summary")
-    return JSONResponse({"enabled": any_key(st), "signedIn": True, "plan": ctx.plan, **quota.status(quota.allowance(ctx), n, m),
+    return JSONResponse({"enabled": any_key(st), "signedIn": True, "plan": ctx.plan, **served, **quota.status(quota.allowance(ctx), n, m),
                          "summary": quota.status(quota.allowance(ctx, "summary"), ns, m)}, headers=NO_STORE)   # task #228: AI summaries, counted apart
 
 
@@ -464,8 +472,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # Task #767 (docs/finlit-ai/PLAN.md B3): an answer card without a model. A first question the Glossary, the Learn docs or the company report
     # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
     # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
-    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history and not checking \
-        and body.depth != "deep" else None
+    # The coordinator's decision (22 Dec 2026): the finlit-own head-to-head asks with `cards`, so it measures what a member receives (card first).
+    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history \
+        and (not checking or body.cards) and body.depth != "deep" else None
     if cd is not None:
         # Task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (Combined,
         # Gold, Platinum); Free and the one-area plans keep cards uncounted; a used-up month still gets the card, with the renew note, uncounted.
@@ -482,7 +491,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("text", {"text": renew + cd["text"]})
                 yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd["kind"] in ("figures", "compare") else (subj or {}).get("kind")),
                                    "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
-                                   "card": cd["kind"], "level": "brief", "counted": card_counted})
+                                   "card": cd["kind"], "level": "brief", "counted": card_counted,
+                                   # the finlit-own head-to-head (cards=true, 22 Dec 2026): a card answer is kept as engine "card" with its kind
+                                   **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None, "card": cd["kind"],
+                                                 "stop": "card", "usage": {}, "bank": qbank.classify(question).as_dict()}} if checking else {})})
             finally:
                 if card_counted and not sent:   # the member left before the card reached them: not delivered, given back
                     asyncio.get_running_loop().create_task(_give_back(store, ctx.user_id, month, kind))
@@ -1058,6 +1070,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             linked = shape.competitors(linked)                                 # task #867: never a competitor as a source
             linked = shape.one_sources(linked)                                 # task #867: one "Sources:" line, every source once
             linked = shape.one_since(linked)                                   # task #867: one "Since you last asked" line
+            linked = shape.one_date_note(linked)                               # task #867: a repeated "date not given" is said on none
+            linked = shape.no_stance_unmeasured(linked)                        # task #867: no stance when the measure could not be made
+            linked = shape.sources_line(linked, result["tools"], TOOL_TITLES)  # task #867: FinLit's reads named when no source is
             if linked != result["text"]:
                 result["text"] = linked
                 yield sse("replace", {"text": linked})
