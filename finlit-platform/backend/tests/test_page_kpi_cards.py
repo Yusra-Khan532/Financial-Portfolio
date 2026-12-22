@@ -106,7 +106,8 @@ async def test_capital_above_the_minimum_gives_the_ratios_and_says_the_minimum_i
     lines = text.splitlines()
     # CRAR: the Glossary holds RBI's minimum; quoted with its source (its judging words left out) and the margin a plain subtraction
     assert lines[-2] == ("- Capital adequacy ratio (CRAR), the minimum: “RBI requires most banks to hold at least about 11.5% including buffers” "
-                         "[FinLit Glossary: Capital adequacy ratio (CAR)]; Q2 FY27's 18.2% less that 11.5% is +6.7 percentage points, a plain subtraction "
+                         "[FinLit Glossary: Capital adequacy ratio (CAR)]; Q2 FY27's 18.2% less that about 11.5% is about +6.7 percentage points, a plain "
+                         "subtraction "
                          "[FinLit KPI registry; FinLit Glossary]")
     assert "safer" not in text
     # CET1: no minimum held: said plainly, nothing from memory
