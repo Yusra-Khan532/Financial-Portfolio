@@ -22334,7 +22334,7 @@
       12.0,
       10.9
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       10082.3,
       9530.4,
       9744.8,
@@ -22356,6 +22356,33 @@
       40
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -22705,7 +22732,7 @@
       29.8,
       33.2
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       40111.6,
       36437.3,
       47817.3,
@@ -22727,6 +22754,33 @@
       68
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -23076,7 +23130,7 @@
       7.5,
       7.9
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       61167.0,
       63148.0,
       77545.0,
@@ -23098,6 +23152,33 @@
       64
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -23440,7 +23521,7 @@
       11.8,
       12.9
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       1251.0,
       11822.0,
       8403.0,
@@ -23462,6 +23543,33 @@
       18
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -23811,7 +23919,7 @@
       11.6,
       8.9
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       70762.5,
       99035.3,
       132714.5,
@@ -23833,6 +23941,33 @@
       32
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -24182,7 +24317,7 @@
       8.7,
       10.9
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       51596.0,
       45495.0,
       42685.0,
@@ -24204,6 +24339,33 @@
       100
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -24553,7 +24715,7 @@
       7.2,
       6.3
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       59956.7,
       72763.2,
       80001.3,
@@ -24575,6 +24737,33 @@
       74
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -24924,7 +25113,7 @@
       17.1,
       17.7
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       781.4,
       924.2,
       845.1,
@@ -24946,6 +25135,33 @@
       65
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -25295,7 +25511,7 @@
       3.4,
       4.1
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       -64.8,
       -146.9,
       -383.9,
@@ -25317,6 +25533,33 @@
       43
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -25439,7 +25682,7 @@
      "capex_to_revenue_pct": [
       null
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       0.1
      ],
      "receivable_days": [
@@ -25449,6 +25692,13 @@
       null
      ]
     },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -25798,7 +26048,7 @@
       21.3,
       18.0
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       9357.5,
       8174.2,
       12589.9,
@@ -25820,6 +26070,33 @@
       55
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -26169,7 +26446,7 @@
       55.0,
       58.2
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       43.0,
       -27.6,
       -2.6,
@@ -26191,6 +26468,33 @@
       57
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -26540,7 +26844,7 @@
       11.1,
       26.6
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       44438.0,
       59256.0,
       68946.0,
@@ -26562,6 +26866,33 @@
       25
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -26905,13 +27236,13 @@
       113.4
      ],
      "capex_to_revenue_pct": [
-      7.5,
+      null,
       10.9,
       13.5,
       24.8,
       15.6
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       -11315.0,
       -496.2,
       -2970.3,
@@ -26919,20 +27250,55 @@
       -838.8
      ],
      "receivable_days": [
-      8,
+      null,
       11,
       13,
       17,
       17
      ],
      "inventory_days": [
-      32,
+      null,
       31,
       40,
       44,
       41
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2021-12-31",
+      "changed": true
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "revenue ratios",
+      "year": "FY22",
+      "reason": "FY22 ends on 2021-12-31, not in the company's usual year-end month (03): a changed or partial period, never compared as a full fiscal year"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -27282,7 +27648,7 @@
       21.3,
       9.1
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       1865.6,
       2493.6,
       1212.5,
@@ -27304,6 +27670,33 @@
       48
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -27646,7 +28039,7 @@
       8.4,
       11.5
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       3088.8,
       3746.1,
       4520.9,
@@ -27668,6 +28061,33 @@
       64
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -28017,7 +28437,7 @@
       6.1,
       7.9
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       13254.1,
       25604.7,
       36253.3,
@@ -28039,6 +28459,33 @@
       78
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -28388,7 +28835,7 @@
       18.6,
       25.1
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       1527.1,
       1454.2,
       1964.3,
@@ -28410,6 +28857,33 @@
       141
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -28752,7 +29226,7 @@
       23.9,
       14.8
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       28.8,
       834.1,
       1333.3,
@@ -28774,6 +29248,33 @@
       49
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -29123,7 +29624,7 @@
       3.5,
       4.9
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       -706.0,
       -1389.2,
       -1073.0,
@@ -29145,6 +29646,33 @@
       84
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -29443,13 +29971,13 @@
        62.7
       ],
       "capex": [
-       0.0,
+       null,
        -1401.3,
        -1847.1,
        -3170.8
       ],
       "free_cash_flow": [
-       7639.4,
+       null,
        1064.3,
        5547.7,
        1822.3
@@ -29477,12 +30005,12 @@
       67.0
      ],
      "capex_to_revenue_pct": [
-      0.0,
+      null,
       7.9,
       8.7,
       9.9
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       3369.4,
       329.7,
       3247.1,
@@ -29501,6 +30029,42 @@
       29
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 5,065.8: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 5,065.8: not stated, never zero"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -29850,7 +30414,7 @@
       4.8,
       6.2
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       2911.1,
       3401.5,
       4718.5,
@@ -29872,6 +30436,33 @@
       81
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -30214,7 +30805,7 @@
       7.2,
       11.4
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       -392.1,
       -15.5,
       -4.3,
@@ -30236,6 +30827,33 @@
       38
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -30572,13 +31190,13 @@
       143.1
      ],
      "capex_to_revenue_pct": [
-      6.5,
-      10.1,
+      null,
+      null,
       20.6,
       53.5,
       30.3
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       -983.3,
       -1240.3,
       -978.8,
@@ -30586,20 +31204,61 @@
       -110.5
      ],
      "receivable_days": [
-      68,
-      74,
+      null,
+      null,
       63,
       57,
       73
      ],
      "inventory_days": [
-      12,
-      12,
+      null,
+      null,
       11,
       16,
       18
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2021-12-31",
+      "changed": true
+     },
+     {
+      "year": "FY23",
+      "end": "2022-12-31",
+      "changed": true
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "revenue ratios",
+      "year": "FY22",
+      "reason": "FY22 ends on 2021-12-31, not in the company's usual year-end month (03): a changed or partial period, never compared as a full fiscal year"
+     },
+     {
+      "table": "worked_out",
+      "row": "revenue ratios",
+      "year": "FY23",
+      "reason": "FY23 ends on 2022-12-31, not in the company's usual year-end month (03): a changed or partial period, never compared as a full fiscal year"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -30942,7 +31601,7 @@
       3.8,
       1.9
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       null,
       1759.5,
       1339.9,
@@ -30964,6 +31623,41 @@
       79
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY22",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   }
@@ -31203,6 +31897,6 @@
   }
  },
  "refreshed": {
-  "statements": "2026-12-21T23:50:49+00:00"
+  "statements": "2026-12-22T12:40:46+00:00"
  }
 }

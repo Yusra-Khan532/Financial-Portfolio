@@ -3737,7 +3737,7 @@
       3.8,
       3.2
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       -0.4,
       -194.6,
       -178.5,
@@ -3759,6 +3759,33 @@
       66
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -4035,13 +4062,13 @@
       "capex": [
        null,
        null,
-       -8402.2,
+       null,
        -4881.8
       ],
       "free_cash_flow": [
        null,
        null,
-       -5244.0,
+       null,
        -3254.8
       ],
       "dividends_paid": [
@@ -4069,10 +4096,10 @@
      "capex_to_revenue_pct": [
       null,
       null,
-      58.2,
+      null,
       18.4
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       null,
       null,
       429.7,
@@ -4091,6 +4118,54 @@
       81
      ]
     },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY25",
+      "reason": "capex 8,402.2 is larger than the year-end fixed assets plus capital work in progress 5,469.1: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY25",
+      "reason": "free cash flow is worked from that capex: capex 8,402.2 is larger than the year-end fixed assets plus capital work in progress 5,469.1: not the company's capex as stored"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -4404,7 +4479,7 @@
       9.5,
       38.3
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       null,
       null,
       1090.9,
@@ -4423,6 +4498,42 @@
       95
      ]
     },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -4654,7 +4765,7 @@
       6.1,
       4.3
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       452.7,
       2494.2
      ],
@@ -4667,6 +4778,18 @@
       71
      ]
     },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -4968,7 +5091,7 @@
       null,
       12.9
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       null,
       null,
       null,
@@ -4987,6 +5110,48 @@
       124
      ]
     },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -5255,13 +5420,13 @@
        2.4
       ],
       "capex": [
-       0.0,
+       null,
        -35.5,
        -46.2,
        -53.6
       ],
       "free_cash_flow": [
-       -13.3,
+       null,
        -18.2,
        -21.1,
        3.5
@@ -5289,12 +5454,12 @@
       50.6
      ],
      "capex_to_revenue_pct": [
-      0.0,
+      null,
       4.1,
       4.2,
       3.3
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       -115.6,
       121.9,
       72.9,
@@ -5313,6 +5478,42 @@
       105
      ]
     },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 27.1: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 27.1: not stated, never zero"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -5609,7 +5810,7 @@
       null,
       19.3
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       null,
       null,
       null,
@@ -5628,6 +5829,48 @@
       125
      ]
     },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -5977,7 +6220,7 @@
       6.3,
       3.7
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       28.5,
       35.7,
       31.6,
@@ -5999,6 +6242,33 @@
       13
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -6341,7 +6611,7 @@
       4.6,
       6.3
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       259.4,
       287.0,
       427.0,
@@ -6363,6 +6633,33 @@
       104
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -6683,7 +6980,7 @@
       null,
       13.2
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       null,
       null,
       null,
@@ -6702,6 +6999,48 @@
       56
      ]
     },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -7182,7 +7521,7 @@
       0.1,
       13.4
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       167.4,
       159.9,
       154.4,
@@ -7204,6 +7543,33 @@
       108
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -7540,7 +7906,7 @@
       3.7,
       2.8
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       21.7,
       6.6,
       14.5,
@@ -7562,6 +7928,33 @@
       81
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -7582,7 +7975,286 @@
    "operating_profit_yearly": [],
    "op_margin_yearly_pct": null,
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       134.5,
+       137.7,
+       154.5,
+       178.8,
+       178.9
+      ],
+      "reserves": [
+       76.4,
+       70.3,
+       -6.8,
+       160.2,
+       232.9
+      ],
+      "total_equity": [
+       210.9,
+       208.0,
+       147.7,
+       339.0,
+       411.8
+      ],
+      "minority_interest": [
+       0.0,
+       0.0,
+       17.5,
+       15.2,
+       16.5
+      ],
+      "borrowings": [
+       164.1,
+       116.8,
+       148.0,
+       189.8,
+       502.2
+      ],
+      "other_liabilities": [
+       78.3,
+       130.6,
+       91.0,
+       107.1,
+       188.3
+      ],
+      "total_liabilities": [
+       242.4,
+       247.4,
+       239.0,
+       296.9,
+       690.6
+      ],
+      "total_assets": [
+       453.3,
+       455.4,
+       404.2,
+       651.1,
+       1118.9
+      ],
+      "fixed_assets": [
+       189.5,
+       187.3,
+       257.0,
+       317.6,
+       122.3
+      ],
+      "cwip": [
+       3.3,
+       31.0,
+       24.2,
+       129.0,
+       8.2
+      ],
+      "investments": [
+       0.1,
+       0.0,
+       0.2,
+       48.2,
+       40.7
+      ],
+      "inventories": [
+       1.1,
+       4.5,
+       2.9,
+       4.4,
+       15.2
+      ],
+      "receivables": [
+       138.7,
+       128.7,
+       63.1,
+       17.0,
+       39.9
+      ],
+      "cash": [
+       16.1,
+       22.7,
+       24.8,
+       84.1,
+       91.5
+      ],
+      "current_assets": [
+       255.2,
+       230.6,
+       111.0,
+       143.4,
+       182.1
+      ],
+      "current_liabilities": [
+       129.2,
+       135.0,
+       91.8,
+       56.6,
+       57.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       18.9,
+       121.5,
+       60.9,
+       72.0,
+       166.4
+      ],
+      "investing": [
+       -23.1,
+       -29.8,
+       -81.2,
+       -159.9,
+       -437.3
+      ],
+      "financing": [
+       -13.7,
+       -88.9,
+       22.0,
+       209.6,
+       278.4
+      ],
+      "net_cash_flow": [
+       -17.1,
+       6.6,
+       2.1,
+       59.3,
+       7.4
+      ],
+      "capex": [
+       -30.9,
+       -37.0,
+       -76.4,
+       -176.9,
+       null
+      ],
+      "free_cash_flow": [
+       -12.0,
+       84.5,
+       -15.5,
+       -105.0,
+       null
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      51.5,
+      727.5,
+      null,
+      330.1,
+      233.0
+     ],
+     "capex_to_revenue_pct": [
+      4.0,
+      14.6,
+      58.3,
+      70.6,
+      null
+     ],
+     "net_debt_cash_only": [
+      148.0,
+      94.1,
+      123.2,
+      105.7,
+      410.7
+     ],
+     "receivable_days": [
+      66,
+      186,
+      176,
+      25,
+      26
+     ],
+     "inventory_days": [
+      1,
+      7,
+      8,
+      6,
+      10
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex 447.8 is larger than the year-end fixed assets plus capital work in progress 130.5: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex 447.8 is larger than the year-end fixed assets plus capital work in progress 130.5: not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "WEBELSOLAR",
@@ -7770,7 +8442,7 @@
       null,
       17.2
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       null,
       51.7
      ],
@@ -7783,6 +8455,26 @@
       56
      ]
     },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -8205,7 +8897,7 @@
       10.6,
       14.2
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       4.1,
       5.9,
       -22.1
@@ -8221,6 +8913,23 @@
       81
      ]
     },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -8525,14 +9234,14 @@
        25.5
       ],
       "capex": [
-       0.0,
+       null,
        -5.9,
        -9.6,
        -14.4,
        -112.6
       ],
       "free_cash_flow": [
-       11.6,
+       null,
        6.2,
        -20.0,
        32.0,
@@ -8564,13 +9273,13 @@
       -18.8
      ],
      "capex_to_revenue_pct": [
-      0.0,
+      null,
       5.7,
       4.6,
       3.6,
       15.8
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       -3.8,
       11.8,
       47.9,
@@ -8592,6 +9301,47 @@
       30
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 13.6: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 13.6: not stated, never zero"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -8787,7 +9537,7 @@
       14.2,
       8.4
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       161.4,
       270.6,
       432.3
@@ -8803,6 +9553,23 @@
       8
      ]
     },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -9082,7 +9849,7 @@
       7.6,
       10.8
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       37.9,
       477.1
      ],
@@ -9095,6 +9862,18 @@
       59
      ]
     },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   },
@@ -9464,7 +10243,7 @@
       2.7,
       15.4
      ],
-     "net_debt": [
+     "net_debt_cash_only": [
       null,
       30.4,
       40.2,
@@ -9486,6 +10265,41 @@
       33
      ]
     },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY22",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
     "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
    }
   }
@@ -9719,6 +10533,6 @@
   }
  },
  "refreshed": {
-  "statements": "2026-12-21T23:57:31+00:00"
+  "statements": "2026-12-22T12:27:57+00:00"
  }
 }
