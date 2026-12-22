@@ -396,7 +396,12 @@ important information in the market." The model is unchanged (the founder's choi
   worked out once (`api.subject_of`, the same steps as before, reused for the answer) and `memory.topic_of` gives the topic. **Strong:** the same
   topic key, asked 1 hour to 30 days ago. **Another question on the subject** (the same company, fund, ETF or sector with another intent: asked
   about the price, now about FinLit Prism or EPS) gets **no** since block since task #867 (the owner's member run of 20 Dec 2026: such a line opened
-  answers it had nothing to do with); it is counted as `weak_other_question`. **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
+  answers it had nothing to do with); it is counted as `weak_other_question`. **A broad subject** (the economy, the market, all funds or sectors)
+  holds every question about it under one key, so there the earlier question must also be the same one in its words (`memory.same_question`:
+  less the subject's own words and the small ones, at least half of the shorter question's words shared). The owner's check of 22 Dec 2026 saw an
+  RBI rate question open with a line about an earlier RBI question on lending and capital rules; that is now `weak_other_question`. **Said once:**
+  a later line of the answer that opens "Since you last asked" again is dropped (`shape.one_since`; the UltraTech answer of the same check said it
+  twice). **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
   administrator's "view as", or when the newest question on the subject is under an hour old (the member has just read it). Every miss and hit is
   counted in Redis: `ask:memory:miss:<day>` (`followup`, `fresh`, `no_rows`, `concept`, `no_subject`, `none`, `recent`, `weak_general`,
   `weak_other_question`) and `ask:memory:hit:<day>` (`strong`; `weak` before task #867), kept 120 days.
