@@ -1,7 +1,7 @@
 """Page-company cards (B3, 22 Dec 2026; OWN-AI's handover from B3's launch run: the bank's company questions that name no company, asked on a
 company's page, fell to the data answer although FinLit holds the figures). With the page's company (card_for's page_symbol) and a question that
 names no other company: dividends (COM-38), the 52-week range (COM-43, beta not held), insider trades (COM-32) and what foreign and domestic
-institutions hold (COM-31). Every line with its source and date; never advice; None for anything FinLit does not hold."""
+institutions hold (COM-31), and the next results and record dates (COM-37). Every line with its source and date; never advice; None for anything FinLit does not hold."""
 from __future__ import annotations
 
 import pytest
@@ -20,7 +20,6 @@ def test_page_questions_are_read(q, kind):
 
 
 @pytest.mark.parametrize("q", ["Which mutual funds hold the most of this stock?",                  # a fund-level list: not held
-                               "When are the next results, and what is the record date for the dividend?",   # next results: not held here
                                "What is the Nifty's dividend yield?", "Should I buy it for the dividend?", "Will insiders sell?",
                                "What is the promoter holding, and how much of it is pledged?",        # the holding card's (#2113)
                                # the bank's other questions with these words, asked on a company's page, are not about the page's company
@@ -139,3 +138,171 @@ async def test_card_for_uses_the_page_company_only_when_the_question_names_none(
     other = await cards.card_for(S(), gw, "What is the dividend yield and payout history?", ["free"])   # no page company: never a page card
     assert other is None or other["kind"] != "page"
     companies._cache.update(at=0.0, names=[], symbols=set())
+
+
+# ---------------------------------------------------------------------------------------------------- the dates (COM-37)
+@pytest.mark.parametrize("q", ["When are the next results, and what is the record date for the dividend?", "When are the next results?",
+                               "When will it announce its results?", "What is the record date for the dividend?", "Results date?",
+                               "When is the board meeting for the quarterly results?", "When is the book closure for the dividend?",
+                               "When is its results day?"])
+def test_the_dates_are_read(q):
+    assert PG.asks_page(q) == "dates"
+
+
+@pytest.mark.parametrize("q", ["Will the results be good?", "What do you expect from the next results?", "Should I buy before the next results?",
+                               "Will it beat estimates in the next results?", "Which companies announce results this week?",
+                               "When is the results season?", "What is a record date?", "What does record date mean?",
+                               "When is the Nifty's next results?", "Why did the results date move?", "How will the next results look?",
+                               "What is the options market implying for the move on results day?",           # EST-20: a view, not a date
+                               "How much does the stock move on the next results?"])
+def test_a_view_of_the_results_or_the_dates_of_many_companies_are_not_the_dates_card(q):
+    assert PG.asks_page(q) is None
+
+
+def test_the_next_results_line_or_plainly_none_announced_with_the_last_held():
+    from datetime import date
+    src = "[FinLit results calendar, board meetings for results as announced to the exchanges]"
+    assert PG.results_line(date(2027, 1, 16), None) == f"- Next results: board meeting on 16 Jan 2027 {src}"
+    assert PG.results_line(None, date(2026, 10, 17)) == f"- Next results: no date announced yet; the last board meeting for results was on 17 Oct 2026 {src}"
+    assert PG.results_line(None, None) == f"- Next results: no date announced yet {src}"
+
+
+def frow(i, d, title, cat="Record Date", lead=""):
+    return {"id": i, "item_date": d, "title": title, "lead": lead, "category": cat}
+
+
+def test_the_dividend_record_date_still_to_come_from_the_company_filings():
+    from datetime import date
+    today = date(2026, 12, 22)
+    rows = [frow(3, date(2026, 12, 18), "Record date for the purpose of Bonus is 05-Jan-2027."),
+            frow(2, date(2026, 12, 15), "Board meeting held on December 15, 2026 declared Interim Dividend; the record date is December 30, 2026", "Dividend"),
+            frow(1, date(2026, 8, 20), "Record date for the purpose of Dividend is 01-Sep-2026.")]
+    q = "When are the next results, and what is the record date for the dividend?"
+    assert PG.record_lines(rows, today, q) == ["- Record date for the dividend: 30 Dec 2026 [Exchange filing of 15 Dec 2026]"]
+    # a record date with no dividend asked: every purpose, soonest first, each named
+    assert PG.record_lines(rows, today, "When is the record date?") == ["- Record date (dividend): 30 Dec 2026 [Exchange filing of 15 Dec 2026]",
+                                                                         "- Record date (bonus): 5 Jan 2027 [Exchange filing of 18 Dec 2026]"]
+
+
+def test_no_record_date_to_come_says_so_with_the_most_recent_one_or_plainly_none():
+    from datetime import date
+    today = date(2026, 12, 22)
+    q = "What is the record date for the dividend?"
+    past = [frow(1, date(2026, 11, 2), "Record date for the purpose of Dividend is 14-Nov-2026."),
+            frow(2, date(2026, 12, 10), "Board meeting held on 10 Dec 2026 declared an interim dividend", "Dividend")]   # no date in its words
+    assert PG.record_lines(past, today, q) == ["- Record date for the dividend: none still to come in the company's exchange filings of the last 120 days "
+                                                "FinLit holds; the most recent was 14 Nov 2026 [Exchange filing of 2 Nov 2026]"]
+    assert PG.record_lines([], today, q) == ["- Record date for the dividend: none still to come in the company's exchange filings of the last 120 days "
+                                              "FinLit holds [Exchange filings]"]
+
+
+class DatesConn:
+    """feed_items as the dates card reads it: the results calendar's next and last dates, and the company's filings."""
+    def __init__(self, nxt=None, last=None, rows=()):
+        self.nxt, self.last, self.rows, self.calls = nxt, last, list(rows), []
+
+    async def fetchval(self, sql, *a):
+        self.calls.append((sql, a))
+        return self.nxt if "min(item_date)" in sql else self.last
+
+    async def fetch(self, sql, *a):
+        self.calls.append((sql, a))
+        return self.rows
+
+
+class DatesStore:
+    def __init__(self, conn):
+        self.conn = conn
+        self.pool = self
+
+    def acquire(self):
+        return self
+
+    async def __aenter__(self):
+        return self.conn
+
+    async def __aexit__(self, *a):
+        return False
+
+
+async def test_the_dates_card_for_the_page_company(monkeypatch):
+    from datetime import date
+    from finlit import calendars
+    monkeypatch.setattr(calendars, "today_ist", lambda: date(2026, 12, 22))
+    conn = DatesConn(nxt=date(2027, 1, 16), rows=[frow(1, date(2026, 12, 15), "Record date for the purpose of Dividend is 30-Dec-2026.")])
+    c = await PG.page_card(gw_for(), "When are the next results, and what is the record date for the dividend?", "RELIANCE", DatesStore(conn))
+    assert c["text"].splitlines() == [
+        "Reliance Industries Ltd (RELIANCE), the company of this page: its dates, from FinLit's results calendar and its exchange filings:",
+        "- Next results: board meeting on 16 Jan 2027 [FinLit results calendar, board meetings for results as announced to the exchanges]",
+        "- Record date for the dividend: 30 Dec 2026 [Exchange filing of 15 Dec 2026]"]
+    assert c["pages"] == [{"to": "/stocks/RELIANCE", "label": "RELIANCE company report"}, {"to": "/results", "label": "Results calendar"}]
+    assert c["kind"] == "page" and c["shared"] is False and c["subject"] == {"kind": "company", "id": "RELIANCE"}
+    # the company's own rows only, from today on for the next results
+    assert all(a[0] == "RELIANCE" for _, a in conn.calls) and conn.calls[0][1][2] == date(2026, 12, 22)
+    # only the results asked: the filings are not read
+    conn2 = DatesConn(nxt=None, last=date(2026, 10, 17))
+    c2 = await PG.page_card(gw_for(), "When are the next results?", "RELIANCE", DatesStore(conn2))
+    assert c2["text"].splitlines()[1:] == ["- Next results: no date announced yet; the last board meeting for results was on 17 Oct 2026 "
+                                           "[FinLit results calendar, board meetings for results as announced to the exchanges]"]
+    assert len(conn2.calls) == 2
+    # no store (a caller without the app's): no dates card; another company named: never the page's
+    assert await PG.page_card(gw_for(), "When are the next results?", "RELIANCE") is None
+    assert await PG.page_card(gw_for(), "When are TCS's next results?", "RELIANCE", DatesStore(DatesConn())) is None
+
+
+async def test_card_for_gives_the_dates_card_on_a_company_page(monkeypatch):
+    from datetime import date
+    from finlit import calendars
+    from finlit.ask import companies
+    monkeypatch.setenv("ASK_CARDS", "on")
+    monkeypatch.setattr(calendars, "today_ist", lambda: date(2026, 12, 22))
+    companies._cache.update(at=0.0, names=[], symbols=set())
+
+    class R:
+        async def get(self, k):
+            return None
+
+        async def set(self, *a, **k):
+            return True
+
+    s = DatesStore(DatesConn(nxt=date(2027, 1, 16), rows=[frow(1, date(2026, 12, 15), "Record date for the purpose of Dividend is 30-Dec-2026.")]))
+    s.redis = R()
+    c = await cards.card_for(s, gw_for(), "When are the next results, and what is the record date for the dividend?", ["free"], page_symbol="RELIANCE")
+    assert c["kind"] == "page" and "board meeting on 16 Jan 2027" in c["text"] and "30 Dec 2026" in c["text"]
+
+
+# ---------------------------------------------------------------------------------------------------- the dates, on the real tables
+from test_auth import app  # noqa: E402,F401  (fixture)
+from test_integration import ingested, make_settings, store  # noqa: E402,F401  (fixtures)
+
+
+async def test_the_dates_are_read_from_the_results_calendar_and_the_company_filings_only(app):  # noqa: F811
+    from datetime import date
+    from finlit.calendars import SOURCE_RESULTS
+    today = date(2026, 12, 22)
+    async with app.state.store.pool.acquire() as conn:
+        rows = [("result", "Pgd Ltd: board meeting for results", "PGDATES", SOURCE_RESULTS, None, date(2026, 10, 17), "Results date", "", "pgd-r1"),
+                ("result", "Pgd Ltd: board meeting for results", "PGDATES", SOURCE_RESULTS, None, date(2027, 1, 16), "Results date", "", "pgd-r2"),
+                ("result", "Pgd Ltd: board meeting for results", "PGDATES", SOURCE_RESULTS, None, date(2027, 4, 20), "Results date", "", "pgd-r3"),
+                ("result", "Other Ltd: board meeting for results", "PGOTHER", SOURCE_RESULTS, None, date(2026, 12, 28), "Results date", "", "pgd-r4"),
+                ("news", "Record date for the purpose of Dividend is 30-Dec-2026.", "PGDATES", "Exchange filing", "https://example.com/pgd1.pdf",
+                 date(2026, 12, 15), "Record Date", "", "pgd-f1"),
+                ("news", "Record date for the purpose of Dividend is 26-Dec-2026.", "PGOTHER", "Exchange filing", "https://example.com/pgd2.pdf",
+                 date(2026, 12, 16), "Record Date", "", "pgd-f2"),
+                ("news", "Record date for the purpose of Dividend is 01-Jun-2026.", "PGDATES", "Exchange filing", "https://example.com/pgd3.pdf",
+                 date(2026, 5, 20), "Record Date", "", "pgd-f3"),                    # older than the 120 days read
+                ("news", "Outcome of board meeting", "PGDATES", "Exchange filing", "https://example.com/pgd4.pdf", date(2026, 12, 10),
+                 "Board Meeting", "the Board fixed the record date as December 24, 2026 for the interim dividend", "pgd-f4")]   # not a record-date filing
+        for kind, title, sym, src, link, d, cat, lead, key in rows:
+            await conn.execute("INSERT INTO feed_items (kind, title, symbol, company, source, link, item_date, category, lead, auto, dedupe) "
+                               "VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, true, $10) ON CONFLICT (dedupe) DO NOTHING",
+                               kind, title, sym, sym.title() + " Ltd", src, link, d, cat, lead or None, key)
+    lines = await PG.dates_lines(app.state.store, "PGDATES", "When are the next results, and what is the record date for the dividend?", today)
+    assert lines == ["- Next results: board meeting on 16 Jan 2027 [FinLit results calendar, board meetings for results as announced to the exchanges]",
+                     "- Record date for the dividend: 30 Dec 2026 [Exchange filing of 15 Dec 2026]"]
+    none = await PG.dates_lines(app.state.store, "PGNONE", "When are the next results, and what is the record date for the dividend?", today)
+    assert none == ["- Next results: no date announced yet [FinLit results calendar, board meetings for results as announced to the exchanges]",
+                    "- Record date for the dividend: none still to come in the company's exchange filings of the last 120 days FinLit holds [Exchange filings]"]
+    after = await PG.dates_lines(app.state.store, "PGDATES", "When are the next results?", date(2027, 5, 1))
+    assert after == ["- Next results: no date announced yet; the last board meeting for results was on 20 Apr 2027 "
+                     "[FinLit results calendar, board meetings for results as announced to the exchanges]"]
