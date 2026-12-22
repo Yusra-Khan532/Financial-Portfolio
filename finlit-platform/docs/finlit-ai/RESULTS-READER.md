@@ -170,6 +170,44 @@ A single tie can hold even when two unlabelled lines are swapped, so a row named
 
 Otherwise its figures are dropped with the reason "a row whose label the PDF lost, at a position no labelled row of this filing fixes". Each kept one is counted (`counts.labelInferred`, and `labelInferredBy` layout or ties) and the check reports the total. L&T prints its profit before exceptional items and its profit after associates without labels; both are fixed by two ties each.
 
+## Balance sheet: `backend/finlit/resultsread/bs.py` (step 5)
+
+The Statement of Assets and Liabilities a filing prints at the half year and the year, read by the same contract as the P&L: one table per
+basis, two columns (the half year's end and the last year end), FinEdge's field names in rupees, every figure kept only when a total bears it out.
+
+- **Ties.** Each group (non-current assets, current assets, equity, non-current liabilities, current liabilities) must add up to its printed
+  total; the two group totals of assets (with any line printed between them and the grand total, such as assets held for sale) to total
+  assets; total equity and the two liability totals (with any line printed between, such as a suspense account) to total equity and
+  liabilities, which must equal total assets. A line is kept only when its group ties; a group total only when its group ties and it enters
+  a grand total that ties. A printed "Total liabilities" is checked against the two liability totals.
+- **Subtotals without the word total** ("Equity attributable to owners of the Company" after share capital and other equity) are recognised
+  by arithmetic: a line equal to the sum of the lines before it stands for them, tried only after the plain sum fails.
+- **Group totals printed without a label** (Tata Consumer) are named by their place only under the label-inferred rule (b): they enter two
+  ties, their group's and the grand total's, and both must hold. They are counted as labelInferred.
+- **Columns the text layer gives apart.** Reliance and Sun Pharma's text gives every label as one block, then each column's figures as a
+  block; Tata Consumer gives the first column beside the labels and the second as a block. They are put back only when a block's length is
+  exactly the number of lines that carry a figure (group headings such as "Financial assets" carry none; "Trade receivables" or "Trade
+  payables" is a heading only when its parts follow). A wrong pairing cannot pass, since every group still has to tie.
+- **Fields stored:** propertyPlantAndEquipment, capitalWorkInProgress, noncurrentInvestments, currentInvestments, inventories,
+  tradeReceivablesCurrent / Noncurrent (billed and unbilled added), cashAndCashEquivalents, equityCapital, reserves (other equity),
+  equityAttributableToOwnersOfParent, nonControllingInterest, borrowingsCurrent / Noncurrent, the five group totals (noncurrentAssets,
+  currentAssets, totalEquity, noncurrentLiabilities, currentLiabilities), liabilities (the two liability totals), assets and
+  equityAndLiabilities. These feed `normalize/statements.BS_FIELDS` unchanged.
+
+Measured on 22 Dec 2026 (tests/test_results_bs_923.py, fixtures from ril.com, techmahindra.com and tataconsumer.com):
+
+| Company | Kept | Dropped | Against the store's FY26 |
+|---|---|---|---|
+| Reliance consolidated | 40 | 0 | 16 of 16 lines the same |
+| Tech Mahindra consolidated | 40 | 0 | 13 of 16 the same; the 3 differ by the provider's convention: lease liabilities counted as borrowings, the suspense account as a liability |
+| Tech Mahindra standalone | 32 | 0 | (the store holds consolidated) |
+| Tata Consumer standalone | 34 | 0 | (the store holds consolidated) |
+| Adani Enterprises consolidated | 6 | 14 | 1 of 3 the same: the equity group ties, but reserves and total equity in the filing's March column are 1,361 crore above the store's FY26, not yet explained; scan damage elsewhere |
+| Airtel consolidated | 0 | 20 | scan damage; XBRL list |
+
+The reader stores what the filing says. Where the provider folded leases into borrowings, FinLit's figure after 26 Dec will be the filing's
+borrowings alone, with the change recorded in filing_statement_changes as every override is.
+
 ## Build order (approved 22 Dec 2026)
 
 1. 23 Dec: reader v1 (this file), PR 1.
