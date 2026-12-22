@@ -1463,7 +1463,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("forecast-calibrate", help="nightly, after the statements load: the walk-forward accuracy test of the models the forecast page shows, over every company's stored financials; replaces the rows of forecast_calibration (ranges and accuracy for GET /api/forecast) in one transaction, or keeps the previous rows when it fails (finlit/forecast/job.py; database only)")
     p_lf = sub.add_parser("refresh-learn-facts", help="A14: every deep report's facts worked out from the database (finlit/learn/nightfacts.py), the oldest first, until --max-minutes; the rest at the next run")
     p_lf.add_argument("--max-minutes", type=float, default=20.0, help="start no new doc after this many minutes")
-    sub.add_parser("refresh-learn-docs", help="after each sector build: FinLit Learn's docs written again with the nightly data date (task #640 rework; finlit/learn/loader.py nightly): the checks, FinLit AI's chunks and the as-of date of every section that reads FinLit's data")
+    p_lds = sub.add_parser("refresh-learn-docs", help="after each sector build: FinLit Learn's docs written again with the nightly data date (task #640 rework; finlit/learn/loader.py nightly): the checks, FinLit AI's chunks and the as-of date of every section that reads FinLit's data")
+    p_lds.add_argument("--allow-older-release", action="store_true",
+                   help="after a deliberate rollback only: write the docs even though a newer release wrote them last (#910; deploy/aws/README.md)")
     p_br = sub.add_parser("refresh-breadth", help="after each sector build: market breadth for Sector Pulse (Phase 2 pack 01): how many of the stocks the page scans closed above their simple 20/50/200-day averages, rose or fell, made a new 52-week high or low, for each session of the past year and by company size (finlit/breadth_job.py); new sessions only")
     p_br.add_argument("--rebuild", action="store_true", help="count every session of the past year again and overwrite the stored rows (normally a stored session is never recounted)")
     p_rs = sub.add_parser("refresh-rotation-sets", help="after each sector build: the rotation map's Company size and My stocks (Phase 2 pack 02): the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py)")
@@ -2455,7 +2457,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "refresh-learn-docs":
             from .learn import loader as learn_loader
             from .mf import record_run
-            res = await learn_loader.nightly(store)
+            res = await learn_loader.nightly(store, allow_older=getattr(args, "allow_older_release", False))
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0 if res.get("status") == "ok" else 1
