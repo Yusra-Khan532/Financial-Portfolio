@@ -30,7 +30,8 @@ class Route:
     path = "/api/portfolio/page"
 def in_request(fn, path="/api/portfolio/page", method="POST"):
     Route.path = path
-    tok = looplag.current_scope.set({"type": "http", "method": method, "route": Route(), "path": "/api/portfolio/page/RELIANCE"})
+    tok = looplag.current_scope.set({"type": "http", "method": method, "route": Route(), "path": "/api/portfolio/page/RELIANCE",
+                                     "query_string": b"user=42&token=SECRETTOKEN", "headers": [(b"cookie", b"finlit_session=SESSIONCOOKIE")]})
     try:
         return fn()
     finally:
@@ -55,7 +56,9 @@ print(json.dumps({"total": float(total), "by": webmem.heavy_by(), "snap": "heavy
     assert pandas["via"] == "finlit.fake_feature"
     assert set(pandas) == {"route", "via", "at", "upMin"}
     assert got["by"]["numpy"]["route"] == "POST /api/portfolio/page"   # pandas brought numpy in the same request
-    assert "RELIANCE" not in json.dumps(got["by"])
+    blob = json.dumps(got["by"])
+    for leak in ("RELIANCE", "user=42", "SECRETTOKEN", "SESSIONCOOKIE", "42"):   # no symbol, member id, query string or cookie
+        assert leak not in blob.replace(got["by"]["pandas"]["at"], "").replace(got["by"]["numpy"]["at"], "")
 
 
 def test_the_watcher_never_changes_an_import():
@@ -125,3 +128,44 @@ def test_the_website_start_turns_it_on_next_to_watch_root():
     i = src.index('hostwatch.webmem.watch_root("app.state", app.state)')
     j = src.index("hostwatch.webmem.watch_heavy()")
     assert 0 < j - i < 200
+
+
+def test_the_first_importer_is_kept_and_later_ones_never_overwrite_it():
+    got = run(SCOPE + """
+webmem.watch_heavy()
+in_request(lambda: __import__("numpy"), path="/api/forecast/{symbol}", method="GET")
+first = webmem.heavy_by()["numpy"]
+in_request(lambda: __import__("numpy.polynomial"), path="/api/portfolio/page")        # a new submodule, another route
+in_request(lambda: __import__("numpy.random"), path="/api/lab/backtest")
+in_request(lambda: __import__("pandas"), path="/api/portfolio/risk")                 # another library: its own first record
+print(json.dumps({"first": first, "by": webmem.heavy_by()}))
+""")
+    assert got["by"]["numpy"] == got["first"]
+    assert got["by"]["numpy"]["route"] == "GET /api/forecast/{symbol}"
+    assert got["by"]["pandas"]["route"] == "POST /api/portfolio/risk"
+
+
+def test_without_the_hook_nothing_is_recorded_and_the_snapshot_still_works():
+    got = run(SCOPE + """
+import numpy
+snap = webmem.snapshot(with_census=False)
+print(json.dumps({"by": snap["heavyBy"], "heavy": snap["heavy"], "hooked": any(isinstance(f, webmem._HeavyWatch) for f in sys.meta_path)}))
+""")
+    assert got == {"by": {}, "heavy": ["numpy"], "hooked": False}
+
+
+def test_the_cost_per_import_lookup_is_negligible():
+    got = run(SCOPE + """
+import time
+webmem.watch_heavy()
+w = next(f for f in sys.meta_path if isinstance(f, webmem._HeavyWatch))
+names = ["json.decoder", "finlit.results", "starlette.routing", "pydantic.main", "asyncpg.pool"] * 40000
+t0 = time.perf_counter()
+for n in names:
+    w.find_spec(n)
+per = (time.perf_counter() - t0) / len(names)
+print(json.dumps({"ns": per * 1e9, "by": webmem.heavy_by()}))
+""")
+    print(f"find_spec on a non-heavy name: {got['ns']:.0f} ns per lookup")
+    assert got["by"] == {}
+    assert got["ns"] < 20_000            # measured locally at about 0.6 µs; a module import itself takes about 100 µs to several ms
