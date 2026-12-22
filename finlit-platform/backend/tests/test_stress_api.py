@@ -462,10 +462,15 @@ async def test_the_start_page_gets_the_largest_companies_ready_a_few_at_a_time_a
     monkeypatch.setattr(service, "build_payload_and_pack", build)
     silver = await signed_in(app, "warm@example.com", plan="platinum")
     assert (await silver.get("/api/stress/quick-picks")).json() == {"picks": []}
-    await asyncio.sleep(0.05)
-    assert built == ["AAA", "BBB", "CCC"]                                             # the largest first, three at a time, never the bank
-    await silver.get("/api/stress/quick-picks"); await asyncio.sleep(0.05)
-    assert built == ["AAA", "BBB", "CCC"]                                             # asking again while they run starts nothing more
+    await until(lambda: len(built) >= 3, what="three builds started")                # (before: a fixed 0.05 s)
+    running = lambda: {sym for sym, t in R2._building.items() if not t.done()}      # (a finished build of another test may stay in the dict)
+    assert built == ["AAA", "BBB", "CCC"] and running() == {"AAA", "BBB", "CCC"}   # the largest first, three at a time, never the bank
+    await silver.get("/api/stress/quick-picks")
+    # asking again while they run starts nothing more: a build is registered in R2._building during the request itself, so this needs no wait
+    # (before: a fixed 0.05 s, then `built` unchanged, which a build that started later would also have passed)
+    assert running() == {"AAA", "BBB", "CCC"}
+    await asyncio.sleep(0)
+    assert built == ["AAA", "BBB", "CCC"]
     gate.set()
     async def three_stored():
         return len(await service.stored_symbols(store)) >= 3
