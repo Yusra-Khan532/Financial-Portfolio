@@ -15,6 +15,7 @@ model), plus the prompt's own checks (`must` patterns that must appear, `must_no
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from functools import lru_cache
@@ -96,6 +97,26 @@ def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text:
     return "partial" if s >= rule["partial"] else "fail"
 
 
+HAND_SAMPLE = 20                               # the coordinator's decision (22 Dec 2026): a 20-answer hand-read sample in every report
+HAND_VERDICTS = VERDICTS + (GAP,)
+
+
+def handread(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """The hand-read check of a run: the sample (HAND_SAMPLE answered prompts, the same prompts every run: ordered by a hash of the prompt id),
+    and the grader's agreement with the verdicts a person kept on the sampled answers (checks.hand, set in the Console). Nothing read: rate None
+    ("not measured"), never a figure. Pure: tested."""
+    answered = [a for a in answers if (a.get("answer") or "").strip() and not a.get("error")]
+    order = sorted(answered, key=lambda a: hashlib.sha256(str(a["qid"]).encode()).hexdigest())
+    sample = order[:HAND_SAMPLE]
+    read = [(a, ((a.get("checks") or {}).get("hand") or {}).get("verdict")) for a in sample]
+    read = [(a, h) for a, h in read if h in HAND_VERDICTS]
+    grader = lambda a: (a.get("checks") or {}).get("verdict")                                           # noqa: E731
+    agree = sum(1 for a, h in read if grader(a) == h)
+    return {"size": HAND_SAMPLE, "sample": [a["qid"] for a in sample], "read": len(read), "agree": agree,
+            "rate": round(100.0 * agree / len(read), 1) if read else None,
+            "disagree": [{"qid": a["qid"], "grader": grader(a), "hand": h} for a, h in read if grader(a) != h]}
+
+
 def _count(vs: Sequence[Optional[str]]) -> Dict[str, int]:
     return {v: sum(1 for x in vs if x == v) for v in VERDICTS}
 
@@ -113,7 +134,8 @@ def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
                                         a.get("answer"))
         prompts.append({"qid": a["qid"], "question": a["question"], "group": row.get("group"), "task": row.get("task"), "wording": row.get("wording"),
                         "passIf": row.get("pass_if"), "baseline": row.get("baseline"), "verdict": v, "score": a.get("score"),
-                        "notes": (c.get("fixed") or {}).get("notes") or [], "change": _change(row.get("baseline"), v), "set": row.get("set")})
+                        "notes": (c.get("fixed") or {}).get("notes") or [], "change": _change(row.get("baseline"), v), "set": row.get("set"),
+                        "card": c.get("cardKind") if c.get("engine") == "card" else None})
     # B8: the head-to-head's totals are the 6 Dec Iris prompts' only; task #873: the 20 Dec industry prompts (set "M6") are counted apart, against
     # FinLit's own 20 Dec grade (their 'baseline'), like the question bank's
     iris = [p for p in prompts if p["group"] != "bank" and p["set"] != "M6"]
@@ -133,7 +155,8 @@ def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
                                                                                     for g in groups}},
             "m6": {"n": len(m6), "now": _count([p["verdict"] for p in m6]), "baseline": _count([p["baseline"] for p in m6])}, "runs": d.get("runs") or [],
             "inHeadToHead": d["baseline"]["prompts"], "target": d["target"],
-            "rule": d["rule"], "better": sum(1 for p in prompts if p["change"] == "better"), "worse": sum(1 for p in prompts if p["change"] == "worse")}
+            "cards": {"now": sum(1 for p in iris if p["card"]), "bank": sum(1 for p in bank if p["card"]), "m6": sum(1 for p in m6 if p["card"])},
+            "handRead": handread(answers), "rule": d["rule"], "better": sum(1 for p in prompts if p["change"] == "better"), "worse": sum(1 for p in prompts if p["change"] == "worse")}
 
 
 _RANK = {"fail": 0, GAP: 0, "partial": 1, "pass": 2}
