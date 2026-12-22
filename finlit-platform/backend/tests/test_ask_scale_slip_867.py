@@ -55,6 +55,7 @@ def test_the_answer_route_mends_the_slip_before_the_figures_are_counted():
     assert "₹195.1 billion (standalone)" in result["text"].split("\n")[1] and fc["labelled"] == 1
     src = inspect.getsource(api.figure_check)
     assert "figcheck.scale_slips(result[\"text\"], reads)" in src and "figcheck.profit_basis(result[\"text\"], reads)" in src
+    assert "figcheck.basis_line(result[\"text\"], gaps, reads, switch_on)" in src
 
 
 BOTH = [("get_financials", {"symbol": "HDFCBANK", "period": "quarterly"},
@@ -81,3 +82,44 @@ def test_a_labelled_line_a_figure_not_in_a_read_with_a_basis_and_other_figures_a
     for t in same:
         assert figcheck.profit_basis(t, BOTH) == (t, 0), t
     assert figcheck.profit_basis("Net profit ₹19,510 Cr.", [("x", {}, "19510.4")]) == ("Net profit ₹19,510 Cr.", 0)   # a read naming no basis
+
+
+FIN = [("get_financials", {"symbol": "HDFCBANK", "period": "quarterly"},
+        json.dumps({"data": {"statementBasis": "standalone",
+                             "profitAndLoss": {"periods": ["Jun 2026", "Sep 2026"], "rows": {"netProfit": [17830.6, 19510.4]}},
+                             "otherBasis": {"statementBasis": "consolidated",
+                                            "profitAndLoss": {"periods": ["Jun 2026", "Sep 2026"], "rows": {"netProfit": [18627.1, 20402.9]}}}}}))]
+
+
+def test_the_other_basis_is_given_from_the_read_when_the_company_files_both():
+    # task #867 5(c): the owner's check asks for both bases when both are filed; the answer gave one
+    ans = "HDFC Bank's latest quarterly net profit was ₹19,510 Cr (standalone).\n- Up 9.4% on the year"
+    text, line = figcheck.both_bases(ans, FIN)
+    assert line == "- Consolidated net profit, Sep 2026: ₹20,403 Cr (FinLit's results)"
+    assert text.split("\n") == [ans.split("\n")[0], line, "- Up 9.4% on the year"]
+    # the owner's answer, mended and labelled first, then given both bases
+    slipped, _ = figcheck.scale_slips("Net profit was ₹195.1 billion.\n- The CEO cited PAT of ₹19.5 billion", FIN)
+    based, _ = figcheck.profit_basis(slipped, FIN)
+    text, line = figcheck.both_bases(based, FIN)
+    assert line and "₹195.1 billion (standalone)" in text and "Consolidated net profit, Sep 2026: ₹20,403 Cr" in text
+
+
+def test_no_other_basis_line_when_named_not_held_or_not_matched():
+    named = "Standalone net profit ₹19,510 Cr; consolidated ₹20,403 Cr."
+    assert figcheck.both_bases(named, FIN) == (named, None)                                   # both named already
+    assert figcheck.both_bases("Net profit ₹19,510 Cr.", BOTH[:0] + RESULTS) == ("Net profit ₹19,510 Cr.", None)   # no otherBasis held
+    assert figcheck.both_bases("Net profit ₹21,000 Cr.", FIN) == ("Net profit ₹21,000 Cr.", None)                  # not a figure of the read
+    assert figcheck.both_bases("Revenue ₹87,460 Cr.", FIN) == ("Revenue ₹87,460 Cr.", None)                         # not a profit line
+    assert figcheck._indian(195104.4) == "1,95,104" and figcheck._indian(20402.9) == "20,403" and figcheck._indian(812.25) == "812.2"
+
+
+def test_one_place_decides_the_basis_line():
+    # with both bases read: the other basis's figure, whatever the switch; with one basis read: B7's line, only with the switch on
+    ans = "HDFC Bank's latest quarterly net profit was ₹19,510 Cr (standalone)."
+    gaps = figcheck.basis_gaps(ans)
+    text, said = figcheck.basis_line(ans, gaps, FIN, switch_on=False)
+    assert said == "both" and "Consolidated net profit, Sep 2026: ₹20,403 Cr" in text
+    bare = "HDFC Bank's net profit was ₹19,510 Cr."
+    one = figcheck.basis_line(bare, figcheck.basis_gaps(bare), BOTH[:0] + RESULTS, switch_on=True)
+    assert one[1] == "one" and one[0].endswith(figcheck.BASIS_SAID.format(basis="standalone"))
+    assert figcheck.basis_line(bare, figcheck.basis_gaps(bare), RESULTS, switch_on=False) == (bare, None)

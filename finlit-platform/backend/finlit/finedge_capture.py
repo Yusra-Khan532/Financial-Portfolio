@@ -58,11 +58,11 @@ LIMIT_DAY_RE = re.compile(r"\b(daily|per[\s-]day|today|for\s+the\s+day|24[\s-]?h
 LIMIT_WORD_RE = re.compile(r"\b(limit|quota|exhausted|exceeded|reached|used\s+up)\b", re.I)
 LIMIT_STATUSES = (402, 403, 429)
 KEY_QUIET = timedelta(hours=6)
-# Task #899 (20 Dec 2026): FinEdge's plan ended at 18:29 UTC that day. From then on a run that meets the plan-ended refusal (dataplatform.PLAN_ENDED:
+# Task #899: FinEdge's plan ends on 26 Dec 2026 at 23:59 IST (the owner, 21 Dec 2026; first thought to be 20 Dec, corrected by task #923). From then on a run that meets the plan-ended refusal (dataplatform.PLAN_ENDED:
 # 401, 402, 403 or 410 on the market-wide company list, or 401/403 on a request) ends at once and is recorded as a completed run with this note:
 # nothing is captured, nothing is marked failed, and finedge_raw is left as it is. It does not read the whole store for the report (about 1 GB),
 # so the run takes seconds. Retiring the job is the owner's decision (in writing); until then it asks once after each KEY_QUIET and says so.
-PLAN_ENDED_NOTE = "FinEdge's plan ended on 20 Dec 2026; nothing to capture; the stored copy finedge_raw is unchanged"
+PLAN_ENDED_NOTE = "FinEdge refused the key (its plan has ended); nothing to capture; the stored copy finedge_raw is unchanged"
 MAX_SPLIT_DEPTH = 6                         # a refused window is halved at most this many times
 MAX_REFUSALS = 3                            # a chain whose windows are refused this many times in a row stops walking back
 EXPORTS_KEPT = 1                            # 11 Dec 2026 (the owner: clear what is waste): the newest complete, checksummed export per tier is the durable copy; an older one is superseded
@@ -114,7 +114,7 @@ from .jobs.resources import DISK_STOP_WRITES_PCT as DISK_STOP_PCT   # the disk l
 RECHECK_EVERY = timedelta(days=7)
 RECHECK_SHARE = 0.01
 PLAN_EVERY = timedelta(days=7)              # new listings join the plan once a week
-# 13 Dec 2026: FinEdge stops on 20 Dec 2026 23:59 IST. From 18 Dec 00:00 IST a tier still being captured (tier 5, the daily series) is exported as
+# 13 Dec 2026: FinEdge was then expected to stop on 20 Dec 2026 23:59 IST (since 21 Dec: 26 Dec, jobs/registry.py FINEDGE_ENDS). From 18 Dec 00:00 IST a tier still being captured (tier 5, the daily series) is exported as
 # it is, marked partial, so the FinLit Data platform can load what is held; the full export follows when the tier is finished.
 PARTIAL_FROM = datetime(2026, 12, 18, 0, 0, tzinfo=IST)
 PARTIAL_TIERS = (5,)
@@ -779,7 +779,9 @@ VERIFY_BANK_INDEX = "NIFTYBANK"
 
 async def mark_verification(conn, now: Optional[datetime] = None) -> Dict[str, int]:
     """Owner, 3 Dec 2026: the platform's NIFTY 500 verification set is captured first: VERIFY_ENDPOINTS of every NIFTY 500 company (both bases)
-    and the statements (financials:*) of its banks and lenders (FinLit's own isBank, or NIFTY Bank). They get lane 0; every other request lane 1.
+    and the statements (financials:*) of its banks and lenders (FinLit's own isBank, or NIFTY Bank). They get lane 0. 22 Dec 2026 (for #899, the
+    coordinator: whatever is not captured by 26 Dec 23:59 IST must be the least valuable): every other request of a NIFTY 500 company or of a
+    company a member follows or has opened (user_companies) lane 1; the rest lane 2.
     Nothing is skipped or removed and the tiers stay as they are: only the order in which pending requests are asked changes (lane, then tier,
     then rank). Without the index list (NSE's file not loaded) nothing is marked and the order is the tiers' own. Returns the set's counts.
     From FINAL_PRICES_FROM the final pass's re-checks of FINAL_PRICES get lane -1, ahead of everything (17 Dec 2026)."""
@@ -791,7 +793,8 @@ async def mark_verification(conn, now: Optional[datetime] = None) -> Dict[str, i
         "WITH n AS (SELECT upper(symbol) AS s FROM index_members WHERE index_code = $1), "
         "want AS (SELECT p.req_key, CASE WHEN $4 AND p.state = 'pending' AND p.recheck AND p.meta ? 'final' AND p.endpoint = ANY($5::text[]) THEN -1 "
         "WHEN p.symbol IN (SELECT s FROM n) AND (p.endpoint = ANY($2::text[]) OR "
-        "(p.endpoint LIKE 'financials:%' AND p.symbol = ANY($3::text[]))) THEN 0 ELSE 1 END AS lane FROM finedge_plan p) "
+        "(p.endpoint LIKE 'financials:%' AND p.symbol = ANY($3::text[]))) THEN 0 "
+        "WHEN p.symbol IN (SELECT s FROM n) OR p.symbol IN (SELECT upper(symbol) FROM user_companies) THEN 1 ELSE 2 END AS lane FROM finedge_plan p) "
         "UPDATE finedge_plan p SET lane = w.lane FROM want w WHERE w.req_key = p.req_key AND p.lane IS DISTINCT FROM w.lane",
         VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks], prices, list(FINAL_PRICES))
     r = await conn.fetchrow("SELECT count(*) AS planned, count(*) FILTER (WHERE state = 'pending') AS pending, "
@@ -1283,12 +1286,26 @@ async def report(conn) -> Dict[str, Any]:
         comp = await completeness(conn, table)
     except (asyncio.TimeoutError, TimeoutError):        # never a reason to lose the run's summary
         comp = None
+    progress = await progress_line(conn, totals["pending"])
     return {"totals": totals, "tiers": {str(k): v for k, v in sorted(tiers.items())}, "byEndpoint": table, "completeness": comp,
             "answers": stored["answers"], "rawBytes": int(stored["raw_bytes"]), "storedBytes": int(stored["stored_bytes"]),
             "etaHours": round(secs / 3600, 1), "etaPlannedHours": round(planned_eta, 1), "observedPerHour": round(observed) if observed else None,
             "rateRuns": len(runs), "failedReasons": [dict(r) for r in reasons], "verification": verification,
             "lastAnswerAt": last_answer.isoformat(timespec="seconds") if last_answer else None,
-            "depth": {r["endpoint"]: {"first": r["first"], "last": r["last"]} for r in depth}}
+            "depth": {r["endpoint"]: {"first": r["first"], "last": r["last"]} for r in depth}, "progress": progress}
+
+
+async def progress_line(conn, pending: int, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """22 Dec 2026 (for #899, the coordinator): the requests pending, the requests finished in the last hour, and the finish projected at that rate,
+    against the end of FinEdge's access (jobs.registry.FINEDGE_ENDS, 26 Dec 23:59 IST). No request finished in the last hour: no projection."""
+    from .jobs.registry import FINEDGE_ENDS as ENDS
+    now = now or datetime.now(timezone.utc)
+    done = int(await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE done_at > $1 AND state <> 'pending'", now - timedelta(hours=1)) or 0)
+    ends = datetime.fromisoformat(ENDS)
+    finish = now + timedelta(hours=pending / done) if done and pending else (now if not pending else None)
+    return {"pending": pending, "doneLastHour": done, "projectedFinish": finish.isoformat(timespec="minutes") if finish else None,
+            "finedgeEnds": ends.isoformat(), "hoursLeft": round((ends - now).total_seconds() / 3600, 1),
+            "onTrack": (finish <= ends) if finish else None}
 
 
 def _reason_kind(state: str, reason: Optional[str]) -> str:
@@ -1635,7 +1652,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     async with store.pool.acquire() as conn:
         before = await get_meta(conn, META_KEY)
     if before:
-        # FinEdge refused before (the plan ended on 20 Dec 2026): one request for the market-wide list first, before any planning or the report
+        # FinEdge refused before (its plan ends on 26 Dec 2026): one request for the market-wide list first, before any planning or the report
         from .dataplatform import PLAN_ENDED
         stats["calls"] += 1
         try:
@@ -1761,7 +1778,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
 
 
 def plan_ended(summary: Dict[str, Any]) -> Optional[str]:
-    """The run's note when FinEdge refused it (its plan ended on 20 Dec 2026): the job records a completed run with it, else None. Pure: tested."""
+    """The run's note when FinEdge refused it (its plan ends on 26 Dec 2026): the job records a completed run with it, else None. Pure: tested."""
     if summary.get("status") == "plan-ended" or (summary.get("run") or {}).get("key_refused"):
         return f"finedge capture: {summary.get('stop') or PLAN_ENDED_NOTE}"
     return None

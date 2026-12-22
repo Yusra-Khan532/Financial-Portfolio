@@ -580,9 +580,17 @@ WC_PARTS = ("debtor_days", "inventory_days", "payable_days")
 LENDER_INDUSTRIES = {"Banks", "Finance"}       # NSE industries of banks and finance companies (NBFCs, housing finance, microfinance)
 NOT_FOR_LENDERS = ("not worked out for a bank or finance company: its loans and deposits are its business, so it has no working capital in "
                    "this sense")
+LENDER_RATIO_WHY = "not shown for a bank or finance company: borrowing is its raw material, so FinLit's company report leaves this ratio out"
+# B3 (22 Dec 2026, the coordinator's follow-up to #2219): every figures measure the company report leaves out for a lender (snapshot.NOT_FOR_LENDERS,
+# plus working-capital days, worked out here from three of them) says why on the card. tests/test_figures_lenders.py holds the list to the report's.
+LENDER_LINES = {**{k: NOT_FOR_LENDERS for k in ("wc_days",) + WC_PARTS},
+                **{k: LENDER_RATIO_WHY for k in ("debt_to_equity", "current_ratio", "interest_coverage", "ebitda_margin", "operating_margin", "ev_ebitda")}}
 LABELS = {"price": "Share price", "market_cap": "Market cap", "high52": "52-week high", "low52": "52-week low",
           "wc_days": "Working-capital days (cash conversion cycle)", "debtor_days": "Debtor days", "inventory_days": "Inventory days",
           "payable_days": "Payable days", "cash_investments": "Cash and investments"}
+# The labels of the lender lines (apart from LABELS, so the comparison card's "Not shown" wording stays as it was)
+LENDER_LABELS = {"debt_to_equity": "Debt to equity", "current_ratio": "Current ratio", "interest_coverage": "Interest coverage",
+                 "ebitda_margin": "EBITDA margin", "operating_margin": "Operating margin", "ev_ebitda": "EV / EBITDA"}
 _RATIO_LABELS = {"pe": "P/E", "pb": "P/B", "roe": "ROE", "roce": "ROCE", "net_margin": "Net margin", "revenue_cagr_5y": "5Y sales CAGR",
                  "profit_cagr_5y": "5Y profit CAGR", "debt_to_equity": "Debt / equity"}
 
@@ -756,11 +764,22 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
             if k != "wc_days" and isinstance(r, dict) and isinstance(r.get("value"), (int, float)):
                 out[k] = (str(r.get("label") or LABELS.get(k) or k), fmt_unit(float(r["value"]), r.get("unit")), str(r.get("period") or ""), src)
                 continue
-            if k in ("wc_days",) + WC_PARTS:
+            if k in LENDER_LINES:
                 if lender is None:
                     lender = await _is_lender(gw, sym)
                 if lender:          # the report leaves these out for a lender: say why, never a figure
-                    out[k] = (LABELS[k], NOT_FOR_LENDERS, "", "FinLit company report")
+                    opm = latest.get("opm")
+                    if k == "operating_margin" and isinstance(opm, dict) and isinstance(opm.get("value"), (int, float)):
+                        # a lender's operating margin is the report's own, after interest (task #789)
+                        out[k] = (str(opm.get("label") or "Operating margin (after interest)"), fmt_unit(float(opm["value"]), opm.get("unit")),
+                                  str(opm.get("period") or ""), src)
+                        continue
+                    if k == "debt_to_equity":       # an NBFC files its own (SEBI Regulation 52): the KPI registry's filed value, with its filing
+                        filed = await _lender_filed_de(gw, sym)
+                        if filed:
+                            out[k] = filed
+                            continue
+                    out[k] = (LABELS.get(k) or LENDER_LABELS[k], LENDER_LINES[k], "", "FinLit company report")
                     continue
             missing.append(k)
     if benv:
@@ -781,6 +800,21 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
                           f"to cash")
             out[k] = (LABELS[k], shown, "", "FinLit company report, balance sheet" + (f" · {basis}" if basis else ""))   # the period is in the line
     return {"symbol": sym, "name": name, "figures": out, "missing": missing}
+
+
+async def _lender_filed_de(gw: Any, sym: str) -> Optional[Tuple[str, str, str, str]]:
+    """A lender's debt to equity as it files it (SEBI Regulation 52, an NBFC's results), from the KPI registry: the newest filed value, its
+    quarter and its filing as the source; None when the registry holds none (the lender line stands). The coordinator, 22 Dec 2026."""
+    from . import kpicards as KC
+    try:
+        block = await gw.json(f"/api/kpi-registry/company/{sym}", subject="The KPI registry")
+    except Exception:
+        return None
+    cells = KC._filed((block or {}).get("company") or {}, "debt_equity")
+    if not cells:
+        return None
+    c = cells[0]
+    return ("Debt to equity, as the company files it (SEBI Regulation 52)", str(c["valueText"]), str(c.get("quarter") or ""), KC.cite(c))
 
 
 async def _is_lender(gw: Any, sym: str) -> bool:
@@ -842,17 +876,29 @@ def figures_card(rows: List[Dict[str, Any]], ask: Ask) -> Dict[str, Any]:
     lines = [f"{', '.join(r['name'] for r in rows[:-1])} and {rows[-1]['name']}, side by side from their FinLit company reports:",
              "| Measure | " + " | ".join(syms) + " | Period |", "|---|" + "---|" * len(syms) + "---|"]
     srcs: List[str] = []
+    why_lender: Dict[str, List[str]] = {}       # a lender's cell is short; the reason is said once under the table
+    reasons = set(LENDER_LINES.values())
     for k in ask.metrics:
         cells = [r["figures"][k] for r in rows]
-        periods = {c[2] for c in cells}
-        period = cells[0][2] if len(periods) == 1 else "; ".join(f"{s}: {c[2]}" for s, c in zip(syms, cells))
-        lines.append(f"| {cells[0][0]} | " + " | ".join(c[1] for c in cells) + f" | {period} |")
+        dated = [(s, c[2]) for s, c in zip(syms, cells) if c[2]]
+        period = dated[0][1] if len({p for _, p in dated}) == 1 and len(dated) == len(cells) else "; ".join(f"{s}: {p}" for s, p in dated)
+        shown = []
+        for s, c in zip(syms, cells):
+            if c[1] in reasons:
+                shown.append("not shown for a lender")
+                if c[0] not in why_lender.setdefault(c[1], []):
+                    why_lender[c[1]].append(c[0])
+            else:
+                shown.append(c[1])
+        lines.append(f"| {cells[0][0]} | " + " | ".join(shown) + f" | {period} |")
         for c in cells:
             if c[3] not in srcs:
                 srcs.append(c[3])
     left_out = [(k, [r["symbol"] for r in rows if k in r.get("missing", [])]) for k in COMPARE_SET if not ask.chosen and k not in ask.metrics]
     left_out += [(k, [r["symbol"] for r in rows if k in r.get("missing", [])]) for k in ask.dropped]
     left_out = [(k, who) for k, who in left_out if who]
+    for why, labels in why_lender.items():
+        lines.append(f"Not shown for a lender (a bank or finance company): {', '.join(labels)}: {why.split(': ', 1)[-1]}.")
     if left_out:
         lines.append("Not shown: " + "; ".join(f"{LABELS.get(k) or _label_of(k)} (FinLit's report has no figure for {', '.join(who)})" for k, who in left_out) + ".")
     lines.append("Source: " + "; ".join(sorted(set(re.sub(r" · .*$", "", s) for s in srcs))) + " · " +
@@ -1333,7 +1379,9 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
     """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
     or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead."""
     from . import kpicards as KC
-    if not KC.not_comparable(question) and not KC.asks_kpi(question):
+    from . import kpitable as KT
+    table = KT.asks_table(question)
+    if not KC.not_comparable(question) and not KC.asks_kpi(question) and not table:
         return None
     try:
         names, symbols = await C.load(gw)
@@ -1341,11 +1389,28 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
         why = KC.not_ranked_card(question, n)          # a KPI each company prints on its own base is never ranked (registry: comparable)
         if why is not None:
             return passes_guard(why)
+        if table:                                      # M6 (B3, 22 Dec 2026): several companies of one industry, or an NSE group
+            t = await KT.kpi_table_card(conn, question, names, symbols)
+            if t is not None:
+                return passes_guard(t)
         if not KC.asks_kpi(question):
             return None
         return passes_guard(await KC.kpi_card(conn, question, names, symbols))
     except Exception as e:       # the registry tables missing on an older database: the ladder goes on
         log.warning("ask cards: the KPI card was not read (%s)", type(e).__name__)
+        return None
+
+
+async def profile_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """COM: one company's profile (what it does, from its published brief) or its revenue mix by segment or geography (from its own results
+    filings), ask/profilecards.py; never kept (a brief is republished, a new quarter is filed)."""
+    from . import profilecards as PC
+    if PC.asks_profile(question) is None:
+        return None
+    try:
+        return passes_guard(await PC.profile_card(gw, question))
+    except Exception as e:       # a route that does not answer: the ladder goes on
+        log.warning("ask cards: the profile card was not read (%s)", type(e).__name__)
         return None
 
 
@@ -1361,6 +1426,45 @@ def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[
         if any(_gkey(p) in names for p in ps):
             return k
     return None
+
+
+async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: Any = None) -> Optional[Dict[str, Any]]:
+    """A question naming no company, asked on a company's page, about figures FinLit holds only for a company (dividends, the 52-week range,
+    insider trades, institutions' holdings, the next results and record dates, the last call's words, the company's own KPIs), answered for the
+    page's company (ask/pagecards.py); never kept (the figures move)."""
+    from . import pagecards as PG
+    if not page_symbol or (PG.asks_page(question) is None and PG.asks_page_kpi(question) is None):
+        return None
+    try:
+        return passes_guard(await PG.page_card(gw, question, page_symbol, store))
+    except Exception as e:       # a route that does not answer: the ladder goes on
+        log.warning("ask cards: the page card was not read (%s)", type(e).__name__)
+        return None
+
+
+async def results_card(gw: Any, store: Any, question: str, page_symbol: Optional[str]) -> Optional[Dict[str, Any]]:
+    """A company's latest quarterly results (ask/resultscard.py): the figures beside a year earlier and the quarter before, and the results
+    filing's own words checked on their pages; never kept (the figures move)."""
+    from . import resultscard as RC
+    if not RC.asks_results(question):
+        return None
+    try:
+        return passes_guard(await RC.results_card(gw, store, question, page_symbol))
+    except Exception as e:       # a route that does not answer: the ladder goes on
+        log.warning("ask cards: the results card was not read (%s)", type(e).__name__)
+        return None
+
+
+async def value_card(gw: Any, question: str, page_symbol: Optional[str]) -> Optional[Dict[str, Any]]:
+    """A company's debt, one measure against its peers, or its P/E against its own past (ask/valuecards.py); never kept (the figures move)."""
+    from . import valuecards as V
+    if V.asks_value(question) is None:
+        return None
+    try:
+        return passes_guard(await V.value_card(gw, question, page_symbol))
+    except Exception as e:       # a route that does not answer: the ladder goes on
+        log.warning("ask cards: the value card was not read (%s)", type(e).__name__)
+        return None
 
 
 async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
@@ -1380,11 +1484,19 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = passes_guard(_calc_card(question))
     if card is None:
         card = glossary_card(question)
+    if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
+        card = await page_card(gw, question, page_symbol, store)
     if card is None:
         card = await live_card(gw, question)
+    if card is None:                          # B3 (22 Dec 2026): a company's latest quarterly results, figures and the filing's checked words
+        card = await results_card(gw, store, question, page_symbol)
+    if card is None:                          # B3 (22 Dec 2026): debt, one measure against peers, P/E against its own past (ask/valuecards.py)
+        card = await value_card(gw, question, page_symbol)
     if card is None:
         async with store.pool.acquire() as conn:
             card = await kpi_card(gw, conn, question)
+            if card is None:
+                card = await profile_card(gw, question)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
             if card is None:
                 card = await library_card(conn, question, levels)
     if fresh and card is not None and card.get("shared"):
