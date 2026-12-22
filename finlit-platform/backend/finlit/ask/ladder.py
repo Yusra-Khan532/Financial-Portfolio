@@ -360,6 +360,20 @@ def have_text(question: str, named: Sequence[str]) -> Tuple[str, List[Dict[str, 
     return "\n".join(lines), links
 
 
+def industry_doc(question: str) -> Optional[str]:
+    """The address of the one industry's FinLit Learn doc the question names (ownreports' industry words, deep report or not), or None (no
+    industry, or two, or no doc published). Pure: tested."""
+    from . import ownreports
+    from ..learn import tree
+    hit = ownreports.any_industry_of(question)
+    if not hit:
+        return None
+    d = tree.by_id().get(hit[0])
+    if not d or d.get("phase") != 1 or not d.get("slug"):
+        return None
+    return str(d["slug"])
+
+
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
     """Reads made now, without a model, when nothing usable was read yet: the companies named (their cards) and FinLit Learn's pieces on the
     question's words (keywords and FinLit's own vectors; no outside API). Within the time left; a read not done in time is left out."""
@@ -368,8 +382,14 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
     for s in list(dict.fromkeys(x.upper() for x in named if x))[:CARD_READS]:
         jobs.append(("get_company_card", {"symbol": s}, T.run(gw, "get_company_card", {"symbol": s})))
 
+    doc = None if named else industry_doc(question)
+
     async def pieces() -> Dict[str, Any]:
-        got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": QUOTE_POOL})
+        got = None
+        if doc:      # task #866: a question naming one industry reads that industry's own doc first (the open search ranked other docs first)
+            got = await gw.json("/api/learn/pieces", {"q": question[:200], "id": doc, "limit": QUOTE_POOL})
+        if not (got or {}).get("pieces"):
+            got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": QUOTE_POOL})
         return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:QUOTE_POOL]}}), "error": False}
     if len(question.strip()) >= 2 and hasattr(gw, "json"):
         jobs.append(("search_documents", {"query": question[:200]}, pieces()))
