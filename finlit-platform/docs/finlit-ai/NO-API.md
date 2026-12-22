@@ -214,6 +214,9 @@ data may go to one, never a member's data, exactly as for the offload runners.
   checked on that page again. It is never counted against the member's summaries and never stored, so a model's summary can still be written once a
   key is back; the page says no AI model wrote it and offers no "Write it again". A file with too little that checks out answers 422 `too_thin` with
   the reason (never 503). A summary already stored is still served first. Tests: `backend/tests/test_concall_local_summary_f3.py`.
+  Row 2 in local mode too: the Prism summary written from the card (`ask/prism_local.py`) was used only when no key was set at all; with a key and
+  the Prism summary in local mode (or `ai_outside` off) the member got the data list instead. It now gets the card's summary in both cases
+  (`backend/tests/test_prism_local_f3.py`).
 - **F4. Our own finding**: B1b (our question vector live, in one shared process sized to the 2 GB server), Perplexity dropped for passage vectors after the weekly test,
   B5 (our own re-ranker). Then no outside call is needed to find a piece.
 - **F5. Answers from quoted sentences**: for explain / why / what changed questions that answer cards do not cover, an answer built from the best
