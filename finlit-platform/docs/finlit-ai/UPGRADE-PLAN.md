@@ -89,6 +89,23 @@ own, but the work should not be compromised in any case." The server is upgraded
   run-alone turns (#1886, #1891), measured cache and worker trims. Task #898 (C2) holds the list and the routes.
 - Each route is measured before and after (memory, speed, quality) and switched on only at equal quality; jobs still run and complete daily.
 - Charts are drawn in the browser or at build time, never by a server image job.
+- **Post-launch: heavy compute out of the website process (MEM, task #912, 22 Dec 2026).** Measured 22 Dec on the live server (`/api/jobs/status`,
+  hostwatch and the hourly webMemory snapshot): with every MEM website fix live (dbc0e14), the website starts with none of numpy, pandas, scipy or
+  the AI SDKs (`heavy: []`, 1,442 modules, 408 MB RSS+swap at 10 min), and at 71 min it held 569 MB against 706 to 711 MB before the fixes at the
+  same uptime. Between 19:47 and 20:48 UTC a request loaded numpy and pandas (`heavy: [numpy, pandas]`, 1,874 modules). From then on they stay
+  for the life of the process. Measured locally, numpy+pandas+scipy+sklearn add 135 MB to a process. The container's limit is 500 MiB, and its
+  RAM+swap stood at 756 MB median at 3 to 4 h before the fixes. Website-reachable code that needs them: the equity portfolio engine
+  (`portfolio_page/inputs.py`, `metrics.py` with scipy's average-linkage clustering and LAPACK eigenvalues, `risk_sizes.py`: POST
+  `/api/portfolio/page`, `/risk`, `/score`), `pattern_engine.py` via `presets/patterns.py`, `forecast/*`, `advanced/stats.py`, `lab/*` and
+  `myinvest/api.py`. Not before launch: these are member features, and a pure-Python port of eigenvalues and clustering can't match float
+  for float. The design: the website keeps only request handling and pandas-free code. Each pandas computation becomes a pure function of
+  stored inputs, run in a short-lived worker (one process, at most one at a time, exits after N jobs or M idle seconds, so its memory goes
+  back to the server) or by the jobs container. It is requested through Redis the way the report queue works, with the answer cached by
+  input hash as today, and the website waits up to a set time, then shows "being prepared". Steps: (1) `webmem.watch_heavy` (22 Dec) names,
+  in the hourly snapshot (`heavyBy`), the route and FinLit module that first loads each heavy library, so the move starts with the paths
+  live traffic actually uses. (2) Move them one route per PR, with the engine's own tests unchanged and a same-numbers test on the moved
+  path. (3) Measure the website's plateau before and after each move, at the same uptime. Target: the website stays under its 500 MiB
+  limit without swap at 6 h.
 
 ## 5b. Timeline at continuous running (estimated 20 Dec 2026, 18:10 UTC; re-checked at each hourly check-in)
 Measured basis: 86 PRs merged on 20 Dec; a PR's CI takes 45-90 minutes; about 4-5 PRs merge an hour at most (the shared runners are the
