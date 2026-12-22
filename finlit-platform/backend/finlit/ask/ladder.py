@@ -261,6 +261,22 @@ def on_topic(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     return sorted([p for p in pieces if isinstance(p, dict)], key=lambda p: -hits(p))
 
 
+def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
+    """OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md W1, measured 22 Dec 2026: 330 of 549 no-model piece lists held no piece on the question's
+    own words): the pieces carrying at least half of the question's own words (the same rule the drill measures, drill.on_topic), in their
+    order. A question with no words of its own (or none given) keeps every piece. Pure: tested."""
+    rows = [p for p in pieces if isinstance(p, dict)]
+    words = {w for w in _WORD.findall((question or "").lower()) if w not in _COMMON}
+    if not words:
+        return rows
+    need = (len(words) + 1) // 2
+
+    def hits(p: Dict[str, Any]) -> int:
+        body = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''} {p.get('text') or ''}".lower()
+        return sum(1 for w in words if w in body)
+    return [p for p in rows if hits(p) >= need]
+
+
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
     """FinLit Learn pieces (doc, heading, as_of, text, cite, link) as plain lines with their cite, the most on-topic first. Pure: tested."""
     out: List[str] = []
@@ -293,7 +309,9 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
         elif name == "search_documents" and isinstance(data.get("learn"), list):
-            got = piece_lines(data["learn"], question or str((args or {}).get("query") or ""))
+            # OWN-AI (NO-KEY-READINESS.md W1): only the pieces on the question's subject; with none, no Learn lines (the next rung says what
+            # FinLit has). Asked without a question (a withdrawn or timed-out written answer), every piece read is kept, as before.
+            got = piece_lines(relevant(data["learn"], question), question or str((args or {}).get("query") or ""))
             if got:
                 lines += ([""] if lines else []) + ["From FinLit Learn:"] + got
                 used.append((name, args))
@@ -339,7 +357,20 @@ def describe_only(lines: List[str]) -> List[str]:
     return [x for x in lines if not x.strip() or not reads_like_advice(x)]
 
 
-def have_text(question: str, named: Sequence[str]) -> Tuple[str, List[Dict[str, str]]]:
+def asked_about(question: str) -> str:
+    """OWN-AI: what was asked about, named in "what FinLit has" (the question itself, trimmed), so the reply says what it has no figure for
+    and never reads as an answer on another subject. Pure: tested."""
+    q = " ".join((question or "").split())
+    if not q:
+        return ""
+    return f' on "{q[:157] + "…" if len(q) > 160 else q}"'
+
+
+HAVE_AGAIN = "Ask again in a few minutes for a full written answer, or ask about one company, one figure or one period."
+HAVE_NARROW = "Ask about one company, one figure or one period, and FinLit answers from the figures it holds."
+
+
+def have_text(question: str, named: Sequence[str], written: bool = True) -> Tuple[str, List[Dict[str, str]]]:
     """Rung 4, "what FinLit has on this": says plainly that FinLit holds no figure that answers it, why that can be, and the FinLit pages
     with the nearest figures (the companies named, the pages the question's words point to, Learn). Never empty. Pure: tested."""
     from . import site_pages
@@ -352,10 +383,13 @@ def have_text(question: str, named: Sequence[str]) -> Tuple[str, List[Dict[str, 
             links.append({"to": to, "label": p.title})
     if not any(x["to"].startswith("/learn") for x in links):
         links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
-    lines = [f"{HAVE_INTRO}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. Nothing is guessed. "
+    lines = [f"{HAVE_INTRO}{asked_about(question)}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
+             "Nothing is guessed. "
              "The nearest figures FinLit has are on these pages:"]
     lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
-    lines.append("Ask again in a few minutes for a full written answer, or ask about one company, one figure or one period.")
+    # OWN-AI: "a full written answer in a few minutes" only when one can come (an engine failed for now); with no model (no key, local
+    # mode, a plan without written answers) it never would, so the reply does not promise it
+    lines.append(HAVE_AGAIN if written else HAVE_NARROW)
     return "\n".join(lines), links
 
 
@@ -443,5 +477,5 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             return {"rung": "data", "text": "\n".join(head + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
-    text, links = have_text(question, who)
+    text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
     return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}
