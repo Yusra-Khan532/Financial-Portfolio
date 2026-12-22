@@ -9,7 +9,8 @@ import { useAuth } from "./auth";
 
 export type AskAllowance = { limit: number; used: number; left: number; resets: string };
 /** `summary` (task #228): the AI summaries of the FinLit Prism card, 10 a month on Silver and Gold, counted apart from the questions. */
-export type AskQuota = { enabled: boolean; signedIn: boolean; plan?: string; limit?: number; used?: number; left?: number; resets?: string; summary?: AskAllowance };
+/** enabled: a model writes the answers; answers: FinLit answers a typed question at all (with no outside key, from its own data: OWN-AI PR0); mode: which */
+export type AskQuota = { enabled: boolean; answers?: boolean; mode?: "written" | "local"; signedIn: boolean; plan?: string; limit?: number; used?: number; left?: number; resets?: string; summary?: AskAllowance };
 /** `figures` (task #349 PR 5): on an answer, the "figures read" summary its `done` event gave; sent back so a follow-up keeps those figures. */
 export type AskTurn = { role: "user" | "assistant"; content: string; figures?: string };
 export type AskEvent =

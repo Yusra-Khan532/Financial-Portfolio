@@ -1,6 +1,6 @@
 # A3: the order of the 227 deep reports
 
-Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/api/screener/universe (prices of 2026-12-18) and FinLit's classification table (learn/groups.py). The odd ranks are one A3 session's queue, the even ranks the other's (FinLit AI plan, A3); `deep` marks a doc whose deep report is in `backend/finlit/learn/data/deep/`. The order is fixed on the day it was made so the two queues never overlap; re-running it later moves the ranks with prices.
+Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/api/screener/universe (prices of 2026-12-18) and FinLit's classification table (learn/groups.py). The odd ranks are one A3 session's queue, the even ranks the other's (FinLit AI plan, A3); `deep` marks a doc whose deep report is in `backend/finlit/learn/data/deep/`, and `redirect` a sub-industry whose page redirects to its industry, whose report covers it (never written on its own). The order is fixed on the day it was made so the two queues never overlap; re-running it later moves the ranks with prices.
 
 | Rank | Queue | Doc | Name | Level | Companies | Value (₹ Cr) | Status |
 |---|---|---|---|---|---|---|---|
@@ -63,9 +63,9 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 57 | odd | `A-I-construction--construction` | Construction | industry | 180 | 9,17,821 | deep |
 | 58 | even | `A-S-construction` | Construction | sector | 180 | 9,17,821 | deep |
 | 59 | odd | `A-I-construction-materials--cement-cement-products` | Cement & Cement Products | industry | 46 | 9,17,531 | deep |
-| 60 | even | `A-B-construction-materials--cement-cement-products--cement-cement-products` | Cement & Cement Products | sub | 45 | 9,17,458 |  |
+| 60 | even | `A-B-construction-materials--cement-cement-products--cement-cement-products` | Cement & Cement Products | sub | 45 | 9,17,458 | redirect |
 | 61 | odd | `A-B-construction--construction--civil-construction` | Civil Construction | sub | 176 | 9,13,439 | deep |
-| 62 | even | `A-B-capital-goods--aerospace-defense--aerospace-defense` | Aerospace & Defense | sub | 29 | 9,09,441 |  |
+| 62 | even | `A-B-capital-goods--aerospace-defense--aerospace-defense` | Aerospace & Defense | sub | 29 | 9,09,441 | redirect |
 | 63 | odd | `A-B-power--power--power-generation` | Power Generation | sub | 33 | 9,03,318 | deep |
 | 64 | even | `A-I-fast-moving-consumer-goods--diversified-fmcg` | Diversified FMCG | industry | 5 | 8,90,749 | deep |
 | 65 | odd | `A-B-fast-moving-consumer-goods--diversified-fmcg--diversified-fmcg` | Diversified FMCG | sub | 4 | 8,90,532 | deep |
@@ -108,7 +108,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 102 | even | `A-B-metals-mining--metals-minerals-trading--trading-minerals` | Trading - Minerals | sub | 4 | 3,29,019 | deep |
 | 103 | odd | `A-I-capital-goods--agricultural-commercial-construction-vehicles` | Agricultural, Commercial & Construction Vehicles | industry | 16 | 3,27,059 | deep |
 | 104 | even | `A-I-textiles--textiles-apparels` | Textiles & Apparels | industry | 369 | 3,23,181 | deep |
-| 105 | odd | `A-S-textiles` | Textiles | sector | 369 | 3,23,181 || deep |
+| 105 | odd | `A-S-textiles` | Textiles | sector | 369 | 3,23,181 | deep |
 | 106 | even | `A-I-chemicals--fertilizers-agrochemicals` | Fertilizers & Agrochemicals | industry | 64 | 3,15,081 | deep |
 | 107 | odd | `A-B-capital-goods--electrical-equipment--other-electrical-equipment` | Other Electrical Equipment | sub | 81 | 3,04,438 || deep |
 | 108 | even | `A-B-consumer-services--leisure-services--hotels-resorts` | Hotels & Resorts | sub | 76 | 3,02,170 | deep |
@@ -127,7 +127,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 121 | odd | `A-B-services--transport-services--airline` | Airline | sub | 4 | 2,14,715 || deep |
 | 122 | even | `A-I-financial-services--financial-technology` | Financial Technology (Fintech) | industry | 15 | 2,11,971 | deep |
 | 123 | odd | `A-B-textiles--textiles-apparels--other-textile-products` | Other Textile Products | sub | 283 | 2,11,604 || deep |
-| 124 | even | `A-B-financial-services--financial-technology--financial-technology` | Financial Technology (Fintech) | sub | 14 | 2,08,422 |  |
+| 124 | even | `A-B-financial-services--financial-technology--financial-technology` | Financial Technology (Fintech) | sub | 14 | 2,08,422 | redirect |
 | 125 | odd | `A-B-financial-services--finance--housing-finance-company` | Housing Finance Company | sub | 20 | 2,04,771 || deep |
 | 126 | even | `A-B-capital-goods--industrial-products--cables-electricals` | Cables - Electricals | sub | 26 | 2,04,319 | deep |
 | 127 | odd | `A-B-fast-moving-consumer-goods--agricultural-food-other-products--edible-oil` | Edible Oil | sub | 40 | 1,90,800 || deep |
@@ -155,7 +155,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 149 | odd | `A-B-information-technology--it-software--software-products` | Software Products | sub | 53 | 1,12,460 || deep |
 | 150 | even | `A-B-financial-services--banks--other-bank` | Other Bank | sub | 9 | 1,04,843 | deep |
 | 151 | odd | `A-B-textiles--textiles-apparels--garments-apparels` | Garments & Apparels | sub | 66 | 1,03,243 || deep |
-| 152 | even | `A-B-metals-mining--diversified-metals--diversified-metals` | Diversified Metals | sub | 5 | 1,02,254 |  |
+| 152 | even | `A-B-metals-mining--diversified-metals--diversified-metals` | Diversified Metals | sub | 5 | 1,02,254 | redirect |
 | 153 | odd | `A-I-metals-mining--diversified-metals` | Diversified Metals | industry | 5 | 1,02,254 || deep |
 | 154 | even | `A-B-consumer-services--retailing--internet-catalogue-retail` | Internet & Catalogue Retail | sub | 10 | 1,00,190 | deep |
 | 155 | odd | `A-B-services--transport-infrastructure--airport-airport-services` | Airport & Airport services | sub | 2 | 99,156 || deep |
@@ -163,13 +163,13 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 157 | odd | `A-M-diversified` | Diversified | macro | 19 | 97,567 || deep |
 | 158 | even | `A-S-diversified` | Diversified | sector | 19 | 97,567 | deep |
 | 159 | odd | `A-B-consumer-services--leisure-services--tour-travel-related-services` | Tour, Travel Related Services | sub | 23 | 90,541 || deep |
-| 160 | even | `A-B-diversified--diversified--diversified` | Diversified | sub | 16 | 89,698 |  |
+| 160 | even | `A-B-diversified--diversified--diversified` | Diversified | sub | 16 | 89,698 | redirect |
 | 161 | odd | `A-B-healthcare--healthcare-services--healthcare-service-provider` | Healthcare Service Provider | sub | 38 | 87,504 || deep |
 | 162 | even | `A-B-consumer-services--leisure-services--restaurants` | Restaurants | sub | 16 | 85,677 | deep |
 | 163 | odd | `A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries` | Depositories, Clearing Houses and Other Intermediaries | sub | 4 | 80,459 || deep |
 | 164 | even | `A-B-fast-moving-consumer-goods--food-products--dairy-products` | Dairy Products | sub | 17 | 79,107 | deep |
 | 165 | odd | `A-B-capital-goods--industrial-products--abrasives-bearings` | Abrasives & Bearings | sub | 8 | 78,601 | deep |
-| 166 | even | `A-B-telecommunication--telecom-equipment-accessories--telecom-equipment-accessories` | Telecom - Equipment & Accessories | sub | 17 | 74,276 |  |
+| 166 | even | `A-B-telecommunication--telecom-equipment-accessories--telecom-equipment-accessories` | Telecom - Equipment & Accessories | sub | 17 | 74,276 | redirect |
 | 167 | odd | `A-I-telecommunication--telecom-equipment-accessories` | Telecom - Equipment & Accessories | industry | 17 | 74,276 | deep |
 | 168 | even | `A-B-financial-services--finance--other-financial-services` | Other Financial Services | sub | 133 | 68,753 | deep |
 | 169 | odd | `A-B-capital-goods--industrial-products--castings-forgings` | Castings & Forgings | sub | 28 | 67,332 | deep |
@@ -203,7 +203,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 197 | odd | `A-B-chemicals--chemicals-petrochemicals--petrochemicals` | Petrochemicals | sub | 15 | 31,887 | deep |
 | 198 | even | `A-B-consumer-durables--consumer-durables--plywood-boards-laminates` | Plywood Boards/ Laminates | sub | 16 | 31,620 | deep |
 | 199 | odd | `A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors` | Tractors | sub | 4 | 30,431 | deep |
-| 200 | even | `A-B-fast-moving-consumer-goods--cigarettes-tobacco-products--cigarettes-tobacco-products` | Cigarettes & Tobacco Products | sub | 7 | 29,717 |  |
+| 200 | even | `A-B-fast-moving-consumer-goods--cigarettes-tobacco-products--cigarettes-tobacco-products` | Cigarettes & Tobacco Products | sub | 7 | 29,717 | redirect |
 | 201 | odd | `A-I-fast-moving-consumer-goods--cigarettes-tobacco-products` | Cigarettes & Tobacco Products | industry | 7 | 29,717 | deep |
 | 202 | even | `A-B-consumer-durables--consumer-durables--ceramics` | Ceramics | sub | 12 | 27,005 | deep |
 | 203 | odd | `A-I-forest-materials--paper-forest-jute-products` | Paper, Forest & Jute Products | industry | 63 | 24,781 | deep |
@@ -222,7 +222,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 216 | even | `A-B-media-entertainment-publication--entertainment--digital-entertainment` | Digital Entertainment | sub | 4 | 15,615 | deep |
 | 217 | odd | `A-I-construction-materials--other-construction-materials` | Other Construction Materials | industry | 26 | 13,777 | deep |
 | 218 | even | `A-I-media-entertainment-publication--media` | Media | industry | 44 | 13,507 | deep |
-| 219 | odd | `A-B-construction-materials--other-construction-materials--other-construction-materials` | Other Construction Materials | sub | 25 | 12,899 |  |
+| 219 | odd | `A-B-construction-materials--other-construction-materials--other-construction-materials` | Other Construction Materials | sub | 25 | 12,899 | redirect |
 | 220 | even | `A-B-telecommunication--telecom-services--other-telecom-services` | Other Telecom Services | sub | 9 | 12,732 | deep |
 | 221 | odd | `A-B-metals-mining--ferrous-metals--ferro-silica-manganese` | Ferro & Silica Manganese | sub | 13 | 9,224 | deep |
 | 222 | even | `A-B-consumer-services--leisure-services--amusement-parks-other-recreation` | Amusement Parks/ Other Recreation | sub | 9 | 8,143 | deep |
@@ -230,7 +230,7 @@ Made by `backend/scripts/deep_report_rank.py` from https://finlitventures.com/ap
 | 224 | even | `A-B-consumer-durables--consumer-durables--granites-marbles` | Granites & Marbles | sub | 10 | 6,353 | deep |
 | 225 | odd | `A-B-fast-moving-consumer-goods--food-products--meat-products-including-poultry` | Meat Products including Poultry | sub | 6 | 5,462 | deep |
 | 226 | even | `A-I-media-entertainment-publication--printing-publication` | Printing & Publication | industry | 11 | 4,759 | deep |
-| 227 | odd | `A-B-media-entertainment-publication--printing-publication--printing-publication` | Printing & Publication | sub | 9 | 1,185 |  |
+| 227 | odd | `A-B-media-entertainment-publication--printing-publication--printing-publication` | Printing & Publication | sub | 9 | 1,185 | redirect |
 
 ## A3-extra: the NSE groups with no Full report yet (task #862, 20 Dec 2026)
 
@@ -238,7 +238,7 @@ Why: the 227 above are the family-A Learn docs that have a Full report. FinLit's
 and 2 industries) with a Quick view only, so no deep report was ever planned for them; the public comparison of 20 Dec 2026 showed reports on 37 of
 them elsewhere (Coal, Packaging, Railway Wagons, Waste Management, Power Trading, Pharmacy Retail and others). They are ranked here the same way (the
 companies `learn/groups.py` places in each, market values from /api/screener/universe of 2026-12-20, made by `backend/scripts/deep_report_rank.py`
-with `rank(..., extra=True)`), as ranks 228 and up. Queue `auto`: the pipeline's (A3-auto, `docs/finlit-ai/A3-AUTO.md`), never an A3 session's. A
+with `rank(..., extra=True)`), as ranks 228 and up. Queue `auto`: the pipeline's (A3-auto, `docs/finlit-ai/A3-AUTO.md`), never an A3 session's. Since 21 Dec 2026, 22:08 UTC (the coordinator) every rank here is hand-written by a named session instead: 228-245 A3-even-2, 246-263 data-even, 264-273 A3-odd-2 and 274-282 A12b (`finlit/learn/autowrite/queue.py` SESSION_HOLDS), so the pipeline skips them; the Queue column stays `auto`. A
 deep report for one of them also gives the doc its Full report.
 
 | Rank | Queue | Doc | Name | Level | Companies | Value (₹ Cr) | Status |
@@ -247,7 +247,7 @@ deep report for one of them also gives the doc its Full report.
 | 229 | auto | `A-B-oil-gas-consumable-fuels--consumable-fuels--coal` | Coal | sub | 4 | 2,55,591 | deep |
 | 230 | auto | `A-B-capital-goods--industrial-products--packaging` | Packaging | sub | 102 | 52,346 | deep |
 | 231 | auto | `A-B-capital-goods--industrial-products--aluminium-copper-zinc-products` | Aluminium, Copper & Zinc Products | sub | 25 | 25,208 |  |
-| 232 | auto | `A-B-utilities--other-utilities--water-supply-management` | Water Supply & Management | sub | 9 | 22,128 |  |
+| 232 | auto | `A-B-utilities--other-utilities--water-supply-management` | Water Supply & Management | sub | 9 | 22,128 | deep |
 | 233 | auto | `A-B-metals-mining--metals-minerals-trading--trading-metals` | Trading - Metals | sub | 10 | 21,455 |  |
 | 234 | auto | `A-B-chemicals--chemicals-petrochemicals--dyes-and-pigments` | Dyes And Pigments | sub | 18 | 20,296 | deep |
 | 235 | auto | `A-B-capital-goods--industrial-manufacturing--railway-wagons` | Railway Wagons | sub | 3 | 18,792 |  |
@@ -261,24 +261,24 @@ deep report for one of them also gives the doc its Full report.
 | 243 | auto | `A-B-metals-mining--non-ferrous-metals--precious-metals` | Precious Metals | sub | 3 | 10,598 |  |
 | 244 | auto | `A-B-capital-goods--industrial-products--rubber` | Rubber | sub | 15 | 9,641 | deep |
 | 245 | auto | `A-B-financial-services--capital-markets--ratings` | Ratings | sub | 2 | 9,310 |  |
-| 246 | auto | `A-B-capital-goods--industrial-products--glass-industrial` | Glass - Industrial | sub | 6 | 7,906 |  |
-| 247 | auto | `A-B-textiles--textiles-apparels--trading-textile-products` | Trading - Textile Products | sub | 10 | 7,343 |  |
-| 248 | auto | `A-B-consumer-services--other-consumer-services--other-consumer-services` | Other Consumer Services | sub | 12 | 6,795 |  |
-| 249 | auto | `A-B-consumer-durables--consumer-durables--leather-and-leather-products` | Leather And Leather Products | sub | 11 | 6,746 |  |
-| 250 | auto | `A-B-oil-gas-consumable-fuels--oil--oil-equipment-services` | Oil Equipment & Services | sub | 8 | 6,242 |  |
-| 251 | auto | `A-B-metals-mining--ferrous-metals--pig-iron` | Pig Iron | sub | 1 | 6,132 |  |
+| 246 | auto | `A-B-capital-goods--industrial-products--glass-industrial` | Glass - Industrial | sub | 6 | 7,906 | deep |
+| 247 | auto | `A-B-textiles--textiles-apparels--trading-textile-products` | Trading - Textile Products | sub | 10 | 7,343 | deep |
+| 248 | auto | `A-B-consumer-services--other-consumer-services--other-consumer-services` | Other Consumer Services | sub | 12 | 6,795 | deep |
+| 249 | auto | `A-B-consumer-durables--consumer-durables--leather-and-leather-products` | Leather And Leather Products | sub | 11 | 6,746 | deep |
+| 250 | auto | `A-B-oil-gas-consumable-fuels--oil--oil-equipment-services` | Oil Equipment & Services | sub | 8 | 6,242 | deep |
+| 251 | auto | `A-B-metals-mining--ferrous-metals--pig-iron` | Pig Iron | sub | 1 | 6,132 | deep |
 | 252 | auto | `A-B-media-entertainment-publication--media--print-media` | Print Media | sub | 7 | 5,946 |  |
 | 253 | auto | `A-B-services--commercial-services-supplies--consulting-services` | Consulting Services | sub | 35 | 5,400 |  |
 | 254 | auto | `A-B-media-entertainment-publication--media--advertising-media-agencies` | Advertising & Media Agencies | sub | 28 | 4,638 |  |
 | 255 | auto | `A-B-power--power--power-trading` | Power Trading | sub | 1 | 3,964 |  |
 | 256 | auto | `A-B-oil-gas-consumable-fuels--oil--offshore-support-solution-drilling` | Offshore Support Solution Drilling | sub | 5 | 3,934 |  |
 | 257 | auto | `A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity` | Road Assets–Toll, Annuity, Hybrid- Annuity | sub | 7 | 3,093 |  |
-| 258 | auto | `A-B-chemicals--chemicals-petrochemicals--trading-chemicals` | Trading - Chemicals | sub | 14 | 3,088 |  |
-| 259 | auto | `A-B-automobile-and-auto-components--automobiles--auto-dealer` | Auto Dealer | sub | 7 | 3,071 |  |
-| 260 | auto | `A-B-financial-services--capital-markets--other-capital-market-related-services` | Other Capital Market related Services | sub | 5 | 2,700 |  |
-| 261 | auto | `A-B-fast-moving-consumer-goods--food-products--seafood` | Seafood | sub | 10 | 2,694 |  |
+| 258 | auto | `A-B-chemicals--chemicals-petrochemicals--trading-chemicals` | Trading - Chemicals | sub | 14 | 3,088 | deep |
+| 259 | auto | `A-B-automobile-and-auto-components--automobiles--auto-dealer` | Auto Dealer | sub | 7 | 3,071 | deep |
+| 260 | auto | `A-B-financial-services--capital-markets--other-capital-market-related-services` | Other Capital Market related Services | sub | 5 | 2,700 | deep |
+| 261 | auto | `A-B-fast-moving-consumer-goods--food-products--seafood` | Seafood | sub | 10 | 2,694 | deep |
 | 262 | auto | `A-B-consumer-durables--consumer-durables--diversified-consumer-products` | Diversified consumer products | sub | 3 | 2,293 |  |
-| 263 | auto | `A-B-financial-services--insurance--insurance-distributors` | Insurance Distributors | sub | 1 | 1,834 |  |
+| 263 | auto | `A-B-financial-services--insurance--insurance-distributors` | Insurance Distributors | sub | 1 | 1,834 | deep |
 | 264 | auto | `A-B-forest-materials--paper-forest-jute-products--jute-jute-products` | Jute & Jute Products | sub | 5 | 1,686 |  |
 | 265 | auto | `A-B-services--transport-services--road-transport` | Road Transport | sub | 12 | 1,649 |  |
 | 266 | auto | `A-B-consumer-durables--consumer-durables--glass-consumer` | Glass - Consumer | sub | 1 | 1,643 |  |
