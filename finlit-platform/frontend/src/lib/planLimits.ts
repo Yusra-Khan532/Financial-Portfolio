@@ -14,3 +14,16 @@ export function watchlistsShown(plan: PlanKey | null | undefined, server: { watc
   const lists = p ? p.watchlists : server.watchlist_lists, stocks = p ? p.watchlistStocks : server.watchlist_symbols;
   return { lists: lists.toLocaleString("en-IN"), stocks: stocks.toLocaleString("en-IN") };
 }
+
+/** Task #875 (the owner, 22 Dec 2026: Gold 500, Platinum 1000): a plan's FinLit AI written answers a month as the pages write them ("1,000"). */
+export function aiQuestionsText(plan: PlanKey): string {
+  return PLAN_LIMITS[plan].aiQuestions.toLocaleString("en-IN");
+}
+
+/** The account page's FinLit AI line for a plan: its written answers a month, "Not in this plan" where it has none (Free, Mutual Fund + ETF,
+ *  Equity Portfolio), or null (no line) when the plan is not known. Pure: tested. */
+export function aiQuestionsShown(plan: PlanKey | null | undefined): string | null {
+  const p = plan ? PLAN_LIMITS[plan] : undefined;
+  if (!p) return null;
+  return p.aiQuestions ? aiQuestionsText(plan as PlanKey) : "Not in this plan";
+}

@@ -21,7 +21,7 @@ describe("the plans table says the limits the backend enforces", () => {
   });
 
   it("FinLit AI: questions a month per plan; none on Free and the one-area plans (task #621, enforced as 0 since #875)", () => {
-    expect(find("FinLit AI").v).toEqual(ORDER.map((k) => (L[k].aiQuestions ? `${L[k].aiQuestions} questions a month` : "N")));
+    expect(find("FinLit AI").v).toEqual(ORDER.map((k) => (L[k].aiQuestions ? `${n(L[k].aiQuestions)} questions a month` : "N")));
     expect([L.free.aiQuestions, L.mfetf.aiQuestions, L.equity.aiQuestions]).toEqual([0, 0, 0]);
   });
 
@@ -31,17 +31,20 @@ describe("the plans table says the limits the backend enforces", () => {
       + `${L.gold.watchlists} lists and ${n(L.gold.watchlistStocks)} stocks on Gold and Platinum`);
     const extras = Object.fromEntries(COMBINED.extras as [string, string][]);
     expect(extras["Watchlists"]).toBe(`${L.combined.watchlists} lists, ${n(L.combined.watchlistStocks)} stocks in all`);
-    expect(extras["FinLit AI"]).toBe(`${L.combined.aiQuestions} questions a month`);
+    expect(extras["FinLit AI"]).toBe(`${n(L.combined.aiQuestions)} questions a month`);
+    const ai = AREAS.flatMap((a: { tools: unknown[][] }) => a.tools).find((t: unknown[]) => t[0] === "ai")! as unknown[];
+    expect((ai[9] as string[][]).find((f) => f[2] === "clock")).toEqual([`${n(L.gold.aiQuestions)} a month`, `${n(L.platinum.aiQuestions)} on Platinum`, "clock"]);
   });
 
   it("the file is the backend's export, and Mutual Fund + ETF has no watchlist", () => {
     expect(limits.source).toMatch(/entitlements\.py/);
     expect(L.mfetf.watchlists).toBe(0);
-    expect(L.platinum.aiQuestions).toBe(300);
+    // the owner, 22 Dec 2026: Gold 500 and Platinum 1000 written answers a month (were 100 and 300); Combined 60; none on the others
+    expect(ORDER.map((k) => L[k].aiQuestions)).toEqual([0, 0, 0, 500, 1000, 60]);
   });
 });
 
-import { watchlistsShown } from "../lib/planLimits";
+import { aiQuestionsShown, aiQuestionsText, watchlistsShown } from "../lib/planLimits";
 
 describe("the account page's watchlist line follows the same source", () => {
   it("shows the enforced lists and stocks, and says plainly when the plan has none", () => {
@@ -50,5 +53,20 @@ describe("the account page's watchlist line follows the same source", () => {
     expect(watchlistsShown("platinum", { watchlist_lists: 50, watchlist_symbols: 1000 })).toEqual({ lists: "50", stocks: "1,000" });
     expect(watchlistsShown("combined", server)).toEqual({ lists: "3", stocks: "30" });
     expect(watchlistsShown(null, server)).toEqual({ lists: "3", stocks: "30" });
+  });
+});
+
+describe("the plans page, the account page and the enforced quota say the same FinLit AI figure for every plan (the owner's 22 Dec figures)", () => {
+  // planLimits.json is the backend's enforced quota (backend/tests/test_plan_limits_875.py: quota.allowance for every plan equals the file)
+  it("every plan: the plans table cell, the account page line and the file", () => {
+    const row = find("FinLit AI").v;
+    ORDER.forEach((k, i) => {
+      const q = L[k].aiQuestions;
+      expect(row[i]).toBe(q ? `${n(q)} questions a month` : "N");
+      expect(aiQuestionsShown(k)).toBe(q ? n(q) : "Not in this plan");
+      if (q) expect(aiQuestionsText(k)).toBe(n(q));
+    });
+    expect([aiQuestionsShown("gold"), aiQuestionsShown("platinum"), aiQuestionsShown("combined")]).toEqual(["500", "1,000", "60"]);
+    expect(aiQuestionsShown(null)).toBeNull();
   });
 });

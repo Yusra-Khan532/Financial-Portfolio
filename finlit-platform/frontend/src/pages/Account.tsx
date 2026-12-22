@@ -8,7 +8,7 @@ import { offerPriceText, planIncludes, planOffers } from "../lib/planOffer";
 import { SHOW_PRICES } from "../lib/config";
 import { planName, plansFromText } from "../lib/planNames";
 import { PLAN_FOR_WATCHLIST } from "../lib/planGates";
-import { watchlistsShown } from "../lib/planLimits";
+import { aiQuestionsShown, watchlistsShown } from "../lib/planLimits";
 import { useUI } from "../lib/ui";
 import { PALETTES, PALETTE_IDS } from "../lib/palettes";
 import { prefs, usePrefs } from "../lib/prefs";
@@ -232,7 +232,7 @@ function PlanTab() {
     <section className="card acct-c">
       <h2>Your plan: {planName(planKey)}</h2>
       <p className="muted">Payments are not live yet: ask for a plan below and the FinLit team switches it on for your account and confirms by email. {SHOW_PRICES ? "Prices are yearly, before GST" : "Paid plans are launching soon; their prices are announced when they launch"}{/* task #553: the site's one price switch */}; <Link to="/plans">see what each plan includes</Link>.</p>
-      <ul className="lim"><li>Watchlists <b>{watchlistsShown(planKey, limits).lists}</b></li><li>Stocks across your watchlists <b>{watchlistsShown(planKey, limits).stocks}</b></li><li>Saved screens <b>{limits.screens}</b></li><li>Companies to compare <b>{limits.compare}</b></li></ul>
+      <ul className="lim"><li>Watchlists <b>{watchlistsShown(planKey, limits).lists}</b></li><li>Stocks across your watchlists <b>{watchlistsShown(planKey, limits).stocks}</b></li><li>Saved screens <b>{limits.screens}</b></li><li>Companies to compare <b>{limits.compare}</b></li>{aiQuestionsShown(planKey) !== null && <li>FinLit AI written answers a month <b>{aiQuestionsShown(planKey)}</b></li>}</ul>
       <div className="pgrid2">
         {offers.map((o) => (
           <div key={o.key} className={"plan2" + (planKey === o.key ? " cur" : "") + (want === o.key ? " want" : "")}>

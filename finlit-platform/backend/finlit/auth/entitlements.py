@@ -88,17 +88,19 @@ PEER_RETIRED = ("overall", "band")
 LIMITS = {
     "basic": {"watchlist_lists": 0, "watchlist_symbols": 0, "screens": 3, "baskets": 3, "compare": 2, "holdings": 0, "mf_holdings": 0, "etf_holdings": 0, "earnings_calls_per_month": 0, "ai_questions_per_month": 0, "ai_summaries_per_month": 0},
     "silver": {"watchlist_lists": 3, "watchlist_symbols": 30, "screens": 20, "baskets": 20, "compare": 2, "holdings": 30, "mf_holdings": 30, "etf_holdings": 15, "earnings_calls_per_month": 0, "ai_questions_per_month": 50, "ai_summaries_per_month": 10},
-    "gold": {"watchlist_lists": 50, "watchlist_symbols": 1000, "screens": 100, "baskets": 100, "compare": 4, "holdings": 500, "mf_holdings": 500, "etf_holdings": 15, "earnings_calls_per_month": 5, "ai_questions_per_month": 100, "ai_summaries_per_month": 10},
+    "gold": {"watchlist_lists": 50, "watchlist_symbols": 1000, "screens": 100, "baskets": 100, "compare": 4, "holdings": 500, "mf_holdings": 500, "etf_holdings": 15, "earnings_calls_per_month": 5, "ai_questions_per_month": 500, "ai_summaries_per_month": 10},
 }
 
 # Task #565 (6 Dec 2026): FinLit AI's written answers a month follow the plan itself, as the Plans page states them (landing goliveData PLANS, the
-# "FinLit AI" row: Combined 60, Gold 100, Platinum 300). LIMITS is by access tier, and Platinum opens the Gold tier and Combined the Silver one,
-# so a Platinum member was given Gold's 100 and a Combined member Silver's 50. A plan listed here overrides its tier's figure; every other plan
+# "FinLit AI" row: Combined 60, Gold 100, Platinum 300 then; Gold 500 and Platinum 1000 since 22 Dec). LIMITS is by access tier, and Platinum opens the Gold tier and Combined the Silver one,
+# so a Platinum member was given Gold's figure and a Combined member Silver's 50. A plan listed here overrides its tier's figure; every other plan
 # keeps its tier's (the one-area plans keep Silver's 50: the Plans page lists no FinLit AI for them, which is the team's call, not changed here).
 # Task #875 (22 Dec 2026, the coordinator, keeping the team's task #621 decision): FinLit AI's written answers are for Gold, Platinum and the combined
 # plan, not Free or the one-area plans; the one-area plans (Mutual Fund + ETF, Equity Portfolio) were allowed Silver's 50 that the app never
 # offered, so they now enforce 0, like Free: they keep everything a Free member gets (answer cards without a model, the data answer).
-AI_QUESTIONS_BY_PLAN = {"mfetf": 0, "equity": 0, "combined": 60, "gold": 100, "platinum": 300}
+# The owner (22 Dec 2026, task #875, through the coordinator): Gold 500 and Platinum 1000 written answers a month (were 100 and 300); Combined stays
+# 60 and Free and the one-area plans 0. The Gold tier's own figure (LIMITS["gold"], read by a context with no plan key) is Gold's 500.
+AI_QUESTIONS_BY_PLAN = {"mfetf": 0, "equity": 0, "combined": 60, "gold": 500, "platinum": 1000}
 
 # Task #875 (22 Dec 2026, the coordinator's decisions): the figures members see on the plans table and the account page are the ones enforced
 # here, exported to the frontend (frontend/src/landing/planLimits.json, written by scripts/export_plan_limits.py; a test keeps the two equal).

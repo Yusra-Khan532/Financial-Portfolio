@@ -148,6 +148,14 @@ FinLit AI's summary has no scores.
 
 - A question is taken from the allowance when its answer starts; if nothing could be written (provider down, busy, too slow, declined), it is given back
   and, since task #771, the member is answered from FinLit's own data instead (below).
+- Written answers a month (the owner, 22 Dec 2026, task #875): Combined 60, Gold 500, Platinum 1000; Free, Mutual Fund + ETF and Equity Portfolio
+  none (task #621). An administrator counts as Platinum unless previewing a plan. One source: `auth/entitlements.AI_QUESTIONS_BY_PLAN`, exported to
+  `frontend/src/landing/planLimits.json` (`scripts/export_plan_limits.py`), read by the plans page, the account page and the panel's plan note;
+  `tests/test_plan_limits_875.py` checks the quota, the file and the plans page agree for every plan.
+- Counted once (task #875, `ask/repeat.py`): an answer cut before its end (Stop, a closed panel, a dropped connection, a deploy) stays counted once,
+  and asking it again in the same chat within ten minutes ("Ask again") is not counted again; the same question sent twice at once is counted
+  once; an answer that calls the model several times is one question. An answer where time ran out before any written word (only what FinLit
+  read) is given back, like every answer without a written one (`counted: false`). Redis down: counted as before. Tests: `tests/test_ask_count_875.py`.
 
 ## Never a dead end (task #771, FinLit AI plan B7, 18 Dec 2026)
 

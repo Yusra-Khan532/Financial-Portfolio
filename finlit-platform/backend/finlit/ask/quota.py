@@ -1,4 +1,5 @@
-"""Ask FinLit AI: each member's monthly allowance of questions (founder, 17 Nov 2026: Silver 50 and Gold 100 a month; Basic has none:
+"""Ask FinLit AI: each member's monthly allowance of questions (founder, 17 Nov 2026: Silver 50 and Gold 100 a month, now by plan: Combined 60, Gold 500, Platinum 1000, the owner
+22 Dec 2026, entitlements.AI_QUESTIONS_BY_PLAN; Basic has none:
 Basic members keep the instant listed questions only), and, apart from it, of AI summaries of the FinLit Prism card (task #228, team note of
 19 Nov 2026: 10 a month on Silver and Gold, "keeping it seperate from chatbot question limit").
 
@@ -44,8 +45,8 @@ def next_month(m: date) -> date:
 
 def allowance(ctx, kind: Kind = "question") -> int:
     """Questions (or AI summaries) a month for this member's plan. An administrator counts as the top plan, Platinum (task #875, 22 Dec 2026, the
-    coordinator: was Gold's 100), or as the plan being previewed with "view as".
-    Task #565: questions follow the plan itself where the Plans page gives it its own figure (Combined 60, Platinum 300; AI_QUESTIONS_BY_PLAN)."""
+    coordinator: was Gold's figure; Platinum's 1000 since the owner's 22 Dec figures), or as the plan being previewed with "view as".
+    Task #565: questions follow the plan itself where the Plans page gives it its own figure (Combined 60, Gold 500, Platinum 1000; AI_QUESTIONS_BY_PLAN)."""
     if sees_all(ctx):
         top = int(LIMITS["gold"][_LIMIT_KEY[kind]])
         return int(AI_QUESTIONS_BY_PLAN.get("platinum", top)) if kind == "question" else top

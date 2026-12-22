@@ -180,8 +180,8 @@ def test_history_must_alternate_and_is_cut_to_the_last_three_exchanges():
 
 def test_allowance_per_plan_and_the_month_in_india():
     from datetime import date, datetime, timezone
-    assert [quota.allowance(Ctx(plan=p)) for p in ("basic", "silver", "gold")] == [0, 50, 100]
-    assert quota.allowance(Ctx(plan="gold", role="admin")) == 300       # task #875 (22 Dec 2026): an administrator counts as the top plan, Platinum
+    assert [quota.allowance(Ctx(plan=p)) for p in ("basic", "silver", "gold")] == [0, 50, 500]   # a context with no plan key: its tier (Gold's 500 since 22 Dec)
+    assert quota.allowance(Ctx(plan="gold", role="admin")) == 1000      # task #875 (22 Dec 2026): an administrator counts as the top plan, Platinum
     assert quota.month_of(datetime(2026, 11, 30, 19, 0, tzinfo=timezone.utc)) == date(2026, 12, 1)    # 00:30 on 1 Dec in India
     assert quota.next_month(date(2026, 12, 1)) == date(2027, 1, 1)
     assert quota.status(5, 7, date(2026, 11, 1)) == {"limit": 5, "used": 5, "left": 0, "resets": "2026-12-01"}
@@ -284,7 +284,7 @@ async def test_silver_uses_its_fifty_then_gets_a_clear_message(app):
     # task #771: the month's questions used up is not a dead end: FinLit's own data, no model, no question used, and when they renew
     text = "".join(d["text"] for e, d in ev if e == "text")
     assert r.status_code == 200 and ev[0][1]["left"] == 0 and ev[-1][0] == "done" and ev[-1][1]["reason"] == "allowance_used"
-    assert "all 60" in text and "Gold includes 100" in text and "renew on" in text and ev[-1][1]["counted"] is False
+    assert "all 60" in text and "Gold includes 500 a month." in text and "renew on" in text and ev[-1][1]["counted"] is False
     q = (await m.get("/api/ask/quota")).json()
     assert (q["limit"], q["used"], q["left"]) == (60, 60, 0)
 
@@ -295,11 +295,11 @@ async def test_silver_and_gold_allowances(app):
     s = await signed_in(app, "s50@example.com", plan="equity")   # task #565: a stored "silver" reads as Combined, which has 60
     g = await signed_in(app, "g100@example.com", plan="gold")
     assert (await s.get("/api/ask/quota")).json()["limit"] == 0     # task #875: the one-area plans have no written answers (task #621's decision)
-    assert (await g.get("/api/ask/quota")).json()["limit"] == 100
+    assert (await g.get("/api/ask/quota")).json()["limit"] == 500      # the owner, 22 Dec 2026 (task #875): Gold 500, Platinum 1000
     # task #565: a Platinum member was shown (and given) Gold's 100; the Plans page states 300 for Platinum and 60 for Combined
     p = await signed_in(app, "p300@example.com", plan="platinum")
     c = await signed_in(app, "c60@example.com", plan="combined")
-    assert (await p.get("/api/ask/quota")).json()["limit"] == 300
+    assert (await p.get("/api/ask/quota")).json()["limit"] == 1000
     assert (await c.get("/api/ask/quota")).json()["limit"] == 60
 
 
@@ -318,7 +318,7 @@ async def test_ai_summaries_have_their_own_ten_a_month_apart_from_the_questions(
     m = await signed_in(app, "sum@example.com", plan="gold")
     uid = (await m.get("/api/auth/me")).json()["user"]["id"]
     q = (await m.get("/api/ask/quota")).json()
-    assert (q["limit"], q["left"]) == (100, 100) and q["summary"] == {"limit": 10, "used": 0, "left": 10, "resets": q["resets"]}
+    assert (q["limit"], q["left"]) == (500, 500) and q["summary"] == {"limit": 10, "used": 0, "left": 10, "resets": q["resets"]}
     r, ev = await summary(m)
     assert r.status_code == 200 and ev[0] == ("meta", {"limit": 10, "used": 1, "left": 9, "resets": q["resets"], "cached": False, "subject": {"kind": "company", "id": "RELIANCE"}})
     sent = client.calls[0]["messages"][-1]["content"]
@@ -336,7 +336,7 @@ async def test_ai_summaries_have_their_own_ten_a_month_apart_from_the_questions(
     text = "".join(d["text"] for e, d in ev if e == "text")       # task #771: FinLit's own data, no model, nothing used (it was a 429)
     assert r.status_code == 200 and "all 10 AI summaries" in text and ev[-1][1]["reason"] == "allowance_used" and ev[-1][1]["counted"] is False
     _, ev = await ask(m, "What is ROE?")                                                                  # the questions are still there
-    assert ev[0][0] == "meta" and ev[0][1]["left"] == 99
+    assert ev[0][0] == "meta" and ev[0][1]["left"] == 499                          # Gold's 500 (the owner, 22 Dec 2026), one used
 
 
 @pg

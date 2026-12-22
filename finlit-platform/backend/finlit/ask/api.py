@@ -44,7 +44,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-from ..auth.entitlements import sees_all
+from ..auth.entitlements import AI_QUESTIONS_BY_PLAN, sees_all
 from ..auth.routes import admin_ctx, fail, ip_of, limit, secure_ctx
 from ..auth.service import VIEW_AS_HEADER, Ctx, cookie_name, current
 from . import companies, pages, quota, routing, service, tools
@@ -74,6 +74,7 @@ from . import actions, clarify     # task #775 (D16): actions from chat (confirm
 from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's tools, its wording check and its label
 TOOL_TITLES = {n: t.title for n, t in tools.BY_NAME.items() if getattr(t, "title", None)}   # task #867: written instead of a tool's internal name
 from . import ladder               # task #771 (FinLit AI B7): never a dead end: the fallback ladder, failures counted
+from . import repeat               # task #875: a cut answer asked again, or a question sent twice at once, is not counted twice
 from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
@@ -548,6 +549,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         except Exception:
             free_redo = False
     took = not (checking or free_redo)                # a summary or question was taken from the month's allowance (given back on a failure)
+    rkey, rowner = None, False                        # task #875: the repeat marks of a question (ask/repeat.py)
+    if took and kind == "question":
+        rkey = repeat.key(ctx.user_id, question, body.symbol, body.history)
+        free_again, rowner = await repeat.claim(store.redis, rkey)
+        took = not free_again                         # "Ask again" after a cut answer, or the same question still being answered: not counted again
     owed = False                                      # task #771: Postgres did not answer; the question is owed in Redis, settled later
     try:
         n = await quota.take(store.pool, ctx.user_id, cap, month, kind) if took else await quota.used(store.pool, ctx.user_id, month, kind)
@@ -562,14 +568,18 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             await ladder.count(store.redis, "db_down", "engine", checking=checking)
         except Exception:      # Redis does not answer either: nothing can be counted, so the answer comes from FinLit's data without a model
             log.warning("ask: neither store answered; answering from FinLit's data without a model")
+            if rkey:
+                await repeat.finished(store.redis, rkey, True, rowner)
             return data_answer(request, st, ctx, body, question, kind, cap, 0, month, "db_down", "", checking=checking)
     if n is None:
         # Task #771: the month's questions (or summaries) used up is not a dead end: the answer from FinLit's own data, without a model, not counted,
         # with when they renew (it used to be a 429).
         nxt = day_text(quota.next_month(month))
         what = "AI summaries" if kind == "summary" else "FinLit AI questions"
-        more = " Gold includes 100 a month." if ctx.plan == "silver" and kind == "question" else ""
+        more = f" Gold includes {AI_QUESTIONS_BY_PLAN['gold']:,} a month." if ctx.plan == "silver" and kind == "question" else ""   # task #875: the enforced figure
         note = f"You have used all {cap} {what} of your plan this month; they renew on {nxt}.{more} This answer comes from FinLit's own data, without a written answer, and did not use one."
+        if rkey:
+            await repeat.finished(store.redis, rkey, True, rowner)
         return data_answer(request, st, ctx, body, question, kind, cap, cap, month, "allowance_used", note, checking=checking)
 
     gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
@@ -991,6 +1001,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                                              "usage": {}, "fallback": rung, "reason": why}} if checking else {})})
             return
         await gw.aclose()
+        not_counted = False                  # task #875: an answer with no written words (only what FinLit read) does not use one of the month's
         if result is not None and (result.get("text") or "").startswith("FinLit AI ran out of time"):
             # service.ran_out(): time ran out before any word; the figures FinLit read are added under it (rung 3), never only "ran out"
             reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or [])
@@ -1001,6 +1012,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("replace", {"text": result["text"]})
             why, rung = "ran_out", ("data" if lines else "have")
             await ladder.count(store.redis, why, rung, checking=checking)
+            if took:
+                # Task #875: time ran out before any written word, so the member has only what FinLit read (the ladder's rung 3 or 4): given back,
+                # as docs/ASK-AI.md says of a too-slow answer and as every other no-model answer is (it was counted)
+                await give_back_safe(store, ctx.user_id, month, kind, owed)
+                state["returned"] = True
+                not_counted = True
         elif fails:
             # the first engine failed and another answered (or the same one, asked again): counted by the rung that answered
             why = fails[0]
@@ -1113,6 +1130,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         yield sse("done", {"disclaimer": service.disclaimer_for(subject.get("kind")), "sources": sorted(set(result["tools"])), "pages": links,
                            "engine": result.get("engine") or eng, **({"level": level} if level else {}), **({"figures": figs} if figs else {}),
                            **({"fallback": rung, "reason": why} if rung else {}), **({"facts": True} if facts_added else {}),
+                           **({"counted": False} if not_counted else {}),
                            **({"label": world_label} if world_label else {}),
                            **({"figureCheck": figcheck.public(fc)} if fc and fc.get("figures") else {}),
                            **({"trace": trace} if trace else {})})
@@ -1130,6 +1148,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         finally:
             if took and kind == "summary" and not state["delivered"] and not state["returned"]:
                 asyncio.get_running_loop().create_task(_give_back(store, ctx.user_id, month, kind, owed))
+            if rkey:      # task #875: a question not received in full (and not given back) can be asked again without using another
+                asyncio.get_running_loop().create_task(repeat.finished(store.redis, rkey, state["delivered"] or state["returned"], rowner))
 
     return StreamingResponse(guarded(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 

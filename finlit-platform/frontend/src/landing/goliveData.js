@@ -1630,8 +1630,8 @@ export const AREAS = [
       "spark"
      ],
      [
-      "100 a month",
-      "300 on Platinum",
+      "500 a month",
+      "1,000 on Platinum",
       "clock"
      ],
      [
@@ -2867,8 +2867,8 @@ export const PLANS = {
       "N",
       "N",
       "N",
-      "100 questions a month",
-      "300 questions a month",
+      "500 questions a month",
+      "1,000 questions a month",
       "60 questions a month"
      ],
      "ao": "",

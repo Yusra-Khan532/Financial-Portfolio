@@ -23,12 +23,12 @@
   "gold": {
    "watchlists": 50,
    "watchlistStocks": 1000,
-   "aiQuestions": 100
+   "aiQuestions": 500
   },
   "platinum": {
    "watchlists": 50,
    "watchlistStocks": 1000,
-   "aiQuestions": 300
+   "aiQuestions": 1000
   }
  },
  "source": "backend/finlit/auth/entitlements.py (LIMITS by tier, AREAS, AI_QUESTIONS_BY_PLAN); written by scripts/export_plan_limits.py"
