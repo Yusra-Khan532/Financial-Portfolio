@@ -125,6 +125,39 @@ def test_a_figure_inside_a_link_or_a_live_mark_is_left_alone():
     assert n == 0 and "fsrc" not in h
 
 
+def test_a3_autos_computed_figures_never_get_a_filing_mark_plain_or_already_marked():
+    """A3-auto (via the coordinator, 22 Dec 2026): its writer's q.* sums, g.median_* medians and worked-out annual values are computed, not
+    filed, so no statement-filing mark; and a figure it already marked with sources.mark is never marked again."""
+    from finlit.learn import sources
+    fy = {SEP: FILING[SEP], ("HDFCBANK", "2026-03-31"): FILING[SEP]}
+    plain = [
+        # (1) q.*: the quarter's sums across companies
+        "<p>The companies the quarter's sums add up earned revenue of ₹3,97,165 Cr in Jul–Sep 2026, HDFC Bank among them.</p>",
+        "<p>HDFC Bank and its peers' revenue sums to ₹3,97,165 Cr in Jul–Sep 2026.</p>",
+        # (2) g.median_*: medians of the ₹100 Cr+ companies, P/E on TTM profit included
+        "<p>Against HDFC Bank, the median net profit margin was 12.4% in Jul–Sep 2026 for the companies worth ₹100 Cr or more.</p>",
+        "<p>HDFC Bank trades near the median P/E on TTM profit of 24.1 for Jul–Sep 2026.</p>",
+        # (3) worked_out from the annual statements, a changed period labelled
+        "<p>HDFC Bank's cash conversion was 84% of operating profit in FY26 (period to Dec 2025, not a full year).</p>",
+        "<p>HDFC Bank's capital spending was 8.1% of revenue in FY26.</p>",
+        "<p>HDFC Bank's receivable days were 42 and its revenue grew in FY26.</p>",
+        "<p>HDFC Bank had net debt of ₹1,200 Cr against revenue of ₹95,132 Cr in FY26 (period to Dec 2025, not a full year).</p>",
+    ]
+    for body in plain:
+        h, n, _ = _marks(body, fy)
+        assert n == 0 and "fsrc" not in h, body
+    src = {"doc": "FinLit data, the industry's sums for Jul–Sep 2026", "date": "2026-12-18", "kind": "finlit"}
+    for fig in ("₹20,700 Cr", "18.2%"):
+        marked = sources.mark(fig, dict(src, url="https://nsearchives.nseindia.com/a.pdf"))
+        body = f"<p>HDFC Bank earned net profit of {marked} in Jul–Sep 2026.</p>"
+        h, n, _ = _marks(body, fy)
+        assert n == 0 and h == body, body              # a writer's own mark comes first and is never marked again
+        spanned = sources.mark(fig, src)               # a mark without a link (a span) counts the same
+        body = f"<p>HDFC Bank earned net profit of {spanned} in Jul–Sep 2026.</p>"
+        h, n, _ = _marks(body, fy)
+        assert n == 0 and h == body, body
+
+
 # ---------------------------------------------------------------------------------------------------- 3. which filing
 def _feed(id_, sym, title, day, link=LINK, category="Outcome of Board Meeting", source="Exchange filing"):
     return {"id": id_, "symbol": sym, "title": title, "link": link, "item_date": day, "category": category, "source": source}

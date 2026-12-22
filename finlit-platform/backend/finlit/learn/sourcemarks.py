@@ -55,7 +55,7 @@ _HALF = re.compile(r"\b(?:H[12]\s?FY|9M\s?FY|nine months|half[- ]year|first half
 # a sentence whose figures are not one quarter's or one year's results as filed: a half-year or nine months, four quarters added up, or what a
 # company expects (a figure the results filing does not hold)
 _NOT_FILED = re.compile(r"\b(?:over|across|in) (?:the )?(?:last )?(?:four|4|five|5|eight|8) quarters|\bfour quarters\b|\btrailing\b|\bTTM\b|"
-                        r"twelve months|12 months|\b(?:two|three|five|ten|\d+)[- ]year\b|\bCAGR\b|\bexpect|\bguid|\btarget|\baims?\b|\bplans?\b|\bforecast|\boutlook|\bestimate|\bwill\b", re.I)
+                        r"twelve months|12 months|not a full year|\bperiod to\b|\bsums?\b|\badd(?:s|ed)? up\b|\b(?:two|three|five|ten|\d+)[- ]year\b|\bCAGR\b|\bexpect|\bguid|\btarget|\baims?\b|\bplans?\b|\bforecast|\boutlook|\bestimate|\bwill\b", re.I)
 # a sentence that refers back to a company named before it ("Its margin ...") names no company of its own
 _REFERS_BACK = re.compile(r"^\W*(?:it|its|it's|their|they|this|these|those|the company|the bank|both|each|the same)\b", re.I)
 # words between a company's name and a figure that make the figure another's: a group of companies, a total, a median
@@ -184,7 +184,8 @@ _STMT = re.compile(r"revenue|\bsales\b|net profit|\bprofit|\bloss|\blost\b|\bear
                    r"earnings per share|\beps\b|turnover|\binterest income|net interest", re.I)
 _NOT_STMT = re.compile(r"market value|market cap|\bworth\b|\bvalued\b|order book|order inflow|\bcapex\b|guidance|target|dividend|share price|"
                        r"\bprice\b|\bshares?\b of|\bstake\b|\bholds?\b|promoter|\bpledge|\bp\s*/\s*e\b|\bp\s*/\s*b\b|\broe\b|\broce\b|"
-                       r"market share|of the group|of the industry|of the sector", re.I)
+                       r"market share|of the group|of the industry|of the sector|\bmedian\b|cash conversion|receivable|inventory days|"
+                       r"\bdays\b|net debt|net cash|capital spending|worked out", re.I)
 # a figure that is the other end of a comparison or a range: "from 7.6%", "from a loss of ₹3 Cr", "against ₹386 Cr", "between 15.0% and",
 # "than ₹...", or one followed by "a year earlier"
 _COMPARED = re.compile(r"(?:\bfrom\b(?!\s+operations)[^₹%\d;]*|\bbetween\s*|\bagainst\s*(?:a\s+\w+\s+of\s*)?|\bversus\s*|\bvs\.?\s*|"
