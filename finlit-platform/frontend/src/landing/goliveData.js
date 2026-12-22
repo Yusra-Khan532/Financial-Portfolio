@@ -201,7 +201,7 @@ export const AREAS = [
     "mf",
     "Mutual funds & ETFs",
     "Free",
-    "Filter 8,500+ funds and 350+ ETFs by cost, holdings and returns.",
+    "Filter 8,300+ fund plans and 350+ ETFs by cost, holdings and returns.",
     [
      "Mutual fund screener: type, category, fund house, size, cost and risk",
      "Returns and the worst fall for every scheme",
@@ -213,7 +213,7 @@ export const AREAS = [
     false,
     [
      [
-      "8,500+ funds",
+      "8,300+ fund plans",
       "And 350+ ETFs",
       "pie"
      ],
@@ -238,9 +238,9 @@ export const AREAS = [
     "mfs",
     "Mutual Fund Score",
     "MF + ETF",
-    "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 8,500+ funds.",
+    "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 1,200+ funds.",
     [
-     "A 0–100 score for 8,500+ funds, built from NAVs, costs and holdings",
+     "A 0–100 score for 1,200+ funds, built from NAVs, costs and holdings",
      "Four parts: performance, risk, cost and quality",
      "Category leaderboards and ready-made views"
     ],
@@ -251,7 +251,7 @@ export const AREAS = [
     [
      [
       "0–100 score",
-      "For 8,500+ funds",
+      "For 1,200+ funds",
       "gauge"
      ],
      [
@@ -434,12 +434,12 @@ export const AREAS = [
     "Every filing, news story and presentation of a company, each marked by the tone of its wording: positive, neutral or negative.",
     [
      "Exchange filings, news and investor presentations, newest first",
-     "Narrow them by tone, by the last day to 90 days, by announcement type, or to your watchlist or portfolio",
+     "Narrow them by tone, by how much a filing usually matters, by topic, by 7, 30 or 90 days, or to your watchlist and portfolio",
      "Pick one company to see the tone of its latest presentation, call transcript and results filing"
     ],
     "Free for everyone",
-    "/timeline",
-    "2026-11-29",
+    "/news",
+    null,
     false,
     [
      [
@@ -1976,8 +1976,8 @@ export const PLANS = {
     },
     {
      "n": "Mutual funds & ETFs",
-     "line": "Filter 8,500+ funds and 350+ ETFs by returns, risk, cost and holdings.",
-     "k": "8,500+ funds and 350+ ETFs · Returns, risk, cost, holdings",
+     "line": "Filter 8,300+ fund plans and 350+ ETFs by returns, risk, cost and holdings.",
+     "k": "8,300+ fund plans and 350+ ETFs · Returns, risk, cost, holdings",
      "added": null,
      "usp": false,
      "v": [
@@ -2020,8 +2020,8 @@ export const PLANS = {
     },
     {
      "n": "Mutual Fund Score",
-     "line": "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 8,500+ funds.",
-     "k": "0–100 score · 4 pillars · 8,500+ funds",
+     "line": "Is your fund any good? One 0–100 score from performance, risk, cost and quality, for 1,200+ funds.",
+     "k": "0–100 score · 4 pillars · 1,200+ funds",
      "added": null,
      "usp": true,
      "v": [
@@ -2194,7 +2194,7 @@ export const PLANS = {
      "n": "News sentiments",
      "line": "A company’s filings, news and presentations, each marked by the tone of its wording.",
      "k": "Filings · News · Presentations · The tone of each",
-     "added": "2026-11-29",
+     "added": null,
      "usp": false,
      "v": [
       "Y",

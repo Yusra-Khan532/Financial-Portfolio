@@ -13,6 +13,9 @@ const SeasonalityPage = lazy(() => import("./p1/season/Seasonality").then((m) =>
 const AllToolsPage = lazy(() => import("./pages/AllTools").then((m) => ({ default: m.AllToolsPage })));
 const CalculatorsHubPage = lazy(() => import("./pages/Hubs").then((m) => ({ default: m.CalculatorsHubPage })));   // task #665: the /calculators hub
 const MethodologyHubPage = lazy(() => import("./pages/Hubs").then((m) => ({ default: m.MethodologyHubPage })));   // task #665: the /methodology hub
+const EditorialPolicyPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.EditorialPolicyPage })));   // task #679 (S11): the trust pages
+const CorrectionsPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.CorrectionsPage })));
+const DataSourcesPage = lazy(() => import("./pages/Trust").then((m) => ({ default: m.DataSourcesPage })));
 const Research = lazy(() => import("./pages/Research").then((m) => ({ default: m.Research })));
 const PlansPage = lazy(() => import("./pages/Plans").then((m) => ({ default: m.PlansPage })));   // task #295: the landing page no longer holds the plans band, so /plans loads on its own
 const Services = lazy(() => import("./pages/Services").then((m) => ({ default: m.Services })));
@@ -52,6 +55,7 @@ const OrderFlowPage = lazy(() => import("./pages/OrderFlow").then((m) => ({ defa
 const BrowserExtensionPage = lazy(() => import("./pages/BrowserExtension").then((m) => ({ default: m.BrowserExtensionPage })));
 const CompaniesPage = lazy(() => import("./pages/Companies").then((m) => ({ default: m.CompaniesPage })));
 const GlossaryPage = lazy(() => import("./pages/Glossary").then((m) => ({ default: m.GlossaryPage })));
+const ResearchReports = lazy(() => import("./pages/ResearchReports").then((m) => ({ default: m.ResearchReports })));   // task #804 (D5): research on demand
 const WatchlistPage = lazy(() => import("./pages/Watchlist").then((m) => ({ default: m.WatchlistPage })));
 const SectorPagesRoute = lazy(() => import("./sectorPages/SectorPages").then((m) => ({ default: m.SectorPagesRoute })));   // task #753: Sector Pulse and Sector Rotation, one frame
 const LearnSectorRotationPage = lazy(() => import("./pages/LearnSectorRotation").then((m) => ({ default: m.LearnSectorRotationPage })));
@@ -89,10 +93,13 @@ const StatusPage = lazy(() => import("./pages/Status").then((m) => ({ default: m
 const ConcallMonitorPage = lazy(() => import("./pages/ConcallMonitor").then((m) => ({ default: m.ConcallMonitorPage })));
 const ResultsPage = lazy(() => import("./pages/Results").then((m) => ({ default: m.ResultsPage })));
 const QuarterResultsPage = lazy(() => import("./pages/QuarterResults").then((m) => ({ default: m.QuarterResultsPage })));
-const NewsPage = lazy(() => import("./newsFilings/NewsFilingsPage").then((m) => ({ default: m.NewsFilingsPage })));   // task #727: the News & filings pack, with the bulk & block deals desk
+const NewsPage = lazy(() => import("./newsFilings/NewsFilingsPage").then((m) => ({ default: m.NewsFilingsPage })));   // task #752: the News & filings developer pack (News sentiments merged in)
+const TimelineRedirect = lazy(() => import("./newsFilings/NewsFilingsPage").then((m) => ({ default: m.TimelineRedirect })));   // task #752: /timeline(/SYMBOL) -> /news(?co=SYMBOL)
 // task #535: the FinLit News Journal (world and market news written by the team, beside the live exchange feed)
 const NewsJournalPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPage })));
 const NewsJournalPostPage = lazy(() => import("./pages/NewsJournal").then((m) => ({ default: m.NewsJournalPostPage })));
+const DataStoriesPage = lazy(() => import("./datastory/DataStory").then((m) => ({ default: m.DataStoriesPage })));   // task #787: FinLit's monthly data stories
+const DataStoryPage = lazy(() => import("./datastory/DataStory").then((m) => ({ default: m.DataStoryPage })));
 const WorldSourcesPage = lazy(() => import("./pages/WorldSources").then((m) => ({ default: m.WorldSourcesPage })));   // Global Desk Part 0 (docs/WORLD.md)
 const WorldDriversPage = lazy(() => import("./pages/WorldDrivers").then((m) => ({ default: m.WorldDriversPage })));   // Global Desk Part 9 (docs/WORLD.md, task #580)
 const WorldGaugesPage = lazy(() => import("./pages/WorldGauges").then((m) => ({ default: m.WorldGaugesPage })));   // Global Desk Part 26 (task #581)
@@ -106,7 +113,6 @@ const WorldSectorsPage = lazy(() => import("./pages/WorldSectors").then((m) => (
 const WorldAlertsPage = lazy(() => import("./pages/WorldAlerts").then((m) => ({ default: m.WorldAlertsPage })));   // Global Desk Part 19 (docs/WORLD.md D117-D120, task #648)
 const WorldDigestPage = lazy(() => import("./pages/WorldDigest").then((m) => ({ default: m.WorldDigestPage })));
 const DocumentsPage = lazy(() => import("./pages/Documents").then((m) => ({ default: m.DocumentsPage })));
-const NewsSentimentsPage = lazy(() => import("./newsSentiments/NewsSentimentsPage").then((m) => ({ default: m.NewsSentimentsPage })));   // task #470; task #709: the V3 "Filing desk" pack
 const AlertsPage = lazy(() => import("./pages/Alerts").then((m) => ({ default: m.AlertsPage })));
 const MfPortfolioPage = lazy(() => import("./pages/MfPortfolio").then((m) => ({ default: m.MfPortfolioPage })));
 const EtfPortfolioPage = lazy(() => import("./pages/EtfPortfolio").then((m) => ({ default: m.EtfPortfolioPage })));
@@ -147,6 +153,9 @@ export default function App() {
             <Route path="tools" element={<AllToolsPage />} />
             <Route path="calculators" element={<CalculatorsHubPage />} />
             <Route path="methodology" element={<MethodologyHubPage />} />
+            <Route path="editorial-policy" element={<EditorialPolicyPage />} />{/* task #679 (S11): how FinLit makes and checks what it publishes */}
+            <Route path="corrections" element={<CorrectionsPage />} />
+            <Route path="data-sources" element={<DataSourcesPage />} />
             <Route path="screener" element={<Screener />} />
             <Route path="query-builder" element={<QueryBuilder />} />
             <Route path="baskets" element={<Navigate to="/query-builder?view=baskets" replace />} />{/* founder, 25 Nov 2026: My baskets is on the Query builder page */}
@@ -190,6 +199,8 @@ export default function App() {
             <Route path="reverse-valuation" element={<ReverseValuationPage />} />
             <Route path="outlook" element={<OutlookIndexPage />} />
             <Route path="outlook/:symbol" element={<OutlookPage />} />
+            <Route path="research/data" element={<DataStoriesPage />} />
+            <Route path="research/data/:slug" element={<DataStoryPage />} />
             <Route path="research/stress-lab" element={<StressLabIndexPage />} />
             <Route path="superinvestors" element={<SuperinvestorsPage />} />
             <Route path="discover/*" element={<DiscoveryPage />} />
@@ -252,12 +263,13 @@ export default function App() {
             <Route path="world/alerts" element={<WorldAlertsPage />} />{/* Global Desk Part 19: saved feeds, alerts and preferences (members; world_desk, then world_alerts) */}
             <Route path="world/digest" element={<WorldDigestPage />} />{/* Global Desk Part 19: the exposure digest (members; world_desk and world_alerts) */}
             <Route path="documents" element={<DocumentsPage />} />
-            {/* task #470: News sentiments (filings, news, presentations, their filters and the tone of their wording); task #709: rebuilt to the V3 "Filing desk"
-                pack and listed under Results, IPO & news; /timeline/<SYMBOL> opens it filtered to that company, with the company's own filings section below */}
-            <Route path="timeline" element={<NewsSentimentsPage />} />
-            <Route path="timeline/:symbol" element={<NewsSentimentsPage />} />
+            {/* task #752: News sentiments (task #470, #709) is part of News & filings now: /timeline opens /news, /timeline/<SYMBOL> opens it filtered to
+                that company (/news?co=SYMBOL), with the company's own filings section below */}
+            <Route path="timeline" element={<TimelineRedirect />} />
+            <Route path="timeline/:symbol" element={<TimelineRedirect />} />
             <Route path="companies" element={<CompaniesPage />} />
             <Route path="companies/:letter" element={<CompaniesPage />} />
+            <Route path="research-reports" element={<ResearchReports />} />
             <Route path="glossary" element={<GlossaryPage />} />
             <Route path="glossary/:id" element={<GlossaryPage />} />
             <Route path="browser-extension" element={<BrowserExtensionPage />} />

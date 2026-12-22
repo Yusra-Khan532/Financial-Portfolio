@@ -5,7 +5,8 @@ chunks(doc, as_of) -> one chunk per section with doc_id, section, access, as_of,
 synonyms, the company -> doc map and the question words.
 
 pieces(doc, as_of) -> the same sections cut at their own sub-headings (task #760, docs/finlit-ai/PLAN.md B2): each <h3>/<h4> part, each drop-down
-(<details>: a company profile, a question and its answer) is one piece, and a part still longer than MAX_WORDS is cut between paragraphs. Each piece
+(<details>: a company profile, a question and its answer) is one piece, and a part still longer than MAX_WORDS is cut between paragraphs. In the
+risk and driver sections each row of the table is one piece, with the industry's name and the table's header row (task #844). Each piece
 keeps its doc, section, heading, access and as-of date, so a search can return the one company snapshot or the one risk a question is about instead
 of a 1,500-word section, and still cite it exactly.
 """
@@ -134,6 +135,15 @@ def _split_long(html: str) -> List[str]:
         pos = m.end()
     if html[pos:].strip():
         blocks += _table_runs(html[pos:])
+    # task #777: a list longer than a run (a report's "Not covered here, and why") is cut between its items, never inside one
+    cut: List[str] = []
+    for b in blocks:
+        if "<table" not in b.lower() and re.search(r"</li>", b, re.I) and _words(*_text(b)) > PART_WORDS:
+            items = re.split(r"(?<=</li>)", b, flags=re.I)
+            cut += [x for x in items if x.strip()]
+        else:
+            cut.append(b)
+    blocks = cut
     runs: List[str] = []
     cur, n, has_table = "", 0, False
     for b in blocks:
@@ -150,6 +160,33 @@ def _split_long(html: str) -> List[str]:
         else:
             runs.append(cur)
     return runs or [html]
+
+
+# Task #844 (PLAN B2): in these sections each risk and each driver is a row of a table (Risk · Most exposed · Why; Driver · What it means · The
+# evidence), so each row is its own piece: a question about one risk finds that row, and the row is read with its column names.
+ITEM_SECTIONS = ("risk", "drivers")
+
+
+def item_rows(html: str) -> Optional[Tuple[str, str, List[Tuple[str, str]]]]:
+    """A part that is one table of items: (the text outside the table, the table's header row, [(the item's name, its row as written)]), else None
+    (no table, more than one table, no header row, or fewer than two rows). Each row keeps its own HTML, so its words and company links are as on
+    the page. Pure: tested."""
+    m = re.findall(r"<table\b[^>]*>([\s\S]*?)</table>", html or "", re.I)
+    if len(m) != 1:
+        return None
+    trs = re.findall(r"<tr\b[^>]*>[\s\S]*?</tr>", m[0], re.I)
+    head = [t for t in trs if "<th" in t.lower() and "<td" not in t.lower()]
+    items = []
+    for tr in trs:
+        if tr in head:
+            continue
+        cells = [_plain(c) for c in re.findall(r"<td[^>]*>([\s\S]*?)</td>", tr, re.I)]
+        if cells and cells[0]:
+            items.append((cells[0], tr))
+    if len(head) != 1 or len(items) < 2:
+        return None
+    outside = _plain(re.sub(r"<table\b[\s\S]*?</table>", " ", html, flags=re.I))
+    return outside, head[0], items
 
 
 def _join(first: Tuple[Optional[str], str], second: Tuple[Optional[str], str]) -> Tuple[Optional[str], str]:
@@ -199,6 +236,22 @@ def pieces(doc: Dict[str, Any], as_of: str) -> List[Dict[str, Any]]:
                 merged[-1] = _join(merged[-1], carry)
             else:
                 merged.append(carry)
+        if s["key"] in ITEM_SECTIONS:        # each risk or driver its own piece (task #844)
+            split: List[Tuple[Optional[str], str]] = []
+            for heading, html in merged:
+                # only a section that is one table of risks or drivers; a part under its own sub-heading is already one risk or driver,
+                # and a table inside it lists companies, not items
+                got = item_rows(html) if heading is None and len(merged) == 1 else None
+                if got is None:
+                    split.append((heading, html))
+                    continue
+                outside, head, items = got
+                for j, (name, tr) in enumerate(items):
+                    pre = f"<p>{outside}</p>" if j == 0 and outside else ""
+                    # the row says which industry it is about, so "Rupee" in Textiles is not read as "Rupee" in IT (a short row has no other
+                    # context), and it is read with its column names (the header row again)
+                    split.append((name, f"{pre}<p>{doc['title']}, {s['title']}: {name}.</p><table>{head}{tr}</table>"))
+            merged = split
         total = len(merged)
         titles = [h or s["title"] for h, _ in merged]
         seen: Dict[str, int] = {}

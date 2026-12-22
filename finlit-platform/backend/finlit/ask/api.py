@@ -10,6 +10,8 @@ Silver and Gold members only (Basic keeps the instant listed questions); each pl
     text    {"text"}                                         pieces of the answer as they are written
     replace {"text"}                                         the answer so far is replaced (withdrawn as advice-like; "" clears a tool round's lead-in)
     ping    {}                                               a keep-alive after 10 s of quiet, while FinLit data is read or the model thinks
+    charts  {"charts": [{"id", "kind", "title", "unit", "x", "series": [{"name", "values"}], "source", "asOf", "link", "note"?}]}   task #779 (D17):
+                                                             before done, at most two, drawn only from what the answer's tools returned
     action  {"id", "kind", "title", "text", "confirm", "note", ...}   task #775 (D16): an action the member confirms with a button (watchlist,
                                                              alert, saved screen); the panel runs it through the site's own routes
     clarify {"question", "kind"?, "options": [{"label", "ask"}], "skip"}   task #775: a clarifying question, answered in one tap
@@ -17,13 +19,17 @@ Silver and Gold members only (Basic keeps the instant listed questions); each pl
                                                              figures: what the answer read, with dates, for a follow-up to send back (task #349 PR 5)
     error   {"code", "text"}                                 last, on failure (the question is given back when nothing was written)
 A stream that ends with neither "done" nor "error" was cut: the panel says the answer was interrupted (task #349).
-Without ANTHROPIC_API_KEY the endpoint answers 503 "not_enabled" and the panel keeps its instant listed answers."""
+Task #771 (FinLit AI B7, never a dead end; ask/ladder.py): an engine failure, a refusal or an empty answer is handed to the stand-in engine, then
+to an answer from FinLit's own data without a model, then to "what FinLit has on this"; such an answer ends with "done" carrying `fallback`
+(the rung) and `counted: false` (no question used). The same no-model answer serves a member without written answers (no key, the Free plan,
+the month's questions used), with the plan's note. "error" is now only for a request the server could not even start."""
 
 from __future__ import annotations
 
 from ..lazymod import lazy
 
 import asyncio
+import copy
 import hashlib
 import json
 import logging
@@ -48,6 +54,7 @@ from . import mine     # task #349 PR 4: how the member is linked to the company
 from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's own companies
 from . import figcheck  # task #762 (FinLit AI B4): every figure of an answer checked against what it read
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
+from . import cards                # task #767 (plan B3): answer cards without a model
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
 from . import engine as engines   # Claude, ChatGPT or Perplexity (Console > FinLit AI > Engine)
 from . import depth                # the owner, 7 Dec 2026: answering levels (brief, standard, deep), no 200-word cap
@@ -56,8 +63,11 @@ from . import guard, qbank         # task #538: the team's question bank (the no
 from . import growth               # task #557: a CAGR in the answer is worked out again from the financials tool's own figures
 from . import disclosed            # task #559: "not disclosed" is checked against every page of the three documents
 from . import advice               # task #621, pack 07: advice questions get a fixed reply, before the model
+from . import charts as answer_charts   # task #779 (D17): charts from the figures the answer's tools returned
+from . import facts as member_facts   # task #781 (D18): the facts FinLit AI keeps about the member, in their own words
 from . import actions, clarify     # task #775 (D16): actions from chat (confirmed by the member) and a clarifying question when ambiguous
 from . import world as world_ai    # Global Desk Part 20 (task #649): the desk's tools, its wording check and its label
+from . import ladder               # task #771 (FinLit AI B7): never a dead end: the fallback ladder, failures counted
 from .. import p1_flags            # task #621: the phase 1 switches (Console > Features)
 from ..report_format import day_text   # task #542: the house date, "4 Dec 2026"
 
@@ -297,10 +307,16 @@ async def advice_refusals(request: Request, days: int = 30, ctx: Ctx = Depends(a
 @router.post("")
 async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   # signed in, Origin + CSRF checked
     st = request.app.state.settings
-    if not any_key(st):
-        raise fail(503, "not_enabled", "FinLit AI's written answers are not switched on yet. The listed questions still answer at once.")
+    no_key = not any_key(st)      # task #771: no engine has a key: answered from FinLit's own data without a model (it used to be a 503)
     store = request.app.state.store
     kind = body.kind
+    # Task #794 (F2): the feature's AI mode. Local or off (or ai_outside off) answers like no key: FinLit's own data, no outside model; the
+    # network guard (finlit/ai_modes.py) refuses any outside AI host for it anyway.
+    from .. import ai_modes
+    await ai_modes.load(store.pool)
+    feature = "prism_summary" if kind == "summary" else "ask"
+    ai_modes.set_feature(feature)
+    local = not ai_modes.outside(feature)
     month, cap = quota.month_of(), quota.allowance(ctx, kind)
     question = service.summary_question(body.symbol or "") if kind == "summary" else body.question.strip()
     is_admin = sees_all(ctx) or getattr(ctx, "role", None) == "admin"
@@ -314,6 +330,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     eng = engines.choose(st, cfg, ctx.user_id, body.engine if is_admin else None, qtypes=qtypes, spent=spent) or "claude"
     if checking:
         body = body.model_copy(update={"fresh": True})          # a test question: the full answer, never "since you last asked"
+    # Task #781 (D18): "remember that ...", "forget ...", "what do you remember about me?" keep, delete or list the member's own facts, at once,
+    # without the model and without using a question (on the plans with written answers, where the facts are used)
+    if kind == "question" and not checking and cap > 0 and not guard.find(question):
+        mem_ask = member_facts.detect(question)
+        if mem_ask is not None:
+            return await facts_reply(request, store, ctx, mem_ask, cap, month)
     # Task #775 (D16): an action ("add TCS to my watchlist", "alert me when ...") is proposed with a button, and an ambiguous first question is asked
     # back with one-tap choices; both before anything is counted, without the model. An action works on every plan (the site's own route decides
     # when the member presses the button); asking back only on a plan with written answers.
@@ -323,17 +345,26 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             return early_reply
     if cap <= 0 and kind == "summary":
         raise fail(403, "plan_required", "AI summaries from FinLit AI are part of every paid plan (10 a month).", plan="silver")
-    if cap <= 0:      # Basic (founder, 17 Nov 2026): the listed questions only, which answer in the browser and never reach this endpoint
-        raise fail(403, "plan_required", "Written answers from FinLit AI are part of the paid plans (60 a month on Combined, 100 on Gold and 300 on Platinum). "
-                   "The listed questions answer at once on every plan.", plan="silver")
-    await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60)          # at most 6 questions a minute, whatever the allowance
+    # Free (founder, 17 Nov 2026: the listed questions only, which answer in the browser): task #771, never a dead end: a question typed on Free is
+    # answered from FinLit's own data without a model (what the member's own plan shows on the website, read as them), with the plans note below.
+    # At most 6 questions a minute, whatever the allowance. Task #771: fail OPEN for this limiter only, when Redis does not answer: a closed limiter
+    # turned every question into a 429. It stays safe: the month's allowance (Postgres, taken atomically) still caps each member's written answers,
+    # a member whose allowance cannot be written either is answered without a model (no model cost), and the site-wide limits still apply.
+    await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60, fail_open=True)
+    if no_key and kind == "summary":
+        # FinLit AI plan F3 (docs/finlit-ai/NO-API.md row 2): with no model key at all, the Prism summary is written from the card by rules
+        # (ask/prism_local.py: the same stance, checked by the same rule); not taken from the month's summaries. No card: the answer from FinLit's
+        # own data below (task #771, never a dead end).
+        local = await local_summary(request, st, store, ctx, body.symbol or "", cap, month)
+        if local is not None:
+            return local
     # Global Desk Part 20 (D121): the desk's tools are offered only while the desk is open to this member (administrators always)
     world_open = kind == "question" and await world_desk_open(request)
     if kind == "question" and guard.find(question):
         # Task #538 (the team's question bank, "Refuse or redirect": account passwords, OTPs or card numbers: never ask for or accept them). Answered
         # at once, without the model: the secret never reaches the AI provider, is not cached, not kept in the question memory, not counted.
         log.info("ask: a question carrying a %s was answered by the guard, without the model", guard.find(question))
-        n_g = await quota.used(store.pool, ctx.user_id, month, kind)
+        n_g = await used_safe(store.pool, ctx.user_id, month, kind)
         await served(store, "guard", checking)
 
         async def guarded() -> AsyncIterator[bytes]:
@@ -346,9 +377,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
 
     # Task #551: "Summarise my portfolio (SWOT)" answers with the same cached summary the portfolio pages show (computed figures, no model call, no
     # question used), its figures handed back for follow-ups; an advice question right after it ("which fund should I exit?") is declined politely.
-    sw = await swot_lookup(request.app, ctx, question, body.history) if kind == "question" else None
+    sw = await swot_lookup(request.app, ctx, question, body.history) if kind == "question" and cap > 0 else None
     if sw is not None:
-        n_s = await quota.used(store.pool, ctx.user_id, month, kind)
+        n_s = await used_safe(store.pool, ctx.user_id, month, kind)
         await served(store, "computed", checking)
 
         async def swot_answer() -> AsyncIterator[bytes]:
@@ -360,8 +391,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # Task #621, pack 07: a question asking FinLit AI to advise (buy, sell, hold or exit; a price target; where a price will go) gets the fixed
     # reply at once, without the model: not counted, not cached, not kept in the question memory; the question and the rule are logged for tuning.
     rule = advice.advice_intent(question) if kind == "question" else None
-    if rule and (is_admin or (await p1_flags.switched_on(request)).get("p1_ai_card")):
-        n_a = await quota.used(store.pool, ctx.user_id, month, kind)
+    if rule and (is_admin or await advice_on(request)):
+        n_a = await used_safe(store.pool, ctx.user_id, month, kind)
         sym = await advice_company(request, st, ctx, question, body.symbol)
         fixed = advice.reply_for(sym)
         await advice_log(store.pool, question, rule, ctx.plan, sym, body.page)
@@ -383,7 +414,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # question on it or the last 7 days. A member who keeps no company gets a plain answer at once, without the model and without using a question.
     wn = await whatsnew_lookup(store, ctx, question) if kind == "question" else None
     if wn is not None and not wn["companies"]:
-        n0 = await quota.used(store.pool, ctx.user_id, month, kind)
+        n0 = await used_safe(store.pool, ctx.user_id, month, kind)
         await served(store, "computed", checking)
 
         async def nothing() -> AsyncIterator[bytes]:
@@ -391,6 +422,29 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             yield sse("text", {"text": whatsnew.NOTHING_KEPT})
             yield sse("done", {"disclaimer": service.disclaimer_for("mine"), "sources": [], "pages": whatsnew.NOTHING_PAGES})
         return StreamingResponse(nothing(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    # Task #767 (docs/finlit-ai/PLAN.md B3): an answer card without a model. A first question the Glossary, the Learn docs or the company report
+    # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
+    # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
+    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history and not checking \
+        and body.depth != "deep" else None
+    if cd is not None:
+        n_c = await quota.used(store.pool, ctx.user_id, month, kind)
+        await served(store, "computed", checking, card=1, card_ms=int((time.monotonic() - started) * 1000))
+
+        async def card_answer() -> AsyncIterator[bytes]:
+            subj = cd.get("subject")
+            yield sse("meta", {**quota.status(cap, n_c, month), "cached": False, **({"subject": subj} if subj else {})})
+            yield sse("text", {"text": cd["text"]})
+            yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd["kind"] in ("figures", "compare") else (subj or {}).get("kind")),
+                               "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
+                               "card": cd["kind"], "level": "brief", "counted": False})
+        return StreamingResponse(card_answer(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+    # Task #771: no engine key, local mode (#1818, ai_modes) or the Free plan: the answer from FinLit's own data, without a model, not counted (the
+    # guard and the advice reply above still come first). Task #767: after the answer card, so a question a card answers gets the card first, with no key or on the Free plan too.
+    if no_key or local or cap <= 0:
+        n_f = await used_safe(store.pool, ctx.user_id, month, kind) if cap > 0 else 0
+        return data_answer(request, st, ctx, body, question, kind, cap, n_f, month, "free_plan" if cap <= 0 else "local_mode" if local else "no_key",
+                           ladder.FREE_NOTE if cap <= 0 else "", checking=checking, upgrade=cap <= 0)
     early = await since_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None else None
     since_on = bool(early and early.get("prev"))
     # Task #349 PR 4: how the member is linked to the companies the question is about (their shares, funds, ETFs, watchlists, alerts). Only for a
@@ -403,6 +457,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # Task #349 fix C: what the answer is about ({kind, id}), sent with meta; the company's tag, links and disclaimer only for a company question
     subject = answer_subject(kind, question, early, body.symbol, wn) if early is not None or kind == "summary" else None
     rel_on = bool(rel and rel["rel"]) and (subject or {}).get("kind") == "company"
+    # Task #781 (D18): the facts the member asked FinLit AI to remember go with the question; such an answer is the member's own (never cached)
+    kept_facts = await member_facts.for_answer(store.pool, ctx.user_id) if kind == "question" and not checking else []
+    facts_on = bool(kept_facts)
 
     # A repeated first question (same words, same page, same plan, same day) is answered from the cache, at once and without using the allowance.
     # Not when "since you last asked" applies: that answer is the member's own (task #349 PR 3), like the answers about their own lists; nor when
@@ -411,13 +468,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     if key and world_open:
         key += ":w"                         # Part 20: an answer that could read the desk is its own answer (the desk's list of tools)
     hit = None
-    if key and not since_on and not rel_on:
+    if key and not since_on and not rel_on and not facts_on:
         try:
             hit = await store.redis.get(key)
         except Exception:
             hit = None
     if hit is not None:
-        n = await quota.used(store.pool, ctx.user_id, month, kind)
+        n = await used_safe(store.pool, ctx.user_id, month, kind)
         cached = json.loads(hit)
         await served(store, "cached", checking)
 
@@ -425,6 +482,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             subj = cached.get("subject") if isinstance(cached.get("subject"), dict) else subject
             yield sse("meta", {**quota.status(cap, n, month), "cached": True, **({"subject": subj} if subj else {})})
             yield sse("text", {"text": cached["text"]})
+            if isinstance(cached.get("charts"), list) and cached["charts"]:      # task #779: the same charts, from the same figures
+                yield sse("charts", {"charts": cached["charts"]})
             if isinstance(cached.get("screen"), dict) and cached["screen"].get("state"):     # task #775: the screen offer, made afresh for this member
                 try:
                     yield sse("action", await actions.screen_action(store.pool, ctx.user_id, cached["screen"]))
@@ -453,16 +512,29 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         except Exception:
             free_redo = False
     took = not (checking or free_redo)                # a summary or question was taken from the month's allowance (given back on a failure)
-    n = await quota.take(store.pool, ctx.user_id, cap, month, kind) if took else await quota.used(store.pool, ctx.user_id, month, kind)
-    if n is None and kind == "summary":
-        nxt = day_text(quota.next_month(month))
-        raise fail(429, "quota_used", f"You have used all {cap} AI summaries of this month. They renew on {nxt}. Your FinLit AI questions are counted "
-                   "separately.", **quota.status(cap, cap, month))
+    owed = False                                      # task #771: Postgres did not answer; the question is owed in Redis, settled later
+    try:
+        n = await quota.take(store.pool, ctx.user_id, cap, month, kind) if took else await quota.used(store.pool, ctx.user_id, month, kind)
+        if took and n is not None:
+            settled = await quota.settle(store.pool, store.redis, ctx.user_id, month, cap, kind)
+            n = min(cap, n + settled)
+    except Exception:
+        log.warning("ask: the allowance could not be read or taken (Postgres); answering, settled later", exc_info=True)
+        try:
+            n = await quota.owe(store.redis, ctx.user_id, month, kind) if took else 0
+            owed = took
+            await ladder.count(store.redis, "db_down", "engine", checking=checking)
+        except Exception:      # Redis does not answer either: nothing can be counted, so the answer comes from FinLit's data without a model
+            log.warning("ask: neither store answered; answering from FinLit's data without a model")
+            return data_answer(request, st, ctx, body, question, kind, cap, 0, month, "db_down", "", checking=checking)
     if n is None:
+        # Task #771: the month's questions (or summaries) used up is not a dead end: the answer from FinLit's own data, without a model, not counted,
+        # with when they renew (it used to be a 429).
         nxt = day_text(quota.next_month(month))
-        more = " Gold includes 100 a month." if ctx.plan == "silver" else ""
-        raise fail(429, "quota_used", f"You have used all {cap} FinLit AI questions of your plan this month. They renew on {nxt}.{more}",
-                   **quota.status(cap, cap, month))
+        what = "AI summaries" if kind == "summary" else "FinLit AI questions"
+        more = " Gold includes 100 a month." if ctx.plan == "silver" and kind == "question" else ""
+        note = f"You have used all {cap} {what} of your plan this month; they renew on {nxt}.{more} This answer comes from FinLit's own data, without a written answer, and did not use one."
+        return data_answer(request, st, ctx, body, question, kind, cap, cap, month, "allowance_used", note, checking=checking)
 
     gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
                        cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
@@ -612,7 +684,30 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         return {**r2, "tools": list(result.get("tools") or []) + list(r2.get("tools") or []),
                 "calls": list(result.get("calls") or []) + extra + list(r2.get("calls") or []), "usage": usage}
 
+    pre: Dict[str, Any] = {}               # task #771: what was read before the model, for the no-model rungs
+    fails: List[str] = []                  # task #771: each engine failure's reason, in order (ask/engine.py on_failure)
+    fail_engines: List[str] = []
+
+    async def heard(engine_: str, reason: str, exc: Optional[BaseException]) -> None:
+        """Task #771: an engine failed (ask/engine.py tries the next one). Kept for the count; a refused key alerts the team (gap 10)."""
+        fails.append(reason)
+        fail_engines.append(engine_)
+        if reason == "key_refused":
+            log.error("ask: the %s API key was refused", {"openai": "OpenAI", "perplexity": "Perplexity"}.get(engine_, "Anthropic"))
+            asyncio.get_running_loop().create_task(ladder.alert_key_refused(store, engine_))
+
+    def early_want() -> List[str]:
+        e = early or {}
+        return ([e["page"]] if e.get("page") else []) + list(e.get("named") or []) or ([body.symbol] if kind == "summary" and body.symbol else [])
+
     async def run() -> AsyncIterator[bytes]:
+        try:
+            async for chunk in run_inner():
+                yield chunk
+        finally:
+            await gw.aclose()
+
+    async def run_inner() -> AsyncIterator[bytes]:
         out: List[bytes] = []
         wrote = False                       # words of the answer are on the member's screen now
         first: Optional[float] = None       # task #761: seconds to the answer's first words (the scorecard's speed row)
@@ -736,6 +831,8 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 note = (note + "\n" if note else "") + memory.since_note(prev, facts, items)
             if rel_on:                       # task #349 PR 4: the member's own link to the company, in the note with the question
                 note = (note + "\n" if note else "") + mine.note(rel["rel"])
+            if facts_on:                     # task #781 (D18): the member's own facts, in their words, after the cached prefix
+                note = (note + "\n" if note else "") + member_facts.note(kept_facts)
             if carried:                      # task #349 PR 5: the figures the earlier answers of this chat read, with their dates
                 note = (note + "\n" if note else "") + carried
             wn_figures = None
@@ -760,7 +857,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if budget.heavy:
                 log.info("ask: a heavy question: %ss and %d tool rounds", int(budget.deadline), budget.rounds)
             log.info("ask: level=%s deadline=%ss write_until=%ss room=%s effort=%s", level, int(budget.deadline), int(budget.write_until), room, effort)
-            result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, effort, client_for, budget=budget, spent=spent, max_tokens=room)
+            # task #771: what was read before the model, kept for the no-model rungs if every engine fails
+            pre.update(messages=copy.deepcopy(messages), cards=[(card_tool, {"symbol": s}, g) for s, g in zip(want[:READ_FIRST], got)] + extra_reads,
+                       named=named, want=want, page=page)
+            result = await engines.answer(eng, st, cfg, gw, messages, emit, prefetched, effort, client_for, budget=budget, spent=spent, max_tokens=room,
+                                          on_failure=heard)
             if kind == "summary":
                 result = await stance_checked(result, messages, gw, emit)
             else:
@@ -777,6 +878,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         want: List[str] = []
         done_: Dict[str, Any] = {}
         err: Optional[Dict[str, str]] = None
+        why: Optional[str] = None             # task #771: the first failure's reason (ask/ladder.REASONS), when the first engine did not answer
         task = asyncio.create_task(prepare())
         try:
             quiet = time.monotonic()
@@ -791,47 +893,65 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                         yield sse("ping", {})
             done_ = task.result()
             result, want = done_["result"], done_["want"]
-        except (anthropic.RateLimitError, openai.RateLimitError):
-            err = {"code": "busy", "text": "FinLit AI is answering many questions right now. Please try again in a minute."}
-        except (anthropic.AuthenticationError, openai.AuthenticationError):
-            log.error("ask: the %s API key was refused", {"openai": "OpenAI", "perplexity": "Perplexity"}.get(eng, "Anthropic"))
-            err = {"code": "not_configured", "text": "FinLit AI is not set up correctly right now. The team has been told."}
-        except (anthropic.APIConnectionError, anthropic.APITimeoutError, openai.APIConnectionError, openai.APITimeoutError):
-            err = {"code": "unavailable", "text": "FinLit AI could not be reached just now. Please try again."}
-        except (anthropic.BadRequestError, openai.BadRequestError) as e:          # task #349 H: logged with the provider's words, and said plainly
-            log.warning("ask: the provider refused the request (400): %s", str(getattr(e, "message", e))[:300])
-            err = {"code": "refused", "text": "FinLit AI could not take this question just now. Please ask it again, or in other words."}
-        except (anthropic.APIStatusError, openai.APIStatusError) as e:
-            log.warning("ask: API status %s", e.status_code)
-            err = {"code": "unavailable", "text": "FinLit AI could not answer just now. Please try again."}
-        except Exception:
-            log.exception("ask: failed")
-            err = {"code": "failed", "text": "This answer could not be put together just now. Please try again."}
+        except Exception as e:                  # every engine failed (ask/engine.py tried the stand-ins): the no-model rungs answer below
+            why = fails[0] if fails else ladder.reason_of(e)
+            if ladder.reason_of(e) == "failed":
+                log.exception("ask: failed")
+            else:
+                log.warning("ask: every engine failed (%s: %s)", type(e).__name__, str(getattr(e, "message", e))[:200])
+            err = {"code": why}
         finally:
             if not task.done():                 # the member left (Stop, a closed panel): the work stops too, no more tokens are spent
                 task.cancel()
-            await gw.aclose()
         while out:
             yield out.pop(0)
-        if result is not None and result["stop"] == "refusal" and not result["text"]:
-            err = {"code": "declined", "text": "FinLit AI cannot answer that question. Try asking about a company's figures, a fund or the market."}
-        if result is not None and result["stop"] == "deadline" and not result["text"]:
-            err = {"code": "slow", "text": "This answer took too long. Please ask again, or ask about one thing at a time."}
-        if err is None and result is not None and result.get("unfit"):      # task #404: twice not a short stance
-            err = {"code": "unfit", "text": "FinLit AI could not put this card into a few clear lines this time. Please press Summarise again."}
-        if err is None and result is not None and not (result.get("text") or "").strip():
-            # Task #312: seen live, 22 Nov: a summary ended with "done" and no text at all, and was counted. Never again: say so, and log why.
-            log.warning("ask: %s for %s ended with no text (stop=%s, output tokens=%s)", kind, body.symbol, result.get("stop"),
-                        (result.get("usage") or {}).get("output"))
-            err = {"code": "empty", "text": "FinLit AI could not write an answer this time. Please ask again."}
-        if err:
-            if took and (not wrote or kind == "summary"):     # a summary is counted only when its text reached the member
-                try:
-                    await quota.give_back(store.pool, ctx.user_id, month, kind)
-                except Exception:
-                    log.exception("ask: could not give the question back")
-            yield sse("error", err)
+        # Task #771 (FinLit AI B7): no answer from any engine (an error, a refusal with no text, an empty answer, a summary twice unfit) is never
+        # a dead end: the answer from FinLit's own data, without a model (the figures this answer already read, else a few quick reads), else
+        # what FinLit has on this. Not counted, not cached. An answer where time ran out gets the figures read added under it.
+        rung: Optional[str] = None
+        if err is None and result is not None:
+            if result.get("unfit"):
+                why = "unfit"
+            elif not (result.get("text") or "").strip():
+                why = engines.no_answer(result) or "empty"
+                log.warning("ask: %s for %s ended with no text (stop=%s, output tokens=%s)", kind, body.symbol, result.get("stop"),
+                            (result.get("usage") or {}).get("output"))
+        if err is not None or why in ("unfit", "declined", "slow", "empty"):
+            reads = memory.tool_results_of(pre.get("messages") or [], pre.get("cards") or [])
+            who = list(pre.get("want") or early_want())
+            try:
+                fb = await ladder.no_model(gw, question, named=who, reads=reads)
+            finally:
+                await gw.aclose()
+            rung = fb["rung"]
+            await ladder.count(store.redis, why or "failed", rung, checking=checking)
+            await served(store, "fallback", checking)
+            if took:
+                await give_back_safe(store, ctx.user_id, month, kind, owed)
+                state["returned"] = True
+            state["delivered"] = True
+            yield sse("replace", {"text": fb["text"]})
+            yield sse("done", {"disclaimer": service.disclaimer_for((subject or {}).get("kind")), "sources": sorted(set(fb["tools"])), "pages": fb["pages"],
+                               "engine": "finlit-data", "fallback": rung, "reason": why or "failed", "counted": False,
+                               **({"check": {"style": "v2" if v2 else "v1", "engine": "finlit-data", "model": None, "kind": None, "stop": "fallback",
+                                             "usage": {}, "fallback": rung, "reason": why}} if checking else {})})
             return
+        await gw.aclose()
+        if result is not None and (result.get("text") or "").startswith("FinLit AI ran out of time"):
+            # service.ran_out(): time ran out before any word; the figures FinLit read are added under it (rung 3), never only "ran out"
+            reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or [])
+            lines, _ = ladder.facts_of(reads)
+            lines = ladder.describe_only(lines)
+            if lines:
+                result["text"] = result["text"] + "\n\n" + "\n".join(["What FinLit read for it:", ""] + lines)
+                yield sse("replace", {"text": result["text"]})
+            why, rung = "ran_out", ("data" if lines else "have")
+            await ladder.count(store.redis, why, rung, checking=checking)
+        elif fails:
+            # the first engine failed and another answered (or the same one, asked again): counted by the rung that answered
+            why = fails[0]
+            rung = "retry" if result is not None and result.get("engine") == fail_engines[0] else "standin"
+            await ladder.count(store.redis, why, rung, checking=checking)
         assert result is not None
         shape_kind = done_.get("shapeKind")
         level = done_.get("level")
@@ -850,6 +970,18 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 result["text"], result["stop"] = world_ai.WITHHELD, "withheld"
                 yield sse("replace", {"text": world_ai.WITHHELD})
         world_label = world_ai.LABEL if world_read and result["text"] and result["stop"] not in ("withdrawn", "withheld") else None
+        facts_added = False
+        if result["stop"] in ("withdrawn", "withheld"):
+            # Task #771 (gap 7): an answer withdrawn as advice-like (or withheld by the desk's check) keeps the facts: the figures this answer read,
+            # for any subject, each with its source, every line through the same advice check. The no-advice rule stays absolute: the withdrawn
+            # words are never shown.
+            reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or [])
+            lines = ladder.describe_only(ladder.facts_of(reads)[0])
+            if lines:
+                result["text"] = result["text"] + "\n\n" + "\n".join([ladder.FACTS_AFTER_WITHDRAWN, ""] + lines)
+                facts_added = True
+                yield sse("replace", {"text": result["text"]})
+            await ladder.count(store.redis, result["stop"], "data" if lines else "have", checking=checking)
         if v2 and result["text"] and result["stop"] == "end_turn":   # answer style v2: small slips mended without a model (ask/shape.py)
             tidied = shape.tidy(result["text"])
             if tidied != result["text"]:
@@ -883,7 +1015,12 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         snap = memory.after_answer(store.pool, ctx, kind=kind, question=question, result=result, named=done_["named"], page=done_["page"],
                                    kinds=done_["kinds"], messages=done_["messages"], cards=done_["cards"], figures=done_.get("wnFigures"))
         # Task #349 PR 5: the figures this answer read, with their dates, for the panel to send back with a follow-up.
-        figs = followup.summary(memory.tool_results_of(done_["messages"], done_["cards"])) if kind == "question" else ""
+        reads_ = memory.tool_results_of(done_["messages"], done_["cards"]) if kind == "question" else []
+        figs = followup.summary(reads_) if kind == "question" else ""
+        # Task #779 (D17): charts drawn from the figures this answer's own tools returned (never the model's words), each with its source and date
+        drawn = answer_charts.build(reads_, question) if result["text"] and result["stop"] not in ("withdrawn", "withheld") else []
+        if drawn:
+            yield sse("charts", {"charts": drawn})
         # Task #775 (D16): an answer that ran a screen offers to save it, from the filters its own screen_stocks call used (never the model's words)
         scr = actions.screen_from_calls(result.get("calls")) if kind == "question" and result["text"] and result["stop"] not in ("withdrawn", "withheld") else None
         if scr:
@@ -891,9 +1028,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("action", await actions.screen_action(store.pool, ctx.user_id, scr))
             except Exception:
                 log.exception("ask: the save-screen offer could not be made")
-        if key and result["text"] and result["stop"] in ("end_turn",) and not personal and not since_on and not rel_on:
+        if key and result["text"] and result["stop"] in ("end_turn",) and not personal and not since_on and not rel_on and not facts_on:
             try:
                 await store.redis.set(key, json.dumps({"text": result["text"], "tools": result["tools"], "pages": links, "subject": subject, "engine": result.get("engine") or eng, "level": level, **({"figures": figs} if figs else {}),
+                                                       **({"charts": drawn} if drawn else {}),
                                                        **({"screen": scr} if scr else {}),
                                                        **({"label": world_label} if world_label else {}),
                                                        **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {}),
@@ -904,6 +1042,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
         state["delivered"] = True
         yield sse("done", {"disclaimer": service.disclaimer_for(subject.get("kind")), "sources": sorted(set(result["tools"])), "pages": links,
                            "engine": result.get("engine") or eng, **({"level": level} if level else {}), **({"figures": figs} if figs else {}),
+                           **({"fallback": rung, "reason": why} if rung else {}), **({"facts": True} if facts_added else {}),
                            **({"label": world_label} if world_label else {}),
                            **({"figureCheck": figcheck.public(fc)} if fc and fc["figures"] else {})})
 
@@ -919,12 +1058,73 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield chunk
         finally:
             if took and kind == "summary" and not state["delivered"] and not state["returned"]:
-                asyncio.get_running_loop().create_task(_give_back(store, ctx.user_id, month, kind))
+                asyncio.get_running_loop().create_task(_give_back(store, ctx.user_id, month, kind, owed))
 
     return StreamingResponse(guarded(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
 
 MINE = {"kind": "mine", "id": "-"}
+
+
+async def used_safe(pool, user_id: str, month, kind: str) -> int:
+    """Task #771: the month's count for the meta event; 0 when Postgres does not answer (a count shown is never worth a failed answer)."""
+    try:
+        return await quota.used(pool, user_id, month, kind)
+    except Exception:
+        log.warning("ask: the allowance could not be read (Postgres); shown as 0")
+        return 0
+
+
+async def advice_on(request: Request) -> bool:
+    """Task #621's switch for the advice reply. Task #771: when it cannot be read (Postgres down), ON: an advice question then gets the fixed reply,
+    the safe side of the no-advice rule, never an error."""
+    try:
+        return bool((await p1_flags.switched_on(request)).get("p1_ai_card"))
+    except Exception:
+        return True
+
+
+def gateway_of(request: Request, st, ctx: Ctx) -> MemberGateway:
+    return MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
+                         cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
+                         origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
+                         view_as=request.headers.get(VIEW_AS_HEADER))
+
+
+DATA_NAMED_SECONDS = 3.0      # task #771: finding the companies a question names, for an answer without a model
+
+
+def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, kind: str, cap: int, n_used: int, month, reason: str, note: str,
+                checking: bool = False, upgrade: bool = False) -> StreamingResponse:
+    """Task #771 (FinLit AI B7, ask/ladder.py rungs 3 and 4): an answer from FinLit's own data, without any model, for a member who cannot have a
+    written answer now (no engine key, the Free plan, the month's questions used, both stores down). Read as the member (their plan, as on the
+    website); `note` (why, and when the questions renew) comes first; not counted, not cached, not kept in the question memory."""
+    store = request.app.state.store
+
+    async def gen() -> AsyncIterator[bytes]:
+        yield sse("meta", {**quota.status(cap, n_used, month), "cached": False})
+        yield sse("status", {"text": "Reading FinLit's data"})
+        gw = gateway_of(request, st, ctx)
+        try:
+            if kind == "summary":
+                named = [body.symbol] if body.symbol else []
+            else:
+                try:
+                    named = list(await asyncio.wait_for(companies.named_in(gw, question, 2), DATA_NAMED_SECONDS))
+                except Exception:
+                    named = []
+                if not named and body.symbol and not routing.off_company(question):
+                    named = [body.symbol]
+            fb = await ladder.no_model(gw, question, named=named, intro=ladder.DATA_INTRO_NO_MODEL)
+        finally:
+            await gw.aclose()
+        await ladder.count(store.redis, reason, fb["rung"], checking=checking)
+        await served(store, "fallback", checking)
+        yield sse("text", {"text": (note + "\n\n" if note else "") + fb["text"]})
+        yield sse("done", {"disclaimer": service.disclaimer_for("company" if named else "general"), "sources": sorted(set(fb["tools"])),
+                           "pages": fb["pages"], "engine": "finlit-data", "fallback": fb["rung"], "reason": reason, "counted": False,
+                           **({"upgrade": True} if upgrade else {})})
+    return StreamingResponse(gen(), media_type="text/event-stream", headers={**STREAM_HEADERS})
 
 
 def answer_subject(kind: str, question: str, early: Optional[Dict[str, Any]], symbol: Optional[str], wn: Optional[Dict[str, Any]]) -> Dict[str, str]:
@@ -987,6 +1187,52 @@ async def swot_lookup(app, ctx: Ctx, question: str, history: List[Any]) -> Optio
         return None
 
 
+async def local_summary(request: Request, st, store, ctx: Ctx, symbol: str, cap: int, month) -> Optional[StreamingResponse]:
+    """The FinLit Prism summary without a model (plan F3): the card read as this member, the stance by rules (prism_local.summary). None when the
+    card could not be read or gives no summary (the caller then answers from FinLit's own data, task #771)."""
+    from . import prism_local
+    gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
+                       cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
+                       origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
+                       view_as=request.headers.get(VIEW_AS_HEADER))
+    try:
+        card = await asyncio.wait_for(tools._prism(gw, symbol), 15)
+    except Exception:
+        card = None
+    text = prism_local.summary(card)
+    if not text:
+        return None
+    n = await quota.used(store.pool, ctx.user_id, month, "summary")
+    await served(store, "computed", False)
+
+    async def out() -> AsyncIterator[bytes]:
+        yield sse("meta", {**quota.status(cap, n, month), "cached": False, "subject": {"kind": "company", "id": symbol}})
+        yield sse("text", {"text": text})
+        yield sse("done", {"disclaimer": service.disclaimer_for("company"), "sources": ["get_finlit_prism"], "pages": [{"to": f"/prism/{symbol}", "label": f"FinLit Prism report: {symbol}"}],
+                           "engine": prism_local.ENGINE, "label": prism_local.LABEL, "counted": False})
+    return StreamingResponse(out(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+
+async def card_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, question: str) -> Optional[Dict[str, Any]]:
+    """Task #767: the answer card for this question (ask/cards.py), read as this member (their plan's Learn tier and their view of the company
+    routes), within cards.LOOKUP_SECONDS; None means the written answer runs as before. Never breaks an answer."""
+    if not cards.enabled():
+        return None
+    from ..learn.access import doc_plan
+    from ..learn.search import access_levels
+    gw = MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
+                       cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",
+                       origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
+                       view_as=request.headers.get(VIEW_AS_HEADER))
+    try:
+        return await asyncio.wait_for(cards.card_for(store, gw, question, access_levels(doc_plan(ctx)), body.symbol), cards.LOOKUP_SECONDS)
+    except asyncio.TimeoutError:
+        log.info("ask: no answer card within %ss; the written answer runs", cards.LOOKUP_SECONDS)
+    except Exception:
+        log.warning("ask: the answer card failed; the written answer runs", exc_info=True)
+    return None
+
+
 async def whatsnew_lookup(store, ctx: Ctx, question: str) -> Optional[Dict[str, Any]]:
     """Task #349 PR 5: for "anything new in my holdings?" from a Silver or Gold member, {companies: [...]} (whatsnew.lookup; empty when they keep
     no company); None for any other question, an administrator's "view as" preview, or when it could not be read (then answered as before)."""
@@ -1027,11 +1273,19 @@ async def relation_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, qu
         return None
 
 
-async def _give_back(store, user_id: str, month, kind: str) -> None:
+async def _give_back(store, user_id: str, month, kind: str, owed: bool = False) -> None:
     try:
-        await quota.give_back(store.pool, user_id, month, kind)
+        if owed:                 # task #771: taken while Postgres was down: taken back off what is owed
+            await quota.unowe(store.redis, user_id, month, kind)
+        else:
+            await quota.give_back(store.pool, user_id, month, kind)
     except Exception:
         log.exception("ask: could not give the summary back")
+
+
+async def give_back_safe(store, user_id: str, month, kind: str, owed: bool = False) -> None:
+    """Task #771: a question answered without a model (the ladder's rungs 3 and 4) does not use one of the month's."""
+    await _give_back(store, user_id, month, kind, owed)
 
 
 async def world_desk_open(request: Request) -> bool:
@@ -1126,8 +1380,51 @@ async def record(store, result: Dict[str, Any], ctx: Any = None, kind: str = "qu
                                qtypes, seconds, first_seconds)
 
 
+
+# ------------------------------------------------------------------------------------------------ task #781 (D18): the member's facts from the chat
+async def facts_reply(request: Request, store, ctx: Ctx, ask_: Dict[str, str], cap: int, month) -> StreamingResponse:
+    """Keeps, deletes or lists the member's facts and says so in plain words, with the way to see and edit them (Account > FinLit AI)."""
+    await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60)
+    pool, op = store.pool, ask_["op"]
+    page = [{"to": "/account/ai", "label": "See and edit what FinLit AI keeps"}]
+    remember_on = await memory.remembers(pool, ctx.user_id)
+    if op == "remember" and not remember_on:
+        text = ("Remembering is switched off, so this was not kept. Switch \"Remember my FinLit AI questions\" on in Account > FinLit AI to let "
+                "FinLit AI keep facts you give it.")
+    elif op == "remember":
+        try:
+            f = await member_facts.add(pool, ctx.user_id, ask_["fact"], None, "chat")
+            text = (f"Kept: \u201c{f['text']}\u201d ({f['label'].lower()}). FinLit AI uses it in your own answers where it helps describe, never to "
+                    "advise. You can see, edit or delete it any time.")
+        except member_facts.Full:
+            text = f"FinLit AI already keeps {member_facts.MAX_FACTS} facts about you, the most it keeps. Delete one in Account, then ask again."
+    elif op == "forget_all":
+        n = await member_facts.clear(pool, ctx.user_id)
+        text = "Deleted every fact FinLit AI kept about you." if n else "FinLit AI keeps no facts about you."
+    elif op == "forget":
+        gone = await member_facts.forget(pool, ctx.user_id, ask_["fact"])
+        text = ("Deleted: " + "; ".join(f"\u201c{g}\u201d" for g in gone) + ".") if gone else \
+            f"FinLit AI keeps no fact with \u201c{ask_['fact'][:80]}\u201d. Your kept facts are listed in Account > FinLit AI."
+    else:
+        kept = await member_facts.list(pool, ctx.user_id)
+        text = ("FinLit AI keeps these facts you gave it:\n" + "\n".join(f"- {f['text']} ({f['label'].lower()})" for f in kept)
+                + ("" if remember_on else "\n\nRemembering is switched off, so they are not used in answers now.")) if kept else \
+            ("FinLit AI keeps no facts about you. Say \u201cremember that ...\u201d to keep one (your goal, how long you invest for, what you "
+             "avoid), or add it in Account > FinLit AI. Your past questions are in Chat History.")
+    n = await quota.used(pool, ctx.user_id, month, "question")
+    await served(store, "facts")
+
+    async def stream() -> AsyncIterator[bytes]:
+        yield sse("meta", {**quota.status(cap, n, month), "cached": False, "subject": dict(MINE)})
+        yield sse("text", {"text": text})
+        yield sse("done", {"disclaimer": service.disclaimer_for("mine"), "sources": [], "pages": page, "engine": "facts", "counted": False})
+    return StreamingResponse(stream(), media_type="text/event-stream", headers={**STREAM_HEADERS})
+
+
 # ------------------------------------------------------------------------------------------------ task #775 (D16): actions and asking back
 CLARIFY_SECONDS = 1.5    # asking back is a help, never a wait: past this the question is answered as before
+
+
 def _gateway(request: Request, st, ctx: Ctx) -> MemberGateway:
     return MemberGateway(request.app, request.headers.get("host", "localhost"), ip_of(request), cookie_name=cookie_name(st),
                          cookie=request.cookies.get(cookie_name(st), ""), csrf=ctx.csrf or "",

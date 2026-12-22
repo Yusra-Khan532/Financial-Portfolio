@@ -11,7 +11,9 @@ are repeated on other pages). When a page changes what it shows, change its entr
 from __future__ import annotations
 
 import html
+import json
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Dict, List, Tuple
 
 
@@ -298,15 +300,6 @@ TEXT: Dict[str, PageText] = {
             ("No annual reports or presentations yet", ("When nothing matches, the page says Filings appear as companies are loaded, with a button to show all filings.",)),
         ),
         (("News", "/news"), ("Results", "/results"), ("Research", "/research"),)),
-    "timeline": PageText(
-        "News sentiments on FinLit is a day-by-day stream of what listed Indian companies announce to the exchanges, with their news and investor presentations, latest first. Each item carries a sentiment chip read from its wording, its type and a link to the PDF, and filters narrow the list by company, date range, sentiment and announcement type.",
-        (
-            ("News sentiments", ("The filter panel repeats the page name and describes the list as company announcements and updates, latest first.", "It has a Company search, Category (every listed company, My watchlist, My portfolio), Duration (Today to Last 90 days), Sentiment (Positive, Neutral, Negative, Routine or not read yet), Announcement type and Subtype.",)),
-            ("The feed", ("Items are grouped by day, each with the company, the headline linked to the filing, a sentiment chip, its type, the exchange's category, a PDF link and a Report link; Load older items fetches more.",)),
-            ("One company", ("Choosing a company opens its own timeline with its filings by type, the sentiment of its newest presentation, transcript and results filing, and its Annual reports & presentations.",)),
-            ("Sentiment note", ("The sentiment is read from the wording by a financial-news language model; it describes the words, not the share. Information only, not investment advice.",)),
-        ),
-        (("News", "/news"), ("Annual reports & presentations", "/documents"), ("Concall Monitor", "/concalls"),)),
     "browser-extension": PageText(
         "The FinLit browser extension is a free add-on for desktop Chrome, Edge and other Chromium browsers. Highlight a finance word or the name of a listed company on any website and a compact card opens with the term's meaning and formula, or the company's key figures and, on Gold, its FinLit Prism score. This page covers setup and privacy.",
         (
@@ -360,12 +353,12 @@ TEXT: Dict[str, PageText] = {
         ),
         (("Sector Pulse", "/sectors"), ("SIP calculator", "/sip-calculator"), ("Mutual funds", "/funds"),)),
     "news": PageText(
-        "News & filings on FinLit turns the week's exchange filings of listed Indian companies, results filings included, into plain topics, with routine paperwork tucked away. It has two desks: Filings and Market news (the FinLit News Journal); NSE's bulk and block deals are on their own Markets page.",
+        "News & filings on FinLit lists every exchange filing of the listed Indian companies it covers for the last 7, 30 or 90 days, newest first. Each filing has a plain headline, a topic, how much a filing of that type usually matters (High, Medium or Low impact) and how its wording leans; routine paperwork is tucked away.",
         (
-            ("News & filings", ("The lead reads \"Every exchange filing from the companies FinLit covers, sorted into plain topics, with routine paperwork tucked away.\"", "A ticker of the latest filings worth a look runs under the desk switch; Catch me up walks through five of them.",)),
-            ("This week in filings", ("Four numbers: the week's filings, the busiest day, results filings and the bulk and block deals.", "The Filing pulse is a grid of six topic groups by day, such as Results & meetings, Orders, deals & business and Board & people; a square opens that day and topic.",)),
-            ("The feed", ("Search a company or filing, Newest or Important first, topic chips with counts, Hide routine, Only worth a look, Group by company and My names only.", "Each row gives a plain headline, the company, the topic, the exchange's own category and a Neutral, Neutral–positive or Neutral–negative tone; the details show the exchange's own headline and the original filing.",)),
-            ("How the feed is sorted", ("Worth a look and Routine are a sorting aid from the filing type, not advice.", "A closing line reads \"Filings as the companies filed them with the exchange; the topic, plain headline and sorting are FinLit's. Deals as NSE published them. Information only, not investment advice.\"",)),
+            ("News & filings", ("The lead reads \"Every exchange filing, read for you: how its wording leans, and how much it usually matters.\"", "Play digest walks through the newest filings worth a look, one company at a time; Saved and Alerts for My names sit beside the title.",)),
+            ("Filters", ("Search a company or filing, the period (7D, 30D, 90D), Newest or Important first, Impact (High, Medium, Low) and Tone of the wording (Neutral–negative, Neutral, Neutral–positive, Not scored), each with its count.", "Topic chips with counts, quick views, a day picker, Hide routine and My names only; a company can be picked to see only its filings, with its own filings, presentations and annual reports below.",)),
+            ("The feed and the reader", ("Filings come by day, each row with its tone, the company, the plain headline and topic, the impact and a link to the exchange's PDF.", "Selecting a row opens the reader: the tone and why, In brief (written from a fixed template, not by AI), the filing in plain words with the exchange's own headline, and more from the same company.",)),
+            ("Explore", ("The Filing pulse is a grid of six topic groups by the latest seven days; Decode the filing is a short quiz on what filing types mean; My names lists the filings of the companies in a member's watchlists and portfolio.", "A closing line reads \"Filings as the companies filed them with the exchange; the topic, plain headline and sorting are FinLit's. Information only, not investment advice.\"",)),
         ),
         (("News Journal", "/news/journal"), ("Block and Bulk Deals", "/markets/block-bulk-deals"), ("Results", "/results"),)),
     "news/journal": PageText(
@@ -486,8 +479,9 @@ TEXT: Dict[str, PageText] = {
             ("Who leads the research", ("A portrait and profile of the person who leads FinLit's research, an independent equity investor and researcher, with a LinkedIn link.", "Credentials are listed: B.Tech and a minor in finance from IIT Kanpur, CFA Level I cleared and NISM certified research analyst; the page says these are credentials, not a SEBI registration, and FinLit is not registered with SEBI or AMFI.",)),
             ("What we work on", ("Four cards: Research (how a company earns, how much debt it carries and whether the price asks too much), Portfolio thinking (how much sits in each name and what could go wrong together), Explaining, and Beyond India (options abroad, their costs and risks).",)),
             ("Three habits", ("Think for yourself, Keep it simple and Stay steady, each in one line, followed by a button, Why we started FinLit.",)),
+            ("Our standards", ("Under How we publish, three cards open the Editorial policy (how figures and readings are made and checked), Corrections (how to report an error and how fixes are dated) and Data sources (every source and how often it is read).",)),   # task #679
         ),
-        (("Why we started FinLit", "/why-we-exist"),)),
+        (("Why we started FinLit", "/why-we-exist"), ("Editorial policy", "/editorial-policy"), ("Data sources", "/data-sources"))),
     "why-we-exist": PageText(
         "FinLit's Why we exist page tells, in a few short paragraphs, why the company was started: many Indian investors have SIPs and shares but no plan for the money. It then describes the three kinds of investor the team meets, the four things FinLit offers, a six-step loop of review and change, and three working principles.",
         (
@@ -628,6 +622,11 @@ METHOD_HUB: Tuple[Tuple[str, Tuple[Tuple[str, str, str], ...]], ...] = (
         ("/world/sources", "Global Desk sources", "Where the desk reads the world, how a backup takes over when a source stops answering, and how FinLit uses AI."),
         ("/world/gauges", "FinLit gauges", "Each gauge's sum written out with that day's inputs, under How it is computed, with its sources and history."),
     )),
+    ("How FinLit publishes", (
+        ("/editorial-policy", "Editorial policy", "How figures, scores and readings are made and checked, how AI-written text is checked, and why no one pays for placement."),
+        ("/corrections", "Corrections", "How to report an error from any page, what the team does with it, and how fixes are recorded and dated."),
+        ("/data-sources", "Data sources", "Every source behind FinLit's figures, with what each gives and how often it is read."),
+    )),
     ("Calculators and words", (
         ("/calculators", "Calculators", "The formula each calculator uses, from P/E and DCF to SIP growth and the Sharpe and Sortino ratios."),
         ("/glossary", "Glossary", "Term cards with a How FinLit measures it line where FinLit works a figure out in its own way."),
@@ -651,3 +650,13 @@ TEXT["methodology"] = PageText(
     (("FinLit Prism", (PRISM_NOTE,)),),
     lists=tuple((title, tuple((name, path, line) for path, name, line in items)) for title, items in METHOD_HUB),
 )
+
+
+# Task #679 (search pipeline S11): /editorial-policy, /corrections and /data-sources (frontend/src/pages/Trust.tsx). Their words are read from
+# trust_pages.json, a byte-for-byte copy of frontend/src/content/trust.json (tests/test_trust_pages_679.py keeps the two equal), so crawlers and the
+# Markdown copies read exactly what people see: the answer, then each card under its own heading, then the links to the other trust pages.
+TRUST = json.loads((Path(__file__).resolve().parent / "trust_pages.json").read_text(encoding="utf-8"))
+for _k, _pg in TRUST["pages"].items():
+    TEXT[_k] = PageText(_pg["answer"], tuple((x["heading"], tuple(x["lines"])) for x in _pg["sections"]), tuple((x["label"], x["to"]) for x in _pg["see"]),
+                        lists=(("How FinLit works", tuple((x["label"], x["to"], next((a["text"] for a in TRUST["about"] if a["to"] == x["to"]), x["label"] + " on FinLit."))
+                                                         for x in TRUST["links"] if x["to"] != "/" + _k)),))

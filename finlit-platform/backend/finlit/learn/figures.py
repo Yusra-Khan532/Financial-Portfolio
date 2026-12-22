@@ -33,7 +33,9 @@ from datetime import date, datetime
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .. import jsonx
-from . import measures
+from ..normalize.common import consecutive_quarters
+from . import groups, measures
+from ..screener import trading
 
 log = logging.getLogger(__name__)
 
@@ -77,7 +79,7 @@ def group_of(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     Task #766 (point 6): the sums (total value, top-5 and top-10 shares) leave out a company whose value is already inside another's
     (learn/measures.OVERLAP: Grasim Industries holds UltraTech Cement); `total_value_cr_gross` is the plain sum, named so. Counts and medians keep
     every company."""
-    rows = sorted(rows, key=lambda r: -(_num(r.get("market_cap")) or 0))
+    rows = sorted(measures.once(rows), key=lambda r: -(_num(r.get("market_cap")) or 0))      # task #776: a company listed twice counts once
     summed = measures.counted(rows)
     total = sum(_num(r.get("market_cap")) or 0 for r in summed)
     big = [r for r in rows if (_num(r.get("market_cap")) or 0) >= BIG_CR]
@@ -101,7 +103,7 @@ def group_of(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def companies_of(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
     """Each company's price-moved figures by symbol, with its share of the group's value (None for a company an overlap leaves out of the sums)."""
-    summed = measures.counted(rows)
+    summed = measures.counted(measures.once(rows))
     inside = {r.get("symbol") for r in summed}
     total = sum(_num(r.get("market_cap")) or 0 for r in summed)
     out = {}
@@ -115,51 +117,71 @@ def companies_of(rows: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
 
 
 # the screener's own row per company (store.screener_rows: consolidated first, the newest score; a missing market value takes the nightly
-# listing's), for every scored company NSE classifies in the industry: the rows /api/screener/universe gives deep_report_facts.py
+# listing's), for every scored company NSE classifies in the doc's group (task #776: macro sector, sector, industry or basic industry,
+# learn/groups.py): the rows /api/screener/universe gives deep_report_facts.py
 ROWS_SQL = """
-SELECT k.symbol, COALESCE(NULLIF(s.market_cap, 0), NULLIF(l.market_cap, 0))::float8 AS market_cap, s.pe::float8 AS pe, s.pb::float8 AS pb,
+SELECT k.symbol, k.isin, COALESCE(NULLIF(s.market_cap, 0), NULLIF(l.market_cap, 0))::float8 AS market_cap, s.pe::float8 AS pe, s.pb::float8 AS pb,
        s.dividend_yield::float8 AS dividend_yield, s.return_1y::float8 AS return_1y,
        NULLIF(s.metrics ->> 'ret_3m', '')::float8 AS ret_3m, NULLIF(s.metrics ->> 'ret_6m', '')::float8 AS ret_6m,
-       NULLIF(s.metrics ->> 'pct_from_high', '')::float8 AS pct_from_high, s.updated_at
+       NULLIF(s.metrics ->> 'pct_from_high', '')::float8 AS pct_from_high, s.updated_at,
+       COALESCE(NULLIF(s.metrics ->> 'ttm_net_profit_continuing', ''), NULLIF(s.metrics ->> 'ttm_net_profit', ''))::float8 AS ttm_scored
 FROM company_classification k
 JOIN LATERAL (SELECT market_cap, pe, pb, dividend_yield, return_1y, metrics, updated_at FROM scores
               WHERE symbol = k.symbol AND model = 'v1' ORDER BY (statement = 'consolidated') DESC, updated_at DESC LIMIT 1) s ON true
 LEFT JOIN listing_quotes l ON l.symbol = k.symbol AND l.market_cap > 0
-WHERE k.industry = $1
-"""
+WHERE {where}
+  AND NOT EXISTS (SELECT 1 FROM listing_seen n WHERE n.symbol = k.symbol AND n.missing_since <= current_date - $1::int)
+"""     # task #789: a listing that no longer trades is not a company of the group; $1 is trading.GRACE_DAYS (screener/trading.py)
 
 
-# Task #766 (point 4): the last four quarters' profit attributable to shareholders, from the stored financials (the section
+# Task #766 (point 4): the last four quarters' profit attributable to shareholders, from the stored financials (task #770: from continuing
+# operations when a quarter's discontinued profit is material, the site's rule for every ratio that judges the business, normalize/statements
+# with_continuing; Hindustan Unilever's Oct-Dec 2025 gain of Rs 4,485 Cr made its P/E 33.5 instead of 47.7) (the section
 # /api/stocks/<symbol>/financials serves, consolidated first: the one deep_report_facts.py reads)
 TTM_SQL = """
-SELECT DISTINCT ON (symbol) symbol, (body::jsonb #> '{quarterly,pl,rows,net_profit}') AS net_profit
+SELECT DISTINCT ON (symbol) symbol,
+       COALESCE(body::jsonb #> '{quarterly,pl,rows,net_profit_continuing}', body::jsonb #> '{quarterly,pl,rows,net_profit}') AS net_profit,
+       (body::jsonb #> '{quarterly,pl,periodEnds}') AS ends
 FROM snapshots WHERE section = 'financials' AND symbol = ANY($1::text[])
 ORDER BY symbol, (statement = 'consolidated') DESC
 """
 
 
-def ttm_of(net_profit: Any) -> Optional[float]:
-    """The sum of the last four quarters' net profit, or None without four figures."""
+def ttm_rows(rows: Dict[str, Any], ends: Any = None) -> Optional[float]:
+    """The last four quarters' profit of a results table's rows: continuing operations where the table carries them (task #770), and only
+    when the four quarters follow one another (task #789)."""
+    return ttm_of((rows or {}).get("net_profit_continuing") or (rows or {}).get("net_profit"), ends)
+
+
+def ttm_of(net_profit: Any, ends: Any = None) -> Optional[float]:
+    """The sum of the last four quarters' net profit, or None without four figures or when the four do not follow one another (task #789)."""
     q = jsonx.loads(net_profit) if isinstance(net_profit, (str, bytes)) else net_profit
-    if not isinstance(q, list) or len(q) < 4:
+    e = jsonx.loads(ends) if isinstance(ends, (str, bytes)) else ends
+    if not isinstance(q, list) or len(q) < 4 or not consecutive_quarters(e):
         return None
     last = [_num(x) for x in q[-4:]]
     return round(sum(last), 2) if all(x is not None for x in last) else None
 
 
-async def compute(conn, industry: str) -> Optional[Dict[str, Any]]:
-    """One industry's figures from the stored scores, or None when FinLit holds no company of it."""
-    rows = [dict(r) for r in await conn.fetch(ROWS_SQL, industry)]
+async def compute(conn, industry: str, group: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """One group's figures from the stored scores, or None when FinLit holds no company of it. `group` is learn/groups.of(doc) (task #776);
+    without it, the industry named."""
+    g = group or groups.of({"level": "industry", "industry": industry})
+    cond, args = groups.where(g, first=2)      # $1 is the not-trading grace (task #789)
+    rows = [dict(r) for r in await conn.fetch(ROWS_SQL.format(where=cond), trading.GRACE_DAYS, *args)]
     if not rows:
         return None
     try:
         async with conn.transaction():      # a savepoint: a failed read leaves the rest of the night's work untouched
-            ttm = {r["symbol"]: ttm_of(r["net_profit"]) for r in await conn.fetch(TTM_SQL, [r["symbol"] for r in rows])}
+            missing = [r["symbol"] for r in rows if r.get("ttm_scored") is None]       # only those the scores do not hold (task #770)
+            ttm = {r["symbol"]: ttm_of(r["net_profit"], r["ends"]) for r in await conn.fetch(TTM_SQL, missing)} if missing else {}
     except Exception:       # the P/E on its own basis is left out; every other figure stays
-        log.exception("learn figures: %s last four quarters' profit not read", industry)
+        log.exception("learn figures: %s last four quarters' profit not read", groups.key(g))
         ttm = {}
     for r in rows:
-        r["ttm_net_profit"] = ttm.get(r["symbol"])
+        # task #770: the scored four quarters (every scored company; continuing operations where material), else the stored financials'
+        scored = _num(r.pop("ttm_scored", None))
+        r["ttm_net_profit"] = scored if scored is not None else ttm.get(r["symbol"])
     stamps = [r["updated_at"] for r in rows if r.get("updated_at")]
     as_of = max(stamps).date().isoformat() if stamps else None
     return {"as_of": as_of, "source": SOURCE, "group": group_of(rows), "companies": companies_of(rows)}

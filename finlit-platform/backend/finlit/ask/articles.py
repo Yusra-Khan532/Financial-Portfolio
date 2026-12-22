@@ -16,6 +16,8 @@ per document when it arrives, a structured article from a long filing, every lin
 
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import json
 import logging
 import os
@@ -325,8 +327,11 @@ async def has_work(store: Any, key: str, env: Optional[Dict[str, str]] = None) -
         return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", MAX_TRIES, PROMPT_VERSION))   # nosec B608 - a constant fragment, every value bound
 
 
-async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 60, env: Optional[Dict[str, str]] = None, client: Any = None) -> Dict[str, Any]:
-    """The doc-articles job: the newest documents without a (current) article, within today's caps; resumable (each run continues)."""
+@_ai_feature("filing_articles")   # task #794 (F2): its outside AI calls follow this feature's mode
+async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 60, env: Optional[Dict[str, str]] = None, client: Any = None,
+              links: Optional[Sequence[str]] = None) -> Dict[str, Any]:
+    """The doc-articles job: the newest documents without a (current) article, within today's caps; resumable (each run continues). `links`
+    (task #768, the filing-day job): only these documents, so a filing kept this evening gets its article now, within the same caps."""
     started = time.monotonic()
     s = settings_of(env)
     res: Dict[str, Any] = {"model": s["model"], "written": 0, "empty": 0, "failed": 0, "costUsd": 0.0, "kept": 0, "dropped": 0}
@@ -336,8 +341,9 @@ async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 60, 
         import anthropic
         client = anthropic.AsyncAnthropic(api_key=key, max_retries=2, timeout=180.0)
     async with store.pool.acquire() as conn:
-        rows = await conn.fetch(f"SELECT d.link, d.symbol, d.kind, d.title, d.filed, d.pages, coalesce(a.tries, 0) AS tries {PENDING} "   # nosec B608 - a constant fragment, every value bound
-                                "ORDER BY d.filed DESC NULLS LAST, d.symbol LIMIT $3", MAX_TRIES, PROMPT_VERSION, limit)
+        only = " AND d.link = ANY($4::text[])" if links is not None else ""
+        rows = await conn.fetch(f"SELECT d.link, d.symbol, d.kind, d.title, d.filed, d.pages, coalesce(a.tries, 0) AS tries {PENDING}{only} "   # nosec B608 - constant fragments, every value bound
+                                "ORDER BY d.filed DESC NULLS LAST, d.symbol LIMIT $3", MAX_TRIES, PROMPT_VERSION, limit, *([list(links)] if links is not None else []))
     for r in rows:
         if time.monotonic() - started > max_minutes * 60:
             res["stopped"] = "time"
@@ -385,6 +391,15 @@ async def articles_for(conn: Any, links: Sequence[str], limit: int = 2) -> List[
         return []
     rows = {r["link"]: r for r in await conn.fetch("SELECT a.link, a.symbol, a.kind, a.filed, a.article, d.title FROM doc_articles a "
                                                     "JOIN document_pages d ON d.link = a.link WHERE a.link = ANY($1) AND a.status = 'ok'", list(links))}
+    # plan F3: a document with no checked model article is read from its local article (its own sentences, checked the same way), if it has one
+    missing = [link for link in links if link not in rows]
+    if missing:
+        try:
+            for r in await conn.fetch("SELECT l.link, l.symbol, l.kind, l.filed, l.article, d.title, true AS local FROM doc_articles_local l "
+                                      "JOIN document_pages d ON d.link = l.link WHERE l.link = ANY($1) AND (l.checks->>'kept')::int > 0", missing):
+                rows[r["link"]] = r
+        except Exception:                 # no local table yet (before migration 288): the model's articles alone, as before
+            pass
     out = []
     for link in links:
         r = rows.get(link)
@@ -393,6 +408,7 @@ async def articles_for(conn: Any, links: Sequence[str], limit: int = 2) -> List[
         art = r["article"] if isinstance(r["article"], dict) else json.loads(r["article"] or "{}")
         labels = LABEL.get(r["kind"], LABEL["Investor presentation"])
         out.append({"symbol": r["symbol"], "document": r["kind"], "filed": r["filed"].isoformat() if r["filed"] else None, "title": r["title"],
+                    **({"written": "from the document's own sentences (no model)"} if "local" in r.keys() else {}),
                     "link": link, "sections": {labels.get(k, k).split(":")[0]: [{"point": p["point"], "page": p["page"]} for p in pts]
                                                for k, pts in (art.get("sections") or {}).items()}})
         if len(out) >= limit:

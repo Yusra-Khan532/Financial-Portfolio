@@ -518,7 +518,8 @@ function Movers({ d, pickName }: { d: MoneyData; pickName: string | null }) {
       <Link key={h.sym} className="fd-mvk" to={`/stocks/${encodeURIComponent(h.sym)}`} title={[fullOf(h.sym, h.name), h.ind].filter(Boolean).join(" · ")}>
         {/* #748 rework (17 Dec, points 10 and 16): short names without "Ltd" on one line (the full name on hover); each trend label kept with its reading */}
         <span className="fd-kt"><span className="fd-kn">{lab(h.sym, h.name)}</span><span className={tone(h.today)}>{pc(h.today)}</span></span>
-        <span className="fd-ki">{[codeOf(h.sym, h.name), h.ind].filter(Boolean).join(" · ")}</span>
+        {/* #660 01-ph4 (live check 18 Dec): this line keeps its cut ("SUNPHARMA · Pharmaceuticals & Biotechnology"), so it carries its full words */}
+        <span className="fd-ki" title={[codeOf(h.sym, h.name), h.ind].filter(Boolean).join(" · ") || undefined}>{[codeOf(h.sym, h.name), h.ind].filter(Boolean).join(" · ")}</span>
         <span className="tr"><span className="fd-trp"><span>S</span><Trend w={h.st} why="No trend reading yet" /></span><span className="fd-trp"><span>L</span><Trend w={h.lt} why="No trend reading yet" /></span></span>
       </Link>))}</div>
   </>);
