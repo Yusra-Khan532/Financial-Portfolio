@@ -114,7 +114,7 @@ def value_of(piece: str) -> Tuple[Optional[float], int]:
 
 
 _BRACKET = re.compile(r"\(([^()]*)\)")
-_PREFIX = re.compile(r"^\s*(?:\d{1,2}\s+)?(?:\(?[ivxlc]{1,5}\)|\(?[a-h]\)|[a-h]\.|\d{1,2}[.)])?\s*", re.I)
+_PREFIX = re.compile(r"^\s*(?:\d{1,2}\s+)?(?:\(?[ivxlc]{1,5}\)|[ivxlc]{1,5}\s?\.(?=\s)|\(?[a-h]\)|[a-h]\.|\d{1,2}[.)])?\s*", re.I)
 
 
 def clean_label(label: str) -> str:
@@ -135,7 +135,7 @@ FIELDS: Tuple[Tuple[str, Optional[str], "re.Pattern[str]"], ...] = (
     ("other_income", "otherIncome", _LAB(r"^other\s+income\b")),
     ("revenue", "revenueFromOperations", _LAB(r"^total\s+(?:net\s+)?revenue\s+from\s+operations")),
     ("total_income", "income", _LAB(r"^total\s+(?:income|revenue)\b(?!.*comprehensive)")),
-    ("materials", "costOfMaterialsConsumed", _LAB(r"^cost\s+of\s+(?:raw\s+)?materials?\s+consumed")),
+    ("materials", "costOfMaterialsConsumed", _LAB(r"^cost\s+of\s+(?:raw\s+)?materials?\s+(?:and\s+components\s+)?consumed")),
     ("purchases", "purchasesOfStockInTrade", _LAB(r"^purchases?\s+(?:of\s+)?(?:stock|traded\s+goods)")),
     ("inventories", "changesInInventories", _LAB(r"^(?:\(?increase\)?\s*/\s*decrease|changes?)\s+in\s+inventor")),
     ("employee", "employeeBenefitExpense", _LAB(r"^employees?\s+(?:benefits?\s+)?(?:expenses?|costs?)")),
@@ -230,12 +230,46 @@ def split_dates(head: str) -> List[Tuple[int, date]]:
     return out
 
 
+_MONTHS_LINE = re.compile(r"(?im)^[^\S\n]*(?:particulars[^\S\n]+)?((?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[^\S\n]+){2,}"
+                          r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?)[^\S\n]*$")
+_DAY_YEAR = re.compile(r"(?<![\d.])(\d{1,2})[^\S\n]*,[^\S\n]*(20\d{2})(?!\d)")
+
+
+def month_line_dates(head: str) -> List[Tuple[int, date]]:
+    """Column dates printed as a line of months ("September June September September September March") over a line of days and years
+    ("30, 2026 30,2026 30, 2025 ..."), as Wipro prints them: paired in order, only when the next line has as many. Pure."""
+    for m in _MONTHS_LINE.finditer(head or ""):
+        months = re.findall(r"[a-z]+", m.group(1).lower())
+        nl = head.find("\n", m.end())
+        if nl < 0:
+            continue
+        end = head.find("\n", nl + 1)
+        line = head[nl + 1: end if end >= 0 else len(head)]
+        dys = list(_DAY_YEAR.finditer(line))
+        if len(dys) != len(months) or len(months) < 3:
+            continue
+        out = []
+        for mon, dy in zip(months, dys):
+            d = BR._valid(int(dy.group(1)), BR._MON.get(mon[:3], 0), int(dy.group(2)))
+            if not d:
+                break
+            out.append((nl + 1 + dy.start(), d))
+        else:
+            return out
+    return []
+
+
+def _norm(text: str) -> str:
+    """Scan quirks fixed before reading: a doubled dash in a date ("30--09-2026"). Pure."""
+    return re.sub(r"(?<=\d)-{2,}(?=\d)", "-", text or "")
+
+
 def _head_and_columns(text: str) -> Optional[Tuple[int, List[date]]]:
     """(offset where the rows start, columns) when the text's head makes SEBI's column shape. The rows start after the line that holds the last
     column date. Dates as printed whole (30.09.2026, September 30, 2026, Sep'26, Q2FY27) first, then dates a PDF split in two. Pure."""
     head = text[:4000]
     first = _FIRST_ROW.search(head)
-    for found in (BR.header_dates(head), split_dates(head[:first.start()] if first else head)):
+    for found in (BR.header_dates(head), split_dates(head[:first.start()] if first else head), month_line_dates(head)):
         if len(found) < 3:
             continue
         for i in range(len(found) - 2):
@@ -312,7 +346,9 @@ def rows_of(body: str, ncols: int) -> List[Tuple[str, List[str]]]:
             out.extend(segs)
             continue
         lab, fs = segs[0]
-        if lab and fs and label and not figs and classify(label) is not None and classify(lab) is None and len(label) < 160:
+        if lab and fs and label and not figs and classify(label) is not None and classify(lab) is None and len(label) < 160 \
+                and (lab[0].islower() or lab[0] in "-–•") and not _PREFIX.match(lab).group(0).strip():
+            # continuation text only ("joint ventures and tax (1 - 2) 6,361.27", "- Associate and joint venture (1) 2 ..."), never a row of its own
             lab, label = f"{label} {lab}", ""           # "3. Profit before exceptional items, share of ..." + "joint ventures and tax (1 - 2) 6,361.27 ..."
         if len(fs) == ncols + 1 and re.fullmatch(r"\d{1,2}", fs[0]) and any("." in f for f in fs[1:]):
             fs = fs[1:]            # "Basic 30 76.40 ...": a note column
@@ -379,7 +415,9 @@ def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_
     """One statement of results (its page text, the next page appended when the table runs over): the columns, the basis, the unit, every
     figure kept (by FinEdge field, in rupees) per column, and every figure dropped with its reason. None when the text has no results table
     (no SEBI column shape, or no profit before tax row). Pure."""
-    hc = _head_and_columns(text or "")
+    text = _norm(text)
+    own_page = _norm(own_page) if own_page is not None else None
+    hc = _head_and_columns(text)
     if not hc:
         return None
     start, cols = hc
@@ -427,7 +465,7 @@ def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_
             partial.append(("x", lab, fs))
             skipped.append(f"expense line '{lab[:40]}': {len(fs)} figures for {ncols} columns")
             continue
-        if key is None and len(fs) == ncols and in_exp:
+        if key is None and len(fs) == ncols and in_exp and "total_expenses" not in got:
             extra_lines.append((lab, [value_of(f) for f in fs]))   # an expense line the list does not name ("Power and fuel"), or whose label the PDF lost
             continue
         if key is None and len(fs) == ncols and not low:
@@ -445,8 +483,8 @@ def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_
             labels["pat_pre"] = labels.pop("pat", "")
         if key == "total_expenses":
             in_exp = False
-        if key in EXPENSE_LINES and not in_exp and key not in got:
-            in_exp = in_exp or key == "materials"
+        if key in EXPENSE_LINES and not in_exp and key not in got and "total_expenses" not in got:
+            in_exp = in_exp or key == "materials"      # never after the expenses' total (a page's stray labels printed at its end)
         if key in ("owners", "nci"):
             if attr != "profit" and not re.search(r"profit", low):
                 continue
@@ -470,7 +508,7 @@ def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_
         got[key] = [value_of(f) for f in fs]
         labels[key] = lab or "(label not in the PDF text; named by its place)"
         prev = key
-        if key in EXPENSE_LINES and not in_exp:
+        if key in EXPENSE_LINES and not in_exp and "total_expenses" not in got:
             in_exp = True
     order = list(got.keys())
     if "pat" in got and "pat_pre" not in got and (assoc_after_pat or "associates" in got and order.index("associates") > order.index("pat")):
@@ -579,19 +617,29 @@ def _pick_revenue(got: Dict[str, Any], labels: Dict[str, str], cands: List[Tuple
     When none does, the revenue row as read stays, and the income tie drops it."""
     if "total_income" not in got or not cands:
         return
-    for lab, vals in reversed(cands):
-        ok = True
+
+    def ties_income(vals: List[Tuple[Optional[float], int]], slack: int) -> bool:
         for i in range(ncols):
             t, r = got["total_income"][i][0], vals[i][0]
             o = got["other_income"][i][0] if "other_income" in got else 0.0
             d = max(got["total_income"][i][1], vals[i][1])
-            if t is None or r is None or abs((r or 0.0) + (o or 0.0) - t) > 3 * 10 ** -d + 1e-9:
-                ok = False
-                break
-        if ok:
+            if t is None or r is None or abs((r or 0.0) + (o or 0.0) - t) > slack * 10 ** -d + 1e-9:
+                return False
+        return True
+
+    for lab, vals in reversed(cands):
+        if ties_income(vals, 3):
             got["revenue"] = vals
             labels["revenue"] = lab
             return
+    if 2 <= len(cands) <= 4:
+        # the parts printed with no total of their own ("Sale of products/ services", "Other operating revenue"): their sum, kept only when it
+        # makes total income with other income in every column
+        summed = [(sum((v[i][0] or 0.0) for _, v in cands),
+                   max(v[i][1] for _, v in cands)) for i in range(ncols)]
+        if ties_income(summed, len(cands) + 2):
+            got["revenue"] = summed
+            labels["revenue"] = "sum of: " + "; ".join(lab for lab, _ in cands)
 
 
 def _v(got: Dict[str, List[Tuple[Optional[float], int]]], key: str, i: int) -> Tuple[Optional[float], int]:
@@ -702,6 +750,10 @@ def _tie(cols: List[date], basis: str, unit: Optional[Tuple[float, str]], face: 
                     d_ok = bool(eps_ok) and (val("eps_diluted") <= e + 1e-9 if e >= 0 else val("eps_diluted") >= e - 1e-9 or True)
                     ties.append(("eps_diluted", ["eps_diluted", "eps_basic"], d_ok))
         passed = {k for _, ks, ok in ties if ok for k in ks}
+        order = list(got.keys())
+        pbt_tied = any(n == "pbt" and ok for n, _, ok in ties)
+        assoc_unsure = ("associates" in got and "pbt" in got and order.index("associates") < order.index("pbt") and not pbt_tied
+                        and (val("associates") or 0.0) != 0.0)
         failed = [(n, ks) for n, ks, ok in ties if not ok]
         inconsistent = [n for n, ks in failed if all(k in passed for k in ks)]
         col: Dict[str, Any] = {"periodEnd": end.isoformat(), "kind": kinds[i], "ties": {n: ok for n, _, ok in ties}, "row": {}}
@@ -710,6 +762,9 @@ def _tie(cols: List[date], basis: str, unit: Optional[Tuple[float, str]], face: 
             fe = FIELD_OF.get(key)
             if inconsistent:
                 reason = f"the {', '.join(inconsistent)} tie fails although its figures hold elsewhere: the column is inconsistent"
+            elif key == "pbt" and assoc_unsure and key in passed:
+                reason = ("includes the share of associates printed above it, which no tie bears out; FinEdge's profit before tax is before "
+                          "that share")
             elif key in passed:
                 reason = None
             else:
@@ -758,7 +813,7 @@ def read(pages: Sequence[Any]) -> List[Dict[str, Any]]:
     """Every statement of results in a filing's pages (standalone and consolidated), each with its page number. A table that runs over is read
     with the next page appended (the next page's own head, when it has one, starts a table of its own). The first table of each basis wins.
     Pure."""
-    texts = [page_text(p) for p in pages]
+    texts = [_norm(page_text(p)) for p in pages]
     units = {u for u in (unit_of(t) for t in texts) if u}
     default_unit = next(iter(units)) if len(units) == 1 else None    # a page without a unit takes the filing's, only when every page agrees
     out: List[Dict[str, Any]] = []

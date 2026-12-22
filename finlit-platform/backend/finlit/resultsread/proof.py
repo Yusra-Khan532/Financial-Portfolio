@@ -25,6 +25,14 @@ ABS_CR, REL = 0.0101, 0.0005
 EPS_ABS = 0.0101
 
 
+# the reader's own fields behind each line: a line the site's normalisation works out from others (revenue from total income, operating
+# profit from four lines) is compared only when the reader kept the figures it comes from
+SOURCE = {"revenue": ("revenueFromOperations",), "other_income": ("otherIncome",), "total_income": ("income",), "expenses": ("expenses",),
+          "operating_profit": ("revenueFromOperations", "expenses", "financeCosts", "depreciationAndAmortisation"),
+          "finance_costs": ("financeCosts",), "depreciation": ("depreciationAndAmortisation",), "exceptional_items": ("exceptionalItemsBeforeTax",),
+          "profit_before_tax": ("profitBeforeTax",), "tax": ("taxExpense",), "eps": ("eps",)}
+
+
 def same(key: str, ours: float, stored: float) -> bool:
     if key == "eps":
         return abs(ours - stored) <= EPS_ABS
@@ -106,6 +114,10 @@ def compare(symbol: str, readings: Iterable[Dict[str, Any]], section: Dict[str, 
     for end in ends:
         src, comparative = (own.get(end), False) if end in own else (comp.get(end), True)
         ours = our_table([src[0]]).get(end, {}) if src else {}
+        if src:
+            ours = {k: (None if any(f not in src[0] for f in SOURCE.get(k, ())) else v) for k, v in ours.items()}
+            if "profitOrLossAttributableToOwners" not in src[0] and "profitLossForPeriod" not in src[0]:
+                ours["net_profit"] = None
         for key in KEYS:
             o, s = ours.get(key), stored[end].get(key)
             if s is None and o is None:

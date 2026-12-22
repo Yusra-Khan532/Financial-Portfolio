@@ -94,6 +94,9 @@ How figures are kept or dropped:
 - "Non - controlling interest", a brace for a bracket in a scan, dashes for blank cells before a label, "*10.67" (not annualised), "Total exceptional items", "Current tax in relation to earlier years": all read.
 - A count's unit ("No. of two wheelers sold (In Lakhs)") is not taken for the amounts' unit.
 - A note's summary of a few items ("the specified items of the standalone results") is not a statement and is not read.
+- Column dates as a line of months over a line of days and years (Wipro), a doubled dash in a date (Titan), Roman serials with a full stop ("II. Other income"), revenue printed as parts with no total (Titan: summed, kept only when it makes total income).
+- Stray labels at a page's end never reopen the expense block after its total (L&T Jun 2026). Only continuation text is joined to the label above it, never a row with its own serial.
+- Profit before tax that includes a share of associates which no tie bears out (Titan consolidated, whose exceptional row cannot be read) is dropped with the reason, never stored on a mixed basis.
 - A layout printed column by column (Hero MotoCorp standalone) or a scan with broken words fails its ties, and its figures are dropped with the reason.
 
 ### The proof: `backend/finlit/resultsread/proof.py` (pure)
@@ -112,10 +115,10 @@ A dash in the filing against 0 in the store counts as the same.
 
 Measured on 22 Dec 2026 (17 NIFTY 50 companies, one filing each, from their own investor sites, against the stored figures fetched the same day through the batch route):
 
-- 159 lines compared, 152 the same (95.6%).
-- The 7 differences: 5 are EPS where the store divides the same profit by more shares (M&M, Hindalco, Eicher; the filing prints 41.77 for M&M's Mar 2026 quarter, the store 37.53). 1 is a restated comparative (Tata Consumer). 1 is operating profit derived from lines not read.
-- No difference is in a figure the reader keeps from its own quarter's column.
-- L&T 36/36, Cipla 24/24 and Tata Steel 16/16 are the same.
+- 165 lines compared, 160 the same (97.0%).
+- All 5 differences are EPS where the store divides the same profit by more shares (M&M, Hindalco, Eicher). The filing prints 41.77 for M&M's Mar 2026 quarter; the store has 37.53. Apart from that store convention, every line the reader kept matches.
+- The proof compares only lines whose own figures the reader kept, never a line the site's normalisation works out from others (revenue from total income, operating profit from four lines).
+- The same: L&T 36/36, Cipla 24/24, Tata Steel 16/16, Tata Consumer 9/9, Titan 8/8.
 - Companies whose filing has no table the reader finds yet (Airtel, ITC, Reliance's integrated filing, Sun Pharma, Titan, Wipro, Tech Mahindra consolidated, ONGC, UltraTech consolidated, Adani Enterprises) count as missing, not as compared.
 - The 99% target is measured on the server's own `document_pages` with the read-only check below.
 

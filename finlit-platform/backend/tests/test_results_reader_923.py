@@ -415,3 +415,89 @@ def test_the_check_reads_the_kept_filings_and_writes_nothing():
     assert res["peakMb"] > 0 and res["status"] == "ok"
     res2 = asyncio.run(check.run(store, symbols=["NOPE"]))
     assert res2["skipped"] == {"NOPE": "no stored financials section"}
+
+
+# ------------------------------------------------------------------------------------------------ more layouts (Wipro, Titan, L&T Jun 2026)
+def test_dates_as_a_line_of_months_over_a_line_of_days_and_years():
+    head = ("Three months ended Six months ended Year ended\nParticulars September June September September September March\n"
+            "30, 2026 30,2026 30, 2025 30, 2026 30, 2025 31 , 2026\nIncome\n")
+    assert [d.isoformat() for _, d in pl.month_line_dates(head)] == ["2026-09-30", "2026-06-30", "2025-09-30", "2026-09-30", "2025-09-30",
+                                                                      "2026-03-31"]
+    assert pl.month_line_dates(head.replace("31 , 2026", "")) == []    # five days for six months: not paired
+
+
+def test_a_doubled_dash_in_a_date_is_read():
+    assert pl._norm("30--09-2026 30--06-2026") == "30-09-2026 30-06-2026"
+    assert pl._norm("Revenue -- 12") == "Revenue -- 12"           # only between digits
+
+
+@pytest.mark.parametrize("label,key", [("II. Other income", "other_income"), ("IV. Total expenses", "total_expenses"),
+                                       ("VIII. Total tax", "tax_total"), ("IX. Profit for the period (VII-VIII)", "pat"),
+                                       ("Cost of materials and components consumed", "materials"), ("Inc. tax", None)])
+def test_roman_serials_with_a_full_stop_are_stripped(label, key):
+    assert pl.classify(label) == key
+
+
+def test_revenue_printed_as_parts_without_a_total_is_their_sum_when_it_ties():
+    text = _text("xyz_q2fy27_standalone_SYNTHETIC.txt").replace(
+        "    (a) Revenue from operations      4,512.30     4,201.75     3,988.10      8,714.05     7,802.40    16,240.55",
+        "    Revenue from operations\n"
+        "    - Sale of products               4,400.00     4,100.00     3,900.00      8,500.00     7,650.00    15,900.00\n"
+        "    - Other operating revenue          112.30       101.75        88.10        214.05       152.40       340.55")
+    (tab,) = pl.read([text])
+    q = tab["columns"][0]
+    assert q["ties"]["income"] is True and q["row"]["revenueFromOperations"] == pytest.approx(4512.30 * CR)
+    # parts that do not make total income are not summed into revenue
+    (bad,) = pl.read([text.replace("112.30       101.75", "152.30       101.75")])
+    assert "revenueFromOperations" not in bad["columns"][0]["row"]
+
+
+def test_labels_printed_after_the_expenses_total_never_reopen_the_expense_block():
+    # L&T, Jun 2026: the page ends with stray labels ("i) Cost of raw materials and components consumed ...") after every row
+    text = _text("xyz_q2fy27_standalone_SYNTHETIC.txt") + (
+        "\n    (a) Cost of materials consumed iv) Stores, spares and loose tools consumed Particulars Quarter ended\n"
+        "                                       11.00        12.00        13.00         23.00        25.00        48.00\n")
+    (tab,) = pl.read([text])
+    assert tab["counts"]["dropped"] == 0 and all(all(c["ties"].values()) for c in tab["columns"])
+
+
+def test_a_row_with_its_own_serial_is_never_joined_to_the_label_above():
+    rows = pl.rows_of("i) Cost of raw materials and components consumed\nii) Construction materials consumed 11729.13 18352.95 13951.77", 3)
+    assert rows[-1] == ("ii) Construction materials consumed", ["11729.13", "18352.95", "13951.77"])
+    rows = pl.rows_of("VII. Share of (loss)/ profit of:\n- Associate and joint venture (1) 2 1", 3)
+    assert len(rows) == 1 and pl.classify(rows[0][0]) == "associates"
+
+
+def test_a_profit_before_tax_with_an_associates_share_no_tie_bears_out_is_dropped():
+    # Titan, Sep 2026 consolidated: the share of associates is printed above profit before tax, the exceptional row cannot be read, so the
+    # pbt tie does not run; profit before tax holds only through the profit tie and would mix the two bases: dropped with the reason
+    text = _text("xyz_q2fy27_standalone_SYNTHETIC.txt").replace(
+        "3   Profit before exceptional items and tax (1-2)\n                                       820.70       669.40       623.20      1,490.10     1,211.40     2,655.65",
+        "3   Profit before share of associates, exceptional items and tax (1-2)\n"
+        "                                       820.70       669.40       623.20      1,490.10     1,211.40     2,655.65\n"
+        "    Share of profit of associates       5.00         4.00         3.00          9.00         7.00        14.00").replace(
+        "4   Exceptional items (refer note 4)   (25.00)          -            -         (25.00)          -        40.00",
+        "4   Exceptional items (refer note 4)   (20.00)").replace(
+        "5   Profit before tax (3+4)            795.70       669.40       623.20      1,465.10     1,211.40     2,695.65",
+        "5   Profit before tax                  800.70       673.40       626.20      1,474.10     1,218.40     2,709.65").replace(
+        "7   Net profit for the period (5-6)    595.35       501.05       467.80      1,096.40       908.60     2,025.30",
+        "7   Net profit for the period (5-6)    600.35       505.05       470.80      1,105.40       915.60     2,039.30")
+    (tab,) = pl.read([text])
+    col = tab["columns"][1]
+    assert col["ties"]["pat"] is True and "pbt" not in col["ties"]
+    assert "profitBeforeTax" not in col["row"]
+    assert any(d["field"] == "profitBeforeTax" and "share of associates" in d["reason"] for d in tab["dropped"])
+
+
+def test_the_proof_never_compares_a_line_the_reader_did_not_keep():
+    ours = _lt_ours()
+    sep = "2026-09-30"
+    readings = _lt_readings()
+    for tab in readings[0]["tables"]:
+        for col in tab["columns"]:
+            col["row"].pop("revenueFromOperations", None)     # the site's normalisation would work revenue out from total income
+    res = proof.compare("LT", readings, _stored_section_from(ours, "consolidated"), quarters=3)
+    lines = {(ln["periodEnd"], ln["key"]): ln for ln in res["lines"]}
+    assert lines[(sep, "revenue")]["status"] == "missing_ours"
+    assert lines[(sep, "operating_profit")]["status"] == "missing_ours"
+    assert res["counts"]["differs"] == 0
