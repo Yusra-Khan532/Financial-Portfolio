@@ -8,6 +8,9 @@ from pathlib import Path
 
 import pytest
 
+import read_trace  # noqa: E402 - with PYTEST_READ_FILES, what the suite reads (tests/read_trace.py); installed first, so imports count too
+read_trace.install()
+
 # Task #767: answer cards (finlit/ask/cards.py) answer a plain first question ("What is P/E?") without the model. The older FinLit AI tests use such
 # questions to drive the written answer through a fake model, so the suite runs with cards off; tests/test_ask_cards_767.py switches them on.
 os.environ.setdefault("ASK_CARDS", "off")
@@ -280,6 +283,7 @@ def pytest_sessionfinish(session, exitstatus):
     out = os.environ.get("PYTEST_FILE_TIMINGS")
     if out:
         Path(out).write_text(json.dumps({k: round(v, 2) for k, v in sorted(_FILE_SECONDS.items())}, indent=0) + "\n")
+    read_trace.write()
 
 
 def _forget_route_functions():
