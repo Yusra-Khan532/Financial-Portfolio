@@ -54,6 +54,12 @@ ALONE_STEADY_MB = 30
 # readings are the server's MemAvailable less HOST_RESERVE_MB, held by the website and the database), so two minutes more cannot change it.
 ALONE_ZERO_MB = 10
 ALONE_ZERO_STEADY_S = 60.0
+# 22 Dec 2026 (for #899, the coordinator from A13's 09:35Z reading on cb14069: nothing running, "results" in its ten-minute settle, 50 jobs behind
+# it): the free memory swung between 1 and 334 MB with the website's own use, so neither rule above held and every run-alone turn began with up
+# to ten idle minutes, on a host where nearly every job runs alone. A job's memory is back the moment its process ends, and the swings are the
+# website's, not ours: with nothing of ours running for ALONE_IDLE_START_S (one tick, at least two readings) the run-alone job starts. It
+# subsumes the two rules above, which stay only as names.
+ALONE_IDLE_START_S = 60.0
 IDLE_WINDOW_S = 6 * 3600.0
 # 21 Dec 2026 (for #881, the coordinator): the idle readings above lived only in the supervisor's memory, so every restart of the jobs container
 # (23:00, 00:54 and 02:20 UTC that night) wiped them; for a while after each one the most seen free was a few minutes' worth, and 200 MB jobs
@@ -67,6 +73,11 @@ IDLE_KEY = "jobs:idle-free"
 STARVE_GRACE_H = 3.0
 # for #881 (21 Dec 2026): a starved job due this long that does not fit takes the run-alone turn itself (supervisor._blocker), so no job waits for ever
 STARVED_WAIT_S = 3600
+# 22 Dec 2026 (for #899, the coordinator from A13's 13:46Z reading: company-mix had never run after 5 hours, each time behind another run-alone job):
+# in active hours a job past an active promise and the held run-alone claim were ordered before every starved job, and on this host results,
+# market-mood and calendars are late again every cycle, so a starved light job had no bound. A starved job waiting longer than its own rhythm plus
+# STARVE_GRACE_H plus STARVED_FIRST_EXTRA_H goes right after the live prices and the deadline jobs, before those (tests/test_jobs_starved_bound_899.py)
+STARVED_FIRST_EXTRA_H = 2.0
 # 22 Dec 2026 (for #899, the coordinator: alt-data waited 30 hours inside its 50-hour promise, against the owner's rule that every job runs every
 # day): a job inside its promise counts as starved too once DAILY_TURN_H have passed since it last ran (and its own rhythm plus STARVE_GRACE_H
 # has), so it takes its fair turn, oldest first, within the day. The #881 exception (a job just run, inside its promise, is not starved) holds
@@ -155,6 +166,7 @@ class Plan:
     draining: bool = False                 # the move drains: a resumable job with no time promise yields (deploy_gate.yields_to_move)
     alone: Optional[str] = None            # a job too big to share the container: nothing else starts this tick (ALONE_SETTLE_S)
     between: List[str] = field(default_factory=list)   # light jobs let in while `alone` waits for memory (Supervisor._between_ok)
+    alone_info: Optional[Dict[str, Any]] = None        # the run-alone turn's numbers for the status page (22 Dec 2026, for #899)
     starved: List[str] = field(default_factory=list)   # due jobs past their own rhythm plus STARVE_GRACE_H, longest wait first (a fair turn)
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
     idle: List[str] = field(default_factory=list)        # running jobs with a progress key that sent nothing for IDLE_YIELD_S (_idle_running)
@@ -211,6 +223,7 @@ class Supervisor:
         # recent good run time (resources.runtime_s, read with the weights), and the light jobs started in such a wait (_between_ok)
         self.runtimes: Dict[str, Optional[float]] = {}
         self._between: set = set()
+        self._alone_info: Optional[Dict[str, Any]] = None   # the last decision's run-alone turn (Plan.alone_info), published in the heartbeat
         self._last_busy: float = clock.now().timestamp()   # task #881: a start counts as busy, so the steady wait begins after it
         self._alone_claim: Optional[str] = None     # the job waiting to run alone: it is looked at first, so frequent jobs cannot keep it out
         self._draining = False                      # the last deploy flag read was a draining (or deploying) one
@@ -393,11 +406,23 @@ class Supervisor:
                 self._alone_since.pop(job.name, None)
                 return (f"waiting: {late} is past its promise and needs the memory first (this job needs it to itself and is inside its promise; "
                         f"it takes that turn once {late} has started)")
+            if self._draining and plan.deploy_hold and not job.deploy_hold_exempt and not self._in_deadline_hours(job, now):
+                # 22 Dec 2026 (for #899): while a move drains, a job that would run alone waits like a long job (the gate counts one running
+                # alone as long), so the move goes once the running ones finish; it starts on the new version right after
+                self._alone_since.pop(job.name, None)
+                return plan.deploy_hold
             # more than this container has had free with no job running: it can never fit beside another job, so it runs alone (never skipped)
             plan.alone = job.name
             busy = [r.job.name for r in self.running.values()] + [j.name for j in plan.start]
             head = f"waiting for memory: {int(avail)} MB free, needs about {need} MB, more than this container has free with no job running ({most} MB): it runs alone"
             between = [n for n in busy if n in self._between or n in plan.between]
+            # 22 Dec 2026 (for #899, the coordinator): the turn's numbers on /api/jobs/status (supervisor heartbeat "aloneTurn"): what it needs, the
+            # most this container has had free with nothing running, what is free now, and what it still waits for
+            end = self._busy_end(plan, now)
+            plan.alone_info = {"job": job.name, "needMb": int(need), "bestFreeMb": most, "freeMb": max(0, int(avail)),
+                               "waitsFor": [n for n in busy if n not in between], "letIn": between,
+                               "runningEndAt": datetime.fromtimestamp(end, now.tzinfo).isoformat(timespec="seconds") if end else None,
+                               "since": now.isoformat(timespec="seconds")}
             if busy and len(between) < len(busy):
                 self._alone_since.pop(job.name, None)
                 return f"{head}; {', '.join(busy)} first finish, nothing new starts beside it"
@@ -416,7 +441,8 @@ class Supervisor:
             # run from 10:14 to past 17:40 IST. Right after a start (one reading only) the job still gives the memory the ten minutes, as before.
             known = bool(self._idle_free) and self._idle_free[0][0] <= now.timestamp() - ALONE_SETTLE_S
             if left > 0 and not ((never_fits or known) and avail >= most - ALONE_NEAR_MB) and not self._memory_steady(now):
-                return f"{head}; starts in {int(left // 60) + 1} min if memory does not free up first"
+                soon = min(left, max(0.0, max(since, self._last_busy) + ALONE_IDLE_START_S - now.timestamp()))   # ALONE_IDLE_START_S (#899)
+                return f"{head}; starts in {int(soon // 60) + 1} min if memory does not free up first"
             log.warning("%s starts alone: needs about %s MB, %s MB free, at most %s MB with no job running", job.name, need, int(avail), most)
         self._alone_since.pop(job.name, None)
         if job.cls == "bulk" and (self.running or plan.start) and load > self.cfg.max_load_per_cpu:
@@ -694,7 +720,11 @@ class Supervisor:
         # nothing changes.
         deadline = {n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and self._in_deadline_hours(j, now)}
         plan.deadline = sorted(deadline)
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in deadline, j.name not in active_late, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
+        starved_first = {n for n, w in starved.items() if w >= self.period_min(self.jobs[n]) / 60 + STARVE_GRACE_H + STARVED_FIRST_EXTRA_H}
+        if claim and starved_first and claim not in starved_first:
+            claim = None              # the claim goes back to the queue behind a job starved past the bound (STARVED_FIRST_EXTRA_H)
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in deadline, j.name not in starved_first,
+                                                     j.name not in active_late, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
@@ -707,6 +737,10 @@ class Supervisor:
                 reserved["mb"] += self.weight_mb(job)
         self._alone_claim = plan.alone if plan.alone and plan.alone in plan.blocked else None
         self._between = {n for n in self._between if n in self.running} | set(plan.between)
+        prev = self._alone_info
+        self._alone_info = plan.alone_info
+        if prev and self._alone_info and prev.get("job") == self._alone_info.get("job"):
+            self._alone_info["since"] = prev.get("since")          # the turn's start, not this tick's
         return plan
 
     async def _load_idle(self, now: datetime) -> None:
@@ -732,12 +766,13 @@ class Supervisor:
             log.info("jobs: the idle memory readings were not kept in Redis", exc_info=True)
 
     def _memory_steady(self, now: datetime) -> bool:
-        """True when no job of ours has run for ALONE_STEADY_S and the free memory read in that time (at least three readings) moved by no more than
-        ALONE_STEADY_MB: nothing of ours is still giving memory back, so the rest of a run-alone job's wait cannot free more (task #881)."""
+        """True when no job of ours has run for ALONE_IDLE_START_S with at least two readings since (22 Dec 2026, for #899), or, as before, for
+        ALONE_STEADY_S with the free memory read in that time (at least three readings) moving by no more than ALONE_STEADY_MB: nothing of ours is
+        still giving memory back, so the rest of a run-alone job's wait cannot free more (task #881)."""
         t = now.timestamp()
-        zero = [f for ts, f in self._idle_free if ts >= self._last_busy]     # the readings since a job of ours last ran
-        if t - self._last_busy >= ALONE_ZERO_STEADY_S and len(zero) >= 2 and max(zero) <= ALONE_ZERO_MB:
-            return True       # 0 MB on two ticks with nothing of ours running: nothing left to give back (ALONE_ZERO_STEADY_S)
+        since_busy = [f for ts, f in self._idle_free if ts >= self._last_busy]     # the readings since a job of ours last ran
+        if t - self._last_busy >= ALONE_IDLE_START_S and len(since_busy) >= 2:
+            return True       # nothing of ours running for a tick: what is free is the most this job will get (ALONE_IDLE_START_S)
         if t - self._last_busy < ALONE_STEADY_S:
             return False
         recent = [f for ts, f in self._idle_free if ts >= t - ALONE_STEADY_S]
@@ -752,28 +787,54 @@ class Supervisor:
             return " (only light jobs go in the gap)"
         since = self._alone_since.get(plan.alone or "")
         if since is None:
-            return " (its wait has not begun)"
-        left = ALONE_SETTLE_S - (now.timestamp() - since)
+            # 22 Dec 2026 (for #899, the coordinator from the live table at 07:30 UTC: market-mood, 520 MB, waited for technicals to finish, and
+            # kpi-registry, due by 08:45 UTC, waited behind it with "its wait has not begun"): while the run-alone job waits for the running jobs to
+            # finish, its wait cannot begin before the last of them is expected to end (each one's start plus its measured run time). A light job
+            # that is done before then, and fits now, goes in that gap too: it never delays the run-alone job. Unknown run times: no gap, as before.
+            end = self._busy_end(plan, now)
+            if end is None:
+                return " (its wait has not begun)"
+            left = end - now.timestamp()
+            ends = f"the running jobs are expected to end in {max(0, int(left))} s"
+        else:
+            # the run-alone job starts once nothing of ours has run for ALONE_IDLE_START_S (_memory_steady), so a light job goes in only when it is
+            # done inside that
+            left = min(ALONE_SETTLE_S - (now.timestamp() - since), max(since, self._last_busy) + ALONE_IDLE_START_S - now.timestamp())
+            ends = f"the wait ends in {max(0, int(left))} s"
         rt = self.runtimes.get(job.name)
         if rt is None:
             return " (this job's run time is not measured yet)"
         if rt >= left:
-            return f" (this job takes about {int(rt)} s, the wait ends in {max(0, int(left))} s)"
+            return f" (this job takes about {int(rt)} s, {ends})"
         if self.weight_mb(job) > free_mb - reserved["mb"]:
             return f" (this job needs about {self.weight_mb(job)} MB, {max(0, int(free_mb - reserved['mb']))} MB free)"
         return ""
 
+    def _busy_end(self, plan: Plan, now: datetime) -> Optional[float]:
+        """When the jobs running now (and those starting this tick) are expected to have ended: the latest of each one's start plus its measured run
+        time (resources.runtime_s); None when nothing runs or any of them has no measured run time. Never earlier than now."""
+        ends: List[float] = []
+        for r in self.running.values():
+            rt = self.runtimes.get(r.job.name)
+            if rt is None:
+                return None
+            ends.append(r.started.timestamp() + rt)
+        for j in plan.start:
+            rt = self.runtimes.get(j.name)
+            if rt is None:
+                return None
+            ends.append(now.timestamp() + rt)
+        return max(ends) if ends else None
+
     def alone_names(self) -> List[str]:
-        """The jobs that run alone now (for the deploy gate, #881): a running job heavier than the most this container has had free with no job running,
-        and the job whose run-alone wait has begun (it starts within ALONE_SETTLE_S). Empty before the first idle reading."""
+        """The jobs running alone now (for the deploy gate, #881): a running job heavier than the most this container has had free with no job running.
+        Empty before the first idle reading. 22 Dec 2026 (for #899, the move drained from 14:44Z "waiting for market-mood", a 16-second job that was
+        idle): the job queued to run alone is no longer named. A move loses it nothing, and on this host one is nearly always queued, so the drain
+        never found a gap. While a move drains, such a job does not start (_blocker), so the gap comes once the running ones finish."""
         most = self.idle_max_mb()
         if most is None:
             return []
-        names = [r.job.name for r in self.running.values() if self.weight_mb(r.job) > most]
-        claim = self._alone_claim
-        if claim and claim not in self.running and claim in self._alone_since and claim not in names:
-            names.append(claim)
-        return sorted(names)
+        return sorted(r.job.name for r in self.running.values() if self.weight_mb(r.job) > most)
 
     def outstanding_mb(self) -> int:
         """Memory the running jobs are still expected to take: for each, its effective weight minus the peak it has reached so far (never below 0)."""
@@ -1188,7 +1249,8 @@ class Supervisor:
                                                "dbOk": self.db_ok, "lastError": self.last_error, "version": _version(),
                                                "runningSince": {n: r.started.timestamp() for n, r in self.running.items()},
                                                "capacityMb": _capacity_mb(),   # this container's memory limit: the status page judges "can never start here" by it
-                                               "alone": self.alone_names()})   # for #881: the deploy gate waits for these as for a long job
+                                               "alone": self.alone_names(),   # for #881: the deploy gate waits for these as for a long job
+                                               "aloneTurn": self._alone_info})   # for #899: the run-alone turn's numbers, for the status page
         except Exception:   # nosec B110 - the heartbeat is best effort; the loop goes on
             pass
         if self.every_cycle is not None and (self._cycle_task is None or self._cycle_task.done()):

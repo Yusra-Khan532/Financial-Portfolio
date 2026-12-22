@@ -18,10 +18,21 @@ from typing import Dict, Optional
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import asset_archive, crawlers, newsjournal, sector_api, seo, seo_md, seofacts
+from . import asset_archive, crawlers, edgecache, newsjournal, sector_api, seo, seo_md, seofacts
 from .blog_articles import ARTICLES
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 from .store import TRANSIENT_DB_ERRORS
+
+# Task #664 part 2: each company page's sitemap day. `changed`: the last time its own figures were seen to change (seo_facts.changed_at, never a new
+# price); `results`: else the latest results day (FinLit's results calendar) on or before its figures were last built, the day those figures changed.
+# Neither known: no date (seo.sitemap_xml leaves lastmod out).
+# One grouped join (only the calendar's result rows, never a walk through each company's news), run at most once an hour (the sitemap is cached).
+COMPANY_DATES = ("SELECT c.symbol, f.changed::date AS changed, max(i.item_date) AS results "
+                 "FROM companies c "
+                 "LEFT JOIN (SELECT symbol, max(changed_at) AS changed, max(built_at) AS built FROM seo_facts GROUP BY symbol) f ON f.symbol = c.symbol "
+                 "LEFT JOIN feed_items i ON i.kind = 'result' AND i.symbol = c.symbol AND i.item_date <= COALESCE(f.built::date, current_date) "
+                 "WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') "
+                 "GROUP BY c.symbol, f.changed ORDER BY c.symbol")
 
 log = logging.getLogger("finlit.web")
 
@@ -326,11 +337,11 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             body = cached.decode() if isinstance(cached, bytes) else cached
         else:
             async with request.app.state.store.pool.acquire() as conn:
-                rows = await conn.fetch("SELECT c.symbol, c.updated_at FROM companies c WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') ORDER BY c.symbol")
+                rows = await conn.fetch(COMPANY_DATES)
             groups = await directory(request)
             try:
                 async with request.app.state.store.pool.acquire() as conn:
-                    fund_codes = tuple(r["code"] for r in await conn.fetch(f"SELECT code FROM mf_schemes s WHERE active AND plan = 'Direct' AND option_class = 'Growth' AND ({ETF_OF_SCHEME}) IS NULL ORDER BY code"))  # nosec B608 - a fixed sub-query; ETFs are listed under /etfs
+                    fund_codes = tuple((r["code"], r["day"]) for r in await conn.fetch(f"SELECT code, GREATEST(aum_asof, ter_date) AS day FROM mf_schemes s WHERE active AND plan = 'Direct' AND option_class = 'Growth' AND ({ETF_OF_SCHEME}) IS NULL ORDER BY code"))  # nosec B608 - a fixed sub-query; ETFs are listed under /etfs
             except Exception:   # nosec B110 - no fund table yet: the sitemap just leaves funds out
                 fund_codes = ()
             try:
@@ -353,8 +364,10 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             except Exception:   # nosec B110 - no data story table yet: the sitemap just leaves them out
                 stories = None
             from .learn.site import sitemap_paths
-            body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["updated_at"].date() if r["updated_at"] else None) for r in rows], datetime.now(timezone.utc).date(),
-                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos, stories)
+            from . import content_dates
+            body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["changed"] or r["results"]) for r in rows], datetime.now(timezone.utc).date(),
+                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos, stories,
+                                   content_dates.dated())
             try:
                 await redis.set(seo.SITEMAP_KEY, body, ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time
@@ -367,8 +380,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         r = await rendered(request, path)
         if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
             q = request.url.query
-            return RedirectResponse(r.location + ((("&" if "?" in r.location else "?") + q) if q else ""), status_code=301, headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
-        headers = {"Cache-Control": _cache_control("index.html"), **SITE_HEADERS}
+            return RedirectResponse(r.location + ((("&" if "?" in r.location else "?") + q) if q else ""), status_code=301, headers={"Cache-Control": f"public, max-age=3600, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
+        headers = {"Cache-Control": edgecache.page_cache(request.scope, path, r), **SITE_HEADERS}   # task #673: who may keep this page
         if r is None and getattr(request.state, "seo_busy", False):   # task #708: a crawler, the database busy twice (rendered())
             return Response("FinLit is busy for a moment. Please try this page again in two minutes.\n", status_code=503, media_type="text/plain",
                             headers={"Retry-After": str(BUSY_RETRY_AFTER_S), "Cache-Control": "no-store", **SITE_HEADERS})
@@ -405,7 +418,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store"})
         moved = seo.redirect_for(path, request.url.query)
         if moved is not None:               # an address that moved for good (seo.REDIRECTS, task #283): a 301, the query string dropped (kept for seo.KEEP_QUERY, task #329)
-            return RedirectResponse(moved, status_code=301, headers={"Cache-Control": "public, max-age=86400", **SITE_HEADERS})
+            return RedirectResponse(moved, status_code=301, headers={"Cache-Control": f"public, max-age=86400, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
         target = (root / path).resolve()
         if path and target.is_file() and root in target.parents:
             rel = target.relative_to(root).as_posix()

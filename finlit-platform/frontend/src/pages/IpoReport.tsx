@@ -88,7 +88,7 @@ export function IpoReportPage() {
   const kept = useKeptText(q, "this IPO");   // task #922: the server's own text until the data is in
   useDocTitle(r ? `${r.name} IPO` : kept.title ?? "IPO report", r ? `${r.name} IPO: issue price, subscription by category, reservation, timetable, listing and offer documents.` : "IPO report");
   if (kept.view) return kept.view;
-  if (isLoading) return <div className="wrap ir"><div className="skeleton" style={{ height: 520 }} role="status" aria-label="Loading the IPO report" /></div>;
+  if (isLoading) return <div className="wrap ir ll-route"><div className="skeleton" style={{ height: 520 }} role="status" aria-label="Loading the IPO report" /></div>;
   // task #922: only a 404 says we have no such IPO; a busy or failed server says so instead
   if (isError && error.status !== 404) return <div className="wrap ir"><div className="card ir-none"><b>This IPO could not be loaded just now.</b><p><RetryButton retry={() => q.refetch()} /></p><p><Link to="/ipo?view=all">See every IPO since 2020</Link></p></div></div>;
   if (!r) return <div className="wrap ir"><div className="card ir-none"><b>This IPO is not in our records.</b><p><Link to="/ipo?view=all">See every IPO since 2020</Link></p></div></div>;
