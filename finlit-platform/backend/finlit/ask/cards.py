@@ -916,7 +916,9 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
     """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
     or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead."""
     from . import kpicards as KC
-    if not KC.not_comparable(question) and not KC.asks_kpi(question):
+    from . import kpitable as KT
+    table = KT.asks_table(question)
+    if not KC.not_comparable(question) and not KC.asks_kpi(question) and not table:
         return None
     try:
         names, symbols = await C.load(gw)
@@ -924,6 +926,10 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
         why = KC.not_ranked_card(question, n)          # a KPI each company prints on its own base is never ranked (registry: comparable)
         if why is not None:
             return passes_guard(why)
+        if table:                                      # M6 (B3, 22 Dec 2026): several companies of one industry, or an NSE group
+            t = await KT.kpi_table_card(conn, question, names, symbols)
+            if t is not None:
+                return passes_guard(t)
         if not KC.asks_kpi(question):
             return None
         return passes_guard(await KC.kpi_card(conn, question, names, symbols))
