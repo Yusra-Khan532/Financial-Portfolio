@@ -44,7 +44,7 @@ log = logging.getLogger("finlit.web")
 # it was; the crawler visit counter (crawlers.py, Console > Monitoring) counts these answers in its 5xx column.
 BUSY_PAUSE_S = 1.0
 BUSY_RETRY_AFTER_S = 120
-GOOD_COPIES = 400           # task #917: public pages kept packed (about 5 KB each, so some 2 MB a process) for the moments a lookup fails
+GOOD_COPIES = 400           # task #917: public pages kept packed (3 to 12 KB each when measured, so a few MB a process at most) for the moments a lookup fails
 GOOD_COPY_S = 86400.0       # a copy older than a day is not served: every figure in it carries its own date, but it should not grow old
 
 
