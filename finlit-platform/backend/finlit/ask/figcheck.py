@@ -466,6 +466,86 @@ def profit_basis(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) ->
     return ("\n".join(lines), done) if done else (text, 0)
 
 
+# Task #867 point 5 (c) (the owner's check of 22 Dec 2026 asks for both bases when the company files both): when an answer gives a profit figure on
+# one basis, and the results read it is found in also holds the other basis's figure for the same period (get_financials' otherBasis), and the
+# answer names that other basis nowhere, one line under that figure gives it from FinLit's data: "- Consolidated net profit, Sep 2026: ₹20,403 Cr
+# (FinLit's results)". Only once an answer, and only from the read: no figure is worked out or guessed.
+OTHER_LINE = "- {basis} net profit, {period}: ₹{value} Cr (FinLit's results)"
+
+
+def _indian(v: float) -> str:
+    """₹ crore as FinLit writes it: Indian grouping, no decimals from 1,000 up (19,510; 1,95,104), else one decimal."""
+    if abs(v) < 1000:
+        return f"{v:,.1f}".rstrip("0").rstrip(".")
+    n = str(int(round(abs(v))))
+    head, tail = n[:-3], n[-3:]
+    while len(head) > 2:
+        tail = head[-2:] + "," + tail
+        head = head[:-2]
+    return ("-" if v < 0 else "") + (head + "," + tail if head else tail)
+
+
+def _profit_rows(data: Dict[str, Any]) -> Optional[Tuple[List[Any], List[Any]]]:
+    pl = data.get("profitAndLoss") if isinstance(data.get("profitAndLoss"), dict) else None
+    rows = (pl or {}).get("rows") if isinstance((pl or {}).get("rows"), dict) else None
+    if not rows or not isinstance(rows.get("netProfit"), list) or not isinstance(pl.get("periods"), list):
+        return None
+    return pl["periods"], rows["netProfit"]
+
+
+def both_bases(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Tuple[str, Optional[str]]:
+    """The answer with the other basis's net profit for the same period under its first profit figure (see above), and the line added."""
+    if not text or not PROFIT.search(text):
+        return text, None
+    named = {w.lower().replace("-", "") for w in BASIS_WORD.findall(text)}
+    for name, args, res in reads:
+        try:
+            got = json.loads(res) if isinstance(res, str) else res
+        except (TypeError, ValueError):
+            continue
+        data = got.get("data") if isinstance(got, dict) and isinstance(got.get("data"), dict) else got
+        if not isinstance(data, dict) or data.get("statementBasis") not in ("standalone", "consolidated") or not isinstance(data.get("otherBasis"), dict):
+            continue
+        main, other = _profit_rows(data), _profit_rows(data["otherBasis"])
+        o_basis = data["otherBasis"].get("statementBasis")
+        if not main or not other or o_basis not in ("standalone", "consolidated") or o_basis in named:
+            continue
+        lines = text.split("\n")
+        for f in figures_in(text):
+            if not _amount(f) or not PROFIT.search(lines[f["line"]]):
+                continue
+            keys = SCALES[scale_key(f["unit"], f["money"])]
+            for period, value in zip(*main):
+                if not isinstance(value, (int, float)):
+                    continue
+                if Sources([(name, args, json.dumps(value))]).find(f["value"], f["decimals"], keys) is None:
+                    continue
+                theirs = dict(zip(*other)).get(period)
+                if not isinstance(theirs, (int, float)):
+                    return text, None
+                line = OTHER_LINE.format(basis=o_basis.capitalize(), period=period, value=_indian(theirs))
+                lines[f["line"] + 1:f["line"] + 1] = [line]
+                return "\n".join(lines), line
+    return text, None
+
+
+# One place decides the basis line under an answer (the coordinator, 22 Dec 2026): with everything read on one basis and the switch on, B7's one
+# line saying it (say_basis); with both bases read (otherBasis), the other basis's figure for the same period from the read (both_bases, always on:
+# it adds a figure FinLit holds, never a guess).
+def basis_line(text: str, gaps: Dict[str, List[int]], reads: Sequence[Tuple[str, Dict[str, Any], Any]], switch_on: bool) -> Tuple[str, Optional[str]]:
+    """The answer with its basis line, and which was added: "both", "one" or None. Pure: tested."""
+    basis = read_basis(reads)
+    if basis is None:
+        paired, line = both_bases(text, reads)
+        if line:
+            return paired, "both"
+    if switch_on:
+        said_text, said = say_basis(text, gaps, basis)
+        if said:
+            return said_text, "one"
+    return text, None
+
+
 LEFT_OUT = "{n} point{s} left out: {its} figure{fs} could not be found in what FinLit read for this answer."
 
 
