@@ -207,9 +207,10 @@ function Header({ r, go }: { r: Report; go: (k: string) => void }) {
             <li><span className="msr-chip">{d.plan === "Unspecified" ? planLabel(d.plan, d.category) : `${d.plan} plan`}</span></li>
             <li><span className="msr-chip on">{d.option}</span></li>
             <li><span className="msr-chip">{d.schemeType}</span></li>
-            {typeof bench.v === "string" && <li><span className="msr-chip" {...tip("Benchmark", bench.source ? `Source\t${bench.source}` : null, bench.asOf ? `As of\t${dateIN(bench.asOf)}` : null)}>Benchmark: {bench.v}</span></li>}
-            {r.factsLoading && <li className="room-kept" aria-hidden="true"><span className="msr-chip">Benchmark: NIFTY 500 TRI</span></li>}{/* task #918: its room while the facts load */}
             <li><Link className="msr-chip" to={`/funds?category=${encodeURIComponent(d.category)}`}>{categoryShort(d.category)}</Link></li>
+            {typeof bench.v === "string" && <li className="msr-chipline"><span className="msr-chip" {...tip("Benchmark", bench.source ? `Source\t${bench.source}` : null, bench.asOf ? `As of\t${dateIN(bench.asOf)}` : null)}>Benchmark: {bench.v}</span></li>}
+            {!r.factsLoading && typeof bench.v !== "string" && <li className="msr-chipline"><span className="msr-chip" {...tip("Benchmark", bench.why)}>{r.facts ? "Benchmark: not on file" : "Benchmark: could not be loaded"}</span></li>}
+            {r.factsLoading && <li className="msr-chipline room-kept" aria-hidden="true"><span className="msr-chip">Benchmark: NIFTY 500 TRI</span></li>}{/* task #918: its own line, last, from the first paint: a short, long or missing name moves nothing above it and no other chip */}
           </ul>
           <div className="msr-price"><b title={navFull(d.nav)}>{navText(d.nav)}</b><span>NAV{d.navDate ? <>, <NavDate as="span" date={d.navDate} latest={d.navLatest} active={d.active} /></> : ""}</span></div>
           {ch ? <span className="msr-chg"><b className={"msr-" + (toneOf(ch.pct) || "muted")}>{ch.abs > 0 ? "+" : ch.abs < 0 ? "−" : ""}₹{nf(Math.abs(ch.abs), 4)} ({pctS(ch.pct)})</b> <span>on {d.navDate ? dateIN(d.navDate) : "the latest NAV"}, against {ch.since ? dateIN(ch.since, { day: "numeric", month: "short" }) : "the NAV before it"}</span></span>

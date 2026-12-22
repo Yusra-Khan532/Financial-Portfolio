@@ -25,7 +25,10 @@ describe("room kept while loading", () => {
   it("the stand-ins are never seen, and stand only while loading", () => {
     expect(src("styles/finlit.css")).toContain(".room-kept { visibility: hidden; }");
     expect(src("pages/ScreenerPro.tsx")).toContain('{cat.isLoading && <div className="room-kept" aria-hidden="true"><ChecksBar');
-    expect(src("mf/report/FundReport.tsx")).toContain('{r.factsLoading && <li className="room-kept" aria-hidden="true">');
+    expect(src("mf/report/FundReport.tsx")).toContain('{r.factsLoading && <li className="msr-chipline room-kept" aria-hidden="true">');
+    // the benchmark's line is there in every state (loading, a name, none), after the other chips, so its answer re-wraps nothing
+    expect(src("mf/report/FundReport.tsx").match(/<li className="msr-chipline/g)).toHaveLength(3);
+    expect(src("styles/mfreport546.css")).toContain(".msr .msr-chips > .msr-chipline { flex: 1 0 100%; min-width: 0; }");
   });
   it("/funds: the data chip's room is kept while it loads, then only the real chip is there", () => {
     const at = (p: { chip?: string; wait?: string }) => [...render(<MemoryRouter initialEntries={["/funds"]}><FundTools {...p} /></MemoryRouter>).container.querySelectorAll(".fb-chip")].map((e) => [e.textContent, e.classList.contains("room-kept"), e.getAttribute("aria-hidden")]);
