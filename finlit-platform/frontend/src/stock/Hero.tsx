@@ -133,7 +133,7 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
       <ReportAlert symbol={s.profile.symbol} className="ui-btn ui-btn--secondary ui-btn--sm" label="Set alert" />
       <ReportWatch symbol={p.symbol} watch={watch} toggleWatch={toggleWatch} canAdd={canAdd} addTo={addTo} locked={!has(PLAN_FOR_WATCHLIST)} className="ui-btn ui-btn--secondary ui-btn--sm" />
       <Link className="ui-btn ui-btn--secondary ui-btn--sm" to={`/dcf-calculator?sym=${encodeURIComponent(s.profile.symbol)}&load=1`} title="Value this company with the DCF calculator (Gold)"><Icon name="rupee" /><span>Value (DCF)</span>{!has("gold") && <Icon name="lock" className="lk" />}</Link>
-      <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-label="Copy link to this report" onClick={() => { navigator.clipboard?.writeText(location.href.split("#")[0]).then(() => toast("Link to this report copied."), () => toast(location.href)); }}><Icon name="arrow" /><span>Share</span></button>
+      <button className="ui-btn ui-btn--secondary ui-btn--sm" aria-label="Share: copy the link to this report" onClick={() => { navigator.clipboard?.writeText(location.href.split("#")[0]).then(() => toast("Link to this report copied."), () => toast(location.href)); }}><Icon name="arrow" /><span>Share</span></button>
     </div></span>
   );
   const asOf = s.quote.asOf ? new Date(s.quote.asOf) : null;
