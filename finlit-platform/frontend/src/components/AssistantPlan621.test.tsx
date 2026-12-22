@@ -75,7 +75,7 @@ describe("the Free plan is unchanged", () => {
     open();
     await askFromHome("Should I buy TCS?");
     expect(ai.sent).toEqual([]);
-    expect(screen.getByText(/part of the combined plan \(60 a month\), Gold \(100 a month\) and Platinum \(300 a month\)/)).toBeTruthy();
+    expect(screen.getByText(/part of the combined plan \(60 a month\), Gold \(500 a month\) and Platinum \(1,000 a month\)/)).toBeTruthy();
   });
   it("a paid member while written answers are switched off on the server keeps the listed questions", async () => {
     ai.user = { id: "m1" }; ai.planKey = "platinum"; ai.quota = { enabled: false, signedIn: true, limit: 300, used: 0, left: 300, resets: "2027-01-01" };

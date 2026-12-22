@@ -60,7 +60,7 @@ export function DealsDesk() {
           <h2 id="fn-dl-h" className="fn-h2">Bulk &amp; block deals</h2>
           <p className="fn-sub">{exch}’s bulk and block deals, each trade counted once · {label} · updated {stampIn(cov?.lastUpdated)}</p>
         </div>
-        <a className="fn-btn fn-sm" href={apiUrl(csvPath(f))} download aria-disabled={!data?.total || undefined} onClick={(e) => { if (!data?.total) e.preventDefault(); }}>Download CSV</a>
+        <a className="fn-btn fn-sm" href={apiUrl(csvPath(f))} download rel="nofollow" aria-disabled={!data?.total || undefined} onClick={(e) => { if (!data?.total) e.preventDefault(); }}>Download CSV</a>
       </div>
 
       {t && <div className="fn-dsum">
