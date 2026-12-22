@@ -61,6 +61,11 @@ IDLE_KEY = "jobs:idle-free"
 STARVE_GRACE_H = 3.0
 # for #881 (21 Dec 2026): a starved job due this long that does not fit takes the run-alone turn itself (supervisor._blocker), so no job waits for ever
 STARVED_WAIT_S = 3600
+# 22 Dec 2026 (for #899, the coordinator: alt-data waited 30 hours inside its 50-hour promise, against the owner's rule that every job runs every
+# day): a job inside its promise counts as starved too once DAILY_TURN_H have passed since it last ran (and its own rhythm plus STARVE_GRACE_H
+# has), so it takes its fair turn, oldest first, within the day. The #881 exception (a job just run, inside its promise, is not starved) holds
+# for the first DAILY_TURN_H.
+DAILY_TURN_H = 24.0
 # 20 Dec 2026 (task #899, the coordinator, from the live /api/jobs/status): data-shadow (audit, no time promise, resumable) had not completed since
 # 17 Dec. A job with no time promise gives way to every other: it waits behind each run-alone turn (only light jobs go in the gap), steps aside
 # for a late job waiting for memory, and once running it is stopped for the next run-alone job (yields_to_move). On the 2 GB host a run-alone
@@ -421,13 +426,13 @@ class Supervisor:
         # ai-h2h-check (probe every 30 minutes, a 192-hour promise) last ran 8 hours before its set changed, so it counted as starved the moment
         # its work appeared and took the run-alone turn at 02:40 ahead of twelve jobs past their promise. A job that never completed, or is past
         # its promise, or has none, is counted as before.
-        if st.last_success_at is not None and job.sla.kind != "none" and not sla_status(job, st, now).breached:
-            return None
         ran = [t for t in (st.last_attempt_at, st.last_success_at) if t is not None]
         since = max(ran) if ran else st.first_seen_at
         if since is None:
             return None
         waited = (now - since).total_seconds() / 3600
+        if st.last_success_at is not None and job.sla.kind != "none" and not sla_status(job, st, now).breached and waited < DAILY_TURN_H:
+            return None
         return waited if waited > cls.period_min(job) / 60 + STARVE_GRACE_H else None
 
     @staticmethod
