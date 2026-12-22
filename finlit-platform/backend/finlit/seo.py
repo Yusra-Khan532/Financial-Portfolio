@@ -2287,6 +2287,7 @@ def inject(index_html: str, r: Rendered) -> str:
 # The sitemap web.py keeps in Redis for an hour (newsjournal drops it when a post changes); v2 since task #662 added ETFs, IPOs, tracked investors and the
 # F&O Academy, v3 since task #664 part 2 dated each page by its own last change, so a copy made before them is never served.
 SITEMAP_KEY = "seo:sitemap:v3"
+SITEMAP_LAST_KEY, SITEMAP_LOCK_KEY = SITEMAP_KEY + ":last", SITEMAP_KEY + ":building"   # the last one built whole, and one build at a time (web.py sitemap_copy)
 
 
 def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (),

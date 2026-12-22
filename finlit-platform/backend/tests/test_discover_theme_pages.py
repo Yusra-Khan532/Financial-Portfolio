@@ -186,3 +186,11 @@ async def test_a_new_board_gives_new_figures(site):
     site.board["b"] = {**BOARD, "rows": rows, "themes": [theme(NUC, rows)]}
     CACHE.clear()
     assert (await api.theme_pages(site.app))["nuclear-energy"]["n"] == 2
+
+
+def test_a_busy_database_keeps_the_themes_of_the_last_good_sitemap():
+    """Task #664: a page type that cannot be read takes its rows from the last copy; the themes are found in it again."""
+    from finlit import sitemapdays
+    xml = seo.sitemap_xml(BASE, [], date(2026, 12, 22), themes=(("defence-and-aerospace", date(2026, 11, 20)),))
+    assert sitemapdays.under(sitemapdays.listed(xml), "discover/themes/") == [("defence-and-aerospace", date(2026, 11, 20))]
+    assert 'part("themes", read_themes' in (Path(seo.__file__).parent / "web.py").read_text(encoding="utf-8")

@@ -126,12 +126,12 @@ describe("task #411: the tour", () => {
     for (const f of ["finlit-tour-light-720p.mp4", "finlit-tour-dark-720p.mp4", "golive/tour-poster.jpg", "golive/tour-dark-poster.jpg"]) expect(statSync(join(PUB, f)).size, f).toBeGreaterThan(50_000);
     document.documentElement.setAttribute("data-theme", "light");
     let r = landing();
-    expect(r.container.querySelector("video.lp-tour")!.getAttribute("src")).toBe("/landing/finlit-tour-dark-720p.mp4?v=849");
+    expect(r.container.querySelector("video.lp-tour")!.getAttribute("src")).toBe("/landing/finlit-tour-dark-720p.mp4?v=849b");
     r.stop(); cleanup();
     document.documentElement.setAttribute("data-theme", "dark");
     r = landing();
     const v = r.container.querySelector("video.lp-tour") as HTMLVideoElement;
-    expect(v.getAttribute("src")).toBe("/landing/finlit-tour-light-720p.mp4?v=849");
+    expect(v.getAttribute("src")).toBe("/landing/finlit-tour-light-720p.mp4?v=849b");
     expect(v.getAttribute("poster")).toBe("/landing/finlit-tour-light-poster.webp");   // S6 (task #666): the same frame as golive/tour-poster.jpg, half the bytes
     r.stop();
   });
