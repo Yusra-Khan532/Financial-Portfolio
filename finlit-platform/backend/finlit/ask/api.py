@@ -1544,12 +1544,14 @@ async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], che
         if n_gaps:
             fc = {**fc, "noBasis": n_gaps}
         gaps = figcheck.basis_gaps(result["text"])
-        if gaps["profit"]:
-            if not checking and (held if held is not None else await figcheck.hold_on(store.pool)):
-                text, said = figcheck.say_basis(result["text"], gaps, figcheck.read_basis(reads))
-                if said:
-                    result["text"] = text
-                    fc = {**fc, "replaced": True, "basisSaid": True}
+        switch_on = False
+        if gaps["profit"] and not checking:
+            switch_on = held if held is not None else await figcheck.hold_on(store.pool)
+        # task #867 5(c): one place decides the basis line; with both bases read, the other basis's figure for the same period (always on)
+        text, said = figcheck.basis_line(result["text"], gaps, reads, switch_on)
+        if said:
+            result["text"] = text
+            fc = {**fc, "replaced": True, **({"basisSaid": True} if said == "one" else {"bothBases": True})}
         if not checking:
             await figcheck.count(store.redis, fc, cut, service.IST)
         return fc
