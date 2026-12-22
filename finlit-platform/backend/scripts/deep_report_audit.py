@@ -32,7 +32,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -397,6 +397,196 @@ def bases_rest(doc: Dict[str, Any], facts: Any) -> List[str]:
     return out
 
 
+# ------------------------------------------------------------------------------------------------------------------------ live marks in context
+# Task #890 follow-up (the coordinator's [launch] item of 22 Dec 2026; A3-odd found it on Cement): a live mark is a company's live figure
+# (c:<SYMBOL>:<metric>:...). Written into the wrong sentence it shows another company's figure, or another metric, every night, while the
+# number matched on the day it was written, so the number checks pass it. Two checks, each needing positive evidence so a correct page never
+# fails: (1) company: a sentence names a company that has no live figure of its own there AND holds a live figure of a company it does not
+# name (by name, short name or /stocks/ link; the company of the h3 above a snapshot counts as named; a sentence that opens with "It", "Its",
+# "The company"... refers back and is not judged); (2) metric: the words of the clause just before a figure name another measure (net debt,
+# margin, ROE, a P/E beside a P/B...) and neither they nor the words just after it name the figure's own measure.
+MARK_OWN = {
+    "pe_ttm": r"\bearnings\b|\bprofit|\bp\s*/\s*e\b|price[- ]to[- ]earnings|\bpe\b",
+    "pb": r"\bbook\b|\bp\s*/\s*b\b|price[- ]to[- ]book|\bpb\b",
+    "dividend_yield": r"dividend|\byield",
+    "market_cap": r"market value|market cap|worth|valued|value|₹|crore|\bcr\b|largest|biggest|smallest",
+    "share_of_value_pct": r"share|value|weight|%\s*of",
+    "pct_from_high": r"high|peak|below",
+}
+MARK_OTHER = {
+    "pe_ttm": r"\bp\s*/\s*e\b|price[- ]to[- ]earnings",
+    "pb": r"\bp\s*/\s*b\b|price[- ]to[- ]book",
+    "dividend_yield": r"dividend yield",
+    "debt": r"net debt|debt[- ]to[- ](?:equity|ebitda)|\bebitda\b|operating profit|interest cover",
+    "margin": r"\bmargin",
+    "roe": r"return on equity|\broe\b|return on capital|\broce\b",
+}
+_BLOCK = re.compile(r"<(p|li|h3|h4|caption)\b[^>]*>([\s\S]*?)</\1>", re.I)
+_MARKTAG = re.compile(r'<span class="lv" data-lv="([^"]+)">([^<]*)</span>')
+_LINK = re.compile(r'<a\b[^>]*href="/stocks/([^"/?#]+)[^"]*"[^>]*>')
+_PRONOUN = re.compile(r"\s*(?:it|its|it's|they|their|both|each|the company|the bank|the stock|its shares)\b", re.I)
+
+
+def _company_keys(facts: Any, lower_words: Optional[Set[str]] = None) -> Dict[str, List[Tuple[bool, str]]]:
+    """Each company's names as a sentence may write them: (case-sensitive, text). The symbol (when it is letters), the short name, its first
+    two words, and its first word when it is not an ordinary word (GENERIC) and has 4 letters or more."""
+    out: Dict[str, List[Tuple[bool, str]]] = {}
+    for c in facts.get("companies") or []:
+        sym, short = c.get("symbol") or "", _short(c.get("name") or "")
+        keys: List[Tuple[bool, str]] = []
+        if re.fullmatch(r"[A-Z][A-Z&-]{1,19}", sym):
+            keys.append((True, sym))
+        if len(short) >= 3:
+            keys.append((False, short.lower()))
+        words = [w for w in re.findall(r"[A-Za-z][A-Za-z0-9&'.-]*", re.sub(r"\(.*?\)", " ", short))]
+        if len(words) >= 2 and not all(w.lower() in GENERIC for w in words[:2]):
+            keys.append((False, " ".join(words[:2]).lower()))
+        if words and re.fullmatch(r"[A-Z][A-Z&]{2,}", words[0]) and words[0].lower() not in GENERIC:
+            keys.append((True, words[0]))                 # an acronym as printed (HDFC, ICICI); an ordinary capitalised word never counts
+        elif (words and len(words[0]) >= 5 and words[0].lower() not in GENERIC and lower_words is not None
+              and words[0].lower() not in lower_words):
+            keys.append((True, words[0]))                 # a name the report only ever writes capitalised (Wakefit, Imagicaaworld), never "steel"
+        out[sym] = keys
+    return out
+
+
+class _Names:
+    """Every company's keys, looked up by a plain substring test first, so a sentence costs one cheap pass, not a regex per company."""
+
+    def __init__(self, keys: Dict[str, List[Tuple[bool, str]]]):
+        self.by: Dict[Tuple[bool, str], Set[str]] = {}
+        for sym, ks in keys.items():
+            for cs, k in ks:
+                self.by.setdefault((cs, k), set()).add(sym)
+
+    def said(self, text: str) -> Dict[str, Set[str]]:
+        """{symbol: the key texts of it the text names}."""
+        out: Dict[str, Set[str]] = {}
+        low = text.lower()
+        for (cs, k), syms in self.by.items():
+            hay = text if cs else low
+            if k in hay and re.search(r"(?<![A-Za-z0-9])" + re.escape(k) + r"(?![A-Za-z0-9])", hay):
+                for sym in syms:
+                    out.setdefault(sym, set()).add(k.lower())
+        return out
+
+
+def _brackets(text: str) -> List[Tuple[int, int]]:
+    out, stack = [], []
+    for k, ch in enumerate(text):
+        if ch == "(":
+            stack.append(k)
+        elif ch == ")" and stack:
+            out.append((stack.pop(), k))
+    return out
+
+
+# a figure that is itself an end of a live range: "between <figure>", "between <figure> and <figure>", "from <figure> to <figure>"
+_RANGE_END = re.compile(r"(?:\b(?:between|from)\s*(?:₹\s*)?|\b(?:between|from)\s*(?:₹\s*)?\x00\d+\x00[^\x00]{0,20}?\b(?:and|to)\s*(?:₹\s*)?)$", re.I)
+
+
+def _clause(text: str, at: int) -> Tuple[int, int]:
+    """The clause around position `at`: from the comma or semicolon before it to the one after it, counting only those outside brackets,
+    so "Ramco (0.49, 2.5×)" is one clause with its company. Pure."""
+    depth, marks_ = 0, []
+    for k, ch in enumerate(text):
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth = max(0, depth - 1)
+        elif ch in ",;" and depth == 0 and not (ch == "," and 0 < k < len(text) - 1 and text[k - 1].isdigit() and text[k + 1].isdigit()):
+            marks_.append(k)                       # a comma inside a figure (₹16,440) is not a clause break
+    # " and " / " while " right after a figure starts a new clause ("Firstsource at 28.8× and IGI at 29.9×"); "Jammu and Kashmir Bank" does not
+    for m in re.finditer(r"(?:(?<=[\d×%)])|(?<=\bCr))\s*(?:and|while|whereas|against)\s+(?=[A-Z\x00])", text):
+        if not any(a <= m.start() <= b for a, b in _brackets(text)):
+            marks_.append(m.start())
+    marks_.sort()
+    lo = max([k for k in marks_ if k < at] + [-1]) + 1
+    hi = min([k for k in marks_ if k > at] + [len(text)])
+    return lo, hi
+
+
+def mark_context(doc: Dict[str, Any], facts: Any) -> List[str]:
+    """Live company figures written into a sentence about another company or another measure (see above). Each error names the section,
+    the mark and the sentence."""
+    prose = " ".join(text_of((s.get("lead") or "") + " " + (s.get("body_html") or "")) for s in doc["sections"])
+    keys = _company_keys(facts, set(re.findall(r"(?<![A-Za-z])[a-z][a-z]+", prose)))
+    names = _Names(keys)
+    out: List[str] = []
+    for s in doc["sections"]:
+        html_ = (s.get("lead") or "") and f"<p>{s.get('lead')}</p>"
+        html_ += re.sub(r"<table[\s\S]*?</table>", " ", s.get("body_html") or "")
+        heading: Optional[str] = None
+        for tag, inner in _BLOCK.findall(html_):
+            if tag.lower() in ("h3", "h4"):
+                ht = text_of(inner).strip()
+                link = _LINK.search(inner)
+                exact = [sym for sym, ks in keys.items() if any(not cs and k == ht.lower() for cs, k in ks)]
+                hit = exact or sorted(names.said(ht))
+                heading = html.unescape(link.group(1)).upper() if link else (hit[0] if len(hit) == 1 else None)
+                continue
+            marks: List[str] = []
+
+            def tok(m: "re.Match[str]") -> str:
+                marks.append(html.unescape(m.group(1)))
+                return f" \x00{len(marks) - 1}\x00{m.group(2)} "
+            body = _MARKTAG.sub(tok, inner)
+            body = _LINK.sub(lambda m: f" \x01{html.unescape(m.group(1)).upper()}\x01 ", body)
+            text = html.unescape(re.sub(r"<[^>]+>", "", body))
+            for sent in SENTENCE.findall(text):
+                ids = [int(i) for i in re.findall(r"\x00(\d+)\x00", sent)]
+                links = set(re.findall(r"\x01([^\x01]+)\x01", sent))
+                plain = re.sub(r"\x01[^\x01]+\x01", " ", sent)
+                clean = re.sub(r"\x00\d+\x00", "", plain)
+                low = clean.lower()
+                cmarks = [(i, marks[i]) for i in ids if marks[i].startswith("c:")]
+                if not cmarks:
+                    continue
+                syms = {m.split(":")[1] for _, m in cmarks}
+                if not _PRONOUN.match(clean):
+                    said = names.said(clean)
+                    named = set(said) | links | ({heading} if heading else set())
+                    marked_texts = {t for sym in syms for t in said.get(sym, set())}
+                    for i, m in cmarks:
+                        sym = m.split(":")[1]
+                        at = plain.find(f"\x00{i}\x00")
+                        lo, hi = _clause(plain, at)
+                        raw = plain[lo:hi]
+                        clause = re.sub(r"\x00\d+\x00", "", raw)
+                        cl = clause.lower()
+                        in_said = names.said(clause)
+                        in_clause = set(in_said)
+                        clause_syms = {marks[int(j)].split(":")[1] for j in re.findall(r"\x00(\d+)\x00", raw) if marks[int(j)].startswith("c:")}
+                        if sym in in_clause or (sym == heading and not (in_clause - clause_syms)):
+                            continue
+                        if sym in named and _RANGE_END.search(plain[max(0, at - 60):at]):
+                            continue                       # an end of a group's range ("trade between 13.3× and 22.0×"), its company named
+                        own_short = _short(next((c.get("name") or "" for c in facts.get("companies") or [] if c.get("symbol") == sym), "")).lower()
+                        lonely = sorted(o for o in in_clause if o not in clause_syms and o != heading
+                                        and not (got := in_said[o]) & marked_texts
+                                        and not any(own_short.startswith(t) for t in got))      # "Sun Pharma" begins Sun Pharmaceutical's own name
+                        if not lonely and sym in named:
+                            continue
+                        if lonely:
+                            out.append(f"{s['key']}: live figure {m} of {sym} in a clause about {', '.join(lonely[:3])}: {clause.strip()[:120]!r} "
+                                       f"(in {clean.strip()[:120]!r})")
+                for i, m in cmarks:
+                    metric = m.split(":")[2]
+                    own = MARK_OWN.get(metric)
+                    if not own:
+                        continue
+                    at = plain.find(f"\x00{i}\x00")
+                    before = re.sub(r"\x00\d+\x00", "", plain[max(0, at - 60):at]).lower()
+                    cut = max([before.rfind(ch) for ch in ",;:("] + [m_.end() - 1 for m_ in re.finditer(r"\d", before)] + [-1])
+                    before = before[cut + 1:]
+                    after = re.sub(r"\x00\d+\x00", "", plain[at:at + 60]).lower()
+                    other = [o for o, rx in MARK_OTHER.items() if o != metric and re.search(rx, before)]
+                    if other and not re.search(own, before + " " + after):
+                        out.append(f"{s['key']}: live figure {m} ({metric}) sits where the words name {', '.join(other)}: {before.strip()!r} "
+                                   f"(in {clean.strip()[:140]!r})")
+    return out
+
+
 def depth_warnings(doc: Dict[str, Any], facts: Any) -> List[str]:
     """Task #766 (the comparison's items 1, 6 and 7; STANDARD.md "Deeper than the comparison's list"): warnings until A3 makes them rules."""
     out = []
@@ -730,6 +920,7 @@ def run(report: Path, facts_path: Path = None) -> Tuple[List[str], List[str], Di
     errors += live_errors
     errors += bases(doc, facts) + bases_rest(doc, facts) + nested(doc) + frozen_dates(doc) + unlisted_rules(doc, facts) + frozen_twins(doc, facts) + missing_figures(doc)
     errors += leftovers(doc)
+    errors += mark_context(doc, facts)        # task #890 follow-up: a live figure written into another company's or another measure's words
     warns += depth_warnings(doc, facts)
     f_errors, f_warns = faults(doc, facts)        # task #872
     errors += f_errors
