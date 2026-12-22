@@ -28,7 +28,7 @@ from . import jsonx
 from . import scorelive, seofacts, snapshot, wake
 from .calendars import why as fail_reason
 from .config import Settings, get_settings
-from .finedge import ESSENTIAL_KEYS, FinEdgeClient, FinEdgeError, _has_rows, bundle_requests
+from .finedge import ESSENTIAL_KEYS, PREWARM, FinEdgeClient, FinEdgeError, _has_rows, bundle_requests
 from .normalize import market
 from .store import REFUSED_HOLD_S, Store, code_version, refused_key
 
@@ -728,6 +728,7 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
                 flag_at[0] = time.monotonic()
 
     async def lane_low(sym: str, st: str):
+        PREWARM.set(True)   # #899: nobody waits for a pre-warm build, so its FinEdge calls are not marked live (this task only)
         try:
             if not await _usable_report(store, sym, st):
                 res = await ingest_one(client, store, sym, st, low=True)   # nobody is waiting: a plain full load, at low priority
@@ -803,6 +804,20 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
             t.cancel()
 
 
+async def _cited(store: Any) -> List[str]:
+    """The companies a live deep report cites (learn/cited.py); empty when they cannot be read (the order is then the one before)."""
+    try:
+        from .learn import cited
+        pool = getattr(store, "pool", None)
+        if pool is None:
+            return sorted(cited.seed_cited())
+        async with pool.acquire() as conn:
+            return await cited.live_cited(conn)
+    except Exception:
+        log.exception("ingest-all: the deep reports' cited companies could not be read; the order without them")
+        return []
+
+
 INGEST_COMPANY_TIMEOUT_S = 150.0   # one company never holds ingest-all longer than this (as score-all)
 
 
@@ -814,7 +829,13 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     With `max_minutes` the run stops itself at that budget (looked at before every company, each company capped at INGEST_COMPANY_TIMEOUT_S) and
     ends normally, so the job is recorded as finished and the rest is taken by the next run. Without it (14 Nov 2026) every night's run tried all
     ~5,800 stale companies, reached the job's hard limit, was killed mid-chunk and never recorded a success, so the job showed overdue for days."""
-    pending = await store.pending_symbols(statement, hours, limit)
+    # 22 Dec 2026 (for #899): with a top set, the companies up to prune's kept rank that have no stored report are loaded after it
+    keep = prune_keep(os.environ) if limit is not None else None
+    # and (for #899, the coordinator) an unbuilt company a live deep report cites goes first of all, by rank (learn/cited.py)
+    first = await _cited(store) if keep else []
+    pending = await (store.pending_symbols(statement, hours, limit, keep=keep, first=first) if keep else store.pending_symbols(statement, hours, limit))
+    if first:
+        log.info("ingest-all: %d companies cited by a live deep report are looked at first when unbuilt", len(first))
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
     lenders_before = await _lenders_pending(store, statement, limit)
     fin_before = await _count(store, "financials_missing", statement, limit)
@@ -1366,6 +1387,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_dh.add_argument("symbols", nargs="*", help="only these companies")
     p_hh = sub.add_parser("run-h2h-check", help="daily: FinLit AI's head-to-head set (task #566; finlit/ask/irisjob.py), asked and scored only when due (the set changed, or the last run is 7 days old)")
     p_hh.add_argument("--force", action="store_true", help="run the set even when it is not due")
+    p_hh.add_argument("--own-when-no-key", action="store_true", help="with no model key (or outside AI off), ask the set on FinLit's own path "
+                      "(every outside engine off, graded by code) instead of skipping it (the no-key launch, 22 Dec 2026)")
     p_cd = sub.add_parser("company-docs", help="nightly: one document per listed company (task #807, FinLit AI A4; finlit/company_docs.py), built by code from FinLit's public data, every figure traced, no outside model")
     p_cd.add_argument("--max-minutes", type=float, default=25.0, help="stop after this many minutes; the next run continues")
     p_cd.add_argument("--limit", type=int, default=400, help="companies built in this run")
@@ -1465,7 +1488,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("forecast-calibrate", help="nightly, after the statements load: the walk-forward accuracy test of the models the forecast page shows, over every company's stored financials; replaces the rows of forecast_calibration (ranges and accuracy for GET /api/forecast) in one transaction, or keeps the previous rows when it fails (finlit/forecast/job.py; database only)")
     p_lf = sub.add_parser("refresh-learn-facts", help="A14: every deep report's facts worked out from the database (finlit/learn/nightfacts.py), the oldest first, until --max-minutes; the rest at the next run")
     p_lf.add_argument("--max-minutes", type=float, default=20.0, help="start no new doc after this many minutes")
-    sub.add_parser("refresh-learn-docs", help="after each sector build: FinLit Learn's docs written again with the nightly data date (task #640 rework; finlit/learn/loader.py nightly): the checks, FinLit AI's chunks and the as-of date of every section that reads FinLit's data")
+    p_lds = sub.add_parser("refresh-learn-docs", help="after each sector build: FinLit Learn's docs written again with the nightly data date (task #640 rework; finlit/learn/loader.py nightly): the checks, FinLit AI's chunks and the as-of date of every section that reads FinLit's data")
+    p_lds.add_argument("--allow-older-release", action="store_true",
+                   help="after a deliberate rollback only: write the docs even though a newer release wrote them last (#910; deploy/aws/README.md)")
     p_br = sub.add_parser("refresh-breadth", help="after each sector build: market breadth for Sector Pulse (Phase 2 pack 01): how many of the stocks the page scans closed above their simple 20/50/200-day averages, rose or fell, made a new 52-week high or low, for each session of the past year and by company size (finlit/breadth_job.py); new sessions only")
     p_br.add_argument("--rebuild", action="store_true", help="count every session of the past year again and overwrite the stored rows (normally a stored session is never recounted)")
     p_rs = sub.add_parser("refresh-rotation-sets", help="after each sector build: the rotation map's Company size and My stocks (Phase 2 pack 02): the rotation engine on four company-size groups and on every NSE stock as its own group, against the average group (finlit/rotation_sets_job.py)")
@@ -2463,7 +2488,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "refresh-learn-docs":
             from .learn import loader as learn_loader
             from .mf import record_run
-            res = await learn_loader.nightly(store)
+            res = await learn_loader.nightly(store, allow_older=getattr(args, "allow_older_release", False))
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             return 0 if res.get("status") == "ok" else 1
@@ -2665,7 +2690,7 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .ask import irisjob
             from .mf import record_run
             try:
-                res = await irisjob.run(settings, store, force=args.force)
+                res = await irisjob.run(settings, store, force=args.force, own_fallback=args.own_when_no_key)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
@@ -3014,6 +3039,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         async with FinEdgeClient(settings, routed=args.cmd not in ("capture-finedge", "audit-integrity", "compare-provider", "history-probe")) as client:
             if args.cmd != "drain-queue":   # every bulk job lets a visitor's report go first on the shared provider limit
                 client.yield_to = lambda: store.redis.exists(store.READER_FLAG)
+            else:                           # #899: the visitor lane marks each live FinEdge call while it is on the wire (finedge.LIVE_SET)
+                from .finedge import live_client
+                live_client(client, store.redis)
+            if args.cmd == "capture-finedge":
+                # #899 (22 Dec 2026, the coordinator's option 3): the capture gives way per request to the live calls actually in flight, not for a
+                # whole run while builds are queued (the flag above never dropped under steady traffic, and the capture made no call from 21 Dec)
+                from .finedge_capture import wire_live
+                wire_live(client, store.redis)
             if args.cmd == "capture-finedge":
                 from .finedge_capture import one_line, run as capture_run
                 from .jobs.reasons import PARTIAL_EXIT

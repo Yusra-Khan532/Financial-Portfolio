@@ -300,6 +300,22 @@ def _universe_body(rows, isins, nse, cls, stored, prism_read, lead, scored, leve
     return body, etag, gz
 
 
+async def single_flight(flights: dict, key: str, start):
+    """One build per key at a time: a caller that arrives while one runs waits for it instead of starting another. `start` makes the coroutine.
+    22 Dec 2026 (memory headroom): the entry is dropped the moment the build ends (success or failure), so the process does not keep its result:
+    the screener universe's whole list (about 5 MB of JSON per level) stayed in memory for ever, though Redis keeps the copy that serves.
+    Callers already waiting hold their own reference; a cancelled caller never cancels the shared build (shield). Tested: tests/test_universe_flight.py."""
+    flight = flights.get(key)
+    if flight is None or flight.done():
+        flight = flights[key] = asyncio.ensure_future(start())
+
+        def release(f, key=key):
+            if flights.get(key) is f:
+                flights.pop(key, None)
+        flight.add_done_callback(release)
+    return await asyncio.shield(flight)
+
+
 def create_app(settings: Optional[Settings] = None, store: Optional[Store] = None) -> FastAPI:
     settings = settings or get_settings()
     problems = settings.validate()
@@ -311,10 +327,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     async def build_universe(level: str):
         """Build the screener list for one access level and keep it in Redis: fresh for UNIVERSE_FRESH_S, kept UNIVERSE_KEEP_S (see `universe`).
         One build per level at a time in this process: a caller that arrives while one runs waits for it instead of starting another."""
-        flight = universe_flights.get(level)
-        if flight is None or flight.done():
-            flight = universe_flights[level] = asyncio.ensure_future(_build_universe(level))
-        return await asyncio.shield(flight)
+        return await single_flight(universe_flights, level, lambda: _build_universe(level))   # the finished build is not kept (22 Dec 2026)
 
     async def _build_universe(level: str):
         rows = await app.state.store.screener_rows()
@@ -1287,6 +1300,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(flows_api.admin)
     app.include_router(fundjobs.router)
     app.include_router(sysctl.router)   # /api/admin/system: loads switch, restart, status
+    from . import webmem_api
+    app.include_router(webmem_api.router)   # /api/admin/memory: where the website's memory lives, on-demand trace (21 Dec 2026)
     app.include_router(__import__("finlit.lab.access", fromlist=["router"]).router)
     app.include_router(__import__("finlit.lab.flow", fromlist=["router"]).router)
     app.include_router(__import__("finlit.lab.global_cues", fromlist=["router"]).router)  # /api/lab/global: Trading Lab > Global cues (docs/GLOBAL-MARKETS.md)
@@ -1301,6 +1316,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.lab.risk", fromlist=["router"]).router)   # /api/lab/risk/{symbol}: Trading Lab > Risk read-out (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.lab.scanner", fromlist=["router"]).router)   # /api/lab/scanner: Trading Lab > Setup scanner (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.finedge_capture_api", fromlist=["router"]).router)   # /api/admin/finedge-capture and /api/jobs/finedge-capture: the FinEdge capture's progress
+    app.include_router(__import__("finlit.ingest_status", fromlist=["router"]).router)   # /api/jobs/ingest: why companies of the loader's set are not built (#899)
     app.include_router(__import__("finlit.data_source_api", fromlist=["router"]).router)   # /api/admin/data-source: Console > Data source (Part 13)
     app.include_router(__import__("finlit.dochistory", fromlist=["router"]).router)   # GET /api/jobs/doc-history: FinLit AI's filing history, counts (task #560)
     app.include_router(__import__("finlit.schemes", fromlist=["router"]).router)   # GET /api/schemes: government schemes from official releases (task #825, plan A6)
