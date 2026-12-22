@@ -211,8 +211,11 @@ class Audit:
                         "lastmod_most_common": common, "hosts": sorted({urlsplit(u).netloc for u in locs})}
         if r.status_code != 200 or not locs:
             self.flag("high", "sitemap", f"sitemap.xml answers {r.status_code} with {len(locs)} addresses")
-        if mods and common and common[0][1] / max(len(mods), 1) > 0.5:
-            self.flag("medium", "sitemap", f"{common[0][1]} of {len(mods)} lastmod dates are the same day ({common[0][0]}): not the real last-change dates")
+        # task #664's target: under a tenth of the lastmod dates on any one day (real last-change days spread; a stamp does not)
+        f["sitemap"]["lastmod_top_share"] = round(common[0][1] / len(mods), 4) if mods else None
+        f["sitemap"]["with_lastmod"] = len(mods)
+        if mods and common[0][1] / len(mods) > 0.1:
+            self.flag("medium", "sitemap", f"{common[0][1]} of {len(mods)} lastmod dates are the same day ({common[0][0]}): more than a tenth, so perhaps a stamp rather than real last-change dates")
         if not f["sitemap"]["is_index"] and len(locs) > 5000:
             self.flag("low", "sitemap", f"one flat sitemap of {len(locs)} addresses (the plan: an index plus stocks/funds/glossary/pages children)")
         r = await self.get(c, self.base + "/llms.txt")

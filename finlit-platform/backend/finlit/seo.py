@@ -2041,13 +2041,27 @@ def inject(index_html: str, r: Rendered) -> str:
 # ---------------------------------------------------------------------------------------------------------------- sitemap
 
 # The sitemap web.py keeps in Redis for an hour (newsjournal drops it when a post changes); v2 since task #662 added ETFs, IPOs, tracked investors and the
-# F&O Academy, so a copy made before them is never served.
-SITEMAP_KEY = "seo:sitemap:v2"
+# F&O Academy, v3 since task #664 part 2 dated each page by its own last change, so a copy made before them is never served.
+SITEMAP_KEY = "seo:sitemap:v3"
 
 
-def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (), funds: Tuple[int, ...] = (),
-                journal: Tuple[Tuple[str, Optional[date]], ...] = (), learn: Tuple[str, ...] = (), etfs: Tuple[Tuple[str, Optional[date]], ...] = (),
-                ipos: Tuple[Tuple[int, Optional[date]], ...] = (), stories: Optional[Dict[str, date]] = None) -> str:
+def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: date, letters: Tuple[str, ...] = (),
+                funds: Tuple[Tuple[int, Optional[date]], ...] = (), journal: Tuple[Tuple[str, Optional[date]], ...] = (),
+                learn: Tuple[Tuple[str, Optional[date]], ...] = (), etfs: Tuple[Tuple[str, Optional[date]], ...] = (),
+                ipos: Tuple[Tuple[int, Optional[date]], ...] = (), stories: Optional[Dict[str, date]] = None,
+                written: Optional[Dict[str, Optional[date]]] = None) -> str:
+    """Task #664 part 2: each `lastmod` is a day the page's own content really changed, and a page whose day is not known has none (the protocol
+    allows that; a made-up "today" teaches engines to ignore the field). `today` only keeps a day still to come (an IPO's coming listing) out of
+    `lastmod`. `written`: the day each repository-written page (glossary terms, F&O lessons, tracked investors) last changed (content_dates.dated);
+    without it, the recorded days only."""
+    from . import content_dates
+    from .blog_articles import ARTICLES as BLOG
+    written = content_dates.dated(None) if written is None else written
+    # a hub that is a list of dated pages changed when the newest of them did; every other public page's day is not known, so it has none
+    hubs = {"news/journal": [d for _, d in journal], "learn": [d for _, d in learn], "blog": [_day(a["date"]) for a in BLOG],
+            "glossary": [d for p, d in written.items() if p.startswith("glossary/")],
+            "learn/fno-academy": [d for p, d in written.items() if p.startswith("learn/fno-academy/")]}
+    hub_day = {p: max((d for d in days if d and d <= today), default=None) for p, days in hubs.items()}
     seen = set()
     rows: List[str] = []
 
@@ -2055,44 +2069,44 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
         if path in seen:
             return
         seen.add(path)
-        rows.append(f"<url><loc>{_e(base + ('/' + path if path else '/'))}</loc><lastmod>{(lastmod or today).isoformat()}</lastmod><changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
+        when = f"<lastmod>{lastmod.isoformat()}</lastmod>" if lastmod and lastmod <= today else ""
+        rows.append(f"<url><loc>{_e(base + ('/' + path if path else '/'))}</loc>{when}<changefreq>{freq}</changefreq><priority>{prio}</priority></url>")
 
     for p in PUBLIC:
         if p == "pricing":
             continue                                  # the same page as /plans, which is the one listed
-        add(p, today, "weekly" if p in ("", "news", "news/journal", "results", "ipo", "fii-dii", "macro") else "monthly", "1.0" if not p else "0.8")
+        add(p, hub_day.get(p), "weekly" if p in ("", "news", "news/journal", "results", "ipo", "fii-dii", "macro") else "monthly", "1.0" if not p else "0.8")
     for slug, changed in journal:                     # task #535: each published News Journal post, dated by its last change
         if JOURNAL_POST.match(f"news/journal/{slug}"):
             add(f"news/journal/{slug}", changed, "monthly", "0.6")
-    for slug in learn:                                # task #640: each published Learn doc (its own address; a single-child sub-industry's is its industry's)
+    for slug, changed in learn:                             # task #640: each published Learn doc (its own address; a single-child sub-industry's is its industry's)
         if LEARN_DOC.match(clean(slug)):
-            add(clean(slug), today, "weekly", "0.7")
+            add(clean(slug), changed, "weekly", "0.7")   # #664: the day its open text last changed (learn/site.py)
     if stories is not None:                           # task #787: the data stories, each dated by the day its figures were read
         add(DATA_STORIES, max(stories.values(), default=None), "monthly", "0.6")
         for st in datastory.STORIES:
             add(st.path, stories.get(st.slug), "monthly", "0.7")
-    from .blog_articles import ARTICLES as BLOG
     for a in sorted(BLOG, key=lambda x: x["date"], reverse=True):   # task #594: the blog's articles, dated by their publishing day
         add(f"blog/{a['slug']}", _day(a["date"]), "monthly", "0.7")
-    for slug in fno_slugs():                          # task #662: the F&O Academy's lessons and practice tools
-        add(f"learn/fno-academy/{slug}", None, "monthly", "0.6")
-    for key in tracked_keys():                        # task #662: the investors FinLit's editors track
-        add(f"superinvestors/{key}", today, "monthly", "0.5")
+    for slug in fno_slugs():                          # task #662: the F&O Academy's lessons and practice tools, dated by their own text (#664)
+        add(f"learn/fno-academy/{slug}", written.get(f"learn/fno-academy/{slug}"), "monthly", "0.6")
+    for key in tracked_keys():                        # task #662: the investors FinLit's editors track, dated by their own entry (#664)
+        add(f"superinvestors/{key}", written.get(f"superinvestors/{key}"), "monthly", "0.5")
     for sym, day in etfs:                             # task #662: each active ETF, dated by its last price
         if SYMBOL.match(sym):
             add(f"etfs/{sym}", day, "weekly", "0.6")
     for ig_id, day in ipos:                           # task #662: each IPO record, dated by its listing (or bidding) day
         add(f"ipo/{ig_id}", day, "monthly", "0.5")
-    for code in funds:
-        add(f"funds/{code}", today, "weekly", "0.5")
-    for lt in letters:
-        add(f"companies/{lt}", today, "weekly", "0.6")
+    for code, day in funds:                           # #664: the fund's own dated facts (month-end net assets, expense ratio), not its daily NAV
+        add(f"funds/{code}", day, "weekly", "0.5")
+    for lt in letters:                                # #664: when a letter's list of companies last changed is not recorded, so no date
+        add(f"companies/{lt}", None, "weekly", "0.6")
     for tid in TERMS:
         if f"glossary/{tid}" not in REDIRECTS:
-            add(f"glossary/{tid}", None, "yearly", "0.5")
-    for sym, updated in companies:
+            add(f"glossary/{tid}", written.get(f"glossary/{tid}"), "yearly", "0.5")   # #664: the day the term's own text last changed
+    for sym, changed in companies:                    # #664: the day its own figures last changed (seofacts), else its latest results day
         if SYMBOL.match(sym):
-            add(f"stocks/{sym}", updated, "weekly", "0.6")
+            add(f"stocks/{sym}", changed, "weekly", "0.6")
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows[:49000]) + "\n</urlset>\n"
 
 
