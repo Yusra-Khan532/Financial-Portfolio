@@ -1,6 +1,7 @@
 """Task #723 follow-up: the docs' CPU work (sanitize and checks of 590 views, about 11 s) runs off the event loop, so the loop keeps answering."""
 import asyncio
 import inspect
+import json
 import re
 import time
 
@@ -40,6 +41,8 @@ from finlit.learn import live, pack  # noqa: E402
 from test_learn_640 import _seed, pg  # noqa: E402,F401
 from test_integration import ingested, store  # noqa: E402,F401
 
+DOCS = 385          # what the loader writes: the pack's 383 pages and the repo's 2 concept docs (B42, B43)
+
 
 def test_pack_numbers_compare_as_numbers():
     assert loader.pack_number("v44") == 44 and loader.pack_number("v9") < loader.pack_number("v44")
@@ -63,7 +66,7 @@ async def test_a_process_with_an_older_pack_leaves_the_newer_docs_alone(store): 
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM flows_meta WHERE key = 'learn:pack'")
     again = await loader.sync(store.pool, force=True)          # the same pack (or no record) writes as before
-    assert again["docs"] == 383
+    assert again["docs"] == DOCS
     async with store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT title FROM doc WHERE doc_id = 'C01'") == "Nifty 50"
         assert await conn.fetchval("SELECT body->>'pack' FROM flows_meta WHERE key = 'learn:pack'") == pack.version()
@@ -75,3 +78,83 @@ async def test_a_start_up_sync_stamps_the_boards_data_date_not_the_clock(store, 
     monkeypatch.setattr(live, "data_date", lambda: "2026-12-12")
     await loader.sync(store.pool, force=True)                   # no data date given, as Store.migrate calls it
     assert await loader.stamped(store.pool) == datetime(2026, 12, 12, tzinfo=timezone.utc).date()
+
+
+# ------------------------------------------------------------------------------------------------ an older release never writes over a newer one
+@pg
+async def test_a_process_of_an_older_release_leaves_the_docs_a_newer_release_wrote(store, monkeypatch, caplog):  # noqa: F811
+    # 22 Dec 2026 (#910): the jobs container, still on the previous release, wrote the docs back from its own older deep reports once an hour
+    # while the website ran the new one; the team pack's number is the same in both, so the pack guard never held it back
+    await _seed(store)
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM flows_meta WHERE key IN ('learn:pack', 'learn:releases')")
+    try:
+        monkeypatch.setenv("APP_VERSION", "old1234")
+        first = await loader.sync(store.pool, force=True)           # the old release writes first (it was deployed first)
+        assert first["docs"] == DOCS
+        monkeypatch.setenv("APP_VERSION", "new5678")
+        second = await loader.sync(store.pool, force=True)          # the new release arrives later and writes
+        assert second["docs"] == DOCS
+        async with store.pool.acquire() as conn:
+            assert await conn.fetchval("SELECT body->>'writer' FROM flows_meta WHERE key = 'learn:pack'") == "new5678"
+            seen = await conn.fetchval("SELECT body FROM flows_meta WHERE key = 'learn:releases'")
+            seen = json.loads(seen) if isinstance(seen, str) else seen
+            assert set(seen) == {"old1234", "new5678"} and seen["old1234"] < seen["new5678"]
+            await conn.execute("UPDATE doc SET title = 'written by the newer release' WHERE doc_id = 'C01'")
+        monkeypatch.setenv("APP_VERSION", "old1234")                # the old jobs process's hourly sync, even forced (the nightly run)
+        with caplog.at_level("INFO", logger="finlit.learn.loader"):
+            held = await loader.sync(store.pool, force=True)
+        assert held == {"skipped": True, "newer_release": "new5678"}
+        assert any("release new5678 already wrote them" in r.getMessage() and "older release old1234" in r.getMessage() for r in caplog.records)
+        async with store.pool.acquire() as conn:
+            assert await conn.fetchval("SELECT title FROM doc WHERE doc_id = 'C01'") == "written by the newer release"
+            assert await conn.fetchval("SELECT body->>'writer' FROM flows_meta WHERE key = 'learn:pack'") == "new5678"
+        monkeypatch.setenv("APP_VERSION", "new5678")                # the same (newer) release writes as before
+        assert (await loader.sync(store.pool, force=True))["docs"] == DOCS
+        monkeypatch.setenv("APP_VERSION", "next9999")               # and a release after it, seen for the first time, writes too
+        assert (await loader.sync(store.pool, force=True))["docs"] == DOCS
+        monkeypatch.setenv("APP_VERSION", "old1234")                # a deliberate rollback: held without the override ...
+        assert (await loader.sync(store.pool, force=True)) == {"skipped": True, "newer_release": "next9999"}
+        assert (await loader.sync(store.pool, force=True, allow_older=True))["docs"] == DOCS   # ... written with the worker option
+        async with store.pool.acquire() as conn:
+            assert await conn.fetchval("SELECT body->>'writer' FROM flows_meta WHERE key = 'learn:pack'") == "old1234"
+        monkeypatch.setenv("APP_VERSION", "new5678")                # the release rolled away from is now behind the writer only by order
+        assert (await loader.sync(store.pool, force=True))["docs"] == DOCS   # newer than the writer (old1234): writes
+        monkeypatch.setenv("APP_VERSION", "old1234")
+        assert (await loader.sync(store.pool, force=True))["skipped"] is True
+        monkeypatch.setenv(loader.ALLOW_OLDER_ENV, "1")             # ... and with the environment flag
+        assert (await loader.sync(store.pool, force=True))["docs"] == DOCS
+        monkeypatch.delenv(loader.ALLOW_OLDER_ENV)
+        monkeypatch.delenv("APP_VERSION")                           # no known release (tests, a hand run): never held back
+        assert (await loader.sync(store.pool, force=True))["docs"] == DOCS
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM flows_meta WHERE key IN ('learn:pack', 'learn:releases')")
+
+
+def test_the_release_is_the_images_commit_or_none():
+    import os
+    old = os.environ.pop("APP_VERSION", None)
+    try:
+        assert loader.release() is None
+        os.environ["APP_VERSION"] = "unknown"
+        assert loader.release() is None
+        os.environ["APP_VERSION"] = "04d6cb3"
+        assert loader.release() == "04d6cb3"
+    finally:
+        os.environ.pop("APP_VERSION", None)
+        if old is not None:
+            os.environ["APP_VERSION"] = old
+
+
+def test_the_rollback_override_is_explicit(monkeypatch):
+    monkeypatch.delenv(loader.ALLOW_OLDER_ENV, raising=False)
+    assert loader.allow_older_release() is False                     # never on by default
+    for v, want in (("1", True), ("true", True), ("yes", True), ("0", False), ("", False), ("no", False)):
+        monkeypatch.setenv(loader.ALLOW_OLDER_ENV, v)
+        assert loader.allow_older_release() is want
+    from finlit import worker
+    parser = worker.build_parser()
+    assert parser.parse_args(["refresh-learn-docs"]).allow_older_release is False       # the nightly job's own command: never the override
+    assert parser.parse_args(["refresh-learn-docs", "--allow-older-release"]).allow_older_release is True
+    assert inspect.signature(loader.nightly).parameters["allow_older"].default is False

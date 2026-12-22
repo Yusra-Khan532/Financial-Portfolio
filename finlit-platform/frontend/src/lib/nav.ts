@@ -236,3 +236,8 @@ export const SECTION_BAR_MIN = 4;
 /** Task #502 (dev pack 44): the company report's own route, /stocks/{symbol} (the only route under /stocks). The shell adds the class
  *  "co-report" there, which scopes the report's surface, edge and contrast rules (styles/task502a.css). */
 export const isCompanyReport = (pathname: string) => /^\/stocks\/[^/]+\/?$/.test(pathname);
+
+/** S6 (task #666): the pages that run past a phone's screen for every visitor, signed in or not, so their loading screen holds a screen's height and
+ *  nothing under it is pushed off when they arrive (components/LogoLoader PageLoading). Each was measured; add one only after the phone check. */
+export const isLongPage = (pathname: string) => isCompanyReport(pathname)
+  || /^\/(funds\/\d+|screener|glossary(\/[^/]+)?|learn\/(sectors|economy|indices|tools)\/.+|ipo\/\d+|superinvestors\/(name\/)?[^/]+|sip-calculator)\/?$/.test(pathname);

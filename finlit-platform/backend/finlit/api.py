@@ -27,8 +27,8 @@ from fastapi.responses import JSONResponse, Response
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from . import scorelive
-from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism
+from . import botlane, scorelive   # botlane (#899): a crawler's builds go to the low queue
+from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism, provider_end
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
 from . import prism_screen
@@ -61,6 +61,8 @@ from . import ext_api
 from . import macro as macro_api
 from . import clienterrors as clienterrors_api
 from . import visits as visits_api
+from . import vitals as vitals_api
+from . import errortrack
 from . import markets as markets_api
 from . import flows as flows_api
 from . import flows_sectors   # task #562: NSDL's fortnightly FPI flows by sector
@@ -200,6 +202,7 @@ def install_error_handlers(app: FastAPI) -> None:
         @app.exception_handler(exc_type)
         async def database_down(request: Request, exc: Exception):
             log.warning("%s %s: database refused or lost the connection (%s), answered 503", request.method, request.url.path, type(exc).__name__)
+            request.scope[errortrack.SCOPE_NOTE] = type(exc).__name__   # task #672: the 503 is counted in "errors today" by its cause
             return JSONResponse({"status": "db_unavailable", "detail": wake.DB_DOWN_MESSAGE}, status_code=503,
                                 headers={"Cache-Control": "no-store", "Retry-After": "60"})
 
@@ -207,6 +210,7 @@ def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(asyncio.TimeoutError)
     async def unavailable(request: Request, exc: Exception):
         log.warning("%s %s: %s, answered 503", request.method, request.url.path, type(exc).__name__)
+        request.scope[errortrack.SCOPE_NOTE] = type(exc).__name__   # task #672: the 503 is counted in "errors today" by its cause
         return JSONResponse(busy, status_code=503, headers={"Cache-Control": "no-store", "Retry-After": "5"})
 
     @app.exception_handler(asyncpg.exceptions.DataError)
@@ -296,6 +300,22 @@ def _universe_body(rows, isins, nse, cls, stored, prism_read, lead, scored, leve
     return body, etag, gz
 
 
+async def single_flight(flights: dict, key: str, start):
+    """One build per key at a time: a caller that arrives while one runs waits for it instead of starting another. `start` makes the coroutine.
+    22 Dec 2026 (memory headroom): the entry is dropped the moment the build ends (success or failure), so the process does not keep its result:
+    the screener universe's whole list (about 5 MB of JSON per level) stayed in memory for ever, though Redis keeps the copy that serves.
+    Callers already waiting hold their own reference; a cancelled caller never cancels the shared build (shield). Tested: tests/test_universe_flight.py."""
+    flight = flights.get(key)
+    if flight is None or flight.done():
+        flight = flights[key] = asyncio.ensure_future(start())
+
+        def release(f, key=key):
+            if flights.get(key) is f:
+                flights.pop(key, None)
+        flight.add_done_callback(release)
+    return await asyncio.shield(flight)
+
+
 def create_app(settings: Optional[Settings] = None, store: Optional[Store] = None) -> FastAPI:
     settings = settings or get_settings()
     problems = settings.validate()
@@ -307,10 +327,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     async def build_universe(level: str):
         """Build the screener list for one access level and keep it in Redis: fresh for UNIVERSE_FRESH_S, kept UNIVERSE_KEEP_S (see `universe`).
         One build per level at a time in this process: a caller that arrives while one runs waits for it instead of starting another."""
-        flight = universe_flights.get(level)
-        if flight is None or flight.done():
-            flight = universe_flights[level] = asyncio.ensure_future(_build_universe(level))
-        return await asyncio.shield(flight)
+        return await single_flight(universe_flights, level, lambda: _build_universe(level))   # the finished build is not kept (22 Dec 2026)
 
     async def _build_universe(level: str):
         rows = await app.state.store.screener_rows()
@@ -513,7 +530,10 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                        expose_headers=["ETag", "Server-Timing", "Retry-After"], allow_credentials=True, max_age=600)
     app.add_middleware(HealthSafeTrustedHost, allowed_hosts=settings.allowed_hosts)
     app.add_middleware(SecurityHeadersMiddleware)
+    from .edgecache import SharedCacheGuard
+    app.add_middleware(SharedCacheGuard)   # task #673: an answer that sets a cookie, or HTML for a signed-in request, never leaves as `public`
     from .crawlers import CrawlerCount
+    app.add_middleware(errortrack.ServerErrors)   # task #672: every answer of 500 or more counted by route and fingerprint ("errors today", errortrack.py)
     app.add_middleware(CrawlerCount)   # task #678: AI and search crawler visits per bot per day (crawlers.py); outside the host check and limits, so refused requests count too
     from .looplag import RequestTag
     app.add_middleware(RequestTag)   # outermost: names the route a held event loop was answering (looplag.py); reads nothing else
@@ -602,6 +622,19 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                                 status_code=503, headers={"Retry-After": "30", "Cache-Control": "no-store"})
         return await queued_reply(symbol, statement)
 
+    async def queue_refusal(request: Request, store: Store):
+        """Task #916: whether a new first build may start now; None when it may, else a function that makes the 429 answer for a symbol.
+        The only limit is the total cap, and it counts only the companies visitors wait for (store.visitor_queue_length; refreshes have their own lane).
+        There is no per-visitor hourly allowance (the owner, 22 Dec 2026: no hourly limit of any kind): before, the waiting page's own retries each
+        counted against 30 new companies an hour and locked the visitor out of every unstored company. The per-minute request budget
+        (RateLimitMiddleware) still applies to every API call, as before."""
+        if await store.visitor_queue_length() >= settings.queue_max_pending:
+            return lambda symbol: JSONResponse(
+                {"status": "busy", "symbol": symbol, "retryAfter": 15, "detail": "Many reports are being prepared right now. This page asks again by itself; nothing is lost by waiting."},
+                status_code=429, headers={"Retry-After": "15", "Cache-Control": "no-store"})
+        return None
+    app.state.queue_refusal = queue_refusal
+
     async def missing(request: Request, symbol: str, statement: str, name: str = "summary") -> Response:
         store: Store = app.state.store
         if name != "summary" and await store.get_section(symbol, statement, "summary") is not None:
@@ -614,7 +647,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                     return await after_wait(request, symbol, statement, name, "rejected")
             except Exception:   # nosec B110 - Redis trouble: the normal build path below
                 pass
-            # Each new stock costs ~21 upstream calls: cap per client and in total, failing closed.
+            if botlane.current() is not None:
+                # #899: a crawler's ask is queued on the low pre-warm queue (Store.enqueue) and answered at once: no "pending" mark (a visitor who
+                # comes next is not left waiting on it), no wait for the build, and its builds never stand the bulk jobs aside.
+                await store.enqueue(symbol, statement)
+                return await queued_reply(symbol, statement)
+            # Each new stock costs ~21 upstream calls: capped in total (task #916: no per-visitor hourly limit).
             # Already being prepared: the page asks every few seconds while it waits, and those asks must not use up the visitor's allowance.
             pending = f"pending:{symbol.upper()}:{statement}"
             try:
@@ -623,15 +661,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 first = True
             if not first:
                 return await after_wait(request, symbol, statement, name, await wait_for_build(symbol, statement, settings.ondemand_wait_seconds))
-            ip = request.scope.get("state", {}).get("client_ip") or client_ip(request.scope, settings.client_ip_header)
-            allowed, retry = await app.state.limiter.hit("queue", ip, settings.queue_limit_per_hour, 3600, fail_open=False)
-            if not allowed or await store.queue_length() >= settings.queue_max_pending:
+            refusal = await queue_refusal(request, store)
+            if refusal is not None:
                 try:
                     await store.redis.delete(pending)
                 except Exception:   # nosec B110
                     pass
-                return JSONResponse({"status": "busy", "symbol": symbol, "detail": "Please try this stock again shortly."},
-                                    status_code=429, headers={"Retry-After": str(min(retry or 30, 60)), "Cache-Control": "no-store"})
+                return refusal(symbol)
             try:
                 await store.redis.delete(f"ingest:fail:{symbol.upper()}:{statement}")
             except Exception:   # nosec B110
@@ -897,18 +933,23 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 made = datetime.fromisoformat(str((meta.get("meta") or {}).get("generatedAt")).replace("Z", "+00:00"))
                 age = (datetime.now(made.tzinfo) - made).total_seconds()
                 # A first-paint report whose remaining parts never arrived (the worker restarted, the provider failed) is completed: queued again after 2 minutes, at most every 10.
-                if (meta.get("meta") or {}).get("partial") and age > 120 and await app.state.store.redis.set(f"complete:{symbol}:{statement}", 1, nx=True, ex=600):
+                # #899: a crawler's refresh goes to the low queue (Store.enqueue) under its own keys (botlane.key), so it never holds back a visitor's.
+                if (meta.get("meta") or {}).get("partial") and age > 120 and await app.state.store.redis.set(botlane.key(f"complete:{symbol}:{statement}"), 1, nx=True, ex=600):
                     await app.state.store.enqueue(symbol, statement)
-                elif age > 24 * 3600 and await app.state.store.redis.set(f"refresh:{symbol}:{statement}", 1, nx=True, ex=3600):
-                    await app.state.store.enqueue(symbol, statement)
+                elif age > 24 * 3600 and await app.state.store.redis.set(botlane.key(f"refresh:{symbol}:{statement}"), 1, nx=True, ex=3600):
+                    await app.state.store.enqueue_refresh(symbol, statement)   # task #916: the refresh lane, behind every visitor who waits
                 elif age > 600 and await scorelive.report_behind_filing(app.state.store, symbol, statement, made) \
-                        and await app.state.store.redis.set(f"refresh:{symbol}:{statement}", 1, nx=True, ex=600):
-                    await app.state.store.enqueue(symbol, statement)   # a result was declared that this report does not hold: rebuilt now, not at night
+                        and await app.state.store.redis.set(botlane.key(f"refresh:{symbol}:{statement}"), 1, nx=True, ex=600):
+                    await app.state.store.enqueue_refresh(symbol, statement)   # a result was declared that this report does not hold: rebuilt now, not at night
             except Exception:   # nosec B110
                 pass
             return False
-        store, key = app.state.store, f"repair:{symbol}:{statement}"
+        store, key = app.state.store, botlane.key(f"repair:{symbol}:{statement}")
         try:
+            if botlane.current() is not None:   # #899: a crawler's rebuild goes to the low queue, with no "pending" mark a visitor would wait on
+                if await store.redis.set(key, 1, nx=True, ex=1800):
+                    await store.enqueue(symbol, statement)
+                return price in (None, 0)
             if await store.redis.set(key, 1, nx=True, ex=1800):     # first time in half an hour: queue the rebuild and wait for it
                 await store.enqueue(symbol, statement)
                 await store.redis.set(f"pending:{symbol}:{statement}", 1, ex=300)
@@ -959,6 +1000,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             hit = await app.state.store.get_section(sym, statement, "summary")
             if hit is not None and await broken(sym, statement, hit[0]):
                 # A report saved while the provider was overloaded (no price or profile) is never shown: it is rebuilt, and the page waits for it.
+                if botlane.current() is not None:   # #899: a crawler does not wait for a rebuild queued on the low queue
+                    return await queued_reply(sym, statement, "Refreshing this stock's report.")
                 state = await wait_for_build(sym, statement, settings.ondemand_wait_seconds)
                 again = await app.state.store.get_section(sym, statement, "summary") if state == "ready" else None
                 if again is not None and not await broken(sym, statement, again[0]):
@@ -1083,16 +1126,16 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         try:
             raw = body if isinstance(body, (bytes, str)) else bytes(body)
             m = re.search(rb'"version"\s*:\s*(\d+)', raw if isinstance(raw, bytes) else raw.encode())
-            if m and int(m.group(1)) < SNAPSHOT_VERSION and await app.state.store.redis.set(f"repair:{symbol}:{statement}", 1, nx=True, ex=1800):
-                await app.state.store.enqueue(symbol, statement)
+            if m and int(m.group(1)) < SNAPSHOT_VERSION and await app.state.store.redis.set(botlane.key(f"repair:{symbol}:{statement}"), 1, nx=True, ex=1800):
+                await app.state.store.enqueue_refresh(symbol, statement)   # task #916: the chart is served now, nobody waits on this rebuild
                 return
             # QA 23 Nov: a chart opened only from a screener kept the candles of the day its report was built (NRL to 20 Nov, Keltech to 18 Nov) while the
             # list showed the newest close. A report older than a day is refreshed as the full report does it (at most once an hour); the stored one is served now.
             g = re.search(rb'"generatedAt"\s*:\s*"([^"]+)"', raw if isinstance(raw, bytes) else raw.encode())
             if g:
                 made = datetime.fromisoformat(g.group(1).decode().replace("Z", "+00:00"))
-                if (datetime.now(made.tzinfo) - made).total_seconds() > 24 * 3600 and await app.state.store.redis.set(f"refresh:{symbol}:{statement}", 1, nx=True, ex=3600):
-                    await app.state.store.enqueue(symbol, statement)
+                if (datetime.now(made.tzinfo) - made).total_seconds() > 24 * 3600 and await app.state.store.redis.set(botlane.key(f"refresh:{symbol}:{statement}"), 1, nx=True, ex=3600):
+                    await app.state.store.enqueue_refresh(symbol, statement)
         except Exception:   # nosec B110 - a failed check never stops the chart from being served
             pass
 
@@ -1124,6 +1167,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         return Response(content=content, media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie", "Server-Timing": timing})
 
     async def serve_hit(request: Request, symbol: str, statement: str, name: str, hit, started: float) -> Response:
+        if name in ("ownership", "financials"):   # task #923: shareholding (Reg 31) and results (Reg 33) due and missing after the feed ended
+            hit = provider_end.mark_hit(name, hit, provider_end.today_ist())
         if name == "summary":
             hit = await with_isin(symbol, hit)        # task #183: the answer carries the company's ISIN (meta.isin)
         if name in RETIRED_SECTIONS:
@@ -1265,11 +1310,14 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(markets_api.router)
     app.include_router(clienterrors_api.router)
     app.include_router(visits_api.router)   # POST /api/visits (cookie-free page counter) and GET /api/admin/visitors (Console > Visitors)
+    app.include_router(vitals_api.router)   # task #672: POST /api/vitals (real-visitor page speed, daily counts only) and GET /api/admin/vitals (Console > Visitors)
     app.include_router(flows_api.router)
     app.include_router(flows_sectors.router)
     app.include_router(flows_api.admin)
     app.include_router(fundjobs.router)
     app.include_router(sysctl.router)   # /api/admin/system: loads switch, restart, status
+    from . import webmem_api
+    app.include_router(webmem_api.router)   # /api/admin/memory: where the website's memory lives, on-demand trace (21 Dec 2026)
     app.include_router(__import__("finlit.lab.access", fromlist=["router"]).router)
     app.include_router(__import__("finlit.lab.flow", fromlist=["router"]).router)
     app.include_router(__import__("finlit.lab.global_cues", fromlist=["router"]).router)  # /api/lab/global: Trading Lab > Global cues (docs/GLOBAL-MARKETS.md)
@@ -1284,6 +1332,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.lab.risk", fromlist=["router"]).router)   # /api/lab/risk/{symbol}: Trading Lab > Risk read-out (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.lab.scanner", fromlist=["router"]).router)   # /api/lab/scanner: Trading Lab > Setup scanner (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.finedge_capture_api", fromlist=["router"]).router)   # /api/admin/finedge-capture and /api/jobs/finedge-capture: the FinEdge capture's progress
+    app.include_router(__import__("finlit.ingest_status", fromlist=["router"]).router)   # /api/jobs/ingest: why companies of the loader's set are not built (#899)
     app.include_router(__import__("finlit.data_source_api", fromlist=["router"]).router)   # /api/admin/data-source: Console > Data source (Part 13)
     app.include_router(__import__("finlit.dochistory", fromlist=["router"]).router)   # GET /api/jobs/doc-history: FinLit AI's filing history, counts (task #560)
     app.include_router(__import__("finlit.schemes", fromlist=["router"]).router)   # GET /api/schemes: government schemes from official releases (task #825, plan A6)
@@ -1308,6 +1357,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(mcp_server.router)   # POST /mcp (MCP for AI assistants) and /.well-known/mcp.json: before the site-backend catch-all and the website
     app.include_router(mcp_server.admin)   # /api/admin/mcp-stats
     from . import crawlers
+    app.include_router(errortrack.admin)   # /api/admin/errors (task #672): errors today, server and browser, by fingerprint (Console > Monitoring)
     app.include_router(crawlers.admin)     # /api/admin/crawlers (task #678): crawler visits per bot per day
     app.include_router(__import__("finlit.prism_technical", fromlist=["router"]).router)   # GET /api/technicals/status: public, read-only (when the technical views were last refreshed, and the bar dates held)
     app.include_router(__import__("finlit.breadth", fromlist=["router"]).router)   # GET /api/sectors/breadth (Phase 2 pack 01, flag p2_breadth): before sector_api, whose /api/sectors/{slug} would otherwise claim it
@@ -1340,6 +1390,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ask.history", fromlist=["router"]).router)   # /api/ask/history: the member's FinLit AI history (task #349 PR 2)
     app.include_router(__import__("finlit.mailer", fromlist=["router"]).router)   # /api/admin/mail and /api/mail/unsubscribe: mail from contact@ through SES (task #387), before the site-backend catch-all
     app.include_router(__import__("finlit.scores_export_api", fromlist=["router"]).router)   # /internal/export/scores: the nightly scores export for the owner's archive (task #326), before the website
+    __import__("finlit.indexnow", fromlist=["mount"]).mount(app, settings)   # /<key>.txt: the IndexNow key file (task #664), before both catch-alls
     if settings.site_api_url:
         register_catch_all(app, settings.site_api_url)  # last: everything the research API does not own
     if settings.frontend_dist:  # one container serves the website and the API (see finlit/web.py)
