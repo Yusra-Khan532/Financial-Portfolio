@@ -107,6 +107,40 @@ def norm(question: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9%&'\- ]+", " ", (question or "").lower().replace("’", "'")).split())
 
 
+# A ratio's trend over the years (B3, item 4 of B3's no-card list: COM-13 "What is the company's ROCE trend over 10 years?") and whether the
+# company turns its profit into cash (item 3: COM-16 "Does the company turn its profit into cash? Compare free cash flow with net profit."),
+# from the company report's own yearly figures (the ratios hold the last ten financial years); the years held are always said.
+TREND = re.compile(r"\btrend\w*\b|\bover (?:the )?(?:last |past )?(?:\d{1,2}|two|three|five|seven|ten|fifteen) years\b|\bby year\b|\beach year\b|"
+                   r"\byear by year\b|\byear on year history\b|\bhistory\b|\bhistorical\w*\b|\bover the years\b")
+CASH = re.compile(r"\bturns? (?:its |their )?(?:net )?profits? into cash\b|\bprofits? (?:into|to) cash\b|\bcash conversion\b|\bcfo (?:to|/|vs) pat\b|"
+                  r"\bfree cash flow (?:with|to|vs|versus|against|compared with) (?:its )?(?:net )?profit\b|\bcash flow (?:with|to|vs|versus|against) (?:net )?profit\b")
+NUMBERS = {"two": 2, "three": 3, "five": 5, "seven": 7, "ten": 10, "fifteen": 15}
+CASH_KEYS = ("cfo_to_pat", "fcf_to_pat")
+CASH_LABELS = {"cfo_to_pat": "Cash from operations as a share of net profit (CFO / PAT)", "fcf_to_pat": "Free cash flow as a share of net profit (FCF / PAT)"}
+LENDER_CASH_WHY = ("not shown for a bank or finance company: its operating cash flow moves with its deposits and loans, so FinLit's company report "
+                   "leaves cash conversion out")
+
+
+def trend_metric(question: str) -> Optional[str]:
+    """The one ratio of the company report a trend question asks for (the figures card's words for it), or None. Pure: tested."""
+    from . import cards
+    q = f" {C.norm(question)} "
+    found = []
+    for phrase, key in cards._PHRASES:
+        if cards.WHERE.get(key) == "ratios" and f" {phrase} " in q:
+            found.append(key)
+            q = q.replace(f" {phrase} ", " ")
+    found = list(dict.fromkeys(found))
+    return found[0] if len(found) == 1 else None
+
+
+def years_asked(question: str) -> Optional[int]:
+    m = re.search(r"\bover (?:the )?(?:last |past )?(\d{1,2}|two|three|five|seven|ten|fifteen) years\b", norm(question))
+    if not m:
+        return None
+    return int(m.group(1)) if m.group(1).isdigit() else NUMBERS[m.group(1)]
+
+
 def asks_page(question: str) -> Optional[str]:
     """The page card a question asks for: 'dates', 'call', 'dividends', 'range52', 'insiders' or 'holders', or None. Pure: tested."""
     q = norm(question)
@@ -116,6 +150,8 @@ def asks_page(question: str) -> Optional[str]:
         return "call" if not NOT_CALL.search(q) and not ELSEWHERE.search(q) and not MANY_CALLS.search(q) else None
     if not q or NOT.search(q) or ELSEWHERE.search(q):
         return None
+    if CASH.search(q):
+        return "cash"
     for kind, rx in KINDS:
         if rx.search(q):
             if kind in ("holders", "range52") and not POINTS.search(q):
@@ -123,6 +159,9 @@ def asks_page(question: str) -> Optional[str]:
             if kind == "insiders" and not re.search(r"\bshares?\b|\bstock\b|\bits\b|\bthe company\b", q):
                 return None
             return kind
+    # the company named by "its", "the company's" or "this stock": a bare "it" may be the ratio ("what is ROCE and how has it trended?")
+    if TREND.search(q) and trend_metric(q) and re.search(r"\bits\b|\b(?:the|this) (?:company|bank|stock|business|lender)'?s?\b", q):
+        return "trend"
     return None
 
 
@@ -423,7 +462,60 @@ async def last_call(store: Any, sym: str) -> Optional[Dict[str, Any]]:
             "pages": js(r["pages"], [])}
 
 
-TITLES = {"dates": "its dates, from FinLit's results calendar and its exchange filings", "dividends": "dividends, from its FinLit company report", "range52": "its 52-week range, from FinLit's quote",
+def _years_text(periods: Sequence[str]) -> str:
+    return f"{len(periods)} financial year{'s' if len(periods) != 1 else ''}" + (f", {periods[0]} to {periods[-1]}" if len(periods) > 1 else
+                                                                                  (f", {periods[0]}" if periods else ""))
+
+
+def trend_lines(ratios: Dict[str, Any], key: str, asked_years: Optional[int], label: str) -> List[str]:
+    """A ratio by financial year from the company report (its last ten), with the years held said, and plainly fewer than asked. Pure: tested."""
+    hist = (ratios or {}).get("history") or {}
+    per, vals = hist.get("periods") or [], (hist.get("rows") or {}).get(key) or []
+    pairs = [(a, b) for a, b in zip(per, vals) if isinstance(b, (int, float)) and a != "TTM"]
+    up = _updated(ratios)
+    src = "FinLit company report, ratios" + (f" · updated {up}" if up else "")
+    if not pairs:
+        return [f"- {label}: FinLit's company report holds no yearly figures of it for this company [{src}]"]
+    unit = (((ratios or {}).get("latest") or {}).get(key) or {}).get("unit") or ""
+    shown = ", ".join(f"{a} {fmt_unit(float(b), unit)}" for a, b in pairs)
+    out = [f"- {label} by financial year: {shown} [{src}]", f"- Years held: {_years_text([a for a, _ in pairs])} [{src}]"]
+    if asked_years and asked_years > len(pairs):
+        out.append(f"- {asked_years} years were asked; FinLit's company report holds {len(pairs)} for this company, so the earlier years are not shown [{src}]")
+    return out
+
+
+def cash_lines(ratios: Dict[str, Any], fin: Dict[str, Any]) -> List[str]:
+    """Whether profit turns into cash, as figures only: the report's CFO / PAT and FCF / PAT (latest and by year), and free cash flow beside net
+    profit by financial year, with what free cash flow means here and the years held. Pure: tested."""
+    out = []
+    up = _updated(ratios)
+    src_r = "FinLit company report, ratios" + (f" · updated {up}" if up else "")
+    lat, hist = (ratios or {}).get("latest") or {}, (ratios or {}).get("history") or {}
+    for k in CASH_KEYS:
+        v = lat.get(k) or {}
+        if not isinstance(v.get("value"), (int, float)):
+            continue
+        per, vals = hist.get("periods") or [], (hist.get("rows") or {}).get(k) or []
+        earlier = [f"{a} {fmt_unit(float(b), v.get('unit') or '%')}" for a, b in zip(per, vals) if isinstance(b, (int, float)) and a not in ("TTM", v.get("period"))]
+        out.append(f"- {CASH_LABELS[k]}: {fmt_unit(float(v['value']), v.get('unit') or '%')} ({v.get('period') or 'latest'})"
+                   + (f"; earlier years {', '.join(earlier[-5:])}" if earlier else "") + f" [{src_r}]")
+    y = (fin or {}).get("yearly") or {}
+    pl, cf = y.get("pl") or {}, y.get("cf") or {}
+    basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
+    src_f = "FinLit company report, cash flow and profit and loss" + (f" · {basis}" if basis else "")
+    np_ = dict(zip(pl.get("periods") or [], (pl.get("rows") or {}).get("net_profit") or []))
+    fcf = dict(zip(cf.get("periods") or [], (cf.get("rows") or {}).get("free_cash_flow") or []))
+    both = [p for p in (cf.get("periods") or []) if isinstance(fcf.get(p), (int, float)) and isinstance(np_.get(p), (int, float))]
+    if both:
+        rows = "; ".join(f"{p} free cash flow {fmt_unit(float(fcf[p]), 'Cr')}, net profit {fmt_unit(float(np_[p]), 'Cr')}" for p in both[-5:])
+        out.append(f"- Free cash flow and net profit by financial year: {rows} [{src_f}]")
+        out.append(f"- Free cash flow here is cash from operations minus capital expenditure, from the company's cash flow statement; "
+                   f"years held: {_years_text(both)} [{src_f}]")
+    return out
+
+
+TITLES = {"dates": "its dates, from FinLit's results calendar and its exchange filings", "cash": "its profit and its cash, from its FinLit company report",
+          "trend": "the trend, from its FinLit company report", "dividends": "dividends, from its FinLit company report", "range52": "its 52-week range, from FinLit's quote",
           "insiders": "insider trades, as filed with the exchange", "holders": "what institutions hold, from its shareholding pattern"}
 
 
@@ -454,6 +546,32 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: A
         lines, sources = call_lines(call, topics, question), ["search_documents"]
         title = (f"what management said about {topic_words(topics)} in its last earnings call FinLit has read"
                  + (f" (transcript filed {_day(call['filed'])})" if call else "") + (", in the transcript's own words, each found on its page" if call else ""))
+    elif kind in ("trend", "cash"):
+        from . import cards
+        from ..snapshot import NOT_FOR_LENDERS as REPORT_LENDER_LEFT_OUT
+        ratios = await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios")
+        if kind == "trend":
+            key = trend_metric(question) or ""
+            label = cards.LABELS.get(key) or (((ratios or {}).get("latest") or {}).get(key) or {}).get("label") or cards._label_of(key)
+            title = f"{label} by year, from its FinLit company report"
+            rows_held = ((ratios or {}).get("history") or {}).get("rows") or {}
+            if key in REPORT_LENDER_LEFT_OUT and not rows_held.get(key) and await cards._is_lender(gw, sym):
+                if key == "operating_margin" and rows_held.get("opm"):     # a lender's operating margin is the report's own, after interest
+                    label = (((ratios or {}).get("latest") or {}).get("opm") or {}).get("label") or "Operating margin (after interest)"
+                    title = f"{label} by year, from its FinLit company report"
+                    lines = trend_lines(ratios, "opm", years_asked(question), label)
+                else:
+                    lines = [f"- {label}: {cards.LENDER_LINES.get(key, cards.LENDER_RATIO_WHY)} [FinLit company report]"]
+            else:
+                lines = trend_lines(ratios, key, years_asked(question), label)
+            sources = ["get_ratios"]
+        else:
+            if not any(isinstance((((ratios or {}).get("latest") or {}).get(k) or {}).get("value"), (int, float)) for k in CASH_KEYS) \
+                    and await cards._is_lender(gw, sym):
+                lines = [f"- Cash conversion (CFO / PAT, FCF / PAT): {LENDER_CASH_WHY} [FinLit company report]"]
+            else:
+                lines = cash_lines(ratios, await gw.json(f"/api/stocks/{sym}/financials", subject="The financial statements"))
+            sources = ["get_ratios", "get_financials"]
     elif kind == "dividends":
         lines = dividends_lines(await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios"),
                                 await gw.json(f"/api/stocks/{sym}/events", subject="The dividends"))
