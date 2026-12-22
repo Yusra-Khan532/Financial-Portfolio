@@ -54,6 +54,12 @@ ALONE_STEADY_MB = 30
 # readings are the server's MemAvailable less HOST_RESERVE_MB, held by the website and the database), so two minutes more cannot change it.
 ALONE_ZERO_MB = 10
 ALONE_ZERO_STEADY_S = 60.0
+# 22 Dec 2026 (for #899, the coordinator from A13's 09:35Z reading on cb14069: nothing running, "results" in its ten-minute settle, 50 jobs behind
+# it): the free memory swung between 1 and 334 MB with the website's own use, so neither rule above held and every run-alone turn began with up
+# to ten idle minutes, on a host where nearly every job runs alone. A job's memory is back the moment its process ends, and the swings are the
+# website's, not ours: with nothing of ours running for ALONE_IDLE_START_S (one tick, at least two readings) the run-alone job starts. It
+# subsumes the two rules above, which stay only as names.
+ALONE_IDLE_START_S = 60.0
 IDLE_WINDOW_S = 6 * 3600.0
 # 21 Dec 2026 (for #881, the coordinator): the idle readings above lived only in the supervisor's memory, so every restart of the jobs container
 # (23:00, 00:54 and 02:20 UTC that night) wiped them; for a while after each one the most seen free was a few minutes' worth, and 200 MB jobs
@@ -418,7 +424,8 @@ class Supervisor:
             # run from 10:14 to past 17:40 IST. Right after a start (one reading only) the job still gives the memory the ten minutes, as before.
             known = bool(self._idle_free) and self._idle_free[0][0] <= now.timestamp() - ALONE_SETTLE_S
             if left > 0 and not ((never_fits or known) and avail >= most - ALONE_NEAR_MB) and not self._memory_steady(now):
-                return f"{head}; starts in {int(left // 60) + 1} min if memory does not free up first"
+                soon = min(left, max(0.0, max(since, self._last_busy) + ALONE_IDLE_START_S - now.timestamp()))   # ALONE_IDLE_START_S (#899)
+                return f"{head}; starts in {int(soon // 60) + 1} min if memory does not free up first"
             log.warning("%s starts alone: needs about %s MB, %s MB free, at most %s MB with no job running", job.name, need, int(avail), most)
         self._alone_since.pop(job.name, None)
         if job.cls == "bulk" and (self.running or plan.start) and load > self.cfg.max_load_per_cpu:
@@ -708,12 +715,13 @@ class Supervisor:
             log.info("jobs: the idle memory readings were not kept in Redis", exc_info=True)
 
     def _memory_steady(self, now: datetime) -> bool:
-        """True when no job of ours has run for ALONE_STEADY_S and the free memory read in that time (at least three readings) moved by no more than
-        ALONE_STEADY_MB: nothing of ours is still giving memory back, so the rest of a run-alone job's wait cannot free more (task #881)."""
+        """True when no job of ours has run for ALONE_IDLE_START_S with at least two readings since (22 Dec 2026, for #899), or, as before, for
+        ALONE_STEADY_S with the free memory read in that time (at least three readings) moving by no more than ALONE_STEADY_MB: nothing of ours is
+        still giving memory back, so the rest of a run-alone job's wait cannot free more (task #881)."""
         t = now.timestamp()
-        zero = [f for ts, f in self._idle_free if ts >= self._last_busy]     # the readings since a job of ours last ran
-        if t - self._last_busy >= ALONE_ZERO_STEADY_S and len(zero) >= 2 and max(zero) <= ALONE_ZERO_MB:
-            return True       # 0 MB on two ticks with nothing of ours running: nothing left to give back (ALONE_ZERO_STEADY_S)
+        since_busy = [f for ts, f in self._idle_free if ts >= self._last_busy]     # the readings since a job of ours last ran
+        if t - self._last_busy >= ALONE_IDLE_START_S and len(since_busy) >= 2:
+            return True       # nothing of ours running for a tick: what is free is the most this job will get (ALONE_IDLE_START_S)
         if t - self._last_busy < ALONE_STEADY_S:
             return False
         recent = [f for ts, f in self._idle_free if ts >= t - ALONE_STEADY_S]
@@ -738,7 +746,9 @@ class Supervisor:
             left = end - now.timestamp()
             ends = f"the running jobs are expected to end in {max(0, int(left))} s"
         else:
-            left = ALONE_SETTLE_S - (now.timestamp() - since)
+            # the run-alone job starts once nothing of ours has run for ALONE_IDLE_START_S (_memory_steady), so a light job goes in only when it is
+            # done inside that
+            left = min(ALONE_SETTLE_S - (now.timestamp() - since), max(since, self._last_busy) + ALONE_IDLE_START_S - now.timestamp())
             ends = f"the wait ends in {max(0, int(left))} s"
         rt = self.runtimes.get(job.name)
         if rt is None:
