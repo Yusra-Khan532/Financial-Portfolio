@@ -123,3 +123,22 @@ def test_a_name_that_is_also_a_groups_name_needs_the_full_name():
     a = _audit()
     assert not a.stored_faults(_doc("New India Assurance (General Insurance) wrote premium of ₹12,601 Cr, D/E 2.09 across the group."), facts, lists)
     assert a.stored_faults(_doc("General Insurance Corporation of India carries debt of 2.09 times equity."), facts, lists)
+
+
+def test_a_percent_or_a_non_de_column_never_matches_a_de_figure():
+    facts = {"companies": FACTS["companies"] + [{"symbol": "GICRE", "name": "General Insurance Corporation of India", "basic_industry": "General Insurance"}]}
+    lists = dict(LISTS, ttm_de_vs_year=[["GICRE", 2.09, 0.0, "FY26", False]])
+    table = ("<table><tr><th>Company</th><th>Revenue ₹ Cr</th><th>Change</th></tr>"
+             "<tr><td>General Insurance Corporation of India</td><td>12,601</td><td>+2.1%</td></tr></table>")
+    doc = {"sections": [{"key": "quarter", "lead": "", "body_html": table}]}
+    assert not _audit().stored_faults(doc, facts, lists)
+    de_table = ("<table><tr><th>Company</th><th>Debt / equity</th></tr>"
+                "<tr><td>General Insurance Corporation of India</td><td>2.09</td></tr></table>")
+    assert _audit().stored_faults({"sections": [{"key": "bs", "lead": "", "body_html": de_table}]}, facts, lists)
+    assert not _audit().stored_faults(_doc("General Insurance Corporation of India's premium rose 2.1% and its debt is low."), facts, lists)
+
+
+def test_a_list_of_insurers_ratios_after_a_de_word_is_still_caught():
+    facts = {"companies": FACTS["companies"] + [{"symbol": "HDFCLIFE", "name": "HDFC Life Insurance Company Ltd", "basic_industry": "Life Insurance"}]}
+    lists = dict(LISTS, ttm_de_vs_year=[["HDFCLIFE", 0.71, 0.17, "FY26", False]])
+    assert _audit().stored_faults(_doc("FinLit's debt-to-equity ratio for them differs from a manufacturer's: LIC 0.18, SBI Life 0.36, HDFC Life 0.71."), facts, lists)

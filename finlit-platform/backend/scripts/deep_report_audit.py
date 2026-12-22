@@ -682,7 +682,8 @@ _SF_NEG = re.compile(r"negative equity|equity is negative|equity (?:was|turned) 
 _SF_COPY = re.compile(r"identical|repeats?\b|repeated|same figures|read the same|reads the same|a copy|copies|copied|figure in question", re.I)
 _SF_UNIT = re.compile(r"unit fault|unit error|wrong unit", re.I)
 _SF_GAP = re.compile(r"skips|does not hold its FY|without FY|missing FY|no FY\d\d|gap in", re.I)
-_SF_DE = re.compile(r"debt\b.{0,40}?(?:×|times).{0,30}?equity|debt[- ]to[- ]equity|debt to equity|debt / equity|d/e", re.I)
+_SF_DE = re.compile(r"debt\b.{0,40}?(?:×|times).{0,30}?equity|debt[- ]to[- ]equity|debt to equity|debt / equity|d/e|leverage|gearing", re.I)
+_SF_DE_HEAD = re.compile(r"debt|d/e|leverage|gearing", re.I)
 _SF_DAYS = re.compile(r"\b(?:receivable|debtor|inventory|inventories)\b[^.;]{0,30}\bdays\b|\bdays of (?:receivables|inventory|sales)", re.I)
 _SF_GROWTH = re.compile(r"a year over|five years|5 years|five-year|CAGR|% a year", re.I)
 _SF_Q = {"Mar": "Jan–Mar", "Jun": "Apr–Jun", "Sep": "Jul–Sep", "Dec": "Oct–Dec"}
@@ -730,7 +731,17 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
         for part in ("lead", "body_html"):
             h = s.get(part) or ""
             prose = text_of(re.sub(r"<table[\s\S]*?</table>", " ", h))
-            rows = [text_of(r) for t in re.findall(r"<table[\s\S]*?</table>", h) for r in re.findall(r"<tr[\s\S]*?</tr>", t)]
+            rows: List[str] = []
+            de_cell: Dict[str, str] = {}             # a row's D/E cell, when its table has a D/E column
+            for t in re.findall(r"<table[\s\S]*?</table>", h):
+                trs = re.findall(r"<tr[\s\S]*?</tr>", t)
+                cells = [[text_of(c) for c in re.findall(r"<t[hd][^>]*>([\s\S]*?)</t[hd]>", tr)] for tr in trs]
+                col = next((i for i, c in enumerate(cells[0]) if _SF_DE_HEAD.search(c)), None) if cells else None
+                for tr, cs in zip(trs[1:], cells[1:]):
+                    rt = text_of(tr)
+                    rows.append(rt)
+                    if col is not None and col < len(cs):
+                        de_cell[rt] = cs[col]
             sents = [x for x in re.split(r"(?<=[.;!?])\s", prose) if x.strip()]
             for sym, rl in present.items():
                 c = comps[sym]
@@ -755,7 +766,11 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
                             hit, handled, what = False, False, ""
                             if kind in ("ttm_de", "neg_de"):
                                 vals = _sf_values(val)
-                                hit = bool(_SF_DE.search(x) or where == "table row") and any(re.search(r"(?<![\d.])" + re.escape(v) + r"(?![\d])", x) for v in vals)
+                                num = lambda v, t: re.search(r"(?<![\d.])" + re.escape(v) + r"(?![\d%])(?!\s*%)", t)   # a "%" figure is never a ratio
+                                if where == "table row":     # only the D/E column of a table with one
+                                    hit = x in de_cell and any(num(v, de_cell[x]) for v in vals)
+                                else:                        # the figure in the same clause as a D/E word
+                                    hit = any(num(v, x[max(0, m.start() - 40):m.end() + 160]) for m in _SF_DE.finditer(x) for v in vals)
                                 if kind == "ttm_de" and insurer:
                                     handled, what = bool(_SF_NOT_MEANINGFUL.search(x)), "an insurer's D/E is not quoted (not meaningful for an insurer)"
                                 elif kind == "ttm_de":
