@@ -1,5 +1,6 @@
 import { MEDIA_V } from "../landing/mediaVersion";
-import { useEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useInsertionEffect, useLayoutEffect, useMemo, useState } from "react";
+import { sheetOn } from "../lib/wholeSheet";
 import { Link, useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Icon } from "../lib/icons";
@@ -77,6 +78,8 @@ export function Home() {
   const [tour] = useState(() => tourFor(typeof document !== "undefined" ? document.documentElement.dataset.theme : undefined));
   // S6 (task #666): on a phone the tour sits under the start buttons from the first paint (golive.js place() moved it there only after the page had
   // painted, so the phone first drew the "Watch FinLit" button, fetching a second poster, and showed the tour about 0.4 s later)
+  // the whole style sheet goes on as this page goes away: an insertion effect's cleanup runs before the next page is laid out or measured
+  useInsertionEffect(() => sheetOn, []);
   useLayoutEffect(() => { placeTourEarly(); return () => document.documentElement.classList.remove("lp-vph"); }, []);
   const goLiveOptions = useMemo<GoLiveOptions>(() => ({
     navigate: (to: string) => { void navigate(to); },

@@ -28,8 +28,8 @@ import { join } from "node:path";
 /** The pages that get their own first sheet: the address pattern the website matches, and the modules the page loads besides the entry. */
 export const ROUTES = [
   // the landing page; golive.js (its interactive parts) and the questions box load just after the first view, and the search window and FinLit AI are
-  // made ready at the visitor's first touch (lib/idle.ts): with them in this sheet (2 KB more), neither needs the whole one (LATER)
-  { name: "home", path: "^/$", modules: ["src/pages/Home.tsx", "src/landing/golive.js", "src/components/PageFaqs.tsx", "src/components/search/SearchOverlay.tsx", "src/components/Assistant.tsx"] },
+  // made ready at the visitor's first touch (lib/idle.ts), and Word of the Day opens over the page: with them in this sheet none needs the whole one
+  { name: "home", path: "^/$", modules: ["src/pages/Home.tsx", "src/landing/golive.js", "src/components/PageFaqs.tsx", "src/components/search/SearchOverlay.tsx", "src/components/Assistant.tsx", "src/components/WordOfDayPanel.tsx"] },
 ];
 // Measured and left out (18 Dec 2026): the company page (/stocks/<symbol>). Its own sheet (4,167 of 8,829 rules) drew it pixel for pixel, but gave
 // no gain (its main content is the cookie notice, 2.39 s against 2.44 s) and made the web fonts arrive while the server's text still shows, so that
@@ -84,48 +84,46 @@ export function critical(css, index) {
 
 /** css-later.js: brings the whole sheet in without holding the page or freezing it.
  *  1. Once the page has been loaded for 2.5 s and the browser is idle (or 10 s have passed), the whole sheet is fetched, still switched off
- *     (media="print"); at the load itself it held up the tour's picture. Until 22 Dec 2026 it was fetched
- *     beside the main script, on the same line: the script came 0.8 s later on a phone, and the page with it.
- *  2. It is switched on when something the page's own sheet does not cover is about to show: the app asks for a file outside this page's own (`known`:
- *     another page, the search window, FinLit AI...), or the address changes. Switching it on styles the whole page again, which freezes a slow phone
- *     for a moment; right after the load that moment was the visitor's first tap. The page itself needs none of it: its own sheet draws it pixel for
- *     pixel. Cutting the sheet into pieces was tried and is worse: every piece styles the whole page again.
+ *     (media="print"). Fetched beside the main script it took the script's share of the line; at the load itself it held up the tour's picture.
+ *  2. Switching it on styles the whole page again, which freezes a slow phone for a moment, so it is never done to this page inside a tap:
+ *     * the visitor leaves for another page: the app switches it on in the step that takes this page away (src/lib/wholeSheet.ts, pages/Home.tsx), so
+ *       only the new page is styled, as with one sheet; the new page's code waits for the sheet to be in (lib/resilience.ts lazyPage);
+ *     * something loaded on demand opens over this page and is not in this page's own sheet (`known`): once the tap has been painted.
+ *     This page itself needs none of it: its own sheet draws it pixel for pixel. Tried and worse (22 Dec 2026): right after the load (it hit the first
+ *     tap), in pieces (each piece styles the page again), when search and FinLit AI are made ready (a second tap), at the change of address (the tap
+ *     that opens a page took 0.7 to 1 s instead of 0.1 s).
  *  An outside file, so the site's CSP needs no inline script. */
 export const LATER = (known) => `(function () {
-  var known = ${JSON.stringify(known)}, here = location.pathname, asked = false, on = false;
+  var known = ${JSON.stringify(known)}, here = location.pathname, over = false;
   var links = [].slice.call(document.querySelectorAll("link[data-css-later]"));
   function ask() {
-    if (asked) return;
-    asked = true;
     links.forEach(function (l) {
-      l.onload = function () { l.ready = true; if (on) l.media = "all"; };
+      if (l.getAttribute("href")) return;
+      l.addEventListener("load", function () { l.ready = true; });
       l.href = l.getAttribute("data-href");
     });
   }
-  function need() {
-    if (on) return;
-    on = true;
+  function open() {
+    if (over || location.pathname !== here) return;
+    over = true;
     ask();
-    links.forEach(function (l) { if (l.ready) l.media = "all"; });
-    if (seen) seen.disconnect();
-    if (files) files.disconnect();
+    requestAnimationFrame(function () { setTimeout(function () {
+      links.forEach(function (l) { if (l.ready) l.media = "all"; else l.addEventListener("load", function () { l.media = "all"; }); });
+    }, 0); });
   }
   function other(url) { var m = /\\/assets\\/[^?#]+\\.(js|css)/.exec(url || ""); return !!m && known.indexOf(m[0]) < 0; }
-  var seen = window.MutationObserver && new MutationObserver(function (list) {
-    list.forEach(function (r) { r.addedNodes.forEach(function (n) { if (n.tagName === "LINK" && links.indexOf(n) < 0 && other(n.href)) need(); }); });
-  });
-  if (seen) seen.observe(document.head, { childList: true });
-  var files = window.PerformanceObserver && new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (other(e.name)) need(); }); });
-  if (files) files.observe({ entryTypes: ["resource"] });
-  ["pushState", "replaceState"].forEach(function (k) {
-    var was = history[k];
-    history[k] = function () { var r = was.apply(this, arguments); if (location.pathname !== here) need(); return r; };
-  });
+  if (window.MutationObserver) new MutationObserver(function (list) {
+    list.forEach(function (r) { r.addedNodes.forEach(function (n) { if (n.tagName === "LINK" && links.indexOf(n) < 0 && other(n.href)) open(); }); });
+  }).observe(document.head, { childList: true });
+  if (window.PerformanceObserver) new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (other(e.name)) open(); }); }).observe({ entryTypes: ["resource"] });
   function soon() { setTimeout(function () { window.requestIdleCallback ? requestIdleCallback(ask, { timeout: 2000 }) : ask(); }, 2500); }
   if (document.readyState === "complete") soon();
   else { addEventListener("load", soon); setTimeout(ask, 10000); }
 })();
 `;
+
+/** Chunks that are only data: loaded with a page's part, but no element gets its classes from them (the Glossary's texts hold every other word). */
+const DATA = /^src\/(lib\/glossary\.ts|content\/glossary\.json)$/;
 
 const hash = (s) => createHash("sha256").update(s).digest("hex").slice(0, 10);
 
@@ -164,7 +162,7 @@ function main(dist) {
       else if (!entryCode.has(mod)) throw new Error(`critical-css: ${mod} is neither a chunk of this build nor in the entry (${byName.length} chunks named ${base})`);
     }
     for (const k of keys) for (const f of [manifest[k].file, ...(manifest[k].css ?? [])]) own.add(`/${f}`);
-    const code = html + "\n" + [...keys].map((k) => readFileSync(join(dist, manifest[k].file), "utf8")).join("\n");
+    const code = html + "\n" + [...keys].filter((k) => !DATA.test(k)).map((k) => readFileSync(join(dist, manifest[k].file), "utf8")).join("\n");
     const { text, kept, dropped } = critical(css, codeIndex(code));
     const file = `assets/critical-${r.name}-${hash(text)}.css`;
     writeFileSync(join(dist, file), text);
