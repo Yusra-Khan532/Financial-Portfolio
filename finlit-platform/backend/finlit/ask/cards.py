@@ -912,6 +912,18 @@ async def live_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+async def holding_card(gw: Any, question: str, page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """22 Dec 2026 (Iris COM-31): institutions' share of one company from its shareholding pattern (ask/holdcards.py); never kept."""
+    from . import holdcards as HC
+    if not HC.asks_holding(question):
+        return None
+    try:
+        return passes_guard(await HC.holding_card(gw, question, page_symbol))
+    except Exception as e:       # the company list or the pattern unreadable: the ladder goes on
+        log.warning("ask cards: the holding card was not read (%s)", type(e).__name__)
+        return None
+
+
 async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
     """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
     or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead."""
@@ -948,7 +960,8 @@ def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[
 
 async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
-    figures (India's economy, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
+    figures (India's economy, the company's report), institutions' share of a company (its shareholding pattern), then a company's KPI
+    from FinLit's KPI registry (task #868), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
     if not enabled() or not question or len(question) > 300:
         return None
     key = KEY.format(v=VERSION, tier=tier_of(levels), h=qhash(question))
@@ -965,6 +978,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = glossary_card(question)
     if card is None:
         card = await live_card(gw, question)
+    if card is None:
+        card = await holding_card(gw, question, page_symbol)
     if card is None:
         async with store.pool.acquire() as conn:
             card = await kpi_card(gw, conn, question)

@@ -1427,6 +1427,16 @@ From the owner's Console > FinLit AI reading of 21 Dec 2026, for the 25 Dec laun
   guidance beside what it reported next, its results and its company report). The economy's consensus (CPI, GDP, the RBI) is not this, and a
   price target stays the advice reply's.
 
+## Institutions' share of a company, as a card (22 Dec 2026, B3; Iris COM-31)
+
+`finlit/ask/holdcards.py`, from `cards.card_for` after the live figures: a question about foreign or domestic institutions' (or mutual funds')
+holding of one company ("Have FIIs or mutual funds been buying or selling this stock?" on its page; "Are FIIs selling Reliance?") gets a no-model
+card from the company's shareholding pattern as FinLit keeps it (the tool get_shareholding, the member's plan applied): FII and DII share at the
+latest quarter, its change from the quarter before and from a year before, each with its quarter. It describes, never advises, and says what the
+shares cannot tell: a change in a share of the company is not net buying or selling (new shares change it too), and FinLit's pattern counts
+mutual funds within domestic institutions. The market's flows ("this month"), why-questions, advice and two companies go on to the ladder.
+Not kept in the shared card cache. Tested in `tests/test_holding_card.py`.
+
 ## The FinLit AI scorecard (task #761, 18 Dec 2026)
 
 Console > FinLit AI opens with the scorecard: the eight measures of `docs/finlit-ai/PLAN.md` ("every claim of better is one of these numbers"),
