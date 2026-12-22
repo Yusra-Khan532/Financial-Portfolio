@@ -59,6 +59,7 @@ class FakeSite:
         self.member_waiting = False       # the site backend turns the nightly job (priority "background") away while a member's calculation runs
         self.per_symbol = {}              # query -> a canned httpx.Response for that company only
         self.delay = 0.0                  # seconds each calculation takes
+        self.arrived = asyncio.Condition()  # notified on every calculation that reaches the site backend (reports_reach)
 
     def snapshot(self, sub, query, statement):
         snap = copy.deepcopy(SNAPSHOT)
@@ -67,6 +68,12 @@ class FakeSite:
         snap["snapshotReceipt"] = secrets.token_urlsafe(40)
         self.issued[snap["id"]] = (sub, snap)
         return snap
+
+    async def reports_reach(self, n: int) -> None:
+        """Until n calculations have reached the site backend (no time budget: the hang guard only stops a test that would hang)."""
+        async with asyncio.timeout(HANG_GUARD):
+            async with self.arrived:
+                await self.arrived.wait_for(lambda: len(self.reports) >= n)
 
     async def __call__(self, request: httpx.Request) -> httpx.Response:
         if request.url.path == "/api/":
@@ -77,6 +84,8 @@ class FakeSite:
         if request.url.path == "/api/premium-reports":
             self.reports.append({"sub": sub, "body": body, "auth": request.headers["authorization"]})
             self.started.set()
+            async with self.arrived:
+                self.arrived.notify_all()
             if self.gate:
                 await self.gate.wait()
             if self.delay:
@@ -151,6 +160,62 @@ async def member(app, plan="basic", role="investor"):
 
 def generate(c, symbol="TCS", **extra):
     return c.post("/api/prism/reports", json={"symbol": symbol, "statement": "consolidated", **extra})
+
+
+# Waiting in these tests (22 Dec 2026, CI): a request's way to the site backend is about 15 database and Redis round trips, milliseconds normally
+# but more than 5 s on a loaded CI runner (#2174's shard 2 timed out in `wait_for(fake.started.wait(), 5)` with the request still inside a database
+# call). So the tests wait for the EVENT (the site backend called, a request waiting on the lock, a job settled), never for a time budget. HANG_GUARD
+# only ends a test that would otherwise hang; it is not a budget any normal run comes near.
+HANG_GUARD = 120.0
+
+
+async def reached_site(fake, *requests) -> None:
+    """Until the site backend has a calculation in hand. If a request ends first, the test fails with that request's answer."""
+    started = asyncio.ensure_future(fake.started.wait())
+    try:
+        done, _ = await asyncio.wait({started, *requests}, timeout=HANG_GUARD, return_when=asyncio.FIRST_COMPLETED)
+    finally:
+        if not started.done():
+            started.cancel()
+    if started in done:
+        return
+    if done:
+        r = next(iter(done)).result()
+        pytest.fail(f"the request ended before the site backend was called: {r.status_code} {r.text[:300]}")
+    pytest.fail(f"nothing reached the site backend in {HANG_GUARD:.0f} s")
+
+
+def lock_waiters(monkeypatch) -> asyncio.Event:
+    """An event set when a request starts waiting for another request's calculation of the same company (prism._wait_for)."""
+    waiting, real = asyncio.Event(), prism._wait_for
+
+    async def wait_for(*args, **kwargs):
+        waiting.set()
+        return await real(*args, **kwargs)
+    monkeypatch.setattr(prism, "_wait_for", wait_for)
+    return waiting
+
+
+async def reached(event: asyncio.Event, request) -> None:
+    """Until the event is set. If the request ends first, the test fails with its answer."""
+    hit = asyncio.ensure_future(event.wait())
+    try:
+        done, _ = await asyncio.wait({hit, request}, timeout=HANG_GUARD, return_when=asyncio.FIRST_COMPLETED)
+    finally:
+        if not hit.done():
+            hit.cancel()
+    if hit not in done:
+        pytest.fail(f"the request ended first: {request.result().status_code}" if request in done else f"not reached in {HANG_GUARD:.0f} s")
+
+
+async def job_settled(c, symbol: str) -> dict:
+    """The background job's state once it is no longer "working" (polled through the API, as the page does)."""
+    async with asyncio.timeout(HANG_GUARD):
+        while True:
+            job = (await c.get(f"/api/prism/jobs?symbol={symbol}")).json()
+            if job["state"] != "working":
+                return job
+            await asyncio.sleep(0.02)
 
 
 # ------------------------------------------------------------------ plan gating
@@ -449,40 +514,41 @@ async def test_failed_calculations_do_not_use_up_the_allowance(env, monkeypatch)
     assert (await generate(gold)).status_code == 200
 
 
-async def test_a_second_request_for_the_same_company_waits_for_the_first(env):
+async def test_a_second_request_for_the_same_company_waits_for_the_first(env, monkeypatch):
     app, fake = env
     fake.gate = asyncio.Event()
+    waiting = lock_waiters(monkeypatch)
     a, b = await member(app, "gold"), await member(app, "gold")
     first = asyncio.create_task(generate(a))
-    await asyncio.wait_for(fake.started.wait(), 5)
+    await reached_site(fake, first)
     second = asyncio.create_task(generate(b, refresh=True))
-    await asyncio.sleep(0.2)
+    await reached(waiting, second)                    # the second request is waiting on the first one's lock, not calculating
     assert not second.done()
     fake.gate.set()
     one, two = (await first).json(), (await second).json()
     assert len(fake.reports) == 1 and one["id"] == two["id"] and one["cached"] is False and two["cached"] is True
 
 
-async def test_a_waiting_request_gets_the_same_failure(env):
+async def test_a_waiting_request_gets_the_same_failure(env, monkeypatch):
     app, fake = env
     fake.gate, fake.answer = asyncio.Event(), httpx.Response(404, json={"detail": "No Indian listed equity was found for this query."})
+    waiting = lock_waiters(monkeypatch)
     first = asyncio.create_task(generate(await member(app, "gold"), "NOPE"))
-    await asyncio.wait_for(fake.started.wait(), 5)
+    await reached_site(fake, first)
     second = asyncio.create_task(generate(await member(app, "gold"), "NOPE"))
-    await asyncio.sleep(0.1)
+    await reached(waiting, second)                    # before: a fixed 0.1 s, and a slower second request found the lock gone and calculated again
     fake.gate.set()
     assert [(await t).status_code for t in (first, second)] == [404, 404] and len(fake.reports) == 1
 
 
-async def test_at_most_two_calculations_run_at_once(env):
+async def test_at_most_two_calculations_run_at_once(env, monkeypatch):
     app, fake = env
+    # a third company waits SLOT_WAIT for a free slot, then is told busy: 60 s in production, which this test used to sit through on every run
+    monkeypatch.setattr(prism, "SLOT_WAIT", 0.5)
     fake.gate = asyncio.Event()
     gold = await member(app, "gold")
     running = [asyncio.create_task(generate(gold, s)) for s in ("TCS", "INFY")]
-    for _ in range(100):
-        if len(fake.reports) == 2:
-            break
-        await asyncio.sleep(0.02)
+    await fake.reports_reach(2)                       # both slots are held (before: a 2 s poll, then the test went on regardless)
     r = await generate(gold, "WIPRO")
     assert r.status_code == 429 and r.json()["status"] == "busy" and r.headers["retry-after"]
     fake.gate.set()
@@ -787,18 +853,14 @@ async def test_a_background_calculation_answers_at_once_and_the_page_polls_until
     gold = await member(app, "gold")
     r = await generate(gold, background=True)
     assert r.status_code == 202 and r.json()["status"] == "working" and r.json()["pollSeconds"] >= 1 and r.json()["expectedSeconds"] > 0
-    await asyncio.wait_for(fake.started.wait(), 5)
+    await reached_site(fake)
     job = (await gold.get("/api/prism/jobs?symbol=TCS")).json()
     assert job["state"] == "working" and job["elapsedSeconds"] >= 0
     again = await generate(await member(app, "gold"), background=True)      # somebody opens the same company: it joins, nothing is calculated twice
     assert again.status_code == 202 and len(fake.reports) == 1
     assert (await gold.get("/api/prism/reports/latest?symbol=TCS")).json()["status"] == "none"
     fake.gate.set()
-    for _ in range(100):
-        job = (await gold.get("/api/prism/jobs?symbol=TCS")).json()
-        if job["state"] != "working":
-            break
-        await asyncio.sleep(0.02)
+    job = await job_settled(gold, "TCS")
     assert job["state"] == "ready"
     report = (await gold.get("/api/prism/reports/latest?symbol=TCS")).json()
     assert report["rating"]["label"] and (await generate(gold)).json()["id"] == report["id"] and len(fake.reports) == 1
@@ -811,27 +873,16 @@ async def test_a_failed_background_calculation_says_why_and_can_be_tried_again(e
     gold = await member(app, "gold")
     fake.per_symbol["NOPE"] = httpx.Response(404, json={"detail": "No Indian listed equity was found for this query."})
     assert (await generate(gold, "NOPE", background=True)).status_code == 202
-    for _ in range(100):
-        job = (await gold.get("/api/prism/jobs?symbol=NOPE")).json()
-        if job["state"] != "working":
-            break
-        await asyncio.sleep(0.02)
+    job = await job_settled(gold, "NOPE")
     assert job["state"] == "failed" and job["status"] == 404 and job["detail"] and job["code"] == "not_found"
     fake.answer = httpx.Response(502, json={"detail": "providers"})
     assert (await generate(gold, "INFY", background=True)).status_code == 202
-    for _ in range(100):
-        job = (await gold.get("/api/prism/jobs?symbol=INFY")).json()
-        if job["state"] != "working":
-            break
-        await asyncio.sleep(0.02)
+    job = await job_settled(gold, "INFY")
     assert job["state"] == "failed" and job["status"] == 502 and "try again" in job["detail"].lower()
     fake.answer = None
     await app.state.store.redis.delete("prism:job:consolidated:INFY")            # (the failed state also expires by itself after two minutes)
     assert (await generate(gold, "INFY", background=True)).status_code == 202
-    for _ in range(100):
-        if (await gold.get("/api/prism/jobs?symbol=INFY")).json()["state"] == "ready":
-            break
-        await asyncio.sleep(0.02)
+    assert (await job_settled(gold, "INFY"))["state"] == "ready"
     assert (await gold.get("/api/prism/reports/latest?symbol=INFY")).status_code == 200
 
 
@@ -855,10 +906,7 @@ async def test_background_calculations_follow_the_same_rules_as_the_button(env, 
     assert (await (await member(app, "basic")).get("/api/prism/jobs?symbol=TCS")).status_code == 403
     assert (await gold.get("/api/prism/jobs?symbol=A%20B")).status_code == 422
     assert (await generate(gold, "TCS", background=True)).status_code == 202
-    for _ in range(100):
-        if (await gold.get("/api/prism/jobs?symbol=TCS")).json()["state"] == "ready":
-            break
-        await asyncio.sleep(0.02)
+    assert (await job_settled(gold, "TCS"))["state"] == "ready"
     r = await generate(gold, "INFY", background=True)                                              # one a day in this test
     assert r.status_code == 429 and r.json()["status"] == "limit"
     assert (await generate(gold, "TCS", background=True)).json()["cached"] is True                # a stored rating is simply returned
@@ -924,8 +972,8 @@ async def test_nightly_precompute_waits_for_a_member_and_then_carries_on(store, 
     fake.member_waiting = True
     http = httpx.AsyncClient(transport=httpx.MockTransport(fake), base_url="http://site")
 
-    async def member_finishes():
-        await asyncio.sleep(0.15)
+    async def member_finishes():   # once the site backend has turned the night's first calculation away (before: after 0.15 s, which a slow run
+        await fake.reports_reach(1)  # could pass before precompute asked at all, and then nothing was paused)
         fake.member_waiting = False
     waiter = asyncio.create_task(member_finishes())
     out = await prism.precompute(store, settings, client=http)

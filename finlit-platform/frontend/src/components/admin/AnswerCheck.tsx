@@ -21,7 +21,7 @@ export type CheckRun = { id: number; style: "v1" | "v2"; engine?: Engine; model?
 type Fixed = { score: number; notes: string[]; advice: boolean; problems: string[] };
 type Grade = { direct: number; specific: number; clear: number; why: string } | null;
 export type CheckAnswer = { qid: string; question: string; kind: string | null; answer: string | null; score: number | string | null; seconds: number | string | null;
-  tokens_in: number | null; tokens_out: number | null; error: string | null; checks: { fixed?: Fixed; grade?: Grade } };
+  tokens_in: number | null; tokens_out: number | null; error: string | null; checks: { fixed?: Fixed; grade?: Grade; hand?: { verdict: Verdict } } };
 type Runs = { runs: CheckRun[]; questions: number; styleOn: "v1" | "v2"; gapSeconds: number; engines?: Record<Engine, boolean>; sets?: Record<QSet, number> };
 export type Summ = { n: number; score?: number; dated?: number | null; cited?: number; advice?: number; refusals?: string | null; intentAgree?: number | null;
   bucketAgree?: number | null; seconds?: number | null; tokens?: number | null };
@@ -33,9 +33,14 @@ export type Verdict = "pass" | "partial" | "fail" | "gap";
 export type Tally = Record<"pass" | "partial" | "fail", number>;
 export type Gaps = { now: number; bank: number; m6: number; groups: Record<string, number> };
 export type IrisPrompt = { qid: string; question: string; group: string | null; task: string | null; wording: string | null; passIf: string | null;
-  baseline: Verdict | null; verdict: Verdict; score: number | string | null; notes: string[]; change: "better" | "same" | "worse" | null };
+  baseline: Verdict | null; verdict: Verdict; score: number | string | null; notes: string[]; change: "better" | "same" | "worse" | null;
+  card?: string | null };
 export type Iris = { prompts: IrisPrompt[]; now: Tally; baselineSame: Tally; baseline: { date: string; prompts: number; finlit: Tally; iris: Tally };
-  groups: Record<string, { n: number; now: Tally; baseline: Tally }>; asked: number; inFile: number; inHeadToHead: number; target: string; rule: { pass: number; partial: number; note: string }; better: number; worse: number; gaps?: Gaps };
+  groups: Record<string, { n: number; now: Tally; baseline: Tally }>; asked: number; inFile: number; inHeadToHead: number; target: string; rule: { pass: number; partial: number; note: string }; better: number; worse: number; gaps?: Gaps;
+  handRead?: HandRead; cards?: { now: number; bank: number; m6: number } };
+// The hand-read check (22 Dec 2026): 20 answers, the same prompts each run, read by a person; the grader's agreement with them.
+export type HandRead = { size: number; sample: string[]; read: number; agree: number; rate: number | null; local?: number; disagree: { qid: string; grader: string; hand: string }[] };
+const HANDS = ["pass", "partial", "fail", "gap"] as const;
 type Tally616 = { n: number; correctPct: number | null; partialPct: number | null; score: number | null };
 export type FactSummary = { overall: Tally616; byKind: Record<string, Tally616> };
 type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown; iris?: Iris; facts?: FactSummary };
@@ -82,6 +87,12 @@ export function irisLines(i: Iris | undefined): string[] {
     "an honest gap, counted apart and never a pass.");
   out.push(`Over all ${i.inHeadToHead} prompts on ${i.baseline.date}: FinLit ${tally(i.baseline.finlit)}; Iris ${tally(i.baseline.iris)}.`);
   if (i.inFile < i.inHeadToHead) out.push(`${i.inFile} of the ${i.inHeadToHead} prompts are in the set so far (the ones the fix tasks name); the rest are added when the team's file is in.`);
+  const c = i.cards;
+  if (c && c.now + c.bank + c.m6 > 0) out.push(`${c.now + c.bank + c.m6} answered by an answer card first, as a member gets them (${c.now} head-to-head, ${c.bank} question bank, ${c.m6} industry).`);
+  const h = i.handRead;
+  if (h && h.sample.length) out.push(h.read ? `Hand-read check: the grader agrees with a person on ${h.agree} of ${h.read} sampled answers (${h.rate}%)` +
+    (h.local ? `; ${h.local} of the reads are local (a test database before the live run).` : ".")
+    : `Hand-read check: none of the ${h.sample.length} sampled answers read yet, so the grader's agreement is not measured for this run.`);
   return out;
 }
 const finished = (r: CheckRun) => (r.status === "done" || r.status === "stopped") && r.done > 0;
@@ -139,6 +150,10 @@ export function AnswerCheck() {
     mutationFn: (style: "v1" | "v2") => apiSend<{ id: number; questions: number; minutes: number }>("POST", "/api/admin/ask-check", { style, engine: eng, ...(qset !== "fixed" ? { qset } : {}) }),
     onSuccess: (d) => { qc.invalidateQueries({ queryKey: ["ask-checks"] }); toast(`Started: ${d.questions} questions, about ${Math.ceil(d.minutes)} minutes.`); },
     onError: (e) => toast(msg(e)),
+  });
+  const handM = useMutation({
+    mutationFn: (v: { id: number; qid: string; verdict: (typeof HANDS)[number] }) => apiSend("POST", `/api/admin/ask-check/${v.id}/hand`, { qid: v.qid, verdict: v.verdict }),
+    onSuccess: (_d, v) => qc.invalidateQueries({ queryKey: ["ask-check", v.id] }),
   });
   const stop = useMutation({ mutationFn: (id: number) => apiSend("POST", `/api/admin/ask-check/${id}/stop`, {}), onSuccess: () => qc.invalidateQueries({ queryKey: ["ask-checks"] }) });
   const flip = useMutation({
@@ -247,10 +262,13 @@ export function AnswerCheck() {
             return [<tr key={p.qid}>
               <td><button className="ack-q" aria-expanded={open === k} onClick={() => setOpen(open === k ? null : k)}><b>{p.qid}</b> {p.question}</button></td>
               <td>{p.group ?? "—"}</td><td>{p.baseline ? VERDICT[p.baseline] : "—"}</td>
-              <td className={p.change === "better" ? "up" : p.change === "worse" ? "dn" : ""}>{VERDICT[p.verdict]}</td><td>{num(p.score) ?? "—"}</td></tr>,
+              <td className={p.change === "better" ? "up" : p.change === "worse" ? "dn" : ""}>{VERDICT[p.verdict]}{p.card ? " (card)" : ""}</td><td>{num(p.score) ?? "—"}</td></tr>,
             open === k && <tr key={k + "-x"} className="ack-x"><td colSpan={5}>
               <p className="muted">{p.task ? `Task ${p.task}` : ""}{p.wording ? ` · Wording: ${p.wording}` : ""}{p.passIf ? ` · Passes if: ${p.passIf}` : ""}</p>
-              <pre>{a?.answer || a?.error || "(no answer)"}</pre>{p.notes.length > 0 && <ul>{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>}</td></tr>];
+              <pre>{a?.answer || a?.error || "(no answer)"}</pre>{p.notes.length > 0 && <ul>{p.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
+              {lastIris && iris.handRead?.sample.includes(p.qid) && <p className="ack-hand">In the hand-read sample. Your verdict:{" "}
+                {HANDS.map((v) => <button key={v} type="button" aria-label={`Hand verdict: ${VERDICT[v]}`} aria-pressed={a?.checks?.hand?.verdict === v}
+                  disabled={handM.isPending} onClick={() => handM.mutate({ id: lastIris.id, qid: p.qid, verdict: v })}>{VERDICT[v]}</button>)}</p>}</td></tr>];
           })}</tbody></table></div>
       </div>}
       {runs.length > 0 && <details className="ack-h"><summary>Earlier runs</summary><ul>{runs.map((r) => <li key={r.id}>{when(r.started_at)} · {setOf(r) !== "fixed" ? SET_NAME[setOf(r)] : r.style} · {ENGINE[engOf(r)]}{r.model ? ` (${r.model})` : ""} · {r.status} · {r.done} of {r.questions}
