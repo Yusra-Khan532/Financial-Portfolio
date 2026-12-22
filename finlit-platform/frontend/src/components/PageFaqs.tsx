@@ -128,7 +128,7 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   const co = useCompanyAnswers(faq?.id === "company-report" ? /^\/stocks\/([^/]+)\/?$/.exec(pathname)?.[1] : null).data;
   const coItems = co?.questions ?? [];
   const count = (faq?.items.length ?? 0) + (group?.items.length ?? 0) + coItems.length;
-  useEffect(() => { if (faq && hash === "#faq") setTimeout(() => document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" }), 150); }, [faq, hash]);
+  useEffect(() => { if (faq && hash === "#faq") setTimeout(() => document.getElementById("faq")?.scrollIntoView?.({ behavior: "smooth" }), 150); }, [faq, hash]);
   if (!faq) return null;
   // first question open on a wide screen, all closed on a phone
   const wide = typeof matchMedia === "function" && matchMedia("(min-width: 721px)").matches;
