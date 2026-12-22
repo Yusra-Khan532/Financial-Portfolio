@@ -1,5 +1,5 @@
-"""Task #674 (launch pipeline L8, 22 Dec 2026): one mail to the administrators when the server runs short of memory or disk, and one when it is
-all right again.
+"""Task #674 (launch pipeline L8, 22 Dec 2026): one mail to the team when the server runs short of memory or disk, and one when it is all right
+again.
 
 It adds no measuring of its own: memory comes from the one-minute samples the website already keeps (hostwatch.py), the disk from one statvfs
 call (storage.disk), and the disk line is the ladder's own (jobs/resources.py DISK_ALERT_PCT). Every CHECK_S one website process looks (a short
@@ -15,8 +15,8 @@ Mails. At most one alert a day (Indian date) for each cause, however often it co
 mailed again. The all-right mail goes once, and only for a problem that was mailed. A mail the provider refuses is tried again at the next checks,
 TRIES times a day. The mail holds figures only: no names, addresses or paths.
 
-Settings: HOST_ALERT_EMAIL, one address or several with commas; empty = every active administrator (at most MAX_TO); "-" = no mail. The checks need
-HOST_WATCH on. If the whole server is down this cannot mail: that is the outside monitor's work (docs/MONITORING.md)."""
+Settings: HOST_ALERT_EMAIL, one address or several with commas (at most MAX_TO); empty = one mail to the team's own mailbox, the one the errors mail
+falls back to (FEEDBACK_NOTIFY_EMAIL); "-" = no mail. The mail allowance is about 100 a day (mailpolicy.py). The checks need HOST_WATCH on. If the whole server is down this cannot mail: that is the outside monitor's work (docs/MONITORING.md)."""
 from __future__ import annotations
 
 import asyncio
@@ -137,20 +137,18 @@ def mail_text(cause: str, kind: str, figures: str, since: Optional[str], now: da
                      "There is at most one such mail a day for each cause, and one more when it is all right again.")
 
 
-async def recipients(pool: Any, settings: Any) -> List[str]:
+def recipients(settings: Any) -> List[str]:
+    """HOST_ALERT_EMAIL's addresses, else the team mailbox alone; none when it is "-" or no mailbox is set. No address is written in code."""
     own = (getattr(settings, "host_alert_email", "") or "").strip()
     if own == "-":
         return []
-    if own:
-        return [a.strip() for a in own.split(",") if a.strip()][:MAX_TO]
-    async with pool.acquire() as conn:
-        return [r["email"] for r in await conn.fetch(
-            "SELECT email FROM users WHERE role = 'admin' AND status = 'active' ORDER BY id LIMIT $1", MAX_TO)]
+    own = own or (getattr(settings, "feedback_notify_email", "") or "").strip()
+    return [a.strip() for a in own.split(",") if a.strip()][:MAX_TO]
 
 
 async def _send(mailer: Any, to: List[str], subject: str, body: str) -> int:
     sent = 0
-    for a in to:             # one by one: no administrator sees another's address
+    for a in to:             # one by one: nobody sees another's address
         try:
             await mailer.send(a, subject, body)
             sent += 1
@@ -168,10 +166,11 @@ async def state(redis: Any, cause: str) -> Dict[str, Any]:
     return st if isinstance(st, dict) else {}
 
 
-async def check(redis: Any, pool: Any, mailer: Any, settings: Any, now: Optional[datetime] = None,
+async def check(redis: Any, mailer: Any, settings: Any, now: Optional[datetime] = None,
                 disk_now: Any = storage.disk) -> Dict[str, Optional[str]]:
     """One look at both causes. {cause: the mail sent, or None}; {} when another website process looked just now or the mail is off."""
-    if (getattr(settings, "host_alert_email", "") or "").strip() == "-":
+    to = recipients(settings)
+    if not to:
         return {}
     if not await redis.set(LOCK_KEY, "1", nx=True, ex=LOCK_S):
         return {}
@@ -190,7 +189,6 @@ async def check(redis: Any, pool: Any, mailer: Any, settings: Any, now: Optional
                           last=now.isoformat(timespec="seconds"), mailed=True)
             await redis.set(STATE_KEY + cause, json.dumps(st))
             subject, body = mail_text(cause, kind, figures, st.get("since") or before.get("since"), now, getattr(settings, "public_site_url", ""))
-            to = await recipients(pool, settings)
             sent = await _send(mailer, to, subject, body)
             log.warning("HOST ALERT %s %s: mailed to %d of %d", cause, kind, sent, len(to))
             if sent:
@@ -221,8 +219,7 @@ async def run(app: Any, interval: float = CHECK_S) -> None:
     while True:
         await asyncio.sleep(interval)
         try:
-            store = app.state.store
-            await check(store.redis, store.pool, app.state.mailer, app.state.settings)
+            await check(app.state.store.redis, app.state.mailer, app.state.settings)
         except asyncio.CancelledError:
             raise
         except Exception as exc:   # noqa: BLE001

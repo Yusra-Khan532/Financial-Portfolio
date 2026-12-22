@@ -1,4 +1,4 @@
-"""Task #674: one mail to the administrators when the server is short of memory or disk, one when it is over (finlit/hostalerts.py)."""
+"""Task #674: one mail to the team when the server is short of memory or disk, one when it is over (finlit/hostalerts.py)."""
 import asyncio
 import json
 from datetime import datetime, timedelta, timezone
@@ -44,8 +44,8 @@ class Mailer:
         self.sent.append((to, subject, body))
 
 
-def settings(to="a@example.test", **kw):
-    return SimpleNamespace(host_alert_email=to, public_site_url="https://example.test", **kw)
+def settings(to="a@example.test", team="team@example.test"):
+    return SimpleNamespace(host_alert_email=to, feedback_notify_email=team, public_site_url="https://example.test")
 
 
 def minutes(now, n, avail=300, full=1.0, skip=0):
@@ -57,7 +57,7 @@ def look(r, m, now, samples=None, disk=OK_DISK, cfg=None):
     if samples is not None:
         r.samples = [json.dumps(s) for s in samples]
     r.kv.pop(A.LOCK_KEY, None)          # the lock's four minutes are over
-    return asyncio.run(A.check(r, None, m, cfg or settings(), now=now, disk_now=lambda: disk))
+    return asyncio.run(A.check(r, m, cfg or settings(), now=now, disk_now=lambda: disk))
 
 
 def test_the_load_measured_on_22_dec_sends_nothing():
@@ -154,7 +154,7 @@ def test_two_website_processes_send_one_mail():
     r.samples = [json.dumps(s) for s in minutes(T0, 40, avail=60)]
 
     async def both():
-        return await asyncio.gather(*[A.check(r, None, m, settings(), now=T0, disk_now=lambda: OK_DISK) for _ in range(2)])
+        return await asyncio.gather(*[A.check(r, m, settings(), now=T0, disk_now=lambda: OK_DISK) for _ in range(2)])
     assert sorted(map(len, asyncio.run(both()))) == [0, 2] and len(m.sent) == 1
     assert A.LOCK_S < A.CHECK_S
 
@@ -184,6 +184,13 @@ def test_a_dash_switches_it_off_and_several_addresses_each_get_their_own():
     assert all("@" not in s + b for _, s, b in m.sent)
 
 
+def test_an_empty_setting_is_one_mail_to_the_team_mailbox():
+    m = Mailer()
+    look(Redis(), m, T0, minutes(T0, 40, avail=60), cfg=settings(""))
+    assert [to for to, _, _ in m.sent] == ["team@example.test"]
+    assert A.recipients(settings("", team="")) == []          # FEEDBACK_NOTIFY_EMAIL="-" is read as empty: nobody to mail
+
+
 def test_no_address_is_written_in_the_module():
     assert "@" not in open(A.__file__, encoding="utf-8").read()
 
@@ -195,7 +202,7 @@ def test_an_error_never_ends_the_watch(monkeypatch):
         calls.append(1)
         raise RuntimeError("redis is away")
     monkeypatch.setattr(A, "check", boom)
-    app = SimpleNamespace(state=SimpleNamespace(store=SimpleNamespace(redis=None, pool=None), mailer=None, settings=None))
+    app = SimpleNamespace(state=SimpleNamespace(store=SimpleNamespace(redis=None), mailer=None, settings=None))
 
     async def go():
         t = asyncio.create_task(A.run(app, interval=0.001))

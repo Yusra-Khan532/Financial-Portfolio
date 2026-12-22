@@ -466,7 +466,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             if hostwatch.enabled():
                 hostwatch.webmem.watch_root("app.state", app.state)   # what the website holds outside its modules (finlit/webmem.py)
                 host_watch = asyncio.create_task(hostwatch.run(app.state.store.redis))
-                from . import hostalerts   # task #674: one mail to the administrators when memory or disk runs short, one when it is over
+                from . import hostalerts   # task #674: one mail to the team when memory or disk runs short, one when it is over
                 host_alerts = asyncio.create_task(hostalerts.run(app))
         db_warm = asyncio.create_task(keep_warm(app.state.store.pool)) if store is None and warm_db else None   # sign-in never waits for a new connection
         from . import ai_modes   # task #794 (F2): the AI modes read once a minute; local mode never reaches an outside AI host
