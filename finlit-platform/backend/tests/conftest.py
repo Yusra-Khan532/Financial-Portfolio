@@ -188,3 +188,18 @@ def pytest_sessionfinish(session, exitstatus):
     out = os.environ.get("PYTEST_FILE_TIMINGS")
     if out:
         Path(out).write_text(json.dumps({k: round(v, 2) for k, v in sorted(_FILE_SECONDS.items())}, indent=0) + "\n")
+
+
+def _forget_route_functions():
+    """FastAPI remembers up to 4,096 route functions in each of these caches, and a remembered route function keeps the whole app it belongs to."""
+    from fastapi.dependencies import models
+    for cached in (models._is_gen_callable_cached, models._is_async_gen_callable_cached, models._is_coroutine_callable_cached):
+        cached.cache_clear()
+
+
+@pytest.fixture(autouse=True)
+def _let_old_apps_go():
+    """The site builds one app and keeps it; the tests build a new one each time. Without this every finished test's app stayed in memory, millions of
+    objects by the end of a long run, and Python's own clean-up then froze the run for seconds in the middle of tests that measure time."""
+    yield
+    _forget_route_functions()
