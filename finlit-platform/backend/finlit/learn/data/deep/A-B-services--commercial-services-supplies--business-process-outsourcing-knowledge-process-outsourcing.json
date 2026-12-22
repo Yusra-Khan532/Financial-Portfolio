@@ -1,0 +1,552 @@
+{
+ "doc_id": "A-B-services--commercial-services-supplies--business-process-outsourcing-knowledge-process-outsourcing",
+ "path": "/learn/sectors/services/commercial-services-supplies/business-process-outsourcing-knowledge-process-outsourcing",
+ "title": "Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO)",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed BPO and KPO companies and the large unlisted outsourcers earn from clients abroad: Firstsource and eClerx, the Jul–Sep 2026 results, people costs, the rupee and AI.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-services--commercial-services-supplies--business-process-outsourcing-knowledge-process-outsourcing.json",
+ "type": "full",
+ "questions": [
+  "Why did eClerx's profit fall 1.5% in Jul–Sep 2026 when its revenue rose 18.3%?",
+  "How much does the rupee add to outsourcing companies' growth?",
+  "Which large outsourcing companies are not listed, and how big are they?"
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Business process outsourcing (BPO) companies run work that other companies would otherwise do themselves"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from the client, which decides to move a process out"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The useful split is by size: 2 companies worth more than ₹10,000 Cr"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No official count or size of India's BPO and KPO market, listed and unlisted, is in FinLit's data, so the listed share of the market cannot be given; it waits for an industry body's figures (NASSCOM) in the fact file."
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Firstsource and eClerx are the two companies worth more than ₹10,000 Cr"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "About 85% of 24/7 Customer's revenue comes from the US market"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "$256.8 billion in Apr–Oct 2026, 9.7% more than a year earlier"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "eClerx's revenue grew 18.3% in rupees but 10.6% in dollars"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "The sums rose in every one of the five quarters"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Firstsource's margin fell from 16.2% in FY22 to 13.7% in FY23"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "employee cost rose to about 55% of revenue in FY25 from 44%"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "eClerx's margin narrowed from 30.6% to 24.0% over FY22 to FY25"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Revenue from operations was ₹2,826 Cr, 22.2% more than"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit's file holds Firstsource's staff count but not revenue or profit per employee or per client as the companies report them, and the report does not work them out; it waits for the companies' own per-unit figures from filings."
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "On yearly figures Firstsource's operating margin was 16.2% in FY22"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow statements or receivable days for these companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings."
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "plans capital spending of about ₹475 crore over three years"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Firstsource's debt is 0.4 times its equity"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they earned revenue of ₹4,368 Cr"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Firstsource's operating margin was 16.3%, 16.5%, 16.7%, 16.6% and 16.7%"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at 3 of the 7 companies and fell at 3"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Firstsource raised the low end of its FY27 revenue growth guidance to 10.5–13%"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "trades at 28.6 times its last four quarters' earnings"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Worth ₹4,058 Cr, the third largest company here"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so Firstsource and One Point One gained share of the listed revenue over the year"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "AGS Health, which filed its offer document with SEBI in August 2026"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "At 30 Sep 2026 promoters held 53.66% of Firstsource"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "reported restated revenue of ₹20,414.20 million"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "names the proposed Halting International Relocation of Employment (HIRE) Act"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no central government scheme aimed at BPO and KPO companies with official figures; it waits for ministry data on schemes that touch the sub-industry."
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official figure on the GST and other taxes that apply to outsourcing services and their exports; it waits for GST Council, CBIC and Budget data."
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "24/7 Customer's operating income fell 4% to ₹591.9 Cr in FY25"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "eClerx's revenue grew 18.3% in rupees but 10.6% in dollars in Jul–Sep 2026"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Firstsource trades at 28.6 times earnings and 4.22 times book"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "One Point One rose 78.85% and RPSG Ventures 14.3%"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "by 1.81 points to 7.44% at Firstsource"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Artificial intelligence can do some of the tasks outsourcers now staff"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and workforce figures wait for that data."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Employee cost reached about 55% of revenue at Datamatics Business Solutions in FY25"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results are due by 14 Feb 2027"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Firstsource had 39,937 staff in Jul–Sep 2026"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is one of the basic industries NSE uses inside the Commercial Services &amp; Supplies industry"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "lead generation was over 50% of revenue in FY25"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "AGS Health had 149 customers paying it more than $1 million a year in FY26"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet, so a per-company table of headcount and order book for five quarters cannot be shown; the headcount and attrition figures FinLit holds are in the text and the KPI table of the balance sheet section."
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Revenue up by a fifth."
+  },
+  "named_midsize": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "has an operating margin of −40.8%"
+  }
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">18</span> listed BPO and KPO companies; across the 7 with results, Jul–Sep 2026 revenue rose 22.8% to ₹4,368 Cr and net profit attributable to shareholders 16.5% to ₹458 Cr.",
+   "body_html": "<ul><li><b>Two companies lead.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">18</span> listed companies in the BPO/KPO sub-industry. <a class=\"kd-lk2\" href=\"/stocks/FSL\">Firstsource Solutions</a> is worth ₹<span class=\"lv\" data-lv=\"c:FSL:market_cap:0g\">20,704</span> Cr and <a class=\"kd-lk2\" href=\"/stocks/ECLERX\">eClerx Services</a> ₹<span class=\"lv\" data-lv=\"c:ECLERX:market_cap:0g\">14,724</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. The next largest is <a class=\"kd-lk2\" href=\"/stocks/FUSIONCX\">Fusion CX</a>, at ₹4,058 Cr (prices of 21 Dec 2026). RPSG Ventures, worth ₹<span class=\"lv\" data-lv=\"c:RPSGVENT:market_cap:0g\">2,863</span> Cr, holds 53.66% of Firstsource, so the report gives no combined value (see the method).</li><li><b>Revenue up by a fifth.</b> The 7 companies with results earned revenue of ₹4,368 Cr in Jul–Sep 2026, 22.8% more than a year earlier, and net profit attributable to shareholders of ₹458 Cr, up 16.5%; the operating margin was 19.3% against 19.7%.</li><li><b>Firstsource grew fastest of the large two.</b> Its revenue rose 22.2% to ₹2,826 Cr and its profit 29.7% to ₹233 Cr; on 29 Oct 2026 it raised the low end of its FY27 constant-currency growth guidance to 10.5–13%.</li><li><b>eClerx's profit slipped.</b> Its revenue rose 18.3% to ₹1,189 Cr, or 10.6% in dollars to $127.7 million, while its profit fell 1.5% to ₹180 Cr.</li><li><b>Exports of services grew.</b> India's services exports were $256.8 billion in Apr–Oct 2026, 9.7% more than a year earlier, and $37.5 billion in October 2026 (RBI, 30 Nov 2026).</li><li><b>People are the cost.</b> Firstsource had 39,937 staff in Jul–Sep 2026; at the unlisted Datamatics Business Solutions employee cost was about 55% of revenue in FY25 and attrition about 50%.</li><li><b>Shares split.</b> Of the 6 companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−6.5</span>% and the median P/E is 24.4 across the 4 with four quarters of profit.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 273
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">18</span> listed BPO and KPO companies; Firstsource Solutions (₹20,704 Cr) and eClerx Services (₹14,724 Cr) are the two worth more than ₹10,000 Cr (prices of 21 Dec 2026), and India exported $256.8 billion of services in Apr–Oct 2026.",
+   "body_html": "<p>Business process outsourcing (BPO) companies run work that other companies would otherwise do themselves: answering customers' calls, chats and emails, collecting payments, processing claims, keeping accounts and payrolls, and handling the back office of banks, insurers, health firms and telecom companies, mostly abroad. Knowledge process outsourcing (KPO) is the more skilled end of the same work: data and analytics, medical billing and coding, research, accounting and tax. The customers are large companies in the US, the UK and Europe, and some in India; the companies earn by billing for people, transactions or results.</p><p>The value chain runs from the client, which decides to move a process out, to the outsourcing company, which hires and trains staff in India and other low-cost countries and builds the technology and delivery centres, to the end customer whose call or claim is handled. Some outsourcers sell directly to clients; others, such as 24/7 Customer in Bengaluru, are the Indian delivery arm of a foreign parent that holds the client contracts. Large IT services companies run outsourcing arms of their own and compete for the same work.</p><p><b>Where this sub-industry sits.</b> Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO) is one of the basic industries NSE uses inside the Commercial Services &amp; Supplies industry, and holds <span class=\"lv\" data-lv=\"a:companies:0\">18</span> listed companies in FinLit's data of 21 Dec 2026. The <a class=\"kd-lk2\" href=\"/learn/sectors/services/commercial-services-supplies\">Commercial Services &amp; Supplies industry report</a> covers the industry as a whole; this report goes deeper into outsourcing: its clients, its people costs, its results and each listed and large unlisted company, and does not repeat that report.</p><p><b>Shape.</b> Two companies are most of the listed value. <a class=\"kd-lk2\" href=\"/stocks/FSL\">Firstsource Solutions</a>, which handles customer and back-office work mainly for US and UK banks, healthcare payers and telecom firms, is worth ₹<span class=\"lv\" data-lv=\"c:FSL:market_cap:0g\">20,704</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <a class=\"kd-lk2\" href=\"/stocks/ECLERX\">eClerx Services</a>, which does data, analytics and operations work for financial and technology clients, ₹<span class=\"lv\" data-lv=\"c:ECLERX:market_cap:0g\">14,724</span> Cr. After them come <a class=\"kd-lk2\" href=\"/stocks/FUSIONCX\">Fusion CX</a> at ₹<span class=\"lv\" data-lv=\"c:FUSIONCX:market_cap:0g\">4,058</span> Cr, <a class=\"kd-lk2\" href=\"/stocks/RPSGVENT\">RPSG Ventures</a> at ₹<span class=\"lv\" data-lv=\"c:RPSGVENT:market_cap:0g\">2,863</span> Cr, <a class=\"kd-lk2\" href=\"/stocks/ONEPOINT\">One Point One Solutions</a> at ₹<span class=\"lv\" data-lv=\"c:ONEPOINT:market_cap:0g\">2,463</span> Cr, <a class=\"kd-lk2\" href=\"/stocks/HGS\">Hinduja Global Solutions</a> at ₹<span class=\"lv\" data-lv=\"c:HGS:market_cap:0g\">1,502</span> Cr and <a class=\"kd-lk2\" href=\"/stocks/ALLDIGI\">Alldigi Tech</a> at ₹<span class=\"lv\" data-lv=\"c:ALLDIGI:market_cap:0g\">1,256</span> Cr. These are the 7 companies worth ₹100 Cr or more; the other 11 are each worth less than ₹100 Cr, the smallest under ₹10 Cr.</p><p><b>Concentration, and why there is no total here.</b> RPSG Ventures holds 53.66% of Firstsource Solutions and calls it its subsidiary in its annual report for 2025-26, so RPSG's market value already includes its stake in Firstsource. FinLit's overlap list does not yet name the pair, so its nightly total for the sub-industry and the shares of value built on it count Firstsource twice. This report therefore quotes each company's own value and no total, top-five share or share of value; Firstsource and eClerx are the two companies worth more than ₹10,000 Cr, and no other company is worth more than ₹4,058 Cr (prices of 21 Dec 2026). Counts and medians count companies, not money, so they are unaffected; quarter sums are unaffected too, because FinLit holds no quarterly results for RPSG Ventures.</p><p><b>Parts and their weights.</b> NSE uses one basic industry for the group, so there is no official split below it: the <span class=\"lv\" data-lv=\"a:companies:0\">18</span> listed companies in FinLit's data of 21 Dec 2026 are one group, from voice-based customer service to data and knowledge work. The useful split is by size: 2 companies worth more than ₹10,000 Cr, 5 worth between ₹1,000 Cr and ₹10,000 Cr, and 11 worth less than ₹100 Cr, one of them, CES Ltd, without a market value in FinLit's data.</p><p><b>Product split.</b> No official figure splits the sub-industry's revenue by service. The companies show the range: at the unlisted Datamatics Business Solutions, lead generation was over 50% of revenue in FY25 and accounting and taxation over 30%, with data solutions the rest (CareEdge, 6 Mar 2026); AGS Health earns from revenue cycle management for US healthcare providers; Firstsource from customer and back-office work; eClerx from data and analytics.</p><p><b>Operating environment.</b> Demand from abroad held up in 2026: India's services exports grew 9.7% to $256.8 billion in Apr–Oct 2026 (RBI). Clients and rating agencies point to artificial intelligence (AI) as the change to watch, because it can automate tasks that people now do. Of the 6 companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">18</span></td><td>21 Dec 2026</td><td>FinLit's classification table, NSE basic industry BPO/KPO</td></tr><tr><td>Worth ₹100 Cr or more</td><td class=\"kd-r\">7</td><td>21 Dec 2026</td><td>the base of every median and rose/fell count</td></tr><tr><td>Largest company by value</td><td class=\"kd-r\">₹20,704 Cr</td><td>21 Dec 2026</td><td>Firstsource Solutions</td></tr><tr><td>Revenue, 7 companies with results</td><td class=\"kd-r\">₹4,368 Cr</td><td>Jul–Sep 2026</td><td>+22.8% on Jul–Sep 2025 (FinLit)</td></tr><tr><td>Operating margin, same 7</td><td class=\"kd-r\">19.3%</td><td>Jul–Sep 2026</td><td>19.7% a year earlier</td></tr><tr><td>India's services exports</td><td class=\"kd-r\">$256.8 billion</td><td>Apr–Oct 2026</td><td>+9.7% on a year earlier (RBI)</td></tr><tr><td>Firstsource staff</td><td class=\"kd-r\">39,937</td><td>Jul–Sep 2026</td><td>the sub-industry's largest employer among listed companies</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 729
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's services exports were $256.8 billion in Apr–Oct 2026, up 9.7%, and $37.5 billion in October 2026; Firstsource's revenue grew 22.2% and eClerx's 10.6% in dollars in Jul–Sep 2026.",
+   "body_html": "<p><b>Where demand comes from.</b> Almost all of the sub-industry's demand comes from abroad. Firstsource works mainly for US and UK banks, healthcare payers and telecom firms (the team's notes). About 85% of 24/7 Customer's revenue comes from the US market (ICRA, 18 Mar 2026), and around 90% of Datamatics Business Solutions' revenue is exports, with the US its largest market (CareEdge, 6 Mar 2026). AGS Health serves US healthcare providers, and 149 of its customers each brought it more than $1 million of revenue a year in FY26 (its offer document). The client industries are banking and financial services, healthcare, telecom and media, technology and retail.</p><p><b>Market size and growth.</b> No official figure measures the BPO and KPO market alone. The nearest official measure is the Reserve Bank's services exports, which include outsourcing beside software, travel and other services: $256.8 billion in Apr–Oct 2026, 9.7% more than a year earlier, $39.3 billion in September 2026 (+7.2%) and $37.5 billion in October 2026 (+6.7%) (RBI, 30 Nov 2026). The listed companies grew faster than that total: the 7 with results raised revenue 22.8% in Jul–Sep 2026.</p><p><b>Exports and imports.</b> The work is exported as a service; nothing is imported to make it. The rupee matters for how exports show in the accounts: eClerx's revenue grew 18.3% in rupees but 10.6% in dollars in Jul–Sep 2026, so part of its rupee growth came from the weaker rupee rather than from more work. Firstsource reports constant-currency growth, which takes out exchange-rate moves; its FY27 guidance is 10.5–13% on that basis.</p><p><b>Client concentration.</b> Demand is spread over many clients at the large companies, but a few clients matter. AGS Health's top 5 customers gave it 40.46% of its proforma revenue in FY26, against 41.49% in FY24; 24/7 Customer earns all its revenue from its US parent.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand indicators</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th>Period</th><th>What it tells you</th></tr></thead><tbody><tr><td>India's services exports</td><td class=\"kd-r\">$256.8 billion (+9.7%)</td><td>Apr–Oct 2026</td><td>year so far (RBI)</td></tr><tr><td>India's services exports</td><td class=\"kd-r\">$37.5 billion (+6.7%)</td><td>Oct 2026</td><td>the latest month (RBI)</td></tr><tr><td>India's services exports</td><td class=\"kd-r\">$39.3 billion (+7.2%)</td><td>Sep 2026</td><td>a month earlier (RBI)</td></tr><tr><td>Firstsource revenue</td><td class=\"kd-r\">₹2,826 Cr (+22.2%)</td><td>Jul–Sep 2026</td><td>client demand at the largest company</td></tr><tr><td>eClerx revenue in dollars</td><td class=\"kd-r\">$127.7 million (+10.6%)</td><td>Jul–Sep 2026</td><td>growth without the rupee effect</td></tr><tr><td>24/7 Customer, share of revenue from the US</td><td class=\"kd-r\">about 85%</td><td>Mar 2026</td><td>where clients are (ICRA)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 302
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Firstsource Solutions turned ₹2,826 Cr of Jul–Sep 2026 revenue into ₹471 Cr of operating profit, a 16.7% margin, and ₹233 Cr of net profit attributable to shareholders.",
+   "body_html": "<p>An outsourcing company sells people's time and skill, organised and measured. It bills clients in one of three ways: per person or hour of work, per transaction (a call answered, a claim processed, an invoice paid), or per outcome (money collected, sales made). Staff costs are most of the expense, so the business turns on how much the company can bill for each person against what it pays them, on how many staff leave and must be replaced, and on the exchange rate, because revenue is in dollars and pounds and wages in rupees (the team's notes). Automation and AI cut the work needed per client but can lift margins on what remains.</p><p>There are two shapes of company. An independent outsourcer, such as Firstsource or eClerx, wins contracts from clients directly and keeps the margin it earns. A captive or cost-plus centre, such as 24/7 Customer, works for its foreign parent and is paid its costs plus a fixed margin: 24/7 India charges cost plus 17% under a transfer pricing agreement valid until FY2029, which steadies its margin (ICRA).</p><p><b>A worked example: Firstsource Solutions, Jul–Sep 2026.</b> Revenue from operations was ₹2,826 Cr, 22.2% more than the ₹2,312 Cr of Jul–Sep 2025 and 3.7% more than in Apr–Jun 2026. After staff and other operating costs, operating profit (EBITDA, before interest, depreciation, other income and tax) was ₹471 Cr, up 25.1%, an operating margin of 16.7% against 16.3% a year earlier. Other income was a small negative ₹1.8 Cr, so total income was ₹2,824 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹233 Cr, up 29.7%. The company reported an EBIT margin (after depreciation) of 12.5% and 39,937 staff (the team's notes).</p><p><b>A second example: eClerx Services.</b> eClerx earns a higher margin on more data-heavy work: in Jul–Sep 2026 its revenue was ₹1,189 Cr and its operating profit ₹284 Cr, a margin of 23.9%, against 27.0% a year earlier, and its net profit attributable to shareholders ₹180 Cr. Over FY26 its net margin was 17.2%, against Firstsource's 7.1% (the team's notes).</p><p><b>Unit economics.</b> FinLit's file holds Firstsource's staff count but not revenue or profit per employee as the companies report them, and the report does not work them out (see the method).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Firstsource Solutions</th><th class=\"kd-r\">eClerx Services</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">2,826</td><td class=\"kd-r\">1,189</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">470.5</td><td class=\"kd-r\">283.9</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">16.7%</td><td class=\"kd-r\">23.9%</td></tr><tr><td>Other income</td><td class=\"kd-r\">−1.8</td><td class=\"kd-r\">24.0</td></tr><tr><td>Total income</td><td class=\"kd-r\">2,824</td><td class=\"kd-r\">1,213</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">233</td><td class=\"kd-r\">180</td></tr><tr><td>Profit growth on a year earlier</td><td class=\"kd-r\"><span class=\"kd-up\">+29.7%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−1.5%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 375
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 7 companies with results earned revenue of ₹4,368 Cr in Jul–Sep 2026, 22.8% more than a year earlier and 3.7% more than in Apr–Jun 2026; net profit attributable to shareholders rose 16.5% to ₹458 Cr.",
+   "body_html": "<p>FinLit holds Jul–Sep 2026 results for 7 of the <span class=\"lv\" data-lv=\"a:companies:0\">18</span> listed companies: Firstsource Solutions, eClerx Services, One Point One Solutions, Alldigi Tech, We Win and two very small companies, Informed Technologies India and G-tech Info-training. Together they earned revenue of ₹4,368 Cr, up 22.8% from ₹3,557 Cr in Jul–Sep 2025 and 3.7% from ₹4,210 Cr in Apr–Jun 2026. Net profit attributable to shareholders was ₹458 Cr, up 16.5% on a year earlier and 25.0% on the quarter before, when it was ₹366 Cr. The operating margin was 19.3%, against 19.7% a year earlier and 18.9% in Apr–Jun 2026. Firstsource and eClerx were ₹4,014 Cr of the ₹4,368 Cr of revenue.</p><p><b>Who grew and who fell.</b> Profit grew at 3 of the 7 companies and fell at 3; 2 made a loss. The three that grew were Firstsource (+29.7%), One Point One Solutions (+87.3%) and Alldigi Tech (+50.9%). eClerx's profit fell 1.5%, We Win's fell to almost nothing from ₹1.8 Cr, and Informed Technologies turned to a small loss; G-tech Info-training also lost money. Revenue grew at every company of size: One Point One's rose 146.9% to ₹175 Cr, Firstsource's 22.2%, eClerx's 18.3%, We Win's 19.1% and Alldigi's 4.0%.</p><p><b>What explains the spread.</b> At eClerx revenue grew but the operating margin fell to 23.9% from 27.0%, so profit did not keep up; the company's results do not say why in the figures FinLit holds. At Firstsource the margin edged up to 16.7% and profit grew faster than revenue. Alldigi's margin rose to 30.2% from 24.4%. The companies without results in FinLit's data (Fusion CX, RPSG Ventures, Hinduja Global Solutions and the smaller ones) are outside these sums; Hinduja Global Solutions' revenue fell 1.4% and it lost ₹3 Cr, the team's notes record.</p><p><b>Seasonality.</b> The sums rose in every one of the five quarters, from ₹3,557 Cr in Jul–Sep 2025 to ₹3,765 Cr, ₹3,973 Cr, ₹4,210 Cr and ₹4,368 Cr; there is no weak quarter in revenue in FinLit's data. Profit was lowest in Oct–Dec 2025 (₹343 Cr) and in Apr–Jun 2026 (₹366 Cr), the two quarters when Firstsource's profit dipped.</p><p><b>Management's own words.</b> Firstsource raised the low end of its FY27 revenue growth guidance to 10.5–13% in constant currency, from 10–13%, and guided an EBIT margin of 12.25–12.75% (its results of 29 Oct 2026). eClerx reported dollar revenue up 10.6% and Apr–Sep 2026 profit up 6.1% (its results of 28 Oct 2026).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter: the 7 companies with results (₹ Cr)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">YoY</th><th class=\"kd-r\">QoQ</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">3,557</td><td class=\"kd-r\">4,210</td><td class=\"kd-r\">4,368</td><td class=\"kd-r\"><span class=\"kd-up\">+22.8%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+3.7%</span></td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">393</td><td class=\"kd-r\">366</td><td class=\"kd-r\">458</td><td class=\"kd-r\"><span class=\"kd-up\">+16.5%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+25.0%</span></td></tr><tr><td>Operating margin</td><td class=\"kd-r\">19.7%</td><td class=\"kd-r\">18.9%</td><td class=\"kd-r\">19.3%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Company by company, Jul–Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit attributable ₹ Cr</th><th class=\"kd-r\">Profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/FSL\">Firstsource Solutions</a></td><td class=\"kd-r\">2,826</td><td class=\"kd-r\"><span class=\"kd-up\">+22.2%</span></td><td class=\"kd-r\">16.7%</td><td class=\"kd-r\">233</td><td class=\"kd-r\"><span class=\"kd-up\">+29.7%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ECLERX\">eClerx Services</a></td><td class=\"kd-r\">1,189</td><td class=\"kd-r\"><span class=\"kd-up\">+18.3%</span></td><td class=\"kd-r\">23.9%</td><td class=\"kd-r\">180</td><td class=\"kd-r\"><span class=\"kd-dn\">−1.5%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONEPOINT\">One Point One Solutions</a></td><td class=\"kd-r\">175</td><td class=\"kd-r\"><span class=\"kd-up\">+146.9%</span></td><td class=\"kd-r\">24.0%</td><td class=\"kd-r\">18</td><td class=\"kd-r\"><span class=\"kd-up\">+87.3%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ALLDIGI\">Alldigi Tech</a></td><td class=\"kd-r\">153</td><td class=\"kd-r\"><span class=\"kd-up\">+4.0%</span></td><td class=\"kd-r\">30.2%</td><td class=\"kd-r\">27</td><td class=\"kd-r\"><span class=\"kd-up\">+50.9%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WEWIN\">We Win</a></td><td class=\"kd-r\">25</td><td class=\"kd-r\"><span class=\"kd-up\">+19.1%</span></td><td class=\"kd-r\">2.7%</td><td class=\"kd-r\">0</td><td class=\"kd-r\"><span class=\"kd-dn\">−100.0%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 401
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Firstsource Solutions, worth ₹<span class=\"lv\" data-lv=\"c:FSL:market_cap:0g\">20,704</span> Cr, and eClerx Services, ₹<span class=\"lv\" data-lv=\"c:ECLERX:market_cap:0g\">14,724</span> Cr, lead the listed sub-industry on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the unlisted AGS Health reported revenue of ₹20,414.20 million in FY26.",
+   "body_html": "<p>The peer table shows the 7 listed companies worth ₹100 Cr or more, in order of market value; the smaller ones are in the company snapshots. <a class=\"kd-lk2\" href=\"/stocks/FSL\">Firstsource Solutions</a> trades at <span class=\"lv\" data-lv=\"c:FSL:pe_ttm:1\">28.6</span> times its last four quarters' earnings of ₹724.31 Cr, <a class=\"kd-lk2\" href=\"/stocks/ECLERX\">eClerx Services</a> at <span class=\"lv\" data-lv=\"c:ECLERX:pe_ttm:1\">20.3</span> times its ₹726.07 Cr: the two earned almost the same profit over the four quarters, but Firstsource is worth more. eClerx has the higher returns, an ROE of 24.91% and an ROCE of 29.5% against Firstsource's 14.85% and 18.54%, and no debt. <a class=\"kd-lk2\" href=\"/stocks/ONEPOINT\">One Point One Solutions</a> trades at <span class=\"lv\" data-lv=\"c:ONEPOINT:pe_ttm:1\">45.9</span> times earnings and <a class=\"kd-lk2\" href=\"/stocks/ALLDIGI\">Alldigi Tech</a> at <span class=\"lv\" data-lv=\"c:ALLDIGI:pe_ttm:1\">13.3</span> times, with an ROE of 37.31% and a dividend yield of <span class=\"lv\" data-lv=\"c:ALLDIGI:dividend_yield:2\">7.28</span>%. <a class=\"kd-lk2\" href=\"/stocks/FUSIONCX\">Fusion CX</a>, <a class=\"kd-lk2\" href=\"/stocks/RPSGVENT\">RPSG Ventures</a> and <a class=\"kd-lk2\" href=\"/stocks/HGS\">Hinduja Global Solutions</a> have no P/E on the report's basis: FinLit holds no four quarters of results for them.</p><p><b>Who gained share.</b> Among the companies with results, revenue grew fastest at One Point One Solutions (+146.9% in Jul–Sep 2026) and Firstsource (+22.2%), ahead of eClerx (+18.3%) and Alldigi (+4.0%), so Firstsource and One Point One gained share of the listed revenue over the year. Over FY26 Firstsource earned ₹9,556 Cr and eClerx ₹4,117 Cr, against ₹7,980 Cr and ₹3,366 Cr in FY25. Their competitors include Genpact, WNS, Teleperformance, Concentrix and the outsourcing arms of large IT firms (the team's notes).</p><p><b>The unlisted players.</b> Several large outsourcers have no Indian share price. AGS Health, a revenue cycle management company that has filed its offer document with SEBI, reported restated revenue of ₹20,414.20 million and a restated profit of ₹2,069.46 million in FY26, with 15,895 people; on a proforma basis, including the businesses it acquired for the whole year, it lost ₹1,410.40 million. 24/7 Customer, the Indian arm of the US company [24]7.ai, earned operating income of ₹591.9 Cr and a profit of ₹162.7 Cr in FY25 with around 5,000 staff. Datamatics Business Solutions earned ₹184.60 Cr and a profit of ₹33.00 Cr in FY25. None is added to any listed figure.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Peer table: the listed companies worth ₹100 Cr or more (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/FSL\">Firstsource Solutions</a></td><td class=\"kd-r\">20,704</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FSL:pe_ttm:1\">28.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FSL:pb:2\">4.22</span>×</td><td class=\"kd-r\">14.85%</td><td class=\"kd-r\">18.54%</td><td class=\"kd-r\">12.29%</td><td class=\"kd-r\">13.48%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:FSL:return_1y:2s\">−13.55</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ECLERX\">eClerx Services</a></td><td class=\"kd-r\">14,724</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ECLERX:pe_ttm:1\">20.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ECLERX:pb:2\">5.07</span>×</td><td class=\"kd-r\">24.91%</td><td class=\"kd-r\">29.5%</td><td class=\"kd-r\">21.84%</td><td class=\"kd-r\">21.35%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ECLERX:return_1y:2s\">−29.72</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/FUSIONCX\">Fusion CX</a></td><td class=\"kd-r\">4,058</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FUSIONCX:pb:2\">7.24</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">17.32%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RPSGVENT\">RPSG Ventures</a></td><td class=\"kd-r\">2,863</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RPSGVENT:pb:2\">1.04</span>×</td><td class=\"kd-r\">0.39%</td><td class=\"kd-r\">9.65%</td><td class=\"kd-r\">11.03%</td><td class=\"kd-r\">15.12%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:RPSGVENT:return_1y:1s\">+14.3</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONEPOINT\">One Point One Solutions</a></td><td class=\"kd-r\">2,463</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONEPOINT:pe_ttm:1\">45.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONEPOINT:pb:2\">5.25</span>×</td><td class=\"kd-r\">11.36%</td><td class=\"kd-r\">12.71%</td><td class=\"kd-r\">18.43%</td><td class=\"kd-r\">25.27%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:ONEPOINT:return_1y:2s\">+78.85</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HGS\">Hinduja Global Solutions</a></td><td class=\"kd-r\">1,502</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HGS:pb:2\">0.18</span>×</td><td class=\"kd-r\"><span class=\"kd-dn\">−1.39%</span></td><td class=\"kd-r\">1.06%</td><td class=\"kd-r\">2.19%</td><td class=\"kd-r\"><span class=\"kd-dn\">−5.08%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:HGS:return_1y:2s\">−27.19</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ALLDIGI\">Alldigi Tech</a></td><td class=\"kd-r\">1,256</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALLDIGI:pe_ttm:1\">13.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALLDIGI:pb:2\">5.02</span>×</td><td class=\"kd-r\">37.31%</td><td class=\"kd-r\">29.56%</td><td class=\"kd-r\">20.19%</td><td class=\"kd-r\">16.69%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:ALLDIGI:return_1y:2s\">+0.64</span>%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted players: reported figures</caption><thead><tr><th>Company</th><th>Owner</th><th class=\"kd-r\">Revenue or operating income</th><th class=\"kd-r\">Profit after tax</th><th class=\"kd-r\">People</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>AGS Health</td><td>BCP Asia II Topco VIII (Singapore)</td><td class=\"kd-r\">₹20,414.20 million</td><td class=\"kd-r\">₹2,069.46 million</td><td class=\"kd-r\">15,895</td><td>FY26</td><td>Offer document, SEBI, Aug 2026</td></tr><tr><td>24/7 Customer</td><td>[24]7.ai Inc., USA, 100%</td><td class=\"kd-r\">₹591.9 Cr</td><td class=\"kd-r\">₹162.7 Cr</td><td class=\"kd-r\">around 5,000</td><td>FY25</td><td>ICRA, 18 Mar 2026</td></tr><tr><td>Datamatics Business Solutions</td><td>Datamatics group</td><td class=\"kd-r\">₹184.60 Cr</td><td class=\"kd-r\">₹33.00 Cr</td><td class=\"kd-r\">–</td><td>FY25</td><td>CareEdge, 6 Mar 2026</td></tr></tbody></table></div><p><small>Revenue is each source's own line: restated revenue from operations in AGS Health's offer document (in ₹ million, as it prints them), operating income in the rating rationales. Unlisted companies have no share price, so no market value, P/E or return; they are left out of every listed-only sum and median.</small></p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 380
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "eClerx Services' operating margin fell to 23.9% in Jul–Sep 2026 from 27.0% a year earlier, while Firstsource's rose to 16.7% from 16.3%; over five years eClerx's yearly margin fell from 30.6% in FY22 to 25.5% in FY26.",
+   "body_html": "<p><b>Five quarters.</b> The leaders' margins moved in opposite directions. Firstsource's operating margin was 16.3%, 16.5%, 16.7%, 16.6% and 16.7% over the five quarters to Jul–Sep 2026, steady as its revenue rose from ₹2,312 Cr to ₹2,826 Cr. eClerx's was 27.0%, 25.8%, 25.6%, 23.0% and 23.9%, narrowing as its revenue rose from ₹1,005 Cr to ₹1,189 Cr. One Point One's held between 22.6% and 24.4% while its revenue more than doubled, from ₹71 Cr to ₹175 Cr; Alldigi's rose from 24.4% to 30.2%. Firstsource's profit dipped in Oct–Dec 2025 (₹120 Cr) and Apr–Jun 2026 (₹166 Cr) before reaching ₹233 Cr; the figures FinLit holds do not say why.</p><p><b>Five years.</b> On yearly figures Firstsource's operating margin was 16.2% in FY22, 13.7% in FY23, 15.1% in FY24 and FY25, and 16.3% in FY26, while its revenue rose from ₹5,921 Cr to ₹9,556 Cr and its profit from ₹537 Cr to ₹674 Cr. eClerx's margin fell from 30.6% in FY22 to 27.3%, 26.5% and 24.0% in FY25, then rose to 25.5% in FY26, as its revenue nearly doubled from ₹2,160 Cr to ₹4,117 Cr and its profit rose from ₹417 Cr to ₹706 Cr. Alldigi's margin ran from 22.6% to 27.1%. Revenue grew a year on average by 12.7% at Firstsource and 17.5% at eClerx over the four years to FY26.</p><p><b>Energy, labour and logistics.</b> People are the main cost. At Datamatics Business Solutions employee cost rose to about 55% of revenue in FY25 from 44%, and overall attrition was about 50% in FY24 and FY25, partly from temporary staff hired for the tax season (CareEdge). AGS Health's voluntary attrition fell to 23.27% in FY26 from 33.60% in FY24 (its offer document). Inflation in India, 6.09% on the CPI in October 2026 (the team's notes), feeds into wage rises. Power and travel are small costs beside staff in these companies' figures.</p><p><b>Pricing power.</b> History shows limited pricing power for most. eClerx's margin narrowed from 30.6% to 24.0% over FY22 to FY25 while its revenue grew; Datamatics Business Solutions faces intense competition that limits its pricing flexibility, its rating agency says. Cost-plus centres have the opposite arrangement: 24/7 Customer's margin is set at cost plus 17%, so its operating margin moved only from 22.0% in FY24 to 20.0% in FY25.</p><p><b>Entry barriers.</b> Starting a call centre is cheap; winning large clients is not. Clients stay for years and place large contracts: AGS Health had 149 customers paying it more than $1 million a year in FY26, and its top 5 gave it 40.46% of proforma revenue. Rating agencies list scale as a constraint for smaller players: CareEdge names Datamatics Business Solutions' moderate scale, with revenue below ₹200 crore in each of the last three years. Regulated clients such as banks and insurers need certified security and compliance, and the large companies' track records are the barrier a newcomer must overcome.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters: operating margin of the companies with results</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/FSL\">Firstsource Solutions</a></td><td class=\"kd-r\">16.3%</td><td class=\"kd-r\">16.5%</td><td class=\"kd-r\">16.7%</td><td class=\"kd-r\">16.6%</td><td class=\"kd-r\">16.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ECLERX\">eClerx Services</a></td><td class=\"kd-r\">27.0%</td><td class=\"kd-r\">25.8%</td><td class=\"kd-r\">25.6%</td><td class=\"kd-r\">23.0%</td><td class=\"kd-r\">23.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONEPOINT\">One Point One Solutions</a></td><td class=\"kd-r\">24.0%</td><td class=\"kd-r\">24.4%</td><td class=\"kd-r\">22.6%</td><td class=\"kd-r\">22.6%</td><td class=\"kd-r\">24.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ALLDIGI\">Alldigi Tech</a></td><td class=\"kd-r\">24.4%</td><td class=\"kd-r\">30.0%</td><td class=\"kd-r\">28.2%</td><td class=\"kd-r\">27.5%</td><td class=\"kd-r\">30.2%</td></tr><tr><td>All 7 with results</td><td class=\"kd-r\">19.7%</td><td class=\"kd-r\">19.8%</td><td class=\"kd-r\">19.6%</td><td class=\"kd-r\">18.9%</td><td class=\"kd-r\">19.3%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five years: revenue, profit and margin of the leaders</caption><thead><tr><th>Company and measure</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td>Firstsource revenue ₹ Cr</td><td class=\"kd-r\">5,921</td><td class=\"kd-r\">6,022</td><td class=\"kd-r\">6,336</td><td class=\"kd-r\">7,980</td><td class=\"kd-r\">9,556</td></tr><tr><td>Firstsource op. margin</td><td class=\"kd-r\">16.2%</td><td class=\"kd-r\">13.7%</td><td class=\"kd-r\">15.1%</td><td class=\"kd-r\">15.1%</td><td class=\"kd-r\">16.3%</td></tr><tr><td>Firstsource net profit attributable ₹ Cr</td><td class=\"kd-r\">537</td><td class=\"kd-r\">514</td><td class=\"kd-r\">515</td><td class=\"kd-r\">594</td><td class=\"kd-r\">674</td></tr><tr><td>eClerx revenue ₹ Cr</td><td class=\"kd-r\">2,160</td><td class=\"kd-r\">2,648</td><td class=\"kd-r\">2,926</td><td class=\"kd-r\">3,366</td><td class=\"kd-r\">4,117</td></tr><tr><td>eClerx op. margin</td><td class=\"kd-r\">30.6%</td><td class=\"kd-r\">27.3%</td><td class=\"kd-r\">26.5%</td><td class=\"kd-r\">24.0%</td><td class=\"kd-r\">25.5%</td></tr><tr><td>eClerx net profit attributable ₹ Cr</td><td class=\"kd-r\">417</td><td class=\"kd-r\">489</td><td class=\"kd-r\">511</td><td class=\"kd-r\">541</td><td class=\"kd-r\">706</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 476
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "eClerx Services has no debt and an ROCE of 29.5%; Firstsource Solutions' debt is 0.4 times equity and 1.1 times a year's operating profit, and RPSG Ventures' 2.97 times equity.",
+   "body_html": "<p><b>Debt.</b> Outsourcing needs little plant, so most companies here carry little debt. eClerx and Alldigi have none; Firstsource's debt is 0.4 times its equity, and its net debt was 1.1 times a year's operating profit in December 2026 (the team's notes), the most stretched of the large two. RPSG Ventures, the holding company, carries debt of 2.97 times its equity. Across the 7 companies worth ₹100 Cr or more, the median debt to equity is 0.3. One small company, Cadsys (India), shows a negative stored debt to equity, which means its equity is negative on FinLit's figures; the report does not quote the ratio.</p><p><b>Returns.</b> eClerx's ROCE is 29.5% and Alldigi's 29.56%; Firstsource's 18.54%, One Point One's 12.71% and Hinduja Global Solutions' 1.06%. The median ROCE across the 7 companies worth ₹100 Cr or more is 15.6% and the median ROE 13.1%.</p><p><b>Capital spending.</b> Spending goes on offices, technology and acquisitions rather than plant. Datamatics Business Solutions plans capital spending of about ₹475 crore over three years to redevelop its office building in Andheri, Mumbai, funded by a term loan of about ₹300 crore and its own cash (CareEdge). FinLit's file holds no cash-flow statement for the listed companies, so their capital spending is not shown.</p><p><b>Cash and working capital.</b> How much of the listed companies' profit turns into cash is not in FinLit's file (see the method). Among the unlisted players, 24/7 Customer held cash of around ₹126 crore in January 2026 and has no debt beyond leases, and Datamatics Business Solutions had a net worth of about ₹379 crore at 31 Mar 2025.</p><p><b>The sub-industry's own measures.</b> The business services family's measures are order book and headcount. FinLit holds headcount: Firstsource had 39,937 staff in Jul–Sep 2026, AGS Health 15,895 at 31 Mar 2026 and 24/7 Customer around 5,000. Attrition, the share of staff who leave, was 23.27% at AGS Health in FY26 and about 50% at Datamatics Business Solutions in FY25. No company in FinLit's data reports an order book in the figures held. A table of each company's KPIs for five quarters waits for FinLit's Industry KPI registry.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns (FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/FSL\">Firstsource Solutions</a></td><td class=\"kd-r\">0.4</td><td class=\"kd-r\">14.85%</td><td class=\"kd-r\">18.54%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FSL:dividend_yield:2\">1.85</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ECLERX\">eClerx Services</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">24.91%</td><td class=\"kd-r\">29.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ECLERX:dividend_yield:2\">0.06</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RPSGVENT\">RPSG Ventures</a></td><td class=\"kd-r\">2.97</td><td class=\"kd-r\">0.39%</td><td class=\"kd-r\">9.65%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RPSGVENT:dividend_yield:1\">0.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONEPOINT\">One Point One Solutions</a></td><td class=\"kd-r\">0.46</td><td class=\"kd-r\">11.36%</td><td class=\"kd-r\">12.71%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONEPOINT:dividend_yield:1\">0.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HGS\">Hinduja Global Solutions</a></td><td class=\"kd-r\">0.17</td><td class=\"kd-r\"><span class=\"kd-dn\">−1.39%</span></td><td class=\"kd-r\">1.06%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HGS:dividend_yield:2\">1.55</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ALLDIGI\">Alldigi Tech</a></td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">37.31%</td><td class=\"kd-r\">29.56%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALLDIGI:dividend_yield:2\">7.28</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry's own measures (KPIs)</caption><thead><tr><th>Company</th><th>Measure</th><th class=\"kd-r\">Figure</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Firstsource Solutions</td><td>Staff</td><td class=\"kd-r\">39,937</td><td>Jul–Sep 2026</td><td>its results, 29 Oct 2026</td></tr><tr><td>AGS Health (unlisted)</td><td>Global workforce</td><td class=\"kd-r\">15,895</td><td>31 Mar 2026</td><td>offer document</td></tr><tr><td>AGS Health (unlisted)</td><td>Voluntary attrition</td><td class=\"kd-r\">23.27%</td><td>FY26</td><td>offer document</td></tr><tr><td>24/7 Customer (unlisted)</td><td>Employees</td><td class=\"kd-r\">around 5,000</td><td>Mar 2026</td><td>ICRA</td></tr><tr><td>Datamatics Business Solutions (unlisted)</td><td>Attrition</td><td class=\"kd-r\">about 50%</td><td>FY25</td><td>CareEdge</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 352
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Revenue of the 7 companies with results rose 22.8% in Jul–Sep 2026: clients abroad, large contracts, the rupee and automation drive the sub-industry.",
+   "body_html": "<h3>Clients abroad and the world economy</h3><p>The sub-industry sells to companies in the US, the UK and Europe, so their budgets set its growth. India's services exports grew 9.7% in Apr–Oct 2026 to $256.8 billion (RBI). When clients cut costs, outsourcing can win work, but when their own business shrinks, volumes fall: 24/7 Customer's operating income fell 4% to ₹591.9 Cr in FY25 as its US parent's revenue moderated amid macro-economic headwinds and US tariffs, ICRA said. Firstsource's revenue grew 22.2% in Jul–Sep 2026 and eClerx's 10.6% in dollars.</p><h3>Large contracts and acquisitions</h3><p>Growth at the leaders has come in steps, through deals that ramp up and acquisitions. Firstsource's yearly revenue rose from ₹6,336 Cr in FY24 to ₹7,980 Cr in FY25 and to ₹9,556 Cr in FY26, and it raised the low end of its FY27 guidance on 29 Oct 2026. AGS Health, which filed its offer document with SEBI in August 2026, shows the effect of acquisitions: its restated revenue grew 70.85% in FY26, but on a proforma basis, as if it had owned its acquired businesses all year, 21.60%. One Point One's revenue rose 146.9% in Jul–Sep 2026.</p><h3>Cycles: how margins moved before</h3><p>Five years of figures show margins under pressure in growth years. Firstsource's margin fell from 16.2% in FY22 to 13.7% in FY23 before recovering to 16.3% in FY26; eClerx's fell from 30.6% in FY22 to 24.0% in FY25. Revenue rose in every year at both, so the swing came from costs, mainly people, rather than from lost business. Five years is one run of figures, not a full cycle of the world economy.</p><h3>Automation and AI</h3><p>Artificial intelligence can do some of the tasks outsourcers now staff, such as answering simple queries or reading documents. Clients may buy fewer hours but more technology-led work, which can raise margins. ICRA notes that wider AI and generative AI adoption could alter delivery, pricing and talent structures, posing execution challenges while creating new revenue opportunities (its rationale of 18 Mar 2026). Firstsource describes an agent-first delivery model in its parent's annual report for 2025-26. The team's notes frame the quarter's question the same way: will AI cut outsourcing work, while Firstsource raised its guidance? The answer will show first in headcount and revenue per client: Firstsource had 39,937 staff in Jul–Sep 2026 and AGS Health 15,895 at 31 Mar 2026, and a fall in staff while revenue grows would be the sign that automation is taking hold.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 410
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The rules that matter most are abroad: ICRA's rationale of 18 Mar 2026 names the proposed US HIRE Act as a regulatory uncertainty for 24/7 Customer, about 85% of whose revenue comes from the US.",
+   "body_html": "<p>Outsourcing in India is lightly regulated as an industry; the rules that bite are those on data, on employment and those of the client countries. The Reserve Bank tracks services exports month by month; IT and data policy, including the data protection rules, sits with the Ministry of Electronics and Information Technology (MeitY); export promotion with the Ministry of Commerce; and consumer prices, which feed wages, are published by MoSPI (the team's notes).</p><p><b>Rules in client countries.</b> Most revenue comes from the US and Europe, so their rules can change demand. ICRA's rationale of 18 Mar 2026 on 24/7 Customer, about 85% of whose revenue comes from the US market, names the proposed Halting International Relocation of Employment (HIRE) Act as a regulatory uncertainty for the Indian IT services sector, while noting that its impact is unclear because the bill is still under review. Datamatics Business Solutions, with around 90% of revenue from exports, is exposed to the same rules (CareEdge, 6 Mar 2026).</p><p><b>Transfer pricing.</b> A captive centre's margin is agreed with the Income Tax authorities: 24/7 Customer charges its parent cost plus 17% under an agreement valid until FY2029 (ICRA).</p><p><b>Listing rules.</b> SEBI's rules govern new listings: AGS Health's offer document was filed with SEBI in August 2026. Every listed company of size files a business responsibility and sustainability report under SEBI's rules.</p><p><b>Schemes and taxes.</b> FinLit's file holds no official figures on central schemes or on the GST that apply to outsourcing services; see the method.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Proposed US HIRE Act, named as a regulatory uncertainty</td><td>ICRA rationale, 18 Mar 2026</td><td>US-focused outsourcers; 24/7 Customer (about 85% US revenue)</td></tr><tr><td>Transfer pricing agreement, cost plus 17%</td><td>valid until FY2029</td><td>24/7 Customer and other captive centres</td></tr><tr><td>Offer document filed with SEBI</td><td>Aug 2026</td><td>AGS Health</td></tr><tr><td>Data protection rules</td><td>MeitY</td><td>every company handling client data</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>taxes and spending</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 249
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E is 24.4 across the 4 companies worth ₹100 Cr or more with four quarters of profit; Firstsource trades at 28.6 times earnings and eClerx at 20.3 times on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.",
+   "body_html": "<p><b>Medians.</b> Across the 4 companies worth ₹100 Cr or more with four quarters of profit in FinLit's data, the median P/E is 24.4, the market value over the last four quarters' profit attributable to shareholders. Across the 7 companies worth ₹100 Cr or more, the median P/B is 5.0 and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.3</span>%.</p><p><b>The leaders against their growth and returns.</b> Firstsource trades at 28.6 times earnings and 4.22 times book; its profit grew 13.27% a year on average over five years and its ROE is 14.85%. eClerx trades at 20.3 times and 5.07 times book, with profit growth of 20.11% a year and an ROE of 24.91%. So the company with the slower profit growth and lower returns has the higher multiple. One Point One trades at 45.9 times earnings after its revenue more than doubled. Alldigi trades at 13.3 times, with a 7.28% dividend yield. Hinduja Global Solutions trades at <span class=\"lv\" data-lv=\"c:HGS:pb:2\">0.18</span> times book with a small loss. FinLit describes the multiples and their comparison; it gives no view on whether any is high or low.</p><p><b>Index and breadth.</b> Of the 6 companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−6.5</span>%. One Point One rose 78.85% and RPSG Ventures 14.3%; eClerx fell 29.72%, Hinduja Global Solutions 27.19% and Firstsource 13.55%.</p><p><b>Ownership and flows.</b> At 30 Sep 2026 promoters held 53.66% of Firstsource and 54.53% of eClerx. Over the year to then, foreign institutions cut their holdings, by 1.81 points to 7.44% at Firstsource and by 1.27 points to 9.68% at eClerx; domestic institutions added 2.22 points at Firstsource, to 26.84%, and cut 1.17 points at eClerx, to 24.55% (FinLit shareholding data).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation of the companies worth ₹100 Cr or more (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/FSL\">Firstsource Solutions</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FSL:pe_ttm:1\">28.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FSL:pb:2\">4.22</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FSL:dividend_yield:2\">1.85</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:FSL:return_1y:2s\">−13.55</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−17.35%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ECLERX\">eClerx Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ECLERX:pe_ttm:1\">20.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ECLERX:pb:2\">5.07</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ECLERX:dividend_yield:2\">0.06</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:ECLERX:return_1y:2s\">−29.72</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−37.2%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/FUSIONCX\">Fusion CX</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FUSIONCX:pb:2\">7.24</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:FUSIONCX:dividend_yield:2\">0.26</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"kd-dn\">−10.75%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/RPSGVENT\">RPSG Ventures</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RPSGVENT:pb:2\">1.04</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RPSGVENT:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:RPSGVENT:return_1y:1s\">+14.3</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−26.55%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ONEPOINT\">One Point One Solutions</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONEPOINT:pe_ttm:1\">45.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONEPOINT:pb:2\">5.25</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ONEPOINT:dividend_yield:1\">0.0</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:ONEPOINT:return_1y:2s\">+78.85</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−4.41%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HGS\">Hinduja Global Solutions</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HGS:pb:2\">0.18</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HGS:dividend_yield:2\">1.55</span>%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:HGS:return_1y:2s\">−27.19</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−32.33%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ALLDIGI\">Alldigi Tech</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALLDIGI:pe_ttm:1\">13.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALLDIGI:pb:2\">5.02</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ALLDIGI:dividend_yield:2\">7.28</span>%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:ALLDIGI:return_1y:2s\">+0.64</span>%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−16.94%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Ownership at 30 Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Change</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Change</th><th class=\"kd-r\">Domestic institutions</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/FSL\">Firstsource Solutions</a></td><td class=\"kd-r\">53.66%</td><td class=\"kd-r\">0.00 pts</td><td class=\"kd-r\">7.44%</td><td class=\"kd-r\"><span class=\"kd-dn\">−1.81 pts</span></td><td class=\"kd-r\">26.84%</td><td class=\"kd-r\"><span class=\"kd-up\">+2.22 pts</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ECLERX\">eClerx Services</a></td><td class=\"kd-r\">54.53%</td><td class=\"kd-r\"><span class=\"kd-up\">+0.72 pts</span></td><td class=\"kd-r\">9.68%</td><td class=\"kd-r\"><span class=\"kd-dn\">−1.27 pts</span></td><td class=\"kd-r\">24.55%</td><td class=\"kd-r\"><span class=\"kd-dn\">−1.17 pts</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 294
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "About 85% of 24/7 Customer's revenue and most of the listed leaders' comes from abroad: client budgets, AI, the rupee, people costs and client concentration would show first, most at Firstsource and eClerx.",
+   "body_html": "<p>Five risks would show first in the figures. Each names the companies most exposed per the data on this page.</p><h3>Client budgets abroad</h3><p>Clients in the US and UK decide volumes. When the US slowed, 24/7 Customer's operating income fell 4% in FY25, ICRA said. Firstsource, the largest company with revenue of ₹2,826 Cr in Jul–Sep 2026 from mainly US and UK banks, healthcare payers and telecom firms, is the listed company most exposed by size; the number that would show it first is its constant-currency growth against its FY27 guidance of 10.5–13%.</p><h3>Automation and AI</h3><p>AI could cut the work per client. ICRA notes it may alter delivery, pricing and talent structures. Voice-based customer service is the work most open to it, so Firstsource and Hinduja Global Solutions, whose revenue fell 1.4% in Jul–Sep 2026, are the most exposed listed companies; data-heavy work such as eClerx's may change shape rather than disappear. The number that would show it: revenue per client and headcount.</p><h3>The rupee</h3><p>Revenue is in dollars and pounds, costs in rupees, so a stronger rupee squeezes margins and a weaker one helps. eClerx's revenue grew 18.3% in rupees but 10.6% in dollars in Jul–Sep 2026, so the weaker rupee lifted its reported growth; a reversal would take that away. eClerx and Firstsource are the most exposed listed companies; 24/7 Customer and Datamatics hedge part of their exposure, their rating agencies say. Interest rates matter little for most of these companies, which have little debt; RPSG Ventures, with debt of 2.97 times equity, is the exception.</p><h3>People costs and attrition</h3><p>Staff costs are most of the expense. Employee cost reached about 55% of revenue at Datamatics Business Solutions in FY25, and attrition about 50%; AGS Health's voluntary attrition was 23.27% in FY26. CPI inflation of 6.09% in October 2026 feeds wage demands. eClerx, whose margin fell from 27.0% to 23.9% in a year, shows how quickly costs can outrun revenue.</p><h3>Client concentration</h3><p>A few clients can be a large share of revenue. AGS Health's top 5 gave it 40.46% of proforma revenue in FY26, and 24/7 Customer earns all of its revenue from its parent. Among listed companies, FinLit's file holds no top-client share; smaller companies such as We Win, whose profit fell to almost nothing in Jul–Sep 2026, are the most exposed to losing a client.</p><p><b>Sustainability disclosures.</b> Listed companies of size file a business responsibility and sustainability report (BRSR) under SEBI's rules; FinLit does not yet hold those reports, so no emissions or workforce safety figure is given here (see the method).</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 427
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "RBI's November services trade around 31 Dec 2026, the Oct–Dec 2026 results by 14 Feb 2027 and the Union Budget on 1 Feb 2027 will show whether services exports keep growing, from 9.7% in Apr–Oct 2026.",
+   "body_html": "<p>The numbers and dates below will show where the sub-industry is heading. None is a forecast; each is a release FinLit will read when it comes.</p><p><b>Services exports.</b> The Reserve Bank's services trade figures for November 2026 are due around 31 Dec 2026. The question is whether growth stays near the 6.7% of October 2026 and the 9.7% of Apr–Oct 2026.</p><p><b>Results.</b> The Oct–Dec 2026 results are due by 14 Feb 2027. For Firstsource, whether constant-currency growth tracks its FY27 guidance of 10.5–13% and its EBIT margin of 12.25–12.75%; for eClerx, whether its operating margin, 23.9% in Jul–Sep 2026, stops narrowing and how its dollar growth of 10.6% holds; for One Point One, whether revenue holds at ₹175 Cr after its jump.</p><p><b>Policy and money.</b> The Union Budget on 1 Feb 2027 sets taxes and spending. The proposed US HIRE Act is still under review, ICRA noted in March 2026. AGS Health's listing, if its offer goes ahead, would add a large listed company to the group.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>RBI services trade (November 2026)</td><td>demand from abroad for Indian services</td><td>Around 31 Dec 2026</td></tr><tr><td>Oct–Dec 2026 results</td><td>revenue, margins and profit attributable to shareholders</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>taxes and spending</td><td>1 Feb 2027</td></tr><tr><td>Firstsource FY27 guidance (10.5–13% constant currency)</td><td>whether the largest company keeps its growth</td><td>With each quarter's results</td></tr><tr><td>CPI inflation (6.09% in October 2026)</td><td>wage pressure</td><td>Monthly (MoSPI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 167
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Firstsource Solutions, worth ₹<span class=\"lv\" data-lv=\"c:FSL:market_cap:0g\">20,704</span> Cr (prices of 21 Dec 2026), earned ₹233 Cr attributable to shareholders in Jul–Sep 2026; among unlisted players, 24/7 Customer earned ₹591.9 Cr of operating income in FY25.",
+   "body_html": "<p>The 15 largest listed companies by market value on 21 Dec 2026, in order (prices of 21 Dec 2026), then the companies beyond the top 15, then the largest unlisted players. Quarter figures are Jul–Sep 2026 against Jul–Sep 2025 unless stated; ratios are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Where FinLit's file and the filings read for this report do not say what a company does, its snapshot gives only what its figures show. Unlisted players have no share price, so no market value, P/E or return is given for them, and none is added to any listed figure.</p><h3>1. Firstsource Solutions</h3><p>Handles customer and back-office work mainly for US and UK banks, healthcare payers and telecom firms; RPSG Ventures holds 53.66% of it. Worth ₹<span class=\"lv\" data-lv=\"c:FSL:market_cap:0g\">20,704</span> Cr. Revenue rose 22.2% to ₹2,826 Cr, operating profit 25.1% to ₹471 Cr at a 16.7% margin, and net profit attributable to shareholders 29.7% to ₹233 Cr; it had 39,937 staff. FY26 revenue was ₹9,556 Cr. It trades at <span class=\"lv\" data-lv=\"c:FSL:pe_ttm:1\">28.6</span> times earnings and <span class=\"lv\" data-lv=\"c:FSL:pb:2\">4.22</span> times book, with an ROE of 14.85% and debt of 0.4 times equity; the stock <span class=\"lv\" data-lv=\"w:c:FSL:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:FSL:return_1y:2\">13.55</span>% over the year. What stands out: it raised the low end of its FY27 guidance to 10.5–13% in constant currency. <a class=\"kd-lk2\" href=\"/stocks/FSL\">Open the Firstsource Solutions company report</a>.</p><h3>2. eClerx Services</h3><p>Does data, analytics and operations work for financial and technology clients. Worth ₹<span class=\"lv\" data-lv=\"c:ECLERX:market_cap:0g\">14,724</span> Cr. Revenue rose 18.3% to ₹1,189 Cr, or 10.6% in dollars to $127.7 million, but its operating margin narrowed to 23.9% from 27.0% and net profit attributable to shareholders fell 1.5% to ₹180 Cr. FY26 revenue was ₹4,117 Cr and profit ₹706 Cr, a 17.2% net margin. It trades at <span class=\"lv\" data-lv=\"c:ECLERX:pe_ttm:1\">20.3</span> times earnings, has no debt and an ROE of 24.91% and ROCE of 29.5%; the stock <span class=\"lv\" data-lv=\"w:c:ECLERX:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:ECLERX:return_1y:2\">29.72</span>% over the year and is <span class=\"lv\" data-lv=\"c:ECLERX:pct_from_high:1\">37.2</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/ECLERX\">Open the eClerx Services company report</a>.</p><h3>3. Fusion CX</h3><p>Worth ₹4,058 Cr, the third largest company here (prices of 21 Dec 2026). FinLit holds no quarterly results for it yet, so it has no P/E on the report's basis and no one-year return; it trades at <span class=\"lv\" data-lv=\"c:FUSIONCX:pb:2\">7.24</span> times book, its sales grew 17.32% a year on average over five years and its profit 61.82%, and it is <span class=\"lv\" data-lv=\"c:FUSIONCX:pct_from_high:2\">10.75</span>% below its 52-week high. Its dividend yield is <span class=\"lv\" data-lv=\"c:FUSIONCX:dividend_yield:2\">0.26</span>%. The fact file does not describe its business, so this snapshot gives what the figures show. <a class=\"kd-lk2\" href=\"/stocks/FUSIONCX\">Open the Fusion CX company report</a>.</p><h3>4. RPSG Ventures</h3><p>A holding company of the RPSG group that is present in business process management through its subsidiary Firstsource Solutions, of which it holds 53.66%, its annual report for 2025-26 says; its other subsidiaries include consumer foods, sports and property businesses. Worth ₹<span class=\"lv\" data-lv=\"c:RPSGVENT:market_cap:0g\">2,863</span> Cr, a value that already includes its Firstsource stake, so the two are never added. FinLit holds no quarterly results for it. It trades at <span class=\"lv\" data-lv=\"c:RPSGVENT:pb:2\">1.04</span> times book, with an ROE of 0.39% and debt of 2.97 times equity; the stock <span class=\"lv\" data-lv=\"w:c:RPSGVENT:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:RPSGVENT:return_1y:1\">14.3</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/RPSGVENT\">Open the RPSG Ventures company report</a>.</p><h3>5. One Point One Solutions</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:ONEPOINT:market_cap:0g\">2,463</span> Cr. Revenue rose 146.9% to ₹175 Cr, operating profit to ₹42 Cr at a 24.0% margin, and net profit attributable to shareholders 87.3% to ₹18 Cr. Its yearly revenue rose from ₹132 Cr in FY22 to ₹313 Cr in FY26. It trades at <span class=\"lv\" data-lv=\"c:ONEPOINT:pe_ttm:1\">45.9</span> times earnings and <span class=\"lv\" data-lv=\"c:ONEPOINT:pb:2\">5.25</span> times book, with an ROE of 11.36% and debt of 0.46 times equity; the stock <span class=\"lv\" data-lv=\"w:c:ONEPOINT:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:ONEPOINT:return_1y:2\">78.85</span>% over the year and is <span class=\"lv\" data-lv=\"c:ONEPOINT:pct_from_high:2\">4.41</span>% below its 52-week high. The fact file does not describe its business beyond these figures. <a class=\"kd-lk2\" href=\"/stocks/ONEPOINT\">Open the One Point One Solutions company report</a>.</p><h3>6. Hinduja Global Solutions</h3><p>Provides customer service outsourcing (the team's notes). Worth ₹<span class=\"lv\" data-lv=\"c:HGS:market_cap:0g\">1,502</span> Cr. FinLit holds no quarterly results for it in this file; the team's notes record revenue down 1.4% and a loss of ₹3 Cr in Jul–Sep 2026. It trades at <span class=\"lv\" data-lv=\"c:HGS:pb:2\">0.18</span> times book, with an ROE of −1.39%, an ROCE of 1.06% and an operating margin of 2.19%; its sales shrank 5.08% a year on average over five years. The stock <span class=\"lv\" data-lv=\"w:c:HGS:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:HGS:return_1y:2\">27.19</span>% over the year; its dividend yield is <span class=\"lv\" data-lv=\"c:HGS:dividend_yield:2\">1.55</span>%. <a class=\"kd-lk2\" href=\"/stocks/HGS\">Open the Hinduja Global Solutions company report</a>.</p><h3>7. Alldigi Tech</h3><p>Provides payroll and process services (the team's notes). Worth ₹<span class=\"lv\" data-lv=\"c:ALLDIGI:market_cap:0g\">1,256</span> Cr. Revenue rose 4.0% to ₹153 Cr, the operating margin widened to 30.2% from 24.4%, and net profit attributable to shareholders rose 50.9% to ₹27 Cr. Its yearly revenue rose from ₹317 Cr in FY22 to ₹599 Cr in FY26. It trades at 13.3 times earnings with an ROE of 37.31%, no debt and a dividend yield of 7.28%, the highest here; the stock rose 0.64% over the year (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/ALLDIGI\">Open the Alldigi Tech company report</a>.</p><h3>8. NSB BPO Solutions</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:544571:market_cap:1\">71.9</span> Cr. FinLit holds no quarterly results for it. It trades at <span class=\"lv\" data-lv=\"c:544571:pb:2\">0.34</span> times book, with an ROE of 6.0%, an operating margin of 9.59% and debt of 0.05 times equity. The stock fell 64.9% over the year, the steepest fall here (prices of 21 Dec 2026), and is 67.86% below its 52-week high. The fact file does not describe its business, so this snapshot gives what the figures show. <a class=\"kd-lk2\" href=\"/stocks/544571\">Open the NSB BPO Solutions company report</a>.</p><h3>9. Kandarp Digi Smart BPO</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:KANDARP:market_cap:1\">68.6</span> Cr. Its yearly revenue rose to ₹40 Cr in FY26 from ₹24 Cr in FY25, with a profit of ₹2 Cr in each year and an operating margin of 9.7% in FY26 against 15.2%. It trades at <span class=\"lv\" data-lv=\"c:KANDARP:pb:2\">3.17</span> times book, with an ROE of 9.87% and debt of 0.2 times equity; the stock <span class=\"lv\" data-lv=\"w:c:KANDARP:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:KANDARP:return_1y:1\">41.6</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/KANDARP\">Open the Kandarp Digi Smart BPO company report</a>.</p><h3>10. We Win</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:WEWIN:market_cap:2\">42.67</span> Cr. Revenue rose 19.1% to ₹25 Cr in Jul–Sep 2026, but its operating margin fell to 2.7% and its profit to almost nothing, from ₹1.8 Cr a year earlier. Its yearly revenue rose from ₹49 Cr in FY23 to ₹94 Cr in FY26. Its P/E is 16.5 on its last four quarters' profit of ₹2.58 Cr; its ROE is 8.05% and its debt 0.52 times equity. The stock <span class=\"lv\" data-lv=\"w:c:WEWIN:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:WEWIN:return_1y:2\">6.37</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/WEWIN\">Open the We Win company report</a>.</p><h3>11. Cadsys (India)</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:CADSYS:market_cap:2\">41.81</span> Cr. It lost money in both years FinLit holds: a loss of ₹37 Cr in FY25 and ₹18 Cr in FY26, on revenue of ₹101 Cr and ₹117 Cr. Its stored debt to equity is negative, meaning its equity is below zero on FinLit's figures, so the ratio is not quoted. It trades at <span class=\"lv\" data-lv=\"c:CADSYS:pb:1\">1.2</span> times book; the stock <span class=\"lv\" data-lv=\"w:c:CADSYS:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:CADSYS:return_1y:2\">6.76</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/CADSYS\">Open the Cadsys (India) company report</a>.</p><h3>12. Informed Technologies India</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:504810:market_cap:2\">35.44</span> Cr. Its business earns very little: revenue was ₹0.2 Cr in Jul–Sep 2026 and it made an operating loss, with a small net loss after other income of ₹0.2 Cr; over the last four quarters it lost ₹0.22 Cr. Its yearly revenue has fallen from ₹3 Cr in FY22 to ₹1 Cr in FY26. It trades at <span class=\"lv\" data-lv=\"c:504810:pb:2\">1.35</span> times book; the stock <span class=\"lv\" data-lv=\"w:c:504810:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:504810:return_1y:2\">1.88</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/504810\">Open the Informed Technologies India company report</a>.</p><h3>13. HRH Next Services</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:HRHNEXT:market_cap:2\">32.35</span> Cr. FinLit holds no quarterly results for it. It trades at <span class=\"lv\" data-lv=\"c:HRHNEXT:pb:2\">0.73</span> times book, with an ROE of 12.39%, an ROCE of 17.47%, an operating margin of 12.91% and debt of 0.25 times equity; its sales grew 9.97% a year on average over five years. The stock <span class=\"lv\" data-lv=\"w:c:HRHNEXT:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:HRHNEXT:return_1y:2\">8.75</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/HRHNEXT\">Open the HRH Next Services company report</a>.</p><h3>14. Platinumone Business Services</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:543352:market_cap:2\">22.15</span> Cr. FinLit holds no quarterly results for it. It trades at <span class=\"lv\" data-lv=\"c:543352:pb:2\">1.14</span> times book, with an ROE of 22.91%, an ROCE of 28.37%, an operating margin of 16.08% and a dividend yield of <span class=\"lv\" data-lv=\"c:543352:dividend_yield:2\">4.29</span>%. The stock <span class=\"lv\" data-lv=\"w:c:543352:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:543352:return_1y:2\">11.39</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/543352\">Open the Platinumone Business Services company report</a>.</p><h3>15. Plada Infotech Services</h3><p>Worth ₹<span class=\"lv\" data-lv=\"c:PLADAINFO:market_cap:2\">11.02</span> Cr. FinLit holds no quarterly results for it. It trades at <span class=\"lv\" data-lv=\"c:PLADAINFO:pb:2\">0.42</span> times book, with an ROE of 8.07%, an operating margin of 6.53% and debt of 0.72 times equity. The stock <span class=\"lv\" data-lv=\"w:c:PLADAINFO:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:PLADAINFO:return_1y:2\">24.41</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/PLADAINFO\">Open the Plada Infotech Services company report</a>.</p><h3>Beyond the top 15</h3><p>Three more listed companies complete the <span class=\"lv\" data-lv=\"a:companies:0\">18</span>. Bnr Udyog is worth ₹<span class=\"lv\" data-lv=\"c:530809:market_cap:1\">9.9</span> Cr, has an operating margin of −40.8% and <span class=\"lv\" data-lv=\"w:c:530809:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:530809:return_1y:2\">21.88</span>% over the year. G-tech Info-training is worth ₹<span class=\"lv\" data-lv=\"c:532139:market_cap:2\">3.94</span> Cr, with revenue of ₹0.1 Cr in Jul–Sep 2026 and a loss over the last four quarters of ₹0.1 Cr; its stored price-to-book is extreme and is not quoted. CES Ltd has no market value in FinLit's data and its results stop at Jan–Mar 2025, when it earned revenue of ₹132 Cr and a profit of ₹4 Cr; it may no longer trade, and FinLit's data does not say why (see the method). <a class=\"kd-lk2\" href=\"/stocks/530809\">Open the Bnr Udyog company report</a>.</p><h3>AGS Health (unlisted)</h3><p>A Chennai-based company that runs revenue cycle management (medical billing, coding and collections) for US healthcare providers, promoted by a Singapore company, BCP Asia II Topco VIII; it has filed its offer document with SEBI for a public offering, and FinLit's listed data does not hold it. Restated revenue from operations rose 70.85% to ₹20,414.20 million in FY26, with EBITDA of ₹7,801.72 million (a 38.22% margin) and a restated profit of ₹2,069.46 million; on a proforma basis revenue was ₹21,643.62 million, up 21.60%, and the year's result a loss of ₹1,410.40 million. It had 15,895 people and 149 customers paying it more than $1 million a year. <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf\">Read its abridged prospectus filed with SEBI (August 2026)</a>.</p><h3>24/7 Customer (unlisted)</h3><p>The Indian arm of the US customer-engagement company [24]7.ai, wholly owned by it, giving voice, chat and email support to its parent's clients in telecom, financial services, retail, technology and travel from Bengaluru, Hyderabad and Shillong with around 5,000 staff. It is paid cost plus 17% under a transfer pricing agreement valid until FY2029. Its operating income fell 4% to ₹591.9 Cr in FY25 from ₹616.7 Cr, its operating margin to 20.0% from 22.0% and its profit after tax to ₹162.7 Cr from ₹183.8 Cr. It had cash of around ₹126 crore in January 2026. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=141640\">Read the ICRA rating rationale of 18 Mar 2026</a>.</p><h3>Datamatics Business Solutions (unlisted)</h3><p>A Mumbai company of the Datamatics group that provides voice and non-voice business outsourcing and is also a registrar and share transfer agent. Lead generation was over 50% of revenue in FY25 and accounting and taxation over 30%; exports were around 90%. Consolidated operating income was ₹184.60 Cr in FY25, against ₹160.92 Cr, and ₹157.86 Cr in the nine months to December 2025; profit after tax was ₹33.00 Cr in FY25 and ₹68.75 Cr in the nine months. It plans about ₹475 crore of capital spending on its Mumbai office. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603120324_Datamatics_Business_Solutions_Limited.pdf\">Read the CareEdge rating rationale of 6 Mar 2026</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1851
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "7 short answers, each with a figure from this report: revenue of the 7 companies with results rose 22.8% in Jul–Sep 2026 and India's services exports 9.7% in Apr–Oct 2026.",
+   "body_html": "<details><summary>How did outsourcing companies do in Jul–Sep 2026?</summary><p>The 7 listed companies with results earned revenue of ₹4,368 Cr, up 22.8%, and net profit attributable to shareholders of ₹458 Cr, up 16.5%. Firstsource's profit rose 29.7% and eClerx's fell 1.5%.</p></details><details><summary>What is Firstsource's guidance?</summary><p>On 29 Oct 2026 it guided FY27 constant-currency revenue growth of 10.5–13%, up from 10–13% at the low end, and an EBIT margin of 12.25–12.75%.</p></details><details><summary>How are India's services exports doing?</summary><p>They were $256.8 billion in Apr–Oct 2026, 9.7% more than a year earlier, and $37.5 billion in October 2026, up 6.7% (RBI, 30 Nov 2026).</p></details><details><summary>Why is there no total market value for the sub-industry here?</summary><p>RPSG Ventures holds 53.66% of Firstsource Solutions, so its ₹<span class=\"lv\" data-lv=\"c:RPSGVENT:market_cap:0g\">2,863</span> Cr value already includes part of Firstsource's ₹<span class=\"lv\" data-lv=\"c:FSL:market_cap:0g\">20,704</span> Cr; adding them would count Firstsource twice. FinLit's overlap list does not name the pair yet, so the report gives each company's value instead.</p></details><details><summary>Which outsourcing companies are not listed?</summary><p>Among those with reported figures: AGS Health, which filed its offer document with SEBI and reported revenue of ₹20,414.20 million in FY26; 24/7 Customer, with operating income of ₹591.9 Cr in FY25; and Datamatics Business Solutions, with ₹184.60 Cr.</p></details><details><summary>Does the rupee matter to these companies?</summary><p>Yes: revenue is mostly in dollars and pounds and costs in rupees. eClerx's revenue grew 18.3% in rupees but 10.6% in dollars in Jul–Sep 2026, so a weaker rupee added to its reported growth.</p></details><details><summary>How are the stocks valued, and how have they done?</summary><p>The median P/E is 24.4 across the 4 companies worth ₹100 Cr or more with four quarters of profit. Of the 6 such companies with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">3</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−6.5</span>%.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 289
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "12 terms, from BPO and KPO to constant currency, attrition and cost-plus, explained in plain English.",
+   "body_html": "<dl><dt>Business process outsourcing (BPO)</dt><dd>Running another company's processes, such as customer service, collections or back-office work, under contract.</dd><dt>Knowledge process outsourcing (KPO)</dt><dd>Outsourcing of more skilled work, such as analytics, research, medical coding or accounting.</dd><dt>Constant currency</dt><dd>Growth measured as if exchange rates had not changed, so currency moves do not flatter or hide it.</dd><dt>Attrition</dt><dd>The share of staff who leave in a year; high attrition raises hiring and training costs.</dd><dt>Captive centre</dt><dd>An Indian unit that does work only for its foreign parent, usually paid its costs plus a fixed margin.</dd><dt>Cost-plus</dt><dd>A pricing method under which a unit is paid its costs plus an agreed percentage margin.</dd><dt>Revenue cycle management</dt><dd>Medical billing, coding and collection of payments for healthcare providers.</dd><dt>EBIT margin</dt><dd>Operating profit after depreciation, before interest and tax, as a share of revenue.</dd><dt>Proforma figures</dt><dd>Figures restated as if acquired businesses had been owned for the whole period.</dd><dt>Offer document</dt><dd>The prospectus a company files with SEBI before selling shares to the public.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after the share belonging to minority holders of subsidiaries; the profit earnings per share is quoted on.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 216
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; services exports from the RBI; unlisted players from an offer document filed with SEBI and ICRA and CareEdge rating rationales.",
+   "body_html": "<ul><li>Company figures are FinLit data for the <span class=\"lv\" data-lv=\"a:companies:0\">18</span> listed companies FinLit's classification table (NSE Indices, July 2023) places in the Business Process Outsourcing (BPO)/ Knowledge Process Outsourcing (KPO) sub-industry of the Commercial Services &amp; Supplies industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. Medians and rose/fell counts cover the 7 companies worth ₹100 Cr or more, each median over those with the figure.</li><li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company here is a bank.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, for every company and for the median (across the 4 companies worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). A dash means FinLit holds no figure or the company lost money over the four quarters.</li><li><b>Counted twice: RPSG Ventures and Firstsource Solutions.</b> RPSG Ventures' annual report for 2025-26 (on its own site, pages 35 and 63) says it 'holds 53.66% stake in Firstsource' and lists Firstsource Solutions Limited as a subsidiary at 53.66%, so its consolidated results and market value include Firstsource's. FinLit's overlap list does not yet name the pair, so this report quotes no total market value, top-five or top-ten share or share of value for the sub-industry. Quarter sums are unaffected: FinLit holds no quarterly results for RPSG Ventures. Counts and medians count companies, not money, and keep both.</li><li>Quarter sums cover the 7 companies with Jul–Sep 2026 results in FinLit's data: Firstsource Solutions, eClerx Services, One Point One Solutions, Alldigi Tech, We Win, Informed Technologies India and G-tech Info-training. No company is listed twice.</li><li><b>A listing that may no longer trade:</b> CES Ltd (BSE 512341) has no market value in FinLit's data and its results stop at Jan–Mar 2025; FinLit's data does not say whether it was merged or delisted, so it is named here and left out of the quarter sums, which hold no results for it.</li><li>Stored figures that are extreme are not quoted: G-tech Info-training's price-to-book and Cadsys (India)'s negative debt to equity.</li><li>The sub-industry has no official split below it (NSE uses one basic industry for it).</li><li>Firstsource's and eClerx's statements, staff, guidance and dollar revenue, Hinduja Global Solutions' quarter, the services exports figures, EV/EBITDA and net debt multiples and the CPI figure are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, the companies' filings and the official bodies named; they cite the companies' results of 28 and 29 Oct 2026 and the RBI's release of 30 Nov 2026.</li><li><b>Unlisted players</b>: figures from AGS Health's offer document filed with SEBI and from published credit rating rationales (ICRA and CareEdge, SEBI-registered rating agencies), each with its period, quote and page in FinLit's checked file. They are reported figures, never estimates; they have no share price, so no market value, P/E or return is given, and they are left out of every listed-only sum and median. AGS Health's figures are in ₹ million, as its document prints them.</li><li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li><li>For the Commercial Services &amp; Supplies industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/services/commercial-services-supplies\">industry report</a>.</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.rpsgventuresltd.com/uploads/annreport/RVL_Annual%20Report_2025-26_F.pdf\">RPSG Ventures, Annual Report 2025-26</a>, filed July 2026: its 53.66% holding in Firstsource Solutions</li><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/commondocs/aug-2026/AGS%20Health%20Limited%20-%20AP_p.pdf\">AGS Health, abridged prospectus filed with SEBI</a>, August 2026</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=141640\">ICRA rating rationale on 24/7 Customer Private Limited</a>, 18 Mar 2026</li><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202603120324_Datamatics_Business_Solutions_Limited.pdf\">CareEdge rating rationale on Datamatics Business Solutions Limited</a>, 6 Mar 2026</li><li>Firstsource Solutions' results (29 Oct 2026), eClerx Services' results (28 Oct 2026) and FinLit's quarterly results data, from filings on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (results to Jul–Sep 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in\">RBI</a>: services trade, October 2026 (released 30 Nov 2026)</li><li>MoSPI (CPI) and the Office of the Economic Adviser (WPI), October 2026, through the team's notes of 11 Dec 2026</li><li>FinLit company data: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No official count or size of India's BPO and KPO market, listed and unlisted, is in FinLit's data, so the listed share of the market cannot be given; it waits for an industry body's figures (NASSCOM) in the fact file.</li><li><b>Unit economics</b>: FinLit's file holds Firstsource's staff count but not revenue or profit per employee or per client as the companies report them, and the report does not work them out; it waits for the companies' own per-unit figures from filings.</li><li><b>Working capital and cash conversion</b>: FinLit's fact file holds no cash-flow statements or receivable days for these companies, so how much of their profit turns into cash is not shown; it waits for cash-flow data from filings.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Government schemes</b>: FinLit's file holds no central government scheme aimed at BPO and KPO companies with official figures; it waits for ministry data on schemes that touch the sub-industry.</li><li><b>Taxes and duties</b>: FinLit's file holds no official figure on the GST and other taxes that apply to outsourcing services and their exports; it waits for GST Council, CBIC and Budget data.</li><li><b>Sustainability and ESG disclosures</b>: The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and workforce figures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet, so a per-company table of headcount and order book for five quarters cannot be shown; the headcount and attrition figures FinLit holds are in the text and the KPI table of the balance sheet section.</li><li><b>Raw materials and input costs</b>: a services business buys no raw materials; its main cost is people (under energy, labour and logistics)</li><li><b>Capacity and its use</b>: a services business has no plant capacity; its capacity is its people (headcount and utilisation in the KPIs)</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1121
+  }
+ ]
+}
