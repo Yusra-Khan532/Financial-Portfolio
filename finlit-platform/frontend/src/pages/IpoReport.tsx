@@ -4,6 +4,8 @@
 import type { ReactNode } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { PageHeader } from "../components/PageHeader";
+import { useKeptText } from "../components/KeptText";
+import { RetryButton } from "../components/LoadState";
 import { DealsSinceListing } from "../components/ipo/DealsSinceListing";
 import { BookBars, DemandBars, Financials, GmpLine, Reservation } from "../components/ipo/ReportCharts";
 import { MINUS, nf } from "../lib/format";
@@ -84,10 +86,14 @@ export function backTo(state: unknown): { to: string; label: string } {
 export function IpoReportPage() {
   const id = Number(useParams().id);
   const back = backTo(useLocation().state);
-  const { data: r, isLoading, isError } = useIpoRecord(id);
-  useDocTitle(r ? `${r.name} IPO` : "IPO report", r ? `${r.name} IPO: issue price, subscription by category, reservation, timetable, listing and offer documents.` : "IPO report");
+  const q = useIpoRecord(id), { data: r, isLoading, isError, error } = q;
+  const kept = useKeptText(q, "this IPO");   // task #922: the server's own text until the data is in
+  useDocTitle(r ? `${r.name} IPO` : kept.title ?? "IPO report", r ? `${r.name} IPO: issue price, subscription by category, reservation, timetable, listing and offer documents.` : "IPO report");
+  if (kept.view) return kept.view;
   if (isLoading) return <div className="wrap ir"><div className="skeleton" style={{ height: 520 }} role="status" aria-label="Loading the IPO report" /></div>;
-  if (isError || !r) return <div className="wrap ir"><div className="card ir-none"><b>This IPO is not in our records.</b><p><Link to="/ipo?view=all">See every IPO since 2020</Link></p></div></div>;
+  // task #922: only a 404 says we have no such IPO; a busy or failed server says so instead
+  if (isError && error.status !== 404) return <div className="wrap ir"><div className="card ir-none"><b>This IPO could not be loaded just now.</b><p><RetryButton retry={() => q.refetch()} /></p><p><Link to="/ipo?view=all">See every IPO since 2020</Link></p></div></div>;
+  if (!r) return <div className="wrap ir"><div className="card ir-none"><b>This IPO is not in our records.</b><p><Link to="/ipo?view=all">See every IPO since 2020</Link></p></div></div>;
   const d = r.detail, i = d?.issue, today = new Date().toISOString().slice(0, 10);
   const docs = d ? ([["Draft red herring prospectus (DRHP)", d.documents.drhp], ["Red herring prospectus (RHP)", d.documents.rhp], ["Prospectus", d.documents.prospectus], ["Anchor investor list", d.documents.anchorList]] as const).filter(([, u]) => !!u) : [];
   const year = yearOf(r);        // task #921 (PR D): the list of its year, as in the server's breadcrumb

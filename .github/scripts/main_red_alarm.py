@@ -12,6 +12,12 @@ Runs finish out of order, so a failure is not reported when a newer main run has
 main run has failed. Only the repository's own GITHUB_TOKEN is used (issues: write, actions: read); no other secret.
 
     python3 .github/scripts/main_red_alarm.py            # in the workflow: reads GITHUB_EVENT_PATH, GITHUB_REPOSITORY, GH_TOKEN
+    python3 .github/scripts/main_red_alarm.py --early --shard N --log FILE   # from a failing backend shard on main, at once
+
+Early (22 Dec 2026): the alarm above runs only when the whole Platform CI run has finished and then waits for a runner of its own, up to two hours
+when the shared runners are backed up, so main stayed red for hours before anyone knew. A failing backend shard on main now reports its own failing
+tests the moment its tests end, from the runner it already holds: it opens the "main-red" issue (or adds its tests to the open one), unless a
+newer main run has already passed. The end-of-run alarm still updates the issue with every failing test, and closes it when main is green.
 """
 from __future__ import annotations
 
@@ -125,5 +131,53 @@ def main(gh: Callable[..., Any] = _gh) -> int:
     return 0
 
 
+
+def early(tests: List[str], shard: str, gh: Callable[..., Any] = _gh, env: Optional[Dict[str, str]] = None) -> str:
+    """Report a failing shard's tests at once (see the module notes). Returns what it did: "newer-green", "opened", "added" or "known"."""
+    env = dict(os.environ if env is None else env)
+    repo, run_id = env["GITHUB_REPOSITORY"], env["GITHUB_RUN_ID"]
+    run = gh([f"repos/{repo}/actions/runs/{run_id}"])
+    if run.get("head_branch") != "main" or run.get("event") != "push":
+        return "not-main"
+    later = gh([f"repos/{repo}/actions/workflows/{run['workflow_id']}/runs?branch=main&event=push&status=completed&per_page=30"])["workflow_runs"]
+    if any(r["created_at"] > run["created_at"] and r["id"] != run["id"] and r.get("conclusion") == "success" for r in later):
+        return "newer-green"                       # main is already green again: nothing to raise
+    job = f"backend shard {shard}"
+    open_issues = gh([f"repos/{repo}/issues?labels={LABEL}&state=open&per_page=10"])
+    if open_issues:
+        issue = open_issues[0]
+        new = [t for t in tests if t not in (issue.get("body") or "")]
+        if not new and tests:
+            return "known"
+        listed = "\n".join(f"- `{t}`" for t in (new or tests)[:MAX_LISTED]) or f"(no pytest FAILED line; see {job})"
+        gh([f"repos/{repo}/issues/{issue['number']}/comments", "-X", "POST"],
+           {"body": f"{job} failed on `main` at {run['head_sha'][:12]} ({run['html_url']}), reported as soon as it ended:\n\n{listed}"})
+        return "added"
+    try:
+        gh([f"repos/{repo}/labels", "-X", "POST"], {"name": LABEL, "color": "b60205", "description": "Platform CI is failing on main"})
+    except subprocess.CalledProcessError:
+        pass                                        # the label is already there
+    body = body_for(tests, [job], run) + (f"\n\nReported by {job} as soon as its tests ended; the full list follows when the run finishes.")
+    gh([f"repos/{repo}/issues", "-X", "POST"], {"title": title_for(tests, [job]), "body": body, "labels": [LABEL]})
+    # two shards failing in the same seconds may each open one: keep the oldest, close the others as its duplicates
+    now_open = sorted(gh([f"repos/{repo}/issues?labels={LABEL}&state=open&per_page=10"]), key=lambda i: i["number"])
+    for extra in now_open[1:]:
+        gh([f"repos/{repo}/issues/{extra['number']}/comments", "-X", "POST"], {"body": f"Same failure as #{now_open[0]['number']}; closed as its duplicate."})
+        gh([f"repos/{repo}/issues/{extra['number']}", "-X", "PATCH"], {"state": "closed", "state_reason": "not_planned"})
+    return "opened"
+
+
+def cli(argv: List[str]) -> int:
+    if argv[:1] == ["--early"]:
+        args = dict(zip(argv[1::2], argv[2::2]))
+        try:
+            text = open(args["--log"], encoding="utf-8", errors="replace").read()
+        except OSError:
+            text = ""
+        print(f"early report: {early(failing_tests([text]), args.get('--shard', '?'))}")
+        return 0
+    return main()
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(cli(sys.argv[1:]))
