@@ -22,6 +22,32 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 22 Dec 2026, 16:50 UTC (22:20 IST): changes since 13:50 (read first)
+
+- **Merged: trains 6 and 7 (53 PRs today in trains 1-7).** Train 6 (15:55Z, #2210 lane 3): #2225 #2218 #2219 #2212 #2189 #2227 #2072 #2187 #2069 #2070. Train 7 (16:21Z, #2203 lane 2): #2165 #2176 #2193 #2079. Train 8 (#2224 lane 4: #2211 #2197 #2183 #2230 #2083 #2071 #2077) waits on its last check. Train 9 (#2190 lane 1, head a22167f, stacked on train 8): #2213 #2198 #2222 #2074 #2231 #2233 #2097 #2240 (#2235 and #2188 skipped for conflicts; their owners merge main after train 8). Train 10 plan: #2271, #2155, #2160, #2235, #2188, #2192, then the rest of knownqueue.
+- **#2165 revert trap, the recipe that worked (train 7):** train 2's revert c28df36 is in the lineage, and `git revert c28df36` conflicts. Instead merge #2165 at its sha (it conflicts in platform-ci.yml only), then `git checkout <#2165 sha> -- .github/workflows/codeql.yml .github/workflows/platform-ci.yml .github/workflows/platform-frontend.yml .github/workflows/platform-security.yml finlit-platform/backend/tests/test_ci_draft_gate.py` and commit. Verify the diff against the #2165 sha is empty for those five files.
+- **LESSON (my mistake, 14:10Z): never cancel a run of a deploy candidate.** auto-deploy deploys the newest commit whose EVERY push-event run finished success/skipped/neutral (CI_IGNORE=platform-image only), so codeql counts and cancelled counts as red. Clearing superseded queued main runs, I cancelled cd3b24f7's queued codeql; live then waited until a re-run finished (~15:45Z) and deployed at 16:41Z. trainmerge.sh now skips the runs of any commit whose Platform CI is running or green. Also: the deploy window is AUTO_DEPLOY_LOOKBACK 20 (up to _MAX 60 first-parent commits above the deployed one, 12 GitHub asks per check, oldest first, final reds kept). Trains add commits fast; a train's last commit is the one that turns green, so keep at least one green commit within 60 of live.
+- **Live:** cd3b24f since 16:41Z (trains 1-3: #2167 #2147 #2164 #2168 #2163 #2130 #2106 #2161 #2173 #2175 #2177 #2170 #2179 #2121 #2055 #2084 #2062 #2059 #2103 #2101 #2068 #2120 #2139 #2095 #2154 #2146). Sessions were told to run their live proofs.
+- **Jobs move bug (C2, #2271, urgent):** the jobs container stays on fdb1437 because deploy_gate counts jobs QUEUED to run alone as running (alone_names), and on this host one is almost always queued (market-mood every 30 min), so every move drains to its hard bound (295 min; ~17:39Z today). The fix names only jobs running alone; merges after #2213.
+- **FinEdge after 26 Dec (RESULTS-READER, C2): docs/finlit-ai/FINEDGE-AFTER-26-DEC.md (#2253).** 18 FinEdge-only series; 7 breakers. Fixes open:
+  - #2257, CRITICAL, on main by 24 Dec 12:00 IST: the safety net starts when FinEdge goes dark in any form (12 bad in a row over 2 min, then 3 probes); it clears by itself and shows in Console; a rebuild never overwrites a stored report with less.
+  - #2260: ingest price never older than stored.
+  - #2261: premium serves the last kept copy with its date; Redis cap 8 MB, worst case under 9 MB of 256 MB.
+  - #2264: durable kept copy, migration 336, after #2261.
+  - #2252: shareholding "provider figures as of 26 Dec 2026" when a quarter is due and missing.
+  - #2262: Reg 33 results due-and-missing mark, after #2252.
+  - #2254 (C2): calendars count "source ended" as a skip.
+  - #2256 (C2): read-only core-capture count script.
+  - #2259 (C2): split/bonus "not adjusted" note.
+  - Deadlines: the shareholding source (exchange Reg 31 XBRL, after the #2174 probe) must be live by ~21 Jan 2027. The FinEdge refresh pass needs ~65 of the 98 h left at 2,576/h; it ran 6 h today, so #2155, #2160 and #2213 lead the trains.
+- **Quality probes:**
+  - B3 #2265: 705 wrong-subject questions over 9 sectors, 198 false matches to 0, plus NBFC filed D/E from the KPI registry.
+  - OWN-AI #2268: a no-outside-key launch proof over every member path. It found the "1966 world cup" off-topic serve; B7's fix is #2270, which must grow to a ~200+200 probe with 0 off-topic shown before it merges.
+  - CI-speed #2251, #2255, #2267, #2269: wall-clock tests moved to events or CPU time, no limit raised, 2 never-failing tests fixed. The template DB run had 4,110 passed and 0 failed at 4,112 of 6,428; the first 214 files are being redone on one pinned sha.
+- **Migrations:** 336 RESULTS-READER (premium_kept). Next free: 337.
+- **Workspace:** #924 created for data-even's 17 extra reports (ranks 246-263; rank 262 left blank for lack of stored data).
+- **Owner, optional read-only checks:** the website may be killed by its 500 MiB limit (MEM: median 756 MB RAM+swap, restarts at 07:13, 10:01 and 11:30 UTC that match no deploy): `sudo dmesg -T | grep -iE 'killed process|oom' | tail -20` and `docker inspect finlit-app-1 --format '{{.State.OOMKilled}} {{.RestartCount}} {{.State.StartedAt}}'`. If live stalls again: `bash /opt/finlit/src/finlit-platform/deploy/aws/auto-deploy.sh status`.
+
 ## 22 Dec 2026, 13:50 UTC (19:20 IST): changes since 08:50 (read first)
 
 - **39 PRs merged through trains today**: train 1 (10) and train 2 (9) at 12:22-12:23, train 3 (5) at 12:36, train 4 (7) at 12:55, train 5 (8) at 13:47. Train 6 (PR #2210, 10 PRs) is in CI; train 7 is built when its PRs are green (#2165 draft gate, #2176 FinLit AI for paid members, #2211, #2197, #2213, #2198, #2222, #2183, #2231, #2233, #2185, #2230, #2235).
