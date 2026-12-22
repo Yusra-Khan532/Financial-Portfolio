@@ -24,6 +24,7 @@ import { capFirst } from "../lib/dots";
 import { GlobalLinksSlot } from "../components/world/GlobalLinksSlot";
 import "../styles/etf656.css";   // task #656: numbered parts, the section strip, the header with its chart
 import { PageTour } from "../components/PageTour";
+import { useKeptText } from "../components/KeptText";
 import { ETF_TOUR, etfTourInset } from "./tour";   // task #656: the ETF page tour
 
 const isRange = (v: string | null): v is RangeKey => !!v && (RANGES as readonly string[]).includes(v);
@@ -34,8 +35,9 @@ export function EtfDetailPage() {
   const [sp, setSp] = useSearchParams();
   const rangeParam = sp.get("range")?.toUpperCase() ?? null;
   const range: RangeKey = isRange(rangeParam) ? rangeParam : "1Y";
-  const { data, isLoading, isError, error, refetch } = useEtf(sym, range);
-  useDocTitle(data ? `${displayName(data.name)} (${data.symbol})` : `${sym} ETF`, data ? `${displayName(data.name)}: price, returns and risk. Information only, not investment advice.` : undefined);
+  const eq = useEtf(sym, range), { data, isLoading, isError, error, refetch } = eq;
+  const kept = useKeptText(eq, "this ETF");   // task #922: the server's own text until the data is in
+  useDocTitle(data ? `${displayName(data.name)} (${data.symbol})` : kept.title ?? `${sym} ETF`, data ? `${displayName(data.name)}: price, returns and risk. Information only, not investment advice.` : undefined);
   const tray = useTray();
   const tq = useEtfTracking(sym);   // task #134: the index it follows, tracking and the others on that index
   const aq = useAumWatch(data?.isin ?? "", !!data?.isin);   // task #656: whether the AUM watch part shows (the same query as the panel)
@@ -46,6 +48,7 @@ export function EtfDetailPage() {
   if (isError && (error as { status?: number }).status === 404) {
     return <div className="wrap etf-page"><div className="etf-state"><h2>We do not have an ETF with the symbol {sym}</h2><p>Check the spelling, or search the full list.</p><Link className="btn primary" to="/etfs">All ETFs</Link></div></div>;
   }
+  if (kept.view) return kept.view;
   if (isError && !data) return <div className="wrap etf-page"><ErrorState what="This ETF" onRetry={() => refetch()} /></div>;
   if (isLoading || !data) return <div className="wrap etf-page"><Skeleton rows={6} /></div>;
   const d = data;
