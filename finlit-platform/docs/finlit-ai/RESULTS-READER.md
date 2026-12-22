@@ -264,6 +264,26 @@ Measured on 22 Dec 2026 (tests/test_results_cf_923.py, fixtures from techmahindr
 The September filings give half-year cash flows; the store holds yearly ones, so the comparison with stored history comes with the March
 filings (FY columns).
 
+## Balance sheet and cash flow in the store: `backend/finlit/resultsread/statements.py` (step 5)
+
+- **Kept.** The job `results-reader` reads each filing with all three readers (the version recorded per document is
+  `results-pl-…+results-bs-1+results-cf-1`, so a new version of any one reads the kept filings again). Every balance sheet and cash flow
+  column is a row of `filing_statement_rows` with statement `bs` or `cf` and role current (the filing's own period), comparative, or
+  restated (a comparative the filing's notes say was restated). Migration 333 allows these (widened before it was first applied). A held
+  current row is never displaced by a comparative or restated one, a comparative never by an older filing's; rows are never updated in place.
+- **Merged** at every report build, after the quarters (`worker._build_sections`): into the yearly tables (`bs_annual`, `cf_annual`), only
+  31 March columns (cash flows only of kind FY: a half year's cash flow is kept, never shown as a year). A year the provider lacks, or shows
+  blank as a copy of another year (#907), is filled whole; a year the provider holds is never changed; a restated column never fills a year.
+- **One basis per series** (the coordinator, 22 Dec 2026). Before a filed year joins the provider's years, the provider's borrowings are
+  compared, on a year both hold, with the filing's own borrowings and with borrowings plus lease liabilities. The filled years then use that
+  basis: with leases (`borrowingsFiling` keeps the filing's own figure beside), the filing's own, or, when no year settles it and the filing
+  has leases, borrowings left blank. Net debt and debt to equity therefore never move because a definition changed. The summary's
+  `dataQuality.filingYears` names, per statement, the years filled or replaced, the basis and its definition in words, and after 26 Dec the
+  years still from the provider ("provider figures as of 26 Dec 2026").
+- Measured on 22 Dec 2026 (tests/test_results_statements_923.py): Tech Mahindra's FY26 copy replaced from its September filing shows
+  borrowings of 2,186.2 crore (the series' basis, with leases), the filing's own 69.6 crore beside; Adani's restated March column fills
+  nothing. The job reads 120 filings in 12.6 s at a peak of 72.7 MB (65.1 MB for the worker's imports).
+
 ## Build order (approved 22 Dec 2026)
 
 1. 23 Dec: reader v1 (this file), PR 1.

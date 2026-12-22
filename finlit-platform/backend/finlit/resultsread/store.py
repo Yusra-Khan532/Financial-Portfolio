@@ -19,12 +19,16 @@ import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from . import bs as BS
+from . import cf as CF
 from . import pl as PL
 from . import proof
 
 log = logging.getLogger("finlit.resultsread")
 
 JOB = "results-reader"
+# the version a document is read by: the three readers together, so a new version of any one reads the kept filings again
+JOB_READER = f"{PL.READER}+{BS.READER}+{CF.READER}"
 KIND = "Results filing"
 STATEMENT = "pl_quarterly"
 PENDING = ("FROM document_pages d LEFT JOIN filing_statement_reads r ON r.link = d.link "
@@ -219,14 +223,15 @@ async def _sections(store: Any, symbol: str) -> Dict[str, Optional[Dict[str, Any
 
 async def has_work(store: Any) -> bool:
     async with store.pool.acquire() as conn:
-        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", KIND, PL.READER))   # nosec B608 - a constant fragment
+        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", KIND, JOB_READER))   # nosec B608 - a constant fragment
 
 
 async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int = 10) -> Dict[str, Any]:
     """Read the kept results filings not read by this reader version, newest first, `batch` at a time, until `limit` or the time budget.
     Resumable: a document read is recorded and not read again by the same reader version."""
     started = time.monotonic()
-    res: Dict[str, Any] = {"status": "ok", "reader": PL.READER, "read": 0, "withRows": 0, "rows": 0, "added": 0, "changes": 0, "kept": 0,
+    from . import statements as YS           # here, not at the top: statements imports this module
+    res: Dict[str, Any] = {"status": "ok", "reader": JOB_READER, "yearRows": 0, "read": 0, "withRows": 0, "rows": 0, "added": 0, "changes": 0, "kept": 0,
                            "dropped": 0, "failed": 0, "companies": 0}
     touched: set = set()
     done = 0
@@ -236,7 +241,7 @@ async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int
             break
         async with store.pool.acquire() as conn:
             todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} "   # nosec B608 - a constant fragment
-                                    "ORDER BY d.filed DESC NULLS LAST, d.link LIMIT $3", KIND, PL.READER, min(batch, limit - done))
+                                    "ORDER BY d.filed DESC NULLS LAST, d.link LIMIT $3", KIND, JOB_READER, min(batch, limit - done))
         if not todo:
             break
         for t in todo:
@@ -250,11 +255,19 @@ async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int
                 if isinstance(pages, str):
                     pages = json.loads(pages)
                 tables = PL.read(pages or [])
+                bst, cft = BS.read(pages or []), CF.read(pages or [])
                 pages = None
-                kept = sum(x["counts"]["kept"] for x in tables)
-                dropped = sum(x["counts"]["dropped"] for x in tables)
-                why = _not_read(tables)
+                kept = sum(x["counts"]["kept"] for x in tables + bst + cft)
+                dropped = sum(x["counts"]["dropped"] for x in tables + bst + cft)
+                why = _not_read(tables + bst + cft)
                 rows, changes = plan(tables, await _sections(store, sym)) if tables and sym else ([], [])
+                yrows = YS.plan(bst, cft) if sym else []
+                if yrows:
+                    async with store.pool.acquire() as conn:
+                        async with conn.transaction():
+                            res["yearRows"] += await YS.keep(conn, sym, t["link"], t["filed"], yrows)
+                    status = "ok"
+                    touched.add(sym)
                 if rows:
                     async with store.pool.acquire() as conn:
                         async with conn.transaction():
@@ -277,7 +290,7 @@ async def run(store: Any, max_minutes: float = 8.0, limit: int = 120, batch: int
                     "INSERT INTO filing_statement_reads (link, symbol, reader, status, kept, dropped, not_read, read_at) "
                     "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, now()) ON CONFLICT (link) DO UPDATE SET symbol = EXCLUDED.symbol, "
                     "reader = EXCLUDED.reader, status = EXCLUDED.status, kept = EXCLUDED.kept, dropped = EXCLUDED.dropped, "
-                    "not_read = EXCLUDED.not_read, read_at = now()", t["link"], sym, PL.READER, status, kept, dropped, json.dumps(why))
+                    "not_read = EXCLUDED.not_read, read_at = now()", t["link"], sym, JOB_READER, status, kept, dropped, json.dumps(why))
     res["companies"] = len(touched)
     res["touched"] = sorted(touched)[:200]
     res["peakMb"] = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0, 1)
