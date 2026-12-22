@@ -13,7 +13,8 @@ def test_timken_copied_quarter_and_welspun_near_copy_and_tntele_unit_years_are_l
     q = ["Jun 2024", "Sep 2024", "Dec 2024", "Mar 2025", "Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026"]
     rev = [780.0, 790.0, 800.0, 1089.83, 820.0, 830.0, 840.0, 1089.83]
     timken_q = _t("quarterly", q, {"revenue": rev, "expenses": [r * 0.8 for r in rev], "operating_profit": [r * 0.2 for r in rev],
-                                   "net_profit": [r * 0.14 for r in rev], "tax": [r * 0.05 for r in rev]},
+                                   "net_profit": [r * 0.14 for r in rev], "tax": [r * 0.05 for r in rev],
+                                   "profit_before_tax": [r * 0.19 for r in rev]},   # six lines: the copy rule's least (duplicates.COPY_MIN_EQUAL)
                   ["2024-06-30", "2024-09-30", "2024-12-31", "2025-03-31", "2025-06-30", "2025-09-30", "2025-12-31", "2026-03-31"])
     welent_bs = _t("yearly", ["FY21", "FY22", "FY23", "FY24"], {
         "equity_capital": [148.86, 149.78, 149.78, 136.51], "reserves": [1535.62, 1641.3, 1641.3, 2186.86],
