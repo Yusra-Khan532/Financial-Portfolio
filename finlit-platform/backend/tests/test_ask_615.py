@@ -130,6 +130,32 @@ async def test_a_kept_document_is_searchable_by_keyword_at_once(store):
 
 
 @pg
+async def test_equal_scores_list_in_reading_order_wherever_postgres_stored_the_rows(store, monkeypatch):
+    # The flake of the test above (OWN-AI, 22 Dec 2026): "GNPA ratio" finds page 2 (GNPA) and page 3 (ratio), each word on one page, so both
+    # score the same; their order was Postgres's physical order of the rows, which follows where the free space of earlier deletes lets
+    # them land (autovacuum's timing). Rows stored in the opposite order (the later page first, as reused space can place them) must list
+    # the same: equal scores in reading order, page 2 first, every assertion of the test above kept.
+    real = DP.index_document
+
+    async def stored_backwards(conn, link, symbol, kind, filed, pages):
+        rows = DP.split(pages)
+        async with conn.transaction():
+            await conn.execute("DELETE FROM doc_passages WHERE link = $1", link)
+            for p, n, t in reversed(rows):                       # the later page's row stored first, so it comes first in a scan
+                await conn.execute("INSERT INTO doc_passages (link, symbol, kind, filed, page, part, text) VALUES ($1, $2, $3, $4, $5, $6, $7)",
+                                   link, (symbol or "").upper(), kind, filed, p, n, t)
+            await conn.execute("UPDATE document_pages SET passages_at = now() WHERE link = $1", link)
+        return len(rows)
+
+    monkeypatch.setattr(DP, "index_document", stored_backwards)
+    await test_a_kept_document_is_searchable_by_keyword_at_once(store)
+    async with store.pool.acquire() as conn:                    # the injection took effect: page 3's row is ahead of page 2's in the table
+        order = [r["page"] for r in await conn.fetch("SELECT page FROM doc_passages WHERE link = 'https://test615/hdfc-q2' ORDER BY ctid")]
+    assert order == [3, 2, 1]
+    monkeypatch.setattr(DP, "index_document", real)
+
+
+@pg
 async def test_documents_kept_before_get_their_passages_from_the_job(store):
     await _clean(store)
     async with store.pool.acquire() as conn:
