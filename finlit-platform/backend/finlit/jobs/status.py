@@ -16,7 +16,7 @@ from .due import JobState, sla_status
 from .pause import KEY as PAUSE_KEY, interpret
 from .registry import JOBS_RULE, Job, build_jobs, disabled_reason
 from .schedule import fmt_ist, ist
-from .resources import WEIGHT_DAYS, WEIGHT_HEADROOM, WEIGHT_PERCENTILE, WEIGHT_RUNS, WEIGHTS_KEY, WEIGHTS_REFRESH_S, calibrate, recent_peaks
+from .resources import WEIGHT_DAYS, WEIGHT_HEADROOM, WEIGHT_PERCENTILE, WEIGHT_RUNS, WEIGHTS_KEY, WEIGHTS_REFRESH_S, calibrate, recent_durations, recent_peaks, runtime_s
 from .signals import BEAT_KEY, CANARY_KEY, FRESH_KEY
 from .alerts import HEARTBEAT_STALE_S
 
@@ -193,6 +193,17 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
         if w:
             r.update(w)
     out["memoryGate"] = {k: v for k, v in gate.items() if k != "jobs"}
+    # 22 Dec 2026 (for #899, the coordinator: rank the waiting jobs by memory x run time, for the offload choice): each job's p95 run time over its
+    # recent good runs (the same runs the gate reads: WEIGHT_RUNS in WEIGHT_DAYS), in minutes, and how many runs it rests on; null under 3 runs
+    try:
+        durations = await recent_durations(store.pool)
+    except Exception:   # nosec B110 - the rows simply carry no run time
+        durations = {}
+    for r in rows:
+        d = durations.get(r["name"]) or []
+        p95 = runtime_s(d, headroom=1.0)
+        r["runP95Min"] = round(p95 / 60, 1) if p95 is not None else None
+        r["runsTimed"] = len(d)
     try:   # Global Desk Part 24: each offloaded task is a row like any other (class "offload"), from the run ledger; a failed read only leaves them out
         from ..world.offload.ledger import status_rows
         rows += await status_rows(store.pool, now)
