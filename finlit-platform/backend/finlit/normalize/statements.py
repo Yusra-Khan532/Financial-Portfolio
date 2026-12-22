@@ -11,6 +11,7 @@ from __future__ import annotations
 import logging
 from typing import Any, Callable, Dict, List, Optional
 
+from . import duplicates
 from .common import crore, fiscal_year_label, parse_date, quarter_label, rnd, sum_present, to_number
 
 Row = Dict[str, Any]
@@ -41,16 +42,81 @@ def _ordered(rows: List[Row]) -> List[Row]:
     return [keyed[k] for k in sorted(keyed)]
 
 
-def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optional[float]]], limit: int) -> dict:
-    ordered = _ordered(rows)[-limit:]
+YEAR_GAP_DAYS = 548    # about 18 months: a moved year end (Siemens: six months; Gillette: nine) is not a gap; a missing year is
+
+
+def unbroken(ordered: List[Row]) -> List[Row]:
+    """Task #789 (found by the odd A3 session, 18 Dec 2026: SG Mart's years run FY19, then FY24 to FY26, the four years between missing): only the
+    latest unbroken run of years, so a table and every growth rate worked out from it (counted back by position: "five years back") never reach
+    across missing years. A run without a gap is unchanged."""
+    ends = [parse_date(r.get("period_end")) or (parse_date(f"{r.get('year')}-03-31") if r.get("year") else None) for r in ordered]
+    start = 0
+    for i in range(1, len(ends)):
+        if ends[i] and ends[i - 1] and (ends[i] - ends[i - 1]).days > YEAR_GAP_DAYS:
+            start = i
+    return ordered[start:]
+
+
+def unique_years(labels: List[Optional[str]], ends: List[Any]) -> List[Optional[str]]:
+    """Task #789 (point 2): a year label names the April-March year the period ends in, so a company that moved its year end has two periods with
+    one label (Siemens: the year to 30 Sep 2025 and the period to 31 Mar 2026 were both "FY26") and anything keyed by the label kept only one.
+    Only then, each year under the old year end is named by the year it ended in, as the company names it (Sep 2025 -> FY25); the latest year end
+    keeps the usual label. A table without a repeated label is unchanged. The ratio history takes the same names (year_label_map)."""
+    named = [x for x in labels if x]
+    if len(set(named)) == len(named) or not ends or not ends[-1]:
+        return labels
+    month = ends[-1].month
+    out = [f"FY{e.year % 100:02d}" if (e and e.month != month and e.month > 3) else lab for lab, e in zip(labels, ends)]
+    named = [x for x in out if x]
+    return out if len(set(named)) == len(named) else labels
+
+
+def year_label_map(table: dict) -> Dict[str, str]:
+    """{'2025-09': 'FY25', ...}: each yearly period's end month and its label, so a yearly ratio row of the same year end gets the same name."""
+    out: Dict[str, str] = {}
+    for lab, end in zip(table.get("periods") or [], table.get("periodEnds") or []):
+        d = parse_date(end) if end else None
+        if d and lab:
+            out[f"{d.year:04d}-{d.month:02d}"] = lab
+    return out
+
+
+def _copied_rows(every: List[Row], fields: Dict[str, Callable[[Row], Optional[float]]], kind: Optional[str]) -> Dict[int, Row]:
+    """Task #907: {id(row): the earlier row it copies} over ALL the company's periods of this table (not only the ones shown, so a copy of a period
+    just outside the window is still found). The rule and its reasons are in normalize/duplicates.py: the later period of an equal pair is the copy."""
+    if not kind:
+        return {}
+    lines = [k for k in duplicates.LINES[kind] if k in fields]
+    sigs = [duplicates.signature({k: fields[k](r) for k in lines}, kind) for r in every]
+    return {id(every[j]): every[i] for j, i in duplicates.copies(sigs).items()}
+
+
+def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optional[float]]], limit: int, kind: Optional[str] = None) -> dict:
+    every = _ordered(rows)
+    copied = _copied_rows(every, fields, kind)
+    ordered = every[-limit:]
+    if period != "quarterly":
+        ordered = unbroken(ordered)
     label = (lambda r: quarter_label(r.get("period_end"))) if period == "quarterly" else (lambda r: fiscal_year_label(r.get("period_end"), r.get("year")))
+    labels = [label(r) for r in ordered]
+    if period != "quarterly":
+        labels = unique_years(labels, [parse_date(r.get("period_end")) for r in ordered])
     table = {
         "unit": "Cr",
         "period": period,
-        "periods": [label(r) for r in ordered],
+        "periods": labels,
         "periodEnds": [str(parse_date(r.get("period_end")) or "") or None for r in ordered],
         "rows": {key: [fn(r) for r in ordered] for key, fn in fields.items()},
     }
+    if any(id(r) in copied for r in ordered):   # task #907: each copied period shown blank, with its reason; the raw rows are left as they are
+        shown = {id(r): lab for r, lab in zip(ordered, labels)}
+        found = {}
+        for i, r in enumerate(ordered):
+            orig = copied.get(id(r))
+            if orig is not None:
+                found[i] = (shown.get(id(orig)) or label(orig), str(parse_date(orig.get("period_end")) or "") or None)
+        table = duplicates.blank_columns(table, found)
+        log.warning("%s %s: %s", period, kind, "; ".join(duplicates.describe(table["blanked"])))
     # Drop rows that are entirely empty or zero (FinEdge sends many structural zeros).
     table["rows"] = {k: v for k, v in table["rows"].items() if any(x not in (None, 0) for x in v)}
     return table
@@ -122,8 +188,19 @@ def _operating_profit(r: Row) -> Optional[float]:
         return crore(income - cost) if income is not None and cost is not None else None
     if revenue is None or expenses is None:
         return None
-    operating_expenses = expenses - (to_number(r.get("financeCosts")) or 0) - (to_number(r.get("depreciationAndAmortisation")) or 0)
+    # task #789 (found by the odd A3 session, 18 Dec 2026): a lender's interest cost is the cost of its business, not a financing choice, so an
+    # NBFC's operating profit is struck after it, as a bank's already is (expenditureExcludingProvisions above). Adding it back made Power Finance
+    # Corporation's operating margin 97% and Bajaj Finance's 68%; after interest they are 37% and 33% (FY26, measured on their stored results).
+    finance = 0 if lender_row(r) else (to_number(r.get("financeCosts")) or 0)
+    operating_expenses = expenses - finance - (to_number(r.get("depreciationAndAmortisation")) or 0)
     return crore(revenue - operating_expenses)
+
+
+def lender_row(r: Row) -> bool:
+    """One year's or quarter's results of a lender (a bank or an NBFC): its income is mostly interest earned (the test is_bank applies)."""
+    interest = to_number(r.get("interestEarned")) or 0
+    base = max(to_number(r.get("revenueFromOperations")) or 0, to_number(r.get("income")) or 0)
+    return interest > 0 and (not to_number(r.get("revenueFromOperations")) or interest >= 0.5 * base)
 
 
 PL_FIELDS = {
@@ -145,12 +222,14 @@ PL_FIELDS = {
 
 
 def profit_and_loss(rows: List[Row], period: str = "yearly", limit: Optional[int] = None) -> dict:
-    table = with_continuing(_table(rows, period, PL_FIELDS, limit or (10 if period == "yearly" else 12)))
+    table = with_continuing(_table(rows, period, PL_FIELDS, limit or (10 if period == "yearly" else 12), "pl"))
     ordered = _ordered(rows)[-(limit or (10 if period == "yearly" else 12)):]
     fixed = [table["periods"][i] for i, r in enumerate(ordered) if eps_checked(r)[1]]
     if fixed:   # shown nowhere to users; the quality report and the log carry it
         table["epsSignRepaired"] = fixed
         log.warning("EPS sign taken from net profit for %s", ", ".join(fixed))
+    from . import sanity
+    table = sanity.guard_pl(table)[0]   # task #789: a likely unit slip or a revenue below zero is shown blank with its reason (normalize/sanity.py)
     return table
 
 
@@ -319,7 +398,7 @@ BS_FIELDS = {
 
 
 def balance_sheet(rows: List[Row], period: str = "yearly", limit: Optional[int] = None) -> dict:
-    return _table(rows, period, BS_FIELDS, limit or 10)
+    return _table(rows, period, BS_FIELDS, limit or 10, "bs")
 
 
 # ---------------------------------------------------------------- cash flow
@@ -351,13 +430,20 @@ CF_FIELDS = {
 
 
 def cash_flow(rows: List[Row], period: str = "yearly", limit: Optional[int] = None) -> dict:
-    return _table(rows, period, CF_FIELDS, limit or 10)
+    return _table(rows, period, CF_FIELDS, limit or 10, "cf")
 
 
 # ---------------------------------------------------------------- helpers for analytics
 
 def series(table: dict, key: str) -> List[Optional[float]]:
     return list((table or {}).get("rows", {}).get(key) or [])
+
+
+def last_filled_period(table: dict) -> Optional[str]:
+    """Task #907: the newest period label that is not blanked as a copy of an earlier one (its figures are what 'the latest year' means)."""
+    out = {b.get("period") for b in (table or {}).get("blanked") or [] if isinstance(b, dict)}
+    shown = [p for p in (table or {}).get("periods") or [] if p not in out]
+    return shown[-1] if shown else None
 
 
 def latest(table: dict, key: str) -> Optional[float]:
@@ -368,12 +454,7 @@ def latest(table: dict, key: str) -> Optional[float]:
 def is_bank(pl_rows: List[Row]) -> bool:
     """A lender: a bank, or an NBFC such as Bajaj Finance. Their income is mostly interest earned, their 'debt' is their raw material
     and their working capital, gross margin and asset turnover mean nothing, so those are not shown or scored for them."""
-    for row in _ordered(pl_rows)[-2:]:
-        interest = to_number(row.get("interestEarned")) or 0
-        base = max(to_number(row.get("revenueFromOperations")) or 0, to_number(row.get("income")) or 0)
-        if interest > 0 and (not to_number(row.get("revenueFromOperations")) or interest >= 0.5 * base):
-            return True
-    return False
+    return any(lender_row(row) for row in _ordered(pl_rows)[-2:])
 
 
 def fiscal_year_end_month(table: dict) -> int:

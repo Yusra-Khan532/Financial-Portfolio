@@ -207,7 +207,7 @@ async def test_summaries_errors_withdrawn_answers_and_view_as_write_nothing(app)
     await memory.drain()
     enable(app, FakeClient([], fail=anthropic.APIConnectionError(request=httpx.Request("POST", "https://api.anthropic.com"))))
     r, ev = await asked(m, "What is ROE?")
-    assert ev[-1][0] == "error"
+    assert ev[-1][0] == "done" and ev[-1][1]["engine"] == "finlit-data"      # task #771: answered from FinLit's data, and still nothing kept
     enable(app, FakeClient([{"text": ["You should buy TCS now."]}]))
     r, ev = await asked(m, "What about TCS shares?")
     assert ("replace", {"text": service.WITHDRAWN}) in ev

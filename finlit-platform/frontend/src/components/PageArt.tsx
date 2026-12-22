@@ -43,7 +43,7 @@ const scenes: Record<string, (k: string) => React.ReactNode> = {
     <g transform="translate(150 120)"><rect width="190" height="110" rx="18" fill="var(--s2)" stroke="var(--border-strong)" /><path d="M0 18 95 70 190 18" fill="none" stroke={`url(#pg${k})`} strokeWidth="3" strokeLinejoin="round" /><path d="M26 92h70M26 78h110" stroke="var(--border-strong)" strokeWidth="5" strokeLinecap="round" /></g>
     <g transform="translate(130 250)" className="pa-float"><path d="M0 0 120-50 26 30-6 8z" fill="var(--gold)" /><path d="M-6 8 120-50 40 20z" fill="var(--gold-deep)" opacity=".7" /></g>
     <path className="pa-draw" d="M40 290C100 300 130 270 140 250" fill="none" stroke="var(--gold)" strokeWidth="2" strokeDasharray="4 6" />
-    {chip(300, 72, "We reply within a day", "var(--c3)")}{chip(36, 70, "Hello", "var(--c2)", 500)}
+    {chip(300, 72, "Usually 1 working day", "var(--c3)")}{chip(36, 70, "Hello", "var(--c2)", 500)}
   </>),
   portfolio: (k) => (<>
     <Rings k={k} />

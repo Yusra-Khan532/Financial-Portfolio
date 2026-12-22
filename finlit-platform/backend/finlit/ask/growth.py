@@ -10,6 +10,11 @@ adjusted (service.SYSTEM, mcp/tools.PER_SHARE); this is the check behind them.
 (end / start) ^ (1 / years) - 1, and returns those more than TOLERANCE points off. `retry_note` asks the model to write the answer again with the
 right figure and its working; `correction` is the line added when the rewrite is still off. Pure functions; the API (ask/api.py) reads the
 figures with the same get_financials tool and runs the retry.
+
+Task #896 (seen 20 Dec 2026, M5 Q5): the provider's FY21 EPS for Reliance (Rs 36.33) is restated onto a later share count; the company's own
+annual report printed Rs 76.4, Rs 38.20 after the 1:1 bonus of Oct 2024, which gives 9.3% to FY26, not 10.4%. When the financials tool gives the
+EPS the company reported (epsReported, adjusted for each later bonus and split) for both years of an EPS growth rate, the rate is checked against
+those; otherwise against the provider's eps row as before, and the working names which figures it used.
 """
 from __future__ import annotations
 
@@ -47,6 +52,7 @@ class Problem:
     last: float
     years: int
     right: float         # percent
+    basis: str = ""      # "reported": the company's own reported EPS, adjusted for later bonuses and splits (task #896); "" the provider's row
 
 
 def _fy(s: str) -> int:
@@ -106,6 +112,15 @@ def series(financials: Dict[str, Any]) -> Dict[str, Dict[int, float]]:
                 row[ys[0]] = float(v)
         if row:
             out[key] = row
+    rep: Dict[int, float] = {}
+    for y in ((financials or {}).get("epsReported") or {}).get("years") or []:   # task #896: the company's own EPS, adjusted for later actions
+        adj = (y or {}).get("adjusted") or {}
+        v = adj.get("epsBasic")
+        ys = _years(str((y or {}).get("fiscalYear") or ""))
+        if ys and adj.get("status") in ("adjusted", "none_needed") and isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v):
+            rep[ys[0]] = float(v)
+    if rep:
+        out["eps_reported"] = rep
     return out
 
 
@@ -125,14 +140,18 @@ def problems(found: Sequence[Claim], by_symbol: Dict[str, Dict[str, Dict[int, fl
             syms = [s for s in syms if re.search(rf"\b{re.escape(s)}\b", c.line, re.I)]
         if len(syms) != 1:
             continue
+        basis = ""
         row = by_symbol[syms[0]].get(c.metric) or {}
+        rep = (by_symbol[syms[0]].get("eps_reported") or {}) if c.metric == "eps" else {}
+        if c.start in rep and c.end in rep:                  # task #896: the company's own figures first, when both years are there
+            row, basis = rep, "reported"
         if c.start not in row or c.end not in row:
             continue
         years = c.end - c.start
         right = right_cagr(row[c.start], row[c.end], years)
         if right is None or abs(right - c.stated) <= TOLERANCE:
             continue
-        out.append(Problem(c, syms[0], row[c.start], row[c.end], years, right))
+        out.append(Problem(c, syms[0], row[c.start], row[c.end], years, right, basis))
     return out
 
 
@@ -142,7 +161,8 @@ def _amount(metric: str, v: float) -> str:
 
 def working(p: Problem) -> str:
     c = p.claim
-    return (f"{p.symbol} {NAME[c.metric]} went from {_amount(c.metric, p.first)} in FY{c.start:02d} to {_amount(c.metric, p.last)} in FY{c.end:02d}, "
+    what = NAME[c.metric] + (" (as the company reported it in its own filings, adjusted for later bonuses and splits)" if p.basis == "reported" else "")
+    return (f"{p.symbol} {what} went from {_amount(c.metric, p.first)} in FY{c.start:02d} to {_amount(c.metric, p.last)} in FY{c.end:02d}, "
             f"{p.years} years: ({p.last:g} / {p.first:g})^(1/{p.years}) - 1 = {p.right:.1f}% a year")
 
 
@@ -150,7 +170,9 @@ def retry_note(found: Sequence[Problem]) -> str:
     lines = "\n".join(f"- {working(p)}. The answer said {p.claim.stated:g}%." for p in found)
     return ("Check before this answer is sent: a growth rate in it does not match FinLit's own figures. FinLit's per-share figures are already "
             "adjusted for every later split, bonus and rights issue, so they are never adjusted again. Worked out from the financials tool:\n"
-            f"{lines}\nWrite the whole answer again with these figures and this working. Keep everything else that is right, and do not add a stance "
+            f"{lines}\n" + ("Where it says so, the working uses the EPS the company reported in its own filings (epsReported in the financials tool), "
+                            "already adjusted for each later bonus and split; name that basis in the answer.\n" if any(p.basis == "reported" for p in found) else "")
+            + "Write the whole answer again with these figures and this working. Keep everything else that is right, and do not add a stance "
             "or view that rested on the wrong figure.")
 
 

@@ -95,7 +95,7 @@ async def build_supervisor(settings: Any, store: Any, dry_run: bool = False) -> 
         c = await signals.get_json(CANARY_KEY)
         if c and c.get("ok") is False:
             ms = canary_mod.alert_text(c)
-            out.append(("canary", "FinLit canary found data that differs from the provider", ms))
+            out.append(("canary", "FinLit canary found data that differs from the exchange's close", ms))
         return out
 
     async def legacy():
@@ -180,8 +180,10 @@ async def supervise(settings: Any, once: bool = False, dry_run: bool = False, wa
 
 
 async def run_canary(settings: Any, store: Any) -> int:
+    """Task #837: the comparison reads only the database (the exchange's own close as the reference, canary.run). One FinEdge quote is asked apart,
+    only while FinEdge has a key, so a FinEdge that answers again still steps the data-source safety net back (Part 13); its answer is recorded as
+    `finedgeProbe` and never decides `ok`, so the canary keeps working after FinEdge ends (20 Dec 2026)."""
     from datetime import datetime
-    from ..finedge import FinEdgeClient
     now = datetime.now(timezone.utc)
     previous = None
     try:   # the last result: a mismatch must repeat from it (two runs in a row) before it raises the alert
@@ -189,14 +191,27 @@ async def run_canary(settings: Any, store: Any) -> int:
         previous = json.loads(raw) if raw else None
     except Exception:   # nosec B110 - without it every mismatch is 'watching' once more
         pass
-    async with FinEdgeClient(settings, routed=False) as client:   # it checks FinEdge itself (Part 13)
-        result = await canary_mod.run(store, client, now, previous)
+    result = await canary_mod.run(store, now, previous)
+    result["finedgeProbe"] = await finedge_probe(settings, store)
     await store.redis.set(CANARY_KEY, json.dumps(result, default=str), ex=7 * 86400)
     from ..mf import record_run
     await record_run(store, "canary", {"status": "ok" if result["ok"] else "mismatch" if result["ok"] is False else "failed", "checked": len(result["checked"]), "mismatches": len(result["mismatches"])})
     print(json.dumps(result, default=str))
-    if result["checked"]:
-        await clear_credential(store.redis, "finedge")      # a call went through: the key is accepted
-        from .. import data_source
-        await data_source.clear_refused(store.pool, store.redis, "canary")   # Part 13: FinEdge answers again, so the safety net steps back
     return 0 if result["ok"] is not None else 1
+
+
+async def finedge_probe(settings: Any, store: Any) -> str:
+    """One FinEdge quote (RELIANCE), only while a FinEdge key is set. When it answers, the refused-key alert and the data-source safety net step back,
+    as the canary's own FinEdge calls did before task #837. Never raises."""
+    if not getattr(settings, "finedge_api_key", ""):
+        return "not asked: no FinEdge key"
+    from ..finedge import FinEdgeClient
+    try:
+        async with FinEdgeClient(settings, routed=False) as client:   # FinEdge itself (Part 13)
+            await client.get("/quote", {"symbol": canary_mod.CORE[0]}, timeout=10)
+    except Exception as exc:   # FinEdge down, refused or ended: reported, and the canary's result stands on the exchange's figures
+        return f"FinEdge did not answer ({type(exc).__name__})"
+    await clear_credential(store.redis, "finedge")      # a call went through: the key is accepted
+    from .. import data_source
+    await data_source.clear_refused(store.pool, store.redis, "canary")   # Part 13: FinEdge answers again, so the safety net steps back
+    return "answered"

@@ -48,7 +48,7 @@ describe("point 5 (team's answer A): no Tools button on /results at phone width"
 
 describe("point 6 (team's answer A): the rail entry names the page you are on", () => {
   const news = RAIL.find((s) => s.id === "news")!;
-  it.each([["/results", "Results"], ["/results?view=industries", "Results"], ["/ipo", "IPO"], ["/news", "News"], ["/concalls", "News"], ["/timeline", "News"]])("%s → %s", (path, want) => {
+  it.each([["/results", "Results"], ["/results?view=industries", "Results"], ["/ipo", "IPO"], ["/news", "News"], ["/concalls", "News"], ["/news?co=TCS&range=90", "News"]])("%s → %s", (path, want) => {
     const p = path.split("?")[0];
     expect(sectionOf(p)).toBe("news");
     expect(railLabel(news, currentPage(p))).toBe(want);

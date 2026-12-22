@@ -1,0 +1,284 @@
+{
+ "doc_id": "A-B-metals-mining--minerals-mining--industrial-minerals",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "apmdc",
+   "name": "The Andhra Pradesh Mineral Development Corporation Ltd",
+   "cin": null,
+   "basic_industry": "Industrial Minerals",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of Andhra Pradesh (wholly owned)",
+   "what": "A company wholly owned by the Government of Andhra Pradesh that mines barytes, coal, granite, ball clay and iron ore; its equity is not listed, its bonds are.",
+   "aliases": [
+    "APMDC",
+    "APMDCL",
+    "Andhra Pradesh Mineral Development Corporation"
+   ],
+   "site": null
+  },
+  {
+   "key": "mspl",
+   "name": "MSPL Ltd",
+   "cin": null,
+   "basic_industry": "Industrial Minerals",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Baldota group",
+   "what": "The flagship company of the Karnataka-based Baldota group, which mines iron ore in Bellary, makes iron ore pellets and owns wind farms and ships.",
+   "aliases": [
+    "MSPL Limited",
+    "MSPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "eicl",
+   "name": "EICL Ltd",
+   "cin": null,
+   "basic_industry": "Industrial Minerals",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Karan Thapar group",
+   "what": "A Karan Thapar group company, formerly English Indian Clays, that mines kaolin clay in Kerala and processes it for paper, paint, rubber and other makers.",
+   "aliases": [
+    "EICL Limited",
+    "EICL",
+    "English Indian Clays"
+   ],
+   "site": null
+  },
+  {
+   "key": "gmspl",
+   "name": "Ghanashyam Misra and Sons Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Industrial Minerals",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Misra group",
+   "what": "A Misra group company that mines iron ore at the Gorumahisani block in Mayurbhanj, Odisha, under a 50-year lease won at auction in 2020.",
+   "aliases": [
+    "Ghanashyam Misra & Sons",
+    "GMSPL",
+    "Ghanashyam Misra and Sons"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "apmdc",
+   "measure": "revenue",
+   "label": "Operating income",
+   "period": "FY25 (unaudited)",
+   "period_end": "2025-03-31",
+   "value": 2958.69,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/29852-RR-20250822.pdf",
+   "page": 7,
+   "quote": "Operating Income Rs. Cr. 2958.69 3841.82"
+  },
+  {
+   "company": "apmdc",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25 (unaudited)",
+   "period_end": "2025-03-31",
+   "value": 707.82,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/29852-RR-20250822.pdf",
+   "page": 7,
+   "quote": "PAT Rs. Cr. 707.82 1061.19"
+  },
+  {
+   "company": "apmdc",
+   "measure": "revenue",
+   "label": "Operating income",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3841.82,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/29852-RR-20250822.pdf",
+   "page": 7,
+   "quote": "Operating Income Rs. Cr. 2958.69 3841.82"
+  },
+  {
+   "company": "apmdc",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1061.19,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/29852-RR-20250822.pdf",
+   "page": 7,
+   "quote": "PAT Rs. Cr. 707.82 1061.19"
+  },
+  {
+   "company": "apmdc",
+   "measure": "share_of_output",
+   "label": "Share of India's baryte production",
+   "period": "as of 22 Aug 2025",
+   "period_end": "2025-08-22",
+   "value": 95,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/29852-RR-20250822.pdf",
+   "page": 3,
+   "quote": "currently contributing to ~90-95 per cent of India’s baryte production"
+  },
+  {
+   "company": "mspl",
+   "measure": "revenue",
+   "label": "Operating income, MSPL consolidated",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1613.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=132821",
+   "page": 6,
+   "quote": "Operating income (Rs. crore) 1,842.1 1,613.1"
+  },
+  {
+   "company": "mspl",
+   "measure": "net_profit",
+   "label": "Profit after tax, MSPL consolidated",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 182.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=132821",
+   "page": 6,
+   "quote": "PAT (Rs. crore) 413.4 182.7"
+  },
+  {
+   "company": "mspl",
+   "measure": "capacity",
+   "label": "Iron ore pellet capacity",
+   "period": "as of 31 Jan 2025",
+   "period_end": "2025-01-31",
+   "value": 1.2,
+   "unit": "million tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=132821",
+   "page": 5,
+   "quote": "It also has an iron pellet manufacturing capacity of 1.2 mtpa (being currently increased to around 4 mtpa)"
+  },
+  {
+   "company": "eicl",
+   "measure": "revenue",
+   "label": "Operating income, consolidated",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 169.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140829",
+   "page": 4,
+   "quote": "Operating income 152.1 169.5"
+  },
+  {
+   "company": "eicl",
+   "measure": "net_profit",
+   "label": "Profit after tax, consolidated",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140829",
+   "page": 4,
+   "quote": "PAT 3.7 5.4"
+  },
+  {
+   "company": "eicl",
+   "measure": "revenue",
+   "label": "Revenue",
+   "period": "H1 FY26",
+   "period_end": "2025-09-30",
+   "value": 93.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140829",
+   "page": 2,
+   "quote": "a gradual increase in revenues to Rs. 169.6 crore in FY2025 and Rs. 93.6 crore in H1 FY2026"
+  },
+  {
+   "company": "eicl",
+   "measure": "capacity",
+   "label": "Processed clay capacity, Kerala plants",
+   "period": "as of 10 Feb 2026",
+   "period_end": "2026-02-10",
+   "value": 200000,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140829",
+   "page": 3,
+   "quote": "combined production capacity of around 2,00,000 MT annually"
+  },
+  {
+   "company": "gmspl",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 89.32,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130225_Ghanashyam_Misra_and_Sons_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 110.45 89.32 90.75"
+  },
+  {
+   "company": "gmspl",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2.32,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130225_Ghanashyam_Misra_and_Sons_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 2.80 2.32 2.27"
+  },
+  {
+   "company": "gmspl",
+   "measure": "revenue",
+   "label": "Total operating income",
+   "period": "9MFY26 (unaudited)",
+   "period_end": "2025-12-31",
+   "value": 90.75,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130225_Ghanashyam_Misra_and_Sons_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 110.45 89.32 90.75"
+  },
+  {
+   "company": "gmspl",
+   "measure": "capacity",
+   "label": "Iron ore mining allowed by environmental clearance",
+   "period": "as of 20 Feb 2026",
+   "period_end": "2026-02-20",
+   "value": 7.5,
+   "unit": "lakh tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130225_Ghanashyam_Misra_and_Sons_Private_Limited.pdf",
+   "page": 3,
+   "quote": "the company has environmental clearance to mine 7.5 lakh MT of iron ore per annum"
+  }
+ ],
+ "totals": []
+}

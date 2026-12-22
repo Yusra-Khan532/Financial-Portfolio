@@ -1,0 +1,386 @@
+{
+ "doc_id": "A-B-consumer-services--leisure-services--tour-travel-related-services",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "vfs",
+   "name": "VFS Global Services Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Tour, Travel Related Services",
+   "ownership": [
+    "private",
+    "foreign_owned"
+   ],
+   "parent": "VF Worldwide Holdings Ltd (VFS Global) 99.99%; funds managed by Blackstone held about 72.30% of the group on 30 Sep 2024 (CARE, 7 Jan 2025)",
+   "what": "Runs visa, passport and travel-document application centres in India for foreign governments, and the VFS Global group's support functions.",
+   "aliases": [
+    "VFS Global",
+    "VGSPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "sotc",
+   "name": "SOTC Travel Ltd",
+   "cin": null,
+   "basic_industry": "Tour, Travel Related Services",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Thomas Cook (India) Ltd (TCIL)",
+   "what": "A Thomas Cook (India) subsidiary that sells leisure holidays, incentive and business travel and MICE (meetings, incentives, conferences and exhibitions).",
+   "aliases": [
+    "SOTC"
+   ],
+   "site": null
+  },
+  {
+   "key": "tci",
+   "name": "Travel Corporation (India) Ltd",
+   "cin": null,
+   "basic_industry": "Tour, Travel Related Services",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Thomas Cook (India) Ltd (wholly owned)",
+   "what": "A wholly owned Thomas Cook (India) subsidiary that handles inbound tourism into India as a destination management company, working with foreign tour operators.",
+   "aliases": [
+    "TCI"
+   ],
+   "site": null
+  },
+  {
+   "key": "akbar",
+   "name": "Akbar Travels of India Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Tour, Travel Related Services",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Promoted by K V Abdul Nazar and Noorjahan Abdul Nazar",
+   "what": "An IATA-approved travel agency with over 100 branches in India and offices in the Gulf; commission on air tickets is over 80% of its revenue.",
+   "aliases": [
+    "Akbar Travels",
+    "ATIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "riya",
+   "name": "Riya Travel and Tours (India) Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Tour, Travel Related Services",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Promoted by George Maniyattu John Thampy",
+   "what": "An IATA-approved air-ticketing agent with ties to more than 50,000 sub-agents, also offering currency exchange, visa processing and travel insurance.",
+   "aliases": [
+    "Riya Travel",
+    "RTTIPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "vfs",
+   "measure": "total_income",
+   "label": "Total operating income",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1097.63,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130150_VFS_Global_Services_Private_Limited.pdf",
+   "page": 2,
+   "quote": "The company has achieved TOI of ₹1097.63 crore in FY24 (FY23: ₹712.38 crore), driven by volume and price."
+  },
+  {
+   "company": "vfs",
+   "measure": "total_income",
+   "label": "Total operating income",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 712.38,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130150_VFS_Global_Services_Private_Limited.pdf",
+   "page": 2,
+   "quote": "The company has achieved TOI of ₹1097.63 crore in FY24 (FY23: ₹712.38 crore), driven by volume and price."
+  },
+  {
+   "company": "vfs",
+   "measure": "operating_profit",
+   "label": "PBILDT (profit before interest, lease rentals, depreciation and tax)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 355.24,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130150_VFS_Global_Services_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PBILDT 232.63 355.24 303.15"
+  },
+  {
+   "company": "vfs",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 154.64,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130150_VFS_Global_Services_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 104.18 154.64 119.52"
+  },
+  {
+   "company": "vfs",
+   "measure": "op_margin",
+   "label": "Operating margin",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 32.36,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130150_VFS_Global_Services_Private_Limited.pdf",
+   "page": 2,
+   "quote": "The company’s operating margin remained at 34.37% in 8MFY25 (FY24: 32.36%; FY23: 32.66%)."
+  },
+  {
+   "company": "vfs",
+   "measure": "total_income",
+   "label": "Total operating income booked, 8 months to 30 Nov 2024",
+   "period": "8MFY25",
+   "period_end": "2024-11-30",
+   "value": 844.41,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130150_VFS_Global_Services_Private_Limited.pdf",
+   "page": 2,
+   "quote": "As on November 30, 2024, VGSPL has booked TOI of ₹844.41 crore."
+  },
+  {
+   "company": "sotc",
+   "measure": "revenue",
+   "label": "Revenue",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1147,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SOTCTravelLimited_September%2021_%202026_RR_391568.html",
+   "page": null,
+   "quote": "In fiscal 2026, revenue increased 3.3% on-year to Rs 1,147 crore from Rs 1,110 crore in fiscal 2025"
+  },
+  {
+   "company": "sotc",
+   "measure": "revenue_growth",
+   "label": "Revenue growth",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3.3,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SOTCTravelLimited_September%2021_%202026_RR_391568.html",
+   "page": null,
+   "quote": "In fiscal 2026, revenue increased 3.3% on-year to Rs 1,147 crore from Rs 1,110 crore in fiscal 2025"
+  },
+  {
+   "company": "sotc",
+   "measure": "op_margin",
+   "label": "Operating margin",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3.3,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SOTCTravelLimited_September%2021_%202026_RR_391568.html",
+   "page": null,
+   "quote": "However, operating margin moderated to 3.3% from 3.5%"
+  },
+  {
+   "company": "sotc",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 21,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SOTCTravelLimited_September%2021_%202026_RR_391568.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 21 26"
+  },
+  {
+   "company": "sotc",
+   "measure": "revenue",
+   "label": "Revenue, Apr-Jun 2026",
+   "period": "Apr-Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 438,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SOTCTravelLimited_September%2021_%202026_RR_391568.html",
+   "page": null,
+   "quote": "Operating performance moderated in the first quarter of fiscal 2027, with revenue declining 7.2% on-year to Rs 438 crore from Rs 472 crore in the corresponding period."
+  },
+  {
+   "company": "sotc",
+   "measure": "op_margin",
+   "label": "Operating margin, Apr-Jun 2026",
+   "period": "Apr-Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 4.6,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SOTCTravelLimited_September%2021_%202026_RR_391568.html",
+   "page": null,
+   "quote": "Operating margin contracted to 4.6% from 7.3% for the same period."
+  },
+  {
+   "company": "tci",
+   "measure": "revenue",
+   "label": "Revenue",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 616,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TravelCorporationIndiaLimited_September%2021_%202026_RR_391564.html",
+   "page": null,
+   "quote": "Revenue increased to around Rs 616 crore in fiscal 2026 (from Rs 597 crore in fiscal 2025)"
+  },
+  {
+   "company": "tci",
+   "measure": "op_margin",
+   "label": "Operating margin",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3.7,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TravelCorporationIndiaLimited_September%2021_%202026_RR_391564.html",
+   "page": null,
+   "quote": "Operating margin moderated to 3.7% in fiscal 2026 from 4.0% in fiscal 2025"
+  },
+  {
+   "company": "tci",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil Ratings-adjusted)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 12,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TravelCorporationIndiaLimited_September%2021_%202026_RR_391564.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 12 18"
+  },
+  {
+   "company": "akbar",
+   "measure": "total_income",
+   "label": "Total operating income (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 375.81,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 307.56 375.81 266.36"
+  },
+  {
+   "company": "akbar",
+   "measure": "operating_profit",
+   "label": "PBILDT (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 77.38,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PBILDT 65.53 77.38 58.31"
+  },
+  {
+   "company": "akbar",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 38.65,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 28.94 38.65 34.75"
+  },
+  {
+   "company": "akbar",
+   "measure": "total_income",
+   "label": "Total operating income (consolidated, unaudited), Apr-Dec 2025",
+   "period": "9MFY26",
+   "period_end": "2025-12-31",
+   "value": 266.36,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 307.56 375.81 266.36"
+  },
+  {
+   "company": "akbar",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated, unaudited), Apr-Dec 2025",
+   "period": "9MFY26",
+   "period_end": "2025-12-31",
+   "value": 34.75,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 28.94 38.65 34.75"
+  },
+  {
+   "company": "akbar",
+   "measure": "revenue_growth",
+   "label": "Revenue growth",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 22,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130343_Akbar_Travels_of_India_Private_Limited.pdf",
+   "page": 1,
+   "quote": "ATIPL’s revenue grew by ~22% in FY25 to ₹376 crore"
+  },
+  {
+   "company": "riya",
+   "measure": "total_income",
+   "label": "Operating income",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 195.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RiyaTravelandToursIndiaPrivateLimited_May%2006_%202024_RR_342127.html",
+   "page": null,
+   "quote": "Operating income Rs.Crore 195.2 107.5"
+  },
+  {
+   "company": "riya",
+   "measure": "net_profit",
+   "label": "Reported profit after tax",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 29.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RiyaTravelandToursIndiaPrivateLimited_May%2006_%202024_RR_342127.html",
+   "page": null,
+   "quote": "Reported profit after tax Rs.Crore 29.6 13.0"
+  }
+ ]
+}

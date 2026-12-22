@@ -13,7 +13,7 @@ import pytest
 from fastapi import FastAPI
 
 from finlit import p2a_flags, seo
-from finlit.learn import access, checks, chunker, content, loader, templates, tree
+from finlit.learn import access, checks, chunker, content, loader, pack, templates, tree
 from finlit.learn import api as learn_api
 from finlit.web import mount_frontend
 from test_auth import ORIGIN, app, new_client, signed_in  # noqa: F401  (fixtures + helpers)
@@ -72,24 +72,27 @@ def test_every_page_of_the_pack_is_published_with_its_path_from_the_sheet():
     and 45 tool guides (D01-D45), at the paths the pack's sheet and doc_list_non_tree.csv give."""
     from finlit.learn import pack
     p1 = tree.phase1()
-    assert len(p1) == len(tree.doc_list()) == 383
-    fam = Counter(d["family"] for d in p1)
+    # 21 Dec 2026 (the owner): D45, Connect AI assistants, is written but kept unpublished while /mcp is for administrators only (tree.UNPUBLISHED)
+    assert set(tree.UNPUBLISHED) == {"D45"}
+    assert len(tree.doc_list()) == 383 and len(p1) == 383 - len(tree.UNPUBLISHED)
+    fam = Counter(d["family"] for d in tree.doc_list())
     assert dict(fam) == tree.EXPECTED_FAMILIES == {"A": 290, "B": 41, "C": 7, "D": 45}
+    assert Counter(d["family"] for d in p1)["D"] == 44
     assert sorted(d["doc_id"] for d in p1 if d["family"] == "B") == [f"B{i:02d}" for i in range(1, 42)]
     assert sorted(d["doc_id"] for d in p1 if d["family"] == "C") == [f"C{i:02d}" for i in range(1, 8)]
-    assert sorted(d["doc_id"] for d in p1 if d["family"] == "D") == [f"D{i:02d}" for i in range(1, 46)]
+    assert sorted(d["doc_id"] for d in p1 if d["family"] == "D") == [f"D{i:02d}" for i in range(1, 45)]
     for d in p1:
         want = {"B": "/learn/economy/", "C": "/learn/indices/", "D": "/learn/tools/"}.get(d["family"], "/learn/sectors/")
         assert d["slug"] == want + d["code"] if d["family"] != "A" else d["slug"].startswith(want), d["slug"]
     sheet = pack.manifest()["page"]                                   # every page's address and page key, from the pack
     assert pack.manifest()["pack"] == "v44" and pack.manifest()["files"] == 610 and len(sheet) == 383
-    assert set(sheet) == {d["slug"] for d in p1}
+    assert set(sheet) == {d["slug"] for d in tree.doc_list()}
     assert all(sheet[d["slug"]]["doc_id"] == d["doc_id"] and sheet[d["slug"]]["key"] for d in p1)
     assert tree.by_slug()["/learn/indices/nifty-50"]["doc_id"] == "C01" and tree.by_slug()["/learn/tools/stock-screener"]["doc_id"] == "D01"
     assert tree.by_id()["B41"]["slug"] == "/learn/economy/mutual-fund-categories" and tree.by_id()["B36"]["name"] == "Income tax and capital gains tax"
     assert sum(1 for d in p1 if d.get("full_report")) == 227 and tree.by_id()["A-M-energy"]["full_report"]
     groups = Counter(d["group"] for d in p1 if d["family"] == "D")
-    assert groups == {"Discover": 8, "Company 360": 7, "Quant Lab": 8, "Track & manage": 6, "Follow the market": 10, "Learn & connect": 6}
+    assert groups == {"Discover": 8, "Company 360": 7, "Quant Lab": 8, "Track & manage": 6, "Follow the market": 10, "Learn & connect": 5}   # 21 Dec 2026: Connect AI assistants unpublished
 
 
 def test_the_doc_list_csv_is_the_packs_and_its_search_words_reach_search():
@@ -99,6 +102,9 @@ def test_the_doc_list_csv_is_the_packs_and_its_search_words_reach_search():
     syn = learn_api._syn()
     for r in rows:
         for w in [x.strip() for x in r["synonyms"].split(";") if x.strip()]:
+            if r["doc_id"] in tree.UNPUBLISHED:     # 21 Dec 2026: not published, so not in search
+                assert r["slug"] not in syn
+                continue
             assert w in syn[r["slug"]], (r["doc_id"], w)
             assert r["slug"] in [h["to"] for h in learn_api.rank_docs(w, [])] or len(learn_api.rank_docs(w, [])) == 12, (r["doc_id"], w)
     # the six new economy docs of v44, found by their own words
@@ -149,8 +155,8 @@ def test_the_tool_guides_carry_the_packs_owner_decision_notes_as_written():
         if notes:
             noted.append(d["doc_id"])
             assert all(n in built for n in notes), d["name"]
-    # query builder baskets, reverse valuation, forecasting, alerts, the browser extension and Connect AI assistants
-    assert noted == ["D03", "D17", "D18", "D29", "D44", "D45"], noted
+    # query builder baskets, reverse valuation, forecasting, alerts and the browser extension (Connect AI assistants, D45, unpublished since 21 Dec 2026)
+    assert noted == ["D03", "D17", "D18", "D29", "D44"], noted
 
 
 # ------------------------------------------------------------------------------------------------ templates (spec 4)
@@ -255,9 +261,9 @@ async def test_the_loader_writes_every_doc_and_phase_1_sections(store):  # noqa:
         assert not await conn.fetchval("""SELECT count(*) FROM ai_chunk c JOIN doc_section s ON s.doc_id = c.doc_id AND s.view = c.view
                                           AND s.section_key = c.section_key AND s.is_current WHERE s.held OR s.writing""")
         assert await conn.fetchval("SELECT count(*) FROM check_result WHERE level = 'error'") == 0          # the v44 text passes every check
-        assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 590
+        assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 589   # 590 before D45 (Connect AI assistants) was unpublished on 21 Dec 2026
         fam = dict(await conn.fetch("SELECT family, count(*) FROM doc WHERE status = 'live' GROUP BY family"))
-        assert fam == {"A": 290, "B": 41, "C": 7, "D": 45}
+        assert fam == {"A": 290, "B": 41, "C": 7, "D": 44}   # 21 Dec 2026: D45 written but unpublished (tree.UNPUBLISHED)
         n = await conn.fetchval("SELECT count(*) FROM doc_change")
         ver = await conn.fetch("SELECT doc_id, view, section_key, version FROM doc_section WHERE is_current ORDER BY 1, 2, 3")
     again = await loader.sync(store.pool)
@@ -363,10 +369,10 @@ async def test_moving_now_is_platinum_only(app):  # noqa: F811
     assert hub["moving_now"] == {"locked": True, "opens_on": "Platinum", "line": "Every industry grouped by its Sector Pulse state."}
     assert len(hub["macros"]) == 12 and sum(len(s["industries"]) for m in hub["macros"] for s in m["sectors"]) == 59
     assert hub["families"] == {"industries": 290, "economy": 41, "indices": 7, "tools": 45}
-    assert hub["published"] == {"industries": 290, "economy": 41, "indices": 7, "tools": 45, "coming": 0}
+    assert hub["published"] == {"industries": 290, "economy": 41, "indices": 7, "tools": 44, "coming": 0}   # 21 Dec 2026: D45 unpublished (tree.UNPUBLISHED)
     assert sum(len(g["docs"]) for g in hub["economy"]) == 41 and all(x["to"] for g in hub["economy"] for x in g["docs"])
     assert [x["to"] for x in hub["indices"]][:2] == ["/learn/indices/nifty-50", "/learn/indices/sensex"] and len(hub["indices"]) == 7
-    assert len(hub["tools"]) == 45 and all(t["to"] == "/learn/tools/" + tree.by_id()[t["doc_id"]]["code"] and t["group"] for t in hub["tools"])
+    assert len(hub["tools"]) == 44 and all(t["doc_id"] != "D45" for t in hub["tools"]) and all(t["to"] == "/learn/tools/" + tree.by_id()[t["doc_id"]]["code"] and t["group"] for t in hub["tools"])
     assert hub["for_you"]["signed_in"] is False
     for plan, locked in (("free", True), ("gold", True), ("platinum", False)):
         c = await signed_in(app, f"mn{plan}640@example.com", plan=plan)
@@ -415,28 +421,47 @@ def test_e1_shows_the_first_sentence_of_the_latest_change_as_plain_text():
     assert f("A &amp; B rose.") == "A & B rose." and f("") == ""
 
 
+def team_written_doc(keys=("money",)):
+    """The first doc (sector, then industry, then sub-industry, in the tree's order) whose Quick view the team wrote (no deep report in
+    data/deep: a deep report's Quick view is composed from its Full report, #1923) and has every section in `keys`: (doc_id, path). Chosen by
+    this rule, not by name, because the A3 batches keep turning named docs into deep reports (21 Dec 2026: #1888 named Forest Materials, which
+    #2049 had made a deep report an hour before, and main went red). Fails plainly when no such doc is left. Also used by test_learn_640_rework."""
+    deep = set(pack.deep_ids())
+    for level in ("sector", "industry", "sub"):
+        for d in tree.phase1():
+            if d.get("level") == level and d["doc_id"] not in deep and not d.get("canonical"):
+                if set(keys) <= {s.get("key") for s in (pack.doc(d["doc_id"], "quick") or {}).get("sections") or []}:
+                    return d["doc_id"], d["slug"]
+    raise AssertionError(f"no doc with a team-written Quick view holding {keys} is left; this test needs a new subject")
+
+
 @pg
 async def test_the_ai_read_names_doc_section_and_date_and_reads_only_what_the_plan_opens(app):  # noqa: F811
     await _seed(app.state.store)
     q = "Explain 'How it makes money' in plain words"
+    # a team-written Quick view: a deep report's Quick view is composed from its Full report (#1923). A doc named here kept becoming a deep report
+    # (Aerospace & Defense in A3 batch 5, Metals & Mining in A3 even batch 4, then Forest Materials in A3 even batch 9 (#2049) while #1888 moved this
+    # test onto it, which turned main red on 21 Dec 2026), so the doc is the first one that still has a team-written Quick view with "How it makes
+    # money" (a paid section), by a rule (team_written_doc)
+    mm, path = team_written_doc(("money",))
     c = await signed_in(app, "ai640@example.com", plan="free")
     try:
-        r = (await c.get("/api/learn/ai", params={"id": "/learn/sectors/capital-goods/aerospace-defense", "q": q})).json()
+        r = (await c.get("/api/learn/ai", params={"id": path, "q": q})).json()
     finally:
         await c.aclose()
-    assert r["found"] and r["doc"] == tree.by_id()[AD]["name"] or r["doc"] == "Aerospace & Defence"
+    assert r["found"] and r["doc"] == tree.by_id()[mm]["name"]
     money = next(s for s in r["sections"] if s["key"] == "money")
     assert money["not_read"] == "locked for this plan" and "text" not in money
     g = await signed_in(app, "ai640g@example.com", plan="gold")
     try:
-        r = (await g.get("/api/learn/ai", params={"id": "/learn/sectors/capital-goods/aerospace-defense", "q": q})).json()
+        r = (await g.get("/api/learn/ai", params={"id": path, "q": q})).json()
     finally:
         await g.aclose()
     money = next(s for s in r["sections"] if s["key"] == "money")
     assert r["sections_picked"] == ["money"] and money["text"] and money["cite"].startswith(f"From {r['doc']} › How it makes money")
-    assert money["link"] == "/learn/sectors/capital-goods/aerospace-defense#money"
+    assert money["link"] == path + "#money"
     async with app.state.store.pool.acquire() as conn:
-        assert await conn.fetchval("SELECT asked_from FROM doc_question_log ORDER BY id DESC LIMIT 1") == f"section:{AD}#money"
+        assert await conn.fetchval("SELECT asked_from FROM doc_question_log ORDER BY id DESC LIMIT 1") == f"section:{mm}#money"
 
 
 @pg
@@ -503,6 +528,7 @@ def test_slug_drops_brackets_and_stays_fast_on_many_open_brackets():
     assert tree.slug("Residential, Commercial Projects") == "residential-commercial-projects"
     assert tree.slug("Gems, Jewellery And Watches (incl. clocks)") == "gems-jewellery-and-watches"
     assert tree.slug("Aerospace & Defense") == "aerospace-defense"
-    t0 = time.monotonic()
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    t0 = time.thread_time()
     assert tree.slug("(" * 50000 + "x") == "x"
-    assert time.monotonic() - t0 < 1.0
+    assert time.thread_time() - t0 < 1.0

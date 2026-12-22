@@ -173,14 +173,15 @@ async def test_job_writes_history_in_the_same_transaction_and_fires_alerts(app, 
     sent = []
 
     class M:
-        async def send(self, to, subject, body):
-            sent.append((to, subject, body))
+        async def send(self, to, subject, body, headers=None):      # task #668: a member mail carries the one-click unsubscribe headers
+            sent.append((to, subject, body, headers or {}))
     out = await job.run(app.state.store, None, run_date=RUN, mailer=M())
     assert out["status"] == "ok" and out["alertsFired"] == 1
     async with app.state.store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT count(*) FROM mf_score_history WHERE week = $1", date(2026, 10, 19)) == len(funds)
         note = await conn.fetchrow("SELECT * FROM notifications WHERE user_id = $1", uid)
     assert note and note["body"].startswith("The Mutual Fund Score of Test Large Cap Fund 0 Direct moved from Weak (40) to ") and sent and "not investment advice" in sent[0][2]
+    assert sent[0][3].get("List-Unsubscribe-Post") == "List-Unsubscribe=One-Click" and "Unsubscribe: " in sent[0][2]   # task #668
     again = await job.run(app.state.store, None, run_date=RUN, mailer=M())      # the same run again: no second message, same rows
     assert again["alertsFired"] == 0
     async with app.state.store.pool.acquire() as conn:
