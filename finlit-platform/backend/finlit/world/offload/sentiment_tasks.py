@@ -11,8 +11,9 @@ model; everything else stays here.
             content gate and the event facts are applied here exactly as the server's job applies them (sentiment.score_pending), and the row is
             stored through the same UPSERT_SQL. The same run twice is one write (the ledger).
 
-The server's own news-sentiment job is the fallback: it scores only while the offload's last results from the free machine are older than the
-job's promise (OFFLOAD_PROMISE_H, its 30 hours: offload_fresh). The offload-dispatch job's own fallback for this task stores nothing (there is no
+The server's own news-sentiment job is the fallback (server_job_plan): it skips only while the offload's last results from the free machine are
+inside the job's promise (OFFLOAD_PROMISE_H, its 30 hours: offload_fresh) AND at most one offload run's items (MAX_ITEMS) wait; with more waiting
+it scores too, oldest first, and once the results are older than the promise it scores exactly as before. The offload-dispatch job's own fallback for this task stores nothing (there is no
 reduced version worth the model's memory in that light job): the server's job takes over by its promise instead.
 """
 from __future__ import annotations
@@ -208,15 +209,46 @@ async def offload_fresh(store: Any, now: Optional[datetime] = None) -> Optional[
         return None
 
 
-async def server_job_skip(store: Any, now: Optional[datetime] = None) -> Optional[Dict[str, Any]]:
-    """The server's own news-sentiment job (worker score-sentiment) asks this first: its result when it should not score because the free
-    machine's results are inside the promise, else None (then it scores, as before: the fallback)."""
+async def pending_count(store: Any) -> Optional[int]:
+    """How many items wait to be read by the server's model (sentiment.LEFT_SQL), or None when there is no model or the count fails."""
+    from ... import sentiment
+    m = server_model()
+    if m is None:
+        return None
+    try:
+        async with store.pool.acquire() as conn:
+            return int(await conn.fetchval(sentiment.LEFT_SQL, sentiment.TEXT_RULES, m["version"],
+                                           date.today() - timedelta(days=sentiment.LOOKBACK_DAYS)))
+    except Exception:
+        return None
+
+
+async def server_job_plan(store: Any, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """What the server's own news-sentiment job (worker score-sentiment) does this run (task #899, the coordinator's rule of 22 Dec 2026):
+      skip          the free machine's last full results are inside the promise (OFFLOAD_PROMISE_H) AND at most one of its runs (MAX_ITEMS)
+                    waits: the next offload run clears it. The job records a success with nothing scored.
+      oldest first  the results are inside the promise but more waits than one offload run can clear: the job scores as before, from the
+                    oldest end, while the offload keeps reading from the newest (the write's text-hash check guards an item both read).
+      newest first  the results are older than the promise (or there are none): the job scores exactly as before (the fallback).
+    A count that cannot be read never makes the job skip."""
     at = await offload_fresh(store, now)
     if at is None:
-        return None
-    return {"ok": True, "status": "ok", "scored": 0, "offloadAt": at.isoformat(timespec="seconds"),
-            "skipped": f"scored on GitHub's free machines by the offload (news-sentiment) inside its {OFFLOAD_PROMISE_H:g}-hour promise; "
-                       "this job scores only when those results are older"}
+        return {"action": "score", "oldestFirst": False, "why": f"no offload results inside the {OFFLOAD_PROMISE_H:g}-hour promise"}
+    left = await pending_count(store)
+    if left is not None and left <= MAX_ITEMS:
+        return {"action": "skip", "result": {
+            "ok": True, "status": "ok", "scored": 0, "left": left, "offloadAt": at.isoformat(timespec="seconds"),
+            "skipped": f"scored on GitHub's free machines by the offload (news-sentiment) inside its {OFFLOAD_PROMISE_H:g}-hour promise, and the "
+                       f"{left} items waiting fit in its next run; this job scores only when those results are older or more waits"}}
+    return {"action": "score", "oldestFirst": True, "left": left,
+            "why": f"the offload is inside its promise but {left if left is not None else 'an unknown number of'} items wait, more than one of "
+                   f"its runs ({MAX_ITEMS}) clears: this job scores too, oldest first"}
+
+
+async def server_job_skip(store: Any, now: Optional[datetime] = None) -> Optional[Dict[str, Any]]:
+    """The job's result when it skips this run (server_job_plan), else None."""
+    plan = await server_job_plan(store, now)
+    return plan["result"] if plan["action"] == "skip" else None
 
 
 # ------------------------------------------------------------------------------------------------ the task (added to tasks.TASKS)

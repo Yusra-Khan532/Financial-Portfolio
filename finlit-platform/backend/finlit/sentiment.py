@@ -402,6 +402,16 @@ SELECT * FROM (
   FROM feed_items f LEFT JOIN feed_sentiment s ON s.feed_id = f.id
   WHERE f.kind IN ('news', 'result', 'document') AND f.item_date >= $3) x
 WHERE x.sid IS NULL OR x.smodel <> $2 OR x.shash IS DISTINCT FROM x.h ORDER BY x.item_date DESC, x.id DESC LIMIT $4"""
+# Task #899: the same list oldest first, for this job while the offload (GitHub's free machines, newest first) is inside its promise but the
+# backlog is larger than one of its runs: the two work from opposite ends, so they rarely read the same item (and the text hash guards it if they do).
+PENDING_OLDEST_SQL = """
+SELECT * FROM (
+  SELECT f.id, f.kind, f.category, f.title, f.summary, f.lead, f.lead_src, f.auto, f.item_date, s.feed_id AS sid, s.model AS smodel, s.text_hash AS shash,
+    md5($1::text || chr(31) || coalesce(f.kind, '') || chr(31) || coalesce(f.category, '') || chr(31) || coalesce(f.title, '') || chr(31)
+        || coalesce(f.summary, '') || chr(31) || coalesce(f.lead, '')) AS h
+  FROM feed_items f LEFT JOIN feed_sentiment s ON s.feed_id = f.id
+  WHERE f.kind IN ('news', 'result', 'document') AND f.item_date >= $3) x
+WHERE x.sid IS NULL OR x.smodel <> $2 OR x.shash IS DISTINCT FROM x.h ORDER BY x.item_date ASC, x.id ASC LIMIT $4"""
 LEFT_SQL = """
 SELECT count(*) FROM (
   SELECT s.feed_id AS sid, s.model AS smodel, s.text_hash AS shash,
@@ -534,7 +544,7 @@ async def measures(store, since) -> Dict[str, Any]:
     return out
 
 
-async def score_pending(store, limit: int = 40000, max_minutes: float = 30.0) -> dict:
+async def score_pending(store, limit: int = 40000, max_minutes: float = 30.0, oldest_first: bool = False) -> dict:
     """The nightly job: scores the items not scored yet, scored by an older model, or whose text changed since (a lead arrived), newest first, in rounds
     of 512, until none is left, `limit` is reached or `max_minutes` have passed; the next run continues. Database only, no download.
     v1.1 (task #469): every item gets a status first. Routine filings (the sentiment_routine table) are stored as 'routine' with no score; a filing with
@@ -557,7 +567,7 @@ async def score_pending(store, limit: int = 40000, max_minutes: float = 30.0) ->
     gated: Dict[str, int] = {}
     while done < limit and time.monotonic() - start < max_minutes * 60:
         async with store.pool.acquire() as conn:
-            rows = await conn.fetch(PENDING_SQL, TEXT_RULES, version, since, min(512, limit - done))
+            rows = await conn.fetch(PENDING_OLDEST_SQL if oldest_first else PENDING_SQL, TEXT_RULES, version, since, min(512, limit - done))
         if not rows:
             break
         vals: List[tuple] = []
@@ -596,7 +606,7 @@ async def score_pending(store, limit: int = 40000, max_minutes: float = 30.0) ->
         left = await conn.fetchval(LEFT_SQL, TEXT_RULES, version, since)
         filings = {r["status"]: int(r["n"]) for r in await conn.fetch(FILINGS_SQL)}
     res: Dict[str, Any] = {
-        "ok": True, "status": "ok", "model": version, "parser": PARSER_VERSION, "scored": done, "left": int(left or 0),
+        "ok": True, "status": "ok", "model": version, **({"order": "oldest first"} if oldest_first else {}), "parser": PARSER_VERSION, "scored": done, "left": int(left or 0),
         "minutes": round((time.monotonic() - start) / 60, 1), "routine": routine, "empty": empty, "notScored": gated, "withText": with_text,
         "byKind": {k: {**v, "neutralShare": round(v["neutral"] / v["read"], 3) if v["read"] else None,
                        "zeroShare": round(v["zero"] / v["read"], 3) if v["read"] else None} for k, v in sorted(by_kind.items())},

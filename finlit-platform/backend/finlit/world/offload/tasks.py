@@ -568,5 +568,5 @@ from . import writer_tasks as _ow  # noqa: E402,F401
 from . import deep_writer_tasks as _dw  # noqa: E402,F401
 
 # Task #899 (the coordinator, 22 Dec 2026): news and filing sentiment (news-sentiment), dispatched by offload-dispatch from 00:30 IST; the
-# server's own news-sentiment job scores only while these results are older than its promise (sentiment_tasks.offload_fresh).
+# server's own news-sentiment job skips only while these results are inside its promise and at most one run's items wait (sentiment_tasks.server_job_plan).
 from . import sentiment_tasks as _ns  # noqa: E402,F401

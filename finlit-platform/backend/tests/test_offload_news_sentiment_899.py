@@ -293,7 +293,15 @@ async def test_nothing_is_exported_for_the_dispatch_fallback_or_without_a_server
         await _clean(conn)
 
 
-async def test_the_servers_job_is_the_fallback_it_scores_only_once_the_offload_is_older_than_its_promise(store):  # noqa: F811
+async def _offload_run(store, rid, runner, scope, age_h, status="ok", now=None):
+    now = now or datetime.now(timezone.utc)
+    async with store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO offload_runs (run_id, task, runner, scope, status, created_at, finished_at, rows) "
+                           "VALUES ($1, $2, $3, $4, $5, $6, $6, 1)", rid, ST.TASK, runner, scope, status, now - timedelta(hours=age_h))
+
+
+async def test_the_servers_job_is_the_fallback_it_scores_only_once_the_offload_is_older_than_its_promise(store, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(ST, "server_model", lambda: MODEL)       # nothing waits (no feed items): only the promise decides here
     now = datetime.now(timezone.utc)
 
     async def run(rid, runner, scope, age_h, status="ok"):
@@ -315,6 +323,7 @@ async def test_the_servers_job_is_the_fallback_it_scores_only_once_the_offload_i
     skip = await ST.server_job_skip(store, now)
     assert skip["scored"] == 0 and skip["status"] == "ok" and "30-hour promise" in skip["skipped"]
     assert await fn() is False                                    # fresh: its every-3-hours runs are held
+    assert (await ST.server_job_plan(store, now + timedelta(hours=2)))["oldestFirst"] is False   # past the promise: newest first, as before
     assert await ST.server_job_skip(store, now + timedelta(hours=2)) is None   # the promise runs out: the server scores again
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM offload_runs WHERE task = $1", ST.TASK)
@@ -349,3 +358,45 @@ async def test_the_dispatch_job_sends_it_from_half_past_midnight_and_its_own_fal
     assert res["tasks"][ST.TASK]["action"] == "wait"              # one attempt a night
     async with store.pool.acquire() as conn:
         await _clean(conn)
+
+
+async def test_with_more_waiting_than_one_offload_run_the_servers_job_scores_too_oldest_first(store, monkeypatch):  # noqa: F811
+    """The coordinator's rule (22 Dec 2026): skip only while the offload is inside its promise AND at most one of its runs waits."""
+    monkeypatch.setattr(ST, "server_model", lambda: MODEL)
+    fake = FakeModel()
+    monkeypatch.setattr(S, "model", lambda: fake)
+    async with store.pool.acquire() as conn:
+        await _clean(conn)
+        ids = await _seed(conn)                                   # 4 items wait; the news item (2 days old) and the filings (1 day)
+        oldest = await _item(conn, "news", None, "An older headline about steady quarterly volumes reported by the company", days=40,
+                             lead="The company reported steady volumes for the quarter, in line with the guidance it gave three months earlier.")
+    await _offload_run(store, "github-9", "github", "full", 2)    # fresh results
+    monkeypatch.setattr(ST, "MAX_ITEMS", 5)
+    assert await ST.pending_count(store) == 5
+    plan = await ST.server_job_plan(store)
+    assert plan["action"] == "skip" and plan["result"]["left"] == 5                     # 5 waiting fit in one run: skipped
+    assert await probes.build(store)["news-sentiment"]() is False
+    monkeypatch.setattr(ST, "MAX_ITEMS", 4)
+    plan = await ST.server_job_plan(store)
+    assert plan == {"action": "score", "oldestFirst": True, "left": 5, "why": plan["why"]} and "oldest first" in plan["why"]
+    assert await ST.server_job_skip(store) is None and await probes.build(store)["news-sentiment"]() is None
+    # the server's job scores from the oldest end
+    res = await S.score_pending(store, limit=1, max_minutes=1, oldest_first=plan["oldestFirst"])
+    assert res["scored"] == 1 and res["order"] == "oldest first"
+    async with store.pool.acquire() as conn:
+        assert [r["feed_id"] for r in await conn.fetch("SELECT feed_id FROM feed_sentiment")] == [oldest]
+        # the offload reads from the newest end; an item both read is stored once, the same row (the text-hash check and the upsert)
+        e = _export((await ST.export_news_sentiment(conn))[0])
+        assert e["items"][0]["id"] != oldest and oldest not in {i["id"] for i in e["items"]}
+        before = dict((await conn.fetchrow("SELECT score, state, text_hash, model FROM feed_sentiment WHERE feed_id = $1", oldest)))
+        h = await conn.fetchval("SELECT text_hash FROM feed_sentiment WHERE feed_id = $1", oldest)
+        rows, as_of, scope = ST.validate_news_sentiment(_payload([_row(oldest, score=-0.2, pos=0.1, neu=0.6, neg=0.3, h=h)]), 1)
+        assert await ST.write_news_sentiment(conn, rows, as_of, "r2", scope) == 1
+        after = dict((await conn.fetchrow("SELECT score, state, text_hash, model FROM feed_sentiment WHERE feed_id = $1", oldest)))
+        assert after == before and await conn.fetchval("SELECT count(*) FROM feed_sentiment WHERE feed_id = $1", oldest) == 1
+        assert ids                                                # (seeded items still wait for either side)
+        await _clean(conn)
+    # a count that cannot be read never makes the job skip
+    monkeypatch.setattr(ST, "server_model", lambda: None)
+    await _offload_run(store, "github-10", "github", "full", 1)
+    assert (await ST.server_job_plan(store))["action"] == "score"
