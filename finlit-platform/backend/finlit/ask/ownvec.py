@@ -61,6 +61,8 @@ class Encoder:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = int(os.environ.get("EMBED_THREADS", "1"))
         opts.inter_op_num_threads = 1
+        from ..ortopts import apply as _ort_apply
+        _ort_apply(opts)                    # the memory arena off (finlit/ortopts.py, 22 Dec 2026)
         self._s = ort.InferenceSession(str(folder / "model.onnx"), opts, providers=["CPUExecutionProvider"])
         self._inputs = {i.name for i in self._s.get_inputs()}
         self._t = Tokenizer.from_file(str(folder / "tokenizer.json"))

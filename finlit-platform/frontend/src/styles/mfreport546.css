@@ -403,6 +403,8 @@
 .msr .msr-add { height: 32px; width: 100%; border: 1px solid var(--msr-bd); border-radius: var(--r-ctl); font-size: var(--fs-12); font-weight: 600; color: var(--msr-mint); }
 .msr .msr-add:hover { border-color: var(--msr-mint); }
 .msr .msr-add[aria-pressed="true"] { background: var(--msr-mint); color: var(--msr-ink); border-color: var(--msr-mint); }
+/* task #671: on the fund's own row (tinted) the mint was 4.46:1 in the light theme; the deeper hover mint passes 4.5:1 in both themes */
+.msr .msr-arow.me .msr-add:not([aria-pressed="true"]) { color: var(--msr-mint-h); }
 .msr .msr-wide .msr-arow { grid-template-columns: 28px minmax(0, 1fr) 90px 160px 160px 96px; column-gap: 16px; }
 .msr .msr-h2h { margin-top: 16px; border: 1px solid var(--msr-bd); border-radius: var(--r-ctl); padding: 16px; scroll-margin-top: 120px; }
 .msr .msr-h2hhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
