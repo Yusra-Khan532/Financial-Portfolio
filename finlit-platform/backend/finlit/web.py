@@ -167,6 +167,10 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         """Task #662 (search pipeline S2): one value of a page type, looked up the way its page looks it up. A value its page does not know is a 404; None when
         the data is not at hand in this process (the plain app is served, as before)."""
         app = request.app
+        if head == "funds/house":               # task #921: a fund house and its funds, from the list held for an hour
+            from . import fundhouses
+            house = (await fundhouses.held(app)).get(value)
+            return seo.render_fund_house(base, house) if house else seo.not_found(base)
         if head == "etfs":
             from . import etf
             cache = await etf._load(app)
@@ -244,7 +248,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         """An address whose page depends on stored data (seo.is_known is None, or the company directory), looked up the way its page looks it up."""
         if p == "companies":
             return seo.render_directory(base, None, await directory(request))
-        if p.startswith("funds/"):
+        if p.startswith("funds/") and p.count("/") == 1:
             code = int(p.split("/", 1)[1])
             hit, row = seo.recall(f"mf:{code}")
             if not hit:

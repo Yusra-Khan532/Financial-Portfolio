@@ -3,6 +3,7 @@
 Measured 22 Dec 2026: /etfs, /superinvestors and /learn drew their lists only in the browser, so no page's HTML linked to any ETF or tracked investor,
 nor to 370 of the 372 Learn docs. Each list here is the one on the page, under the same names and in the same groups:
   /etfs             every ETF of the page's table, under the table's Category (etf/List.tsx)
+  /funds            the fund houses, each a page that lists its funds (mf/FundHouses.tsx, fundhouses.py)
   /superinvestors   the investors FinLit's editors track, A to Z (superinvestors/TrackedNames.tsx)
   /glossary         its topics, each with its first terms (pages/Glossary.tsx); a term's page links the next terms of its topic (task #913)
   /learn/fno-academy   the lessons by module, and the practice tools (pages/FnoAcademy.tsx)
@@ -20,7 +21,7 @@ from urllib.parse import quote
 log = logging.getLogger(__name__)
 
 KEEP_S = 600.0            # a finished list is kept this long in the process
-PAGES = ("etfs", "superinvestors", "learn", "learn/fno-academy", "glossary")
+PAGES = ("funds", "etfs", "superinvestors", "learn", "learn/fno-academy", "glossary")
 TOPIC_TERMS = 5           # terms linked under each glossary topic: the hub stays short, and each term leads to the rest of its topic
 UNCLASSIFIED = "Not classified"                                        # the word the ETF filter uses for a name that does not say its category
 TRACKED_HEADING = "Tracked investors, A to Z"                         # the same words as superinvestors/trackedNames.ts (tests/test_internal_links_921.py)
@@ -49,6 +50,14 @@ def etfs_html(rows: List[Dict[str, Any]]) -> str:
         return ""
     labels = sorted(by, key=lambda x: (x == UNCLASSIFIED, x.lower()))
     return "<h2>ETFs listed, by category</h2>" + "".join(f"<h3>{_e(k)}</h3>" + _ul(sorted(by[k], key=lambda x: x[0].lower())) for k in labels)
+
+
+HOUSES_HEADING = "Fund houses, A to Z"                                # the same words as mf/FundHouses.tsx
+
+
+def houses_html(houses: List[Dict[str, Any]]) -> str:
+    return f"<h2>{_e(HOUSES_HEADING)}</h2><ul>" + "".join(
+        f'<li><a href="/funds/house/{_e(h["slug"])}">{_e(h["name"])}</a> ({h["count"]})</li>' for h in houses) + "</ul>" if houses else ""
 
 
 def investors_html() -> str:
@@ -114,8 +123,8 @@ def glossary_html() -> str:
 
 
 async def of(app: Any, page: str) -> str:
-    """The list of a hub page as HTML; "" for any other page, or when the list is not at hand. Never raises, never builds anything, and never asks the
-    database for a list: the ETFs come from the copy the ETF pages hold (etf.held_rows)."""
+    """The list of a hub page as HTML; "" for any other page, or when the list is not at hand. Never raises, never builds anything. The ETFs
+    come from the copy the ETF pages hold (etf.held_rows), the fund houses from their own (fundhouses.held: one read an hour)."""
     if page not in PAGES:
         return ""
     kept: Dict[str, Tuple[float, str]] = getattr(app.state, "seo_lists", None) or {}
@@ -123,7 +132,10 @@ async def of(app: Any, page: str) -> str:
     if time.monotonic() - at < KEEP_S:
         return text
     try:
-        if page == "etfs":
+        if page == "funds":
+            from . import fundhouses
+            text = houses_html(fundhouses.brief(await fundhouses.held(app)))
+        elif page == "etfs":
             from . import etf
             text = etfs_html(await etf.held_rows(app) or [])
         elif page == "superinvestors":

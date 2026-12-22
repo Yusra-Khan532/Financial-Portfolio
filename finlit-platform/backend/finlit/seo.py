@@ -219,7 +219,7 @@ LEARN_DOC = re.compile(r"^learn/(?:sectors|economy|indices|tools)/[a-z0-9]+(?:-[
 DATA_STORIES = "research/data"
 DATA_STORY = re.compile(r"^research/data/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Task #662 (search pipeline S2): a value under these is answered only once web.py has looked it up the way its page does (an unknown value is a 404).
-LOOKUP_PREFIXES = ("etfs", "ipo", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
+LOOKUP_PREFIXES = ("funds/house", "etfs", "ipo", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
 SYMBOL_VALUE = re.compile(r"^[A-Za-z0-9&_.\-]{1,24}$")       # an ETF or company symbol in any case (the pages upper-case it), or an ETF's ISIN
 IPO_ID = re.compile(r"^[1-9][0-9]{0,7}$")                     # an IPO record's number
 SLUG_VALUE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")       # a sector, an investor, a blog post: lower-case words and hyphens
@@ -801,6 +801,23 @@ def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     ok = bool(row.get("active"))
     return Rendered(200, _head(base, f"funds/{code}", title, desc, ok, ld, "article"),
                     _body(name, facts, NAV, f"funds/{code}", lead=own + f"<p>{_e(MF_NOTE)}</p>", lead_links=used), "index" if ok else "noindex", title)
+
+
+def render_fund_house(base: str, h: Dict[str, Any]) -> Rendered:
+    """/funds/house/<slug> (task #921, fundhouses.held): one fund house and its Direct plan Growth funds by type, A to Z, each a link. Names only."""
+    name, n, path = h["name"], h["count"], f"funds/house/{h['slug']}"
+    kinds = _and([f"{len(g['funds'])} {g['label'].lower() if g['label'] != 'Others' else 'other'}" for g in h["groups"]])
+    funds = "fund" if n == 1 else "funds"
+    title = _title(f"{name}: All {n} Direct Plan Funds | {BRAND}", f"{name} Funds | {BRAND}")
+    first = f"{name} has {n} {funds} on FinLit in the Direct plan with the Growth option: {kinds}."
+    desc = _fit(first, "Open any for its NAV, returns, risk and cost.", "Information only.")
+    lead = "".join(f"<h2>{_e(g['label'])} ({len(g['funds'])})</h2><ul>" + "".join(
+        f'<li><a href="/funds/{f["code"]}">{_e(f["name"])}</a> · {_e(f["category"])}</li>' for f in g["funds"]) + "</ul>" for g in h["groups"])
+    paras = [first, "Each name opens the fund's page: its NAV, past returns, risk, size and expense ratio, each with its date. The Regular plan and the payout options are linked from there.",
+             "The list is A to Z within each type, not a ranking."]
+    ld = [_crumbs(base, [("Mutual funds", "/funds"), (name, "/" + path)]),
+          {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": f"{base}/{path}", "description": desc}]
+    return Rendered(200, _head(base, path, title, desc, True, ld), _body(f"{name}: all funds", paras, NAV, path, lead=lead + f"<p>{_e(MF_NOTE)}</p>"), "index", title)
 
 
 # ---------------------------------------------------------------------------------------------------------------- company pages (search growth, Phase 1)

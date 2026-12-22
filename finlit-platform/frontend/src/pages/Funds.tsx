@@ -19,6 +19,7 @@ import { FundsBar } from "../mf/FundsBar";   // task #656: the filters in the sh
 import { FundTools } from "../components/filterbar/FundTools";
 import { dataChip } from "../lib/fundChip";
 import { FundTable } from "../mf/FundTable";
+import { FundHouses } from "../mf/FundHouses";
 import { LoadingNotice, SortPills, SummaryCards } from "../mf/Summary";
 import { summarise } from "../lib/mfSummary";
 import { Foot, GTerm, planWords } from "../mf/Bits";
@@ -358,6 +359,7 @@ export function FundListPage() {
           </>
         )}
         </div>
+        <FundHouses />
         <Foot facts={facts} fold />{/* task #377: the box named Disclaimer, a drop-down closed at first */}
       </div>
 

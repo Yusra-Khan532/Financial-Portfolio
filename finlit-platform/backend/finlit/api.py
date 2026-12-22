@@ -1252,6 +1252,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.mfflags.api", fromlist=["router"]).router)   # task #655: /api/mf/{code}/red-flags and /api/admin/mf-red-flags
     app.include_router(__import__("finlit.mf_ai_swot", fromlist=["router"]).router)   # task #751 A1: /api/mf/{code}/ai-swot, the stored fund SWOT (reads only)
     app.include_router(__import__("finlit.fundcheck_api", fromlist=["router"]).router)   # task #656 (F): /api/admin/fund-checks, the nightly fund check's report
+    from . import fundhouses
+    app.include_router(fundhouses.router)   # task #921: /api/mf/houses, before /api/mf/{code} takes the address
     app.include_router(mf_api.router)
     app.include_router(search_api.router)
     app.include_router(__import__("finlit.isin", fromlist=["router"]).router)   # POST /api/isin/resolve: holdings files are read by ISIN (task #128)
