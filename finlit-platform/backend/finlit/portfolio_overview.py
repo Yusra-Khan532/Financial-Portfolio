@@ -227,10 +227,13 @@ async def _queue(request: Request, missing: List[str]) -> Dict[str, str]:
         try:
             if not await store.redis.set(f"pending:{sym}:consolidated", 1, nx=True, ex=300):
                 continue                      # already being prepared: this ask must not use up the allowance
-            allowed, _ = await request.app.state.limiter.hit("queue", ip_of(request), settings.queue_limit_per_hour, 3600, fail_open=False)
-            if not allowed or await store.queue_length() >= settings.queue_max_pending:
+            # task #916: the total cap first (visitors' companies only; a busy queue never spends the allowance), then the visitor's allowance
+            busy = await store.visitor_queue_length() >= settings.queue_max_pending
+            allowed = False if busy else (await request.app.state.limiter.hit("queue", ip_of(request), settings.queue_limit_per_hour, 3600, fail_open=False))[0]
+            if not allowed:
                 await store.redis.delete(f"pending:{sym}:consolidated")
-                why[sym] = "Preparation is busy right now; it will be retried the next time this page refreshes."
+                why[sym] = ("Preparation is busy right now; it will be retried the next time this page refreshes." if busy else
+                            f"New reports are limited to {settings.queue_limit_per_hour} an hour for each visitor; this one starts the next time this page refreshes after that.")
                 continue
             await store.enqueue(sym, "consolidated")
             started += 1

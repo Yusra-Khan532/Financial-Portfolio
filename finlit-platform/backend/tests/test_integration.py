@@ -280,7 +280,7 @@ async def test_queue_limit_per_client(ingested):
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=transport, base_url="http://test") as c:
         assert (await c.get("/api/stocks/TCS")).status_code == 202
         r = await c.get("/api/stocks/INFY")
-        assert r.status_code == 429 and r.json()["status"] == "busy"
+        assert r.status_code == 429 and r.json()["status"] == "limit"   # task #916: the visitor's own limit is said as such, not as a busy queue
 
 
 async def test_untrusted_host_rejected(ingested):

@@ -308,7 +308,7 @@ async def test_limits_per_visitor_and_in_total_still_hold(ingested):
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
         assert (await http.get("/api/stocks/TCS")).status_code == 202
         r = await http.get("/api/stocks/INFY")
-        assert r.status_code == 429 and r.json()["status"] == "busy"
+        assert r.status_code == 429 and r.json()["status"] == "limit" and r.json()["limit"] == 1 and r.json()["retryAfter"] >= 60   # task #916: said as the visitor's limit
     app, tr = await _app(ingested, queue_max_pending=1, queue_limit_per_hour=50, ondemand_wait_seconds=0.0)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
         assert (await http.get("/api/stocks/WIPRO")).status_code == 429                    # TCS is already waiting: the total cap of 1 is reached

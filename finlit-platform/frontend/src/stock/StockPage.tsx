@@ -205,14 +205,16 @@ export function StockPage() {
 
   const err = (sum.error ?? sum.failureReason) as ApiError | null;   // while it retries, the last answer is the failure reason (it carries the progress)
   const st = err?.status;
-  const mode: PreparingMode | null = sum.isLoading
+  const limited = st === 429 && err?.body.status === "limit";   // task #916: the visitor's new reports for the hour are used up (no retry)
+  const mode: PreparingMode | null = limited ? "limit"
+    : sum.isLoading
     ? (st === 202 ? "building" : st === 429 ? "busy" : "loading")
     : sum.isError && (st === 202 || st === 429) ? "gaveUp"        // stopped asking after about 45 s: a visible end with "Try again", not a dead page
     : sum.isError && (st ?? 0) >= 500 ? (err?.body.status === "build_rejected" ? "rejected" : "failed")
     : null;
   if (mode) {
     const known = names.data?.rows.find((r) => r[0] === symbol);
-    const prep = <PreparingReport symbol={symbol} name={err?.body.company?.name ?? known?.[1] ?? null} sector={err?.body.company?.sector} mode={mode} done={err?.body.done} total={err?.body.total} onRetry={() => sum.refetch()} />;
+    const prep = <PreparingReport symbol={symbol} name={err?.body.company?.name ?? known?.[1] ?? null} sector={err?.body.company?.sector} mode={mode} done={err?.body.done} total={err?.body.total} limit={err?.body.limit} retryAfter={err?.body.retryAfter} onRetry={() => sum.refetch()} />;
     // task #758: the server's text for this company under the waiting card (after 4 s while a report opens, so a quick load does not flash it)
     return kept ? <>{prep}<ServerCopy page={kept} after={mode === "loading" ? 4000 : 0} /></> : prep;
   }
