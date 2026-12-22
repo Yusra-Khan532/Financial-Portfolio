@@ -24,13 +24,16 @@ DEEP = Path(__file__).resolve().parents[1] / "finlit" / "learn" / "data" / "deep
 
 def rank(rows: List[Dict[str, Any]], cls: Dict[str, Dict[str, Any]], extra: bool = False) -> List[Dict[str, Any]]:
     """The docs with a Full report in value order; `extra` (task #862): instead the family-A docs with no Full report yet (A3-extra)."""
-    from finlit.learn import groups, tree
+    from finlit.learn import groups, pack, tree
     from finlit.learn import measures
     rows = measures.once([dict(r, isin=r.get("isin") or (cls.get(r["symbol"]) or {}).get("isin")) for r in rows])   # one company, one count
     cap = {r["symbol"]: r.get("market_cap") or 0 for r in rows}
+    # a Full report in the team's own pack: tree's full_report also counts a session's hand-written deep report (A3-even-2, ranks 228-245),
+    # which is an A3-extra doc's first and never moves it into the 227
+    team = {k[0] for k in pack._index() if k[1] == "full"}
     out = []
     for d in tree.by_id().values():
-        if d.get("family") != "A" or bool(d.get("full_report")) == extra:
+        if d.get("family") != "A" or (d["doc_id"] in team) == extra:
             continue
         g = groups.of(d)
         syms = groups.members(g, cap, cls)
