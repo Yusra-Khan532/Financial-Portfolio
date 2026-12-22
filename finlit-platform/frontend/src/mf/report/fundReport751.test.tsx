@@ -152,8 +152,9 @@ describe("task #751 A3: the questions block sits at the foot of the page", () =>
     set({ score: GOLD, hist: HIST });
     const { container } = draw();
     const blk = container.querySelector(".msr-faqblk") as HTMLElement;
-    const sum = blk.querySelector("summary") as HTMLElement;
+    const sum = blk.querySelector("button.pfq-tog") as HTMLElement;   // task #671: the line is a button beside its link, not a <summary>
     fireEvent.click(sum);
+    expect(sum.getAttribute("aria-expanded")).toBe("true");
     expect(blk.textContent!.length).toBeGreaterThan(40);
     expect(blk.textContent).not.toMatch(ADVICE);
   });

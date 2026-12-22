@@ -43,6 +43,8 @@ FREE_PER_MONTH = 30
 NO_STORE = {"Cache-Control": "no-store"}
 WRITTEN = ("Written answers to your own questions are part of the combined plan, Gold and Platinum. Answer cards cover definitions, "
            "India's economy figures, a company's figures and comparisons, and the questions FinLit's Learn docs answer.")
+# OWN-AI PR0: a member whose plan has written answers is never told they are a paid feature; FinLit AI answers their own question in the chat
+IN_PLAN = "No answer card matches this question. Send it as your own question and FinLit AI answers it from FinLit's figures and documents."
 _flag: Dict[str, Any] = {"at": 0.0, "on": False}
 
 
@@ -176,7 +178,7 @@ async def open_card(request: Request, body: CardIn):
             log.warning("open card: the card failed", exc_info=True)
             card = None
     if card is None:
-        return JSONResponse({"card": None, **status, "code": "no_card", "note": WRITTEN, "pages": await nearest(request, question, plan)}, headers=NO_STORE)
+        return JSONResponse({"card": None, **status, "code": "no_card", "note": IN_PLAN if written or admin else WRITTEN, "pages": await nearest(request, question, plan)}, headers=NO_STORE)
     if key:
         await _take(store.redis, key, ttl)
         status.update(used=used + 1, left=max(cap - used - 1, 0))

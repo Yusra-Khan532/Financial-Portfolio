@@ -71,3 +71,47 @@ def test_the_website_download_is_this_exact_extension_and_its_version_is_the_one
             assert z.read(n) == (EXT / n).read_bytes(), f"{n} differs from extension/: run: python extension/build.py --site"
     ts = (ROOT / "frontend" / "src" / "lib" / "extension.ts").read_text()
     assert f'version: "{manifest()["version"]}"' in ts, "frontend/src/lib/extension.ts must show the manifest version"
+
+
+BRAND = ROOT / "frontend" / "public" / "brand"
+
+
+def _png_size(path):
+    b = path.read_bytes()
+    assert b[:8] == b"\x89PNG\r\n\x1a\n", path.name
+    return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
+
+
+def test_the_extension_shows_the_site_logo_and_never_the_retired_one():
+    """Task #677: icons and the in-page logo from frontend/public/brand (since task #900, 21 Dec 2026), as given (byte for byte where the site has the file); the 28 Nov pictures are gone."""
+    assert (EXT / "icons" / "icon32.png").read_bytes() == (BRAND / "favicon-32.png").read_bytes()
+    for v in ("light", "dark"):
+        assert (EXT / "icons" / f"finlit-lockup-{v}.svg").read_bytes() == (BRAND / f"finlit-lockup-{v}.svg").read_bytes()
+    for n in (16, 32, 48, 128):
+        assert _png_size(EXT / "icons" / f"icon{n}.png") == (n, n)
+    assert not (EXT / "icons" / "logo-light.png").exists() and not (EXT / "icons" / "logo-dark.png").exists()
+    js, popup = (EXT / "content.js").read_text(), (EXT / "popup.html").read_text()
+    assert "data:image/png" not in js and "logo-light.png" not in popup and "logo-dark.png" not in popup
+    import base64
+    for key, name in (("light", "finlit-lockup-light.svg"), ("dark", "finlit-lockup-dark.svg"), ("mark", "finlit-mark-light.svg")):
+        assert f'{key}: "data:image/svg+xml;base64,{base64.b64encode((BRAND / name).read_bytes()).decode()}"' in js, f"run: python3 extension/make-icons.py ({name})"
+    m = manifest()
+    assert m["icons"]["128"] == "icons/icon128.png" and m["action"]["default_icon"] == {"16": "icons/icon16.png", "32": "icons/icon32.png"}
+
+
+def test_the_package_ships_the_menu_logo():
+    import zipfile
+    with zipfile.ZipFile(ROOT / "frontend" / "public" / "extension" / "finlit-extension.zip") as z:
+        names = set(z.namelist())
+    assert {"icons/finlit-lockup-light.svg", "icons/finlit-lockup-dark.svg", "icons/icon128.png"} <= names
+    assert not any(n.endswith("logo-light.png") or n.endswith("logo-dark.png") for n in names)
+
+
+def test_the_store_pictures_are_at_chrome_web_store_sizes():
+    store = EXT / "store"
+    shots = sorted((store / "screenshots").glob("*.png"))
+    assert 1 <= len(shots) <= 5, "the Chrome Web Store takes one to five screenshots"
+    for s in shots:
+        assert _png_size(s) == (1280, 800), s.name
+    assert _png_size(store / "promo-tile-440x280.png") == (440, 280)
+    assert _png_size(store / "marquee-1400x560.png") == (1400, 560)

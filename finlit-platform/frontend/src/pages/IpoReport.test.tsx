@@ -41,7 +41,7 @@ vi.mock("../lib/deals", async (orig) => ({ ...(await orig<typeof import("../lib/
     coverage: { first_day: "2026-10-01", last_day: "2026-11-27", exchanges: ["NSE"], byKind: {}, lastUpdated: null, historyDone: true } } }),
 }));
 vi.mock("../lib/ipoHistory", async (orig) => ({ ...(await orig<typeof import("../lib/ipoHistory")>()),
-  useIpoRecord: () => ({ data: st.rec, isLoading: false, isError: !st.rec }),
+  useIpoRecord: () => ({ data: st.rec, isLoading: false, isError: !st.rec, error: st.rec ? null : { status: 404 } }),   // no such IPO: the server's 404
   useIpoHistory: () => ({ data: { items: [base], asOf: "2026-11-21", updatedAt: null, sources, note: "" } as IpoHistory, isLoading: false, isError: false }) }));
 vi.mock("../lib/ipo", async (orig) => ({ ...(await orig<typeof import("../lib/ipo")>()), useGmpRecord: () => ({ data: undefined, isLoading: false, isError: false }) }));
 import { backTo, inWords, IpoReportPage } from "./IpoReport";
