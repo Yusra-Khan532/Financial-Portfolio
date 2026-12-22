@@ -350,11 +350,29 @@ def cite(doc: Doc, section: str, heading: str, as_of: Any) -> str:
     return cite_of(doc.title, section, heading, as_of)
 
 
+# The subject rule (22 Dec 2026, OWN-AI's measurement: on 470 unseen questions 4 of faq_match's 6 matches were another industry's FAQ). No page
+# context reaches a card on the member path, so a question that points at a page ("this industry", "here", "they") has no subject here, and
+# words that only name a measure ("grew", "fastest", "capacity") are not a subject. Shared with OWN-AI's FAQ matcher (ask/faq.py), so the two
+# never answer one question differently.
+_POINTS = re.compile(r"\b(?:this|these|here|they|them|their)\b", re.I)
+
+
+def points_at_page(question: str) -> bool:
+    """True when the question points at a page or something said before ("this industry", "here", "they") instead of naming it."""
+    return bool(_POINTS.search(question or ""))
+
+
+def names_subject(question: str, keys: Any) -> bool:
+    """True when the member's own question names the doc's subject (one of its name's words), not only words it shares with a pair."""
+    return bool(set(content(question)) & set(keys))
+
+
 def faq_match(question: str, lib: Library, levels: Sequence[str]) -> Optional[Pair]:
     """The FAQ pair that is this question: every word of the question is in the pair's question or its doc's name, the pair's own words are all
-    asked (one may be missing from a long one), and the doc's subject is named. Questions about now ("today", "current") are left to the live
-    answer. Pure over the library: tested."""
-    if _LIVE.search(question or ""):
+    asked (one may be missing from a long one), and the member's question itself names the doc's subject (the subject rule above). Questions
+    about now ("today", "current") are left to the live answer, and a question that points at a page matches nothing. Pure over the library:
+    tested."""
+    if _LIVE.search(question or "") or points_at_page(question):
         return None
     q = {w for w in content(question) if w not in SOFT}
     if len(q) < 2:
@@ -372,7 +390,9 @@ def faq_match(question: str, lib: Library, levels: Sequence[str]) -> Optional[Pa
         missing = own - q - d.keys
         if len(missing) > (1 if len(own) >= 4 else 0):
             continue
-        if not d.keys <= q | own:        # the doc's subject must be named, in the question or in the pair's own question
+        if not d.keys <= q | own:        # the doc's whole subject is in the question or in the pair's own question
+            continue
+        if not names_subject(question, d.keys):     # and the member's own question names it (the subject rule)
             continue
         full_named = 0 if d.keys <= q else 1
         best.append((full_named, len(missing), p))

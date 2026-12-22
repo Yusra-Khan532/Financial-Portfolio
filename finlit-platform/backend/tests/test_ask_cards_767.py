@@ -375,3 +375,44 @@ def test_a_worked_example_reads_as_numbered_steps_not_a_list():
     for t in cards.glossary_index().values():                                         # every kept example reads the same way
         if t.get("example"):
             assert "['" not in cards.define_card(t)["text"], t["id"]
+
+
+# ---------------------------------------------- the subject rule (OWN-AI's measurement, 22 Dec 2026: 4 of 6 matches on unseen questions off-subject)
+# On the member path no page context reaches faq_match, so a question that points at a page ("this industry", "here", "they"), or that shares
+# only measure words with a pair ("grew", "fastest", "capacity"), answered from one industry's FAQ. Now the member's own question must name the
+# doc's subject, and a question that points at a page never matches. The four near-misses below each matched before.
+LIB2 = cards.Library(docs={
+    "S1": cards.Doc("S1", "Specialty Chemicals", "Specialty Chemicals", "/learn/specialty-chemicals", "industry", cards.doc_keys("Specialty Chemicals")),
+    "S2": cards.Doc("S2", "Power", "Power", "/learn/power", "industry", cards.doc_keys("Power")),
+    "S3": cards.Doc("S3", "Leisure Services", "Leisure Services", "/learn/leisure", "industry", cards.doc_keys("Leisure Services")),
+    "S4": cards.Doc("S4", "Healthcare", "Healthcare", "/learn/healthcare", "sector", cards.doc_keys("Healthcare"))})
+LIB2.pairs = [cards.Pair(d, "full", "faq", "Questions people ask", "free", datetime(2026, 12, 17, tzinfo=timezone.utc), q, "A test answer.",
+                         frozenset(cards.content(q)))
+              for d, q in (("S1", "Which specialty chemical companies grew fastest last quarter?"), ("S2", "How much power capacity does India have?"),
+                           ("S3", "Which big leisure companies are not listed?"), ("S4", "Which part of healthcare grew fastest?"))]
+
+
+@pytest.mark.parametrize("q", ["How many companies grew last quarter?",                # S0105: matched specialty chemicals
+                               "How much capacity does this industry have?",          # S0112: matched power
+                               "Which big companies in this industry are not listed?",  # S0398: matched leisure
+                               "Which sector grew fastest?"])                           # S0425: matched healthcare
+def test_a_question_that_does_not_name_the_subject_matches_no_industrys_faq(q):
+    assert cards.faq_match(q, LIB2, ["free"]) is None
+
+
+@pytest.mark.parametrize("q, want", [("Which specialty chemical companies grew fastest last quarter?", "S1"),
+                                     ("How much power capacity does India have?", "S2"),
+                                     ("Which big leisure companies are not listed?", "S3"),
+                                     ("Which part of healthcare grew fastest?", "S4"),
+                                     ("How much power capacity does this industry have?", None)])   # names power, but points at a page
+def test_the_same_questions_naming_their_subject_still_match(q, want):
+    p = cards.faq_match(q, LIB2, ["free"])
+    assert (p.doc_id if p else None) == want
+
+
+def test_the_subject_rule_is_shared_and_pure():
+    """OWN-AI's FAQ matcher (ask/faq.py) uses the same two rules, so the two never answer one question differently."""
+    assert cards.points_at_page("How much capacity does this industry have?") and cards.points_at_page("Which of them are here?")
+    assert not cards.points_at_page("How concentrated is the cement industry?") and not cards.points_at_page("How does cement make its money?")
+    keys = cards.doc_keys("Healthcare")
+    assert cards.names_subject("Which part of healthcare grew fastest?", keys) and not cards.names_subject("Which sector grew fastest?", keys)
