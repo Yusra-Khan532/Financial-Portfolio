@@ -664,6 +664,7 @@ def sample_pages(rows: List[Dict[str, Any]], n: int) -> List[Dict[str, Any]]:
 TESTSET_KEY = "doc-search-testset"       # mf_meta: the frozen questions, so one week's numbers compare with the last (task #623)
 HISTORY_KEY = "doc-search-history"       # mf_meta: the summary of the last HISTORY_RUNS runs
 HISTORY_RUNS = 26
+SEARCH_SECONDS = 30.0      # one search of the retrieval test at most (task #623): a slow call is cut and named a timeout
 MODES = ("keywords", "both", "funnel", "reranked", "own", "own-funnel", "own-reranked", "local-reranked", "own-local-reranked")   # task #800: *local-reranked: our own re-ranker   # own*: FinLit's own vectors (task #759) in place of Perplexity's
 
 
@@ -737,52 +738,87 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
     enc = ownvec.encoder()
     res: Dict[str, Dict[str, int]] = {}
     errors, tested, stopped = 0, 0, None
-    for p in items:
-        if deadline is not None and time.monotonic() > deadline:
-            stopped = f"time: {tested} of {len(items)} questions tested"
-            break
-        tested += 1
+    errors_by: Dict[str, Dict[str, int]] = {}
+    seconds_by: Dict[str, float] = {}
+    vecs: Dict[int, Tuple[Any, Any]] = {}
+
+    def wanted(mode: str, ov: Any) -> bool:
+        if mode == "both" and not perplexity_key:
+            return False
+        if mode.startswith("own") and ov is None:
+            return False
+        if mode.endswith("local-reranked"):      # task #800: only when the image has our re-ranker
+            from . import ownrank
+            return ownrank.available()
+        if mode.endswith("reranked") and not anthropic_key:     # task #794: no reader, so no re-ranked mode (never the funnel under its name)
+            return False
+        return True
+
+    async def one(mode: str, p: Dict[str, Any], qv: Any, ov: Any) -> Dict[str, Any]:
+        if mode == "own":
+            return await search(store, p["question"], symbols=[p["symbol"]], k=k, own_qv=ov, own_model=enc.version)
+        if mode == "own-funnel":
+            return (await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version))[0]
+        if mode == "own-local-reranked":     # task #800: our vectors, then our own re-ranker (no outside call at all)
+            return (await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version, local_rerank=True))[0]
+        if mode == "local-reranked":         # task #800: the funnel with Perplexity's vectors when there, then our own re-ranker
+            return (await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv, local_rerank=True))[0]
+        if mode == "own-reranked":
+            return (await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version, rerank_key=anthropic_key))[0]
+        if mode == "funnel":
+            return (await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv))[0]
+        if mode == "reranked":
+            return (await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv, rerank_key=anthropic_key))[0]
+        return await search(store, p["question"], symbols=[p["symbol"]], k=k, key=perplexity_key if mode == "both" else "",
+                            qvec=qv if mode == "both" else None)
+
+    async def ask(i: int, p: Dict[str, Any], modes: Sequence[str]) -> None:
+        nonlocal errors
+        if i not in vecs:
+            qv = await embed_query(perplexity_key, p["question"]) if perplexity_key else None     # the question's meaning once, for every mode
+            ov = enc.query(p["question"]) if enc is not None else None                            # and once from our own model (task #759)
+            vecs[i] = (qv, ov)
+        qv, ov = vecs[i]
         target = (p["link"], int(p["page"]))
-        qv = await embed_query(perplexity_key, p["question"]) if perplexity_key else None     # the question's meaning once, for every mode that uses it
-        ov = enc.query(p["question"]) if enc is not None else None                            # and once from our own model (task #759)
-        for mode in MODES:
-            if mode == "both" and not perplexity_key:
+        for mode in modes:
+            if not wanted(mode, ov):
                 continue
-            if mode.startswith("own") and ov is None:
-                continue
-            if mode.endswith("local-reranked"):      # task #800: only when the image has our re-ranker
-                from . import ownrank
-                if not ownrank.available():
-                    continue
-            elif mode.endswith("reranked") and not anthropic_key:     # task #794: no reader, so no re-ranked mode (never the funnel under its name)
-                continue
-            try:
-                if mode == "own":
-                    got = await search(store, p["question"], symbols=[p["symbol"]], k=k, own_qv=ov, own_model=enc.version)
-                elif mode == "own-funnel":
-                    got, _ = await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version)
-                elif mode == "own-local-reranked":     # task #800: our vectors, then our own re-ranker (no outside call at all)
-                    got, _ = await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version, local_rerank=True)
-                elif mode == "local-reranked":         # task #800: the funnel with Perplexity's vectors when there, then our own re-ranker
-                    got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv, local_rerank=True)
-                elif mode == "own-reranked":
-                    got, _ = await funnel_search(store, p["question"], {}, k=k, own_qv=ov, own_model=enc.version, rerank_key=anthropic_key)
-                elif mode == "funnel":
-                    got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv)
-                elif mode == "reranked":
-                    got, _ = await funnel_search(store, p["question"], {}, key=perplexity_key, k=k, qvec=qv, rerank_key=anthropic_key)
-                else:
-                    got = await search(store, p["question"], symbols=[p["symbol"]], k=k, key=perplexity_key if mode == "both" else "",
-                                       qvec=qv if mode == "both" else None)
-            except Exception:
-                log.warning("retrieval test: the %s search failed", mode, exc_info=True)
+            t0 = time.monotonic()
+            try:     # one search is cut at SEARCH_SECONDS, so a slow call never eats the run (task #623, 22 Dec 2026)
+                got = await asyncio.wait_for(one(mode, p, qv, ov), timeout=SEARCH_SECONDS)
+            except Exception as e:
+                name = "timeout" if isinstance(e, asyncio.TimeoutError) else type(e).__name__
+                log.warning("retrieval test: the %s search failed (%s)", mode, name, exc_info=name != "timeout")
                 errors += 1
+                errors_by.setdefault(mode, {})[name] = errors_by.get(mode, {}).get(name, 0) + 1
                 continue
+            finally:
+                seconds_by[mode] = seconds_by.get(mode, 0.0) + (time.monotonic() - t0)
             pages = [(x["link"], x["page"]) for x in got["pages"]]
             t = res.setdefault(f"{mode}:{p['kind']}", {"asked": 0, "first": 0, "within": 0})
             t["asked"] += 1
             t["first"] += int(bool(pages) and pages[0] == target)
             t["within"] += int(target in pages)
+
+    # Task #623 (22 Dec 2026): the run stopped at its limit with 12 of 60 asked (about 16 s a search, nine modes), so the measure was not real.
+    # Every question gets the core modes first; the re-ranked modes (a reader or our re-ranker on every candidate: the slow ones) follow while
+    # time is left, each mode's share counted over the questions it was asked.
+    core = [m for m in MODES if not m.endswith("reranked")]
+    slow = [m for m in MODES if m.endswith("reranked")]
+    for i, p in enumerate(items):
+        if deadline is not None and time.monotonic() > deadline:
+            stopped = f"time: {tested} of {len(items)} questions tested"
+            break
+        tested += 1
+        await ask(i, p, core)
+    reranked_tested, reranked_stopped = 0, None
+    if not stopped:
+        for i, p in enumerate(items):
+            if deadline is not None and time.monotonic() > deadline:
+                reranked_stopped = f"time: {reranked_tested} of {len(items)} questions re-ranked"
+                break
+            reranked_tested += 1
+            await ask(i, p, slow)
     summary = {}
     for mode in MODES:
         rows_ = [v for kk, v in res.items() if kk.startswith(mode + ":")]
@@ -802,7 +838,10 @@ async def evaluate(store: Any, anthropic_key: str, perplexity_key: str, n: int =
         learn = {"error": f"{type(e).__name__}"}
     out: Dict[str, Any] = {"status": "ok" if tested else "partial", "summary": summary, "byKind": res, "questions": len(items), "tested": tested,
                            **({"learn": learn} if learn is not None else {}),
-                           "newQuestions": made, "errors": errors, "coverage": await stats(store), "seconds": round(time.monotonic() - started, 1),
+                           "newQuestions": made, "errors": errors, "errorsByMode": errors_by,
+                           "secondsByMode": {m: round(v, 1) for m, v in seconds_by.items()}, "rerankedTested": reranked_tested,
+                           **({"rerankedStopped": reranked_stopped} if reranked_stopped else {}),
+                           "coverage": await stats(store), "seconds": round(time.monotonic() - started, 1),
                            "ownCoverage": (await ownvec.stats(store, enc.version)) if enc is not None else {"model": None, "reason": "the embedding model is not in this image"},
                            **({"stopped": stopped} if stopped else {})}
     if not items:
