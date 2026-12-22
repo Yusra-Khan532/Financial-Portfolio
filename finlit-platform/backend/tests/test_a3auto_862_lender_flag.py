@@ -95,21 +95,17 @@ def test_a_bank_keeps_its_flag_and_a_factory_stays_unmarked(monkeypatch):
 
 
 def _restated(pl):
-    """#2179's rule (normalize/lender_basis.restate_table, on its branch until it merges): a period whose stored operating profit is exactly the
-    old formula (revenue - (expenses - finance costs - depreciation), within 0.02) gets operating profit - finance costs."""
-    rows = pl["rows"]
-    op = list(rows["operating_profit"])
-    for i, o in enumerate(op):
-        r, e, f = rows["revenue"][i], rows["expenses"][i], (rows.get("finance_costs") or [None] * len(op))[i]
-        d = (rows.get("depreciation") or [None] * len(op))[i] or 0.0
-        if None not in (o, r, e) and f and abs(o - (r - (e - f - d))) <= 0.02:
-            op[i] = round(o - f, 2)
-    return {**pl, "rows": {**rows, "operating_profit": op}}
+    """The financials as the site serves a lender's report stored before #1845: #2179's own restatement (normalize/lender_basis.restate_table)."""
+    from finlit.normalize import lender_basis
+    table, done = lender_basis.restate_table(pl)
+    assert done            # the fixture is stored on the old basis: every period is restated
+    return table
 
 
 def test_a_lenders_margin_is_the_sites_own_after_interest_over_total_income(monkeypatch):
     """The coordinator's check: one lender's op_margin_pct from the builder against the site's figure for the same period, worked out by the
-    site's own code (analytics/derived._latest_ratio, the lender base of derived.compute) on the financials as #2179 serves them."""
+    site's own code (analytics/derived._latest_ratio, the lender base of derived.compute) on the financials as #2179 serves them
+    (lender_basis.restate_table)."""
     from finlit.analytics import derived
     facts = _facts()
     raw = json.loads(FIX.read_text(encoding="utf-8"))["items"]["LICHSGFIN"]

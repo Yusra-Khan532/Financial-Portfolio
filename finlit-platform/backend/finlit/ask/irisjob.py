@@ -146,9 +146,31 @@ def _host(settings) -> str:
     return hosts[0] if hosts else "localhost"
 
 
+OWN_ENGINE = "finlit-own"      # a run asked on FinLit's own path (no model): kept apart from a model's run
+RESUME_HOURS = 24              # a job run cut short within this long continues where it stopped
+
+
+async def resumable(pool, note: str) -> Optional[Dict[str, Any]]:
+    """The newest job run of this set that was cut short (still marked running with nothing new for LIVE_MIN minutes, or failed) within
+    RESUME_HOURS, with prompts left, and the prompts it already kept; None when there is none."""
+    async with pool.acquire() as conn:
+        r = await conn.fetchrow(
+            "SELECT r.id, r.engine, r.questions FROM ask_check_runs r WHERE r.qset = 'iris' AND r.started_by = $1 AND r.note = $2 "
+            "AND r.status IN ('running', 'failed') AND r.started_at > now() - make_interval(hours => $3) "
+            "AND GREATEST(r.started_at, COALESCE((SELECT max(a.at) FROM ask_check_answers a WHERE a.run_id = r.id), r.started_at)) "
+            "< now() - make_interval(mins => $4) ORDER BY r.id DESC LIMIT 1", STARTED_BY, note, RESUME_HOURS, LIVE_MIN)
+        if not r:
+            return None
+        kept = [x["qid"] for x in await conn.fetch("SELECT qid FROM ask_check_answers WHERE run_id = $1", r["id"])]
+    return {"id": r["id"], "engine": r["engine"], "kept": kept}
+
+
 @_ai_feature("h2h")   # task #794 (F2): its outside AI calls follow this feature's mode
-async def run(settings, store, force: bool = False, now: Optional[datetime] = None) -> Dict[str, Any]:
-    """One job run: the set when it is due (or `force`), else nothing. Returns what /api/mf/status and the job's log keep."""
+async def run(settings, store, force: bool = False, now: Optional[datetime] = None, own_fallback: bool = False) -> Dict[str, Any]:
+    """One job run: the set when it is due (or `force`), else nothing. Returns what /api/mf/status and the job's log keep.
+    `own_fallback` (the job's --own-when-no-key; the no-key launch, 22 Dec 2026): with no model key, or outside AI off for the head-to-head, the
+    set is asked on FinLit's own path (every outside engine off, as the nightly drill; graded by code) instead of skipped. A job run cut short
+    (a deploy moving the jobs container) continues with the prompts it had not asked."""
     from . import check
     from . import engine as engines
     from .variant import answer_v2_on
@@ -165,30 +187,63 @@ async def run(settings, store, force: bool = False, now: Optional[datetime] = No
     eng = "claude" if keys.get("claude") else "openai" if keys.get("openai") else None
     # Task #794 (F2, NO-API.md row 15): no model key, or outside AI switched off for the head-to-head, is not a failure (jobs never fail for a
     # switch): the run is skipped with its reason, and stays due, so it runs on the first night a key and the mode allow it
-    if not eng:
-        return {"status": "skipped", "ran": False, "reason": "FinLit AI has no Claude or ChatGPT key on this server; the set waits for one"}
     from .. import ai_modes
-    await ai_modes.load(pool)
-    if not ai_modes.outside("h2h"):
-        return {"status": "skipped", "ran": False, "reason": f"outside AI is {ai_modes.mode_of('h2h')} for the head-to-head (Console > AI modes); "
-                                                           "the no-model answers are drilled nightly by ai-never-dead-end"}
+    own = False
+    if not eng:
+        if not own_fallback:
+            return {"status": "skipped", "ran": False, "reason": "FinLit AI has no Claude or ChatGPT key on this server; the set waits for one"}
+        own = True
+    else:
+        await ai_modes.load(pool)
+        if not ai_modes.outside("h2h"):
+            if not own_fallback:
+                return {"status": "skipped", "ran": False, "reason": f"outside AI is {ai_modes.mode_of('h2h')} for the head-to-head (Console > AI modes); "
+                                                                   "the no-model answers are drilled nightly by ai-never-dead-end"}
+            own = True
+    saved_modes = None
+    if own:      # FinLit's own path: every outside engine's key empty in this process's app, and the network guard refusing any AI host
+        from .drill import engines_off
+        settings = engines_off(settings)
+        ai_modes.install()
+        saved_modes = dict(ai_modes._state)
+        ai_modes.force_local()
+        eng, model = OWN_ENGINE, ""
+    else:
+        model = engines.model_of(eng, settings, await engines.setting(pool))
     style = "v2" if await answer_v2_on(pool) else "v1"
-    model = engines.model_of(eng, settings, await engines.setting(pool))
     rows = irischeck.rows()
-    async with pool.acquire() as conn:
-        run_id = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions, engine, model, qset, note) "
-                                     "VALUES ($1, $2, $3, $4, $5, 'iris', $6) RETURNING id", style, STARTED_BY, len(rows), eng, model, note_of(set_hash()))
+    note = note_of(set_hash())
+    back = await resumable(pool, note)
+    only: Optional[List[str]] = None
+    if back is not None and back["engine"] == eng:        # cut short (a deploy, a kill): the same run, the prompts it had not asked
+        run_id = back["id"]
+        only = [r["id"] for r in rows if r["id"] not in set(back["kept"])]
+        async with pool.acquire() as conn:
+            await conn.execute("UPDATE ask_check_runs SET status = 'running', finished_at = NULL WHERE id = $1", run_id)
+    else:
+        async with pool.acquire() as conn:
+            run_id = await conn.fetchval("INSERT INTO ask_check_runs (style, started_by, questions, engine, model, qset, note) "
+                                         "VALUES ($1, $2, $3, $4, $5, 'iris', $6) RETURNING id", style, STARTED_BY, len(rows), eng, model, note)
     app = private_app(settings, store, ctx)
-    log.info("%s: run %s, %s prompts, %s %s (%s)", JOB, run_id, len(rows), eng, style, why if not force else "asked for")
+    log.info("%s: run %s, %s prompts%s, %s %s (%s)", JOB, run_id, len(only) if only is not None else len(rows), " left" if only is not None else "",
+             eng, style, why if not force else "asked for")
     beat = asyncio.create_task(_progress(pool, run_id, len(rows)))
     try:
-        await check.run(app, run_id, style, ("ai-h2h-check", ""), ctx.csrf, settings.public_site_url, _host(settings), None, eng, "iris")
+        if only != []:
+            await check.run(app, run_id, style, ("ai-h2h-check", ""), ctx.csrf, settings.public_site_url, _host(settings), only,
+                            "claude" if own else eng, "iris")
     finally:
         beat.cancel()
-    body = await public(pool)
+        if saved_modes is not None:
+            ai_modes._state.update(saved_modes)
     async with pool.acquire() as conn:
+        if only is not None:      # a resumed run: its score over every answer kept, not only this pass's
+            await conn.execute("UPDATE ask_check_runs SET status = CASE WHEN status = 'stopped' THEN 'stopped' ELSE 'done' END, finished_at = now(), "
+                               "score = (SELECT round(avg(score)::numeric, 1) FROM ask_check_answers WHERE run_id = $1) WHERE id = $1", run_id)
         st = await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id)
-    return {"status": "ok" if st == "done" else "failed", "ran": True, "run": run_id, "reason": why if not force else "asked for", "runStatus": st,
+    body = await public(pool)
+    return {"status": "ok" if st == "done" else "failed", "ran": True, "run": run_id, "engine": eng, "reason": why if not force else "asked for",
+            "runStatus": st, **({"resumed": len(only)} if only is not None else {}),
             "now": (body.get("totals") or {}).get("now"), "baselineSame": (body.get("totals") or {}).get("baselineSame")}
 
 
@@ -218,7 +273,7 @@ async def public(pool) -> Dict[str, Any]:
     out["prompts"] = [{k: p[k] for k in ("qid", "question", "group", "task", "wording", "baseline", "verdict", "score", "change", "notes")}
                       for p in b["prompts"]]
     out["totals"] = {"now": b["now"], "baselineSame": b["baselineSame"], "better": b["better"], "worse": b["worse"], "groups": b["groups"],
-                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"], "m6": b["m6"]}
+                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"], "m6": b["m6"], "gaps": b["gaps"]}
     return out
 
 
