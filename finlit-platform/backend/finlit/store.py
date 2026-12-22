@@ -25,7 +25,10 @@ import os
 from . import botlane, jsonx
 import redis.asyncio as aioredis
 
-from .snapshot import LENDER_OP, SNAPSHOT_VERSION
+from .snapshot import LENDER_OP, LENDER_RULE, SNAPSHOT_VERSION
+from .normalize.statements import LENDER_SECTORS
+
+LENDER_SECTORS_SQL = ", ".join("'" + s.replace("'", "''") + "'" for s in sorted(LENDER_SECTORS))   # code constants only
 from .config import Settings, get_settings
 
 
@@ -1155,9 +1158,14 @@ class Store:
     # #1954: the nightly budget went to the top-ranked companies first, every night), once: a rebuild already attempted since the report was built
     # waits its turn in the rotation.
     # task #789: a lender other than a bank whose stored report was built before its operating profit was struck after interest (#1845)
-    LENDER_STALE = ("(coalesce((s.body::jsonb -> 'iqInputs' ->> 'lender')::boolean, false) "  # nosec B608 - fixed SQL (code constants only)
+    LENDER_STALE = ("((coalesce((s.body::jsonb -> 'iqInputs' ->> 'lender')::boolean, false) "  # nosec B608 - fixed SQL (code constants only)
                     f"AND coalesce((s.body::jsonb -> 'meta' ->> 'lenderOp')::int, 0) < {LENDER_OP} "
-                    "AND NOT EXISTS (SELECT 1 FROM company_classification c WHERE c.symbol = r.symbol AND c.industry = 'Banks'))")
+                    "AND NOT EXISTS (SELECT 1 FROM company_classification c WHERE c.symbol = r.symbol AND c.industry = 'Banks')) "
+                    # 22 Dec 2026 (for #899, IRFC): a lender by its kind not flagged a lender, built before the lender-by-kind rule: rebuilt once
+                    # (a rebuild stamps meta.lenderRule, so it is never asked again whatever the rule decides)
+                    f"OR ((s.body::jsonb -> 'profile' ->> 'sector') IN ({LENDER_SECTORS_SQL}) "
+                    "AND NOT coalesce((s.body::jsonb -> 'iqInputs' ->> 'lender')::boolean, false) "
+                    f"AND coalesce((s.body::jsonb -> 'meta' ->> 'lenderRule')::int, 0) < {LENDER_RULE}))")
     REBUILD = ("((s.body::jsonb -> 'quote' ->> 'price') IS NULL "  # nosec B608 - fixed SQL (code constants only)
                f"OR coalesce((s.body::jsonb -> 'meta' ->> 'version')::int, 0) < {SNAPSHOT_VERSION} "
                f"OR {LENDER_STALE})")
