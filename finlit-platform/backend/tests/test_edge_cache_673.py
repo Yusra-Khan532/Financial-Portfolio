@@ -31,6 +31,8 @@ def site(tmp_path, monkeypatch):
     async def company(app, symbol):
         if symbol == "BUSY":
             raise RuntimeError("the lookup failed")
+        if symbol == "NOFIGURES":                             # task #663 part 3: no stored report and no score row, with the reason
+            return ("Unrated Ltd", "Banks", {"missing": "its first load has not run yet."}, None)
         return ("Example Ltd", "Banks", None, None) if symbol == "EXAMPLE" else None
 
     async def no_example(app, tid):
@@ -48,7 +50,8 @@ def site(tmp_path, monkeypatch):
 
 def _pages():
     term = next(iter(seo.TERMS))
-    looked = [f"/glossary/{term}", "/stocks/EXAMPLE", "/companies/e", f"/learn/fno-academy/{seo.fno_slugs()[0]}"]
+    looked = [f"/glossary/{term}", "/stocks/EXAMPLE", "/stocks/NOFIGURES", "/companies/e", f"/learn/fno-academy/{seo.fno_slugs()[0]}"]
+    looked += [f"/learn/paths/{x['slug']}" for x in seo.learning_paths()]      # task #786; their hub is in seo.PUBLIC
     return ["/" + p for p in seo.PUBLIC if p != seo.DATA_STORIES] + looked
 
 
@@ -58,7 +61,8 @@ async def test_every_public_page_is_storable_for_a_visitor_and_the_same_for_ever
         assert [a.status_code for a in answers] == [200] * 3, path
         assert len({a.text for a in answers}) == 1, path                    # phone, crawler and member: the same bytes
         assert [a.headers["cache-control"] for a in answers] == [edgecache.SHARED, edgecache.SHARED, edgecache.PRIVATE], path
-        assert all("set-cookie" not in a.headers for a in answers), path
+        assert all("set-cookie" not in a.headers and "x-robots-tag" not in a.headers for a in answers), path
+        assert all(a.text.count('<link rel="canonical"') == 1 for a in answers), path      # task #917: the one address travels with the kept copy
 
 
 async def test_private_pages_queries_misses_and_failed_lookups_are_never_storable(site):
@@ -79,6 +83,27 @@ async def test_a_token_is_as_good_as_a_cookie(site):
 async def test_a_moved_address_is_kept_at_the_edge_no_longer_than_a_page(site):
     r = await site.get("/score-screener", follow_redirects=False)
     assert r.status_code == 301 and r.headers["cache-control"] == "public, max-age=86400, s-maxage=300"
+
+
+async def test_the_reason_page_of_a_company_without_figures_is_kept_as_long_as_any_page(site):
+    r = await site.get("/stocks/NOFIGURES")
+    assert "its first load has not run yet." in r.text and r.headers["cache-control"] == edgecache.SHARED
+
+
+async def test_noindex_answers_and_moves_never_carry_a_public_page_s_header(site, tmp_path):
+    """With task #917: a noindex page, the shell's file name and an article's PDF each keep their own rule."""
+    for path in ("/account", "/prism/EXAMPLE", "/funds/123456/similar", "/stocks/NOSUCH", "/learn/paths/no-such-path"):
+        r = await site.get(path)
+        assert r.headers["x-robots-tag"].startswith("noindex") and r.headers["cache-control"] == edgecache.PRIVATE, path
+    for path, to in (("/index.html", "/"), ("/score-screener", "/advanced-score-screener"), ("/learn/sectors", "/learn")):
+        r = await site.get(path, follow_redirects=False)
+        assert (r.status_code, r.headers["location"]) == (301, to)
+        assert r.headers.get_list("cache-control") == ["public, max-age=86400, s-maxage=300"] != [edgecache.SHARED], path
+    slug = web.ARTICLES[0]["slug"]
+    (tmp_path / "blog" / "pdf").mkdir(parents=True)
+    (tmp_path / "blog" / "pdf" / f"{slug}.pdf").write_bytes(b"%PDF-1.4")
+    pdf = await site.get(f"/blog/pdf/{slug}.pdf")
+    assert pdf.headers["link"].endswith(f'/blog/{slug}>; rel="canonical"') and pdf.headers["cache-control"] == "public, max-age=3600"
 
 
 def test_a_refused_page_is_private_and_still_opens_at_once_on_back():

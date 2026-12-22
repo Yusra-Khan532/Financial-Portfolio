@@ -9,13 +9,13 @@
 | Kept (`public, max-age=0, s-maxage=300, must-revalidate`) | Never kept (`private, no-cache`) |
 |---|---|
 | Every page in `seo.PUBLIC`: home, about, plans, glossary, screener, funds, learn, blog, legal and the rest | Every request with the session cookie or an `Authorization` header, whatever the page |
-| One company, fund, ETF, IPO, glossary term, tracked superinvestor, blog post, News Journal post, Learn doc, data story, Discover page, F&O Academy lesson, company list by letter | Every address in `seo.PRIVATE`: account, login, dashboard, portfolios, watchlists, alerts, forum, console, `/world`, `/mcp` and the rest |
+| One company, fund, ETF, IPO, glossary term, tracked superinvestor, blog post, News Journal post, Learn doc, learning path, data story, Discover page, F&O Academy lesson, company list by letter | Every address in `seo.PRIVATE`: account, login, dashboard, portfolios, watchlists, alerts, forum, console, `/world`, `/mcp` and the rest |
 | | Any address with a query (`?...`) |
 | | Any page marked noindex (FinLit Prism, one sector or industry, a filed name), any 404, any failed lookup, a 503 |
 | | A new kind of page, until it is added to `edgecache.SHARED_FAMILIES` |
 
 - `/api/*`, files (any address with a dot, so also `.md` copies and `sitemap.xml`) and `/mcp` are outside the Cloudflare rule and stay as they are.
-- An address that moved for good (301) may be kept for five minutes too (`s-maxage=300`); browsers keep it as before.
+- An address that moved for good (301) may be kept for five minutes too (`s-maxage=300`); browsers keep it as before. `/index.html` (301 to `/` since task #917) is not kept at all: Caddy adds `no-cache` to it, and it has a dot, so it is outside the rule.
 - The code is `backend/finlit/edgecache.py`. `page_cache()` decides per page. `SharedCacheGuard` wraps the whole app and has the last word: HTML for a signed-in request leaves as `private, no-cache`, and any answer that sets a cookie as `private, no-store`, never as `public`.
 - The tests are `backend/tests/test_edge_cache_673.py`.
 
