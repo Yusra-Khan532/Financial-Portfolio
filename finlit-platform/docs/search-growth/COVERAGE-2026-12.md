@@ -63,7 +63,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | Real `lastmod` dates, a sitemap index, IndexNow pings for changed addresses only | S4 |
 | Duplicate heads on industry, ETF, superinvestor, timeline and Prism pages | Done 13 Dec (S2, task #662): each has its own head; ETFs, IPOs, tracked investors and F&O lessons indexed, the rest noindex |
 | Made-up addresses answering 200 (soft 404) | Done 13 Dec (S2, task #662): every value is looked up; a made-up one is a 404 |
-| `app.finlitventures.com` serving the whole site | Founder decision (301 or keep), then S-stage |
+| `app.finlitventures.com` serving the whole site | Built 18 Dec (task #706): pages and site files 301 to the same path and query on `finlitventures.com`; `/api`, `/mcp`, `/.well-known`, `/assets`, `/version.json`, `/sw.js` stay (the extension and open tabs call them); live after the coordinator's deploy |
 | Canonicals, real 404s, HTTPS, HSTS, www to apex | Done |
 | Google's view of each page type (URL Inspection: indexed? Google's chosen canonical?) | **P1, done 13 Dec 2026** (`/sip-calculator` not indexed yet: the founder asks for indexing) |
 | Google's crawl health (crawl stats, response codes, host status) | **P1, done 13 Dec 2026**; follow-ups task #681 (crawl waste) and #682 (old build files) |
@@ -99,7 +99,7 @@ Each point was checked against the sources listed at the end; where sources disa
 | `sameAs`: LinkedIn and Instagram today; X, YouTube, Crunchbase, Facebook, Chrome Web Store as each is confirmed | P5 gives the links, then a small code change. 13 Dec: X, YouTube and Crunchbase confirmed, task #690 |
 | Same name, descriptor and new logo on every profile | **P5** (sharpened 13 Dec: AI answers warn about similarly named companies). 13 Dec: LinkedIn, Instagram, X, the new YouTube channel and Crunchbase done; no Facebook Page (founder's choice) |
 | The site says who FinLit is, apart from similar names (Organization data, `llms.txt`, About) | Code, workspace task #686 (from P9, 13 Dec 2026) |
-| The extension's icon and store pictures still show the retired 28 Nov logo (measured 12 Dec) | **S9 (new)**, then **P7** |
+| The extension's icon and store pictures still show the retired 28 Nov logo (measured 12 Dec) | **S9** (task #677, 18 Dec: version 1.6.0 on the 6 Dec pack's logo, new store pictures, PR open), then **P7** (`P7-CHROME-STORE.md`) |
 | Share image, article logos and social banners on the new logo | Done in S1 (task #661, 13 Dec): `/brand/finlit-share-1200x630.png`, publisher logo `finlit-lockup-light@1x.png`, banners in `/brand/social/` |
 | Knowledge panel: claim it once one appears for "FinLit Ventures" | P5 checks (13 Dec: none yet); P12 re-checks; Founder claims |
 | Wikidata entry | Later: only after independent press coverage exists (never self-written Wikipedia) |
@@ -124,7 +124,7 @@ Each point was checked against the sources listed at the end; where sources disa
 ### F. Agents (AXO)
 | Item | Status |
 |---|---|
-| Public MCP server `/mcp`, 21 read-only tools with annotations, `/.well-known/mcp.json` | Done (checked 12 Dec) |
+| MCP server `/mcp`, 21 read-only tools with annotations, `/.well-known/mcp.json` | Administrators only since 21 Dec 2026 (the owner, task #905); the three listing rows below are on hold until its plan is decided |
 | Listed in Claude's connectors directory | **P6** |
 | Listed in ChatGPT's apps/plugins directory: domain check file `/.well-known/openai-apps-challenge` | **S10** serves it from a server setting; **P6** gets the value, then submits |
 | Listed in the official MCP Registry (`server.json`) and the main MCP directories (Smithery, Glama, PulseMCP, mcp.so) | S10 (registry), **P6** (directories). 13 Dec, P6 part A: none listed. Claude's directory could not connect (fixed by task #695; part A2 retries); Smithery closed, PulseMCP paused and reads the registry, Glama appears to read it, mcp.so paid only; OpenAI needs a plugin ZIP (S10) |

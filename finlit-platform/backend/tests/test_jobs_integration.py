@@ -395,3 +395,26 @@ async def test_the_supervisor_heartbeat_carries_its_container_memory(monkeypatch
     resources._LIMIT_CACHE.clear()
     monkeypatch.setattr(resources, "container_limit_mb", lambda root="/sys/fs/cgroup": 800)
     assert supervisor._capacity_mb() == 800
+
+
+async def test_a_job_alert_reaches_administrators_only_never_a_member(app):  # noqa: F811
+    """Task #880 (the owner's member run of 20 Dec 2026, M6): "FinLit job failing: data-shadow" popped up while he used FinLit AI on his own
+    administrator account. A job alert is written only for active administrators (jobs/alerts.py, kind 'system'), so a member of any plan never
+    gets one, in the bell, its pop-up or the dashboard."""
+    from test_auth import signed_in
+    store = app.state.store
+    boss = await make_admin(app, "alert880-boss@example.com")
+    member = await signed_in(app, "alert880-member@example.com", plan="platinum")
+    await store.redis.flushdb()
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM admin_alerts")
+    n = Notifier(store.pool, app.state.mailer, store.redis, "https://finlit.example")
+    assert await n.alert("failing:data-shadow", "FinLit job failing: data-shadow", "data-shadow has failed 3 times in a row (failed).")
+    async with store.pool.acquire() as conn:
+        rows = await conn.fetch("SELECT u.email, u.role FROM notifications n JOIN users u ON u.id = n.user_id WHERE n.title = 'FinLit job failing: data-shadow'")
+    assert {r["email"] for r in rows} >= {"alert880-boss@example.com"} and all(r["role"] == "admin" for r in rows)
+    seen = (await member.get("/api/notifications")).json()
+    assert seen["unread"] == 0 and not [x for x in seen["notifications"] if x["title"].startswith("FinLit job")]
+    assert any(x["title"] == "FinLit job failing: data-shadow" for x in (await boss.get("/api/notifications")).json()["notifications"])
+    await boss.aclose()
+    await member.aclose()

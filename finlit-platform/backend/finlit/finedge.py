@@ -9,10 +9,13 @@ from __future__ import annotations
 
 import asyncio
 import gzip
+import itertools
 import json
 import logging
+import os
 import random
 import time
+from contextvars import ContextVar
 from datetime import date
 from pathlib import Path
 from typing import Any, Dict, Iterable, Optional, Tuple
@@ -197,6 +200,45 @@ class _NoLock:
         return False
 
 
+# 22 Dec 2026 (for #899, the coordinator's option 3): every LIVE FinEdge call (the visitor lane, drain-queue) is marked in this Redis sorted set
+# while it is on the wire, member = a unique call id, score = the call's own deadline (epoch seconds). The FinEdge capture sends a request only when
+# no live call is in flight (live_in_flight), so a visitor's call never waits behind it, while a steady stream of builds no longer stops it for a
+# whole run. A mark whose process died expires by its own deadline (the call's timeout, 5 to 30 s): nothing can hold the capture back for ever.
+LIVE_SET = "finedge:live"
+_live_seq = itertools.count()
+# A pre-warm build (drain-queue's low lane: a report's peers, and crawler requests) runs on the visitor lane's client but nobody waits for it, so
+# its calls are not marked live: the capture must not stand aside for them. Set inside the low lane's own task (worker.drain_queue lane_low); the
+# parts it fetches in parallel (asyncio.gather) inherit it, and nothing outside that task sees it.
+PREWARM: ContextVar[bool] = ContextVar("finedge_prewarm", default=False)
+
+
+class LiveUnknown(Exception):
+    """The live marks could not be read (Redis down): the capture treats it as a live call in flight and holds (fail safe)."""
+
+
+async def live_in_flight(redis: Any, now: Optional[float] = None) -> Tuple[int, Optional[float]]:
+    """(live FinEdge calls in flight now, the earliest of their deadlines as epoch seconds or None). Marks past their deadline are dropped first
+    (ZREMRANGEBYSCORE -inf now) on every check, so the set never grows. Raises LiveUnknown when Redis cannot be read: the capture then holds."""
+    now = time.time() if now is None else now
+    if redis is None:
+        raise LiveUnknown("no Redis")
+    try:
+        await redis.zremrangebyscore(LIVE_SET, "-inf", now)
+        first = await redis.zrange(LIVE_SET, 0, 0, withscores=True)
+        n = await redis.zcard(LIVE_SET)
+        return int(n or 0), (float(first[0][1]) if first else None)
+    except Exception as exc:
+        raise LiveUnknown(type(exc).__name__) from exc
+
+
+def live_client(client: "FinEdgeClient", redis: Any) -> "FinEdgeClient":
+    """THE one way a client that answers a visitor (the on-demand lane, the app's own calls) is set up: each of its FinEdge calls is marked in
+    LIVE_SET while on the wire, so the capture never sends a request beside it. A Redis that is down never blocks the call (the mark is skipped).
+    tests/test_finedge_capture_live_899.py checks that every client the code constructs is either set up here or is a background job's."""
+    client.live_redis = redis
+    return client
+
+
 class FinEdgeClient:
     def __init__(self, settings: Optional[Settings] = None, transport: Optional[httpx.AsyncBaseTransport] = None, routed: bool = True,
                  sleep: Any = None, clock: Any = time.monotonic):
@@ -239,7 +281,28 @@ class FinEdgeClient:
         # account has one request limit, so while it is true each bulk call holds back (at most YIELD_MAX_S, so no job is stopped or pushed past its own
         # time limit) and the visitor's calls get the provider's answers first instead of "too many requests".
         self.yield_to = None
+        # 22 Dec 2026 (#899): set (to the store's Redis) on the visitor lane's client only: each FinEdge call is marked in LIVE_SET while on the wire
+        self.live_redis = None
         self._yield_window = float("-inf")   # start of the current 30 s window; holding is allowed only in its first YIELD_MAX_S
+
+    async def _mark_live(self, timeout: float) -> Optional[str]:
+        """Marks this call in LIVE_SET until its deadline (only on a client with live_redis: the visitor lane). Never raises."""
+        if self.live_redis is None or PREWARM.get():
+            return None
+        member = f"{os.getpid()}:{id(self)}:{next(_live_seq)}"
+        try:
+            await self.live_redis.zadd(LIVE_SET, {member: time.time() + float(timeout) + 1.0})
+            return member
+        except Exception:
+            return None
+
+    async def _unmark_live(self, member: Optional[str]) -> None:
+        if member is None or self.live_redis is None:
+            return
+        try:
+            await self.live_redis.zrem(LIVE_SET, member)
+        except Exception:   # nosec B110 - the mark expires by its own deadline
+            pass
 
     async def _yield_to_visitor(self) -> None:
         """Wall-clock bound shared by every call of this client: however many calls wait together, the job is held back at most YIELD_MAX_S in every
@@ -307,23 +370,29 @@ class FinEdgeClient:
             return await self._get_finedge(path, params, timeout, retries, low, max_wait)
         from . import dataplatform as dp
         mode, refused = dp.route(path, self.settings)
-        if mode == "finedge" and not refused:
+        if refused:
+            dp.maybe_recover(self)       # task #923: a "dark" flag is checked again in the background, never on this call's path
+        if mode in ("finedge", "shadow") and not refused:
+            tee = None
+            if mode == "shadow":
+                if self._shadow is None:
+                    self._shadow = dp.ShadowLane(self.settings)
+                lane = self._shadow
+                tee = lambda body: lane.offer(path, params, body)   # noqa: E731
             try:
-                return await self._get_finedge(path, params, timeout, retries, low, max_wait)
+                body = await self._get_finedge(path, params, timeout, retries, low, max_wait, tee=tee)
             except FinEdgeError as exc:
                 if exc.status in dp.PLAN_ENDED and dp.dataset_of(path) and await dp.confirm_refused(self, path, exc.status):
                     return await self._fallback(path, params, exc)
-                raise
-        if mode == "shadow" and not refused:
-            if self._shadow is None:
-                self._shadow = dp.ShadowLane(self.settings)
-            lane = self._shadow
-            try:
-                return await self._get_finedge(path, params, timeout, retries, low, max_wait, tee=lambda body: lane.offer(path, params, body))
-            except FinEdgeError as exc:
-                if exc.status in dp.PLAN_ENDED and await dp.confirm_refused(self, path, exc.status):
+                # task #923, B1: FinEdge gone dark without a refusal code (timeouts, refused connections, 5xx, 404 on the core datasets)
+                if dp.note_outcome(path, dp.outcome_of(exc.status)) and await dp.confirm_dark(self, path):
                     return await self._fallback(path, params, exc)
                 raise
+            # an empty answer on a core dataset counts too ("404 everywhere" may come as empty 200s); the empty answer itself is still returned
+            # unless the flag was just confirmed, in which case the platform and the stored copy answer instead
+            if dp.note_outcome(path, dp.outcome_of(200, body, answered=True)) and await dp.confirm_dark(self, path):
+                return await self._fallback(path, params, None)
+            return body
         if mode == "frozen":
             got = await dp.frozen(path, params)
             if got is not None:
@@ -339,7 +408,7 @@ class FinEdgeClient:
         The platform could not answer (422: not exactly; any 5xx; a timeout): logged, and FinLit keeps its last good data (the stored copy, else
         the caller keeps the figures it already shows); never a visitor-facing error."""
         from . import dataplatform as dp
-        status = None
+        status, empty = None, None
         if dp.platform_configured(self.settings):
             if self._platform is None:
                 self._platform = dp.platform_client(self.settings)
@@ -356,12 +425,16 @@ class FinEdgeClient:
                 finally:
                     self._platform_sem.release()
             if status is not None and 200 <= status < 300 and payload is not None and dp.usable(payload):
-                return payload
+                if not dp.empty_for(path, payload):
+                    return payload
+                empty = payload      # task #923, B4: no figures where that means "missing": the stored copy first, this empty answer only if it has none
             if dp.cannot_answer(status) or status in (401, 403, 429):
                 dp.note_cannot_answer(path, "no free slot" if waited_out else "no answer" if status is None else f"HTTP {status}")
         got = await dp.frozen(path, params) if stored else None
         if got is not None:
             return got[0]
+        if empty is not None:
+            return empty
         if status == 404:
             raise FinEdgeError(path, 404, "not found on the FinLit Data platform or in the stored copy")
         if original is None and (dp.cannot_answer(status) or status in (401, 403, 429)):
@@ -379,12 +452,15 @@ class FinEdgeClient:
             await self._wait_turn()
             async with (self._low if low else _NoLock()), self._sem:
                 self.calls += 1
+                mark = await self._mark_live(timeout)
                 try:
                     response = await self._client.get(path, params=query, timeout=timeout)
                 except (httpx.TimeoutException, httpx.TransportError) as exc:
                     if attempt == retries:
                         raise FinEdgeError(path, None, type(exc).__name__) from exc
                     response = None
+                finally:
+                    await self._unmark_live(mark)
             retry_after = None
             if response is not None:
                 if response.status_code < 400:

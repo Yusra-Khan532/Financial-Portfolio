@@ -7,6 +7,7 @@ import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useDocTitle } from "../lib/title";
 import { Icon } from "../lib/icons";
+import { useKeptText } from "../components/KeptText";
 import { LiveBlock } from "./LiveBlock";
 import { PeerFilters } from "./PeerFilters";
 import { FigureSources, useFigureNumbers } from "./FigureSources";
@@ -207,14 +208,16 @@ export function LearnDocPage() {
   const q = useLearnDoc(path, view);
   const d = q.data;
   const doc = d && "sections" in d ? d : null;
-  useDocTitle(doc ? `${doc.title}: ${doc.eb ?? "FinLit Learn"}` : "FinLit Learn", plainText(doc?.sections.find((s) => !s.locked && s.lead)?.lead));
+  const kept = useKeptText(q, "this topic");   // task #922: the server's own text until the data is in
+  useDocTitle(doc ? `${doc.title}: ${doc.eb ?? "FinLit Learn"}` : kept.title ?? "FinLit Learn", plainText(doc?.sections.find((s) => !s.locked && s.lead)?.lead));
   useEffect(() => {          // a link to a section (#key) opens there once the doc is drawn
     if (!doc || !loc.hash) return;
     const t = window.setTimeout(() => document.getElementById(decodeURIComponent(loc.hash.slice(1)))?.scrollIntoView({ block: "start" }), 60);
     return () => window.clearTimeout(t);
   }, [doc, loc.hash]);
   if (d && "redirect" in d) return <Navigate to={d.redirect + loc.search + loc.hash} replace />;
-  if (q.isLoading) return <div className="wrap lk lk-doc" aria-busy="true"><div className="skeleton lk-skel" /></div>;
+  if (kept.view) return kept.view;
+  if (q.isLoading) return <div className="wrap lk lk-doc ll-route" aria-busy="true"><div className="skeleton lk-skel" /></div>;
   if (isGone(q.error)) return (
     <div className="wrap lk lk-doc"><h1 className="lk-title ui-title ui-title--read">There is no doc at this address yet</h1>
       <p>FinLit Learn is publishing its docs in phases. <Link to={HUB}>Open the Learn hub</Link> to see the docs that are out now.</p></div>);
