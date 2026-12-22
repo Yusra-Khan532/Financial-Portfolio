@@ -24,7 +24,8 @@ from typing import Any, Dict, List, Optional, Tuple
 from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
 from .report_format import day_text
-from . import datastory, seo_pages
+from . import datastory, seo_md, seo_pages
+from .learn import crawlhtml
 
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
@@ -381,6 +382,9 @@ def _head(base: str, path: str, title: str, desc: str, index: bool, ld: List[Dic
     if index:
         tags.append(f'<link rel="canonical" href="{_e(url)}">')
         tags.append(f'<link rel="alternate" hreflang="en-IN" href="{_e(url)}"><link rel="alternate" hreflang="x-default" href="{_e(url)}">')
+        copy = (path or "index") + ".md"
+        if seo_md.copied(path) and seo_md.page_of(copy) == path:   # task #913: the page names its Markdown copy (task #678), so an AI agent finds it from the page
+            tags.append(f'<link rel="alternate" type="text/markdown" title="Markdown copy of this page" href="{_e(base + "/" + copy)}">')
         img = base + image
         alt = OG_IMAGE_ALT if image == OG_IMAGE else title   # a page's own share picture (the blog's) shows its title
         tags += [f'<meta property="og:type" content="{og_type}">', f'<meta property="og:site_name" content="{SITE_NAME}">', f'<meta property="og:locale" content="en_IN">',
@@ -477,6 +481,16 @@ def _links_in(fragment: str) -> List[Tuple[str, str]]:
     return parser.found
 
 
+class Heading(str):
+    """Task #913: a line in a page's list of sentences that is a sub-heading (H2), so a page of stored figures (a fund, an ETF, an IPO) is read in
+    named parts, not as one run of sentences."""
+
+
+def _parts(lines: List[str]) -> List[str]:
+    """The lines without a heading that has nothing under it (a part whose figures are all missing)."""
+    return [x for i, x in enumerate(lines) if x and not (isinstance(x, Heading) and (i + 1 == len(lines) or isinstance(lines[i + 1], Heading)))]
+
+
 def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current: str = "", extra: str = "", lead: str = "", lead_links: Tuple[str, ...] = ()) -> str:
     """`lead` is the page's own content (search growth, Phase 1): it comes straight after the opening text, before the site's shared links. `lead_links` are the addresses
     and link texts it already uses, so the shared blocks do not repeat them."""
@@ -488,7 +502,8 @@ def _body(h1: str, paragraphs: List[str], links: List[Tuple[str, str]], current:
     nav = "".join(f'<li><a href="{_e(u)}">{_e(n)}</a></li>' for n, u in links if u not in taken and n.lower() not in taken and not taken.update((u, n.lower())))
     for href, text in _links_in(lead + extra):   # task #665: the shared block repeats no address or link text the page already has
         taken.update((href, text.lower()))
-    return ('<main data-seo="1" style="max-width:760px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif">' + f"<h1>{_e(h1)}</h1>" + "".join(f"<p>{_e(p)}</p>" for p in paragraphs)
+    return ('<main data-seo="1" style="max-width:760px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif">' + f"<h1>{_e(h1)}</h1>"
+            + "".join(f"<h2>{_e(p)}</h2>" if isinstance(p, Heading) else f"<p>{_e(p)}</p>" for p in paragraphs)
             + lead + f'<nav aria-label="Main pages"><ul>{nav}</ul></nav>' + extra + _explore(current, taken) + "</main>")
 
 
@@ -509,6 +524,14 @@ def web_application(base: str, p: str) -> Dict[str, Any]:
     return out
 
 
+def web_page(base: str, p: str) -> Dict[str, Any]:
+    """Task #913: what a fixed page is and whose it is (its own H1 and description, both on the page), so every page ties back to FinLit's one
+    identity (organization()). No date is given: a fixed page stores none."""
+    pg = PUBLIC[p]
+    return {"@context": "https://schema.org", "@type": "WebPage", "name": pg.h1, "url": f"{base}/{p}", "description": pg.description, "inLanguage": "en-IN",
+            "isPartOf": {"@type": "WebSite", "name": BRAND, "url": base + "/"}, "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/"}}
+
+
 def render_static(base: str, path: str) -> Rendered:
     p = clean(path)
     if p == "blog":
@@ -516,7 +539,7 @@ def render_static(base: str, path: str) -> Rendered:
     if p == "learn/paths":
         return render_paths_hub(base)   # task #786
     pg = PUBLIC[p]
-    ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])] + ([web_application(base, p)] if p in CALCULATORS else [])
+    ld = organization(base) if not p else [_crumbs(base, [(pg.crumb, "/" + p)])] + [web_application(base, p) if p in CALCULATORS else web_page(base, p)]
     own = seo_pages.TEXT.get(p)   # task #665: the page's opening answer and what is on it, before the site's shared links
     first = [own.answer] if own else []
     # task #686: About opens with what FinLit is (ABOUT_FIRST), then its own answer; every other page opens with its own answer
@@ -672,6 +695,7 @@ def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[st
     out = [f"{name} is {'an' if short[:1].lower() in 'aeiou' else 'a'} {short} scheme from {amc}" + (f" ({plan} plan)." if plan else ".")]
     kind = SCHEME_TYPES.get(str(row.get("scheme_type") or ""), f"a scheme of type {row['scheme_type']}" if row.get("scheme_type") else "a scheme")
     out.append(f"AMFI lists it as {kind} in the category {cat}" + (f", ISIN {row['isin']}" if row.get("isin") else "") + f", scheme code {code}.")
+    out.append(Heading("NAV"))
     if nav and nav_day:
         out.append(f"Latest NAV Rs {nav:,.4f} on {day_text(nav_day)}.")
         prev, prev_day = _num(row.get("prev_nav")), row.get("prev_date")
@@ -683,6 +707,7 @@ def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[st
         out.append("The latest NAV is not available yet.")
     if isinstance(row.get("hist_from"), date):
         out.append(f"The daily NAV history FinLit stores for this scheme starts on {day_text(row['hist_from'])}.")
+    out.append(Heading("Past returns"))
     why = _no_returns(row)          # before held returns are left out: a held figure is not "no history"
     held = _fund_held(row)
     rets = [f"{lbl} {_pct(row.get(k))}" for lbl, k in FUND_RETURNS if k not in held and _pct(row.get(k))]
@@ -697,6 +722,7 @@ def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[st
     if why:
         first = f" The first NAV on file is dated {day_text(row['hist_from'])}." if why == "short" and isinstance(row.get("hist_from"), date) else ""
         out.append(NO_RETURNS[why] + first)
+    out.append(Heading("Ups and downs"))
     vols = [f"{_pct(row.get(k))} over {n}" for k, n in (("vol1y", "1 year"), ("vol3y", "3 years")) if _pct(row.get(k))]
     if vols:
         out.append("Volatility, the yearly spread of daily NAV changes: " + " and ".join(vols) + ".")
@@ -705,6 +731,7 @@ def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[st
         out.append(f"Largest fall from a NAV high to a later low{since}: {_pct(row.get('mdd'))}.")
     if _pct(row.get("mdd3y_m")):
         out.append(f"Largest fall between month-end NAVs over the last 3 years: {_pct(row.get('mdd3y_m'))}.")
+    out.append(Heading("Fund size and expense ratio"))
     aum = _num(row.get("aum_lakh"))
     if aum is not None and aum >= 0:
         asof = row.get("aum_asof")
@@ -741,7 +768,7 @@ def fund_facts(code: int, row: Dict[str, Any]) -> Tuple[List[str], str, Tuple[st
     if terms:
         own += "<p>Terms on this page, explained in the FinLit glossary: " + ", ".join(_term_link(t, TERMS[t]["term"]) for t in terms) + ".</p>"
         used += [f"/glossary/{t}" for t in terms]
-    return out, own, tuple(used)
+    return _parts(out), own, tuple(used)
 
 
 def _fund_terms(row: Dict[str, Any], rets: bool, vols: bool) -> List[str]:
@@ -972,7 +999,7 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
         tail = f" For {dv['fy']} it declared ₹{dv['dps']:.2f} per share in dividends." if dv else ""
         qa.append((f"What is {of} dividend yield?", f"{of} dividend yield was {m['dividend_yield']['v']:.2f}% over the last twelve months, at the {ratios_day or asof} share price.{tail}"))
     if "pe" in m:
-        qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} as of {_period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
+        qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} {'on the earnings of the last twelve months' if m['pe']['p'] == 'TTM' else 'as of ' + _period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
     if "market_cap" in m:
         cap_day = say_day(_day(f.get("priceDay"))) if m["market_cap"]["p"] == "Today" else ""   # task #631 DC1: the day of the price it is worked out from
         qa.append((f"What is {of} market capitalisation?", f"{of} market capitalisation was ₹{inr(m['market_cap']['v'])} crore" + (f" on {cap_day}" if cap_day else "")
@@ -1171,6 +1198,18 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article"), body, "index", title)
 
 
+NEAR_TERMS = 6
+
+
+def _near_terms(term_id: str) -> List[str]:
+    """Task #913: the next terms of the same glossary topic, A to Z and round to the start, so every term's page is linked from other terms' pages
+    (before, most term pages were linked from no other page's crawler text: only the sitemap named them)."""
+    topic = TERMS[term_id].get("topic")
+    ring = sorted((k for k, x in TERMS.items() if x.get("topic") == topic), key=lambda k: (TERMS[k]["term"].lower(), k))
+    at = ring.index(term_id)
+    return [k for k in (ring[at + 1:] + ring[:at])[:NEAR_TERMS]]
+
+
 def render_term(base: str, term_id: str, examples: Optional[Dict[str, Any]] = None) -> Optional[Rendered]:
     """`examples`: the term's "Example from listed companies" (task #786, finlit/glossary_examples.for_term), or None when it has none."""
     t = TERMS.get(term_id)
@@ -1184,16 +1223,21 @@ def render_term(base: str, term_id: str, examples: Optional[Dict[str, Any]] = No
     ld = [_crumbs(base, [("Glossary", "/glossary"), (t["term"], f"/glossary/{term_id}")]),
           {"@context": "https://schema.org", "@type": "DefinedTerm", "name": t["term"], "description": meaning, "url": f"{base}/glossary/{term_id}",
            "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "FinLit Glossary", "url": base + "/glossary"}}]
-    paras = [meaning] + ([f"Why it matters: {t['why']}"] if t.get("why") else []) + ([f"How to use it: {t['how']}"] if t.get("how") else []) + ([f"Formula: {t['formula']}"] if t.get("formula") else [])
-    paras += [f"How FinLit measures it: {t['finlit']}"] if t.get("finlit") else []     # task #665: the parts the term's card shows people, for crawlers too
+    # task #913: the term is named in its own first sentence, so the definition reads whole when an answer quotes it alone; the card's parts
+    # (Glossary.tsx: Why it matters, How to use it, Formula, How FinLit measures it) are headings, as on the card
+    paras = [meaning if meaning.lower().startswith(t["term"].lower()) else f"{t['term']}: {meaning}"]
+    for label, key in (("Why it matters", "why"), ("How to use it", "how"), ("Formula", "formula"), ("How FinLit measures it", "finlit")):
+        if t.get(key):                                             # task #665: the parts the term's card shows people, for crawlers too
+            paras += [Heading(label), t[key]]
     lead, used = _term_parts(t)
     shown, co_links = term_examples(examples)
     lead += shown
-    used = used + co_links
-    if lead:   # the note still ends the term's own text (task #687)
-        lead += f"<p>{_e(TERM_NOTE)}</p>"
+    near = _near_terms(term_id)
+    lead += f"<h2>More glossary terms: {_e(t['topic'])}</h2><ul>" + "".join(f'<li><a href="/glossary/{_e(n)}">{_e(TERMS[n]["term"])}</a></li>' for n in near) + "</ul>" if near else ""
+    used = used + co_links + tuple(f"/glossary/{n}" for n in near)
+    lead += f"<p>{_e(TERM_NOTE)}</p>"   # the note still ends the term's own text (task #687)
     return Rendered(200, _head(base, f"glossary/{term_id}", title, desc, True, ld, "article"),
-                    _body(t["term"], paras + ([] if lead else [TERM_NOTE]), [("All glossary terms", "/glossary")] + NAV[:5], lead=lead, lead_links=used), "index", title)
+                    _body(t["term"], paras, [("All glossary terms", "/glossary")] + NAV[:5], lead=lead, lead_links=used), "index", title)
 
 
 TERM_EXAMPLE_NOTE = "Made-up round numbers, not a real company."   # the same words as the card (frontend/src/p1/gloss/GlossParts.tsx, EXAMPLE_NOTE)
@@ -1295,6 +1339,19 @@ def _plain(html: str) -> str:
     return " ".join(re.sub(r"<[^>]+>", " ", html or "").split())
 
 
+def _learn_meta(meta: str) -> str:
+    """A Learn doc's own release line ("Latest: October 2026, released 12 Nov 2026 · Next release ... · Source: MoSPI"), its parts set apart by a dot."""
+    return _plain(re.sub(r"</span>\s*<span[^>]*>", " · ", meta)).replace(" ,", ",").strip(" ·")
+
+
+def _learn_access(page: Dict[str, Any]) -> Dict[str, Any]:
+    """What the Article data says about access, as the page shows it: free, or free with the parts in the page's locked list (LearnDoc.tsx,
+    section.lk-lockgrp) kept for a plan. Those parts' text is never in this HTML."""
+    if not any(s.get("locked") for s in page["sections"]):
+        return {"isAccessibleForFree": True}
+    return {"isAccessibleForFree": False, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".lk-lockgrp"}}
+
+
 def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
     """A published Learn doc as a signed-out visitor receives it (finlit.learn.api.doc_payload): the free sections in full, each opening with its one-line
     answer; a paid section's text is never in this HTML (spec 3: paid sections are not sent to crawlers). "Questions people ask" carries FAQPage data."""
@@ -1304,11 +1361,12 @@ def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
     if len(title) > 75:
         title = f"{name} | FinLit Learn"
     first = next((s for s in page["sections"] if not s.get("locked") and s.get("lead")), None)
-    desc = _plain(first["lead"]) if first else f"{name}: a FinLit Learn doc."
+    answer = _plain(first["lead"]) if first else f"{name}: a FinLit Learn doc."
+    desc = answer
     desc = desc if len(desc) <= 160 else desc[:157].rsplit(" ", 1)[0] + "..."
     trail = [(c["name"], c["to"]) for c in page.get("breadcrumb") or [] if c.get("to")] + [(name, "/" + path)]
     ld: List[Dict[str, Any]] = [_crumbs(base, trail), {"@context": "https://schema.org", "@type": "Article", "headline": name[:110], "description": desc,
-                                                        "url": f"{base}/{path}", "isAccessibleForFree": True, "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/"},
+                                                        "url": f"{base}/{path}", **_learn_access(page), "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/"},
                                                         **({"dateModified": page["as_of"]} if page.get("as_of") else {})}]
     faq = next((s for s in page["sections"] if s["key"] == "faq" and not s.get("locked") and s.get("body_html")), None)
     if faq:
@@ -1320,12 +1378,18 @@ def render_learn_doc(base: str, page: Dict[str, Any]) -> Rendered:
     for s in page["sections"]:
         if s.get("locked") or s.get("held") or s.get("writing"):
             continue
-        lead += f'<h2 id="{_e(s["key"])}">{_e(s["title"])}</h2>' + (f"<p><b>{_e(_plain(s.get('lead')))}</b></p>" if s.get("lead") else "")
-        text = _plain(s.get("body_html") or "")
-        if text:
-            lead += f"<p>{_e(text[:1500])}</p>"
+        text = crawlhtml.simple(s.get("body_html") or "")   # task #913: tables, lists, questions and links kept, nothing cut
+        own = "" if s is first else _plain(s.get("lead") or "")   # the first section's answer opens the page already
+        if own or text:
+            lead += f'<h2 id="{_e(s["key"])}">{_e(s["title"])}</h2>' + (f"<p><b>{_e(own)}</b></p>" if own else "") + text
+    near = [r for r in page.get("related") or [] if r.get("to") and r.get("name")]
+    if near:   # the page's own "Related docs" list, open to every visitor
+        lead += "<h2>Related docs</h2><ul>" + "".join(f'<li><a href="{_e(r["to"])}">{_e(r["name"])}</a></li>' for r in near) + "</ul>"
     lead += f'<p><a href="/learn">FinLit Learn</a></p><p>{_e(page.get("disclaimer") or "Information only, not investment advice.")}</p>'
-    body = _body(name, [page.get("eb") or "", desc], NAV[:5], path, lead=lead, lead_links=("/learn", "finlit learn"))
+    # the answer first, then what the page is and its date, as its header says them (a pack doc's own release line, else "Data as of")
+    dated = _learn_meta(page.get("meta") or "") or (f"Data as of {say_day(_day(page['as_of']))}" if page.get("as_of") else "")
+    body = _body(name, [answer, " · ".join(x for x in (page.get("eb") or "", dated) if x)], NAV[:5], path, lead=lead,
+                 lead_links=("/learn", "finlit learn"))
     return Rendered(200, _head(base, path, title, desc, True, ld, "article"), body, "index", title)
 
 
@@ -1450,9 +1514,9 @@ def render_data_stories(base: str, days: Dict[str, date]) -> Rendered:
            "hasPart": [{"@type": "Article", "headline": s.title, "url": f"{base}/{s.path}"} for s in items]}]
     lead = "<h2>The stories</h2><ul>" + "".join(
         f'<li><a href="/{_e(s.path)}">{_e(s.title)}</a>: {_e(s.dek)}' + (f" Figures read on {_e(datastory.day_text(days[s.slug]))}." if s.slug in days else "") + "</li>"
-        for s in items) + "</ul>" + f"<p>{_e(datastory.DISCLAIMER)}</p>"
-    body = _body("FinLit data stories", ["Original figures on listed Indian companies, worked out from FinLit's own stored filings once a month. Each story "
-                                         "gives its method, its sources and its table as a CSV file. They describe; they never advise."],
+        for s in items) + "</ul>"
+    lead += f"<h2>{_e(datastory.HOW_HEADING)}</h2>" + "".join(f"<p>{_e(x)}</p>" for x in datastory.HOW) + f"<p>{_e(datastory.DISCLAIMER)}</p>"
+    body = _body("FinLit data stories", [datastory.OPENING],
                  NAV[:5], path, lead=lead, lead_links=tuple("/" + s.path for s in items))
     return Rendered(200, _head(base, path, title, desc, True, ld), body, "index", title)
 
@@ -1586,6 +1650,7 @@ def etf_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
     group = etf.GROUPS.get(str(r.get("asset_class") or ""))
     if group:
         out.append(f"Asset class: {group.lower() if group != 'International' else 'international'}.")
+    out.append(Heading("Price and past changes"))
     price, day = _num(v.get("price")), _day(v.get("priceDate"))
     prev = _num(v.get("previousClose"))
     if price and day and prev and prev > 0:
@@ -1609,6 +1674,7 @@ def etf_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
         out.append(f"52-week range of the closing price: {_rs(lo)} to {_rs(hi)}" + (f", from {say_day(frm)}" if frm else "") + "."
                    + (f" The last close is {abs(v['from52']):.2f}% below the 52-week high." if _num(v.get("from52")) is not None and v["from52"] < -0.005 else
                       " The last close is the 52-week high." if _num(v.get("from52")) is not None else ""))
+    out.append(Heading("Ups and downs"))
     if _pct(v.get("vol1y")):
         out.append(f"Volatility over 1 year, the yearly spread of daily price changes: {_pct(v.get('vol1y'))}.")
     for key, span in ETF_FALLS:
@@ -1617,6 +1683,7 @@ def etf_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
             pt = extra.get(f"mdd_{key}") or {}
             pk, tr = _day(pt.get("peak")), _day(pt.get("trough"))
             out.append(f"Largest fall from a closing high to a later low over {span}: {val}" + (f", from {say_day(pk)} to {say_day(tr)}" if pk and tr else "") + ".")
+    out.append(Heading("NAV, cost and trading"))
     nav, nav_day = _num(v.get("nav")), _day(v.get("navDate"))
     if nav and nav_day:
         line = f"AMFI's NAV was ₹{inr(nav, 4)} on {say_day(nav_day)}."
@@ -1652,7 +1719,7 @@ def etf_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
                          "drawdown" if any(_pct(v.get(f"mdd{k}")) for k, _ in ETF_FALLS) else "", "expense-ratio" if ter is not None else "") if t and t in TERMS]
     terms = list(dict.fromkeys(terms))
     own = ("<p>Terms on this page, explained in the FinLit glossary: " + ", ".join(_term_link(t, TERMS[t]["term"]) for t in terms) + ".</p>") if terms else ""
-    return out, own, tuple(f"/glossary/{t}" for t in terms)
+    return _parts(out), own, tuple(f"/glossary/{t}" for t in terms)
 
 
 SECTOR_ETFS = {"bank", "psu_bank", "pvt_bank", "financial", "ev", "auto", "health", "it", "internet", "fmcg", "consumption", "metal", "commodities", "energy", "power", "infra", "psu",
@@ -1719,9 +1786,11 @@ def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
     lot, least = _num(r.get("lotSize")), _num(r.get("minAmount"))
     if lot:
         out.append(f"Shares are bid for in lots of {inr(lot)}" + (f"; the smallest application comes to {_rs(least)}" if least else "") + ".")
+    out.append(Heading("Subscription"))
     cats = [(lbl, _num(r.get(k)), term) for k, lbl, term in IPO_CATS if _num(r.get(k)) is not None]
     if cats:
         out.append("Subscription by investor category: " + "; ".join(f"{lbl} {v:.2f} times" for lbl, v, _ in cats) + ".")
+    out.append(Heading("Listing and trading"))
     d1 = r.get("day1") or {}
     if st == "listed" and listing:
         lp, pct_open = _num(r.get("listingPrice")), _num(r.get("listingPct"))
@@ -1741,6 +1810,7 @@ def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
         out.append("It trades " + " and ".join(x for x in (f"on the NSE as {nse}" if nse else "", f"on the BSE as {bse}" if bse else "") if x) + ".")
     more = r.get("more") or {}
     iss, tt, ppl, co = more.get("issue") or {}, more.get("timetable") or {}, more.get("people") or {}, more.get("company") or {}
+    out.append(Heading("From the offer document"))
     if co.get("fullName") or co.get("city"):
         out.append(f"{co.get('fullName') or r.get('name')}" + (f" is based in {co['city']}." if co.get("city") else " is the company behind the issue."))
     steps = [(f"anchor bids on {say_day(_day(tt.get('anchorBid')))}" if _day(tt.get("anchorBid")) else ""),
@@ -1796,7 +1866,7 @@ def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
     if terms:
         own += "<p>Terms on this page, explained in the FinLit glossary: " + ", ".join(_term_link(t, TERMS[t]["term"]) for t in terms) + ".</p>"
         used += [f"/glossary/{t}" for t in terms]
-    return out, own, tuple(used)
+    return _parts(out), own, tuple(used)
 
 
 def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
@@ -1813,11 +1883,18 @@ def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
     lp = _num(r.get("listingPrice")) if r.get("status") == "listed" else None
     facts = [x for x in (f"bidding {opened} to {closed}" if opened and closed else "", band, f"issue size ₹{inr(size, 2 if size < 100 else 0)} crore" if size else "",
                          f"subscribed {sub:.2f} times" if sub else "", f"listed on {listed_on} at {_rs(lp)}" if lp and listed_on else "") if x]
-    what = f"{name} IPO: {'an' if board == 'SME' else 'a'} {board} issue" + (f" in {r['sector']}" if r.get("sector") else "") + "."
     desc = _clip(f"{name} IPO ({board}" + (f", {r['sector']}" if r.get("sector") else "") + "): " + (", ".join(facts) + ". " if facts else "")
                  + "Timetable, subscription by category, listing and offer documents.")
     more, own, used = ipo_facts(r)
-    paras = [what] + ([" ".join(f[0].upper() + f[1:] + "." for f in facts)] if facts else []) + more + [
+    # task #913: the first paragraph answers "what is this IPO, when, at what price?" in full sentences (it was the name and the board alone)
+    first = f"{name} IPO is {'an' if board == 'SME' else 'a'} {board} share issue" + (f" in {r['sector']}" if r.get("sector") else "")
+    first += (f", with bidding from {opened} to {closed}" if opened and closed else "")
+    first += (f", at {band.replace('price band', 'a price band of').replace('issue price', 'an issue price of')} a share." if band else ".")
+    said = [first] + ([f"The issue size is ₹{inr(size, 2 if size < 100 else 0)} crore."] if size else []) + ([f"It was subscribed {sub:.2f} times."] if sub else [])
+    said += [f"It listed on {listed_on} at {_rs(lp)}."] if lp and listed_on else []
+    if more and IPO_STATUS.get(str(r.get("status") or "")) and not isinstance(more[0], Heading):   # where the issue stands (ipo_facts says it first)
+        said.append(more.pop(0))
+    paras = [" ".join(said)] + more + [Heading("What the page shows"),
         "The page shows the timetable, the subscription of each investor category, the reservation, the listing and the offer documents, each with its source."]
     ld = [_crumbs(base, [("IPOs", "/ipo"), (f"{name} IPO", "/" + path)])]
     return Rendered(200, _head(base, path, title, desc, True, ld, "article"),

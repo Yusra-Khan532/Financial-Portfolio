@@ -148,6 +148,8 @@ function Security() {
             <span><b>{browser(s.agent)}</b>{s.current && <span className="chip gain" style={{ marginLeft: 8 }}>This device</span>}<small>Active {when(s.lastSeenAt)} · {capFirst(s.ip || "Unknown IP")}</small></span>
             {!s.current && <button className="btn" onClick={() => end.mutate(s.id)}>Sign out</button>}</li>))}</ul>
         {sessions.isError && <div className="formerr">{msg(sessions.error)}</div>}
+        {/* task #914: administrators stay signed in until they sign out (the testing period); the server says whether that is on */}
+        {user?.role === "admin" && user.staySignedIn && <p className="muted" style={{ marginTop: 10 }}>As an administrator you stay signed in on each device until you sign out, so the authenticator code is asked only when you sign in. If a device is lost, use Sign out everywhere else.</p>}
       </section>
       <section className="card acct-c danger">
         <h2>Delete account</h2>
