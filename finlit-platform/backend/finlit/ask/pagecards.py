@@ -19,7 +19,7 @@ funds hold the most (a fund-level list) and the promoter pledge (the holding car
 from __future__ import annotations
 
 import re
-from typing import Any, Dict, List, Optional, Sequence
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from ..report_format import day_text, fmt_unit, time_ist
 from . import companies as C
@@ -220,6 +220,68 @@ def holder_lines(own: Dict[str, Any], question: str) -> List[str]:
     return out
 
 
+# The page company's own KPIs (B3, 22 Dec 2026, item 1 of B3's no-card list: BNK-08 "What is the bank's CASA ratio, and why does it matter?",
+# BNK-09 "How much capital does the bank hold above the minimum (CRAR, CET1)?"): the KPI card (ask/kpicards.py) for the page's company. Two
+# extra asks are taken out before the KPI card's own check and answered from the registry: how the KPI is read ("why does it matter"), and the
+# minimum (not held: said plainly, no margin worked out). "How much capital does the bank hold" is not "hold" as in buy, sell or hold.
+KPI_WHY = re.compile(r"\b(?:and )?(?:why (?:does|do) (?:it|they|this|that) matter|why (?:is|are) (?:it|they|this|that) important|why it matters|"
+                     r"what does (?:it|this|that) tell (?:me|us)|why does it count)\b")
+KPI_MIN = re.compile(r"\b(?:above|over|beyond|against|versus|vs|compared with) (?:the )?(?:regulatory |rbi'?s? |rbi |required )?minimum\b")
+KPI_HOLD = re.compile(r"\bhow much (?:capital|cushion) (?:does|do) (?:the bank|the company|it|they) (?:hold|have|keep)\b")
+CAPITAL = ("car", "cet1")
+# The KPI must be the page company's: the question points at it, and asks nothing the figures do not answer (guidance, what the growth comes
+# from, a BRSR disclosure) about nothing else (a fund, a country, the economy).
+POINTS_KPI = re.compile(r"\b(?:the|this) (?:bank|company|lender|nbfc|business|stock|firm)(?:'s)?\b|\bits\b")
+NOT_KPI = re.compile(r"\bguid\w*\b|\bcoming from\b|\bdriven by\b|\bbreakdown\b|\bsplit\b|\bbrsr\b|\bdisclos\w*\b|\bfunds?\b|\bgdp\b|"
+                     r"\bindia'?s?\b|\bus\b|\bchina'?s?\b|\beurope\b|\bcountry\b|\beconomy\b|\bgovernment\b")
+
+
+def asks_page_kpi(question: str) -> Optional[Tuple[str, bool, bool]]:
+    """(the question without the extra asks, why asked, minimum asked) for a KPI question the KPI card can take for the page's company, or None:
+    no KPI word, a ranking or comparison across companies, a view, a definition. Pure: tested."""
+    from . import kpicards as KC
+    q = norm(question)
+    if not q:
+        return None
+    why = bool(KPI_WHY.search(q))
+    rest = KPI_WHY.sub(" ", q)
+    minimum = bool(KPI_MIN.search(rest))
+    rest = KPI_HOLD.sub(" capital ", KPI_MIN.sub(" ", rest))
+    rest = " ".join(rest.replace(",", " ").split())
+    if not KC.asks_kpi(rest) or KC.RANK.search(rest) or KC.CROSS.search(rest) or ELSEWHERE.search(rest) or re.search(r"\bwhich\b", rest):
+        return None
+    if not POINTS_KPI.search(q) or NOT_KPI.search(rest):
+        return None
+    return rest, why, minimum
+
+
+async def kpi_page_card(store: Any, sym: str, rest: str, why: bool, minimum: bool) -> Optional[Dict[str, Any]]:
+    """The KPI card for the page's company (filed values only; None when any KPI asked has none), with the registry's reading and the plain
+    minimum line when asked."""
+    from ..kpireg import registry as R
+    from ..kpireg import service as KS
+    from . import kpicards as KC
+    async with store.pool.acquire() as conn:
+        c = await conn.fetchrow("SELECT industry, basic_industry FROM company_classification WHERE symbol = $1", sym)
+        ind = R.for_classification(c["industry"], c["basic_industry"]) if c else None
+        if ind is None:
+            return None
+        asked = KC.kpis_asked(rest, ind.kpi_ids)
+        if not asked or (minimum and not set(asked) & set(CAPITAL)):
+            return None
+        card = KC.card(await KS.company_table(conn, sym), asked)
+    if card is None:
+        return None
+    extra = []
+    defs = {k.id: k for k in ind.kpis}
+    if why:
+        extra += [f"- Why it matters, as FinLit reads it: {defs[k].read} [FinLit KPI registry: {defs[k].name}]" for k in asked if defs[k].read]
+    if minimum:
+        extra.append("- The minimum: RBI sets it, and FinLit's KPI registry does not hold the figure, so how far the ratios are above it is not "
+                     "worked out here [FinLit KPI registry]")
+    return dict(card, text="\n".join([card["text"]] + extra)) if extra else card
+
+
 RESULTS_SRC = "FinLit results calendar, board meetings for results as announced to the exchanges"
 RECORD_BACK = 120     # days of the company's exchange filings read for a record date (a final dividend's record date is filed weeks ahead)
 RECORD_CATEGORIES = ("Record Date", "Dividend")
@@ -346,12 +408,17 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: A
     """The page card for the page's company, or None: no page, another company named, another ask, or nothing FinLit holds. `store` (the app's,
     for the dates: the results calendar and filings are read from feed_items, as the company report and the Week ahead read them)."""
     kind = asks_page(question)
-    if not page_symbol or kind is None or (kind in ("dates", "call") and store is None):
+    kpi = asks_page_kpi(question) if kind is None else None
+    if kpi is not None:
+        kind = "kpi"
+    if not page_symbol or kind is None or (kind in ("dates", "call", "kpi") and store is None):
         return None
     names, symbols = await C.load(gw)
     if C.find(question, names, symbols, limit=1):
         return None                                   # the question names a company: never the page's
     sym = page_symbol.upper()
+    if kind == "kpi":
+        return await kpi_page_card(store, sym, *kpi)
     stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
     name = ((stock or {}).get("profile") or {}).get("name") or sym
     pages, title = [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}], TITLES.get(kind, "")

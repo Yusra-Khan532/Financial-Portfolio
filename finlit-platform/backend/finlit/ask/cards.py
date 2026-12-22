@@ -1005,10 +1005,10 @@ def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[
 
 async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: Any = None) -> Optional[Dict[str, Any]]:
     """A question naming no company, asked on a company's page, about figures FinLit holds only for a company (dividends, the 52-week range,
-    insider trades, institutions' holdings, the next results and record dates), answered for the page's company (ask/pagecards.py); never kept
-    (the figures move)."""
+    insider trades, institutions' holdings, the next results and record dates, the last call's words, the company's own KPIs), answered for the
+    page's company (ask/pagecards.py); never kept (the figures move)."""
     from . import pagecards as PG
-    if not page_symbol or PG.asks_page(question) is None:
+    if not page_symbol or (PG.asks_page(question) is None and PG.asks_page_kpi(question) is None):
         return None
     try:
         return passes_guard(await PG.page_card(gw, question, page_symbol, store))
