@@ -2,7 +2,7 @@
 // Task #656 (team review, 12 Dec 2026), Mutual funds item 4: "The accordion at the bottom (What is IDCW? · Direct or Regular: what differs? · What is
 // the Mutual Fund Score? · What is an exit load?) is an FAQ. Move these answers to the site FAQ page (/faq) under a Mutual funds heading. On /funds,
 // keep one collapsed "Questions about this page" line with an "All FAQs" link". The four sat at the foot of every fund's page (/funds/<code>).
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { MemoryRouter } from "react-router";
@@ -39,11 +39,14 @@ describe("task #656: the fund page's Common questions move to the site FAQ", () 
 
   it("/funds keeps one collapsed line, at every width, with an All FAQs link", () => {
     render(<MemoryRouter initialEntries={["/funds"]}><PageFaqs /></MemoryRouter>);
-    const d = document.querySelector("details.pfq-fold") as HTMLDetailsElement;
-    expect(d).toBeTruthy();
-    expect(d.open).toBe(false);
-    expect(d.querySelector("summary")!.textContent).toContain("Questions about this page");
-    const all = d.querySelector("summary a.pfq-all")!;                      // in the line itself, besides the one at the foot of the open box
+    const line = document.querySelector(".pfq-fold.pfq-card > .pfq-line")!, b = line.querySelector("button.pfq-tog")!;
+    const box = document.getElementById(b.getAttribute("aria-controls")!)!;
+    expect([b.getAttribute("aria-expanded"), box.hidden]).toEqual(["false", true]);
+    expect(b.textContent).toContain("Questions about this page");
+    fireEvent.click(b);
+    expect([b.getAttribute("aria-expanded"), box.hidden]).toEqual(["true", false]);
+    expect(b.querySelector("a")).toBeNull();                                 // task #671: the link is beside the button, never inside it
+    const all = line.querySelector(":scope > a.pfq-all")!;                      // in the line itself, besides the one at the foot of the open box
     expect(all.textContent).toBe("All FAQs");
     expect(all.getAttribute("href")).toBe("/faq#mutual-funds");
   });
@@ -57,8 +60,8 @@ describe("task #656: the fund page's Common questions move to the site FAQ", () 
     expect(src("mf/report/FundReport.tsx")).toMatch(/<Disclaimer r=\{r\} \/>\n\s*<FundFaqLine \/>/);
     expect(s).toContain("<PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open, onOpen: setOpen }} allLink />");
     render(<MemoryRouter initialEntries={["/funds/122639"]}><PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open: false, onOpen: () => {} }} allLink /></MemoryRouter>);
-    expect(document.querySelector("details.pfq-fold summary")!.textContent).toContain(`Questions about this page · ${MUTUAL_FUNDS_FAQ.items.length}`);
-    expect(document.querySelector("details.pfq-fold summary a.pfq-all")!.getAttribute("href")).toBe("/faq#mutual-funds");
+    expect(document.querySelector(".pfq-line .pfq-tog")!.textContent).toContain(`Questions about this page · ${MUTUAL_FUNDS_FAQ.items.length}`);
+    expect(document.querySelector(".pfq-line > a.pfq-all")!.getAttribute("href")).toBe("/faq#mutual-funds");
   });
 
   it("no other page picks the set up by mistake", () => {
