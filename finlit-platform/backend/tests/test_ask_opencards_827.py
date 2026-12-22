@@ -123,7 +123,7 @@ async def test_a_card_miss_never_tells_a_member_with_written_answers_they_are_a_
     for plan in ("gold", "platinum", "combined"):
         m = await signed_in(app, f"miss875-{plan}@example.com", plan=plan)
         b = (await m.post("/api/ask/card", json={"question": "Why did TCS fall today?"})).json()
-        assert b["card"] is None and b["code"] == "no_card" and b["note"] == O.NO_CARD_WRITTEN, plan
+        assert b["card"] is None and b["code"] == "no_card" and b["note"] == O.IN_PLAN, plan
         assert "part of the combined plan" not in b["note"] and "paid" not in b["note"].lower() and isinstance(b["pages"], list), plan
         await m.aclose()
     f = await signed_in(app, "miss875-free@example.com", plan="free")

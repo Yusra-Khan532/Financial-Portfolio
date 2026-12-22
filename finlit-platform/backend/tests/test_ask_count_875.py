@@ -153,7 +153,7 @@ class _SlowStream(FakeStream):
         inner = super().__aiter__()
 
         async def gen():
-            await asyncio.sleep(0.6)
+            await asyncio.sleep(1.5)
             async for ev in inner:
                 yield ev
         return gen()
@@ -169,9 +169,18 @@ class _SlowClient(FakeClient):
 async def test_the_same_question_sent_twice_at_once_is_counted_once(app):  # noqa: F811
     enable(app, _SlowClient([{"text": ["P/E is price over earnings per share."]}, {"text": ["P/E is price over earnings per share."]}]))
     m = await signed_in(app, "twice875@example.com", plan="gold")
-    (r1, e1), (r2, e2) = await asyncio.gather(ask(m, "What does a high P/E tell me?"), ask(m, "What does a high P/E tell me?"))
+    uid = (await m.get("/api/auth/me")).json()["user"]["id"]
+    first = asyncio.create_task(ask(m, "What does a high P/E tell me?"))
+    for _ in range(100):                     # the first has taken its question and is still being written (the model waits 1.5 s)
+        async with app.state.store.pool.acquire() as conn:
+            if await conn.fetchval("SELECT used FROM ai_usage WHERE user_id = $1 AND month = $2", uid, quota.month_of()) == 1:
+                break
+        await asyncio.sleep(0.02)
+    assert not first.done()
+    r2, e2 = await ask(m, "What does a high P/E tell me?")         # the same question again while the first is still being answered
+    r1, e1 = await first
     assert r1.status_code == r2.status_code == 200 and e1[-1][0] == e2[-1][0] == "done"     # both answered
-    assert sorted([e1[0][1]["used"], e2[0][1]["used"]]) == [1, 1]
+    assert (e1[0][1]["used"], e2[0][1]["used"]) == (1, 1)            # the second used none: the month still shows the first one
     q = (await m.get("/api/ask/quota")).json()
     assert (q["limit"], q["used"], q["left"]) == (500, 1, 499)                 # one question (it was 2); Gold's 500 (the owner, 22 Dec)
     await m.aclose()

@@ -90,7 +90,7 @@ NAMES = re.compile(r"\b(Claude|Anthropic|OpenAI|ChatGPT|GPT-?\d|Perplexity|Gemin
 
 def test_finlit_ais_member_facing_notes_name_no_model_or_provider():
     """Answers run on FinLit's own AI or an outside one: the notes members read about FinLit AI and their plan name neither."""
-    notes = [opencards.WRITTEN, opencards.NO_CARD_WRITTEN, ladder.FREE_NOTE, ladder.ALLOWANCE_NOTE, ladder.DATA_INTRO, ladder.DATA_INTRO_NO_MODEL,
+    notes = [opencards.WRITTEN, opencards.IN_PLAN, ladder.FREE_NOTE, ladder.ALLOWANCE_NOTE, ladder.DATA_INTRO, ladder.DATA_INTRO_NO_MODEL,
              ladder.HAVE_INTRO, service.INCOMPLETE, service.CUT_SHORT, service.WITHDRAWN, service.ran_out([("get_company_card", {"symbol": "TCS"})])]
     notes += [service.disclaimer_for(k) for k in ("company", "general", "mine", "sector", "economy", None)]
     for n in notes:
