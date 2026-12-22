@@ -294,12 +294,12 @@ def blanked_periods(f: Dict[str, Any]) -> List[Dict[str, Any]]:
 STATEMENT_YEARS = 5
 
 
-# capex far above the year's NET investing outflow AND a large share of revenue is not this company's capex (MPHASIS: 8,801.3 against an outflow
-# of 210.7, over 60% of its revenue). Net investing outflow is capex less asset sales and investment redemptions, so capex above it alone is
-# common and real (UltraTech FY22: 5,613.4 against 2,257.0): measured on 21 Dec 2026, a 1.5x rule withheld most cement companies' FY22.
-CAPEX_OVER_INVESTING = 5.0
-CAPEX_SHARE_OF_REVENUE = 0.25
-ZERO_CAPEX_INVESTING_CR = 100.0   # capex stored as 0 beside an investing outflow of ₹100 Cr or more: not stated, never zero
+# the capex plausibility rule (A3-odd's, adopted by the coordinator on 22 Dec 2026 so the builder and every writer use one rule): a stored capex is
+# not the company's when it is larger than that year-end's fixed assets plus capital work in progress, or larger than the year's revenue, or
+# when it is 0 (or under ZERO_SHARE of the investing outflow) while the investing outflow is over ZERO_SHARE of revenue. Measured by A3-odd on
+# 68 fact files: 203 of 4,357 rows, every known fault, and Reliance, IOC, Cummins and UltraTech FY22 kept. (The net investing outflow is net of
+# investment sales, so capex above it alone is no fault: that test was dropped.)
+ZERO_SHARE = 0.01
 
 
 def _month(d: Any) -> Optional[str]:
@@ -315,10 +315,9 @@ def statements_of(f: Dict[str, Any], lender: bool) -> Optional[Dict[str, Any]]:
     cash only (borrowings less cash) and receivable and inventory days. None when nothing is stored.
 
     Guards (A3-odd's dry run, 21 Dec 2026), each withheld figure blank with its reason in `withheld`:
-      - capex above the year's revenue, or above CAPEX_OVER_INVESTING times the net investing outflow AND CAPEX_SHARE_OF_REVENUE of revenue,
-        is not the company's capex (HEROMOTOCO FY26 53,684.5 against revenue 47,411; MPHASIS 8,801.3 against an outflow of 210.7): capex, free
-        cash flow and capex/revenue withheld for that year;
-      - capex stored as 0 beside an investing outflow of ZERO_CAPEX_INVESTING_CR or more is not stated, never zero (OIL FY26);
+      - the capex plausibility rule (above the function): capex larger than the year-end fixed assets plus CWIP or than revenue is not the
+        company's (HEROMOTOCO FY26, MPHASIS, SUMICHEM, BERGEPAINT FY26); capex of 0, or under 1% of an investing outflow that is over 1% of
+        revenue, is not stated, never zero (OIL FY26, SONACOMS FY22): capex, free cash flow and capex/revenue withheld for that year;
       - a year whose end month differs from the company's usual year end is a changed or partial period (SIEMENS: Sep then Mar): named in
         `periods`, and its revenue-based ratios (capex/revenue, receivable and inventory days) withheld;
       - a missing borrowings row is borrowings not stated, never zero: no net debt for that year, with the reason."""
@@ -367,19 +366,25 @@ def statements_of(f: Dict[str, Any], lender: bool) -> Optional[Dict[str, Any]]:
                       f"full fiscal year")
     periods = [{"year": y, "end": e, "changed": y in odd} for y, e in zip(years, ends)] if ends else []
 
-    # capex guards
+    # capex guards: the plausibility rule above
     cfo, npf, rev = series("cash_flow", "operating", years), series("pl", "net_profit", years), series("pl", "revenue", years)
     capex, inv_cf = series("cash_flow", "capex", years), series("cash_flow", "investing", years)
-    for k, (y, c, r, iv) in enumerate(zip(years, capex, rev, inv_cf)):
+    fa, cw = series("balance_sheet", "fixed_assets", years), series("balance_sheet", "cwip", years)
+    for k, (y, c, r, iv, a_, w_) in enumerate(zip(years, capex, rev, inv_cf, fa, cw)):
+        if c is None:
+            continue
+        out_flow = abs(iv) if (iv is not None and iv < 0) else 0.0
+        assets = (a_ + (w_ or 0.0)) if a_ is not None else None
         why = None
-        if c is not None and c != 0 and r and r > 0 and abs(c) > r:
-            why = f"capex {abs(c):,.1f} is above the year's revenue {r:,.1f}: not the company's capex as stored"
-        elif (c is not None and c != 0 and iv is not None and r and r > 0 and abs(c) > CAPEX_OVER_INVESTING * abs(iv)
-              and abs(c) > CAPEX_SHARE_OF_REVENUE * r):
-            why = (f"capex {abs(c):,.1f} is more than {CAPEX_OVER_INVESTING:g} times the year's net investing outflow {abs(iv):,.1f} and more than "
-                   f"{int(CAPEX_SHARE_OF_REVENUE * 100)}% of its revenue {r:,.1f}: not the company's capex as stored")
-        elif c == 0 and iv is not None and iv < 0 and abs(iv) >= ZERO_CAPEX_INVESTING_CR:
-            why = f"capex is stored as 0 beside an investing outflow of {abs(iv):,.1f}: not stated, never zero"
+        if assets is not None and abs(c) > assets:
+            why = (f"capex {abs(c):,.1f} is larger than the year-end fixed assets plus capital work in progress {assets:,.1f}"
+                   + ("" if w_ is not None else " (capital work in progress not stored: fixed assets only)") + ": not the company's capex as stored")
+        elif r and r > 0 and abs(c) > r:
+            why = f"capex {abs(c):,.1f} is larger than the year's revenue {r:,.1f}: not the company's capex as stored"
+        elif r and r > 0 and out_flow > ZERO_SHARE * r and abs(c) < ZERO_SHARE * out_flow:
+            why = (f"capex is stored as {abs(c):,.1f} beside an investing outflow of {out_flow:,.1f}: not stated, never zero")
+        if why and assets is None:
+            why += " (fixed assets not stored: only the revenue and zero tests apply)"
         if why:
             capex[k] = None
             withhold("cash_flow", "capex", y, why)
