@@ -532,8 +532,23 @@ METRICS: List[Tuple[str, str, Tuple[str, ...]]] = [
     ("market_cap", "quote", ("market capitalisation", "market capitalization", "market cap", "mcap", "m cap")),
     ("high52", "quote", ("52 week high", "52w high", "1 year high", "one year high")),
     ("low52", "quote", ("52 week low", "52w low", "1 year low", "one year low")),
+    # B3's launch run (22 Dec 2026, the bank's COM-14 and COM-18): the report's own efficiency ratios and balance sheet. Working-capital days
+    # is worked out from the three days figures (formula shown); "balance" is the annual balance sheet (get_financials).
+    ("wc_days", "ratios", ("working capital days", "working capital cycle", "net working capital days", "cash conversion cycle")),
+    ("debtor_days", "ratios", ("debtor days", "receivable days", "receivables days", "days sales outstanding", "dso", "collection period",
+                               "take to collect cash from customers", "collect cash from customers", "collect money from customers")),
+    ("inventory_days", "ratios", ("inventory days", "days inventory outstanding", "days of inventory", "inventory holding period")),
+    ("payable_days", "ratios", ("payable days", "payables days", "creditor days", "creditors days", "days payable outstanding")),
+    ("cash_investments", "balance", ("cash and investments", "cash and current investments", "cash and cash equivalents", "cash and bank balances",
+                                     "cash and bank", "cash balance", "cash on its books", "cash on the books")),
 ]
-LABELS = {"price": "Share price", "market_cap": "Market cap", "high52": "52-week high", "low52": "52-week low"}
+WC_PARTS = ("debtor_days", "inventory_days", "payable_days")
+LENDER_INDUSTRIES = {"Banks", "Finance"}       # NSE industries of banks and finance companies (NBFCs, housing finance, microfinance)
+NOT_FOR_LENDERS = ("not worked out for a bank or finance company: its loans and deposits are its business, so it has no working capital in "
+                   "this sense")
+LABELS = {"price": "Share price", "market_cap": "Market cap", "high52": "52-week high", "low52": "52-week low",
+          "wc_days": "Working-capital days (cash conversion cycle)", "debtor_days": "Debtor days", "inventory_days": "Inventory days",
+          "payable_days": "Payable days", "cash_investments": "Cash and investments"}
 _RATIO_LABELS = {"pe": "P/E", "pb": "P/B", "roe": "ROE", "roce": "ROCE", "net_margin": "Net margin", "revenue_cagr_5y": "5Y sales CAGR",
                  "profit_cagr_5y": "5Y profit CAGR", "debt_to_equity": "Debt / equity"}
 
@@ -545,7 +560,7 @@ _PHRASES = sorted(((C.norm(p), k) for k, _, ps in METRICS for p in ps), key=lamb
 WHERE = {k: w for k, w, _ in METRICS}
 LOOKUP_FILL = {w for w in """what whats is are was the a an of for s current currently latest today todays now right at moment how much its company
 stock share shares and & ltd limited tell me give show please value figure ratio on in compare comparison versus vs v between with both kya hai h kitna
-batao find check nse bse india rs inr side by its their were""".split()}
+batao find check nse bse india rs inr side by its their were long does do take hold holds""".split()}
 # Theme words for a comparison ("compare TCS, Infosys and HCL Tech on growth, margins and valuation"): each brings the measures FinLit's report
 # shows for that theme; a theme measure blank for one company is left out and named, as long as one measure of every theme asked remains.
 THEMES: Dict[str, Tuple[str, ...]] = {
@@ -655,11 +670,14 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
     from . import tools
     need_q = True        # the quote also gives the company's name
     need_r = any(WHERE[k] == "ratios" for k in wanted)
+    need_b = any(WHERE[k] == "balance" for k in wanted)
     calls = ([tools.run(gw, "get_stock_quote", {"symbol": sym})] if need_q else []) + ([tools.run(gw, "get_ratios", {"symbol": sym})] if need_r else [])
+    calls += [tools.run(gw, "get_financials", {"symbol": sym, "period": "annual", "limit": 2})] if need_b else []
     got = await asyncio.gather(*calls)
     qenv = _parse(got[0]["text"]) if need_q and not got[0]["error"] else None
-    renv = _parse(got[-1]["text"]) if need_r and not got[-1]["error"] else None
-    if (need_q and not qenv) or (need_r and not renv):
+    renv = _parse(got[1]["text"]) if need_r and not got[1]["error"] else None
+    benv = _parse(got[-1]["text"]) if need_b and not got[-1]["error"] else None
+    if (need_q and not qenv) or (need_r and not renv) or (need_b and not benv):
         return None
     out: Dict[str, Any] = {}
     missing: List[str] = []
@@ -690,15 +708,54 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
         latest = (renv.get("data") or {}).get("latest") or {}
         upd = _day_of(renv.get("asOf"))
         src = "FinLit company report, ratios" + (f" · updated {upd}" if upd else "")
+        days = {p: latest[p] for p in WC_PARTS if isinstance(latest.get(p), dict) and isinstance(latest[p].get("value"), (int, float))}
+        lender: Optional[bool] = None
         for k in wanted:
             if WHERE[k] != "ratios":
                 continue
             r = latest.get(k)
-            if not isinstance(r, dict) or not isinstance(r.get("value"), (int, float)):
+            if k == "wc_days" and len(days) == len(WC_PARTS):
+                d, i, p = (float(days[x]["value"]) for x in WC_PARTS)
+                out[k] = (LABELS[k], f"{fmt_unit(d + i - p, 'days')} = debtor days {d:g} + inventory days {i:g} - payable days {p:g}",
+                          str(days["debtor_days"].get("period") or ""), src)
+                continue
+            if k != "wc_days" and isinstance(r, dict) and isinstance(r.get("value"), (int, float)):
+                out[k] = (str(r.get("label") or LABELS.get(k) or k), fmt_unit(float(r["value"]), r.get("unit")), str(r.get("period") or ""), src)
+                continue
+            if k in ("wc_days",) + WC_PARTS:
+                if lender is None:
+                    lender = await _is_lender(gw, sym)
+                if lender:          # the report leaves these out for a lender: say why, never a figure
+                    out[k] = (LABELS[k], NOT_FOR_LENDERS, "", "FinLit company report")
+                    continue
+            missing.append(k)
+    if benv:
+        bs = ((benv.get("data") or {}).get("balanceSheet") or {})
+        rows, periods = bs.get("rows") or {}, bs.get("periods") or []
+        basis = (benv.get("data") or {}).get("statementBasis") or ""
+        for k in wanted:
+            if WHERE[k] != "balance":
+                continue
+            cash = (rows.get("cash") or [None])[-1] if periods else None
+            if not isinstance(cash, (int, float)):
                 missing.append(k)
                 continue
-            out[k] = (str(r.get("label") or k), fmt_unit(float(r["value"]), r.get("unit")), str(r.get("period") or ""), src)
+            inv = (rows.get("investments") or [None])[-1]
+            shown = f"{fmt_unit(float(cash), 'Cr')} in cash and bank balances ({periods[-1]} balance sheet)"
+            if isinstance(inv, (int, float)):
+                shown += (f"; investments {fmt_unit(float(inv), 'Cr')} are one total, long-term and current together, so they are not added "
+                          f"to cash")
+            out[k] = (LABELS[k], shown, "", "FinLit company report, balance sheet" + (f" · {basis}" if basis else ""))   # the period is in the line
     return {"symbol": sym, "name": name, "figures": out, "missing": missing}
+
+
+async def _is_lender(gw: Any, sym: str) -> bool:
+    """A bank or finance company by its NSE industry (its working-capital ratios are left out of the report); False when it cannot be read."""
+    try:
+        c = await gw.json(f"/api/taxonomy/company/{sym}", subject="The classification")
+    except Exception:
+        return False
+    return isinstance(c, dict) and c.get("industry") in LENDER_INDUSTRIES
 
 
 def _gloss_for_metric(key: str) -> Optional[Dict[str, Any]]:
