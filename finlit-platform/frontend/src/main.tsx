@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import App from "./App";
 import { apiGet } from "./lib/api";
 import { filtersFromParams, listPath, summaryPath } from "./lib/deals";
+import { earlyAnswer } from "./lib/earlyData";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { UIProvider } from "./lib/ui";
 import { AuthProvider } from "./lib/auth";
@@ -12,6 +13,7 @@ import { StateSync } from "./lib/sync";
 import { VisitCounter } from "./lib/visits";
 import { SplashDone } from "./lib/splash";
 import "@fontsource-variable/inter/wght.css";
+import "./styles/rupee.css";   // S6 (task #666): the rupee sign from its own small file (after the font's sheet, so it wins)
 import { aliasInter } from "./lib/interAlias";
 import { keepServerPage } from "./lib/serverPage";
 import "@fontsource-variable/source-serif-4/wght.css";
@@ -78,6 +80,9 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
     void client.prefetchQuery({ queryKey: ["ipo-history"], queryFn: () => apiGet("/api/ipos/history"), staleTime: 600_000 });
     void client.prefetchQuery({ queryKey: ["ipos", false], queryFn: () => apiGet<{ ipos: unknown[] }>("/api/ipos").then((d) => d.ipos), staleTime: 120_000 });
   }
+  // S6 (task #666): a fund, a Learn doc, an IPO and an investor's page wait for one answer before they can draw; it is asked for here too
+  const early = earlyAnswer(path, window.location.search);
+  if (early) void client.prefetchQuery({ queryKey: early.queryKey, queryFn: () => apiGet(early.path), staleTime: early.staleTime });
   // Bulk & block deals (/markets/block-bulk-deals since task #751; /news?desk=deals, /ipo?view=deals and /deals lead there): the list and the summary for the filters in the
   // address, under the keys lib/deals.ts uses
   const sp0 = new URLSearchParams(window.location.search);

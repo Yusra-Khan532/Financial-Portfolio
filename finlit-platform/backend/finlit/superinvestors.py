@@ -549,20 +549,26 @@ async def _rendered(d: dict, view: str, make) -> bytes:
     return body
 
 
-def summary(d: dict) -> dict:
+def summary(d: dict, key: Optional[str] = None) -> dict:
+    """The open list. With `key`, one page's rows of it (S6, task #666): the filed name with this key, and every filed name the tracked investor with
+    this key files under; the counts and dates stay the whole list's. An investor's page read the whole list (2,246 names, 857 KB on 22 Dec 2026)
+    for one row of it."""
     marks = d.get("trackedNames") or {}
-    rows = [{**{k: v for k, v in inv.items() if k not in ("holdings", "sectors", "history")}, "tracked": marks.get(inv["key"])} for inv in d["investors"].values()]
+    rows = [{**{k: v for k, v in inv.items() if k not in ("holdings", "sectors", "history")}, "tracked": marks.get(inv["key"])} for inv in d["investors"].values()
+            if key is None or inv["key"] == key or (marks.get(inv["key"]) or {}).get("key") == key]
     rows.sort(key=lambda x: (-(x["valueCr"] or 0), x["name"]))
     meta = {k: d.get(k) for k in ("covered", "companies", "asOf", "fetchedFrom", "fetchedTo", "pricesAt", "source", "disclaimer", "noteNames", "rule", "builtAt")}
-    why = None if rows else ("No company's named-holder details are stored yet; they are fetched overnight." if not d.get("covered")
+    why = None if d["investors"] else ("No company's named-holder details are stored yet; they are fetched overnight." if not d.get("covered")
                               else "No public shareholder is named in two or more companies in the stored filings.")
-    kinds = Counter(r["kind"] for r in rows)
-    return {"investors": rows, "count": len(rows), "people": kinds.get("person", 0), "firms": kinds.get("firm", 0), "emptyWhy": why, **meta}
+    kinds = Counter(inv["kind"] for inv in d["investors"].values())
+    return {"investors": rows, "count": len(d["investors"]), "people": kinds.get("person", 0), "firms": kinds.get("firm", 0), "emptyWhy": why, **meta}
 
 
 @router.get("/api/superinvestors")
-async def list_investors(request: Request) -> Response:
+async def list_investors(request: Request, key: Optional[str] = None) -> Response:
     d = await data(request.app)
+    if key is not None:
+        return _reply(await asyncio.to_thread(summary, d, key.lower()[:200]))
     return _reply(await _rendered(d, "list", lambda: summary(d)))
 
 
