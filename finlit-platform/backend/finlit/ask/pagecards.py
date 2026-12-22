@@ -103,6 +103,11 @@ ELSEWHERE = re.compile(r"\b(?:nifty|sensex|bank nifty|index|indices|etfs?|the ma
 POINTS = re.compile(r"\b(?:this|the) (?:stock|share|company|business)\b|\bits\b|\bit\b")
 
 
+# A name FinLit's index does not resolve on its own ("Adani's", "Tata's", "HDFC's"): a capitalised possessive other than the page's own words
+# ("the company's", "the bank's", "its") names another subject, so the page's company never answers it (B3's check layer, 22 Dec 2026).
+OTHER_NAME = re.compile(r"\b(?!(?:It|Its|The|This|That|Company|Bank|Lender|Business|Stock|Management|Board|Group)(?:'|’))[A-Z][A-Za-z&.\-]+(?:'s|’s)(?=\s|$|[?,.!])")
+
+
 def norm(question: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9%&'\- ]+", " ", (question or "").lower().replace("’", "'")).split())
 
@@ -657,8 +662,8 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: A
     if not page_symbol or kind is None or (kind in ("dates", "call", "kpi", "doc") and store is None):
         return None
     names, symbols = await C.load(gw)
-    if C.find(question, names, symbols, limit=1):
-        return None                                   # the question names a company: never the page's
+    if C.find(question, names, symbols, limit=1) or OTHER_NAME.search(question or ""):
+        return None                                   # the question names a company (even one the index does not resolve): never the page's
     sym = page_symbol.upper()
     if kind == "kpi":
         return await kpi_page_card(store, sym, *kpi)
