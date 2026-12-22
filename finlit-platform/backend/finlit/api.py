@@ -28,7 +28,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 from . import botlane, scorelive   # botlane (#899): a crawler's builds go to the low queue
-from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism
+from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism, provider_end
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
 from . import prism_screen
@@ -1164,7 +1164,23 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         timing = f"app;dur={(time.perf_counter() - started) * 1000:.2f}"
         return Response(content=content, media_type="application/json", headers={"Cache-Control": "private, no-store", "Vary": "Cookie", "Server-Timing": timing})
 
+    def with_provider_mark(hit):
+        """Task #923: once FinEdge's feed has ended (26 Dec 2026) and a shareholding quarter is due and missing, the stored ownership section is
+        served with its mark ("provider figures as of 26 Dec 2026", the quarters missing); the stored section itself is left as it is. The mark is
+        the same for every visitor on a given day, so the answer stays shareable; its validator carries the day."""
+        try:
+            day = provider_end.today_ist()
+            body = jsonx.loads(hit[0])
+            marked = provider_end.mark_ownership(body, day)
+            if marked is body:
+                return hit
+            return jsonx.dumps(marked), '"' + hashlib.sha1(f"{hit[1]}|provider|{day}".encode()).hexdigest()[:20] + '"'  # nosec B324 - cache validator
+        except Exception:
+            return hit
+
     async def serve_hit(request: Request, symbol: str, statement: str, name: str, hit, started: float) -> Response:
+        if name == "ownership":
+            hit = with_provider_mark(hit)
         if name == "summary":
             hit = await with_isin(symbol, hit)        # task #183: the answer carries the company's ISIN (meta.isin)
         if name in RETIRED_SECTIONS:
