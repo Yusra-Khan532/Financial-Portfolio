@@ -67,6 +67,9 @@ STARVED_WAIT_S = 3600
 # turn whatever is late, so it can never be starved (Supervisor._market_late, _due_by_passed).
 MARKET_PROMISE_H = 12.0
 DUE_BY_PASSED_MAX_S = 2 * 3600
+# 22 Dec 2026 (for #899, the coordinator): a running job with a progress key (Job.progress_key: finedge-capture) that has run this long and sent
+# no provider request for this long keeps no overdue standing: a run-alone job or a late job waiting for memory gets the memory (_alone_yields)
+IDLE_YIELD_S = 600
 # 20 Dec 2026 (task #899, the coordinator, from the live /api/jobs/status): data-shadow (audit, no time promise, resumable) had not completed since
 # 17 Dec. A job with no time promise gives way to every other: it waits behind each run-alone turn (only light jobs go in the gap), steps aside
 # for a late job waiting for memory, and once running it is stopped for the next run-alone job (yields_to_move). On the 2 GB host a run-alone
@@ -151,7 +154,9 @@ class Plan:
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
     demoted: List[str] = field(default_factory=list)     # due_by jobs that go after the market-facing late jobs this tick (MARKET_PROMISE_H)
     due_by_first: List[str] = field(default_factory=list)  # due_by jobs passed over for DUE_BY_PASSED_MAX_S: they take the next turn
+    idle: List[str] = field(default_factory=list)        # running jobs with a progress key that sent nothing for IDLE_YIELD_S (_idle_running)
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
+    deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
 
 
 # The owner's written exception (21 Nov 2026): "Saturday night till Sunday morning the sector job is given priority; other jobs can be stopped at that
@@ -364,6 +369,8 @@ class Supervisor:
             # after its settle whatever was free. A job whose promise runs in active hours (results, results-light, calendars, market-mood: what
             # members see through the day) and is past it takes the run-alone turn itself, as a raised job does.
             raised = raised or (job.sla.kind == "active" and job.name in plan.late_due)
+            # #898: a job inside its own start hours with a hard end (the sector build) takes the run-alone turn itself, as a raised job does
+            raised = raised or job.name in plan.deadline
             # 21 Dec 2026 (for #881, the coordinator from the live table at 17:30 UTC): gov-schemes (120 MB) had never started. It was starved (the fair
             # turn put it ahead of the late jobs), but lighter than the most the container had free with nothing running, so on its turn it waited
             # for 120 MB to be free at that moment, which never came while the server's free memory less JOBS_HOST_RESERVE_MB stayed near 0. A starved
@@ -569,10 +576,31 @@ class Supervisor:
         else:
             plan.yield_for = alone.name
         live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
-        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) 
-                               and not (self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) and not market_open(now)) for r in live):
+        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now)
+                               and not (self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) and not market_open(now)
+                                        and r.job.name not in plan.idle) for r in live):
             return []
         return live
+
+    async def _idle_running(self, now: datetime) -> List[str]:
+        """The running jobs with a progress key (Job.progress_key) that have run IDLE_YIELD_S and whose latest provider request is older than
+        IDLE_YIELD_S (or that sent none). A key that cannot be read counts as working: the job keeps its standing (never stopped on a guess)."""
+        redis = getattr(self.signals, "redis", None)
+        out: List[str] = []
+        if redis is None:
+            return out
+        for r in self.running.values():
+            key = r.job.progress_key
+            if not key or r.term_at is not None or (now - r.started).total_seconds() < IDLE_YIELD_S:
+                continue
+            try:
+                raw = await redis.get(key)
+                last = float(raw.decode() if isinstance(raw, bytes) else raw) if raw is not None else None
+            except Exception:
+                continue
+            if last is None or now.timestamp() - last >= IDLE_YIELD_S:
+                out.append(r.job.name)
+        return out
 
     async def plan(self) -> Plan:
         now = self.clock.now()
@@ -584,6 +612,7 @@ class Supervisor:
         verdicts = {n: evaluate(j, states.get(n) or JobState(job=n, first_seen_at=now), ctx) for n, j in self.jobs.items()}
         plan = Plan(ctx=ctx, states=states, verdicts=verdicts)
         plan.deploy_hold = await self._deploy_hold(now)
+        plan.idle = await self._idle_running(now)
         plan.draining = self._draining
         plan.first = next((n for n, j in self.jobs.items() if j.first_in is not None and j.first_in.ok(ist(now))
                            and (n in self.running or verdicts[n].due)), None)
@@ -655,13 +684,21 @@ class Supervisor:
         # for #881 (21 Dec 2026): a job whose promise runs in active hours (what members see through the day: results, calendars) and is past it
         # goes before the run-alone claim and the starved jobs, right after the live prices
         active_late = {n for n in plan.late_due if self.jobs[n].sla.kind == "active"}
+        # for #898 (22 Dec 2026, 05:15 IST, the live table): the sector build may START only 03:30-07:30 IST and needs about 1 h 50 min before the
+        # 09:15 open, but it waited behind world-cluster's run-alone claim and, being inside its own promise, would give way to every late job
+        # waiting for memory (eight world jobs were overdue), so the board would open on the last session's figures. A due job inside its own
+        # start hours with a hard end (time_rule.continue_until: _in_deadline_hours) goes right after the live prices and takes the run-alone turn
+        # itself (see _blocker). It still waits for the jobs running to finish (FinEdge's capture keeps its turn, #1964); outside those hours
+        # nothing changes.
+        deadline = {n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and self._in_deadline_hours(j, now)}
+        plan.deadline = sorted(deadline)
         market_late = {n for n in plan.late_due if self._market_facing(self.jobs[n])}
         plan.demoted, plan.due_by_first = self._demote_due_by(starved, market_late, now)
         demoted, first = set(plan.demoted), set(plan.due_by_first)
         # while a due_by job is demoted: the market-facing late jobs first, then it, then the rest by the usual order. One passed over for
         # DUE_BY_PASSED_MAX_S goes before them all (a run-alone claim included), so it is never starved. Otherwise nothing changes.
         rank = ((lambda n: 0 if n in first else 1 if n in market_late else 2 if n in demoted else 3) if demoted or first else (lambda n: 0))
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in active_late, rank(j.name), j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in deadline, j.name not in active_late, rank(j.name), j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
@@ -981,6 +1018,12 @@ class Supervisor:
             # the job's essential step is done and an optional one is not (fund facts: scheme master ok, expense ratios or fund size not): degraded, not failed.
             # The last good figures stay in use; the reason names each step that did not work.
             status, reason = "partial", explain(detail) or (f"exit code {rc}: {tail}" if tail else f"exit code {rc}")
+            # 22 Dec 2026 (for #899, the coordinator: price-sections stopped at its 40-minute time box with 1,415 reports left and was not tried
+            # again for 4 hours, so #812's charts never cleared): a resumable job whose own result says work is left (`left`) continues after its
+            # min_gap (it picks up where it stopped), not after DEGRADED_RETRY_MIN; a degraded optional step keeps its own, longer rhythm
+            left = detail.get("left") if isinstance(detail, dict) else None
+            if r.job.resumable and isinstance(left, int) and not isinstance(left, bool) and left > 0:
+                counts["continues"] = left
         else:
             why_text = explain(detail) or tail     # the job's own stored reason first, then the end of its output
             status, reason = "failed", f"exit code {rc}" + (f": {why_text}" if why_text else "")
@@ -1009,7 +1052,7 @@ class Supervisor:
         if status == "partial":
             # degraded: counts as done for the schedule (the last good figures are served), is never a failure, is not held, and is tried again after a while
             st.last_success_at, st.consecutive_failures, st.held_until, st.held_reason, st.forced_at = now, 0, None, None, None
-            st.retry_at = now + timedelta(minutes=DEGRADED_RETRY_MIN)
+            st.retry_at = now + timedelta(minutes=max(YIELD_RETRY_MIN, job.min_gap_min or 0) if counts.get("continues") else DEGRADED_RETRY_MIN)
             st.state, st.state_reason = "degraded", (reason or "an optional step did not work")[:300]
             await self._clear_alerts(job.name)
             return

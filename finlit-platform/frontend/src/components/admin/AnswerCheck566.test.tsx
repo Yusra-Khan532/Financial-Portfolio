@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AnswerCheck, irisLines, type CheckRun, type Iris } from "./AnswerCheck";
+import { AnswerCheck, irisLines, VERDICT, type CheckRun, type Iris } from "./AnswerCheck";
 
 const sent: unknown[][] = [];
 const run = (id: number, engine: "claude" | "openai", qset: "fixed" | "bank" | "iris", score: number): CheckRun =>
@@ -44,6 +44,12 @@ describe("the head-to-head totals (pure)", () => {
     ]);
     expect(irisLines(undefined)).toEqual([]);
     expect(irisLines({ ...IRIS, inFile: 26 })).toHaveLength(2);
+  });
+  it("names the honest gaps apart (a 'FinLit does not hold...' reply: never a pass)", () => {
+    expect(irisLines({ ...IRIS, gaps: { now: 3, bank: 2, m6: 0, groups: {} } })[1]).toBe(
+      "3 more said FinLit does not hold the figure (2 more in the question bank): an honest gap, counted apart and never a pass.");
+    expect(irisLines({ ...IRIS, gaps: { now: 0, bank: 0, m6: 0, groups: {} } })).toEqual(irisLines(IRIS));
+    expect(VERDICT.gap).toBe("Honest gap");
   });
 });
 

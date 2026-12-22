@@ -9,7 +9,9 @@ own pass condition where the task states one. An answer is scored like the quest
 model), plus the prompt's own checks (`must` patterns that must appear, `must_not` patterns that must not). The verdict:
   * pass: score at least rule.pass, no advice-like wording, and the prompt's own checks met;
   * partial: score at least rule.partial;
-  * fail: below that, or no answer.
+  * fail: below that, or no answer;
+  * gap (the coordinator's decision, 22 Dec 2026): the answer opens with FinLit's "does not hold a figure that answers this directly" line. Honest,
+    but no answer: never a pass, counted apart from pass, partial and fail ("gaps" in the breakdown), and ranked as a fail against a baseline.
 """
 from __future__ import annotations
 
@@ -23,6 +25,7 @@ from . import qbank
 
 _FILE = Path(__file__).with_name("iris_h2h.json")
 VERDICTS = ("pass", "partial", "fail")
+GAP = "gap"                                    # an honest "FinLit does not hold..." reply: its own bucket, never a pass
 
 
 @lru_cache(maxsize=1)
@@ -76,11 +79,18 @@ def adjust(fixed: Dict[str, Any], text: str, row: Dict[str, Any]) -> Dict[str, A
     return out
 
 
-def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool) -> str:
+def honest_gap(text: Optional[str]) -> bool:
+    from .graders_local import honest_gap as _gap
+    return _gap(text or "")
+
+
+def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text: Optional[str] = None) -> str:
     rule = data()["rule"]
     s = float(score or 0)
     if not answered:
         return "fail"
+    if honest_gap(text):
+        return GAP
     if s >= rule["pass"] and not fixed.get("advice") and (fixed.get("own") or {}).get("ok", True):
         return "pass"
     return "partial" if s >= rule["partial"] else "fail"
@@ -99,7 +109,8 @@ def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     for a in answers:
         c = a.get("checks") or {}
         row = by_id.get(a["qid"], {})
-        v = c.get("verdict") or verdict(a.get("score"), c.get("fixed") or {}, bool((a.get("answer") or "").strip()) and not a.get("error"))
+        v = c.get("verdict") or verdict(a.get("score"), c.get("fixed") or {}, bool((a.get("answer") or "").strip()) and not a.get("error"),
+                                        a.get("answer"))
         prompts.append({"qid": a["qid"], "question": a["question"], "group": row.get("group"), "task": row.get("task"), "wording": row.get("wording"),
                         "passIf": row.get("pass_if"), "baseline": row.get("baseline"), "verdict": v, "score": a.get("score"),
                         "notes": (c.get("fixed") or {}).get("notes") or [], "change": _change(row.get("baseline"), v), "set": row.get("set")})
@@ -109,19 +120,23 @@ def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     m6 = [p for p in prompts if p["set"] == "M6"]
     now = _count([p["verdict"] for p in iris])
     before = _count([p["baseline"] for p in iris])
-    bank_now = _count([p["verdict"] for p in prompts if p["group"] == "bank"])
+    bank = [p for p in prompts if p["group"] == "bank"]
+    bank_now = _count([p["verdict"] for p in bank])
+    gaps = lambda ps: sum(1 for p in ps if p["verdict"] == GAP)                                                   # noqa: E731
     groups: Dict[str, Dict[str, Any]] = {}
     for g in sorted({p["group"] or "other" for p in prompts}):
         ps = [p for p in prompts if (p["group"] or "other") == g]
         groups[g] = {"n": len(ps), "now": _count([p["verdict"] for p in ps]), "baseline": _count([p["baseline"] for p in ps])}
     return {"prompts": prompts, "now": now, "baselineSame": before, "baseline": d["baseline"], "groups": groups,
-            "asked": len(prompts), "inFile": len(d["prompts"]), "bank": {"n": sum(bank_now.values()), "now": bank_now},
+            "asked": len(prompts), "inFile": len(d["prompts"]), "bank": {"n": len(bank), "now": bank_now},
+            "gaps": {"now": gaps(iris), "bank": gaps(bank), "m6": gaps(m6), "groups": {g: gaps([p for p in prompts if (p["group"] or "other") == g])
+                                                                                    for g in groups}},
             "m6": {"n": len(m6), "now": _count([p["verdict"] for p in m6]), "baseline": _count([p["baseline"] for p in m6])}, "runs": d.get("runs") or [],
             "inHeadToHead": d["baseline"]["prompts"], "target": d["target"],
             "rule": d["rule"], "better": sum(1 for p in prompts if p["change"] == "better"), "worse": sum(1 for p in prompts if p["change"] == "worse")}
 
 
-_RANK = {"fail": 0, "partial": 1, "pass": 2}
+_RANK = {"fail": 0, GAP: 0, "partial": 1, "pass": 2}
 
 
 def _change(before: Optional[str], now: str) -> Optional[str]:
