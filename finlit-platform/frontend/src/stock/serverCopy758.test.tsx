@@ -16,6 +16,7 @@ let summary: () => Response | Promise<Response>;
 
 function serverSent(path: string) {
   window.history.replaceState({}, "", path);
+  document.head.innerHTML = `<link rel="canonical" href="https://finlitventures.com${path}">`;   // the server names the page its text is for
   document.title = "Madeup Works Share Price, Financials & Results | FinLit";
   document.body.innerHTML = '<div id="root"><main data-seo="1"><h1>Madeup Works Ltd (500002) share analysis</h1><p>SERVER-FACT-LINE market cap 1,234 crore.</p></main></div>';
   keepServerPage();

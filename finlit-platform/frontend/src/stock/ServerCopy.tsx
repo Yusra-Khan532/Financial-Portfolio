@@ -7,7 +7,9 @@ export function ServerCopy({ page }: { page: ServerPage }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = box.current; if (!el) return;
-    const copy = page.node.cloneNode(true);
+    const copy = document.createElement("div");   // the page already has its <main>: a second one inside it would be two "main" landmarks
+    for (const a of page.node.attributes) copy.setAttribute(a.name, a.value);
+    for (const n of page.node.childNodes) copy.appendChild(n.cloneNode(true));
     el.appendChild(copy);
     return () => { if (copy.parentNode === el) el.removeChild(copy); };
   }, [page]);

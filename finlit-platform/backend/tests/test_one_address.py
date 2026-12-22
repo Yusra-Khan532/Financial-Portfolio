@@ -79,3 +79,28 @@ def test_the_site_never_asks_for_the_shell_by_its_file_name():
     assert "index.html" not in (PUBLIC / "sw.js").read_text()
     star = (PUBLIC / "robots.txt").read_text().split("User-agent: GPTBot")[0]
     assert "Disallow: /api/\n" not in star and "Disallow: /api\n" not in star
+
+
+def test_an_ampersand_in_a_symbol_is_written_one_way_in_the_canonical_the_sitemap_and_the_links():
+    """Search Console, 22 Dec 2026: /stocks/M&MFIN was one of the addresses Google kept under another. The server writes "&" itself, never "%26"."""
+    import html
+    import re
+    from datetime import date
+    page = seo.render_company(BASE, "M&MFIN", "Example Financial Services Ltd", None)
+    assert html.unescape(re.search(r'rel="canonical" href="([^"]+)"', page.head).group(1)) == f"{BASE}/stocks/M&MFIN"
+    assert f"<loc>{BASE}/stocks/M&amp;MFIN</loc>" in seo.sitemap_xml(BASE, [("M&MFIN", date(2026, 12, 21))], date(2026, 12, 22))
+    listed = seo.render_directory(BASE, "e", seo.bucket([("M&MFIN", "Example Financial Services Ltd", None)])).body
+    ipo = seo.ipo_facts({"symbol": "M&MFIN", "name": "Example", "companyPage": True})[1]
+    for text in (listed, ipo):
+        assert 'href="/stocks/M&amp;MFIN"' in text and "%26" not in text
+
+
+def test_a_csv_download_link_is_not_followed():
+    """The newest 25 examples of "Duplicate without user-selected canonical" were CSV downloads. Their answers say noindex (above), and no page passes
+    a crawler on to one; robots.txt does not block them, or the noindex could not be read."""
+    root = PUBLIC.parent / "src"
+    for f, link in (("newsFilings/DealsDesk.tsx", 'href={apiUrl(csvPath(f))} download rel="nofollow"'), ("datastory/DataStory.tsx", 'href={s.csv} download rel="nofollow"')):
+        assert link in (root / f).read_text(encoding="utf-8"), f
+    src = Path(seo.__file__).read_text(encoding="utf-8")
+    anchors = [x for x in src.split("<a ")[1:] if ".csv" in x.split(">")[0]]
+    assert len(anchors) == 1 and 'rel="nofollow"' in anchors[0].split(">")[0]

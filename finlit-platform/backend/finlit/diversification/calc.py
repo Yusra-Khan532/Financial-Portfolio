@@ -38,16 +38,8 @@ YEARLY_MIN_MONTHS = 60     # months of prices a stock needs on the yearly horizo
 RECENT_WEEKS = 52          # last year against the 3-year window
 CHANGE_FLAG = 0.30         # a pair moved by this much or more ...
 CHANGE_FLOOR = 0.50        # ... and the higher of its two correlations is at least this
-TILT_HIGH, TILT_LOW = 65, 35
 UNCLASSIFIED = "Not classified"
-TILT_PARTS = [  # (field, name, wording when high, wording when low)
-    ("prism_fundamental", "Growth & Profitability", "faster-growing, more profitable companies", "slower-growing, less profitable companies"),
-    ("prism_valuation", "Valuation", "cheaper stocks", "more expensive stocks"),
-    ("prism_quality", "Quality", "higher-quality companies", "lower-quality companies"),
-    ("prism_risk", "Risk", "lower-risk companies", "higher-risk companies"),
-    ("prism_st_score", "Short-term technical view", "stocks in short-term uptrends", "stocks in short-term downtrends"),
-    ("prism_lt_score", "Long-term technical view", "stocks in long-term uptrends", "stocks in long-term downtrends"),
-]
+from .tilt import TILT_HIGH, TILT_LOW, TILT_PARTS  # noqa: E402,F401  (pandas-free, diversification/tilt.py)
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 
@@ -60,13 +52,7 @@ def round_half_up(x: float) -> int:
     return int(np.floor(x + 0.5))
 
 
-def iso_week_key(d: date) -> str:
-    y, w, _ = d.isocalendar()
-    return f"{y}-W{w:02d}"
-
-
-def iso_week(dates: Iterable[str]) -> List[str]:
-    return [iso_week_key(datetime.strptime(str(d)[:10], "%Y-%m-%d").date()) for d in dates]
+from .weeks import iso_week, iso_week_key  # noqa: E402,F401  (pandas-free: the website's cache keys use them without loading this module)
 
 
 def week_monday(week: str) -> date:
@@ -369,59 +355,5 @@ def horizon_view(prices_max: Dict[str, Any], symbols: Sequence[str], horizon: st
 
 
 # ------------------------------------------------------------------ style tilt
-def style_tilt(universe: Sequence[Dict[str, Any]], symbols: Sequence[str]) -> Dict[str, Any]:
-    """Average Prism part percentile of the list within the rated (or provisional) universe, equal weights, names only. universe: one dict per
-    rated or provisional company with 'symbol' and the prism_* fields of TILT_PARTS (None where a part is missing)."""
-    uni = pd.DataFrame(list(universe)).set_index("symbol")
-    have = [s for s in symbols if s in uni.index]
-    parts = []
-    for field, name, high, low in TILT_PARTS:
-        if field not in uni.columns:
-            parts.append({"part": name, "listAverage": None, "universeMedian": None, "avgPercentile": None, "lean": None, "wording": None, "stocks": 0})
-            continue
-        col = pd.to_numeric(uni[field], errors="coerce")
-        pct = col.rank(pct=True) * 100
-        vals = col.loc[have].dropna()
-        if vals.empty:
-            parts.append({"part": name, "listAverage": None, "universeMedian": round(float(col.median()), 1), "avgPercentile": None, "lean": None, "wording": None, "stocks": 0})
-            continue
-        avg_pct = float(pct.loc[vals.index].mean())
-        lean = "high" if avg_pct >= TILT_HIGH else "low" if avg_pct <= TILT_LOW else "typical"
-        parts.append({"part": name, "listAverage": round(float(vals.mean()), 1), "universeMedian": round(float(col.median()), 1), "avgPercentile": round_half_up(avg_pct),
-                      "lean": lean, "wording": high if lean == "high" else low if lean == "low" else None, "stocks": int(len(vals))})
-    first = TILT_PARTS[0][0]
-    return {"universe": int(uni[first].notna().sum()) if first in uni.columns else int(len(uni)), "notRated": [s for s in symbols if s not in have], "parts": parts}
-
-
-def tilt_sentence(parts: Sequence[Dict[str, Any]]) -> str:
-    """'This list leans towards lower-risk and higher-quality companies, and stocks in short-term uptrends. Growth & profitability, valuation and the
-    long-term trend are close to typical.' Built from the data; a lean is a comparison with other rated companies, never a verdict."""
-    leaning = sorted((p for p in parts if p.get("lean") in ("high", "low")), key=lambda p: -abs(p["avgPercentile"] - 50))   # the strongest lean first
-    typical = [p for p in parts if p.get("lean") == "typical"]
-    if not leaning and not typical:
-        return ""
-    short = {"Growth & Profitability": "growth & profitability", "Valuation": "valuation", "Quality": "quality", "Risk": "risk",
-             "Short-term technical view": "the short-term trend", "Long-term technical view": "the long-term trend"}
-    bits = []
-    if leaning:
-        words = [p["wording"] for p in leaning]
-        companies = [w for w in words if w.endswith(("companies", "stocks")) and not w.startswith("stocks in")]
-        stocks_in = [w for w in words if w.startswith("stocks in")]
-        phrase = ""
-        if companies:
-            # "lower-risk and higher-quality companies" when several end in the same noun
-            heads = [w.rsplit(" ", 1)[0] for w in companies]
-            noun = companies[0].rsplit(" ", 1)[1]
-            if all(w.rsplit(" ", 1)[1] == noun for w in companies):
-                phrase = " and ".join(heads) + " " + noun if len(heads) < 3 else ", ".join(heads[:-1]) + " and " + heads[-1] + " " + noun
-            else:
-                phrase = " and ".join(companies)
-        if stocks_in:
-            phrase += (", and " if phrase else "") + " and ".join(stocks_in)
-        bits.append(f"This list leans towards {phrase}.")
-    if typical:
-        names = [short[p["part"]] for p in typical]
-        joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
-        verb = "is" if len(names) == 1 else "are"
-        bits.append((joined[0].upper() + joined[1:]) + f" {verb} close to typical." if leaning else f"All parts are close to typical: {joined}.")
-    return " ".join(bits)
+# In diversification/tilt.py since 21 Dec 2026 (the same numbers without pandas: the portfolio page computes it on every view); re-exported here.
+from .tilt import style_tilt, tilt_sentence  # noqa: E402,F401
