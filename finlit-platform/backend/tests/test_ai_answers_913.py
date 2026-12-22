@@ -187,7 +187,8 @@ def test_every_page_that_may_be_indexed_names_its_markdown_copy():
 def test_a_fixed_page_says_what_it_is_in_words_the_page_shows():
     for p, pg in seo.PUBLIC.items():
         r = seo.render_static(BASE, p)
-        if not p or p == "blog" or p in seo.CALCULATORS:           # Organization, Blog and WebApplication data say it there
+        # Organization, Blog, WebApplication and (the learning paths hub of task #786, drawn by its own renderer) ItemList data say it there
+        if not p or p in ("blog", "learn/paths") or p in seo.CALCULATORS:
             continue
         d = _ld(r, "WebPage")
         text = seo.html.unescape(re.sub(r"<[^>]+>", " ", r.body))
