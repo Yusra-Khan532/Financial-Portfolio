@@ -50,6 +50,24 @@ def _pcts(t: str):
     return [float(m.group(1).replace("−", "-")) for m in re.finditer(r"(?<![\d.])([−-]?\d{1,3}(?:\.\d+)?)\s*%", t)]
 
 
+# a sentence that also gives another ratio (a net interest margin, a return, an NPA, a growth rate) lists those beside the name, not margins
+OTHER = re.compile(r"net interest margin|\bNIM\b|return on|\bRO[AE]\b|\bNPA|credit cost|loan book|\bgr[eo]w|growth|\brose\b|\bfell\b|\bup\b|\bdown\b", re.I)
+
+
+def _margin_pcts(near: str, start: int, listed: bool):
+    """The percentages in the text after a lender's name that are its operating margin: one that follows the word margin (not a net
+    interest margin) within 40 characters, or, in a sentence about operating margins that gives no other ratio, one written straight
+    after the name (a list such as "Shriram Finance 37.0%, Cholamandalam 24.2%")."""
+    out = []
+    for m in re.finditer(r"(?<![\d.])([−-]?\d{1,3}(?:\.\d+)?)\s*%", near):
+        before = near[max(0, m.start() - 40):m.start()]
+        follows = re.search(r"margin", before, re.I) and not re.search(r"interest margin|\bNIM\b", before, re.I)
+        straight = listed and re.fullmatch(r"[\s'’s:(),]*(?:of|at|was|is)?[\s:]*", near[start:m.start()] or "")
+        if follows or straight:
+            out.append(float(m.group(1).replace("−", "-")))
+    return out
+
+
 def _off(printed, allowed):
     return [p for p in printed if not any(abs(p - a) <= 0.1 for a in allowed)]
 
@@ -71,8 +89,9 @@ def _hits(doc_id: str):
                 cols = [i for i, c in enumerate(cells[0]) if re.search(r"operating margin|^margin|op\. margin", c, re.I)]
                 for row in cells[1:]:
                     first = row[0] if row else ""
+                    at = {k: first.lower().find(k.lower()) for k, _v, _r in lenders.values() if k.lower() in first.lower()}
                     for k, vals, _r in lenders.values():
-                        if k.lower() in first.lower():
+                        if k in at and at[k] == min(at.values()):     # the row's company: "Capri Global Capital" is Capri's, not "Global Capital"'s
                             for i in cols:
                                 if i < len(row) and _off(_pcts(row[i]), vals):
                                     hits.append((s["key"], first, row[i]))
@@ -80,11 +99,15 @@ def _hits(doc_id: str):
             for sent in re.split(r"(?<=[.;!?])\s", prose):
                 if not re.search(r"operating margin|operating profit|\bmargin", sent, re.I) or re.search(r"net (?:profit )?margin", sent, re.I):
                     continue
+                listed = bool(re.search(r"operating margin", sent, re.I)) and not OTHER.search(sent)
+                found = [(m, k, vals) for k, vals, _r in lenders.values()
+                         for m in re.finditer(r"(?<![\w&])" + re.escape(k) + r"(?![\w&])", sent, re.I)]    # a whole name: "REC" is not in "depreciation"
                 for k, vals, _r in lenders.values():
-                    for m in re.finditer(re.escape(k), sent, re.I):
+                    for m in [f[0] for f in found if f[1] == k
+                              and not any(o[1] != k and o[0].start() < f[0].start() < o[0].end() for o in found)]:   # "Global Capital" inside "Capri Global Capital" is Capri's
                         near = sent[m.start():m.end() + 90]
                         near = re.split(r"(?<=\))\s*,|;|\band\s+(?=[A-Z])", near)[0]     # stop at the next company
-                        bad = _off(_pcts(near), vals)
+                        bad = _off(_margin_pcts(near, len(m.group(0)), listed), vals)
                         if bad:
                             hits.append((s["key"], k, near[:120]))
                             break
@@ -123,3 +146,39 @@ def test_the_check_catches_the_old_basis_and_leaves_a_bank_alone(tmp_path, monke
     doc["sections"][0]["body_html"] = doc["sections"][0]["body_html"].replace("73.0%", "37.0%")
     (tmp_path / "deep" / "X.json").write_text(json.dumps(doc))
     assert _hits("X") == []
+
+
+def test_a_lender_with_no_stored_other_income_does_not_stop_the_group_build(monkeypatch):
+    """22 Dec 2026: BSE 523465's stored other income is an empty list; the housing finance and NBFC builds stopped on it (IndexError).
+    A company with no stored other income adds nothing to the group's sum, as a null does; every other sum is unchanged."""
+    import importlib.util
+    import sys
+
+    p = Path(__file__).resolve().parents[1] / "scripts" / "deep_report_facts.py"
+    spec = importlib.util.spec_from_file_location("deep_report_facts_lender_empty", p)
+    facts = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = facts
+    spec.loader.exec_module(facts)
+    facts.PACE_S = 0.0
+    fix = Path(__file__).resolve().parent / "fixtures" / "lender_flag" / "housing.json"
+    fin = json.loads(fix.read_text(encoding="utf-8"))["items"]
+    fin["PNBHOUSING"]["quarterly"]["pl"]["rows"]["other_income"] = []
+    rows = [{"symbol": s, "name": n, "market_cap": mc, "cls_macro": "Financial Services", "cls_sector": "Financial Services",
+             "cls_industry": "Finance", "nse_industry": "Finance"} for s, n, mc in (("LICHSGFIN", "LIC Housing Finance", 30000.0),
+                                                                                     ("PNBHOUSING", "PNB Housing Finance", 22000.0))]
+
+    def fake_get(base, path, tries=3):
+        if path.startswith("/api/screener/universe"):
+            return {"rows": rows, "as_of": "2026-12-19"}
+        if path.startswith("/api/taxonomy/companies"):
+            return {"companies": {r["symbol"]: {"macro_sector": "Financial Services", "sector": "Financial Services", "industry": "Finance",
+                                                "basic_industry": "Housing Finance Company"} for r in rows}}
+        raise OSError("offline")
+    monkeypatch.setattr(facts, "get", fake_get)
+    monkeypatch.setattr(facts, "fetch_financials_all", lambda base, syms, prep, sleep=None: (fin, {}, {}))
+    out = facts.build("A-B-financial-services--finance--housing-finance-company", "https://x", 25)
+    qs = out["aggregate"]["quarter_sums"]
+    lic = fin["LICHSGFIN"]["quarterly"]["pl"]["rows"]
+    assert qs["other_income"] == [round(round(x, 1), 1) for x in lic["other_income"][-5:]]
+    assert qs["total_income"] == [round(sum(round(fin[s]["quarterly"]["pl"]["rows"]["total_income"][-5:][i], 1) for s in fin), 1)
+                                 for i in range(5)]
