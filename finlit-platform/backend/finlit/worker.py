@@ -217,7 +217,7 @@ async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement
         status, errors = "rejected", {"quality": exc.issues}
     except Exception as exc:  # one bad stock must never stop a batch
         log.exception("ingest %s failed", symbol)
-        status, errors = "failed", {"error": str(exc)[:500]}
+        status, errors = "failed", {"error": failure_text(exc)}
     await _after_load(store, symbol, statement)
     await _record_failure(store, symbol, statement, status, errors)
     duration = int((time.perf_counter() - started) * 1000)
@@ -309,7 +309,7 @@ async def ingest_rest(client: FinEdgeClient, store: Store, symbol: str, statemen
         status, errors = "rejected", {"quality": exc.issues}
     except Exception as exc:
         log.exception("ingest %s (rest) failed", symbol)
-        status, errors = "failed", {"error": str(exc)[:500]}
+        status, errors = "failed", {"error": failure_text(exc)}
     duration = int((time.perf_counter() - started) * 1000)
     await store.log_run(symbol, statement, status, client.calls - calls_before, duration, errors)
     log.info("ingest %s %s rest %s in %d ms (%d calls)", symbol, statement, status, duration, client.calls - calls_before)
@@ -816,6 +816,12 @@ async def _cited(store: Any) -> List[str]:
     except Exception:
         log.exception("ingest-all: the deep reports' cited companies could not be read; the order without them")
         return []
+
+
+def failure_text(exc: BaseException) -> str:
+    """A failed load's reason (ingest_runs.errors.error): the exception's own words, or its class when it has none (22 Dec 2026, for #899:
+    /api/jobs/ingest counted 340 of 502 failures in 7 days as "no reason recorded": a TimeoutError raised with no message). Pure: tested."""
+    return (" ".join(str(exc).split()) or type(exc).__name__)[:500]
 
 
 INGEST_COMPANY_TIMEOUT_S = 150.0   # one company never holds ingest-all longer than this (as score-all)
