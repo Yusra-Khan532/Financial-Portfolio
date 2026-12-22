@@ -22,7 +22,7 @@ from typing import Any, Awaitable, Callable, Dict, Iterable, List, Optional, Seq
 import asyncpg
 import os
 
-from . import jsonx
+from . import botlane, jsonx
 import redis.asyncio as aioredis
 
 from .snapshot import LENDER_OP, SNAPSHOT_VERSION
@@ -992,7 +992,18 @@ class Store:
 
     async def enqueue(self, symbol: str, statement: str):
         """Adds a company to the on-demand queue. Asked again while it waits, it moves to the front (the worker takes the newest request first:
-        that is the one a visitor is looking at now)."""
+        that is the one a visitor is looking at now).
+
+        #899: inside a crawler's request (botlane.current(), set by crawlers.CrawlerCount) the build goes to the low pre-warm queue instead, the
+        reader flag is never raised (the bulk jobs and the FinEdge capture go on), and each build a bot class queued is counted ("<bot>|build")."""
+        bot = botlane.current()
+        if bot is not None:
+            if await self.enqueue_low(symbol, statement):
+                try:
+                    await botlane.count_build(self.redis, bot)
+                except Exception:   # nosec B110 - a counter never changes the lane or the answer
+                    pass
+            return
         async with self.pool.acquire() as conn:
             try:
                 await conn.execute(
@@ -1021,7 +1032,19 @@ class Store:
 
     async def enqueue_refresh(self, symbol: str, statement: str) -> bool:
         """Queue a background refresh of a stored report (nobody waits on it). Never moves a visitor's row back, never raises the flag that makes the
-        bulk jobs step aside, and skipped when REFRESH_MAX refreshes already wait. Returns whether it was queued."""
+        bulk jobs step aside, and skipped when REFRESH_MAX refreshes already wait. Returns whether it was queued.
+
+        #899: inside a crawler's request (botlane.current()) the refresh goes to the low pre-warm queue, as a crawler's first build does
+        (Store.enqueue): a crawler never takes a place in the refresh lane members' refreshes use, and each build a bot class queued is counted."""
+        bot = botlane.current()
+        if bot is not None:
+            queued = bool(await self.enqueue_low(symbol, statement))
+            if queued:
+                try:
+                    await botlane.count_build(self.redis, bot)
+                except Exception:   # nosec B110 - a counter never changes the lane or the answer
+                    pass
+            return queued
         async with self.pool.acquire() as conn:
             waiting = await conn.fetchval("SELECT count(*) FROM ingest_queue WHERE requested_at <= now() - $1::interval", self.VISITOR_WINDOW)
             if waiting >= self.REFRESH_MAX:
