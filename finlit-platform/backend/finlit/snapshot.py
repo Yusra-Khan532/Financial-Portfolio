@@ -19,7 +19,7 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import coverage
+from . import candles, coverage
 from . import quality as quality_checks
 from .analytics import derived, indicators, insights, pricestats, returns, scoring
 from .normalize import events, market, ownership, ratios, statements
@@ -170,6 +170,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     ratio_view = ratios.build_ratios(family_payloads, computed, {k: v for k, v in derived_periods.items() if v}, fy_month=fy_month, year_labels=year_labels,
                                      provider={**provider_val, "market_cap": market_cap}, provider_periods=provider_periods, fallback_notes=notes_for)
     _fill_profitability(ratio_view, pl, bs, lender)
+    payout_history(ratio_view, events.dividends_by_fiscal_year(actions, years=PAYOUT_HISTORY_YEARS), pl)   # #899: one value a year, one definition
     _roe_sign(ratio_view, pl, bs)
     _adjust_for_discontinued(ratio_view, pl, pl_q, bs, market_cap)
     _pe_basis(ratio_view, pl_q, statement, pl)
@@ -180,6 +181,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     ratio_view.pop("_pe_loss", None)
     ratio_view.pop("_pe_loss_year", None)
     sanity.blank_ratio_view(ratio_view, pl)   # task #789: margins and revenue growth of a negative-revenue year: "not meaningful with negative revenue"
+    _history_ends(ratio_view, pl)              # #899: each ratio year's end date, so the page shows "year to Sep 2026" beside a non-March year
 
     metrics: Dict[str, Optional[float]] = {k: v["value"] for k, v in ratio_view["latest"].items()}
     metrics.update({k: v for k, v in computed.items() if v is not None})
@@ -315,6 +317,17 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     summary["dataQuality"]["checks"] = quality_checks.run(sections, today=(now or datetime.now(timezone.utc)).date())
     quality_checks.withhold_unbelievable(summary, summary["dataQuality"]["checks"])      # a figure the checks cannot stand behind is blanked with its reason
     summary["dataQuality"]["coverage"] = coverage.assess(bundle, sections)   # what the provider sent against what this report shows
+    # #899 (after FinEdge's access ends): a standing note that splits and bonuses after 26 Dec 2026 are not in the data, and each fall in the
+    # company's own closes after that date that no recorded action explains, named (candles.unadjusted_after)
+    when = (now or datetime.now(timezone.utc))
+    if when.astimezone(timezone.utc).date() > candles.ACTIONS_SOURCE_ENDS:
+        events_section["actionsNote"] = candles.ACTIONS_NOTE
+    flagged = candles.unadjusted_after(symbol, official.get("t") or [], official.get("c") or [])
+    if flagged:
+        events_section["unadjustedFalls"] = flagged
+        summary["dataQuality"]["notes"] = [*summary["dataQuality"].get("notes", []), *(
+            f"The price fell {f['fall']}% on {f['day']} and no split or bonus is on record for it: if it was one, the prices before it are not "
+            "adjusted yet" for f in flagged)]
     if bundle.get("_source"):
         summary["dataQuality"]["notes"] = [*summary["dataQuality"].get("notes", []), "Some figures come from our secondary data source."]
         summary["dataQuality"]["coverage"]["reasons"].append("complete via secondary source: " + ", ".join(sorted(bundle["_source"])))
@@ -330,6 +343,16 @@ NOT_FOR_LENDERS = ("operating_margin", "gross_margin", "ebitda_margin", "ebit_ma
                    "cfo_to_pat", "fcf_to_pat", "ev_ebitda", "pfcf", "liabilities_to_assets")
 # With zero or negative equity these ratios flip sign or explode and say the opposite of the truth.
 NOT_FOR_NEGATIVE_EQUITY = ("roe", "debt_to_equity", "lt_debt_to_equity", "financial_leverage", "pb")
+
+
+def _history_ends(ratio_view: dict, pl: dict) -> None:
+    """#899 (22 Dec 2026): the ratio history's period end per year, from the statements' year of the same name (None for TTM or a year the
+    statements do not hold), so a page can say "FY26, year to Sep 2026" beside a year that does not end in March, as it does for the statements."""
+    hist = ratio_view.get("history")
+    if not isinstance(hist, dict):
+        return
+    ends = dict(zip(pl.get("periods") or [], pl.get("periodEnds") or []))
+    hist["periodEnds"] = [ends.get(p) for p in hist.get("periods") or []]
 
 
 def _apply_applicability(ratio_view: dict, lender: bool, equity: Optional[float]) -> None:
@@ -883,6 +906,30 @@ def _valuation_blanks(ratio_view: dict, provider_val: dict, market_cap: Optional
 
 GLOSSARY_LABELS = {"market_cap": "Market cap", "pe": "P/E", "pb": "P/B", "ps": "P/S", "pfcf": "Price to free cash flow",
                    "ev_ebitda": "EV/EBITDA", "dividend_yield": "Dividend yield"}
+
+
+PAYOUT_HISTORY_YEARS = 12   # the declared dividends read for the history row (the row shows at most ten years)
+PAYOUT_NOTE = ("Dividend payout is the dividend declared for each year (including the final dividend recommended after the year end) divided "
+               "by that year's EPS, in the latest figure and in every year of the history; a year with no declared dividend on record is blank.")
+
+
+def payout_history(ratio_view: dict, dividends_fy: dict, pl: dict) -> None:
+    """22 Dec 2026 (for #899, B3): the history row of dividend payout by FinLit's own definition, the one the latest figure and the glossary
+    use (_payout: dividend declared for the year over the same year's EPS). FinEdge's row was the dividend paid IN the year, a year behind
+    (RELIANCE FY26: 16.98% beside the latest 18.52%), so it is replaced in full: a year with no declared dividend on record is blank, never the
+    provider's figure. No row is added when there is nothing to show. Pure: tested."""
+    hist = ratio_view.get("history") or {}
+    periods, rows = hist.get("periods") or [], hist.get("rows")
+    if rows is None:
+        return
+    values = [_payout(dividends_fy, pl, p) for p in periods]
+    if all(v is None for v in values):
+        if "dividend_payout" in rows:
+            rows["dividend_payout"] = values
+            ratio_view.setdefault("notes", []).append(PAYOUT_NOTE)
+        return
+    rows["dividend_payout"] = values
+    ratio_view.setdefault("notes", []).append(PAYOUT_NOTE)
 
 
 def _payout(dividends_fy: dict, pl: dict, fy: Optional[str]) -> Optional[float]:
