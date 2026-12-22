@@ -1388,7 +1388,16 @@ async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], che
         return None
     try:
         reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or [])
+        slipped, slips = figcheck.scale_slips(result["text"], reads)         # task #867: one amount at two scales ("₹19.5 billion", "₹195.1 billion")
+        if slips:
+            log.warning("ask: %d money figure(s) at the wrong scale mended: %s", len(slips), "; ".join(f"{x['was']} -> {x['now']}" for x in slips[:4]))
+            result["text"] = slipped
+        based, labelled = figcheck.profit_basis(result["text"], reads)        # task #867: every profit figure names its basis when the reads give it
+        if labelled:
+            result["text"] = based
         fc = figcheck.check(result["text"], reads, link_of=_page_of)
+        if slips or labelled:
+            fc = {**fc, "replaced": True, "slips": len(slips), "labelled": labelled}
         cut = 0
         if fc["lines"] and not checking and await figcheck.hold_on(store.pool):
             text, cut = figcheck.cut(result["text"], fc)

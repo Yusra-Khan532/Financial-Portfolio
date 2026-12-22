@@ -312,6 +312,16 @@ An answer gave HDFC Bank's profit without saying it was standalone, and without 
 - The finance rules in the instructions: every profit, EPS and P/E figure names its basis ("standalone net profit", "consolidated net profit");
   when the company files both, the answer gives both.
 - Tests: `backend/tests/test_mcp_basis_867.py`.
+- **The owner's check of 22 Dec 2026** still saw it: "The CEO cited quarterly PAT of ₹19.5 billion ..." with no basis, and the same answer gave
+  ₹195.1 billion, one amount at two scales (likely a call's "19.5 thousand crore" read as billions). Two mends in `ask/api.py figure_check`, both
+  always on (not behind the cut switch) and run before the figures are counted:
+  - `figcheck.scale_slips`: a money figure not found in what the answer read, while the same answer states a found figure 10, 100 or 1,000 times
+    it (or a tenth, a hundredth, a thousandth), is that figure at the wrong scale and is replaced by it as written. The slipped figure has three
+    significant digits at least, so two unrelated amounts are never taken for one by chance. Logged as a warning.
+  - `figcheck.profit_basis`: a profit figure on a line naming no basis is followed by the basis of the results read it is found in
+    ("₹195.1 billion (standalone)"), `otherBasis`'s when found only there. A figure found in no read with a basis (a call's words alone) is left as
+    written: its basis is not known, never guessed.
+  - Tests: `backend/tests/test_ask_scale_slip_867.py`.
 
 ## Question memory (task #349, PR 2, 23 Nov 2026)
 
