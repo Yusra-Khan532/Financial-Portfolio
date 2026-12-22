@@ -133,6 +133,8 @@
 .msr .msr-ic { flex: none; width: 22px; height: 22px; border-radius: var(--ui-r-pill); display: grid; place-items: center; font-size: var(--fs-12); font-weight: 700; background: color-mix(in srgb, var(--msr-pos) 20%, transparent); color: var(--msr-pos); }
 .msr .msr-ic.w { background: color-mix(in srgb, var(--msr-warn) 20%, transparent); color: var(--msr-warn); }
 .msr .msr-aum { margin-top: 12px; min-width: 0; overflow-x: auto; }   /* task #497's panel as it is; its month table scrolls inside the report on the narrowest phones */
+/* task #918: the AUM watch's own height while its answer is on the way (measured 22 Dec 2026: 822 px, 675 px on a tablet, 886 px on a phone), so what follows stays below the screen */
+.msr .msr-aum.is-wait { min-height: 822px; } @media (max-width: 1000px) { .msr .msr-aum.is-wait { min-height: 675px; } } @media (max-width: 640px) { .msr .msr-aum.is-wait { min-height: 886px; } }
 
 /* section bar and sections */
 .msr .msr-secbar { position: sticky; top: calc(var(--msr-top) + 8px); z-index: 10; display: flex; gap: 2px; overflow-x: auto; background: var(--msr-side); border: 1px solid var(--msr-bd); border-radius: var(--r-ctl); padding: 4px; margin: 24px 0 16px; scrollbar-width: none; }
