@@ -478,3 +478,18 @@ async def test_the_risks_card_for_the_page_company():
 def test_a_regulator_or_the_government_is_never_the_page_company_management(q):
     # B3's check layer (22 Dec): what a regulator, the government or a central bank says is not the page company's call
     assert PG.asks_page(q) is None
+@pytest.mark.parametrize("q", ["What is Adani's dividend yield and payout history?", "Have insiders bought or sold Tata's shares recently?",
+                               "What is HDFC’s dividend yield?"])
+async def test_a_company_the_index_does_not_resolve_is_never_answered_for_the_page_company(q):
+    # B3's check layer (22 Dec): "Adani's" names a company FinLit's index does not resolve on its own; the page's company must not answer it
+    assert PG.asks_page(q) is not None
+    assert await PG.page_card(gw_for(), q, "RELIANCE") is None
+
+
+async def test_the_page_company_own_words_still_get_the_card():
+    for q in ("What is the company's dividend yield and payout history?", "What is the bank's dividend yield?", "What is its dividend yield?"):
+        assert await PG.page_card(gw_for(), q, "RELIANCE") is not None, q
+
+
+def test_plural_possessives_of_holders_are_not_another_company():
+    assert not PG.OTHER_NAME.search("What is the FIIs' stake in this stock?") and not PG.OTHER_NAME.search("Have DIIs’ holdings risen in this stock?")
