@@ -204,3 +204,16 @@ def test_a_changed_period_is_labelled_in_the_table_and_withheld_figures_show_a_d
     blocks, ev = sections._statement_blocks(f, lender=False)
     h = "".join(b.html for b in blocks)
     assert "FY26 (period to 2026-09-30, not a full year)" in h and "Net debt (cash only)" in h and set(ev) == {"capex", "working_capital"}
+
+
+def test_working_capital_days_are_withheld_under_one_crore_of_revenue_or_above_ten_years_of_it():
+    # C2, 22 Dec 2026: GLOBUSCON (526025) FY24 revenue 0.04 against receivables 9.53 (86,688 days); NKIND receivables 1,620 against revenue 12-20
+    st = DRF.statements_of(CASES["526025"], lender=False)
+    i = st["balance_sheet"]["years"].index("FY24")
+    assert st["worked_out"]["receivable_days"][i] is None
+    assert {"table": "worked_out", "row": "receivable_days", "year": "FY24", "reason": "revenue under ₹1 Cr: days not meaningful"} in st["withheld"]
+    nk = DRF.statements_of(CASES["NKIND"], lender=False)
+    assert nk["worked_out"]["receivable_days"] and all(d is None for d in nk["worked_out"]["receivable_days"])
+    assert all("more than ten years" in w["reason"] for w in nk["withheld"] if w["row"] == "receivable_days")
+    assert all(d is not None for d in nk["worked_out"]["inventory_days"])                   # its inventory days are ordinary: kept
+    assert DRF.statements_of(CASES["ULTRACEMCO"], lender=False)["worked_out"]["receivable_days"][-1] == 25
