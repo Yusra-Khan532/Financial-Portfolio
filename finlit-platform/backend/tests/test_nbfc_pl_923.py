@@ -73,7 +73,7 @@ def test_a_printed_tax_total_is_checked_against_its_parts():
 
 
 def test_the_tables_are_in_results_readers_shape_with_finedges_division_iii_fields_in_rupees():
-    t = N.nbfc_tables([HEAD + ROWS], FILED)
+    t = N.nbfc_tables([HEAD + ROWS], filed=FILED)
     assert len(t) == 1 and t[0]["reader"] == "nbfc-pl-1" and t[0]["basis"] == "consolidated" and t[0]["counts"]["labelInferred"] == 0
     q = next(c for c in t[0]["columns"] if c["periodEnd"] == "2026-09-30" and c["kind"] == "Q")
     assert q["row"]["profitLossForPeriod"] == 2390 * 10_000_000 and q["row"]["impairmentOnFinancialInstruments"] == 1100 * 10_000_000

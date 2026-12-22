@@ -323,7 +323,7 @@ def _kind(cols_end: date, first: date, annual: bool) -> str:
 
 
 def tables(pages: Sequence[Any], filed: Optional[date], fmt: Format, reader: str, fields: Dict[str, str],
-           owners_from: str) -> List[Dict[str, Any]]:
+           owners_from: str, known: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
     """The filing's tables in RESULTS-READER's shape (resultsread/pl.py: read): one per basis, {reader, basis, unit, faceValue, columns:
     [{periodEnd, kind, ties, row, lines}], dropped, counts {kept, dropped, labelInferred}, notRead, page}. A row holds FinEdge's fields in
     rupees; a standalone table's owners' profit is its profit for the period, as RESULTS-READER does. This reader names no row by its place,
@@ -332,7 +332,9 @@ def tables(pages: Sequence[Any], filed: Optional[date], fmt: Format, reader: str
     out: Dict[str, Dict[str, Any]] = {}
     for r in rows:
         tab = out.setdefault(r["basis"], {"reader": reader, "basis": r["basis"], "unit": r["unit_printed"], "faceValue": None, "columns": [],
-                                          "dropped": [], "counts": {"kept": 0, "dropped": 0, "labelInferred": 0}, "notRead": [], "page": r["page"]})
+                                          "dropped": [], "counts": {"kept": 0, "dropped": 0, "labelInferred": 0,
+                                                                    "labelInferredBy": {"layout": 0, "ties": 0}},
+                                          "notRead": [], "page": r["page"], "labelled": []})
         tab["page"] = min(tab["page"], r["page"])
         col = next((c for c in tab["columns"] if c["periodEnd"] == r["period_end"].isoformat() and c["kind"] == ("FY" if r["period_kind"] == "year" else "Q")), None)
         if col is None:
@@ -347,6 +349,8 @@ def tables(pages: Sequence[Any], filed: Optional[date], fmt: Format, reader: str
                 tab["counts"]["kept"] += 1
             continue
         fe = fields.get(r["line"])
+        if fe and fe not in tab["labelled"]:
+            tab["labelled"].append(fe)                     # every kept row here was found by its own label (`known` is never needed)
         if fe:
             col["row"][fe] = round(r["value"] * CRORE, 2)
             tab["counts"]["kept"] += 1
@@ -366,6 +370,7 @@ def tables(pages: Sequence[Any], filed: Optional[date], fmt: Format, reader: str
     return list(out.values())
 
 
-def bank_tables(pages: Sequence[Any], filed: Optional[date] = None) -> List[Dict[str, Any]]:
-    """A bank's results filing in RESULTS-READER's table shape. Pure: tested."""
-    return tables(pages, filed, BANK, READER, BANK_FIELDS, "profitLossForThePeriod")
+def bank_tables(pages: Sequence[Any], known: Optional[Sequence[str]] = None, filed: Optional[date] = None) -> List[Dict[str, Any]]:
+    """A bank's results filing in RESULTS-READER's table shape (their contract: read(pages, known=None) -> [table]). `known` (the previous
+    filing's labelled rows) is accepted and not needed: this reader names no row by its place. Pure: tested."""
+    return tables(pages, filed, BANK, READER, BANK_FIELDS, "profitLossForThePeriod", known)

@@ -72,7 +72,7 @@ FIELDS = {"revenue_ops": "revenueFromOperations", "interest_income": "interestEa
           "tax": "taxExpense", "pat": "profitLossForPeriod"}
 
 
-def nbfc_tables(pages: Sequence[Any], filed: Optional[date] = None) -> List[Dict[str, Any]]:
+def nbfc_tables(pages: Sequence[Any], known: Optional[Sequence[str]] = None, filed: Optional[date] = None) -> List[Dict[str, Any]]:
     """An NBFC's results filing in RESULTS-READER's table shape (resultsread/pl.py), FinEdge's Division III fields in rupees. Pure: tested."""
     from .bank_pl import tables
-    return tables(pages, filed, NBFC, READER, FIELDS, "profitLossForPeriod")
+    return tables(pages, filed, NBFC, READER, FIELDS, "profitLossForPeriod", known)

@@ -129,8 +129,8 @@ def test_label_variants_rbi_abbreviated_and_the_parts_tie_when_all_are_printed()
 
 
 def test_the_tables_are_in_results_readers_shape_with_finedges_bank_fields_in_rupees():
-    t = P.bank_tables([HEAD + ROWS], FILED)
-    assert len(t) == 1 and t[0]["reader"] == "bank-pl-1" and t[0]["unit"] == "crore" and t[0]["counts"] == {"kept": 17 * 4, "dropped": 0, "labelInferred": 0}   # 17 FinEdge fields x 4 columns
+    t = P.bank_tables([HEAD + ROWS], filed=FILED)
+    assert len(t) == 1 and t[0]["reader"] == "bank-pl-1" and t[0]["unit"] == "crore" and t[0]["counts"] == {"kept": 17 * 4, "dropped": 0, "labelInferred": 0, "labelInferredBy": {"layout": 0, "ties": 0}}   # 17 FinEdge fields x 4 columns
     q = next(c for c in t[0]["columns"] if c["periodEnd"] == "2026-09-30" and c["kind"] == "Q")
     cr = 10_000_000
     assert q["row"]["interestEarned"] == 10000 * cr and q["row"]["expenditureExcludingProvisions"] == 8500 * cr
@@ -139,5 +139,11 @@ def test_the_tables_are_in_results_readers_shape_with_finedges_bank_fields_in_ru
     assert q["lines"]["nii"]["value"] == 4000.0 and q["lines"]["nii"]["derived"] is True and "operatingProfit" not in q["row"]   # derived, never in the FinEdge row
     assert {c["kind"] for c in t[0]["columns"]} == {"Q", "FY"}
     bad = (HEAD + ROWS).replace("11. Tax expense 600.00", "11. Tax expense 700.00")
-    t = P.bank_tables([bad], FILED)
+    t = P.bank_tables([bad], filed=FILED)
     assert t[0]["counts"]["dropped"] == 1 and "pat = pbt - tax" in t[0]["dropped"][0]["reason"]
+
+
+def test_the_table_lists_its_labelled_rows_in_order_and_takes_the_previous_filings_list_without_needing_it():
+    t = P.bank_tables([HEAD + ROWS], known=["interestEarned"], filed=FILED)[0]
+    assert t["labelled"][:3] == ["interestEarned", "interestOrDiscountOnAdvancesOrBills", "revenueOnInvestments"]
+    assert t["labelled"][-1] == "profitLossForThePeriod" and t["counts"]["labelInferredBy"] == {"layout": 0, "ties": 0}

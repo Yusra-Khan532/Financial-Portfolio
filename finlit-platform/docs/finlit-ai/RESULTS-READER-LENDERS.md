@@ -49,12 +49,12 @@ income label first, so the income tie fails. Hence a reader of its own.
 
 ## Output: RESULTS-READER's table shape
 
-`bank_pl.bank_tables(pages, filed)` and `nbfc_pl.nbfc_tables(pages, filed)` give one table per basis:
+`bank_pl.bank_tables(pages, known=None, filed=None)` and `nbfc_pl.nbfc_tables(pages, known=None, filed=None)` follow RESULTS-READER's contract, `read(pages, known=None) -> [table]`. They give one table per basis:
 
 - `reader`, `basis`, `unit`;
 - `columns`, each with `periodEnd`, `kind` (Q or FY), `ties`, a `row` of FinEdge's own fields in rupees, and `lines` (lines with no FinEdge
   field, and derived figures);
-- `dropped`, `counts {kept, dropped, labelInferred}` and `page`.
+- `dropped`, `counts {kept, dropped, labelInferred, labelInferredBy {layout, ties}}`, `notRead`, `page`, and `labelled` (the FinEdge fields of the labelled rows, in order).
 
 | Format | FinEdge fields |
 |---|---|
