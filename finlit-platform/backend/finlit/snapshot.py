@@ -90,6 +90,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     pl_rows = _rows(bundle.get("pl_annual"))
     pl = statements.profit_and_loss(pl_rows, "yearly")
     bs = statements.balance_sheet(_rows(bundle.get("bs_annual")), "yearly")
+    bs = sanity.guard_bs(bs, pl)[0]   # 22 Dec 2026, rule 4: a balance-sheet year in the wrong unit is withheld with its reason (normalize/sanity.py)
     cf = statements.cash_flow(_rows(bundle.get("cf_annual")), "yearly")
     pl_q = statements.profit_and_loss(_rows(bundle.get("pl_quarterly")), "quarterly")
 
@@ -169,11 +170,15 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     ratio_view = ratios.build_ratios(family_payloads, computed, {k: v for k, v in derived_periods.items() if v}, fy_month=fy_month, year_labels=year_labels,
                                      provider={**provider_val, "market_cap": market_cap}, provider_periods=provider_periods, fallback_notes=notes_for)
     _fill_profitability(ratio_view, pl, bs, lender)
+    _roe_sign(ratio_view, pl, bs)
     _adjust_for_discontinued(ratio_view, pl, pl_q, bs, market_cap)
-    _pe_basis(ratio_view, pl_q, statement)
+    _pe_basis(ratio_view, pl_q, statement, pl)
     _apply_applicability(ratio_view, lender, statements.latest(bs, "total_equity"))
     ratio_view["blanks"] = _valuation_blanks(ratio_view, provider_val, market_cap, lender, statements.latest(bs, "total_equity"))
+    _de_checks(ratio_view, bs, symbol)   # 22 Dec 2026: debt / equity against the company's own balance sheet (insurers, negative equity, a later balance sheet)
+    _days_bound(ratio_view)   # 22 Dec 2026: a days figure over ten years (receivables of 1,620 Cr on revenue of 12 Cr) is not shown, with its reason
     ratio_view.pop("_pe_loss", None)
+    ratio_view.pop("_pe_loss_year", None)
     sanity.blank_ratio_view(ratio_view, pl)   # task #789: margins and revenue growth of a negative-revenue year: "not meaningful with negative revenue"
 
     metrics: Dict[str, Optional[float]] = {k: v["value"] for k, v in ratio_view["latest"].items()}
@@ -606,7 +611,7 @@ def fallback_periods(values: Dict[str, Optional[float]], pl: dict, pl_q: dict, b
     return out
 
 
-def _pe_basis(ratio_view: dict, pl_q: dict, statement: str) -> None:
+def _pe_basis(ratio_view: dict, pl_q: dict, statement: str, pl: Optional[dict] = None) -> None:
     """Task #874: every P/E says its basis beside it. FinLit's own (rule fallback or override): "<Consolidated|Standalone>, last 4 quarters,
     attributable profit" (continuing operations where the override took a one-off out). A four-quarter loss means no P/E at all, never the
     provider's figure of another date; the provider's figure is kept only where FinLit holds no four quarters, and says so."""
@@ -618,6 +623,15 @@ def _pe_basis(ratio_view: dict, pl_q: dict, statement: str) -> None:
         if e is not None and e.get("rule") == ratios.RULE_PROVIDER:
             latest.pop("pe", None)                      # a loss over the last four quarters: no P/E, never the provider's of another date
         return
+    if ttm is None and e is not None and e.get("rule") == ratios.RULE_PROVIDER and (e.get("value") or 0) > 0:
+        # 22 Dec 2026 (A3-odd-2: Lloyds Luxuries, P/E 186 with every stored year a loss, FY26 -34.37 Cr, and no stored quarter): with no four
+        # quarters to judge by, the provider's positive P/E is shown only when the company's own latest full year is a profit; a loss there means
+        # the multiple contradicts every figure FinLit holds, so there is no P/E, with the reason (_valuation_blanks)
+        year, np_ = _latest_year(pl or {}, "net_profit")
+        if np_ is not None and np_ < 0:
+            ratio_view["_pe_loss_year"] = (year, np_)
+            latest.pop("pe", None)
+            return
     if e is None:
         return
     word = "Consolidated" if statement == "consolidated" else "Standalone"
@@ -627,6 +641,168 @@ def _pe_basis(ratio_view: dict, pl_q: dict, statement: str) -> None:
         e["basis"] = f"{word}, last 4 quarters, attributable profit" + (", continuing operations" if "continuing operations" in (e.get("note") or "") else "")
     else:
         e["basis"] = f"{word}, latest full year's profit"
+
+
+def _latest_year(table: dict, key: str):
+    """(the latest full year's label, its value of `key`) from a yearly table; (None, None) when it has none."""
+    periods, vals = table.get("periods") or [], ((table.get("rows") or {}).get(key) or [])
+    for p, v in reversed(list(zip(periods, vals))):
+        if v is not None:
+            return p, v
+    return None, None
+
+
+ROE_SIGN_NOTE = ("FinLit worked out return on equity from the company's own statements (net profit over equity): the data provider's figure "
+                 "for {years} was positive while the company reported a loss.")
+
+
+def _roe_sign(ratio_view: dict, pl: dict, bs: dict) -> None:
+    """22 Dec 2026 (A3-odd-2: Lloyds Luxuries, ROE 2.13% with every stored year a loss; a read of every stored report on 21 Dec found six more,
+    NDTV +2,110% on a 322.6 Cr loss among them): return on equity carries the sign of the profit it is earned on, as EPS does (eps_checked). A
+    provider ROE above zero in a year the company's own net profit is a loss is replaced by FinLit's own (net profit over that year's equity, the
+    provider's definition; no figure when equity is zero or below), and the note says so. A year whose profit and ROE agree is never touched."""
+    np_ = dict(zip(pl.get("periods") or [], (pl.get("rows") or {}).get("net_profit") or []))
+    eq = dict(zip(bs.get("periods") or [], (bs.get("rows") or {}).get("total_equity") or []))
+
+    def own(p):
+        return round(np_[p] / eq[p] * 100, 2) if np_.get(p) is not None and (eq.get(p) or 0) > 0 else None
+    hist = ratio_view.get("history") or {}
+    periods, rows = hist.get("periods") or [], hist.get("rows") or {}
+    changed: List[str] = []
+    if rows.get("roe"):
+        new = list(rows["roe"])
+        for i, p in enumerate(periods):
+            if i < len(new) and new[i] is not None and new[i] > 0 and (np_.get(p) or 0) < 0:
+                new[i] = own(p)
+                changed.append(p)
+        rows["roe"] = new
+    latest = ratio_view.get("latest") or {}
+    e = latest.get("roe")
+    if e is not None and e.get("rule") == ratios.RULE_PROVIDER and (e.get("value") or 0) > 0:
+        year, last_np = _latest_year(pl, "net_profit")
+        if last_np is not None and last_np < 0:
+            v = own(year)
+            if v is None:
+                latest.pop("roe", None)
+            else:
+                e.update(value=v, period=year, rule=ratios.RULE_OVERRIDE)
+            if year not in changed:
+                changed.append(year)
+    if changed:
+        note = ROE_SIGN_NOTE.format(years=", ".join(changed))
+        if e is not None and "roe" in latest:
+            latest["roe"]["note"] = note
+        ratio_view.setdefault("notes", []).append(note)
+
+
+# 22 Dec 2026 (A3-odd's depth pass: Tega Industries' debt / equity 3.59 beside a March 2026 balance sheet with cash 1,163.89 Cr against borrowings
+# 317.61 Cr; NDTV's -19.27 beside equity of 128.26 Cr). The provider's figure is its trailing one, on the latest balance sheet it holds, which can
+# be later than the March year in the tables (Tega: after a large debt-funded purchase), so it is never replaced. A read of every stored report on
+# 22 Dec 2026 found 66 companies where it and the latest year's own figure (borrowings over equity) differ by more than DE_GAP and DE_TIMES times;
+# those carry a note naming both. Below zero, it is the provider's equity that is below zero: not shown (NOT_FOR_NEGATIVE_EQUITY's reason), the
+# note naming the March figure when that is positive. Insurers (our taxonomy's Insurance industry, underwriters only: NOT_UNDERWRITERS): not
+# shown at all, their liabilities are policyholders' money.
+DE_KEYS = ("debt_to_equity", "lt_debt_to_equity")
+DE_GAP = 0.5
+DE_TIMES = 2.0
+DE_NOTE = ("Debt / equity {v} is from the latest balance sheet the data provider holds (after {month}); the {year} balance sheet in the tables "
+           "gives {own} (borrowings {b} against equity {e}).")
+DE_NEGATIVE = ("Debt / equity is not shown: the latest balance sheet the data provider holds (after {month}) has shareholders' equity below zero, "
+               "where the ratio says the opposite of the truth.")
+DE_NEGATIVE_OWN = " The {year} balance sheet in the tables gives {own} (borrowings {b} against equity {e})."
+DE_INSURER = "Debt / equity is not shown for insurers: their liabilities are mostly policyholders' money, not borrowing."
+# The taxonomy's Insurance industry holds companies that underwrite no policy; their debt / equity means what it means for any company (the
+# coordinator, 22 Dec 2026: blank only life, general and reinsurance underwriters). Each one here, with the reason, is listed in the PR.
+NOT_UNDERWRITERS = {"MEDIASSIST": "a third-party administrator of health insurance claims, not an underwriter"}
+
+
+def _cr(v: float) -> str:
+    return f"Rs {v:,.2f} Cr"
+
+
+def _own_de(bs: dict) -> Optional[Tuple[str, Optional[str], float, float, float]]:
+    """(year, its end, own debt / equity, borrowings, equity) for the latest year with positive equity in the tables, or None."""
+    periods, ends = bs.get("periods") or [], bs.get("periodEnds") or []
+    rows = bs.get("rows") or {}
+    eq, br = rows.get("total_equity") or [], rows.get("borrowings") or []
+    for i in range(len(periods) - 1, -1, -1):
+        e = eq[i] if i < len(eq) else None
+        if e is None:
+            continue
+        if e <= 0:
+            return None
+        b = (br[i] if i < len(br) else None) or 0.0
+        return periods[i], (ends[i] if i < len(ends) else None), round(b / e, 2), b, e
+    return None
+
+
+def _de_checks(ratio_view: dict, bs: dict, symbol: str) -> None:
+    latest = ratio_view.get("latest") or {}
+    blanks = ratio_view.setdefault("blanks", {})
+    try:
+        from . import taxonomy
+        insurer = taxonomy.classify(symbol).get("industry") == "Insurance" and symbol.upper() not in NOT_UNDERWRITERS
+    except Exception:   # the classification could not be read: the figure stays as it is
+        insurer = False
+    if insurer:
+        for k in DE_KEYS:
+            latest.pop(k, None)
+            (ratio_view.get("history") or {}).get("rows", {}).pop(k, None)
+        for g in ratio_view.get("groups", []):
+            g["keys"] = [k for k in g.get("keys", []) if k not in DE_KEYS]
+        blanks["debt_to_equity"] = DE_INSURER
+        return
+    e = latest.get("debt_to_equity")
+    if not e or e.get("rule") != ratios.RULE_PROVIDER or e.get("value") is None:
+        return
+    v = float(e["value"])
+    own = _own_de(bs)
+    month = ""
+    if own and own[1]:
+        d = parse_date(own[1])
+        month = d.strftime("%b %Y") if d else own[0]
+    if v < 0:
+        latest.pop("debt_to_equity", None)
+        reason = DE_NEGATIVE.format(month=month or "the latest year in the tables")
+        if own:
+            reason += DE_NEGATIVE_OWN.format(year=own[0], own=f"{own[2]:,.2f}", b=_cr(own[3]), e=_cr(own[4]))
+        blanks["debt_to_equity"] = reason
+        return
+    if own is None:
+        return
+    gap, lo, hi = abs(v - own[2]), min(v, own[2]), max(v, own[2])
+    if gap > DE_GAP and (lo <= 0 or hi > DE_TIMES * lo):
+        e["note"] = DE_NOTE.format(v=f"{v:,.2f}", month=month or own[0], year=own[0], own=f"{own[2]:,.2f}", b=_cr(own[3]), e=_cr(own[4]))
+
+
+# 22 Dec 2026 (A3-odd's depth pass: Nk Industries' receivable days 47,512 on revenue of 12.45 Cr; Globus Constructors' 86,688 on 0.04 Cr). A
+# days figure is a count of days of revenue (or of costs); over DAYS_MAX (ten years) it describes no business cycle and is not shown, with its
+# reason, in the latest figure and in every year of its history. A read of every stored report on 22 Dec 2026 found 466 such company-years
+# among 175 companies, 345 of them on revenue under 1 Cr.
+DAYS_KEYS = ("debtor_days", "inventory_days", "payable_days", "cash_conversion_cycle")
+DAYS_MAX = 3650
+DAYS_REASON = "{label} is not shown: over ten years ({v:,.0f} days), it describes no business cycle (revenue is very small against the balance sheet)."
+
+
+def _days_bound(ratio_view: dict) -> None:
+    latest = ratio_view.get("latest") or {}
+    blanks = ratio_view.setdefault("blanks", {})
+    for k in DAYS_KEYS:
+        e = latest.get(k)
+        if e and e.get("value") is not None and abs(float(e["value"])) > DAYS_MAX:
+            blanks[k] = DAYS_REASON.format(label=e.get("label") or GLOSSARY_LABELS.get(k, k), v=float(e["value"]))
+            latest.pop(k, None)
+    rows = (ratio_view.get("history") or {}).get("rows") or {}
+    periods = (ratio_view.get("history") or {}).get("periods") or []
+    for k in DAYS_KEYS:
+        cells = rows.get(k)
+        if not isinstance(cells, list):
+            continue
+        over = [i for i, v in enumerate(cells) if v is not None and abs(float(v)) > DAYS_MAX]
+        if over:
+            rows[k] = [None if i in over else v for i, v in enumerate(cells)]
+            ratio_view.setdefault("notMeaningful", {})[k] = {"periods": [periods[i] for i in over if i < len(periods)],
+                                                            "reason": f"over ten years ({DAYS_MAX:,} days): describes no business cycle"}
 
 
 def _fallback_valuation(market_cap: Optional[float], pl: dict, pl_q: dict, bs: dict, cf: dict, supplied: set):
@@ -694,6 +870,10 @@ def _valuation_blanks(ratio_view: dict, provider_val: dict, market_cap: Optional
         elif key == "pe" and ratio_view.get("_pe_loss") is not None:
             out[key] = (f"No P/E: the last four quarters' net profit attributable to shareholders is a loss (Rs {ratio_view['_pe_loss']:,.0f} Cr), "
                         "so earnings give no multiple.")
+        elif key == "pe" and ratio_view.get("_pe_loss_year") is not None:
+            year, np_ = ratio_view["_pe_loss_year"]
+            out[key] = (f"No P/E: FinLit holds no four quarters for this company and its latest full year ({year}) is a loss (Rs {np_:,.0f} Cr), "
+                        "so the data provider's positive P/E is not shown.")
         elif key in ("pe", "ps", "pfcf", "pb", "ev_ebitda"):
             out[key] = f"FinEdge sent no {label} and it cannot be worked out: the profit, equity, sales, free cash flow or EBITDA it needs is zero, negative or missing."
         else:

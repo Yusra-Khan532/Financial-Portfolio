@@ -228,7 +228,7 @@ What's live today:
 • FinLit Prism, a four-part financial health rating that shows how it's calculated (corrected)
 • 1,700+ mutual funds with the Mutual Fund Score
 • Sector Pulse, results calendar, earnings call transcripts, IPOs, FII/DII flows, macro data
-• DCF, SIP and P/E calculators, 1,200+ glossary terms, a browser extension and a connector for AI assistants
+• DCF, SIP and P/E calculators, 1,200+ glossary terms and a browser extension
 
 It's free to start. It describes companies; it never tells you what to buy or sell.
 
@@ -312,7 +312,7 @@ FinLit: Indian stock and mutual fund research in plain English. finlitventures.c
 - **Google Business Profile:** only with a real office address customers can visit or verify. Skip unless you have one.
 - **Wikipedia / Wikidata:** only after independent press articles about FinLit exist. A self-written Wikipedia article gets deleted and looks bad. I'll tell you when the time comes.
 - **G2 / Capterra:** these are for business software; low value for a consumer research site. Skip for now.
-- **MCP directories** (for the AI-assistant connector at `/mcp`): technical, so I'll do it (Smithery, mcp.so, Glama, PulseMCP, the official MCP Registry).
+- **MCP directories** (for the AI-assistant connector at `/mcp`): on hold since 21 Dec 2026: the connector is for administrators only until its plan is decided (task #905), so do not submit it anywhere.
 
 ---
 

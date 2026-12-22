@@ -21,7 +21,7 @@ FinLit AI (`get_financials`) and every rebuild agree. Tests: `backend/tests/test
 
 | Rule | Shape | What is served |
 |---|---|---|
-| Likely unit slip | One period about 100 times (40 to 250 times) the periods beside it on revenue and expenses and on two thirds of the money lines, its neighbours steady (within 5 times of each other), AND either isolated (back at the old size after it) or, for the newest or oldest period, its EPS x shares disagreeing with its profit by the same factor (a slip multiplies crore lines, not EPS; a merger moves both) | Every figure of that period blank, `withheld` entry with the reason "Figures about 100 times the quarters beside it; being checked" |
+| Likely unit slip | One period about 100 times (40 to 250 times), or about one hundredth (1/250 to 1/40, since 22 Dec 2026: point 3b), the periods beside it on revenue and expenses and on two thirds of the money lines, its neighbours steady (within 5 times of each other), AND either isolated (back at the old size after it) or, for the newest or oldest period, its EPS x shares disagreeing with its profit by the same factor (a slip multiplies crore lines, not EPS; a merger moves both) | Every figure of that period blank, `withheld` entry with the reason "Figures about 100 times the quarters beside it; being checked" |
 | Negative revenue | Revenue below zero, yearly or quarterly | Revenue, total income and operating profit SHOWN as reported, with the note "negative revenue as reported by the company" on the period (the table's `flagged` list, `dataQuality.flaggedFigures`). Every ratio built on it is blank with the reason "not meaningful with negative revenue": each margin over it (operating, net, pre-tax, EBIT, EBITDA, gross, asset turnover and the other ratios over sales) and each revenue growth rate whose current value or base it is (YoY, QoQ, CAGR). Decided by the coordinator on the PR, 21 Dec 2026 (it replaced a first version that blanked the revenue itself) |
 | Stale newest quarter | The newest stored quarter ends 9 months or more before the latest quarter end whose results were due (45 days after a quarter, 60 after January to March) | Nothing blanked: `stale` on the quarterly table (read time, so it follows the date) and `dataQuality.staleQuarters` in the summary, with the date; the company page's quarter section and FinLit AI's notes say it is not the current quarter |
 
@@ -75,6 +75,87 @@ are left alone (the tests use real stored tables for each).
 - Done: `stale` and `dataQuality.staleQuarters` say the newest quarter ended 30 Jun 2025 and is not the current quarter. Open for the data team:
   mark DHANI as merged (the listings-that-no-longer-trade list, docs/STORAGE.md) and point to Indiabulls Limited; the guard does not decide that.
 - Also flagged by the same rule: Indifra (INDIFRA), whose only stored period is Apr-Jun 2023 (see point 6).
+
+### 3b. IMPAL (India Motor Parts & Accessories): a unit slip the other way, now withheld (22 Dec 2026, found by A3-odd-2)
+
+- FinLit stores (standalone, generated 20 Dec 2026 22:29 UTC, read from the batch route on 21 Dec 2026): Apr-Jun 2026 revenue 2.34 Cr, net
+  profit 0.22 Cr, EPS 0.17, between Jan-Mar 2026 (210.72 Cr, 33.46 Cr, EPS 26.81) and Jul-Sep 2026 (221.70 Cr, 27.67 Cr, EPS 22.17): every
+  line of that quarter, EPS included, about 1/100 of its neighbours. IMPAL's own results filing of 30 Jul 2026 reports a full quarter (A3-odd-2).
+  It distorted the Trading - Auto Components quarter sums, QoQ growth, IMPAL's four-quarter profit and P/E.
+- Cause, as far as FinLit's side shows: the period was stored about 100 times too small on every line, the provider's column taken at another
+  scale. The raw answer sits on the server only, so the exact scale it carried is not confirmed here. No factor is guessed or multiplied back.
+- Done: rule 1 now also recognises a period about ONE HUNDREDTH of its neighbours (1/250 to 1/40), by exactly the same tests as the 100-times
+  slip (steady neighbours, revenue, expenses and two thirds of the money lines in the band, isolated or, at an edge, EPS contradicting it). The
+  period is served blank with the reason "Figures about one hundredth of the quarters beside it; being checked". Tests:
+  `backend/tests/test_data_faults_slip_down.py` (IMPAL's and Sheela Foam's served tables, copied exactly).
+- Others with the same fault: every stored report was read through the batch route on 21 Dec 2026 (3,088 of the 5,866 listed companies have
+  one) and judged by the new rule. It finds two periods: IMPAL Apr-Jun 2026 and Sheela Foam (SFL, consolidated) FY19 (revenue 21.41 Cr between
+  2,004.45 and 2,173.63 Cr, EPS 0.14 between 13.70 and 19.83). One more, 523054's Oct-Dec 2025 quarter, was already withheld by the 100-times rule.
+
+### 3c. Near copies: an earlier period with one line patched (22 Dec 2026, found by A3-odd's depth pass)
+
+- Read: every stored report through the batch route, 22 Dec 2026 00:50-01:20 UTC (3,088 consolidated, 480 standalone). Welspun Enterprises
+  (WELENT) FY23 balance sheet = FY22 on 15 of 16 lines (two 0.01 apart); only receivables differ (137.68 against 1,779.41 Cr). The exact-copy
+  rule of task #907 needs every line equal, so it missed it.
+- Done (`backend/finlit/normalize/duplicates.py` near_copies): a later period whose lines all equal an earlier period's within 0.01, except at
+  most one, with at least 10 lines of 1 Cr or more equal, is blanked with "Nearly the same figures as FY22 (15 of 16 lines equal); being checked".
+  Without the 1 Cr floor the rule found 15 periods in 12 companies, 12 of them dormant micro companies whose lines of a few lakh repeat by
+  themselves (Alna Trading, Galada Finance, Krishna Filament). With it: 3, all real: WELENT FY23 balance sheet, Patel Engineering (PATELENG) FY19
+  profit and loss (= FY18: revenue 2,274.55 Cr both years, 11 of 11 lines within 0.01), Ekansh Concepts (531364) FY25 balance sheet (13 of 14
+  lines; investments 27.05 against 29.25 Cr with total assets unchanged at 112.97 Cr, which cannot balance). Tests: `test_near_copy_periods.py`.
+- DHANUKA's FY26 = FY25 (revenue 2,035.15 Cr, profit 296.96 Cr) is an exact copy, already served blank by #907 ("Same figures as FY25").
+
+### 3d. Balance-sheet years in the wrong unit (rule 4, 22 Dec 2026)
+
+- Read as in 3c. 52 balance-sheet years of 24 companies are scaled up together, every line of the year (so nothing inside the year disagrees):
+  Everest Organics (524790) FY19-FY21 total assets 1.07 to 1.35 crore crore against 178-240 Cr since; Lotus Chocolate (LOTUSCHO) FY19-FY22 21-27
+  lakh Cr against 15-276 Cr; Tamilnadu Telecommunication (TNTELE) FY20-FY24 about 18,000 Cr between 20.63 and 16.71 Cr; also 506543, 512297,
+  512485, 513502, 519574, 524400, 524624, 530795, 531015, 531260, 531300, 531444, 531841, 539760, 539788, 540269, 542599, 542931, AJOONI,
+  BLUECHIP, UNIVAFOODS. They made receivable days of millions (531444: receivables 3,62,802 Cr on revenue of 0.03 Cr).
+- Done (`backend/finlit/normalize/sanity.py` rule 4): the latest year and the years within 5 times its total assets are the anchor (at least
+  two, so the latest year is never itself judged); a year 300 times above it or more is withheld ("Balance sheet about 900 times the years
+  beside it; being checked") unless its revenue grew with it. A year far below is never judged: a shell that later grew has real tiny years
+  (507946: 0.02 Cr, then 109 Cr). Elitecon (latest 1,963 Cr after 250.94 and 4 Cr) is not judged: its latest year has no partner year.
+  Applied where reports are built (snapshot), served (store.get_section) and read for fact files. Tests: `test_de_days_bs_checks.py`.
+
+### 3e. Days figures over ten years (22 Dec 2026)
+
+- Nk Industries (NKIND): receivables 1,620.56 Cr against revenue of 12.45 Cr, 47,512 days; Globus Constructors (526025): 86,688 days on FY24
+  revenue of 0.04 Cr. After rule 4, 466 company-years of 175 companies are over 3,650 days, 345 of them on revenue under 1 Cr.
+- Done (`backend/finlit/snapshot.py` _days_bound): debtor, inventory and payable days and the cash conversion cycle over 3,650 days are not
+  shown, with the reason, in the latest figure and in each year of their history. The fact files' own receivable and inventory days are worked
+  out by PR #2084 (task #862, another session's), reported to the coordinator with the same suggestion.
+
+### 3f. Debt / equity against the company's own balance sheet (22 Dec 2026, the coordinator's decision of 01:20 UTC)
+
+- Tega Industries (TEGA): debt / equity 3.59 beside a March 2026 balance sheet with cash 1,163.89 Cr against borrowings 317.61 Cr (own 0.09).
+  The provider's figure is its trailing one ("TTM"), on the latest balance sheet it holds; its TTM interest cover is 1.12 and ROE -2.23, which
+  fits a large debt-funded purchase after March 2026. So it is NOT replaced: 66 companies differ from their latest year's own figure by more
+  than 0.5 and 2 times, and for many the provider's later figure is the true one today.
+- Done (`backend/finlit/snapshot.py` _de_checks): the provider's figure stays with a note naming both periods and both figures; a provider
+  figure below zero (its equity below zero: NDTV -19.27 against own 1.45 on equity of 128.26 Cr) is not shown, with the reason and the March
+  figure; underwriting insurers (our taxonomy's Insurance industry: CANHLIFE, GICRE, GODIGIT, HDFCLIFE, ICICIGI, ICICILIFE, LICI, MFSL, NIACL,
+  NIVABUPA, SBILIFE, STARHEALTH) show none, with the reason. Excluded: MEDIASSIST, in the same industry but a third-party administrator of
+  health claims, not an underwriter; its debt / equity is shown as for any company (snapshot.NOT_UNDERWRITERS).
+- Stored reports pick all of 3d-3f up when they are next rebuilt (rule 4 also at once on every read of a financials section); nothing is
+  rebuilt early (no version change).
+
+### 3h. One place for every fault (22 Dec 2026)
+
+`backend/finlit/normalize/faults.py` faults_of(financials, ratios) lists every fault class above for one stored report, through the same
+functions that serve each one blank or noted (copy, near_copy, unit_slip, negative_revenue, stale_quarters, unit_slip_bs, missing_year,
+days_over_bound, de_not_shown, de_two_periods), so the deep-report audit imports the rules rather than a copy of a list. The lists of the read
+of 22 Dec 2026 (00:50-01:20 UTC, every stored report) are kept as read in `docs/data-faults/2026-12-22-lists.json`. COCKERILL in its
+one_missing_year list is a changed year end (March 2023, then December 2024), not a missing year.
+
+### 3g. Recorded, not changed here
+
+- NMDC: the provider holds no FY25 row (FY24, then FY26); the stored report was built on 13 Dec 2026, before the unbroken-run rule (#1841), and
+  on its next rebuild shows FY26 alone. A refill of FY25 needs the provider.
+- Kirloskar Oil Engines (KIRLOSENG): receivables 5,311.91 Cr in FY24, 695.86 Cr in FY25, while revenue grew; most likely the lending
+  subsidiary's loan book (Arka Fincap) counted as receivables until FY24 and not after. Not a unit slip; recorded for the data team.
+- Sandur Manganese (SANDUMA): FY19 then FY23-FY26; the unbroken-run rule (#1841, 20 Dec 2026) covers it; the stored report (19 Dec) is older
+  and is rebuilt on its next refresh.
 
 ## Classification and descriptions (points 4 to 6): recorded here for the data team
 

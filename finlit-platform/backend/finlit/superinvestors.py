@@ -390,6 +390,8 @@ _mem: Tuple[float, Optional[dict]] = (0.0, None)
 # again. Now an answer is fresh for an hour, and for a day after it was built it is still sent at once while one rebuild runs in the background; the
 # page names when it was built (builtAt). Only with no answer at all, or one over a day old, does a visitor wait for the build.
 KEEP_SECONDS = 86400
+COPY_SECONDS = 7 * 86400       # how long the Redis copy stays. A page or tool still never shows an answer over KEEP_SECONDS old; a crawler page may (it dates its prices)
+CRAWL_BUILD_KEY, CRAWL_BUILD_S = "superinvestors:crawl-build", 600   # one build at a crawler's request, whichever process, in this many seconds
 _refresh: Optional["asyncio.Task[None]"] = None
 
 
@@ -449,13 +451,21 @@ async def _keep_copy(app) -> None:
         pass
 
 
+_read_lock = asyncio.Lock()
+_building = False      # this process is building the answer now (seconds), not only reading the stored copy
+
+
 async def _rebuild(app) -> dict:
-    global _mem
-    out = await _load(app)
+    global _mem, _building
+    _building = True
+    try:
+        out = await _load(app)
+    finally:
+        _building = False
     try:
         redis = getattr(app.state.store, "redis", None)
         if redis is not None:
-            await redis.set(CACHE_KEY, await asyncio.to_thread(_encode, out), ex=KEEP_SECONDS)   # compressed in a worker thread, not on the event loop
+            await redis.set(CACHE_KEY, await asyncio.to_thread(_encode, out), ex=COPY_SECONDS)   # compressed in a worker thread, not on the event loop
     except Exception:
         log.warning("superinvestors: cache write failed", exc_info=True)
     _mem = (time.time(), out)
@@ -480,19 +490,40 @@ async def _refresh_in_background(app) -> None:
 
 async def held(app) -> Optional[dict]:
     """What a crawler page may use without waiting for a build (task #662 follow-up, 13 Dec 2026): this process's answer, else the copy in Redis
-    (read once and kept, as data() does). None while a build holds the lock or no copy exists: the caller serves the plain app then, never a guess.
-    Measured live on 13 Dec: a process that had not opened Superinvestors since its start answered a made-up investor address with 200."""
+    (read once and kept, as data() does). None while a build runs or no copy exists: the caller serves the plain app then, never a guess.
+    Measured live on 13 Dec: a process that had not opened Superinvestors since its start answered a made-up investor address with 200.
+
+    Task #915 (the audit of 22 Dec 2026, 06:30 IST, found it again, with the tracked investors' pages at 103 words; minutes later both were right):
+    the copy lasted a day from its build and only people's visits renewed it, and of two crawlers arriving together the second was told "no copy"
+    while the first was still reading it. Now the copy is kept a week and marked as used here too, the second crawler waits for the read, and a
+    missing or day-old answer starts one build in the background, for the next request."""
     global _mem
-    if _mem[1] is not None:
-        return _mem[1]
-    if _lock.locked():
-        return None
-    async with _lock:
-        if _mem[1] is None:
-            stored = await _cached(app)
-            if stored is not None:
-                _mem = (time.time(), stored)
-    return _mem[1]
+    if _mem[1] is None and not _building:
+        async with _read_lock:      # not _lock: a visitor's build holds that one for seconds
+            if _mem[1] is None:
+                stored = await _cached(app)
+                if stored is not None:
+                    _mem = (time.time(), stored)
+    out = _mem[1]
+    if out is not None:
+        await _keep_copy(app)
+    if age_of(out) >= KEEP_SECONDS:
+        await _build_for_crawlers(app)
+    return out
+
+
+async def _build_for_crawlers(app) -> None:
+    """Starts one background rebuild (the same as a visitor's), unless one runs here or any process started one in the last CRAWL_BUILD_S. Without
+    Redis none is started: nothing would hold crawlers to one build at a time."""
+    global _refresh
+    if _building or (_refresh is not None and not _refresh.done()):
+        return
+    try:
+        if not await app.state.store.redis.set(CRAWL_BUILD_KEY, "1", nx=True, ex=CRAWL_BUILD_S):
+            return
+    except Exception:
+        return
+    _refresh = asyncio.create_task(_refresh_in_background(app))
 
 
 async def data(app) -> dict:
