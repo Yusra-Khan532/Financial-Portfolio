@@ -5,12 +5,11 @@ import shutil
 import sys
 from pathlib import Path
 
-from portfolio_report import PORTFOLIO_CURRENT_JSON, PORTFOLIO_SOURCE_DIR, parse_portfolio_pdf
+from portfolio_report import PORTFOLIO_CURRENT_JSON, PORTFOLIO_SOURCE_DIR, parse_portfolio_pdf, public_portfolio_view
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 FRONTEND_FALLBACK = REPO_ROOT / "frontend" / "src" / "data" / "portfolio.generated.json"
-FRONTEND_REPORTS = REPO_ROOT / "frontend" / "public" / "reports"
 
 
 def generate(pdf_path: Path):
@@ -23,13 +22,10 @@ def generate(pdf_path: Path):
         shutil.copy2(pdf_path, source_path)
 
     report = parse_portfolio_pdf(source_path, source_path.name)
-    report["storedFileName"] = source_path.name
-    report["fileSize"] = source_path.stat().st_size
+    report = public_portfolio_view(report)   # both files are published: no file details in them
     PORTFOLIO_CURRENT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     FRONTEND_FALLBACK.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    FRONTEND_REPORTS.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(source_path, FRONTEND_REPORTS / source_path.name)
     return report
 
 
