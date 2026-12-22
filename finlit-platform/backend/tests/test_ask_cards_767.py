@@ -413,6 +413,7 @@ def test_the_same_questions_naming_their_subject_still_match(q, want):
 def test_the_subject_rule_is_shared_and_pure():
     """OWN-AI's FAQ matcher (ask/faq.py) uses the same two rules, so the two never answer one question differently."""
     assert cards.points_at_page("How much capacity does this industry have?") and cards.points_at_page("Which of them are here?")
-    assert not cards.points_at_page("How concentrated is the cement industry?") and not cards.points_at_page("How does cement make its money?")
+    assert cards.points_at_page("What are its main risks?")                               # OWN-AI's shared list: "its" points outside
+    assert not cards.points_at_page("How concentrated is the cement industry?") and not cards.points_at_page("Is it taxed when sold?")
     keys = cards.doc_keys("Healthcare")
     assert cards.names_subject("Which part of healthcare grew fastest?", keys) and not cards.names_subject("Which sector grew fastest?", keys)

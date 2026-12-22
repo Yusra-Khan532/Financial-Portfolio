@@ -354,11 +354,12 @@ def cite(doc: Doc, section: str, heading: str, as_of: Any) -> str:
 # context reaches a card on the member path, so a question that points at a page ("this industry", "here", "they") has no subject here, and
 # words that only name a measure ("grew", "fastest", "capacity") are not a subject. Shared with OWN-AI's FAQ matcher (ask/faq.py), so the two
 # never answer one question differently.
-_POINTS = re.compile(r"\b(?:this|these|here|they|them|their)\b", re.I)
+_POINTS = re.compile(r"\b(?:this|these|they|them|their|here|its)\b", re.I)   # OWN-AI's shared list (ask/faq.py adds advice and "my" terms on top)
 
 
 def points_at_page(question: str) -> bool:
-    """True when the question points at a page or something said before ("this industry", "here", "they") instead of naming it."""
+    """True when the question points at a page or something said before ("this industry", "here", "they", "its") instead of naming it. "it" alone
+    is not on the list: it is common in self-contained questions ("is it taxed?")."""
     return bool(_POINTS.search(question or ""))
 
 
