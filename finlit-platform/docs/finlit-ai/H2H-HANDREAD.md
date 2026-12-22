@@ -22,10 +22,14 @@ test database's data (one company's report, no Learn docs beyond the fixtures' o
   1 of 20). That was the independent figure. Its 2 under-calls (M6-07: a label sentence "Income." cut from its text; CBK-17: "Fed" against
   "Federal Reserve") were then fixed, so it now agrees on 17 of 20, and it too is no longer independent. The remaining misses: MAC-03 and
   REG-03 (off-topic, graded partial and pass) and CBK-17 (partial, graded pass).
-* As a serve-time guard (ask/ontopic.on_topic below 0.1 = hide the answer and give the honest not-held reply): over the 40 reads it would hide
-  1 of 6 answers a person judged pass or partial (T1, which answers the question's second part in other words) and let 2 of 26 off-topic
-  answers through (MAC-03, REG-03). Tried and rejected, as worse on the same 40: reading every sentence of a line (13 of 20 on the fresh 20),
-  sentence pairs, and scoring each clause of a multi-part question (7 off-topic answers through).
+* As a serve-time guard (ask/ontopic.on_topic below 0.1 = hide the answer and give the honest not-held reply), over these 40 reads plus CBK-03
+  (read after AI-CONTENT's #2188 note; partial: it gives the RBI's next meeting, 3–5 Feb 2027): it hides 1 of 7 answers a person judged pass
+  or partial (T1, which answers the question's second part in other words) and lets 3 of 26 off-topic answers through (MAC-03, REG-03,
+  VCS-17). CBK-03 was under-called until a Learn piece's citation ("FinLit Learn: RBI monetary policy ›") counted for the subject; that let
+  VCS-17 through (its piece cites the IPO doc), a trade taken because hiding a real answer costs a member more than showing a weak one.
+  With it the fresh 20 agree on 16 of 20 (VCS-17 graded partial). Tried and rejected, as worse on the same reads: reading every sentence of a
+  line (13 of 20 on the fresh 20), sentence pairs, scoring each clause of a multi-part question (7 off-topic answers through), and taking the
+  citation's words as topic words too (6 through).
 
 Hand rule: pass = answers the question, sourced; partial = answers part of it, or a closely related figure; fail = says nothing on the
 question (an off-topic excerpt) or no answer; honest gap = says FinLit does not hold or keep what was asked.
@@ -79,6 +83,13 @@ question (an off-topic excerpt) or no answer; honest gap = says FinLit does not 
 | CTY-US-03 | What are the Magnificent Seven, and how much of the index's return came from them? | fail | partial | fail |
 | VCS-17 | What is the typical time from first funding to IPO or acquisition? | fail | partial | fail |
 | CBK-17 | How does a Fed rate cut affect the rupee and Indian stocks? | partial | pass | pass |
+
+## OWN-AI's measure of the serve guard (22 Dec 2026)
+
+On a no-key Gold run of the bank and the 130, with 40 switched answers hand-read: 1 clear answer hidden (MFD-03), 4 partial or borderline,
+35 off-subject. Two causes were fixed in on_topic: a line ending "Source: …" is read up to it (its source names the subject, never the topic;
+MKT-02), and a regulator or agency asked about (SEBI, RBI, AMFI…) is a soft subject when the line carries half of what is asked, three words
+at least (MFD-03). Neither changes a verdict on the 41 reads above; a GST Council line for "what did SEBI change at its board meeting" stays out.
 
 ## Known limits
 

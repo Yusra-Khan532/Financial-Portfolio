@@ -56,13 +56,27 @@ def on_topic(question: str, answer: str, named: str = "") -> float:
     page). Pure: tested."""
     best = 0.0
     for line in _body(answer):
+        tail = ""
+        src = _SOURCE_LINE.search(line)
+        if src:          # "... Source: SEBI circular, 26 Feb 2026.": the text before it is read; its source names the subject, never the topic
+            line, tail = line[:src.start()].strip(), line[src.end():]
         lead = _lead_of(line)
-        if lead and not _NOT_LEAD.search(lead) and not _SOURCE_LINE.search(line) and len(_TABLE_RUN.findall(lead)) < 2:
-            best = max(best, _score(question, lead, named))
+        if lead and not _NOT_LEAD.search(lead) and len(_TABLE_RUN.findall(lead)) < 2:
+            cite = _CITE.search(line + " " + tail)
+            best = max(best, _score(question, lead, named, ((cite.group(1) if cite else "") + " " + tail).strip()))
     return best
 
 
+# A pasted Learn piece's subject is its doc ("(FinLit Learn: RBI monetary policy › ..."): CBK-03's "the next meeting on 3–5 Feb 2027" names RBI
+# only there. The doc name counts for the subject, never for the topic (taken as topic words it let off-topic excerpts through).
+_CITE = re.compile(r"\((?:FinLit Learn|FinLit)\s*:?\s*([^›·)]+)")
+
+
 _SOURCE_LINE = re.compile(r"\bsources?\s*:", re.I)
+# A regulator or agency asked about (OWN-AI's measure, 22 Dec 2026: MFD-03 "SEBI's fund categories" hid a line that named the categories): a soft
+# subject, not needed when the line carries at least half of what is asked, three words at least.
+_AGENCIES = {"sebi", "rbi", "amfi", "imf", "nse", "bse", "mospi", "cbic", "irdai", "pfrda", "fbil", "nsdl", "cdsl", "gstn", "dgft", "nasscom", "siam",
+             "fada"}
 
 
 # The coordinator's decision (22 Dec 2026, 04:10Z): "direct" is not fooled by a lead on another subject, a source or header line, or a figure alone
@@ -141,19 +155,21 @@ def direct_of(question: str, first: str) -> float:
     return _score(question, lead)
 
 
-def _score(question: str, text: str, named: str = "") -> float:
+def _score(question: str, text: str, named: str = "", context: str = "") -> float:
     """The core of the test: the text names the question's subject (any distinctive capitalised word of it; a word the text starts the same way
     counts, "Fed" for "Federal") and enough of what it asks (a quarter of the other content words, one at least); a figure lifts it to 0.8."""
     said = _words(text)
     subject = subject_of(question) | (_words(named) if named and _DEICTIC.search(question) else set())
     distinct = subject - _GENERIC_SUBJECT or subject
-    if distinct and not any(w in said or (len(w) >= 3 and any(x.startswith(w) for x in said)) for w in distinct):
-        return 0.0
+    around = said | _words(context)
     topic = _words(question) - subject - _NOT_SUBJECT
+    hits = len(topic & said)
+    share = hits / len(topic) if topic else 1.0
+    soft = bool(distinct) and distinct <= _AGENCIES and share >= 0.5 and hits >= 3      # "SEBI's fund categories": a line naming the categories need not name SEBI
+    if distinct and not soft and not any(w in around or (len(w) >= 3 and any(x.startswith(w) for x in said)) for w in distinct):
+        return 0.0
     if not topic:
         return 0.8 if re.search(r"\d", text) else 0.6
-    hits = len(topic & said)
-    share = hits / len(topic)
     if hits < max(1, -(-len(topic) // 4)):
         return 0.5 * share
     return max(share, 0.8 if re.search(r"\d", text) else 0.0)
