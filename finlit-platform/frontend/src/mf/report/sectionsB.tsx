@@ -6,7 +6,7 @@ import { MUTUAL_FUNDS_FAQ } from "../../lib/pageFaqs";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { dateIN, nf } from "../../lib/format";
-import { categoryShort, compareUrl } from "../../lib/mf";
+import { categoryShort, compareUrl, navText } from "../../lib/mf";
 import { fundShort, holdingsModel, shortHolding, moveCounts, movesOf, ordinal, pctS, pctU, ptsS, ranked, toneOf, type CmpItem, type Move, type MoveKind, type RankKey } from "../../lib/mfReport";
 import { Donut, Treemap } from "./charts";
 import { OtherHoldings } from "./OtherHoldings";
@@ -150,7 +150,7 @@ export function MovesSec({ r }: { r: Report }) {
 
 // ------------------------------------------------------------------------------------------------ 08 AMC and Non-AMC
 
-type Item = CmpItem & { rk?: number | null; of?: number };
+type Item = CmpItem & { rk?: number | null; of?: number; nav?: string };   // nav: a plan's own NAV with its day (task #913)
 const RANKS: [RankKey, string][] = [["r3", "3 years"], ["r1", "1 year"], ["sc", "Score"]];
 const RANK_NAME: Record<RankKey, string> = { r3: "3 years", r1: "1 year", sc: "score" };
 
@@ -174,13 +174,13 @@ export function CompareSec({ r }: { r: Report }) {
     return { key: String(code), code, name, sub, r1: r1 ?? null, r3: r3 ?? null, sc: s?.final ?? null, scLabel: s?.label ?? null, locked, ...extra };
   };
   // AMC: this fund's other plans (Growth options) and its payout options
-  const fam = [{ code: d.code, plan: d.plan, optionClass: d.optionClass, option: d.option, active: d.active }, ...d.family].filter((x, i, a) => a.findIndex((y) => y.code === x.code) === i);
+  const fam = [{ code: d.code, plan: d.plan, optionClass: d.optionClass, option: d.option, active: d.active, nav: d.nav, navDate: d.navDate }, ...d.family].filter((x, i, a) => a.findIndex((y) => y.code === x.code) === i);
   const growth = fam.filter((x) => x.optionClass === "Growth" && (x.active || x.code === d.code));
   const idcw = fam.filter((x) => x.optionClass !== "Growth" && (x.active || x.code === d.code));
   const planItem = (x: (typeof fam)[number]) => {
     const row = rowOf(x.code);
     return base(x.code, `${x.plan === "Unspecified" ? "One plan" : x.plan}, ${x.optionClass === "Growth" ? "Growth" : x.option}`, x.code === d.code ? "You are viewing this" : x.optionClass === "Growth" ? "Growth option" : "Score of its Growth plan",
-      row?.r1y, row?.r3y, { me: x.code === d.code, aum: row?.aum ?? null });
+      row?.r1y, row?.r3y, { me: x.code === d.code, aum: row?.aum ?? null, nav: x.nav == null ? "NAV not on file" : `NAV ${navText(x.nav)}${x.navDate ? `, ${dateIN(x.navDate)}` : ""}` });
   };
   const same = growth.map(planItem);
   const payout = idcw.map(planItem);
@@ -217,7 +217,7 @@ export function CompareSec({ r }: { r: Report }) {
       <li key={x.key} className={"msr-arow" + (x.me ? " me" : "")} tabIndex={0} {...tip(x.name, x.sub, `Mutual Fund Score\t${scTxt(x)}`, `1 year\t${x.r1 == null ? "not worked out" : pctS(x.r1)}`, `3 years, a year\t${x.r3 == null ? "not worked out" : pctS(x.r3)}`,
         x.rk ? `Rank by ${RANK_NAME[rankBy]}\t${x.rk} of ${x.of}` : null, gap ? `3-year gap\t${gap} points` : null)}>
         <span className="msr-rk">{x.rk ?? "—"}</span>
-        <span className="msr-nm"><b>{x.me ? x.name : <Link to={`/funds/${x.code}`}>{x.name}</Link>}</b><small>{x.sub}</small></span>
+        <span className="msr-nm"><b>{x.me ? x.name : <Link to={`/funds/${x.code}`}>{x.name}</Link>}</b><small>{x.sub}</small>{x.nav && <small>{x.nav}</small>}</span>
         <span className={"msr-m msr-sc" + on("sc")} data-l="Score">{scoreCell(x)}</span>
         <span className={"msr-m r1" + on("r1")} data-l="1 year">{ret(x, "r1", ref)}</span>
         <span className={"msr-m r3" + on("r3")} data-l="3 yrs a yr">{ret(x, "r3", ref)}</span>
@@ -271,9 +271,9 @@ export function CompareSec({ r }: { r: Report }) {
     <Lead t="Same fund house or another? Compare returns and the Mutual Fund Score." sub="Returns are for Growth options. Direct is compared with Direct, Regular with Regular." />
     <details className="msr-info" open><summary><span className="msr-i" aria-hidden="true">i</span><span className="msr-dt">What are AMC and Non-AMC?</span><span className="msr-chev" aria-hidden="true" /></summary>
       <div className="msr-infob">
-        <div><h4>AMC</h4><p>The Asset Management Company is the fund house that runs the fund. Here it is {amcShort}. The AMC list shows the other plans of this same fund: Regular and Direct, Growth and IDCW payout. They own the same shares, so only cost and returns differ.</p></div>
-        <div><h4>Non-AMC</h4><p>Funds of the same kind, {cat}, run by other fund houses. They own different shares, so returns and scores can differ more.</p></div>
-        <div><h4>How to read the lists</h4><p>Compare Direct with Direct and Regular with Regular. Returns are for Growth options. The Mutual Fund Score describes the past and is out of 100.</p></div>
+        <div><h4 aria-level={3}>AMC</h4><p>The Asset Management Company is the fund house that runs the fund. Here it is {amcShort}. The AMC list shows the other plans of this same fund: Regular and Direct, Growth and IDCW payout. They own the same shares, so only cost and returns differ.</p></div>
+        <div><h4 aria-level={3}>Non-AMC</h4><p>Funds of the same kind, {cat}, run by other fund houses. They own different shares, so returns and scores can differ more.</p></div>
+        <div><h4 aria-level={3}>How to read the lists</h4><p>Compare Direct with Direct and Regular with Regular. Returns are for Growth options. The Mutual Fund Score describes the past and is out of 100.</p></div>
       </div></details>
     <div className="msr-rankbar"><span>Rank by</span><Seg value={rankBy} label="Rank by" onChange={setBy} options={RANKS} disabled={(k) => k === "sc" && !canScore} />
       {!canScore && <span className="msr-tiny">{locked ? "Ranking by score needs the Gold plan." : "Ranking by score needs the other scores."}</span>}</div>
@@ -301,7 +301,7 @@ const Row = ({ k, v, why, sub }: { k: string; v: React.ReactNode; why?: string |
  *  section 09, so it showed only when that section was open. The same 12 questions, link and Show / Hide; closed at first. */
 export function FundFaqLine() {
   const [open, setOpen] = useState(false);
-  return <section className="msr-faqblk" aria-label="Questions about this page"><PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open, onOpen: setOpen }} allLink /></section>;
+  return <section className="msr-faqblk"><PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open, onOpen: setOpen }} allLink /></section>;
 }
 export function FactsSec({ r }: { r: Report }) {
   const { d } = r;
