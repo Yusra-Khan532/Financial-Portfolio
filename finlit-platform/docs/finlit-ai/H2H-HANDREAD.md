@@ -84,6 +84,13 @@ question (an off-topic excerpt) or no answer; honest gap = says FinLit does not 
 | VCS-17 | What is the typical time from first funding to IPO or acquisition? | fail | partial | fail |
 | CBK-17 | How does a Fed rate cut affect the rupee and Indian stocks? | partial | pass | pass |
 
+## OWN-AI's measure of the serve guard (22 Dec 2026)
+
+On a no-key Gold run of the bank and the 130, with 40 switched answers hand-read: 1 clear answer hidden (MFD-03), 4 partial or borderline,
+35 off-subject. Two causes were fixed in on_topic: a line ending "Source: …" is read up to it (its source names the subject, never the topic;
+MKT-02), and a regulator or agency asked about (SEBI, RBI, AMFI…) is a soft subject when the line carries half of what is asked, three words
+at least (MFD-03). Neither changes a verdict on the 41 reads above; a GST Council line for "what did SEBI change at its board meeting" stays out.
+
 ## Known limits
 
 * The on-topic check is lexical (the question's capitalised subject and its content words, on any line's first sentence): a related line can

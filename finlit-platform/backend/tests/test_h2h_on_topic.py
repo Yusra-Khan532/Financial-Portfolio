@@ -69,3 +69,20 @@ def test_a_learn_piece_names_its_subject_in_its_citation():
     assert G.on_topic(q, a) >= G.ON_TOPIC
     other = INTRO + "\n- The next meeting is on 3–5 Feb 2027. (FinLit Learn: Dairy Products › Questions people ask · 22 Dec 2026)"
     assert G.on_topic(q, other) < G.ON_TOPIC                        # another doc's piece: the subject is not named
+
+
+def test_a_line_ending_in_its_source_is_read_and_a_regulator_need_not_be_named():
+    # OWN-AI's measure (22 Dec 2026): MFD-03 answered by lines that end "Source: SEBI circular" and name the categories, not the regulator
+    q = "What are SEBI's fund categories: large cap, flexi cap, mid cap and so on?"
+    a = (INTRO + "\n- Large Cap funds keep at least 80% in the 100 largest companies; Mid Cap and Flexi Cap funds have their own bands. "
+         "Source: SEBI circular, 26 Feb 2026.")
+    assert G.on_topic(q, a) >= G.ON_TOPIC
+    q2 = "How much has the Nifty returned this year, and over 3, 5 and 10 years?"           # MKT-02: a figure line ending in its sources
+    a2 = INTRO + "\n- The Nifty 50 returned 13.48% in November and 10.36% a year over three years. Sources: NSE index factsheet, 30 Nov 2026."
+    assert G.on_topic(q2, a2) >= G.ON_TOPIC
+
+
+def test_a_regulator_is_still_needed_when_little_of_the_topic_is_there():
+    q = "What did SEBI change at its latest board meeting?"
+    a = INTRO + "\n- No general change at the October 2026 meeting of the GST Council. (FinLit Learn: GST rates and the GST Council · 22 Dec 2026)"
+    assert G.on_topic(q, a) < G.ON_TOPIC                       # h2h NEW-10's off-topic piece
