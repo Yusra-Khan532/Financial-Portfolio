@@ -1518,6 +1518,7 @@ async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], che
         return None
     try:
         reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or [])
+        model_gaps = figcheck.basis_gaps(result["text"])   # measured on the model's own words, before any mend: noBasis counts the model
         slipped, slips = figcheck.scale_slips(result["text"], reads)         # task #867: one amount at two scales ("₹19.5 billion", "₹195.1 billion")
         if slips:
             log.warning("ask: %d money figure(s) at the wrong scale mended: %s", len(slips), "; ".join(f"{x['was']} -> {x['now']}" for x in slips[:4]))
@@ -1529,11 +1530,28 @@ async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], che
         if slips or labelled:
             fc = {**fc, "replaced": True, "slips": len(slips), "labelled": labelled}
         cut = 0
+        held = None
         if fc["lines"] and not checking and await figcheck.hold_on(store.pool):
+            held = True
             text, cut = figcheck.cut(result["text"], fc)
             if cut:
                 result["text"] = text
                 fc = {**figcheck.check(text, reads, link_of=_page_of), "replaced": True, "cut": cut}
+        # the upgrade plan's "0 mixed-basis figures": every profit / EPS figure names its basis, every P/E its period. Counted on the model's own
+        # words (model_gaps); then mended: profit_basis labels inline above, and with the switch on, one line says the basis for what is still
+        # open (an EPS line, a figure found in no read) when all FinLit read was one basis (figcheck.basis_gaps, say_basis)
+        n_gaps = len(model_gaps["profit"]) + len(model_gaps["pe"])
+        if n_gaps:
+            fc = {**fc, "noBasis": n_gaps}
+        gaps = figcheck.basis_gaps(result["text"])
+        switch_on = False
+        if gaps["profit"] and not checking:
+            switch_on = held if held is not None else await figcheck.hold_on(store.pool)
+        # task #867 5(c): one place decides the basis line; with both bases read, the other basis's figure for the same period (always on)
+        text, said = figcheck.basis_line(result["text"], gaps, reads, switch_on)
+        if said:
+            result["text"] = text
+            fc = {**fc, "replaced": True, **({"basisSaid": True} if said == "one" else {"bothBases": True})}
         if not checking:
             await figcheck.count(store.redis, fc, cut, service.IST)
         return fc
