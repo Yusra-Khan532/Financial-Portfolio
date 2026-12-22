@@ -604,23 +604,15 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
 
     async def queue_refusal(request: Request, store: Store):
         """Task #916: whether a new first build may start now; None when it may, else a function that makes the 429 answer for a symbol.
-        The total cap is asked FIRST and counts only the companies visitors wait for (store.visitor_queue_length; refreshes have their own lane):
-        a busy queue answers without touching the visitor's allowance, so the waiting page's own retries (every 1-2 s for about 45 s) can no longer use up
-        the 30 new companies an hour and lock the visitor out of every unstored company for the rest of the hour. The allowance is counted only for a
-        build that is about to start, and when it is used up the answer says so ("limit"), with the minutes until it resets."""
+        The only limit is the total cap, and it counts only the companies visitors wait for (store.visitor_queue_length; refreshes have their own lane).
+        There is no per-visitor hourly allowance (the owner, 22 Dec 2026: no hourly limit of any kind): before, the waiting page's own retries each
+        counted against 30 new companies an hour and locked the visitor out of every unstored company. The per-minute request budget
+        (RateLimitMiddleware) still applies to every API call, as before."""
         if await store.visitor_queue_length() >= settings.queue_max_pending:
             return lambda symbol: JSONResponse(
                 {"status": "busy", "symbol": symbol, "retryAfter": 15, "detail": "Many reports are being prepared right now. This page asks again by itself; nothing is lost by waiting."},
                 status_code=429, headers={"Retry-After": "15", "Cache-Control": "no-store"})
-        ip = request.scope.get("state", {}).get("client_ip") or client_ip(request.scope, settings.client_ip_header)
-        allowed, retry = await app.state.limiter.hit("queue", ip, settings.queue_limit_per_hour, 3600, fail_open=False)
-        if allowed:
-            return None
-        wait = max(60, int(retry or 3600))
-        return lambda symbol: JSONResponse(
-            {"status": "limit", "symbol": symbol, "limit": settings.queue_limit_per_hour, "retryAfter": wait,
-             "detail": f"New reports are limited to {settings.queue_limit_per_hour} an hour for each visitor. Reports already prepared still open at once."},
-            status_code=429, headers={"Retry-After": str(wait), "Cache-Control": "no-store"})
+        return None
     app.state.queue_refusal = queue_refusal
 
     async def missing(request: Request, symbol: str, statement: str, name: str = "summary") -> Response:
@@ -635,7 +627,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                     return await after_wait(request, symbol, statement, name, "rejected")
             except Exception:   # nosec B110 - Redis trouble: the normal build path below
                 pass
-            # Each new stock costs ~21 upstream calls: cap per client and in total, failing closed.
+            # Each new stock costs ~21 upstream calls: capped in total (task #916: no per-visitor hourly limit).
             # Already being prepared: the page asks every few seconds while it waits, and those asks must not use up the visitor's allowance.
             pending = f"pending:{symbol.upper()}:{statement}"
             try:

@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ApiError, POLL_MAX_TRIES, pollDelayMs, retryDelayMs, shouldRetry } from "../lib/api";
-import { PreparingReport, minutesText, progressText } from "./PreparingReport";
+import { PreparingReport, progressText } from "./PreparingReport";
 import { cls, withClassifications } from "../lib/taxonomyTesting";
 
 afterEach(cleanup);
@@ -95,33 +95,19 @@ describe("task #192: the waiting page names NSE's industry", () => {
   });
 });
 
-describe("task #916: a busy queue and a used-up allowance say what is true", () => {
+describe("task #916: a busy queue says what is true, and there is no hourly limit", () => {
   it("busy no longer claims the report is in the queue (the server did not queue it) and says the page asks again", () => {
     show({ mode: "busy" });
     expect(screen.getByText("Many reports are being prepared right now")).toBeTruthy();
     const t = document.body.textContent || "";
     expect(t).not.toContain("Yours is in the queue");
     expect(t).toContain("This page asks again by itself");
+    expect(t).not.toMatch(/an hour|this hour/);
   });
-  it("a visitor whose new reports for the hour are used up is told so, with the limit and the minutes until it resets", () => {
-    show({ mode: "limit", limit: 30, retryAfter: 1500 });
-    expect(screen.getByText("You have opened many new reports this hour")).toBeTruthy();
-    const t = document.body.textContent || "";
-    expect(t).toContain("limited to 30 an hour"); expect(t).toContain("already prepared still open at once"); expect(t).toContain("about 25 minutes");
-    expect(t).not.toContain("being prepared right now");
-    expect(screen.getByRole("link", { name: "Browse research" })).toBeTruthy();
-    expect(screen.queryByRole("progressbar")).toBeNull();
-  });
-  it("minutes are rounded up and never zero", () => {
-    expect(minutesText(30)).toBe("about a minute");
-    expect(minutesText(61)).toBe("about 2 minutes");
-    expect(minutesText(undefined)).toBe("about 60 minutes");
-  });
-  it("a busy answer is asked again; a used-up allowance is not (asking cannot help)", () => {
+  it("a busy answer is asked again, as told", () => {
     expect(shouldRetry(0, new ApiError(429, { status: "busy", retryAfter: 15 }))).toBe(true);
     expect(shouldRetry(7, new ApiError(429, { status: "busy" }))).toBe(true);
     expect(shouldRetry(8, new ApiError(429, { status: "busy" }))).toBe(false);
-    expect(shouldRetry(0, new ApiError(429, { status: "limit", retryAfter: 1500 }))).toBe(false);
     expect(retryDelayMs(0, new ApiError(429, { status: "busy", retryAfter: 15 }))).toBe(15000);
   });
 });

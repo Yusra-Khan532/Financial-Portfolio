@@ -5,7 +5,7 @@ The causes, each pinned here:
    screener), so a visitor's first build was refused: refreshes now have their own lane and the cap counts only the companies visitors wait for;
 2. the worker takes the newest row first, so refreshes queued after a visitor's company went ahead of it: refresh rows sort behind every visitor row;
 3. the waiting page's own retries each spent the visitor's 30 new companies an hour, so one busy company locked the visitor out of every unstored
-   company: a busy answer now spends nothing, and a used-up allowance is said as such ("limit");
+   company: the per-visitor hourly limit is removed (the owner, 22 Dec 2026: no hourly limit of any kind);
 4. every refresh raised the flag that makes the bulk jobs step aside although nobody waited: only a waiting visitor raises it now;
 5. nobody could see the queue fill: /api/jobs/status shows it (reportQueue).
 """
@@ -79,9 +79,10 @@ async def test_refreshes_filling_the_queue_no_longer_refuse_a_visitors_first_bui
     await _clear(ingested)
 
 
-async def test_a_busy_queue_never_spends_the_visitors_allowance(ingested):  # noqa: F811
-    """The waiting page asks again by itself; each ask used to count as a new company, so one busy company used up the whole hour."""
-    app, tr = await _app(ingested, queue_max_pending=1, queue_limit_per_hour=2, ondemand_wait_seconds=0.0)
+async def test_a_busy_queue_answers_busy_and_opens_once_there_is_room(ingested):  # noqa: F811
+    """The waiting page asks again by itself; while the queue is full each ask is told busy (not queued, nothing marked), and the first ask after
+    there is room starts the build."""
+    app, tr = await _app(ingested, queue_max_pending=1, ondemand_wait_seconds=0.0)
     await ingested.enqueue("WIPRO", "consolidated")                       # another visitor's company fills the (tiny) cap
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
         for _ in range(6):                                                # the page's retries while the queue is full
@@ -90,14 +91,23 @@ async def test_a_busy_queue_never_spends_the_visitors_allowance(ingested):  # no
             assert "asks again by itself" in r.json()["detail"]
         assert not await ingested.redis.exists("pending:TCS:consolidated")   # not queued, and not marked as being prepared
         await _clear(ingested)                                            # room again
-        r = await http.get("/api/stocks/TCS")
-        assert r.status_code == 202                                       # the allowance of 2 is intact: this is the first one spent
-        await _clear(ingested)                                            # (the cap of 1 again has room)
-        r = await http.get("/api/stocks/INFY")
-        assert r.status_code == 202                                       # the second
-        await _clear(ingested)
-        r = await http.get("/api/stocks/HDFCBANK")
-        assert r.status_code == 429 and r.json()["status"] == "limit" and r.json()["limit"] == 2   # the third: the visitor's limit, said so
+        assert (await http.get("/api/stocks/TCS")).status_code == 202
+    await _clear(ingested)
+
+
+async def test_there_is_no_hourly_limit_on_new_reports(ingested):  # noqa: F811
+    """The owner, 22 Dec 2026: "There is not that any kind of limit of hourly". One visitor opening 40 companies with no report yet gets every one
+    queued (the old per-visitor allowance was 30 an hour, and the waiting page's retries used it up)."""
+    async with ingested.pool.acquire() as conn:
+        syms = [r["symbol"] for r in await conn.fetch(
+            "SELECT symbol FROM companies c WHERE NOT EXISTS (SELECT 1 FROM snapshots s WHERE s.symbol = c.symbol) ORDER BY symbol LIMIT 40")]
+    assert len(syms) == 40
+    app, tr = await _app(ingested, ondemand_wait_seconds=0.0)
+    async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
+        for sym in syms:
+            r = await http.get(f"/api/stocks/{sym}")
+            assert r.status_code == 202 and r.json()["status"] == "queued", (sym, r.text)
+    assert await ingested.visitor_queue_length() == 40
     await _clear(ingested)
 
 

@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field
 from . import livequote
 from .portfolio_page import member_cache
 from .auth.entitlements import has, sees_all
-from .auth.routes import SYMBOL, Ctx, fail, ip_of, secure_ctx
+from .auth.routes import SYMBOL, Ctx, fail, secure_ctx
 from .prism_screen import PARTS
 from .technical_wording import rating_word
 
@@ -227,13 +227,10 @@ async def _queue(request: Request, missing: List[str]) -> Dict[str, str]:
         try:
             if not await store.redis.set(f"pending:{sym}:consolidated", 1, nx=True, ex=300):
                 continue                      # already being prepared: this ask must not use up the allowance
-            # task #916: the total cap first (visitors' companies only; a busy queue never spends the allowance), then the visitor's allowance
-            busy = await store.visitor_queue_length() >= settings.queue_max_pending
-            allowed = False if busy else (await request.app.state.limiter.hit("queue", ip_of(request), settings.queue_limit_per_hour, 3600, fail_open=False))[0]
-            if not allowed:
+            # task #916: only the total cap (visitors' companies only); no per-visitor hourly limit
+            if await store.visitor_queue_length() >= settings.queue_max_pending:
                 await store.redis.delete(f"pending:{sym}:consolidated")
-                why[sym] = ("Preparation is busy right now; it will be retried the next time this page refreshes." if busy else
-                            f"New reports are limited to {settings.queue_limit_per_hour} an hour for each visitor; this one starts the next time this page refreshes after that.")
+                why[sym] = "Preparation is busy right now; it will be retried the next time this page refreshes."
                 continue
             await store.enqueue(sym, "consolidated")
             started += 1
