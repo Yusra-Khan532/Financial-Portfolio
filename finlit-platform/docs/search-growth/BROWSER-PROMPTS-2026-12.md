@@ -394,6 +394,8 @@ Banners skipped (if any):
 
 ## P6. AI and agent directories (FinLit's MCP server)
 
+**ON HOLD since 21 Dec 2026: do not run any part of P6.** The owner closed the MCP server to everyone but administrators until its plan is decided (task #905), so no directory can connect to it. The texts below describe the server as it was. What to do about the listings already made: `AI-ANSWERS-2026-12-22.md`, "What needs the owner".
+
 FinLit's public MCP server (`https://finlitventures.com/mcp`, 21 read-only tools, no sign-in) lets AI assistants read FinLit's data. *Checked live 13 Dec 2026:* `/mcp` answers `initialize` and lists 21 tools, all read-only; `/.well-known/mcp.json`, `/legal/privacy`, `/legal/terms` and `/brand/icon-512.png` answer 200; Claude's directory still takes submissions at claude.ai/directory/manage, on a paid Claude plan. Listing it puts FinLit inside Claude, ChatGPT and other AI tools. **Part A now. Part B after code stage S10** (which serves ChatGPT's domain check file).
 
 ```

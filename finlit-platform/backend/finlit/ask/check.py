@@ -269,7 +269,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     kind_expected = row["intent"]
                     if qset == "iris":      # task #566: the verdict against the 6 Dec head-to-head
                         extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
-                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"])
+                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"])
                 else:
                     fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"))
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None

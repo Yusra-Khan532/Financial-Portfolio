@@ -23,7 +23,7 @@
 # (default 20, first-parent order) that are newer than the deployed one, and deploys the newest green one it finds; a pending or red commit is passed over
 # (it never blocks an older green one) and the next check looks again, so the newest commit is deployed as soon as it turns green. Never backwards: nothing at
 # or before the deployed commit is considered, and a commit whose deploy failed is never tried again. A green verdict is final and kept in $STATE/ci_verdicts
-# (a red one is asked again: a re-run can turn it green); GitHub is asked at most CI_ASK_MAX (default 12, 29 Nov 2026) times per check: the server asks with
+# (a red one whose runs have all finished is kept too, since 21 Dec 2026, and asked again only with asks left over: a re-run can turn it green; see "Kept reds"); GitHub is asked at most CI_ASK_MAX (default 12, 29 Nov 2026) times per check: the server asks with
 # its token in $FINLIT_HOME/git-token (5000 an hour; without one GitHub allows 60 an hour, so set CI_ASK_MAX=4 or fewer).
 # The order of asking (29 Nov 2026): the newest commit first, then the others OLDEST FIRST, keeping the newest green one seen. Asked newest first, the budget
 # went on commits whose checks were still running and an older green one was never asked, so nothing was deployed (the live site waited about 90 minutes with
@@ -182,6 +182,8 @@ red = sorted("%s %s" % (n, r[1].get("conclusion")) for n, r in latest.items()
 running = sorted(n for n, r in latest.items() if r[1].get("status") != "completed")
 if red:
     print("red: " + ", ".join(red))
+    if not running and not missing and os.environ.get("CI_FINAL_FILE"):   # final: nothing will change it until somebody re-runs a check
+        open(os.environ["CI_FINAL_FILE"], "w").write("final\n")
 elif missing or running:
     print("pending: waiting for " + ", ".join(running + [m + " (not started)" for m in missing]))
 else:
@@ -301,17 +303,35 @@ candidates() {
 }
 # ci_cached SHA: sets CI_V to a green verdict seen before (free), else asks GitHub (at most CI_ASK_MAX times per check) and keeps a final answer. It is called
 # directly, never in $(...): a subshell would lose the count, and until 29 Nov 2026 it did, so the limit was never kept (every commit was asked, every check).
-asked=0; CI_V=""
+# Kept reds (21 Dec 2026, live: main green from about 19:15 UTC, nothing deployed): a red verdict whose runs had all finished used to be asked again at
+# every check, and the oldest-first order spent the whole budget on the same old red commits (24 of 49 above the deployed one), so the green commit 25th
+# from the bottom was never asked. Now such a FINAL red is kept in $STATE/ci_reds and, while CI_USE_KEPT_RED=1 (the first pass over the older commits),
+# answered free, so the budget walks up to the newest green commit; the asks left over then go to the kept reds newer than that green one (a re-run can
+# turn one green, and a new verdict replaces the kept one). A red with a run still going, or a required workflow not started, is never kept.
+asked=0; CI_V=""; CI_KEPT=0; CI_USE_KEPT_RED=0
 ci_cached() {
+  CI_KEPT=0
   CI_V="$(grep -m1 "^$1 " "$STATE/ci_verdicts" 2>/dev/null | cut -d' ' -f2-)"
   [ -z "$CI_V" ] || return 0
+  if [ "$CI_USE_KEPT_RED" = 1 ]; then
+    CI_V="$(grep -m1 "^$1 " "$STATE/ci_reds" 2>/dev/null | cut -d' ' -f2-)"
+    if [ -n "$CI_V" ]; then CI_KEPT=1; return 0; fi
+  fi
   if [ "$asked" -ge "$(conf CI_ASK_MAX 12)" ]; then CI_V="pending: not asked in this check (CI_ASK_MAX)"; return 0; fi
   asked=$((asked + 1))
-  CI_V="$(ci_verdict "$1")"
-  if [ "${CI_V%%:*}" = green ]; then              # only green is final: a red commit can still turn green on a re-run, so it is asked again
+  rm -f "$STATE/ci_final"
+  CI_V="$(CI_FINAL_FILE="$STATE/ci_final" ci_verdict "$1")"
+  if [ -s "$STATE/ci_reds" ]; then                  # a new answer replaces a kept red
+    grep -v "^$1 " "$STATE/ci_reds" > "$STATE/ci_reds.tmp"; mv -f "$STATE/ci_reds.tmp" "$STATE/ci_reds"
+  fi
+  if [ "${CI_V%%:*}" = green ]; then              # green is final: kept for good
     printf '%s %s\n' "$1" "$CI_V" >> "$STATE/ci_verdicts"
     tail -n 200 "$STATE/ci_verdicts" > "$STATE/ci_verdicts.tmp" && mv -f "$STATE/ci_verdicts.tmp" "$STATE/ci_verdicts"
+  elif [ "${CI_V%%:*}" = red ] && [ -f "$STATE/ci_final" ]; then    # a final red is kept, and asked again only with budget left over (above)
+    printf '%s %s\n' "$1" "$CI_V" >> "$STATE/ci_reds"
+    tail -n 400 "$STATE/ci_reds" > "$STATE/ci_reds.tmp" && mv -f "$STATE/ci_reds.tmp" "$STATE/ci_reds"
   fi
+  rm -f "$STATE/ci_final"
 }
 
 # The backup before a deploy (11 Dec 2026). Every deploy used to start with a full copy of the database (pg_dump, about 900 MB compressed). Measured on the
@@ -374,12 +394,23 @@ elif [ "$(conf CI_GATE on)" != off ]; then
   if failed_before "$remote"; then head_verdict="failed: its deploy failed before; it waits for a new commit"; else ci_cached "$remote"; head_verdict="$CI_V"; fi
   [ "${head_verdict%%:*}" = green ] && target="$remote"
   if [ -z "$target" ]; then                          # then the others, OLDEST first, keeping the newest green one (every one is newer than the deployed one)
-    while read -r c; do
+    mapfile -t olds < <(printf '%s\n' "$list" | awk '{ l[NR] = $0 } END { for (i = NR; i > 0; i--) print l[i] }')
+    tidx=-1; kept=()
+    CI_USE_KEPT_RED=1                                # first pass: kept reds answer free, so the budget reaches the commits not known yet
+    for i in "${!olds[@]}"; do
+      c="${olds[$i]}"
       [ -n "$c" ] && [ "$c" != "$remote" ] || continue
       failed_before "$c" && continue                 # a commit whose deploy failed is never tried again
-      ci_cached "$c"                                 # past CI_ASK_MAX only kept greens answer; the rest say pending, and the next check asks them
-      if [ "${CI_V%%:*}" = green ]; then target="$c"; fi
-    done < <(printf '%s\n' "$list" | awk '{ l[NR] = $0 } END { for (i = NR; i > 0; i--) print l[i] }')
+      ci_cached "$c"                                 # past CI_ASK_MAX only kept verdicts answer; the rest say pending, and the next check asks them
+      if [ "${CI_V%%:*}" = green ]; then target="$c"; tidx=$i; elif [ "$CI_KEPT" = 1 ]; then kept+=("$i"); fi
+    done
+    CI_USE_KEPT_RED=0                                # then the budget left over asks the kept reds newer than that green one again, oldest first
+    for i in "${kept[@]}"; do
+      [ "$i" -gt "$tidx" ] || continue
+      [ "$asked" -lt "$(conf CI_ASK_MAX 12)" ] || break
+      ci_cached "${olds[$i]}"
+      if [ "${CI_V%%:*}" = green ]; then target="${olds[$i]}"; tidx=$i; fi
+    done
   fi
   ci_note "$remote" "$head_verdict" || { [ "${1:-check}" = now ] && echo "checks of $remote: $head_verdict"; }   # a new verdict of the newest commit is logged (and shown)
   if [ "${head_verdict%%:*}" = pending ]; then         # a wait that runs long is said once

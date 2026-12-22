@@ -7,6 +7,7 @@ remembering off, for a follow-up, or with `fresh`; a plan downgrade is said as "
 earlier question gets the very same request and cache key as before; the 30-minute cache is skipped only when the since block applies."""
 
 import dataclasses
+import inspect
 import json
 import re
 from datetime import datetime, timedelta, timezone
@@ -14,7 +15,7 @@ from typing import Any, Dict, List
 
 import pytest
 
-from finlit.ask import api as ask_api, memory, service
+from finlit.ask import api as ask_api, memory, routing, service
 from finlit.auth.service import Ctx
 from test_ask import FakeClient, enable, store_prism
 from test_ask_memory import asked, memtable, rows_of, uid_of  # noqa: F401
@@ -196,6 +197,38 @@ async def test_another_question_on_the_same_subject_gets_no_since_block(app):
     assert "<since_last_asked" not in text and "Since you last asked" not in text and "<said_before>" not in text
 
 
+@pg
+async def test_another_economy_question_gets_no_since_block_and_the_same_one_does(app):
+    """Task #867 (the owner's check of 22 Dec 2026): an RBI rate question opened with a since line about an earlier RBI question on lending and
+    capital rules (both are economy:india:<intent>). On a broad subject the earlier question must be the same one in its words."""
+    client = FakeClient([{"text": ["One."]}, {"text": ["Two."]}])
+    enable(app, client)
+    m = await signed_in(app, "since-7@example.com", plan="gold")
+    q = "What did the RBI decide on the repo rate?"
+    topic = memory.topic_of(q, kind=routing.classify(q, named_company=False, on_company_page=False))[0]
+    assert topic.startswith("economy:india:")
+    await earlier(app, await uid_of(m), topic=topic, question="RBI rules on bank lending and capital", figures={})
+    _, ev = await asked(m, q)
+    assert not any(e == "since" for e, _ in ev)
+    assert "<since_last_asked" not in sent(client) and "<said_before>" not in sent(client)
+    await clear_cache(app)
+    m2 = await signed_in(app, "since-8@example.com", plan="gold")
+    await earlier(app, await uid_of(m2), topic=topic, question="RBI repo rate decision?", figures={})
+    _, ev = await asked(m2, q)
+    assert any(e == "since" for e, _ in ev) and "<said_before>" in sent(client, 1)
+
+
+def test_two_questions_on_a_broad_subject_are_the_same_only_by_their_words():
+    assert memory.same_question("What did the RBI decide on the repo rate?", "RBI repo rate decision?")
+    assert memory.same_question("repo rate now?", "What's the repo rate today")
+    assert memory.same_question("How is inflation moving?", "latest CPI inflation numbers")
+    assert not memory.same_question("What did the RBI decide on the repo rate?", "RBI rules on bank lending and capital")
+    assert not memory.same_question("Why is the market down today?", "Which FIIs bought this week?")
+    assert not memory.same_question("RBI?", "RBI repo rate")                     # nothing left to compare: not the same
+    src = inspect.getsource(memory.match)
+    assert "sid in BROAD and not same_question(question, strong[\"question\"])" in src
+
+
 def test_match_rules_without_a_database():
     assert memory.since_miss_reason("question", [{"role": "user"}], False, ("company:TCS:prism", "company", "TCS", "prism")) == "followup"
     assert memory.since_miss_reason("question", [], False, ("concept:pe:concept", "concept", "pe", "concept")) == "concept"
@@ -343,3 +376,15 @@ def test_new_results_and_sector_moves():
     older = memory.diff({"companies": {"TCS": {"price": {"value": 10, "asOf": "2026-11-20"}}}},
                         {"companies": {"TCS": {"price": {"value": 12, "asOf": "2026-11-18"}}}}, subject="TCS")
     assert older == []                                                                            # a price older than the one compared: no change claimed
+
+
+def test_the_since_line_is_said_once():
+    # task #867 (the owner's check of 22 Dec 2026): the UltraTech answer repeated its "Since you last asked" line
+    twice = ("Since you last asked (18 Dec 2026): the price rose 2.1%.\n\nUltraTech's FinLit Prism reads 78.\n\n"
+             "**Since you last asked (18 Dec 2026):** the price rose 2.1%.\n- Cement volumes grew 9% on the year")
+    once = ask_api.shape.one_since(twice)
+    assert once.count("Since you last asked") == 1 and once.startswith("Since you last asked (18 Dec 2026)")
+    assert "Prism reads 78" in once and "Cement volumes grew 9%" in once and "\n\n\n" not in once
+    for t in ("Since you last asked (18 Dec 2026): no change.\n- Point", "No earlier question.\n- Since then the price rose"):
+        assert ask_api.shape.one_since(t) == t
+    assert "shape.one_since(linked)" in inspect.getsource(ask_api)
