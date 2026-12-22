@@ -11,7 +11,7 @@ from datetime import datetime, timedelta
 from typing import Dict, List, Mapping, Optional, Tuple
 
 from .registry import Job, JobsConfig, disabled_reason
-from .schedule import (IST, fmt_ist, in_active_hours, ist, is_weekday, latest_ready, market_hours, next_active_start, next_window_start, night_shift, open_windows,
+from .schedule import (IST, WINDOWS, fmt_ist, in_active_hours, ist, is_weekday, latest_ready, market_hours, next_active_start, next_window_start, night_shift, open_windows,
                        session_ready_at, window_open)
 
 RETRY_STEPS_MIN = (30, 60, 120)        # after the 1st, 2nd, 3rd and later failure in a row; reset by a success
@@ -178,6 +178,10 @@ def _window_hit(job: Job, st: JobState, ctx: Ctx) -> Optional[str]:
             continue
         if wr.not_before and (ist(now).hour, ist(now).minute) < wr.not_before:
             continue
+        if wr.until and (ist(now).hour, ist(now).minute) >= wr.until:
+            continue   # a part of the window past midnight (registry.WindowRun.until): 23:00-23:59 is after it
+        if wr.from_at and now < datetime.fromisoformat(wr.from_at):
+            continue   # the entry begins by date (registry.WindowRun.from_at)
         if job.sla.kind == "session":
             _, ready = latest_ready(now)
             if not st.last_success_at or st.last_success_at < ready:
@@ -301,12 +305,21 @@ def next_due_at(job: Job, st: JobState, ctx: Ctx) -> Optional[datetime]:
         cands.append(max(t, now))
     for wr in job.windows:
         s = next_window_start(wr.window, now)
+        if wr.until and window_open(wr.window, now) and (ist(now).hour, ist(now).minute) < wr.until:
+            s = now   # inside the part past midnight now: tonight's part counts, not only the next night's
         for _ in range(9):
             t = s
             if wr.not_before:
                 t = t.replace(hour=wr.not_before[0], minute=wr.not_before[1])
+            if wr.until and (ist(t).hour, ist(t).minute) >= wr.until:
+                t = (ist(t) + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)   # the part past midnight: from 00:00
+            if wr.from_at:
+                t = max(t, datetime.fromisoformat(wr.from_at))
             if st.last_success_at and job.sla.kind != "session" and not job.probe:
                 t = max(t, st.last_success_at + timedelta(hours=wr.min_age_h))
+            if wr.until and wr.until <= (ist(t).hour, ist(t).minute) < (WINDOWS[wr.window].start.hour, WINDOWS[wr.window].start.minute):
+                s += timedelta(days=1)   # its age is reached after the part's end: the next night's part
+                continue
             if (job.day_rule is None or job.day_rule(ist(t).date())) and (job.time_rule is None or job.time_rule.ok(ist(t))):
                 cands.append(t)
                 break
