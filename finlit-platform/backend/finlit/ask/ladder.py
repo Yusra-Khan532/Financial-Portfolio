@@ -274,7 +274,22 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     def hits(p: Dict[str, Any]) -> int:
         body = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''} {p.get('text') or ''}".lower()
         return sum(1 for w in words if w in body)
-    return [p for p in rows if hits(p) >= need]
+
+    def named_in_title(p: Dict[str, Any]) -> bool:     # the recall check: the question's name or acronym and two of its words in the title
+        title = f"{p.get('doc') or ''} {p.get('heading') or ''}".lower()
+        return (any(re.search(r"\b" + re.escape(a) + r"\b", title) for a in anchors)
+                and sum(1 for w in words if re.search(r"\b" + re.escape(w), title)) >= 2)
+    anchors = anchors_of(question)
+    return [p for p in rows if hits(p) >= need or named_in_title(p)]
+
+
+_ANCHOR = re.compile(r"\b[A-Z][A-Z&]{1,6}s?\b|(?<!^)\b[A-Z][a-z]{2,}\b")
+
+
+def anchors_of(question: str) -> set:
+    """The names and acronyms a question carries (RBI, Fed, Nestle; "OMOs" as "omos"), lower case; the first word of the question is not taken
+    for a name, nor a common word that opens a later sentence ("What"). Pure: tested."""
+    return {a.lower() for a in _ANCHOR.findall((question or "").strip())} - _COMMON - {"how", "why", "who", "can", "the", "and", "are", "for"}
 
 
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:

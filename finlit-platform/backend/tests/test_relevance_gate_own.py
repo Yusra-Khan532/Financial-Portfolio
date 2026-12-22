@@ -30,6 +30,25 @@ def test_only_pieces_on_the_questions_subject_are_kept():
     assert ladder.relevant([CARBON, GROWTH], "") == [CARBON, GROWTH]
 
 
+RBI_TOOLS = {"doc": "RBI monetary policy", "heading": "Liquidity and other tools", "cite": "FinLit Learn: RBI monetary policy › Liquidity and other tools",
+             "link": "/learn/economy/rbi-monetary-policy", "text": "The corridor moved up with the repo rate: the SDF floor is 5.75% and the MSF ceiling 6.25%."}
+TOKYO_NO = {"doc": "Exchange and Data Platform", "heading": "1. National Stock Exchange of India", "cite": "FinLit Learn: Exchange and Data Platform",
+            "link": "/learn/sectors/exchange", "text": "India's largest exchange for shares and equity derivatives."}
+
+
+def test_the_recall_check_a_piece_titled_with_the_questions_name_and_one_more_of_its_words_is_kept():
+    """The recall check (22 Dec 2026, 20 random questions the gate had turned into "what FinLit has"): the RBI's own "Liquidity and other tools"
+    section was dropped for "What tools does the RBI use to manage liquidity (VRR, VRRR, OMOs, FX swaps)?" because the question's list of acronyms
+    raised the bar to half of ten words. A piece whose title carries a name or acronym the question names and at least two of its words is kept;
+    shared words alone are not enough (a title naming another exchange is not the Tokyo Stock Exchange)."""
+    q = "What tools does the RBI use to manage liquidity (VRR, VRRR, OMOs, FX swaps)?"
+    assert ladder.relevant([RBI_TOOLS, CARBON], q) == [RBI_TOOLS]
+    assert ladder.anchors_of(q) >= {"rbi", "vrr", "vrrr", "fx"}
+    assert ladder.relevant([TOKYO_NO], "Why did Japanese stocks rally after the Tokyo reforms?") == []
+    assert ladder.relevant([CARBON], "Is the world heading into a recession?") == [], "no anchor in the title: the half-of-the-words rule"
+    assert "what" not in ladder.anchors_of("Is the US yield curve inverted now? What is the 2-year vs 10-year spread?"), "a later sentence's opening word"
+
+
 def test_the_facts_list_only_the_pieces_on_the_subject():
     lines, used = ladder.facts_of([("search_documents", {"query": "q"}, env(CARBON, GROWTH))], "What is the global growth outlook for 2027?")
     joined = "\n".join(lines)
