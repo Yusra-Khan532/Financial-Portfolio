@@ -64,7 +64,8 @@ CATALOG: List[Metric] = [
     M("ret_1y_total", "1-year total return", "returns", "%", "higher", "silver", "Price change plus dividends received over a year.", 1),
     # ---- Valuation
     M("pe", "P/E", "valuation", "x", "lower", _B, "Rupees you pay for each rupee of yearly profit: market value over the last four quarters' net profit "
-      "attributable to shareholders, consolidated where the company reports it.", 1),   # task #874: the basis said where the P/E is shown
+      "attributable to shareholders, consolidated where the company reports it; share count as listed, including any shares held by the company's "
+      "own trusts.", 1),   # task #874: the basis said where the P/E is shown; #899 (22 Dec 2026): the share basis too
     M("pb", "P/B", "valuation", "x", "lower", "silver", "Price compared with what the books say the company owns.", 2),
     M("ev_ebitda", "EV / EBITDA", "valuation", "x", "lower", "silver", "Enterprise value for each rupee of operating earnings.", 1),
     M("dividend_yield", "Dividend yield", "valuation", "%", "higher", _B, "Yearly cash dividend for every ₹100 invested.", 2),

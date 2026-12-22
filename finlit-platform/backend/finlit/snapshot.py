@@ -629,6 +629,13 @@ def _pe_basis(ratio_view: dict, pl_q: dict, statement: str) -> None:
         e["basis"] = f"{word}, latest full year's profit"
 
 
+# 22 Dec 2026 (for #899, the coordinator's wording after RESULTS-READER's proof: M&M's Mar 2026 EPS filed 41.77, stored 37.53): the market value counts
+# every listed share, including those the company's own trusts hold, which a filed EPS leaves out, so the P/E says its share basis. The filed EPS
+# basis (price over the last four quarters' filed EPS) follows once the results reader stores it (task #923).
+PE_SHARE_BASIS = ("P/E: market value ÷ last four quarters' profit attributable to shareholders; share count as listed, including any shares held "
+                  "by the company's own trusts.")
+
+
 def _fallback_valuation(market_cap: Optional[float], pl: dict, pl_q: dict, bs: dict, cf: dict, supplied: set):
     """Our own P/E, P/B, P/S and P/FCF, ONLY for the ratios FinEdge did not send (its file holds 0 or nothing). Returns (values, plain-words notes).
     A loss, or no equity, gives no ratio at all (never a negative one)."""
@@ -647,7 +654,7 @@ def _fallback_valuation(market_cap: Optional[float], pl: dict, pl_q: dict, bs: d
         if ttm_profit > 0:
             values["pe"] = round(market_cap / ttm_profit, 2)
             notes["pe"] = (f"FinLit's P/E: market cap {money(market_cap)} divided by the last four quarters' net profit attributable to shareholders "
-                           f"({money(ttm_profit)}), the same basis as FinLit's industry reports and screener.")
+                           f"({money(ttm_profit)}), the same basis as FinLit's industry reports and screener. {PE_SHARE_BASIS}")
     elif "pe" not in supplied:
         profit = statements.latest(pl, "net_profit")
         how = f"the latest full year ({(pl.get('periods') or ['?'])[-1]})"
