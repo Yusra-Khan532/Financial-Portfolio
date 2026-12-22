@@ -94,10 +94,10 @@ def test_a_period_after_the_document_is_dropped():
 
 
 def test_a_hostile_long_line_is_read_in_linear_time():
-    started = time.monotonic()
+    started = time.thread_time()        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
     D.read_it(["Attrition " + "1 " * 200_000, "Q2 FY27 " * 400 + "x", ("utilisation " + "a" * 5000 + " ") * 50], FILED)
     D.head_columns("Q2 FY27 " * 180)
-    assert time.monotonic() - started < 2.0
+    assert time.thread_time() - started < 2.0
 
 
 # ---------------------------------------------------------------------------------------------------- the job and the table (Postgres)
