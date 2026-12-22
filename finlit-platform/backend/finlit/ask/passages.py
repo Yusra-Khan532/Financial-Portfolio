@@ -365,10 +365,12 @@ async def _keyword(conn: Any, q: str, flt: str, fargs: List[Any]) -> List[int]:
 
 
 async def latest_links(conn: Any, symbols: Optional[Sequence[str]], kinds: Optional[Sequence[str]]) -> List[str]:
-    """The newest kept document of each company and kind (Multibagg's latest-document-per-group; task #618)."""
+    """The newest kept document of each company and kind (Multibagg's latest-document-per-group; task #618). Two filed the same day (a presentation
+    and its revised copy) go to the one read last, then by link, so the answer never depends on the table's order (22 Dec 2026: the tie was left to
+    Postgres, which sometimes picked an older copy and the search found nothing)."""
     flt, fargs = _filters(symbols, kinds, None, 1)
     rows = await conn.fetch(f"SELECT DISTINCT ON (symbol, kind) link FROM document_pages WHERE passages_at IS NOT NULL{flt} "   # nosec B608 - fixed fragments (the filters of _filters), every value bound
-                            "ORDER BY symbol, kind, filed DESC NULLS LAST", *fargs)
+                            "ORDER BY symbol, kind, filed DESC NULLS LAST, read_at DESC NULLS LAST, link", *fargs)
     return [r["link"] for r in rows]
 
 

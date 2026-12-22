@@ -53,7 +53,8 @@ async def test_a_job_inside_its_promise_does_not_take_the_run_alone_turn_while_a
     sup.resources.free_mb = 100
     await settle(sup, clock, 60)
     plan = await sup.plan()
-    assert plan.late_due == [] and plan.alone == "ai-h2h-check"
+    assert plan.late_due == [] and (plan.alone == "ai-h2h-check" or "ai-h2h-check" in sup.runner.started)   # its turn (it may already run:
+    # 22 Dec 2026 (#899, tests/test_jobs_idle_start_899.py): with nothing of ours running for ALONE_IDLE_START_S the run-alone job starts)
 
 
 async def test_a_claim_held_by_a_job_inside_its_promise_goes_back_to_the_queue_when_a_late_job_is_due():

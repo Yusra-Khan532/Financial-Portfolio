@@ -156,6 +156,26 @@ async def test_equal_scores_list_in_reading_order_wherever_postgres_stored_the_r
 
 
 @pg
+async def test_on_a_same_day_tie_the_document_read_last_is_the_latest(store):
+    """The search reads the newest document of each company and kind (task #618). Two filed the same day (a presentation and its revised copy;
+    in the suite, another test's HDFCBANK presentation of 18 Oct 2026 left in the table) tied, and Postgres returned either: the search then read
+    the other one and found nothing, so test_a_kept_document_is_searchable_by_keyword_at_once failed now and then (22 Dec 2026). The one read
+    last wins the tie, as the one just kept is the one meant."""
+    await _clean(store)
+    async with store.pool.acquire() as conn:
+        for i in range(6):                     # older copies of the same day, read earlier, without passages (as _clean leaves other tests' ones)
+            await conn.execute("INSERT INTO document_pages (link, symbol, kind, title, filed, pages, read_at, passages_at) VALUES ($1, 'HDFCBANK', "
+                               "'Investor presentation', 'old', '2026-10-18', '[\"x\"]'::jsonb, now() - interval '1 day', now())",
+                               f"https://test615/older-{i}")
+    await _keep(store, "https://test615/hdfc-q2", "HDFCBANK", "Investor presentation", date(2026, 10, 18),
+                ["Cover page of the presentation for the quarter", "Asset quality: GNPA was 1.24% and NNPA 0.42% at the end of the quarter, Q2 FY27"])
+    async with store.pool.acquire() as conn:
+        assert await DP.latest_links(conn, ["HDFCBANK"], None) == ["https://test615/hdfc-q2"]
+    got = await DP.search(store, "GNPA ratio", symbols=["HDFCBANK"])
+    assert got["keyword"] >= 1 and got["pages"][0]["link"] == "https://test615/hdfc-q2"
+
+
+@pg
 async def test_documents_kept_before_get_their_passages_from_the_job(store):
     await _clean(store)
     async with store.pool.acquire() as conn:
