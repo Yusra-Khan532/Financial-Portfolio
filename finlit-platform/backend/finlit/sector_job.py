@@ -407,6 +407,23 @@ async def expected_data_date(store: Any, now: datetime) -> date:
         return exp
 
 
+BOARD_DUE_AFTER_CLOSE = timedelta(hours=17, minutes=15)   # a session (closed 16:00 IST) is due on the board by 09:15 IST the next morning (the open)
+
+
+async def board_due_session(store: Any, now: Optional[datetime] = None) -> date:
+    """For #898 (22 Dec 2026): the newest session Sector Pulse should already show: the weekday rule shifted by BOARD_DUE_AFTER_CLOSE (the board is
+    built in the morning, so a session counts only from the next open), capped by the technicals job's holiday-aware find (the market's own
+    calendar, as expected_data_date). Before 09:15 IST the board is still within its build time, so it is never called behind then."""
+    from .jobs.schedule import expected_session
+    now = now or datetime.now(IST)
+    due = expected_session(now - BOARD_DUE_AFTER_CLOSE)
+    try:
+        from .prism_technical import current_target
+        return min(due, await current_target(store.redis, now))
+    except Exception:
+        return due
+
+
 async def refresh(store: Any, *, env: Optional[Dict[str, str]] = None, force: bool = False, fetch: Optional[bool] = None, symbols: Optional[List[str]] = None,
                   fetch_fn: Optional[Callable[..., Any]] = None, batch_fn: Optional[Callable[..., List[Dict[str, Any]]]] = None,
                   now: Optional[datetime] = None, levels_fn: Optional[Callable[[Path, Path], Any]] = None,

@@ -343,7 +343,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                     log.warning("seo lookup failed for %s", p, exc_info=True)
                     return None
         if p in seo.PUBLIC:
-            return seo.render_static(base, p)
+            from . import seo_lists
+            return seo.render_static(base, p, await seo_lists.of(request.app, p))     # task #921: a hub's own list, linked
         if seo.is_private(p):
             return seo.render_private(base, p)
         return seo.render_generic(base, p)
