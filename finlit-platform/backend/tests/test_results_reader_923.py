@@ -668,7 +668,7 @@ def test_decimals_a_scan_split_off_are_put_back():
 
 
 @pytest.mark.parametrize("label,key", [("Defen-ed Tax Charge", "tax_deferred"), ("9 Net Profit fo, the period (7-8)", "pat"),
-                                       ("6 ExcepUonal Items :", "exceptional")])
+                                       ("6 ExcepUonal Items :", "exceptional"), ("Oth~r Expenses", "other_expenses")])
 def test_letters_a_scan_confused_are_read_through_when_every_reading_agrees(label, key):
     assert pl.classify(label) == key
 

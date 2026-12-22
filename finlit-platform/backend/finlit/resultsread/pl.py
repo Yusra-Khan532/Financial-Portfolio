@@ -209,7 +209,7 @@ def classify(label: str) -> Optional[str]:
 
 
 _OCR_SWAPS = ((r"(?<=[a-z])n-(?=[a-z])", "rr"), (r"\bfo,", "for"), (r"(?<=[a-z])U(?=[a-z])", "ti"), (r"(?<=[a-z])rn(?=[a-z])", "m"),
-              (r"(?<=[a-z])1(?=[a-z])", "l"), (r"(?<=[a-z])0(?=[a-z])", "o"))
+              (r"(?<=[a-z])1(?=[a-z])", "l"), (r"(?<=[a-z])0(?=[a-z])", "o"), (r"(?<=[A-Za-z])~(?=[a-z])", "e"))
 
 
 def _classify(label: str) -> Optional[str]:
