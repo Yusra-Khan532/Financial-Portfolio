@@ -106,8 +106,7 @@ class Settings:
     # alone (firewall the VPS to Cloudflare's IP ranges), otherwise anyone can spoof it.
     client_ip_header: str = field(default_factory=lambda: os.getenv("CLIENT_IP_HEADER", "").lower())
     rate_limit_per_minute: int = field(default_factory=lambda: int(os.getenv("RATE_LIMIT_PER_MINUTE", "300")))
-    # Opening a stock that has no snapshot yet costs ~21 FinEdge calls; cap how many one client can trigger.
-    queue_limit_per_hour: int = field(default_factory=lambda: int(os.getenv("QUEUE_LIMIT_PER_HOUR", "30")))
+    # Opening a stock that has no snapshot yet costs ~21 provider calls: capped in total by queue_max_pending (task #916, 22 Dec 2026: no per-visitor hourly limit).
     ondemand_wait_seconds: float = field(default_factory=lambda: float(os.getenv("ONDEMAND_WAIT_SECONDS", "9")))   # how long a request for an unstored company waits for its key numbers before the page polls
     queue_max_pending: int = field(default_factory=lambda: int(os.getenv("QUEUE_MAX_PENDING", "500")))
 
@@ -168,6 +167,9 @@ class Settings:
     session_days: int = field(default_factory=lambda: int(os.getenv("SESSION_DAYS", "30")))
     session_idle_days: int = field(default_factory=lambda: int(os.getenv("SESSION_IDLE_DAYS", "7")))
     admin_session_hours: int = field(default_factory=lambda: int(os.getenv("ADMIN_SESSION_HOURS", "12")))
+    # Task #914 (the owner, 22 Dec 2026, the testing period): an administrator stays signed in until they sign out; no idle or 12-hour limit, so the
+    # authenticator is asked only at sign-in. Members keep SESSION_DAYS / SESSION_IDLE_DAYS. "0" brings back ADMIN_SESSION_HOURS and the 1-hour idle limit.
+    admin_stay_signed_in: bool = field(default_factory=lambda: os.getenv("ADMIN_STAY_SIGNED_IN", "1").strip().lower() not in ("0", "false", "no", "off"))
     # "0" lets administrators in with the password alone (an account that already has an authenticator is still asked for its code). Default: required.
     admin_require_mfa: bool = field(default_factory=lambda: os.getenv("ADMIN_REQUIRE_MFA", "1").strip().lower() not in ("0", "false", "no", "off"))
 
