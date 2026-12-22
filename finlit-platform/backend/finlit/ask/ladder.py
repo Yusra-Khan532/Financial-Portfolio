@@ -261,6 +261,22 @@ def on_topic(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     return sorted([p for p in pieces if isinstance(p, dict)], key=lambda p: -hits(p))
 
 
+_FAQ_LEAD = re.compile(r"^(?:\w+\s+)?(?:short\s+)?answers\b(?:[^.:]*\.|\s*:)\s*", re.I)
+
+
+def faq_body(piece: Dict[str, Any]) -> str:
+    """A Learn piece's text, from its first answer when it is a "Questions people ask" piece: never the section's lead ("3 short answers, each
+    taken from a section above.", "Short answers to what investors ask most about ...", "4 answers: ..."), which is noise at the top of an
+    answer and is never on the question (the coordinator, 22 Dec 2026). Other pieces are unchanged. Pure: tested."""
+    text = str(piece.get("text") or "").strip()
+    faq = (str(piece.get("section") or "") == "Questions people ask" or str(piece.get("link") or "").endswith("#faq")
+           or "#faq~" in str(piece.get("piece") or ""))
+    if not faq:
+        return text
+    rest = _FAQ_LEAD.sub("", text, count=1).strip()
+    return (rest[:1].upper() + rest[1:]) if rest else text
+
+
 def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
     """OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md W1, measured 22 Dec 2026: 330 of 549 no-model piece lists held no piece on the question's
     own words): the pieces carrying at least half of the question's own words (the same rule the drill measures, drill.on_topic), in their
@@ -298,7 +314,7 @@ def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[st
     for p in on_topic(pieces, question)[:PIECES]:
         if not isinstance(p, dict) or not str(p.get("text") or "").strip():
             continue
-        words = str(p["text"]).split()
+        words = faq_body(p).split()
         text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "")
         cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
         link = str(p.get("link") or "")
@@ -476,6 +492,20 @@ async def _own_answer(gw: Any, question: str, until: float) -> Optional[Dict[str
         return None
 
 
+async def _faq_answer(gw: Any, question: str, until: float) -> Optional[Dict[str, Any]]:
+    """OWN-AI F5b (ask/faq.py): a Learn "Questions people ask" answer whose question asks this one, quoted with its cite. Free content, the
+    same for every member. None otherwise; never raises, never waits past the rung's time."""
+    try:
+        store = getattr(getattr(getattr(gw, "app", None), "state", None), "store", None)
+        if store is None:
+            return None
+        from . import faq
+        return await asyncio.wait_for(faq.answer_for(store.pool, question), timeout=max(0.5, min(2.0, until - time.monotonic())))
+    except Exception:
+        log.warning("ask ladder: the Learn FAQ answer could not be read", exc_info=True)
+        return None
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
@@ -495,6 +525,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
         own = await _own_answer(gw, question, until)    # task #814 part 2 (F6): our own writer's kept answer to this very question
         if own is not None:
             return {"rung": "own", "text": own["text"], "calls": [], "tools": [], "pages": [], "asOf": own.get("asOf")}
+        faq_got = await _faq_answer(gw, question, until)    # OWN-AI F5b: the member's question matched to a Learn FAQ question, quoted
+        if faq_got is not None:
+            return {"rung": "data", "via": "faq", "text": faq_got["text"], "calls": [], "tools": [], "pages": faq_got["pages"]}
         lines, used = facts_of(reads, question)
         quick = False
         if not lines and read_more and gw is not None:
