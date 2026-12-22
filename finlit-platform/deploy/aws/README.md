@@ -109,40 +109,6 @@ sudo install -d -o 1000 -g 1000 /opt/finlit/data/nse /opt/finlit/data/sectors
 ```
 Then upload the NSE folder and switch the job on (`SECTORS_ENABLED=1` in `/opt/finlit/.env.aws`): the exact steps are in `docs/SECTORS.md`, section "What the founder does, one step at a time". The sector job is off by default; the status shows it as `disabledByConfig`, never as overdue. Back up `/opt/finlit/data/nse` like any other data: it is the founder's copy, not rebuilt by anything.
 
-## Putting back reports a prune removed (`restore-lost-reports.sh`, 22 Dec 2026)
-
-The prune of 21 Dec 21:10:04 UTC (old code: top 500, no guard) removed the only stored report of about 1,936 companies loaded in the 30 days
-before. The copy is `finlit-2026-12-21_210834.dump` (pg_dump started 90 s before the prune; its snapshot is taken at its start), on the other
-server only; the fallback is `finlit-2026-12-20_204417.dump`. The script runs inside the backup container; the exact commands are in its header.
-
-- **Which dump:** the newest whose name (its UTC start) is strictly before the cutoff (default `2026-12-21T21:10:00Z`). A later dump is never used.
-- **check:** lists the dumps here and on the other server (`OFFSITE_DUMPS`, from `backup-offsite.sh status`). If the dump to use is only there,
-  it prints the room needed (the dump plus twice the snapshots table) against the free disk and the exact command, then stops:
-  `bash /opt/finlit/src/finlit-platform/deploy/aws/backup-offsite.sh fetch finlit-2026-12-21_210834.dump`. With the dump here, it prints the
-  dump's snapshots table data size, then (only with twice that free) restores that table into a scratch database **on this same server**
-  (dropped on exit). It reports per lost company whether the dump holds its summary and when it was built, by group (statements in the FinEdge
-  capture or not) and rank band (500 or less, 501 to 2,500, above 2,500), plus the companies left out because they are not listed now. `check`
-  never writes to the live database.
-- **Scope:** only companies listed now (in `companies`, with a successful load in the last 30 days). Delisted, merged and removed symbols stay out.
-- **run** (`CONFIRM=yes`): adds the rows with `INSERT ... ON CONFLICT DO NOTHING`, in one transaction. Each wanted row is classed: added and equal
-  to its copy (etag and body md5), added but different, kept (a row stored meanwhile, listed with its count), or missing. Any different or missing
-  row rolls the whole transaction back. The live rows are read again after the commit. `REMOVE_DUMP=yes` deletes the fetched dump only after
-  that, and only if it is named in `OFFSITE_DUMPS`.
-- **Prices too:** the prune deleted each dropped company's report and its rows in `price_daily` together. Nothing else went per company: the
-  score row stays, the page facts were kept in `seo_facts`, and the other tables are thinned by age, as they still are. Each restored `price`
-  section holds the daily series the report was saved with, which is what `save_snapshot` wrote to `price_daily`. So in the same transaction,
-  its last 500 days go back insert-only, classed the same way: a day stored meanwhile is kept, a day that differs rolls everything back. Until
-  then, a report save puts them back only when that company is rebuilt.
-- **A second prune** (22 Dec, old code): its copy is `finlit-2026-12-22_165142.dump`. Name it outright with `DUMP=` and that prune's start as
-  the cutoff. Restore the newer dump first, so a company both prunes touched gets its newer report.
-- **When:** `run` only after #2206 is live in the jobs container. Otherwise the next prune (old code) removes the restored companies outside the
-  top 2,500 again. Not across the 20:30 UTC nightly backup, whose offsite step thins the backups folder.
-- **After 29 Dec:** offsite thinning (7 days there) removes the 21 Dec dump from the top folder. Both pre-prune dumps are hard-linked in
-  `/srv/finlit-backups/keep/` on the other server, with their `.sha256` files. `backup-offsite.sh fetch` reads only the top folder, so copy the
-  file and its `.sha256` from `keep/` to the top folder there first (`backup-offsite.sh` is not changed for this).
-
-Tested by `test-restore-lost-reports.sh` (CI, platform-ci shard 0).
-
 ## Backups on another server (`backup-offsite.sh`, 11 Dec 2026)
 
 The dumps are copies for recovery only, and they were the largest thing on the live disk that the site never reads (7 GB of 33 GB on 11 Dec 2026). Once
