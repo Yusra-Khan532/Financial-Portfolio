@@ -53,3 +53,28 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 
 Next, one pull request each with its coverage measured: Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
 Airlines, Hotels, Retail.
+
+
+## Reader v3 (22 Dec 2026, from the live samples of the first v2 run)
+
+The first live run of v2 (22 Dec, 10:01 UTC) read 44 bank filings and kept values from 13 (117 values). The main drop was "no column dates"
+(48). `/api/kpi-registry/readers/sample` gave the page text, and v3 (`bank-results-3`, `insurance-results-3`, `nbfc-results-2`) adds:
+
+- **Dates the PDF split over two lines** (`bank_results.split_dates`, used by `head_columns`): the day and month of each column on one line,
+  the missing years on the next. The date line is the head's line with the most dates, and the years must match one for one, else nothing.
+- **CET1 printed "Common Equity Tier (CET) 1"**, or scanned as "GET 1".
+- **What is not a column:** a note in brackets ("(Refer Note 7)") and a dash between words ("Ratio - Basel II"). A dash between the label and
+  its figures counts only when the row would otherwise have one figure too many.
+- **Capital adequacy up to 150%:** a payments bank's is near 80 to 100%.
+
+On the seven live sample pages (measured locally on their stored text) v2 kept 26 values and v3 keeps 48:
+
+| Bank | v2 | v3 |
+|---|---|---|
+| ESAF | 0 | 12 |
+| TMB | 3 (capital adequacy only) | 6 (adds CET1) |
+| MAHABANK | 12 | 15 (adds CET1) |
+| DHANBANK | 9 | 12 (adds RoA) |
+| FINOPB | 2 | 3 (capital adequacy above 80% kept) |
+
+Pages scanned with garbled figures (SBIN on 22 Dec), and pages that are not a results table (one of SURYODAY's), still give nothing: rules never guess a figure.
