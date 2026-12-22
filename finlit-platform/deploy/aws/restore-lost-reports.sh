@@ -122,7 +122,17 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"; psql -d postgres -q -c "DROP DATABASE IF EXISTS $SCRATCH" >/dev/null 2>&1 || true' EXIT
 psql -d postgres -v ON_ERROR_STOP=1 -q -c "DROP DATABASE IF EXISTS $SCRATCH" -c "CREATE DATABASE $SCRATCH"
 log "scratch database $SCRATCH created on this server (dropped on exit)"
-pg_restore --no-owner --no-privileges -t snapshots -d "$SCRATCH" "$dump" || die "pg_restore of the snapshots table failed (the live database is untouched)"
+# As SQL through psql, in one transaction that stops at the first error. A pg_restore newer than the server writes settings that server does not
+# know (pg_restore 17 writes "SET transaction_timeout = 0;", which a 16 server refuses); those lines, before the data starts, are left out. On
+# the server pg_dump, pg_restore and Postgres are one image (16); CI's runner has a newer client. Each step says why it failed.
+: > "$work/restore.err"
+{ pg_restore --no-owner --no-privileges -t snapshots -f - "$dump" 2>> "$work/restore.err" || echo "pg_restore exit $?" >> "$work/restore.err"; } \
+  | awk 'data || !/^SET transaction_timeout = /; /^COPY /{data = 1}' \
+  | psql -d "$SCRATCH" -q -X -1 -v ON_ERROR_STOP=1 >/dev/null 2>> "$work/restore.err" || echo "psql exit $?" >> "$work/restore.err"
+if grep -q 'exit [0-9]' "$work/restore.err"; then
+  sed 's/^/  /' "$work/restore.err" >&2
+  die "restoring the dump's snapshots table into $SCRATCH failed (the reason is above; the live database is untouched)"
+fi
 log "scratch copy: $(psql -d "$SCRATCH" -At -v ON_ERROR_STOP=1 -c "SELECT count(*) FROM snapshots") rows, $(mb "$(psql -d "$SCRATCH" -At -v ON_ERROR_STOP=1 -c "SELECT pg_total_relation_size('snapshots')")") restored"
 
 # the live facts, read-only, loaded into the scratch database: the summaries stored now; per company its rank (the prune's order), whether it

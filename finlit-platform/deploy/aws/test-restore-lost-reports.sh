@@ -16,6 +16,11 @@ fail=0
 ok() { if [ "$2" = "$3" ]; then echo "PASS $1"; else echo "FAIL $1: expected [$3], got [$2]"; fail=1; fi; }
 q() { psql -d "$DB" -At -v ON_ERROR_STOP=1 -c "$1"; }
 R() { sh "$HERE/restore-lost-reports.sh" "$@" 2>&1; }
+# a run expected to succeed: if it does not, FAIL with its exit status and everything it printed (on stderr, past the capture; no silent stop)
+R0() { local o rc=0; o="$(R "$@")" || rc=$?; if [ "$rc" = 0 ]; then printf '%s\n' "$o"; return 0; fi
+  { echo "FAIL restore-lost-reports.sh $* exited $rc; it printed:"; printf '%s\n' "$o" | sed 's/^/    /'; } >&2; exit 1; }
+# any other step that stops the test says so
+trap 'err=$?; [[ $- == *e* ]] && echo "FAIL line $LINENO of test-restore-lost-reports.sh: a step exited $err before its check"' ERR
 psql -d postgres -q -v ON_ERROR_STOP=1 -c "CREATE DATABASE $DB"
 q "CREATE TABLE snapshots (symbol text NOT NULL, statement text NOT NULL, section text NOT NULL, body text NOT NULL, etag text NOT NULL, generated_at timestamptz NOT NULL, PRIMARY KEY (symbol, statement, section));
    CREATE TABLE companies (symbol text PRIMARY KEY, name text NOT NULL);
@@ -60,7 +65,7 @@ set +e; out="$(DUMP_BYTES=999999999999999 OFFSITE_DUMPS="finlit-2026-12-21_21083
 ok "only there, no room: it stops before the fetch" "$rc:$(echo "$out" | grep -c 'not enough room to fetch it')" "1:1"
 mv "$T/away.dump" "$T/finlit-2026-12-21_210834.dump"                                       # fetched
 
-out="$(R check)"
+out="$(R0 check)"
 ok "check uses the dump before the cutoff, never the later one" "$(echo "$out" | grep -c 'would use: .*/finlit-2026-12-21_210834.dump (the newest before 2026-12-21_211000')" "1"
 ok "check prints the dump's snapshots table data size first" "$(echo "$out" | grep -c "the dump's snapshots TABLE DATA: ")" "1"
 ok "check restores only the listed companies" "$(echo "$out" | grep '^consolidated: ')" "consolidated: BBB,FFF"
@@ -70,6 +75,16 @@ ok "check: coverage by group" "$(echo "$out" | grep -E -c '^  NOT in the capture
 ok "check: the company with no copy in the dump comes first, NONE" "$(echo "$out" | grep -A1 'per lost company' | tail -n 1 | cut -d'|' -f1,4 | tr -d ' ')" "EEE|NONE"
 ok "check counts the prices to put back (3 recent days each for BBB and FFF)" "$(echo "$out" | grep -c 'their daily prices (price_daily.*): 6 rows for 2 companies')" "1"
 ok "check writes nothing" "$(q "SELECT count(*) FROM snapshots")" "4"
+# a pg_restore newer than the server (CI's runner: 17 against a 16 service) writes "SET transaction_timeout = 0;", which a 16 server refuses:
+# a shim writes it ahead of the SQL whatever the local versions are; the script leaves it out. Any other error stops it, with the reason.
+mkdir "$T/shim"
+real="$(command -v pg_restore)"
+printf '#!/bin/sh\ncase " $* " in *" -f - "*) echo "$SHIM_LINE";; esac\nexec "%s" "$@"\n' "$real" > "$T/shim/pg_restore"; chmod +x "$T/shim/pg_restore"
+out="$(PATH="$T/shim:$PATH" SHIM_LINE="SET transaction_timeout = 0;" R0 check)"
+ok "a newer pg_restore's SET transaction_timeout is left out: the check works" "$(echo "$out" | grep -c 'their daily prices (price_daily.*): 6 rows for 2 companies')" "1"
+set +e; out="$(PATH="$T/shim:$PATH" SHIM_LINE="SET no_such_setting = 0;" R check)"; rc=$?; set -e
+ok "a restore error stops it (exit 1), with the reason and the step" "$rc:$(echo "$out" | grep -c 'unrecognized configuration parameter "no_such_setting"'):$(echo "$out" | grep -c "restoring the dump's snapshots table into $SC failed")" "1:1:1"
+ok "after a restore error: nothing written, no scratch database" "$(q "SELECT count(*) FROM snapshots"):$(psql -d postgres -At -c "SELECT count(*) FROM pg_database WHERE datname = '$SC'")" "4:0"
 ok "check drops its scratch database" "$(psql -d postgres -At -c "SELECT count(*) FROM pg_database WHERE datname = '$SC'")" "0"
 set +e; R run >/dev/null; rc=$?; set -e
 ok "run without CONFIRM=yes stops" "$rc:$(q "SELECT count(*) FROM snapshots")" "1:4"
@@ -86,7 +101,7 @@ set +e; out="$(CONFIRM=yes R run)"; rc=$?; set -e
 ok "a price day that would differ: rolled back, reports and prices both" "$rc:$(q "SELECT count(*) FROM snapshots"):$(q "SELECT count(*) FROM price_daily")" "1:4:3"
 q "DROP TRIGGER spoilp ON price_daily" >/dev/null
 
-out="$(CONFIRM=yes REMOVE_DUMP=yes R run)"
+out="$(CONFIRM=yes REMOVE_DUMP=yes R0 run)"
 ok "run adds BBB's and FFF's rows, each equal to its copy" "$(echo "$out" | grep -c '^  added, equal to its copy | 6$')$(echo "$out" | grep -c 'checked after the commit: 6 rows added')" "11"
 ok "run puts back their prices, each day equal to its copy" "$(echo "$out" | grep -c '^  prices: added, equal to its copy | 6$')$(echo "$out" | grep -c 'checked after the commit: 6 price days added')" "11"
 ok "the prices are the report's own series (FFF)" "$(q "SELECT string_agg(day - current_date || ':' || open || '/' || close || '/' || volume, ',' ORDER BY day) FROM price_daily WHERE symbol = 'FFF'")" "-3:10.50/10.25/1000,-2:11.50/11.25/2000,-1:12.50/12.25/3000"
@@ -95,13 +110,13 @@ ok "BBB and FFF are back as they were" "$(q "SELECT string_agg(symbol || '=' || 
 ok "CCC keeps its newer report, DDD stays out" "$(q "SELECT string_agg(symbol || ':' || section || '=' || etag, ',' ORDER BY symbol, section) FROM snapshots WHERE symbol IN ('CCC', 'DDD')")" "CCC:summary=e-new"
 ok "the scratch database is gone" "$(psql -d postgres -At -c "SELECT count(*) FROM pg_database WHERE datname = '$SC'")" "0"
 ok "REMOVE_DUMP=yes keeps a dump not on the other server" "$(ls "$T" | grep -c '^finlit-2026-12-21_210834.dump$'):$(echo "$out" | grep -c 'kept .*not named in OFFSITE_DUMPS')" "1:1"
-out="$(CONFIRM=yes R run)"
+out="$(CONFIRM=yes R0 run)"
 ok "a second run finds nothing to do" "$(echo "$out" | grep -c 'nothing to restore')" "1"
 
 # a pre-existing row is kept and named; the dump is removed after the verified restore when its copy is on the other server
 q "DELETE FROM snapshots WHERE symbol = 'BBB'; INSERT INTO snapshots VALUES ('BBB', 'consolidated', 'financials', '{\"newer\":1}', 'e-newer', now());
    DELETE FROM price_daily WHERE symbol = 'BBB' AND day < current_date - 1; UPDATE price_daily SET close = 99 WHERE symbol = 'BBB'" >/dev/null
-out="$(OFFSITE_DUMPS="finlit-2026-12-21_210834.dump" CONFIRM=yes REMOVE_DUMP=yes R run)"
+out="$(OFFSITE_DUMPS="finlit-2026-12-21_210834.dump" CONFIRM=yes REMOVE_DUMP=yes R0 run)"
 ok "a row stored meanwhile is kept, counted and named" "$(echo "$out" | grep -c '^  kept: a row stored meanwhile | 1$'):$(echo "$out" | grep -c 'kept (stored meanwhile) | BBB consolidated financials')" "1:1"
 ok "only the missing sections were added" "$(q "SELECT string_agg(section || '=' || etag, ',' ORDER BY section) FROM snapshots WHERE symbol = 'BBB'")" "financials=e-newer,price=e-BBBprice,summary=e-BBBsummary"
 ok "a price day stored meanwhile is kept and counted; the missing days added" "$(echo "$out" | grep -c '^  prices: kept, a day stored meanwhile | 1$'):$(q "SELECT string_agg(day - current_date || '=' || close, ',' ORDER BY day) FROM price_daily WHERE symbol = 'BBB'")" "1:-3=10.25,-2=11.25,-1=99.00"
@@ -111,14 +126,14 @@ ok "REMOVE_DUMP=yes removes the verified, offsite dump; the others stay" "$(ls "
 set +e; out="$(DUMP=finlit-2026-12-22_163557.dump R check 2026-12-21T21:10:00Z)"; rc=$?; set -e
 ok "a named dump at or after the cutoff is refused" "$rc:$(echo "$out" | grep -c 'taken at or after the cutoff 2026-12-21_211000: refused')" "1:1"
 q "DELETE FROM snapshots WHERE symbol = 'AAA'" >/dev/null                                   # a second prune, after the later dump
-out="$(DUMP=finlit-2026-12-20_204417.dump R check 2026-12-22T21:10:00Z)"
+out="$(DUMP=finlit-2026-12-20_204417.dump R0 check 2026-12-22T21:10:00Z)"
 ok "a named older dump is used as named, not the newest" "$(echo "$out" | grep -c 'would use: .*/finlit-2026-12-20_204417.dump')" "1"
-out="$(DUMP=finlit-2026-12-22_163557.dump R check 2026-12-22T21:10:00Z)"
+out="$(DUMP=finlit-2026-12-22_163557.dump R0 check 2026-12-22T21:10:00Z)"
 ok "the second prune's dump names what that prune removed" "$(echo "$out" | grep -c 'would use: .*/finlit-2026-12-22_163557.dump'):$(echo "$out" | grep '^consolidated: ')" "1:consolidated: AAA"
 
 # the cutoff: no dump before it stops; a cutoff at the later dump's time still never picks it
 set +e; R check 2026-12-20T20:00:00Z >/dev/null; rc=$?; set -e
 ok "no dump before the cutoff: it stops" "$rc" "1"
-out="$(R check 2026-12-21T21:10:00Z)"
+out="$(R0 check 2026-12-21T21:10:00Z)"
 ok "with the pre-prune dump gone, the 20 Dec dump is next, never the later one" "$(echo "$out" | grep -c 'would use: .*/finlit-2026-12-20_204417.dump')" "1"
 exit $fail
