@@ -91,6 +91,65 @@ On a no-key Gold run of the bank and the 130, with 40 switched answers hand-read
 MKT-02), and a regulator or agency asked about (SEBI, RBI, AMFI…) is a soft subject when the line carries half of what is asked, three words
 at least (MFD-03). Neither changes a verdict on the 41 reads above; a GST Council line for "what did SEBI change at its board meeting" stays out.
 
+## One shared word (22 Dec 2026, OWN-AI's launch proof)
+
+"Who won the football world cup in 1966?" scored exactly ON_TOPIC on Learn lines sharing only "world" (Healthcare and Sugar growth drivers), so
+the guard served them. Three options were measured on the 41 reads: scoring 0 below the needed hits whenever the question names no subject
+(hides M6-20, a real partial); raising the line above 0.1 (hides M6-20 and CBK-17 too); and the rule taken: with no named subject, fewer than
+the needed hits and a single shared word, the line scores 0. With it the guard hides 1 of 7 good answers (T1) and lets 1 of 26 off-topic
+answers through (VCS-17), down from 3 (MAC-03 and REG-03 now hidden); the fresh 20 agree on 18 of 20.
+
+## The on-topic probe (22 Dec 2026, the coordinator's launch bar)
+
+tests/fixtures/ontopic_probe.json, guarded by tests/test_ontopic_probe.py: 207 general questions (sport, history, geography, food, films,
+people, science, trivia; "world", "India", "market", "price", "bank of the river", "share a meal", "interest in music" on purpose), each tested
+against every one of the 327 Learn lines FinLit's own path served on the 130 head-to-head prompts (the worst case), and 200 finance questions
+with a genuine answer line; then held-out sets of 50 and 50 written after the rule was tuned and never used to tune it.
+
+| | off-topic shown | finance refused |
+|---|---|---|
+| #2270 as first pushed (one shared word) | 62 of 207; held-out 22 of 50 | 22 of 200; held-out 7 of 50 |
+| finance-anchored rule, OWN-AI's real answers added | 0 of 207; held-out 0 of 50 | 3 of 200 (the same three); held-out 0 of 50 |
+
+The second fixture, tests/fixtures/ontopic_real_answers.json (OWN-AI's, 22 Dec 2026), guarded by tests/test_ontopic_real.py: 125 no-key Gold
+answers drilled with the guard off, Learn lines only, read by hand: 60 real answers ("show") and 65 off their question's subject ("hide"),
+the texts as served (Learn pieces still HTML-escaped, "F&amp;amp;O"). OWN-AI's re-score on all 1,081 drilled answers added 5 of them.
+Real site questions are short and deictic ("How far has it fallen from a high?", "Who owns these companies?"), the opposite of the probe's, so a
+rule tuned on the probe alone hid 17 real answers; the two fixtures now hold the rule between them.
+
+| on the 120 real answers | real answers hidden | off-subject shown |
+|---|---|---|
+| main before #2270 | 6 of 56 | 58 of 64 |
+| #2270 as first pushed (probe 0 of 207) | 17 newly hidden | 24 of 64 |
+| 7fa9b21 | 0 of 56 (FIS-03 shown) | 31 of 64; on all 1,081: TRD-20, REG-01, COM-41, S0257 newly hidden |
+| now (125 rows) | 0 of 60 | 32 of 65 (S0078 of the 5 added) |
+
+What the rule does when the question names no subject:
+
+* A question with a word of finance (fund, sector, SIP, profit, inflation, FII, margin...) keeps its common words (rate, market, share, price)
+  as topic: a line must share a quarter of the asked words, or two, or the question's finance word itself ("margin" for "How have margins
+  changed over five years?").
+* A question with no word of finance is decided by its own words, those neither common (_GENERIC) nor how a finance question asks (_FRAME:
+  compare, affect, expect, latest, government, spending, outlook, peer, trend...): every one in the line, or two of them, and two of the asked words in all;
+  a one-word question with no word of finance ("the capital of India", "how many states") is never answered by a line.
+* A measure asked (P/E, GDP, FII) must be in the line: an unrelated line sharing "ratio" is about something else.
+* A question that is only names needs every word, or all but one of three or more ("Sector Rotation and Sector Pulse" answered on Sector
+  Rotation).
+* HTML entities are undone before reading, twice-escaped ones too: "F&amp;amp;O" never matched F&O (TRD-20, REG-01).
+* A question about its page ("this label", "these companies", "here") passes on its own word in a line (S0257).
+* Also: "money plant" is one word (a houseplant); "flowing" is "flow" and "monthly" is "month"; an amount's unit ("₹61,084.83 Cr") is no longer
+  read as a table cell, which had hidden the FII/DII flows answer (S0213).
+
+Kept from the first rule: a name made of common words ("the United States", "State Bank") needs all of them; a short name matches its long form only up to four letters ("Fed",
+never "states" for "statements"); measures written in capitals (P/E, GDP, FIIs, IPO) are what is asked, not the subject; one thing's two names
+are one word ("foreign institutions" = FII, "foreign exchange" = forex, "crude oil" = crude); a few word forms are joined (grew/growth/grow,
+highest/high, yielded/yield, taxed/tax, Treasuries/Treasury).
+
+The 3 finance answers still refused share no word with their question ("How is the stock market doing today?" answered "The Nifty 50 closed
+at ..."; "the value of the Indian stock market" answered "Listed Indian companies are worth ..."; "Maruti Suzuki's market share in cars"
+answered "sold 41.2% of India's passenger vehicles"): a word test cannot see them without a list of synonyms, and they are named in the test so
+any change shows. On the 41 hand reads the guard hides none of the 7 good answers and shows 2 of 26 weak ones (M6-25, M6-29: their words are truly asked).
+
 ## Known limits
 
 * The on-topic check is lexical (the question's capitalised subject and its content words, on any line's first sentence): a related line can
