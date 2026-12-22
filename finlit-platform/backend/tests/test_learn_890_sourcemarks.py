@@ -87,7 +87,8 @@ def test_never_a_groups_figure_or_the_far_end_of_a_comparison_or_a_range():
     for body in ("<p>HDFC Bank and the 12 other banks earned net profit of ₹70,000 Cr in Jul–Sep 2026.</p>",
                  "<p>HDFC Bank is 30% of the group, and the banks' combined profit was ₹70,000 Cr in Jul–Sep 2026.</p>",
                  "<p>HDFC Bank's net profit was below its peak, against ₹16,800 Cr in Jul–Sep 2026.</p>",
-                 "<p>HDFC Bank's margin stayed between 3.1% and 3.4% in Jul–Sep 2026.</p>"):
+                 "<p>HDFC Bank's margin stayed between 3.1% and 3.4% in Jul–Sep 2026.</p>",
+                 "<p>HDFC Bank's revenue fell about 12% in Jul–Sep 2026.</p>"):                     # an approximation is not the filed figure
         h, n, _ = _marks(body)
         assert n == 0, body
     # "from X to Y": Y is the period's; the "from" end and a figure whose period belongs to another figure are not

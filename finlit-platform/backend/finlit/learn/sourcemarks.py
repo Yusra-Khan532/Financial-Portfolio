@@ -187,6 +187,8 @@ _NOT_STMT = re.compile(r"market value|market cap|\bworth\b|\bvalued\b|order book
 # "than ₹...", or one followed by "a year earlier"
 _COMPARED = re.compile(r"(?:\bfrom\b(?!\s+operations)[^₹%\d;]*|\bbetween\s*|\bagainst\s*(?:a\s+\w+\s+of\s*)?|\bversus\s*|\bvs\.?\s*|"
                        r"\bthan\s*(?:a\s+\w+\s+of\s*)?|\bon\s*)(?:₹\s?)?$", re.I)
+# a figure written as an approximation is not the filed figure ("fell about 12%", "over ₹1,000 Cr")
+_ROUGH = re.compile(r"\b(?:about|around|nearly|almost|roughly|approximately|some|over|above|below|under|more than|less than|close to|up to)\s*(?:₹\s?)?$", re.I)
 _EARLIER = re.compile(r"^\W{0,3}(?:a year earlier|a year ago|year-ago|the year before|earlier|before|in the same quarter of)", re.I)
 _UNIT = re.compile(r"(%|Cr|crore)$")
 _PROTECT_OPEN = re.compile(r"<(a|span|sup|sub|code)\b", re.I)
@@ -260,6 +262,8 @@ def _figure(sent: str, base: int, at: List[Tuple[int, int, bool]], where: List[T
             continue
         between = sent[max(prior):m.start()]
         if _GROUP.search(between) or _NOT_STMT.search(between) or _COMPARED.search(between) or _EARLIER.match(sent[m.end():m.end() + 40]):
+            continue
+        if _ROUGH.search(between):
             continue
         if re.search(r"\b[A-Z][A-Za-z&.-]+(?:'s|’s)(?!\w)", between):
             continue                                    # another's possessive between the company and the figure ("..., while Airtel's ...")
