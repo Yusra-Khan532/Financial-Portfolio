@@ -61,6 +61,7 @@ from . import ext_api
 from . import macro as macro_api
 from . import clienterrors as clienterrors_api
 from . import visits as visits_api
+from . import vitals as vitals_api
 from . import markets as markets_api
 from . import flows as flows_api
 from . import flows_sectors   # task #562: NSDL's fortnightly FPI flows by sector
@@ -1276,6 +1277,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(markets_api.router)
     app.include_router(clienterrors_api.router)
     app.include_router(visits_api.router)   # POST /api/visits (cookie-free page counter) and GET /api/admin/visitors (Console > Visitors)
+    app.include_router(vitals_api.router)   # task #672: POST /api/vitals (real-visitor page speed, daily counts only) and GET /api/admin/vitals (Console > Visitors)
     app.include_router(flows_api.router)
     app.include_router(flows_sectors.router)
     app.include_router(flows_api.admin)
