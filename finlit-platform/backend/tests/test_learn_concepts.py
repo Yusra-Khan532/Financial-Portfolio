@@ -10,6 +10,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+from datetime import date, timedelta
 from urllib.parse import urlparse
 
 import pytest
@@ -39,6 +40,21 @@ KEYS = {"doc_id", "path", "title", "level", "view", "eb", "sub", "meta", "bc", "
         "sections"}
 SECTION_KEYS = {"no", "key", "title", "short", "access", "layer", "lead", "body_html", "blocks", "lenses", "lens_notes", "words"}
 NO_NAMES = re.compile(r"\b(claude|anthropic|openai|chatgpt|gpt-?\d|gemini|perplexity|haiku|sonnet|opus|llama|qwen|mistral|multibagg|iris)\b", re.I)
+
+# When each concept doc's dated figures are next due (its meta "Next release"; None for rules and history with no schedule). Past that day, plus
+# GRACE to publish the new figure, the doc is stale: test_no_concept_doc_serves_figures_past_their_next_release fails until it is refreshed.
+NEXT_RELEASE = {
+    "B42": date(2027, 1, 27),    # FOMC decision (then ECB 4 Feb, RBI MPC 5 Feb 2027); the Fed's next projections 17 Mar 2027
+    "B43": date(2027, 4, 30),    # RBI Monetary Policy Report, April 2027 (the SDL spread for Oct 2026-Mar 2027)
+}
+UNSCHEDULED = {"B44", "B45", "B46", "B47"}     # rules and history: no scheduled release; their sources carry the date they were read
+GRACE = timedelta(days=14)
+# Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
+CALENDARS = {
+    "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],
+            "ECB 2027": [(2, 4), (3, 18), (4, 29), (6, 10), (7, 22), (9, 9), (10, 28), (12, 16)]},
+}
+MONTH = dict(zip("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), range(1, 13)))
 
 
 def _faq(doc):
@@ -103,3 +119,26 @@ async def test_each_question_finds_its_own_answer_first_in_learn_search(store): 
                 # the four; second for the Retail Direct question, after a Diversified Retail piece that shares "retail")
                 assert any(p["doc_id"] == doc_id and p["heading"] == q for p in top[:3]), (q, [p["piece"] for p in top])
                 assert sum(p["doc_id"] == doc_id for p in top) >= 4, (q, [p["piece"] for p in top])
+
+
+def test_no_concept_doc_serves_figures_past_their_next_release():
+    """The coordinator's staleness rule (22 Dec 2026): a dated figure is never served past its next scheduled release. Every concept doc says
+    when its figures are next due; a doc whose day has passed (plus GRACE) fails here until it is rewritten with the new release."""
+    today = date.today()
+    assert set(NEXT_RELEASE) | UNSCHEDULED == set(pack.concept_files()) and not set(NEXT_RELEASE) & UNSCHEDULED, \
+        "every concept doc is either in NEXT_RELEASE or in UNSCHEDULED"
+    for doc_id, due in NEXT_RELEASE.items():
+        assert today <= due + GRACE, f"{doc_id}: its figures were due for an update on {due:%d %b %Y}; refresh the doc and NEXT_RELEASE"
+
+
+@pytest.mark.parametrize("doc_id", sorted(CALENDARS))
+def test_a_listed_meeting_calendar_is_written_in_the_doc_and_still_has_a_coming_date(doc_id):
+    """The 2027 meeting dates are the Fed's and the ECB's published schedules; each decision day here must appear in the doc's calendar, and
+    once the last listed date has passed the schedule is spent and the doc must carry the next year's."""
+    cal = next(s["body_html"] for s in pack.doc(doc_id)["sections"] if s["key"] == "cal")
+    text = re.sub(r"<[^>]+>", " ", cal)
+    for name, days in CALENDARS[doc_id].items():
+        year = int(name.split()[-1])
+        listed = {(MONTH[m], int(d)) for d, m in re.findall(r"\d{1,2}–(\d{1,2}) ([A-Z][a-z]{2})", text)}
+        assert set(days) <= listed, (name, sorted(set(days) - listed))
+        assert date.today() <= max(date(year, m, d) for m, d in days), f"{doc_id}: every {name} meeting has passed; add the next schedule"
