@@ -38,11 +38,30 @@ Every change to what the server keeps is written here: what changed, what was re
 | `seo_facts` (migration 245): each company's compact facts record, the figures its page shows to search engines and AI crawlers (`finlit/seofacts.py`), one row per company and basis | new table; measured 1,298 bytes a row as stored (1,717 characters of JSON) for a large company on the test database, so about 8 MB for about 5,900 companies, under 0.2% of the database; filled by the nightly `score` job (at most 1,500 companies a night; it scores each company again once its score is 7 days old, so every listed company has a row within about a week) and by every full report build, and written for each company just before the `prune` job drops its stored report, in the same commit | the database (`seo_facts`); figures a visitor who is not signed in may see, each with its own date, no member data | drop the table and revert the PR: the company pages go back to reading stored reports only |
 | Rows of companies that leave the symbol list | kept (a few KB each); the page reads a row only for a company in `companies` | `seo_facts` | none needed |
 
+**13 Dec 2026, task #664** (two columns and a new small table, nothing removed or moved; created at the first deploy of this change, `worker migrate`; measured first: disk 64.7% used, database 6,024 MB, from `/api/jobs/status` at 19:36 IST):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `seo_facts.facts_hash` and `seo_facts.changed_at` (migration 247): a digest of the company's figures that do not move with the price, and when it last changed (`finlit/seofacts.py`) | two new columns, no default (added without rewriting the table); 65 bytes for the digest and 8 for the date a row, so under 1 MB for every company; the digest is filled as each record is next kept; the date stays empty until a later build brings different figures | the database (`seo_facts`); no member data | drop the two columns and revert the PR: nothing else reads them |
+| `indexnow_sent` (migration 247): each public address told to IndexNow and when (`finlit/indexnow.py`) | new table; measured 1.3 MB on the test database for the live sitemap's 11,027 addresses (13 Dec 2026), and it grows only with the sitemap | the database (`indexnow_sent`); addresses only, no member data | drop the table and revert the PR: the next run would send every address once more |
+
 **13 Dec 2026, task #678 part 3** (new Redis keys, nothing removed or moved; written from the first deploy of this change):
 
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `crawl:day:YYYY-MM-DD` (`finlit/crawlers.py`): one hash a day of crawler visits, per bot name, kind of address and answer class; no address, path or User-Agent | new keys; each expires 100 days after its last write. Measured on the test Redis: a day with every listed bot, every kind and every answer class is 264 fields, 6,216 bytes, so 100 days is at most about 0.6 MB | Redis (counts only; nothing is lost elsewhere if they are emptied) | revert the PR; the keys expire by themselves |
+
+**18 Dec 2026, task #672 part 1** (a new table, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `web_vitals` (migration 283, `finlit/vitals.py`): real-visitor page speed as daily counts only, per India day, page TYPE, phone or desktop, measure (LCP, INP, CLS, FCP, TTFB), rating and value bucket; no address, query, member id, IP address or browser string, and no single measurement is ever stored | new table; counts older than 180 days are deleted when an administrator opens the report (no job). Measured on the test database: 146 bytes a row with its indexes; a busy day (20 page types x 2 screens x 5 measures x 20 buckets = 4,000 rows) is about 0.6 MB, so 180 days stay under about 105 MB at most, and at today's traffic (one page load in five measured) a few MB | Postgres (aggregates only; nothing elsewhere depends on them) | revert the PR; `DROP TABLE web_vitals` and delete its `schema_migrations` row `283_web_vitals` only if the table must go |
+
+**18 Dec 2026, task #672 part 2** (new Redis keys, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `errs:day:YYYY-MM-DD`, `errs:info:YYYY-MM-DD`, `errs:last:YYYY-MM-DD` (`finlit/errortrack.py`): the day's errors by fingerprint (server answers of 500 or more by route, browser errors by kind and page type), with the cleaned message, the place in the code and first and last time; no address with its query, IP address, browser string, member id or e-mail address | new keys; each expires 30 days after its last write; at most 300 fingerprints a day (more fold into one "other" row). Measured on the test Redis: a full day of 300 fingerprints is 126,704 bytes, so 30 days stay under about 4 MB | Redis (counts only; nothing elsewhere depends on them) | revert the PR; the keys expire by themselves |
 
 **14 Dec 2026, task #723** (the Learn docs of the analysts' pack v44; files in the app image, no server folder touched; the doc tables are refilled by the nightly `learn-docs` job, as before):
 
@@ -77,6 +96,13 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `kpi_rule_values` (migration 324): KPI values read by rules from the tables an industry must file (first: the analytical ratios of each bank results filing: CRAR, CET1, % gross and net NPA, RoA), each with its document, page, line, column date and basis | new table; about 15 rows (a few hundred bytes each) per bank results filing, at most the kept results filings of the 41 listed banks (8 quarters each): under 5,000 rows | the database | `DROP TABLE kpi_rule_values` (the job reads the filings again) |
 | `kpi_rule_reads` (migration 324): one row a document read by a rule reader (status, what was dropped and why) | new table, a few hundred bytes a document | the database | `DROP TABLE kpi_rule_reads` (every filing would be read again) |
+
+**21 Dec 2026, task #889** (UPGRADE-PLAN.md section 3 point 5, a company's revenue by segment and geography from its results filings: two new database tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`; filled by the job `company-mix`, docs/finlit-ai/COMPANY-MIX.md)
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `company_segment_values` (migration 330, task #889): a company's revenue by segment and by geography read by rules from each results filing's segment table, one row a segment, period and document, with its share, page, line, column date and basis | new table; about 16 rows (a few hundred bytes each) per results filing of a company with segments: at most the kept results filings (about 10,000) x 16, under 200,000 rows (about 60 MB at most) | the database | `DROP TABLE company_segment_values` (the job reads the filings again) |
+| `company_segment_reads` (migration 330): one row a results filing read by the segment reader (status, blocks not read and why) | new table, a few hundred bytes a document | the database | `DROP TABLE company_segment_reads` (every filing would be read again) |
 
 **21 Dec 2026, task #907** (for #907: a period whose figures are exactly an earlier period's is served blank with its reason, `docs/DUPLICATE-PERIODS.md`; no table, no migration, nothing removed or moved, the provider's raw answers in `finedge_raw` left exactly as they are):
 
