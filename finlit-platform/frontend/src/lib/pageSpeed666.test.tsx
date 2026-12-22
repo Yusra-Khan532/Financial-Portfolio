@@ -78,26 +78,49 @@ describe("the Glossary's parts", () => {
 
 describe("the early answer is the page's own request", () => {
   const Ask = ({ use }: { use: () => unknown }) => { use(); return null; };
-  const keys = (ui: ReactNode, at = "/") => {
-    const client = new QueryClient();
-    act(() => { render(<QueryClientProvider client={client}><MemoryRouter initialEntries={[at]}>{ui}</MemoryRouter></QueryClientProvider>); });
-    return client.getQueryCache().getAll().map((q) => q.queryKey);
-  };
+  const show = (ui: ReactNode, at = "/") => { act(() => { render(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[at]}>{ui}</MemoryRouter></QueryClientProvider>); }); };
   it.each([
     ["/funds/120586", () => useFundDetail(120586)],
     ["/ipo/1913", () => useIpoRecord(1913)],
     ["/learn/sectors/chemicals", () => useLearnDoc("/learn/sectors/chemicals", "quick")],
   ] as [string, () => unknown][])("%s", (path, use) => {
-    const e = earlyAnswer(path)!;
-    expect(keys(<Ask use={use} />)).toEqual([e.queryKey]);
-    expect(get.mock.calls).toEqual([[e.path]]);
+    show(<Ask use={use} />);
+    expect(get.mock.calls).toEqual([[earlyAnswer(path)]]);
   });
   it("a Learn doc's full report, and an investor's page (its own rows, not the whole list)", () => {
-    expect(earlyAnswer("/learn/sectors/chemicals/", "?view=full")).toMatchObject({ queryKey: ["learn", "doc", "/learn/sectors/chemicals", "full"], path: "/api/learn/doc?path=%2Flearn%2Fsectors%2Fchemicals&view=full" });
-    const e = earlyAnswer("/superinvestors/rekha-jhunjhunwala")!;
-    expect(keys(<Routes><Route path="/superinvestors/:key" element={<SuperinvestorPage />} /></Routes>, "/superinvestors/rekha-jhunjhunwala")).toContainEqual(e.queryKey);
-    expect(get).toHaveBeenCalledWith("/api/superinvestors?key=rekha-jhunjhunwala");
+    expect(earlyAnswer("/learn/sectors/chemicals/", "?view=full")).toBe("/api/learn/doc?path=%2Flearn%2Fsectors%2Fchemicals&view=full");
+    show(<Routes><Route path="/superinvestors/:key" element={<SuperinvestorPage />} /></Routes>, "/superinvestors/rekha-jhunjhunwala");
+    expect(get).toHaveBeenCalledWith(earlyAnswer("/superinvestors/rekha-jhunjhunwala"));
+    expect(earlyAnswer("/superinvestors/rekha-jhunjhunwala")).toBe("/api/superinvestors?key=rekha-jhunjhunwala");
     expect(get).not.toHaveBeenCalledWith("/api/superinvestors");
+  });
+  describe("and the page takes it over", async () => {
+    const { apiGet, ApiError } = await vi.importActual<typeof import("./api")>("./api");
+    const { startEarly } = await vi.importActual<typeof import("./earlyStore")>("./earlyStore");
+    afterEach(() => vi.unstubAllGlobals());
+    it("asks once: the page's first request gets the early answer, the next one asks again", async () => {
+      const f = vi.fn(async () => new Response('{"n":1}', { status: 200 })); vi.stubGlobal("fetch", f);
+      startEarly("/api/mf/7", apiGet("/api/mf/7"));
+      expect(await apiGet("/api/mf/7")).toEqual({ n: 1 });
+      expect(f).toHaveBeenCalledTimes(1);
+      await apiGet("/api/mf/7");
+      expect(f).toHaveBeenCalledTimes(2);
+    });
+    it("a refusal reaches the page as its own, with the server's wait, and is not asked again (task #922)", async () => {
+      const f = vi.fn(async () => new Response("{}", { status: 429, headers: { "Retry-After": "60" } })); vi.stubGlobal("fetch", f);
+      startEarly("/api/mf/8", apiGet("/api/mf/8"));
+      await new Promise((r) => setTimeout(r, 0));
+      const e = await apiGet("/api/mf/8").catch((x) => x) as InstanceType<typeof ApiError>;
+      expect(e).toBeInstanceOf(ApiError);
+      expect([e.status, e.body.retryAfter]).toEqual([429, 60]);
+      expect(f).toHaveBeenCalledTimes(1);
+    });
+    it("another address, or a request with its own options, is asked as always", async () => {
+      const f = vi.fn(async () => new Response("{}", { status: 200 })); vi.stubGlobal("fetch", f);
+      startEarly("/api/mf/9", apiGet("/api/mf/9"));
+      await apiGet("/api/mf/10"); await apiGet("/api/mf/9", { cache: "reload" });
+      expect(f).toHaveBeenCalledTimes(3);
+    });
   });
   it("asks nothing for any other address", () => {
     for (const p of ["/", "/funds", "/funds/compare", "/funds/screener", "/funds/120586/similar", "/ipo", "/ipo/all", "/ipo/0", "/superinvestors", "/learn", "/learn/sectors", "/learn/fno-academy/greeks", "/stocks/TCS"]) expect(earlyAnswer(p), p).toBeNull();

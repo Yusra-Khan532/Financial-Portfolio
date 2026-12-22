@@ -6,6 +6,7 @@ import App from "./App";
 import { apiGet } from "./lib/api";
 import { filtersFromParams, listPath, summaryPath } from "./lib/deals";
 import { earlyAnswer } from "./lib/earlyData";
+import { startEarly } from "./lib/earlyStore";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { UIProvider } from "./lib/ui";
 import { AuthProvider } from "./lib/auth";
@@ -84,7 +85,7 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
   }
   // S6 (task #666): a fund, a Learn doc, an IPO and an investor's page wait for one answer before they can draw; it is asked for here too
   const early = earlyAnswer(path, window.location.search);
-  if (early) void client.prefetchQuery({ queryKey: early.queryKey, queryFn: () => apiGet(early.path), staleTime: early.staleTime });
+  if (early) startEarly(early, apiGet(early));
   // Bulk & block deals (/markets/block-bulk-deals since task #751; /news?desk=deals, /ipo?view=deals and /deals lead there): the list and the summary for the filters in the
   // address, under the keys lib/deals.ts uses
   const sp0 = new URLSearchParams(window.location.search);
