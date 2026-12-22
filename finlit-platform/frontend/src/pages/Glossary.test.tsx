@@ -107,11 +107,12 @@ describe("Glossary, as the pack draws it", () => {
     open("/glossary/company-size-bands-mega-cap-to-nano-cap");   // a renamed term keeps its old address, so links already shared still open it
     // task #660 (35-1): the term is the page's h1 (it was the h2 under an h1 "Glossary"); the h2 says what follows
     expect(screen.getByRole("heading", { level: 1, name: "Company size (Large, Mid, Small, Micro)" })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: "What it means" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Why it matters and how to use it" })).toBeTruthy();
     expect(screen.queryByRole("heading", { level: 1, name: "Glossary" })).toBeNull();
-    // task #918: the meaning is right under the name, on the first screen, and again in the term's own block; the glossary's counts are not on this page
+    // task #918: the meaning is right under the name, on the first screen; the glossary's counts are not on this page
     expect(document.querySelector(".gp-head .gp-desc")!.textContent).toMatch(/^FinLit sorts every listed company/);
-    expect(document.querySelector(".gp-row .gp-rm")!.textContent).toMatch(/^FinLit sorts every listed company/);
+    expect(screen.getAllByText(/^FinLit sorts every listed company/)).toHaveLength(1);        // said once
+    expect(document.querySelector(".gp-row .gp-topic")!.textContent).not.toBe("");
     expect(screen.getByText(/FinLit does not use mega or nano labels\./)).toBeTruthy();
     expect(document.querySelector(".gp-tile")).toBeNull();
     const at = (sel: string) => [...document.querySelectorAll("*")].indexOf(document.querySelector(sel)!);

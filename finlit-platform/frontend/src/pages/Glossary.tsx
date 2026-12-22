@@ -23,11 +23,12 @@ function Row({ t, open, onToggle, solo }: { t: Term; open: boolean; onToggle: ()
   const b = t.change === "new" ? null : badge(t), body = `gp-b-${t.id}`;
   return (
     <li className={"gp-row" + (open ? " open" : "")} id={t.id}>
-      <button type="button" className="gp-rh" aria-expanded={open} aria-controls={body} onClick={onToggle}>
+      {/* task #918: on the term's own page the header has said its name and its meaning, so the row starts with what is new, and it has nothing to fold */}
+      {solo ? <p className="gp-solo"><span className="gp-topic">{t.topic}</span>{b && <span className={"gp-badge " + t.change}>{b}</span>}</p> : <button type="button" className="gp-rh" aria-expanded={open} aria-controls={body} onClick={onToggle}>
         <span className="gp-rt"><b>{t.term}</b><span className="gp-topic">{t.topic}</span>{b && <span className={"gp-badge " + t.change}>{b}</span>}</span>
         <span className="gp-rm">{t.meaning}</span>
         <span className="gp-car" aria-hidden="true">▾</span>
-      </button>
+      </button>}
       {open && (
         <div className="gp-rb" id={body}>
           <div className="gp-two"><div><span className="gp-k">Why it matters</span><p>{t.why}</p></div><div><span className="gp-k">How to use it</span><p>{t.how}</p></div></div>
@@ -48,7 +49,7 @@ const PAGE = 50, PAGE_AZ = 25;
 export const PAGE_FW = 12;
 
 /** Task #660 (35-1): on a term's own page the term is the page's h1 (it was "Glossary", with the term in this h2); the section heading says what follows. */
-const ONE_HEAD = "What it means";
+const ONE_HEAD = "Why it matters and how to use it";   // task #918: the meaning is in the header, right under the name (this said "What it means")
 
 export function GlossaryPage() {
   const { id } = useParams();                                   // /glossary/<term>: one term on its own address (searchable and shareable)
