@@ -152,6 +152,33 @@ def years_asked(question: str) -> Optional[int]:
     return int(m.group(1)) if m.group(1).isdigit() else NUMBERS[m.group(1)]
 
 
+# What the annual report and the results filing say (B3, item 9 of B3's no-card list): COM-19 "What are the contingent liabilities, and are
+# any of them material?", COM-27 "Are there related-party transactions worth knowing about?", COM-28 "Has the auditor resigned or qualified the
+# accounts recently?". The checked article's own section, quoted word for word and re-checked on its page, plus the exchange filings of the kind
+# (an auditor's change, the half-yearly related-party disclosure). Whether something is "material" or "worth knowing" is never judged.
+DOCS = (("contingent", re.compile(r"\bcontingent liabilit\w*\b"), ("Annual report",), "contingent liabilities"),
+        ("related_parties", re.compile(r"\brelated[- ]party (?:transactions?|dealings|deals)\b|\brelated parties\b|\brpts?\b"), ("Annual report",),
+         "related-party transactions"),
+        ("auditor", re.compile(r"\bauditors?\b.*\b(?:resign\w*|qualif\w*|opinion|emphasis|changed?|quit|left|modified|adverse|disclaim\w*)\b|"
+                               r"\b(?:resign\w*|qualif\w*|modified|adverse) .*\bauditors?\b|\baudit (?:opinion|qualification|report)\b"),
+         ("Results filing", "Annual report"), "the auditor"))
+NOT_DOC = re.compile(r"\bwhy\b|\bshould\b|\bbuy\b|\bsell\b|\bsafe\b|\bgood\b|\bbad\b|\bwhat is an?\b|\bwhat are\b(?= related| contingent liabilities mean)|"
+                     r"\bmeans?\b|\bmeaning\b|\bdefin\w*\b|\brules?\b|\bregulations?\b|\bsebi\b|\bnifty\b|\bcompanies\b|\bwhich\b")
+DOC_LINES = {"auditor": ("Auditor change",), "related_parties": ("Related party",)}
+
+
+def doc_ask(question: str) -> Optional[Tuple[str, Tuple[str, ...], str]]:
+    """(section, document kinds, words) for a question about what the annual report or results filing says on contingent liabilities,
+    related-party transactions or the auditor; None otherwise. Pure: tested."""
+    q = norm(question)
+    if not q or NOT_DOC.search(q) or ELSEWHERE.search(q):
+        return None
+    for sec, rx, kinds, words in DOCS:
+        if rx.search(q):
+            return sec, kinds, words
+    return None
+
+
 def asks_page(question: str) -> Optional[str]:
     """The page card a question asks for: 'dates', 'call', 'dividends', 'range52', 'insiders' or 'holders', or None. Pure: tested."""
     q = norm(question)
@@ -159,6 +186,8 @@ def asks_page(question: str) -> Optional[str]:
         return "dates" if not NOT_DATES.search(q) and not DATES_ELSEWHERE.search(q) else None
     if q and call_topics(q):       # what was said, forward words and all; a judgement of it is not this card
         return "call" if not NOT_CALL.search(q) and not ELSEWHERE.search(q) and not MANY_CALLS.search(q) else None
+    if q and doc_ask(q):           # what the documents say: "worth knowing" or "material" is quoted around, never judged
+        return "doc"
     if not q or NOT.search(q) or ELSEWHERE.search(q):
         return None
     # the company's cash, pointed at ("its", "the company"); "my profits" are the member's own (B3's check layer, 22 Dec 2026)
@@ -559,6 +588,72 @@ def cash_lines(ratios: Dict[str, Any], fin: Dict[str, Any]) -> List[str]:
     return out
 
 
+def doc_quote_lines(doc: Optional[Dict[str, Any]], section: str, words: str) -> List[str]:
+    """The section's quotes from FinLit's checked article of the document, each found again on its cited page; never the summary line. Plainly
+    none when the document has no such point, or when FinLit has read no such document. Pure: tested."""
+    from .articles import _norm
+    if not doc:
+        return []
+    kind, filed = doc.get("kind") or "document", _day(doc.get("filed"))
+    normed = [_norm(str(t or "")) for t in doc.get("pages") or []]
+    out, seen = [], set()
+    for p in ((doc.get("article") or {}).get("sections") or {}).get(section) or []:
+        quote = " ".join(str((p or {}).get("quote") or "").split()).strip(' "“”')
+        try:
+            page = int((p or {}).get("page") or 0)
+        except (TypeError, ValueError):
+            page = 0
+        if len(quote.split()) < 4 or quote.lower() in seen or not (0 < page <= len(normed) and _norm(quote) in normed[page - 1]):
+            continue
+        seen.add(quote.lower())
+        out.append(f"- “{quote}” (page {page}) [{kind} filed {filed}]")
+        if len(out) >= MOST_QUOTES:
+            break
+    return out or [f"- The latest {kind.lower()} FinLit has read (filed {filed}) has no point on {words} checked on its page [FinLit's checked article of the {kind.lower()}]"]
+
+
+def filing_lines_of(rows: Sequence[Dict[str, Any]], section: str, years: int) -> List[str]:
+    """The company's exchange filings of the kind (an auditor's change; the related-party disclosure), newest first, or plainly none in the
+    years read. Pure: tested."""
+    what = {"auditor": "an auditor's change", "related_parties": "the related-party transactions disclosure"}[section]
+    if not rows:
+        return [f"- Exchange filings on {what}: none in the company's filings of the last {years} years FinLit holds [Exchange filings]"]
+    return [f"- {_day(r['item_date'])}: {' '.join(str(r.get('title') or '').split())[:160]} [Exchange filing]" for r in rows[:3]]
+
+
+async def doc_lines(store: Any, sym: str, section: str, kinds: Sequence[str], words: str, years: int = 2) -> List[str]:
+    """The checked article of the newest document of each kind (with its pages' text) and the exchange filings of the kind."""
+    import json
+    from datetime import timedelta
+
+    from ..calendars import today_ist
+    from ..myinvest.week import FILING_SOURCE
+
+    def js(v: Any, empty: Any) -> Any:
+        return v if isinstance(v, (dict, list)) else json.loads(v or json.dumps(empty))
+    out: List[str] = []
+    read_any = False
+    async with store.pool.acquire() as conn:
+        for kind in kinds:
+            r = await conn.fetchrow("SELECT a.link, a.filed, a.article, d.pages FROM doc_articles a JOIN document_pages d ON d.link = a.link "
+                                    "WHERE a.symbol = $1 AND a.kind = $2 AND a.status = 'ok' AND a.filed IS NOT NULL ORDER BY a.filed DESC LIMIT 1", sym, kind)
+            if r:
+                read_any = True
+                out += doc_quote_lines({"kind": kind, "filed": r["filed"].isoformat() if hasattr(r["filed"], "isoformat") else r["filed"],
+                                        "article": js(r["article"], {}), "pages": js(r["pages"], [])}, section, words)
+        if not read_any:
+            out.append(f"- FinLit has not read {' or '.join('an ' + k.lower() if k[0] in 'AEIOU' else 'a ' + k.lower() for k in kinds)} of this "
+                       f"company yet, so there is nothing to quote on {words} [FinLit's checked articles of company documents]")
+        if section in DOC_LINES:
+            today = today_ist()
+            rows = await conn.fetch("SELECT item_date, title FROM feed_items WHERE symbol = $1 AND source = $2 AND item_date BETWEEN $3 AND $4 "
+                                    "AND (line = ANY($5::text[]) OR title ILIKE $6) ORDER BY item_date DESC, id DESC LIMIT 5",
+                                    sym, FILING_SOURCE, today - timedelta(days=365 * years), today, list(DOC_LINES[section]),
+                                    "%auditor%" if section == "auditor" else "%related party%")
+            out += filing_lines_of([dict(x) for x in rows], section, years)
+    return out
+
+
 TITLES = {"dates": "its dates, from FinLit's results calendar and its exchange filings", "cash": "its profit and its cash, from its FinLit company report",
           "trend": "the trend, from its FinLit company report", "dividends": "dividends, from its FinLit company report", "range52": "its 52-week range, from FinLit's quote",
           "insiders": "insider trades, as filed with the exchange", "holders": "what institutions hold, from its shareholding pattern"}
@@ -571,7 +666,7 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: A
     kpi = asks_page_kpi(question) if kind is None else None
     if kpi is not None:
         kind = "kpi"
-    if not page_symbol or kind is None or (kind in ("dates", "call", "kpi") and store is None):
+    if not page_symbol or kind is None or (kind in ("dates", "call", "kpi", "doc") and store is None):
         return None
     names, symbols = await C.load(gw)
     if C.find(question, names, symbols, limit=1) or OTHER_NAME.search(question or ""):
@@ -591,6 +686,11 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: A
         lines, sources = call_lines(call, topics, question), ["search_documents"]
         title = (f"what management said about {topic_words(topics)} in its last earnings call FinLit has read"
                  + (f" (transcript filed {_day(call['filed'])})" if call else "") + (", in the transcript's own words, each found on its page" if call else ""))
+    elif kind == "doc":
+        section, kinds, words = doc_ask(question) or ("", (), "")
+        lines, sources = await doc_lines(store, sym, section, kinds, words), ["search_documents"]
+        title = (f"what its latest {' and '.join(k.lower() for k in kinds)} FinLit has read {'says' if len(kinds) == 1 else 'say'} on {words}, "
+                 f"in {'its' if len(kinds) == 1 else 'their'} own words, each found on its page")
     elif kind in ("trend", "cash"):
         from . import cards
         from ..snapshot import NOT_FOR_LENDERS as REPORT_LENDER_LEFT_OUT
