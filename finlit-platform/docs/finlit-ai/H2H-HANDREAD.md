@@ -99,6 +99,32 @@ the guard served them. Three options were measured on the 41 reads: scoring 0 be
 the needed hits and a single shared word, the line scores 0. With it the guard hides 1 of 7 good answers (T1) and lets 1 of 26 off-topic
 answers through (VCS-17), down from 3 (MAC-03 and REG-03 now hidden); the fresh 20 agree on 18 of 20.
 
+## The on-topic probe (22 Dec 2026, the coordinator's launch bar)
+
+tests/fixtures/ontopic_probe.json, guarded by tests/test_ontopic_probe.py: 207 general questions (sport, history, geography, food, films,
+people, science, trivia; "world", "India", "market", "price", "bank of the river", "share a meal", "interest in music" on purpose), each tested
+against every one of the 327 Learn lines FinLit's own path served on the 130 head-to-head prompts (the worst case), and 200 finance questions
+with a genuine answer line; then held-out sets of 50 and 50 written after the rule was tuned and never used to tune it.
+
+| | off-topic shown | finance refused |
+|---|---|---|
+| #2270 as first pushed (one shared word) | 62 of 207; held-out 22 of 50 | 22 of 200; held-out 7 of 50 |
+| now | 0 of 207; held-out 0 of 50 | 3 of 200 (all refused before too); held-out 0 of 50 |
+
+What changed in ontopic: with no named subject, a line must share at least one specific word (common words such as world, largest, market,
+price, value, capital, bank, share, interest, player, make, have are no evidence alone) and either every specific word asked or two of them,
+unless it carries three of the asked words and three fifths of them; a question that is only a name needs every word of it; a name made of
+common words ("the United States", "State Bank") needs all of them; a short name matches its long form only up to four letters ("Fed",
+never "states" for "statements"); measures written in capitals (P/E, GDP, FIIs, IPO) are what is asked, not the subject; one thing's two names
+are one word ("foreign institutions" = FII, "foreign exchange" = forex, "crude oil" = crude); a few word forms are joined (grew/growth/grow,
+highest/high, yielded/yield, taxed/tax, Treasuries/Treasury).
+
+The 3 finance answers still refused share no word with their question ("How is the stock market doing today?" answered "The Nifty 50 closed
+at ..."; "the value of the Indian stock market" answered "Listed Indian companies are worth ..."; "Maruti Suzuki's market share in cars"
+answered "sold 41.2% of India's passenger vehicles"): a word test cannot see them without a list of synonyms, and they are named in the test so
+any change shows. On the 41 hand reads the guard hides 1 of 7 good answers (T1) and shows 1 of 26 weak ones (M6-25, an IPO tool description for
+"recent capital goods IPOs": "IPO" and "listed" are both truly asked); the grader agrees on 17 and 18 of 20; the lead files are unchanged.
+
 ## Known limits
 
 * The on-topic check is lexical (the question's capitalised subject and its content words, on any line's first sentence): a related line can

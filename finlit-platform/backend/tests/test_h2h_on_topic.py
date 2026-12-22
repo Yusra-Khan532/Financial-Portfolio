@@ -42,7 +42,8 @@ def test_without_the_question_the_verdict_is_as_before():
 def test_a_label_sentence_is_read_with_the_sentence_it_heads():
     # M6-07, under-called before (hand-read partial): "Income." alone named nothing; with its sentence it is on the question
     q = "How did the banking industry's combined net interest income and profit grow in the latest quarter, year on year?"
-    a = INTRO + "\n- Income. Their interest earned, a bank's revenue line, was ₹6,27,938 Cr in Jul–Sep 2026, up 12.1% on a year earlier."
+    a = (INTRO + "\n- Profit. The 24 largest banks with results earned ₹1,22,534 Cr of net profit attributable to shareholders in Jul–Sep 2026, "
+         "up 22.0% on Jul–Sep 2025.")          # the real M6-07 line; "Profit." alone names one asked word, with its sentence two (profit, net)
     assert G.on_topic(q, a) >= G.ON_TOPIC
 
 

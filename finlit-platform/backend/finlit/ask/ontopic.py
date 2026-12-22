@@ -91,10 +91,34 @@ _NOT_LEAD = re.compile(r"^(?:#|\||>|q\s*[:.]\s|\(finlit learn)|\bsources?\s*:|:\
                        r"^(?:plain |short )?definitions? of\b", re.I)
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])|\s*;\s+")
 _PAST = {"sold": "sell", "bought": "buy", "grew": "grow", "rose": "rise", "fell": "fall", "paid": "pay", "won": "win", "spent": "spend",
-         "held": "hold", "cut": "cut", "raised": "rais", "lost": "los"}
+         "held": "hold", "cut": "cut", "raised": "rais", "lost": "los", "growth": "grow", "growing": "grow", "risen": "rise", "rising": "rise",
+         "returned": "return", "returning": "return", "earned": "earn", "earning": "earn", "earnings": "earn", "taxed": "tax", "banking": "bank", "highest": "high", "lowest": "low",
+         "higher": "high", "lower": "low", "yielded": "yield", "yields": "yield", "closed": "close", "traded": "trade",
+         "taxes": "tax"}
+# Measures written in capitals (P/E, GDP, FIIs) are what is asked, not who it is about: they count as topic words, never as the subject.
+_MEASURES = {"pe", "gdp", "cpi", "wpi", "eps", "roe", "roce", "nim", "npa", "casa", "ipo", "fii", "fpi", "dii", "sip", "nav", "aum", "ebitda",
+             "pat", "iip", "etf", "gst", "tds", "tcs-tax", "repo", "crr", "slr", "forex", "msci", "nps", "ppf", "elss", "reit", "invit", "f&o",
+             "ltcg", "stcg", "xirr", "cagr", "pb", "ev"}
+# The off-topic probe (22 Dec 2026, 207 general questions against every Learn line FinLit's own path served): with no named subject, these words
+# matched finance lines by chance ("the world's largest ocean", "the capital of India", "the value of pi", "players in a football team"). Alone they
+# are no evidence that a line is on the question; a line needs one other shared word.
+_GENERIC = {"world", "largest", "biggest", "smallest", "most", "best", "highest", "lowest", "longest", "tallest", "deepest", "oldest", "fastest",
+            "richest", "many", "much", "record", "value", "price", "rate", "grow", "share", "company", "market", "year", "change", "time", "today",
+            "current", "new", "high", "low", "first", "last", "number", "people", "country", "state", "city", "place", "way", "make", "made", "work",
+            "use", "good", "top", "big", "small", "long", "old", "total", "average", "level", "part", "capital", "interest", "bank", "money",
+            "plant", "team", "player", "score", "game", "point", "line", "table", "book", "order", "home", "house", "food", "water",
+            "light", "start", "end", "set", "run", "life", "family", "child", "school", "health", "data", "list",
+            "history", "story", "art", "music", "film", "cost", "pay", "buy", "sell", "rise", "fall", "win", "hold", "earn", "return", "doing",
+            "learn", "care", "plan", "free", "cooler", "summer", "winter", "day", "month", "week", "hour", "real", "true", "kind", "type",
+            "unit", "size", "weight", "trade", "area", "building", "develop", "has", "have", "had", "does", "did", "get", "got", "give",
+            "take", "show", "tell", "know", "need", "want", "go", "come", "see", "look", "find", "keep", "calculate", "calculation",
+            "compute", "mean", "define", "explain", "balance"}
 _NOT_SUBJECT = {"india", "indian", "i"}
 _GENERIC_SUBJECT = {"bank", "banks", "life", "insurance", "financ", "finance", "fund", "funds", "group", "ltd", "limited", "industri", "industries",
-                    "motor", "motors", "company", "corporation", "corp", "services", "servic"}
+                    "motor", "motors", "company", "corporation", "corp", "services", "servic",
+                    # capitalised words that name no one on their own ("the President of the United States" is not "states" in a line)
+                    "state", "united", "national", "president", "prime", "minister", "world", "new", "south", "north", "east", "west",
+                    "great", "republic", "kingdom", "city", "union", "central", "general", "international", "global"}
 
 
 # A flattened table read as a sentence ("Nil tax up to ₹12 lakh New regime, after rebate Top slab 30% Above ₹24 lakh"): a figure then a capitalised
@@ -123,15 +147,24 @@ def _assumes_a_name(question: str, lead: str) -> bool:
     return False
 
 
+_SAME = [(re.compile(r"\bforeign (?:portfolio |institutional )?(?:investors?|institutions?)\b|\bforeign institutional\b"), " fii "),
+         (re.compile(r"\bdomestic (?:institutional )?(?:investors?|institutions?)\b|\bdomestic institutional\b"), " dii "),
+         (re.compile(r"\bforeign exchange\b"), " forex "), (re.compile(r"\bcrude oil\b"), " crude ")]
+
+
 def _words(text: str) -> set:
     """The text's content words as written (singular, past forms of common verbs mapped), not stemmed: a stem joins words that mean different
     things ("funded" and "Mutual Fund" both stem to "fund")."""
     keep = content(text)
     out = set()
-    for w in re.findall(r"[a-z0-9]+(?:[&.-][a-z0-9]+)*", (text or "").lower().replace("'s", "")):
+    low = re.sub(r"\bp\s*/\s*e\b", "pe", re.sub(r"\bp\s*/\s*b\b", "pb", (text or "").lower()))
+    for long_, short in _SAME:          # one thing, two names: "foreign institutions" is FIIs, "foreign exchange" is forex
+        low = long_.sub(short, low)
+    keep = keep | content(low)
+    for w in re.findall(r"[a-z0-9]+(?:[&.-][a-z0-9]+)*", low.replace("'s", "")):
         if keep & content(w):
             w = _PAST.get(w, w)
-            out.add(w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w)
+            out.add(w[:-3] + "y" if len(w) > 4 and w.endswith("ies") else w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w)
     return out
 
 
@@ -139,10 +172,11 @@ def subject_of(question: str) -> set:
     """The question's subject words: the ones written with a capital (a company, index, scheme, agency or named concept), not the sentence's
     first word and not "India". Pure: tested."""
     out = set()
-    for i, w in enumerate(re.findall(r"[A-Za-z][\w'&.-]*", question or "")):
+    question = re.sub(r"\b[Pp]\s*/\s*([EeBb])\b", lambda m: "P" + m.group(1).upper(), question or "")   # "P/E" is one measure, not "P" and "E"
+    for i, w in enumerate(re.findall(r"[A-Za-z][\w'&.-]*", question)):
         if i and (w[0].isupper() or any(c.isupper() for c in w[1:])):
             out |= _words(w)
-    return out - _NOT_SUBJECT
+    return {w for w in out if len(w) > 1} - _NOT_SUBJECT - _MEASURES
 
 
 def direct_of(question: str, first: str) -> float:
@@ -160,18 +194,30 @@ def _score(question: str, text: str, named: str = "", context: str = "") -> floa
     counts, "Fed" for "Federal") and enough of what it asks (a quarter of the other content words, one at least); a figure lifts it to 0.8."""
     said = _words(text)
     subject = subject_of(question) | (_words(named) if named and _DEICTIC.search(question) else set())
-    distinct = subject - _GENERIC_SUBJECT or subject
+    distinct = subject - _GENERIC_SUBJECT
+    if subject and not distinct and not subject <= _words(text) | _words(context):
+        return 0.0            # a name of common words only ("the United States", "State Bank"): all of them, never one ("states" in a line)
+    distinct = distinct or subject
     around = said | _words(context)
     topic = _words(question) - subject - _NOT_SUBJECT
     hits = len(topic & said)
     share = hits / len(topic) if topic else 1.0
     soft = bool(distinct) and distinct <= _AGENCIES and share >= 0.5 and hits >= 3      # "SEBI's fund categories": a line naming the categories need not name SEBI
-    if distinct and not soft and not any(w in around or (len(w) >= 3 and any(x.startswith(w) for x in said)) for w in distinct):
+    # a short name matches its long form ("Fed" for "Federal"); a longer word must match whole ("states" is not "statements")
+    if distinct and not soft and not any(w in around or (3 <= len(w) <= 4 and any(x.startswith(w) for x in said)) for w in distinct):
         return 0.0
-    if not topic:
-        return 0.8 if re.search(r"\d", text) else 0.6
-    if hits < max(1, -(-len(topic) // 4)):
-        if not subject and hits < 2:      # nothing named to anchor it, one shared word: chance ("world" for "the football world cup in 1966")
+    if not topic:         # the question is a name and nothing else ("What was the Industrial Revolution?"): every word of it, never one
+        if not distinct <= around:
             return 0.0
+        return 0.8 if re.search(r"\d", text) else 0.6
+    if not subject:       # nothing named to anchor it: chance must not pass (the off-topic probe, 22 Dec 2026)
+        shared = topic & said
+        specific = shared - _GENERIC
+        # every specific word asked, or two of them ("inflation" for "inflation rate"; never "rain" for "what causes rain")
+        enough = len(specific) >= 2 or (topic - _GENERIC) <= shared
+        wide = len(shared) >= 3 and len(shared) / len(topic) >= 0.6            # "the world's largest bank by market value", all of it
+        if not ((specific and enough) or wide):
+            return 0.0
+    if hits < max(1, -(-len(topic) // 4)):
         return 0.5 * share
     return max(share, 0.8 if re.search(r"\d", text) else 0.0)
