@@ -38,7 +38,7 @@ function critical(html, path) {
   const r = plan?.routes.find((x) => new RegExp(x.path).test(path));
   const whole = `<link rel="stylesheet" crossorigin href="${plan?.full}">`;
   if (!r || html.split(whole).length !== 2) return html;
-  return html.replace(whole, `<link rel="stylesheet" crossorigin href="${r.sheet}"><link rel="stylesheet" crossorigin href="${plan.full}" media="print" data-css-later><script src="${plan.later}" async></script>`);
+  return html.replace(whole, `<link rel="stylesheet" crossorigin href="${r.sheet}"><link rel="stylesheet" crossorigin data-href="${plan.full}" media="print" data-css-later><script src="${plan.later}" async></script>`);
 }
 // the live page's crawler text (the root's content) and head lines, put into this build's shell
 function page(path) {

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a build script (plain JavaScript, no types)
-import { ENTRY_MODULES, ROUTES, codeIndex, critical, needs, present } from "../scripts/critical-css.mjs";
+import { ENTRY_MODULES, LATER, ROUTES, codeIndex, critical, needs, present } from "../scripts/critical-css.mjs";
 
 const read = (p: string) => readFileSync(resolve(__dirname, "..", p), "utf8");
 
@@ -64,5 +64,28 @@ describe("the pages that have their own sheet", () => {
     const docker = read("../Dockerfile");
     expect(docker.indexOf("node scripts/critical-css.mjs dist")).toBeGreaterThan(docker.indexOf("vite build"));
     expect(docker.indexOf("node scripts/critical-css.mjs dist")).toBeLessThan(docker.indexOf("node scripts/precompress.mjs dist/assets"));
+  });
+});
+
+describe("css-later.js: the whole sheet waits for the page", () => {
+  const run = (readyState: string) => {
+    const on: Record<string, () => void> = {}, link = { href: "", media: "print", onload: () => undefined as void, getAttribute: () => "/assets/frontend-a1.css" };
+    const timers: number[] = [];
+    new Function("document", "addEventListener", "removeEventListener", "setTimeout", LATER)(
+      { readyState, querySelectorAll: () => [link] }, (e: string, f: () => void) => { on[e] = f; }, () => undefined, (_f: () => void, ms: number) => { timers.push(ms); });
+    return { on, link, timers };
+  };
+  it("asks for it after the load, not beside the main script (that made the home page 0.3 s later than with one sheet, 22 Dec 2026), and turns it on when it is in", () => {
+    const { on, link, timers } = run("loading");
+    expect(link.href).toBe("");
+    expect(timers).toEqual([8000]);
+    on.load();
+    expect([link.href, link.media]).toEqual(["/assets/frontend-a1.css", "print"]);
+    link.onload();
+    expect(link.media).toBe("all");
+  });
+  it("asks at once at the visitor's first touch, or when the page had loaded already", () => {
+    for (const e of ["pointerdown", "touchstart", "keydown", "wheel"]) { const r = run("interactive"); r.on[e](); expect(r.link.href, e).toBe("/assets/frontend-a1.css"); }
+    expect(run("complete").link.href).toBe("/assets/frontend-a1.css");
   });
 });

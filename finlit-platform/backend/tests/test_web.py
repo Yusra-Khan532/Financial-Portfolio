@@ -115,7 +115,8 @@ async def test_a_page_with_its_own_first_sheet_links_it_then_the_whole_sheet_aft
     for path, sheet in (("/", "critical-home-c3"), ("/stocks/TCS", "critical-company-d4")):
         html = (await site.get(path)).text
         own, whole = html.index(f'<link rel="stylesheet" crossorigin href="/assets/{sheet}.css">'), html.index(
-            '<link rel="stylesheet" crossorigin href="/assets/frontend-a1.css" media="print" data-css-later>')
+            '<link rel="stylesheet" crossorigin data-href="/assets/frontend-a1.css" media="print" data-css-later>')
+        assert ' href="/assets/frontend-a1.css"' not in html   # not fetched beside the main script: css-later.js asks for it after the load
         assert own < whole < html.index('<script src="/assets/css-later-b2.js" async></script>')
         assert html.count("frontend-a1.css") == 1
     for path in ("/screener", "/stocks/TCS/extra", "/glossary/pe-ratio"):        # every other page: the whole sheet, as before

@@ -1,7 +1,7 @@
 // S6 (task #666): a page's own first style sheet, cut from the site's one sheet. Every page waited for the whole sheet before it could draw: 823 KB
 // (118 KB compressed), of which the home page uses 12% and the company page 10% (Chrome's coverage, 18 Dec 2026). For the pages in ROUTES this writes
 // a smaller sheet with the rules that page's own code can need, in the sheet's own order. The website (backend/finlit/web.py critical_shell) sends
-// that sheet first and the whole sheet right after it, so:
+// that sheet first, and the whole sheet in the place right after it once the page has loaded (LATER below), so:
 //   * the page draws as soon as its own sheet has arrived;
 //   * once the whole sheet is in, every rule wins exactly where it won before: the page's sheet holds a copy of some of the whole sheet's rules in
 //     the same order, and the whole sheet comes after it, so for every element and property the last rule of the highest weight is the whole sheet's
@@ -81,6 +81,27 @@ export function critical(css, index) {
   return { text: root.toString(), kept, dropped };
 }
 
+/** css-later.js: fetches the whole sheet once the page has loaded, or at the visitor's first touch, click, key or wheel, or after 8 s if something keeps
+ *  the page loading; then turns it on. Until 22 Dec 2026 it was fetched beside the main script, on the same line: the script came 0.8 s later on a
+ *  phone and the page with it. An outside file, so the site's CSP needs no inline script. */
+export const LATER = `(function () {
+  var done = false, signs = ["pointerdown", "touchstart", "keydown", "wheel"];
+  function go() {
+    if (done) return;
+    done = true;
+    signs.forEach(function (e) { removeEventListener(e, go, true); });
+    document.querySelectorAll("link[data-css-later]").forEach(function (l) {
+      l.onload = function () { l.media = "all"; };
+      l.href = l.getAttribute("data-href");
+    });
+  }
+  if (document.readyState === "complete") return go();
+  addEventListener("load", go);
+  signs.forEach(function (e) { addEventListener(e, go, { capture: true, passive: true }); });
+  setTimeout(go, 8000);
+})();
+`;
+
 const hash = (s) => createHash("sha256").update(s).digest("hex").slice(0, 10);
 
 function main(dist) {
@@ -123,8 +144,7 @@ function main(dist) {
     out.routes.push({ name: r.name, path: r.path, sheet: `/${file}` });
     console.log(`critical-css: ${r.name}: ${kept} of ${kept + dropped} rules, ${Math.round(text.length / 1024)} KB of ${Math.round(css.length / 1024)} KB`);
   }
-  // the whole sheet arrives without holding the page (media="print"), then this turns it on; an outside file, so the site's CSP needs no inline script
-  const later = 'document.querySelectorAll("link[data-css-later]").forEach(function(l){l.media="all"});\n';
+  const later = LATER;
   const laterFile = `assets/css-later-${hash(later)}.js`;
   writeFileSync(join(dist, laterFile), later);
   out.later = `/${laterFile}`;

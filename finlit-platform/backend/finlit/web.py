@@ -144,8 +144,9 @@ def critical_plan(root: Path) -> Optional[dict]:
 
 
 def critical_shell(html: str, plan: Optional[dict], path: str) -> str:
-    """S6 (task #666): on a page with its own first sheet, the page links that sheet, then the whole sheet without holding the first paint
-    (media="print", turned on by css-later.js the moment it runs). The whole sheet comes after the page's own, so once it is in every rule wins
+    """S6 (task #666): on a page with its own first sheet, the page links that sheet, then the place of the whole sheet, which
+    css-later.js fetches once the page has loaded (or at the visitor's first touch, click, key or wheel): fetched beside the site's main script it took
+    the script's share of a phone's line, and the page itself came 0.8 s later (22 Dec 2026). The whole sheet comes after the page's own, so once it is in every rule wins
     exactly where it did before (scripts/critical-css.mjs says why). Any other page, or a shell that does not link the whole sheet as the build
     wrote it, is sent unchanged."""
     if not plan:
@@ -155,7 +156,7 @@ def critical_shell(html: str, plan: Optional[dict], path: str) -> str:
     if sheet is None or html.count(whole) != 1:
         return html
     return html.replace(whole, f'<link rel="stylesheet" crossorigin href="{sheet}">'
-                               f'<link rel="stylesheet" crossorigin href="{plan["full"]}" media="print" data-css-later>'
+                               f'<link rel="stylesheet" crossorigin data-href="{plan["full"]}" media="print" data-css-later>'
                                f'<script src="{plan["later"]}" async></script>', 1)
 
 
