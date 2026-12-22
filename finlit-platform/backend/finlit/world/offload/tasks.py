@@ -540,7 +540,7 @@ TASKS: Dict[str, OffloadTask] = {t.name: t for t in (
 # their own modules, so plain dict insertion would follow whichever module a process imported first (importing analog_tasks first runs this
 # file's imports below while analog_tasks is half-loaded, so own-writer lands before analog-stats). register() keeps one fixed order instead;
 # a task not in ORDER goes after these, in the order it was added.
-ORDER: Tuple[str, ...] = (betas.TASK, factors.TASK, "analog-stats", "own-writer", "deep-writer")
+ORDER: Tuple[str, ...] = (betas.TASK, factors.TASK, "analog-stats", "own-writer", "deep-writer", "own-embed-learn")
 
 
 def register(task: OffloadTask) -> OffloadTask:
@@ -564,3 +564,8 @@ from . import writer_tasks as _ow  # noqa: E402,F401
 
 # Task #862 (FinLit AI plan A3-auto): the deep reports' prose (deep-writer), dispatched weekly by its own job (deep-auto, Saturday evening).
 from . import deep_writer_tasks as _dw  # noqa: E402,F401
+
+# Task #899 (the coordinator, 22 Dec 2026): FinLit's own vectors for the free Learn pieces (own-embed-learn), dispatched by offload-dispatch; the
+# server's own-embed job leaves those pieces to it only while its results are inside their promise and at most one run's pieces wait
+# (embed_tasks.server_job_plan).
+from . import embed_tasks as _oe  # noqa: E402,F401
