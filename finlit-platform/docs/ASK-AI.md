@@ -114,6 +114,12 @@ missed, the most missed first, graded like the bank's test set. `GET /api/admin/
 documents most missed questions should have answered) and how many missed questions no document answers. The answer ladder (task #771) counts its
 unanswered questions with `learning.note_unanswered` once it lands.
 
+Task #842 (FinLit AI A9 and A10, part 2): two more tools, listed with the company tools after `get_unlisted_company`:
+- **`get_insider_trades`** (`finlit/ask/insider.py`) reads `/api/insider/{symbol}`: a company's insider trades (SEBI Form C) and large-holding changes (Regulation 29) as filed, each with its filing link, described and never read as a signal.
+- **`get_official_monthly_data`** (`finlit/ask/altdata.py`) reads `/api/alt-data` and `/api/alt-data/industry/{doc_id}`: GST collections, vehicle registrations and fund flows by month with their official links, by topic or by Learn doc. It says why UPI is not held.
+
+The pinned tool-list hashes (`TOOLS_SHA256`, `OPEN_SHA256`) were updated for this, with the reason beside each.
+
 ## Speed
 
 - Instant listed answers first; the model is used only for the rest.
