@@ -21,6 +21,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
 from .report_format import day_text
 from . import datastory, seo_md, seo_pages
@@ -87,7 +88,7 @@ PUBLIC: Dict[str, Page] = {
                      "Discover", "Companies grouped by what they are building: the theme their newest investor presentation talks about most, the stage their own words show, recent exchange filings, NSE sectors and industries, Sector Rotation and Sector Pulse. A keyword mention by itself is not proof of a material business. Information only, not investment advice.", "Discover"),
     "superinvestors": Page("Superinvestor Portfolios: Named Investors' Stocks | FinLit", "See what named investors own in listed Indian companies: every stake of 1% or more from company filings, its value today, sector split and the year's changes.",
                            "Superinvestor portfolios", "What named investors own, from the companies' own shareholding filings: every public shareholder named with 1% or more in at least two listed companies, with the value of each stake today and what changed over the year. Information only, not investment advice.", "Superinvestor portfolios"),
-    "screener": Page("Stock Screener India: Filter Stocks by Ratio | FinLit", "Screen listed Indian stocks by more than 170 ratios and scores, save your screens and see why each company passes. Free to start.", "Stock screener for Indian stocks", "Filter every listed Indian company by ratios, growth, size and score.", "Stock screener"),
+    "screener": Page("Stock Screener India: Filter Stocks by Ratio | FinLit", "Screen listed Indian stocks with {} filters in {} groups, save your screens and see why each company passes. Free to start.".format(*visitor_count()), "Stock screener for Indian stocks", "Filter every listed Indian company by ratios, growth, size and score.", "Stock screener"),
     "compare": Page("Compare Stocks India: Side-by-Side Analysis | FinLit", "Compare listed Indian companies side by side on financials, ratios, growth and FinLit scores to see how they differ.", "Compare stocks", "Put two or more listed Indian companies side by side.", "Compare stocks"),
     "prism": Page("FinLit Prism: Financial Health Rating for Stocks | FinLit", "FinLit Prism rates a company's financial health in four parts from its filings, with the working shown. Information only, not advice.", "FinLit Prism", "A four-part financial health rating for listed companies, from their filings.", "FinLit Prism"),
     "sip-calculator": Page("SIP Calculator: Plan SIP Returns and Step-Up SIPs | FinLit", "Work out what a monthly SIP could grow to, with step-ups, a goal and inflation. A free calculator with clear working. Not a forecast.", "SIP calculator", "Estimate what a monthly SIP could grow to under the rate and years you enter.", "SIP calculator"),
@@ -276,6 +277,7 @@ KEEP_QUERY: Dict[str, str] = {
     "discover/themes": "/discover",
     # task #665 part 5 (search plan Phase 2): the DCF calculator's address says what it is; /dcf, its links and its ?sym= copies open /dcf-calculator
     "dcf": "/dcf-calculator",
+    "index.html": "/",        # the app's shell by its file name: the home page without its head, so a copy with no canonical (task #915's survey)
 }
 
 
@@ -1012,6 +1014,7 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
     asof = say_day(_day(f.get("priceAsOf")))
     basis = "consolidated" if f.get("statement") == "consolidated" else "standalone"
     fy = f.get("fundamentalsAsOf") or ""
+    ratios_day = say_day(_day(f.get("ratiosAsOf")))
     parts = []
     if "debt_to_equity" in m and not f.get("isBank"):
         parts.append(f"a debt to equity ratio of {m['debt_to_equity']['v']:.2f}")
@@ -1023,7 +1026,9 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
         parts.append(f"an operating margin of {m['operating_margin']['v']:.1f}%")
     answer = []
     if parts:
-        answer.append(f"Over the last twelve months {short} reported " + (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + f" ({basis} figures to {fy}).".replace(" to )", ")"))
+        # task #663: figures from the score row (seofacts.from_score) say the day they were worked out: the row does not name each ratio's period
+        said = f"In FinLit's figures of {ratios_day}, {short} had " if ratios_day else f"Over the last twelve months {short} reported "
+        answer.append(said + (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + f" ({basis} figures to {fy}).".replace(" to )", ")"))
     if "sales_cagr" in m and "profit_cagr" in m:
         answer.append(f"Over five years its sales grew {m['sales_cagr']['v']:.1f}% a year and its net profit {m['profit_cagr']['v']:.1f}% a year.")
     if answer:
@@ -1033,11 +1038,11 @@ def company_answers(name: str, f: Dict[str, Any]) -> Dict[str, Any]:
     qa = []
     if "debt_to_equity" in m and not f.get("isBank"):
         de = m["debt_to_equity"]["v"]
-        qa.append((f"Is {short} debt free?", f"{of} debt to equity ratio was {de:.2f} over the last twelve months: " + ("its borrowings were nil or close to nil against shareholders' equity." if de < 0.005 else f"its borrowings were {de:.2f} times shareholders' equity.")))
+        qa.append((f"Is {short} debt free?", f"{of} debt to equity ratio was {de:.2f} " + (f"in FinLit's figures of {ratios_day}" if ratios_day else "over the last twelve months") + ": " + ("its borrowings were nil or close to nil against shareholders' equity." if de < 0.005 else f"its borrowings were {de:.2f} times shareholders' equity.")))
     if "dividend_yield" in m:
         dv = f.get("dividend") or {}
         tail = f" For {dv['fy']} it declared ₹{dv['dps']:.2f} per share in dividends." if dv else ""
-        qa.append((f"What is {of} dividend yield?", f"{of} dividend yield was {m['dividend_yield']['v']:.2f}% over the last twelve months, at the {asof} share price.{tail}"))
+        qa.append((f"What is {of} dividend yield?", f"{of} dividend yield was {m['dividend_yield']['v']:.2f}% over the last twelve months, at the {ratios_day or asof} share price.{tail}"))
     if "pe" in m:
         qa.append((f"What is {of} P/E ratio?", f"{of} price to earnings ratio was {m['pe']['v']:.2f} {'on the earnings of the last twelve months' if m['pe']['p'] == 'TTM' else 'as of ' + _period(m['pe']['p'])}: the share price was {m['pe']['v']:.2f} times its earnings per share."))
     if "market_cap" in m:
@@ -1100,7 +1105,7 @@ def _company_lead(name: str, sym: str, f: Dict[str, Any], group: Optional[Dict[s
     if nxt:
         links.append("/results")
     if qs or nxt:
-        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + " a year earlier (" + str(qd["before"]) + "). These are " + basis + " figures from its quarterly filings.") if qs else ""
+        line = ("In the quarter to " + str(qd["now"]) + ", " + " and ".join(qs) + (" a year earlier (" + str(qd["before"]) + ")" if qd.get("before") else "") + ". These are " + basis + " figures from its quarterly filings.") if qs else ""
         h.append(f"<h2>{_e(short)} latest quarterly results</h2>" + (f"<p>{_e(line)}</p>" if line else "") + (f"<p>{nxt_line}</p>" if nxt_line else ""))
 
     # 4. five years in sentences
@@ -1160,6 +1165,9 @@ DESC_MAX_COMPANY = 155
 def render_company(base: str, symbol: str, name: str, sector: Optional[str], facts: Optional[Dict[str, Any]] = None, group: Optional[Dict[str, str]] = None) -> Rendered:
     sym = symbol.upper()
     f = facts or {}
+    missing = str(f.get("missing") or "")      # task #663: no figures at all, and why (seofacts.why_none)
+    if missing:
+        f = {}
     short = short_name(name)
     m = f.get("metrics") or {}
     # task #631 DC1: the figures are dated by the quote they come from (its own day); the report's build day was used first, so a price
@@ -1189,7 +1197,16 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
         nums.append(f"ROE {m['roe']['v']:.1f}%")
     if "debt_to_equity" in m and not f.get("isBank"):
         nums.append(f"debt to equity {m['debt_to_equity']['v']:.2f}")
-    if nums:
+    if nums and f.get("ratiosAsOf"):
+        # task #663: the score row's figures have two days (the listing's price, the day the ratios were worked out): each group names its own
+        cap = nums[:1] if "market_cap" in m and m["market_cap"]["p"] == "Today" else []
+        groups = [(cap, price_day), (nums[len(cap):], _day(f["ratiosAsOf"]))]
+        while True:
+            desc = f"{short} ({own}): " + ", ".join(", ".join(g) + f" ({say_day(d)})" for g, d in groups if g) + ". Key figures from its filings, each dated."
+            if len(desc) <= DESC_MAX_COMPANY or not groups[1][0]:
+                break
+            groups[1][0].pop()
+    elif nums:
         nse = own
         desc = f"{short} ({nse}): " + ", ".join(nums) + (f" ({say_day(price_day)})" if price_day else "") + ". Results, five-year growth, owners and peers, described from filings."
         while len(desc) > DESC_MAX_COMPANY and len(nums) > 1:   # the last figure goes first
@@ -1216,8 +1233,11 @@ def render_company(base: str, symbol: str, name: str, sector: Optional[str], fac
     ld = [_crumbs(base, [("Research", "/research"), (short, f"/stocks/{sym}")]), page]
     lead, _, links = _company_lead(name, sym, f, group) if f else ("", [], [])
     intro = f"{f.get('legal') or name} ({codes}) is a listed Indian company{where}" + (f", part of {f['macro']}" if f.get("macro") and f.get("macro") != ind else "") + "."
-    intro += f" Below are {possessive(short)} share price, key financials, latest results, five-year growth, owners and peers, from its filings and exchange prices." if lead else \
+    intro += (f" Below are {possessive(short)} key figures, each with its date, from its filings and exchange prices." if f.get("ratiosAsOf") else
+              f" Below are {possessive(short)} share price, key financials, latest results, five-year growth, owners and peers, from its filings and exchange prices.") if lead else \
              " FinLit describes its financial health from its filings and prices: statements, ratios, growth, peers, ownership and filings."
+    if missing:
+        intro += f" No figures are shown for {short} yet: {missing}"
     body = _body(f"{short} share price, financials and results" if lead else f"{name} ({sym}) share analysis", [intro] if lead else [intro, DISCLAIMER], NAV, f"stocks/{sym}",
                  lead=lead, lead_links=tuple(links))
     return Rendered(200, _head(base, f"stocks/{sym}", title, desc, True, ld, "article"), body, "index", title)
