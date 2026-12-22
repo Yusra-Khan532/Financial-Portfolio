@@ -27,7 +27,7 @@ from fastapi.responses import JSONResponse, Response
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from . import scorelive
+from . import botlane, scorelive   # botlane (#899): a crawler's builds go to the low queue
 from . import alertapi, commodities, feedback, indices, intraday, leadership_api, notify, ownership_insights, premium, prism
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
@@ -300,6 +300,22 @@ def _universe_body(rows, isins, nse, cls, stored, prism_read, lead, scored, leve
     return body, etag, gz
 
 
+async def single_flight(flights: dict, key: str, start):
+    """One build per key at a time: a caller that arrives while one runs waits for it instead of starting another. `start` makes the coroutine.
+    22 Dec 2026 (memory headroom): the entry is dropped the moment the build ends (success or failure), so the process does not keep its result:
+    the screener universe's whole list (about 5 MB of JSON per level) stayed in memory for ever, though Redis keeps the copy that serves.
+    Callers already waiting hold their own reference; a cancelled caller never cancels the shared build (shield). Tested: tests/test_universe_flight.py."""
+    flight = flights.get(key)
+    if flight is None or flight.done():
+        flight = flights[key] = asyncio.ensure_future(start())
+
+        def release(f, key=key):
+            if flights.get(key) is f:
+                flights.pop(key, None)
+        flight.add_done_callback(release)
+    return await asyncio.shield(flight)
+
+
 def create_app(settings: Optional[Settings] = None, store: Optional[Store] = None) -> FastAPI:
     settings = settings or get_settings()
     problems = settings.validate()
@@ -311,10 +327,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     async def build_universe(level: str):
         """Build the screener list for one access level and keep it in Redis: fresh for UNIVERSE_FRESH_S, kept UNIVERSE_KEEP_S (see `universe`).
         One build per level at a time in this process: a caller that arrives while one runs waits for it instead of starting another."""
-        flight = universe_flights.get(level)
-        if flight is None or flight.done():
-            flight = universe_flights[level] = asyncio.ensure_future(_build_universe(level))
-        return await asyncio.shield(flight)
+        return await single_flight(universe_flights, level, lambda: _build_universe(level))   # the finished build is not kept (22 Dec 2026)
 
     async def _build_universe(level: str):
         rows = await app.state.store.screener_rows()
@@ -632,6 +645,11 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                     return await after_wait(request, symbol, statement, name, "rejected")
             except Exception:   # nosec B110 - Redis trouble: the normal build path below
                 pass
+            if botlane.current() is not None:
+                # #899: a crawler's ask is queued on the low pre-warm queue (Store.enqueue) and answered at once: no "pending" mark (a visitor who
+                # comes next is not left waiting on it), no wait for the build, and its builds never stand the bulk jobs aside.
+                await store.enqueue(symbol, statement)
+                return await queued_reply(symbol, statement)
             # Each new stock costs ~21 upstream calls: capped in total (task #916: no per-visitor hourly limit).
             # Already being prepared: the page asks every few seconds while it waits, and those asks must not use up the visitor's allowance.
             pending = f"pending:{symbol.upper()}:{statement}"
@@ -913,18 +931,23 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 made = datetime.fromisoformat(str((meta.get("meta") or {}).get("generatedAt")).replace("Z", "+00:00"))
                 age = (datetime.now(made.tzinfo) - made).total_seconds()
                 # A first-paint report whose remaining parts never arrived (the worker restarted, the provider failed) is completed: queued again after 2 minutes, at most every 10.
-                if (meta.get("meta") or {}).get("partial") and age > 120 and await app.state.store.redis.set(f"complete:{symbol}:{statement}", 1, nx=True, ex=600):
+                # #899: a crawler's refresh goes to the low queue (Store.enqueue) under its own keys (botlane.key), so it never holds back a visitor's.
+                if (meta.get("meta") or {}).get("partial") and age > 120 and await app.state.store.redis.set(botlane.key(f"complete:{symbol}:{statement}"), 1, nx=True, ex=600):
                     await app.state.store.enqueue(symbol, statement)
-                elif age > 24 * 3600 and await app.state.store.redis.set(f"refresh:{symbol}:{statement}", 1, nx=True, ex=3600):
+                elif age > 24 * 3600 and await app.state.store.redis.set(botlane.key(f"refresh:{symbol}:{statement}"), 1, nx=True, ex=3600):
                     await app.state.store.enqueue_refresh(symbol, statement)   # task #916: the refresh lane, behind every visitor who waits
                 elif age > 600 and await scorelive.report_behind_filing(app.state.store, symbol, statement, made) \
-                        and await app.state.store.redis.set(f"refresh:{symbol}:{statement}", 1, nx=True, ex=600):
+                        and await app.state.store.redis.set(botlane.key(f"refresh:{symbol}:{statement}"), 1, nx=True, ex=600):
                     await app.state.store.enqueue_refresh(symbol, statement)   # a result was declared that this report does not hold: rebuilt now, not at night
             except Exception:   # nosec B110
                 pass
             return False
-        store, key = app.state.store, f"repair:{symbol}:{statement}"
+        store, key = app.state.store, botlane.key(f"repair:{symbol}:{statement}")
         try:
+            if botlane.current() is not None:   # #899: a crawler's rebuild goes to the low queue, with no "pending" mark a visitor would wait on
+                if await store.redis.set(key, 1, nx=True, ex=1800):
+                    await store.enqueue(symbol, statement)
+                return price in (None, 0)
             if await store.redis.set(key, 1, nx=True, ex=1800):     # first time in half an hour: queue the rebuild and wait for it
                 await store.enqueue(symbol, statement)
                 await store.redis.set(f"pending:{symbol}:{statement}", 1, ex=300)
@@ -975,6 +998,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             hit = await app.state.store.get_section(sym, statement, "summary")
             if hit is not None and await broken(sym, statement, hit[0]):
                 # A report saved while the provider was overloaded (no price or profile) is never shown: it is rebuilt, and the page waits for it.
+                if botlane.current() is not None:   # #899: a crawler does not wait for a rebuild queued on the low queue
+                    return await queued_reply(sym, statement, "Refreshing this stock's report.")
                 state = await wait_for_build(sym, statement, settings.ondemand_wait_seconds)
                 again = await app.state.store.get_section(sym, statement, "summary") if state == "ready" else None
                 if again is not None and not await broken(sym, statement, again[0]):
@@ -1099,7 +1124,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         try:
             raw = body if isinstance(body, (bytes, str)) else bytes(body)
             m = re.search(rb'"version"\s*:\s*(\d+)', raw if isinstance(raw, bytes) else raw.encode())
-            if m and int(m.group(1)) < SNAPSHOT_VERSION and await app.state.store.redis.set(f"repair:{symbol}:{statement}", 1, nx=True, ex=1800):
+            if m and int(m.group(1)) < SNAPSHOT_VERSION and await app.state.store.redis.set(botlane.key(f"repair:{symbol}:{statement}"), 1, nx=True, ex=1800):
                 await app.state.store.enqueue_refresh(symbol, statement)   # task #916: the chart is served now, nobody waits on this rebuild
                 return
             # QA 23 Nov: a chart opened only from a screener kept the candles of the day its report was built (NRL to 20 Nov, Keltech to 18 Nov) while the
@@ -1107,7 +1132,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             g = re.search(rb'"generatedAt"\s*:\s*"([^"]+)"', raw if isinstance(raw, bytes) else raw.encode())
             if g:
                 made = datetime.fromisoformat(g.group(1).decode().replace("Z", "+00:00"))
-                if (datetime.now(made.tzinfo) - made).total_seconds() > 24 * 3600 and await app.state.store.redis.set(f"refresh:{symbol}:{statement}", 1, nx=True, ex=3600):
+                if (datetime.now(made.tzinfo) - made).total_seconds() > 24 * 3600 and await app.state.store.redis.set(botlane.key(f"refresh:{symbol}:{statement}"), 1, nx=True, ex=3600):
                     await app.state.store.enqueue_refresh(symbol, statement)
         except Exception:   # nosec B110 - a failed check never stops the chart from being served
             pass
@@ -1303,6 +1328,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.lab.risk", fromlist=["router"]).router)   # /api/lab/risk/{symbol}: Trading Lab > Risk read-out (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.lab.scanner", fromlist=["router"]).router)   # /api/lab/scanner: Trading Lab > Setup scanner (docs/TRADING-LAB.md)
     app.include_router(__import__("finlit.finedge_capture_api", fromlist=["router"]).router)   # /api/admin/finedge-capture and /api/jobs/finedge-capture: the FinEdge capture's progress
+    app.include_router(__import__("finlit.ingest_status", fromlist=["router"]).router)   # /api/jobs/ingest: why companies of the loader's set are not built (#899)
     app.include_router(__import__("finlit.data_source_api", fromlist=["router"]).router)   # /api/admin/data-source: Console > Data source (Part 13)
     app.include_router(__import__("finlit.dochistory", fromlist=["router"]).router)   # GET /api/jobs/doc-history: FinLit AI's filing history, counts (task #560)
     app.include_router(__import__("finlit.schemes", fromlist=["router"]).router)   # GET /api/schemes: government schemes from official releases (task #825, plan A6)
