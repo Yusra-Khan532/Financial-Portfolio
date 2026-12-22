@@ -266,6 +266,9 @@ REDIRECTS: Dict[str, str] = {
 # Addresses that moved for good and keep their query string: the old page's parameters still mean the same thing at the new address.
 # Task #329 (developer file 29, 23 Nov 2026): All IPOs (/ipo/all) is the second view of the one IPOs page; its filters carry over.
 KEEP_QUERY: Dict[str, str] = {
+    # task #876 (seen 20 Dec 2026): /ai showed "Page not found". It opens the home page with FinLit AI's panel open, as the header's "Ask FinLit AI"
+    # button does, for a signed-out visitor too (frontend AssistantLauncher reads ask=1); ?q= carries a question for the panel to ask
+    "ai": "/?ask=1",
     "ipo/all": "/ipo?view=all",
     "deals": "/markets/block-bulk-deals",    # Bulk & Block Deals (27 Nov 2026), on News & filings (task #727, 14 Dec 2026), then its own Markets page (task #751 E1); its filters carry over
     # task #707 (live audit, 13 Dec 2026): Discover's Themes view is /discover (frontend discovery/model.ts pathOf); /discover/themes showed the same view as
