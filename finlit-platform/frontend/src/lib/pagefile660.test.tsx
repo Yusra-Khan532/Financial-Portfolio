@@ -18,7 +18,7 @@ const vitePreload = <T,>(baseModule: () => Promise<T>) => baseModule().catch((er
 
 describe("a page file that does not load", () => {
   it("fails with the real reason (it used to resolve to undefined) and reloads the tab once", async () => {
-    const reload = vi.fn(); vi.stubGlobal("location", { ...location, reload }); vi.stubGlobal("sessionStorage", store());
+    const reload = vi.fn(); vi.stubGlobal("location", { ...location, pathname: "/x", search: "", hash: "", replace: reload }); vi.stubGlobal("sessionStorage", store());
     installResilience();
     const failed = new TypeError("Failed to fetch dynamically imported module: https://x/assets/StressLab-1.js");
     await expect(vitePreload(() => Promise.reject(failed))).rejects.toBe(failed);
@@ -26,7 +26,7 @@ describe("a page file that does not load", () => {
   });
 
   it("shows “This page did not finish loading” with Reload, never “Something went wrong”", async () => {
-    vi.stubGlobal("sessionStorage", store()); vi.stubGlobal("location", { ...location, reload: vi.fn() });
+    vi.stubGlobal("sessionStorage", store()); vi.stubGlobal("location", { ...location, pathname: "/x", search: "", hash: "", reload: vi.fn(), replace: vi.fn() });
     vi.spyOn(console, "error").mockImplementation(() => {});
     const Page = lazy(() => Promise.reject(new TypeError("Failed to fetch dynamically imported module: https://x/assets/StressLab-1.js")));
     render(<ErrorBoundary><Suspense fallback={null}><Page /></Suspense></ErrorBoundary>);

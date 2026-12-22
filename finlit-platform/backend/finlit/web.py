@@ -18,7 +18,7 @@ from typing import Any, Dict, Optional
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import asset_archive, crawlers, newsjournal, sector_api, seo, seo_md, seofacts, share_pictures
+from . import asset_archive, crawlers, edgecache, newsjournal, sector_api, seo, seo_md, seofacts, share_pictures
 from .blog_articles import ARTICLES
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 from .store import TRANSIENT_DB_ERRORS
@@ -382,8 +382,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         r = await rendered(request, path)
         if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
             q = request.url.query
-            return RedirectResponse(r.location + ((("&" if "?" in r.location else "?") + q) if q else ""), status_code=301, headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
-        headers = {"Cache-Control": _cache_control("index.html"), **SITE_HEADERS}
+            return RedirectResponse(r.location + ((("&" if "?" in r.location else "?") + q) if q else ""), status_code=301, headers={"Cache-Control": f"public, max-age=3600, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
+        headers = {"Cache-Control": edgecache.page_cache(request.scope, path, r), **SITE_HEADERS}   # task #673: who may keep this page
         if r is None and getattr(request.state, "seo_busy", False):   # task #708: a crawler, the database busy twice (rendered())
             return Response("FinLit is busy for a moment. Please try this page again in two minutes.\n", status_code=503, media_type="text/plain",
                             headers={"Retry-After": str(BUSY_RETRY_AFTER_S), "Cache-Control": "no-store", **SITE_HEADERS})
@@ -443,7 +443,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store"})
         moved = seo.redirect_for(path, request.url.query)
         if moved is not None:               # an address that moved for good (seo.REDIRECTS, task #283): a 301, the query string dropped (kept for seo.KEEP_QUERY, task #329)
-            return RedirectResponse(moved, status_code=301, headers={"Cache-Control": "public, max-age=86400", **SITE_HEADERS})
+            return RedirectResponse(moved, status_code=301, headers={"Cache-Control": f"public, max-age=86400, s-maxage={edgecache.EDGE_SECONDS}", **SITE_HEADERS})
         if path.startswith("share/") and path.endswith(".png"):   # task #919
             return await share_picture(request, path[len("share/"):-len(".png")])
         target = (root / path).resolve()
