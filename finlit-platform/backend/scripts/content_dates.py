@@ -1,9 +1,10 @@
 """Bring finlit/data/content_dates.json up to date (task #664, part 2): the day each glossary term, F&O Academy lesson or tool and tracked investor last changed.
 
-    python scripts/content_dates.py              # entries whose text changed (or are new) get today's date (IST); removed ones are dropped
+    python scripts/content_dates.py              # entries whose text changed (or are new) get the day of the commit that changed them, or
+                                                 # today (IST) when the change is not committed yet; removed ones are dropped
     python scripts/content_dates.py --from-git   # rebuild every date from the git history of the three source files (needs the full history)
 
-Run it after changing a glossary term, an F&O lesson or a tracked investor; until then the changed page is dated by its build (finlit/content_dates.py).
+Run it after changing a glossary term, an F&O lesson or a tracked investor; until then the changed page has no date in the sitemap (finlit/content_dates.py).
 """
 from __future__ import annotations
 
@@ -47,9 +48,40 @@ def from_git() -> dict:
     return out
 
 
+def _sources(commit: str) -> dict:
+    return {p: cd.digest(e) for p, e in cd.entries(_at(commit, REL["glossary"]), _at(commit, REL["fno"]), _at(commit, REL["investors"])).items()}
+
+
+def changed_on(pages: dict, today: str) -> dict:
+    """{page: day} for pages {address: digest of its text now}: the day of the commit that gave it this text, today when that is not committed yet.
+    A page whose text is the same in the oldest commit at hand of a clone without the full history is left out: its day is not known."""
+    out: dict = {}
+    left = dict(pages)
+    log = [x.split(" ", 1) for x in _git("log", "--format=%H %cI", "--", *REL.values()).split("\n") if x]
+    if not log:
+        return {p: today for p in left}
+    head = _sources("HEAD")
+    out.update({p: today for p, d in left.items() if head.get(p) != d})
+    left = {p: d for p, d in left.items() if p not in out}
+    for i, (_, when) in enumerate(log):
+        if not left:
+            break
+        before = _sources(log[i + 1][0]) if i + 1 < len(log) else {}
+        if i + 1 == len(log) and _git("rev-parse", "--is-shallow-repository").strip() == "true":
+            print(f"not dated (the clone's history is cut short; run git fetch --unshallow): {', '.join(sorted(left))}")
+            break
+        day = datetime.fromisoformat(when).astimezone(IST).date().isoformat()
+        out.update({p: day for p, d in left.items() if before.get(p) != d})
+        left = {p: d for p, d in left.items() if p not in out}
+    return out
+
+
 def update(today: str) -> dict:
     rec = cd._recorded()
-    return {p: (rec[p] if isinstance(rec.get(p), list) and rec[p][1] == d else [today, d]) for p, d in cd._current().items()}
+    now = cd._current()
+    fresh = {p: d for p, d in now.items() if not (isinstance(rec.get(p), list) and rec[p][1] == d)}
+    days = changed_on(fresh, today) if fresh else {}
+    return {p: ([days[p], d] if p in fresh else rec[p]) for p, d in now.items() if p not in fresh or p in days}
 
 
 def main() -> None:

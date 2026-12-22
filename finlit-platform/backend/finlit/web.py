@@ -369,7 +369,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             base = base_of(request)
             files = seo.sitemap_set(base, seo.sitemap_rows(base, [(r["symbol"], r["changed"] or r["results"]) for r in rows], datetime.now(timezone.utc).date(),
                                     tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos, stories,
-                                    content_dates.dated(content_dates.build_day(str(root)))))
+                                    content_dates.dated()))
             try:
                 await redis.set(seo.SITEMAP_KEY, json.dumps(files), ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time

@@ -2072,11 +2072,15 @@ def sitemap_rows(base: str, companies: List[Tuple[str, Optional[date]]], today: 
     without it, the recorded days only."""
     from . import content_dates
     from .blog_articles import ARTICLES as BLOG
-    written = content_dates.dated(None) if written is None else written
+    written = content_dates.dated() if written is None else written
+
+    def own(prefix: str) -> List[Optional[date]]:   # one page of the list changed on a day not known: then so did the hub, and it has no day either
+        days = [d for p, d in written.items() if p.startswith(prefix)]
+        return [] if None in days else days
+
     # a hub that is a list of dated pages changed when the newest of them did; every other public page's day is not known, so it has none
     hubs = {"news/journal": [d for _, d in journal], "learn": [d for _, d in learn], "blog": [_day(a["date"]) for a in BLOG],
-            "glossary": [d for p, d in written.items() if p.startswith("glossary/")],
-            "learn/fno-academy": [d for p, d in written.items() if p.startswith("learn/fno-academy/")]}
+            "glossary": own("glossary/"), "learn/fno-academy": own("learn/fno-academy/")}
     hub_day = {p: max((d for d in days if d and d <= today), default=None) for p, days in hubs.items()}
     seen = set()
     rows: List[Tuple[str, str, Optional[date]]] = []

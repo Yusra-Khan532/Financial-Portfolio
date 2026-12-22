@@ -2,6 +2,7 @@
 has none. On 13 Dec 2026, 9,014 of the live sitemap's 11,027 addresses said "changed today". The companies, figures and dates here are made up."""
 import json
 import re
+import warnings
 from datetime import date
 
 import pytest
@@ -42,33 +43,35 @@ def test_a_hub_of_dated_pages_carries_the_day_of_its_newest_page_and_a_day_still
 
 
 def test_repository_written_pages_carry_the_day_their_own_text_last_changed():
-    written = content_dates.dated(None)
-    assert written and all(isinstance(d, date) for d in written.values())            # the committed file covers every term, lesson and investor
-    term = next(p for p in written if p.startswith("glossary/"))
-    xml = seo.sitemap_xml(BASE, [], max(written.values()))
-    assert f"<loc>{BASE}/{term}</loc><lastmod>{written[term].isoformat()}</lastmod>" in xml
-    spread = {d for p, d in written.items() if p.startswith("glossary/")}
-    assert len(spread) >= 5                                                          # real days, not one day for every term
+    """The real file. A term edited since the file was brought up to date is no failure (its page has no date until then): a warning says what to run."""
+    written = content_dates.dated()
+    known = {p: d for p, d in written.items() if d}
+    late = content_dates.stale()
+    if late:
+        warnings.warn(f"finlit/data/content_dates.json is behind for {len(late)} page(s), which have no lastmod until it is brought up to date. "
+                      f"Run `python scripts/content_dates.py` in finlit-platform/backend and commit the file. Pages: {', '.join(late[:10])}", stacklevel=1)
+    days = _days(seo.sitemap_xml(BASE, [], date(2100, 1, 1)))
+    listed = {p: days[f"{BASE}/{p}"] for p in written if f"{BASE}/{p}" in days}
+    assert len(listed) > 1000 and all(got == (known[p].isoformat() if p in known else "") for p, got in listed.items())
+    assert len({r[0] for p, r in content_dates._recorded().items() if p.startswith("glossary/")}) >= 5          # real days, not one day for every term
 
 
-# ---------------------------------------------------------------- content_dates: a changed entry, the build's day
-def test_an_entry_changed_after_the_file_was_updated_is_dated_by_the_build_not_by_today(monkeypatch, tmp_path):
-    monkeypatch.setattr(content_dates, "_current", lambda: {"glossary/a": "aaa", "glossary/b": "bbb-new", "glossary/c": "ccc"})
-    monkeypatch.setattr(content_dates, "_recorded", lambda: {"glossary/a": ["2026-11-05", "aaa"], "glossary/b": ["2026-11-06", "bbb-old"]})
-    built = date(2026, 12, 12)
-    assert content_dates.dated(built) == {"glossary/a": date(2026, 11, 5), "glossary/b": built, "glossary/c": built}
-    assert content_dates.dated(None) == {"glossary/a": date(2026, 11, 5), "glossary/b": None, "glossary/c": None}
+# ---------------------------------------------------------------- content_dates: a changed entry has no day until the file is brought up to date
+def test_a_stale_or_new_entry_has_no_lastmod_never_a_wrong_one_and_nothing_fails(monkeypatch):
+    terms = [t for t in seo.TERMS if f"glossary/{t}" not in seo.REDIRECTS][:3]
+    a, b, c = (f"glossary/{t}" for t in terms)
+    monkeypatch.setattr(content_dates, "_current", lambda: {a: "aaa", b: "bbb-new", c: "ccc"})
+    monkeypatch.setattr(content_dates, "_recorded", lambda: {a: ["2026-11-05", "aaa"], b: ["2026-11-06", "bbb-old"]})
+    assert content_dates.dated() == {a: date(2026, 11, 5), b: None, c: None} and content_dates.stale() == [b, c]
+    days = _days(seo.sitemap_xml(BASE, [], date(2026, 12, 13)))
+    assert days[f"{BASE}/{a}"] == "2026-11-05"
+    assert days[f"{BASE}/{b}"] == days[f"{BASE}/{c}"] == ""              # neither the old day, nor today, nor the build's day
+    assert days[f"{BASE}/glossary"] == ""                                # the hub lists them, so its own day is not known either
+    monkeypatch.setattr(content_dates, "_recorded", lambda: {})          # a missing or damaged file: no dates, no error
+    assert set(content_dates.dated().values()) == {None}
 
 
-def test_the_build_day_comes_from_the_served_build_s_version_file(tmp_path):
-    assert content_dates.build_day(None) is None and content_dates.build_day(str(tmp_path)) is None          # no build, or no version file
-    (tmp_path / "version.json").write_text(json.dumps({"version": "abc1234", "builtAt": "2026-12-13T13:10:53.650Z"}))
-    assert content_dates.build_day(str(tmp_path)) == date(2026, 12, 13)
-    (tmp_path / "version.json").write_text("{not json")
-    assert content_dates.build_day(str(tmp_path)) is None
-
-
-def test_the_script_keeps_unchanged_days_dates_changed_and_new_entries_today_and_reads_history(monkeypatch):
+def test_the_script_keeps_unchanged_days_and_dates_changed_and_new_entries_from_the_history(monkeypatch, capsys):
     import importlib.util
     from pathlib import Path
     spec = importlib.util.spec_from_file_location("content_dates_script", Path(__file__).resolve().parents[1] / "scripts" / "content_dates.py")
@@ -77,6 +80,7 @@ def test_the_script_keeps_unchanged_days_dates_changed_and_new_entries_today_and
     monkeypatch.setattr(content_dates, "_current", lambda: {"glossary/a": "aaa", "glossary/b": "bbb-new", "glossary/c": "ccc"})
     monkeypatch.setattr(content_dates, "_recorded", lambda: {"glossary/a": ["2026-11-05", "aaa"], "glossary/b": ["2026-11-06", "bbb-old"],
                                                               "glossary/gone": ["2026-10-01", "zzz"]})
+    monkeypatch.setattr(script, "_git", lambda *a: "")                 # no history at all: a changed entry is dated the day the script is run
     out = script.update("2026-12-14")
     assert out == {"glossary/a": ["2026-11-05", "aaa"], "glossary/b": ["2026-12-14", "bbb-new"], "glossary/c": ["2026-12-14", "ccc"]}
     # the history walk: an entry is dated by the commit that last changed it, in India's day
@@ -86,8 +90,18 @@ def test_the_script_keeps_unchanged_days_dates_changed_and_new_entries_today_and
              "c3": ({"terms": [{"id": "a", "v": 1}, {"id": "b", "v": 2}]}, {"tools": [{"id": "payoff", "v": 1}]}, {"investors": [{"key": "ex", "v": 1}]})}
     monkeypatch.setattr(script, "_git", lambda *a: "\n".join(f"{c} {w}" for c, w in commits) + "\n")
     monkeypatch.setattr(script, "_at", lambda commit, rel: files[commit][list(script.REL.values()).index(rel)])
-    got = {p: v[0] for p, v in script.from_git().items()}
-    assert got == {"glossary/a": "2026-11-02", "glossary/b": "2026-11-05", "learn/fno-academy/payoff": "2026-11-05", "superinvestors/ex": "2026-11-09"}
+    whole = {p: v[0] for p, v in script.from_git().items()}
+    # run days later, a committed change still gets its commit's day, one not committed yet today's; a short clone never guesses at its oldest commit
+    shallow = {"v": "false"}
+    monkeypatch.setattr(script, "_git", lambda *a: shallow["v"] + "\n" if a[0] == "rev-parse" else "\n".join(f"{c} {w}" for c, w in reversed(commits)) + "\n")
+    files["HEAD"] = files["c3"]
+    text = {"glossary/a": {"id": "a", "v": 1}, "glossary/b": {"id": "b", "v": 2}, "glossary/new": {"id": "new", "v": 1}}
+    now = {p: content_dates.digest(e) for p, e in text.items()}
+    assert script.changed_on(now, "2026-12-14") == {"glossary/a": "2026-11-02", "glossary/b": "2026-11-05", "glossary/new": "2026-12-14"}
+    shallow["v"] = "true"
+    assert script.changed_on(now, "2026-12-14") == {"glossary/b": "2026-11-05", "glossary/new": "2026-12-14"}
+    assert "git fetch --unshallow): glossary/a" in capsys.readouterr().out
+    assert whole == {"glossary/a": "2026-11-02", "glossary/b": "2026-11-05", "learn/fno-academy/payoff": "2026-11-05", "superinvestors/ex": "2026-11-09"}
 
 
 # ---------------------------------------------------------------- the company days, on real Postgres (TEST_DATABASE_URL)
