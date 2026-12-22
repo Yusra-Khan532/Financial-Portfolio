@@ -133,6 +133,16 @@ Measured on 22 Dec 2026 (17 NIFTY 50 companies, one filing each, from their own 
 - Read-only: no migration, nothing written to the database or the cache, no fetch.
 - Defaults: the 20 companies with the most results filings kept, at most 10 minutes (a few minutes in practice; never past 20). `--companies 50` checks 50; naming companies checks those (`results-reader-check LT CIPLA`); `--filings`, `--quarters`, `--max-minutes` and `--show` are its other knobs.
 
+### Columns the text gives in blocks (Reliance, 22 Dec 2026)
+
+Reliance's integrated filing prints the usual six columns, but its text layer gives the labels with the first two columns, then each further block of columns apart: a line of short dates ("30th Seo'25 30th Sep'26", OCR'd), then one line of figures per row. `stitch_blocks()` puts a block back beside the rows only when its line count equals the number of rows carrying figures in the first block exactly. The first block ends at the page footer: the first run of four lines without figures.
+- A block that does not match is left out, and its columns stay unread.
+- On the statement's next page (EPS, ratios) such a block's cells stay blank ("-"), never shifted: Reliance's year column there has one row more than the others.
+- Short dates take the month's last day, OCR'd months are mapped (Seo, Sec to Sep), and OCR'd brackets ("{8,421)", "(5,554}") and split figures ("(4,1 40)") are mended first.
+- The stitch is tried before the usual head finder, which would otherwise pair dates of separate blocks.
+- Every figure still has to tie. Reliance Sep 2026: consolidated 106 figures kept, 0 dropped, all six columns tied; standalone 65 kept, 15 dropped (its EPS: the scan prints the face value "₹10/-" as "1 Of-", so the EPS tie fails and the EPS is dropped). Against the stored quarters: 22 of 22 lines the same.
+- "Profit After Tax and Share of Profit/(Loss) of Associates and Joint Ventures" is the profit after tax; the "Profit After Tax" above it is the figure before that share.
+
 ### Rows whose label the PDF lost (the coordinator's rule of 22 Dec 2026)
 
 A single tie can hold even when two unlabelled lines are swapped, so a row named only by its place is kept only when its identity is fixed, in one of two ways:

@@ -192,6 +192,9 @@ def classify(label: str) -> Optional[str]:
         if pat.search(low):
             if key == "pat" and re.search(r"\bbefore\s+(?:the\s+)?share\s+(?:of|in)\b", low) and not re.search(r"comprehensive|before\s+tax", low):
                 return "pat_pre"       # "Net profit after tax before share of profit/(loss) from associates": the associates' share follows
+            if key == "pat" and re.search(r"\band\s+(?:the\s+)?share\s+(?:of|in)\b[^\n]{0,40}\b(?:associates?|joint\s+ventures?)", low) \
+                    and not re.search(r"comprehensive|before|attributable|margin|%|per\s+share", low):
+                return "pat"           # "Profit After Tax and Share of Profit/(Loss) of Associates and Joint Ventures": the profit after that share
             if key == "pat" and _NOT_PAT.search(low):
                 continue
             if key in ("eps_basic", "eps_diluted") and re.search(r"weighted|number", low):
@@ -269,6 +272,124 @@ def month_line_dates(head: str) -> List[Tuple[int, date]]:
 def _norm(text: str) -> str:
     """Scan quirks fixed before reading: a doubled dash in a date ("30--09-2026"). Pure."""
     return re.sub(r"(?<=\d)-{2,}(?=\d)", "-", text or "")
+
+
+_OCR_MON = {"seo": "sep", "sec": "sep", "scp": "sep", "jim": "jun", "jnn": "jun", "mai": "mar", "dcc": "dec"}
+_BLOCK_DATE = re.compile(r"(?<![\d])([0-3]\d?)[^\sA-Za-z']{0,5}(?:st|nd|rd|th|lh|1h|h)?\s*([A-Za-z]{3})[a-z]*\s*'\s*(\d{2})(?!\d)", re.I)
+_FIGTOK = re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?\)?|[-–—.]|nil")
+
+
+def _block_dates(line: str) -> List[date]:
+    """The column dates of one line printed short ("30th Sep'26", OCR'd "30111 Seo'26", "301h Jun'26"): the month's last day, since a results
+    column ends a month. [] unless the line is dates and nothing else but headings. Pure."""
+    out: List[date] = []
+    for m in _BLOCK_DATE.finditer(line):
+        mon = m.group(2).lower()
+        mon = _OCR_MON.get(mon, mon)
+        if mon not in BR._MON:
+            return []
+        y, mo = 2000 + int(m.group(3)), BR._MON[mon]
+        nxt = date(y + (mo == 12), mo % 12 + 1, 1)
+        out.append(date.fromordinal(nxt.toordinal() - 1))
+    rest = _BLOCK_DATE.sub("", line)
+    if out and re.search(r"\d", rest):
+        return []
+    return out
+
+
+def _cell(x: str) -> bool:
+    return _is_fig(x) or x in (".", "-", "–", "—")
+
+
+def _fig_run(line: str, n: int) -> Optional[Tuple[str, List[str]]]:
+    """A line with exactly one run of n figures (at its end, or with the label's wrapped words after it): (label, figures). Pure."""
+    parts = line.split()
+    runs = [i for i in range(len(parts) - n + 1) if all(_cell(x) for x in parts[i:i + n])
+            and (i == 0 or not _cell(parts[i - 1])) and (i + n == len(parts) or not _cell(parts[i + n]))]
+    if len(runs) != 1 or runs[0] == 0:
+        return None
+    i = runs[0]
+    return " ".join(parts[:i] + parts[i + n:]), parts[i:i + n]
+
+
+def stitch_blocks(text: str, want: Optional[Sequence[date]] = None) -> Optional[Tuple[str, List[date]]]:
+    """A statement whose PDF text gives the labels with the first columns and then each further block of columns apart ("30th Seo'25
+    30th Sep'26" then one line of figures a row), as Reliance's text layer does: the blocks put back beside the rows, but only a block whose line
+    count equals the number of rows carrying figures in the first block exactly; any other block is left out (its columns unread). The result
+    is plain text the reader reads as any other (every figure still has to tie). With `want` (the columns of the statement this page continues),
+    a block left out gives blank cells ("-") in its columns, never figures, so the rows keep the statement's column count. Returns (text, its
+    columns), or None when the text is not of that shape. Pure."""
+    text = re.sub(r"(?<=\d)\}", ")", re.sub(r"\{(?=\d)", "(", text))       # OCR'd brackets: "{8,421)", "(5,554}"
+    text = re.sub(r"(\(?\d{1,3},\d{1,2}) (\d{1,2}\)?)(?=\s)", lambda m: m.group(1) + m.group(2)
+                  if len(re.sub(r"\D", "", m.group(1).split(",")[-1] + m.group(2))) == 3 else m.group(0), text)
+    lines = text.splitlines()
+    head = next((k for k, ln in enumerate(lines[:30]) if len(_block_dates(ln)) >= 1), None)
+    if head is None:
+        return None
+    main = _block_dates(lines[head])
+    n = len(main)
+    blocks: List[Tuple[int, List[date], List[List[str]]]] = []
+    k = head + 1
+    while k < len(lines):
+        ds = _block_dates(lines[k]) if k > head + 3 else []
+        if ds:
+            figs: List[List[str]] = []
+            j = k + 1
+            while j < len(lines):
+                toks = lines[j].split()
+                if len(toks) == len(ds) and all(_FIGTOK.fullmatch(x) for x in toks):
+                    figs.append(toks)
+                    j += 1
+                else:
+                    break
+            if figs:
+                blocks.append((k, ds, figs))
+                k = j
+                continue
+        k += 1
+    if not blocks:
+        return None
+    end = blocks[0][0]
+    body = lines[head + 1:end]
+    rows = [(i, _fig_run(ln, n)) for i, ln in enumerate(body)]
+    gap, cut = 0, len(body)
+    for i, r in rows:                     # the statement ends at the first run of 4 lines without figures (the page's footer, an address)
+        gap = 0 if r else gap + 1
+        if gap >= 4 and any(rr for _, rr in rows[:i]):
+            cut = i - 3
+            break
+    rows = [(i, r if i < cut else None) for i, r in rows]
+    fig_rows = [i for i, r in rows if r]
+    use = [(ds, figs) for _, ds, figs in blocks if len(figs) == len(fig_rows)]
+    if not use and not want:
+        return None
+    have = main + [d for ds, _ in use for d in ds]
+    dates = list(want) if want else have
+    slots: List[int] = []                 # where each printed column goes among `dates` (two columns can share a date: the quarter and the half)
+    j = 0
+    for d in have:
+        while j < len(dates) and dates[j] != d:
+            j += 1
+        if j == len(dates):
+            return None                   # the printed columns are not those of the statement continued, in its order
+        slots.append(j)
+        j += 1
+    if slots[:n] != list(range(n)):
+        return None
+    out = lines[:head] + [" ".join(d.strftime("%d.%m.%Y") for d in dates)]
+    pos = {i: r for i, r in rows if r}
+    for i, ln in enumerate(body):
+        if i in pos:
+            lab, figs = pos[i]
+            r = fig_rows.index(i)
+            printed = list(figs) + [x for _, fb in use for x in fb[r]]
+            cells = ["-"] * len(dates)
+            for slot, x in zip(slots, printed):
+                cells[slot] = x
+            out.append(" ".join([lab] + cells))
+        else:
+            out.append(ln)
+    return "\n".join(out), dates
 
 
 def _head_and_columns(text: str) -> Optional[Tuple[int, List[date]]]:
@@ -860,6 +981,20 @@ def read(pages: Sequence[Any], known: Optional[Sequence[Sequence[str]]] = None) 
     with the next page appended (the next page's own head, when it has one, starts a table of its own). The first table of each basis wins.
     Pure."""
     texts = [_norm(page_text(p)) for p in pages]
+    prev_cols: Optional[List[date]] = None
+    for i, t in enumerate(texts):
+        # tried first: a date finder over the whole head would pair dates of separate blocks; the stitch's exact line counts are the stronger sign
+        st = stitch_blocks(t, want=prev_cols if prev_cols and not _FIRST_ROW.search(t) else None)
+        if not st or not _head_and_columns(st[0]):
+            prev_cols = None
+            continue
+        if _FIRST_ROW.search(st[0]):
+            texts[i], prev_cols = st[0], st[1]
+        elif prev_cols:
+            # the statement's next page (EPS, ratios), put back the same way: read as its continuation, so its head line goes
+            lines = st[0].splitlines()
+            texts[i] = "\n".join(ln for ln in lines if not _block_dates(ln) and not re.fullmatch(r"(?:\d{2}\.\d{2}\.\d{4}\s*)+", ln.strip()))
+            prev_cols = None
     units = {u for u in (unit_of(t) for t in texts) if u}
     default_unit = next(iter(units)) if len(units) == 1 else None    # a page without a unit takes the filing's, only when every page agrees
     out: List[Dict[str, Any]] = []

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
+from datetime import date
 
 from finlit.normalize import statements
 from finlit.resultsread import pl, proof
@@ -599,3 +600,42 @@ def test_the_check_defaults_to_20_companies_and_never_runs_past_20_minutes():
     assert '"--companies", "--limit", dest="limit", type=int, default=20' in src and "min(args.max_minutes, 20.0)" in src
     doc = (Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "RESULTS-READER.md").read_text(encoding="utf-8")
     assert "deploy/aws/deploy.sh compose exec -T jobs python -m finlit.worker results-reader-check" in doc and "docker exec" not in doc
+
+
+# ------------------------------------------------------------------------------------------------ Reliance: columns given apart, in blocks
+def _ril():
+    return json.loads((FIX / "reliance_sep2026_pages.json").read_text(encoding="utf-8"))["pages"]
+
+
+def test_a_statement_whose_columns_the_text_gives_in_blocks_is_put_back_and_ties():
+    tabs = {t["basis"]: t for t in pl.read(_ril())}
+    cons = tabs["consolidated"]
+    assert [(c["periodEnd"], c["kind"]) for c in cons["columns"]] == [("2026-09-30", "Q"), ("2026-06-30", "Q"), ("2025-09-30", "Q"),
+                                                                      ("2026-09-30", "H1"), ("2025-09-30", "H1"), ("2026-03-31", "FY")]
+    assert cons["counts"]["dropped"] == 0 and all(all(c["ties"].values()) for c in cons["columns"])
+    q = cons["columns"][0]["row"]
+    assert q["revenueFromOperations"] == pytest.approx(332861 * CR) and q["profitBeforeTax"] == pytest.approx(38613 * CR)
+    assert q["profitLossForPeriod"] == pytest.approx(29550 * CR)           # "Profit After Tax and Share of ... Associates", not the 29,250 above it
+    assert q["profitOrLossAttributableToOwners"] == pytest.approx(25548 * CR)
+    h1 = cons["columns"][3]["row"]
+    assert h1["profitBeforeTax"] == pytest.approx(69243 * CR)                # the half year, not mixed with the quarter of the same date
+    # the EPS page continues the statement: its year column has a row more than the others, so it is left blank, never shifted
+    assert "eps" in cons["columns"][0]["ties"] and "eps" not in cons["columns"][5]["ties"]
+    stand = tabs["standalone"]
+    assert [c["kind"] for c in stand["columns"]] == ["Q", "Q", "Q", "H1", "H1"]
+    assert stand["columns"][0]["row"]["profitBeforeTax"] == pytest.approx(20339 * CR)
+
+
+def test_a_block_whose_line_count_differs_is_left_out():
+    text = ("Particulars Quarter Ended\n30th Sep'26 30th Jun'26\nRevenue from operations 100 90\nOther income 10 9\nTotal income 110 99\n"
+            "Footer\nA\nB\nC\nHalf Year Ended\n30th Sep'25 30th Sep'26\n80 190\n8 19\n")      # 2 lines for 3 rows: not stitched
+    assert pl.stitch_blocks(text) is None
+    ok = text.replace("80 190\n8 19\n", "80 190\n8 19\n88 209\n")
+    st, cols = pl.stitch_blocks(ok)
+    assert "Total income 110 99 88 209" in st and len(cols) == 4
+
+
+def test_ocr_dates_and_brackets_of_the_blocks():
+    assert pl._block_dates("30111 Seo'26 3011 Jun'26") == [date(2026, 9, 30), date(2026, 6, 30)]
+    assert pl._block_dates("30th Sep'25 3()111 Seo'26") == [date(2025, 9, 30), date(2026, 9, 30)]
+    assert pl._block_dates("Revenue 30th Sep'26 100") == []
