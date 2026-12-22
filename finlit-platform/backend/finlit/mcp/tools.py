@@ -332,8 +332,12 @@ async def get_shareholding(gw: Gateway, a: Dict[str, Any]) -> Out:
     sym = clean_symbol(a["symbol"])
     o = await _section(gw, sym, "ownership")
     notes = [] if o.get("latest") else ["No shareholding pattern is available for this company."]
+    mark = o.get("provider")
+    if mark:   # task #923: the feed ended on 26 Dec 2026 and a quarter is due and missing: say so first, never present the last quarter as current
+        notes.insert(0, mark["text"] + " Say this before any figure.")
     return Out({"symbol": sym, "unit": "% of shares", "periods": o.get("periods"), "series": o.get("series"), "latest": o.get("latest"),
-                "comparedWith": o.get("comparedWith")}, as_of=o.get("asOf"), routes=[f"/api/stocks/{sym}/ownership"], notes=notes)
+                "comparedWith": o.get("comparedWith"), **({"provider": mark} if mark else {})}, as_of=o.get("asOf"),
+               routes=[f"/api/stocks/{sym}/ownership"], notes=notes)
 
 
 RANGES = ((31, "1M"), (183, "6M"), (366, "1Y"), (1096, "3Y"), (1827, "5Y"))
