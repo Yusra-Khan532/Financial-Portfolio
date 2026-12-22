@@ -289,6 +289,24 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
   counts a name inside a handle's id (`{{c.HDFCBANK.pe}}`) as the sentence naming that company; before, another bank's sentence could carry
   HDFC Bank's figure unheld (a test shows the old code missed it).
 
+### Lenders other than banks (the coordinator's launch fix, 22 Dec 2026)
+
+A3-odd-2 found 243 operating margins of 67-97% for lenders in 7 live reports (housing finance, finance, NBFC, financial institution, financial
+services at sector and macro level, microfinance). Two causes. First, the reports were stored before #1845, so their figures were still on the old
+basis, with interest added back; C2's #2179 restates those on read. Second, the fact builder marked only banks as lenders. Since this change
+`scripts/deep_report_facts.py lender_by` also marks a company whose NSE basic industry is Non Banking Financial Company (NBFC), Housing Finance
+Company, Financial Institution or Microfinance Institutions. Investment Company, Holding Company and Other Financial Services are mixed, so the
+industry name alone never marks them. Each results item says why it is marked (`lender_by`), and its operating margin is taken over total income,
+as the site does for a lender (snapshot `_opm`). The site's own test (summary `iqInputs.lender`) is used whenever the stored financials carry it
+(`lender`, or `meta.lender`; C2's addition on #2179 serves it as `lenders: {SYMBOL: {lender}}` beside the batch financials, and
+`fetch_financials_all` copies it onto each company). On 22 Dec 2026 no public batch route carried it: the batch financials have no flag, and the screener list drops
+`is_bank` at the public level.
+
+Measured on the stored financials of 21 Dec 2026, with #2179's restatement applied: in the 7 reports the lenders above 50% go from 45 to 7. Five of
+those (four companies: Authum Investment is in two reports) are real figures after interest, each matching the company's own profit before tax (latest quarter: Aptus Value Housing 52%, Authum
+Investment 74%, IFCI 58%, Tourism Finance 58%). The other two are micro-caps with quarterly revenue under ₹1 Cr. So the check after the rebuild is
+that every lender's operating profit is after interest, not a blanket ceiling of 50%.
+
 ## What step a built (this pull request)
 - `backend/finlit/learn/autowrite/handles.py`: the handle registry (every handle traced to the fact file; a test checks each), the prose check, the renderer with the live marks and the ranking-sentence rule.
 - `backend/finlit/learn/autowrite/sections.py`: the 17 sections as code-filled blocks and prose slots, by level (macro sector, sector, industry,
