@@ -21,7 +21,6 @@ from test_integration import ingested, store  # noqa: F401  (fixtures)
 
 from finlit.ask import repeat, service
 from waits import settled, until
-from waits import until
 
 
 def test_the_repeat_key_ignores_case_and_spacing_and_keeps_the_page_and_the_chat():

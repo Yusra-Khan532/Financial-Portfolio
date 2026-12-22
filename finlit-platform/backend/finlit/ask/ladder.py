@@ -278,18 +278,22 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     def named_in_title(p: Dict[str, Any]) -> bool:     # the recall check: the question's name or acronym and two of its words in the title
         title = f"{p.get('doc') or ''} {p.get('heading') or ''}".lower()
         return (any(re.search(r"\b" + re.escape(a) + r"\b", title) for a in anchors)
-                and sum(1 for w in words if re.search(r"\b" + re.escape(w), title)) >= 2)
+                and sum(1 for w in words if re.search(r"\b" + re.escape(single.get(w, w)), title)) >= 2)
     anchors = anchors_of(question)
+    single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
     return [p for p in rows if hits(p) >= need or named_in_title(p)]
 
 
 _ANCHOR = re.compile(r"\b[A-Z][A-Z&]{1,6}s?\b|(?<!^)\b[A-Z][a-z]{2,}\b")
+_PLURAL_ACRONYM = re.compile(r"[A-Z][A-Z&]{1,6}s")       # an acronym of capitals with a small plural "s": NBFCs, REITs, FIIs, PSUs
 
 
 def anchors_of(question: str) -> set:
-    """The names and acronyms a question carries (RBI, Fed, Nestle; "OMOs" as "omos"), lower case; the first word of the question is not taken
+    """The names and acronyms a question carries (RBI, Fed, Nestle; "OMOs" as "omos" and "omo"), lower case; the first word of the question is not taken
     for a name, nor a common word that opens a later sentence ("What"). Pure: tested."""
-    return {a.lower() for a in _ANCHOR.findall((question or "").strip())} - _COMMON - {"how", "why", "who", "can", "the", "and", "are", "for"}
+    found = set(_ANCHOR.findall((question or "").strip()))
+    plural = {a[:-1] for a in found if _PLURAL_ACRONYM.fullmatch(a)}     # "NBFCs" also anchors "NBFC" (a title says "NBFC"), never "Banks"
+    return {a.lower() for a in found | plural} - _COMMON - {"how", "why", "who", "can", "the", "and", "are", "for"}
 
 
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
@@ -408,12 +412,20 @@ def have_text(question: str, named: Sequence[str], written: bool = True) -> Tupl
     return "\n".join(lines), links
 
 
+# A central bank, a development bank or a monetary authority is not the Banks industry (AI-CONTENT's #2188, 22 Dec 2026: "where do central banks
+# think the neutral rate is" (h2h CBK-10) read the Banks doc): their names are taken out before the industry is looked for, so "the RBI's hike and
+# bank margins" still reads the Banks doc.
+_CENTRAL_BANK = re.compile(r"\b(?:central\s+banks?|reserve\s+bank(?:\s+of\s+\w+)?|federal\s+reserve|world\s+bank|people'?s\s+bank\s+of\s+china|"
+                           r"bank\s+of\s+(?:england|japan|canada|korea|russia|international\s+settlements)|european\s+central\s+bank|"
+                           r"(?:asian|african|new)\s+development\s+bank|rbi|fed|fomc|ecb|boj|boe|pboc|mpc|imf)\b", re.I)
+
+
 def industry_doc(question: str) -> Optional[str]:
     """The address of the one industry's FinLit Learn doc the question names (ownreports' industry words, deep report or not), or None (no
-    industry, or two, or no doc published). Pure: tested."""
+    industry, or two, or no doc published). A central bank's name does not name the Banks industry. Pure: tested."""
     from . import ownreports
     from ..learn import tree
-    hit = ownreports.any_industry_of(question)
+    hit = ownreports.any_industry_of(_CENTRAL_BANK.sub(" ", question or ""))
     if not hit:
         return None
     d = tree.by_id().get(hit[0])

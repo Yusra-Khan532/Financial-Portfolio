@@ -28,7 +28,7 @@ import statistics
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import jsonx
+from . import jsonx, provider_end
 from fastapi import APIRouter, Query, Request, Response
 
 from .screener.catalog import INDEX_LISTS
@@ -418,7 +418,11 @@ async def ownership_screen(request: Request, index: str = Query(..., max_length=
              ZERO_NOTE, DESCRIBE_NOTE]
     if any(h in ("pledge", "lock_in") for h in [*(c["holder"] for c in conds), *extra]):
         notes.insert(1, ENCUMBRANCE_NOTE)
+    mark = provider_end.shareholding_mark(quarter_label(b), provider_end.today_ist())
+    if mark and not to:   # task #923: the newest quarter held is older than one now due (FinEdge's feed ended on 26 Dec 2026)
+        notes.insert(0, mark["text"])
     payload = {"index": {"code": code, "name": label, "members": len(syms), "listRefreshed": listed}, **out,
+               **({"provider": mark} if mark and not to else {}),
                "asOf": f"shareholding filings for the quarter ended {out['quarters']['to']}" + (f", as stored by FinLit on {read}" if read else ""),
                "source": SOURCE, "notes": notes}
     return _reply(request, payload, started)

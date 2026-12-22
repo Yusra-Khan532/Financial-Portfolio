@@ -51,5 +51,47 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | Finance (NBFC and housing finance) | Finance; NBFC, Housing Finance Company, Microfinance Institutions | gnpa, nnpa, car, pcr, lcr, debt_equity (for lenders; holding and investment companies show `not_applicable`) | rules (Regulation 52(4) ratios with the results, `kpireg/nbfc_results.py`) |
 | Automobiles | the industry; Passenger Cars & Utility Vehicles, 2/3 Wheelers, Auto Dealer | vol_total, vol_pv, vol_cv, vol_2w, vol_3w, vol_tractor, vol_export, asp, ev_share | task #763 reader (quarterly; monthly sales reports are not in this table) |
 
-Next, one pull request each with its coverage measured: Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
-Airlines, Hotels, Retail.
+| Power | Power and its five basic industries | capacity_mw, plf, generation_mu, renewable_share | task #805 local rules first, the capped model as fallback (presentations) |
+| Telecom - Services | the industry; cellular and fixed line, infrastructure | subscribers, arpu, churn, towers | same |
+| Ferrous Metals | the industry; Iron & Steel | steel_sales, steel_production, steel_ebitda_t, steel_capacity | same |
+| Non - Ferrous Metals | the industry; Aluminium, Copper, Zinc | metal_production, metal_sales, nf_ebitda_t | same |
+| Fast Moving Consumer Goods | the NSE sector and its industries | volume_growth, gross_margin, ad_spend_pct | same |
+| Chemicals & Petrochemicals | the industry; Specialty, Commodity | capacity_utilisation, export_share | same |
+| Realty | the industry; Residential, Commercial Projects | presales, collections, area_sold | same |
+| Capital Goods | the NSE sector and its industries | order_book, order_inflow, book_to_bill | same |
+| Airline | the basic industry (Transport Services) | passengers, load_factor, fleet | same |
+| Hotels & Resorts | the basic industry (Leisure Services) | occupancy, arr, revpar, rooms | same |
+| Retailing | the industry; Speciality, Diversified | stores, retail_area, ssg | same |
+
+Every industry of UPGRADE-PLAN.md L1a is in the registry (`registry.PLANNED` is empty). Coverage is measured per industry from the live table
+(`/api/kpi-registry/industry/<slug>` -> `coverage`) once the readers have run.
+
+Not comparable across companies (each prints it on its own basis; read against the company's own past, never ranked or charted side by side):
+banks nim, pcr, credit_cost; IT cc_growth, deal_wins, attrition, utilisation, geo_north_america, geo_europe; pharma us_revenue, india_revenue,
+rnd_pct, anda_filed; cement volume, ebitda_per_tonne, realisation (task #887, A14, 22 Dec 2026). The deep report's KPI trend chart draws the
+first comparable one: IT headcount, pharma R&D spend, cement installed capacity.
+
+
+## Reader v3 (22 Dec 2026, from the live samples of the first v2 run)
+
+The first live run of v2 (22 Dec, 10:01 UTC) read 44 bank filings and kept values from 13 (117 values). The main drop was "no column dates"
+(48). `/api/kpi-registry/readers/sample` gave the page text, and v3 (`bank-results-3`, `insurance-results-3`, `nbfc-results-2`) adds:
+
+- **Dates the PDF split over two lines** (`bank_results.split_dates`, used by `head_columns`): the day and month of each column on one line,
+  the missing years on the next. The date line is the head's line with the most dates, and the years must match one for one, else nothing.
+- **CET1 printed "Common Equity Tier (CET) 1"**, or scanned as "GET 1".
+- **What is not a column:** a note in brackets ("(Refer Note 7)") and a dash between words ("Ratio - Basel II"). A dash between the label and
+  its figures counts only when the row would otherwise have one figure too many.
+- **Capital adequacy up to 150%:** a payments bank's is near 80 to 100%.
+
+On the seven live sample pages (measured locally on their stored text) v2 kept 26 values and v3 keeps 48:
+
+| Bank | v2 | v3 |
+|---|---|---|
+| ESAF | 0 | 12 |
+| TMB | 3 (capital adequacy only) | 6 (adds CET1) |
+| MAHABANK | 12 | 15 (adds CET1) |
+| DHANBANK | 9 | 12 (adds RoA) |
+| FINOPB | 2 | 3 (capital adequacy above 80% kept) |
+
+Pages scanned with garbled figures (SBIN on 22 Dec), and pages that are not a results table (one of SURYODAY's), still give nothing: rules never guess a figure.
