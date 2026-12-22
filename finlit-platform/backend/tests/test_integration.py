@@ -30,9 +30,17 @@ def make_settings(**overrides):
                        "redis_url": TEST_REDIS, "rate_limit_per_minute": 100_000, "ondemand_wait_seconds": 0.0, **overrides})
 
 
-# Prototype (CI speed, 22 Dec 2026): TEST_DB_TEMPLATE=1 gives each test a database cloned from a template that was migrated once, instead of
-# dropping 21 tables and re-running every migration (measured about 1.2 s a test, about 2,050 tests).
+# The test database for each test (CI speed, 22 Dec 2026): about 2,030 tests use `store`, and each used to drop 21 tables (schema_migrations among
+# them) and re-run every migration, about 1.3 s a test. Now the first `store` of a process migrates a fresh database once and keeps a copy of it as a
+# template that nothing may connect to; every test then gets a new database copied from that template (CREATE DATABASE ... TEMPLATE, about 0.5 s).
+# Each test starts with EVERY table as migrate() leaves it, not only the 21: stricter isolation (all 6,428 tests of the 415 files that use it passed
+# this way at one commit before it was switched on). TEST_DB_TEMPLATE=0 keeps the old way (drop the 21 tables and migrate), e.g. for a database
+# user that may not create databases; a template that cannot be made fails the test with that hint rather than skipping it.
 _TEMPLATE = {"ready": False}
+
+
+def _template_mode() -> bool:
+    return os.getenv("TEST_DB_TEMPLATE", "1") != "0"
 
 
 async def _clone_test_database():
@@ -40,7 +48,10 @@ async def _clone_test_database():
     parts = urlsplit(TEST_DB)
     db = parts.path.lstrip("/")
     tmpl = f"{db}_tmpl"
-    admin = await asyncpg.connect(urlunsplit(parts._replace(path="/postgres")))
+    try:
+        admin = await asyncpg.connect(urlunsplit(parts._replace(path="/postgres")))
+    except Exception as exc:  # pragma: no cover - no database server here: the tests skip, as they always did
+        pytest.skip(f"postgres/redis not available: {exc}")
     try:
         if not _TEMPLATE["ready"]:
             await admin.execute(f'ALTER DATABASE "{tmpl}" WITH IS_TEMPLATE false') if await admin.fetchval(
@@ -63,8 +74,12 @@ async def _clone_test_database():
 
 @pytest.fixture
 async def store():
-    if os.getenv("TEST_DB_TEMPLATE") == "1":
-        await _clone_test_database()
+    if _template_mode():
+        try:
+            await _clone_test_database()
+        except (OSError, asyncpg.exceptions.PostgresError) as exc:     # the server answered but the copy failed: fail, never skip
+            pytest.fail(f"the test database could not be copied from its template ({type(exc).__name__}: {exc}); "
+                        "set TEST_DB_TEMPLATE=0 to use the old drop-and-migrate way")
     settings = make_settings()
     try:
         s = await Store.connect(settings)
@@ -75,7 +90,7 @@ async def store():
     except Exception as exc:  # pragma: no cover
         await s.close()
         pytest.skip(f"redis not available: {exc}")
-    for attempt in range(0 if os.getenv("TEST_DB_TEMPLATE") == "1" else 5):   # TimescaleDB's compression job (price_daily, docs/PRICE-STORAGE.md) can hold a chunk: a deadlock is tried again
+    for attempt in range(0 if _template_mode() else 5):   # TimescaleDB's compression job (price_daily, docs/PRICE-STORAGE.md) can hold a chunk: a deadlock is tried again
         try:
             async with s.pool.acquire() as conn:
                 # Timescale refuses to drop a hypertable in the same statement as other tables.
