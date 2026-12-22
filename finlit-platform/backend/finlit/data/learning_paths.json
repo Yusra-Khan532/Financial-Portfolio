@@ -1,0 +1,128 @@
+{
+  "about": "Task #786 (search plan Phase 5): FinLit's learning paths. Each path is an ordered list of existing glossary terms and Learn or tool pages. The crawler pages (seo.render_learning_path) and the React pages (frontend/src/learnpaths/) read this file; the frontend keeps a byte-for-byte copy (frontend/src/learnpaths/learningPaths.json), checked by a test.",
+  "hub": {
+    "title": "Learning paths",
+    "intro": "FinLit's learning paths are five ordered reading lists that take the FinLit glossary one step at a time: market basics, reading financial statements, financial ratios, valuation and mutual funds. Each step opens a glossary term or a Learn page, and each path names the path that comes next.",
+    "line": "Each path puts glossary terms in the order they build on each other. It explains words and methods; it is not a recommendation."
+  },
+  "paths": [
+    {
+      "slug": "investing-basics",
+      "title": "Investing basics",
+      "short": "How shares, exchanges and indices work in India.",
+      "intro": "This path covers the words a new investor meets first in India: what a share is, where it trades, how a trade settles into a demat account, and how indices such as the Nifty 50 sum up the market. It ends with what returns and diversification mean.",
+      "steps": [
+        {"term": "stock-share", "why": "What owning part of a company means."},
+        {"term": "stock-exchange-nse-bse", "why": "Where shares are bought and sold in India."},
+        {"term": "sebi", "why": "Who regulates the market and the people in it."},
+        {"term": "demat-account", "why": "Where the shares you own are held."},
+        {"term": "broker-and-trading-account", "why": "How an order reaches the exchange."},
+        {"term": "market-order-and-limit-order", "why": "The two basic kinds of order."},
+        {"term": "settlement-t-1", "why": "When a trade's shares and money change hands."},
+        {"term": "last-traded-price-ltp-and-closing-price", "why": "Which price a quote shows."},
+        {"term": "market-capitalisation-market-cap", "why": "How the size of a listed company is measured."},
+        {"term": "large-cap-mid-cap-and-small-cap", "why": "How companies are grouped by that size."},
+        {"term": "index", "why": "How one number follows a group of shares."},
+        {"term": "nifty-50-and-sensex", "why": "The two indices most often quoted for India's market."},
+        {"term": "absolute-and-annualised-return", "why": "How a gain over time is written as a return."},
+        {"term": "diversification", "why": "Why holdings are spread across companies and sectors."},
+        {"page": "/learn", "title": "FinLit Learn", "why": "Living docs on India's sectors, industries and economy, to read next."}
+      ]
+    },
+    {
+      "slug": "reading-financial-statements",
+      "title": "Reading financial statements",
+      "short": "The profit and loss account, balance sheet and cash flow, line by line.",
+      "intro": "This path walks through a listed company's three financial statements in the order most readers open them: the profit and loss account, the balance sheet and the cash flow statement. It then covers the notes that change how a figure reads, such as one-off items and consolidated results.",
+      "steps": [
+        {"term": "financial-statements", "why": "The three statements and how they connect."},
+        {"term": "fiscal-year-fy", "why": "Which period FY26 or Q3 refers to."},
+        {"term": "profit-and-loss-statement-p-l", "why": "The statement of income and costs over a period."},
+        {"term": "revenue-sales", "why": "The top line: what the company earned from its business."},
+        {"term": "operating-profit", "why": "Profit from the business before interest, depreciation and other income."},
+        {"term": "depreciation", "why": "How the cost of machines and buildings is spread over years."},
+        {"term": "profit-before-tax-pbt", "why": "Profit after every cost except tax."},
+        {"term": "net-income-net-profit-pat", "why": "The bottom line that belongs to shareholders."},
+        {"term": "balance-sheet", "why": "What the company owns and owes on one date."},
+        {"term": "equity-shareholders-funds", "why": "The shareholders' part of the balance sheet."},
+        {"term": "working-capital", "why": "The money tied up in day-to-day operations."},
+        {"term": "cash-flow-statement", "why": "Where cash came from and where it went."},
+        {"term": "operating-cash-flow-cfo", "why": "The cash the business itself produced."},
+        {"term": "exceptional-items", "why": "One-off items that a reader may set apart from the usual profit."},
+        {"term": "consolidated-and-standalone-results", "why": "Why one company can report two sets of figures."},
+        {"term": "quarterly-results", "why": "How the same figures arrive every three months."}
+      ]
+    },
+    {
+      "slug": "financial-ratios",
+      "title": "Financial ratios",
+      "short": "Margins, returns, debt and liquidity, each with its formula.",
+      "intro": "This path covers the ratios that turn a company's statements into comparable figures: margins, returns on capital, debt, liquidity, efficiency and cash conversion. Each glossary entry gives the formula; where FinLit stores the figures, the entry also works it through on two listed companies.",
+      "steps": [
+        {"term": "operating-margin-opm", "why": "How much of each rupee of sales is left as operating profit."},
+        {"term": "net-margin-profit-margin", "why": "How much of each rupee of sales is left as net profit."},
+        {"term": "return-on-equity-roe", "why": "Profit measured against shareholders' money."},
+        {"term": "return-on-capital-employed-roce", "why": "Operating profit measured against all the capital used."},
+        {"term": "return-on-assets-roa", "why": "Profit measured against everything the company owns."},
+        {"term": "debt-to-equity-ratio-d-e", "why": "Borrowings measured against equity."},
+        {"term": "interest-coverage-ratio", "why": "How many times operating profit covers interest."},
+        {"term": "current-ratio", "why": "Short-term assets measured against short-term liabilities."},
+        {"term": "quick-ratio-acid-test", "why": "The same, leaving out inventory."},
+        {"term": "asset-turnover", "why": "Sales measured against assets."},
+        {"term": "free-cash-flow-fcf", "why": "Operating cash flow after spending on assets."},
+        {"term": "cash-conversion-cfo-to-profit", "why": "How much of the profit arrived as cash."},
+        {"term": "cagr-compound-annual-growth-rate", "why": "Growth over several years written as one yearly rate."},
+        {"page": "/screener", "title": "Stock screener", "why": "Filters listed companies on these ratios."}
+      ]
+    },
+    {
+      "slug": "valuation-basics",
+      "title": "Valuation basics",
+      "short": "Price multiples, enterprise value and discounted cash flow.",
+      "intro": "This path covers how a share price is set against a company's figures: earnings per share, the price multiples built on it, enterprise value, and the discounted cash flow method. The multiples describe the price; the cash flow method shows how assumptions turn into a value.",
+      "steps": [
+        {"term": "earnings-per-share-eps", "why": "Net profit for each share."},
+        {"term": "price-to-earnings-ratio-p-e", "why": "The price paid for each rupee of earnings."},
+        {"term": "earnings-yield", "why": "The same comparison turned the other way up."},
+        {"term": "book-value-per-share", "why": "Shareholders' equity for each share."},
+        {"term": "price-to-book-ratio-p-b", "why": "The price measured against book value."},
+        {"term": "price-to-sales-ratio-p-s", "why": "The price measured against sales."},
+        {"term": "peg-ratio", "why": "P/E set against profit growth."},
+        {"term": "dividend-yield", "why": "Dividends measured against the price."},
+        {"term": "enterprise-value-ev", "why": "Market value plus net debt: the whole business."},
+        {"term": "ev-ebitda", "why": "Enterprise value measured against operating profit."},
+        {"term": "relative-valuation-versus-history-and-sector", "why": "Comparing a multiple with its own past and its sector."},
+        {"term": "discounted-cash-flow-dcf", "why": "Valuing future cash flows in today's money."},
+        {"term": "wacc-weighted-average-cost-of-capital", "why": "The discount rate a DCF commonly uses."},
+        {"term": "terminal-value", "why": "The value of the years after the forecast."},
+        {"term": "intrinsic-value-and-margin-of-safety", "why": "The idea of a value apart from the price."},
+        {"page": "/dcf-calculator", "title": "DCF calculator", "why": "Works a discounted cash flow through with your own assumptions."}
+      ]
+    },
+    {
+      "slug": "mutual-funds-basics",
+      "title": "Mutual funds basics",
+      "short": "NAV, fund categories, costs, SIPs and how returns are measured.",
+      "intro": "This path covers how a mutual fund works in India: the NAV, the fund house and SEBI's categories, direct and regular plans, the costs, SIPs, index funds and ETFs, and the measures used to describe a fund's past returns and risk.",
+      "steps": [
+        {"term": "mutual-fund", "why": "Many investors' money pooled and managed together."},
+        {"term": "net-asset-value-nav", "why": "The price of one unit of a fund."},
+        {"term": "fund-house-amc", "why": "The company that runs the fund."},
+        {"term": "fund-category-sebi-scheme-category", "why": "SEBI's categories, from large cap to liquid funds."},
+        {"term": "direct-plan", "why": "The plan bought without a distributor."},
+        {"term": "regular-plan", "why": "The plan bought through a distributor, with its commission."},
+        {"term": "expense-ratio", "why": "The yearly cost taken from the fund."},
+        {"term": "exit-load", "why": "The charge for leaving a fund early."},
+        {"term": "sip-systematic-investment-plan", "why": "Investing a fixed amount every month."},
+        {"term": "index-fund", "why": "A fund that follows an index."},
+        {"term": "etf-exchange-traded-fund", "why": "A fund that trades on the exchange like a share."},
+        {"term": "debt-fund", "why": "Funds that invest in bonds and other loans."},
+        {"term": "xirr", "why": "The return on money invested at different times."},
+        {"term": "rolling-returns", "why": "Returns over every period of the same length, not one."},
+        {"term": "sharpe-ratio", "why": "Return measured against the ups and downs taken."},
+        {"term": "tracking-error", "why": "How closely an index fund follows its index."},
+        {"page": "/sip-calculator", "title": "SIP calculator", "why": "Works out what a monthly SIP adds up to at a chosen rate."}
+      ]
+    }
+  ]
+}
