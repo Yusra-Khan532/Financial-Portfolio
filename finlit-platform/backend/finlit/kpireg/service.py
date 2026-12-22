@@ -253,8 +253,8 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
 
 # ---------------------------------------------------------------------------------------------------- the database
 async def _companies(conn: Any, level: str, nse: str, symbols: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
-    col = "basic_industry" if level == "basic_industry" else "industry"
-    sql = (f"SELECT c.symbol, coalesce(co.name, c.symbol) AS name, c.basic_industry FROM company_classification c "   # nosec B608 - col is one of two constants
+    col = {"basic_industry": "basic_industry", "sector": "sector"}.get(level, "industry")
+    sql = (f"SELECT c.symbol, coalesce(co.name, c.symbol) AS name, c.basic_industry FROM company_classification c "   # nosec B608 - col is one of three constants
            f"LEFT JOIN companies co ON co.symbol = c.symbol WHERE c.{col} = $1 ORDER BY c.symbol")
     rows = [dict(r) for r in await conn.fetch(sql, nse)]
     return [r for r in rows if symbols is None or r["symbol"] in symbols]
@@ -304,8 +304,8 @@ async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today
 
 
 async def company_table(conn: Any, symbol: str, today: Optional[date] = None) -> Dict[str, Any]:
-    c = await conn.fetchrow("SELECT industry, basic_industry FROM company_classification WHERE symbol = $1", symbol)
-    ind = R.for_classification(c["industry"], c["basic_industry"]) if c else None
+    c = await conn.fetchrow("SELECT sector, industry, basic_industry FROM company_classification WHERE symbol = $1", symbol)
+    ind = R.for_classification(c["industry"], c["basic_industry"], c["sector"]) if c else None
     if ind is None:
         return {"symbol": symbol, "industry": None,
                 "why": "FinLit's KPI registry does not cover this company's industry yet (the industries follow one by one, "
