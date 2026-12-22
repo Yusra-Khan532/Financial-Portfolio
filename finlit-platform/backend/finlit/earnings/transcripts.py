@@ -33,6 +33,8 @@ USER_AGENT = "FinLit-earnings/1.0 (+https://finlitventures.com; reads the earnin
 NSE_BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 NSE_HOME = "https://www.nseindia.com/"
 NSE_ANNOUNCEMENTS = "https://www.nseindia.com/api/corporate-announcements"
+BSE_ANNOUNCEMENTS = "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w"   # task #793: BSE's own announcement list (UNVERIFIED offline)
+BSE_ATTACH = "https://www.bseindia.com/xml-data/corpfiling/AttachLive/"
 HOST_OK = re.compile(r"^(?:[a-z0-9-]+\.)*(?:nseindia\.com|bseindia\.com)$")
 # Task #469 (29 Nov 2026): NSE serves its archive at two addresses, nsearchives.nseindia.com and nsearchives.nseindia.in (the same files: checked 18 Nov
 # 2026, task #221; NSE moved its site and APIs to .in in Nov 2026, deploy/amfi-relay/README.md). Links are read from .com first (Fetcher.canonical);
@@ -438,13 +440,15 @@ class Fetcher:
             raise FetchFailed("not a PDF")
         return r.content
 
-    async def nse_announcements(self, symbol: str, since: date, until: date) -> List[dict]:
-        """NSE's announcements for one company between two dates. UNVERIFIED offline."""
+    async def nse_announcements(self, symbol: Optional[str], since: date, until: date) -> List[dict]:
+        """NSE's announcements for one company between two dates, or for every company when `symbol` is None (task #773, the filing feed's gap
+        fill). UNVERIFIED offline."""
         hdr = {"Accept": "application/json, text/plain, */*", "Referer": "https://www.nseindia.com/companies-listing/corporate-filings-announcements"}
         if not self._nse_cookie:
             await self._get(NSE_HOME, NSE_BROWSER_UA, hdr)       # sets the session cookie (the page itself may be refused: the cookie is still set)
             self._nse_cookie = True
-        url = f"{NSE_ANNOUNCEMENTS}?index=equities&symbol={symbol}&from_date={since.strftime('%d-%m-%Y')}&to_date={until.strftime('%d-%m-%Y')}"
+        who = f"&symbol={symbol}" if symbol else ""
+        url = f"{NSE_ANNOUNCEMENTS}?index=equities{who}&from_date={since.strftime('%d-%m-%Y')}&to_date={until.strftime('%d-%m-%Y')}"
         r = await self._get(url, NSE_BROWSER_UA, hdr)
         if r.status_code != 200:
             raise FetchFailed(f"HTTP {r.status_code}")
@@ -453,6 +457,30 @@ class Fetcher:
         except ValueError:
             raise FetchFailed("the announcement list was not JSON") from None
         return data if isinstance(data, list) else (data.get("data") or [] if isinstance(data, dict) else [])
+
+
+    async def bse_announcements(self, day: date, page: int = 1) -> Tuple[List[dict], Optional[int]]:
+        """Task #793 (plan C5, BSE-only companies): one page of BSE's own announcement list for one day, every company, and the row count BSE
+        reports for the day (None when it does not say). Shape (Table: SCRIP_CD, SLONGNAME, NEWSSUB, HEADLINE, CATEGORYNAME, ATTACHMENTNAME,
+        DT_TM; Table1: ROWCNT) UNVERIFIED offline: a different shape reads as no rows, never as an error."""
+        hdr = {"Accept": "application/json, text/plain, */*", "Referer": "https://www.bseindia.com/corporates/ann.html"}
+        d = day.strftime("%Y%m%d")
+        url = (f"{BSE_ANNOUNCEMENTS}?pageno={int(page)}&strCat=-1&strPrevDate={d}&strScrip=&strSearch=P&strToDate={d}&strType=C&subcategory=-1")
+        r = await self._get(url, NSE_BROWSER_UA, hdr)
+        if r.status_code != 200:
+            raise FetchFailed(f"HTTP {r.status_code}")
+        try:
+            data = r.json()
+        except ValueError:
+            raise FetchFailed("the announcement list was not JSON") from None
+        rows = data.get("Table") if isinstance(data, dict) else None
+        total = None
+        if isinstance(data, dict) and isinstance(data.get("Table1"), list) and data["Table1"]:
+            try:
+                total = int((data["Table1"][0] or {}).get("ROWCNT"))
+            except (TypeError, ValueError):
+                total = None
+        return (rows if isinstance(rows, list) else []), total
 
 
 # ------------------------------------------------------------------------------------------------ PDF -> text

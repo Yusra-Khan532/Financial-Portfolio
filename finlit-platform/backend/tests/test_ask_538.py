@@ -141,10 +141,11 @@ def test_ordinary_questions_are_not_refused():
 def test_classifying_is_fast():
     import time
     qbank.classify("warm up")
-    t = time.perf_counter()
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    t = time.thread_time()
     for q in B["questions"][:100]:
         qbank.classify(q["question"])
-    assert (time.perf_counter() - t) / 100 < 0.02          # well under the answer's time: no model, no reads
+    assert (time.thread_time() - t) / 100 < 0.02          # well under the answer's time: no model, no reads
 
 
 # ------------------------------------------------------------------------------------------------ 3. the note with the question

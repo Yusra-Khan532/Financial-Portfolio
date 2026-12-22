@@ -34,7 +34,8 @@ def test_every_row_names_its_target_and_status():
     assert r["name"] == "Cost" and r["target"] == SC.TARGETS["cost"] and r["lines"] == ["a", "b"]
     with pytest.raises(AssertionError):
         SC.row("cost", "great", "x")
-    assert list(SC.TARGETS) == ["untraced", "correct", "pagehit", "h2h", "fresh", "coverage", "cost", "speed"] == list(SC.NAMES)
+    # the plan's eight measures in its order, then the filing feed's daily count (task #773, plan C0), the unanswered questions (task #771) and the data families (task #823, plan A8)
+    assert list(SC.TARGETS) == ["untraced", "correct", "pagehit", "h2h", "fresh", "coverage", "cost", "speed", "feed", "unanswered", "families"] == list(SC.NAMES)
 
 
 def test_figures_without_a_source_from_live_answers_and_the_answer_check():
@@ -121,15 +122,30 @@ def test_speed_first_words_and_the_whole_answer():
     assert SC.speed_row([0.8, 1.1, 1.5], [5.0])["status"] == "met"
 
 
+def _answer(figures: int, cited: int) -> str:
+    """An answer with `figures` figure points, the first `cited` of them with a source mark."""
+    return "\n".join(["TCS, from its FinLit company report:"] + [f"- Revenue grew {10 + i}% in Q2 FY27" + (" [FinLit company report, financials]" if i < cited else "")
+                                                               for i in range(figures)])
+
+
+def test_an_answer_checks_source_marks_are_counted_from_its_text_for_every_set():
+    # The bank and Iris sets keep the bank checker's measures ("cited" is one yes/no, no "citedFigures"): the count reads the answers themselves
+    assert SC.check_marks([_answer(4, 4), _answer(3, 1), None, ""]) == (7, 5)
+    iris = "Net profit, Q2 FY27:\n- Net profit Rs 12,075 crore, up 8.9% [FinLit company report, quarterly results · 15 Oct 2026]\n- Margin 24.1% [ratios]"
+    assert SC.check_marks([iris]) == (2, 2)
+    row = SC.untraced_row({}, 0, {"id": 3, "qset": "iris", "day": "2026-12-19", "figures": 2, "cited": 2})
+    assert row["numbers"]["checkUncited"] == 0
+
+
 # ------------------------------------------------------------------------------------------------------------------ the route, on the database
 async def _seed(app):
     today = SC.ist_today()
     async with app.state.store.pool.acquire() as conn:
         await conn.execute("DELETE FROM ask_cost_log")
         run = await conn.fetchval("INSERT INTO ask_check_runs (style, qset, status, done, questions, finished_at) VALUES ('v2', 'fixed', 'done', 2, 2, now()) RETURNING id")
-        for q, fig, cited in (("q1", 4, 4), ("q2", 3, 1)):
-            await conn.execute("INSERT INTO ask_check_answers (run_id, qid, question, checks) VALUES ($1, $2, 'x', $3::jsonb)", run, q,
-                               json.dumps({"fixed": {"measures": {"figures": fig, "citedFigures": cited}}}))
+        for q, fig, cited in (("q1", 4, 4), ("q2", 3, 1)):    # counted from the answers' own text (task #762 fix, 21 Dec 2026)
+            await conn.execute("INSERT INTO ask_check_answers (run_id, qid, question, answer, checks) VALUES ($1, $2, 'x', $3, $4::jsonb)", run, q,
+                               _answer(fig, cited), json.dumps({"fixed": {"measures": {"figures": fig, "citedFigures": cited}}}))
         facts = await conn.fetchval("INSERT INTO ask_check_runs (style, qset, status, done, questions, finished_at, model) VALUES ('v2', 'facts', 'done', 2, 2, now(), 'm') RETURNING id")
         for q, verdict in (("f1", "correct"), ("f2", "wrong")):
             await conn.execute("INSERT INTO ask_check_answers (run_id, qid, question, kind, checks) VALUES ($1, $2, 'x', 'exact', $3::jsonb)", facts, q,
@@ -184,11 +200,13 @@ async def _route_checks(app, run, facts):  # noqa: F811
     assert (f["run"], f["n"], f["correctPct"]) == (facts, 2, 50.0) and rows["correct"]["status"] == "short"
     assert rows["pagehit"]["status"] == "met" and rows["pagehit"]["numbers"]["within6Pct"] == 63.3
     assert rows["fresh"]["numbers"]["n"] >= 2 and rows["fresh"]["numbers"]["waiting"] >= 1
-    assert rows["coverage"]["numbers"]["deepIndustries"] == 5
+    from finlit.learn import pack
+    assert rows["coverage"]["numbers"]["deepIndustries"] == len(pack.deep_ids()) >= 5      # the pilots and every A3 batch
     assert rows["cost"]["numbers"]["answers"] == 3 and rows["cost"]["numbers"]["costUsd"] == pytest.approx(0.09)
     assert rows["cost"]["numbers"]["noModelPct"] == 70.0
     assert (rows["speed"]["numbers"]["firstN"], rows["speed"]["numbers"]["n"], rows["speed"]["numbers"]["firstMedian"]) == (2, 3, 1.4)
-    assert sum(body["counts"].values()) == 8
+    assert sum(body["counts"].values()) == 11                                  # the eight measures, the filing feed (task #773), unanswered (task #771), the families (task #823)
+    assert rows["feed"]["status"] in ("not_measured", "partial", "met", "short")
 
 
 @pg

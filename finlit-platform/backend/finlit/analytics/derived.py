@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from typing import Dict, List, Optional
+from ..normalize.sanity import negative, ratio_revenue   # task #789
 
-from ..normalize.common import crore, to_number
+from ..normalize.common import crore, months_apart, to_number
 
 
 def _pairs(table: dict, a: str, b: str):
@@ -15,6 +16,8 @@ def _pairs(table: dict, a: str, b: str):
 def _latest_ratio(table: dict, numerator: str, denominator: str, scale: float = 100) -> Optional[float]:
     for num, den in reversed(_pairs(table, numerator, denominator)):
         if num is not None and den:
+            if den < 0 and denominator in ("revenue", "total_income"):
+                return None   # task #789: no margin on a negative revenue ("not meaningful with negative revenue"; the ratio view says so)
             return round(num / den * scale, 2)
     return None
 
@@ -48,7 +51,7 @@ def compute(pl: dict, bs: dict, cf: dict, ratios_latest: Dict[str, dict], basic_
         "opm": _latest_ratio(pl, "operating_profit", base),
         "npm": _latest_ratio(pl, "net_profit", base),
         "liabilities_to_assets": None if lender else _latest_ratio(bs, "total_liabilities", "total_assets"),
-        "sales_growth_latest": _growth(revenue),
+        "sales_growth_latest": _growth(ratio_revenue(revenue)),   # task #789: none when this year's revenue is negative (the base already needed > 0)
         "profit_growth_latest": _growth(profit),
         "growth_basis": None,
         "market_cap": market_cap_cr,
@@ -59,12 +62,19 @@ def compute(pl: dict, bs: dict, cf: dict, ratios_latest: Dict[str, dict], basic_
     # quarter a year earlier (and says so), rather than no growth at all.
     qrows = (pl_q or {}).get("rows", {})
     qrev, qprofit = qrows.get("revenue") or [], qrows.get("net_profit") or []
+    qends = (pl_q or {}).get("periodEnds") or []
+    # task #907 (#810's rule): five columns back is "a year earlier" only when that quarter ended 12 months before (a skipped quarter breaks it)
+    year_back = len(qends) < 5 or months_apart(qends[-5], qends[-1], 12)
+    if not year_back:
+        qrev, qprofit = [], []
     if out["sales_growth_latest"] is None and len(qrev) >= 5 and qrev[-1] is not None and qrev[-5] is not None and qrev[-5] > 0:
         out["sales_growth_latest"] = round((qrev[-1] / qrev[-5] - 1) * 100, 2)
         out["growth_basis"] = "quarter"
     if out["profit_growth_latest"] is None and len(qprofit) >= 5 and qprofit[-1] is not None and qprofit[-5] is not None and qprofit[-5] > 0:
         out["profit_growth_latest"] = round((qprofit[-1] / qprofit[-5] - 1) * 100, 2)
         out["growth_basis"] = "quarter"
+    if _growth(ratio_revenue(revenue)) is None and out["sales_growth_latest"] is not None and qrev and negative(qrev[-1]):   # from the quarters
+        out["sales_growth_latest"] = None   # task #789: the latest quarter's revenue is negative: no growth from it (its base already had to be > 0)
     out = {k: v for k, v in out.items() if k != "growth_basis" or v}
 
     # Cash conversion: align the latest year that has both CFO and PAT.

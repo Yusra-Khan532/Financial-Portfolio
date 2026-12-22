@@ -176,8 +176,8 @@ describe("Accept", () => {
 describe("pages where Google Analytics sends nothing", () => {
   it("lists the sign-in, account-email, admin and member pages", () => {
     for (const p of ["/login", "/reset-password", "/forgot-password", "/verify-email", "/unsubscribe", "/admin", "/admin/feedback", "/account/alerts",
-      "/dashboard", "/watchlist", "/holdings", "/my-investments", "/world/alerts", "/Login/"]) expect(isHeld(p), p).toBe(true);
-    for (const p of ["/", "/stocks/TCS", "/portfolio", "/world", "/world/gauges", "/logins", "/accounting", "/legal/privacy"]) expect(isHeld(p), p).toBe(false);
+      "/dashboard", "/watchlist", "/holdings", "/my-investments", "/world/alerts", "/brief", "/Login/"]) expect(isHeld(p), p).toBe(true);
+    for (const p of ["/", "/stocks/TCS", "/portfolio", "/world", "/world/gauges", "/briefing", "/logins", "/accounting", "/legal/privacy"]) expect(isHeld(p), p).toBe(false);
     expect(HELD).toContain("reset-password");
   });
 

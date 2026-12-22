@@ -3,9 +3,18 @@
  "industry": "Automobiles",
  "path": null,
  "as_of": "2026-12-17",
- "fetched_at": "2026-12-17T22:30:49+00:00",
+ "fetched_at": "2026-12-18T05:15:16+00:00",
  "source": "https://finlitventures.com",
- "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises.",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this industry: use its words.",
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
  "aggregate": {
   "companies": 28,
   "companies_100cr_plus": 22,
@@ -23,8 +32,119 @@
   "median_return_1y": -5.9,
   "median_dividend_yield": 0.1,
   "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 31.6,
+  "with_pe_ttm": 11,
   "rose_1y": 7,
   "fell_1y": 12,
+  "with_return_1y": 19,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 16,
+  "pe_stored_differs": [
+   {
+    "symbol": "BAJAJ-AUTO",
+    "pe_stored": 22.33,
+    "pe_ttm": 21.67,
+    "differs_pct": 3.0
+   },
+   {
+    "symbol": "TVSMOTOR",
+    "pe_stored": 55.64,
+    "pe_ttm": 53.94,
+    "differs_pct": 3.2
+   },
+   {
+    "symbol": "HYUNDAI",
+    "pe_stored": 34.97,
+    "pe_ttm": 33.75,
+    "differs_pct": 3.6
+   },
+   {
+    "symbol": "OLECTRA",
+    "pe_stored": 44.65,
+    "pe_ttm": 43.53,
+    "differs_pct": 2.6
+   },
+   {
+    "symbol": "MERCURYEV",
+    "pe_stored": 144.39,
+    "pe_ttm": 132.2,
+    "differs_pct": 9.2
+   },
+   {
+    "symbol": "COMPEAU",
+    "pe_stored": 10.25,
+    "pe_ttm": 10.53,
+    "differs_pct": -2.7
+   }
+  ],
+  "split": {
+   "by": "NSE's basic industry (company_classification, as /api/taxonomy/companies gives it)",
+   "total": 28,
+   "rows": [
+    {
+     "label": "Passenger Cars & Utility Vehicles",
+     "companies": 8,
+     "value_cr": 1145804,
+     "value_text": "11,45,804",
+     "share_of_value_pct": 55.2,
+     "median_pe_ttm": 32.7,
+     "with_pe_ttm": 6,
+     "symbols": [
+      "M&M",
+      "MARUTI",
+      "HYUNDAI",
+      "TMPV",
+      "FORCEMOT",
+      "OLECTRA",
+      "MERCURYEV",
+      "HINDMOTORS"
+     ]
+    },
+    {
+     "label": "2/3 Wheelers",
+     "companies": 13,
+     "value_cr": 928752,
+     "value_text": "9,28,752",
+     "share_of_value_pct": 44.7,
+     "median_pe_ttm": 30.0,
+     "with_pe_ttm": 4,
+     "symbols": [
+      "BAJAJ-AUTO",
+      "EICHERMOT",
+      "TVSMOTOR",
+      "HEROMOTOCO",
+      "ATHERENERG",
+      "OLAELEC",
+      "544563",
+      "505141",
+      "TUNWAL",
+      "WARDINMOBI",
+      "DELTIC",
+      "544428",
+      "VICTORYEV"
+     ]
+    },
+    {
+     "label": "Auto Dealer",
+     "companies": 7,
+     "value_cr": 2953,
+     "value_text": "2,953",
+     "share_of_value_pct": 0.1,
+     "median_pe_ttm": 10.5,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "LANDMARK",
+      "PVSL",
+      "COMPEAU",
+      "BIKEWO",
+      "AMBAAUTO",
+      "544236",
+      "539402"
+     ]
+    }
+   ],
+   "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included."
+  },
   "quarter_sums": {
    "quarters": [
     "Sep 2025",
@@ -33,53 +153,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 11,
+   "companies": 16,
    "revenue": [
-    230105.9,
-    243198.4,
-    287740.7,
-    284646.0,
-    300325.8
+    231365.9,
+    244785.2,
+    289149.1,
+    285974.4,
+    301822.3
    ],
    "net_profit": [
-    90139.1,
-    12415.8,
-    22456.9,
-    17514.6,
-    10717.9
+    90192.0,
+    12471.2,
+    22517.7,
+    17546.3,
+    10768.2
    ],
    "revenue_text": [
-    "2,30,106",
-    "2,43,198",
-    "2,87,741",
-    "2,84,646",
-    "3,00,326"
+    "2,31,366",
+    "2,44,785",
+    "2,89,149",
+    "2,85,974",
+    "3,01,822"
    ],
    "net_profit_text": [
-    "90,139",
-    "12,416",
-    "22,457",
-    "17,515",
-    "10,718"
+    "90,192",
+    "12,471",
+    "22,518",
+    "17,546",
+    "10,768"
    ],
    "revenue_yoy_pct": 30.5,
    "revenue_qoq_pct": 5.5,
    "net_profit_yoy_pct": -88.1,
-   "net_profit_qoq_pct": -38.8,
+   "net_profit_qoq_pct": -38.6,
    "op_margin_pct": [
     10.4,
     11.5,
-    13.2,
-    11.6,
+    13.1,
+    11.5,
     11.1
    ]
   },
-  "quarter_profit_grew": 5,
-  "quarter_profit_fell": 4,
-  "quarter_in_loss": 2,
-  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit).",
-  "with_return_1y": 19,
-  "with_pe": 16
+  "quarter_profit_grew": 7,
+  "quarter_profit_fell": 7,
+  "quarter_in_loss": 3
  },
  "companies": [
   {
@@ -101,7 +218,23 @@
    "pct_from_high": 9.68,
    "sector": "Passenger Cars & Utility Vehicles",
    "market_cap_text": "4,31,287",
-   "share_of_value_pct": 20.8
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": 19384.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.25,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 20.8,
+   "basic_industry": "Passenger Cars & Utility Vehicles"
   },
   {
    "symbol": "MARUTI",
@@ -122,7 +255,23 @@
    "pct_from_high": 22.25,
    "sector": "Passenger Cars & Utility Vehicles",
    "market_cap_text": "4,24,664",
-   "share_of_value_pct": 20.4
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": 13451.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.57,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 20.4,
+   "basic_industry": "Passenger Cars & Utility Vehicles"
   },
   {
    "symbol": "BAJAJ-AUTO",
@@ -143,7 +292,23 @@
    "pct_from_high": 17.31,
    "sector": "2/3 Wheelers",
    "market_cap_text": "2,83,350",
-   "share_of_value_pct": 13.6
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": 13073.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.67,
+   "pe_stored_vs_ttm_pct": 3.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 13.6,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "EICHERMOT",
@@ -164,7 +329,23 @@
    "pct_from_high": 1.96,
    "sector": "2/3 Wheelers",
    "market_cap_text": "2,29,390",
-   "share_of_value_pct": 11.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": 5976.44,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.38,
+   "pe_stored_vs_ttm_pct": 0.5,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 11.0,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "TVSMOTOR",
@@ -185,7 +366,23 @@
    "pct_from_high": 6.28,
    "sector": "2/3 Wheelers",
    "market_cap_text": "2,06,425",
-   "share_of_value_pct": 9.9
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": 3826.75,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 53.94,
+   "pe_stored_vs_ttm_pct": 3.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 9.9,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "HYUNDAI",
@@ -206,7 +403,23 @@
    "pct_from_high": 19.76,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "1,54,383",
-   "share_of_value_pct": 7.4
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": 4574.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 33.75,
+   "pe_stored_vs_ttm_pct": 3.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 7.4,
+   "basic_industry": "Passenger Cars & Utility Vehicles"
   },
   {
    "symbol": "HEROMOTOCO",
@@ -227,7 +440,23 @@
    "pct_from_high": 13.17,
    "sector": "2/3 Wheelers",
    "market_cap_text": "1,05,134",
-   "share_of_value_pct": 5.1
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": 6001.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.52,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.1,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "TMPV",
@@ -248,7 +477,23 @@
    "pct_from_high": 37.78,
    "sector": "Passenger Cars & Utility Vehicles",
    "market_cap_text": "93,548",
-   "share_of_value_pct": 4.5
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": -2459.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.5,
+   "basic_industry": "Passenger Cars & Utility Vehicles"
   },
   {
    "symbol": "ATHERENERG",
@@ -269,7 +514,23 @@
    "pct_from_high": 0.0,
    "sector": "2/3 Wheelers",
    "market_cap_text": "86,261",
-   "share_of_value_pct": 4.2
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": -234.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.2,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "FORCEMOT",
@@ -290,7 +551,23 @@
    "pct_from_high": 4.89,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "33,191",
-   "share_of_value_pct": 1.6
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": 1195.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.77,
+   "pe_stored_vs_ttm_pct": 1.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6,
+   "basic_industry": "Passenger Cars & Utility Vehicles"
   },
   {
    "symbol": "OLAELEC",
@@ -311,7 +588,23 @@
    "pct_from_high": 37.88,
    "sector": "2/3 Wheelers",
    "market_cap_text": "14,946",
-   "share_of_value_pct": 0.7
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": -1685.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "OLECTRA",
@@ -332,7 +625,23 @@
    "pct_from_high": 38.27,
    "sector": "Passenger Cars & Utility Vehicles",
    "market_cap_text": "7,883",
-   "share_of_value_pct": 0.4
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": 181.09,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 43.53,
+   "pe_stored_vs_ttm_pct": 2.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.4,
+   "basic_industry": "Passenger Cars & Utility Vehicles"
   },
   {
    "symbol": "544563",
@@ -353,7 +662,18 @@
    "pct_from_high": 17.26,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "2,601",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "LANDMARK",
@@ -374,7 +694,18 @@
    "pct_from_high": 30.58,
    "sector": "Auto -Dealer",
    "market_cap_text": "1,688",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Auto Dealer"
   },
   {
    "symbol": "PVSL",
@@ -395,7 +726,18 @@
    "pct_from_high": 34.69,
    "sector": "Auto -Dealer",
    "market_cap_text": "611",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Auto Dealer"
   },
   {
    "symbol": "MERCURYEV",
@@ -416,7 +758,23 @@
    "pct_from_high": 31.96,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "582",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": 4.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 132.2,
+   "pe_stored_vs_ttm_pct": 9.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Passenger Cars & Utility Vehicles"
   },
   {
    "symbol": "505141",
@@ -437,7 +795,18 @@
    "pct_from_high": 0.0,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "320",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "HINDMOTORS",
@@ -458,7 +827,23 @@
    "pct_from_high": 41.64,
    "sector": "Passenger Cars & Utility Vehicles",
    "market_cap_text": "267",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": -3.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Passenger Cars & Utility Vehicles"
   },
   {
    "symbol": "COMPEAU",
@@ -479,7 +864,23 @@
    "pct_from_high": 11.69,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "227",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": 21.59,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.53,
+   "pe_stored_vs_ttm_pct": -2.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Auto Dealer"
   },
   {
    "symbol": "BIKEWO",
@@ -500,7 +901,18 @@
    "pct_from_high": 12.77,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "226",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Auto Dealer"
   },
   {
    "symbol": "AMBAAUTO",
@@ -521,7 +933,18 @@
    "pct_from_high": 27.02,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "184",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Auto Dealer"
   },
   {
    "symbol": "TUNWAL",
@@ -542,7 +965,18 @@
    "pct_from_high": 49.2,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "119",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "WARDINMOBI",
@@ -563,7 +997,23 @@
    "pct_from_high": 71.18,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "90",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": -5.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "DELTIC",
@@ -584,7 +1034,18 @@
    "pct_from_high": 36.98,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "56",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "544428",
@@ -605,7 +1066,18 @@
    "pct_from_high": 69.44,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "31",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "VICTORYEV",
@@ -626,7 +1098,18 @@
    "pct_from_high": 66.91,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "27",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "2/3 Wheelers"
   },
   {
    "symbol": "544236",
@@ -647,7 +1130,18 @@
    "pct_from_high": 25.47,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "12",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Auto Dealer"
   },
   {
    "symbol": "539402",
@@ -668,7 +1162,18 @@
    "pct_from_high": 42.16,
    "sector": "Automobile and Auto Components",
    "market_cap_text": "4",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Automobile and Auto Components",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Automobiles",
+   "nse_industry": "Automobiles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Auto Dealer"
   }
  ],
  "results_top": [
@@ -704,6 +1209,20 @@
     5454.5,
     4587.9
    ],
+   "other_income": [
+    675.5,
+    858.5,
+    994.8,
+    1016.0,
+    1187.0
+   ],
+   "total_income": [
+    46781.2,
+    52958.3,
+    55976.8,
+    59203.6,
+    58740.2
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 24.8,
    "revenue_qoq_pct": -1.1,
@@ -729,6 +1248,21 @@
     "5,455",
     "4,588"
    ],
+   "other_income_text": [
+    "676",
+    "859",
+    "995",
+    "1,016",
+    "1,187"
+   ],
+   "total_income_text": [
+    "46,781",
+    "52,958",
+    "55,977",
+    "59,204",
+    "58,740"
+   ],
+   "total_income_yoy_pct": 25.6,
    "years": [
     "FY22",
     "FY23",
@@ -750,7 +1284,9 @@
     12929,
     17099
    ],
-   "revenue_cagr_4y_pct": 21.8
+   "revenue_cagr_4y_pct": 21.8,
+   "ttm_net_profit": 19384.63,
+   "pe_ttm": 22.25
   },
   {
    "symbol": "MARUTI",
@@ -784,6 +1320,20 @@
     3446.9,
     2466.1
    ],
+   "other_income": [
+    946.2,
+    1055.1,
+    483.9,
+    1874.0,
+    413.6
+   ],
+   "total_income": [
+    43290.4,
+    50959.2,
+    52946.4,
+    54343.8,
+    53769.1
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 26.0,
    "revenue_qoq_pct": 1.7,
@@ -809,6 +1359,21 @@
     "3,447",
     "2,466"
    ],
+   "other_income_text": [
+    "946",
+    "1,055",
+    "484",
+    "1,874",
+    "414"
+   ],
+   "total_income_text": [
+    "43,290",
+    "50,959",
+    "52,946",
+    "54,344",
+    "53,769"
+   ],
+   "total_income_yoy_pct": 24.2,
    "years": [
     "FY22",
     "FY23",
@@ -830,7 +1395,9 @@
     14500,
     14680
    ],
-   "revenue_cagr_4y_pct": 20.0
+   "revenue_cagr_4y_pct": 20.0,
+   "ttm_net_profit": 13451.1,
+   "pe_ttm": 31.57
   },
   {
    "symbol": "BAJAJ-AUTO",
@@ -864,6 +1431,20 @@
     3225.6,
     3436.1
    ],
+   "other_income": [
+    575.8,
+    436.0,
+    661.4,
+    687.9,
+    551.1
+   ],
+   "total_income": [
+    16310.5,
+    16640.5,
+    18493.9,
+    22376.7,
+    25676.7
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 59.7,
    "revenue_qoq_pct": 15.8,
@@ -889,6 +1470,21 @@
     "3,226",
     "3,436"
    ],
+   "other_income_text": [
+    "576",
+    "436",
+    "661",
+    "688",
+    "551"
+   ],
+   "total_income_text": [
+    "16,311",
+    "16,640",
+    "18,494",
+    "22,377",
+    "25,677"
+   ],
+   "total_income_yoy_pct": 57.4,
    "years": [
     "FY22",
     "FY23",
@@ -910,7 +1506,9 @@
     7325,
     10744
    ],
-   "revenue_cagr_4y_pct": 17.4
+   "revenue_cagr_4y_pct": 17.4,
+   "ttm_net_profit": 13073.47,
+   "pe_ttm": 21.67
   },
   {
    "symbol": "EICHERMOT",
@@ -944,6 +1542,20 @@
     1462.5,
     1573.4
    ],
+   "other_income": [
+    350.9,
+    337.4,
+    352.2,
+    466.3,
+    331.9
+   ],
+   "total_income": [
+    6522.5,
+    6451.4,
+    6432.3,
+    7098.7,
+    7753.6
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 20.3,
    "revenue_qoq_pct": 11.9,
@@ -969,6 +1581,21 @@
     "1,463",
     "1,573"
    ],
+   "other_income_text": [
+    "351",
+    "337",
+    "352",
+    "466",
+    "332"
+   ],
+   "total_income_text": [
+    "6,523",
+    "6,451",
+    "6,432",
+    "7,099",
+    "7,754"
+   ],
+   "total_income_yoy_pct": 18.9,
    "years": [
     "FY22",
     "FY23",
@@ -990,7 +1617,9 @@
     4734,
     5515
    ],
-   "revenue_cagr_4y_pct": 22.8
+   "revenue_cagr_4y_pct": 22.8,
+   "ttm_net_profit": 5976.44,
+   "pe_ttm": 38.38
   },
   {
    "symbol": "TVSMOTOR",
@@ -1024,6 +1653,20 @@
     1019.4,
     1194.5
    ],
+   "other_income": [
+    -14.0,
+    -10.3,
+    6.7,
+    158.2,
+    98.0
+   ],
+   "total_income": [
+    14037.2,
+    14745.2,
+    15059.4,
+    16453.7,
+    19572.4
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 38.6,
    "revenue_qoq_pct": 19.5,
@@ -1049,6 +1692,21 @@
     "1,019",
     "1,195"
    ],
+   "other_income_text": [
+    "−14",
+    "−10",
+    "7",
+    "158",
+    "98"
+   ],
+   "total_income_text": [
+    "14,037",
+    "14,745",
+    "15,059",
+    "16,454",
+    "19,572"
+   ],
+   "total_income_yoy_pct": 39.4,
    "years": [
     "FY22",
     "FY23",
@@ -1070,7 +1728,9 @@
     2236,
     3018
    ],
-   "revenue_cagr_4y_pct": 23.2
+   "revenue_cagr_4y_pct": 23.2,
+   "ttm_net_profit": 3826.75,
+   "pe_ttm": 53.94
   },
   {
    "symbol": "HYUNDAI",
@@ -1104,6 +1764,20 @@
     888.6,
     1196.2
    ],
+   "other_income": [
+    231.2,
+    243.7,
+    259.4,
+    274.4,
+    224.0
+   ],
+   "total_income": [
+    17692.0,
+    18217.1,
+    19175.5,
+    16609.0,
+    20920.0
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 18.5,
    "revenue_qoq_pct": 26.7,
@@ -1129,6 +1803,21 @@
     "889",
     "1,196"
    ],
+   "other_income_text": [
+    "231",
+    "244",
+    "259",
+    "274",
+    "224"
+   ],
+   "total_income_text": [
+    "17,692",
+    "18,217",
+    "19,176",
+    "16,609",
+    "20,920"
+   ],
+   "total_income_yoy_pct": 18.2,
    "years": [
     "FY23",
     "FY24",
@@ -1146,7 +1835,9 @@
     6060,
     5640,
     5432
-   ]
+   ],
+   "ttm_net_profit": 4574.81,
+   "pe_ttm": 33.75
   },
   {
    "symbol": "HEROMOTOCO",
@@ -1180,6 +1871,20 @@
     1412.4,
     1861.3
    ],
+   "other_income": [
+    240.4,
+    297.8,
+    210.0,
+    459.7,
+    201.5
+   ],
+   "total_income": [
+    12458.8,
+    12784.6,
+    13188.3,
+    13586.1,
+    15172.0
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 22.5,
    "revenue_qoq_pct": 14.0,
@@ -1205,6 +1910,21 @@
     "1,412",
     "1,861"
    ],
+   "other_income_text": [
+    "240",
+    "298",
+    "210",
+    "460",
+    "202"
+   ],
+   "total_income_text": [
+    "12,459",
+    "12,785",
+    "13,188",
+    "13,586",
+    "15,172"
+   ],
+   "total_income_yoy_pct": 21.8,
    "years": [
     "FY22",
     "FY23",
@@ -1226,7 +1946,9 @@
     4378,
     5742
    ],
-   "revenue_cagr_4y_pct": 12.5
+   "revenue_cagr_4y_pct": 12.5,
+   "ttm_net_profit": 6001.24,
+   "pe_ttm": 17.52
   },
   {
    "symbol": "TMPV",
@@ -1260,6 +1982,20 @@
     775.0,
     -5531.0
    ],
+   "other_income": [
+    1461.0,
+    1467.0,
+    1633.0,
+    1129.0,
+    1281.0
+   ],
+   "total_income": [
+    73810.0,
+    71575.0,
+    107080.0,
+    96928.0,
+    98201.0
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 34.0,
    "revenue_qoq_pct": 1.2,
@@ -1285,6 +2021,21 @@
     "775",
     "−5,531"
    ],
+   "other_income_text": [
+    "1,461",
+    "1,467",
+    "1,633",
+    "1,129",
+    "1,281"
+   ],
+   "total_income_text": [
+    "73,810",
+    "71,575",
+    "1,07,080",
+    "96,928",
+    "98,201"
+   ],
+   "total_income_yoy_pct": 33.0,
    "years": [
     "FY22",
     "FY23",
@@ -1306,7 +2057,9 @@
     27830,
     82390
    ],
-   "revenue_cagr_4y_pct": 4.8
+   "revenue_cagr_4y_pct": 4.8,
+   "ttm_net_profit": -2459.0,
+   "pe_ttm": null
   },
   {
    "symbol": "ATHERENERG",
@@ -1340,6 +2093,20 @@
     -50.9,
     1.5
    ],
+   "other_income": [
+    41.8,
+    42.1,
+    39.1,
+    42.7,
+    62.7
+   ],
+   "total_income": [
+    940.7,
+    995.7,
+    1213.8,
+    1259.7,
+    1526.9
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 62.9,
    "revenue_qoq_pct": 20.3,
@@ -1365,6 +2132,21 @@
     "−51",
     "2"
    ],
+   "other_income_text": [
+    "42",
+    "42",
+    "39",
+    "43",
+    "63"
+   ],
+   "total_income_text": [
+    "941",
+    "996",
+    "1,214",
+    "1,260",
+    "1,527"
+   ],
+   "total_income_yoy_pct": 62.3,
    "years": [
     "FY24",
     "FY25",
@@ -1379,7 +2161,9 @@
     -1060,
     -812,
     -517
-   ]
+   ],
+   "ttm_net_profit": -234.2,
+   "pe_ttm": null
   },
   {
    "symbol": "FORCEMOT",
@@ -1413,6 +2197,20 @@
     216.6,
     293.9
    ],
+   "other_income": [
+    24.5,
+    27.1,
+    33.9,
+    38.1,
+    42.8
+   ],
+   "total_income": [
+    2105.9,
+    2155.6,
+    2583.7,
+    2478.1,
+    2967.5
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 40.5,
    "revenue_qoq_pct": 19.9,
@@ -1438,6 +2236,21 @@
     "217",
     "294"
    ],
+   "other_income_text": [
+    "24",
+    "27",
+    "34",
+    "38",
+    "43"
+   ],
+   "total_income_text": [
+    "2,106",
+    "2,156",
+    "2,584",
+    "2,478",
+    "2,967"
+   ],
+   "total_income_yoy_pct": 40.9,
    "years": [
     "FY22",
     "FY23",
@@ -1459,7 +2272,9 @@
     801,
     1212
    ],
-   "revenue_cagr_4y_pct": 29.3
+   "revenue_cagr_4y_pct": 29.3,
+   "ttm_net_profit": 1195.07,
+   "pe_ttm": 27.77
   },
   {
    "symbol": "OLAELEC",
@@ -1493,6 +2308,20 @@
     -336.0,
     -362.0
    ],
+   "other_income": [
+    66.0,
+    34.0,
+    39.0,
+    29.0,
+    27.0
+   ],
+   "total_income": [
+    756.0,
+    504.0,
+    304.0,
+    484.0,
+    447.0
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": -39.1,
    "revenue_qoq_pct": -7.7,
@@ -1518,6 +2347,21 @@
     "−336",
     "−362"
    ],
+   "other_income_text": [
+    "66",
+    "34",
+    "39",
+    "29",
+    "27"
+   ],
+   "total_income_text": [
+    "756",
+    "504",
+    "304",
+    "484",
+    "447"
+   ],
+   "total_income_yoy_pct": -40.9,
    "years": [
     "FY25",
     "FY26"
@@ -1529,19 +2373,120 @@
    "net_profit_yearly": [
     -2276,
     -1833
-   ]
+   ],
+   "ttm_net_profit": -1685.0,
+   "pe_ttm": null
   },
   {
    "symbol": "OLECTRA",
    "name": "Olectra Greentech Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    656.6,
+    663.6,
+    644.7,
+    575.5,
+    687.0
+   ],
+   "operating_profit": [
+    89.2,
+    93.2,
+    99.6,
+    68.2,
+    91.8
+   ],
+   "net_profit": [
+    49.5,
+    46.7,
+    55.5,
+    25.9,
+    52.9
+   ],
+   "other_income": [
+    4.3,
+    3.5,
+    1.2,
+    2.1,
+    15.0
+   ],
+   "total_income": [
+    661.0,
+    667.1,
+    645.9,
+    577.6,
+    702.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.6,
+   "revenue_qoq_pct": 19.4,
+   "net_profit_yoy_pct": 6.8,
+   "op_margin_pct": [
+    13.6,
+    14.0,
+    15.5,
+    11.9,
+    13.4
+   ],
+   "revenue_text": [
+    "657",
+    "664",
+    "645",
+    "576",
+    "687"
+   ],
+   "net_profit_text": [
+    "50",
+    "47",
+    "56",
+    "26",
+    "53"
+   ],
+   "other_income_text": [
+    "4",
+    "4",
+    "1",
+    "2",
+    "15"
+   ],
+   "total_income_text": [
+    "661",
+    "667",
+    "646",
+    "578",
+    "702"
+   ],
+   "total_income_yoy_pct": 6.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    593,
+    1091,
+    1154,
+    1802,
+    2312
+   ],
+   "net_profit_yearly": [
+    35,
+    66,
+    77,
+    139,
+    177
+   ],
+   "revenue_cagr_4y_pct": 40.5,
+   "ttm_net_profit": 181.09,
+   "pe_ttm": 43.53
   },
   {
    "symbol": "544563",
@@ -1551,9 +2496,19 @@
    "revenue": [],
    "operating_profit": [],
    "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    311
+   ],
+   "net_profit_yearly": [
+    28
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "LANDMARK",
@@ -1563,9 +2518,13 @@
    "revenue": [],
    "operating_profit": [],
    "net_profit": [],
+   "other_income": [],
+   "total_income": [],
    "years": [],
    "revenue_yearly": [],
-   "net_profit_yearly": []
+   "net_profit_yearly": [],
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "PVSL",
@@ -1575,21 +2534,120 @@
    "revenue": [],
    "operating_profit": [],
    "net_profit": [],
+   "other_income": [],
+   "total_income": [],
    "years": [],
    "revenue_yearly": [],
-   "net_profit_yearly": []
+   "net_profit_yearly": [],
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "MERCURYEV",
    "name": "Mercury Ev-Tech Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    34.0,
+    25.3,
+    20.2,
+    33.4,
+    30.1
+   ],
+   "operating_profit": [
+    3.0,
+    2.4,
+    -2.3,
+    3.3,
+    6.4
+   ],
+   "net_profit": [
+    1.8,
+    0.9,
+    0.3,
+    1.6,
+    1.6
+   ],
+   "other_income": [
+    0.6,
+    0.0,
+    4.7,
+    0.4,
+    0.2
+   ],
+   "total_income": [
+    34.6,
+    25.3,
+    24.9,
+    33.7,
+    30.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -11.5,
+   "revenue_qoq_pct": -9.9,
+   "net_profit_yoy_pct": -15.2,
+   "op_margin_pct": [
+    8.9,
+    9.5,
+    -11.6,
+    9.8,
+    21.2
+   ],
+   "revenue_text": [
+    "34",
+    "25",
+    "20",
+    "33",
+    "30"
+   ],
+   "net_profit_text": [
+    "2",
+    "1",
+    "0",
+    "2",
+    "2"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "5",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "35",
+    "25",
+    "25",
+    "34",
+    "30"
+   ],
+   "total_income_yoy_pct": -12.6,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16,
+    22,
+    90,
+    102
+   ],
+   "net_profit_yearly": [
+    1,
+    2,
+    7,
+    4
+   ],
+   "ttm_net_profit": 4.4,
+   "pe_ttm": 132.2
   },
   {
    "symbol": "505141",
@@ -1599,33 +2657,228 @@
    "revenue": [],
    "operating_profit": [],
    "net_profit": [],
+   "other_income": [],
+   "total_income": [],
    "years": [],
    "revenue_yearly": [],
-   "net_profit_yearly": []
+   "net_profit_yearly": [],
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "HINDMOTORS",
    "name": "Hindustan Motors Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.9,
+    1.2,
+    5.0,
+    0.9,
+    0.9
+   ],
+   "operating_profit": [
+    -0.8,
+    -1.1,
+    -1.1,
+    -0.7,
+    -0.6
+   ],
+   "net_profit": [
+    0.0,
+    0.1,
+    -4.3,
+    0.2,
+    0.2
+   ],
+   "other_income": [
+    0.9,
+    1.2,
+    5.0,
+    0.9,
+    0.9
+   ],
+   "total_income": [
+    0.9,
+    1.2,
+    5.0,
+    0.9,
+    0.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.0,
+   "revenue_qoq_pct": 1.1,
+   "net_profit_yoy_pct": 450.0,
+   "op_margin_pct": [
+    -81.1,
+    -94.0,
+    -22.2,
+    -71.3,
+    -67.4
+   ],
+   "revenue_text": [
+    "1",
+    "1",
+    "5",
+    "1",
+    "1"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "−4",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "5",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "1",
+    "1",
+    "5",
+    "1",
+    "1"
+   ],
+   "total_income_yoy_pct": 0.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15,
+    4,
+    3,
+    2,
+    12
+   ],
+   "net_profit_yearly": [
+    19,
+    0,
+    25,
+    16,
+    0
+   ],
+   "revenue_cagr_4y_pct": -4.2,
+   "ttm_net_profit": -3.78,
+   "pe_ttm": null
   },
   {
    "symbol": "COMPEAU",
    "name": "Competent Automobiles Company Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    535.1,
+    834.0,
+    620.0,
+    657.0,
+    769.9
+   ],
+   "operating_profit": [
+    16.1,
+    27.6,
+    28.8,
+    20.2,
+    16.9
+   ],
+   "net_profit": [
+    1.5,
+    7.7,
+    8.7,
+    3.8,
+    1.4
+   ],
+   "other_income": [
+    2.4,
+    1.5,
+    2.4,
+    2.0,
+    2.4
+   ],
+   "total_income": [
+    537.5,
+    835.5,
+    622.4,
+    659.0,
+    772.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 43.9,
+   "revenue_qoq_pct": 17.2,
+   "net_profit_yoy_pct": -5.3,
+   "op_margin_pct": [
+    3.0,
+    3.3,
+    4.7,
+    3.1,
+    2.2
+   ],
+   "revenue_text": [
+    "535",
+    "834",
+    "620",
+    "657",
+    "770"
+   ],
+   "net_profit_text": [
+    "2",
+    "8",
+    "9",
+    "4",
+    "1"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "2",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "537",
+    "835",
+    "622",
+    "659",
+    "772"
+   ],
+   "total_income_yoy_pct": 43.7,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2117,
+    2139,
+    2434
+   ],
+   "net_profit_yearly": [
+    28,
+    22,
+    21
+   ],
+   "ttm_net_profit": 21.59,
+   "pe_ttm": 10.53
   },
   {
    "symbol": "BIKEWO",
@@ -1635,6 +2888,8 @@
    "revenue": [],
    "operating_profit": [],
    "net_profit": [],
+   "other_income": [],
+   "total_income": [],
    "years": [
     "FY25",
     "FY26"
@@ -1646,7 +2901,9 @@
    "net_profit_yearly": [
     1,
     3
-   ]
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "AMBAAUTO",
@@ -1656,9 +2913,28 @@
    "revenue": [],
    "operating_profit": [],
    "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    113,
+    211,
+    242,
+    269
+   ],
+   "net_profit_yearly": [
+    1,
+    3,
+    8,
+    14
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "TUNWAL",
@@ -1668,21 +2944,133 @@
    "revenue": [],
    "operating_profit": [],
    "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    179,
+    277
+   ],
+   "net_profit_yearly": [
+    12,
+    13
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "WARDINMOBI",
    "name": "Wardwizard Innovations & Mobility Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    33.4,
+    62.7,
+    118.5,
+    61.6,
+    8.6
+   ],
+   "operating_profit": [
+    5.0,
+    5.0,
+    6.8,
+    3.8,
+    -0.2
+   ],
+   "net_profit": [
+    0.1,
+    0.0,
+    0.6,
+    0.2,
+    -5.8
+   ],
+   "other_income": [
+    1.1,
+    0.1,
+    0.8,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    34.5,
+    62.8,
+    119.3,
+    61.8,
+    8.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -74.2,
+   "revenue_qoq_pct": -86.0,
+   "net_profit_yoy_pct": -4264.3,
+   "op_margin_pct": [
+    15.1,
+    7.9,
+    5.8,
+    6.2,
+    -2.7
+   ],
+   "revenue_text": [
+    "33",
+    "63",
+    "118",
+    "62",
+    "9"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "−6"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "34",
+    "63",
+    "119",
+    "62",
+    "9"
+   ],
+   "total_income_yoy_pct": -75.0,
+   "years": [
+    "FY20",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    239,
+    321,
+    305,
+    247
+   ],
+   "net_profit_yearly": [
+    -1,
+    9,
+    13,
+    6,
+    2
+   ],
+   "revenue_cagr_4y_pct": 604.9,
+   "ttm_net_profit": -5.03,
+   "pe_ttm": null
   },
   {
    "symbol": "DELTIC",
@@ -1692,9 +3080,13 @@
    "revenue": [],
    "operating_profit": [],
    "net_profit": [],
+   "other_income": [],
+   "total_income": [],
    "years": [],
    "revenue_yearly": [],
-   "net_profit_yearly": []
+   "net_profit_yearly": [],
+   "ttm_net_profit": null,
+   "pe_ttm": null
   },
   {
    "symbol": "544428",
@@ -1704,9 +3096,13 @@
    "revenue": [],
    "operating_profit": [],
    "net_profit": [],
+   "other_income": [],
+   "total_income": [],
    "years": [],
    "revenue_yearly": [],
-   "net_profit_yearly": []
+   "net_profit_yearly": [],
+   "ttm_net_profit": null,
+   "pe_ttm": null
   }
  ],
  "pack": {
@@ -1936,5 +3332,329 @@
     }
    ]
   }
+ },
+ "pack_source": "the team's pack (finlit/learn/pack.team_doc), never the deep report (task #777)",
+ "unlisted": {
+  "doc_id": "A-I-automobile-and-auto-components--automobiles",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "hmsi",
+    "name": "Honda Motorcycle and Scooter India Private Limited",
+    "cin": null,
+    "basic_industry": "2/3 Wheelers",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Honda Motor Co., Ltd. (Japan)",
+    "what": "Makes and sells Honda motorcycles and scooters in India.",
+    "aliases": [
+     "Honda Motorcycle and Scooter India",
+     "HMSI",
+     "Honda Motorcycle & Scooter India"
+    ],
+    "site": null
+   },
+   {
+    "key": "suzuki_mc",
+    "name": "Suzuki Motorcycle India Private Limited",
+    "cin": null,
+    "basic_industry": "2/3 Wheelers",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Suzuki Motor Corporation (Japan)",
+    "what": "Makes and sells Suzuki motorcycles and scooters in India.",
+    "aliases": [
+     "Suzuki Motorcycle India"
+    ],
+    "site": null
+   },
+   {
+    "key": "yamaha",
+    "name": "India Yamaha Motor Private Limited",
+    "cin": null,
+    "basic_industry": "2/3 Wheelers",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Yamaha Motor Co., Ltd. (Japan)",
+    "what": "Makes and sells Yamaha motorcycles and scooters in India.",
+    "aliases": [
+     "India Yamaha Motor"
+    ],
+    "site": null
+   },
+   {
+    "key": "kia",
+    "name": "Kia India Private Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Kia Corporation (South Korea)",
+    "what": "Makes and sells Kia cars and utility vehicles in India from its plant in Andhra Pradesh.",
+    "aliases": [
+     "Kia India"
+    ],
+    "site": null
+   },
+   {
+    "key": "tkm",
+    "name": "Toyota Kirloskar Motor Private Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Toyota Motor Corporation (Japan), with the Kirloskar group",
+    "what": "Makes and sells Toyota cars and utility vehicles in India from its plants near Bengaluru.",
+    "aliases": [
+     "Toyota Kirloskar Motor",
+     "Toyota Kirloskar"
+    ],
+    "site": null
+   },
+   {
+    "key": "savwipl",
+    "name": "Skoda Auto Volkswagen India Private Limited",
+    "cin": "U70102PN2007FTC133117",
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Volkswagen AG (Germany)",
+    "what": "Makes and sells Skoda and Volkswagen cars and utility vehicles in India; its commercial paper is listed on the NSE.",
+    "aliases": [
+     "Skoda Auto Volkswagen India",
+     "Skoda Auto Volkswagen",
+     "SAVWIPL"
+    ],
+    "site": "https://skoda-vw.co.in"
+   },
+   {
+    "key": "jswmg",
+    "name": "JSW MG Motor India Private Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "Jointly controlled by SAIC Motor (China) and the JSW Group",
+    "what": "Makes and sells MG cars and utility vehicles, many of them electric, in India.",
+    "aliases": [
+     "JSW MG Motor India",
+     "JSW MG Motor"
+    ],
+    "site": null
+   },
+   {
+    "key": "hcil",
+    "name": "Honda Cars India Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Honda Motor Co., Ltd. (Japan)",
+    "what": "Makes and sells Honda cars in India.",
+    "aliases": [
+     "Honda Cars India"
+    ],
+    "site": null
+   },
+   {
+    "key": "renault",
+    "name": "Renault India Private Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Renault Group (France)",
+    "what": "Sells Renault cars in India.",
+    "aliases": [
+     "Renault India"
+    ],
+    "site": null
+   },
+   {
+    "key": "nissan",
+    "name": "Nissan Motor India Private Limited",
+    "cin": null,
+    "basic_industry": "Passenger Cars & Utility Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Nissan Motor Co., Ltd. (Japan)",
+    "what": "Sells Nissan cars in India.",
+    "aliases": [
+     "Nissan Motor India"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "hmsi",
+    "measure": "retail_registrations",
+    "label": "Two-wheelers registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 857634,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 8,
+    "quote": "HONDA MOTORCYCLE AND SCOOTER INDIA (P) LTD 8,57,634"
+   },
+   {
+    "company": "suzuki_mc",
+    "measure": "retail_registrations",
+    "label": "Two-wheelers registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 116159,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 8,
+    "quote": "SUZUKI MOTORCYCLE INDIA PVT LTD 1,16,159"
+   },
+   {
+    "company": "yamaha",
+    "measure": "retail_registrations",
+    "label": "Two-wheelers registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 90459,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 8,
+    "quote": "INDIA YAMAHA MOTOR PVT LTD 90,459"
+   },
+   {
+    "company": "kia",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 31600,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "KIA INDIA PRIVATE LIMITED 31,600"
+   },
+   {
+    "company": "tkm",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 25099,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "TOYOTA KIRLOSKAR MOTOR PVT LTD 25,099"
+   },
+   {
+    "company": "savwipl",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 9027,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "SKODA AUTO VOLKSWAGEN INDIA PVT LTD 9,027"
+   },
+   {
+    "company": "jswmg",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 6747,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "JSW MG MOTOR INDIA PVT LTD 6,747"
+   },
+   {
+    "company": "hcil",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 5433,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "HONDA CARS INDIA LTD 5,433"
+   },
+   {
+    "company": "renault",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 4289,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "RENAULT INDIA PVT LTD 4,289"
+   },
+   {
+    "company": "nissan",
+    "measure": "retail_registrations",
+    "label": "Cars and utility vehicles registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 3511,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 12,
+    "quote": "NISSAN MOTOR INDIA PVT LTD 3,511"
+   },
+   {
+    "company": "savwipl",
+    "measure": "revenue",
+    "label": "Revenue from operations, quarter",
+    "period": "Jul-Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 49275.9,
+    "unit": "rupees million",
+    "source_kind": "listed_debt_results",
+    "link": "https://skoda-vw.co.in/wp-content/uploads/2026/11/SAVW-LR-results-S26-Final.pdf",
+    "page": 3,
+    "quote": "Revenue from operations 49,275.90"
+   },
+   {
+    "company": "savwipl",
+    "measure": "net_profit",
+    "label": "Net profit for the quarter (Profit/(Loss) for the period shown in brackets)",
+    "period": "Jul-Sep 2026",
+    "period_end": "2026-09-30",
+    "value": -217.34,
+    "unit": "rupees million",
+    "source_kind": "listed_debt_results",
+    "link": "https://skoda-vw.co.in/wp-content/uploads/2026/11/SAVW-LR-results-S26-Final.pdf",
+    "page": 3,
+    "quote": "Profit/(Loss) for the period (5-6) (217.34)"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  }
 }

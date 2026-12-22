@@ -1,0 +1,456 @@
+{
+ "doc_id": "A-S-services",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "aai",
+   "name": "Airports Authority of India",
+   "cin": null,
+   "basic_industry": "Airport & Airport services",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (a statutory body under an Act of Parliament)",
+   "what": "The government body that owns and runs most of India's airports and provides air traffic management over Indian airspace.",
+   "aliases": [
+    "AAI"
+   ],
+   "site": null
+  },
+  {
+   "key": "dial",
+   "name": "Delhi International Airport Limited",
+   "cin": null,
+   "basic_industry": "Airport & Airport services",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "GMR Airports Ltd (74%) and Airports Authority of India (26%)",
+   "what": "Runs Indira Gandhi International Airport in Delhi under a 30-year concession; its results are inside GMR Airports' consolidated results.",
+   "aliases": [
+    "DIAL"
+   ],
+   "site": null
+  },
+  {
+   "key": "mial",
+   "name": "Mumbai International Airport Limited",
+   "cin": null,
+   "basic_industry": "Airport & Airport services",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Adani group (74%, directly and indirectly) and Airports Authority of India (26%)",
+   "what": "Runs Chhatrapati Shivaji Maharaj International Airport in Mumbai and holds 74% of the company building Navi Mumbai's airport.",
+   "aliases": [
+    "MIAL"
+   ],
+   "site": null
+  },
+  {
+   "key": "bial",
+   "name": "Bangalore International Airport Limited",
+   "cin": null,
+   "basic_industry": "Airport & Airport services",
+   "ownership": [
+    "private",
+    "foreign_owned"
+   ],
+   "parent": "Fairfax companies (74%), Airports Authority of India (13%) and KSIIDC (13%)",
+   "what": "Runs Kempegowda International Airport in Bengaluru, the largest airport in South India.",
+   "aliases": [
+    "BIAL"
+   ],
+   "site": null
+  },
+  {
+   "key": "akasa",
+   "name": "SNV Aviation Private Limited (Akasa Air)",
+   "cin": null,
+   "basic_industry": "Airline",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs Akasa Air, a low-cost airline flying domestic and international routes since August 2022.",
+   "aliases": [
+    "Akasa Air",
+    "SNV Aviation"
+   ],
+   "site": null
+  },
+  {
+   "key": "dpw_multimodal",
+   "name": "DP World Multimodal Logistics Private Limited",
+   "cin": null,
+   "basic_industry": "Logistics Solution Provider",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Hindustan Infralog Pvt Ltd, a joint venture of DP World (65%) and NIIF (35%)",
+   "what": "Runs container freight stations, inland container depots, rail and express logistics businesses in India for the DP World group.",
+   "aliases": [
+    "DP Multimodal",
+    "DP World Multimodal"
+   ],
+   "site": null
+  },
+  {
+   "key": "ingram",
+   "name": "Ingram Micro India Private Limited",
+   "cin": null,
+   "basic_industry": "Trading & Distributors",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Ingram Micro Inc. (USA)",
+   "what": "Distributes computer systems, components, peripherals, networking and storage equipment, software and mobile phones from over 100 makers to resellers across India.",
+   "aliases": [
+    "Ingram Micro India",
+    "IMIPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "aai",
+   "measure": "operating_income",
+   "label": "Operating income (standalone)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 19473,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139794",
+   "page": 4,
+   "quote": "Operating income 14,963 19,473"
+  },
+  {
+   "company": "aai",
+   "measure": "pat",
+   "label": "Profit after tax (standalone)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 7233,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139794",
+   "page": 4,
+   "quote": "PAT 4,651 7,233"
+  },
+  {
+   "company": "aai",
+   "measure": "airports",
+   "label": "Airports owned and maintained",
+   "period": "Dec 2025",
+   "period_end": "2025-12-22",
+   "value": 133,
+   "unit": "airports",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/139794",
+   "page": 3,
+   "quote": "AAI owns and maintains 133 airports in the country"
+  },
+  {
+   "company": "dial",
+   "measure": "operating_income",
+   "label": "Operating income (Ind AS)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 7568.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+   "page": 5,
+   "quote": "Operating income (OI) 4,805.1 5,432.8 7,568.0"
+  },
+  {
+   "company": "dial",
+   "measure": "pat",
+   "label": "Profit after tax (Ind AS)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 476.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+   "page": 5,
+   "quote": "PAT -180.6 -976.2 476.9"
+  },
+  {
+   "company": "dial",
+   "measure": "passengers",
+   "label": "Passengers handled",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 78.7,
+   "unit": "million passengers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+   "page": 3,
+   "quote": "Passenger traffic at DIAL declined marginally by 0.8% to 78.7 million in FY2026"
+  },
+  {
+   "company": "dial",
+   "measure": "capacity",
+   "label": "Passenger capacity a year",
+   "period": "Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 100,
+   "unit": "million passengers a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+   "page": 5,
+   "quote": "to increase the airport capacity to 100 million passengers per annum"
+  },
+  {
+   "company": "mial",
+   "measure": "operating_income",
+   "label": "Total operating income",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 4517,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 4,021 4,517"
+  },
+  {
+   "company": "mial",
+   "measure": "pat",
+   "label": "Profit after tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": -37,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) -608 -37"
+  },
+  {
+   "company": "mial",
+   "measure": "passengers",
+   "label": "Passengers handled",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 55.1,
+   "unit": "million passengers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+   "page": 1,
+   "quote": "MIAL handled 55.1 million passengers in FY25"
+  },
+  {
+   "company": "bial",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 3994.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+   "page": 5,
+   "quote": "Operating income 2,749.3 3,994.5"
+  },
+  {
+   "company": "bial",
+   "measure": "pat",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 584.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+   "page": 5,
+   "quote": "PAT -56.8 584.0"
+  },
+  {
+   "company": "bial",
+   "measure": "passengers",
+   "label": "Passengers handled",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 44.5,
+   "unit": "million passengers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+   "page": 1,
+   "quote": "The passenger traffic at BIAL increased by 6.2% to 44.5 million in FY2026"
+  },
+  {
+   "company": "bial",
+   "measure": "capacity",
+   "label": "Passenger capacity a year",
+   "period": "May 2026",
+   "period_end": "2026-05-28",
+   "value": 51.5,
+   "unit": "million passengers a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/143328",
+   "page": 1,
+   "quote": "with a passenger handling capacity of 51.5 million passengers per annum"
+  },
+  {
+   "company": "akasa",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 6167.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145517",
+   "page": 4,
+   "quote": "Operating income 4,582.7 6,167.9"
+  },
+  {
+   "company": "akasa",
+   "measure": "pat",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": -2716.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145517",
+   "page": 4,
+   "quote": "PAT -1,983.5 -2,716.0"
+  },
+  {
+   "company": "akasa",
+   "measure": "fleet",
+   "label": "Leased aircraft in the fleet",
+   "period": "31 Aug 2026",
+   "period_end": "2026-08-31",
+   "value": 43,
+   "unit": "aircraft",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145517",
+   "page": 4,
+   "quote": "As of August 31, 2026, Akasa Air had a fleet of 43 leased aircraft"
+  },
+  {
+   "company": "dpw_multimodal",
+   "measure": "operating_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 3017.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145385",
+   "page": 4,
+   "quote": "Operating income 2255.3 3017.4"
+  },
+  {
+   "company": "dpw_multimodal",
+   "measure": "pat",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": -288.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145385",
+   "page": 4,
+   "quote": "PAT -163.2 -288.6"
+  },
+  {
+   "company": "ingram",
+   "measure": "operating_income",
+   "label": "Operating income (revenue from operations)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 43050.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
+   "page": 4,
+   "quote": "Operating income (Revenue from Operations) 40,206.3 43,050.4"
+  },
+  {
+   "company": "ingram",
+   "measure": "pat",
+   "label": "Profit after tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 484.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
+   "page": 4,
+   "quote": "PAT 515.1 484.6"
+  },
+  {
+   "company": "ingram",
+   "measure": "operating_margin",
+   "label": "Operating profit margin",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 1.8,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
+   "page": 2,
+   "quote": "operating margins declined to 1.8% in FY2025 from 2.0% in FY2024 (3.1% in FY2023)"
+  },
+  {
+   "company": "dial",
+   "measure": "aero_revenue",
+   "label": "Aeronautical revenue",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 3011,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145648",
+   "page": 1,
+   "quote": "The new tariffs, effective April 16, 2025, translated into a considerable step-up in aeronautical revenues to Rs. 3,011 crore in FY2026 compared to Rs. 1,153 crore in FY2025"
+  },
+  {
+   "company": "mial",
+   "measure": "non_aero_revenue",
+   "label": "Non-aeronautical revenue",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 2820,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+   "page": 2,
+   "quote": "MIAL registered y-o-y growth of 15.7% in non-aero revenue with non-aero revenue of ₹2,820 crore for FY25 compared to ₹2,437 crore in FY24"
+  },
+  {
+   "company": "mial",
+   "measure": "nmial_capacity",
+   "label": "Navi Mumbai airport (74% held by MIAL), phase-I capacity",
+   "period": "Dec 2025",
+   "period_end": "2025-12-25",
+   "value": 20,
+   "unit": "million passengers a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602130220_Mumbai_International_Airport_Limited.pdf",
+   "page": 3,
+   "quote": "NMIAL’s phase-I capacity is 20 million, and the airport commenced operations from December 25, 2025"
+  },
+  {
+   "company": "akasa",
+   "measure": "fuel_share",
+   "label": "Fuel costs as a share of expenses (upper end of the 35-40% range)",
+   "period": "Sep 2026",
+   "period_end": "2026-09-10",
+   "value": 40,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/145517",
+   "page": 3,
+   "quote": "Fuel costs account for 35-40% of its expenses"
+  }
+ ],
+ "totals": []
+}

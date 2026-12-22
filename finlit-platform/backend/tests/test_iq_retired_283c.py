@@ -16,6 +16,17 @@ from finlit.auth.entitlements import RETIRED_ROW_FIELDS, redact_universe, strip_
 from test_auth import app, make_admin, new_client, signed_in  # noqa: F401  (fixtures + helpers)
 from test_integration import ingested, make_settings, store  # noqa: F401
 
+
+@pytest.fixture(autouse=True)
+def _mcp_admin_gate_open(monkeypatch):
+    """21 Dec 2026: POST /mcp answers administrators only (finlit/mcp/server.py admin_allowed). These tests check the protocol and the tools,
+    so their anonymous test client is let through; the gate itself is tested in test_mcp_admin_only.py."""
+    from finlit.mcp import server as _srv
+
+    async def _yes(request):
+        return True
+    monkeypatch.setattr(_srv, "admin_allowed", _yes)
+
 IQ_KEY = re.compile(r'"(overall|pillar_quality|pillar_growth|pillar_profitability|pillar_balance|pillar_technical|score_change|finlitIQ|iqInputs)"\s*:')
 IQ_WORDS = re.compile(r"finlit\s*iq", re.I)
 

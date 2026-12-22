@@ -1,0 +1,4483 @@
+{
+ "doc_id": "A-B-financial-services--insurance--life-insurance",
+ "industry": "Insurance",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T14:24:29+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Life Insurance",
+  "column": "basic_industry",
+  "value": "Life Insurance",
+  "industry": "Insurance",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no values read yet",
+  "source": "https://finlitventures.com/api/kpi-registry/industry/life-insurance",
+  "registry": [
+   {
+    "id": "solvency",
+    "name": "Solvency ratio",
+    "definition": "Available solvency margin as a multiple of the required margin, at the end of the quarter.",
+    "unit": "x",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "The insurer's capital cushion against its obligations; IRDAI's minimum is 1.5 times.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "Life Insurance",
+     "General Insurance"
+    ]
+   },
+   {
+    "id": "expense_ratio",
+    "name": "Expense of management ratio",
+    "definition": "Operating expenses and commission as a % of premium, as IRDAI defines it for the insurer's kind.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing"
+    ],
+    "howRead": "What it costs the insurer to run its business, against the premium it writes.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "Life Insurance",
+     "General Insurance"
+    ]
+   },
+   {
+    "id": "persistency_13m",
+    "name": "13th month persistency",
+    "definition": "Share of premium (regular and limited pay, individual) still being paid in the 13th month after the policy was sold, premium basis.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "How many policies customers keep paying for after the first year.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "Life Insurance"
+    ]
+   },
+   {
+    "id": "persistency_61m",
+    "name": "61st month persistency",
+    "definition": "Share of premium still being paid in the 61st month after the policy was sold, premium basis.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "How many policies customers keep paying for after five years.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "Life Insurance"
+    ]
+   },
+   {
+    "id": "conservation",
+    "name": "Conservation ratio",
+    "definition": "Renewal premium of the period as a % of the first-year and renewal premium of the year before.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing"
+    ],
+    "howRead": "How much of last year's premium keeps coming back.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "Life Insurance"
+    ]
+   },
+   {
+    "id": "combined_ratio",
+    "name": "Combined ratio",
+    "definition": "Claims plus expenses and commission as a % of premium earned.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "Above 100% the insurance business itself paid out more than it earned in premium, before investment income.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "General Insurance"
+    ]
+   },
+   {
+    "id": "net_retention",
+    "name": "Net retention ratio",
+    "definition": "Net written premium as a % of gross direct premium.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing"
+    ],
+    "howRead": "How much of the risk the insurer keeps rather than passing to reinsurers.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "General Insurance"
+    ]
+   },
+   {
+    "id": "net_commission",
+    "name": "Net commission ratio",
+    "definition": "Commission paid, net of commission received from reinsurers, as a % of net written premium.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing"
+    ],
+    "howRead": "What the insurer pays its distributors, against the premium it keeps.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "General Insurance"
+    ]
+   },
+   {
+    "id": "ronw",
+    "name": "Return on net worth",
+    "definition": "Profit as a % of average net worth; the filing says whether the quarter's figure is annualised.",
+    "unit": "%",
+    "filedIn": [
+     "Results filing",
+     "Investor presentation"
+    ],
+    "howRead": "Profit earned on the shareholders' money in the insurer.",
+    "whenNotFiled": "Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's.",
+    "requiredByFormat": true,
+    "appliesTo": [
+     "General Insurance"
+    ]
+   }
+  ],
+  "note": "Life and general insurers print different ratios in IRDAI's format for a listed insurer's quarterly results (its analytical ratios); each KPI says which kind of insurer it is for, and an insurance distributor (a broker or an aggregator) files none of them.",
+  "quarters": [
+   {
+    "quarter": "Q2 FY27",
+    "periodEnd": "2026-09-30"
+   },
+   {
+    "quarter": "Q1 FY27",
+    "periodEnd": "2026-06-30"
+   },
+   {
+    "quarter": "Q4 FY26",
+    "periodEnd": "2026-03-31"
+   },
+   {
+    "quarter": "Q3 FY26",
+    "periodEnd": "2025-12-31"
+   },
+   {
+    "quarter": "Q2 FY26",
+    "periodEnd": "2025-09-30"
+   }
+  ],
+  "measures": [
+   {
+    "measure": "solvency",
+    "label": "Solvency ratio",
+    "unit": "x"
+   },
+   {
+    "measure": "expense_ratio",
+    "label": "Expense of management ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "persistency_13m",
+    "label": "13th month persistency",
+    "unit": "%"
+   },
+   {
+    "measure": "persistency_61m",
+    "label": "61st month persistency",
+    "unit": "%"
+   },
+   {
+    "measure": "conservation",
+    "label": "Conservation ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "combined_ratio",
+    "label": "Combined ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "net_retention",
+    "label": "Net retention ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "net_commission",
+    "label": "Net commission ratio",
+    "unit": "%"
+   },
+   {
+    "measure": "ronw",
+    "label": "Return on net worth",
+    "unit": "%"
+   }
+  ],
+  "companies": [],
+  "table": [
+   {
+    "symbol": "CANHLIFE",
+    "name": "Canara HSBC Life Insurance Company Ltd",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 09 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-09",
+        "link": "https://nsearchives.nseindia.com/corporate/CANARAHSBCLIFE_09102026163443_Outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 09 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-09",
+        "link": "https://nsearchives.nseindia.com/corporate/CANARAHSBCLIFE_09102026163443_Outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 09 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-09",
+        "link": "https://nsearchives.nseindia.com/corporate/CANARAHSBCLIFE_09102026163443_Outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 09 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-09",
+        "link": "https://nsearchives.nseindia.com/corporate/CANARAHSBCLIFE_09102026163443_Outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 09 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-09",
+        "link": "https://nsearchives.nseindia.com/corporate/CANARAHSBCLIFE_09102026163443_Outcomesigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; Canara HSBC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; Canara HSBC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; Canara HSBC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; Canara HSBC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "HDFCLIFE",
+    "name": "HDFC Life Insurance Company Ltd",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15102026155441_BM_Outcome__002_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15072026154706_Board_Meeting_Outcome_-_July_15.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-16",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_16042026163334_Board.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-15",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_15012026164718_BM_Outcome_1501.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15102026155441_BM_Outcome__002_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15072026154706_Board_Meeting_Outcome_-_July_15.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-16",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_16042026163334_Board.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-15",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_15012026164718_BM_Outcome_1501.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15102026155441_BM_Outcome__002_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15072026154706_Board_Meeting_Outcome_-_July_15.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-16",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_16042026163334_Board.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-15",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_15012026164718_BM_Outcome_1501.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15102026155441_BM_Outcome__002_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15072026154706_Board_Meeting_Outcome_-_July_15.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-16",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_16042026163334_Board.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-15",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_15012026164718_BM_Outcome_1501.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 15 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15102026155441_BM_Outcome__002_.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-15",
+        "link": "https://nsearchives.nseindia.com/corporate/HDFCLIFE2_15072026154706_Board_Meeting_Outcome_-_July_15.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-16",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_16042026163334_Board.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-15",
+        "link": "https://nsearchives.nseindia.com/corporate/PRASAD_15012026164718_BM_Outcome_1501.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; HDFC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; HDFC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; HDFC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; HDFC Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "ICICILIFE",
+    "name": "ICICI Life Insurance Ltd",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Solvency ratio is printed in the results filing and investor presentation; FinLit keeps only the call transcript of ICICI Life Insurance Ltd for Q2 FY27. Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Expense of management ratio is printed in the results filing; FinLit keeps only the call transcript of ICICI Life Insurance Ltd for Q2 FY27. Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "13th month persistency is printed in the results filing and investor presentation; FinLit keeps only the call transcript of ICICI Life Insurance Ltd for Q2 FY27. Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "61st month persistency is printed in the results filing and investor presentation; FinLit keeps only the call transcript of ICICI Life Insurance Ltd for Q2 FY27. Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_kept",
+       "why": "Conservation ratio is printed in the results filing; FinLit keeps only the call transcript of ICICI Life Insurance Ltd for Q2 FY27. Every listed insurer must print it in its results filing (IRDAI's format for a listed insurer's quarterly results (its analytical ratios)); a blank here is FinLit's, never the insurer's."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_kept"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; ICICI Life Insurance Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; ICICI Life Insurance Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; ICICI Life Insurance Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; ICICI Life Insurance Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "LICI",
+    "name": "Life Insurance Corporation Of India",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06112026155634_Final_Disc_Newsppr_06112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06082026171227_Final_Dis_Out_BM_060826.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_22052026122033_NP_ADV_22052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_05022026160356_outcome_of_board_meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06112026155634_Final_Disc_Newsppr_06112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06082026171227_Final_Dis_Out_BM_060826.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_22052026122033_NP_ADV_22052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_05022026160356_outcome_of_board_meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06112026155634_Final_Disc_Newsppr_06112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06082026171227_Final_Dis_Out_BM_060826.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_22052026122033_NP_ADV_22052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_05022026160356_outcome_of_board_meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06112026155634_Final_Disc_Newsppr_06112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06082026171227_Final_Dis_Out_BM_060826.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_22052026122033_NP_ADV_22052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_05022026160356_outcome_of_board_meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 06 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-11-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06112026155634_Final_Disc_Newsppr_06112026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-06",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_06082026171227_Final_Dis_Out_BM_060826.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-22",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_22052026122033_NP_ADV_22052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-05",
+        "link": "https://nsearchives.nseindia.com/corporate/LIC_BOARD_05022026160356_outcome_of_board_meeting.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; Life Insurance Corporation Of India is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; Life Insurance Corporation Of India is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; Life Insurance Corporation Of India is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; Life Insurance Corporation Of India is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "MFSL",
+    "name": "Max Financial Services Ltd",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_27102026185635_FINRESULTS30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-13",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_13082026183751_FINRESULTS30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_26052026160345_REPLYTONSE26052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-11",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_11022026181019_SEDRESULTS31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_27102026185635_FINRESULTS30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-13",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_13082026183751_FINRESULTS30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_26052026160345_REPLYTONSE26052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-11",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_11022026181019_SEDRESULTS31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_27102026185635_FINRESULTS30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-13",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_13082026183751_FINRESULTS30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_26052026160345_REPLYTONSE26052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-11",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_11022026181019_SEDRESULTS31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_27102026185635_FINRESULTS30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-13",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_13082026183751_FINRESULTS30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_26052026160345_REPLYTONSE26052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-11",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_11022026181019_SEDRESULTS31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_27102026185635_FINRESULTS30092026.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-08-13",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_13082026183751_FINRESULTS30062026.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-05-27",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_26052026160345_REPLYTONSE26052026.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-02-11",
+        "link": "https://nsearchives.nseindia.com/corporate/Max_11022026181019_SEDRESULTS31122025.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; Max Financial Services Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; Max Financial Services Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; Max Financial Services Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; Max Financial Services Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   },
+   {
+    "symbol": "SBILIFE",
+    "name": "SBI Life Insurance Company Ltd",
+    "basicIndustry": "Life Insurance",
+    "kpis": {
+     "solvency": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_27102026185210_SEBM27102026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_24072026144041_SEBM24072026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-22",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_22042026153018_SEBM22042026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_28012026144048_BM28012026_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "expense_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_27102026185210_SEBM27102026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_24072026144041_SEBM24072026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-22",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_22042026153018_SEBM22042026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_28012026144048_BM28012026_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_13m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_27102026185210_SEBM27102026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_24072026144041_SEBM24072026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-22",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_22042026153018_SEBM22042026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_28012026144048_BM28012026_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "persistency_61m": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_27102026185210_SEBM27102026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_24072026144041_SEBM24072026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-22",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_22042026153018_SEBM22042026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_28012026144048_BM28012026_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "conservation": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The results filing of 27 Oct 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-10-27",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_27102026185210_SEBM27102026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-07-24",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_24072026144041_SEBM24072026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-04-22",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_22042026153018_SEBM22042026_signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Results filing",
+        "filed": "2026-01-28",
+        "link": "https://nsearchives.nseindia.com/corporate/SBILIFE_28012026144048_BM28012026_Signed.pdf"
+       }
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "combined_ratio": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Combined ratio is reported by general insurance companies; SBI Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_retention": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net retention ratio is reported by general insurance companies; SBI Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "net_commission": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Net commission ratio is reported by general insurance companies; SBI Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ],
+     "ronw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_applicable",
+       "why": "Return on net worth is reported by general insurance companies; SBI Life Insurance Company Ltd is a life insurance company."
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "not_applicable"
+      }
+     ]
+    }
+   }
+  ],
+  "coverage": {
+   "companies": 6,
+   "cells": 270,
+   "filled": 0,
+   "notFilled": 270,
+   "companiesWithAValue": 0,
+   "asOf": "2026-12-21"
+  },
+  "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
+ },
+ "unlisted": {
+  "doc_id": "A-B-financial-services--insurance--life-insurance",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "tata_aia",
+    "name": "Tata AIA Life Insurance Company Limited",
+    "cin": null,
+    "basic_industry": "Life Insurance",
+    "ownership": [
+     "private"
+    ],
+    "parent": "A joint venture of the Tata group and AIA Group",
+    "what": "A life insurer selling protection, savings and unit-linked policies.",
+    "aliases": [
+     "Tata AIA"
+    ],
+    "site": null
+   },
+   {
+    "key": "bajaj_life",
+    "name": "Bajaj Life Insurance Limited",
+    "cin": null,
+    "basic_industry": "Life Insurance",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Bajaj Finserv Limited (listed)",
+    "what": "A life insurer, formerly Bajaj Allianz Life Insurance, selling protection, savings and unit-linked policies.",
+    "aliases": [
+     "Bajaj Life",
+     "Bajaj Allianz Life"
+    ],
+    "site": null
+   },
+   {
+    "key": "axis_max_life",
+    "name": "Axis Max Life Insurance Limited",
+    "cin": null,
+    "basic_industry": "Life Insurance",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Max Financial Services Limited (listed), with Axis Bank as a shareholder",
+    "what": "A life insurer selling protection, savings and unit-linked policies; a subsidiary of the listed Max Financial Services, whose consolidated results include it, with Axis Bank as a shareholder.",
+    "aliases": [
+     "Axis Max Life",
+     "Max Life"
+    ],
+    "site": null
+   },
+   {
+    "key": "kotak_life",
+    "name": "Kotak Mahindra Life Insurance Company Limited",
+    "cin": null,
+    "basic_industry": "Life Insurance",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Kotak Mahindra Bank Limited (listed)",
+    "what": "A life insurer selling protection, savings and group policies, part of the Kotak Mahindra Bank group.",
+    "aliases": [
+     "Kotak Life",
+     "Kotak Mahindra Life"
+    ],
+    "site": null
+   },
+   {
+    "key": "pnb_metlife",
+    "name": "PNB MetLife India Insurance Company Limited",
+    "cin": null,
+    "basic_industry": "Life Insurance",
+    "ownership": [
+     "private"
+    ],
+    "parent": "MetLife and Punjab National Bank are among its shareholders",
+    "what": "A life insurer selling protection, savings and unit-linked policies.",
+    "aliases": [
+     "PNB MetLife"
+    ],
+    "site": null
+   },
+   {
+    "key": "absli",
+    "name": "Aditya Birla Sun Life Insurance Company Limited",
+    "cin": null,
+    "basic_industry": "Life Insurance",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "foreign_owned"
+    ],
+    "parent": "Aditya Birla Capital Limited (listed), whose life insurance subsidiary it is; a 51:49 joint venture of the Aditya Birla Group and Sun Life Financial Inc. of Canada (CRISIL Ratings, 15 Apr 2025)",
+    "what": "A life insurer, the life insurance subsidiary of the listed Aditya Birla Capital, selling term, savings, retirement, child, health and unit-linked plans.",
+    "aliases": [
+     "Aditya Birla Sun Life Insurance",
+     "ABSLI",
+     "Aditya Birla Sun Life"
+    ],
+    "site": null
+   },
+   {
+    "key": "indiafirst",
+    "name": "IndiaFirst Life Insurance Company Limited",
+    "cin": null,
+    "basic_industry": "Life Insurance",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Bank of Baroda (listed), holding 65%; Union Bank of India holds 9% and Carmel Points Investments India Private Limited, owned by funds managed by Warburg Pincus, 26% (CARE Ratings, Apr 2025)",
+    "what": "A life insurer that began operations in 2010 and sells mainly through the branches of its promoter banks, Bank of Baroda and Union Bank of India.",
+    "aliases": [
+     "IndiaFirst Life",
+     "IndiaFirst",
+     "IFLIC"
+    ],
+    "site": null
+   },
+   {
+    "key": "sud_life",
+    "name": "Star Union Dai-ichi Life Insurance Company Limited",
+    "cin": null,
+    "basic_industry": "Life Insurance",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "A joint venture of Dai-ichi Life Holdings of Japan (47.4%), Bank of India (27.5%) and Union Bank of India (25.1%) (CARE Ratings, Sep 2025)",
+    "what": "A life insurer that began operations in 2009 and sells through its promoter banks, Bank of India and Union Bank of India, and other channels.",
+    "aliases": [
+     "Star Union Dai-ichi Life",
+     "SUD Life",
+     "Star Union Dai-ichi"
+    ],
+    "site": null
+   },
+   {
+    "key": "shriram_life",
+    "name": "Shriram Life Insurance Company Limited",
+    "cin": null,
+    "basic_industry": "Life Insurance",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A life insurer that IRDAI's new business statement counts among the private-sector life insurers.",
+    "aliases": [
+     "Shriram Life"
+    ],
+    "site": null
+   },
+   {
+    "key": "generali_central",
+    "name": "Generali Central Life Insurance Company Limited",
+    "cin": null,
+    "basic_industry": "Life Insurance",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A life insurer that IRDAI's new business statement counts among the private-sector life insurers; formerly Future Generali India Life Insurance Company Ltd, renamed with effect from 30 Jul 2025.",
+    "aliases": [
+     "Generali Central Life",
+     "Future Generali India Life"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "tata_aia",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Tata AIA Life Insurance Company Limited 820.05 918.85 12.05 6,540.63 8,447.16 29.15 2.62",
+    "measure": "first_year_premium",
+    "label": "First-year premium, Apr–Nov 2026 (₹8,447.16 crore) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 8447.16,
+    "unit": "₹ crore"
+   },
+   {
+    "company": "tata_aia",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Tata AIA Life Insurance Company Limited 820.05 918.85 12.05 6,540.63 8,447.16 29.15 2.62",
+    "measure": "premium_growth",
+    "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 29.15,
+    "unit": "%"
+   },
+   {
+    "company": "tata_aia",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Tata AIA Life Insurance Company Limited 820.05 918.85 12.05 6,540.63 8,447.16 29.15 2.62",
+    "measure": "market_share",
+    "label": "Share of all life insurers' first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 2.62,
+    "unit": "% of the industry total (IRDAI)"
+   },
+   {
+    "company": "bajaj_life",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Bajaj Life Insurance Limited 1,086.57 1,649.44 51.80 8,549.14 11,852.43 38.64 3.68",
+    "measure": "first_year_premium",
+    "label": "First-year premium, Apr–Nov 2026 (₹11,852.43 crore) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 11852.43,
+    "unit": "₹ crore"
+   },
+   {
+    "company": "bajaj_life",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Bajaj Life Insurance Limited 1,086.57 1,649.44 51.80 8,549.14 11,852.43 38.64 3.68",
+    "measure": "premium_growth",
+    "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 38.64,
+    "unit": "%"
+   },
+   {
+    "company": "bajaj_life",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Bajaj Life Insurance Limited 1,086.57 1,649.44 51.80 8,549.14 11,852.43 38.64 3.68",
+    "measure": "market_share",
+    "label": "Share of all life insurers' first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 3.68,
+    "unit": "% of the industry total (IRDAI)"
+   },
+   {
+    "company": "axis_max_life",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Axis Max Life Insurance Limited 1,122.69 1,342.11 19.55 8,074.64 9,286.75 15.01 2.88",
+    "measure": "first_year_premium",
+    "label": "First-year premium, Apr–Nov 2026 (₹9,286.75 crore) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 9286.75,
+    "unit": "₹ crore"
+   },
+   {
+    "company": "axis_max_life",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Axis Max Life Insurance Limited 1,122.69 1,342.11 19.55 8,074.64 9,286.75 15.01 2.88",
+    "measure": "premium_growth",
+    "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 15.01,
+    "unit": "%"
+   },
+   {
+    "company": "axis_max_life",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Axis Max Life Insurance Limited 1,122.69 1,342.11 19.55 8,074.64 9,286.75 15.01 2.88",
+    "measure": "market_share",
+    "label": "Share of all life insurers' first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 2.88,
+    "unit": "% of the industry total (IRDAI)"
+   },
+   {
+    "company": "kotak_life",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Kotak Mahindra Life Insurance Company Limited 669.41 1,123.19 67.79 4,810.84 6,722.40 39.73 2.09",
+    "measure": "first_year_premium",
+    "label": "First-year premium, Apr–Nov 2026 (₹6,722.40 crore) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 6722.4,
+    "unit": "₹ crore"
+   },
+   {
+    "company": "kotak_life",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Kotak Mahindra Life Insurance Company Limited 669.41 1,123.19 67.79 4,810.84 6,722.40 39.73 2.09",
+    "measure": "premium_growth",
+    "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 39.73,
+    "unit": "%"
+   },
+   {
+    "company": "kotak_life",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Kotak Mahindra Life Insurance Company Limited 669.41 1,123.19 67.79 4,810.84 6,722.40 39.73 2.09",
+    "measure": "market_share",
+    "label": "Share of all life insurers' first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 2.09,
+    "unit": "% of the industry total (IRDAI)"
+   },
+   {
+    "company": "pnb_metlife",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "PNB MetLife India Insurance Company Limited 333.25 417.37 25.24 3,098.59 3,748.54 20.98 1.16",
+    "measure": "first_year_premium",
+    "label": "First-year premium, Apr–Nov 2026 (₹3,748.54 crore) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 3748.54,
+    "unit": "₹ crore"
+   },
+   {
+    "company": "pnb_metlife",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "PNB MetLife India Insurance Company Limited 333.25 417.37 25.24 3,098.59 3,748.54 20.98 1.16",
+    "measure": "premium_growth",
+    "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 20.98,
+    "unit": "%"
+   },
+   {
+    "company": "pnb_metlife",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "PNB MetLife India Insurance Company Limited 333.25 417.37 25.24 3,098.59 3,748.54 20.98 1.16",
+    "measure": "market_share",
+    "label": "Share of all life insurers' first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 1.16,
+    "unit": "% of the industry total (IRDAI)"
+   },
+   {
+    "company": "absli",
+    "measure": "first_year_premium",
+    "label": "First-year premium, Apr–Nov 2026 (₹9,804.93 crore) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 9804.93,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Aditya Birla Sun Life Insurance Company Limited 1070.84 1379.97 28.87 6469.04 9804.93 51.57 3.05"
+   },
+   {
+    "company": "absli",
+    "measure": "premium_growth",
+    "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 51.57,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Aditya Birla Sun Life Insurance Company Limited 1070.84 1379.97 28.87 6469.04 9804.93 51.57 3.05"
+   },
+   {
+    "company": "absli",
+    "measure": "market_share",
+    "label": "Share of all life insurers' first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 3.05,
+    "unit": "% of the industry total (IRDAI)",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Aditya Birla Sun Life Insurance Company Limited 1070.84 1379.97 28.87 6469.04 9804.93 51.57 3.05"
+   },
+   {
+    "company": "indiafirst",
+    "measure": "first_year_premium",
+    "label": "First-year premium, Apr–Nov 2026 (₹2,123.03 crore) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 2123.03,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "IndiaFirst Life Insurance Company Limited 206.38 251.06 21.65 2029.13 2123.03 4.63 0.66"
+   },
+   {
+    "company": "indiafirst",
+    "measure": "premium_growth",
+    "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 4.63,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "IndiaFirst Life Insurance Company Limited 206.38 251.06 21.65 2029.13 2123.03 4.63 0.66"
+   },
+   {
+    "company": "indiafirst",
+    "measure": "market_share",
+    "label": "Share of all life insurers' first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 0.66,
+    "unit": "% of the industry total (IRDAI)",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "IndiaFirst Life Insurance Company Limited 206.38 251.06 21.65 2029.13 2123.03 4.63 0.66"
+   },
+   {
+    "company": "sud_life",
+    "measure": "first_year_premium",
+    "label": "First-year premium, Apr–Nov 2026 (₹3,139.23 crore) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 3139.23,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Star Union Dai-ichi Life Insurance Company Limited 394.91 327.62 -17.04 3126.78 3139.23 0.40 0.98"
+   },
+   {
+    "company": "sud_life",
+    "measure": "premium_growth",
+    "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 0.4,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Star Union Dai-ichi Life Insurance Company Limited 394.91 327.62 -17.04 3126.78 3139.23 0.40 0.98"
+   },
+   {
+    "company": "sud_life",
+    "measure": "market_share",
+    "label": "Share of all life insurers' first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 0.98,
+    "unit": "% of the industry total (IRDAI)",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Star Union Dai-ichi Life Insurance Company Limited 394.91 327.62 -17.04 3126.78 3139.23 0.40 0.98"
+   },
+   {
+    "company": "shriram_life",
+    "measure": "first_year_premium",
+    "label": "First-year premium, Apr–Nov 2026 (₹1,519.97 crore) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 1519.97,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Shriram Life Insurance Company Limited 194.87 193.01 -0.95 1295.80 1519.97 17.30 0.47"
+   },
+   {
+    "company": "shriram_life",
+    "measure": "premium_growth",
+    "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 17.3,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Shriram Life Insurance Company Limited 194.87 193.01 -0.95 1295.80 1519.97 17.30 0.47"
+   },
+   {
+    "company": "shriram_life",
+    "measure": "market_share",
+    "label": "Share of all life insurers' first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 0.47,
+    "unit": "% of the industry total (IRDAI)",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Shriram Life Insurance Company Limited 194.87 193.01 -0.95 1295.80 1519.97 17.30 0.47"
+   },
+   {
+    "company": "generali_central",
+    "measure": "first_year_premium",
+    "label": "First-year premium, Apr–Nov 2026 (₹1,413.78 crore) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 1413.78,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Generali Central Life Insurance Company Limited 149.92 127.65 -14.85 649.08 1413.78 117.81 0.44"
+   },
+   {
+    "company": "generali_central",
+    "measure": "premium_growth",
+    "label": "Growth in first-year premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 117.81,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Generali Central Life Insurance Company Limited 149.92 127.65 -14.85 649.08 1413.78 117.81 0.44"
+   },
+   {
+    "company": "generali_central",
+    "measure": "market_share",
+    "label": "Share of all life insurers' first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 0.44,
+    "unit": "% of the industry total (IRDAI)",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Generali Central Life Insurance Company Limited 149.92 127.65 -14.85 649.08 1413.78 117.81 0.44"
+   },
+   {
+    "company": "absli",
+    "measure": "total_premium",
+    "label": "Total premium, new business and renewals (Key Financial Indicators) (read 20 Dec 2026 19:48 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 17260,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdityaBirlaSunLifeInsuranceCompanyLimited_April%2015_%202025_RR_366564.html",
+    "page": null,
+    "quote": "Total premium Rs crore 17260 15070 12140"
+   },
+   {
+    "company": "absli",
+    "measure": "net_profit",
+    "label": "Profit after tax (Key Financial Indicators) (read 20 Dec 2026 19:48 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 185,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdityaBirlaSunLifeInsuranceCompanyLimited_April%2015_%202025_RR_366564.html",
+    "page": null,
+    "quote": "Profit after tax Rs crore 185 138 127"
+   },
+   {
+    "company": "absli",
+    "measure": "persistency_13m",
+    "label": "Persistency ratio, 13th month (Key Financial Indicators) (read 20 Dec 2026 19:48 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 88,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdityaBirlaSunLifeInsuranceCompanyLimited_April%2015_%202025_RR_366564.html",
+    "page": null,
+    "quote": "Persistency ratio (13th month) % 88 87 85"
+   },
+   {
+    "company": "absli",
+    "measure": "persistency_61m",
+    "label": "Persistency ratio, 61st month (Key Financial Indicators) (read 20 Dec 2026 19:48 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 66,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdityaBirlaSunLifeInsuranceCompanyLimited_April%2015_%202025_RR_366564.html",
+    "page": null,
+    "quote": "Persistency ratio (61st month) % 66 56 52"
+   },
+   {
+    "company": "absli",
+    "measure": "solvency_ratio",
+    "label": "Solvency ratio (read 20 Dec 2026 19:48 IST)",
+    "period": "31 Dec 2024",
+    "period_end": "2024-12-31",
+    "value": 1.94,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdityaBirlaSunLifeInsuranceCompanyLimited_April%2015_%202025_RR_366564.html",
+    "page": null,
+    "quote": "On March 31 and December 31, 2024, ABSLI had a solvency ratio of 1.78 times and 1.94 times, respectively."
+   },
+   {
+    "company": "absli",
+    "measure": "solvency_ratio_mar24",
+    "label": "Solvency ratio (read 20 Dec 2026 19:48 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 1.78,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AdityaBirlaSunLifeInsuranceCompanyLimited_April%2015_%202025_RR_366564.html",
+    "page": null,
+    "quote": "On March 31 and December 31, 2024, ABSLI had a solvency ratio of 1.78 times and 1.94 times, respectively."
+   },
+   {
+    "company": "indiafirst",
+    "measure": "new_business_premium",
+    "label": "New business premium (read 20 Dec 2026 19:49 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 2975,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120455_Indiafirst_Life_Insurance_Company_Limited.pdf",
+    "page": 3,
+    "quote": "IFLIC commenced its operations in 2010 and reported NBP of ₹2,975 crore for FY24 (PY: ₹2,959 crore)."
+   },
+   {
+    "company": "indiafirst",
+    "measure": "ape",
+    "label": "Annualised premium equivalent (APE) (read 20 Dec 2026 19:49 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1492,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120455_Indiafirst_Life_Insurance_Company_Limited.pdf",
+    "page": 2,
+    "quote": "witnessed a 30.6% decline in FY24 and stood at ₹1,492 crore (PY: ₹2,151 crore)."
+   },
+   {
+    "company": "indiafirst",
+    "measure": "vnb_margin",
+    "label": "Value of new business (VNB) margin (read 20 Dec 2026 19:49 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 26.9,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120455_Indiafirst_Life_Insurance_Company_Limited.pdf",
+    "page": 2,
+    "quote": "sustained at 26.90% for FY24 (PY: 30.60%)."
+   },
+   {
+    "company": "indiafirst",
+    "measure": "net_profit",
+    "label": "Profit after tax (Brief Financials) (read 20 Dec 2026 19:49 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 112,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120455_Indiafirst_Life_Insurance_Company_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 76 112 75"
+   },
+   {
+    "company": "indiafirst",
+    "measure": "persistency_13m",
+    "label": "Persistency ratio, 13th month cohort (read 20 Dec 2026 19:49 IST)",
+    "period": "31 Mar 2024",
+    "period_end": "2024-03-31",
+    "value": 81.34,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120455_Indiafirst_Life_Insurance_Company_Limited.pdf",
+    "page": 2,
+    "quote": "The persistency ratio for 13th month cohort stood at 81.34% as on March 31, 2024 (PY: 81.48%)."
+   },
+   {
+    "company": "indiafirst",
+    "measure": "solvency_ratio",
+    "label": "Solvency margin (ratio) (read 20 Dec 2026 19:49 IST)",
+    "period": "31 Dec 2024",
+    "period_end": "2024-12-31",
+    "value": 2.1,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120455_Indiafirst_Life_Insurance_Company_Limited.pdf",
+    "page": 2,
+    "quote": "As on December 31, 2024, the company reported solvency margin of 2.10x (PY: 2.12x)"
+   },
+   {
+    "company": "sud_life",
+    "measure": "new_business_premium",
+    "label": "New business premium (read 20 Dec 2026 19:49 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4297,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130924_Star_Union_Dai-ichi_Life_Insurance_Company_Limited.pdf",
+    "page": 3,
+    "quote": "reaching ₹4,297 crore in FY25 (PY: ₹3,317 crore)."
+   },
+   {
+    "company": "sud_life",
+    "measure": "group_share_nbp",
+    "label": "Group business, share of new business premium (read 20 Dec 2026 19:49 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 61,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130924_Star_Union_Dai-ichi_Life_Insurance_Company_Limited.pdf",
+    "page": 3,
+    "quote": "group business, which accounted for 61% of total NBP in FY25"
+   },
+   {
+    "company": "sud_life",
+    "measure": "net_profit",
+    "label": "Profit after tax (Brief Financials) (read 20 Dec 2026 19:49 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 82,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130924_Star_Union_Dai-ichi_Life_Insurance_Company_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 165 82 18"
+   },
+   {
+    "company": "sud_life",
+    "measure": "persistency_13m",
+    "label": "Persistency, 13th month (read 20 Dec 2026 19:49 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 77.7,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130924_Star_Union_Dai-ichi_Life_Insurance_Company_Limited.pdf",
+    "page": 3,
+    "quote": "As of March 31, 2025, the company reported 13th month persistency of 77.7% (PY: 78.9%)"
+   },
+   {
+    "company": "sud_life",
+    "measure": "persistency_61m",
+    "label": "Persistency, 61st month (read 20 Dec 2026 19:49 IST)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 23.2,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130924_Star_Union_Dai-ichi_Life_Insurance_Company_Limited.pdf",
+    "page": 3,
+    "quote": "61st month persistency decreased to 23.2%"
+   },
+   {
+    "company": "sud_life",
+    "measure": "solvency_ratio",
+    "label": "Solvency ratio (read 20 Dec 2026 19:49 IST)",
+    "period": "30 Jun 2025",
+    "period_end": "2025-06-30",
+    "value": 2.29,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509130924_Star_Union_Dai-ichi_Life_Insurance_Company_Limited.pdf",
+    "page": 2,
+    "quote": "SUD Life reported a solvency ratio of 2.29x as of June 30, 2025 (March 2025: 2.30x)"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "life_first_year_premium",
+    "label": "First-year premium of all life insurers, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 321946.35,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Grand Total 31,119.64 33,428.27 7.42 268,794.76 321,946.35 19.77 100.00"
+   },
+   {
+    "measure": "life_first_year_premium_private",
+    "label": "First-year premium of the private life insurers (all but LIC), Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 136146.17,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Private Total 15,249.93 17,290.25 13.38 112,642.85 136,146.17 20.87 42.29"
+   },
+   {
+    "measure": "life_first_year_premium_growth",
+    "label": "Growth in first-year premium of all life insurers, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 19.77,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Grand Total 31119.64 33428.27 7.42 268794.76 321946.35 19.77 100.00 2206878 1904613 -13.70 15617303 15468876 -0.95 100.00"
+   },
+   {
+    "measure": "life_first_year_premium_month",
+    "label": "First-year premium of all life insurers, November 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Nov 2026",
+    "value": 33428.27,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Grand Total 31119.64 33428.27 7.42 268794.76 321946.35 19.77 100.00 2206878 1904613 -13.70 15617303 15468876 -0.95 100.00"
+   },
+   {
+    "measure": "life_first_year_premium_month_growth",
+    "label": "Growth in first-year premium of all life insurers, November 2026 on November 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Nov 2026",
+    "value": 7.42,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Grand Total 31119.64 33428.27 7.42 268794.76 321946.35 19.77 100.00 2206878 1904613 -13.70 15617303 15468876 -0.95 100.00"
+   },
+   {
+    "measure": "life_policies",
+    "label": "Policies and group schemes sold by all life insurers, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 15468876,
+    "unit": "policies",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Grand Total 31119.64 33428.27 7.42 268794.76 321946.35 19.77 100.00 2206878 1904613 -13.70 15617303 15468876 -0.95 100.00"
+   },
+   {
+    "measure": "life_policies_growth",
+    "label": "Growth in policies and group schemes sold, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": -0.95,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Grand Total 31119.64 33428.27 7.42 268794.76 321946.35 19.77 100.00 2206878 1904613 -13.70 15617303 15468876 -0.95 100.00"
+   },
+   {
+    "measure": "life_first_year_premium_private_growth",
+    "label": "Growth in first-year premium of the private life insurers, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 20.87,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Private Total 15249.93 17290.25 13.38 112642.85 136146.17 20.87 42.29"
+   },
+   {
+    "measure": "life_first_year_premium_private_share",
+    "label": "Private life insurers' share of all first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 42.29,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Private Total 15249.93 17290.25 13.38 112642.85 136146.17 20.87 42.29"
+   },
+   {
+    "measure": "life_insurers_count",
+    "label": "Life insurers in IRDAI's new business statement (numbered 1 to 25: 24 private and LIC) (read 20 Dec 2026 19:47 IST)",
+    "period": "30 Nov 2026",
+    "value": 25,
+    "unit": "insurers",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "25 Life Insurance Corporation of India 15869.71 16138.01 1.69 156151.91 185800.17 18.99 57.71 1377455 1180932 -14.27 9904743 9448093 -4.61 61.08"
+   },
+   {
+    "measure": "life_first_year_premium_public",
+    "label": "First-year premium of the public-sector life insurer (LIC), Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 185800.17,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "25 Life Insurance Corporation of India 15869.71 16138.01 1.69 156151.91 185800.17 18.99 57.71 1377455 1180932 -14.27 9904743 9448093 -4.61 61.08"
+   },
+   {
+    "measure": "life_first_year_premium_public_growth",
+    "label": "Growth in LIC's first-year premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 18.99,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "25 Life Insurance Corporation of India 15869.71 16138.01 1.69 156151.91 185800.17 18.99 57.71 1377455 1180932 -14.27 9904743 9448093 -4.61 61.08"
+   },
+   {
+    "measure": "life_first_year_premium_public_share",
+    "label": "LIC's share of all first-year premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 57.71,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "25 Life Insurance Corporation of India 15869.71 16138.01 1.69 156151.91 185800.17 18.99 57.71 1377455 1180932 -14.27 9904743 9448093 -4.61 61.08"
+   },
+   {
+    "measure": "life_policies_public",
+    "label": "Policies and group schemes sold by LIC, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 9448093,
+    "unit": "policies",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "25 Life Insurance Corporation of India 15869.71 16138.01 1.69 156151.91 185800.17 18.99 57.71 1377455 1180932 -14.27 9904743 9448093 -4.61 61.08"
+   },
+   {
+    "measure": "life_policies_public_share",
+    "label": "LIC's share of all policies and group schemes sold, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 61.08,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "25 Life Insurance Corporation of India 15869.71 16138.01 1.69 156151.91 185800.17 18.99 57.71 1377455 1180932 -14.27 9904743 9448093 -4.61 61.08"
+   },
+   {
+    "measure": "life_fyp_individual_single",
+    "label": "First-year premium, individual single-premium policies, all life insurers, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 38564.88,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Individual Single Premium 4605.25 4876.35 5.89 33559.23 38564.88 14.92 100.00"
+   },
+   {
+    "measure": "life_fyp_individual_regular",
+    "label": "First-year premium, individual non-single (regular) premium policies, all life insurers, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 77052.2,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Individual Non-Single Premium 10334.14 9811.81 -5.05 70598.75 77052.20 9.14 100.00"
+   },
+   {
+    "measure": "life_fyp_individual_regular_growth",
+    "label": "Growth in individual non-single premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 9.14,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Individual Non-Single Premium 10334.14 9811.81 -5.05 70598.75 77052.20 9.14 100.00"
+   },
+   {
+    "measure": "life_fyp_individual_single_growth",
+    "label": "Growth in individual single premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 14.92,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Individual Single Premium 4605.25 4876.35 5.89 33559.23 38564.88 14.92 100.00"
+   },
+   {
+    "measure": "life_fyp_group_single",
+    "label": "First-year premium, group single-premium schemes, all life insurers, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 187685.23,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Group Single Premium 14130.33 17063.92 20.76 150031.20 187685.23 25.10 100.00"
+   },
+   {
+    "measure": "life_fyp_group_single_growth",
+    "label": "Growth in group single premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 25.1,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Group Single Premium 14130.33 17063.92 20.76 150031.20 187685.23 25.10 100.00"
+   },
+   {
+    "measure": "life_fyp_group_yrt",
+    "label": "First-year premium, group yearly renewable premium schemes, all life insurers, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 16843.86,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Group Yearly Renewable Premium 1412.11 1642.09 16.29 11580.17 16843.86 45.45 100.00"
+   },
+   {
+    "measure": "life_fyp_group_yrt_growth",
+    "label": "Growth in group yearly renewable premium, Apr–Nov 2026 on Apr–Nov 2025 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 45.45,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Group Yearly Renewable Premium 1412.11 1642.09 16.29 11580.17 16843.86 45.45 100.00"
+   },
+   {
+    "measure": "life_fyp_group_regular",
+    "label": "First-year premium, group non-single premium schemes, all life insurers, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 1800.18,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Group Non-Single Premium 637.81 34.10 -94.65 3025.40 1800.18 -40.50 100.00"
+   },
+   {
+    "measure": "life_fyp_group_single_public",
+    "label": "LIC's first-year premium from group single-premium schemes, Apr–Nov 2026 (the sub-row under LIC in IRDAI's statement) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 138006.43,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Group Single Premium 9821.62 10691.41 8.86 111794.79 138006.43 23.45 73.53"
+   },
+   {
+    "measure": "life_fyp_group_single_public_share",
+    "label": "LIC's share of all group single premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 73.53,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Group Single Premium 9821.62 10691.41 8.86 111794.79 138006.43 23.45 73.53"
+   },
+   {
+    "measure": "life_fyp_individual_regular_public",
+    "label": "LIC's first-year premium from individual non-single (regular) premium policies, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 21282.26,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Individual Non-Single Premium 2465.39 2503.34 1.54 19002.30 21282.26 12.00 27.62"
+   },
+   {
+    "measure": "life_fyp_individual_regular_public_share",
+    "label": "LIC's share of all individual non-single premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 27.62,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Individual Non-Single Premium 2465.39 2503.34 1.54 19002.30 21282.26 12.00 27.62"
+   },
+   {
+    "measure": "life_fyp_individual_single_public_share",
+    "label": "LIC's share of all individual single premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 56.24,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Individual Single Premium 2580.91 2634.08 2.06 19269.26 21688.94 12.56 56.24"
+   },
+   {
+    "measure": "life_fyp_individual_regular_private",
+    "label": "Private insurers' first-year premium from individual non-single (regular) premium policies, Apr–Nov 2026 (sub-row under the private total) (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 55769.94,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Individual Non-Single Premium 7868.76 7308.47 -7.12 51596.45 55769.94 8.09 72.38"
+   },
+   {
+    "measure": "life_fyp_individual_regular_private_share",
+    "label": "Private insurers' share of all individual non-single premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 72.38,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Individual Non-Single Premium 7868.76 7308.47 -7.12 51596.45 55769.94 8.09 72.38"
+   },
+   {
+    "measure": "life_fyp_individual_regular_private_growth",
+    "label": "Growth in private insurers' individual non-single premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 8.09,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Individual Non-Single Premium 7868.76 7308.47 -7.12 51596.45 55769.94 8.09 72.38"
+   },
+   {
+    "measure": "life_fyp_group_single_private",
+    "label": "Private insurers' first-year premium from group single-premium schemes, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 49678.8,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Group Single Premium 4308.71 6372.51 47.90 38236.41 49678.80 29.93 26.47"
+   },
+   {
+    "measure": "life_fyp_group_single_private_growth",
+    "label": "Growth in private insurers' group single premium, Apr–Nov 2026 (read 20 Dec 2026 19:47 IST)",
+    "period": "Apr–Nov 2026",
+    "value": 29.93,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://irdai.gov.in/web/guest/document-detail?documentId=10149878",
+    "page": null,
+    "quote": "Group Single Premium 4308.71 6372.51 47.90 38236.41 49678.80 29.93 26.47"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 6,
+  "companies_100cr_plus": 6,
+  "total_value_cr": 964023,
+  "total_value_text": "9,64,023",
+  "top5_share_pct": 98.8,
+  "top10_share_pct": 100.0,
+  "median_pe": 65.7,
+  "median_pb": 7.0,
+  "median_roe": 11.3,
+  "median_roce": 0.5,
+  "median_operating_margin": 0.8,
+  "median_sales_cagr": 8.8,
+  "median_profit_cagr": 12.8,
+  "median_return_1y": -12.3,
+  "median_dividend_yield": 0.3,
+  "median_debt_to_equity": 0.5,
+  "median_pe_ttm": 65.8,
+  "with_pe_ttm": 6,
+  "rose_1y": 1,
+  "fell_1y": 5,
+  "with_return_1y": 6,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 6,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    308924.2,
+    351888.3,
+    320613.4,
+    367511.6,
+    339233.1
+   ],
+   "net_profit": [
+    11385.6,
+    14387.9,
+    25386.4,
+    15430.2,
+    13682.7
+   ],
+   "revenue_text": [
+    "3,08,924",
+    "3,51,888",
+    "3,20,613",
+    "3,67,512",
+    "3,39,233"
+   ],
+   "net_profit_text": [
+    "11,386",
+    "14,388",
+    "25,386",
+    "15,430",
+    "13,683"
+   ],
+   "revenue_yoy_pct": 9.8,
+   "revenue_qoq_pct": -7.7,
+   "net_profit_yoy_pct": 20.2,
+   "net_profit_qoq_pct": -11.3,
+   "op_margin_pct": [
+    0.2,
+    0.5,
+    -0.1,
+    1.1,
+    1.2
+   ]
+  },
+  "quarter_profit_grew": 6,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "LICI",
+   "isin": "INE0J1Y01017",
+   "name": "Life Insurance Corporation Of India",
+   "market_cap": 524468.82,
+   "pe": 8.45,
+   "pb": 2.76,
+   "roe": 32.68,
+   "roce": 1.02,
+   "dividend_yield": 2.41,
+   "debt_to_equity": 0.18,
+   "sales_cagr": 10.05,
+   "profit_cagr": 18.9,
+   "operating_margin": null,
+   "return_1y": -2.15,
+   "ret_3m": 1.69,
+   "ret_6m": -3.58,
+   "pct_from_high": 8.72,
+   "sector": "Life Insurance",
+   "market_cap_text": "5,24,469",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Insurance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 62096.65,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.45,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 54.4
+  },
+  {
+   "symbol": "SBILIFE",
+   "isin": "INE123W01016",
+   "name": "SBI Life Insurance Company Ltd",
+   "market_cap": 181561.13,
+   "pe": 68.36,
+   "pb": 8.84,
+   "roe": 12.93,
+   "roce": 0.52,
+   "dividend_yield": 0.15,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 11.45,
+   "profit_cagr": 12.81,
+   "operating_margin": null,
+   "return_1y": -10.16,
+   "ret_3m": 4.55,
+   "ret_6m": 0.12,
+   "pct_from_high": 15.16,
+   "sector": "Life Insurance",
+   "market_cap_text": "1,81,561",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Insurance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 2655.54,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 68.37,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 18.8
+  },
+  {
+   "symbol": "HDFCLIFE",
+   "isin": "INE795G01014",
+   "name": "HDFC Life Insurance Company Ltd",
+   "market_cap": 129714.42,
+   "pe": 63.11,
+   "pb": 6.62,
+   "roe": 10.52,
+   "roce": 0.52,
+   "dividend_yield": 0.35,
+   "debt_to_equity": 0.71,
+   "sales_cagr": 2.69,
+   "profit_cagr": 5.61,
+   "operating_margin": null,
+   "return_1y": -21.18,
+   "ret_3m": 8.3,
+   "ret_6m": 0.91,
+   "pct_from_high": 23.45,
+   "sector": "Life Insurance",
+   "market_cap_text": "1,29,714",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Insurance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 2048.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 63.32,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.5
+  },
+  {
+   "symbol": "ICICILIFE",
+   "isin": "INE726G01019",
+   "name": "ICICI Life Insurance Ltd",
+   "market_cap": 66589.73,
+   "pe": 37.45,
+   "pb": 4.5,
+   "roe": 12.02,
+   "roce": 0.62,
+   "dividend_yield": 0.36,
+   "debt_to_equity": 0.57,
+   "sales_cagr": -0.06,
+   "profit_cagr": 20.7,
+   "operating_margin": null,
+   "return_1y": -28.93,
+   "ret_3m": -6.74,
+   "ret_6m": -12.11,
+   "pct_from_high": 7.84,
+   "sector": "Life Insurance",
+   "market_cap_text": "66,590",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Insurance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 1759.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 37.85,
+   "pe_stored_vs_ttm_pct": -1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.9
+  },
+  {
+   "symbol": "MFSL",
+   "isin": "INE180A01020",
+   "name": "Max Financial Services Ltd",
+   "market_cap": 49827.67,
+   "pe": 254.84,
+   "pb": 8.64,
+   "roe": 3.39,
+   "roce": 0.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": 8.8,
+   "profit_cagr": -27.71,
+   "operating_margin": 0.77,
+   "return_1y": -14.4,
+   "ret_3m": -7.39,
+   "ret_6m": -14.48,
+   "pct_from_high": 23.66,
+   "sector": "Financial Services",
+   "market_cap_text": "49,828",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Finance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 193.88,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 257.0,
+   "pe_stored_vs_ttm_pct": -0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.2
+  },
+  {
+   "symbol": "CANHLIFE",
+   "isin": "INE01TY01017",
+   "name": "Canara HSBC Life Insurance Company Ltd",
+   "market_cap": 11861.7,
+   "pe": 90.6,
+   "pb": 7.41,
+   "roe": 8.15,
+   "roce": 0.3,
+   "dividend_yield": 0.32,
+   "debt_to_equity": 0.86,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": 3.2,
+   "ret_3m": -16.59,
+   "ret_6m": -7.87,
+   "pct_from_high": 25.01,
+   "sector": "Financial Services",
+   "market_cap_text": "11,862",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Insurance",
+   "nse_industry": "Insurance",
+   "basic_industry": "Life Insurance",
+   "ttm_net_profit": 133.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 88.81,
+   "pe_stored_vs_ttm_pct": 2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.2
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "LICI",
+   "name": "Life Insurance Corporation Of India",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    241536.4,
+    236094.3,
+    279197.8,
+    240167.8,
+    264861.4
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    10098.5,
+    12930.4,
+    23467.2,
+    13584.2,
+    12114.8
+   ],
+   "other_income": [],
+   "total_income": [
+    241536.4,
+    236094.3,
+    279197.8,
+    240167.8,
+    264861.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.7,
+   "revenue_qoq_pct": 10.3,
+   "net_profit_yoy_pct": 20.0,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "2,41,536",
+    "2,36,094",
+    "2,79,198",
+    "2,40,168",
+    "2,64,861"
+   ],
+   "net_profit_text": [
+    "10,098",
+    "12,930",
+    "23,467",
+    "13,584",
+    "12,115"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "2,41,536",
+    "2,36,094",
+    "2,79,198",
+    "2,40,168",
+    "2,64,861"
+   ],
+   "total_income_yoy_pct": 9.7,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    892146,
+    981779
+   ],
+   "net_profit_yearly": [
+    48320,
+    57453
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": 62096.65,
+   "pe_ttm": 8.45
+  },
+  {
+   "symbol": "SBILIFE",
+   "name": "SBI Life Insurance Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    22809.2,
+    45803.0,
+    5657.8,
+    46090.7,
+    24291.7
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    494.6,
+    576.7,
+    804.6,
+    724.9,
+    549.2
+   ],
+   "other_income": [],
+   "total_income": [
+    22809.2,
+    45803.0,
+    5657.8,
+    46090.7,
+    24291.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.5,
+   "revenue_qoq_pct": -47.3,
+   "net_profit_yoy_pct": 11.0,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "22,809",
+    "45,803",
+    "5,658",
+    "46,091",
+    "24,292"
+   ],
+   "net_profit_text": [
+    "495",
+    "577",
+    "805",
+    "725",
+    "549"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "22,809",
+    "45,803",
+    "5,658",
+    "46,091",
+    "24,292"
+   ],
+   "total_income_yoy_pct": 6.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    81598,
+    132631,
+    117119,
+    112966
+   ],
+   "net_profit_yearly": [
+    1721,
+    1894,
+    2413,
+    2470
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": 2655.54,
+   "pe_ttm": 68.37
+  },
+  {
+   "symbol": "HDFCLIFE",
+   "name": "HDFC Life Insurance Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    20422.1,
+    29157.6,
+    19905.8,
+    33541.7,
+    24225.3
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    448.3,
+    418.2,
+    497.5,
+    611.2,
+    521.6
+   ],
+   "other_income": [],
+   "total_income": [
+    20422.1,
+    29157.6,
+    19905.8,
+    33541.7,
+    24225.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.6,
+   "revenue_qoq_pct": -27.8,
+   "net_profit_yoy_pct": 16.4,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "20,422",
+    "29,158",
+    "19,906",
+    "33,542",
+    "24,225"
+   ],
+   "net_profit_text": [
+    "448",
+    "418",
+    "497",
+    "611",
+    "522"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "20,422",
+    "29,158",
+    "19,906",
+    "33,542",
+    "24,225"
+   ],
+   "total_income_yoy_pct": 18.6,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    96184,
+    98770
+   ],
+   "net_profit_yearly": [
+    1811,
+    1912
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": 2048.47,
+   "pe_ttm": 63.32
+  },
+  {
+   "symbol": "ICICILIFE",
+   "name": "ICICI Life Insurance Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12015.6,
+    22302.0,
+    3782.6,
+    28394.9,
+    11742.6
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    299.3,
+    390.2,
+    608.8,
+    386.2,
+    374.2
+   ],
+   "other_income": [],
+   "total_income": [
+    12015.6,
+    22302.0,
+    3782.6,
+    28394.9,
+    11742.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -2.3,
+   "revenue_qoq_pct": -58.6,
+   "net_profit_yoy_pct": 25.0,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "12,016",
+    "22,302",
+    "3,783",
+    "28,395",
+    "11,743"
+   ],
+   "net_profit_text": [
+    "299",
+    "390",
+    "609",
+    "386",
+    "374"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "12,016",
+    "22,302",
+    "3,783",
+    "28,395",
+    "11,743"
+   ],
+   "total_income_yoy_pct": -2.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    63565,
+    50478,
+    90317,
+    70620,
+    63420
+   ],
+   "net_profit_yearly": [
+    754,
+    811,
+    852,
+    1189,
+    1600
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "revenue_cagr_4y_pct": -0.1,
+   "ttm_net_profit": 1759.41,
+   "pe_ttm": 37.85
+  },
+  {
+   "symbol": "MFSL",
+   "name": "Max Financial Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9791.6,
+    14258.9,
+    10801.9,
+    14969.5,
+    11601.1
+   ],
+   "operating_profit": [
+    21.0,
+    78.0,
+    -6.0,
+    166.8,
+    135.4
+   ],
+   "net_profit": [
+    4.1,
+    44.8,
+    -26.4,
+    95.6,
+    79.9
+   ],
+   "other_income": [
+    7.0,
+    8.5,
+    3.5,
+    7.1,
+    4.1
+   ],
+   "total_income": [
+    9798.6,
+    14267.4,
+    10805.5,
+    14976.6,
+    11605.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 18.5,
+   "revenue_qoq_pct": -22.5,
+   "net_profit_yoy_pct": 1839.8,
+   "op_margin_pct": [
+    0.2,
+    0.5,
+    -0.1,
+    1.1,
+    1.2
+   ],
+   "revenue_text": [
+    "9,792",
+    "14,259",
+    "10,802",
+    "14,970",
+    "11,601"
+   ],
+   "net_profit_text": [
+    "4",
+    "45",
+    "−26",
+    "96",
+    "80"
+   ],
+   "other_income_text": [
+    "7",
+    "8",
+    "4",
+    "7",
+    "4"
+   ],
+   "total_income_text": [
+    "9,799",
+    "14,267",
+    "10,805",
+    "14,977",
+    "11,605"
+   ],
+   "total_income_yoy_pct": 18.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    31181,
+    31413,
+    46576,
+    46469,
+    47674
+   ],
+   "net_profit_yearly": [
+    253,
+    378,
+    340,
+    327,
+    84
+   ],
+   "operating_profit_yearly": [
+    412,
+    551,
+    420,
+    472,
+    212
+   ],
+   "op_margin_yearly_pct": [
+    1.3,
+    1.8,
+    0.9,
+    1.0,
+    0.4
+   ],
+   "revenue_cagr_4y_pct": 11.2,
+   "ttm_net_profit": 193.88,
+   "pe_ttm": 257.0
+  },
+  {
+   "symbol": "CANHLIFE",
+   "name": "Canara HSBC Life Insurance Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2349.3,
+    4272.5,
+    1267.5,
+    4347.0,
+    2511.0
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    40.8,
+    27.6,
+    34.7,
+    28.1,
+    43.0
+   ],
+   "other_income": [],
+   "total_income": [
+    2349.3,
+    4272.5,
+    1267.5,
+    4347.0,
+    2511.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.9,
+   "revenue_qoq_pct": -42.2,
+   "net_profit_yoy_pct": 5.5,
+   "op_margin_pct": null,
+   "revenue_text": [
+    "2,349",
+    "4,273",
+    "1,268",
+    "4,347",
+    "2,511"
+   ],
+   "net_profit_text": [
+    "41",
+    "28",
+    "35",
+    "28",
+    "43"
+   ],
+   "other_income_text": [],
+   "total_income_text": [
+    "2,349",
+    "4,273",
+    "1,268",
+    "4,347",
+    "2,511"
+   ],
+   "total_income_yoy_pct": 6.9,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    11515
+   ],
+   "net_profit_yearly": [
+    127
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": 133.57,
+   "pe_ttm": 88.81
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "6 listed companies, worth ₹8.86 lakh Cr. Revenue rose 10% in Jul–Sep 2026 and profit +19.6%; the median stock trades at 49.4× earnings and is down 17% in a year.",
+     "text": "Companies 6 4 with full data Total market value ₹8.86 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +19.6% 4 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 49.4× Companies with a profit Median 1-year move −16.9% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "New business value grew faster than sales at every large insurer, and LIC's margin rose most.",
+     "text": "5 Nov LIC : VNB i ₹6,846 Cr in Apr–Sep (+34%); VNB margin 22.3% against 17.6%; 58.77% of the industry's first-year premium i ; Jul–Sep profit +20%. Nov Life insurers' new business premium rose 26.2% to ₹42,914 Cr in October; individual policies grew 7.9%. IRDAI data 27 Oct SBI Life : VNB +19% in Apr–Sep; half-year profit ₹1,270 Cr (+17%). 15 Oct HDFC Life : APE i ₹8,245 Cr in Apr–Sep (+11%); VNB ₹2,037 Cr (+12.1%); margin 24.7% against 24.5%."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that sell life insurance: protection, savings and pension policies, through agents, banks and online.",
+     "text": "LIC is state-owned and still writes more than half of all new premium. The large private insurers are bank-backed (SBI Life, HDFC Life, ICICI Life) and sell mainly through their parent banks. Profit is measured by VNB i , not by quarterly accounting profit, because a policy earns over many years. Who does what Company What it does Life Insurance Corporation Of India Largest life insurer; state-owned SBI Life Insurance Company Life insurer (SBI group) HDFC Life Insurance Company Life insurer (HDFC Bank group) ICICI Life Insurance Life insurer (ICICI group; formerly ICICI Prudential Life)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By owner Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth LIC Life Insurance Corporation Of India ₹5.12 lakh Cr +9.7% ₹12,115 Cr +20.0% Bank-backed private insurers SBI Life Insurance Company , HDFC Life Insurance Company , ICICI Life Insurance ₹3.74 lakh Cr +9.1% ₹1,445 Cr +16.3% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Insurer by insurer Insurer New sales Value of new business Profit Reported LIC 58.77% of first-year premium (Apr–Sep) ₹6,846 Cr (+34%); margin 22.3% (17.6%) Jul–Sep ₹12,115 Cr, +20% 5 Nov SBI Life Revenue +6.5% (FinLit) +19% in Apr–Sep Apr–Sep ₹1,270 Cr, +17% 27 Oct HDFC Life APE ₹8,245 Cr, +11% (Apr–Sep) ₹2,037 Cr (+12.1%); margin 24.7% (24.5%) Apr–Sep ₹1,119 Cr 15 Oct ICICI Life Revenue −2.3% (FinLit) – Jul–Sep +25.1% (FinLit) Oct Sources: company results and presentations, Jul–Sep 2026, on NSE ; FinLit where marked. ICICI Life is the renamed ICICI Prudential Life."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "New business premium rose 26.2% in October 2026, mostly group policies; individual policies grew 7.9%.",
+     "text": "Measure Latest Period What it tells you New business premium ₹42,914 Cr (+26.2%) Oct 2026 Group policies strong Individual new premium +7.9% Oct 2026 Retail sales slower LIC share of first-year premium 58.77% Apr–Sep 2026 59.41% a year earlier HDFC Life market share 16.2% Jul–Sep 2026 As HDFC Life reports it Sources: IRDAI and Life Insurance Council data; LIC (5 Nov 2026) and HDFC Life (15 Oct 2026) citing that data."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "A life insurer earns the margin built into each policy over its life, plus returns on the money it holds.",
+     "text": "VNB i . The value of new policies; protection and guaranteed savings policies carry higher margins than unit-linked ones. APE i growth. New sales, driven by bank branches and agents. Investment returns. On the policyholders' and shareholders' funds; bond yields matter. GST. Individual policies have been GST-free since 22 Sep 2025, but insurers lost tax credits on their costs, trimming margins."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a life insurer",
+     "lead": "Read VNB and its margin, then APE growth; quarterly accounting profit says little.",
+     "text": "Check What it tells you VNB margin i Profitability of new sales APE i New sales Product mix Protection and savings carry higher margins Persistency How many customers keep paying Embedded value Value of the whole book Median P/E here is 49.4×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "4 of 4 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 13.4% below its high and moved +4.0% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 4 of 4 11 Dec 2026 Within 10% of 52-week high 1 of 4 11 Dec 2026 Median from 52-week high −13.4% Latest price Median 3-month move +4.0% Weekly closes Value-weighted 3 months +3.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can value keep growing faster than sales? LIC's VNB rose 34% against slower premium growth.",
+     "text": "Supporting Pressuring Margins up at LIC and HDFC Life Individual sales only +7.9% in October Protection and non-par savings Lost GST credits Group business strong Bond yields after the rate rise What would answer it: VNB margins and APE in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 4 companies that reported, revenue rose 9.6% and net profit rose 19.6%. Profit grew at 4 of 4; the median company's sales grew 8.1%.",
+     "text": "Companies reported 4 of 4 Jul–Sep 2026 Revenue +9.6% ₹3,25,121 Cr combined Net profit +19.6% ₹13,560 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Life Insurance Corporation Of India ₹2,64,861 Cr +9.7% – – ₹12,115 Cr +20.0% SBI Life Insurance Company ₹24,292 Cr +6.5% – – ₹549 Cr +11.1% HDFC Life Insurance Company ₹24,225 Cr +18.6% – – ₹522 Cr +16.4% ICICI Life Insurance ₹11,743 Cr −2.3% – – ₹374 Cr +25.1% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Life Insurance Corporation Of India is the largest at ₹5.12 lakh Cr, 58% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Life Insurance Corporation Of India Largest life insurer 5,12,135 8.3× 32.7% +9.7% −6.0% SBI Life Insurance Company Life insurer (SBI group) 1,80,071 69.1× 12.9% +6.5% −9.4% HDFC Life Insurance Company Life insurer (HDFC Bank group) 1,27,270 60.8× 10.5% +18.6% −24.4% ICICI Life Insurance Life insurer (ICICI group 66,582 37.9× 12.0% −2.3% −25.8% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 8.5% (−0.57 pts in a year) and domestic institutions 11.4% (+4.07 pts); promoters hold 76.1%.",
+     "text": "Foreign institutions 8.5% −0.57 pts in a year Domestic institutions 11.4% +4.07 pts in a year Promoters 76.1% −3.59 pts in a year Over the year, foreign investors added most at Life Insurance Corporation Of India (+1.43 pts); cut most at HDFC Life Insurance Company (−6.06 pts); domestic institutions added most at HDFC Life Insurance Company (+5.94 pts). Company Promoter Change Foreign Change Domestic Change Life Insurance Corporation Of India 90.00% −6.50 pts 1.55% +1.43 pts 6.17% +4.81 pts SBI Life Insurance Company 55.31% −0.05 pts 20.68% −1.17 pts 20.07% +1.38 pts HDFC Life Insurance Company 50.53% +0.28 pts 18.75% −6.06 pts 20.54% +5.94 pts ICICI Life Insurance 74.71% +1.78 pts 9.26% −3.90 pts 10.76% +2.11 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 4 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "IRDAI regulates products and costs; the GST exemption from September 2025 changed pricing.",
+     "text": "Rule What it does Source GST on individual policies Exempt from 22 Sep 2025; insurers lost input tax credits. GST Council Expense limits Caps on management expenses and commissions. IRDAI Surrender values Minimum payouts for customers who stop paying. IRDAI Foreign ownership Up to 100% allowed since the Sabka Bima Sabki Raksha Act (Dec 2025; notified Feb 2026). DPIIT"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slower individual sales, falling persistency and bond-yield swings would show first.",
+     "text": "Risk The number that would show it early Individual sales Monthly IRDAI data Persistency 13-month persistency Bond yields Embedded value Product rules IRDAI circulars"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 6 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why is LIC's margin rising? It sells more non-participating savings policies, which carry higher margins: VNB margin 22.3% against 17.6%. What share of the market does LIC have? 58.77% of first-year premium in Apr–Sep 2026. What changed with GST? Individual life policies became GST-free from 22 Sep 2025; insurers lost credits on their costs."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "IRDAI : monthly new business premium, October 2026 GST Council Company results for Jul–Sep 2026: LIC, SBI Life, HDFC Life, ICICI Life FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +9.6%, profit +19.6%. Source: FinLit. LIC margin. 22.3% against 17.6%. Source: LIC. Value. HDFC Life VNB +12.1%. Source: HDFC Life. Sales. New premium +26.2% in October. Source: IRDAI. Valuation. Median P/E 49.4×; median one-year return −16.9%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +9.6%, net profit +19.6% on a year earlier, across 4 companies.",
+     "text": "Revenue ₹3,25,121 Cr +9.6% YoY Net profit ₹13,560 Cr +19.6% YoY Profit grew at 4 of 4 Year on year In a loss 0 of 4 Jul–Sep 2026 FinLit quarterly results data. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 4 companies side by side. ROE runs from 10.5% to 32.7%, median 12.5%; median P/B 5.46×.",
+     "text": "Company Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year Life Insurance Corporation Of India 5,12,135 8.3× 2.72× 32.7% 2.47% – −6.0% SBI Life Insurance Company 1,80,071 69.1× 8.93× 12.9% 0.15% – −9.4% HDFC Life Insurance Company 1,27,270 60.8× 6.37× 10.5% 0.36% – −24.4% ICICI Life Insurance 66,582 37.9× 4.56× 12.0% 0.36% – −25.8% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹12.57 lakh Cr of annual revenue. Life Insurance Corporation Of India sells the most (78%).",
+     "text": "LIC writes more than half of new premium; SBI Life, HDFC Life and ICICI Life lead private insurers through their parent banks. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr Life Insurance Corporation Of India 9,81,779 78.1% 57,453 5.9% 32.7% – SBI Life Insurance Company 1,12,966 9.0% 2,470 2.2% 12.9% – HDFC Life Insurance Company 98,770 7.9% 1,912 1.9% 10.5% – ICICI Life Insurance 63,420 5.0% 1,600 2.5% 12.0% – FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "New premium rose 26.2% in October: group business, protection and bank distribution drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Group business Large group policies LIC group share 70% Non-par savings Higher margins LIC margin 22.3% Bank branches Distribution HDFC Life individual sales +11%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "LIC's margin rose 4.7 points; HDFC Life's individual sales beat private insurers'.",
+     "text": "Company What management said When LIC VNB ₹6,846 Cr in Apr–Sep (+34%); margin 22.3%; individual policies sold fell 2.25% to 70.97 lakh. Results, 5 Nov 2026 HDFC Life Individual sales +11% against 10% for private insurers; Jul–Sep VNB +14.8%; lost GST credits cost about 40 basis points of margin. Results, 15 Oct 2026 SBI Life Apr–Sep profit ₹1,270 Cr (+17%); VNB +19%. Results, 27 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 5.46×, median P/E 49.4×. Lowest P/B: Life Insurance Corporation Of India (2.72×).",
+     "text": "Company P/B ROE P/E Dividend yield Life Insurance Corporation Of India 2.72× 32.7% 8.3× 2.47% SBI Life Insurance Company 8.93× 12.9% 69.1× 0.15% HDFC Life Insurance Company 6.37× 10.5% 60.8× 0.36% ICICI Life Insurance 4.56× 12.0% 37.9× 0.36% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 8.5% (−0.57 pts in a year) and domestic institutions 11.4% (+4.07 pts); promoters hold 76.1%.",
+     "text": "Over the year, foreign investors added most at Life Insurance Corporation Of India (+1.43 pts); cut most at HDFC Life Insurance Company (−6.06 pts); domestic institutions added most at HDFC Life Insurance Company (+5.94 pts). Company Promoter Change Foreign Change Domestic Change Life Insurance Corporation Of India 90.00% −6.50 pts 1.55% +1.43 pts 6.17% +4.81 pts SBI Life Insurance Company 55.31% −0.05 pts 20.68% −1.17 pts 20.07% +1.38 pts HDFC Life Insurance Company 50.53% +0.28 pts 18.75% −6.06 pts 20.54% +5.94 pts ICICI Life Insurance 74.71% +1.78 pts 9.26% −3.90 pts 10.76% +2.11 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "4 companies; Life Insurance Corporation Of India holds 58% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Life Insurance Corporation Of India 5,12,135 57.8% ₹9,81,779 Cr SBI Life Insurance Company 1,80,071 20.3% ₹1,12,966 Cr HDFC Life Insurance Company 1,27,270 14.4% ₹98,770 Cr ICICI Life Insurance 66,582 7.5% ₹63,420 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +4.0%; over a year −16.9%, against −10.8% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Life Insurance Corporation Of India +3.8% −0.6% −6.0% −10.9% SBI Life Insurance Company +4.0% +7.9% −9.4% −15.9% HDFC Life Insurance Company +2.0% +12.2% −24.4% −25.1% ICICI Life Insurance +5.5% 0.0% −25.8% −7.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 4 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Life Insurance Corporation Of India ₹5,12,135 Cr Largest life insurer; state-owned Jul–Sep 2026: revenue ₹2,64,861 Cr ( +9.7% ), net profit ₹12,115 Cr ( +20.0% ). P/E 8.3×, ROE 32.7%, debt/equity 0.18, 1 year −6.0% . Open the company report SBI Life Insurance Company ₹1,80,071 Cr Life insurer (SBI group) Jul–Sep 2026: revenue ₹24,292 Cr ( +6.5% ), net profit ₹549 Cr ( +11.1% ). P/E 69.1×, ROE 12.9%, debt/equity 0.36, 1 year −9.4% . Open the company report HDFC Life Insurance Company ₹1,27,270 Cr Life insurer (HDFC Bank group) Jul–Sep 2026: revenue ₹24,225 Cr ( +18.6% ), net profit ₹522 Cr ( +16.4% ). P/E 60.8×, ROE 10.5%, debt/equity 0.71, 1 year −24.4% . Open the company report ICICI Life Insurance ₹66,582 Cr Life insurer (ICICI group; formerly ICICI Prudential Life) Jul–Sep 2026: revenue ₹11,743 Cr ( −2.3% ), net profit ₹374 Cr ( +25.1% ). P/E 37.9×, ROE 12.0%, debt/equity 0.57, 1 year −25.8% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Slower individual sales, falling persistency and bond-yield swings would show first.",
+     "text": "Risk Most exposed Why Individual sales Companies here Monthly IRDAI data Persistency Companies here 13-month persistency Bond yields Companies here Embedded value Product rules Companies here IRDAI circulars"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Protection and non-par savings look strongest; unit-linked sales depend on markets.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Protection Low cover in India Pricing competition Protection APE Non-par savings Higher bond yields Rate swings VNB margin Unit-linked Equity markets Market falls ULIP share of APE Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: IRDAI monthly premium data; Oct–Dec results by 14 Feb 2027.",
+     "text": "Mid-Dec 2026 IRDAI November premium data · IRDAI New sales. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why is LIC's margin rising? It sells more non-participating savings policies, which carry higher margins: VNB margin 22.3% against 17.6%. What share of the market does LIC have? 58.77% of first-year premium in Apr–Sep 2026. What changed with GST? Individual life policies became GST-free from 22 Sep 2025; insurers lost credits on their costs."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "VNB Value of new business: the profit a life insurer expects over the life of the policies it sold in a period. VNB margin is VNB divided by APE. First-year premium Premium from policies sold in the period, before renewals. IRDAI publishes each insurer's share monthly. APE Annualised premium equivalent: new regular premiums plus a tenth of single premiums. The standard measure of new sales."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 4 companies of the 6 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources IRDAI : monthly new business premium, October 2026 GST Council Company results for Jul–Sep 2026: LIC, SBI Life, HDFC Life, ICICI Life FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ },
+ "refreshed": {
+  "kpis": "2026-12-21T05:38:49+00:00"
+ }
+}
