@@ -223,6 +223,8 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
             continue
         out[label] = _statement(st, n)
     notes = ["Amounts are in the unit given (Cr = crore rupees; eps is rupees per share). null means the figure is not available for that period.", PER_SHARE]
+    if f.get("provider"):   # task #923: the feed ended on 26 Dec 2026 and results are due and missing: said first, never the last period as current
+        notes.insert(0, f["provider"]["text"] + " Say this before any figure.")
     notes += blanked_notes(out)
     missing = [name for code, name in (("pl", "profit and loss"), ("bs", "balance sheet"), ("cf", "cash flow")) if not block.get(code)]
     if missing:
@@ -254,7 +256,7 @@ async def get_financials(gw: Gateway, a: Dict[str, Any]) -> Out:
             notes.append(f"These figures are {basis}; the {other} statements are not stored in FinLit.")
     return Out({"symbol": sym, "period": period, "unit": f.get("unit"), "statementBasis": basis,
                 "perShareBasis": "adjusted for every later split, bonus and rights issue", **out, **eps_extra,
-                **({"otherBasis": other_basis} if other_basis else {})},
+                **({"otherBasis": other_basis} if other_basis else {}), **({"provider": f["provider"]} if f.get("provider") else {})},
                as_of=last, routes=routes, notes=notes)
 
 
