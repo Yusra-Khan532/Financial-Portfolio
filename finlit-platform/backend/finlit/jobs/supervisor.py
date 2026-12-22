@@ -78,6 +78,9 @@ STARVED_WAIT_S = 3600
 # has), so it takes its fair turn, oldest first, within the day. The #881 exception (a job just run, inside its promise, is not starved) holds
 # for the first DAILY_TURN_H.
 DAILY_TURN_H = 24.0
+# 22 Dec 2026 (for #899, the coordinator): a running job with a progress key (Job.progress_key: finedge-capture) that has run this long and sent
+# no provider request for this long keeps no overdue standing: a run-alone job or a late job waiting for memory gets the memory (_alone_yields)
+IDLE_YIELD_S = 600
 # 20 Dec 2026 (task #899, the coordinator, from the live /api/jobs/status): data-shadow (audit, no time promise, resumable) had not completed since
 # 17 Dec. A job with no time promise gives way to every other: it waits behind each run-alone turn (only light jobs go in the gap), steps aside
 # for a late job waiting for memory, and once running it is stopped for the next run-alone job (yields_to_move). On the 2 GB host a run-alone
@@ -161,6 +164,7 @@ class Plan:
     alone_info: Optional[Dict[str, Any]] = None        # the run-alone turn's numbers for the status page (22 Dec 2026, for #899)
     starved: List[str] = field(default_factory=list)   # due jobs past their own rhythm plus STARVE_GRACE_H, longest wait first (a fair turn)
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
+    idle: List[str] = field(default_factory=list)        # running jobs with a progress key that sent nothing for IDLE_YIELD_S (_idle_running)
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
 
 
@@ -587,10 +591,31 @@ class Supervisor:
         else:
             plan.yield_for = alone.name
         live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
-        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) 
-                               and not (self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) and not market_open(now)) for r in live):
+        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now)
+                               and not (self.no_promise_overdue(r.job, plan.states.get(r.job.name), now) and not market_open(now)
+                                        and r.job.name not in plan.idle) for r in live):
             return []
         return live
+
+    async def _idle_running(self, now: datetime) -> List[str]:
+        """The running jobs with a progress key (Job.progress_key) that have run IDLE_YIELD_S and whose latest provider request is older than
+        IDLE_YIELD_S (or that sent none). A key that cannot be read counts as working: the job keeps its standing (never stopped on a guess)."""
+        redis = getattr(self.signals, "redis", None)
+        out: List[str] = []
+        if redis is None:
+            return out
+        for r in self.running.values():
+            key = r.job.progress_key
+            if not key or r.term_at is not None or (now - r.started).total_seconds() < IDLE_YIELD_S:
+                continue
+            try:
+                raw = await redis.get(key)
+                last = float(raw.decode() if isinstance(raw, bytes) else raw) if raw is not None else None
+            except Exception:
+                continue
+            if last is None or now.timestamp() - last >= IDLE_YIELD_S:
+                out.append(r.job.name)
+        return out
 
     async def plan(self) -> Plan:
         now = self.clock.now()
@@ -602,6 +627,7 @@ class Supervisor:
         verdicts = {n: evaluate(j, states.get(n) or JobState(job=n, first_seen_at=now), ctx) for n, j in self.jobs.items()}
         plan = Plan(ctx=ctx, states=states, verdicts=verdicts)
         plan.deploy_hold = await self._deploy_hold(now)
+        plan.idle = await self._idle_running(now)
         plan.draining = self._draining
         plan.first = next((n for n, j in self.jobs.items() if j.first_in is not None and j.first_in.ok(ist(now))
                            and (n in self.running or verdicts[n].due)), None)
@@ -1003,6 +1029,12 @@ class Supervisor:
             # the job's essential step is done and an optional one is not (fund facts: scheme master ok, expense ratios or fund size not): degraded, not failed.
             # The last good figures stay in use; the reason names each step that did not work.
             status, reason = "partial", explain(detail) or (f"exit code {rc}: {tail}" if tail else f"exit code {rc}")
+            # 22 Dec 2026 (for #899, the coordinator: price-sections stopped at its 40-minute time box with 1,415 reports left and was not tried
+            # again for 4 hours, so #812's charts never cleared): a resumable job whose own result says work is left (`left`) continues after its
+            # min_gap (it picks up where it stopped), not after DEGRADED_RETRY_MIN; a degraded optional step keeps its own, longer rhythm
+            left = detail.get("left") if isinstance(detail, dict) else None
+            if r.job.resumable and isinstance(left, int) and not isinstance(left, bool) and left > 0:
+                counts["continues"] = left
         else:
             why_text = explain(detail) or tail     # the job's own stored reason first, then the end of its output
             status, reason = "failed", f"exit code {rc}" + (f": {why_text}" if why_text else "")
@@ -1031,7 +1063,7 @@ class Supervisor:
         if status == "partial":
             # degraded: counts as done for the schedule (the last good figures are served), is never a failure, is not held, and is tried again after a while
             st.last_success_at, st.consecutive_failures, st.held_until, st.held_reason, st.forced_at = now, 0, None, None, None
-            st.retry_at = now + timedelta(minutes=DEGRADED_RETRY_MIN)
+            st.retry_at = now + timedelta(minutes=max(YIELD_RETRY_MIN, job.min_gap_min or 0) if counts.get("continues") else DEGRADED_RETRY_MIN)
             st.state, st.state_reason = "degraded", (reason or "an optional step did not work")[:300]
             await self._clear_alerts(job.name)
             return
