@@ -64,9 +64,34 @@ def or_query(question: str) -> str:
     return " | ".join("'" + w.replace("'", "") + "'" for w in words_of(question))
 
 
+_SAYS = r"(?:collected at source|collection at source|remit\w*|abroad|overseas|foreign (?:travel|tour|education|remittance)|\blrs\b|liberali[sz]ed remittance|tour package)"
+# a finance acronym that is also an NSE symbol, with the words that show the question means the acronym (OWN-AI, 22 Dec 2026, AI-CONTENT's PFT-24:
+# "TCS on foreign remittance under LRS" is tax collected at source, never Tata Consultancy Services)
+ACRONYM_SENSE: Dict[str, "re.Pattern[str]"] = {
+    "TCS": re.compile(_SAYS + r"|\btds\b|\bitr\b|income[- ]tax return", re.I),
+    "TDS": re.compile(r"deduct\w*|\bat source\b|\bitr\b|form 16|salary|interest income|refund", re.I),
+    "STT": re.compile(r"securities transaction|transaction tax|\bper trade\b|delivery|intraday|f&o|options? trade", re.I),
+    "GST": re.compile(r"goods and services|\bslabs?\b|\binput (?:tax )?credit|council|collections?|invoice", re.I),
+    "NAV": re.compile(r"mutual fund|\bfund\b|\bunits?\b|scheme|\betf\b|net asset", re.I),
+    "SIP": re.compile(r"mutual fund|\bfund\b|monthly|instal\w*|systematic|invest(?:ment|ing)? plan", re.I),
+}
+# words that show a company is meant even when a sense word is there ("TCS's revenue from overseas clients")
+_COMPANY_SAYS = re.compile(r"\bq[1-4]\b|quarter|margin|revenue|profit|results?|earnings|share price|\bshares?\b|\bstock\b|dividend|buyback|"
+                           r"market cap|valuation|p/e|\bpe ratio|order book|deal wins?|clients?|employees|attrition|guidance|\bceo\b|'s\b", re.I)
+
+
+def means_the_acronym(symbol: str, question: str) -> bool:
+    """True when a symbol that is also a finance acronym (TCS, TDS, STT, GST, NAV, SIP) is meant as the acronym: the question carries that
+    acronym's own words and no word about a company. "TCS on foreign remittance under LRS" -> True; "TCS's Q3 margin" -> False. Pure: tested."""
+    sense = ACRONYM_SENSE.get((symbol or "").upper())
+    q = (question or "").replace("\u2019", "'")
+    return bool(sense and sense.search(q) and not _COMPANY_SAYS.search(q))
+
+
 def symbols_in(question: str, known: Iterable[str]) -> List[str]:
     """The NSE symbols of `known` the question names as a word of its own: written in capitals ('TCS', 'M&M', 'IDEA'), or in any case when the
-    symbol is long or not a plain word ('persistent', 'hdfcbank', 'm&m'), so 'a good idea' never reads as Vodafone Idea. Pure: tested."""
+    symbol is long or not a plain word ('persistent', 'hdfcbank', 'm&m'), so 'a good idea' never reads as Vodafone Idea; never a finance acronym
+    the question means as the acronym ("TCS on foreign remittance under LRS", means_the_acronym). Pure: tested."""
     raw = " " + re.sub(r"[^A-Za-z0-9&.-]+", " ", question or "") + " "
     up = raw.upper()
     out = []
@@ -74,7 +99,7 @@ def symbols_in(question: str, known: Iterable[str]) -> List[str]:
         s = (s or "").upper()
         if not s or f" {s} " not in up:
             continue
-        if f" {s} " in raw or len(s) >= 6 or re.search(r"[^A-Z]", s):
+        if (f" {s} " in raw or len(s) >= 6 or re.search(r"[^A-Z]", s)) and not means_the_acronym(s, question):
             out.append(s)
     return out
 

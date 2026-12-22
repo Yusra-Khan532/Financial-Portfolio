@@ -143,6 +143,16 @@ def test_a_symbol_counts_in_capitals_or_when_it_is_not_a_plain_word():
     assert search.symbols_in("tcs results", ["TCS"]) == []
 
 
+def test_a_finance_acronym_meant_as_the_acronym_is_not_the_company():
+    # OWN-AI, 22 Dec 2026 (AI-CONTENT's PFT-24): "TCS" is tax collected at source when the question says so, Tata Consultancy Services otherwise
+    for q in ("TCS on foreign remittance under LRS", "How much can a resident Indian send abroad each year under LRS, and what TCS applies?",
+              "How is TCS collected on overseas tour packages?", "Can I claim TCS in my ITR?"):
+        assert search.symbols_in(q, ["TCS", "INFY"]) == [] and search.means_the_acronym("TCS", q)
+    for q in ("What is TCS's Q3 margin?", "TCS revenue from overseas clients", "How has TCS done this year?", "Compare TCS and INFY"):
+        assert "TCS" in search.symbols_in(q, ["TCS", "INFY"]) and not search.means_the_acronym("TCS", q)
+    assert not search.means_the_acronym("INFY", "INFY on foreign remittance under LRS")         # only the acronyms in the table
+
+
 def test_a_rare_word_counts_for_more_than_a_common_one():
     assert search.idf(13000, 5) > 3 * search.idf(13000, 2000) > 0
 
@@ -203,6 +213,26 @@ async def test_the_search_finds_the_piece_and_keeps_paid_text_from_free_plans(st
         assert max(per.values()) <= search.MAX_PER_SECTION
         assert isinstance(await search.search(conn, "') | !! & <-> :* DROP", "plat"), list)       # any text is a safe query
         assert await search.search(conn, "the of and", "plat") == []
+
+
+@pg
+async def test_a_tax_question_about_tcs_finds_the_tax_piece_not_the_companys(store):  # noqa: F811
+    await _seed(store)
+    async with store.pool.acquire() as conn:
+        added = await conn.execute(
+            "INSERT INTO ai_piece (piece_id, chunk_id, doc_id, view, section_key, piece_no, heading, access, as_of, text, table_rows, symbols, "
+            "tokens_est, page_version, embed_sha, tsv) SELECT 'lrs-test#faq~1', chunk_id, doc_id, view, 'faq', 1, 'What TCS applies under LRS?', "
+            "'free', as_of, $2, '{}', '{}', 40, page_version, 'x', "
+            "setweight(to_tsvector('english', 'What TCS applies under LRS?'), 'A') || setweight(to_tsvector('english', $2), 'B') FROM ai_piece WHERE piece_id LIKE $1 AND access = 'free' LIMIT 1",
+            f"{IT}:%", "A resident may send up to $250,000 abroad a year under the Liberalised Remittance Scheme (LRS); tax collected at "
+            "source (TCS) applies on remittances above ₹10 lakh.")
+        assert added == "INSERT 0 1"
+        q = "How much can a resident Indian send abroad each year under LRS, and what TCS applies?"
+        got = await search.search(conn, q, "plat", limit=6)
+        assert got and got[0]["heading"] == "What TCS applies under LRS?"
+        assert not any(p["heading"] == "Tata Consultancy Services" for p in got)
+        co = await search.search(conn, "How did TCS do in its latest quarter?", "plat", doc_ids=[IT], limit=6)
+        assert any(p["heading"] == "Tata Consultancy Services" for p in co)                       # the company question still finds it
 
 
 @pg
