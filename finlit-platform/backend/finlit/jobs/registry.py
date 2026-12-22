@@ -315,6 +315,12 @@ class Job:
     # promise counts as overdue whenever it is due (supervisor.no_promise_overdue), so outside market hours it is not stopped for a run-alone
     # job and takes its turn; from then on the usual rules apply by themselves.
     due_by: Optional[str] = None
+    # 22 Dec 2026 (for #899, the coordinator's choice (A): FinEdge's capture needs about 59 working hours before 26 Dec 23:59 IST): until the job's
+    # due_by, from 15:45 to 09:00 IST every day, the job goes before the run-alone claim, the starved jobs and the other batch jobs
+    # (Supervisor._off_market_first). Still before it: the live prices, a job past an active promise, a job past a market-facing promise or one of
+    # members' daily-data jobs past its promise (rule (a) and CAPTURE_YIELDS_TO, with the two-hour guard), data-shadow when due, the sector job's
+    # own hours (first_in), and the memory gate. 09:00-15:45 keeps the usual rules every day. It ends by date: after due_by nothing changes.
+    first_off_market: bool = False
     # 22 Dec 2026 (for #899, the coordinator: price-sections 64.7 hours late, waiting to run alone while finedge-capture held the memory and sent
     # no request): a Redis key the job sets to the time of its latest provider request (epoch seconds). A due_by job's overdue standing (it is not
     # stopped for a run-alone job at night) holds only while it works: once it has run IDLE_YIELD_S and sent nothing for IDLE_YIELD_S, it steps
@@ -1060,7 +1066,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # with 156,540 requests left. Until FINEDGE_ENDS it counts as overdue whenever due (Job.due_by), as does its export.
         Job("finedge-capture", ("capture-finedge", "--max-minutes", "25", "--night-max-minutes", "50"), cls="audit", priority=90, max_runtime_min=55,
             weight_mb=120, stall_min=25,
-            resumable=True, probe="finedge-capture", min_gap_min=5, sla=Sla("none"), due_by=FINEDGE_ENDS, progress_key="finedge:capture:last_request",
+            resumable=True, probe="finedge-capture", min_gap_min=5, sla=Sla("none"), due_by=FINEDGE_ENDS, first_off_market=True, progress_key="finedge:capture:last_request",
             what="the raw copy of every FinEdge answer, every company and market-wide endpoint, both bases, the longest history FinEdge gives (finedge_capture.py)"),
         # 30 Nov 2026 (owner, for the platform's loader): each tier is exported as soon as it has nothing left to capture, with its own manifest, so the
         # export goes before the capture in the audit lane (88): a tier export is rare (once, then at most daily when it holds newer answers) and short.
