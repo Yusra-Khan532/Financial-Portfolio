@@ -1024,12 +1024,18 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
 
         async def one(sym: str):
             async with sem:
-                return sym, await store.get_section(sym, statement, "financials")
+                hit = await store.get_section(sym, statement, "financials")
+                return sym, hit, (await store.lender_flags(sym, statement) if hit is not None else (None, False))
 
         hits = await asyncio.gather(*(one(x) for x in syms))
-        # "financials" is the same for every plan and carries no retired score (entitlements.varies_by_plan, RETIRED_SECTIONS): the stored bytes go out as they are
-        body = b'{"items":{' + b",".join(jsonx.dumps(sym) + b":" + (bytes(hit[0]) if hit else b"null") for sym, hit in hits) + b"}}"
-        etag = '"' + hashlib.sha1(b"|".join((sym.encode() + b"=" + (hit[1].encode() if hit else b"-")) for sym, hit in hits)).hexdigest()[:20] + '"'  # nosec B324 - cache validator
+        # "financials" is the same for every plan and carries no retired score (entitlements.varies_by_plan, RETIRED_SECTIONS): the stored bytes go out as they are.
+        # 22 Dec 2026 (for #899, the coordinator): beside the items, "lenders" says for each company whether the site counts it a lender (its summary's
+        # iqInputs.lender) and whether its figures are restated on read after interest (normalize/lender_basis), so batch readers and the site agree;
+        # each item stays exactly what the single route serves
+        lenders = {sym: {"lender": flags[0], "restated": flags[1]} for sym, hit, flags in hits if hit is not None}
+        body = (b'{"items":{' + b",".join(jsonx.dumps(sym) + b":" + (bytes(hit[0]) if hit else b"null") for sym, hit, _ in hits) + b'},"lenders":'
+                + jsonx.dumps(lenders) + b"}")
+        etag = '"' + hashlib.sha1(b"|".join((sym.encode() + b"=" + (f"{hit[1]}|{flags[0]}|{flags[1]}".encode() if hit else b"-")) for sym, hit, flags in hits)).hexdigest()[:20] + '"'  # nosec B324 - cache validator
         return cached(request, body, etag, CACHE_STOCK, started)
 
     @app.get("/api/stocks/{symbol}/answers")

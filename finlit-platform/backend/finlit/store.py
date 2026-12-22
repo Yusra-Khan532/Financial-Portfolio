@@ -1425,10 +1425,67 @@ class Store:
         revenue below zero shown blank with its reason; a stale newest quarter flagged with its date); the stored row and its Redis copy stay as
         they are, and the etag changes only when something did."""
         hit = await self._section_stored(symbol, statement, section)
-        if hit is None or section != "financials":
+        if hit is None:
             return hit
-        from .normalize.sanity import guard_body
-        return guard_body(bytes(hit[0]), hit[1])
+        if section == "financials":
+            from .normalize.sanity import guard_body
+            hit = guard_body(bytes(hit[0]), hit[1])
+        if section in ("financials", "ratios", "summary"):
+            hit = await Store._lender_restated(self, symbol, statement, section, hit)   # called on the class: test doubles of the store keep working
+        return hit
+
+    _LENDER_SEEN: Dict[tuple, bool] = {}
+    _LENDER_FLAGS: Dict[tuple, Tuple[Optional[bool], bool]] = {}
+
+    async def lender_flags(self, symbol: str, statement: str) -> Tuple[Optional[bool], bool]:
+        """22 Dec 2026 (for #899, the coordinator: batch readers and the site must agree on who is a lender): (the site's own lender test, the
+        summary's iqInputs.lender, or None without a stored summary; whether its figures are restated on read, normalize/lender_basis.stale).
+        Read once per stored summary version (its etag)."""
+        from .normalize import lender_basis
+        summ = await self._section_stored(symbol, statement, "summary")
+        if summ is None:
+            return None, False
+        key = (symbol.upper(), statement, summ[1])
+        hit = Store._LENDER_FLAGS.get(key)
+        if hit is None:
+            try:
+                summary = jsonx.loads(bytes(summ[0]))
+                hit = (bool((summary.get("iqInputs") or {}).get("lender")), lender_basis.stale(summary))
+            except Exception:   # an unreadable summary says nothing about the company: no flag rather than a wrong one
+                hit = (None, False)
+            if len(Store._LENDER_FLAGS) > 20000:
+                Store._LENDER_FLAGS.clear()
+            Store._LENDER_FLAGS[key] = hit
+        return hit
+
+    async def _lender_restated(self, symbol: str, statement: str, section: str, hit: Tuple[bytes, str]) -> Tuple[bytes, str]:
+        """22 Dec 2026 (for #899): a lender's report stored before #1845 is served with its operating profit after interest
+        (normalize/lender_basis.py) until the nightly rebuild replaces it. Whether a company needs it is read from its summary once per stored
+        version (remembered by the summary's etag), so a read of any other company costs one Redis field and a dictionary lookup."""
+        from .normalize import lender_basis
+        try:
+            summ = hit if section == "summary" else await self._section_stored(symbol, statement, "summary")
+            if summ is None:
+                return hit
+            key = (symbol.upper(), statement, summ[1])
+            need = Store._LENDER_SEEN.get(key)
+            summary = None
+            if need is None or need:
+                summary = jsonx.loads(bytes(summ[0]))
+                need = lender_basis.stale(summary)
+                if len(Store._LENDER_SEEN) > 20000:
+                    Store._LENDER_SEEN.clear()
+                Store._LENDER_SEEN[key] = need
+            if not need:
+                return hit
+            fin = None
+            if section != "financials":
+                raw = await self._section_stored(symbol, statement, "financials")
+                fin = jsonx.loads(bytes(raw[0])) if raw else None
+            return lender_basis.restate_body(section, bytes(hit[0]), hit[1], summary, fin)
+        except Exception:   # never fail a read over this: the stored bytes are served as before
+            log.exception("lender restatement skipped for %s", _loggable(symbol))
+            return hit
 
     async def _section_stored(self, symbol: str, statement: str, section: str) -> Optional[Tuple[bytes, str]]:
         key = stock_key(symbol, statement)
