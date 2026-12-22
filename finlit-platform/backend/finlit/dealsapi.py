@@ -48,6 +48,8 @@ NOTE = ("Bulk and block deals are trades the exchange publishes after the close.
 SINCE_OK = (0.75, 1.33)     # deal price against our close that day: outside this, a split or bonus came since and the change is not worked out
 
 _cache: Dict[Tuple, Dict[str, Any]] = {}
+from .bytecap import Budget, exact_size  # noqa: E402
+_budget = Budget("deals", 16)   # 22 Dec 2026: also a byte cap (finlit/bytecap.py), CACHE_CAP_DEALS_MB; the oldest bodies go first
 
 
 # ------------------------------------------------------------------------------------------------ the copy in memory (stale-while-revalidate)
@@ -61,11 +63,14 @@ async def cached(key: Tuple, build: Callable[[], Any]) -> str:
             for k in sorted(_cache, key=lambda k: _cache[k]["t"])[: CACHE_MAX // 4]:
                 _cache.pop(k, None)
         _cache[key] = {"t": time.monotonic(), "body": body, "task": None}
+        _budget.record(_cache, key, exact_size(body), order=lambda k: _cache[k]["t"])
         return body
     if time.monotonic() - hit["t"] >= CACHE_TTL_S and not hit.get("task"):
         async def again():
             try:
                 hit.update(t=time.monotonic(), body=json.dumps(await build(), default=str))
+                if _cache.get(key) is hit:      # still kept: its new size counts (a copy let go meanwhile stays gone)
+                    _budget.record(_cache, key, exact_size(hit["body"]), order=lambda k: _cache[k]["t"])
             except Exception:
                 log.warning("deals copy %s not rebuilt; the previous copy is kept", key[0], exc_info=True)
             finally:
@@ -76,6 +81,7 @@ async def cached(key: Tuple, build: Callable[[], Any]) -> str:
 
 def reset() -> None:
     _cache.clear()
+    _budget.clear()
 
 
 # ------------------------------------------------------------------------------------------------ shared pieces

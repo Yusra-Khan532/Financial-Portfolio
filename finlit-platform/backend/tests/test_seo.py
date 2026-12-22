@@ -94,12 +94,13 @@ def test_private_pages_are_noindex_and_have_no_canonical_or_social_tags():
     assert not seo.is_private("screener") and not seo.is_private("stocks/TCS")
 
 
-def test_the_sitemap_lists_each_canonical_page_once_with_a_date():
+def test_the_sitemap_lists_each_canonical_page_once_and_dates_it_by_its_own_change():
     from datetime import date
     xml = seo.sitemap_xml(BASE, [("TCS", date(2026, 11, 9)), ("BAD SYMBOL!", None), ("TCS", None)], date(2026, 11, 10))
     locs = re.findall(r"<loc>(.*?)</loc>", xml)
     assert len(locs) == len(set(locs)) and f"{BASE}/stocks/TCS" in locs and f"{BASE}/pricing" not in locs and f"{BASE}/plans" in locs
-    assert all("BAD" not in x for x in locs) and any("/glossary/" in x for x in locs) and xml.count("<lastmod>") == len(locs)
+    assert all("BAD" not in x for x in locs) and any("/glossary/" in x for x in locs)
+    assert f"<loc>{BASE}/stocks/TCS</loc><lastmod>2026-11-09</lastmod>" in xml and "2026-11-10" not in re.findall(r"<lastmod>(.*?)</lastmod>", xml)   # task #664: no page is dated today for want of a day
     assert f"{BASE}/account" not in locs and f"{BASE}/dashboard" not in locs
 
 
@@ -119,8 +120,9 @@ def site(tmp_path):
 
         async def fetch(self, q, *a):
             if "mf_schemes" in q:
-                return [{"code": 119551}] + ([{"code": 140084}] if "etf_funds" not in q else [])   # task #542: an ETF's scheme code is left out of the sitemap
-            return [{"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "sector": "Information Technology", "updated_at": None}, {"symbol": "3MINDIA", "name": "3M India Ltd", "sector": None, "updated_at": None}]
+                return [{"code": 119551, "day": None}] + ([{"code": 140084, "day": None}] if "etf_funds" not in q else [])   # task #542: an ETF's scheme code is left out of the sitemap
+            return [{"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "sector": "Information Technology", "changed": None, "results": None},
+                    {"symbol": "3MINDIA", "name": "3M India Ltd", "sector": None, "changed": None, "results": None}]
 
     class Acq:
         async def __aenter__(self):
