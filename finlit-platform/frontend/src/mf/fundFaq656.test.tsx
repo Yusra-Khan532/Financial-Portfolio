@@ -25,7 +25,8 @@ describe("task #656: the fund page's Common questions move to the site FAQ", () 
     expect(MUTUAL_FUNDS_FAQ.items.slice(-4)).toEqual(FUND_PAGE_QUESTIONS);
     const before = PAGE_FAQS.find((f) => f.id === "mutual-funds")!;
     expect(MUTUAL_FUNDS_FAQ.items).toHaveLength(before.items.length + 4);
-    expect(SITE_FAQS.filter((f) => f.id !== "mutual-funds")).toEqual(PAGE_FAQS.filter((f) => f.id !== "mutual-funds"));
+    const other = (f: { id: string }) => f.id !== "mutual-funds" && f.id !== "news-filings";   // task #752: the merged News & filings page has its own set
+    expect(SITE_FAQS.filter(other)).toEqual(PAGE_FAQS.filter(other));
   });
 
   it("/faq lists them under the Mutual funds heading", () => {

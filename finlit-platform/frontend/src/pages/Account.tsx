@@ -15,7 +15,9 @@ import { Icon } from "../lib/icons";
 import { useDocTitle } from "../lib/title";
 import { PasswordField } from "./PasswordField";
 import { DEMO } from "../lib/demo";
-import { AccountAiHistory } from "../components/AccountAiHistory";   // task #349 PR 2: FinLit AI history
+import { AccountAiHistory } from "../components/AccountAiHistory";
+import { AccountAiFacts } from "../components/AccountAiFacts";   // task #349 PR 2: FinLit AI history
+import { AccountPush } from "../components/AccountPush";   // task #854 (D15): notifications on this device
 import { dateFormat } from "../lib/format";
 import { personName } from "../lib/personName";
 import { capFirst } from "../lib/dots";
@@ -50,7 +52,9 @@ export function Account() {
       {tab === "" && !DEMO && <Profile />}
       {tab === "security" && !DEMO && <Security />}
       {tab === "appearance" && <Appearance />}
+      {tab === "appearance" && !DEMO && <AccountPush />}{/* task #854 (D15): web push on this device, beside the alert switches */}
       {tab === "ai" && !DEMO && <AccountAiHistory />}
+      {tab === "ai" && !DEMO && <AccountAiFacts />}{/* task #781 (D18): what FinLit AI remembers about the member, editable */}
       {tab === "plan" && !DEMO && <PlanTab />}
       {DEMO && tab !== "appearance" && <Navigate to="/account/appearance" replace />}
       {!["", "security", "appearance", "ai", "plan"].includes(tab) && <Navigate to="/account" replace />}

@@ -1,0 +1,118 @@
+{
+ "doc_id": "A-B-healthcare--healthcare-services--healthcare-research-analytics-technology",
+ "checked_on": "2026-12-21",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "pharma_turnover",
+   "label": "Annual turnover of India's pharmaceutical industry (₹ crore) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 471898,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 10,
+   "quote": "The total annual turnover of pharmaceuticals was ₹4,71,898 crore for ﬁnancial year (FY) 2024-25 and has grown at a CAGR of 9.5% since FY21."
+  },
+  {
+   "measure": "pharma_turnover_cagr",
+   "label": "Growth of pharmaceutical turnover since FY21 (CAGR, per cent) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+   "period": "FY21 to FY25",
+   "value": 9.5,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 10,
+   "quote": "The total annual turnover of pharmaceuticals was ₹4,71,898 crore for ﬁnancial year (FY) 2024-25 and has grown at a CAGR of 9.5% since FY21."
+  },
+  {
+   "measure": "pharma_exports",
+   "label": "India's pharmaceutical exports (₹ crore) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 245962,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 10,
+   "quote": "In FY2024-25, the total value of pharmaceuticals exports was ₹2,45,962 crore while that of pharmaceuticals imports was ₹63,573 crore (Chart 1.1)."
+  },
+  {
+   "measure": "pharma_imports",
+   "label": "India's pharmaceutical imports (₹ crore) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 63573,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 10,
+   "quote": "In FY2024-25, the total value of pharmaceuticals exports was ₹2,45,962 crore while that of pharmaceuticals imports was ₹63,573 crore (Chart 1.1)."
+  },
+  {
+   "measure": "prip_outlay",
+   "label": "Outlay of the Promotion of Research and Innovation in Pharma-MedTech Sector (PRIP) scheme, up to FY30 (₹ crore) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+   "period": "Up to FY30",
+   "value": 5000,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 40,
+   "quote": "has been launched by the Department of Pharmaceuticals with an approved outlay of ₹5,000 crore for the period up to the ﬁnancial year 2029–30."
+  },
+  {
+   "measure": "prip_coe_outlay",
+   "label": "Outlay of the Centres of Excellence at seven NIPERs under PRIP Component A (₹ crore) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+   "period": "Component A",
+   "value": 700,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 40,
+   "quote": "These centres set up with total outlay of ₹700 crore, are in the areas of anti-viral and anti- bacterial drug discovery and development, medical devices,"
+  },
+  {
+   "measure": "prip_coe_projects",
+   "label": "Research projects approved by the Centres of Excellence, as of December 2025 (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+   "period": "Dec 2025",
+   "value": 111,
+   "unit": "projects",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 40,
+   "quote": "As of December 2025, the CoEs have approved 111 research projects to be taken up under the scheme."
+  },
+  {
+   "measure": "prip_later_stage_cap",
+   "label": "Most PRIP support for a later-stage project, share of project cost (per cent; or ₹100 crore, whichever is lower) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+   "period": "Component B",
+   "value": 35,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 41,
+   "quote": "These approved projects will be eligible for milestone-based ﬁnancial assistance of up to 35% of the project cost or ₹100 crore, whichever is lower."
+  },
+  {
+   "measure": "prip_later_stage_cap_cr",
+   "label": "Most PRIP support for a later-stage project (₹ crore; or 35% of cost, whichever is lower) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+   "period": "Component B",
+   "value": 100,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 41,
+   "quote": "These approved projects will be eligible for milestone-based ﬁnancial assistance of up to 35% of the project cost or ₹100 crore, whichever is lower."
+  },
+  {
+   "measure": "prip_applications",
+   "label": "Applications received under PRIP Component B by 19 Nov 2025 (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+   "period": "19 Nov 2025",
+   "value": 710,
+   "unit": "applications",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 41,
+   "quote": "A total of 710 applications from start-ups, MSMEs and industry were received by the ﬁnal submission date of 19.11.2025."
+  }
+ ]
+}

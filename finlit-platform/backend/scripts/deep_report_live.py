@@ -66,6 +66,13 @@ COLUMN = [(re.compile(r"^p/?e\b", re.I), "pe_ttm"), (re.compile(r"^p/?b\b", re.I
           (re.compile(r"1[- ]?(?:yr|year) return|return,? 1 ?y|price,? 1 ?y|1-year|^1 year$", re.I), "return_1y"),
           (re.compile(r"3[- ]?(?:month|m)", re.I), "ret_3m"), (re.compile(r"6[- ]?(?:month|m)", re.I), "ret_6m"),
           (re.compile(r"52[- ]?w|from (?:its )?high|below high", re.I), "pct_from_high")]
+# words that make a multiple a debt, cover or size ratio, never a P/E or P/B
+NOT_PRICE_AFTER = re.compile(r"\s?(?:×|x\b|times)\s+(?:(?:its|the|their|of|that of|annual|net|gross|operating|yearly)\s+){0,3}"
+                             r"(?:debt|EBITDA|operating profit|interest|equity|sales|revenues?|assets|deposits|loans?|premiums?|capacity|"
+                             r"bigger|larger|smaller|higher|lower|more|the size|as (?:big|large|much))", re.I)
+NOT_PRICE_BEFORE = re.compile(r"(?:debt|EBITDA|interest cover|coverage|leverage|debt to equity|gearing)\b[^.;×]{0,30}$", re.I)
+LEVEL_WORD = r"(macro[- ]sector|sub-industry|basic industry|sector|industry)"
+LEVEL_NAME = {"macro sector": "macro", "macro-sector": "macro", "sub industry": "sub", "sub-industry": "sub", "sector": "sector", "industry": "industry"}
 OTHER = ("roe", "roce", "debt_to_equity", "sales_cagr", "profit_cagr", "operating_margin")
 
 
@@ -100,7 +107,8 @@ class Facts:
     def names_of(name: str) -> List[str]:
         n = re.sub(r"\s+(?:Ltd\.?|Limited)$", "", name or "", flags=re.I).strip()
         out = {n, n.replace(" Of ", " of "), n.replace(" And ", " and ")}
-        return [x for x in out if len(x) >= 4]
+        out |= {x.replace("&", "&amp;") for x in out if "&" in x}     # task #776: the text keeps entities as written ("Larsen &amp; Toubro")
+        return [x for x in out if len(x) >= 4 or re.fullmatch(r"[A-Z]{3}", x)]     # NCC, ABB, ITC: a capitalised word, matched whole
 
     def companies_in(self, text: str, h: str) -> List[str]:
         out: List[str] = []
@@ -108,8 +116,8 @@ class Facts:
             sym = html.unescape(sym)
             if sym in self.by_symbol and sym not in out:
                 out.append(sym)
-        for n, sym in self.names:
-            if re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", text) and sym not in out:
+        for n, sym in self.names:     # task #824: a name of two words or more matches in any case ("Ls Industries" written "LS Industries")
+            if re.search(r"(?<!\w)" + re.escape(n) + r"(?!\w)", text, re.I if len(n.split()) > 1 else 0) and sym not in out:
                 out.append(sym)
         return out
 
@@ -136,6 +144,8 @@ class Facts:
         vals += [c.get(k) for k in OTHER if isinstance(c.get(k), (int, float))]
         r = self.results.get(sym) or {}
         for k, v in r.items():
+            if k in figures.COMPANY or k in UNIT_OF:     # the results entry repeats price-moved measures (pe_ttm): not another figure
+                continue
             if isinstance(v, list):
                 vals += [x for x in v if isinstance(x, (int, float))]
             elif isinstance(v, (int, float)):
@@ -188,6 +198,16 @@ class Marker:
                     clash = True
         return hits, clash
 
+    def other_group(self, text: str, start: int) -> bool:
+        """A median named for another level ("the industry median" in a sector report) is that group's figure, not this one's."""
+        own = LEVEL_NAME.get((self.facts.f.get("group") or {}).get("word") or "")
+        before = text[max(0, start - 90):start]
+        named = [LEVEL_NAME[w.lower().replace("-", " ").replace("basic industry", "sub industry")]
+                 for w in re.findall(LEVEL_WORD + r"(?:'s)?\s+(?:own\s+)?median", before, re.I)] + \
+                [LEVEL_NAME[w.lower().replace("-", " ").replace("basic industry", "sub industry")]
+                 for w in re.findall(r"median[^.]{0,30}?\b(?:of|for|across|in)\s+(?:the|its|each|every|that|this)?\s*" + LEVEL_WORD, before, re.I)]
+        return bool(own and named and named[-1] != own)
+
     def other_writes(self, ents, sign, whole, frac, unit) -> bool:
         fmt = fmt_of(sign, whole, frac, unit)
         written = ("−" if sign in ("-", "−") else "+" if sign == "+" else "") + whole + (("." + frac) if frac else "")
@@ -212,12 +232,21 @@ class Marker:
                 near = text[max(0, m.start() - 60):m.end() + 35]
                 whole_before = text[:m.end() + 35]      # a multiple (×): P/E or P/B named anywhere earlier in the sentence
                 xs = [x for x in hits if UNIT_OF.get(x[1]) == "x"]
+                if xs:      # a multiple is a P/E or P/B only when its own words name it, never a debt or cover ratio
+                    lead = re.split(r"[;:]|, (?=[a-z])|\. (?=[A-Z])", text[max(0, m.start() - 50):m.start()])[-1]
+                    if NOT_PRICE_AFTER.match(text[m.end():m.end() + 45]) or \
+                            (NOT_PRICE_BEFORE.search(lead) and not re.search(r"book|P/B|P/E|earnings", lead, re.I)):
+                        xs = []
+                    xs = [x for x in xs if re.search(r"book|P/B" if x[1].endswith("pb") else r"P/E|earnings|trades? at|traded at|valued at|\bat\b",
+                                                     whole_before, re.I)]
                 if len(xs) > 1:     # P/E and P/B of the same figure: "book" beside it says P/B
                     pb = bool(re.search(r"book|P/B", text[m.end():m.end() + 25], re.I))
                     xs = [x for x in xs if x[1].endswith("pb") == pb]
                 hits = xs + [x for x in hits if UNIT_OF.get(x[1]) != "x" and FIELD_WORDS.get(x[1])
                              and re.search(FIELD_WORDS[x[1]], whole_before if x[1].startswith("median") else near, re.I)]
             hits = list(dict.fromkeys(hits))
+            if not col_field and any(x[1].startswith("median") for x in hits) and self.other_group(text, m.start()):
+                hits = [x for x in hits if not x[1].startswith("median")]
             if len(hits) > 1 and any(h[0] is None for h in hits) and any(h[0] is not None for h in hits):
                 med = bool(re.search(r"median", text[max(0, m.start() - 60):m.end() + 35], re.I))      # a company's figure or the group's median
                 hits = [h for h in hits if (h[0] is None) == med]
@@ -270,7 +299,8 @@ def text_map(h: str) -> Tuple[str, List[int]]:
     return "".join(text), pos
 
 
-SENT = re.compile(r"(?<=[.;:])\s+(?=[A-Z0-9“\"(])")
+# a sentence ends at ". ", ": " or "; ", never at the ";" that closes an entity ("Larsen &amp; Toubro": task #824)
+SENT = re.compile(r"(?:(?<=[.:])|(?<=;)(?<!&amp;)(?<!&lt;)(?<!&gt;)(?<!&quot;)(?<!&#39;)(?<!&nbsp;))\s+(?=[A-Z0-9“\"(])")
 
 
 def mark_prose(h: str, where: str, facts: Facts, marker: Marker, section_company: Optional[str]) -> str:
@@ -382,7 +412,8 @@ def mark_date(h: str, as_of: Optional[str]) -> str:
     if not as_of:
         return h
     d = figures.day(as_of)
-    return re.sub(r"(?<![\w\">])" + re.escape(d) + r"(?![\w<])", f'<span class="lv" data-lv="d">{d}</span>', h)
+    # task #776: never inside "(prices of …)": that date says the day a sentence kept as written is of, and must not move with the night
+    return re.sub(r"(?<![\w\">])(?<!prices of )" + re.escape(d) + r"(?![\w<])", f'<span class="lv" data-lv="d">{d}</span>', h)
 
 
 def mark_table(h: str, where: str, facts: Facts, marker: Marker) -> str:

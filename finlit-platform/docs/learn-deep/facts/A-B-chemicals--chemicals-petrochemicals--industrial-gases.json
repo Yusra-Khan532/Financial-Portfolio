@@ -1,0 +1,1707 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--industrial-gases",
+ "industry": "Chemicals & Petrochemicals",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T15:39:40+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Industrial Gases",
+  "column": "basic_industry",
+  "value": "Industrial Gases",
+  "industry": "Chemicals & Petrochemicals",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Industrial%20Gases answered 404"
+ },
+ "results_not_stored": [
+  {
+   "symbol": "507813",
+   "name": "National Oxygen Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-chemicals--chemicals-petrochemicals--industrial-gases",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "inoxap",
+    "name": "INOX Air Products Private Limited",
+    "cin": null,
+    "basic_industry": "Industrial Gases",
+    "ownership": [
+     "private",
+     "foreign_owned"
+    ],
+    "parent": "The Jain family and Air Products & Chemicals Inc., USA (50% since 1999)",
+    "what": "Makes and supplies industrial, electronic and specialty gases from plants across India, through on-site plants, pipelines and liquid gases by tanker; established in 1963 in Pune as Industrial Oxygen Company.",
+    "aliases": [
+     "INOX Air Products",
+     "INOXAP",
+     "Inox Air Products"
+    ],
+    "site": "inoxairproducts.com"
+   },
+   {
+    "key": "goyal",
+    "name": "Goyal MG Gases Private Limited",
+    "cin": null,
+    "basic_industry": "Industrial Gases",
+    "ownership": [
+     "private"
+    ],
+    "parent": "The Goyal group",
+    "what": "Makes and processes industrial gases; the flagship company of the Goyal group, which also owns wind power assets.",
+    "aliases": [
+     "Goyal MG Gases",
+     "GMGGPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "inoxap",
+    "measure": "total_income",
+    "label": "Total income, as the company's Sustainability Report 2024-25 states (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3003,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 11,
+    "quote": "Total income climbed to ₹3,003 Cr, supported by healthy improvements in both EBITDA and PBT."
+   },
+   {
+    "company": "inoxap",
+    "measure": "capacity_liquid",
+    "label": "Liquid manufacturing capacity (more than, tonnes per day), Sustainability Report 2024-25 (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25 report",
+    "period_end": "2025-03-31",
+    "value": 6000,
+    "unit": "tonnes per day",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 11,
+    "quote": ">6,000 TPD+ Liquid Manufacturing Capacity"
+   },
+   {
+    "company": "inoxap",
+    "measure": "capacity_liquid_factsheet",
+    "label": "Manufacturing capacity of liquid gases (more than, tonnes per day), company fact sheet (read 21 Dec 2026 18:49 IST)",
+    "period": "Fact sheet, Apr 2026",
+    "period_end": "2026-04-30",
+    "value": 4700,
+    "unit": "tonnes per day",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/INOX-Air-Products-Fact-Sheet.pdf",
+    "page": 1,
+    "quote": "a manufacturing capacity of 4700+ TPD of liquid gases"
+   },
+   {
+    "company": "inoxap",
+    "measure": "locations",
+    "label": "Operating locations (more than), in 17 states (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25 report",
+    "period_end": "2025-03-31",
+    "value": 54,
+    "unit": "locations",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 11,
+    "quote": "54+ 20+ Rated (CRISIL- An S&P Global Company) Net Debt Free Operating Locations In 17 States"
+   },
+   {
+    "company": "inoxap",
+    "measure": "employees",
+    "label": "Employees (more than) (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25 report",
+    "period_end": "2025-03-31",
+    "value": 1700,
+    "unit": "people",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 11,
+    "quote": "1,700+ Employees 1,800+ Customers"
+   },
+   {
+    "company": "inoxap",
+    "measure": "customers",
+    "label": "Customers (more than) (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25 report",
+    "period_end": "2025-03-31",
+    "value": 1800,
+    "unit": "customers",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 11,
+    "quote": "1,700+ Employees 1,800+ Customers"
+   },
+   {
+    "company": "inoxap",
+    "measure": "gross_fixed_assets",
+    "label": "Gross investment in fixed assets (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25 report",
+    "period_end": "2025-03-31",
+    "value": 8300,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 11,
+    "quote": "₹8,300 Cr Gross Investment in Fixed Assets"
+   },
+   {
+    "company": "inoxap",
+    "measure": "renewable_mw",
+    "label": "Wind-solar hybrid capacity, current (MW) (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25 report",
+    "period_end": "2025-03-31",
+    "value": 127,
+    "unit": "MW",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 3,
+    "quote": "current 127 MW to 220 MW by July 2026"
+   },
+   {
+    "company": "inoxap",
+    "measure": "renewable_mw_target",
+    "label": "Wind-solar hybrid capacity planned by July 2026 (MW) (read 21 Dec 2026 18:49 IST)",
+    "period": "Jul 2026",
+    "period_end": "2026-07-31",
+    "value": 220,
+    "unit": "MW",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 3,
+    "quote": "current 127 MW to 220 MW by July 2026"
+   },
+   {
+    "company": "inoxap",
+    "measure": "bokaro_investment",
+    "label": "Investment in the air separation unit at SAIL's Bokaro plant (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25 report",
+    "period_end": "2025-03-31",
+    "value": 750,
+    "unit": "rupees crore",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 14,
+    "quote": "substantial investment of INR 750 Cr"
+   },
+   {
+    "company": "inoxap",
+    "measure": "bokaro_tpd",
+    "label": "Output of the Bokaro air separation unit (tonnes per day of industrial gases) (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25 report",
+    "period_end": "2025-03-31",
+    "value": 2150,
+    "unit": "tonnes per day",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 14,
+    "quote": "The ASU delivers an outstanding 2,150 tons per day of industrial gases"
+   },
+   {
+    "company": "inoxap",
+    "measure": "power_renewable_gj",
+    "label": "Electricity from renewable sources (gigajoules) (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 682775.86,
+    "unit": "gigajoules",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 27,
+    "quote": "FY’25 (in Giga Joules) FY’24 (in Giga Joules) 6,82,775.86 2,60,207.96 30,03,689.95 30,41,623.48"
+   },
+   {
+    "company": "inoxap",
+    "measure": "power_renewable_gj_fy24",
+    "label": "Electricity from renewable sources, a year earlier (gigajoules) (read 21 Dec 2026 18:49 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 260207.96,
+    "unit": "gigajoules",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 27,
+    "quote": "FY’25 (in Giga Joules) FY’24 (in Giga Joules) 6,82,775.86 2,60,207.96 30,03,689.95 30,41,623.48"
+   },
+   {
+    "company": "inoxap",
+    "measure": "power_nonrenewable_gj",
+    "label": "Electricity from non-renewable sources (gigajoules) (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3003689.95,
+    "unit": "gigajoules",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 27,
+    "quote": "FY’25 (in Giga Joules) FY’24 (in Giga Joules) 6,82,775.86 2,60,207.96 30,03,689.95 30,41,623.48"
+   },
+   {
+    "company": "inoxap",
+    "measure": "scope12_emissions",
+    "label": "Scope 1 and Scope 2 emissions (tonnes of CO2 equivalent) (read 21 Dec 2026 18:49 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 608822.16,
+    "unit": "tCO2e",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 26,
+    "quote": "Total Scope 1 + Scope 2 Emissions Particular FY'25 FY'24 6,08,822.16 6,06,511.37"
+   },
+   {
+    "company": "inoxap",
+    "measure": "scope12_emissions_fy24",
+    "label": "Scope 1 and Scope 2 emissions, a year earlier (tonnes of CO2 equivalent) (read 21 Dec 2026 18:49 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 606511.37,
+    "unit": "tCO2e",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/Sustainability-Report-24-25.pdf",
+    "page": 26,
+    "quote": "Total Scope 1 + Scope 2 Emissions Particular FY'25 FY'24 6,08,822.16 6,06,511.37"
+   },
+   {
+    "company": "inoxap",
+    "measure": "air_products_stake",
+    "label": "Air Products & Chemicals Inc.'s stake, acquired in 1999 (read 21 Dec 2026 18:49 IST)",
+    "period": "1999",
+    "period_end": "1999-12-31",
+    "value": 50,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://inoxairproducts.com/wp-content/uploads/2026/04/INOX-Air-Products-Fact-Sheet.pdf",
+    "page": 1,
+    "quote": "In 1999, Air Products & Chemicals Inc., USA acquired a 50% stake in the Company"
+   },
+   {
+    "company": "goyal",
+    "measure": "group_revenue_share",
+    "label": "Share of the Goyal group's consolidated revenue (about) (read 21 Dec 2026 18:27 IST)",
+    "period": "May 2023",
+    "period_end": "2023-05-30",
+    "value": 80,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=120234",
+    "page": 1,
+    "quote": "accounts for ~80% of the consolidated revenues and maintains over Rs. 100 crore in cash & liquid investments"
+   },
+   {
+    "company": "goyal",
+    "measure": "cash",
+    "label": "Cash and liquid investments (more than) (read 21 Dec 2026 18:27 IST)",
+    "period": "May 2023",
+    "period_end": "2023-05-30",
+    "value": 100,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=120234",
+    "page": 1,
+    "quote": "accounts for ~80% of the consolidated revenues and maintains over Rs. 100 crore in cash & liquid investments"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 8,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 62350,
+  "total_value_text": "62,350",
+  "top5_share_pct": 99.9,
+  "top10_share_pct": 100.0,
+  "median_pe": 77.9,
+  "median_pb": 8.0,
+  "median_roe": 11.3,
+  "median_roce": 11.2,
+  "median_operating_margin": 23.0,
+  "median_sales_cagr": 24.0,
+  "median_profit_cagr": 29.4,
+  "median_return_1y": 6.9,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 49.8,
+  "with_pe_ttm": 3,
+  "rose_1y": 2,
+  "fell_1y": 1,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 4,
+  "pe_stored_differs": [
+   {
+    "symbol": "LINDEINDIA",
+    "pe_stored": 109.59,
+    "pe_ttm": 106.11,
+    "differs_pct": 3.3
+   },
+   {
+    "symbol": "ELLEN",
+    "pe_stored": 31.2,
+    "pe_ttm": 29.86,
+    "differs_pct": 4.5
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    844.2,
+    895.3,
+    815.8,
+    916.7,
+    976.8
+   ],
+   "net_profit": [
+    218.3,
+    231.4,
+    112.9,
+    157.1,
+    156.4
+   ],
+   "revenue_text": [
+    "844",
+    "895",
+    "816",
+    "917",
+    "977"
+   ],
+   "net_profit_text": [
+    "218",
+    "231",
+    "113",
+    "157",
+    "156"
+   ],
+   "revenue_yoy_pct": 15.7,
+   "revenue_qoq_pct": 6.6,
+   "net_profit_yoy_pct": -28.4,
+   "net_profit_qoq_pct": -0.4,
+   "op_margin_pct": [
+    39.2,
+    33.1,
+    26.5,
+    28.2,
+    28.1
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 3,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "LINDEINDIA",
+   "isin": "INE473A01011",
+   "name": "Linde India Ltd",
+   "market_cap": 52437.0,
+   "pe": 109.59,
+   "pb": 12.34,
+   "roe": 11.26,
+   "roce": 11.18,
+   "dividend_yield": 0.2,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 11.46,
+   "profit_cagr": 29.44,
+   "operating_margin": 22.96,
+   "return_1y": 6.89,
+   "ret_3m": 1.73,
+   "ret_6m": -12.73,
+   "pct_from_high": 23.55,
+   "sector": "Industrial Gases",
+   "market_cap_text": "52,437",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Industrial Gases",
+   "ttm_net_profit": 494.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 106.11,
+   "pe_stored_vs_ttm_pct": 3.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 84.1
+  },
+  {
+   "symbol": "STEAMHOUSE",
+   "isin": "INE0FRO01022",
+   "name": "Steamhouse India Ltd",
+   "market_cap": 4100.49,
+   "pe": 106.12,
+   "pb": 23.73,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 24.2,
+   "profit_cagr": 24.01,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 56.61,
+   "ret_6m": null,
+   "pct_from_high": 20.24,
+   "sector": "Chemicals",
+   "market_cap_text": "4,100",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Industrial Gases",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.6
+  },
+  {
+   "symbol": "ELLEN",
+   "isin": "INE236E01022",
+   "name": "Ellenbarrie Industrial Gases Ltd",
+   "market_cap": 3570.6,
+   "pe": 31.2,
+   "pb": 3.56,
+   "roe": 11.42,
+   "roce": 14.15,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.13,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 38.1,
+   "return_1y": -22.66,
+   "ret_3m": -29.2,
+   "ret_6m": -6.64,
+   "pct_from_high": 35.86,
+   "sector": "Chemicals",
+   "market_cap_text": "3,571",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Industrial Gases",
+   "ttm_net_profit": 119.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.86,
+   "pe_stored_vs_ttm_pct": 4.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 5.7
+  },
+  {
+   "symbol": "STALLION",
+   "isin": "INE0RYC01010",
+   "name": "Stallion India Fluorochemicals Ltd",
+   "market_cap": 2144.22,
+   "pe": 49.76,
+   "pb": 3.1,
+   "roe": 6.06,
+   "roce": 8.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 23.97,
+   "profit_cagr": 65.05,
+   "operating_margin": 12.71,
+   "return_1y": 11.75,
+   "ret_3m": -19.83,
+   "ret_6m": -1.66,
+   "pct_from_high": 33.8,
+   "sector": "Industrial Gases",
+   "market_cap_text": "2,144",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Industrial Gases",
+   "ttm_net_profit": 43.09,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 49.76,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.4
+  },
+  {
+   "symbol": "544308",
+   "isin": "INE168C01013",
+   "name": "Hilltone Software & Gases Ltd",
+   "market_cap": 45.43,
+   "pe": null,
+   "pb": 2.15,
+   "roe": -2.7,
+   "roce": -3.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 95.88,
+   "profit_cagr": null,
+   "operating_margin": -6.82,
+   "return_1y": -56.02,
+   "ret_3m": -3.22,
+   "ret_6m": -17.72,
+   "pct_from_high": 62.92,
+   "sector": "Chemicals",
+   "market_cap_text": "45",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Industrial Gases",
+   "ttm_net_profit": -0.6,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "507813",
+   "isin": "INE296D01010",
+   "name": "National Oxygen Ltd",
+   "market_cap": 29.24,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -31.44,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -12.17,
+   "profit_cagr": null,
+   "operating_margin": -36.13,
+   "return_1y": -50.25,
+   "ret_3m": 3.95,
+   "ret_6m": -27.89,
+   "pct_from_high": 56.23,
+   "sector": "Chemicals",
+   "market_cap_text": "29",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Industrial Gases",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "500051",
+   "isin": "INE099C01010",
+   "name": "Bhagawati Gas Ltd",
+   "market_cap": 14.72,
+   "pe": 11.59,
+   "pb": 0.94,
+   "roe": 8.14,
+   "roce": 9.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": -45.65,
+   "profit_cagr": 607.14,
+   "operating_margin": 50.71,
+   "return_1y": null,
+   "ret_3m": 25.94,
+   "ret_6m": 13.3,
+   "pct_from_high": 34.79,
+   "sector": "Industrial Gases",
+   "market_cap_text": "15",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Industrial Gases",
+   "ttm_net_profit": 1.26,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.68,
+   "pe_stored_vs_ttm_pct": -0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "524624",
+   "isin": "INE076D01016",
+   "name": "Gagan Gases Ltd",
+   "market_cap": 7.84,
+   "pe": 29.04,
+   "pb": 2.23,
+   "roe": 7.76,
+   "roce": 8.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 22.68,
+   "profit_cagr": 36.02,
+   "operating_margin": 7.21,
+   "return_1y": -21.39,
+   "ret_3m": -11.12,
+   "ret_6m": -17.38,
+   "pct_from_high": 53.97,
+   "sector": "Chemicals",
+   "market_cap_text": "8",
+   "cls_macro": "Commodities",
+   "cls_sector": "Chemicals",
+   "nse_sector": "Commodities",
+   "cls_industry": "Chemicals & Petrochemicals",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": "Industrial Gases",
+   "ttm_net_profit": 0.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.04,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "LINDEINDIA",
+   "name": "Linde India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    644.2,
+    701.0,
+    614.3,
+    694.4,
+    723.2
+   ],
+   "operating_profit": [
+    282.3,
+    256.9,
+    172.9,
+    200.6,
+    231.6
+   ],
+   "net_profit": [
+    171.0,
+    193.3,
+    77.5,
+    104.6,
+    118.8
+   ],
+   "other_income": [
+    3.5,
+    4.4,
+    5.9,
+    5.8,
+    6.9
+   ],
+   "total_income": [
+    647.7,
+    705.5,
+    620.3,
+    700.2,
+    730.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 12.3,
+   "revenue_qoq_pct": 4.2,
+   "net_profit_yoy_pct": -30.5,
+   "op_margin_pct": [
+    43.8,
+    36.6,
+    28.1,
+    28.9,
+    32.0
+   ],
+   "revenue_text": [
+    "644",
+    "701",
+    "614",
+    "694",
+    "723"
+   ],
+   "net_profit_text": [
+    "171",
+    "193",
+    "77",
+    "105",
+    "119"
+   ],
+   "other_income_text": [
+    "4",
+    "4",
+    "6",
+    "6",
+    "7"
+   ],
+   "total_income_text": [
+    "648",
+    "705",
+    "620",
+    "700",
+    "730"
+   ],
+   "total_income_yoy_pct": 12.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2112,
+    2505,
+    2769,
+    2485,
+    2531
+   ],
+   "net_profit_yearly": [
+    507,
+    439,
+    434,
+    455,
+    549
+   ],
+   "operating_profit_yearly": [
+    547,
+    578,
+    702,
+    765,
+    909
+   ],
+   "op_margin_yearly_pct": [
+    25.9,
+    23.1,
+    25.4,
+    30.8,
+    35.9
+   ],
+   "revenue_cagr_4y_pct": 4.6,
+   "ttm_net_profit": 494.17,
+   "pe_ttm": 106.11
+  },
+  {
+   "symbol": "STEAMHOUSE",
+   "name": "Steamhouse India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    128.6,
+    128.0
+   ],
+   "operating_profit": [
+    30.9,
+    24.7
+   ],
+   "net_profit": [
+    18.3,
+    7.8
+   ],
+   "other_income": [
+    2.2,
+    1.5
+   ],
+   "total_income": [
+    130.9,
+    129.5
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    399,
+    495
+   ],
+   "net_profit_yearly": [
+    31,
+    39
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ELLEN",
+   "name": "Ellenbarrie Industrial Gases Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    89.2,
+    81.3,
+    87.4,
+    98.7,
+    114.3
+   ],
+   "operating_profit": [
+    33.5,
+    24.9,
+    27.2,
+    37.6,
+    40.2
+   ],
+   "net_profit": [
+    36.7,
+    26.1,
+    22.9,
+    35.0,
+    35.6
+   ],
+   "other_income": [
+    12.6,
+    16.1,
+    14.5,
+    17.1,
+    17.1
+   ],
+   "total_income": [
+    101.8,
+    97.4,
+    102.0,
+    115.8,
+    131.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.2,
+   "revenue_qoq_pct": 15.8,
+   "net_profit_yoy_pct": -2.9,
+   "op_margin_pct": [
+    37.5,
+    30.6,
+    31.1,
+    38.1,
+    35.2
+   ],
+   "revenue_text": [
+    "89",
+    "81",
+    "87",
+    "99",
+    "114"
+   ],
+   "net_profit_text": [
+    "37",
+    "26",
+    "23",
+    "35",
+    "36"
+   ],
+   "other_income_text": [
+    "13",
+    "16",
+    "15",
+    "17",
+    "17"
+   ],
+   "total_income_text": [
+    "102",
+    "97",
+    "102",
+    "116",
+    "131"
+   ],
+   "total_income_yoy_pct": 29.1,
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    342
+   ],
+   "net_profit_yearly": [
+    104
+   ],
+   "operating_profit_yearly": [
+    116
+   ],
+   "op_margin_yearly_pct": [
+    34.0
+   ],
+   "ttm_net_profit": 119.58,
+   "pe_ttm": 29.86
+  },
+  {
+   "symbol": "STALLION",
+   "name": "Stallion India Fluorochemicals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    105.6,
+    104.7,
+    110.0,
+    121.5,
+    136.0
+   ],
+   "operating_profit": [
+    15.6,
+    13.3,
+    16.4,
+    22.0,
+    3.0
+   ],
+   "net_profit": [
+    11.4,
+    11.1,
+    10.9,
+    18.6,
+    2.5
+   ],
+   "other_income": [
+    0.2,
+    0.2,
+    1.3,
+    3.2,
+    3.3
+   ],
+   "total_income": [
+    105.8,
+    104.9,
+    111.3,
+    124.7,
+    139.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 28.9,
+   "revenue_qoq_pct": 12.0,
+   "net_profit_yoy_pct": -78.5,
+   "op_margin_pct": [
+    14.7,
+    12.7,
+    14.9,
+    18.1,
+    2.2
+   ],
+   "revenue_text": [
+    "106",
+    "105",
+    "110",
+    "121",
+    "136"
+   ],
+   "net_profit_text": [
+    "11",
+    "11",
+    "11",
+    "19",
+    "2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "3",
+    "3"
+   ],
+   "total_income_text": [
+    "106",
+    "105",
+    "111",
+    "125",
+    "139"
+   ],
+   "total_income_yoy_pct": 31.8,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    226,
+    236,
+    377,
+    431
+   ],
+   "net_profit_yearly": [
+    10,
+    15,
+    32,
+    44
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    48,
+    58
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    12.6,
+    13.4
+   ],
+   "ttm_net_profit": 43.09,
+   "pe_ttm": 49.76
+  },
+  {
+   "symbol": "544308",
+   "name": "Hilltone Software & Gases Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3.5,
+    6.6,
+    2.3,
+    1.6,
+    2.6
+   ],
+   "operating_profit": [
+    -0.5,
+    1.2,
+    -0.3,
+    -1.1,
+    -0.6
+   ],
+   "net_profit": [
+    -0.6,
+    1.0,
+    -0.3,
+    -0.8,
+    -0.5
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.2,
+    0.2,
+    0.1
+   ],
+   "total_income": [
+    3.6,
+    6.7,
+    2.5,
+    1.8,
+    2.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -24.1,
+   "revenue_qoq_pct": 65.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -15.1,
+    18.1,
+    -11.3,
+    -67.7,
+    -21.8
+   ],
+   "revenue_text": [
+    "3",
+    "7",
+    "2",
+    "2",
+    "3"
+   ],
+   "net_profit_text": [
+    "−1",
+    "1",
+    "−0",
+    "−1",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "4",
+    "7",
+    "2",
+    "2",
+    "3"
+   ],
+   "total_income_yoy_pct": -22.2,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    8,
+    15
+   ],
+   "net_profit_yearly": [
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -2.8,
+    2.2
+   ],
+   "ttm_net_profit": -0.6,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "507813",
+   "name": "National Oxygen Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "500051",
+   "name": "Bhagawati Gas Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "operating_profit": [
+    -0.3,
+    -0.3,
+    -0.4,
+    -0.3,
+    -0.2
+   ],
+   "net_profit": [
+    -0.2,
+    -0.2,
+    1.8,
+    -0.3,
+    0.0
+   ],
+   "other_income": [
+    0.2,
+    0.2,
+    2.0,
+    0.4,
+    0.3
+   ],
+   "total_income": [
+    0.3,
+    0.2,
+    2.1,
+    0.4,
+    0.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -66.7,
+   "revenue_qoq_pct": 300.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -250.0,
+    null,
+    -1000.0,
+    -3500.0,
+    -600.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "2",
+    "−0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "2",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "2",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": 17.2,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    1
+   ],
+   "operating_profit_yearly": [
+    -3,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -556.5,
+    -564.0
+   ],
+   "ttm_net_profit": 1.26,
+   "pe_ttm": 11.68
+  },
+  {
+   "symbol": "524624",
+   "name": "Gagan Gases Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1.6,
+    1.7,
+    1.8,
+    0.5,
+    0.7
+   ],
+   "operating_profit": [
+    0.0,
+    0.1,
+    0.2,
+    0.1,
+    0.0
+   ],
+   "net_profit": [
+    -0.0,
+    0.1,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    1.6,
+    1.7,
+    1.9,
+    0.5,
+    0.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -57.6,
+   "revenue_qoq_pct": 32.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    0.6,
+    5.8,
+    8.8,
+    9.4,
+    4.3
+   ],
+   "revenue_text": [
+    "2",
+    "2",
+    "2",
+    "1",
+    "1"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "2",
+    "2",
+    "2",
+    "1",
+    "1"
+   ],
+   "total_income_yoy_pct": -57.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3,
+    2,
+    2,
+    6,
+    6
+   ],
+   "net_profit_yearly": [
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    13.4,
+    9.5,
+    7.5,
+    6.0,
+    3.5
+   ],
+   "revenue_cagr_4y_pct": 20.1,
+   "ttm_net_profit": 0.27,
+   "pe_ttm": 29.04
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "8 listed companies; FinLit covers 1, worth ₹0.55 lakh Cr. Linde India's revenue rose 12% in Jul–Sep 2026 but profit fell 31%: growth came from lower-margin plant projects, not gas sales. The median stock trades at 113.6× earnings and is up 10% in a year.",
+     "text": "Companies 8 1 with full data Total market value ₹54,671 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −30.5% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 113.6× Companies with a profit Median 1-year move +10.2% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit fell 30.5% on revenue up 12.3%: gas sales were flat and growth came from lower-margin project work.",
+     "text": "3 Nov Linde India : revenue ₹723 Cr (+12.3%); operating profit ₹232 Cr (−18%); profit ₹119 Cr (−30.5%). 3 Nov Gases revenue was ₹563 Cr, against ₹560 Cr a year earlier; project engineering i made up the rest of the growth. 20 Nov Steel output rose 7.3% and cement 15.4% in October 2026. Office of the Economic Adviser (AIR)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that separate air into oxygen, nitrogen and argon and sell gases to steel, chemicals, hospitals and electronics, and build gas plants.",
+     "text": "Linde India (part of Linde plc) supplies gases by pipeline from plants next to steel mills, in tankers and in cylinders, and builds air separation plants through project engineering i . Ellenbarrie Industrial Gases, listed in 2025, has no sub-industry in FinLit; INOX Air Products and Air Liquide India are unlisted. Steel output drives most gas demand. Who does what Company What it does Linde India Oxygen, nitrogen, argon; plant projects (Linde group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Linde India is the only company here with FinLit data, so the table below sets out its figures, with Ellenbarrie, which FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Industrial gases Linde India ₹0.55 lakh Cr +12.3% ₹119 Cr −30.5% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Linde India, Jul–Sep 2026 Measure Jul–Sep 2026 A year earlier Change Reported Revenue ₹723 Cr ₹644 Cr +12.3% 3 Nov Gases revenue ₹563 Cr ₹560 Cr Flat 3 Nov Operating profit ₹232 Cr About ₹283 Cr −18% 3 Nov Profit ₹119 Cr ₹171 Cr −30.5% 3 Nov Ellenbarrie Industrial Gases (Industrial and medical gases, no sub-industry) Revenue +28.2% (FinLit) — ₹36 Cr, −2.9% (FinLit) FinLit Sources: Linde India results, 3 Nov 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Steel output rose 7.3% and cement 15.4% in October 2026; Linde's gas sales were flat in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Steel output +7.3% Oct 2026 Largest user of oxygen Cement output +15.4% Oct 2026 Construction Core industries +10.9% Oct 2026 Industrial activity Linde gases revenue ₹563 Cr (flat) Jul–Sep 2026 Gas demand and prices Linde revenue ₹723 Cr (+12.3%) Jul–Sep 2026 Includes projects Sources: Office of the Economic Adviser (AIR) , 20 Nov 2026; Linde India."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Gas companies earn steady fees from long supply contracts and margins on tanker and cylinder sales; plant projects add revenue at lower margins.",
+     "text": "Pipeline supply. Long contracts with steel mills, often take-or-pay. Merchant gases. Liquid oxygen, nitrogen and argon sold by tanker; prices swing. Power cost. Separating air uses a lot of electricity. Projects i . Building plants for others adds revenue but little margin."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an industrial gas company",
+     "lead": "Read gas revenue, margins and new plants first; project revenue can hide flat gas sales.",
+     "text": "Check What it tells you Gas revenue Core demand Operating margin Pricing and power cost Project revenue i Lower-margin work New plants Future supply contracts Customer concentration Risk Median P/E here is 113.6×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 20.3% below its high and moved +1.1% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −20.3% Latest price Median 3-month move +1.1% Weekly closes Value-weighted 3 months +1.1% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will gas sales pick up with steel? Steel output rose 7.3% in October 2026, but Linde's gas revenue was flat in Jul–Sep.",
+     "text": "Supporting Pressuring Steel +7.3% Gas revenue flat New steel capacity Merchant gas prices Project orders Lower margins on projects What would answer it: gas revenue and margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 12.3% and net profit fell 30.5%. Profit grew at 0 of 1; the median company's sales grew 12.3%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +12.3% ₹723 Cr combined Operating profit −18.0% Margin 32.0% (was 43.8%) Net profit −30.5% ₹119 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Linde India ₹723 Cr +12.3% −18.0% 32.0% ₹119 Cr −30.5% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Linde India is the largest at ₹54,671 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Linde India Oxygen, nitrogen, argon 54,671 113.6× 11.3% +12.3% +10.2% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 2.1% (−0.23 pts in a year) and domestic institutions 6.7% (−0.01 pts); promoters hold 75.0%.",
+     "text": "Foreign institutions 2.1% −0.23 pts in a year Domestic institutions 6.7% −0.01 pts in a year Promoters 75.0% 0.00 pts in a year Company Promoter Change Foreign Change Domestic Change Linde India 75.00% 0.00 pts 2.12% −0.23 pts 6.74% −0.01 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Steel capacity plans, medical oxygen rules and power prices shape this sub-industry.",
+     "text": "Rule What it does Source Industrial output Monthly core industries data. Office of the Economic Adviser (AIR) Medical oxygen Standards for medical gases. CDSCO Standards Gas cylinder standards. BIS Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak steel demand, power costs and low-margin projects would show first.",
+     "text": "Risk The number that would show it early Steel output Gas volumes Power cost Margins Project mix Margins Merchant prices Revenue"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 8 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did Linde India's profit fall? Gas revenue was flat at ₹563 Cr while growth came from lower-margin projects; operating profit fell 18%. Who are Linde's main customers? Steel mills (by pipeline), plus chemicals, hospitals and electronics. Which other gas companies are listed? Ellenbarrie Industrial Gases; INOX Air Products and Air Liquide India are unlisted."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Office of the Economic Adviser (AIR) : core industries, October 2026 CDSCO Linde India, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +12.3%, profit −30.5%. Source: FinLit. Linde. Profit −30.5%. Source: Linde India. Gases. Gas revenue flat at ₹563 Cr. Source: Linde India. Steel. Output +7.3% in October. Source: Office of the Economic Adviser. Valuation. Median P/E 113.6×; median one-year return +10.2%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +12.3%, operating profit −18.0%, net profit −30.5% on a year earlier, across 1 companies; operating margin 32.0% against 43.8%.",
+     "text": "Revenue ₹723 Cr +12.3% YoY Operating profit ₹232 Cr −18.0% YoY Operating margin 32.0% was 43.8% Net profit ₹119 Cr −30.5% YoY Profit grew at 0 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +4.2% and operating profit +15.5%. FinLit quarterly results data. Figures cover 1 company of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 113.6×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Linde India 54,671 113.6× 12.79× 61.6× 11.3% 11.2% 0.22 35.9% 11.5% +10.2% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹2,531 Cr of annual revenue. Linde India sells the most (100%).",
+     "text": "Linde India competes with INOX Air Products, Air Liquide and Ellenbarrie; steel makers also run their own air separation plants. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Linde India 2,531 100.0% 549 21.7% 11.2% 11.5% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit fell 30.5%: steel demand, gas prices, power cost and project mix drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Steel Oxygen demand +7.3% in October Merchant prices Liquid gases Swing Power Electricity cost Margins Projects i Plant building Lower margins"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Linde India gave no numeric guidance in its results.",
+     "text": "Company What management said When Linde India Revenue +12.3%; gases revenue flat; no numeric guidance. Results, 3 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 113.6×, median P/B 12.79×, median EV/EBITDA 61.6×. Lowest P/B: Linde India (12.79×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Linde India 113.6× 12.79× 61.6× 0.19% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 2.1% (−0.23 pts in a year) and domestic institutions 6.7% (−0.01 pts); promoters hold 75.0%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Linde India 75.00% 0.00 pts 2.12% −0.23 pts 6.74% −0.01 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Linde India holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Linde India 54,671 100.0% ₹2,531 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +1.1%; over a year +10.2%, against +10.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Linde India −4.6% +1.1% +10.2% −20.3% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Linde India ₹54,671 Cr Oxygen, nitrogen, argon; plant projects (Linde group) Jul–Sep 2026: revenue ₹723 Cr ( +12.3% ), operating profit ₹232 Cr ( −18.0% ), net profit ₹119 Cr ( −30.5% ). P/E 113.6×, ROE 11.3%, debt/equity 0.22, 1 year +10.2% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Weak steel demand, power costs and low-margin projects would show first.",
+     "text": "Risk Most exposed Why Steel output Companies here Gas volumes Power cost Companies here Margins Project mix Companies here Margins Merchant prices Companies here Revenue"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Gas demand follows steel; margins depend on mix and power costs.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Pipeline gases New steel plants Contract timing Volumes Merchant gases Industry demand Prices Margins Projects Orders Low margins Revenue mix Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: core industries for November around 21 Dec; Oct–Dec results by 14 Feb 2027.",
+     "text": "Around 21 Dec 2026 Core industries for November · Office of the Economic Adviser Steel, cement, coal. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did Linde India's profit fall? Gas revenue was flat at ₹563 Cr while growth came from lower-margin projects; operating profit fell 18%. Who are Linde's main customers? Steel mills (by pipeline), plus chemicals, hospitals and electronics. Which other gas companies are listed? Ellenbarrie Industrial Gases; INOX Air Products and Air Liquide India are unlisted."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Project engineering Designing and building air separation plants for customers, booked as projects progress; lower margins than selling gas."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 8 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Office of the Economic Adviser (AIR) : core industries, October 2026 CDSCO Linde India, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

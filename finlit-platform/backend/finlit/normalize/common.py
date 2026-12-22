@@ -120,3 +120,27 @@ def sum_present(*values: Any) -> Optional[float]:
     numbers = [to_number(v) for v in values]
     numbers = [n for n in numbers if n is not None]
     return sum(numbers) if numbers else None
+
+
+def consecutive_quarters(ends: Any, n: int = 4) -> bool:
+    """Task #789 (found by the odd A3 session, 18 Dec 2026: Allcargo's quarters skip Dec 2025, yet its last four were added into a year): do the
+    last `n` quarter ends follow one another, about three months apart (80 to 100 days)? Without the ends (older stored tables) the answer is
+    True, so nothing changes where FinLit cannot tell."""
+    if not isinstance(ends, (list, tuple)) or not ends:
+        return True
+    last = [parse_date(e) for e in list(ends)[-n:]]
+    if len(last) < n or any(d is None for d in last):
+        return len(last) >= n and all(d is None for d in last)
+    return all(80 <= (b - a).days <= 100 for a, b in zip(last, last[1:]))
+
+
+
+def months_apart(a: Any, b: Any, months: int) -> bool:
+    """Task #907 (with #810's rule): does period end `b` fall exactly `months` calendar months after period end `a` (a quarter: 3; the same quarter
+    a year earlier: 12)? A growth rate is only worked out between periods that far apart: Timken's stored quarters run Mar 2025, Dec 2025, Mar 2026,
+    Jun 2026, Sep 2026, so "four quarters back" from Sep 2026 is Mar 2025, not Sep 2025. Without both dates (older stored tables) the answer is
+    True, so nothing changes where FinLit cannot tell."""
+    da, db = parse_date(a) if a else None, parse_date(b) if b else None
+    if da is None or db is None:
+        return True
+    return (db.year * 12 + db.month) - (da.year * 12 + da.month) == months

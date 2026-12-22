@@ -7,7 +7,7 @@ import { Icon } from "../lib/icons";
 import { Button } from "./ui";
 import { usePrefs } from "../lib/prefs";
 import { ACCOUNT_AI_PATH, MEMORY_NOTICE, askedOn, deleteAskHistoryItem, loadAskHistory, subjectLabel, type AskHistory as History } from "../lib/askMemory";
-import { forgetQuestion } from "../lib/askChats";   // task #565: deleting a question also drops its saved answer on this device
+import { findChat, forgetQuestion } from "../lib/askChats";   // task #565: deleting a question also drops its saved answer on this device
 import "../styles/ask-memory.css";
 import { capFirst } from "../lib/dots";
 
@@ -30,18 +30,31 @@ export function AskHistoryView({ server, recent, onAsk, onClearLocal, onLeave, i
   const [failed, setFailed] = useState(false);
   const [gone, setGone] = useState<number[]>([]);
   const [delErr, setDelErr] = useState("");
+  // Task #781 (D18): search over past chats: the server searches the kept questions, their subjects and the answers' key lines; this browser's
+  // own list is searched by its questions and the conversations kept here (lib/askChats), answers included
+  const [find, setFind] = useState("");
+  const [q, setQ] = useState("");
+  useEffect(() => { const t = setTimeout(() => setQ(find.replace(/\s+/g, " ").trim()), 250); return () => clearTimeout(t); }, [find]);
   useEffect(() => {
     if (!server) return;
     let live = true;
     setFailed(false);
-    loadAskHistory(50).then((d) => { if (live) setData(d); }).catch(() => { if (live) setFailed(true); });
+    loadAskHistory(50, q.length >= 2 ? q : "").then((d) => { if (live) setData(d); }).catch(() => { if (live) setFailed(true); });
     return () => { live = false; };
-  }, [server]);
+  }, [server, q]);
+  const searching = q.length >= 2;
+  const hits = (t: string) => !searching || inChats(t, q);
+  const box = <form className="aim-find" role="search" onSubmit={(e) => e.preventDefault()}>
+    <label className="sr-only" htmlFor="aim-find-q">Search your past chats</label>
+    <input id="aim-find-q" type="search" value={find} maxLength={100} placeholder="Search your past chats" onChange={(e) => setFind(e.target.value)} />
+  </form>;
 
   const local = (note?: string) => <>
     <div className="aif-h"><h2>Chat History</h2><p>{note ?? "Your recent questions, kept in this browser only."}</p></div>
-    {recent.length || order?.length ? <>{item ? <ul className="aif-hist aif-hist-page" aria-label="Recent questions">{(order ?? recent).map((t) => item(t))}</ul>
-      : <ul className="aif-qs" aria-label="Recent questions">{recent.map((t) => <li key={t}><button type="button" className="aif-q" onClick={() => onAsk(t)}><Icon name="chat" /><span>{t}</span><Icon name="arrow" /></button></li>)}</ul>}
+    {(recent.length > 0 || (order?.length ?? 0) > 0) && box}
+    {searching && !(order ?? recent).some(hits) && <p className="aif-none" role="status">No past chat matches “{q}”.</p>}
+    {recent.length || order?.length ? <>{item ? <ul className="aif-hist aif-hist-page" aria-label="Recent questions">{(order ?? recent).filter(hits).map((t) => item(t))}</ul>
+      : <ul className="aif-qs" aria-label="Recent questions">{recent.filter(hits).map((t) => <li key={t}><button type="button" className="aif-q" onClick={() => onAsk(t)}><Icon name="chat" /><span>{t}</span><Icon name="arrow" /></button></li>)}</ul>}
       <button type="button" className="aif-clear" onClick={onClearLocal}>Clear history</button></> : <p className="aif-none">No questions yet. Ask one and it appears here.</p>}
   </>;
   if (!server) return local();
@@ -51,7 +64,7 @@ export function AskHistoryView({ server, recent, onAsk, onClearLocal, onLeave, i
   const items = data.items.filter((i) => !gone.includes(i.id));
   // Task #349 fix E (the founder's Gold QA, 24 Nov 2026): questions asked before the server kept them (23 Nov), and listed questions, live only in
   // this browser's list; they were hidden once the server list showed. They stay, under the server's, marked "on this device".
-  const deviceOnly = onDevice(recent, data.items);
+  const deviceOnly = onDevice(recent, data.items).filter(hits);
   const remove = (id: number) => {
     setDelErr("");
     const q = items.find((x) => x.id === id)?.question;
@@ -62,13 +75,15 @@ export function AskHistoryView({ server, recent, onAsk, onClearLocal, onLeave, i
       <p>Your FinLit AI questions, kept for {data.retentionDays} days. <Link to={ACCOUNT_AI_PATH} onClick={onLeave}>Manage in Account</Link></p></div>
     {!data.remember && <p className="aim-off" role="note">New questions are not being kept: remembering is switched off in <Link to={ACCOUNT_AI_PATH} onClick={onLeave}>Account</Link>.</p>}
     {delErr && <p className="aif-err" role="alert">{delErr}</p>}
+    {box}
+    {searching && <p className="aim-off" role="status">{data.matched === 1 ? "1 past chat matches" : `${data.matched ?? items.length} past chats match`} “{q}”.</p>}
     {items.length ? <ul className="aif-qs" aria-label="Your FinLit AI questions">{items.map((i) => (
       <li key={i.id} className="aif-sv">
         <button type="button" className="aif-q" onClick={() => onAsk(i.question)} title="Open this conversation"><Icon name="chat" />
-          <span className="aim-q"><span>{i.question}</span><small className="aim-meta">{askedOn(i.askedAt)} · {capFirst(subjectLabel(i))}</small></span><Icon name="arrow" /></button>
+          <span className="aim-q"><span>{i.question}</span><small className="aim-meta">{askedOn(i.askedAt)} · {capFirst(subjectLabel(i))}</small>{i.match && <small className="aim-match">“{i.match}”</small>}</span><Icon name="arrow" /></button>
         <button type="button" className="aif-unsave" aria-label={`Delete from history: ${i.question}`} title="Delete" onClick={() => remove(i.id)}>×</button>
       </li>))}</ul>
-      : !deviceOnly.length && <p className="aif-none">No questions kept yet. Your written answers from FinLit AI appear here.</p>}
+      : !deviceOnly.length && <p className="aif-none">{searching ? `No past chat matches “${q}”.` : "No questions kept yet. Your written answers from FinLit AI appear here."}</p>}
     {deviceOnly.length > 0 && <section className="aim-dev" aria-label="Asked on this device">
       <p className="aif-label">On this device</p>
       <p className="aim-off">Earlier questions kept in this browser only (listed answers, and questions from before FinLit AI kept them for you).</p>
@@ -97,4 +112,12 @@ export function AskMemoryNotice({ onLeave }: { onLeave?: () => void }) {
   if (!usePrefs().aiMemory) return null;
   const [text, link] = MEMORY_NOTICE.split("Manage in Account.");
   return <p className="aim-note">{text}<Link to={ACCOUNT_AI_PATH} onClick={onLeave}>Manage in Account.</Link>{link}</p>;
+}
+
+/** Task #781 (D18): a question of this browser's list matches the search by its own words or by its conversation kept here (the answer too). */
+export function inChats(question: string, q: string): boolean {
+  const needle = q.toLowerCase();
+  if (question.toLowerCase().includes(needle)) return true;
+  const hit = findChat(question);
+  return !!hit && hit.chat.msgs.slice(hit.at, hit.at + 2).some((m) => m.content.toLowerCase().includes(needle));
 }

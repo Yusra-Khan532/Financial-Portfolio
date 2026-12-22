@@ -1,0 +1,304 @@
+{
+ "doc_id": "A-B-chemicals--fertilizers-agrochemicals--fertilizers",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "iffco",
+   "name": "Indian Farmers Fertiliser Cooperative Limited",
+   "cin": null,
+   "basic_industry": "Fertilizers",
+   "ownership": [
+    "cooperative"
+   ],
+   "parent": null,
+   "what": "A farmers' cooperative society owned by about 35,500 cooperative societies and India's largest urea maker, with urea plants at Kalol, Phulpur and Aonla and DAP and complex-fertiliser plants at Kandla and Paradeep.",
+   "aliases": [
+    "IFFCO"
+   ],
+   "site": null
+  },
+  {
+   "key": "indorama",
+   "name": "Indorama India Private Limited",
+   "cin": null,
+   "basic_industry": "Fertilizers",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "Indorama Corporation Pte. Ltd. (Singapore)",
+   "what": "Makes phosphate and complex fertilisers at Haldia (the former Tata Chemicals plant) and urea at the former Indo Gulf Fertilisers plant, plus spandex yarn at Baddi; owned by the Singapore-based Indorama group.",
+   "aliases": [
+    "Indorama India"
+   ],
+   "site": null
+  },
+  {
+   "key": "yara",
+   "name": "Yara Fertilisers India Private Limited",
+   "cin": null,
+   "basic_industry": "Fertilizers",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Yara International ASA (Norway)",
+   "what": "Runs a single urea plant at Babrala in Uttar Pradesh, bought from Tata Chemicals in January 2018, and trades speciality crop nutrients; a step-down wholly-owned subsidiary of Norway's Yara International.",
+   "aliases": [
+    "Yara India",
+    "Yara Fertilisers India"
+   ],
+   "site": null
+  },
+  {
+   "key": "mosaic",
+   "name": "Mosaic India Private Limited",
+   "cin": null,
+   "basic_industry": "Fertilizers",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "The Mosaic Company (United States)",
+   "what": "Imports and sells fertilisers in India, mainly DAP and muriate of potash; a wholly-owned subsidiary of The Mosaic Company.",
+   "aliases": [
+    "Mosaic India"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "iffco",
+   "measure": "revenue",
+   "label": "Operating income, standalone (ICRA key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 41114.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140040",
+   "page": 4,
+   "quote": "Operating income (Rs. crore) 39,330.0 41,114.9 21,426.7"
+  },
+  {
+   "company": "iffco",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (ICRA key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2823.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140040",
+   "page": 4,
+   "quote": "PAT (Rs. crore) 2,442.6 2,823.0 1,248.2"
+  },
+  {
+   "company": "iffco",
+   "measure": "revenue_h1",
+   "label": "Operating income, standalone, Apr-Sep 2025 (ICRA, H1FY2026)",
+   "period": "H1 FY26",
+   "period_end": "2025-09-30",
+   "value": 21426.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140040",
+   "page": 4,
+   "quote": "Operating income (Rs. crore) 39,330.0 41,114.9 21,426.7"
+  },
+  {
+   "company": "iffco",
+   "measure": "net_profit_h1",
+   "label": "Profit after tax, standalone, Apr-Sep 2025 (ICRA, H1FY2026)",
+   "period": "H1 FY26",
+   "period_end": "2025-09-30",
+   "value": 1248.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140040",
+   "page": 4,
+   "quote": "PAT (Rs. crore) 2,442.6 2,823.0 1,248.2"
+  },
+  {
+   "company": "iffco",
+   "measure": "capacity",
+   "label": "Urea production capacity (three plants)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4.24,
+   "unit": "million tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140040",
+   "page": 2,
+   "quote": "IFFCO continues to be the largest producer of urea, with a production capacity of 4.24 million metric tonnes per annum (MMTPA)"
+  },
+  {
+   "company": "iffco",
+   "measure": "capacity_utilisation",
+   "label": "Urea capacity utilisation",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 114,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140040",
+   "page": 2,
+   "quote": "healthy capacity utilisation of 114% in FY2025"
+  },
+  {
+   "company": "iffco",
+   "measure": "capacity_pk",
+   "label": "P&K (DAP and complex fertiliser) capacity at Kandla and Paradeep",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4.4,
+   "unit": "million tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140040",
+   "page": 2,
+   "quote": "The society also has P&K facilities of ~4.4 MMTPA at its two plants in Kandla and Paradeep."
+  },
+  {
+   "company": "indorama",
+   "measure": "revenue",
+   "label": "Operating income (ICRA key financial indicators IIPL, FY2025), fertilisers and spandex together",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 10524.5,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138934",
+   "page": 5,
+   "quote": "Operating income 9,486.0 10,524.5 6,332.4"
+  },
+  {
+   "company": "indorama",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA key financial indicators IIPL, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 327.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138934",
+   "page": 5,
+   "quote": "PAT 136.1 327.0 301.5"
+  },
+  {
+   "company": "indorama",
+   "measure": "revenue_h1",
+   "label": "Operating income, Apr-Sep 2025, provisional (ICRA, H1FY2026)",
+   "period": "H1 FY26",
+   "period_end": "2025-09-30",
+   "value": 6332.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138934",
+   "page": 5,
+   "quote": "Operating income 9,486.0 10,524.5 6,332.4"
+  },
+  {
+   "company": "indorama",
+   "measure": "capacity",
+   "label": "Urea capacity (the former Indo Gulf Fertilisers plant)",
+   "period": "as of 13 Nov 2025",
+   "period_end": "2025-11-13",
+   "value": 1.1,
+   "unit": "million tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138934",
+   "page": 5,
+   "quote": "IIPL completed the acquisition of Indo Gulf Fertilisers (IGF) on January 1, 2022, and correspondingly added 1.1-MMTPA capacity of manufacturing urea."
+  },
+  {
+   "company": "indorama",
+   "measure": "capacity_npk",
+   "label": "NPK capacity at Haldia",
+   "period": "as of 13 Nov 2025",
+   "period_end": "2025-11-13",
+   "value": 841500,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138934",
+   "page": 5,
+   "quote": "Haldia plant has a capacity to produce 8,41,500 MTPA of NPK (660,000 MTPA of dia-ammonium phosphate (DAP) equivalent)"
+  },
+  {
+   "company": "yara",
+   "measure": "revenue",
+   "label": "Operating income (ICRA key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5449.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142147",
+   "page": 3,
+   "quote": "Operating income 4925.6 5449.6 3831.0"
+  },
+  {
+   "company": "yara",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 193.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142147",
+   "page": 3,
+   "quote": "PAT 2.0 193.6 116.5"
+  },
+  {
+   "company": "yara",
+   "measure": "revenue_9m",
+   "label": "Operating income, Apr-Dec 2025 (ICRA, 9M FY2026)",
+   "period": "9M FY26",
+   "period_end": "2025-12-31",
+   "value": 3831.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142147",
+   "page": 3,
+   "quote": "Operating income 4925.6 5449.6 3831.0"
+  },
+  {
+   "company": "yara",
+   "measure": "capacity",
+   "label": "Urea capacity at Babrala",
+   "period": "as of 31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 1.27,
+   "unit": "million tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142147",
+   "page": 3,
+   "quote": "The manufacturing facility is at Babrala, Uttar Pradesh, with a total capacity of around 1.27 MMTPA"
+  },
+  {
+   "company": "mosaic",
+   "measure": "revenue",
+   "label": "Operating income (ICRA key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 661.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138398",
+   "page": 3,
+   "quote": "Operating income 2119.7 661.3"
+  },
+  {
+   "company": "mosaic",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA key financial indicators, FY2025)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 47.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=138398",
+   "page": 3,
+   "quote": "PAT 75.5 47.1"
+  }
+ ]
+}

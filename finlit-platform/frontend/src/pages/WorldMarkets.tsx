@@ -111,7 +111,7 @@ export function WorldMarketsPage() {
               </section>
               <section className="card wd-box" aria-labelledby="wmk-rp-h">
                 <h2 id="wmk-rp-h">Report a problem</h2>
-                <p>If a figure, a time or a credit line looks wrong, write to us with the market and the time. We reply within two working days.</p>
+                <p>If a figure, a time or a credit line looks wrong, write to us with the market and the time. A person reads every message; we usually reply within one working day.</p>
                 <a className="wd-mail" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("World markets: report a problem")}`}>{COMPANY.email}</a>
               </section>
               <p className="wd-disc">{withFixed(d.disclaimer)}</p>

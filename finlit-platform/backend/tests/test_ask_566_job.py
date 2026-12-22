@@ -96,7 +96,8 @@ async def test_the_job_asks_every_prompt_scores_it_and_then_waits(app, monkeypat
     st, store_ = app.state.settings, app.state.store
 
     res = await irisjob.run(st, store_)
-    n = len(irischeck.rows())
+    # B8 (task #799): the head-to-head totals are the 6 Dec Iris prompts' (task #873: not the 20 Dec industry prompts, set "M6", counted apart)
+    n = len([r for r in irischeck.rows() if r["group"] != "bank" and r["set"] != "M6"])
     assert res["status"] == "ok" and res["ran"] is True and res["runStatus"] == "done" and sum(res["now"].values()) == n
     assert fake.calls                                    # the answers came through /api/ask and its model client
     async with store_.pool.acquire() as conn:
@@ -104,19 +105,20 @@ async def test_the_job_asks_every_prompt_scores_it_and_then_waits(app, monkeypat
         kept = await conn.fetchval("SELECT count(*) FROM ask_check_answers WHERE run_id = $1", res["run"])
         errors = await conn.fetch("SELECT qid, error FROM ask_check_answers WHERE run_id = $1 AND error IS NOT NULL AND error <> ''", res["run"])
         used = await conn.fetchval("SELECT count(*) FROM ask_usage") if await conn.fetchval("SELECT to_regclass('ask_usage')") else 0
-    assert run["qset"] == "iris" and run["started_by"] == irisjob.STARTED_BY and run["note"] == irisjob.note_of(irisjob.set_hash()) and kept == n
+    assert run["qset"] == "iris" and run["started_by"] == irisjob.STARTED_BY and run["note"] == irisjob.note_of(irisjob.set_hash()) and kept == len(irischeck.rows())   # every prompt kept, the bank's too
     assert not errors, [dict(e) for e in errors]           # every prompt was asked and answered (none refused at sign-in, CSRF or the host check)
     assert used == 0                                     # a check never spends a member's allowance
 
     async with new_client(app) as c:
         body = (await c.get("/api/jobs/ai-h2h-check")).json()
     text = json.dumps(body)
-    assert body["run"]["id"] == res["run"] and body["run"]["by"] == "job" and body["run"]["asked"] == n
-    assert len(body["prompts"]) == n and body["due"] is False
+    assert body["run"]["id"] == res["run"] and body["run"]["by"] == "job" and body["run"]["asked"] == len(irischeck.rows())
+    assert len(body["prompts"]) == len(irischeck.rows()) and body["totals"]["bank"]["n"] == len(irischeck.rows()) - n - 30 and body["due"] is False
+    assert body["totals"]["m6"]["n"] == 30                        # task #873: the 20 Dec industry prompts, counted apart
     assert ANSWER not in text and "@" not in text and "answer" not in {k for p in body["prompts"] for k in p}
     p = body["prompts"][0]
     assert p["verdict"] in irischeck.VERDICTS and p["baseline"] in irischeck.VERDICTS and p["change"] in ("better", "same", "worse")
-    assert set(body["totals"]) == {"now", "baselineSame", "better", "worse", "groups", "rule"}
+    assert set(body["totals"]) == {"now", "baselineSame", "better", "worse", "groups", "rule", "bank", "m6"}   # B8: the bank prompts apart; #873: M6
 
     # current: nothing is asked again
     calls = len(fake.calls)
@@ -142,7 +144,8 @@ async def test_the_job_asks_every_prompt_scores_it_and_then_waits(app, monkeypat
 
 
 @pg
-async def test_a_run_cut_short_does_not_block_and_the_probe_says_when_to_ask(app):  # noqa: F811
+async def test_a_run_cut_short_does_not_block_and_the_probe_says_when_to_ask(app, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(irisjob, "quiet_hours", lambda now=None: True)       # B8 (task #799): runs start in the quiet hours only (tested apart)
     await clean(app)
     store_ = app.state.store
     assert await irisjob.has_work(store_) is True                    # never asked by the job: due, nothing else asking

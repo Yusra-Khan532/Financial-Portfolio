@@ -1,0 +1,413 @@
+{
+ "doc_id": "A-M-energy",
+ "checked_on": "2026-12-18",
+ "companies": [
+  {
+   "key": "nayara",
+   "name": "Nayara Energy Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": null,
+   "what": "Runs the Vadinar refinery in Gujarat and a chain of fuel retail outlets; Rosneft Singapore and the Kesani consortium hold 49.20% each.",
+   "aliases": [
+    "Nayara Energy",
+    "Nayara",
+    "Essar Oil"
+   ],
+   "site": null
+  },
+  {
+   "key": "hmel",
+   "name": "HPCL-Mittal Energy Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "private",
+    "foreign_owned"
+   ],
+   "parent": null,
+   "what": "Runs the Guru Gobind Singh refinery and a petrochemical cracker at Bathinda, Punjab; HPCL and Mittal Energy Investment hold 48.99% each.",
+   "aliases": [
+    "HPCL-Mittal Energy",
+    "HMEL"
+   ],
+   "site": null
+  },
+  {
+   "key": "nrl",
+   "name": "Numaligarh Refinery Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Oil India Limited (listed); its results are inside Oil India's consolidated results",
+   "what": "Runs the Numaligarh refinery in Assam; a subsidiary of Oil India.",
+   "aliases": [
+    "Numaligarh Refinery",
+    "NRL"
+   ],
+   "site": null
+  },
+  {
+   "key": "hrrl",
+   "name": "HPCL Rajasthan Refinery Limited",
+   "cin": null,
+   "basic_industry": "Refineries & Marketing",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "government"
+   ],
+   "parent": "Hindustan Petroleum Corporation Limited (listed), its joint venture",
+   "what": "Builds and runs the refinery at Pachpadra, Rajasthan, a joint venture of HPCL.",
+   "aliases": [
+    "HPCL Rajasthan Refinery",
+    "HRRL"
+   ],
+   "site": null
+  },
+  {
+   "key": "sccl",
+   "name": "The Singareni Collieries Company Limited",
+   "cin": null,
+   "basic_industry": "Coal",
+   "ownership": [
+    "government"
+   ],
+   "parent": null,
+   "what": "Mines coal in Telangana; owned by the Telangana and central governments.",
+   "aliases": [
+    "Singareni Collieries",
+    "SCCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "mcl",
+   "name": "Mahanadi Coalfields Limited",
+   "cin": null,
+   "basic_industry": "Coal",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Coal India Limited (listed); its output is inside Coal India's",
+   "what": "Coal India's subsidiary mining coal in Odisha.",
+   "aliases": [
+    "Mahanadi Coalfields",
+    "MCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "secl",
+   "name": "South Eastern Coalfields Limited",
+   "cin": null,
+   "basic_industry": "Coal",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Coal India Limited (listed); its output is inside Coal India's",
+   "what": "Coal India's subsidiary mining coal in Chhattisgarh and Madhya Pradesh.",
+   "aliases": [
+    "South Eastern Coalfields",
+    "SECL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ncl",
+   "name": "Northern Coalfields Limited",
+   "cin": null,
+   "basic_industry": "Coal",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Coal India Limited (listed); its output is inside Coal India's",
+   "what": "Coal India's subsidiary mining coal in Madhya Pradesh and Uttar Pradesh.",
+   "aliases": [
+    "Northern Coalfields",
+    "NCL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "nayara",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹1,28,876 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 128876,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141016_Nayara_Energy_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 132,652 128,876 31,357"
+  },
+  {
+   "company": "nayara",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (₹6,061 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 6061,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141016_Nayara_Energy_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 12,085 6,061 2,325"
+  },
+  {
+   "company": "nayara",
+   "measure": "retail_outlets",
+   "label": "Operational fuel retail outlets, 30 Jun 2025 (6,700+)",
+   "period": "30 Jun 2025",
+   "period_end": "2025-06-30",
+   "value": 6700,
+   "unit": "outlets",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141016_Nayara_Energy_Limited.pdf",
+   "page": 2,
+   "quote": "with 6,700+ operational retail outlets as on June 30, 2025"
+  },
+  {
+   "company": "nayara",
+   "measure": "refining_capacity",
+   "label": "Refining capacity, 1 Apr 2026 (20,000 thousand tonnes a year)",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 20000,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "NAYARA ENERGY LIMITED NEL, Vadinar GUJARAT 20000"
+  },
+  {
+   "company": "hmel",
+   "measure": "revenue",
+   "label": "Operating income, FY2025 (₹81,474.8 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 81474.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+   "page": 4,
+   "quote": "Operating income 74,173.6 81,474.8 53,012.9"
+  },
+  {
+   "company": "hmel",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY2025 (a loss of ₹602.0 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -602.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+   "page": 4,
+   "quote": "PAT 1,843.5 -602.0 -18.4"
+  },
+  {
+   "company": "hmel",
+   "measure": "revenue_9m",
+   "label": "Operating income, Apr-Dec 2025 (₹53,012.9 crore)",
+   "period": "Apr-Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 53012.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+   "page": 4,
+   "quote": "Operating income 74,173.6 81,474.8 53,012.9"
+  },
+  {
+   "company": "hmel",
+   "measure": "throughput",
+   "label": "Crude throughput, FY2026 (about 11.7 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 11.7,
+   "unit": "million tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143126",
+   "page": 2,
+   "quote": "The throughput was ~11.7 MMTPA in FY2026, indicating healthy capacity utilisation."
+  },
+  {
+   "company": "hmel",
+   "measure": "refining_capacity",
+   "label": "Refining capacity, 1 Apr 2026 (11,300 thousand tonnes a year)",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 11300,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "HPCL–MITTAL ENERGY LIMITED HMEL, GGSR PUNJAB 11300"
+  },
+  {
+   "company": "nrl",
+   "measure": "revenue",
+   "label": "Revenue from operations, FY26, standalone (₹26,392.75 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 26392.75,
+   "unit": "rupees crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nsearchives.nseindia.com/content/debt/WDM/nrl_11052026144322_Financials-NRL-signed.pdf",
+   "page": 2,
+   "quote": "Revenue from Operations 7,142.02 6,526.70 6,927.34 26,392.75 25,146.68"
+  },
+  {
+   "company": "nrl",
+   "measure": "net_profit",
+   "label": "Net profit, FY26, standalone (₹3,057.19 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3057.19,
+   "unit": "rupees crore",
+   "source_kind": "listed_debt_results",
+   "link": "https://nsearchives.nseindia.com/content/debt/WDM/nrl_11052026144322_Financials-NRL-signed.pdf",
+   "page": 2,
+   "quote": "Net Profit / (Loss) for the period ( VII -VIII ) 977.47 866.65 616.89 3,057.19 1,607.78"
+  },
+  {
+   "company": "nrl",
+   "measure": "grm",
+   "label": "Average gross refining margin, FY26 ($13.43 a barrel)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 13.43,
+   "unit": "US dollars a barrel",
+   "source_kind": "listed_debt_results",
+   "link": "https://nsearchives.nseindia.com/content/debt/WDM/nrl_11052026144322_Financials-NRL-signed.pdf",
+   "page": 7,
+   "quote": "13.43 per barrel (FY2024-25: $ 5.14 per barrel)"
+  },
+  {
+   "company": "nrl",
+   "measure": "refining_capacity",
+   "label": "Refining capacity, 1 Apr 2026 (3,000 thousand tonnes a year)",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 3000,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "NUMALIGARH REFINERY LIMITED NRL, Numaligarh ASSAM 3000"
+  },
+  {
+   "company": "hrrl",
+   "measure": "refining_capacity",
+   "label": "Refining capacity, 1 Apr 2026 (9,000 thousand tonnes a year)",
+   "period": "1 Apr 2026",
+   "period_end": "2026-04-01",
+   "value": 9000,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "HPCL RAJASTHAN REFINERY LIMITED HRRL, Pachpadra RAJASTHAN 9000"
+  },
+  {
+   "company": "sccl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (69.01 million tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 69.01,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2025-05/srn-march-2025.pdf",
+   "page": 5,
+   "quote": "SCCL 7.14 8.91 124.82 7.30 ▲ 22.08 69.01 70.02 ▼ 1.45"
+  },
+  {
+   "company": "mcl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (225.17 million tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 225.17,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2025-05/srn-march-2025.pdf",
+   "page": 5,
+   "quote": "MCL 22.80 22.15 97.11 21.20 ▲ 4.45 225.17 206.09 ▲ 9.26"
+  },
+  {
+   "company": "secl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (167.50 million tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 167.5,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2025-05/srn-march-2025.pdf",
+   "page": 5,
+   "quote": "SECL 26.40 20.93 79.28 25.11 ▼ 16.66 167.50 187.38 ▼ 10.61"
+  },
+  {
+   "company": "ncl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (139.00 million tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 139.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2025-05/srn-march-2025.pdf",
+   "page": 5,
+   "quote": "NCL 11.67 10.87 93.17 10.19 ▲ 6.69 139.00 136.15 ▲ 2.09"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "refining_capacity",
+   "label": "All-India installed refining capacity, 1 Apr 2026 (2,67,116 thousand tonnes a year)",
+   "period": "1 Apr 2026",
+   "value": 267116,
+   "unit": "thousand tonnes a year",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/infrastructure/installed-refinery-capacity",
+   "page": null,
+   "quote": "ALL INDIA TOTAL 267116"
+  },
+  {
+   "measure": "coal_production",
+   "label": "All-India coal production, FY25 (1,047.68 million tonnes)",
+   "period": "FY25",
+   "value": 1047.68,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2025-05/srn-march-2025.pdf",
+   "page": 5,
+   "quote": "Grand Total 115.69 118.54 102.46 116.68 ▲ 1.59 1047.68 997.83 ▲ 5.00"
+  },
+  {
+   "measure": "coal_production_cil",
+   "label": "Coal India's coal production, FY25 (781.08 million tonnes)",
+   "period": "FY25",
+   "value": 781.08,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2025-05/srn-march-2025.pdf",
+   "page": 5,
+   "quote": "CIL 94.33 85.81 90.96 88.58 ▼ 3.13 781.08 773.65 ▲ 0.96"
+  }
+ ]
+}

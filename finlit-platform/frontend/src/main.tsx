@@ -14,6 +14,7 @@ import { startVitals } from "./lib/vitals";
 import { SplashDone } from "./lib/splash";
 import "@fontsource-variable/inter/wght.css";
 import { aliasInter } from "./lib/interAlias";
+import { keepServerPage } from "./lib/serverPage";
 import "@fontsource-variable/source-serif-4/wght.css";
 import "./styles/typescale.css";
 import "./styles/finlit.css";
@@ -52,6 +53,7 @@ import "./styles/mobile-app.css";   // the phone app (docs/MOBILE-APP.md): secti
 import "./styles/social-follow.css";   // task #549: Follow on LinkedIn and Follow on Instagram in every footer (after mobile-app.css)
 import "./styles/ask-check.css";
 import "./styles/ask-engine.css";
+import "./styles/research-reports.css";
 // Task #553: the one header (components/header), after every page sheet so the older global button, link and focus rules do not reach into it; every
 // rule is .flh-scoped. overlay.css and the premium layer stay last: they style no part of the header.
 import "./styles/flh.css";
@@ -88,6 +90,7 @@ const client = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFoc
 }
 
 aliasInter();   // task #631 DS3: plain "Inter" is the same variable build as "Inter Variable"
+keepServerPage();   // task #758: the server's text for this page, shown if the app cannot load its own data (lib/serverPage)
 startVitals();  // task #672: real-visitor page speed, one page load in five, first-party only (lib/vitals.ts)
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

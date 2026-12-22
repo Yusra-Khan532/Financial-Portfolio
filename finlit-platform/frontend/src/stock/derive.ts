@@ -1,4 +1,5 @@
 import type { Financials, Ratios, Summary } from "../lib/api";
+import { revenueForRatios } from "./sanityNotes789";   // task #789: a negative revenue gives no growth rate
 
 export const PILLAR_COLOR: Record<string, string> = { quality: "--p-quality", growth: "--p-growth", profitability: "--p-profit", balance: "--p-balance", technical: "--p-tech" };
 export const PILLAR_ICON: Record<string, string> = { quality: "quality", growth: "growth", profitability: "profit", balance: "balance", technical: "tech" };
@@ -17,10 +18,10 @@ export function yoy(series: (number | null)[], lag = 1): number | null {
 export function finTiles(f: Financials) {
   const pl = f.yearly.pl, cf = f.yearly.cf, fy = pl.periods[pl.periods.length - 1];
   const rev = pl.rows.revenue || [], np = pl.rows.net_profit || [], op = cf.rows.operating || [];
-  const margin = rev.map((r, i) => (r && np[i] != null ? ((np[i] as number) / r) * 100 : null));
+  const margin = rev.map((r, i) => (r && r > 0 && np[i] != null ? ((np[i] as number) / r) * 100 : null));   // task #789: no margin over a negative revenue
   const last = <T,>(a: T[]) => a[a.length - 1];
   return [
-    { k: "Revenue", fy, value: last(rev), unit: "cr" as const, delta: yoy(rev), series: rev, color: "--c1", icon: "rupee", suffix: "%" },
+    { k: "Revenue", fy, value: last(rev), unit: "cr" as const, delta: yoy(revenueForRatios(rev)), series: rev, color: "--c1", icon: "rupee", suffix: "%" },
     { k: "Net profit", fy, value: last(np), unit: "cr" as const, delta: yoy(np), series: np, color: "--c1", icon: "growth", suffix: "%" },
     { k: "Operating cash", fy: cf.periods[cf.periods.length - 1], value: last(op), unit: "cr" as const, delta: yoy(op), series: op, color: "--c1", icon: "wallet", suffix: "%" },
     { k: "Net margin", fy, value: last(margin), unit: "pct" as const, delta: margin.length > 1 && last(margin) != null && margin[margin.length - 2] != null ? (last(margin) as number) - (margin[margin.length - 2] as number) : null, series: margin, color: "--c1", icon: "percent", suffix: " pts" },

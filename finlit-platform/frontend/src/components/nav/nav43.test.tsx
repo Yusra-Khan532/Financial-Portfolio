@@ -47,7 +47,7 @@ const NAME = (n: string) => T544(({ "Company timeline": "News sentiments", "Conc
 /** Task #484 (team, 1 Dec 2026, after the pack: "remove this calculator from here"): the XIRR calculator is off every menu; search still finds it. */
 /** Task #751 D1 (Chinmay Jain, the change spec: "Remove F&O Academy from the Learn menu"): F&O Academy is off every menu and Learn's line no longer
  *  names F&O lessons; the page keeps its address and search still finds it. */
-const OFF_MENU = new Set(["/xirr-calculator", "/learn/fno-academy"]);
+const OFF_MENU = new Set(["/xirr-calculator", "/learn/fno-academy", "/mcp"]);   // 21 Dec 2026 (the owner): /mcp, Connect AI assistants, is for administrators only
 const LINE = (l: string) => l.replace("SIP growth, XIRR, Sharpe", "SIP growth, Sharpe").replace("Glossary, F&O lessons, bookmarks", "Glossary, bookmarks");
 /** Pages added to the menus after the pack, each by its own task: task #535 (5 Dec 2026) adds the News Journal under News & filings. */
 const ADDED = new Set(["/funds/compare", "/markets/block-bulk-deals", "/news/journal", "/sip-pulse", "/world/sources", "/world/gauges", "/world/markets", "/learn", "/learn#industries", "/learn#economy"]);   // task #550: SIP Pulse added after the pack; task #568: Global Desk sources; task #581: FinLit gauges; task #588: World markets; task #640: the three Learn docs rows
@@ -112,25 +112,23 @@ describe("the pack's page list (data/pages.json), word for word", () => {
     const packSectors = GROUPS.find((g) => g.id === "markets")!.pages.filter((p) => SECTORS_553.has(p.link ?? ""));
     expect(sectionById("sectors")!.pages.filter((p) => !ADDED.has(p.to)).map((p) => [p.label, p.to, !!p.gold])).toEqual(packSectors.map((p) => [p.name, p.link, true]));
     expect(sectionById("markets")!.pages[0].to).toBe("/markets");
-    // task #709: News sentiments, the pack's Company timeline with its NEW badge, sits under Results, IPO & news right after News & filings, not under Analyse a company
-    const packTl = GROUPS.find((g) => g.id === "company")!.pages.find((p) => p.link === "/timeline")!;
-    const news = sectionById("news")!.pages.map((p) => p.to);
-    expect(news.indexOf("/timeline")).toBe(news.indexOf("/news") + 1);
-    expect(sectionById("company")!.pages.some((p) => p.to === "/timeline")).toBe(false);
-    const tl = sectionById("news")!.pages.find((p) => p.to === "/timeline")!;
-    expect([tl.label, tl.sub, MENU_NEW.has(tl.to)]).toEqual([NAME(packTl.name), packTl.info, packTl.badge === "new"]);
+    // task #709 moved News sentiments (the pack's Company timeline) under Results, IPO & news; task #752 merged it into News & filings: in no section now
+    expect(PAGES.some((p) => p.to === "/timeline")).toBe(false);
+    expect(findPages("news sentiments").map((p) => p.to)).toContain("/news");   // its name still finds the page it is part of (lib/nav ALIASES)
   });
   it("51 pages with an address in the menus (the Pages tab's count; task #484: the XIRR calculator is off them; task #535: the News Journal added; task #550: SIP Pulse added; task #553: Markets today added; task #568: Global Desk sources added; task #581: FinLit gauges added; task #588: World markets added), 53 to search with the Dashboard and the XIRR calculator; the four suggested pages", () => {
-    expect(PAGES).toHaveLength(55);   // task #640: the three Learn docs rows; task #751: D1 F&O Academy off the menus, B1 Compare funds and E1 Block and Bulk Deals on
+    expect(PAGES).toHaveLength(53);   // 21 Dec 2026: Connect AI assistants (/mcp) off the menus, administrators only   // task #752: News sentiments merged into News & filings; task #640: the three Learn docs rows; task #751: D1 F&O Academy off the menus, B1 Compare funds and E1 Block and Bulk Deals on
     expect(PAGES.some((p) => p.to === "/learn/fno-academy")).toBe(false);
     expect(SEARCHABLE.some((p) => p.to === "/learn/fno-academy")).toBe(true);   // task #751 D1: off the menus, still found by search
     expect(PAGES.filter((p) => ADDED.has(p.to) || ADDED_553.has(p.to)).map((p) => p.label)).toEqual(["Sector and industry docs", "Markets today", "Block and Bulk Deals", "Economy docs", "World markets", "Global Desk sources", "FinLit gauges", "News Journal", "Compare funds", "SIP Pulse", "Sector and economy docs"]);   // task #751: Block and Bulk Deals, Compare funds
     expect(PAGES.some((p) => p.to === "/xirr-calculator")).toBe(false);
-    expect(SEARCHABLE).toHaveLength(58);   // task #751: Compare funds and Block and Bulk Deals added (F&O Academy stays searchable)
+    expect(SEARCHABLE).toHaveLength(56);   // 21 Dec 2026: /mcp is not found by search either
+    expect(SEARCHABLE.some((p) => p.to === "/mcp") || PAGES.some((p) => p.to === "/mcp")).toBe(false);   // task #752: News sentiments merged into News & filings;   // task #751: Compare funds and Block and Bulk Deals added (F&O Academy stays searchable)
     expect(SUGGESTED_PAGES.map((p) => p.to)).toEqual(["/mf-portfolio", "/research", "/screener", "/results"]);
-    // every page of the old menu is still in it (task #499 keeps every page reachable): the recent /xirr-calculator, Sharpe, Sortino and /timeline too
+    // every page of the old menu is still in it (task #499 keeps every page reachable): the recent /xirr-calculator, Sharpe and Sortino too (task #752:
+    // /timeline is part of /news now, and its address leads there)
     const before = MENU.flatMap((g) => g.items.map((i) => i.to));
-    for (const to of [...before, "/sharpe-ratio-calculator", "/sortino-ratio-calculator", "/timeline"]) expect(PAGES.some((p) => p.to === to), to).toBe(true);
+    for (const to of [...before, "/sharpe-ratio-calculator", "/sortino-ratio-calculator"]) expect(PAGES.some((p) => p.to === to), to).toBe(true);
     expect(SEARCHABLE.some((p) => p.to === "/xirr-calculator")).toBe(true);   // task #484: off the menus, still found by search
   });
   it("finds a page by its name, its line or its section (case-insensitive); xirr is a name hit", () => {
@@ -148,9 +146,9 @@ describe("the pack's page list (data/pages.json), word for word", () => {
   it("NEW shows for 14 days from the day the page was added (task #542 item 17), then drops by itself", () => {
     expect(showsNew({ to: "/my-investments" })).toBe(false);   // no day added: no tag
     expect(showsNew({ to: "/my-investments", added: "2026-11-15" }, Date.parse("2026-12-05T10:00:00+05:30"))).toBe(false);
-    expect(showsNew({ to: "/timeline", added: "2026-11-29" }, Date.parse("2026-12-03"))).toBe(true);
-    expect(showsNew({ to: "/timeline", added: "2026-11-29" }, Date.parse("2026-12-13T23:59:00+05:30"))).toBe(true);
-    expect(showsNew({ to: "/timeline", added: "2026-11-29" }, Date.parse("2026-12-14T00:00:00+05:30"))).toBe(false);
+    expect(showsNew({ to: "/etf-portfolio", added: "2026-11-29" }, Date.parse("2026-12-03"))).toBe(true);   // task #752: was /timeline, now part of /news
+    expect(showsNew({ to: "/etf-portfolio", added: "2026-11-29" }, Date.parse("2026-12-13T23:59:00+05:30"))).toBe(true);
+    expect(showsNew({ to: "/etf-portfolio", added: "2026-11-29" }, Date.parse("2026-12-14T00:00:00+05:30"))).toBe(false);
     expect(showsNew({ to: "/discover", added: "2026-11-20" }, Date.parse("2026-12-03"))).toBe(false);   // the pack shows no NEW there
   });
 });

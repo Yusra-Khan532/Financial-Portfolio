@@ -100,7 +100,7 @@ def rescore(summary: Dict[str, Any], inputs: Dict[str, Any]) -> Optional[Dict[st
     if as_of and last_day and as_of > last_day:
         days.append(as_of.isoformat())
         closes.append(price)
-    technical = indicators.technical_snapshot(closes)
+    technical = indicators.technical_snapshot(closes, days)     # task #812 follow-up: never across a one-day break (no actions here: every break counts)
     metrics: Dict[str, Optional[float]] = dict(basis["metrics"])
     metrics.update({k: technical.get(k) for k in snapshot.PRICE_KEYS})
     holding = ((inputs.get("ownership") or {}).get("latest")) or []
