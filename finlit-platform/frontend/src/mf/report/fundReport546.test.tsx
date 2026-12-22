@@ -151,6 +151,8 @@ describe("task #546: the mutual fund report", () => {
     set({ detail: { ...DETAIL, family: DETAIL.family.map((x, i) => (i === 0 ? x : { ...x, nav: null, navDate: null })) } });
     const { container } = draw();
     fireEvent.click(screen.getByRole("button", { name: "Open all" }));
+    const fold = [...container.querySelectorAll<HTMLDetailsElement>("#s-compare details")].find((x) => /payout \(IDCW\) plan/.test(x.querySelector("summary")!.textContent!))!;
+    fold.open = true; fireEvent(fold, new Event("toggle"));   // the payout plans sit in a fold of their own
     const rows = [...container.querySelectorAll("#s-compare .msr-arow:not(.head) .msr-nm")].map((x) => x.textContent!);
     const of = (name: string) => rows.find((x) => x.startsWith(name))!;
     expect(of("Regular, Growth")).toMatch(/NAV ₹87\.66, 4 Dec 2026$/);
