@@ -359,6 +359,43 @@ def have_text(question: str, named: Sequence[str]) -> Tuple[str, List[Dict[str, 
     return "\n".join(lines), links
 
 
+_MINE = (r"\bmy (?:own )?(?:portfolio|holdings|investments|savings|expenses|income|salary|retirement|pension|corpus|goals?|"
+         r"risk(?: appetite| profile)?|family|child(?:ren)?|kids?|age|situation|sip|loan|emi|tax(?:es)?|allocation|cash flows?)\b")
+_PERSONAL = re.compile("|".join([
+    _MINE,
+    r"\bhow much of my (?:money|savings|income|salary)\b",
+    r"\bhow much (?:do|should|would|will|can) (?:i|we) (?:need(?! to (?:earn|gain|make|rise|recover))|save|invest|put|keep|allocate|have|set aside|retire)\b",
+    r"\bhow much (?:\w+ ){0,3}(?:exposure|allocation|money|cash|equity|gold|debt) should (?:an? |the )?(?:\w+ ){0,2}(?:investors?|persons?|retirees?|beginners?|i|we)\b",
+    r"\b(?:right|ideal|best) (?:asset )?(?:allocation|mix|portfolio) for (?:me|us|a \d+|an? \w+ investor)\b",
+    r"\bshould (?:an? |the )?(?:\w+ ){0,2}(?:investors?|retirees?|beginners?) (?:have|hold|keep|allocate|put)\b",
+]), re.I)
+PERSONAL_INTRO = ("FinLit describes; it never advises. It cannot say what suits your own money, goals or situation, and it does not recommend "
+                  "an amount, a mix or a product. What it can show, each from its source:")
+
+
+def personal_of(question: str) -> bool:
+    """A question about the member's own money or what an investor should hold (\"How much do I need to retire at 50?\", \"What is my
+    portfolio's XIRR?\", \"How much international exposure should an Indian investor have?\"): FinLit describes and never advises, so it
+    gets the describe-only reply, never Learn excerpts that read like an answer. A buy, sell or price question is advice.py's. Pure: tested."""
+    return bool(_PERSONAL.search(" ".join((question or "").replace("\u2019", "'").split())[:500]))
+
+
+def personal_text(question: str) -> Tuple[str, List[Dict[str, str]]]:
+    """The describe-only reply to a personal question: FinLit never advises, then the member's own Portfolio page, the site's pages the
+    question's words point to and FinLit Learn. Pure: tested."""
+    from . import site_pages
+    links: List[Dict[str, str]] = [{"to": "/portfolio", "label": "Your Portfolio page (your own holdings, returns, XIRR and risk, from what you entered)"}]
+    for p in site_pages.pages_for(question, 3):
+        to = site_pages.link_of(p, {})
+        if not any(x["to"] == to for x in links):
+            links.append({"to": to, "label": p.title})
+    if not any(x["to"].startswith("/learn") for x in links):
+        links.append({"to": "/learn", "label": "FinLit Learn (how the terms and the figures work)"})
+    lines = [PERSONAL_INTRO] + [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
+    lines.append("Information only, not investment advice.")
+    return "\n".join(lines), links
+
+
 def industry_doc(question: str) -> Optional[str]:
     """The address of the one industry's FinLit Learn doc the question names (ownreports' industry words, deep report or not), or None (no
     industry, or two, or no doc published). Pure: tested."""
@@ -443,6 +480,13 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if isinstance(got, dict) and str(got.get("text") or "").strip():
                 return {"rung": "data", "text": str(got["text"]).strip(), "calls": list(got.get("calls") or []), "tools": list(got.get("tools") or []),
                         "pages": list(got.get("pages") or [])}
+        from . import sums
+        worked = sums.answer(question)                  # OWN-AI, 22 Dec 2026: a money sum with its own numbers, worked with its formula
+        if worked is not None:
+            return {"rung": "data", "via": "calc", "text": worked[0], "calls": [], "tools": [], "pages": worked[1]}
+        if personal_of(question):                       # OWN-AI, 22 Dec 2026: the member's own money: describe, never advise
+            text, links = personal_text(question)
+            return {"rung": "have", "via": "personal", "text": text, "calls": [], "tools": [], "pages": links}
         own = await _own_answer(gw, question, until)    # task #814 part 2 (F6): our own writer's kept answer to this very question
         if own is not None:
             return {"rung": "own", "text": own["text"], "calls": [], "tools": [], "pages": [], "asOf": own.get("asOf")}
