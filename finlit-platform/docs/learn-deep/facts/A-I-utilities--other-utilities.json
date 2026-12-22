@@ -1,0 +1,3605 @@
+{
+ "doc_id": "A-I-utilities--other-utilities",
+ "industry": "Other Utilities",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T14:05:07+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Other Utilities",
+  "column": "industry",
+  "value": "Other Utilities",
+  "industry": null,
+  "split_by": "basic_industry",
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=industry&name=Other%20Utilities answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-I-utilities--other-utilities",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "reel",
+    "name": "Ramky Enviro Engineers Limited",
+    "cin": null,
+    "basic_industry": "Waste Management",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "KKR & Co., which acquired 59.50% in FY19 (as CareEdge's rationale of 3 Jul 2020 states)",
+    "what": "An unlisted environment management company, set up in 1994, that handles municipal solid waste, industrial waste and bio-medical waste in India and abroad, and executes projects on EPC, BOT and BOOT terms.",
+    "aliases": [
+     "REEL",
+     "Ramky Enviro"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "reel",
+    "measure": "operating_income",
+    "label": "Total operating income (consolidated, provisional)",
+    "period": "FY2020 (Apr 2019-Mar 2020)",
+    "period_end": "2020-03-31",
+    "value": 2517.46,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 3,
+    "quote": "Total Operating Income 1,795.11 2,259.60 2,517.46"
+   },
+   {
+    "company": "reel",
+    "measure": "operating_income",
+    "label": "Total operating income (consolidated), the year before",
+    "period": "FY2019 (Apr 2018-Mar 2019)",
+    "period_end": "2019-03-31",
+    "value": 2259.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 3,
+    "quote": "Total Operating Income 1,795.11 2,259.60 2,517.46"
+   },
+   {
+    "company": "reel",
+    "measure": "pbildt",
+    "label": "PBILDT (operating profit before interest, lease rentals, depreciation and tax), provisional",
+    "period": "FY2020 (Apr 2019-Mar 2020)",
+    "period_end": "2020-03-31",
+    "value": 670.47,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 3,
+    "quote": "PBILDT 626.90 550.68 670.47"
+   },
+   {
+    "company": "reel",
+    "measure": "pat",
+    "label": "Profit after tax (provisional)",
+    "period": "FY2020 (Apr 2019-Mar 2020)",
+    "period_end": "2020-03-31",
+    "value": 250.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 3,
+    "quote": "PAT 174.73 155.08 250.50"
+   },
+   {
+    "company": "reel",
+    "measure": "pat",
+    "label": "Profit after tax, the year before",
+    "period": "FY2019 (Apr 2018-Mar 2019)",
+    "period_end": "2019-03-31",
+    "value": 155.08,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 3,
+    "quote": "PAT 174.73 155.08 250.50"
+   },
+   {
+    "company": "reel",
+    "measure": "kkr_stake",
+    "label": "Share held by KKR & Co.",
+    "period": "FY2019 (acquired)",
+    "period_end": "2019-03-31",
+    "value": 59.5,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/Ramky%20Enviro%20Engineers%20Limited-07-03-2020.pdf",
+    "page": 1,
+    "quote": "The ratings factors in acquisition of major shareholding in REEL (59.50%) by KKR & Co.",
+    "brackets": "share"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 29,
+  "companies_100cr_plus": 22,
+  "total_value_cr": 37217,
+  "total_value_text": "37,217",
+  "top5_share_pct": 67.3,
+  "top10_share_pct": 85.4,
+  "median_pe": 19.2,
+  "median_pb": 2.5,
+  "median_roe": 15.0,
+  "median_roce": 18.5,
+  "median_operating_margin": 15.2,
+  "median_sales_cagr": 24.7,
+  "median_profit_cagr": 38.9,
+  "median_return_1y": -18.8,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 22.5,
+  "with_pe_ttm": 8,
+  "rose_1y": 7,
+  "fell_1y": 13,
+  "with_return_1y": 20,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 19,
+  "pe_stored_differs": [
+   {
+    "symbol": "REFEX",
+    "pe_stored": 8.96,
+    "pe_ttm": 9.32,
+    "differs_pct": -3.9
+   },
+   {
+    "symbol": "EMSLIMITED",
+    "pe_stored": 23.6,
+    "pe_ttm": 23.11,
+    "differs_pct": 2.1
+   },
+   {
+    "symbol": "AWHCL",
+    "pe_stored": 22.43,
+    "pe_ttm": 21.89,
+    "differs_pct": 2.5
+   }
+  ],
+  "split": {
+   "by": "NSE's basic industry (FinLit's classification table)",
+   "total": 29,
+   "rows": [
+    {
+     "label": "Water Supply & Management",
+     "companies": 9,
+     "value_cr": 22022,
+     "value_text": "22,022",
+     "share_of_value_pct": 59.2,
+     "median_pe_ttm": 16.4,
+     "with_pe_ttm": 3,
+     "symbols": [
+      "WABAG",
+      "IONEXCHANG",
+      "EIEL",
+      "TECHNOCRAF",
+      "DENTA",
+      "JITFINFRA",
+      "FELIX",
+      "APEXECO",
+      "SATTVAENGG"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Waste Management",
+     "companies": 16,
+     "value_cr": 11149,
+     "value_text": "11,149",
+     "share_of_value_pct": 30.0,
+     "median_pe_ttm": 25.4,
+     "with_pe_ttm": 4,
+     "symbols": [
+      "SFCTECH",
+      "EMSLIMITED",
+      "AWHCL",
+      "ECORECO",
+      "EFFWA",
+      "NAMOEWASTE",
+      "ZTECH",
+      "CEWATER",
+      "544219",
+      "543997",
+      "HIGREEN",
+      "RACE",
+      "544199",
+      "URBAN",
+      "GREENLEAF",
+      "543595"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Multi Utilities",
+     "companies": 1,
+     "value_cr": 1315,
+     "value_text": "1,315",
+     "share_of_value_pct": 3.5,
+     "median_pe_ttm": null,
+     "with_pe_ttm": 0,
+     "symbols": [
+      "544291"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Other Utilities",
+     "companies": 2,
+     "value_cr": 60,
+     "value_text": "60",
+     "share_of_value_pct": 0.2,
+     "median_pe_ttm": null,
+     "with_pe_ttm": 0,
+     "symbols": [
+      "539098",
+      "539225"
+     ],
+     "left_out_of_value": []
+    },
+    {
+     "label": "Not classified",
+     "companies": 1,
+     "value_cr": 2671,
+     "value_text": "2,671",
+     "share_of_value_pct": 7.2,
+     "median_pe_ttm": 9.3,
+     "with_pe_ttm": 1,
+     "symbols": [
+      "REFEX"
+     ],
+     "left_out_of_value": []
+    }
+   ],
+   "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included.",
+   "level": "basic_industry"
+  },
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 11,
+   "revenue": [
+    3552.1,
+    4121.5,
+    5406.2,
+    4296.3,
+    4435.9
+   ],
+   "net_profit": [
+    276.1,
+    244.9,
+    348.3,
+    211.3,
+    141.7
+   ],
+   "revenue_text": [
+    "3,552",
+    "4,122",
+    "5,406",
+    "4,296",
+    "4,436"
+   ],
+   "net_profit_text": [
+    "276",
+    "245",
+    "348",
+    "211",
+    "142"
+   ],
+   "revenue_yoy_pct": 24.9,
+   "revenue_qoq_pct": 3.2,
+   "net_profit_yoy_pct": -48.7,
+   "net_profit_qoq_pct": -32.9,
+   "op_margin_pct": [
+    15.1,
+    14.4,
+    12.9,
+    11.9,
+    10.7
+   ]
+  },
+  "quarter_profit_grew": 3,
+  "quarter_profit_fell": 7,
+  "quarter_in_loss": 4
+ },
+ "companies": [
+  {
+   "symbol": "WABAG",
+   "isin": "INE956G01038",
+   "name": "VA Tech Wabag Ltd",
+   "market_cap": 11467.21,
+   "pe": 27.78,
+   "pb": 4.17,
+   "roe": 15.04,
+   "roce": 18.25,
+   "dividend_yield": 0.27,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 6.83,
+   "profit_cagr": 27.47,
+   "operating_margin": 13.96,
+   "return_1y": 42.45,
+   "ret_3m": -13.61,
+   "ret_6m": 1.13,
+   "pct_from_high": 20.91,
+   "sector": "Water Supply & Management",
+   "market_cap_text": "11,467",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Water Supply & Management",
+   "ttm_net_profit": 413.6,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.73,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 30.8
+  },
+  {
+   "symbol": "SFCTECH",
+   "isin": "INE0PKN01028",
+   "name": "SFC Environmental Technologies Ltd",
+   "market_cap": 4448.79,
+   "pe": 27.77,
+   "pb": 5.4,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 15.66,
+   "profit_cagr": 19.11,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 10.6,
+   "sector": "Utilities",
+   "market_cap_text": "4,449",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 12.0
+  },
+  {
+   "symbol": "IONEXCHANG",
+   "isin": "INE570A01022",
+   "name": "ION Exchange (India) Ltd",
+   "market_cap": 3608.0,
+   "pe": null,
+   "pb": 2.93,
+   "roe": -2.6,
+   "roce": -0.27,
+   "dividend_yield": 0.51,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 14.99,
+   "profit_cagr": -0.18,
+   "operating_margin": 0.41,
+   "return_1y": -32.77,
+   "ret_3m": -43.62,
+   "ret_6m": -32.53,
+   "pct_from_high": 49.36,
+   "sector": "Water Supply & Management",
+   "market_cap_text": "3,608",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Water Supply & Management",
+   "ttm_net_profit": -32.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.7
+  },
+  {
+   "symbol": "EIEL",
+   "isin": "INE0LLY01014",
+   "name": "Enviro Infra Engineers Ltd",
+   "market_cap": 2837.26,
+   "pe": 16.4,
+   "pb": 2.17,
+   "roe": 13.21,
+   "roce": 16.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.54,
+   "sales_cagr": 24.59,
+   "profit_cagr": 31.09,
+   "operating_margin": 20.73,
+   "return_1y": -18.35,
+   "ret_3m": -18.83,
+   "ret_6m": -16.64,
+   "pct_from_high": 34.68,
+   "sector": "Water Supply & Management",
+   "market_cap_text": "2,837",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Water Supply & Management",
+   "ttm_net_profit": 173.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.35,
+   "pe_stored_vs_ttm_pct": 0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.6
+  },
+  {
+   "symbol": "REFEX",
+   "isin": "INE056I01025",
+   "name": "Refex Industries Ltd",
+   "market_cap": 2671.42,
+   "pe": 8.96,
+   "pb": 1.7,
+   "roe": 16.09,
+   "roce": 27.18,
+   "dividend_yield": 0.51,
+   "debt_to_equity": 0.14,
+   "sales_cagr": 28.07,
+   "profit_cagr": 37.79,
+   "operating_margin": 14.31,
+   "return_1y": -27.84,
+   "ret_3m": -26.87,
+   "ret_6m": -37.61,
+   "pct_from_high": 47.55,
+   "sector": "Industrial Gases",
+   "market_cap_text": "2,671",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Commodities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Chemicals & Petrochemicals",
+   "basic_industry": null,
+   "ttm_net_profit": 286.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.32,
+   "pe_stored_vs_ttm_pct": -3.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 7.2
+  },
+  {
+   "symbol": "TECHNOCRAF",
+   "isin": "INE1D0W01018",
+   "name": "Technocraft Ventures Ltd",
+   "market_cap": 2305.87,
+   "pe": 53.23,
+   "pb": 14.12,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 23.56,
+   "profit_cagr": 50.8,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 30.52,
+   "ret_6m": null,
+   "pct_from_high": 2.8,
+   "sector": "Utilities",
+   "market_cap_text": "2,306",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Water Supply & Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.2
+  },
+  {
+   "symbol": "EMSLIMITED",
+   "isin": "INE0OV601013",
+   "name": "EMS Ltd",
+   "market_cap": 1463.24,
+   "pe": 23.6,
+   "pb": 1.36,
+   "roe": 5.79,
+   "roce": 8.98,
+   "dividend_yield": 0.57,
+   "debt_to_equity": 0.16,
+   "sales_cagr": 10.49,
+   "profit_cagr": -5.96,
+   "operating_margin": 16.39,
+   "return_1y": -39.92,
+   "ret_3m": -26.62,
+   "ret_6m": -21.67,
+   "pct_from_high": 43.21,
+   "sector": "Waste Management",
+   "market_cap_text": "1,463",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": 63.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.11,
+   "pe_stored_vs_ttm_pct": 2.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 3.9
+  },
+  {
+   "symbol": "544291",
+   "isin": "INE0VN801010",
+   "name": "Rajesh Power Services Ltd",
+   "market_cap": 1314.63,
+   "pe": 8.06,
+   "pb": 3.25,
+   "roe": 40.29,
+   "roce": 49.58,
+   "dividend_yield": 0.14,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 47.0,
+   "profit_cagr": 53.37,
+   "operating_margin": 11.92,
+   "return_1y": -29.89,
+   "ret_3m": -3.35,
+   "ret_6m": -15.5,
+   "pct_from_high": 41.31,
+   "sector": "Utilities",
+   "market_cap_text": "1,315",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Multi Utilities",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.5
+  },
+  {
+   "symbol": "AWHCL",
+   "isin": "INE01BK01022",
+   "name": "Antony Waste Handling Cell Ltd",
+   "market_cap": 940.44,
+   "pe": 22.43,
+   "pb": 1.3,
+   "roe": 5.82,
+   "roce": 8.21,
+   "dividend_yield": 0.15,
+   "debt_to_equity": 0.61,
+   "sales_cagr": 17.76,
+   "profit_cagr": 10.87,
+   "operating_margin": 11.23,
+   "return_1y": -33.59,
+   "ret_3m": -6.47,
+   "ret_6m": -27.31,
+   "pct_from_high": 45.23,
+   "sector": "Waste Management",
+   "market_cap_text": "940",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": 42.96,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.89,
+   "pe_stored_vs_ttm_pct": 2.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "ECORECO",
+   "isin": "INE316A01038",
+   "name": "Eco Recycling Ltd",
+   "market_cap": 712.92,
+   "pe": 27.69,
+   "pb": 5.62,
+   "roe": 20.3,
+   "roce": 26.17,
+   "dividend_yield": 0.27,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 30.62,
+   "profit_cagr": 38.91,
+   "operating_margin": 58.93,
+   "return_1y": -19.3,
+   "ret_3m": -13.9,
+   "ret_6m": -14.72,
+   "pct_from_high": 34.61,
+   "sector": "Utilities",
+   "market_cap_text": "713",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": 25.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.65,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "EFFWA",
+   "isin": "INE0U9101019",
+   "name": "Effwa Infra & Research Ltd",
+   "market_cap": 677.52,
+   "pe": 19.24,
+   "pb": 5.23,
+   "roe": 27.18,
+   "roce": 34.67,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 29.95,
+   "profit_cagr": 77.24,
+   "operating_margin": 16.19,
+   "return_1y": 29.48,
+   "ret_3m": -19.33,
+   "ret_6m": -16.52,
+   "pct_from_high": 26.82,
+   "sector": "Utilities",
+   "market_cap_text": "678",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "DENTA",
+   "isin": "INE0R4L01018",
+   "name": "Denta Water & Infra Solutions Ltd",
+   "market_cap": 591.7,
+   "pe": 12.46,
+   "pb": 1.25,
+   "roe": 10.01,
+   "roce": 13.63,
+   "dividend_yield": 1.13,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 12.52,
+   "profit_cagr": 6.72,
+   "operating_margin": 26.68,
+   "return_1y": -34.72,
+   "ret_3m": -20.04,
+   "ret_6m": -19.58,
+   "pct_from_high": 40.33,
+   "sector": "Water Supply & Management",
+   "market_cap_text": "592",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Water Supply & Management",
+   "ttm_net_profit": 47.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.39,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "NAMOEWASTE",
+   "isin": "INE08NZ01012",
+   "name": "Namo EWaste Management Ltd",
+   "market_cap": 589.65,
+   "pe": 35.61,
+   "pb": 6.09,
+   "roe": 17.1,
+   "roce": 25.48,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 38.76,
+   "profit_cagr": 45.38,
+   "operating_margin": 10.87,
+   "return_1y": 41.2,
+   "ret_3m": -4.41,
+   "ret_6m": -4.27,
+   "pct_from_high": 33.79,
+   "sector": "Utilities",
+   "market_cap_text": "590",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "JITFINFRA",
+   "isin": "INE863T01013",
+   "name": "JITF Infralogistics Ltd",
+   "market_cap": 581.84,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 11.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 24.76,
+   "profit_cagr": -20.41,
+   "operating_margin": 16.83,
+   "return_1y": -11.88,
+   "ret_3m": -18.17,
+   "ret_6m": -22.24,
+   "pct_from_high": 47.86,
+   "sector": "Water Supply & Management",
+   "market_cap_text": "582",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Water Supply & Management",
+   "ttm_net_profit": -37.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "ZTECH",
+   "isin": "INE0ISZ01012",
+   "name": "Z-Tech (India) Ltd",
+   "market_cap": 513.81,
+   "pe": 14.28,
+   "pb": 2.45,
+   "roe": 17.29,
+   "roce": 21.53,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 81.91,
+   "profit_cagr": 162.61,
+   "operating_margin": 29.95,
+   "return_1y": -41.58,
+   "ret_3m": -14.71,
+   "ret_6m": -41.11,
+   "pct_from_high": 50.71,
+   "sector": "Utilities",
+   "market_cap_text": "514",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.4
+  },
+  {
+   "symbol": "CEWATER",
+   "isin": "INE037Z01029",
+   "name": "Concord Enviro Systems Ltd",
+   "market_cap": 397.37,
+   "pe": null,
+   "pb": 0.74,
+   "roe": 3.99,
+   "roce": 1.95,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.39,
+   "sales_cagr": 16.76,
+   "profit_cagr": 60.74,
+   "operating_margin": 2.11,
+   "return_1y": -55.8,
+   "ret_3m": -29.4,
+   "ret_6m": -42.3,
+   "pct_from_high": 60.59,
+   "sector": "Waste Management",
+   "market_cap_text": "397",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": -15.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "544219",
+   "isin": "INE0MNP01016",
+   "name": "Vvip Infratech Ltd",
+   "market_cap": 384.53,
+   "pe": 9.04,
+   "pb": 1.93,
+   "roe": 21.38,
+   "roce": 25.3,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.48,
+   "sales_cagr": -6.52,
+   "profit_cagr": null,
+   "operating_margin": 19.12,
+   "return_1y": 26.75,
+   "ret_3m": 12.37,
+   "ret_6m": 9.69,
+   "pct_from_high": 6.67,
+   "sector": "Utilities",
+   "market_cap_text": "385",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "543997",
+   "isin": "INE0MIO01019",
+   "name": "Organic Recycling Systems Ltd",
+   "market_cap": 344.73,
+   "pe": 10.9,
+   "pb": 2.31,
+   "roe": 23.38,
+   "roce": 18.69,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 95.5,
+   "profit_cagr": 79.66,
+   "operating_margin": 20.57,
+   "return_1y": 31.58,
+   "ret_3m": 33.72,
+   "ret_6m": 43.52,
+   "pct_from_high": 5.45,
+   "sector": "Utilities",
+   "market_cap_text": "345",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "HIGREEN",
+   "isin": "INE0PIC01017",
+   "name": "Hi-Green Carbon Ltd",
+   "market_cap": 306.14,
+   "pe": 59.49,
+   "pb": 3.51,
+   "roe": 5.9,
+   "roce": 10.52,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.62,
+   "sales_cagr": 20.96,
+   "profit_cagr": -34.76,
+   "operating_margin": 11.71,
+   "return_1y": -9.14,
+   "ret_3m": 2.12,
+   "ret_6m": 0.0,
+   "pct_from_high": 33.04,
+   "sector": "Utilities",
+   "market_cap_text": "306",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "FELIX",
+   "isin": "INE901X01013",
+   "name": "Felix Industries Ltd",
+   "market_cap": 289.07,
+   "pe": 14.39,
+   "pb": 2.0,
+   "roe": 13.91,
+   "roce": 20.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 177.59,
+   "profit_cagr": 120.41,
+   "operating_margin": 28.88,
+   "return_1y": 12.52,
+   "ret_3m": -17.15,
+   "ret_6m": -4.77,
+   "pct_from_high": 27.88,
+   "sector": "Utilities",
+   "market_cap_text": "289",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Water Supply & Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "APEXECO",
+   "isin": "INE0T4V01015",
+   "name": "Apex Ecotech Ltd",
+   "market_cap": 260.66,
+   "pe": 13.53,
+   "pb": 3.95,
+   "roe": 29.16,
+   "roce": 38.59,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 62.07,
+   "profit_cagr": 69.1,
+   "operating_margin": 11.85,
+   "return_1y": 46.12,
+   "ret_3m": -25.78,
+   "ret_6m": -1.61,
+   "pct_from_high": 33.47,
+   "sector": "Utilities",
+   "market_cap_text": "261",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Water Supply & Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "RACE",
+   "isin": "INE084Q01012",
+   "name": "Race Eco Chain Ltd",
+   "market_cap": 172.31,
+   "pe": 31.11,
+   "pb": 1.79,
+   "roe": 5.76,
+   "roce": 13.05,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.13,
+   "sales_cagr": 33.44,
+   "profit_cagr": 116.87,
+   "operating_margin": 2.16,
+   "return_1y": -29.89,
+   "ret_3m": 2.73,
+   "ret_6m": -9.8,
+   "pct_from_high": 40.57,
+   "sector": "Waste Management",
+   "market_cap_text": "172",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": 5.53,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.16,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "SATTVAENGG",
+   "isin": "INE14DW01018",
+   "name": "Sattva Engineering Construction Ltd",
+   "market_cap": 80.01,
+   "pe": 5.33,
+   "pb": 1.07,
+   "roe": 20.08,
+   "roce": 34.01,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.33,
+   "sales_cagr": 19.5,
+   "profit_cagr": 132.61,
+   "operating_margin": 16.86,
+   "return_1y": -27.22,
+   "ret_3m": -23.06,
+   "ret_6m": -28.71,
+   "pct_from_high": 47.95,
+   "sector": "Utilities",
+   "market_cap_text": "80",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Water Supply & Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "544199",
+   "isin": "INE0RUJ01013",
+   "name": "Gem Enviro Management Ltd",
+   "market_cap": 67.19,
+   "pe": 45.59,
+   "pb": 1.27,
+   "roe": 8.91,
+   "roce": 12.25,
+   "dividend_yield": 0.84,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 69.6,
+   "profit_cagr": -22.33,
+   "operating_margin": 2.35,
+   "return_1y": -55.6,
+   "ret_3m": -11.09,
+   "ret_6m": -23.96,
+   "pct_from_high": 59.97,
+   "sector": "Utilities",
+   "market_cap_text": "67",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "URBAN",
+   "isin": "INE0O0201019",
+   "name": "Urban Enviro Waste Management Ltd",
+   "market_cap": 64.86,
+   "pe": 4.91,
+   "pb": 1.5,
+   "roe": 30.51,
+   "roce": 34.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.72,
+   "sales_cagr": 66.61,
+   "profit_cagr": 90.28,
+   "operating_margin": 14.14,
+   "return_1y": -37.86,
+   "ret_3m": -25.24,
+   "ret_6m": -30.2,
+   "pct_from_high": 42.92,
+   "sector": "Utilities",
+   "market_cap_text": "65",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "539098",
+   "isin": "INE541R01019",
+   "name": "Filtra Consultants & Engineers Ltd",
+   "market_cap": 60.0,
+   "pe": 23.79,
+   "pb": 2.48,
+   "roe": 10.41,
+   "roce": 11.82,
+   "dividend_yield": 3.65,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.46,
+   "profit_cagr": 23.25,
+   "operating_margin": 3.6,
+   "return_1y": -21.83,
+   "ret_3m": -18.93,
+   "ret_6m": 8.29,
+   "pct_from_high": 36.37,
+   "sector": "Utilities",
+   "market_cap_text": "60",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Other Utilities",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "GREENLEAF",
+   "isin": "INE0PLX01017",
+   "name": "Greenleaf Envirotech Ltd",
+   "market_cap": 53.37,
+   "pe": 7.87,
+   "pb": 3.75,
+   "roe": 47.64,
+   "roce": 56.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.48,
+   "sales_cagr": 55.29,
+   "profit_cagr": 57.52,
+   "operating_margin": 15.46,
+   "return_1y": -41.44,
+   "ret_3m": -18.24,
+   "ret_6m": 29.07,
+   "pct_from_high": 51.59,
+   "sector": "Utilities",
+   "market_cap_text": "53",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "543595",
+   "isin": "INE0D2I01014",
+   "name": "Ep Biocomposites Ltd",
+   "market_cap": 12.44,
+   "pe": 13.31,
+   "pb": 1.17,
+   "roe": 8.82,
+   "roce": 12.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.28,
+   "sales_cagr": 24.14,
+   "profit_cagr": 36.03,
+   "operating_margin": 13.07,
+   "return_1y": -22.88,
+   "ret_3m": -26.0,
+   "ret_6m": -29.76,
+   "pct_from_high": 38.13,
+   "sector": "Utilities",
+   "market_cap_text": "12",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Waste Management",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539225",
+   "isin": "INE023S01024",
+   "name": "Jiya Eco-products Ltd",
+   "market_cap": 0.26,
+   "pe": 0.02,
+   "pb": null,
+   "roe": null,
+   "roce": 1076.73,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": 1.26,
+   "operating_margin": -3911.28,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Utilities",
+   "market_cap_text": "0",
+   "cls_macro": "Utilities",
+   "cls_sector": "Utilities",
+   "nse_sector": "Utilities",
+   "cls_industry": "Other Utilities",
+   "nse_industry": "Other Utilities",
+   "basic_industry": "Other Utilities",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "WABAG",
+   "name": "VA Tech Wabag Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    834.5,
+    961.3,
+    1414.4,
+    886.8,
+    1000.2
+   ],
+   "operating_profit": [
+    89.3,
+    121.5,
+    157.4,
+    79.5,
+    124.3
+   ],
+   "net_profit": [
+    84.6,
+    91.3,
+    128.3,
+    89.4,
+    104.6
+   ],
+   "other_income": [
+    41.6,
+    23.2,
+    31.9,
+    52.0,
+    31.1
+   ],
+   "total_income": [
+    876.1,
+    984.5,
+    1446.3,
+    938.8,
+    1031.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.9,
+   "revenue_qoq_pct": 12.8,
+   "net_profit_yoy_pct": 23.6,
+   "op_margin_pct": [
+    10.7,
+    12.6,
+    11.1,
+    9.0,
+    12.4
+   ],
+   "revenue_text": [
+    "834",
+    "961",
+    "1,414",
+    "887",
+    "1,000"
+   ],
+   "net_profit_text": [
+    "85",
+    "91",
+    "128",
+    "89",
+    "105"
+   ],
+   "other_income_text": [
+    "42",
+    "23",
+    "32",
+    "52",
+    "31"
+   ],
+   "total_income_text": [
+    "876",
+    "984",
+    "1,446",
+    "939",
+    "1,031"
+   ],
+   "total_income_yoy_pct": 17.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2979,
+    2960,
+    2856,
+    3294,
+    3944
+   ],
+   "net_profit_yearly": [
+    132,
+    13,
+    256,
+    295,
+    370
+   ],
+   "operating_profit_yearly": [
+    237,
+    318,
+    376,
+    422,
+    477
+   ],
+   "op_margin_yearly_pct": [
+    8.0,
+    10.7,
+    13.2,
+    12.8,
+    12.1
+   ],
+   "revenue_cagr_4y_pct": 7.3,
+   "ttm_net_profit": 413.6,
+   "pe_ttm": 27.73
+  },
+  {
+   "symbol": "SFCTECH",
+   "name": "SFC Environmental Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    162.7
+   ],
+   "operating_profit": [
+    10.1
+   ],
+   "net_profit": [
+    2.3
+   ],
+   "other_income": [
+    3.3
+   ],
+   "total_income": [
+    166.1
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    531,
+    677,
+    727,
+    821
+   ],
+   "net_profit_yearly": [
+    95,
+    144,
+    152,
+    160
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "IONEXCHANG",
+   "name": "ION Exchange (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    733.9,
+    734.4,
+    863.3,
+    700.5,
+    674.7
+   ],
+   "operating_profit": [
+    68.5,
+    59.2,
+    19.9,
+    31.7,
+    -84.8
+   ],
+   "net_profit": [
+    49.5,
+    20.3,
+    24.1,
+    4.1,
+    -81.0
+   ],
+   "other_income": [
+    14.3,
+    11.5,
+    43.0,
+    6.0,
+    7.8
+   ],
+   "total_income": [
+    748.2,
+    746.0,
+    906.3,
+    706.4,
+    682.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -8.1,
+   "revenue_qoq_pct": -3.7,
+   "net_profit_yoy_pct": -263.6,
+   "op_margin_pct": [
+    9.3,
+    8.1,
+    2.3,
+    4.5,
+    -12.6
+   ],
+   "revenue_text": [
+    "734",
+    "734",
+    "863",
+    "700",
+    "675"
+   ],
+   "net_profit_text": [
+    "50",
+    "20",
+    "24",
+    "4",
+    "−81"
+   ],
+   "other_income_text": [
+    "14",
+    "12",
+    "43",
+    "6",
+    "8"
+   ],
+   "total_income_text": [
+    "748",
+    "746",
+    "906",
+    "706",
+    "683"
+   ],
+   "total_income_yoy_pct": -8.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1577,
+    1990,
+    2348,
+    2737,
+    2915
+   ],
+   "net_profit_yearly": [
+    163,
+    197,
+    196,
+    208,
+    143
+   ],
+   "operating_profit_yearly": [
+    213,
+    255,
+    272,
+    294,
+    210
+   ],
+   "op_margin_yearly_pct": [
+    13.5,
+    12.8,
+    11.6,
+    10.7,
+    7.2
+   ],
+   "revenue_cagr_4y_pct": 16.6,
+   "ttm_net_profit": -32.5,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "EIEL",
+   "name": "Enviro Infra Engineers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    227.3,
+    250.0,
+    427.3,
+    359.2,
+    363.8
+   ],
+   "operating_profit": [
+    64.9,
+    67.8,
+    79.9,
+    75.7,
+    74.9
+   ],
+   "net_profit": [
+    48.7,
+    40.4,
+    51.9,
+    39.8,
+    41.4
+   ],
+   "other_income": [
+    14.1,
+    8.5,
+    11.6,
+    6.0,
+    8.3
+   ],
+   "total_income": [
+    241.4,
+    258.5,
+    438.9,
+    365.2,
+    372.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 60.0,
+   "revenue_qoq_pct": 1.3,
+   "net_profit_yoy_pct": -15.0,
+   "op_margin_pct": [
+    28.6,
+    27.1,
+    18.7,
+    21.1,
+    20.6
+   ],
+   "revenue_text": [
+    "227",
+    "250",
+    "427",
+    "359",
+    "364"
+   ],
+   "net_profit_text": [
+    "49",
+    "40",
+    "52",
+    "40",
+    "41"
+   ],
+   "other_income_text": [
+    "14",
+    "8",
+    "12",
+    "6",
+    "8"
+   ],
+   "total_income_text": [
+    "241",
+    "258",
+    "439",
+    "365",
+    "372"
+   ],
+   "total_income_yoy_pct": 54.1,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    738,
+    1066,
+    1146
+   ],
+   "net_profit_yearly": [
+    106,
+    176,
+    183
+   ],
+   "operating_profit_yearly": [
+    null,
+    268,
+    277
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    25.1,
+    24.2
+   ],
+   "ttm_net_profit": 173.58,
+   "pe_ttm": 16.35
+  },
+  {
+   "symbol": "REFEX",
+   "name": "Refex Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    426.9,
+    576.0,
+    934.2,
+    916.3,
+    761.3
+   ],
+   "operating_profit": [
+    70.5,
+    89.8,
+    159.5,
+    107.0,
+    102.0
+   ],
+   "net_profit": [
+    37.4,
+    53.9,
+    90.8,
+    63.8,
+    50.7
+   ],
+   "other_income": [
+    5.2,
+    5.8,
+    3.9,
+    12.3,
+    2.0
+   ],
+   "total_income": [
+    432.1,
+    581.8,
+    938.1,
+    928.6,
+    763.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 78.4,
+   "revenue_qoq_pct": -16.9,
+   "net_profit_yoy_pct": 35.4,
+   "op_margin_pct": [
+    16.5,
+    15.6,
+    17.1,
+    11.7,
+    13.4
+   ],
+   "revenue_text": [
+    "427",
+    "576",
+    "934",
+    "916",
+    "761"
+   ],
+   "net_profit_text": [
+    "37",
+    "54",
+    "91",
+    "64",
+    "51"
+   ],
+   "other_income_text": [
+    "5",
+    "6",
+    "4",
+    "12",
+    "2"
+   ],
+   "total_income_text": [
+    "432",
+    "582",
+    "938",
+    "929",
+    "763"
+   ],
+   "total_income_yoy_pct": 76.7,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1629,
+    1383,
+    2468,
+    2277
+   ],
+   "net_profit_yearly": [
+    116,
+    94,
+    159,
+    203
+   ],
+   "operating_profit_yearly": [
+    175,
+    146,
+    210,
+    357
+   ],
+   "op_margin_yearly_pct": [
+    10.7,
+    10.6,
+    8.5,
+    15.7
+   ],
+   "ttm_net_profit": 286.69,
+   "pe_ttm": 9.32
+  },
+  {
+   "symbol": "TECHNOCRAF",
+   "name": "Technocraft Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    92.7,
+    100.3
+   ],
+   "operating_profit": [
+    18.0,
+    18.4
+   ],
+   "net_profit": [
+    10.7,
+    11.0
+   ],
+   "other_income": [
+    0.5,
+    0.8
+   ],
+   "total_income": [
+    93.2,
+    101.1
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    227,
+    281,
+    347
+   ],
+   "net_profit_yearly": [
+    19,
+    28,
+    43
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "EMSLIMITED",
+   "name": "EMS Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    172.5,
+    200.3,
+    120.5,
+    157.2,
+    193.9
+   ],
+   "operating_profit": [
+    36.2,
+    30.8,
+    18.3,
+    26.0,
+    36.0
+   ],
+   "net_profit": [
+    28.2,
+    18.8,
+    5.6,
+    15.5,
+    23.4
+   ],
+   "other_income": [
+    5.4,
+    2.5,
+    3.1,
+    2.1,
+    2.7
+   ],
+   "total_income": [
+    177.9,
+    202.9,
+    123.6,
+    159.3,
+    196.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 12.4,
+   "revenue_qoq_pct": 23.3,
+   "net_profit_yoy_pct": -17.1,
+   "op_margin_pct": [
+    21.0,
+    15.3,
+    15.2,
+    16.6,
+    18.5
+   ],
+   "revenue_text": [
+    "172",
+    "200",
+    "120",
+    "157",
+    "194"
+   ],
+   "net_profit_text": [
+    "28",
+    "19",
+    "6",
+    "15",
+    "23"
+   ],
+   "other_income_text": [
+    "5",
+    "3",
+    "3",
+    "2",
+    "3"
+   ],
+   "total_income_text": [
+    "178",
+    "203",
+    "124",
+    "159",
+    "197"
+   ],
+   "total_income_yoy_pct": 10.6,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    543,
+    793,
+    966,
+    733
+   ],
+   "net_profit_yearly": [
+    109,
+    152,
+    184,
+    91
+   ],
+   "operating_profit_yearly": [
+    null,
+    204,
+    251,
+    140
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    25.7,
+    26.0,
+    19.2
+   ],
+   "ttm_net_profit": 63.32,
+   "pe_ttm": 23.11
+  },
+  {
+   "symbol": "544291",
+   "name": "Rajesh Power Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1107,
+    1628
+   ],
+   "net_profit_yearly": [
+    93,
+    143
+   ],
+   "operating_profit_yearly": [
+    134,
+    197
+   ],
+   "op_margin_yearly_pct": [
+    12.1,
+    12.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "AWHCL",
+   "name": "Antony Waste Handling Cell Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    257.6,
+    262.4,
+    285.8,
+    261.0,
+    321.2
+   ],
+   "operating_profit": [
+    49.9,
+    42.7,
+    57.0,
+    37.2,
+    49.2
+   ],
+   "net_profit": [
+    13.7,
+    11.5,
+    32.5,
+    0.8,
+    -1.8
+   ],
+   "other_income": [
+    7.2,
+    6.9,
+    10.5,
+    7.8,
+    9.1
+   ],
+   "total_income": [
+    264.8,
+    269.3,
+    296.3,
+    268.8,
+    330.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.7,
+   "revenue_qoq_pct": 23.1,
+   "net_profit_yoy_pct": -113.3,
+   "op_margin_pct": [
+    19.4,
+    16.3,
+    19.9,
+    14.3,
+    15.3
+   ],
+   "revenue_text": [
+    "258",
+    "262",
+    "286",
+    "261",
+    "321"
+   ],
+   "net_profit_text": [
+    "14",
+    "12",
+    "33",
+    "1",
+    "−2"
+   ],
+   "other_income_text": [
+    "7",
+    "7",
+    "11",
+    "8",
+    "9"
+   ],
+   "total_income_text": [
+    "265",
+    "269",
+    "296",
+    "269",
+    "330"
+   ],
+   "total_income_yoy_pct": 24.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    648,
+    856,
+    873,
+    934,
+    1053
+   ],
+   "net_profit_yearly": [
+    68,
+    68,
+    86,
+    85,
+    75
+   ],
+   "operating_profit_yearly": [
+    148,
+    147,
+    178,
+    195,
+    205
+   ],
+   "op_margin_yearly_pct": [
+    22.8,
+    17.2,
+    20.4,
+    20.9,
+    19.5
+   ],
+   "revenue_cagr_4y_pct": 12.9,
+   "ttm_net_profit": 42.96,
+   "pe_ttm": 21.89
+  },
+  {
+   "symbol": "ECORECO",
+   "name": "Eco Recycling Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    14.4,
+    5.9,
+    18.6,
+    16.2,
+    16.4
+   ],
+   "operating_profit": [
+    7.2,
+    3.5,
+    12.9,
+    9.1,
+    9.3
+   ],
+   "net_profit": [
+    5.7,
+    2.0,
+    7.7,
+    8.7,
+    7.5
+   ],
+   "other_income": [
+    0.1,
+    1.1,
+    -0.9,
+    2.9,
+    -0.8
+   ],
+   "total_income": [
+    14.5,
+    7.0,
+    17.7,
+    19.1,
+    15.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.9,
+   "revenue_qoq_pct": 1.4,
+   "net_profit_yoy_pct": 30.7,
+   "op_margin_pct": [
+    49.9,
+    59.6,
+    69.5,
+    56.3,
+    56.5
+   ],
+   "revenue_text": [
+    "14",
+    "6",
+    "19",
+    "16",
+    "16"
+   ],
+   "net_profit_text": [
+    "6",
+    "2",
+    "8",
+    "9",
+    "7"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "−1",
+    "3",
+    "−1"
+   ],
+   "total_income_text": [
+    "14",
+    "7",
+    "18",
+    "19",
+    "16"
+   ],
+   "total_income_yoy_pct": 8.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15,
+    18,
+    28,
+    44,
+    48
+   ],
+   "net_profit_yearly": [
+    9,
+    6,
+    18,
+    25,
+    23
+   ],
+   "operating_profit_yearly": [
+    3,
+    4,
+    16,
+    31,
+    29
+   ],
+   "op_margin_yearly_pct": [
+    18.4,
+    22.0,
+    58.7,
+    70.5,
+    59.6
+   ],
+   "revenue_cagr_4y_pct": 33.2,
+   "ttm_net_profit": 25.78,
+   "pe_ttm": 27.65
+  },
+  {
+   "symbol": "EFFWA",
+   "name": "Effwa Infra & Research Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    115,
+    145,
+    185,
+    253
+   ],
+   "net_profit_yearly": [
+    5,
+    14,
+    20,
+    29
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    30,
+    42
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    16.2,
+    16.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "DENTA",
+   "name": "Denta Water & Infra Solutions Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    74.3,
+    53.5,
+    55.3,
+    58.7,
+    69.2
+   ],
+   "operating_profit": [
+    23.7,
+    17.5,
+    10.7,
+    13.1,
+    16.7
+   ],
+   "net_profit": [
+    18.9,
+    14.3,
+    9.1,
+    11.2,
+    13.2
+   ],
+   "other_income": [
+    2.6,
+    2.1,
+    1.9,
+    2.3,
+    1.4
+   ],
+   "total_income": [
+    76.9,
+    55.6,
+    57.2,
+    61.0,
+    70.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -6.8,
+   "revenue_qoq_pct": 18.0,
+   "net_profit_yoy_pct": -30.5,
+   "op_margin_pct": [
+    31.9,
+    32.7,
+    19.3,
+    22.4,
+    24.2
+   ],
+   "revenue_text": [
+    "74",
+    "54",
+    "55",
+    "59",
+    "69"
+   ],
+   "net_profit_text": [
+    "19",
+    "14",
+    "9",
+    "11",
+    "13"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "2",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "77",
+    "56",
+    "57",
+    "61",
+    "71"
+   ],
+   "total_income_yoy_pct": -8.1,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    176,
+    242,
+    203,
+    250
+   ],
+   "net_profit_yearly": [
+    50,
+    60,
+    53,
+    61
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    68,
+    74
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    33.3,
+    29.7
+   ],
+   "ttm_net_profit": 47.74,
+   "pe_ttm": 12.39
+  },
+  {
+   "symbol": "NAMOEWASTE",
+   "name": "Namo EWaste Management Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    101,
+    150,
+    195
+   ],
+   "net_profit_yearly": [
+    7,
+    8,
+    14
+   ],
+   "operating_profit_yearly": [
+    null,
+    13,
+    23
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    9.0,
+    11.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "JITFINFRA",
+   "name": "JITF Infralogistics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    537.5,
+    822.0,
+    898.3,
+    664.0,
+    726.2
+   ],
+   "operating_profit": [
+    115.7,
+    153.5,
+    159.3,
+    141.8,
+    134.8
+   ],
+   "net_profit": [
+    -17.9,
+    -1.2,
+    -17.8,
+    -5.5,
+    -12.9
+   ],
+   "other_income": [
+    10.8,
+    10.6,
+    15.1,
+    12.5,
+    10.6
+   ],
+   "total_income": [
+    548.3,
+    832.6,
+    913.4,
+    676.5,
+    736.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.1,
+   "revenue_qoq_pct": 9.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    21.5,
+    18.7,
+    17.7,
+    21.3,
+    18.6
+   ],
+   "revenue_text": [
+    "538",
+    "822",
+    "898",
+    "664",
+    "726"
+   ],
+   "net_profit_text": [
+    "−18",
+    "−1",
+    "−18",
+    "−5",
+    "−13"
+   ],
+   "other_income_text": [
+    "11",
+    "11",
+    "15",
+    "12",
+    "11"
+   ],
+   "total_income_text": [
+    "548",
+    "833",
+    "913",
+    "676",
+    "737"
+   ],
+   "total_income_yoy_pct": 34.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1235,
+    1590,
+    3284,
+    2265,
+    2808
+   ],
+   "net_profit_yearly": [
+    -144,
+    -128,
+    35,
+    52,
+    -48
+   ],
+   "operating_profit_yearly": [
+    150,
+    259,
+    478,
+    405,
+    558
+   ],
+   "op_margin_yearly_pct": [
+    12.1,
+    16.3,
+    14.6,
+    17.9,
+    19.9
+   ],
+   "revenue_cagr_4y_pct": 22.8,
+   "ttm_net_profit": -37.45,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ZTECH",
+   "name": "Z-Tech (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Jun 2026"
+   ],
+   "revenue": [
+    35.0,
+    20.5,
+    34.5,
+    42.0,
+    29.1
+   ],
+   "operating_profit": [
+    12.9,
+    5.0,
+    7.0,
+    11.6,
+    6.7
+   ],
+   "net_profit": [
+    8.5,
+    3.0,
+    6.1,
+    7.6,
+    4.0
+   ],
+   "other_income": [
+    0.0,
+    0.1,
+    1.3,
+    0.3,
+    2.0
+   ],
+   "total_income": [
+    35.0,
+    20.6,
+    35.8,
+    42.3,
+    31.2
+   ],
+   "latest_quarter": "Jun 2026",
+   "quarters_gap": "the stored quarters are not consecutive: Mar 2025, Jun 2025, Sep 2025, Dec 2025, Jun 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    36.8,
+    24.5,
+    20.3,
+    27.7,
+    22.8
+   ],
+   "revenue_text": [
+    "35",
+    "20",
+    "34",
+    "42",
+    "29"
+   ],
+   "net_profit_text": [
+    "8",
+    "3",
+    "6",
+    "8",
+    "4"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "2"
+   ],
+   "total_income_text": [
+    "35",
+    "21",
+    "36",
+    "42",
+    "31"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    26,
+    67,
+    94,
+    156
+   ],
+   "net_profit_yearly": [
+    2,
+    8,
+    20,
+    36
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    28,
+    43
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    29.5,
+    27.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CEWATER",
+   "name": "Concord Enviro Systems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    124.8,
+    124.6,
+    206.0,
+    85.3,
+    134.5
+   ],
+   "operating_profit": [
+    7.7,
+    4.3,
+    18.5,
+    -14.9,
+    7.8
+   ],
+   "net_profit": [
+    4.5,
+    -8.2,
+    14.1,
+    -17.6,
+    -4.1
+   ],
+   "other_income": [
+    5.9,
+    4.1,
+    4.6,
+    6.4,
+    0.9
+   ],
+   "total_income": [
+    130.8,
+    128.7,
+    210.7,
+    91.8,
+    135.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.7,
+   "revenue_qoq_pct": 57.5,
+   "net_profit_yoy_pct": -191.3,
+   "op_margin_pct": [
+    6.1,
+    3.5,
+    9.0,
+    -17.5,
+    5.8
+   ],
+   "revenue_text": [
+    "125",
+    "125",
+    "206",
+    "85",
+    "134"
+   ],
+   "net_profit_text": [
+    "4",
+    "−8",
+    "14",
+    "−18",
+    "−4"
+   ],
+   "other_income_text": [
+    "6",
+    "4",
+    "5",
+    "6",
+    "1"
+   ],
+   "total_income_text": [
+    "131",
+    "129",
+    "211",
+    "92",
+    "135"
+   ],
+   "total_income_yoy_pct": 3.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    350,
+    512,
+    594,
+    558
+   ],
+   "net_profit_yearly": [
+    5,
+    41,
+    51,
+    20
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    93,
+    37
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    15.7,
+    6.6
+   ],
+   "ttm_net_profit": -15.71,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544219",
+   "name": "Vvip Infratech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    371,
+    346
+   ],
+   "net_profit_yearly": [
+    36,
+    30
+   ],
+   "operating_profit_yearly": [
+    78,
+    72
+   ],
+   "op_margin_yearly_pct": [
+    21.1,
+    20.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543997",
+   "name": "Organic Recycling Systems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    27,
+    44,
+    105
+   ],
+   "net_profit_yearly": [
+    8,
+    16,
+    25
+   ],
+   "operating_profit_yearly": [
+    10,
+    16,
+    30
+   ],
+   "op_margin_yearly_pct": [
+    37.6,
+    36.1,
+    28.8
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "HIGREEN",
+   "name": "Hi-Green Carbon Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    78,
+    71,
+    97,
+    139
+   ],
+   "net_profit_yearly": [
+    12,
+    10,
+    11,
+    3
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    19,
+    23
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    19.7,
+    16.7
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "FELIX",
+   "name": "Felix Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Dec 2025",
+    "Jun 2026"
+   ],
+   "revenue": [
+    20.6,
+    26.8,
+    28.2
+   ],
+   "operating_profit": [
+    5.6,
+    7.3,
+    9.1
+   ],
+   "net_profit": [
+    3.4,
+    5.6,
+    5.7
+   ],
+   "other_income": [
+    0.4,
+    0.6,
+    0.8
+   ],
+   "total_income": [
+    21.0,
+    27.4,
+    29.0
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    37,
+    102
+   ],
+   "net_profit_yearly": [
+    8,
+    18
+   ],
+   "operating_profit_yearly": [
+    8,
+    28
+   ],
+   "op_margin_yearly_pct": [
+    22.5,
+    27.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "APEXECO",
+   "name": "Apex Ecotech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    35,
+    53,
+    71,
+    149
+   ],
+   "net_profit_yearly": [
+    4,
+    7,
+    9,
+    17
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    11,
+    22
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    15.6,
+    14.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "RACE",
+   "name": "Race Eco Chain Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    148.4,
+    131.1,
+    182.5,
+    191.1,
+    174.5
+   ],
+   "operating_profit": [
+    3.7,
+    3.4,
+    4.3,
+    3.6,
+    3.3
+   ],
+   "net_profit": [
+    2.8,
+    1.8,
+    2.0,
+    1.1,
+    0.7
+   ],
+   "other_income": [
+    0.4,
+    0.5,
+    0.5,
+    0.8,
+    1.1
+   ],
+   "total_income": [
+    148.8,
+    131.6,
+    183.0,
+    191.9,
+    175.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.6,
+   "revenue_qoq_pct": -8.7,
+   "net_profit_yoy_pct": -74.6,
+   "op_margin_pct": [
+    2.5,
+    2.6,
+    2.3,
+    1.9,
+    1.9
+   ],
+   "revenue_text": [
+    "148",
+    "131",
+    "182",
+    "191",
+    "175"
+   ],
+   "net_profit_text": [
+    "3",
+    "2",
+    "2",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "149",
+    "132",
+    "183",
+    "192",
+    "176"
+   ],
+   "total_income_yoy_pct": 18.0,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    347,
+    555,
+    619
+   ],
+   "net_profit_yearly": [
+    2,
+    4,
+    7
+   ],
+   "operating_profit_yearly": [
+    6,
+    10,
+    14
+   ],
+   "op_margin_yearly_pct": [
+    1.7,
+    1.7,
+    2.3
+   ],
+   "ttm_net_profit": 5.53,
+   "pe_ttm": 31.16
+  },
+  {
+   "symbol": "SATTVAENGG",
+   "name": "Sattva Engineering Construction Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    84,
+    77,
+    110,
+    143
+   ],
+   "net_profit_yearly": [
+    1,
+    5,
+    9,
+    13
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    22
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    15.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544199",
+   "name": "Gem Enviro Management Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    60,
+    102
+   ],
+   "net_profit_yearly": [
+    6,
+    5
+   ],
+   "operating_profit_yearly": [
+    null,
+    6
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    5.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "URBAN",
+   "name": "Urban Enviro Waste Management Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2024"
+   ],
+   "revenue": [
+    56.0
+   ],
+   "operating_profit": [
+    9.2
+   ],
+   "net_profit": [
+    3.0
+   ],
+   "other_income": [
+    0.1
+   ],
+   "total_income": [
+    56.1
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    39,
+    102,
+    141,
+    182
+   ],
+   "net_profit_yearly": [
+    2,
+    7,
+    10,
+    15
+   ],
+   "operating_profit_yearly": [
+    null,
+    18,
+    25,
+    32
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    18.0,
+    17.8,
+    17.4
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "29 listed companies, worth ₹0.29 lakh Cr. Revenue rose 25% in Jul–Sep 2026 and profit +8.0%; the median stock trades at 23.9× earnings and is down 31% in a year.",
+     "text": "Companies 29 12 with full data, 100% of value Total market value ₹28,659 Cr Largest 5 hold 82% · 11 Dec 2026 Net profit, Jul–Sep 2026 +8.0% 7 companies, on a year earlier Median P/E i 23.9× Companies with a profit Median 1-year move −31.4% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Water-treatment contractors grew revenue; Wabag's profit rose +23.6%.",
+     "text": "Jul–Sep Wabag revenue +19.9%, profit +23.6%; Enviro Infra revenue +60.0% (FinLit)."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that build and run water and wastewater plants, treat waste and provide other utility services.",
+     "text": "Wabag and Enviro Infra build water and sewage plants for cities and industry, often with long O&M contracts i ; Ion Exchange makes water-treatment equipment and chemicals; Refex runs ash and coal handling and other services. Who does what Company What it does VA Tech Wabag Water and wastewater plants ION Exchange (India) Water-treatment equipment and chemicals Enviro Infra Engineers Water and sewage plants (Enviro Infra) Refex Industries Ash and coal handling, other services EMS Water and sewerage projects Eco Recycling E-waste recycling"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "The largest companies, grouped by business; together the top five are 82% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Water and wastewater VA Tech Wabag , ION Exchange (India) , Enviro Infra Engineers , EMS ₹0.20 lakh Cr +13.4% ₹88 Cr +4.9% Other utilities Refex Industries , Eco Recycling ₹0.04 lakh Cr +76.3% ₹58 Cr +34.8% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Emergency Services 0 – – – – – Multi Utilities 1 – – – – – Other Utilities 2 – – – – – Waste Management 16 – – – – – Water Supply & Management 9 – – – – – Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Revenue rose 25% in Jul–Sep 2026 on city and industrial water orders.",
+     "text": "Measure Latest Period What it tells you Wabag revenue +19.9% Jul–Sep 2026 Orders executed Government finances 57.7% of capex budget used Apr–Oct 2026 Public orders Sources: FinLit; CGA."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Contractors earn on building plants and on long operating contracts.",
+     "text": "Orders. Cities and industry. Operation and maintenance. Long contracts. Payments. Municipal clients can pay late."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a company here",
+     "lead": "Read order book and receivables; city clients can pay late.",
+     "text": "Check What it tells you Order book Revenue ahead Receivables Cash risk O&M share Steady income Median P/E here is 23.9×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 12 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 41.6% below its high and moved −17.8% in three months.",
+     "text": "Above 50-day average i 2 of 12 11 Dec 2026 Within 10% of 52-week high 1 of 12 11 Dec 2026 Median from 52-week high −41.6% Latest price Median 3-month move −17.8% Weekly closes Value-weighted 3 months −16.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can water spending keep rising? Revenue rose 25%, but the median stock is down 31% in a year.",
+     "text": "Supporting Pressuring Water missions Late payments Industrial demand Execution Long contracts Valuations fell What would answer it: orders in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 11 companies that reported, revenue rose 25.1% and net profit rose 8.0%. Profit grew at 4 of 11; the median company's sales grew 19.9%.",
+     "text": "Companies reported 11 of 12 Jul–Sep 2026 Revenue +25.1% ₹4,452 Cr combined Net profit +8.0% ₹242 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY VA Tech Wabag ₹1,000 Cr +19.9% – 12.4% ₹105 Cr +23.6% ION Exchange (India) ₹675 Cr −8.1% – -12.6% ₹−81 Cr Loss Enviro Infra Engineers ₹364 Cr +60.0% – 20.6% ₹41 Cr −15.0% Refex Industries ₹761 Cr +78.4% – 13.4% ₹51 Cr +35.4% EMS ₹194 Cr +12.4% – 18.6% ₹23 Cr −17.1% Antony Waste Handling Cell ₹321 Cr +24.7% – 15.3% ₹−2 Cr Loss Eco Recycling ₹16 Cr +13.9% – 56.5% ₹7 Cr +30.7% Denta Water & Infra Solutions ₹69 Cr −6.8% – 24.1% ₹13 Cr −30.5% JITF Infralogistics ₹726 Cr +35.1% – 18.6% ₹−13 Cr Loss Concord Enviro Systems ₹134 Cr +7.7% – 5.8% ₹−4 Cr Loss Race Eco Chain ₹191 Cr +21.9% – 1.9% ₹1 Cr +214.3% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "VA Tech Wabag is the largest at ₹11,588 Cr, 40% of the group's value; the top five hold 82%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year VA Tech Wabag Water and wastewater plants 11,588 28.4× 15.0% +19.9% +48.8% ION Exchange (India) Water-treatment equipment and chemicals 3,887 – -2.6% −8.1% −22.4% Enviro Infra Engineers Water and sewage plants (Enviro Infra) 3,023 17.4× 13.2% +60.0% −12.8% Refex Industries Ash and coal handling, other services 2,878 9.7× 16.1% +78.4% −38.6% Technocraft Ventures None 2,226 51.4× – – – EMS Water and sewerage projects 1,638 25.7× 5.8% +12.4% −33.6% Antony Waste Handling Cell None 854 20.7× 5.8% +24.7% −31.4% Eco Recycling E-waste recycling 749 29.0× 20.3% +13.9% −11.9% Denta Water & Infra Solutions None 601 13.9× 10.0% −6.8% −34.2% JITF Infralogistics None 587 – – +35.1% −23.3% Concord Enviro Systems None 453 – 4.0% +7.7% −47.2% Race Eco Chain None 175 23.9× 9.8% +21.9% −32.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 9.5% (−0.01 pts in a year) and domestic institutions 5.3% (+0.66 pts); promoters hold 38.3%.",
+     "text": "Foreign institutions 9.5% −0.01 pts in a year Domestic institutions 5.3% +0.66 pts in a year Promoters 38.3% +0.25 pts in a year Over the year, cut most at Antony Waste Handling Cell (−2.05 pts); domestic institutions added most at ION Exchange (India) (+1.41 pts). Company Promoter Change Foreign Change Domestic Change VA Tech Wabag 19.04% −0.06 pts 18.75% +0.35 pts 5.87% +1.40 pts ION Exchange (India) 25.08% −0.59 pts 4.93% +0.08 pts 15.70% +1.41 pts Enviro Infra Engineers 70.23% +0.12 pts 0.73% +0.31 pts 0.67% −0.60 pts Refex Industries 56.56% +3.23 pts 0.55% −1.16 pts 0.65% +0.50 pts Technocraft Ventures 70.00% – 3.71% – 4.50% – EMS 69.70% 0.00 pts 0.44% +0.29 pts 0.02% −0.33 pts Antony Waste Handling Cell 46.09% 0.00 pts 10.76% −2.05 pts 3.38% −0.30 pts Eco Recycling 73.35% 0.00 pts 0.25% −0.68 pts 0.20% +0.02 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 11 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Jal Jeevan Mission and AMRUT 2.0, the government water missions, drive most orders here.",
+     "text": "Rule What it does Source Jal Jeevan Mission Piped water for rural homes. Jal Shakti AMRUT 2.0 City water and sewerage. Ministry of Housing and Urban Affairs Pollution rules Industrial wastewater treatment. CPCB"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Late payments from city clients, execution slips and order timing are the main risks.",
+     "text": "Risk The number that would show it early Payments Receivables Execution Margins Orders Timing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 29 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from a section above.",
+     "text": "Who builds water plants? Wabag, Enviro Infra and EMS among listed companies. Why are these stocks down? The median stock is down 31% in a year as orders and payments slowed."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Jal Jeevan Mission FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "3 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +25.1%, profit +8.0%. Source: FinLit. Wabag. Profit +23.6%. Source: FinLit. Valuation. Median P/E 23.9×; median one-year return −31.4%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +25.1%, net profit +8.0% on a year earlier, across 11 companies.",
+     "text": "Revenue ₹4,452 Cr +25.1% YoY Net profit ₹242 Cr +8.0% YoY Profit grew at 4 of 11 Year on year In a loss 4 of 11 Jul–Sep 2026 FinLit quarterly results data. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 12 companies side by side. ROE runs from -2.6% to 20.3%, median 9.9%; median P/E 23.9×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year VA Tech Wabag 11,588 28.4× 4.26× 17.9× 15.0% 18.2% 0.07 12.1% 6.8% +48.8% ION Exchange (India) 3,887 – 3.11× 53.6× -2.6% -0.3% 0.36 7.2% 15.0% −22.4% Enviro Infra Engineers 3,023 17.4× 2.30× 10.2× 13.2% 16.5% 0.54 24.2% – −12.8% Refex Industries 2,878 9.7× 1.71× 5.9× 16.1% 27.2% 0.14 15.7% 28.1% −38.6% Technocraft Ventures 2,226 51.4× 13.62× – – – – – – – EMS 1,638 25.7× 1.49× 14.6× 5.8% 9.0% 0.16 19.2% – −33.6% Antony Waste Handling Cell 854 20.7× 1.21× 5.8× 5.8% 8.2% 0.61 19.5% 17.8% −31.4% Eco Recycling 749 29.0× 5.90× 19.8× 20.3% 26.2% 0.02 59.6% 30.6% −11.9% Denta Water & Infra Solutions 601 13.9× 1.40× 8.9× 10.0% 13.6% 0.01 29.7% – −34.2% JITF Infralogistics 587 – – 8.0× – 11.5% – 19.9% 24.8% −23.3% Concord Enviro Systems 453 – 0.82× 17.4× 4.0% 1.9% 0.39 6.6% – −47.2% Race Eco Chain 175 23.9× 2.35× 13.0× 9.8% 19.6% 1.21 2.3% – −32.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 78% of the group's ₹16,698 Cr of annual revenue, against 82% of its market value. VA Tech Wabag sells the most (24%).",
+     "text": "Wabag leads listed water contractors; Ion Exchange leads water-treatment equipment. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr VA Tech Wabag 3,944 23.6% 370 9.4% 18.2% 6.8% ION Exchange (India) 2,915 17.5% 143 4.9% -0.3% 15.0% JITF Infralogistics 2,808 16.8% −48 -1.7% 11.5% 24.8% Refex Industries 2,277 13.6% 242 10.6% 27.2% 28.1% Enviro Infra Engineers 1,146 6.9% 183 16.0% 16.5% – Antony Waste Handling Cell 1,053 6.3% 75 7.2% 8.2% 17.8% EMS 733 4.4% 91 12.4% 9.0% – Race Eco Chain 619 3.7% 7 1.2% 19.6% – Concord Enviro Systems 558 3.3% 23 4.1% 1.9% – Technocraft Ventures 347 2.1% 43 12.5% – – Denta Water & Infra Solutions 250 1.5% 61 24.3% 13.6% – Eco Recycling 48 0.3% 23 48.0% 26.2% 30.6% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "4 of 11 companies with a figure hold more cash than debt; median debt is 0.26× equity. Most stretched: JITF Infralogistics, with net debt 6.7× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE VA Tech Wabag 0.07× Net cash 18.2% 15.0% ION Exchange (India) 0.36× 1.3× -0.3% -2.6% Enviro Infra Engineers 0.54× 1.3× 16.5% 13.2% Refex Industries 0.14× Net cash 27.2% 16.1% EMS 0.16× 1.0× 9.0% 5.8% Antony Waste Handling Cell 0.61× 1.5× 8.2% 5.8% Eco Recycling 0.02× Net cash 26.2% 20.3% Denta Water & Infra Solutions 0.01× Net cash 13.6% 10.0% JITF Infralogistics – 6.7× 11.5% – Concord Enviro Systems 0.39× 2.7× 1.9% 4.0% Race Eco Chain 1.21× 5.2× 19.6% 9.8% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 25%: government water missions and industrial demand drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Water missions Orders Jal Jeevan, AMRUT Industry Wastewater Pollution rules"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Wabag's profit rose +23.6% (FinLit).",
+     "text": "Company What management said When Wabag Revenue +19.9%, profit +23.6% (FinLit). Jul–Sep 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 23.9×, median P/B 2.30×, median EV/EBITDA 13.0×. Lowest P/B: Concord Enviro Systems (0.82×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield VA Tech Wabag 28.4× 4.26× 17.9× 0.27% ION Exchange (India) – 3.11× 53.6× 0.47% Enviro Infra Engineers 17.4× 2.30× 10.2× 0.00% Refex Industries 9.7× 1.71× 5.9× 0.48% Technocraft Ventures 51.4× 13.62× – 0.00% EMS 25.7× 1.49× 14.6× 0.51% Antony Waste Handling Cell 20.7× 1.21× 5.8× 0.17% Eco Recycling 29.0× 5.90× 19.8× 0.26% Denta Water & Infra Solutions 13.9× 1.40× 8.9× 1.11% Concord Enviro Systems – 0.82× 17.4× 0.00% Race Eco Chain 23.9× 2.35× 13.0× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 9.5% (−0.01 pts in a year) and domestic institutions 5.3% (+0.66 pts); promoters hold 38.3%.",
+     "text": "Over the year, cut most at Antony Waste Handling Cell (−2.05 pts); domestic institutions added most at ION Exchange (India) (+1.41 pts). Company Promoter Change Foreign Change Domestic Change VA Tech Wabag 19.04% −0.06 pts 18.75% +0.35 pts 5.87% +1.40 pts ION Exchange (India) 25.08% −0.59 pts 4.93% +0.08 pts 15.70% +1.41 pts Enviro Infra Engineers 70.23% +0.12 pts 0.73% +0.31 pts 0.67% −0.60 pts Refex Industries 56.56% +3.23 pts 0.55% −1.16 pts 0.65% +0.50 pts Technocraft Ventures 70.00% – 3.71% – 4.50% – EMS 69.70% 0.00 pts 0.44% +0.29 pts 0.02% −0.33 pts Antony Waste Handling Cell 46.09% 0.00 pts 10.76% −2.05 pts 3.38% −0.30 pts Eco Recycling 73.35% 0.00 pts 0.25% −0.68 pts 0.20% +0.02 pts Denta Water & Infra Solutions 71.91% 0.00 pts 0.00% −0.25 pts 0.31% −1.60 pts JITF Infralogistics 63.03% 0.00 pts 1.99% +0.04 pts 0.04% 0.00 pts Concord Enviro Systems 51.43% +0.04 pts 0.55% −0.39 pts 6.56% −4.74 pts Race Eco Chain 44.79% 0.00 pts 0.01% −0.71 pts 0.00% −0.58 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 82% of the group's ₹28,659 Cr; VA Tech Wabag alone holds 40%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year VA Tech Wabag 11,588 40.4% ₹3,944 Cr ION Exchange (India) 3,887 13.6% ₹2,915 Cr Enviro Infra Engineers 3,023 10.5% ₹1,146 Cr Refex Industries 2,878 10.0% ₹2,277 Cr Technocraft Ventures 2,226 7.8% ₹347 Cr EMS 1,638 5.7% ₹733 Cr Antony Waste Handling Cell 854 3.0% ₹1,053 Cr Eco Recycling 749 2.6% ₹48 Cr Denta Water & Infra Solutions 601 2.1% ₹250 Cr JITF Infralogistics 587 2.0% ₹2,808 Cr Concord Enviro Systems 453 1.6% ₹558 Cr Race Eco Chain 175 0.6% ₹619 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −17.8%; over a year −31.4%, against +6.7% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high VA Tech Wabag −6.5% −15.1% +48.8% −19.9% ION Exchange (India) −21.4% −31.0% −22.4% −45.5% Enviro Infra Engineers +0.1% −18.5% −12.8% −30.4% Refex Industries −11.5% −32.6% −38.6% −43.5% Technocraft Ventures +14.4% +30.4% – −3.7% EMS −0.4% −21.9% −33.6% −36.4% Antony Waste Handling Cell +13.2% −17.0% −31.4% −50.2% Eco Recycling −1.9% −11.2% −11.9% −31.3% Denta Water & Infra Solutions +12.6% −7.6% −34.2% −43.0% JITF Infralogistics −13.1% −27.9% −23.3% −47.4% Concord Enviro Systems −6.7% −19.0% −47.2% −55.0% Race Eco Chain −3.8% +1.2% −32.9% −40.3% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 12 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "VA Tech Wabag ₹11,588 Cr Water and wastewater plants Jul–Sep 2026: revenue ₹1,000 Cr ( +19.9% ), operating profit ₹124 Cr (–), net profit ₹105 Cr ( +23.6% ). P/E 28.4×, ROE 15.0%, debt/equity 0.07, 1 year +48.8% . Open the company report ION Exchange (India) ₹3,887 Cr Water-treatment equipment and chemicals Jul–Sep 2026: revenue ₹675 Cr ( −8.1% ), operating profit ₹−85 Cr (–), net profit ₹−81 Cr. P/E –, ROE -2.6%, debt/equity 0.36, 1 year −22.4% . Open the company report Enviro Infra Engineers ₹3,023 Cr Water and sewage plants (Enviro Infra) Jul–Sep 2026: revenue ₹364 Cr ( +60.0% ), operating profit ₹75 Cr (–), net profit ₹41 Cr ( −15.0% ). P/E 17.4×, ROE 13.2%, debt/equity 0.54, 1 year −12.8% . Open the company report Refex Industries ₹2,878 Cr Ash and coal handling, other services Jul–Sep 2026: revenue ₹761 Cr ( +78.4% ), operating profit ₹102 Cr (–), net profit ₹51 Cr ( +35.4% ). P/E 9.7×, ROE 16.1%, debt/equity 0.14, 1 year −38.6% . Open the company report Technocraft Ventures ₹2,226 Cr . P/E 51.4×, ROE –, debt/equity –, 1 year –. Open the company report EMS ₹1,638 Cr Water and sewerage projects Jul–Sep 2026: revenue ₹194 Cr ( +12.4% ), operating profit ₹36 Cr (–), net profit ₹23 Cr ( −17.1% ). P/E 25.7×, ROE 5.8%, debt/equity 0.16, 1 year −33.6% . Open the company report Antony Waste Handling Cell ₹854 Cr . Jul–Sep 2026: revenue ₹321 Cr ( +24.7% ), operating profit ₹49 Cr (–), net profit ₹−2 Cr. P/E 20.7×, ROE 5.8%, debt/equity 0.61, 1 year −31.4% . Open the company report Eco Recycling ₹749 Cr E-waste recycling Jul–Sep 2026: revenue ₹16 Cr ( +13.9% ), operating profit ₹9 Cr (–), net profit ₹7 Cr ( +30.7% ). P/E 29.0×, ROE 20.3%, debt/equity 0.02, 1 year −11.9% . Open the company report Denta Water & Infra Solutions ₹601 Cr . Jul–Sep 2026: revenue ₹69 Cr ( −6.8% ), operating profit ₹17 Cr (–), net profit ₹13 Cr ( −30.5% ). P/E 13.9×, ROE 10.0%, debt/equity 0.01, 1 year −34.2% . Open the company report JITF Infralogistics ₹587 Cr . Jul–Sep 2026: revenue ₹726 Cr ( +35.1% ), operating profit ₹135 Cr (–), net profit ₹−13 Cr. P/E –, ROE –, debt/equity –, 1 year −23.3% . Open the company report Concord Enviro Systems ₹453 Cr . Jul–Sep 2026: revenue ₹134 Cr ( +7.7% ), operating profit ₹8 Cr (–), net profit ₹−4 Cr. P/E –, ROE 4.0%, debt/equity 0.39, 1 year −47.2% . Open the company report Race Eco Chain ₹175 Cr . Jul–Sep 2026: revenue ₹191 Cr ( +21.9% ), operating profit ₹4 Cr (–), net profit ₹1 Cr ( +214.3% ). P/E 23.9×, ROE 9.8%, debt/equity 1.21, 1 year −32.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Late payments from city clients, execution slips and order timing are the main risks.",
+     "text": "Risk Most exposed Why Payments Companies here Receivables Execution Companies here Margins Orders Companies here Timing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Revenue rose 25%; orders depend on government water spending.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Water contractors Missions Payments Orders Equipment Industry Competition Margins Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from this page.",
+     "text": "Who builds water plants? Wabag, Enviro Infra and EMS among listed companies. Why are these stocks down? The median stock is down 31% in a year as orders and payments slowed."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "O&M contracts Operation and maintenance contracts to run a plant for years after building it."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 12 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources Jal Jeevan Mission FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

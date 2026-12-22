@@ -3,6 +3,9 @@ import react from "@vitejs/plugin-react";
 import { execSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { SHARDS, shardOf } from "./src/lib/glossaryShard";
+import { counts } from "./src/lib/glossaryPack";
+import type { Term } from "./src/lib/glossary";
 
 // Build identity: APP_VERSION / GIT_COMMIT (set by the Docker build, which has no .git) -> git short sha -> timestamp.
 // It is compiled into the bundle (__APP_VERSION__) and written to dist/version.json, which the server sends with no-cache.
@@ -47,17 +50,40 @@ const proxy: Record<string, ProxyOptions> = {
   "/api": { target: SITE, changeOrigin: true },
 };
 
+// S6 (task #666): the Glossary cut into small parts, so a term's own page (1,273 of them) loads its term and not the whole 890 KB file
+// (src/lib/glossaryStore.ts), and the page's counts and topics. Made from content/glossary.json at each build, so they always match it.
+const glossaryParts = (): Plugin => {
+  const read = () => JSON.parse(readFileSync(new URL("./src/content/glossary.json", import.meta.url), "utf8")) as { terms: Term[]; topics: string[] };
+  const PRE = "virtual:glossary-", part = PRE + "part-";
+  return {
+    name: "finlit-glossary-parts",
+    resolveId(id) { return id.startsWith(PRE) ? "\0" + id : undefined; },
+    load(rid) {
+      const id = rid.startsWith("\0" + PRE) ? rid.slice(1) : "";
+      if (id === PRE + "shards") return `export const parts = [${Array.from({ length: SHARDS }, (_, i) => `() => import("${part}${i}")`).join(", ")}];`;
+      if (id === PRE + "summary") {
+        const g = read(), topics = g.topics.map((name) => ({ name, count: g.terms.filter((t) => t.topic === name).length }));
+        return `export const COUNTS = ${JSON.stringify(counts(g.terms, g.topics))};\nexport const TOPICS = ${JSON.stringify(topics)};`;
+      }
+      return id.startsWith(part) ? `export default ${JSON.stringify(read().terms.filter((t) => shardOf(t.id) === Number(id.slice(part.length))))};` : undefined;
+    },
+  };
+};
+
 // Shared code pieces smaller than this (bytes before minifying) are built into the page files that use them (task #745; see build below).
 const INLINE_SHARED_BYTES = 32 * 1024;
 
 export default defineConfig({
   base: process.env.VITE_BASE || "/",
-  plugins: [react(), versionFile(), themeInit()],
+  plugins: [react(), versionFile(), themeInit(), glossaryParts()],
   define: { __APP_VERSION__: JSON.stringify(version), __BUILT_AT__: JSON.stringify(builtAt) },
   server: { port: 5173, proxy },
   preview: { port: 4173, proxy },
   build: {
-    target: "es2022", sourcemap: "hidden", chunkSizeWarningLimit: 300,
+    target: "es2022",
+    // a font is always a file, however small (S6, the rupee sign's 1.4 KB one): the site's CSP is font-src 'self', which refuses a font inside a sheet
+    assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
+    sourcemap: "hidden", chunkSizeWarningLimit: 300,
     // Fewer page files (task #745). Every release renames every file, so right after a deploy no Cloudflare location has them and each one is
     // fetched from the server in Sydney: measured live on 15 Dec 2026 with Cloudflare's copy empty, the company report needed 160 files and showed
     // its content after 20.4 s, the dashboard (132 files) after 15.6 s. Most of those files were tiny shared pieces (72 of the report's 157 under
