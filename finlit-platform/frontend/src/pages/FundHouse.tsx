@@ -7,8 +7,12 @@ import { RetryButton } from "../components/LoadState";
 import { Input, RowSkeleton } from "../components/ui";
 import { displayName } from "../lib/displayName";
 import { useFundHouse } from "../lib/fundHouses";
+import { DISCLAIMER } from "../lib/mf";
 import { useDocTitle } from "../lib/title";
 import "../styles/fundhouse.css";
+
+// said while the list loads too, so the header has its height from the start and the page does not jump
+const ABOUT = "in the Direct plan with the Growth option. Each name opens the fund's page; the Regular plan and the payout options are linked from there.";
 
 export function FundHousePage() {
   const { slug = "" } = useParams();
@@ -23,9 +27,9 @@ export function FundHousePage() {
   return (
     <>
       <PageHeader wrap plan="free" art="funds" back={<Link to="/funds">← Mutual funds</Link>} links={["/funds", "/funds/compare", "/etfs"]}
-        title={h ? `${h.name}: all funds` : missing ? "No fund house at this address" : "Fund house"}
-        description={h ? `${h.count} ${h.count === 1 ? "fund" : "funds"} in the Direct plan with the Growth option. Each name opens the fund's page; the Regular plan and the payout options are linked from there.` : undefined}
-        meta={h?.disclaimer} />
+        title={h ? `${h.name}: all funds` : missing ? "No fund house at this address" : "Fund house: all funds"}
+        description={h ? `${h.count} ${h.count === 1 ? "fund" : "funds"} ${ABOUT}` : missing ? undefined : `The funds ${ABOUT}`}
+        meta={missing ? undefined : h?.disclaimer ?? DISCLAIMER} />
       <div className="wrap fh-page">
         {q.isPending && <RowSkeleton label="Loading the fund house's funds…" rows={8} rowHeight={36} />}
         {missing && <p>See <Link to="/funds">all mutual funds and their fund houses</Link>.</p>}
