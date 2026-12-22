@@ -17,6 +17,7 @@ import logging
 import re
 import time
 import gzip
+import hashlib as _hashlib
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional, Tuple
 
@@ -50,6 +51,12 @@ KEPT_MAX_BYTES = 128 * 1024
 KEPT_BUDGET_BYTES = 8 * 1024 * 1024
 KEPT_MAX_KEYS = 800
 KEPT_HASH, KEPT_INDEX, KEPT_BYTES = "prem:kept", "prem:kept:idx", "prem:kept:bytes"
+# The durable copy (migration 336, premium_kept): Redis keeps nothing across a restart, so each view's last good answer is also in Postgres,
+# read only when Redis has none. Bounded for the server's tight database: at most DB_MAX_ROWS rows and DB_BUDGET_BYTES of answers, the oldest
+# pruned first; written only when the answer changed or DB_REFRESH_S after the last write.
+DB_MAX_ROWS = 400
+DB_BUDGET_BYTES = 4 * 1024 * 1024
+DB_REFRESH_S = 24 * 3600
 UNAVAILABLE = "This data is temporarily unavailable, and FinLit holds no earlier copy of this view. Please try again later."
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SECTIONS = ("ipo", "results", "announcements", "transcripts", "indices", "valuations")
@@ -125,6 +132,7 @@ async def _refresh(app, key: str, path: str, params: Dict[str, str], fresh: int,
         if status == 200:
             await redis.set(key, json.dumps({"t": time.time(), "f": fresh, "b": body.decode()}), ex=STALE_SECONDS)
             await keep(redis, key, body)
+            await keep_durable(getattr(app.state.store, "pool", None), key, path, body)
             await redis.delete(key + ":err")
         else:
             await redis.set(key + ":err", f"provider answered {status}: " + body[:160].decode("utf-8", "replace"), ex=ERR_SECONDS)
@@ -168,6 +176,51 @@ async def keep(redis, key: str, body: bytes, at: Optional[float] = None) -> bool
         return False
 
 
+async def keep_durable(pool, key: str, path: str, body: bytes, at: Optional[float] = None) -> bool:
+    """The view's answer in premium_kept (migration 336): written only when it changed (sha256) or the row is DB_REFRESH_S old, then the
+    oldest rows past DB_MAX_ROWS or DB_BUDGET_BYTES pruned. True when a row was written. Never raises."""
+    if pool is None:
+        return False
+    try:
+        packed = gzip.compress(body)
+        if len(packed) > KEPT_MAX_BYTES:
+            return False
+        sha = _hashlib.sha256(body).hexdigest()
+        when = datetime.fromtimestamp(at or time.time(), timezone.utc)
+        async with pool.acquire() as conn:
+            wrote = await conn.fetchval(
+                "INSERT INTO premium_kept (view_key, path, body_gz, sha256, bytes, fetched_at) VALUES ($1, $2, $3, $4, $5, $6) "
+                "ON CONFLICT (view_key) DO UPDATE SET path = EXCLUDED.path, body_gz = EXCLUDED.body_gz, sha256 = EXCLUDED.sha256, "
+                "bytes = EXCLUDED.bytes, fetched_at = EXCLUDED.fetched_at "
+                "WHERE premium_kept.sha256 <> EXCLUDED.sha256 OR premium_kept.fetched_at < EXCLUDED.fetched_at - make_interval(secs => $7) "
+                "RETURNING 1", key, path[:200], packed, sha, len(packed), when, float(DB_REFRESH_S))
+            if wrote:
+                await conn.execute(
+                    "WITH ranked AS (SELECT view_key, sum(bytes) OVER w AS run, row_number() OVER w AS n FROM premium_kept "
+                    "WINDOW w AS (ORDER BY fetched_at DESC, view_key)) "
+                    "DELETE FROM premium_kept p USING ranked r WHERE p.view_key = r.view_key AND (r.run > $1 OR r.n > $2)",
+                    DB_BUDGET_BYTES, DB_MAX_ROWS)
+        return bool(wrote)
+    except Exception as exc:
+        log.warning("premium copy not kept in the database: %s", type(exc).__name__)
+        return False
+
+
+async def durable_copy(pool, key: str) -> Optional[Tuple[bytes, float]]:
+    """(answer, fetched at) from premium_kept, or None. Never raises."""
+    if pool is None:
+        return None
+    try:
+        async with pool.acquire() as conn:
+            row = await conn.fetchrow("SELECT body_gz, fetched_at FROM premium_kept WHERE view_key = $1", key)
+        if row is None:
+            return None
+        return gzip.decompress(bytes(row["body_gz"])), row["fetched_at"].timestamp()
+    except Exception as exc:
+        log.warning("premium copy not read from the database: %s", type(exc).__name__)
+        return None
+
+
 async def _recount(redis) -> None:
     """The index and the byte count rebuilt from the kept copies themselves (at most KEPT_MAX_KEYS of them, about 8 MB: rare)."""
     copies = await redis.hgetall(KEPT_HASH) or {}
@@ -207,20 +260,30 @@ def labelled(body: bytes, at: float) -> bytes:
     return json.dumps(data, ensure_ascii=False).encode()
 
 
-async def serve_kept(redis, key: str) -> Optional[Response]:
-    """The last kept copy, labelled with its date, or None when there is none."""
+async def serve_kept(redis, key: str, pool=None) -> Optional[Response]:
+    """The last kept copy, labelled with its date, or None when there is none: Redis first; when Redis has none (after a restart, or evicted),
+    the database's copy (premium_kept), which is put back into Redis for the next member."""
+    got = None
     try:
         raw = await redis.hget(KEPT_HASH, key)
-        if not raw:
-            return None
-        body, at = kept_body(raw)
+        if raw:
+            got = kept_body(raw)
     except Exception:
+        got = None
+    source = "kept"
+    if got is None:
+        got = await durable_copy(pool, key)
+        source = "kept-db"
+        if got is not None:
+            await keep(redis, key, got[0], at=got[1])
+    if got is None:
         return None
+    body, at = got
     if time.time() - at > KEPT_SECONDS:
         return None
     age = int(time.time() - at)
     return Response(content=labelled(body, at), media_type="application/json",
-                    headers={**NO_STORE, "X-Cache": "kept", "X-Data-Age": str(age), "X-Data-As-Of": datetime.fromtimestamp(at, timezone.utc).isoformat(timespec="seconds")})
+                    headers={**NO_STORE, "X-Cache": source, "X-Data-Age": str(age), "X-Data-As-Of": datetime.fromtimestamp(at, timezone.utc).isoformat(timespec="seconds")})
 
 
 async def cached_get(request: Request, kind: str, path: str, params: Dict[str, str]) -> Response:
@@ -244,12 +307,13 @@ async def cached_get(request: Request, kind: str, path: str, params: Dict[str, s
         except Exception:
             pass
         await keep(redis, key, body)
+        spawn(keep_durable(getattr(app.state.store, "pool", None), key, path, body))   # off the member's path
         return Response(content=body, media_type="application/json", headers={**NO_STORE, "X-Cache": "miss"})
     if status in (400, 404, 422):
         return Response(content=body, status_code=status, media_type="application/json", headers=NO_STORE)
     # Anything else (the provider refusing our key, timing out, failing; after 26 Dec 2026 its feed has ended) is the provider's problem, never the
     # member's session: the last copy FinLit kept, labelled with its date (task #923, B5); only with no copy at all the friendly error, which says so
-    kept = await serve_kept(redis, key)
+    kept = await serve_kept(redis, key, getattr(app.state.store, "pool", None))
     if kept is not None:
         return kept
     raise fail(502, "provider_unavailable", UNAVAILABLE)
