@@ -30,7 +30,7 @@ DATA = Path(__file__).resolve().parent / "data" / "nse_classification.json"
 QUOTE_PAGES = Path(__file__).resolve().parents[1] / "finlit_technicals" / "data" / "nse_industries.json"
 LEVELS = ("macro_sector", "sector", "industry", "basic_industry")
 LABELS = {"macro_sector": "Macro sector", "sector": "Sector", "industry": "Industry", "basic_industry": "Basic industry"}
-VERSION = 1   # bump when the rules or the lists change: every company is placed again at the next start
+VERSION = 2   # bump when the rules or the lists change: every company is placed again at the next start (2: 22 Dec 2026, the only basic industry of an industry)
 
 
 def key(name: Any) -> str:
@@ -71,6 +71,27 @@ def _levels(entry: Optional[dict], down_to: str) -> Dict[str, Optional[str]]:
 
 
 def classify(symbol: str, basic: Any = None, industry: Any = None, sector: Any = None, macro: Any = None) -> dict:
+    """The four NSE levels of one company (_classify), with one addition (22 Dec 2026, A3-odd-2's gap notes: 141 companies were placed down to their
+    industry only, so they sat in no sub-industry group): when NSE's tree lists exactly ONE basic industry under the company's industry, that basic
+    industry follows from it and is shown, with a note saying so. Nothing is guessed: an industry with two or more basic industries (Jeena Sikho's
+    Leisure Services has five) keeps its blank and its reason."""
+    c = _classify(symbol, basic, industry, sector, macro)
+    if c.get("industry") and not c.get("basic_industry"):
+        only = only_basic(c["industry"])
+        if only:
+            c = {**c, "basic_industry": only,
+                 "note": f"Basic industry {only} follows from the industry: NSE lists only that one under {c['industry']}."}
+    return c
+
+
+def only_basic(industry: Any) -> Optional[str]:
+    """The basic industry of NSE's tree under `industry` when there is exactly one, else None."""
+    k = key(industry)
+    names = {b["basic_industry"] for b in tree()["by"]["basic_industry"].values() if key(b["industry"]) == k}
+    return next(iter(names)) if len(names) == 1 else None
+
+
+def _classify(symbol: str, basic: Any = None, industry: Any = None, sector: Any = None, macro: Any = None) -> dict:
     """The four NSE levels of one company, from what FinEdge sends (`basic` = its sub_industry, and its industry, sector and macro sector
     fields, any of them possibly at the wrong level) and NSE's quote page. Returns the levels, the rule used (`source`) and, when a level is
     blank, a `note` saying why."""

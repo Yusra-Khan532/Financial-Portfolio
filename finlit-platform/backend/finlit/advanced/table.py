@@ -19,6 +19,8 @@ NAN = float("nan")
 PRICE_WINDOW_IDS = frozenset({"ret_fy", "tsr_fy", "vol3y", "mdd3y", "ret_inst", "pe_sig", "pb_sig", "fwd12"})
 STAGES = ("no_report", "preparing", "lender", "x", "y", "log", "fy_mismatch", "trimmed")
 LRU_SIZE = 256
+from ..bytecap import Budget, estimated_size  # noqa: E402
+_budget = Budget("advanced", 16)   # 22 Dec 2026: also a byte cap (finlit/bytecap.py), CACHE_CAP_ADVANCED_MB; least recently used first
 TRIM_Q = 0.01
 SIG_IDS = {"pe_sig", "pb_sig", "g_eps_sig", "g_rev_sig", "fwd12"}
 METHOD = ("Pearson's r and an ordinary least-squares line on the points shown (on log10 of the values for an axis drawn on a log scale); "
@@ -126,10 +128,12 @@ def compute(t, body: dict) -> dict:
             _cache.move_to_end(key)
             return hit
     out = _compute(t, body)
+    nbytes = estimated_size(out)          # outside the lock: a sampling estimate (finlit/webmem.approx_size)
     with _cache_lock:
         _cache[key] = out
         while len(_cache) > LRU_SIZE:
             _cache.popitem(last=False)
+        _budget.record(_cache, key, nbytes)   # the OrderedDict's order is least recently used first
     return out
 
 
@@ -295,3 +299,4 @@ def public(core: dict, hl: List[dict]) -> dict:
 
 def reset() -> None:
     _cache.clear()
+    _budget.clear()

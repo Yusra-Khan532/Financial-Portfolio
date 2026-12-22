@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 
 # A PR's older run is cancelled when a newer commit is pushed to it, so the shared runners are not kept busy on outdated work.
@@ -23,9 +24,17 @@ jobs:
   # The shards are balanced by each file's measured seconds (backend/tests/ci_timings.json, greedy packing; a new file counts as the median file),
   # not by file name. Rerun a shard's exact file list locally: python -m pytest -q $(python scripts/ci_shards.py list --shard N)
   # The job named "backend" below turns the run red when the shards did not all pass; the deploy gate reads the run's conclusion, not job names.
+  # Draft gate (22 Dec 2026, the coordinator and the owner): a DRAFT pull request runs no CI here; marking it ready for review starts the full run
+  # on the same head. GitHub refuses to merge a draft, so a skipped draft run never lets untested code merge. Pushes to main, and the weekly
+  # runs, always run everything (github.event.pull_request is empty there, so the guard is true). Guarded by tests/test_ci_draft_gate.py.
   backend-shard:
+    if: ${{ !github.event.pull_request.draft }}
     name: backend shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read       # the early main-red report reads this run and the newer main runs
+      issues: write       # ... and opens or comments on the "main-red" issue (that step runs only on a push to main)
     # 21 Dec 2026: a shard sat 56 min in the tests (the others took 25-35) until it was cancelled by hand; without a limit GitHub waits 360 min and
     # the free runner is held all that time. The slowest normal shard measured that day took 51 min, so 90 never cuts a normal run.
     timeout-minutes: 90
@@ -93,7 +102,17 @@ jobs:
           files=$(python scripts/ci_shards.py list --shard ${{ matrix.shard }})
           test -n "$files"
           echo "$(echo "$files" | wc -l) test files in shard ${{ matrix.shard }}"
-          python -m pytest -q -s --durations=30 -o faulthandler_timeout=900 $files
+          set -o pipefail
+          python -m pytest -q -s --durations=30 -o faulthandler_timeout=900 $files 2>&1 | tee "$RUNNER_TEMP/pytest-${{ matrix.shard }}.log"
+      # main-red alarm, early (22 Dec 2026): on a push to main, a failing shard names its failing tests in the "main-red" issue at once, from the
+      # runner it already holds, instead of after the whole run plus a wait for the alarm's own runner (up to two hours when runners are backed up).
+      # Never on a pull request. .github/scripts/main_red_alarm.py --early; the end-of-run alarm (main-red-alarm.yml) still lists every failure.
+      - name: Report this shard's failing tests on main at once
+        if: ${{ failure() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/main_red_alarm.py --early --shard "${{ matrix.shard }}" --log "$RUNNER_TEMP/pytest-${{ matrix.shard }}.log"
       - name: Upload this shard's per-file timings
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -128,6 +147,7 @@ jobs:
   # stand-in website, probes asking through Caddy all the time; every request must succeed across deploys, a broken release, rollbacks and a restart.
   # Also checks the Caddyfile with `caddy validate`. Images come from mirror.gcr.io (no Docker Hub pull limit). About 4 minutes.
   deploy-zero-downtime:
+    if: ${{ !github.event.pull_request.draft }}
     name: deploy (zero downtime, real Docker)
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -145,7 +165,8 @@ jobs:
     # Only when the shards did not all pass (22 Dec 2026): when they did, this job is skipped at once, without a runner. Before, it queued for one after
     # the last test (green main runs: median 11 min, worst 109 min) and held the deploy and main's next run meanwhile. It is not removed, because GitHub
     # counts skipped shards as a success: without it a run that tested nothing would be green. Guarded by tests/test_ci_backend_job.py.
-    if: ${{ !cancelled() && needs.backend-shard.result != 'success' }}
+    # On a draft the shards are skipped too (draft gate), so this job also skips there: without the draft guard it would run and fail every draft.
+    if: ${{ !cancelled() && !github.event.pull_request.draft && needs.backend-shard.result != 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: All backend shards passed
@@ -154,6 +175,7 @@ jobs:
           test "${{ needs.backend-shard.result }}" = "success"
 
   site-api:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 20      # about 1.5 min normally
     steps:

@@ -255,6 +255,11 @@ def fetch_financials_all(base: str, symbols: List[str], prepare: List[str], slee
         try:
             got = fetch_json(base, "/api/batch/stocks/financials?symbols=" + urllib.parse.quote(",".join(part), safe=","), sleep=sleep) or {}
             out.update({k: v for k, v in (got.get("items") or {}).items() if v})
+            # C2 (on #2179): the site's own lender flag (summary iqInputs.lender) beside the items, {"lenders": {SYMBOL: {"lender": bool, ...}}};
+            # copied onto the company's financials, where lender_by reads it first
+            for k, v in (got.get("lenders") or {}).items():
+                if isinstance(v, dict) and isinstance(v.get("lender"), bool) and isinstance(out.get(k), dict):
+                    out[k] = dict(out[k], lender=v["lender"])
         except FetchFailed as exc:
             failed.update({s: f"the batch call failed: {exc}" for s in part})
     rest = [s for s in dict.fromkeys(list(prepare) + list(symbols)) if s not in out and s not in failed]
@@ -282,13 +287,78 @@ def _guarded(out: Dict[str, Any]) -> Dict[str, Any]:
     """Task #907: a period whose figures equal an earlier period's is blank with its reason, also when the site read is older than the check (the
     route serves it guarded since #907); no quarter, growth rate or four-quarter profit below is worked out from it."""
     from finlit.normalize.duplicates import guard_financials
-    return {k: (guard_financials(v)[0] if isinstance(v, dict) and not v.get("error") else v) for k, v in out.items()}
+    from finlit.normalize import sanity
+
+    def both(f: Dict[str, Any]) -> Dict[str, Any]:
+        f = guard_financials(f)[0]
+        # 22 Dec 2026: and a likely unit slip either way (IMPAL's Apr-Jun 2026 at 1/100), as the route serves it since this change
+        for part in ("yearly", "quarterly"):
+            t = (f.get(part) or {}).get("pl") if isinstance(f.get(part), dict) else None
+            if isinstance(t, dict):
+                g = sanity.guard_pl(t)[0]
+                if g is not t:
+                    f = {**f, part: {**f[part], "pl": g}}
+        y = f.get("yearly") if isinstance(f.get("yearly"), dict) else None
+        if y and isinstance(y.get("bs"), dict):   # and rule 4: a balance-sheet year in the wrong unit
+            b = sanity.guard_bs(y["bs"], y.get("pl"))[0]
+            if b is not y["bs"]:
+                f = {**f, "yearly": {**y, "bs": b}}
+        return f
+    return {k: (both(v) if isinstance(v, dict) and not v.get("error") else v) for k, v in out.items()}
+
+
+STANDALONE_RULE = ("These companies' results are their STANDALONE statements: FinLit uses the standalone set when a company has no consolidated "
+                   "statements, or its consolidated ones stop a year or more earlier (finedge.stale_reason). A company's consolidated results (its "
+                   "subsidiaries, a business sold through a subsidiary) can differ: say 'standalone' when quoting them, and never set one beside a "
+                   "consolidated figure from a filing.")
+
+
+def basis_of(f: Any) -> Optional[str]:
+    """22 Dec 2026 (A3-odd-2, Kaya: a standalone FY25 loss set against the consolidated filing): the basis of one company's stored figures
+    ("consolidated" or "standalone", from the route's meta), or None when it is not given."""
+    return ((f or {}).get("meta") or {}).get("statement") or None if isinstance(f, dict) else None
+
+
+def standalone_basis(companies: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """The aggregate's note of the companies whose results are standalone: {} when there are none."""
+    stand = [c["symbol"] for c in companies if c.get("basis") == "standalone"]
+    return {"standalone_basis": stand, "standalone_basis_rule": STANDALONE_RULE} if stand else {}
 
 
 def blanked_periods(f: Dict[str, Any]) -> List[Dict[str, Any]]:
     """The periods shown blank in one company's financials (task #907), as the facts file names them."""
     from finlit.normalize.duplicates import blanked_of
     return [{k: b.get(k) for k in ("table", "period", "sameAs", "reason")} for b in blanked_of(f)]
+
+
+# For the coordinator's launch fix (22 Dec 2026, found by A3-odd-2: 243 lender operating margins of 67-97% in 7 reports): a lender other than a
+# bank is a lender too. The site's own test (summary iqInputs.lender, normalize/statements.is_bank: interest earned at least half of revenue) is
+# read from the stored financials when they carry it ("lender", or meta.lender); no public batch route carries it yet (checked 22 Dec 2026), so
+# until then a company is a lender when its NSE industry is Banks or its NSE basic industry is one whose companies lend. Investment Company,
+# Holding Company and Other Financial Services are mixed (some lend, some hold shares or broke), so they are never marked by name alone.
+LENDER_BASIC = ("Non Banking Financial Company (NBFC)", "Housing Finance Company", "Financial Institution", "Microfinance Institutions")
+
+
+def lender_by(c: Dict[str, Any], f: Optional[Dict[str, Any]] = None) -> Optional[str]:
+    """Why a company counts as a lender (its operating profit after interest, its margin over total income), or None. Pure: tested."""
+    from finlit.learn import measures
+    f = f or {}
+    own = f.get("lender") if isinstance(f.get("lender"), bool) else (f.get("meta") or {}).get("lender")
+    if isinstance(own, bool):
+        return "FinLit's own lender test (interest earned at least half of revenue)" if own else None
+    if measures.is_lender(c.get("cls_industry") or ""):
+        return "NSE industry: " + (c.get("cls_industry") or "")
+    if (c.get("basic_industry") or "") in LENDER_BASIC:
+        return "NSE basic industry: " + c["basic_industry"]
+    return None
+
+
+def margin(num: Optional[float], base: Optional[float]) -> Optional[float]:
+    """An operating margin, % to one place, on the site's own rule (analytics/derived._latest_ratio): none without a figure, on a zero base, or on a
+    negative revenue or total income ("not meaningful with negative revenue"). Pure: tested."""
+    if num is None or not base or base < 0:
+        return None
+    return round(100 * num / base, 1)
 
 
 STATEMENT_YEARS = 5
@@ -789,6 +859,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         # the stored P/E (the screener's, often the data provider's own on its own date: task #770) beside the report's basis
         c["pe_stored_vs_ttm_pct"] = pct(c["pe"], c["pe_ttm"]) if c["pe"] and c["pe_ttm"] else None
         c["pe_stored_differs"] = bool(c["pe_stored_vs_ttm_pct"] is not None and abs(c["pe_stored_vs_ttm_pct"]) > 2)
+        # 22 Dec 2026 (A3-odd-2, Kaya): the basis of the company's stored figures, so a writer never sets a standalone loss against a consolidated result
+        c["basis"] = basis_of(fin.get(c["symbol"]))
 
     # the price-moved figures with the nightly formulas themselves (learn/figures.py), so the fact file and the night agree by construction
     grp, per_co = figures.group_of(companies), figures.companies_of(companies)
@@ -816,6 +888,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     agg["scope"] = ("Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a "
                     "profit over the last four quarters).")
     agg["with_pe"] = grp["with_pe"]
+    agg.update(standalone_basis(companies))
     agg["pe_stored_differs"] = [{"symbol": c["symbol"], "pe_stored": c["pe"], "pe_ttm": c["pe_ttm"], "differs_pct": c["pe_stored_vs_ttm_pct"]}
                                 for c in big if c["pe_stored_differs"]]
     split = None
@@ -827,7 +900,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
     if split:
         agg["split"] = split
 
-    lender_of = {c["symbol"]: measures.is_lender(c.get("cls_industry") or "") for c in companies}
+    why_lender = {c["symbol"]: lender_by(c, fin.get(c["symbol"])) for c in companies}
+    lender_of = {k: bool(v) for k, v in why_lender.items()}
     lender = bool(companies) and all(lender_of.values())
     results = []
     for c in companies[:top]:
@@ -849,6 +923,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         rev, op, npf = last(qr, "revenue", 5), last(qr, "operating_profit", 5), last(qr, "net_profit", 5)
         oth, tot = last(qr, "other_income", 5), last(qr, "total_income", 5)
         item = {"symbol": c["symbol"], "name": c["name"], "unit": "₹ Cr", "lender": bool(lender_of.get(c["symbol"])), "quarters": qp,
+                **({"lender_by": why_lender[c["symbol"]]} if why_lender.get(c["symbol"]) else {}),
                 "revenue": r1(rev), "operating_profit": r1(op),
                 "net_profit": r1(npf), "other_income": r1(oth), "total_income": r1(tot)}
         if len(rev) == 5:
@@ -862,8 +937,8 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             item["revenue_qoq_pct"] = pct(rev[-1], rev[-2]) if qoq_ok else None
             item["net_profit_yoy_pct"] = pct(npf[-1], npf[0]) if len(npf) == 5 and yoy_ok else None
             is_l = lender_of.get(c["symbol"])
-            base_ = tot if (is_l and len(tot) == 5) else rev        # the margin's base is the measures': a bank's is its total income
-            item["op_margin_pct"] = [round(100 * o / r, 1) if (o is not None and r) else None for o, r in zip(op, base_)] if len(op) == 5 else None
+            base_ = tot if (is_l and len(tot) == 5) else rev        # the margin's base is the measures': a lender's is its total income
+            item["op_margin_pct"] = [margin(o, r) for o, r in zip(op, base_)] if len(op) == 5 else None
             item["revenue_text"] = [inr(x) for x in rev]
             item["net_profit_text"] = [inr(x) for x in npf]
             if len(tot) == 5 and all(x is not None for x in tot):
@@ -878,7 +953,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         yop, ytot = last(yr, "operating_profit", 5), last(yr, "total_income", 5)
         ybase = ytot if (lender_of.get(c["symbol"]) and len(ytot) == len(yop)) else yrev
         item["operating_profit_yearly"] = [round(x) if x is not None else None for x in yop]
-        item["op_margin_yearly_pct"] = ([round(100 * o / b, 1) if (o is not None and b) else None for o, b in zip(yop, ybase)]
+        item["op_margin_yearly_pct"] = ([margin(o, b) for o, b in zip(yop, ybase)]
                                         if yop and len(yop) == len(ybase) else None)
         if len(yrev) == 5 and yrev[0] and yrev[-1] and yrev[0] > 0:
             item["revenue_cagr_4y_pct"] = round(((yrev[-1] / yrev[0]) ** (1 / 4) - 1) * 100, 1)
@@ -929,8 +1004,9 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
                      "results_not_stored had no stored statements when the file was built: their results are left out of every sum and median "
                      "and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's "
                      "last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. "
-                     "'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: "
-                     "its revenue is its interest earned).",
+                     "'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank or another "
+                     "lender, lender_by says why: its revenue is its interest earned, its operating profit is after interest and its operating "
+                     "margin is over total income).",
             "group": {"level": g["level"], "word": g["word"], "name": g["name"], "column": g["column"], "value": g["value"],
                       "industry": g["industry"], "split_by": ((agg.get("split") or {}).get("level")),
                       "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly "
