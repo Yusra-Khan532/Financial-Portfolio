@@ -648,3 +648,20 @@ def test_block_cells_a_scan_split_are_never_read_as_two_figures_and_spaces_insid
     assert "Revenue from operations 61,419.2 57,411.3 45,112.7 116,979.0" in st
     assert "Total income 62,229.3 58,813.0 45,481.1 118,830.5" in st and cols[1] == date(2026, 6, 30)
     assert pl.stitch_blocks(base + "45,112.7 116,979.0\n(79 3)\n45,481. 1 118, 830.5\n") is None
+
+
+# ------------------------------------------------------------------------------------------------ scan damage mended without changing a digit
+@pytest.mark.parametrize("label,key", [("Cost of Materia ls Consumed", "materials"), ("Non Controll ing Interest", "nci"),
+                                       ("Fi nance costs", "finance"), ("Other comprehen sive income", None)])
+def test_a_space_a_scan_put_inside_a_word_is_read_through_when_every_reading_agrees(label, key):
+    assert pl.classify(label) == key
+
+
+def test_decimals_a_scan_split_off_are_put_back():
+    assert pl._mend_decimals("Employee Benefits Expense 475.76 445.81 406. 70 921.57 792.34") == \
+        "Employee Benefits Expense 475.76 445.81 406.70 921.57 792.34"
+    assert pl._mend_decimals("Other Income .18 38.57 71.94 38.01 110.51 79") == "Other Income 38.57 71.94 38.01 110.51 79.18"
+    assert pl._mend_decimals("Finance Costs .99 25.70 39.09 33.23 64.79 (66)") == "Finance Costs 25.70 39.09 33.23 64.79 (66.99)"
+    # a line without two-decimal figures, or two loose fractions: left as it is
+    assert pl._mend_decimals("Shares 12 13 .5 14") == "Shares 12 13 .5 14"
+    assert pl._mend_decimals("Other .18 .20 38.57 71.94 79") == "Other .18 .20 38.57 71.94 79"

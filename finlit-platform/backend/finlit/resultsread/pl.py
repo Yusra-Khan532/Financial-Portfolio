@@ -181,7 +181,25 @@ _EPS_HEAD = re.compile(r"earnings?\s+per\s+(?:equity\s+)?share|\beps\b", re.I)
 
 
 def classify(label: str) -> Optional[str]:
-    """The key of a cleaned label, or None for a row FinLit does not store (other comprehensive income, other equity, ...). Pure."""
+    """The key of a cleaned label, or None for a row FinLit does not store (other comprehensive income, other equity, ...). A label a scan put a
+    space inside a word of ("Cost of Materia ls Consumed", "Non Controll ing Interest") is tried with each one space removed, and named only
+    when every reading that names it agrees. Pure."""
+    key = _classify(label)
+    if key is not None or not label:
+        return key
+    words = label.split()
+    if len(words) > 12:
+        return None
+    found = set()
+    for i in range(1, len(words)):
+        if words[i][:1].islower() or len(words[i - 1]) <= 2 or len(words[i]) <= 2:
+            k = _classify(" ".join(words[:i - 1] + [words[i - 1] + words[i]] + words[i + 1:]))
+            if k is not None:
+                found.add(k)
+    return found.pop() if len(found) == 1 else None
+
+
+def _classify(label: str) -> Optional[str]:
     low = clean_label(label)
     rest = re.sub(r"^.*?attributable\s+to\s*:?\s*", "", low)
     if rest != low and re.match(r"(?:the\s+)?(?:owners?|equity|shareholders|non\s*[-–]?\s*controlling|minority)", rest):
@@ -463,6 +481,26 @@ def segments(line: str, ncols: int) -> List[Tuple[str, List[str]]]:
     return out
 
 
+def _mend_decimals(ln: str) -> str:
+    """A scan that split a figure's decimals off, mended without changing a digit, only on a line whose other figures carry two decimals:
+    "406. 70" -> "406.70"; and a lone ".18" in the label with the line's last figure printed without decimals ("Other Income .18 38.57 ... 79")
+    -> that figure "79.18". Pure."""
+    parts = ln.split()
+    two = sum(1 for x in parts if re.fullmatch(r"\(?-?[\d,]+\.\d{2}\)?", x))
+    if two < 2:
+        return ln
+    ln = re.sub(r"(?<!\S)(\(?\d[\d,]*\.) (\d{2}\)?)(?!\S)", r"\1\2", ln)
+    parts = ln.split()
+    frac = [i for i, x in enumerate(parts) if re.fullmatch(r"\.\d{2}", x)]
+    if len(frac) == 1 and parts and re.fullmatch(r"\(?\d[\d,]*\)?", parts[-1]) and frac[0] < len(parts) - 1 \
+            and all(_is_fig(x) for x in parts[frac[0] + 1:]):
+        last = parts[-1]
+        mended = last[:-1] + parts[frac[0]] + ")" if last.endswith(")") else last + parts[frac[0]]
+        parts = parts[:frac[0]] + parts[frac[0] + 1:-1] + [mended]
+        ln = " ".join(parts)
+    return ln
+
+
 def rows_of(body: str, ncols: int) -> List[Tuple[str, List[str]]]:
     """The table's rows: (label, figures) with exactly the columns' number of figures, or fewer for a heading. A label with no figures is joined
     to the next line when that line is not a row of its own, and to the figure-only lines after it (at most four), so a wrapped PDF row is one
@@ -482,6 +520,7 @@ def rows_of(body: str, ncols: int) -> List[Tuple[str, List[str]]]:
         ln = re.sub(r"(?:(?<=\s)|^)\*(?=\(?\d)", "", ln)       # "*10.67": a figure marked not annualised
         if not ln:
             continue
+        ln = _mend_decimals(ln)
         segs = segments(ln, ncols)
         if len(segs) > 1:
             flush()

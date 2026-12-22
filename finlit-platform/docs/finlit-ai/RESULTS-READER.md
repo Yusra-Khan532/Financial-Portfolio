@@ -143,6 +143,14 @@ Reliance's integrated filing prints the usual six columns, but its text layer gi
 - Every figure still has to tie. Reliance Sep 2026: consolidated 106 figures kept, 0 dropped, all six columns tied; standalone 65 kept, 15 dropped (its EPS: the scan prints the face value "₹10/-" as "1 Of-", so the EPS tie fails and the EPS is dropped). Against the stored quarters: 22 of 22 lines the same.
 - "Profit After Tax and Share of Profit/(Loss) of Associates and Joint Ventures" is the profit after tax; the "Profit After Tax" above it is the figure before that share.
 
+### Scan damage mended without changing a digit (Tata Consumer, Tata Steel, 22 Dec 2026)
+
+- A space a scan put inside a word ("Cost of Materia ls Consumed", "Non Controll ing Interest"): the label is tried with each single space removed, and named only when every reading that names it agrees.
+- Decimals split off a figure, on a line whose other figures carry two decimals:
+  - "406. 70" becomes "406.70";
+  - a lone ".18" in the label, with the line's last figure printed without decimals, joins that figure ("79" becomes "79.18").
+- Every figure still has to tie. Tata Steel consolidated went from 102 kept and 12 dropped to 120 and 0; Tata Consumer consolidated from 18 kept to 54. The local proof stays at 194 of 199 lines the same (the 5 differences are the known EPS share-count convention).
+
 ### Rows whose label the PDF lost (the coordinator's rule of 22 Dec 2026)
 
 A single tie can hold even when two unlabelled lines are swapped, so a row named only by its place is kept only when its identity is fixed, in one of two ways:
