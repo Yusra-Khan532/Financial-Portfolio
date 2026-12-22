@@ -253,6 +253,7 @@ def snapshot(now: Optional[float] = None, with_census: bool = True) -> Dict[str,
         out["censusMs"] = round((time.perf_counter() - t1) * 1000)
     out["heavy"] = heavy_loaded()          # 21 Dec 2026: which heavy libraries a feature has loaded since the start (names only)
     out["modules"] = len(sys.modules)
+    out["heavyBy"] = heavy_by()            # 22 Dec 2026: the route (template only) and FinLit module that first loaded each one
     try:                                   # where the memory lives (21 Dec 2026): smaps by kind and Python's pools, a few ms
         sm = breakdown()
         if sm is not None:                 # numbers only: /api/jobs/status shows these snapshots publicly, so the mapped files' names stay
@@ -520,3 +521,78 @@ HEAVY = ("numpy", "pandas", "scipy", "sklearn", "onnxruntime", "tokenizers", "an
 def heavy_loaded(modules: Optional[Dict[str, Any]] = None) -> List[str]:
     mods = sys.modules if modules is None else modules
     return sorted(n for n in HEAVY if n in mods and mods[n] is not None and type(mods[n]).__name__ != "_LazyModule")
+
+
+# ------------------------------------------------------------------ which route loaded each heavy library (22 Dec 2026, memory headroom)
+# The 22 Dec snapshots showed numpy and pandas loaded between two hourly readings (modules 1,442 -> 1,874), at night, with no way to tell which
+# request did it: several member and public paths reach pandas. watch_heavy() adds a finder to sys.meta_path that only looks: on the first import
+# of a heavy library's own submodule (numpy._core, pandas.core: the moment the library really loads; lazymod's placeholder at the start only asks
+# for the top-level name, so it is not counted) it keeps the route being answered (looplag.route_of: the route template, never a symbol, a query or
+# who asked), the first FinLit module on the stack (a module name, never a file) and the time. It always returns None, so no import changes.
+HEAVY_BY: Dict[str, Dict[str, Any]] = {}
+_SKIP_VIA = ("finlit.webmem", "finlit.lazymod")
+
+
+def _heavy_of(fullname: str) -> Optional[str]:
+    for n in HEAVY:
+        if fullname.startswith(n + "."):
+            return n
+    return None
+
+
+def _loading(name: str) -> bool:
+    """True while `name` is not yet loaded in full: absent, lazymod's placeholder, or in the middle of its own first import (a later submodule of a
+    library that was already loaded must not be credited to the request that happens to ask for it)."""
+    mod = sys.modules.get(name)
+    if mod is None or type(mod).__name__ == "_LazyModule":
+        return True
+    return bool(getattr(getattr(mod, "__spec__", None), "_initializing", False))
+
+
+def _via(frame: Any) -> Optional[str]:
+    while frame is not None:
+        name = frame.f_globals.get("__name__") or ""
+        if name.startswith("finlit.") and not name.startswith(_SKIP_VIA):
+            return name
+        frame = frame.f_back
+    return None
+
+
+def _route() -> Optional[str]:
+    try:
+        from .looplag import current_scope, route_of
+        return route_of(current_scope.get())
+    except Exception:   # noqa: BLE001     # a route that cannot be read is left blank
+        return None
+
+
+class _HeavyWatch:
+    """A meta-path finder that never finds anything: it notes which route first loaded each heavy library (see HEAVY_BY above)."""
+
+    busy = False
+
+    def find_spec(self, fullname: str, path: Any = None, target: Any = None) -> None:
+        if _HeavyWatch.busy:
+            return None
+        name = _heavy_of(fullname)
+        if name is None or name in HEAVY_BY or not _loading(name):
+            return None
+        _HeavyWatch.busy = True
+        try:
+            HEAVY_BY[name] = {"route": _route(), "via": _via(sys._getframe(1)), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                              "upMin": round((time.time() - STARTED) / 60)}
+        except Exception:   # noqa: BLE001  # nosec B110 - never stand in the way of an import
+            pass
+        finally:
+            _HeavyWatch.busy = False
+        return None
+
+
+def watch_heavy() -> None:
+    """Start noting which route loads each heavy library (once; the website's start calls it next to watch_root)."""
+    if not any(isinstance(f, _HeavyWatch) for f in sys.meta_path):
+        sys.meta_path.insert(0, _HeavyWatch())
+
+
+def heavy_by() -> Dict[str, Dict[str, Any]]:
+    return {n: dict(v) for n, v in sorted(HEAVY_BY.items())}
