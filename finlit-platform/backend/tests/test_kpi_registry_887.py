@@ -326,8 +326,8 @@ async def test_the_public_routes_give_the_table_and_a_banks_block(app):  # noqa:
         zc = (await out.get("/api/kpi-registry/company/ZZCBANK")).json()["company"]["kpis"]["gnpa"][0]
         assert zc["value"] is None and zc["reason"] == "no_document"
         rd = (await out.get("/api/kpi-registry/readers")).json()["readers"]             # what the rule readers read and dropped, counts only
-        assert rd["bank-results-2"]["files"] == {"ok": 1, "none": 1} and rd["bank-results-2"]["values"]["rows"] == 15
-        assert rd["insurance-results-2"]["values"]["rows"] == 0
+        assert rd[BR.READER]["files"] == {"ok": 1, "none": 1} and rd[BR.READER]["values"]["rows"] == 15
+        assert rd[__import__("finlit.kpireg.insurance_results", fromlist=["READER"]).READER]["values"]["rows"] == 0
         assert (await out.get("/api/kpi-registry/industry/realty")).status_code == 404
         assert (await out.get("/api/kpi-registry/company/bad%20sym")).status_code == 400
         assert (await out.get("/api/kpi-registry/company/RELIANCE")).json()["industry"] is None
