@@ -81,6 +81,8 @@ class Model:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = int(os.environ.get("SENTIMENT_THREADS", "1"))
         opts.inter_op_num_threads = 1
+        from .ortopts import apply as _ort_apply
+        _ort_apply(opts)                    # the memory arena off (finlit/ortopts.py, 22 Dec 2026)
         self._s = ort.InferenceSession(str(folder / "model.onnx"), opts, providers=["CPUExecutionProvider"])
         self._t = Tokenizer.from_file(str(folder / "tokenizer.json"))
         self._t.enable_truncation(MAX_TOKENS)

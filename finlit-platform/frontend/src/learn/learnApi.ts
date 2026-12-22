@@ -8,6 +8,7 @@ import type { Changed } from "./WhatChanged";
 import type { ReportChart } from "./ReportCharts";
 import { useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet, apiSend } from "../lib/api";
+import { quickDelay, quickRetry } from "../lib/retryRules";
 import { openAiWith } from "../components/assistantEvents";
 
 export type PulseState = { code: string; word: string; date?: string | null; source?: string };
@@ -79,7 +80,7 @@ export function useLearnHub() {
 
 export function useLearnDoc(path: string, view: "quick" | "full") {
   return useQuery<DocAnswer>({ queryKey: ["learn", "doc", path, view], queryFn: () => apiGet<DocAnswer>(`/api/learn/doc?path=${encodeURIComponent(path)}&view=${view}`),
-    staleTime: 30_000, retry: (n, e) => !notFound(e) && n < 1 });
+    staleTime: 30_000, retry: quickRetry(1), retryDelay: quickDelay });
 }
 
 export function useLearnSearch(q: string, on = true) {
