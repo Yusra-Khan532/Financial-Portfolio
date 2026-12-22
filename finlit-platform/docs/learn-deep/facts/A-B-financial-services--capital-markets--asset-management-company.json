@@ -1,0 +1,2511 @@
+{
+ "doc_id": "A-B-financial-services--capital-markets--asset-management-company",
+ "industry": "Capital Markets",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T10:14:16+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Asset Management Company",
+  "column": "basic_industry",
+  "value": "Asset Management Company",
+  "industry": "Capital Markets",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-financial-services--capital-markets--asset-management-company",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "kotak_amc",
+    "name": "Kotak Mahindra Asset Management Company Limited",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Kotak Mahindra Bank Limited (listed)",
+    "what": "The fund house of the Kotak group, managing Kotak Mahindra Mutual Fund's schemes.",
+    "aliases": [
+     "Kotak Mahindra AMC",
+     "Kotak Mutual Fund",
+     "Kotak Mahindra Mutual Fund"
+    ],
+    "site": null
+   },
+   {
+    "key": "axis_amc",
+    "name": "Axis Asset Management Company Limited",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Axis Bank Limited (listed)",
+    "what": "The fund house of the Axis group, managing Axis Mutual Fund's schemes.",
+    "aliases": [
+     "Axis AMC",
+     "Axis Mutual Fund"
+    ],
+    "site": null
+   },
+   {
+    "key": "dsp_mf",
+    "name": "DSP Mutual Fund",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private-sector mutual fund registered with SEBI (as DSP MF), whose asset management company runs its schemes; it is not listed.",
+    "aliases": [
+     "DSP"
+    ],
+    "site": null
+   },
+   {
+    "key": "mirae_mf",
+    "name": "Mirae Asset Mutual Fund",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; it is not listed.",
+    "aliases": [
+     "Mirae Asset"
+    ],
+    "site": null
+   },
+   {
+    "key": "tata_mf",
+    "name": "Tata Mutual Fund",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; it is not listed.",
+    "aliases": [],
+    "site": null
+   },
+   {
+    "key": "bandhan_mf",
+    "name": "Bandhan Mutual Fund",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; it is not listed.",
+    "aliases": [],
+    "site": null
+   },
+   {
+    "key": "edelweiss_mf",
+    "name": "Edelweiss Mutual Fund",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private-sector mutual fund registered with SEBI (as Edelweiss MF), whose asset management company runs its schemes; it is not the listed Eaaa India Alternatives.",
+    "aliases": [],
+    "site": null
+   },
+   {
+    "key": "ppfas_mf",
+    "name": "PPFAS Mutual Fund",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; it is not listed.",
+    "aliases": [
+     "PPFAS"
+    ],
+    "site": null
+   },
+   {
+    "key": "invesco_mf",
+    "name": "Invesco Mutual Fund",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; it is not listed.",
+    "aliases": [],
+    "site": null
+   },
+   {
+    "key": "motilal_mf",
+    "name": "Motilal Oswal Mutual Fund",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private-sector mutual fund registered with SEBI, whose asset management company runs its schemes; the asset management company is not itself listed.",
+    "aliases": [],
+    "site": null
+   },
+   {
+    "key": "hsbc_mf",
+    "name": "HSBC Mutual Fund",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private-sector mutual fund registered with SEBI (as HSBC MF), whose asset management company runs its schemes; it is not listed.",
+    "aliases": [],
+    "site": null
+   },
+   {
+    "key": "franklin_mf",
+    "name": "Franklin Templeton Mutual Fund",
+    "cin": null,
+    "basic_industry": "Asset Management Company",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A private-sector mutual fund registered with SEBI (as Franklin Templeton MF), whose asset management company runs its schemes; it is not listed.",
+    "aliases": [
+     "Franklin Templeton"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "kotak_amc",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹6,14,116 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 61411571.36,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Kotak Mahindra Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 61411571.36"
+   },
+   {
+    "company": "axis_amc",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹3,82,966 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 38296601.46,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Axis Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 38296601.46"
+   },
+   {
+    "company": "dsp_mf",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹2,44,022 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 24402214.6,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "DSP Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 24402214.60"
+   },
+   {
+    "company": "mirae_mf",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹2,37,421 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 23742084.61,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Mirae Asset Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 23742084.61"
+   },
+   {
+    "company": "tata_mf",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹2,36,199 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 23619887.9,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Tata Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 23619887.90"
+   },
+   {
+    "company": "bandhan_mf",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹2,17,749 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 21774866.37,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Bandhan Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 21774866.37"
+   },
+   {
+    "company": "edelweiss_mf",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,77,099 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 17709870.45,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Edelweiss Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 17709870.45"
+   },
+   {
+    "company": "ppfas_mf",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,69,069 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 16906904.7,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "PPFAS Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 16906904.70"
+   },
+   {
+    "company": "invesco_mf",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,64,687 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 16468657.27,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Invesco Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 16468657.27"
+   },
+   {
+    "company": "motilal_mf",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,58,858 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 15885758.15,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Motilal Oswal Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 15885758.15"
+   },
+   {
+    "company": "hsbc_mf",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,56,995 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 15699518.11,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "HSBC Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 15699518.11"
+   },
+   {
+    "company": "franklin_mf",
+    "measure": "average_aum",
+    "label": "Average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,32,776 crore)",
+    "period": "Jul–Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 13277554.84,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Franklin Templeton Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 13277554.84"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "average_aum",
+    "label": "SBI Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹13,09,607 crore)",
+    "period": "Jul–Sep 2026",
+    "value": 130960740.57,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "SBI Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 130960740.57",
+    "symbol": "SBIFUNDS"
+   },
+   {
+    "measure": "average_aum",
+    "label": "ICICI Prudential Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹11,55,871 crore)",
+    "period": "Jul–Sep 2026",
+    "value": 115587056.25,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "ICICI Prudential Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 115587056.25",
+    "symbol": "ICICIAMC"
+   },
+   {
+    "measure": "average_aum",
+    "label": "HDFC Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹9,69,076 crore)",
+    "period": "Jul–Sep 2026",
+    "value": 96907595.42,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "HDFC Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 96907595.42",
+    "symbol": "HDFCAMC"
+   },
+   {
+    "measure": "average_aum",
+    "label": "Nippon India Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹7,87,053 crore)",
+    "period": "Jul–Sep 2026",
+    "value": 78705299.31,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Nippon India Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 78705299.31",
+    "symbol": "NAM-INDIA"
+   },
+   {
+    "measure": "average_aum",
+    "label": "Aditya Birla Sun Life Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹4,41,787 crore)",
+    "period": "Jul–Sep 2026",
+    "value": 44178697.09,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Aditya Birla Sun Life Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 44178697.09",
+    "symbol": "ABSLAMC"
+   },
+   {
+    "measure": "average_aum",
+    "label": "UTI Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹4,02,337 crore)",
+    "period": "Jul–Sep 2026",
+    "value": 40233695.53,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "UTI Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 40233695.53",
+    "symbol": "UTIAMC"
+   },
+   {
+    "measure": "average_aum",
+    "label": "Canara Robeco Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,24,404 crore)",
+    "period": "Jul–Sep 2026",
+    "value": 12440413.58,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Canara Robeco Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 12440413.58",
+    "symbol": "CRAMC"
+   },
+   {
+    "measure": "average_aum",
+    "label": "Shriram Mutual Fund: average assets under management excluding fund of funds, Jul–Sep 2026 (₹1,171 crore)",
+    "period": "Jul–Sep 2026",
+    "value": 117090.61,
+    "unit": "rupees lakh",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/rssNAV.aspx?fwise=y",
+    "page": null,
+    "quote": "Shriram Mutual Fund | AAUM for the quarter | July - September 2026 | Average AUM Excluding Fund of Funds(Rs. in Lacs) | 117090.61",
+    "symbol": "531359"
+   },
+   {
+    "measure": "aum_industry",
+    "label": "Mutual fund industry net assets under management, 30 Nov 2026 (₹88,88,835 crore; ₹88.89 lakh crore)",
+    "period": "30 Nov 2026",
+    "value": 8888835.32,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Grand Total 2,028 28,95,98,432 15,17,047.88 15,21,226.59 -4,178.72 88,88,835.32 88,82,514.22 10.00 -"
+   },
+   {
+    "measure": "schemes",
+    "label": "Mutual fund schemes, 30 Nov 2026",
+    "period": "30 Nov 2026",
+    "value": 2028,
+    "unit": "schemes",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Grand Total 2,028 28,95,98,432 15,17,047.88 15,21,226.59 -4,178.72 88,88,835.32 88,82,514.22 10.00 -"
+   },
+   {
+    "measure": "folios",
+    "label": "Mutual fund folios, 30 Nov 2026 (28.96 crore)",
+    "period": "30 Nov 2026",
+    "value": 289598432,
+    "unit": "folios",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Grand Total 2,028 28,95,98,432 15,17,047.88 15,21,226.59 -4,178.72 88,88,835.32 88,82,514.22 10.00 -"
+   },
+   {
+    "measure": "net_flow_industry",
+    "label": "Net outflow from all mutual fund schemes, Nov 2026 (₹4,179 crore)",
+    "period": "Nov 2026",
+    "value": -4178.72,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Grand Total 2,028 28,95,98,432 15,17,047.88 15,21,226.59 -4,178.72 88,88,835.32 88,82,514.22 10.00 -"
+   },
+   {
+    "measure": "aaum_industry_month",
+    "label": "Average net assets under management, all schemes, Nov 2026 (₹88,82,514 crore)",
+    "period": "Nov 2026",
+    "value": 8882514.22,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Grand Total 2,028 28,95,98,432 15,17,047.88 15,21,226.59 -4,178.72 88,88,835.32 88,82,514.22 10.00 -"
+   },
+   {
+    "measure": "equity_aum",
+    "label": "Equity schemes' net assets, 30 Nov 2026 (₹40,95,414 crore; ₹40.95 lakh crore)",
+    "period": "30 Nov 2026",
+    "value": 4095413.8,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - II 586 19,26,66,188 56,085.26 49,156.00 6,929.26 40,95,413.80 39,74,571.64 - -"
+   },
+   {
+    "measure": "equity_net_inflow",
+    "label": "Equity schemes' net inflow, Nov 2026 (₹6,929 crore)",
+    "period": "Nov 2026",
+    "value": 6929.26,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - II 586 19,26,66,188 56,085.26 49,156.00 6,929.26 40,95,413.80 39,74,571.64 - -"
+   },
+   {
+    "measure": "equity_folios",
+    "label": "Equity scheme folios, 30 Nov 2026 (19.27 crore)",
+    "period": "30 Nov 2026",
+    "value": 192666188,
+    "unit": "folios",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - II 586 19,26,66,188 56,085.26 49,156.00 6,929.26 40,95,413.80 39,74,571.64 - -"
+   },
+   {
+    "measure": "debt_aum",
+    "label": "Debt schemes' net assets, 30 Nov 2026 (₹18,64,616 crore; ₹18.65 lakh crore)",
+    "period": "30 Nov 2026",
+    "value": 1864615.58,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - I 344 1,02,03,690 13,73,335.79 14,02,003.03 -28,667.24 18,64,615.58 19,44,896.73 7.00 -"
+   },
+   {
+    "measure": "debt_net_flow",
+    "label": "Debt schemes' net outflow, Nov 2026 (₹28,667 crore)",
+    "period": "Nov 2026",
+    "value": -28667.24,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - I 344 1,02,03,690 13,73,335.79 14,02,003.03 -28,667.24 18,64,615.58 19,44,896.73 7.00 -"
+   },
+   {
+    "measure": "hybrid_aum",
+    "label": "Hybrid schemes' net assets, 30 Nov 2026 (₹12,16,555 crore; ₹12.17 lakh crore)",
+    "period": "30 Nov 2026",
+    "value": 1216554.64,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - III 192 2,30,40,171 37,902.99 35,119.56 2,783.43 12,16,554.64 12,84,751.09 3.00 -"
+   },
+   {
+    "measure": "hybrid_net_inflow",
+    "label": "Hybrid schemes' net inflow, Nov 2026 (₹2,783 crore)",
+    "period": "Nov 2026",
+    "value": 2783.43,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - III 192 2,30,40,171 37,902.99 35,119.56 2,783.43 12,16,554.64 12,84,751.09 3.00 -"
+   },
+   {
+    "measure": "index_aum",
+    "label": "Index funds' net assets, 30 Nov 2026 (₹3,47,382 crore; ₹3.47 lakh crore)",
+    "period": "30 Nov 2026",
+    "value": 347382.28,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - VI 388 1,60,49,863 8,235.84 10,036.94 -1,801.11 3,47,382.28 3,40,560.44 - -"
+   },
+   {
+    "measure": "index_net_flow",
+    "label": "Index funds' net outflow, Nov 2026 (₹1,801 crore)",
+    "period": "Nov 2026",
+    "value": -1801.11,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - VI 388 1,60,49,863 8,235.84 10,036.94 -1,801.11 3,47,382.28 3,40,560.44 - -"
+   },
+   {
+    "measure": "etf_aum",
+    "label": "ETFs' net assets, 30 Nov 2026 (₹12,47,975 crore; ₹12.48 lakh crore)",
+    "period": "30 Nov 2026",
+    "value": 1247974.75,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - VII 374 4,10,65,984 39,500.89 23,014.64 16,486.25 12,47,974.75 12,21,202.99 - -"
+   },
+   {
+    "measure": "etf_net_inflow",
+    "label": "ETFs' net inflow, Nov 2026 (₹16,486 crore)",
+    "period": "Nov 2026",
+    "value": 16486.25,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - VII 374 4,10,65,984 39,500.89 23,014.64 16,486.25 12,47,974.75 12,21,202.99 - -"
+   },
+   {
+    "measure": "gold_etf_inflow",
+    "label": "Gold ETFs' net inflow, Nov 2026 (₹9,077 crore)",
+    "period": "Nov 2026",
+    "value": 9076.77,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "iv Gold ETF 26 1,33,37,265 10,679.73 1,602.96 9,076.77 1,69,192.53 1,75,140.05 - -"
+   },
+   {
+    "measure": "silver_etf_inflow",
+    "label": "Silver ETFs' net inflow, Nov 2026 (₹9,278 crore)",
+    "period": "Nov 2026",
+    "value": 9278.28,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "v Silver ETF 20 56,26,889 11,524.59 2,246.31 9,278.28 67,353.63 68,739.00 - -"
+   },
+   {
+    "measure": "liquid_aum",
+    "label": "Liquid funds' net assets, 30 Nov 2026 (₹7,27,980 crore)",
+    "period": "30 Nov 2026",
+    "value": 727980.1,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "ii Liquid Fund 44 45,22,059 5,02,139.95 4,78,195.09 23,944.85 7,27,980.10 7,60,456.41 - -"
+   },
+   {
+    "measure": "flexi_inflow",
+    "label": "Flexi cap funds' net inflow, Nov 2026 (₹3,122 crore)",
+    "period": "Nov 2026",
+    "value": 3122.01,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "vi Flexi Cap Fund 47 2,53,58,229 9,904.63 6,782.61 3,122.01 6,59,069.18 6,35,654.59 - -"
+   },
+   {
+    "measure": "smallcap_inflow",
+    "label": "Small cap funds' net inflow, Nov 2026 (₹5,258 crore)",
+    "period": "Nov 2026",
+    "value": 5258.29,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amnov2026repo.pdf",
+    "page": 1,
+    "quote": "v Small Cap Fund 37 3,09,14,431 9,726.88 4,468.60 5,258.29 4,76,963.63 4,66,872.15 - -"
+   },
+   {
+    "measure": "aum_industry_prev",
+    "label": "Mutual fund industry net assets under management, 31 Oct 2026 (₹83,38,858 crore)",
+    "period": "31 Oct 2026",
+    "value": 8338858.06,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amoct2026repo.pdf",
+    "page": 1,
+    "quote": "Grand Total 2,015 28,78,11,511 15,68,132.38 13,94,303.39 1,73,828.98 83,38,858.06 85,17,504.70 10.00 -"
+   },
+   {
+    "measure": "net_flow_industry_prev",
+    "label": "Net inflow into all mutual fund schemes, Oct 2026 (₹1,73,829 crore)",
+    "period": "Oct 2026",
+    "value": 173828.98,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amoct2026repo.pdf",
+    "page": 1,
+    "quote": "Grand Total 2,015 28,78,11,511 15,68,132.38 13,94,303.39 1,73,828.98 83,38,858.06 85,17,504.70 10.00 -"
+   },
+   {
+    "measure": "equity_aum_prev",
+    "label": "Equity schemes' net assets, 31 Oct 2026 (₹37,14,550 crore)",
+    "period": "31 Oct 2026",
+    "value": 3714550.45,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amoct2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - II 584 19,19,37,225 65,581.36 32,587.72 32,993.64 37,14,550.45 37,27,920.82 - -"
+   },
+   {
+    "measure": "equity_net_inflow_prev",
+    "label": "Equity schemes' net inflow, Oct 2026 (₹32,994 crore)",
+    "period": "Oct 2026",
+    "value": 32993.64,
+    "unit": "₹ crore",
+    "source_kind": "industry_body",
+    "link": "https://portal.amfiindia.com/spages/amoct2026repo.pdf",
+    "page": 1,
+    "quote": "Sub Total - II 584 19,19,37,225 65,581.36 32,587.72 32,993.64 37,14,550.45 37,27,920.82 - -"
+   },
+   {
+    "measure": "amcs_registered",
+    "label": "Asset management companies (mutual funds) registered with SEBI, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "value": 54,
+    "unit": "companies",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 112,
+    "quote": "the number of Asset Management Companies (AMCs) registered with SEBI increased to 54, an increase of eight from the previous year (Table 5.1). Out of these 54 entities, five belong to the public sector."
+   },
+   {
+    "measure": "amcs_private",
+    "label": "Private-sector mutual funds registered with SEBI, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "value": 49,
+    "unit": "companies",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 112,
+    "quote": "Private Sector 41 49"
+   },
+   {
+    "measure": "amcs_registered_prev",
+    "label": "Mutual funds registered with SEBI, 31 Mar 2025",
+    "period": "31 Mar 2025",
+    "value": 46,
+    "unit": "companies",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 112,
+    "quote": "Total 46 54"
+   },
+   {
+    "measure": "aum_mar26",
+    "label": "Mutual fund AUM, March 2026 (₹73.7 lakh crore)",
+    "period": "31 Mar 2026",
+    "value": 73.7,
+    "unit": "₹ lakh crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 113,
+    "quote": "By the end of 2025-26, total AUM of mutual funds grew by 12.2 per cent to ₹73.7 lakh crore."
+   },
+   {
+    "measure": "aum_growth_fy26",
+    "label": "Mutual fund AUM growth, FY26",
+    "period": "FY26",
+    "value": 12.2,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 113,
+    "quote": "By the end of 2025-26, total AUM of mutual funds grew by 12.2 per cent to ₹73.7 lakh crore."
+   },
+   {
+    "measure": "aum_mar21",
+    "label": "Mutual fund AUM, March 2021 (₹31.43 lakh crore)",
+    "period": "31 Mar 2021",
+    "value": 31.43,
+    "unit": "₹ lakh crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 109,
+    "quote": "total mutual fund AUM more than doubled from ₹31.43 lakh crore in March 2021 to ₹73.7 lakh crore by March 2026."
+   },
+   {
+    "measure": "net_inflow_fy26",
+    "label": "Mutual fund net inflows, FY26 (₹7,36,021 crore)",
+    "period": "FY26",
+    "value": 736021,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 113,
+    "quote": "2025-26 6,37,601 -518 -42 6,37,041 1,01,048 -2,068 - 98,980 7,36,021"
+   },
+   {
+    "measure": "net_inflow_fy25",
+    "label": "Mutual fund net inflows, FY25 (₹8,15,115 crore)",
+    "period": "FY25",
+    "value": 815115,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 113,
+    "quote": "Net Inflows/Outflows 2024-25 7,21,188 -1,617 -444 7,19,127 96,891 -902 - 95,989 8,15,115"
+   },
+   {
+    "measure": "public_share_mobilisation",
+    "label": "Public sector's share of mutual fund resource mobilisation, FY26",
+    "period": "FY26",
+    "value": 22.9,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 112,
+    "quote": "In 2025-26, the public sector's share in mutual fund resource mobilization rose marginally to 22.9 per cent from 21.5 per cent the previous year."
+   },
+   {
+    "measure": "equity_net_inflow_fy26",
+    "label": "Growth/equity-oriented schemes' net inflow, FY26 (₹3,46,536 crore)",
+    "period": "FY26",
+    "value": 346536,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 114,
+    "quote": "568 18,27,31,153 7,81,385 4,34,849 3,46,536 31,97,698"
+   },
+   {
+    "measure": "passive_inflow_fy26",
+    "label": "Net inflows into passive schemes, FY26 (₹2.1 lakh crore)",
+    "period": "FY26",
+    "value": 2.1,
+    "unit": "₹ lakh crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 113,
+    "quote": "Overall net inflows into passive schemes (including index funds, ETFs, and overseas fund of funds) climbed to ₹2.1 lakh crore, from ₹1.4 lakh crore in 2024-25."
+   },
+   {
+    "measure": "unique_investors",
+    "label": "Unique mutual fund investors, FY26 (6.1 crore)",
+    "period": "FY26",
+    "value": 61405970,
+    "unit": "investors",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 116,
+    "quote": "2025-26 1,33,72,677 1,41,55,550 3,38,77,743 6,14,05,970"
+   },
+   {
+    "measure": "sip_accounts",
+    "label": "Contributing SIP accounts, FY26 (10.45 crore)",
+    "period": "FY26",
+    "value": 1045,
+    "unit": "lakh accounts",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 117,
+    "quote": "2025-26 1,045 15,10,943 3,49,589 1,96,957 16,413"
+   },
+   {
+    "measure": "sip_aum",
+    "label": "AUM through SIPs, FY26 (₹15,10,943 crore)",
+    "period": "FY26",
+    "value": 1510943,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 117,
+    "quote": "2025-26 1,045 15,10,943 3,49,589 1,96,957 16,413"
+   },
+   {
+    "measure": "sip_gross_fy26",
+    "label": "Gross inflows through SIPs, FY26 (₹3,49,589 crore)",
+    "period": "FY26",
+    "value": 349589,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 117,
+    "quote": "2025-26 1,045 15,10,943 3,49,589 1,96,957 16,413"
+   },
+   {
+    "measure": "sip_monthly_net",
+    "label": "Average net monthly SIP inflow, FY26 (₹16,413 crore)",
+    "period": "FY26",
+    "value": 16413,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 117,
+    "quote": "2025-26 1,045 15,10,943 3,49,589 1,96,957 16,413"
+   },
+   {
+    "measure": "sip_monthly_net_prev",
+    "label": "Average net monthly SIP inflow, FY25 (₹13,052 crore)",
+    "period": "FY25",
+    "value": 13052,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 117,
+    "quote": "2024-25 1,005 13,35,188 2,89,352 1,56,621 13,052"
+   },
+   {
+    "measure": "individual_aum_share",
+    "label": "Individuals' share of mutual fund net assets, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "value": 58.3,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 116,
+    "quote": "2025-26 26,75,31,378 97.7 42,96,350 58.3"
+   },
+   {
+    "measure": "corporate_aum_share",
+    "label": "Corporates' and institutions' share of mutual fund net assets, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "value": 37.8,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 116,
+    "quote": "2025-26 16,91,689 0.6 27,85,614 37.8"
+   },
+   {
+    "measure": "distributors",
+    "label": "Mutual fund distributors registered with AMFI, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "value": 198873,
+    "unit": "distributors",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 118,
+    "quote": "The number of registered mutual fund distributors grew from 1,78,289 as of March 31, 2025, to 1,98,873 by March 31, 2026"
+   },
+   {
+    "measure": "exit_load_cap",
+    "label": "Maximum exit load after SEBI's change",
+    "period": "FY26",
+    "value": 3,
+    "unit": "%",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 109,
+    "quote": "The maximum permissible exit load that can be charged on mutual fund schemes has been reduced from 5 per cent to 3 per cent"
+   },
+   {
+    "measure": "aifs_registered",
+    "label": "Alternative investment funds registered, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "value": 1829,
+    "unit": "funds",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 121,
+    "quote": "the total number of registered AIFs rose to 1,829, up from 1,526 the previous year"
+   },
+   {
+    "measure": "aif_investments",
+    "label": "AIFs' cumulative investments made, 31 Mar 2026 (₹6,76,365 crore)",
+    "period": "31 Mar 2026",
+    "value": 676365,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 121,
+    "quote": "the AIFs total AUM, representing cumulative net investments, reached ₹6,76,365 crore"
+   },
+   {
+    "measure": "aif_commitments",
+    "label": "AIFs' commitments raised, 31 Mar 2026 (₹16,94,262 crore)",
+    "period": "31 Mar 2026",
+    "value": 1694262,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 121,
+    "quote": "total commitments rose 25.6 per cent to ₹16,94,262 crore, up from ₹13,49,051 crore in the previous year"
+   },
+   {
+    "measure": "pms_registered",
+    "label": "Portfolio managers registered, 31 Mar 2026",
+    "period": "31 Mar 2026",
+    "value": 504,
+    "unit": "managers",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 123,
+    "quote": "the total number of registered portfolio managers from 472 in 2024-25 to 504 in 2025-26"
+   },
+   {
+    "measure": "pms_aum",
+    "label": "Portfolio managers' AUM, FY26 (₹41,41,718 crore; ₹41.4 lakh crore)",
+    "period": "FY26",
+    "value": 4141718,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 123,
+    "quote": "2025-26 2,06,124 7,375 984 1,229 2,15,712 30,09,935 5,00,299 3,19,639 3,05,562 6,283 41,41,718"
+   },
+   {
+    "measure": "gold_etf_inflow_fy26",
+    "label": "Net inflows into gold ETFs, FY26 (₹68,868 crore)",
+    "period": "FY26",
+    "value": 68868,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 113,
+    "quote": "Notably, net inflows into gold ETFs surged 4.6 times to ₹68,868 crore, driven by rising gold prices, inflation concerns, and heightened geopolitical risks."
+   },
+   {
+    "measure": "index_funds_registered",
+    "label": "Index funds registered, FY26",
+    "period": "FY26",
+    "value": 360,
+    "unit": "funds",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 113,
+    "quote": "number of registered index funds rose to 360 from 309 in the previous year, while gold and other ETFs increased to 328 from 252."
+   },
+   {
+    "measure": "etfs_registered",
+    "label": "Gold and other ETFs, FY26",
+    "period": "FY26",
+    "value": 328,
+    "unit": "funds",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 113,
+    "quote": "number of registered index funds rose to 360 from 309 in the previous year, while gold and other ETFs increased to 328 from 252."
+   },
+   {
+    "measure": "schemes_negative",
+    "label": "Mutual fund schemes with negative annual returns, FY26",
+    "period": "FY26",
+    "value": 731,
+    "unit": "schemes",
+    "source_kind": "regulator_table",
+    "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/SEBI%20ANNUAL%20REPORT%202025_26.pdf",
+    "page": 115,
+    "quote": "The number of schemes posting negative returns surged from 243 in 2024-25 to 731 in 2025-26"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 11,
+  "companies_100cr_plus": 11,
+  "total_value_cr": 487415,
+  "total_value_text": "4,87,415",
+  "top5_share_pct": 94.0,
+  "top10_share_pct": 99.9,
+  "median_pe": 37.5,
+  "median_pb": 6.7,
+  "median_roe": 23.3,
+  "median_roce": 29.6,
+  "median_operating_margin": 61.8,
+  "median_sales_cagr": 22.8,
+  "median_profit_cagr": 22.4,
+  "median_return_1y": -1.6,
+  "median_dividend_yield": 2.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 38.6,
+  "with_pe_ttm": 5,
+  "rose_1y": 2,
+  "fell_1y": 5,
+  "with_return_1y": 7,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 10,
+  "pe_stored_differs": [
+   {
+    "symbol": "ABSLAMC",
+    "pe_stored": 26.24,
+    "pe_ttm": 25.59,
+    "differs_pct": 2.5
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 4,
+   "revenue": [
+    2565.4,
+    2775.6,
+    2638.7,
+    2913.1,
+    2864.4
+   ],
+   "net_profit": [
+    1417.3,
+    1563.8,
+    1127.8,
+    1944.2,
+    1426.4
+   ],
+   "revenue_text": [
+    "2,565",
+    "2,776",
+    "2,639",
+    "2,913",
+    "2,864"
+   ],
+   "net_profit_text": [
+    "1,417",
+    "1,564",
+    "1,128",
+    "1,944",
+    "1,426"
+   ],
+   "revenue_yoy_pct": 11.7,
+   "revenue_qoq_pct": -1.7,
+   "net_profit_yoy_pct": 0.6,
+   "net_profit_qoq_pct": -26.6,
+   "op_margin_pct": [
+    65.9,
+    69.8,
+    60.9,
+    68.6,
+    67.3
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "ICICIAMC",
+   "isin": "INE346A01027",
+   "name": "ICICI Prudential Asset Management Company Ltd",
+   "market_cap": 142440.36,
+   "pe": 39.92,
+   "pb": 26.41,
+   "roe": 79.07,
+   "roce": 91.29,
+   "dividend_yield": 1.99,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 26.65,
+   "profit_cagr": 29.58,
+   "operating_margin": 73.73,
+   "return_1y": null,
+   "ret_3m": -10.13,
+   "ret_6m": -16.02,
+   "pct_from_high": 20.17,
+   "sector": "Financial Services",
+   "market_cap_text": "1,42,440",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Asset Management Company",
+   "ttm_net_profit": 3534.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.3,
+   "pe_stored_vs_ttm_pct": -0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 29.2
+  },
+  {
+   "symbol": "HDFCAMC",
+   "isin": "INE127D01025",
+   "name": "HDFC Asset Management Company Ltd",
+   "market_cap": 114955.2,
+   "pe": 38.93,
+   "pb": 13.45,
+   "roe": 34.56,
+   "roce": 42.18,
+   "dividend_yield": 2.02,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 23.91,
+   "profit_cagr": 26.16,
+   "operating_margin": 80.13,
+   "return_1y": -1.61,
+   "ret_3m": 10.48,
+   "ret_6m": -1.8,
+   "pct_from_high": 7.65,
+   "sector": "Asset Management Company",
+   "market_cap_text": "1,14,955",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Asset Management Company",
+   "ttm_net_profit": 2977.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.6,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 23.6
+  },
+  {
+   "symbol": "SBIFUNDS",
+   "isin": "INE640G01020",
+   "name": "SBI Funds Management Ltd",
+   "market_cap": 110589.55,
+   "pe": 36.05,
+   "pb": 18.55,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 27.73,
+   "profit_cagr": 21.65,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -1.59,
+   "ret_6m": null,
+   "pct_from_high": 13.13,
+   "sector": "Financial Services",
+   "market_cap_text": "1,10,590",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Asset Management Company",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 22.7
+  },
+  {
+   "symbol": "NAM-INDIA",
+   "isin": "INE298J01013",
+   "name": "Nippon Life India Asset Management Ltd",
+   "market_cap": 64705.06,
+   "pe": 39.69,
+   "pb": 13.44,
+   "roe": 33.89,
+   "roce": 40.13,
+   "dividend_yield": 2.17,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 20.59,
+   "profit_cagr": 17.59,
+   "operating_margin": 68.18,
+   "return_1y": 22.31,
+   "ret_3m": -14.83,
+   "ret_6m": -2.73,
+   "pct_from_high": 20.33,
+   "sector": "Asset Management Company",
+   "market_cap_text": "64,705",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Asset Management Company",
+   "ttm_net_profit": 1616.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.02,
+   "pe_stored_vs_ttm_pct": -0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 13.3
+  },
+  {
+   "symbol": "ABSLAMC",
+   "isin": "INE404A01024",
+   "name": "Aditya Birla Sun Life AMC Ltd",
+   "market_cap": 25255.18,
+   "pe": 26.24,
+   "pb": 6.67,
+   "roe": 25.43,
+   "roce": 30.9,
+   "dividend_yield": 2.93,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 9.3,
+   "profit_cagr": 9.72,
+   "operating_margin": 60.18,
+   "return_1y": 20.8,
+   "ret_3m": -19.33,
+   "ret_6m": -16.21,
+   "pct_from_high": 28.72,
+   "sector": "Asset Management Company",
+   "market_cap_text": "25,255",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Asset Management Company",
+   "ttm_net_profit": 987.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 25.59,
+   "pe_stored_vs_ttm_pct": 2.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 5.2
+  },
+  {
+   "symbol": "EDELALTS",
+   "isin": "INE528L01027",
+   "name": "Eaaa India Alternatives Ltd",
+   "market_cap": 12045.27,
+   "pe": 45.42,
+   "pb": 11.2,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 47.81,
+   "profit_cagr": 23.05,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 12.8,
+   "sector": "Financial Services",
+   "market_cap_text": "12,045",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Asset Management Company",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "UTIAMC",
+   "isin": "INE094J01016",
+   "name": "UTI Asset Management Company Ltd",
+   "market_cap": 10540.3,
+   "pe": 21.7,
+   "pb": 2.36,
+   "roe": 10.89,
+   "roce": 14.75,
+   "dividend_yield": 4.88,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 7.76,
+   "profit_cagr": -3.94,
+   "operating_margin": 43.05,
+   "return_1y": -28.02,
+   "ret_3m": -8.38,
+   "ret_6m": -14.41,
+   "pct_from_high": 29.79,
+   "sector": "Asset Management Company",
+   "market_cap_text": "10,540",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Asset Management Company",
+   "ttm_net_profit": 480.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.94,
+   "pe_stored_vs_ttm_pct": -1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.2
+  },
+  {
+   "symbol": "CRAMC",
+   "isin": "INE218I01013",
+   "name": "Canara Robeco Asset Management Company Ltd",
+   "market_cap": 4393.55,
+   "pe": 24.41,
+   "pb": 5.14,
+   "roe": 21.08,
+   "roce": 28.37,
+   "dividend_yield": 2.73,
+   "debt_to_equity": 0.0,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 63.32,
+   "return_1y": -23.65,
+   "ret_3m": -10.45,
+   "ret_6m": -11.07,
+   "pct_from_high": 32.08,
+   "sector": "Financial Services",
+   "market_cap_text": "4,394",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Asset Management Company",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "GAJA",
+   "isin": "INE18UN01038",
+   "name": "Gaja Alternative Asset Management Ltd",
+   "market_cap": 1777.43,
+   "pe": 21.69,
+   "pb": 2.9,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.99,
+   "debt_to_equity": null,
+   "sales_cagr": 34.41,
+   "profit_cagr": 25.71,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -17.53,
+   "ret_6m": null,
+   "pct_from_high": 34.13,
+   "sector": "Financial Services",
+   "market_cap_text": "1,777",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Asset Management Company",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "531359",
+   "isin": "INE777G01012",
+   "name": "Shriram Asset Management Coltd",
+   "market_cap": 462.7,
+   "pe": null,
+   "pb": 3.31,
+   "roe": -21.3,
+   "roce": -20.42,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 21.63,
+   "profit_cagr": 110.22,
+   "operating_margin": -231.75,
+   "return_1y": -34.39,
+   "ret_3m": -2.96,
+   "ret_6m": -7.3,
+   "pct_from_high": 43.63,
+   "sector": "Financial Services",
+   "market_cap_text": "463",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Asset Management Company",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "IVC",
+   "isin": "INE050B01023",
+   "name": "IL&FS Investment Managers Ltd",
+   "market_cap": 250.28,
+   "pe": 44.28,
+   "pb": 1.43,
+   "roe": 3.18,
+   "roce": 6.45,
+   "dividend_yield": 8.78,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 3.54,
+   "profit_cagr": -13.25,
+   "operating_margin": 15.07,
+   "return_1y": -1.0,
+   "ret_3m": -12.62,
+   "ret_6m": -3.75,
+   "pct_from_high": 29.16,
+   "sector": "Asset Management Company",
+   "market_cap_text": "250",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Capital Markets",
+   "nse_industry": "Capital Markets",
+   "basic_industry": "Asset Management Company",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ICICIAMC",
+   "name": "ICICI Prudential Asset Management Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1514.7,
+    1517.0,
+    1564.2,
+    1673.8
+   ],
+   "operating_profit": [
+    1140.3,
+    1160.1,
+    1132.7,
+    1215.0
+   ],
+   "net_profit": [
+    917.1,
+    763.4,
+    964.6,
+    889.0
+   ],
+   "other_income": [
+    108.9,
+    -89.3,
+    180.8,
+    16.9
+   ],
+   "total_income": [
+    1623.6,
+    1427.7,
+    1745.0,
+    1690.7
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2837,
+    3758,
+    4683,
+    5765
+   ],
+   "net_profit_yearly": [
+    1516,
+    2050,
+    2651,
+    3298
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    4294
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    74.5
+   ],
+   "ttm_net_profit": 3534.1,
+   "pe_ttm": 40.3
+  },
+  {
+   "symbol": "HDFCAMC",
+   "name": "HDFC Asset Management Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1027.4,
+    1075.1,
+    1051.5,
+    1099.7,
+    1170.2
+   ],
+   "operating_profit": [
+    800.8,
+    876.4,
+    845.1,
+    850.4,
+    929.9
+   ],
+   "net_profit": [
+    718.4,
+    769.4,
+    622.7,
+    837.1,
+    748.7
+   ],
+   "other_income": [
+    96.2,
+    159.3,
+    11.6,
+    262.8,
+    71.3
+   ],
+   "total_income": [
+    1123.6,
+    1234.4,
+    1063.1,
+    1362.6,
+    1241.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.9,
+   "revenue_qoq_pct": 6.4,
+   "net_profit_yoy_pct": 4.2,
+   "op_margin_pct": [
+    77.9,
+    81.5,
+    80.4,
+    77.3,
+    79.5
+   ],
+   "revenue_text": [
+    "1,027",
+    "1,075",
+    "1,052",
+    "1,100",
+    "1,170"
+   ],
+   "net_profit_text": [
+    "718",
+    "769",
+    "623",
+    "837",
+    "749"
+   ],
+   "other_income_text": [
+    "96",
+    "159",
+    "12",
+    "263",
+    "71"
+   ],
+   "total_income_text": [
+    "1,124",
+    "1,234",
+    "1,063",
+    "1,363",
+    "1,241"
+   ],
+   "total_income_yoy_pct": 10.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2167,
+    2584,
+    3498,
+    4122
+   ],
+   "net_profit_yearly": [
+    1423,
+    1943,
+    2460,
+    2858
+   ],
+   "operating_profit_yearly": [
+    1617,
+    1957,
+    2792,
+    3295
+   ],
+   "op_margin_yearly_pct": [
+    74.6,
+    75.7,
+    79.8,
+    79.9
+   ],
+   "ttm_net_profit": 2977.94,
+   "pe_ttm": 38.6
+  },
+  {
+   "symbol": "SBIFUNDS",
+   "name": "SBI Funds Management Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1152.7,
+    1192.7
+   ],
+   "operating_profit": [
+    922.9,
+    912.7
+   ],
+   "net_profit": [
+    880.2,
+    701.2
+   ],
+   "other_income": [
+    237.2,
+    44.7
+   ],
+   "total_income": [
+    1389.9,
+    1237.4
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2691,
+    3598,
+    4389
+   ],
+   "net_profit_yearly": [
+    2073,
+    2540,
+    3067
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NAM-INDIA",
+   "name": "Nippon Life India Asset Management Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    658.1,
+    705.3,
+    738.7,
+    766.9,
+    795.8
+   ],
+   "operating_profit": [
+    429.5,
+    470.1,
+    507.1,
+    507.8,
+    537.5
+   ],
+   "net_profit": [
+    344.6,
+    403.9,
+    384.7,
+    503.7,
+    324.4
+   ],
+   "other_income": [
+    36.6,
+    75.3,
+    -33.5,
+    170.2,
+    23.1
+   ],
+   "total_income": [
+    694.7,
+    780.5,
+    705.2,
+    937.1,
+    818.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.9,
+   "revenue_qoq_pct": 3.8,
+   "net_profit_yoy_pct": -5.9,
+   "op_margin_pct": [
+    65.3,
+    66.7,
+    68.6,
+    66.2,
+    67.5
+   ],
+   "revenue_text": [
+    "658",
+    "705",
+    "739",
+    "767",
+    "796"
+   ],
+   "net_profit_text": [
+    "345",
+    "404",
+    "385",
+    "504",
+    "324"
+   ],
+   "other_income_text": [
+    "37",
+    "75",
+    "−34",
+    "170",
+    "23"
+   ],
+   "total_income_text": [
+    "695",
+    "781",
+    "705",
+    "937",
+    "819"
+   ],
+   "total_income_yoy_pct": 17.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1307,
+    1350,
+    1643,
+    2231,
+    2709
+   ],
+   "net_profit_yearly": [
+    744,
+    723,
+    1107,
+    1286,
+    1529
+   ],
+   "operating_profit_yearly": [
+    791,
+    795,
+    994,
+    1442,
+    1795
+   ],
+   "op_margin_yearly_pct": [
+    60.5,
+    58.9,
+    60.5,
+    64.6,
+    66.3
+   ],
+   "revenue_cagr_4y_pct": 20.0,
+   "ttm_net_profit": 1616.69,
+   "pe_ttm": 40.02
+  },
+  {
+   "symbol": "ABSLAMC",
+   "name": "Aditya Birla Sun Life AMC Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    461.3,
+    478.1,
+    458.2,
+    463.0,
+    483.8
+   ],
+   "operating_profit": [
+    282.6,
+    289.7,
+    266.4,
+    257.6,
+    268.1
+   ],
+   "net_profit": [
+    241.3,
+    269.5,
+    187.1,
+    309.5,
+    221.0
+   ],
+   "other_income": [
+    45.1,
+    84.3,
+    -32.9,
+    162.4,
+    42.4
+   ],
+   "total_income": [
+    506.5,
+    562.4,
+    425.4,
+    625.4,
+    526.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 4.9,
+   "revenue_qoq_pct": 4.5,
+   "net_profit_yoy_pct": -8.4,
+   "op_margin_pct": [
+    61.3,
+    60.6,
+    58.1,
+    55.6,
+    55.4
+   ],
+   "revenue_text": [
+    "461",
+    "478",
+    "458",
+    "463",
+    "484"
+   ],
+   "net_profit_text": [
+    "241",
+    "270",
+    "187",
+    "309",
+    "221"
+   ],
+   "other_income_text": [
+    "45",
+    "84",
+    "−33",
+    "162",
+    "42"
+   ],
+   "total_income_text": [
+    "506",
+    "562",
+    "425",
+    "625",
+    "526"
+   ],
+   "total_income_yoy_pct": 3.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1293,
+    1227,
+    1353,
+    1685,
+    1845
+   ],
+   "net_profit_yearly": [
+    673,
+    596,
+    780,
+    931,
+    975
+   ],
+   "operating_profit_yearly": [
+    820,
+    705,
+    761,
+    989,
+    1105
+   ],
+   "op_margin_yearly_pct": [
+    63.4,
+    57.5,
+    56.2,
+    58.7,
+    59.9
+   ],
+   "revenue_cagr_4y_pct": 9.3,
+   "ttm_net_profit": 987.1,
+   "pe_ttm": 25.59
+  },
+  {
+   "symbol": "EDELALTS",
+   "name": "Eaaa India Alternatives Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    251.5
+   ],
+   "operating_profit": [
+    96.6
+   ],
+   "net_profit": [
+    88.1
+   ],
+   "other_income": [
+    28.4
+   ],
+   "total_income": [
+    279.9
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    398,
+    670,
+    870
+   ],
+   "net_profit_yearly": [
+    175,
+    230,
+    265
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "UTIAMC",
+   "name": "UTI Asset Management Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    418.6,
+    517.1,
+    390.3,
+    583.5,
+    414.6
+   ],
+   "operating_profit": [
+    177.2,
+    302.3,
+    -12.1,
+    382.6,
+    191.4
+   ],
+   "net_profit": [
+    113.0,
+    121.0,
+    -66.7,
+    293.9,
+    132.3
+   ],
+   "other_income": [
+    2.9,
+    0.8,
+    11.8,
+    1.7,
+    0.2
+   ],
+   "total_income": [
+    421.4,
+    517.9,
+    402.1,
+    585.2,
+    414.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -0.9,
+   "revenue_qoq_pct": -28.9,
+   "net_profit_yoy_pct": 17.1,
+   "op_margin_pct": [
+    42.3,
+    58.5,
+    -3.1,
+    65.6,
+    46.2
+   ],
+   "revenue_text": [
+    "419",
+    "517",
+    "390",
+    "584",
+    "415"
+   ],
+   "net_profit_text": [
+    "113",
+    "121",
+    "−67",
+    "294",
+    "132"
+   ],
+   "other_income_text": [
+    "3",
+    "1",
+    "12",
+    "2",
+    "0"
+   ],
+   "total_income_text": [
+    "421",
+    "518",
+    "402",
+    "585",
+    "415"
+   ],
+   "total_income_yoy_pct": -1.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1319,
+    1267,
+    1737,
+    1851,
+    1698
+   ],
+   "net_profit_yearly": [
+    534,
+    437,
+    766,
+    731,
+    404
+   ],
+   "operating_profit_yearly": [
+    698,
+    612,
+    1033,
+    1102,
+    809
+   ],
+   "op_margin_yearly_pct": [
+    52.9,
+    48.3,
+    59.5,
+    59.5,
+    47.6
+   ],
+   "revenue_cagr_4y_pct": 6.5,
+   "ttm_net_profit": 480.43,
+   "pe_ttm": 21.94
+  },
+  {
+   "symbol": "CRAMC",
+   "name": "Canara Robeco Asset Management Company Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GAJA",
+   "name": "Gaja Alternative Asset Management Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531359",
+   "name": "Shriram Asset Management Coltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "IVC",
+   "name": "IL&FS Investment Managers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "11 listed companies, worth ₹4.64 lakh Cr. ICICI Prudential AMC and SBI Funds listed in 2026 and have no comparable quarter in FinLit's data, so the totals cover HDFC AMC, Nippon and Aditya Birla: revenue +14.1%, profit -0.8% in Jul–Sep 2026.",
+     "text": "Companies 11 6 with full data Total market value ₹4.64 lakh Cr Largest 5 hold 97% · 11 Dec 2026 Net profit, Jul–Sep 2026 −0.8% 3 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 38.4× Companies with a profit Median 1-year move +21.2% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 14% at the listed fund houses but profit was flat, as other income fell and lower fee caps began to bite.",
+     "text": "11 Nov Equity fund inflows ₹32,994 Cr in October, the 68th month in a row of inflows; SIP i contributions ₹32,160 Cr; industry assets ₹83.39 lakh Cr. AMFI 15 Oct HDFC AMC : revenue +14%; profit +4%; QAAUM i ₹9.69 lakh Cr; market share 11.1% against 11.4% a year earlier. 12 Oct ICICI Prudential AMC : revenue ₹1,674 Cr (+16.3%); profit ₹889 Cr (+6.1%); QAAUM ₹11.61 lakh Cr (+14.4%). 23 Oct SBI Funds : revenue ₹1,187 Cr (+8.8%); profit ₹694 Cr (−6.4%); assets above ₹13 lakh Cr, the largest."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that run mutual funds and other investment products, earning a fee on the money they manage.",
+     "text": "SBI Funds, ICICI Prudential AMC and HDFC AMC are the three largest fund houses; Nippon India and Aditya Birla Sun Life follow. Most are owned by banks or insurers and sell through bank branches, distributors and apps. Revenue is a fee on assets, so it rises with markets and SIP i flows; since April 2026 SEBI caps the base expense ratio i lower. Who does what Company What it does ICICI Prudential Asset Management Company ICICI Prudential mutual fund (listed 2026) HDFC Asset Management Company HDFC mutual fund SBI Funds Management SBI mutual fund (listed 2026) Nippon Life India Asset Management Nippon India mutual fund Aditya Birla Sun Life AMC Aditya Birla Sun Life mutual fund Eaaa India Alternatives Alternative investments (Edelweiss group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 97% of the value.",
+     "text": "By size Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Large fund houses ICICI Prudential Asset Management Company , HDFC Asset Management Company , SBI Funds Management ₹3.61 lakh Cr +13.9% ₹749 Cr +4.2% Mid-size fund houses Nippon Life India Asset Management , Aditya Birla Sun Life AMC ₹0.91 lakh Cr +14.3% ₹545 Cr −6.9% Alternatives Eaaa India Alternatives ₹0.12 lakh Cr – – – Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Fund house by fund house Company Assets Revenue, Jul–Sep 2026 Profit Reported SBI Funds Above ₹13 lakh Cr ₹1,187 Cr, +8.8% (standalone) ₹694 Cr, −6.4% 23 Oct ICICI Prudential AMC QAAUM ₹11.61 lakh Cr, +14.4% ₹1,674 Cr, +16.3% ₹889 Cr, +6.1% 12 Oct HDFC AMC QAAUM ₹9.69 lakh Cr, +10%; share 11.1% ₹1,169 Cr, +14% ₹750 Cr, +4% 15 Oct Nippon Life India AMC – +20.9% (FinLit) −5.9% (FinLit) Oct Aditya Birla Sun Life AMC – +4.9% (FinLit) −8.4% (FinLit) Oct UTI AMC – −0.9% (FinLit) +17.1% (FinLit) Oct Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. FinLit's data lists UTI AMC, Canara Robeco AMC and Gaja Alternative under Capital Markets without a sub-industry, so they are not in this page's totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Equity funds took in ₹32,994 Cr in October 2026, the 68th month of inflows in a row; SIPs brought ₹32,160 Cr.",
+     "text": "Measure Latest Period What it tells you Industry assets ₹83.39 lakh Cr 31 Oct 2026 Fee base Equity fund assets ₹37.15 lakh Cr 31 Oct 2026 Highest-fee assets Equity fund inflows ₹32,994 Cr Oct 2026 ₹38,307 Cr in September SIP contributions i ₹32,160 Cr Oct 2026 About 10 crore SIP accounts paid in Industry QAAUM i ₹87.2 lakh Cr Jul–Sep 2026 +4.9% on the quarter Sources: AMFI monthly data, October 2026 (11 Nov 2026); industry QAAUM implied by HDFC AMC's ₹9.69 lakh Cr and 11.1% share."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Fund houses earn a fee on assets; equity funds carry the highest fees, index funds and ETFs the lowest. Operating margin was 70.8% against 70.5%.",
+     "text": "Equity funds. The highest fee and the largest share of profit; SIPs i keep money coming in. Debt and liquid funds. Large assets, low fees. Index funds and ETFs. Growing fast at very low fees. Alternatives. PMS, AIFs and private credit carry higher fees but are small so far."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a fund house",
+     "lead": "Read equity assets and market share first, then fee yield and costs.",
+     "text": "Check What it tells you QAAUM i Size Equity share of assets Fee quality Market share Competitive position Fee yield Revenue per rupee managed Other income Treasury gains swing profit Median P/E here is 38.4×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 5 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 18.9% below its high and moved −7.1% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 2 of 5 11 Dec 2026 Within 10% of 52-week high 1 of 6 11 Dec 2026 Median from 52-week high −18.9% Latest price Median 3-month move −7.1% Weekly closes Value-weighted 3 months −4.1% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can fund houses grow profit while fees fall? Revenue rose 14.1% but profit fell 0.8% at the three with comparable quarters.",
+     "text": "Supporting Pressuring 68 months of equity inflows Lower fee caps since April 2026 SIPs above ₹32,000 Cr a month Index funds at low fees Alternatives growing Lower treasury income What would answer it: fee yields and equity assets in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 3 companies that reported, revenue rose 14.1% and net profit fell 0.8%. Profit grew at 1 of 3; the median company's sales grew 13.9%.",
+     "text": "Companies reported 3 of 6 Jul–Sep 2026 Revenue +14.1% ₹2,450 Cr combined Operating profit +14.7% Margin 70.8% (was 70.5%) Net profit −0.8% ₹1,294 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY HDFC Asset Management Company ₹1,170 Cr +13.9% +16.1% 79.5% ₹749 Cr +4.2% Nippon Life India Asset Management ₹796 Cr +20.9% +25.1% 67.5% ₹324 Cr −5.9% Aditya Birla Sun Life AMC ₹484 Cr +4.9% −5.1% 55.4% ₹221 Cr −8.4% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 6 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "ICICI Prudential Asset Management Company is the largest at ₹1.42 lakh Cr, 31% of the group's value; the top five hold 97%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year ICICI Prudential Asset Management Company ICICI Prudential mutual fund (listed 2026) 1,42,055 40.0× 79.1% – – HDFC Asset Management Company HDFC mutual fund 1,14,249 37.9× 34.6% +13.9% +3.0% SBI Funds Management SBI mutual fund (listed 2026) 1,04,754 34.1× – – – Nippon Life India Asset Management Nippon India mutual fund 64,865 39.0× 33.9% +20.9% +21.2% Aditya Birla Sun Life AMC Aditya Birla Sun Life mutual fund 25,873 28.3× 25.4% +4.9% +31.4% Eaaa India Alternatives Alternative investments (Edelweiss group) 12,371 46.6× – – – Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 6 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 16.2% (−0.77 pts in a year) and domestic institutions 14.9% (+1.67 pts); promoters hold 61.3%.",
+     "text": "Foreign institutions 16.2% −0.77 pts in a year Domestic institutions 14.9% +1.67 pts in a year Promoters 61.3% −0.22 pts in a year Over the year, cut most at Aditya Birla Sun Life AMC (−1.86 pts); domestic institutions added most at Aditya Birla Sun Life AMC (+4.77 pts). Company Promoter Change Foreign Change Domestic Change ICICI Prudential Asset Management Company 85.60% – 3.26% – 8.42% – HDFC Asset Management Company 52.29% −0.13 pts 24.07% −0.62 pts 14.57% +0.44 pts SBI Funds Management 88.19% – 1.43% – 4.18% – Nippon Life India Asset Management 71.72% −0.38 pts 7.05% −0.59 pts 15.56% +2.60 pts Aditya Birla Sun Life AMC 74.67% −0.18 pts 4.32% −1.86 pts 15.07% +4.77 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 3 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "SEBI's 2026 mutual fund rules lowered fee caps and changed how costs are shown.",
+     "text": "Rule What it does Source Mutual Fund Regulations, 2026 From 1 Apr 2026: base expense ratio i replaces the old all-in TER; caps lowered by 10–15 basis points. SEBI Performance-linked fees Schemes may choose fees linked to performance, on SEBI's conditions. SEBI Disclosure Monthly data on flows, assets and SIPs. AMFI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A market fall, lower fees and weak fund performance would show first.",
+     "text": "Risk The number that would show it early Market fall Equity assets Fee cuts Fee yield Fund performance Market share Passive shift Index fund share"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 11 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Who is the largest fund house? SBI Funds, with assets above ₹13 lakh Cr; ICICI Prudential AMC (₹11.61 lakh Cr) and HDFC AMC (₹9.69 lakh Cr) follow. Why was profit flat when revenue grew? Lower other income and higher taxes at several fund houses, and fee caps cut from April 2026. How much goes into SIPs? ₹32,160 Cr in October 2026 (AMFI)."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "AMFI : monthly data, October 2026 SEBI : Mutual Fund Regulations, 2026 Company results for Jul–Sep 2026: SBI Funds, ICICI Prudential AMC, HDFC AMC, Nippon, Aditya Birla Sun Life FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +14.1%, profit −0.8%. Source: FinLit. Inflows. Equity ₹32,994 Cr in October. Source: AMFI. SIPs. ₹32,160 Cr. Source: AMFI. HDFC AMC. Share 11.1%. Source: HDFC AMC. Valuation. Median P/E 38.4×; median one-year return +21.2%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +14.1%, operating profit +14.7%, net profit −0.8% on a year earlier, across 3 companies; operating margin 70.8% against 70.5%.",
+     "text": "Revenue ₹2,450 Cr +14.1% YoY Operating profit ₹1,735 Cr +14.7% YoY Operating margin 70.8% was 70.5% Net profit ₹1,294 Cr −0.8% YoY Profit grew at 1 of 3 Year on year In a loss 0 of 3 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +5.2% and operating profit +7.4%. FinLit quarterly results data. Figures cover 6 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 6 companies side by side. ROE runs from 25.4% to 79.1%, median 34.2%; median P/B 13.15×.",
+     "text": "Company Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year ICICI Prudential Asset Management Company 1,42,055 40.0× 26.49× 79.1% 1.99% – – HDFC Asset Management Company 1,14,249 37.9× 13.08× 34.6% 2.02% – +3.0% SBI Funds Management 1,04,754 34.1× 17.57× – 0.00% – – Nippon Life India Asset Management 64,865 39.0× 13.22× 33.9% 2.17% 20.6% +21.2% Aditya Birla Sun Life AMC 25,873 28.3× 7.19× 25.4% 2.85% – +31.4% Eaaa India Alternatives 12,371 46.6× 11.51× – 0.00% – – FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 6 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 96% of the group's ₹19,700 Cr of annual revenue, against 97% of its market value. ICICI Prudential Asset Management Company sells the most (29%).",
+     "text": "SBI Funds, ICICI Prudential AMC and HDFC AMC manage the most money; Nippon and Aditya Birla Sun Life are the next listed fund houses. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr ICICI Prudential Asset Management Company 5,765 29.3% 3,298 57.2% 79.1% – SBI Funds Management 4,389 22.3% 3,067 69.9% – – HDFC Asset Management Company 4,122 20.9% 2,858 69.3% 34.6% – Nippon Life India Asset Management 2,709 13.8% 1,529 56.5% 33.9% 20.6% Aditya Birla Sun Life AMC 1,845 9.4% 975 52.8% 25.4% – Eaaa India Alternatives 870 4.4% 265 30.5% – – FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 6 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Equity funds have had 68 months of inflows: SIPs, equity markets and alternatives drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far SIPs i Steady inflows ₹32,160 Cr a month Equity markets Asset values Equity assets ₹37.15 lakh Cr Alternatives Higher fees PMS, AIFs, SIFs"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "ICICI Prudential AMC's profit fell on the quarter as other income dropped; HDFC AMC's market share slipped 0.3 points.",
+     "text": "Company What management said When ICICI Prudential AMC Apr–Sep profit ₹1,854 Cr (+14.3%); Jul–Sep profit 7.8% below Apr–Jun on lower other income. Results, 12 Oct 2026 HDFC AMC Operating profit +16%; tax expense up 45%. Results, 15 Oct 2026 SBI Funds Profit −6.4% on higher expenses and lower other income. Results, 23 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 13.15×, median P/E 38.4×. Lowest P/B: Aditya Birla Sun Life AMC (7.19×).",
+     "text": "Company P/B ROE P/E Dividend yield ICICI Prudential Asset Management Company 26.49× 79.1% 40.0× 1.99% HDFC Asset Management Company 13.08× 34.6% 37.9× 2.02% SBI Funds Management 17.57× – 34.1× 0.00% Nippon Life India Asset Management 13.22× 33.9% 39.0× 2.17% Aditya Birla Sun Life AMC 7.19× 25.4% 28.3× 2.85% Eaaa India Alternatives 11.51× – 46.6× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 16.2% (−0.77 pts in a year) and domestic institutions 14.9% (+1.67 pts); promoters hold 61.3%.",
+     "text": "Over the year, cut most at Aditya Birla Sun Life AMC (−1.86 pts); domestic institutions added most at Aditya Birla Sun Life AMC (+4.77 pts). Company Promoter Change Foreign Change Domestic Change ICICI Prudential Asset Management Company 85.60% – 3.26% – 8.42% – HDFC Asset Management Company 52.29% −0.13 pts 24.07% −0.62 pts 14.57% +0.44 pts SBI Funds Management 88.19% – 1.43% – 4.18% – Nippon Life India Asset Management 71.72% −0.38 pts 7.05% −0.59 pts 15.56% +2.60 pts Aditya Birla Sun Life AMC 74.67% −0.18 pts 4.32% −1.86 pts 15.07% +4.77 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 97% of the group's ₹4.64 lakh Cr; ICICI Prudential Asset Management Company alone holds 31%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year ICICI Prudential Asset Management Company 1,42,055 30.6% ₹5,765 Cr HDFC Asset Management Company 1,14,249 24.6% ₹4,122 Cr SBI Funds Management 1,04,754 22.6% ₹4,389 Cr Nippon Life India Asset Management 64,865 14.0% ₹2,709 Cr Aditya Birla Sun Life AMC 25,873 5.6% ₹1,845 Cr Eaaa India Alternatives 12,371 2.7% ₹870 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 6 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −7.1%; over a year +21.2%, against +12.3% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high ICICI Prudential Asset Management Company −3.4% −4.5% – −20.4% HDFC Asset Management Company −0.5% +7.4% +3.0% −8.2% SBI Funds Management +2.9% −7.1% – −17.7% Nippon Life India Asset Management −8.7% −17.5% +21.2% −20.1% Aditya Birla Sun Life AMC +19.9% −7.8% +31.4% −27.0% Eaaa India Alternatives +9.7% – – −10.5% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 6 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "ICICI Prudential Asset Management Company ₹1,42,055 Cr ICICI Prudential mutual fund (listed 2026) P/E 40.0×, ROE 79.1%, debt/equity 0.00, 1 year –. Open the company report HDFC Asset Management Company ₹1,14,249 Cr HDFC mutual fund Jul–Sep 2026: revenue ₹1,170 Cr ( +13.9% ), operating profit ₹930 Cr ( +16.1% ), net profit ₹749 Cr ( +4.2% ). P/E 37.9×, ROE 34.6%, debt/equity 0.00, 1 year +3.0% . Open the company report SBI Funds Management ₹1,04,754 Cr SBI mutual fund (listed 2026) P/E 34.1×, ROE –, debt/equity –, 1 year –. Open the company report Nippon Life India Asset Management ₹64,865 Cr Nippon India mutual fund Jul–Sep 2026: revenue ₹796 Cr ( +20.9% ), operating profit ₹537 Cr ( +25.1% ), net profit ₹324 Cr ( −5.9% ). P/E 39.0×, ROE 33.9%, debt/equity 0.00, 1 year +21.2% . Open the company report Aditya Birla Sun Life AMC ₹25,873 Cr Aditya Birla Sun Life mutual fund Jul–Sep 2026: revenue ₹484 Cr ( +4.9% ), operating profit ₹268 Cr ( −5.1% ), net profit ₹221 Cr ( −8.4% ). P/E 28.3×, ROE 25.4%, debt/equity 0.00, 1 year +31.4% . Open the company report Eaaa India Alternatives ₹12,371 Cr Alternative investments (Edelweiss group) P/E 46.6×, ROE –, debt/equity –, 1 year –. Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "A market fall, lower fees and weak fund performance would show first.",
+     "text": "Risk Most exposed Why Market fall Companies here Equity assets Fee cuts Companies here Fee yield Fund performance Companies here Market share Passive shift Companies here Index fund share"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Equity and alternatives look strongest; fee caps weigh on yields.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Equity funds SIP flows Market falls, fee caps Equity assets Passive funds Low-cost demand Very low fees Share of assets Alternatives Higher fees Small scale Alternative assets Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: AMFI monthly data; Oct–Dec results by 14 Feb 2027.",
+     "text": "Early Jan 2027 AMFI December data · AMFI Flows and SIPs. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Who is the largest fund house? SBI Funds, with assets above ₹13 lakh Cr; ICICI Prudential AMC (₹11.61 lakh Cr) and HDFC AMC (₹9.69 lakh Cr) follow. Why was profit flat when revenue grew? Lower other income and higher taxes at several fund houses, and fee caps cut from April 2026. How much goes into SIPs? ₹32,160 Cr in October 2026 (AMFI)."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "SIP Systematic investment plan: a fixed monthly investment into a mutual fund. QAAUM Quarterly average assets under management: the average money a fund house managed over a quarter. Fees are charged on it. Base expense ratio The fee a fund house may charge for managing a scheme, as a share of its assets. Since April 2026 it excludes taxes and brokerage, which are shown separately."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 6 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources AMFI : monthly data, October 2026 SEBI : Mutual Fund Regulations, 2026 Company results for Jul–Sep 2026: SBI Funds, ICICI Prudential AMC, HDFC AMC, Nippon, Aditya Birla Sun Life FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

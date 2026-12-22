@@ -1,0 +1,4321 @@
+{
+ "doc_id": "A-B-healthcare--healthcare-services--healthcare-service-provider",
+ "industry": "Healthcare Services",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T14:48:59+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Healthcare Service Provider",
+  "column": "basic_industry",
+  "value": "Healthcare Service Provider",
+  "industry": "Healthcare Services",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-healthcare--healthcare-services--healthcare-service-provider",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "indiraivf",
+    "name": "Indira IVF Hospital",
+    "cin": null,
+    "basic_industry": "Healthcare Service Provider",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Runs a chain of fertility centres offering IVF, IUI and allied infertility treatments, with 186 centres across India as of July 2025 (ICRA).",
+    "aliases": [
+     "Indira IVF Hospital Limited",
+     "Indira IVF"
+    ],
+    "site": null
+   },
+   {
+    "key": "agilus",
+    "name": "Agilus Diagnostics",
+    "cin": null,
+    "basic_industry": "Healthcare Service Provider",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Fortis Healthcare (about 57.7% at July 2023, per CRISIL Ratings)",
+    "what": "The diagnostics arm of the Fortis group, formerly SRL, offering pathology and imaging services through over 410 labs (including joint ventures) in India (CRISIL Ratings, July 2023).",
+    "aliases": [
+     "Agilus Diagnostics Limited",
+     "Agilus Diagnostics Ltd",
+     "SRL Limited"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "indiraivf",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 1604.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+    "page": 4,
+    "quote": "Operating income 1,476.4 1,604.5"
+   },
+   {
+    "company": "indiraivf",
+    "measure": "revenue",
+    "label": "Operating income, consolidated (ICRA)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 1476.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+    "page": 4,
+    "quote": "Operating income 1,476.4 1,604.5"
+   },
+   {
+    "company": "indiraivf",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 297.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+    "page": 4,
+    "quote": "PAT 266.2 297.8"
+   },
+   {
+    "company": "indiraivf",
+    "measure": "op_margin",
+    "label": "Operating margin, OPBDIT over operating income (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 33.4,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+    "page": 4,
+    "quote": "OPBDIT/OI 34.5% 33.4%"
+   },
+   {
+    "company": "indiraivf",
+    "measure": "ivf_cycles",
+    "label": "IVF cycles performed (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 42622,
+    "unit": "cycles",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+    "page": 1,
+    "quote": "While the number of IVF cycles stagnated in FY2025 at 42,622 compared to 42,484 in FY2024 (a YoY growth of 0.3%)"
+   },
+   {
+    "company": "indiraivf",
+    "measure": "centres",
+    "label": "Operational centres (ICRA)",
+    "period": "July 2025",
+    "period_end": "2025-07-31",
+    "value": 186,
+    "unit": "centres",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+    "page": 1,
+    "quote": "As of July 2025, the company had 186 operational centres (compared to 165 in March 2025)"
+   },
+   {
+    "company": "indiraivf",
+    "measure": "debt_to_ebitda",
+    "label": "Total debt to operating profit (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 0.8,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+    "page": 4,
+    "quote": "Total debt/OPBDIT (times) 1.2 0.8"
+   },
+   {
+    "company": "agilus",
+    "measure": "revenue",
+    "label": "Reported operating income (CRISIL Ratings)",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 1347,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+    "page": null,
+    "quote": "Reported operating income Rs crore 1,347 1,605"
+   },
+   {
+    "company": "agilus",
+    "measure": "revenue",
+    "label": "Reported operating income (CRISIL Ratings)",
+    "period": "FY2022",
+    "period_end": "2022-03-31",
+    "value": 1605,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+    "page": null,
+    "quote": "Reported operating income Rs crore 1,347 1,605"
+   },
+   {
+    "company": "agilus",
+    "measure": "net_profit",
+    "label": "Reported profit after tax (CRISIL Ratings)",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 117,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+    "page": null,
+    "quote": "Reported profit after tax (PAT) Rs crore 117 555"
+   },
+   {
+    "company": "agilus",
+    "measure": "labs",
+    "label": "Labs, including joint ventures (CRISIL Ratings)",
+    "period": "July 2023",
+    "period_end": "2023-07-21",
+    "value": 410,
+    "unit": "labs",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+    "page": null,
+    "quote": "manages over 410 labs (including joint ventures) with over 3,700 customer touch points in India"
+   },
+   {
+    "company": "indiraivf",
+    "measure": "ivf_cycles",
+    "label": "IVF cycles performed (ICRA)",
+    "period": "FY2024",
+    "period_end": "2024-03-31",
+    "value": 42484,
+    "unit": "cycles",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+    "page": 1,
+    "quote": "While the number of IVF cycles stagnated in FY2025 at 42,622 compared to 42,484 in FY2024 (a YoY growth of 0.3%)"
+   },
+   {
+    "company": "indiraivf",
+    "measure": "realisation_per_cycle",
+    "label": "Realisation per IVF cycle (ICRA)",
+    "period": "FY2025",
+    "period_end": "2025-03-31",
+    "value": 3.7,
+    "unit": "rupees lakh",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+    "page": 1,
+    "quote": "majorly supported by improvement in realisation per cycle to around Rs. 3.7 lakh in FY2025 from Rs. 3.5 lakh in FY2024 (a YoY growth of 7.2%)"
+   },
+   {
+    "company": "indiraivf",
+    "measure": "centres",
+    "label": "Operational centres (ICRA)",
+    "period": "March 2025",
+    "period_end": "2025-03-31",
+    "value": 165,
+    "unit": "centres",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/137938",
+    "page": 1,
+    "quote": "As of July 2025, the company had 186 operational centres (compared to 165 in March 2025)"
+   },
+   {
+    "company": "agilus",
+    "measure": "covid_test_share",
+    "label": "Covid and Covid-related tests, share of revenue (CRISIL Ratings)",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 4,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+    "page": null,
+    "quote": "owing to decline in Covid and Covid-related tests, which accounted for just 4% of the topline in fiscal 2023 against 28% earlier"
+   },
+   {
+    "company": "agilus",
+    "measure": "south_india_share",
+    "label": "Share of revenue from South India (CRISIL Ratings)",
+    "period": "FY2023",
+    "period_end": "2023-03-31",
+    "value": 28,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+    "page": null,
+    "quote": "geographical diversity improved with the share of South India at 28% in fiscal 2023 against ~10% in fiscal 2021"
+   },
+   {
+    "company": "agilus",
+    "measure": "parent_stake",
+    "label": "Fortis Healthcare's stake (CRISIL Ratings)",
+    "period": "July 2023",
+    "period_end": "2023-07-21",
+    "value": 57.7,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+    "page": null,
+    "quote": "Currently, FHL owns ~57.7% stake in Agilus"
+   },
+   {
+    "company": "agilus",
+    "measure": "acquisition_cost",
+    "label": "Amount paid for the pathology business of RK Diagnostics, effective July 2022 (CRISIL Ratings)",
+    "period": "July 2022",
+    "period_end": "2022-07-31",
+    "value": 11,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+    "page": null,
+    "quote": "Agilus acquired the pathology business of RK Diagnostics (effective since July 2022) for Rs 11 crore (goodwill of Rs 10 crore)"
+   },
+   {
+    "company": "agilus",
+    "measure": "international_share",
+    "label": "Share of revenue from Middle East subsidiaries (CRISIL Ratings)",
+    "period": "July 2023",
+    "period_end": "2023-07-21",
+    "value": 2,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+    "page": null,
+    "quote": "It also has international presence through subsidiaries in the Middle East, which account for around 2% of the overall revenue"
+   },
+   {
+    "company": "agilus",
+    "measure": "customer_touch_points",
+    "label": "Customer touch points in India (CRISIL Ratings)",
+    "period": "July 2023",
+    "period_end": "2023-07-21",
+    "value": 3700,
+    "unit": "touch points",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgilusDiagnosticsLimited_July%2021,%202023_RR_323434.html",
+    "page": null,
+    "quote": "manages over 410 labs (including joint ventures) with over 3,700 customer touch points in India"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 39,
+  "companies_100cr_plus": 18,
+  "total_value_cr": 87641,
+  "total_value_text": "87,641",
+  "top5_share_pct": 89.5,
+  "top10_share_pct": 96.4,
+  "median_pe": 35.5,
+  "median_pb": 4.5,
+  "median_roe": 14.7,
+  "median_roce": 17.9,
+  "median_operating_margin": 19.3,
+  "median_sales_cagr": 16.1,
+  "median_profit_cagr": 12.1,
+  "median_return_1y": 15.2,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 52.7,
+  "with_pe_ttm": 10,
+  "rose_1y": 8,
+  "fell_1y": 6,
+  "with_return_1y": 14,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 16,
+  "pe_stored_differs": [
+   {
+    "symbol": "THYROCARE",
+    "pe_stored": 55.6,
+    "pe_ttm": 57.12,
+    "differs_pct": -2.7
+   },
+   {
+    "symbol": "CHANDAN",
+    "pe_stored": 15.42,
+    "pe_ttm": 14.77,
+    "differs_pct": 4.4
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 14,
+   "revenue": [
+    2050.6,
+    1996.5,
+    2131.1,
+    2355.4,
+    2594.6
+   ],
+   "net_profit": [
+    308.8,
+    233.8,
+    283.3,
+    358.8,
+    365.2
+   ],
+   "revenue_text": [
+    "2,051",
+    "1,996",
+    "2,131",
+    "2,355",
+    "2,595"
+   ],
+   "net_profit_text": [
+    "309",
+    "234",
+    "283",
+    "359",
+    "365"
+   ],
+   "revenue_yoy_pct": 26.5,
+   "revenue_qoq_pct": 10.2,
+   "net_profit_yoy_pct": 18.3,
+   "net_profit_qoq_pct": 1.8,
+   "op_margin_pct": [
+    24.8,
+    22.9,
+    22.5,
+    24.3,
+    25.3
+   ]
+  },
+  "quarter_profit_grew": 8,
+  "quarter_profit_fell": 5,
+  "quarter_in_loss": 3
+ },
+ "companies": [
+  {
+   "symbol": "LALPATHLAB",
+   "isin": "INE600L01024",
+   "name": "Dr Lal Path Labs Ltd",
+   "market_cap": 33840.84,
+   "pe": 57.9,
+   "pb": 12.3,
+   "roe": 21.26,
+   "roce": 26.95,
+   "dividend_yield": 0.87,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 11.81,
+   "profit_cagr": 11.6,
+   "operating_margin": 26.37,
+   "return_1y": 44.34,
+   "ret_3m": 6.29,
+   "ret_6m": 21.24,
+   "pct_from_high": 3.21,
+   "sector": "Healthcare Service Provider",
+   "market_cap_text": "33,841",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 583.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 58.0,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 38.6
+  },
+  {
+   "symbol": "VIJAYA",
+   "isin": "INE043W01024",
+   "name": "Vijaya Diagnostic Centre Ltd",
+   "market_cap": 16312.78,
+   "pe": 79.78,
+   "pb": 15.36,
+   "roe": 19.26,
+   "roce": 19.91,
+   "dividend_yield": 0.13,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 15.2,
+   "profit_cagr": 12.06,
+   "operating_margin": 33.6,
+   "return_1y": 59.54,
+   "ret_3m": 1.6,
+   "ret_6m": 21.31,
+   "pct_from_high": 4.54,
+   "sector": "Healthcare Service Provider",
+   "market_cap_text": "16,313",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 203.68,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 80.09,
+   "pe_stored_vs_ttm_pct": -0.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 18.6
+  },
+  {
+   "symbol": "METROPOLIS",
+   "isin": "INE112L01020",
+   "name": "Metropolis Healthcare Ltd",
+   "market_cap": 13173.32,
+   "pe": 58.69,
+   "pb": 8.02,
+   "roe": 13.66,
+   "roce": 16.96,
+   "dividend_yield": 0.31,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 10.52,
+   "profit_cagr": 0.74,
+   "operating_margin": 18.96,
+   "return_1y": 35.09,
+   "ret_3m": 5.67,
+   "ret_6m": 16.37,
+   "pct_from_high": 0.36,
+   "sector": "Healthcare Service Provider",
+   "market_cap_text": "13,173",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 224.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 58.73,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 15.0
+  },
+  {
+   "symbol": "THYROCARE",
+   "isin": "INE594H01019",
+   "name": "Thyrocare Technologies Ltd",
+   "market_cap": 8237.59,
+   "pe": 55.6,
+   "pb": 14.49,
+   "roe": 26.06,
+   "roce": 33.17,
+   "dividend_yield": 1.36,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 10.88,
+   "profit_cagr": 7.58,
+   "operating_margin": 26.9,
+   "return_1y": 16.91,
+   "ret_3m": -7.17,
+   "ret_6m": -5.64,
+   "pct_from_high": 21.82,
+   "sector": "Healthcare Service Provider",
+   "market_cap_text": "8,238",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 144.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 57.12,
+   "pe_stored_vs_ttm_pct": -2.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 9.4
+  },
+  {
+   "symbol": "NEPHROPLUS",
+   "isin": "INE428V01029",
+   "name": "Nephrocare Health Services Ltd",
+   "market_cap": 6894.83,
+   "pe": 53.73,
+   "pb": 5.79,
+   "roe": 10.78,
+   "roce": 14.03,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 31.1,
+   "profit_cagr": null,
+   "operating_margin": 15.43,
+   "return_1y": 49.08,
+   "ret_3m": -7.41,
+   "ret_6m": -4.85,
+   "pct_from_high": 12.21,
+   "sector": "Healthcare",
+   "market_cap_text": "6,895",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 128.11,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 53.82,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 7.9
+  },
+  {
+   "symbol": "KRSNAA",
+   "isin": "INE08LI01020",
+   "name": "Krsnaa Diagnostics Ltd",
+   "market_cap": 1631.94,
+   "pe": 17.43,
+   "pb": 1.65,
+   "roe": 9.45,
+   "roce": 11.18,
+   "dividend_yield": 0.39,
+   "debt_to_equity": 0.57,
+   "sales_cagr": 14.13,
+   "profit_cagr": 10.36,
+   "operating_margin": 19.03,
+   "return_1y": -28.66,
+   "ret_3m": -4.58,
+   "ret_6m": -1.77,
+   "pct_from_high": 35.08,
+   "sector": "Healthcare Service Provider",
+   "market_cap_text": "1,632",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.9
+  },
+  {
+   "symbol": "SURAKSHA",
+   "isin": "INE877V01027",
+   "name": "Suraksha Diagnostic Ltd",
+   "market_cap": 1614.5,
+   "pe": 38.61,
+   "pb": 5.84,
+   "roe": 15.14,
+   "roce": 16.3,
+   "dividend_yield": 0.32,
+   "debt_to_equity": 0.02,
+   "sales_cagr": 17.03,
+   "profit_cagr": 74.39,
+   "operating_margin": 20.32,
+   "return_1y": 13.49,
+   "ret_3m": -7.49,
+   "ret_6m": 19.39,
+   "pct_from_high": 18.66,
+   "sector": "Healthcare Service Provider",
+   "market_cap_text": "1,614",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 41.82,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.61,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "3BBLACKBIO",
+   "isin": "INE994E01018",
+   "name": "3B Blackbio Dx Ltd",
+   "market_cap": 1124.2,
+   "pe": 19.18,
+   "pb": 3.23,
+   "roe": 16.86,
+   "roce": 21.78,
+   "dividend_yield": 0.38,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -8.95,
+   "profit_cagr": -10.1,
+   "operating_margin": 40.88,
+   "return_1y": null,
+   "ret_3m": 1.46,
+   "ret_6m": 4.06,
+   "pct_from_high": 25.15,
+   "sector": "Healthcare",
+   "market_cap_text": "1,124",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 58.62,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.18,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "HEALTHX",
+   "isin": "INE019J01013",
+   "name": "Health X Platform Ltd",
+   "market_cap": 863.18,
+   "pe": null,
+   "pb": 1.36,
+   "roe": -2.93,
+   "roce": -2.86,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 19.2,
+   "profit_cagr": null,
+   "operating_margin": -1.42,
+   "return_1y": -11.58,
+   "ret_3m": -10.45,
+   "ret_6m": -15.43,
+   "pct_from_high": 21.35,
+   "sector": "Healthcare Service Provider",
+   "market_cap_text": "863",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": -18.54,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "CREDENT",
+   "isin": "INE1KPX01025",
+   "name": "Credent Connect N Care Ltd",
+   "market_cap": 825.32,
+   "pe": 44.95,
+   "pb": 18.85,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 30.09,
+   "ret_6m": null,
+   "pct_from_high": 8.69,
+   "sector": "Healthcare",
+   "market_cap_text": "825",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "ONEGLOBAL",
+   "isin": "INE670O01013",
+   "name": "One Global Service Provider Ltd",
+   "market_cap": 753.58,
+   "pe": 11.89,
+   "pb": 4.51,
+   "roe": 38.11,
+   "roce": 50.85,
+   "dividend_yield": 0.26,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 167.02,
+   "profit_cagr": 97.16,
+   "operating_margin": 18.73,
+   "return_1y": -37.25,
+   "ret_3m": -26.59,
+   "ret_6m": -42.76,
+   "pct_from_high": 52.89,
+   "sector": "Healthcare",
+   "market_cap_text": "754",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "GAUDIUMIVF",
+   "isin": "INE0P8B01020",
+   "name": "Gaudium IVF & Women Health Ltd",
+   "market_cap": 672.07,
+   "pe": 29.38,
+   "pb": 4.17,
+   "roe": 14.21,
+   "roce": 18.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 33.1,
+   "profit_cagr": 21.85,
+   "operating_margin": 29.65,
+   "return_1y": null,
+   "ret_3m": -20.37,
+   "ret_6m": -5.81,
+   "pct_from_high": 43.6,
+   "sector": "Healthcare",
+   "market_cap_text": "672",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 23.18,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.99,
+   "pe_stored_vs_ttm_pct": 1.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "CHANDAN",
+   "isin": "INE0B2N01016",
+   "name": "Chandan Healthcare Ltd",
+   "market_cap": 549.9,
+   "pe": 15.42,
+   "pb": 3.18,
+   "roe": 21.12,
+   "roce": 24.17,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.43,
+   "sales_cagr": 20.11,
+   "profit_cagr": 22.06,
+   "operating_margin": 19.61,
+   "return_1y": -24.57,
+   "ret_3m": 5.68,
+   "ret_6m": 3.56,
+   "pct_from_high": 35.15,
+   "sector": "Healthcare",
+   "market_cap_text": "550",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 37.22,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.77,
+   "pe_stored_vs_ttm_pct": 4.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "PRAMODINI",
+   "isin": "INE2JG601017",
+   "name": "Pramodini Medicare Ltd",
+   "market_cap": 244.04,
+   "pe": 14.04,
+   "pb": 4.59,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 33.07,
+   "profit_cagr": 56.02,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -4.25,
+   "ret_6m": null,
+   "pct_from_high": 19.2,
+   "sector": "Healthcare",
+   "market_cap_text": "244",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "540788",
+   "isin": "INE500C01017",
+   "name": "Aspira Pathlab & Diagnostics Ltd",
+   "market_cap": 133.81,
+   "pe": null,
+   "pb": 12.13,
+   "roe": -31.24,
+   "roce": -19.58,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.13,
+   "sales_cagr": 10.43,
+   "profit_cagr": -48.24,
+   "operating_margin": -12.4,
+   "return_1y": 99.34,
+   "ret_3m": 44.9,
+   "ret_6m": 0.49,
+   "pct_from_high": 13.33,
+   "sector": "Healthcare",
+   "market_cap_text": "134",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": -3.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "544482",
+   "isin": "INE0YG001013",
+   "name": "Star Imaging & Path Lab Ltd",
+   "market_cap": 109.76,
+   "pe": 6.75,
+   "pb": 0.94,
+   "roe": 16.61,
+   "roce": 22.6,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.18,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 26.22,
+   "return_1y": -50.0,
+   "ret_3m": -24.91,
+   "ret_6m": -5.71,
+   "pct_from_high": 52.33,
+   "sector": "Healthcare",
+   "market_cap_text": "110",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "526546",
+   "isin": "INE493D01013",
+   "name": "Choksi Laboratories Ltd",
+   "market_cap": 107.93,
+   "pe": 51.65,
+   "pb": 4.09,
+   "roe": 7.92,
+   "roce": 10.61,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.22,
+   "sales_cagr": 12.36,
+   "profit_cagr": null,
+   "operating_margin": 10.77,
+   "return_1y": 18.24,
+   "ret_3m": -22.44,
+   "ret_6m": 20.0,
+   "pct_from_high": 32.01,
+   "sector": "Healthcare",
+   "market_cap_text": "108",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 2.09,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 51.64,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "INVICTA",
+   "isin": "INE0XJ501010",
+   "name": "Invicta Diagnostic Ltd",
+   "market_cap": 101.83,
+   "pe": 32.3,
+   "pb": 2.04,
+   "roe": 9.83,
+   "roce": 13.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 63.07,
+   "profit_cagr": 40.77,
+   "operating_margin": 15.28,
+   "return_1y": -2.17,
+   "ret_3m": 19.24,
+   "ret_6m": 29.3,
+   "pct_from_high": 22.49,
+   "sector": "Healthcare",
+   "market_cap_text": "102",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544673",
+   "isin": "INE1HK501016",
+   "name": "Modern Diagnostic & Research Centre Ltd",
+   "market_cap": 80.03,
+   "pe": 14.66,
+   "pb": 1.37,
+   "roe": 8.97,
+   "roce": 11.22,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.63,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 10.02,
+   "return_1y": null,
+   "ret_3m": -10.13,
+   "ret_6m": -11.13,
+   "pct_from_high": 47.0,
+   "sector": "Healthcare",
+   "market_cap_text": "80",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "526301",
+   "isin": null,
+   "name": "Medinova Diagnostic Services Ltd",
+   "market_cap": 43.92,
+   "pe": 20.37,
+   "pb": null,
+   "roe": null,
+   "roce": 84.66,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 5.66,
+   "profit_cagr": null,
+   "operating_margin": 34.64,
+   "return_1y": 8.75,
+   "ret_3m": 7.32,
+   "ret_6m": 11.96,
+   "pct_from_high": 2.65,
+   "sector": "Healthcare",
+   "market_cap_text": "44",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 2.15,
+   "ttm_quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025"
+   ],
+   "pe_ttm": 20.43,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "530897",
+   "isin": "INE825C01018",
+   "name": "Ngindustries Ltd",
+   "market_cap": 33.5,
+   "pe": 15.93,
+   "pb": 0.89,
+   "roe": 5.59,
+   "roce": 6.67,
+   "dividend_yield": 3.5,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 6.65,
+   "profit_cagr": 23.08,
+   "operating_margin": 14.33,
+   "return_1y": -20.58,
+   "ret_3m": -8.85,
+   "ret_6m": -15.79,
+   "pct_from_high": 37.5,
+   "sector": "Healthcare",
+   "market_cap_text": "34",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 2.19,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.3,
+   "pe_stored_vs_ttm_pct": 4.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "524602",
+   "isin": "INE875N01036",
+   "name": "Bandaram Pharma Packtech Ltd",
+   "market_cap": 32.15,
+   "pe": 41.6,
+   "pb": 1.2,
+   "roe": 2.9,
+   "roce": 8.82,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.04,
+   "sales_cagr": 49.77,
+   "profit_cagr": 28.37,
+   "operating_margin": 4.28,
+   "return_1y": -35.62,
+   "ret_3m": -18.63,
+   "ret_6m": -42.41,
+   "pct_from_high": 48.14,
+   "sector": "Healthcare",
+   "market_cap_text": "32",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 0.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 41.22,
+   "pe_stored_vs_ttm_pct": 0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "524548",
+   "isin": "INE465H01012",
+   "name": "Sharma East India Hospitals & Res",
+   "market_cap": 29.96,
+   "pe": 24.27,
+   "pb": 1.93,
+   "roe": 7.93,
+   "roce": 13.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.64,
+   "sales_cagr": 17.31,
+   "profit_cagr": 32.35,
+   "operating_margin": 5.39,
+   "return_1y": -36.74,
+   "ret_3m": -10.22,
+   "ret_6m": -11.59,
+   "pct_from_high": 39.4,
+   "sector": "Healthcare",
+   "market_cap_text": "30",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 1.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.51,
+   "pe_stored_vs_ttm_pct": -8.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539428",
+   "isin": "INE030T01027",
+   "name": "Tejnaksh Healthcare Ltd",
+   "market_cap": 28.99,
+   "pe": 19.03,
+   "pb": 1.04,
+   "roe": 5.41,
+   "roce": 6.83,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -2.04,
+   "profit_cagr": -9.76,
+   "operating_margin": 18.2,
+   "return_1y": -4.8,
+   "ret_3m": 4.93,
+   "ret_6m": -4.48,
+   "pct_from_high": 23.03,
+   "sector": "Healthcare",
+   "market_cap_text": "29",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": 1.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.2,
+   "pe_stored_vs_ttm_pct": -0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "523489",
+   "isin": "INE889F01017",
+   "name": "Chennai Meenakshi Multispeciality Hospital Ltd",
+   "market_cap": 27.64,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 0.12,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 13.8,
+   "profit_cagr": -1.58,
+   "operating_margin": 0.03,
+   "return_1y": -15.17,
+   "ret_3m": -4.4,
+   "ret_6m": -6.62,
+   "pct_from_high": 28.65,
+   "sector": "Healthcare",
+   "market_cap_text": "28",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": -0.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "539267",
+   "isin": "INE579N01018",
+   "name": "Samsrita Labs Ltd",
+   "market_cap": 27.3,
+   "pe": null,
+   "pb": 2.34,
+   "roe": -34.5,
+   "roce": -34.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": -78.49,
+   "profit_cagr": 60.2,
+   "operating_margin": -7873.19,
+   "return_1y": -44.62,
+   "ret_3m": -6.06,
+   "ret_6m": -19.57,
+   "pct_from_high": 51.02,
+   "sector": "Healthcare",
+   "market_cap_text": "27",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "542248",
+   "isin": "INE452W01019",
+   "name": "Deccan Health Care Ltd",
+   "market_cap": 25.35,
+   "pe": 12.5,
+   "pb": 0.22,
+   "roe": 1.83,
+   "roce": 2.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.1,
+   "sales_cagr": 19.38,
+   "profit_cagr": 44.87,
+   "operating_margin": 3.56,
+   "return_1y": -33.96,
+   "ret_3m": -9.17,
+   "ret_6m": -19.11,
+   "pct_from_high": 35.98,
+   "sector": "Healthcare",
+   "market_cap_text": "25",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "526139",
+   "isin": "INE773D01018",
+   "name": "Transgene Biotek Ltd",
+   "market_cap": 18.77,
+   "pe": null,
+   "pb": 2.41,
+   "roe": -20.48,
+   "roce": -0.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 2.33,
+   "sales_cagr": 32.64,
+   "profit_cagr": null,
+   "operating_margin": -114.99,
+   "return_1y": -11.76,
+   "ret_3m": -13.36,
+   "ret_6m": -19.19,
+   "pct_from_high": 29.14,
+   "sector": "Healthcare",
+   "market_cap_text": "19",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "NIDAN",
+   "isin": "INE0J6L01013",
+   "name": "Nidan Laboratories & Healthcare Ltd",
+   "market_cap": 17.87,
+   "pe": 15.48,
+   "pb": 0.26,
+   "roe": 1.67,
+   "roce": 5.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.18,
+   "sales_cagr": 4.12,
+   "profit_cagr": -23.74,
+   "operating_margin": 16.93,
+   "return_1y": -36.87,
+   "ret_3m": -3.85,
+   "ret_6m": -7.41,
+   "pct_from_high": 35.75,
+   "sector": "Healthcare",
+   "market_cap_text": "18",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "534422",
+   "isin": "INE204N01013",
+   "name": "Looks Health Services Ltd",
+   "market_cap": 15.59,
+   "pe": 495.0,
+   "pb": 1.05,
+   "roe": 0.19,
+   "roce": 0.24,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 108.07,
+   "profit_cagr": null,
+   "operating_margin": 7.49,
+   "return_1y": 231.47,
+   "ret_3m": 72.47,
+   "ret_6m": 159.16,
+   "pct_from_high": 0.0,
+   "sector": "Healthcare",
+   "market_cap_text": "16",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "526504",
+   "isin": "INE796B01013",
+   "name": "Dolphin Medical Services Ltd",
+   "market_cap": 14.06,
+   "pe": 232.75,
+   "pb": 1.39,
+   "roe": 0.54,
+   "roce": 0.57,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 9.8,
+   "profit_cagr": null,
+   "operating_margin": 7.4,
+   "return_1y": 273.9,
+   "ret_3m": 47.54,
+   "ret_6m": 18.0,
+   "pct_from_high": 2.72,
+   "sector": "Healthcare",
+   "market_cap_text": "14",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "516110",
+   "isin": "INE146N01016",
+   "name": "Family Care Hospitals Ltd",
+   "market_cap": 10.24,
+   "pe": null,
+   "pb": 1.13,
+   "roe": -88.97,
+   "roce": -82.85,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.55,
+   "sales_cagr": -64.13,
+   "profit_cagr": null,
+   "operating_margin": -763.19,
+   "return_1y": -50.25,
+   "ret_3m": -15.09,
+   "ret_6m": -41.19,
+   "pct_from_high": 53.66,
+   "sector": "Healthcare",
+   "market_cap_text": "10",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531043",
+   "isin": "INE239F01015",
+   "name": "Dhanvantri Jeevan Rekha Ltd",
+   "market_cap": 9.54,
+   "pe": 11.41,
+   "pb": 0.83,
+   "roe": 7.29,
+   "roce": 6.56,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 21.47,
+   "profit_cagr": null,
+   "operating_margin": 2.6,
+   "return_1y": -13.64,
+   "ret_3m": -18.41,
+   "ret_6m": 7.36,
+   "pct_from_high": 22.5,
+   "sector": "Healthcare",
+   "market_cap_text": "10",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "531458",
+   "isin": "INE109B01019",
+   "name": "Boston Commerce Ltd",
+   "market_cap": 8.61,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": -1562.68,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 152.63,
+   "profit_cagr": null,
+   "operating_margin": -124.61,
+   "return_1y": 84.26,
+   "ret_3m": 87.06,
+   "ret_6m": 114.49,
+   "pct_from_high": 7.59,
+   "sector": "Healthcare",
+   "market_cap_text": "9",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "544220",
+   "isin": "INE0QMR01015",
+   "name": "Clinitech Laboratory Ltd",
+   "market_cap": 6.85,
+   "pe": 14.22,
+   "pb": 0.74,
+   "roe": 4.52,
+   "roce": 6.62,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.06,
+   "sales_cagr": 12.17,
+   "profit_cagr": 7.69,
+   "operating_margin": 7.22,
+   "return_1y": -24.05,
+   "ret_3m": null,
+   "ret_6m": -21.05,
+   "pct_from_high": 36.37,
+   "sector": "Healthcare",
+   "market_cap_text": "7",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "541299",
+   "isin": "INE871Z01013",
+   "name": "Dr Lalchandani Labs Ltd",
+   "market_cap": 6.26,
+   "pe": 103.57,
+   "pb": 0.63,
+   "roe": 0.64,
+   "roce": 1.14,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.41,
+   "sales_cagr": -15.59,
+   "profit_cagr": -42.49,
+   "operating_margin": -11.84,
+   "return_1y": -38.77,
+   "ret_3m": -11.8,
+   "ret_6m": -16.38,
+   "pct_from_high": 59.7,
+   "sector": "Healthcare",
+   "market_cap_text": "6",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "526187",
+   "isin": "INE293C01019",
+   "name": "Ashram Onlinecom Ltd",
+   "market_cap": 5.39,
+   "pe": null,
+   "pb": 0.32,
+   "roe": -0.62,
+   "roce": 1.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 4.24,
+   "profit_cagr": -27.87,
+   "operating_margin": 20.52,
+   "return_1y": -14.14,
+   "ret_3m": -29.05,
+   "ret_6m": -24.24,
+   "pct_from_high": 32.53,
+   "sector": "Healthcare",
+   "market_cap_text": "5",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "542918",
+   "isin": null,
+   "name": "Gian Life Care Ltd",
+   "market_cap": 4.58,
+   "pe": null,
+   "pb": 0.24,
+   "roe": -5.09,
+   "roce": -2.44,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.31,
+   "sales_cagr": -25.34,
+   "profit_cagr": null,
+   "operating_margin": -14.18,
+   "return_1y": -54.33,
+   "ret_3m": -7.71,
+   "ret_6m": -24.4,
+   "pct_from_high": 59.28,
+   "sector": "Healthcare",
+   "market_cap_text": "5",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "523031",
+   "isin": null,
+   "name": "Ads Diagnostics Ltd",
+   "market_cap": 2.49,
+   "pe": 2.59,
+   "pb": 0.33,
+   "roe": 14.38,
+   "roce": 27.64,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.42,
+   "sales_cagr": 15.97,
+   "profit_cagr": 17.83,
+   "operating_margin": 7.22,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 0.0,
+   "sector": "Healthcare",
+   "market_cap_text": "2",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Service Provider",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "LALPATHLAB",
+   "name": "Dr Lal Path Labs Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    730.6,
+    659.8,
+    702.7,
+    797.7,
+    873.9
+   ],
+   "operating_profit": [
+    224.1,
+    179.3,
+    186.8,
+    247.5,
+    280.2
+   ],
+   "net_profit": [
+    150.6,
+    90.5,
+    131.3,
+    169.5,
+    192.2
+   ],
+   "other_income": [
+    24.8,
+    24.4,
+    24.0,
+    31.9,
+    34.3
+   ],
+   "total_income": [
+    755.4,
+    684.2,
+    726.7,
+    829.6,
+    908.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 19.6,
+   "revenue_qoq_pct": 9.6,
+   "net_profit_yoy_pct": 27.6,
+   "op_margin_pct": [
+    30.7,
+    27.2,
+    26.6,
+    31.0,
+    32.1
+   ],
+   "revenue_text": [
+    "731",
+    "660",
+    "703",
+    "798",
+    "874"
+   ],
+   "net_profit_text": [
+    "151",
+    "90",
+    "131",
+    "170",
+    "192"
+   ],
+   "other_income_text": [
+    "25",
+    "24",
+    "24",
+    "32",
+    "34"
+   ],
+   "total_income_text": [
+    "755",
+    "684",
+    "727",
+    "830",
+    "908"
+   ],
+   "total_income_yoy_pct": 20.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2087,
+    2017,
+    2227,
+    2461,
+    2763
+   ],
+   "net_profit_yearly": [
+    345,
+    239,
+    358,
+    487,
+    505
+   ],
+   "operating_profit_yearly": [
+    561,
+    490,
+    609,
+    696,
+    782
+   ],
+   "op_margin_yearly_pct": [
+    26.9,
+    24.3,
+    27.4,
+    28.3,
+    28.3
+   ],
+   "revenue_cagr_4y_pct": 7.3,
+   "ttm_net_profit": 583.5,
+   "pe_ttm": 58.0
+  },
+  {
+   "symbol": "VIJAYA",
+   "name": "Vijaya Diagnostic Centre Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    201.6,
+    205.2,
+    219.4,
+    231.0,
+    255.4
+   ],
+   "operating_profit": [
+    81.8,
+    86.0,
+    95.5,
+    98.5,
+    112.8
+   ],
+   "net_profit": [
+    43.3,
+    43.2,
+    47.9,
+    53.1,
+    59.5
+   ],
+   "other_income": [
+    6.2,
+    5.1,
+    2.4,
+    8.5,
+    5.0
+   ],
+   "total_income": [
+    207.8,
+    210.3,
+    221.8,
+    239.5,
+    260.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.7,
+   "revenue_qoq_pct": 10.6,
+   "net_profit_yoy_pct": 37.4,
+   "op_margin_pct": [
+    40.6,
+    41.9,
+    43.5,
+    42.7,
+    44.1
+   ],
+   "revenue_text": [
+    "202",
+    "205",
+    "219",
+    "231",
+    "255"
+   ],
+   "net_profit_text": [
+    "43",
+    "43",
+    "48",
+    "53",
+    "59"
+   ],
+   "other_income_text": [
+    "6",
+    "5",
+    "2",
+    "9",
+    "5"
+   ],
+   "total_income_text": [
+    "208",
+    "210",
+    "222",
+    "240",
+    "260"
+   ],
+   "total_income_yoy_pct": 25.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    462,
+    459,
+    548,
+    681,
+    814
+   ],
+   "net_profit_yearly": [
+    110,
+    85,
+    119,
+    143,
+    173
+   ],
+   "operating_profit_yearly": [
+    204,
+    182,
+    221,
+    273,
+    337
+   ],
+   "op_margin_yearly_pct": [
+    44.1,
+    39.6,
+    40.3,
+    40.1,
+    41.4
+   ],
+   "revenue_cagr_4y_pct": 15.2,
+   "ttm_net_profit": 203.68,
+   "pe_ttm": 80.09
+  },
+  {
+   "symbol": "METROPOLIS",
+   "name": "Metropolis Healthcare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    429.2,
+    405.9,
+    424.7,
+    450.2,
+    496.8
+   ],
+   "operating_profit": [
+    108.2,
+    94.8,
+    108.0,
+    111.2,
+    134.0
+   ],
+   "net_profit": [
+    52.7,
+    41.4,
+    50.9,
+    56.7,
+    75.3
+   ],
+   "other_income": [
+    0.9,
+    9.0,
+    8.2,
+    5.1,
+    8.5
+   ],
+   "total_income": [
+    430.1,
+    414.9,
+    432.8,
+    455.3,
+    505.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.8,
+   "revenue_qoq_pct": 10.4,
+   "net_profit_yoy_pct": 43.0,
+   "op_margin_pct": [
+    25.2,
+    23.4,
+    25.4,
+    24.7,
+    27.0
+   ],
+   "revenue_text": [
+    "429",
+    "406",
+    "425",
+    "450",
+    "497"
+   ],
+   "net_profit_text": [
+    "53",
+    "41",
+    "51",
+    "57",
+    "75"
+   ],
+   "other_income_text": [
+    "1",
+    "9",
+    "8",
+    "5",
+    "8"
+   ],
+   "total_income_text": [
+    "430",
+    "415",
+    "433",
+    "455",
+    "505"
+   ],
+   "total_income_yoy_pct": 17.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1228,
+    1148,
+    1208,
+    1331,
+    1646
+   ],
+   "net_profit_yearly": [
+    214,
+    143,
+    128,
+    145,
+    190
+   ],
+   "operating_profit_yearly": [
+    343,
+    288,
+    283,
+    303,
+    401
+   ],
+   "op_margin_yearly_pct": [
+    27.9,
+    25.1,
+    23.4,
+    22.8,
+    24.4
+   ],
+   "revenue_cagr_4y_pct": 7.6,
+   "ttm_net_profit": 224.3,
+   "pe_ttm": 58.73
+  },
+  {
+   "symbol": "THYROCARE",
+   "name": "Thyrocare Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    216.5,
+    195.5,
+    223.9,
+    240.0,
+    270.8
+   ],
+   "operating_profit": [
+    71.3,
+    57.8,
+    75.1,
+    77.3,
+    89.3
+   ],
+   "net_profit": [
+    48.0,
+    29.0,
+    47.1,
+    52.2,
+    15.9
+   ],
+   "other_income": [
+    3.0,
+    5.0,
+    4.3,
+    4.2,
+    3.6
+   ],
+   "total_income": [
+    219.6,
+    200.5,
+    228.3,
+    244.2,
+    274.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.1,
+   "revenue_qoq_pct": 12.8,
+   "net_profit_yoy_pct": -66.9,
+   "op_margin_pct": [
+    33.0,
+    29.6,
+    33.5,
+    32.2,
+    33.0
+   ],
+   "revenue_text": [
+    "217",
+    "196",
+    "224",
+    "240",
+    "271"
+   ],
+   "net_profit_text": [
+    "48",
+    "29",
+    "47",
+    "52",
+    "16"
+   ],
+   "other_income_text": [
+    "3",
+    "5",
+    "4",
+    "4",
+    "4"
+   ],
+   "total_income_text": [
+    "220",
+    "201",
+    "228",
+    "244",
+    "274"
+   ],
+   "total_income_yoy_pct": 25.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    589,
+    527,
+    572,
+    687,
+    829
+   ],
+   "net_profit_yearly": [
+    176,
+    64,
+    71,
+    92,
+    163
+   ],
+   "operating_profit_yearly": [
+    235,
+    120,
+    137,
+    190,
+    262
+   ],
+   "op_margin_yearly_pct": [
+    39.9,
+    22.8,
+    24.0,
+    27.7,
+    31.6
+   ],
+   "revenue_cagr_4y_pct": 8.9,
+   "ttm_net_profit": 144.21,
+   "pe_ttm": 57.12
+  },
+  {
+   "symbol": "NEPHROPLUS",
+   "name": "Nephrocare Health Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    259.7,
+    265.6,
+    281.8,
+    303.4
+   ],
+   "operating_profit": [
+    60.9,
+    53.8,
+    63.9,
+    67.1
+   ],
+   "net_profit": [
+    32.2,
+    30.4,
+    32.0,
+    33.5
+   ],
+   "other_income": [
+    3.3,
+    11.6,
+    7.5,
+    8.0
+   ],
+   "total_income": [
+    263.1,
+    277.2,
+    289.2,
+    311.4
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    443,
+    575,
+    770,
+    999
+   ],
+   "net_profit_yearly": [
+    -12,
+    35,
+    67,
+    77
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    227
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    22.7
+   ],
+   "ttm_net_profit": 128.11,
+   "pe_ttm": 53.82
+  },
+  {
+   "symbol": "KRSNAA",
+   "name": "Krsnaa Diagnostics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SURAKSHA",
+   "name": "Suraksha Diagnostic Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    78.7,
+    77.7,
+    81.4,
+    87.7,
+    99.1
+   ],
+   "operating_profit": [
+    24.1,
+    23.2,
+    24.4,
+    30.4,
+    34.8
+   ],
+   "net_profit": [
+    9.0,
+    7.5,
+    6.3,
+    13.0,
+    15.0
+   ],
+   "other_income": [
+    0.8,
+    0.6,
+    0.8,
+    1.1,
+    1.5
+   ],
+   "total_income": [
+    79.6,
+    78.3,
+    82.2,
+    88.7,
+    100.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.8,
+   "revenue_qoq_pct": 13.0,
+   "net_profit_yoy_pct": 67.0,
+   "op_margin_pct": [
+    30.6,
+    29.8,
+    29.9,
+    34.7,
+    35.1
+   ],
+   "revenue_text": [
+    "79",
+    "78",
+    "81",
+    "88",
+    "99"
+   ],
+   "net_profit_text": [
+    "9",
+    "8",
+    "6",
+    "13",
+    "15"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "2"
+   ],
+   "total_income_text": [
+    "80",
+    "78",
+    "82",
+    "89",
+    "101"
+   ],
+   "total_income_yoy_pct": 26.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    194,
+    222,
+    252,
+    310
+   ],
+   "net_profit_yearly": [
+    6,
+    23,
+    32,
+    32
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    81,
+    95
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    32.2,
+    30.7
+   ],
+   "ttm_net_profit": 41.82,
+   "pe_ttm": 38.61
+  },
+  {
+   "symbol": "3BBLACKBIO",
+   "name": "3B Blackbio Dx Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    33.9,
+    50.4,
+    35.4,
+    33.5,
+    48.3
+   ],
+   "operating_profit": [
+    14.7,
+    21.7,
+    8.5,
+    8.5,
+    21.1
+   ],
+   "net_profit": [
+    14.7,
+    21.7,
+    9.6,
+    9.5,
+    17.8
+   ],
+   "other_income": [
+    5.5,
+    5.6,
+    10.2,
+    6.1,
+    4.7
+   ],
+   "total_income": [
+    39.4,
+    55.9,
+    45.6,
+    39.6,
+    53.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 42.4,
+   "revenue_qoq_pct": 44.2,
+   "net_profit_yoy_pct": 21.0,
+   "op_margin_pct": [
+    43.5,
+    43.1,
+    24.0,
+    25.4,
+    43.6
+   ],
+   "revenue_text": [
+    "34",
+    "50",
+    "35",
+    "33",
+    "48"
+   ],
+   "net_profit_text": [
+    "15",
+    "22",
+    "10",
+    "10",
+    "18"
+   ],
+   "other_income_text": [
+    "6",
+    "6",
+    "10",
+    "6",
+    "5"
+   ],
+   "total_income_text": [
+    "39",
+    "56",
+    "46",
+    "40",
+    "53"
+   ],
+   "total_income_yoy_pct": 34.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    81,
+    62,
+    74,
+    96,
+    142
+   ],
+   "net_profit_yearly": [
+    28,
+    23,
+    33,
+    48,
+    59
+   ],
+   "operating_profit_yearly": [
+    37,
+    29,
+    33,
+    50,
+    57
+   ],
+   "op_margin_yearly_pct": [
+    46.0,
+    47.1,
+    44.5,
+    51.9,
+    40.0
+   ],
+   "revenue_cagr_4y_pct": 15.2,
+   "ttm_net_profit": 58.62,
+   "pe_ttm": 19.18
+  },
+  {
+   "symbol": "HEALTHX",
+   "name": "Health X Platform Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    301.3,
+    345.7,
+    373.8,
+    446.9,
+    484.1
+   ],
+   "operating_profit": [
+    -22.6,
+    -10.4,
+    -25.2,
+    -8.4,
+    -22.2
+   ],
+   "net_profit": [
+    -12.7,
+    1.1,
+    -11.2,
+    2.5,
+    -11.0
+   ],
+   "other_income": [
+    5.5,
+    13.6,
+    13.8,
+    12.8,
+    10.4
+   ],
+   "total_income": [
+    306.8,
+    359.4,
+    387.5,
+    459.7,
+    494.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 60.7,
+   "revenue_qoq_pct": 8.3,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -7.5,
+    -3.0,
+    -6.7,
+    -1.9,
+    -4.6
+   ],
+   "revenue_text": [
+    "301",
+    "346",
+    "374",
+    "447",
+    "484"
+   ],
+   "net_profit_text": [
+    "−13",
+    "1",
+    "−11",
+    "3",
+    "−11"
+   ],
+   "other_income_text": [
+    "6",
+    "14",
+    "14",
+    "13",
+    "10"
+   ],
+   "total_income_text": [
+    "307",
+    "359",
+    "388",
+    "460",
+    "494"
+   ],
+   "total_income_yoy_pct": 61.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    631,
+    1040,
+    1376,
+    1111,
+    1319
+   ],
+   "net_profit_yearly": [
+    709,
+    -72,
+    9,
+    -91,
+    1
+   ],
+   "operating_profit_yearly": [
+    -49,
+    -44,
+    5,
+    -56,
+    -52
+   ],
+   "op_margin_yearly_pct": [
+    -7.7,
+    -4.2,
+    0.4,
+    -5.0,
+    -4.0
+   ],
+   "revenue_cagr_4y_pct": 20.2,
+   "ttm_net_profit": -18.54,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CREDENT",
+   "name": "Credent Connect N Care Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    214
+   ],
+   "net_profit_yearly": [
+    18
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ONEGLOBAL",
+   "name": "One Global Service Provider Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GAUDIUMIVF",
+   "name": "Gaudium IVF & Women Health Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    24.5,
+    30.4,
+    19.4,
+    37.4
+   ],
+   "operating_profit": [
+    6.5,
+    12.2,
+    2.4,
+    13.5
+   ],
+   "net_profit": [
+    3.6,
+    8.4,
+    1.8,
+    9.4
+   ],
+   "other_income": [
+    0.1,
+    0.2,
+    1.1,
+    1.1
+   ],
+   "total_income": [
+    24.6,
+    30.5,
+    20.5,
+    38.5
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    44,
+    48,
+    71,
+    104
+   ],
+   "net_profit_yearly": [
+    14,
+    10,
+    19,
+    24
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    38
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    36.1
+   ],
+   "ttm_net_profit": 23.18,
+   "pe_ttm": 28.99
+  },
+  {
+   "symbol": "CHANDAN",
+   "name": "Chandan Healthcare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    65.0,
+    75.6,
+    80.8,
+    58.0
+   ],
+   "operating_profit": [
+    11.8,
+    12.4,
+    19.6,
+    20.3
+   ],
+   "net_profit": [
+    4.5,
+    6.9,
+    7.5,
+    18.3
+   ],
+   "other_income": [
+    0.8,
+    1.8,
+    1.4,
+    1.8
+   ],
+   "total_income": [
+    65.8,
+    77.4,
+    82.3,
+    59.8
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    230,
+    276
+   ],
+   "net_profit_yearly": [
+    22,
+    27
+   ],
+   "operating_profit_yearly": [
+    41,
+    53
+   ],
+   "op_margin_yearly_pct": [
+    18.0,
+    19.0
+   ],
+   "ttm_net_profit": 37.22,
+   "pe_ttm": 14.77
+  },
+  {
+   "symbol": "PRAMODINI",
+   "name": "Pramodini Medicare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    36,
+    39,
+    63
+   ],
+   "net_profit_yearly": [
+    7,
+    11,
+    17
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "540788",
+   "name": "Aspira Pathlab & Diagnostics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    8.1,
+    5.1,
+    6.5,
+    6.2,
+    6.3
+   ],
+   "operating_profit": [
+    2.2,
+    -1.2,
+    -0.3,
+    0.3,
+    -0.7
+   ],
+   "net_profit": [
+    1.8,
+    -1.6,
+    -0.7,
+    -0.0,
+    -1.2
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    8.2,
+    5.2,
+    6.7,
+    6.3,
+    6.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -22.6,
+   "revenue_qoq_pct": 1.5,
+   "net_profit_yoy_pct": -163.0,
+   "op_margin_pct": [
+    27.1,
+    -23.6,
+    -5.1,
+    5.5,
+    -10.7
+   ],
+   "revenue_text": [
+    "8",
+    "5",
+    "7",
+    "6",
+    "6"
+   ],
+   "net_profit_text": [
+    "2",
+    "−2",
+    "−1",
+    "−0",
+    "−1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "8",
+    "5",
+    "7",
+    "6",
+    "6"
+   ],
+   "total_income_yoy_pct": -22.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    20,
+    14,
+    13,
+    22,
+    25
+   ],
+   "net_profit_yearly": [
+    4,
+    0,
+    -3,
+    2,
+    0
+   ],
+   "operating_profit_yearly": [
+    6,
+    2,
+    -1,
+    4,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    32.5,
+    11.0,
+    -9.0,
+    16.0,
+    5.8
+   ],
+   "revenue_cagr_4y_pct": 6.3,
+   "ttm_net_profit": -3.45,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544482",
+   "name": "Star Imaging & Path Lab Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    89
+   ],
+   "net_profit_yearly": [
+    19
+   ],
+   "operating_profit_yearly": [
+    33
+   ],
+   "op_margin_yearly_pct": [
+    37.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "526546",
+   "name": "Choksi Laboratories Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    11.1,
+    10.8,
+    12.8,
+    12.1,
+    12.4
+   ],
+   "operating_profit": [
+    2.9,
+    2.6,
+    3.6,
+    3.3,
+    2.9
+   ],
+   "net_profit": [
+    0.2,
+    0.3,
+    1.0,
+    0.6,
+    0.2
+   ],
+   "other_income": [
+    0.0,
+    0.1,
+    0.1,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    11.1,
+    11.0,
+    12.9,
+    12.1,
+    12.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.8,
+   "revenue_qoq_pct": 3.1,
+   "net_profit_yoy_pct": -29.2,
+   "op_margin_pct": [
+    26.3,
+    24.3,
+    28.5,
+    27.2,
+    23.3
+   ],
+   "revenue_text": [
+    "11",
+    "11",
+    "13",
+    "12",
+    "12"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "1",
+    "1",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "11",
+    "11",
+    "13",
+    "12",
+    "13"
+   ],
+   "total_income_yoy_pct": 12.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    30,
+    34,
+    37,
+    42,
+    46
+   ],
+   "net_profit_yearly": [
+    0,
+    3,
+    1,
+    2,
+    2
+   ],
+   "operating_profit_yearly": [
+    9,
+    10,
+    10,
+    11,
+    12
+   ],
+   "op_margin_yearly_pct": [
+    29.6,
+    29.7,
+    27.8,
+    26.9,
+    26.4
+   ],
+   "revenue_cagr_4y_pct": 11.2,
+   "ttm_net_profit": 2.09,
+   "pe_ttm": 51.64
+  },
+  {
+   "symbol": "INVICTA",
+   "name": "Invicta Diagnostic Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7,
+    16,
+    30,
+    32
+   ],
+   "net_profit_yearly": [
+    2,
+    4,
+    5,
+    5
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    30.2
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544673",
+   "name": "Modern Diagnostic & Research Centre Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    83
+   ],
+   "net_profit_yearly": [
+    5
+   ],
+   "operating_profit_yearly": [
+    13
+   ],
+   "op_margin_yearly_pct": [
+    15.1
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "526301",
+   "name": "Medinova Diagnostic Services Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2024",
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025"
+   ],
+   "revenue": [
+    2.6,
+    2.2,
+    2.5,
+    2.7,
+    2.5
+   ],
+   "operating_profit": [
+    0.8,
+    0.7,
+    0.8,
+    1.1,
+    0.9
+   ],
+   "net_profit": [
+    0.5,
+    0.4,
+    0.6,
+    0.7,
+    0.5
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    2.6,
+    2.3,
+    2.6,
+    2.8,
+    2.5
+   ],
+   "latest_quarter": "Sep 2025",
+   "revenue_yoy_pct": -2.3,
+   "revenue_qoq_pct": -8.1,
+   "net_profit_yoy_pct": 2.0,
+   "op_margin_pct": [
+    31.2,
+    28.9,
+    33.9,
+    39.0,
+    36.8
+   ],
+   "revenue_text": [
+    "3",
+    "2",
+    "3",
+    "3",
+    "2"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "1",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "3",
+    "2",
+    "3",
+    "3",
+    "3"
+   ],
+   "total_income_yoy_pct": -2.3,
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    13,
+    13,
+    10,
+    10,
+    10
+   ],
+   "net_profit_yearly": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "operating_profit_yearly": [
+    3,
+    4,
+    3,
+    3,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    23.6,
+    28.1,
+    26.0,
+    27.3,
+    30.6
+   ],
+   "revenue_cagr_4y_pct": -6.3,
+   "ttm_net_profit": 2.15,
+   "pe_ttm": 20.43
+  },
+  {
+   "symbol": "530897",
+   "name": "Ngindustries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4.0,
+    4.3,
+    4.4,
+    4.2,
+    4.0
+   ],
+   "operating_profit": [
+    0.3,
+    0.5,
+    0.6,
+    0.4,
+    0.3
+   ],
+   "net_profit": [
+    0.4,
+    0.4,
+    0.7,
+    0.4,
+    0.7
+   ],
+   "other_income": [
+    0.4,
+    0.3,
+    0.2,
+    0.2,
+    0.6
+   ],
+   "total_income": [
+    4.5,
+    4.6,
+    4.6,
+    4.4,
+    4.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -0.2,
+   "revenue_qoq_pct": -4.0,
+   "net_profit_yoy_pct": 60.5,
+   "op_margin_pct": [
+    7.9,
+    11.7,
+    14.4,
+    10.2,
+    7.4
+   ],
+   "revenue_text": [
+    "4",
+    "4",
+    "4",
+    "4",
+    "4"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "4",
+    "5",
+    "5",
+    "4",
+    "5"
+   ],
+   "total_income_yoy_pct": 3.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    18,
+    19,
+    17,
+    17,
+    16
+   ],
+   "net_profit_yearly": [
+    3,
+    8,
+    5,
+    8,
+    2
+   ],
+   "operating_profit_yearly": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "op_margin_yearly_pct": [
+    12.4,
+    9.7,
+    11.6,
+    10.9,
+    10.9
+   ],
+   "revenue_cagr_4y_pct": -2.9,
+   "ttm_net_profit": 2.19,
+   "pe_ttm": 15.3
+  },
+  {
+   "symbol": "524602",
+   "name": "Bandaram Pharma Packtech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    13.7,
+    14.8,
+    26.3,
+    23.9,
+    21.4
+   ],
+   "operating_profit": [
+    0.5,
+    1.0,
+    0.8,
+    1.5,
+    1.2
+   ],
+   "net_profit": [
+    0.1,
+    0.3,
+    -0.4,
+    0.7,
+    0.2
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "total_income": [
+    13.7,
+    14.8,
+    26.3,
+    23.9,
+    21.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 56.3,
+   "revenue_qoq_pct": -10.4,
+   "net_profit_yoy_pct": 216.7,
+   "op_margin_pct": [
+    3.4,
+    6.7,
+    3.2,
+    6.4,
+    5.4
+   ],
+   "revenue_text": [
+    "14",
+    "15",
+    "26",
+    "24",
+    "21"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "−0",
+    "1",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "14",
+    "15",
+    "26",
+    "24",
+    "21"
+   ],
+   "total_income_yoy_pct": 56.2,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    19,
+    34,
+    37,
+    63
+   ],
+   "net_profit_yearly": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    1,
+    3,
+    3,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    6.1,
+    8.3,
+    7.6,
+    4.6
+   ],
+   "ttm_net_profit": 0.78,
+   "pe_ttm": 41.22
+  },
+  {
+   "symbol": "524548",
+   "name": "Sharma East India Hospitals & Res",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9.4,
+    9.6,
+    7.5,
+    10.8,
+    10.4
+   ],
+   "operating_profit": [
+    0.9,
+    0.8,
+    1.0,
+    0.9,
+    0.9
+   ],
+   "net_profit": [
+    0.3,
+    0.2,
+    0.4,
+    0.3,
+    0.3
+   ],
+   "other_income": [
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    9.4,
+    9.7,
+    7.5,
+    10.8,
+    10.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.4,
+   "revenue_qoq_pct": -3.7,
+   "net_profit_yoy_pct": -18.8,
+   "op_margin_pct": [
+    10.0,
+    8.0,
+    13.5,
+    8.0,
+    8.4
+   ],
+   "revenue_text": [
+    "9",
+    "10",
+    "7",
+    "11",
+    "10"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "9",
+    "10",
+    "7",
+    "11",
+    "10"
+   ],
+   "total_income_yoy_pct": 10.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    17,
+    21,
+    19,
+    30,
+    36
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "operating_profit_yearly": [
+    2,
+    3,
+    -2,
+    4,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    13.3,
+    15.9,
+    -10.2,
+    12.2,
+    10.1
+   ],
+   "revenue_cagr_4y_pct": 20.5,
+   "ttm_net_profit": 1.13,
+   "pe_ttm": 26.51
+  },
+  {
+   "symbol": "539428",
+   "name": "Tejnaksh Healthcare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3.0,
+    2.6,
+    2.5,
+    2.6,
+    3.1
+   ],
+   "operating_profit": [
+    0.8,
+    0.7,
+    0.7,
+    0.7,
+    1.0
+   ],
+   "net_profit": [
+    0.3,
+    0.3,
+    0.4,
+    0.3,
+    0.6
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    3.1,
+    2.7,
+    2.7,
+    2.8,
+    3.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.7,
+   "revenue_qoq_pct": 18.9,
+   "net_profit_yoy_pct": 87.1,
+   "op_margin_pct": [
+    25.8,
+    26.3,
+    27.8,
+    26.0,
+    32.1
+   ],
+   "revenue_text": [
+    "3",
+    "3",
+    "3",
+    "3",
+    "3"
+   ],
+   "net_profit_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "3",
+    "3",
+    "3",
+    "3",
+    "3"
+   ],
+   "total_income_yoy_pct": 5.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13,
+    12,
+    12,
+    13,
+    11
+   ],
+   "net_profit_yearly": [
+    3,
+    2,
+    2,
+    2,
+    1
+   ],
+   "operating_profit_yearly": [
+    5,
+    4,
+    4,
+    4,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    37.5,
+    31.5,
+    29.7,
+    31.6,
+    25.8
+   ],
+   "revenue_cagr_4y_pct": -4.0,
+   "ttm_net_profit": 1.51,
+   "pe_ttm": 19.2
+  },
+  {
+   "symbol": "523489",
+   "name": "Chennai Meenakshi Multispeciality Hospital Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    9.5,
+    9.1,
+    9.8,
+    8.6,
+    8.6
+   ],
+   "operating_profit": [
+    0.3,
+    -0.3,
+    0.2,
+    0.3,
+    0.0
+   ],
+   "net_profit": [
+    0.1,
+    -0.5,
+    -0.0,
+    0.0,
+    -0.3
+   ],
+   "other_income": [
+    0.3,
+    0.3,
+    0.2,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    9.8,
+    9.4,
+    10.1,
+    8.7,
+    8.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -8.8,
+   "revenue_qoq_pct": 0.6,
+   "net_profit_yoy_pct": -293.3,
+   "op_margin_pct": [
+    3.2,
+    -3.6,
+    2.4,
+    4.0,
+    0.2
+   ],
+   "revenue_text": [
+    "9",
+    "9",
+    "10",
+    "9",
+    "9"
+   ],
+   "net_profit_text": [
+    "0",
+    "−1",
+    "−0",
+    "0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "10",
+    "9",
+    "10",
+    "9",
+    "9"
+   ],
+   "total_income_yoy_pct": -10.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    31,
+    28,
+    38,
+    35,
+    37
+   ],
+   "net_profit_yearly": [
+    4,
+    1,
+    0,
+    -1,
+    -1
+   ],
+   "operating_profit_yearly": [
+    6,
+    3,
+    2,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    18.1,
+    10.1,
+    4.5,
+    -0.6,
+    -0.8
+   ],
+   "revenue_cagr_4y_pct": 4.3,
+   "ttm_net_profit": -0.85,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "38 listed companies; FinLit covers 3, worth ₹0.63 lakh Cr. Revenue rose 19% and profit 33% in Jul–Sep 2026; Dr Lal PathLabs, Vijaya and Metropolis all widened margins. The median stock trades at 57.8× earnings and is up 36% in a year.",
+     "text": "Companies 38 3 with full data Total market value ₹62,956 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +32.6% 3 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 57.8× Companies with a profit Median 1-year move +35.8% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit rose 33% on revenue up 19%: more patients and tests through existing labs widened margins at all three chains.",
+     "text": "3 Nov Vijaya Diagnostic : revenue ₹255 Cr (+26.7%); profit ₹59 Cr (+37.4%). 3 Nov Metropolis Healthcare : revenue +15.8%; profit ₹75 Cr, +43.0% (FinLit). 4 Nov Dr Lal PathLabs : revenue ₹874 Cr (+19.6%); EBITDA ₹280 Cr (+25%); profit ₹194 Cr (+27.5%); ₹5 interim dividend."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Diagnostic chains that run pathology labs, collection centres and, at some, radiology centres.",
+     "text": "Dr Lal PathLabs is strongest in north India and Metropolis in the west and south, both mostly pathology. Vijaya Diagnostic runs pathology and radiology centres in Telangana and Andhra Pradesh and earns most of its revenue from B2C i patients. Thyrocare, Krsnaa and Suraksha are listed too; FinLit keeps them without a sub-industry. 38 companies are listed in this group, most of them small. Who does what Company What it does Dr Lal Path Labs Pathology chain (north India) Vijaya Diagnostic Centre Pathology and radiology (south India) Metropolis Healthcare Pathology chain (west and south)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Pathology chains Dr Lal Path Labs , Metropolis Healthcare ₹0.46 lakh Cr +18.2% ₹268 Cr +31.6% Pathology and radiology Vijaya Diagnostic Centre ₹0.17 lakh Cr +26.7% ₹59 Cr +37.4% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported Dr Lal PathLabs ₹874 Cr, +19.6% ₹194 Cr, +27.5% EBITDA margin 32.1% 4 Nov Vijaya Diagnostic ₹255 Cr, +26.7% ₹59 Cr, +37.4% EBITDA ₹113 Cr; radiology and pathology 3 Nov Metropolis Healthcare +15.8% (FinLit) ₹75 Cr, +43.0% (FinLit) Pathology; specialty tests FinLit Thyrocare +25.1% (FinLit) ₹16 Cr, −66.9% (FinLit) Pathology, mostly via partner labs; no sub-industry in FinLit FinLit Krsnaa Diagnostics +31.6% (FinLit) ₹25 Cr, +2.7% (FinLit) Diagnostics under state contracts; no sub-industry in FinLit FinLit Suraksha Diagnostic +25.8% (FinLit) ₹15 Cr, +67.0% (FinLit) Diagnostics in eastern India; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. The lower block lists labs FinLit keeps without a sub-industry, outside the totals."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Dr Lal PathLabs' revenue rose 19.6% and Vijaya's 26.7% in Jul–Sep 2026, both led by more patients.",
+     "text": "Measure Latest Period What it tells you Dr Lal PathLabs revenue ₹874 Cr (+19.6%) Jul–Sep 2026 North India demand Dr Lal EBITDA margin 32.1% Jul–Sep 2026 Operating leverage Vijaya revenue ₹255 Cr (+26.7%) Jul–Sep 2026 South India demand Vijaya profit ₹59 Cr (+37.4%) Jul–Sep 2026 Margins widening Group profit (FinLit) +32.6% Jul–Sep 2026 All three chains Sources: Dr Lal PathLabs, 4 Nov 2026; Vijaya Diagnostic, 3 Nov 2026; FinLit."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Diagnostic chains earn per test; once a lab is built, more tests through it raise margins quickly. Operating margin was 32.4% against 30.4%.",
+     "text": "Volume. More patients and samples through the same labs lower cost per test. Price per patient. Specialised tests and health packages earn more. B2C i mix. Walk-in patients pay more than hospitals sending samples. Expansion. New centres lose money for a year or two before breaking even."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a diagnostics company",
+     "lead": "Read patient volumes, revenue per patient and margins first; price cuts by rivals show in revenue per patient.",
+     "text": "Check What it tells you Patient and test volumes Demand Revenue per patient Pricing and mix EBITDA margin Lab use B2C share i Quality of revenue New centres Growth and early losses Median P/E here is 57.8×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "3 of 3 stocks are above their 50-day average and 3 trade within 10% of their 52-week high; the median stock is 4.1% below its high and moved +5.3% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 3 of 3 11 Dec 2026 Within 10% of 52-week high 3 of 3 11 Dec 2026 Median from 52-week high −4.1% Latest price Median 3-month move +5.3% Weekly closes Value-weighted 3 months +5.9% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can margins keep rising as chains expand? Dr Lal's EBITDA margin reached 32.1% and Vijaya's profit rose 37% in Jul–Sep 2026.",
+     "text": "Supporting Pressuring Volumes up at all three New centres lose money at first Specialised tests Price competition online Health packages Hospital-run labs What would answer it: volumes and margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 3 companies that reported, revenue rose 19.4% and net profit rose 32.6%. Profit grew at 3 of 3; the median company's sales grew 19.6%.",
+     "text": "Companies reported 3 of 3 Jul–Sep 2026 Revenue +19.4% ₹1,626 Cr combined Operating profit +27.2% Margin 32.4% (was 30.4%) Net profit +32.6% ₹327 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Dr Lal Path Labs ₹874 Cr +19.6% +25.0% 32.1% ₹192 Cr +27.6% Vijaya Diagnostic Centre ₹255 Cr +26.7% +37.8% 44.1% ₹59 Cr +37.4% Metropolis Healthcare ₹497 Cr +15.8% +23.8% 27.0% ₹75 Cr +43.0% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 3 companies of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Dr Lal Path Labs is the largest at ₹33,524 Cr, 53% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Dr Lal Path Labs Pathology chain (north India) 33,524 57.8× 21.3% +19.6% +35.8% Vijaya Diagnostic Centre Pathology and radiology (south India) 16,808 80.3× 19.3% +26.7% +63.2% Metropolis Healthcare Pathology chain (west and south) 12,624 56.6× 13.7% +15.8% +26.7% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 3 companies of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 15.2% (−3.87 pts in a year) and domestic institutions 27.3% (+4.04 pts); promoters hold 51.8%.",
+     "text": "Foreign institutions 15.2% −3.87 pts in a year Domestic institutions 27.3% +4.04 pts in a year Promoters 51.8% −0.40 pts in a year Over the year, cut most at Vijaya Diagnostic Centre (−7.61 pts); domestic institutions added most at Vijaya Diagnostic Centre (+7.16 pts). Company Promoter Change Foreign Change Domestic Change Dr Lal Path Labs 52.93% −0.28 pts 18.73% −3.13 pts 21.58% +3.09 pts Vijaya Diagnostic Centre 52.46% −0.14 pts 10.66% −7.61 pts 32.50% +7.16 pts Metropolis Healthcare 47.82% −1.07 pts 11.67% −0.85 pts 35.49% +2.39 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 3 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Lab accreditation, medical device rules and government health schemes shape this sub-industry.",
+     "text": "Rule What it does Source Clinical establishments Registration and standards for labs. Clinical Establishments (MoHFW) Health policy Government health schemes and tariffs. Ministry of Health Test kits Rules on diagnostic kits. CDSCO Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Price competition, slower expansion and lower volumes would show first.",
+     "text": "Risk The number that would show it early Price competition Revenue per patient Expansion costs Margins Volumes Revenue Government tariffs Contract revenue"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 38 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did diagnostic chains do in Jul–Sep 2026? Revenue +19%, profit +33% (FinLit); Dr Lal +27.5%, Vijaya +37.4%. Why are margins rising? More patients and tests through existing labs spread fixed costs. Which chains are listed? Dr Lal PathLabs, Metropolis, Vijaya, Thyrocare, Krsnaa and Suraksha, among others."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Clinical Establishments (MoHFW) Ministry of Health Company results for Jul–Sep 2026: Dr Lal PathLabs, Vijaya Diagnostic, Metropolis Healthcare FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +19.4%, profit +32.6%. Source: FinLit. Dr Lal. Profit +27.5%. Source: Dr Lal PathLabs. Vijaya. Profit +37.4%. Source: Vijaya Diagnostic. Margins. Dr Lal EBITDA margin 32.1%. Source: Dr Lal PathLabs. Valuation. Median P/E 57.8×; median one-year return +35.8%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +19.4%, operating profit +27.2%, net profit +32.6% on a year earlier, across 3 companies; operating margin 32.4% against 30.4%.",
+     "text": "Revenue ₹1,626 Cr +19.4% YoY Operating profit ₹527 Cr +27.2% YoY Operating margin 32.4% was 30.4% Net profit ₹327 Cr +32.6% YoY Profit grew at 3 of 3 Year on year In a loss 0 of 3 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +10.0% and operating profit +15.3%. FinLit quarterly results data. Figures cover 3 companies of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 3 companies side by side. ROE runs from 13.7% to 21.3%, median 19.3%; median P/E 57.8×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Dr Lal Path Labs 33,524 57.8× 12.27× 34.0× 21.3% 26.9% 0.00 28.3% 11.8% +35.8% Vijaya Diagnostic Centre 16,808 80.3× 15.46× 40.5× 19.3% 19.9% 0.00 41.4% – +63.2% Metropolis Healthcare 12,624 56.6× 7.74× 26.8× 13.7% 17.0% 0.01 24.4% 10.5% +26.7% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 3 companies of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹5,223 Cr of annual revenue. Dr Lal Path Labs sells the most (53%).",
+     "text": "Listed chains compete with hospital labs, regional labs and online platforms such as Tata 1mg and Healthians; Thyrocare competes on price. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Dr Lal Path Labs 2,763 52.9% 505 18.3% 26.9% 11.8% Metropolis Healthcare 1,646 31.5% 190 11.5% 17.0% 10.5% Vijaya Diagnostic Centre 814 15.6% 173 21.2% 19.9% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 3 companies of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "3 of 3 companies with a figure hold more cash than debt; median debt is 0.00× equity.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Dr Lal Path Labs 0.00× Net cash 26.9% 21.3% Vijaya Diagnostic Centre 0.00× Net cash 19.9% 19.3% Metropolis Healthcare 0.01× Net cash 17.0% 13.7% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 3 companies of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 33%: patient volumes, test mix, expansion and pricing drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Volumes Patients, samples Up at all three Test mix Specialised tests Higher revenue per patient Expansion New centres Vijaya hubs Pricing Competition Stable"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "No chain gave numeric guidance in its results; Dr Lal PathLabs declared a ₹5 interim dividend.",
+     "text": "Company What management said When Dr Lal PathLabs Second interim dividend of ₹5 a share; revenue +19.6%. Results, 4 Nov 2026 Vijaya Diagnostic Revenue +26.7%; expanding hub and spoke centres. Results, 3 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 57.8×, median P/B 12.27×, median EV/EBITDA 34.0×. Lowest P/B: Metropolis Healthcare (7.74×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Dr Lal Path Labs 57.8× 12.27× 34.0× 0.88% Vijaya Diagnostic Centre 80.3× 15.46× 40.5× 0.12% Metropolis Healthcare 56.6× 7.74× 26.8× 0.33% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 15.2% (−3.87 pts in a year) and domestic institutions 27.3% (+4.04 pts); promoters hold 51.8%.",
+     "text": "Over the year, cut most at Vijaya Diagnostic Centre (−7.61 pts); domestic institutions added most at Vijaya Diagnostic Centre (+7.16 pts). Company Promoter Change Foreign Change Domestic Change Dr Lal Path Labs 52.93% −0.28 pts 18.73% −3.13 pts 21.58% +3.09 pts Vijaya Diagnostic Centre 52.46% −0.14 pts 10.66% −7.61 pts 32.50% +7.16 pts Metropolis Healthcare 47.82% −1.07 pts 11.67% −0.85 pts 35.49% +2.39 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "3 companies; Dr Lal Path Labs holds 53% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Dr Lal Path Labs 33,524 53.3% ₹2,763 Cr Vijaya Diagnostic Centre 16,808 26.7% ₹814 Cr Metropolis Healthcare 12,624 20.1% ₹1,646 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 3 companies of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +5.3%; over a year +35.8%, against +41.3% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Dr Lal Path Labs +0.3% +5.3% +35.8% −4.1% Vijaya Diagnostic Centre +14.6% +8.6% +63.2% −1.7% Metropolis Healthcare +5.7% +4.0% +26.7% −4.5% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 3 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Dr Lal Path Labs ₹33,524 Cr Pathology chain (north India) Jul–Sep 2026: revenue ₹874 Cr ( +19.6% ), operating profit ₹280 Cr ( +25.0% ), net profit ₹192 Cr ( +27.6% ). P/E 57.8×, ROE 21.3%, debt/equity 0.00, 1 year +35.8% . Open the company report Vijaya Diagnostic Centre ₹16,808 Cr Pathology and radiology (south India) Jul–Sep 2026: revenue ₹255 Cr ( +26.7% ), operating profit ₹113 Cr ( +37.8% ), net profit ₹59 Cr ( +37.4% ). P/E 80.3×, ROE 19.3%, debt/equity 0.00, 1 year +63.2% . Open the company report Metropolis Healthcare ₹12,624 Cr Pathology chain (west and south) Jul–Sep 2026: revenue ₹497 Cr ( +15.8% ), operating profit ₹134 Cr ( +23.8% ), net profit ₹75 Cr ( +43.0% ). P/E 56.6×, ROE 13.7%, debt/equity 0.01, 1 year +26.7% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Price competition, slower expansion and lower volumes would show first.",
+     "text": "Risk Most exposed Why Price competition Companies here Revenue per patient Expansion costs Companies here Margins Volumes Companies here Revenue Government tariffs Companies here Contract revenue"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Volumes are growing; expansion pace and pricing decide margins.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Pathology Volumes, packages Price competition Revenue per patient Radiology New centres Capex Utilisation New regions Tier 2 cities Early losses Break-even Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did diagnostic chains do in Jul–Sep 2026? Revenue +19%, profit +33% (FinLit); Dr Lal +27.5%, Vijaya +37.4%. Why are margins rising? More patients and tests through existing labs spread fixed costs. Which chains are listed? Dr Lal PathLabs, Metropolis, Vijaya, Thyrocare, Krsnaa and Suraksha, among others."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "B2C Business to consumer: patients who walk in or book tests themselves, as against hospitals and labs sending samples."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 3 companies of the 38 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Clinical Establishments (MoHFW) Ministry of Health Company results for Jul–Sep 2026: Dr Lal PathLabs, Vijaya Diagnostic, Metropolis Healthcare FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

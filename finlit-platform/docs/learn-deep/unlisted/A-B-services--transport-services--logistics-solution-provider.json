@@ -1,0 +1,447 @@
+{
+ "doc_id": "A-B-services--transport-services--logistics-solution-provider",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "cj_darcl",
+   "name": "CJ Darcl Logistics Limited",
+   "cin": null,
+   "basic_industry": "Logistics Solution Provider",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "CJ Logistics Corporation (South Korea)",
+   "what": "Full-truckload road freight, rail-led multimodal logistics and warehousing for steel, FMCG, industrial and chemical customers.",
+   "aliases": [
+    "CJ Darcl"
+   ],
+   "site": null
+  },
+  {
+   "key": "dpw_multimodal",
+   "name": "DP World Multimodal Logistics Private Limited",
+   "cin": null,
+   "basic_industry": "Logistics Solution Provider",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Hindustan Infralog Private Limited (DP World 65%, NIIF 35%)",
+   "what": "Container freight stations, inland container depots, container trains (DP Rail), warehousing and contract logistics.",
+   "aliases": [
+    "DP Multimodal",
+    "DP World Multimodal"
+   ],
+   "site": null
+  },
+  {
+   "key": "tci_concor",
+   "name": "TCI-CONCOR Multimodal Solutions Private Limited",
+   "cin": null,
+   "basic_industry": "Logistics Solution Provider",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Transport Corporation of India (51%) and Container Corporation of India (49%)",
+   "what": "Road-rail multimodal freight: full-rake and piece-meal container movement with first- and last-mile trucking.",
+   "aliases": [
+    "TCI-CONCOR"
+   ],
+   "site": null
+  },
+  {
+   "key": "babaji_shivram",
+   "name": "Babaji Shivram Clearing & Carriers Private Limited",
+   "cin": null,
+   "basic_industry": "Logistics Solution Provider",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Customs clearance, freight forwarding, transportation, warehousing and marine logistics for importers and exporters.",
+   "aliases": [
+    "Babaji Shivram"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "cj_darcl",
+   "measure": "operating_income",
+   "label": "Operating income",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 5161,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "In FY2025, the company reported operating income of ~Rs. 5,161 crore, reflecting 12% growth over FY2024"
+  },
+  {
+   "company": "cj_darcl",
+   "measure": "operating_income_growth",
+   "label": "Operating income growth on FY2024",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 12,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "In FY2025, the company reported operating income of ~Rs. 5,161 crore, reflecting 12% growth over FY2024"
+  },
+  {
+   "company": "cj_darcl",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil-adjusted)",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 93,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "PAT Rs crore 93 83"
+  },
+  {
+   "company": "cj_darcl",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil-adjusted)",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 83,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "PAT Rs crore 93 83"
+  },
+  {
+   "company": "cj_darcl",
+   "measure": "operating_income_h1",
+   "label": "Operating income, first half",
+   "period": "H1 FY2026 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 2688,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "The growth momentum continued in H1 FY2026, wherein the company reported operating income of ~Rs. 2,688 crore"
+  },
+  {
+   "company": "cj_darcl",
+   "measure": "operating_margin_h1",
+   "label": "Operating margin, first half",
+   "period": "H1 FY2026 (Apr-Sep 2025)",
+   "period_end": "2025-09-30",
+   "value": 4.0,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "Operating profitability has remained resilient, with margins moderating slightly to 4.0% during H1FY26 (H1FY25: 4.4%)."
+  },
+  {
+   "company": "cj_darcl",
+   "measure": "total_debt",
+   "label": "Total debt",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 790,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "total debt red uced to ~Rs.790 crore as on September 30, 2025 (FY25: Rs.942 crore)"
+  },
+  {
+   "company": "cj_darcl",
+   "measure": "owned_fleet",
+   "label": "Owned vehicles (over)",
+   "period": "Jan 2026",
+   "period_end": "2026-01-12",
+   "value": 1600,
+   "unit": "vehicles",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "It has own fleet of over 1,600 vehicles and meets the balance requirement by hiring trucks on a need-basis"
+  },
+  {
+   "company": "cj_darcl",
+   "measure": "branches",
+   "label": "Branches (over)",
+   "period": "Jan 2026",
+   "period_end": "2026-01-12",
+   "value": 185,
+   "unit": "branches",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "operates through a wide network of 185+ branches, loading over 2,500 vehicles per day"
+  },
+  {
+   "company": "cj_darcl",
+   "measure": "vehicles_loaded_daily",
+   "label": "Vehicles loaded a day (over)",
+   "period": "Jan 2026",
+   "period_end": "2026-01-12",
+   "value": 2500,
+   "unit": "vehicles a day",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "operates through a wide network of 185+ branches, loading over 2,500 vehicles per day"
+  },
+  {
+   "company": "cj_darcl",
+   "measure": "receivable_days_high",
+   "label": "Receivable days (upper end of range)",
+   "period": "Jan 2026",
+   "period_end": "2026-01-12",
+   "value": 80,
+   "unit": "days",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "As bills are raised only after delivery, receivables tend to stretch to 60-80 days."
+  },
+  {
+   "company": "cj_darcl",
+   "measure": "road_freight_share_max",
+   "label": "Share of domestic road freight (less than)",
+   "period": "Jan 2026",
+   "period_end": "2026-01-12",
+   "value": 1,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CJDarclLogisticsLimited_January%2012_%202026_RR_385833.html",
+   "page": null,
+   "quote": "its market share in the domestic road freight transport industry is less than 1%"
+  },
+  {
+   "company": "dpw_multimodal",
+   "measure": "operating_income",
+   "label": "Consolidated operating income",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 3017.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145385",
+   "page": 4,
+   "quote": "Operating income 2255.3 3017.4"
+  },
+  {
+   "company": "dpw_multimodal",
+   "measure": "operating_income",
+   "label": "Consolidated operating income",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 2255.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145385",
+   "page": 4,
+   "quote": "Operating income 2255.3 3017.4"
+  },
+  {
+   "company": "dpw_multimodal",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": -288.6,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145385",
+   "page": 4,
+   "quote": "PAT -163.2 -288.6"
+  },
+  {
+   "company": "dpw_multimodal",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": -163.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145385",
+   "page": 4,
+   "quote": "PAT -163.2 -288.6"
+  },
+  {
+   "company": "dpw_multimodal",
+   "measure": "operating_income_provisional",
+   "label": "Consolidated operating income (provisional, around)",
+   "period": "FY2026 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 3406,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145385",
+   "page": 2,
+   "quote": "DP Multimodal's consolidated operating income increased to around Rs. 3,406 crore in FY2026 (estimated using provisional"
+  },
+  {
+   "company": "dpw_multimodal",
+   "measure": "opbdit_margin",
+   "label": "Operating profit before depreciation, share of operating income",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 1.2,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/145385",
+   "page": 4,
+   "quote": "OPBDIT/OI 3.8% 1.2%"
+  },
+  {
+   "company": "tci_concor",
+   "measure": "operating_income",
+   "label": "Total operating income",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 455.53,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140420_TCI-CONCOR_Multimodal_Solutions_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 345.11 455.53 396.77"
+  },
+  {
+   "company": "tci_concor",
+   "measure": "operating_income",
+   "label": "Total operating income",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 345.11,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140420_TCI-CONCOR_Multimodal_Solutions_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 345.11 455.53 396.77"
+  },
+  {
+   "company": "tci_concor",
+   "measure": "operating_income_9m",
+   "label": "Total operating income, nine months (unaudited)",
+   "period": "9M FY2026 (Apr-Dec 2025)",
+   "period_end": "2025-12-31",
+   "value": 396.77,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140420_TCI-CONCOR_Multimodal_Solutions_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 345.11 455.53 396.77"
+  },
+  {
+   "company": "tci_concor",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 7.41,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140420_TCI-CONCOR_Multimodal_Solutions_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 6.22 7.41 5.45"
+  },
+  {
+   "company": "tci_concor",
+   "measure": "net_profit_9m",
+   "label": "Profit after tax, nine months (unaudited)",
+   "period": "9M FY2026 (Apr-Dec 2025)",
+   "period_end": "2025-12-31",
+   "value": 5.45,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140420_TCI-CONCOR_Multimodal_Solutions_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 6.22 7.41 5.45"
+  },
+  {
+   "company": "tci_concor",
+   "measure": "operating_income_growth",
+   "label": "Total operating income growth",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 31.88,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140420_TCI-CONCOR_Multimodal_Solutions_Private_Limited.pdf",
+   "page": 1,
+   "quote": "In FY25, the company reported a robust growth of 31.88%, with total"
+  },
+  {
+   "company": "babaji_shivram",
+   "measure": "operating_income",
+   "label": "Consolidated total operating income",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 604.39,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131205_Babaji_Shivram_Clearing_&_Carriers_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 450.61 604.39 NA"
+  },
+  {
+   "company": "babaji_shivram",
+   "measure": "operating_income",
+   "label": "Consolidated total operating income",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 450.61,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131205_Babaji_Shivram_Clearing_&_Carriers_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 450.61 604.39 NA"
+  },
+  {
+   "company": "babaji_shivram",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax",
+   "period": "FY2025 (Apr 2024-Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 49.24,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131205_Babaji_Shivram_Clearing_&_Carriers_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 9.12 49.24 NA"
+  },
+  {
+   "company": "babaji_shivram",
+   "measure": "net_profit",
+   "label": "Consolidated profit after tax",
+   "period": "FY2024 (Apr 2023-Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 9.12,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131205_Babaji_Shivram_Clearing_&_Carriers_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 9.12 49.24 NA"
+  },
+  {
+   "company": "babaji_shivram",
+   "measure": "warehouse_capex",
+   "label": "Planned warehousing capital spending, FY26-FY28",
+   "period": "FY2026-FY2028 (planned)",
+   "period_end": "2028-03-31",
+   "value": 175,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512131205_Babaji_Shivram_Clearing_&_Carriers_Private_Limited.pdf",
+   "page": 1,
+   "quote": "despite planned capex in warehousing segment of ₹175 crore."
+  }
+ ],
+ "totals": []
+}

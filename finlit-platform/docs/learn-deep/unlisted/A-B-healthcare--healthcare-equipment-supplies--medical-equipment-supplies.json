@@ -1,0 +1,497 @@
+{
+ "doc_id": "A-B-healthcare--healthcare-equipment-supplies--medical-equipment-supplies",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "meril",
+   "name": "Meril Group",
+   "cin": null,
+   "basic_industry": "Medical Equipment & Supplies",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Makes heart valves, stents, balloon catheters, hip, knee and trauma implants, hernia mesh and surgical staplers and clips at a medical device facility at Vapi, Gujarat, approved under the PLI scheme for medical devices.",
+   "aliases": [
+    "Meril",
+    "Meril Group"
+   ],
+   "site": null
+  },
+  {
+   "key": "bplmed",
+   "name": "BPL Medical Technologies",
+   "cin": null,
+   "basic_industry": "Medical Equipment & Supplies",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Makes X-ray, ultrasound, anaesthesia, ECG, patient monitoring, defibrillator and syringe pump products at a facility in the Jigani Industrial Area near Bangalore, approved under the PLI scheme for medical devices.",
+   "aliases": [
+    "BPL Medical Technologies",
+    "BPL Technologies"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "meril",
+   "measure": "pli_investment",
+   "label": "Total investment in its medical device manufacturing facility at Vapi, Gujarat, under the PLI scheme for medical devices (Department of Pharmaceuticals, Annual Report 2025-26) (read 21 Dec 2026 23:48 IST)",
+   "period": "Project inaugurated 29 Oct 2024",
+   "period_end": "2024-10-29",
+   "value": 1400,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 31,
+   "quote": "Meril Group - 1,400 Heart Valves, Stents, PTCA Ballon Catheter,"
+  },
+  {
+   "company": "bplmed",
+   "measure": "pli_investment",
+   "label": "Total investment in its facility at Jigani Industrial Area, Bangalore, under the PLI scheme for medical devices (Department of Pharmaceuticals, Annual Report 2025-26) (read 21 Dec 2026 23:48 IST)",
+   "period": "Project inaugurated 29 Oct 2024",
+   "period_end": "2024-10-29",
+   "value": 317,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 31,
+   "quote": "BPL Technologies - 317 Surgical X-Ray C-Arm, Fixed LF and HF X-Ray"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "device_exports",
+   "label": "India's exports of medical devices, all segments (US$ million; DGCI&S data in the Department of Pharmaceuticals' Annual Report 2025-26, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 4014,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Surgical Instruments 54 71 72 79 86.2 TOTAL 2,532 2,923 3,391 3,785 4,014"
+  },
+  {
+   "measure": "device_exports_fy24",
+   "label": "India's exports of medical devices, a year earlier (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY24",
+   "value": 3785,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Surgical Instruments 54 71 72 79 86.2 TOTAL 2,532 2,923 3,391 3,785 4,014"
+  },
+  {
+   "measure": "device_exports_fy21",
+   "label": "India's exports of medical devices (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY21",
+   "value": 2532,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Surgical Instruments 54 71 72 79 86.2 TOTAL 2,532 2,923 3,391 3,785 4,014"
+  },
+  {
+   "measure": "device_imports",
+   "label": "India's imports of medical devices, all segments (US$ million; DGCI&S data in the Department of Pharmaceuticals' Annual Report 2025-26, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 8822,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Surgical Instruments 104 169 210 205 263 TOTAL 6,242 8,540 7,492 8,188 8,822"
+  },
+  {
+   "measure": "device_imports_fy24",
+   "label": "India's imports of medical devices, a year earlier (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY24",
+   "value": 8188,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Surgical Instruments 104 169 210 205 263 TOTAL 6,242 8,540 7,492 8,188 8,822"
+  },
+  {
+   "measure": "device_imports_fy21",
+   "label": "India's imports of medical devices (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY21",
+   "value": 6242,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Surgical Instruments 104 169 210 205 263 TOTAL 6,242 8,540 7,492 8,188 8,822"
+  },
+  {
+   "measure": "exports_consumables",
+   "label": "Exports of consumables and disposables (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 1863.1,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Consumables & Disposables 1,290 1,378 1,605 1,752 1,863.1"
+  },
+  {
+   "measure": "exports_electro",
+   "label": "Exports of electro-medical equipment (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 1483,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Electro-Medical Equip. 985 1,163 1,335 1,472 1483"
+  },
+  {
+   "measure": "exports_implants",
+   "label": "Exports of implants (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 350,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Implants 99 135 188 266 350"
+  },
+  {
+   "measure": "exports_ivd",
+   "label": "Exports of in-vitro diagnostics (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 231.7,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "In-Vitro Diagnostics 104 176 191 216 231.7"
+  },
+  {
+   "measure": "exports_surgical",
+   "label": "Exports of surgical instruments (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 86.2,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Surgical Instruments 54 71 72 79 86.2 TOTAL 2,532 2,923 3,391 3,785 4,014"
+  },
+  {
+   "measure": "imports_consumables",
+   "label": "Imports of consumables and disposables (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 1719.6,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Consumables & Disposables 1,471 1,624 1,091 1,185 1,719.6"
+  },
+  {
+   "measure": "imports_electro",
+   "label": "Imports of electro-medical equipment (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 5284,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Electro-Medical Equip. 3,569 5,441 4,884 5,408 5,284"
+  },
+  {
+   "measure": "imports_implants",
+   "label": "Imports of implants (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 640,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Implants 226 423 540 586 640"
+  },
+  {
+   "measure": "imports_ivd",
+   "label": "Imports of in-vitro diagnostics (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 915.4,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "In-Vitro Diagnostics 872 883 767 804 915.4"
+  },
+  {
+   "measure": "imports_surgical",
+   "label": "Imports of surgical instruments (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 263,
+   "unit": "US$ million",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 12,
+   "quote": "Surgical Instruments 104 169 210 205 263 TOTAL 6,242 8,540 7,492 8,188 8,822"
+  },
+  {
+   "measure": "market_growth",
+   "label": "Expected growth rate of India's medical devices market, as the Department of Pharmaceuticals states it (per cent a year) (read 21 Dec 2026 23:48 IST)",
+   "period": "Annual Report 2025-26",
+   "value": 15,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 11,
+   "quote": "India is one of the fastest growing markets in the global medical devices industry, expected to grow at a CAGR of 15 per cent."
+  },
+  {
+   "measure": "market_rank_asia",
+   "label": "India's rank among Asian medical devices markets, as the Department of Pharmaceuticals states it (read 21 Dec 2026 23:48 IST)",
+   "period": "Annual Report 2025-26",
+   "value": 4,
+   "unit": "rank",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 11,
+   "quote": "India is the 4th largest Asian medical devices market after Japan, China, and South Korea"
+  },
+  {
+   "measure": "fdi_devices_cum",
+   "label": "FDI inflows into the medical devices sector, April 2000 to June 2025 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+   "period": "Apr 2000 to Jun 2025",
+   "value": 27900,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 13,
+   "quote": "₹1,80,554 crore (₹1,52,654 crore in pharmaceutical and ₹27,900 crore in medical devices)"
+  },
+  {
+   "measure": "fdi_devices_fy25",
+   "label": "FDI inflows into the medical devices sector (₹ crore, Table 1.4) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY25",
+   "value": 5253,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 13,
+   "quote": "2024-25 7,500 5,253 12,753"
+  },
+  {
+   "measure": "fdi_devices_fy24",
+   "label": "FDI inflows into the medical devices sector (₹ crore, Table 1.4) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY24",
+   "value": 3978,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 13,
+   "quote": "2023-24 8,844 3,978 12,822"
+  },
+  {
+   "measure": "pli_devices_outlay",
+   "label": "Total financial outlay of the PLI scheme for medical devices, FY21 to FY28 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY21 to FY28",
+   "value": 3420,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 28,
+   "quote": "with a total ﬁnancial outlay of ₹3,420 crore."
+  },
+  {
+   "measure": "pli_devices_rate",
+   "label": "Incentive under the PLI scheme for medical devices, share of incremental sales (per cent) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY23 to FY27",
+   "value": 5,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 28,
+   "quote": "at the rate of 5% of incremental sales of medical devices manufactured in India"
+  },
+  {
+   "measure": "pli_devices_cat_a_cap",
+   "label": "Incentive limit per Category A applicant, PLI scheme for medical devices (₹ crore) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY23 to FY27",
+   "value": 121,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 28,
+   "quote": "5%, limited to ₹121 crore per applicant"
+  },
+  {
+   "measure": "pli_devices_cat_b_cap",
+   "label": "Incentive limit per Category B applicant, PLI scheme for medical devices (₹ crore) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY23 to FY27",
+   "value": 40,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 28,
+   "quote": "5%, limited to ₹40 crore per applicant"
+  },
+  {
+   "measure": "pli_devices_sales",
+   "label": "Cumulative sales by applicants under the PLI scheme for medical devices, up to September 2025 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+   "period": "Up to Sep 2025",
+   "value": 12344.37,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 30,
+   "quote": "The cumulative sales made by the applicants under the scheme is ₹12,344.37 crore (which included exports worth ₹5,869.36 crore) up to September 2025."
+  },
+  {
+   "measure": "pli_devices_exports",
+   "label": "Exports within the cumulative sales under the PLI scheme for medical devices, up to September 2025 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+   "period": "Up to Sep 2025",
+   "value": 5869.36,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 30,
+   "quote": "The cumulative sales made by the applicants under the scheme is ₹12,344.37 crore (which included exports worth ₹5,869.36 crore) up to September 2025."
+  },
+  {
+   "measure": "pli_ivd_sales",
+   "label": "Cumulative sales of IVD devices under the PLI scheme for pharmaceuticals, up to September 2025 (₹ crore, Table 3.6) (read 21 Dec 2026 23:48 IST)",
+   "period": "Up to Sep 2025",
+   "value": 4597,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 33,
+   "quote": "IVD devices 248 4,597 1,784"
+  },
+  {
+   "measure": "pli_ivd_exports",
+   "label": "Exports of IVD devices under the PLI scheme for pharmaceuticals, up to September 2025 (₹ crore, Table 3.6) (read 21 Dec 2026 23:48 IST)",
+   "period": "Up to Sep 2025",
+   "value": 1784,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 33,
+   "quote": "IVD devices 248 4,597 1,784"
+  },
+  {
+   "measure": "pli_ivd_products",
+   "label": "IVD device products under the PLI scheme for pharmaceuticals (Table 3.6) (read 21 Dec 2026 23:48 IST)",
+   "period": "Up to Sep 2025",
+   "value": 248,
+   "unit": "products",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 33,
+   "quote": "IVD devices 248 4,597 1,784"
+  },
+  {
+   "measure": "smdi_outlay",
+   "label": "Outlay of the scheme Strengthening of Medical Device Industry, launched 8 Nov 2024 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+   "period": "Launched 8 Nov 2024",
+   "value": 500,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 39,
+   "quote": "has been launched on 8.11.2024 with a ﬁnancial outlay of ₹ 500 crore."
+  },
+  {
+   "measure": "smdi_import_outlay",
+   "label": "Outlay of the Marginal Investment Scheme for Reducing Import Dependence (₹ crore) (read 21 Dec 2026 23:48 IST)",
+   "period": "Launched 8 Nov 2024",
+   "value": 180,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 39,
+   "quote": "The total outlay under this sub-scheme is ₹180 crore. A total of 10 projects have so far been approved under this sub-scheme."
+  },
+  {
+   "measure": "smdi_import_projects",
+   "label": "Projects approved under the Marginal Investment Scheme for Reducing Import Dependence (read 21 Dec 2026 23:48 IST)",
+   "period": "Annual Report 2025-26",
+   "value": 10,
+   "unit": "projects",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 39,
+   "quote": "The total outlay under this sub-scheme is ₹180 crore. A total of 10 projects have so far been approved under this sub-scheme."
+  },
+  {
+   "measure": "parks_outlay",
+   "label": "Outlay of the scheme Promotion of Medical Device Parks (₹ crore) (read 21 Dec 2026 23:48 IST)",
+   "period": "FY21 to FY26",
+   "value": 400,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 40,
+   "quote": "The total ﬁnancial outlay of the Scheme was ₹400 crore,"
+  },
+  {
+   "measure": "parks_units",
+   "label": "Medical device makers allotted land in the approved medical device parks, as on September 2025 (read 21 Dec 2026 23:48 IST)",
+   "period": "Sep 2025",
+   "value": 194,
+   "unit": "companies",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 40,
+   "quote": "As on September 2025, land has been allotted to 194 medical device manufacturers in the approved Medical Device Parks (Uttar Pradesh – 101, Madhya Pradesh – 66, and Tamil Nadu – 27)."
+  },
+  {
+   "measure": "parks_investment",
+   "label": "Projected investment by the makers allotted land in the medical device parks (₹ crore) (read 21 Dec 2026 23:48 IST)",
+   "period": "Sep 2025",
+   "value": 4775.5,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 40,
+   "quote": "with a projected investment of ₹4,775.50 crore and projected employment of 27,362 persons."
+  },
+  {
+   "measure": "prip_outlay",
+   "label": "Outlay of the Promotion of Research and Innovation in Pharma-MedTech Sector (PRIP) scheme, up to FY30 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+   "period": "Up to FY30",
+   "value": 5000,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 40,
+   "quote": "has been launched by the Department of Pharmaceuticals with an approved outlay of ₹5,000 crore for the period up to the ﬁnancial year 2029–30."
+  },
+  {
+   "measure": "stent_wpi",
+   "label": "Rise in coronary stent ceiling prices allowed by NPPA's notification of 27 Mar 2025, by the WPI for calendar 2024 (per cent) (read 21 Dec 2026 23:48 IST)",
+   "period": "27 Mar 2025",
+   "value": 1.74028,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 139,
+   "quote": "S.O.1473 (E) dated 27.3.2025 has revised the ceiling prices considering WPI @1.74028%"
+  },
+  {
+   "measure": "o2_trade_margin",
+   "label": "Trade margin cap on oxygen concentrators at price-to-distributor level, notified 3 Jun 2021, last extended to 30 Jun 2023 (per cent) (read 21 Dec 2026 23:48 IST)",
+   "period": "3 Jun 2021 to 30 Jun 2023",
+   "value": 70,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+   "page": 140,
+   "quote": "had capped the trade margin for Oxygen Concentrators at 70% on Price to Distributor (PTD) level."
+  }
+ ]
+}

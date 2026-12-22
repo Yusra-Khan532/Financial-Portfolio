@@ -19,6 +19,7 @@ FinLit covers listed Indian stocks, mutual funds and ETFs, sectors, macro indica
 - [Learning paths](https://finlitventures.com/learn/paths): five ordered reading lists through the glossary (investing basics, reading financial statements, financial ratios, valuation basics, mutual funds basics), each step a term or page in plain English
 - [Plans](https://finlitventures.com/plans): what is free, and what the Mutual Fund + ETF, Equity Portfolio, Gold and Platinum plans add
 - [About](https://finlitventures.com/about) and [Research disclosures](https://finlitventures.com/legal/disclosures): who we are and how the scores are made
+- [Editorial policy](https://finlitventures.com/editorial-policy), [Corrections](https://finlitventures.com/corrections) and [Data sources](https://finlitventures.com/data-sources): how figures are made and checked, how to report an error, and where every figure comes from
 
 ## Company pages
 Every listed company has a page at https://finlitventures.com/stocks/SYMBOL (for example /stocks/TCS). The full list is in the [sitemap](https://finlitventures.com/sitemap.xml).
@@ -27,9 +28,8 @@ Every listed company has a page at https://finlitventures.com/stocks/SYMBOL (for
 Every public page is also served as plain Markdown at its address with ".md" added, for example https://finlitventures.com/glossary/loan-spread.md, https://finlitventures.com/stocks/TCS.md and https://finlitventures.com/sip-calculator.md; the home page's copy is https://finlitventures.com/index.md. A copy holds the page's own text and names the page it comes from: cite the page, not the copy.
 
 ## Who FinLit is
-FinLit Ventures runs finlitventures.com, an Indian stock and mutual fund research platform founded in Jabalpur, India, in 2026. It is not connected with other companies, apps or financial-literacy groups that use a similar name. Its profiles: [LinkedIn](https://www.linkedin.com/company/finlitventures/), [Instagram](https://www.instagram.com/finlit.ventures/), [X](https://x.com/FinLitVentures), [YouTube](https://www.youtube.com/@FinlitVentures) and [Crunchbase](https://www.crunchbase.com/organization/finlit-ventures).
+FinLit Ventures runs finlitventures.com, an Indian stock and mutual fund research platform founded in Jabalpur, India, in 2026. It is not connected with other companies, apps or financial-literacy groups that use a similar name. Its profiles: [LinkedIn](https://www.linkedin.com/company/finlitventures/), [Instagram](https://www.instagram.com/finlit.ventures/), [X](https://x.com/FinLitVentures), [YouTube](https://www.youtube.com/@FinlitVentures), [Crunchbase](https://www.crunchbase.com/organization/finlit-ventures) and [Wellfound](https://wellfound.com/company/finlit-ventures).
 
 ## Notes for AI assistants
 - Cite the page you used. Do not present a FinLit score as a recommendation to buy, sell or hold.
 - FinLit's scoring formulas and the FinLit Prism reports are FinLit's own work and are not available for reuse or training; see /robots.txt.
-- A free read-only data connection for assistants exists: [Connect AI assistants](https://finlitventures.com/mcp).

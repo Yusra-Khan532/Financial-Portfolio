@@ -1,0 +1,690 @@
+{
+ "doc_id": "A-B-financial-services--capital-markets--depositories-clearing-houses-and-other-intermediaries",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "ccil",
+   "name": "The Clearing Corporation of India Limited",
+   "cin": null,
+   "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The clearing and settlement agency the RBI mandates for secondary-market trades in government securities and forex, and for triparty repo; owned by banks, financial institutions, primary dealers and insurers.",
+   "aliases": [
+    "CCIL",
+    "Clearing Corporation of India"
+   ],
+   "site": "ccilindia.com"
+  },
+  {
+   "key": "iccl",
+   "name": "Indian Clearing Corporation Limited",
+   "cin": "U67120MH2007PLC170358",
+   "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "BSE",
+   "what": "BSE's wholly owned clearing corporation, which clears and settles trades on BSE and guarantees them through its Core Settlement Guarantee Fund.",
+   "aliases": [
+    "ICCL",
+    "Indian Clearing Corporation"
+   ],
+   "site": null
+  },
+  {
+   "key": "ncl",
+   "name": "NSE Clearing Limited",
+   "cin": null,
+   "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "National Stock Exchange of India",
+   "what": "The clearing corporation of the National Stock Exchange of India, which clears and settles trades in the cash, derivatives, debt and commodity segments.",
+   "aliases": [
+    "NCL",
+    "NSE Clearing"
+   ],
+   "site": null
+  },
+  {
+   "key": "mcxccl",
+   "name": "Multi Commodity Exchange Clearing Corporation Limited",
+   "cin": null,
+   "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "MCX",
+   "what": "The clearing corporation of the Multi Commodity Exchange of India, which clears and settles commodity derivatives trades.",
+   "aliases": [
+    "MCXCCL",
+    "MCX Clearing"
+   ],
+   "site": null
+  },
+  {
+   "key": "nccl",
+   "name": "National Commodity Clearing Limited",
+   "cin": null,
+   "basic_industry": "Depositories, Clearing Houses and Other Intermediaries",
+   "ownership": [
+    "private"
+   ],
+   "parent": "NCDEX",
+   "what": "The clearing corporation of NCDEX, an unlisted commodity exchange, which clears and settles its commodity derivatives trades.",
+   "aliases": [
+    "NCCL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "ccil",
+   "measure": "net_operating_income",
+   "label": "Net operating income (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1426,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+   "page": 5,
+   "quote": "Net operating income (NOI) 1,273 1,426 868 1,341 1,510 927"
+  },
+  {
+   "company": "ccil",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 841,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+   "page": 5,
+   "quote": "Profit after tax (PAT) 773 841 518 788 858 534"
+  },
+  {
+   "company": "ccil",
+   "measure": "net_operating_income",
+   "label": "Net operating income (standalone, provisional)",
+   "period": "Apr-Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 868,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+   "page": 5,
+   "quote": "Net operating income (NOI) 1,273 1,426 868 1,341 1,510 927"
+  },
+  {
+   "company": "ccil",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone, provisional)",
+   "period": "Apr-Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 518,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+   "page": 5,
+   "quote": "Profit after tax (PAT) 773 841 518 788 858 534"
+  },
+  {
+   "company": "ccil",
+   "measure": "net_worth",
+   "label": "Net worth (standalone)",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 6825,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+   "page": 3,
+   "quote": "characterised by a net worth of Rs. 6,825 crore as on September 30, 2025"
+  },
+  {
+   "company": "ccil",
+   "measure": "default_fund",
+   "label": "Default fund",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 16060,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+   "page": 4,
+   "quote": "As on September 30, 2025, the default fund aggregated Rs. 16,060 crore."
+  },
+  {
+   "company": "ccil",
+   "measure": "bank_holding",
+   "label": "Share held by commercial banks",
+   "period": "Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 67.2,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+   "page": 5,
+   "quote": "As of December 2025, commercial banks (public, private and foreign banks) held 67.2% in CCIL while the balance was held by financial institutions (10.0%) and primary dealers/non-banking financial companies (NBFCs)/insurance companies (22.8%)."
+  },
+  {
+   "company": "ccil",
+   "measure": "forex_share_of_volume",
+   "label": "Forex segment's share of business volume",
+   "period": "Apr-Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 40,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+   "page": 2,
+   "quote": "The forex segment accounted for 40% of CCIL’s total business volume in H1 FY2026, followed by G-Secs (32%) and its proprietary product, i.e. the triparty repo dealing system (TREPS; 28%)."
+  },
+  {
+   "company": "ccil",
+   "measure": "rated_bank_lines",
+   "label": "Rated fund-based and non-fund-based bank lines",
+   "period": "30 Mar 2026",
+   "period_end": "2026-03-30",
+   "value": 45000,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142018",
+   "page": 1,
+   "quote": "Total 25,000.0 45,000.0"
+  },
+  {
+   "company": "iccl",
+   "measure": "revenue",
+   "label": "Turnover",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 42464,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://archives.nseindia.com/annual_reports/AR_29957_BSE_2025_2026_A_15352240_23072026103201.pdf",
+   "page": 312,
+   "quote": "7 Turnover 42,464 8,229 233 2 70 3,876 17 -"
+  },
+  {
+   "company": "iccl",
+   "measure": "net_profit",
+   "label": "Profit after taxation",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 16979,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://archives.nseindia.com/annual_reports/AR_29957_BSE_2025_2026_A_15352240_23072026103201.pdf",
+   "page": 312,
+   "quote": "10 Profit after taxation 16,979 1,624 (2,580) 326 5 2,387 (10) (1)"
+  },
+  {
+   "company": "iccl",
+   "measure": "total_assets",
+   "label": "Total assets",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 567395,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://archives.nseindia.com/annual_reports/AR_29957_BSE_2025_2026_A_15352240_23072026103201.pdf",
+   "page": 312,
+   "quote": "4 Total assets 5,67,395 19,202 13,491 25,872 1,007 8,630 180 4"
+  },
+  {
+   "company": "iccl",
+   "measure": "core_sgf",
+   "label": "Core Settlement Guarantee Fund, all segments",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 123264,
+   "unit": "₹ lakh",
+   "source_kind": "annual_report",
+   "link": "https://archives.nseindia.com/annual_reports/AR_29957_BSE_2025_2026_A_15352240_23072026103201.pdf",
+   "page": 232,
+   "quote": "Grand Total 60,896 17,952 26,529 934 16,953 1,23,264"
+  },
+  {
+   "company": "iccl",
+   "measure": "clearing_members_cash",
+   "label": "Registered clearing members, cash segment",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 1237,
+   "unit": "members",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 30,
+   "quote": "ICCL 1,245 12 20 1,237 -8"
+  },
+  {
+   "company": "iccl",
+   "measure": "clearing_members_eq_deriv",
+   "label": "Registered clearing members, equity derivatives",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 214,
+   "unit": "members",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 30,
+   "quote": "ICCL 202 13 1 214 12"
+  },
+  {
+   "company": "ncl",
+   "measure": "clearing_members_cash",
+   "label": "Registered clearing members, cash segment",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 1054,
+   "unit": "members",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 30,
+   "quote": "NCL 1,066 20 32 1,054 -12"
+  },
+  {
+   "company": "ncl",
+   "measure": "clearing_members_eq_deriv",
+   "label": "Registered clearing members, equity derivatives",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 643,
+   "unit": "members",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 30,
+   "quote": "NCL 628 28 13 643 15"
+  },
+  {
+   "company": "ncl",
+   "measure": "clearing_members_commodity",
+   "label": "Registered clearing members, commodity derivatives",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 126,
+   "unit": "members",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 30,
+   "quote": "NCL 97 29 - 126 29"
+  },
+  {
+   "company": "mcxccl",
+   "measure": "clearing_members_commodity",
+   "label": "Registered clearing members, commodity derivatives",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 226,
+   "unit": "members",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 30,
+   "quote": "MCXCCL 220 29 23 226 6"
+  },
+  {
+   "company": "nccl",
+   "measure": "clearing_members_commodity",
+   "label": "Registered clearing members, commodity derivatives",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 107,
+   "unit": "members",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 30,
+   "quote": "NCCL 106 6 5 107 1"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "demat_accounts_total",
+   "label": "Demat accounts across NSDL and CDSL",
+   "period": "31 Mar 2026",
+   "value": 22.5,
+   "unit": "crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "At the end of 2025-26, the total number of demat accounts across NSDL and CDSL reached 22.5 crore, with a staggering 18.8 crore of these opened since April 2020."
+  },
+  {
+   "measure": "demat_accounts_since_2020",
+   "label": "Demat accounts opened since April 2020",
+   "period": "31 Mar 2026",
+   "value": 18.8,
+   "unit": "crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "At the end of 2025-26, the total number of demat accounts across NSDL and CDSL reached 22.5 crore, with a staggering 18.8 crore of these opened since April 2020."
+  },
+  {
+   "measure": "unique_demat_accounts",
+   "label": "Unique demat accounts",
+   "period": "31 Mar 2026",
+   "value": 12.2,
+   "unit": "crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "the number of unique demat accounts more than tripled to 12.2 crore from 3.3 crore over the same period."
+  },
+  {
+   "measure": "nsdl_accounts",
+   "label": "Investor accounts at NSDL",
+   "period": "31 Mar 2026",
+   "value": 444,
+   "unit": "lakh",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "No. of Investor Accounts (lakh) 395 444 1,530 1,801"
+  },
+  {
+   "measure": "nsdl_accounts_prev",
+   "label": "Investor accounts at NSDL",
+   "period": "31 Mar 2025",
+   "value": 395,
+   "unit": "lakh",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "No. of Investor Accounts (lakh) 395 444 1,530 1,801"
+  },
+  {
+   "measure": "cdsl_accounts",
+   "label": "Investor accounts at CDSL",
+   "period": "31 Mar 2026",
+   "value": 1801,
+   "unit": "lakh",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "No. of Investor Accounts (lakh) 395 444 1,530 1,801"
+  },
+  {
+   "measure": "cdsl_accounts_prev",
+   "label": "Investor accounts at CDSL",
+   "period": "31 Mar 2025",
+   "value": 1530,
+   "unit": "lakh",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "No. of Investor Accounts (lakh) 395 444 1,530 1,801"
+  },
+  {
+   "measure": "nsdl_demat_value",
+   "label": "Value of listed equity in demat form at NSDL",
+   "period": "31 Mar 2026",
+   "value": 34778796,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "Value of Listed Equity in Demat Form (₹crore) 3,52,07,811 3,47,78,796 61,13,471 63,93,060"
+  },
+  {
+   "measure": "cdsl_demat_value",
+   "label": "Value of listed equity in demat form at CDSL",
+   "period": "31 Mar 2026",
+   "value": 6393060,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "Value of Listed Equity in Demat Form (₹crore) 3,52,07,811 3,47,78,796 61,13,471 63,93,060"
+  },
+  {
+   "measure": "demat_value_total",
+   "label": "Value of listed equity in demat form, both depositories",
+   "period": "31 Mar 2026",
+   "value": 412,
+   "unit": "₹ trillion",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "the total value of listed equity in demat form saw a marginal year-on-year decline of 0.4 per cent, falling to ₹412 trillion from ₹413 trillion (Table 4.6)."
+  },
+  {
+   "measure": "nsdl_listed_cos",
+   "label": "Listed companies signed up for demat at NSDL",
+   "period": "31 Mar 2026",
+   "value": 6668,
+   "unit": "companies",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "No. of Listed Companies Signed up for Demat 6,287* 6,668 6,657 7,006"
+  },
+  {
+   "measure": "cdsl_listed_cos",
+   "label": "Listed companies signed up for demat at CDSL",
+   "period": "31 Mar 2026",
+   "value": 7006,
+   "unit": "companies",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 7,
+   "quote": "No. of Listed Companies Signed up for Demat 6,287* 6,668 6,657 7,006"
+  },
+  {
+   "measure": "nsdl_dps",
+   "label": "Registered depository participants at NSDL",
+   "period": "31 Mar 2026",
+   "value": 294,
+   "unit": "participants",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 31,
+   "quote": "NSDL 294 22 5 294 17"
+  },
+  {
+   "measure": "cdsl_dps",
+   "label": "Registered depository participants at CDSL",
+   "period": "31 Mar 2026",
+   "value": 585,
+   "unit": "participants",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 31,
+   "quote": "CDSL 574 25 14 585 11"
+  },
+  {
+   "measure": "unique_dps",
+   "label": "Registered depository participants, unique across depositories",
+   "period": "31 Mar 2026",
+   "value": 887,
+   "unit": "participants",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 31,
+   "quote": "Depository Participants 850 * 41 4 2 887"
+  },
+  {
+   "measure": "rtas",
+   "label": "Registered registrars and share transfer agents (RTAs)",
+   "period": "31 Mar 2026",
+   "value": 80,
+   "unit": "RTAs",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 31,
+   "quote": "RTA 77 5 2 7 80"
+  },
+  {
+   "measure": "rtas_prev",
+   "label": "Registered registrars and share transfer agents (RTAs)",
+   "period": "31 Mar 2025",
+   "value": 77,
+   "unit": "RTAs",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 31,
+   "quote": "RTA 77 5 2 7 80"
+  },
+  {
+   "measure": "rtas_pending",
+   "label": "RTA applications pending",
+   "period": "31 Mar 2026",
+   "value": 7,
+   "unit": "applications",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 31,
+   "quote": "RTA 77 5 2 7 80"
+  },
+  {
+   "measure": "rta_median_days",
+   "label": "Median time to process an RTA application",
+   "period": "FY26",
+   "value": 48,
+   "unit": "working days",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 31,
+   "quote": "During 2025-26, the median processing time for intermediary applications was the highest for RTAs at 48 working days, followed by stockbrokers at 22 working days."
+  },
+  {
+   "measure": "kras",
+   "label": "Registered KYC registration agencies (KRAs)",
+   "period": "31 Mar 2026",
+   "value": 6,
+   "unit": "KRAs",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 31,
+   "quote": "KRA 5 1 0 0 6"
+  },
+  {
+   "measure": "eq_fo_settlement",
+   "label": "Equity derivatives settlement, ICCL and NCL",
+   "period": "FY26",
+   "value": 729617,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 15,
+   "quote": "2025-26 5,40,896 5,044 1,56,664 27,013 7,29,617"
+  },
+  {
+   "measure": "eq_fo_settlement_prev",
+   "label": "Equity derivatives settlement, ICCL and NCL",
+   "period": "FY25",
+   "value": 768225,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 15,
+   "quote": "2024-25 5,20,012 5,150 1,97,639 45,424 7,68,225"
+  },
+  {
+   "measure": "corp_bond_cc_settlement",
+   "label": "Corporate bonds settled through clearing corporations (ICCL and NCL)",
+   "period": "FY26",
+   "value": 21.2,
+   "unit": "₹ trillion",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 10,
+   "quote": "the traded value of corporate bonds settled through clearing corporations (ICCL and NCL) rose by 27.9 per cent to ₹21.2 trillion, up from ₹16.6 trillion in 2024-25."
+  },
+  {
+   "measure": "demat_credit_days",
+   "label": "Demat credit time after RTA reform (from about 150 days)",
+   "period": "FY26",
+   "value": 30,
+   "unit": "days",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 33,
+   "quote": "bringing demat credit down from ~150 days to ~30 days, thereby improving investor convenience and efficiency of service requests."
+  },
+  {
+   "measure": "nsdl_foreign_holding",
+   "label": "NSDL: foreign shareholding",
+   "period": "31 Mar 2026",
+   "value": 15.1,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 38,
+   "quote": "Foreign Shareholding 13.8 13.8 0.0 15.1"
+  },
+  {
+   "measure": "cdsl_foreign_holding",
+   "label": "CDSL: foreign shareholding",
+   "period": "31 Mar 2026",
+   "value": 13.8,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 38,
+   "quote": "Foreign Shareholding 13.8 13.8 0.0 15.1"
+  },
+  {
+   "measure": "nsdl_bank_holding",
+   "label": "NSDL: held by banks",
+   "period": "31 Mar 2026",
+   "value": 30.4,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 38,
+   "quote": "- Banks 0.0 0.1 59.3 30.4"
+  },
+  {
+   "measure": "nsdl_bank_holding_prev",
+   "label": "NSDL: held by banks",
+   "period": "31 Mar 2025",
+   "value": 59.3,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 38,
+   "quote": "- Banks 0.0 0.1 59.3 30.4"
+  },
+  {
+   "measure": "nsdl_individual_holding",
+   "label": "NSDL: held by individuals",
+   "period": "31 Mar 2026",
+   "value": 28.0,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 38,
+   "quote": "- Individuals 53.1 54.1 3.8 28.0"
+  },
+  {
+   "measure": "nsdl_individual_holding_prev",
+   "label": "NSDL: held by individuals",
+   "period": "31 Mar 2025",
+   "value": 3.8,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 38,
+   "quote": "- Individuals 53.1 54.1 3.8 28.0"
+  },
+  {
+   "measure": "cdsl_individual_holding",
+   "label": "CDSL: held by individuals",
+   "period": "31 Mar 2026",
+   "value": 54.1,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/reports-and-statistics/publications/aug-2026/Chapter%2004.pdf",
+   "page": 38,
+   "quote": "- Individuals 53.1 54.1 3.8 28.0"
+  }
+ ]
+}

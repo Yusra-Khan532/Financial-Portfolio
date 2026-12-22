@@ -1,0 +1,467 @@
+{
+ "doc_id": "A-I-oil-gas-consumable-fuels--gas",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "torrent_gas",
+   "name": "Torrent Gas Private Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Torrent Investments Pvt Ltd (TIPL), per Crisil Ratings' rationale of 5 Jun 2023",
+   "what": "A special-purpose vehicle of Torrent Investments, set up in 2018 to implement and operate city gas distribution networks.",
+   "aliases": [
+    "Torrent Gas",
+    "TGPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "hpcl_lng",
+   "name": "HPCL LNG Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Hindustan Petroleum Corporation Ltd (100%)",
+   "what": "A wholly owned subsidiary of HPCL that operates an LNG regasification terminal at Chhara, Gujarat, on a tolling model.",
+   "aliases": [
+    "HPLNG",
+    "HPCL Shapoorji Energy"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "torrent_gas",
+   "measure": "revenue",
+   "label": "Torrent Gas group: revenue, FY22 (₹1,020 Cr), Crisil Ratings 5 Jun 2023 (read 21 Dec 2026 14:34 IST)",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 1020,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TorrentGasPrivateLimited_June%2005,%202023_RR_320660.html",
+   "page": null,
+   "quote": "Key Financial Indicators - (CRISIL Ratings-adjusted) - TGG Particulars Unit 202 2 2021 Revenue Rs crore 1020 312 PAT Rs crore 121 12"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "net_profit",
+   "label": "Torrent Gas group: profit after tax, FY22 (₹121 Cr), Crisil Ratings 5 Jun 2023 (read 21 Dec 2026 14:34 IST)",
+   "period": "FY22",
+   "period_end": "2022-03-31",
+   "value": 121,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TorrentGasPrivateLimited_June%2005,%202023_RR_320660.html",
+   "page": null,
+   "quote": "Key Financial Indicators - (CRISIL Ratings-adjusted) - TGG Particulars Unit 202 2 2021 Revenue Rs crore 1020 312 PAT Rs crore 121 12"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "revenue_fy21",
+   "label": "Torrent Gas group: revenue, FY21 (₹312 Cr), Crisil Ratings 5 Jun 2023 (read 21 Dec 2026 14:34 IST)",
+   "period": "FY21",
+   "period_end": "2021-03-31",
+   "value": 312,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TorrentGasPrivateLimited_June%2005,%202023_RR_320660.html",
+   "page": null,
+   "quote": "Key Financial Indicators - (CRISIL Ratings-adjusted) - TGG Particulars Unit 202 2 2021 Revenue Rs crore 1020 312 PAT Rs crore 121 12"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "geographical_areas",
+   "label": "Torrent Gas group: geographical areas (17), Crisil Ratings 5 Jun 2023 (read 21 Dec 2026 14:34 IST)",
+   "period": "Jun 2023",
+   "period_end": "2023-06-05",
+   "value": 17,
+   "unit": "geographical areas",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TorrentGasPrivateLimited_June%2005,%202023_RR_320660.html",
+   "page": null,
+   "quote": "Today, TGG is present in 17 GAs through seven entities with total area under authorisation exceeding 1.25 lakh square kilometre"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "equity_infused",
+   "label": "Torrent Gas: equity infused by its parent to Mar 2023 (₹1,675 Cr), Crisil Ratings 5 Jun 2023 (read 21 Dec 2026 14:34 IST)",
+   "period": "Mar 2023",
+   "period_end": "2023-03-31",
+   "value": 1675,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TorrentGasPrivateLimited_June%2005,%202023_RR_320660.html",
+   "page": null,
+   "quote": "As of March 2023, TIPL has infused around Rs 1,675 crore of equity in TGPL"
+  },
+  {
+   "company": "hpcl_lng",
+   "measure": "operating_income",
+   "label": "HPCL LNG: operating income, FY25 (₹6.17 Cr), Crisil Ratings 29 Apr 2026 (read 21 Dec 2026 14:34 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 6.17,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+   "page": null,
+   "quote": "Key Financial Indicators Particulars Unit 2025 2024 Operating income Rs crore 6.17 NA Profit after tax (PAT) Rs crore -109.25 -10.34"
+  },
+  {
+   "company": "hpcl_lng",
+   "measure": "net_profit",
+   "label": "HPCL LNG: profit after tax, FY25 (−₹109.25 Cr), Crisil Ratings 29 Apr 2026 (read 21 Dec 2026 14:34 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -109.25,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+   "page": null,
+   "quote": "Key Financial Indicators Particulars Unit 2025 2024 Operating income Rs crore 6.17 NA Profit after tax (PAT) Rs crore -109.25 -10.34"
+  },
+  {
+   "company": "hpcl_lng",
+   "measure": "terminal_capacity_mmtpa",
+   "label": "HPCL LNG: regasification terminal capacity (5 MMTPA), Crisil Ratings 29 Apr 2026 (read 21 Dec 2026 14:34 IST)",
+   "period": "Apr 2026",
+   "period_end": "2026-04-29",
+   "value": 5,
+   "unit": "million tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+   "page": null,
+   "quote": "HPLNG operates a 5 MMTPA LNG regasification terminal at Chhara, Gujarat."
+  },
+  {
+   "company": "hpcl_lng",
+   "measure": "project_cost",
+   "label": "HPCL LNG: terminal project cost (about ₹4,744 Cr), Crisil Ratings 29 Apr 2026 (read 21 Dec 2026 14:34 IST)",
+   "period": "Apr 2026",
+   "period_end": "2026-04-29",
+   "value": 4744,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+   "page": null,
+   "quote": "The project cost (with the cost overrun) is around Rs 4,744 crore"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "gas_production_oct26",
+   "label": "India's gross natural gas production, Oct 2026 provisional (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "Oct 2026",
+   "value": 2738,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 2,
+   "quote": "Gross Production of natural gas for the month of October 2026 (P) was 2738 MMSCM which was lower by 7.3% compared with the corresponding month of the previous year."
+  },
+  {
+   "measure": "gas_production_fall_oct26",
+   "label": "Fall in gross gas production, Oct 2026 on Oct 2025 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "Oct 2026",
+   "value": 7.3,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 2,
+   "quote": "Gross Production of natural gas for the month of October 2026 (P) was 2738 MMSCM which was lower by 7.3% compared with the corresponding month of the previous year."
+  },
+  {
+   "measure": "lng_imports_oct26",
+   "label": "LNG imports, Oct 2026 provisional (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "Oct 2026",
+   "value": 3037,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 2,
+   "quote": "Total Import of LNG (Provisional) during the month of Oct 2026 (P) was 3037 MMSCM as per prorated DGCIS data."
+  },
+  {
+   "measure": "gas_available_oct26",
+   "label": "Natural gas available for sale, Oct 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "Oct 2026",
+   "value": 5275,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 2,
+   "quote": "Natural Gas available for Sale during Oct 2026 (P) was 5275 MMSCM (P) (decrease of 7.42% over the corresponding month of the previous year) and Total Gas Consumption based on Availability during Oct 2026 (P) was 5730 MMSCM (P) (decrease of 6.90% over the corresponding month of the previous year)."
+  },
+  {
+   "measure": "gas_available_change_oct26",
+   "label": "Change in gas available for sale, Oct 2026 on Oct 2025 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "Oct 2026",
+   "value": -7.42,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 2,
+   "quote": "Natural Gas available for Sale during Oct 2026 (P) was 5275 MMSCM (P) (decrease of 7.42% over the corresponding month of the previous year) and Total Gas Consumption based on Availability during Oct 2026 (P) was 5730 MMSCM (P) (decrease of 6.90% over the corresponding month of the previous year)."
+  },
+  {
+   "measure": "gas_consumption_oct26",
+   "label": "Total gas consumption, Oct 2026 provisional (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "Oct 2026",
+   "value": 5730,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 2,
+   "quote": "Natural Gas available for Sale during Oct 2026 (P) was 5275 MMSCM (P) (decrease of 7.42% over the corresponding month of the previous year) and Total Gas Consumption based on Availability during Oct 2026 (P) was 5730 MMSCM (P) (decrease of 6.90% over the corresponding month of the previous year)."
+  },
+  {
+   "measure": "gas_consumption_change_oct26",
+   "label": "Change in gas consumption, Oct 2026 on Oct 2025 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "Oct 2026",
+   "value": -6.9,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 2,
+   "quote": "Natural Gas available for Sale during Oct 2026 (P) was 5275 MMSCM (P) (decrease of 7.42% over the corresponding month of the previous year) and Total Gas Consumption based on Availability during Oct 2026 (P) was 5730 MMSCM (P) (decrease of 6.90% over the corresponding month of the previous year)."
+  },
+  {
+   "measure": "cgd_share_oct26",
+   "label": "City gas distribution's share of gas consumption, Oct 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "Oct 2026",
+   "value": 26.6,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 2,
+   "quote": "The major consumers share was Fertilizer (28.9%), CGD (26.6%), Power (12.25%), Refinery (5%), Petrochemicals (5%) and others (22.75%)."
+  },
+  {
+   "measure": "fertilizer_share_oct26",
+   "label": "Fertiliser's share of gas consumption, Oct 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "Oct 2026",
+   "value": 28.9,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 2,
+   "quote": "The major consumers share was Fertilizer (28.9%), CGD (26.6%), Power (12.25%), Refinery (5%), Petrochemicals (5%) and others (22.75%)."
+  },
+  {
+   "measure": "power_share_oct26",
+   "label": "Power's share of gas consumption, Oct 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "Oct 2026",
+   "value": 12.25,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 2,
+   "quote": "The major consumers share was Fertilizer (28.9%), CGD (26.6%), Power (12.25%), Refinery (5%), Petrochemicals (5%) and others (22.75%)."
+  },
+  {
+   "measure": "cgd_consumption_fy26",
+   "label": "City gas distribution's gas consumption, FY26 provisional (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "FY26",
+   "value": 16516,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 4,
+   "quote": "CGD 15051 16516 9.7% 21.1% 23.9% 1370 1583 26.6% 15.6% 1573 0.6%"
+  },
+  {
+   "measure": "cgd_consumption_fy25",
+   "label": "City gas distribution's gas consumption, FY25 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "FY25",
+   "value": 15051,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 4,
+   "quote": "CGD 15051 16516 9.7% 21.1% 23.9% 1370 1583 26.6% 15.6% 1573 0.6%"
+  },
+  {
+   "measure": "cgd_growth_fy26",
+   "label": "Growth in city gas consumption, FY26 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "FY26",
+   "value": 9.7,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 4,
+   "quote": "CGD 15051 16516 9.7% 21.1% 23.9% 1370 1583 26.6% 15.6% 1573 0.6%"
+  },
+  {
+   "measure": "cgd_share_fy26",
+   "label": "City gas distribution's share of gas consumption, FY26 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "FY26",
+   "value": 23.9,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 4,
+   "quote": "CGD 15051 16516 9.7% 21.1% 23.9% 1370 1583 26.6% 15.6% 1573 0.6%"
+  },
+  {
+   "measure": "fertilizer_consumption_fy26",
+   "label": "Fertiliser sector's gas consumption, FY26 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "FY26",
+   "value": 19649,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 4,
+   "quote": "Fertilizer 20483 19649 -4.1% 28.8% 28.5% 1782 1721 28.9% -3.4% 1683 2.3%"
+  },
+  {
+   "measure": "power_consumption_fy26",
+   "label": "Power sector's gas consumption, FY26 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "FY26",
+   "value": 7960,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 4,
+   "quote": "Power 8892 7960 -10.5% 12.5% 11.5% 534 730 12.3% 36.7% 919 -20.6%"
+  },
+  {
+   "measure": "gas_consumption_fy26",
+   "label": "Total sectoral gas consumption, FY26 provisional (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "FY26",
+   "value": 69048,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 4,
+   "quote": "Total 71196 69048 -3.0% 100.0% 100.0% 5871 5955 100.0% 1.4% 5842 1.9%"
+  },
+  {
+   "measure": "gas_consumption_fy25",
+   "label": "Total sectoral gas consumption, FY25 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "FY25",
+   "value": 71196,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 4,
+   "quote": "Total 71196 69048 -3.0% 100.0% 100.0% 5871 5955 100.0% 1.4% 5842 1.9%"
+  },
+  {
+   "measure": "gas_consumption_change_fy26",
+   "label": "Change in sectoral gas consumption, FY26 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "FY26",
+   "value": -3.0,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1796112318_Monthly_Gas_Report_Oct_26_WebV.pdf",
+   "page": 4,
+   "quote": "Total 71196 69048 -3.0% 100.0% 100.0% 5871 5955 100.0% 1.4% 5842 1.9%"
+  },
+  {
+   "measure": "cng_stations_sep26",
+   "label": "CNG stations in India, 30 Sep 2026 provisional (PPAC, from PNGRB's authorised areas) (read 21 Dec 2026 14:33 IST)",
+   "period": "30 Sep 2026",
+   "value": 9266,
+   "unit": "stations",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+   "page": null,
+   "quote": "Grand Total 9266 17845271 57472 23133"
+  },
+  {
+   "measure": "png_domestic_sep26",
+   "label": "Domestic piped gas connections in India, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "30 Sep 2026",
+   "value": 17845271,
+   "unit": "connections",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+   "page": null,
+   "quote": "Grand Total 9266 17845271 57472 23133"
+  },
+  {
+   "measure": "png_commercial_sep26",
+   "label": "Commercial piped gas connections, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "30 Sep 2026",
+   "value": 57472,
+   "unit": "connections",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+   "page": null,
+   "quote": "Grand Total 9266 17845271 57472 23133"
+  },
+  {
+   "measure": "png_industrial_sep26",
+   "label": "Industrial piped gas connections, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "30 Sep 2026",
+   "value": 23133,
+   "unit": "connections",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+   "page": null,
+   "quote": "Grand Total 9266 17845271 57472 23133"
+  },
+  {
+   "measure": "png_domestic_delhi_sep26",
+   "label": "Domestic piped gas connections in Delhi, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "30 Sep 2026",
+   "value": 2032500,
+   "unit": "connections",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+   "page": null,
+   "quote": "National Capital Territory of Delhi (UT) 459 2032500 5213 1939"
+  },
+  {
+   "measure": "png_domestic_maharashtra_sep26",
+   "label": "Domestic piped gas connections in Maharashtra, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "30 Sep 2026",
+   "value": 4568001,
+   "unit": "connections",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+   "page": null,
+   "quote": "Maharashtra 1252 4568001 6886 1484"
+  },
+  {
+   "measure": "png_domestic_gujarat_sep26",
+   "label": "Domestic piped gas connections in Gujarat, 30 Sep 2026 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "30 Sep 2026",
+   "value": 4030167,
+   "unit": "connections",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+   "page": null,
+   "quote": "Gujarat 1099 4030167 26703 6027"
+  },
+  {
+   "measure": "cng_stations_jan25",
+   "label": "CNG stations in India, 31 Jan 2025 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "31 Jan 2025",
+   "value": 7594,
+   "unit": "stations",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+   "page": null,
+   "quote": "Grand Total 7594 14436658 45119 20287"
+  },
+  {
+   "measure": "png_domestic_jan25",
+   "label": "Domestic piped gas connections, 31 Jan 2025 (PPAC) (read 21 Dec 2026 14:33 IST)",
+   "period": "31 Jan 2025",
+   "value": 14436658,
+   "unit": "connections",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/uploads/page-images/1796386365_8_CGD-Network-Web.xlsx",
+   "page": null,
+   "quote": "Grand Total 7594 14436658 45119 20287"
+  }
+ ]
+}
