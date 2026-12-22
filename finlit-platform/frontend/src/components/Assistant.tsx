@@ -30,6 +30,7 @@ import {
 import { Icon } from "../lib/icons";
 import { Link } from "react-router";
 import { writtenAnswersInPlan } from "../lib/askPlan";
+import { aiQuestionsText } from "../lib/planLimits";   // task #875: the enforced figures, one source
 import { clearRecent, loadNames, loadPinned, loadRecent, loadSaved, pushRecent, removeRecent, renameChat, sideList, toggleSaved, togglePinned } from "../lib/askExplorer";
 import { AskChatItem } from "./AskChatMenu";
 import { NOT_KEPT, clearChats, findChat, forgetQuestion, newChatId, saveChat, type SavedMsg } from "../lib/askChats";   // task #565
@@ -472,7 +473,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     if (!found && openCards && await cardAnswer(q)) return;
     if (!found && aiPlan) {
       const close = searchListed(q, company, 6, true);
-      setMsgs((m) => [...m, { role: "assistant", content: "Written answers to your own questions are part of the combined plan (60 a month), Gold (100 a month) and Platinum (300 a month). The listed questions answer at once on every plan." + (close.length ? " These are the closest to yours:" : ""), suggest: close, ai: { plans: true } }]);
+      setMsgs((m) => [...m, { role: "assistant", content: `Written answers to your own questions are part of the combined plan (${aiQuestionsText("combined")} a month), Gold (${aiQuestionsText("gold")} a month) and Platinum (${aiQuestionsText("platinum")} a month). The listed questions answer at once on every plan.` + (close.length ? " These are the closest to yours:" : ""), suggest: close, ai: { plans: true } }]);
       return;
     }
     if (!found) {
