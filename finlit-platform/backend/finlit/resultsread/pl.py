@@ -503,6 +503,12 @@ def _mend_decimals(ln: str) -> str:
     if two < 2:
         return ln
     ln = re.sub(r"(?<!\S)(\(?\d[\d,]*\.) (\d{2}\)?)(?!\S)", r"\1\2", ln)
+    # a space inside a figure before its separator ("32 ,923.98", "6,532 .10"): joined
+    ln = re.sub(r"(?<!\S)(\(?\d[\d,]*) (?=[,.]\d)", r"\1", ln)
+    # separators a scan misread, digits unchanged: "2.414.26" -> "2,414.26"; "2,017,60" (no decimal point, two digits after the last comma)
+    # -> "2,017.60"; only here, where the line's figures carry two decimals
+    ln = re.sub(r"(?<!\S)(\(?\d{1,3})\.(\d{3})\.(\d{2}\)?)(?!\S)", r"\1,\2.\3", ln)
+    ln = re.sub(r"(?<!\S)(\(?\d{1,3}(?:,\d{2,3})*),(\d{2}\)?)(?!\S)", lambda m: m.group(1) + "." + m.group(2), ln)
     parts = ln.split()
     frac = [i for i, x in enumerate(parts) if re.fullmatch(r"\.\d{2}", x)]
     if len(frac) == 1 and parts and re.fullmatch(r"\(?\d[\d,]*\)?", parts[-1]) and frac[0] < len(parts) - 1 \

@@ -151,6 +151,7 @@ Reliance's integrated filing prints the usual six columns, but its text layer gi
   - a lone ".18" in the label, with the line's last figure printed without decimals, joins that figure ("79" becomes "79.18").
 - Letters a scan confused ("Defen-ed" for Deferred, "fo," for for, "ExcepUonal"), each swap tried alone, under the same agreement rule.
 - A face value printed cleanly ("10/- each", "10/· each") is read before a scan's "f 101-".
+- Separators a scan misread, digits unchanged, on lines whose figures carry two decimals: "2.414.26" becomes "2,414.26", "2,017,60" becomes "2,017.60", and a space before a separator ("32 ,923.98") is joined. Adani Enterprises consolidated: 27 kept, where no table was read before; Tata Consumer consolidated: 86 kept; Titan standalone: 96 kept, 0 dropped.
 - Every figure still has to tie. UltraTech standalone now reads fully: 84 kept, 0 dropped (it was 66 and 24). Tata Steel consolidated went from 102 kept and 12 dropped to 120 and 0; Tata Consumer consolidated from 18 kept to 54. The local proof stays at 194 of 199 lines the same (the 5 differences are the known EPS share-count convention).
 
 ### Grouped cells (Hero, 22 Dec 2026)

@@ -702,3 +702,13 @@ def test_a_group_whose_figures_do_not_number_labels_times_columns_is_left_as_it_
     assert pl._grouped_cells(ok, 3).splitlines() == ["7 Tax expense", "Current tax 10.5 20.5 30.5", "Deferred tax 1.5 2.5 3.5"]
     plain = "Revenue 1.0 2.0 3.0\nOther income 4.0 5.0 6.0"                     # rows on their own lines: unchanged
     assert pl._grouped_cells(plain, 3) == plain
+
+
+def test_separators_a_scan_misread_are_mended_without_changing_a_digit():
+    assert pl._mend_decimals("Other Income 807.49 622.28 595.56 1.429.77 1,070.98") == "Other Income 807.49 622.28 595.56 1,429.77 1,070.98"
+    assert pl._mend_decimals("Total Income 38,023.11 33,546.26 21 ,844,07 71,569.37 44,280,69") == \
+        "Total Income 38,023.11 33,546.26 21,844.07 71,569.37 44,280.69"
+    assert pl._mend_decimals("Expenses 6,532 .10 7,073.70 6,908.58") == "Expenses 6,532.10 7,073.70 6,908.58"
+    # Indian grouping with its decimals, and a line without two-decimal figures: unchanged
+    assert pl._mend_decimals("Revenue 1,23,456.00 12,345.67 9,876.54") == "Revenue 1,23,456.00 12,345.67 9,876.54"
+    assert pl._mend_decimals("Revenue 1,23,456 12,345 9,876,54") == "Revenue 1,23,456 12,345 9,876,54"
