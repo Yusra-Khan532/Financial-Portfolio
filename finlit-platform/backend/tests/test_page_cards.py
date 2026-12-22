@@ -415,3 +415,18 @@ async def test_the_last_call_is_the_newest_checked_call_article_of_the_company(a
     assert got["pages"] == PAGES
     assert PG.call_lines(got, "demand")[0] == "- “rural demand has started to recover in the last two months” (page 4) [Call transcript filed 12 Nov 2026]"
     assert await PG.last_call(app.state.store, "PGNONE") is None
+@pytest.mark.parametrize("q", ["What is Adani's dividend yield and payout history?", "Have insiders bought or sold Tata's shares recently?",
+                               "What is HDFC’s dividend yield?"])
+async def test_a_company_the_index_does_not_resolve_is_never_answered_for_the_page_company(q):
+    # B3's check layer (22 Dec): "Adani's" names a company FinLit's index does not resolve on its own; the page's company must not answer it
+    assert PG.asks_page(q) is not None
+    assert await PG.page_card(gw_for(), q, "RELIANCE") is None
+
+
+async def test_the_page_company_own_words_still_get_the_card():
+    for q in ("What is the company's dividend yield and payout history?", "What is the bank's dividend yield?", "What is its dividend yield?"):
+        assert await PG.page_card(gw_for(), q, "RELIANCE") is not None, q
+
+
+def test_plural_possessives_of_holders_are_not_another_company():
+    assert not PG.OTHER_NAME.search("What is the FIIs' stake in this stock?") and not PG.OTHER_NAME.search("Have DIIs’ holdings risen in this stock?")
