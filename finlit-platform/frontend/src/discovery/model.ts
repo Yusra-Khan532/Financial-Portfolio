@@ -7,6 +7,7 @@
 // Describes what companies say and file, and FinLit's own readings beside them; never a pick.
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { quickDelay, quickRetry } from "../lib/retryRules";
 import { apiGet, apiSend } from "../lib/api";
 import { useUniverse, type Row as URow } from "../lib/screener";
 import { useRotationMap, type RotationRow } from "../lib/rotation";
@@ -43,7 +44,7 @@ export const useFeed = (by: { event?: string; theme?: string }, on: boolean) => 
   queryKey: ["discovery", "feed", by.event ?? null, by.theme ?? null], enabled: on, staleTime: 10 * 60_000, retry: 1,
   queryFn: () => apiGet<Feed>(`/api/discovery/feed?${by.event ? "event=" + encodeURIComponent(by.event) : "theme=" + encodeURIComponent(by.theme ?? "")}`),
 });
-export const useBoard = (enabled = true) => useQuery({ queryKey: ["discovery", "board"], queryFn: () => apiGet<Board>("/api/discovery/board"), staleTime: 10 * 60_000, retry: 1, enabled });
+export const useBoard = (enabled = true) => useQuery({ queryKey: ["discovery", "board"], queryFn: () => apiGet<Board>("/api/discovery/board"), staleTime: 10 * 60_000, retry: quickRetry(1), retryDelay: quickDelay, enabled });
 /** Task #660 (A1b): the board cut to these companies and the companies sharing their main themes (POST /api/discovery/board/mine), for the Equity
  *  portfolio's themes; the same shape as the board, with no filings lists. The list goes in the body, never the URL. */
 export const useBoardFor = (symbols: string[], enabled = true) => {
@@ -152,7 +153,7 @@ export function useDiscover() {
   const rows = useMemo(() => (b.data ? joinRows(b.data, u.data?.rows, ro.data?.rows, se.data?.rows, leadRows) : []), [b.data, u.data, ro.data, se.data, leadRows]);
   const uni = useMemo(() => new Map((u.data?.rows ?? []).map((r) => [r.symbol, r])), [u.data]);
   return {
-    board: b.data, rows, uni, isError: b.isError, ready: !!b.data, leaders: !!leadRows,
+    board: b.data, boardQuery: b, rows, uni, isError: b.isError, ready: !!b.data, leaders: !!leadRows,
     pricesAsOf: u.data?.asOf ?? null, rotDate: ro.data?.date ?? se.data?.date ?? null, rotLabel: (ro.data as { date_label?: string } | undefined)?.date_label ?? null,
     pulseDate: se.data?.date ?? null,
     ranked: (ro.data as { groups_ranked?: number } | undefined)?.groups_ranked ?? null,

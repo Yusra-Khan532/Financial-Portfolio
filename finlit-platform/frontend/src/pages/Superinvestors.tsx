@@ -9,6 +9,8 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { PageHeader } from "../components/PageHeader";
 import { Gate } from "../components/Gate";
+import { useKeptText } from "../components/KeptText";
+import { quickDelay, quickRetry } from "../lib/retryRules";
 import { ApiError, apiGet } from "../lib/api";
 import { useUI } from "../lib/ui";
 import { useDocTitle } from "../lib/title";
@@ -18,6 +20,7 @@ import { PLAN_FOR_SUPERINVESTORS } from "../lib/planGates";
 import type { Moved, TrackedPage, TrackedTab } from "../superinvestors/types";
 import { Cards, LatestMoves, TheyAgree, Tiles } from "../superinvestors/TrackedTab";
 import { InvestorBody } from "../superinvestors/InvestorBody";
+import { TrackedNames } from "../superinvestors/TrackedNames";
 import { Info } from "../components/Info";
 import { SI_TIPS } from "../superinvestors/heads";
 import { FollowButton, FollowingAlerts, YourStocks, useFollows } from "../superinvestors/Follow";
@@ -105,6 +108,7 @@ export function SuperinvestorsPage() {
               {traits && <TraitsFaq />}
             </div>}
         </Gate> : <AllNamed q={q} />}
+        {tab === "tracked" && !gold && <TrackedNames />}
       </div>
     </>
   );
@@ -185,22 +189,24 @@ function OneInvestor({ byName }: { byName: boolean }) {
   const nav = useNavigate();
   const { has } = useUI();
   const gold = has(PLAN_FOR_SUPERINVESTORS);
-  const list = useQuery<SiList, ApiError>({ queryKey: ["superinvestors"], queryFn: () => apiGet("/api/superinvestors"), staleTime: 600_000, retry: 1 });
+  const list = useQuery<SiList, ApiError>({ queryKey: ["superinvestors"], queryFn: () => apiGet("/api/superinvestors"), staleTime: 600_000, retry: quickRetry(1), retryDelay: quickDelay });
   const path = byName ? `/api/superinvestors/name/${encodeURIComponent(key)}` : `/api/superinvestors/${encodeURIComponent(key)}`;
   const q = useQuery<OnePage, ApiError>({ queryKey: ["superinvestor", byName ? "name" : "one", key, gold], queryFn: () => apiGet(path), enabled: gold && !!key, retry: false, staleTime: 600_000 });
   const tracked = useQuery<TrackedTab, ApiError>({ queryKey: ["superinvestors-tracked"], queryFn: () => apiGet("/api/superinvestors/tracked"), enabled: gold && q.data != null && "kind_of_page" in q.data && q.data.kind_of_page === "tracked", staleTime: 600_000, retry: 1 });
+  const kept = useKeptText(gold ? q : list, "this investor");   // task #922: the server's own text until the data is in
   const moved = q.data && "status" in q.data && q.data.status === "moved" ? q.data : null;
   useEffect(() => { if (moved) nav(`${BASE}/${moved.to}`, { replace: true }); }, [moved, nav]);
   // a portfolio without kind_of_page (a stored or demo answer from before task #289) is a filed name's own page
   const d: Exclude<OnePage, Moved> | undefined = q.data && !("status" in q.data && q.data.status === "moved") ? ("kind_of_page" in q.data ? q.data : { ...(q.data as unknown as SiPortfolio), kind_of_page: "name" as const }) : undefined;
   const brief = list.data?.investors.find((x) => x.key === key);
   const name = d?.name ?? brief?.tracked?.name ?? brief?.name ?? key.replace(/-/g, " ");
-  useDocTitle(`${name}: portfolio`, `What ${name} holds, from companies' shareholding filings: stakes of 1% or more, their value today, FinLit's view of each stock and the year's moves. Information only, not advice.`);
+  useDocTitle(kept.title ?? `${name}: portfolio`, `What ${name} holds, from companies' shareholding filings: stakes of 1% or more, their value today, FinLit's view of each stock and the year's moves. Information only, not advice.`);
   // Below Gold the server is not asked: a key that is neither a filed name in the list nor a tracked investor is unknown
   const known = !!brief || !!list.data?.investors.some((x) => x.tracked?.key === key);
   const notFound = q.error?.status === 404 || (!gold && !!list.data && !known);
   const names = useMemo(() => Object.fromEntries((tracked.data?.investors ?? []).map((i) => [i.key, i.name])), [tracked.data]);
   const f = useFollows();
+  if (kept.view) return kept.view;
   const desc = d && d.kind_of_page === "tracked"
     ? <>Named with 1% or more in <b>{d.companies}</b> listed {d.companies === 1 ? "company" : "companies"} under {d.groupedNames === 1 ? "one name" : `${d.groupedNames} names`}, worth <b>{crore(d.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</>
     : (d ?? brief) ? <>Named with 1% or more in <b>{(d ?? brief)!.companies}</b> listed {(d ?? brief)!.companies === 1 ? "company" : "companies"}, worth <b>{crore((d ?? brief)!.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</> : undefined;

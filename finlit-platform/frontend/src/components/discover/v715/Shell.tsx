@@ -14,6 +14,7 @@ import { EarningsCalls715 } from "../v715b/EarningsCalls715";
 import { companiesLink, dLong, inGroup, jump, pct as pctFig, plural } from "./figures";
 import { FigProvider, useFigs, useFigsMaybe, useOpenTheme } from "./data";
 import { RetryButton, Waiting } from "../../LoadState";
+import { useKeptText } from "../../KeptText";
 import { GoldNote, NamesBar } from "./Names";
 import { ThemesView } from "./Themes";
 import { ChangesView } from "./Changes";
@@ -197,8 +198,12 @@ function Body({ tabs }: { tabs: RefObject<HTMLDivElement | null> }) {
   </TipCtxC.Provider>;
 }
 
-/** The Discover page (task #715). */
+/** The Discover page (task #715); until its board is in, the server's own text where it sent one for this address (task #922). */
 export function DiscoverShell() {
+  const kept = useKeptText(useDsc().d.boardQuery, "these companies");
+  return kept.view ? <>{kept.view}</> : <DiscoverBody />;
+}
+function DiscoverBody() {
   const c = useDsc(), b = c.d.board, page = useRef<HTMLDivElement>(null), tabs = useRef<HTMLDivElement>(null), { pathname } = useLocation();
   useTopHeight(page, tabs);
   return <FigProvider><div className="wrap dsc-page d715" ref={page} data-path={pathname}>
