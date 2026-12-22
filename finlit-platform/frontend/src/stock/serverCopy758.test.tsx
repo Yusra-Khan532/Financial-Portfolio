@@ -56,6 +56,14 @@ describe("the server's text when the live report cannot load", () => {
     expect(screen.getByText("Preparing this report")).toBeTruthy();
     expect(screen.getByText(/SERVER-FACT-LINE/)).toBeTruthy();
   });
+  it("the facts come right after the card, with no empty placeholder box before them (Search Console's live test, 22 Dec 2026)", async () => {
+    summary = () => json(429, { status: "busy" });
+    open(); await settle(10);
+    const card = screen.getByText("Many reports are being prepared right now").closest(".prep")!;
+    expect(card.nextElementSibling?.hasAttribute("data-server-copy")).toBe(true);
+    expect(card.querySelectorAll(".skeleton").length).toBe(0);
+    expect(card.contains(screen.getByText(/SERVER-FACT-LINE/))).toBe(false);   // outside the live region, so a screen reader is not read the whole page
+  });
   it("a provider failure keeps its message and adds the facts", async () => {
     summary = () => json(503, { status: "build_failed" });
     open(); await settle(100);
@@ -67,8 +75,10 @@ describe("the server's text when the live report cannot load", () => {
     open(); await settle(1000);
     expect(screen.getByText("Opening the report")).toBeTruthy();
     expect(screen.queryByText(/SERVER-FACT-LINE/)).toBeNull();
+    expect(document.querySelectorAll(".prep .skeleton").length).toBeGreaterThan(0);   // the report's shape stands in until then
     await settle(3500);
     expect(screen.getByText(/SERVER-FACT-LINE/)).toBeTruthy();
+    expect(document.querySelectorAll(".prep .skeleton").length).toBe(0);
   });
   it("a code we do not know still says so (404), with no server text", async () => {
     summary = () => json(404, { detail: "not found" });
