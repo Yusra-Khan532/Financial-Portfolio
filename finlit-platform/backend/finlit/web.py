@@ -19,6 +19,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
 from . import asset_archive, crawlers, newsjournal, sector_api, seo, seo_md, seofacts
+from .blog_articles import ARTICLES
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 from .store import TRANSIENT_DB_ERRORS
 
@@ -80,14 +81,16 @@ async def fund_row(pool, code: int) -> Optional[dict]:
 # Logos and icons other sites may show (task #717, 13 Dec 2026). Every answer carries Cross-Origin-Resource-Policy: same-site (security.py), so a
 # browser refused to draw a FinLit logo on any other site: Claude's connector directory said "Couldn't load an image from this URL" for
 # /brand/icon-512.png (the founder's prompt P6 part A2), and the same held for OpenAI's directory, MCP lists and any page linking a FinLit logo.
-# These public images say cross-origin instead (and any site may read them); every other file and page keeps same-site.
+# These public images say cross-origin instead (and any site may read them); every other file and page keeps same-site. Task #919 (22 Dec 2026): the
+# blog's share pictures too, which each article names in og:image and in its structured data; Google Images' large preview is drawn on Google's page.
 SHARED_ROOT_IMAGES = frozenset({"favicon.ico", "favicon-16.png", "favicon-32.png", "favicon-48.png", "favicon-96.png", "favicon-theme.svg",
                                 "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "og-finlit-1200x630.png"})
 
 
 def shared_image(rel: str) -> bool:
-    """A public logo, icon or share picture that other sites may show: everything under /brand/ and the icons at the site root."""
-    return rel.startswith("brand/") or rel in SHARED_ROOT_IMAGES
+    """A public logo, icon or share picture that other sites may show: everything under /brand/, the blog's share pictures
+    (/blog/og/) and the icons at the site root."""
+    return rel.startswith(("brand/", "blog/og/")) or rel in SHARED_ROOT_IMAGES
 
 
 def _cache_control(rel: str) -> str:
@@ -306,7 +309,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                     log.warning("seo lookup failed for %s", p, exc_info=True)
                     return None
         if p in seo.PUBLIC:
-            return seo.render_static(base, p)
+            from . import seo_lists
+            return seo.render_static(base, p, await seo_lists.of(request.app, p))     # task #921: a hub's own list, linked
         if seo.is_private(p):
             return seo.render_private(base, p)
         return seo.render_generic(base, p)
@@ -431,6 +435,10 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         response.headers["Cache-Control"] = _cache_control(rel)
         for key, value in SITE_HEADERS.items():
             response.headers[key] = value
+        if rel.startswith("blog/pdf/") and rel.endswith(".pdf"):   # an article's PDF is the same text: search engines are pointed at the article
+            slug = rel[len("blog/pdf/"):-len(".pdf")]
+            if any(a["slug"] == slug for a in ARTICLES):
+                response.headers["Link"] = f'<{base_of(request)}/blog/{slug}>; rel="canonical"'
         if shared_image(rel):
             response.headers["Cross-Origin-Resource-Policy"] = "cross-origin"
             response.headers["Access-Control-Allow-Origin"] = "*"

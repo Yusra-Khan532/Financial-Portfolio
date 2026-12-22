@@ -48,7 +48,7 @@ export type PillarInput = { key: string; label: string; value: number | null; sc
 export type Ratios = {
   meta: Meta; notes: string[]; latest: Record<string, RatioEntry>;
   groups: { id: string; label: string; pillar: string; keys: string[] }[];
-  history: { periods: string[]; rows: Record<string, Series> };
+  history: { periods: string[]; rows: Record<string, Series>; periodEnds?: (string | null)[] };   // periodEnds: #899, each year's end (absent on older reports)
   valuationHistory: { periods: string[]; rows: Record<"pe" | "pb" | "ps" | "average_price", Series> };
   /** Task #283 PR C: no longer sent (the retired overall score's pillar drawer). */
   score?: { model: string; overall: number | null; band: Band; pillars: (PillarSummary & { inputs: PillarInput[] })[] };
@@ -297,9 +297,10 @@ export const useIntraday = (s: string, range: IntradayRange, enabled = true) =>
     refetchInterval: (q) => (q.state.data && q.state.data.phase !== "closed" ? 60_000 : false),
   });
 
-export const useSearchIndex = (enabled: boolean) =>
+/** `repeat`: the caller's own rules for asking again (the A to Z pages wait as long as the server says, task #922). */
+export const useSearchIndex = (enabled: boolean, repeat?: Pick<UseQueryOptions<SearchIndex, ApiError>, "retry" | "retryDelay">) =>
   useQuery<SearchIndex, ApiError>({
-    queryKey: ["search-index"], queryFn: () => apiGet("/api/stocks/search-index"), enabled, staleTime: 3_600_000, gcTime: Infinity,
+    queryKey: ["search-index"], queryFn: () => apiGet("/api/stocks/search-index"), enabled, staleTime: 3_600_000, gcTime: Infinity, ...repeat,
   });
 /** Price, day change, score (or "locked" below Silver) and logo per company, joined to the name list by symbol. Private: varies by plan. */
 export const useSearchQuotes = (enabled: boolean) =>

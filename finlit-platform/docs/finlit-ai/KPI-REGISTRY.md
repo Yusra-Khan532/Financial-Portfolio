@@ -9,6 +9,7 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 |---|---|---|
 | The registry | `backend/finlit/kpireg/registry.py` | per industry: NSE levels; per KPI: name, definition, unit, filed in, how read, reason when not filed, whether the regulator's format requires it |
 | Rule readers (no model) | `backend/finlit/kpireg/bank_results.py` | banks: the analytical ratios of the SEBI results format (CRAR, CET1, % gross NPA, % net NPA, RoA), 3 quarters per filing |
+| Rule readers of presentations (no model; A14) | `backend/finlit/kpireg/deck_results.py` | IT, pharma and cement: the KPIs these industries print in the investor presentation, the results press release (filed as the results) or the call; a row under a head of periods (one figure per head) or a single unambiguous figure for the document's quarter; units converted with `ask/kpis.unit_factor`, a plausible range per KPI, consolidated preferred, every drop counted |
 | The model reader (task #763) | `backend/finlit/ask/kpis.py` | presentations and calls (CASA, NIM, PCR, credit cost, RoE...), table `company_kpis`; local rules for it: task #805 (PR #1798) |
 | Table, reasons, job, routes | `backend/finlit/kpireg/service.py` | job `kpi-registry`; `GET /api/kpi-registry`, `/industry/{name or slug}`, `/company/{symbol}` (public, the same for everyone) |
 | Storage | migration 324: `kpi_rule_values`, `kpi_rule_reads` | apart from `company_kpis`, so the model job never removes rule values |
@@ -43,12 +44,42 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | Industry (NSE) | Levels | KPIs | Source of figures |
 |---|---|---|---|
 | Banks | Banks; Private Sector Bank, Public Sector Bank, Other Bank | casa, nim, gnpa, nnpa, pcr, credit_cost, car, cet1, roa, roe | rules (results filing: car, cet1, gnpa, nnpa, roa); task #763 reader (the rest) |
-| IT - Software | IT - Software; Computers - Software & Consulting, Software Products | cc_growth, deal_wins, headcount, attrition, utilisation, geo_north_america, geo_europe, geo_india | task #763 reader (presentations, calls) |
-| Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | task #763 reader |
-| Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation | task #763 reader |
+| IT - Software | IT - Software; Computers - Software & Consulting, Software Products | cc_growth, deal_wins, headcount, attrition, utilisation, geo_north_america, geo_europe, geo_india | rules (`kpireg/deck_results.py`, reader `it-deck-1`: presentations, results releases, calls); task #763 reader |
+| Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | rules (`deck_results.py`, reader `pharma-deck-1`); task #763 reader |
+| Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation | rules (`deck_results.py`, reader `cement-deck-1`); task #763 reader |
 | Insurance | Insurance; Life Insurance, General Insurance | life: solvency, expense_ratio, persistency_13m, persistency_61m, conservation; general: solvency, expense_ratio, combined_ratio, net_retention, net_commission, ronw (each KPI says which insurer it is for; others show `not_applicable`) | rules (IRDAI's results format, `kpireg/insurance_results.py`) |
 | Finance (NBFC and housing finance) | Finance; NBFC, Housing Finance Company, Microfinance Institutions | gnpa, nnpa, car, pcr, lcr, debt_equity (for lenders; holding and investment companies show `not_applicable`) | rules (Regulation 52(4) ratios with the results, `kpireg/nbfc_results.py`) |
 | Automobiles | the industry; Passenger Cars & Utility Vehicles, 2/3 Wheelers, Auto Dealer | vol_total, vol_pv, vol_cv, vol_2w, vol_3w, vol_tractor, vol_export, asp, ev_share | task #763 reader (quarterly; monthly sales reports are not in this table) |
 
+Not comparable across companies (each prints it on its own basis; read against the company's own past, never ranked or charted side by side):
+banks nim, pcr, credit_cost; IT cc_growth, deal_wins, attrition, utilisation, geo_north_america, geo_europe; pharma us_revenue, india_revenue,
+rnd_pct, anda_filed; cement volume, ebitda_per_tonne, realisation (task #887, A14, 22 Dec 2026). The deep report's KPI trend chart draws the
+first comparable one: IT headcount, pharma R&D spend, cement installed capacity.
+
 Next, one pull request each with its coverage measured: Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
 Airlines, Hotels, Retail.
+
+
+## Reader v3 (22 Dec 2026, from the live samples of the first v2 run)
+
+The first live run of v2 (22 Dec, 10:01 UTC) read 44 bank filings and kept values from 13 (117 values). The main drop was "no column dates"
+(48). `/api/kpi-registry/readers/sample` gave the page text, and v3 (`bank-results-3`, `insurance-results-3`, `nbfc-results-2`) adds:
+
+- **Dates the PDF split over two lines** (`bank_results.split_dates`, used by `head_columns`): the day and month of each column on one line,
+  the missing years on the next. The date line is the head's line with the most dates, and the years must match one for one, else nothing.
+- **CET1 printed "Common Equity Tier (CET) 1"**, or scanned as "GET 1".
+- **What is not a column:** a note in brackets ("(Refer Note 7)") and a dash between words ("Ratio - Basel II"). A dash between the label and
+  its figures counts only when the row would otherwise have one figure too many.
+- **Capital adequacy up to 150%:** a payments bank's is near 80 to 100%.
+
+On the seven live sample pages (measured locally on their stored text) v2 kept 26 values and v3 keeps 48:
+
+| Bank | v2 | v3 |
+|---|---|---|
+| ESAF | 0 | 12 |
+| TMB | 3 (capital adequacy only) | 6 (adds CET1) |
+| MAHABANK | 12 | 15 (adds CET1) |
+| DHANBANK | 9 | 12 (adds RoA) |
+| FINOPB | 2 | 3 (capital adequacy above 80% kept) |
+
+Pages scanned with garbled figures (SBIN on 22 Dec), and pages that are not a results table (one of SURYODAY's), still give nothing: rules never guess a figure.
