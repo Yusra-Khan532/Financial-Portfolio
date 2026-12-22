@@ -302,6 +302,8 @@ STATEMENT_YEARS = 5
 # (Adani Green, NTPC Green, Acme, SJVN, KPI Green, GIPCL). The net investing outflow is net of investment sales, so it is no test either.
 ZERO_SHARE = 0.01
 ASSET_MARGIN_CR = 10.0
+DAYS_MIN_REVENUE_CR = 1.0     # C2, 22 Dec 2026 (GLOBUSCON FY24: revenue 0.04 against receivables 9.53 gave 86,688 days): no days under ₹1 Cr revenue
+DAYS_MAX = 3650               # a balance above ten years of revenue is no trade working capital (NKIND: receivables 1,620 against revenue 12-20)
 
 
 def _month(d: Any) -> Optional[str]:
@@ -409,8 +411,24 @@ def statements_of(f: Dict[str, Any], lender: bool) -> Optional[Dict[str, Any]]:
                 nd.append(round(b - c, 1) if c is not None else None)
         # FinLit's stored balance sheet holds cash, not current investments, so this is net debt against cash only, and named so
         worked["net_debt_cash_only"] = nd
-        worked["receivable_days"] = [round(365 * x / r) if (x is not None and r and r > 0 and y not in odd) else None for y, x, r in zip(years, rec, rev)]
-        worked["inventory_days"] = [round(365 * x / r) if (x is not None and r and r > 0 and y not in odd) else None for y, x, r in zip(years, inv, rev)]
+        def days(bal: List[Optional[float]], row: str) -> List[Optional[int]]:
+            got: List[Optional[int]] = []
+            for y, x, r in zip(years, bal, rev):
+                if x is None or r is None or y in odd:
+                    got.append(None)
+                elif r < DAYS_MIN_REVENUE_CR:
+                    got.append(None)
+                    withheld.append({"table": "worked_out", "row": row, "year": y, "reason": "revenue under ₹1 Cr: days not meaningful"})
+                elif 365 * x / r > DAYS_MAX:
+                    got.append(None)
+                    withheld.append({"table": "worked_out", "row": row, "year": y,
+                                     "reason": f"the balance {x:,.1f} is more than ten years of the year's revenue {r:,.1f}: not trade working "
+                                               f"capital, days not meaningful"})
+                else:
+                    got.append(round(365 * x / r))
+            return got
+        worked["receivable_days"] = days(rec, "receivable_days")
+        worked["inventory_days"] = days(inv, "inventory_days")
     for y, why in odd.items():
         withheld.append({"table": "worked_out", "row": "revenue ratios", "year": y, "reason": why})
     out["worked_out"] = worked

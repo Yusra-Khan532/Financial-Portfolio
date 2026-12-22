@@ -164,3 +164,16 @@ def test_net_debt_is_against_cash_only_and_a_missing_borrowings_row_is_not_state
     st = DRF.statements_of(f, lender=False)
     assert "net_debt" not in st["worked_out"] and st["worked_out"]["net_debt_cash_only"] == [None] * 5
     assert sum(1 for w in st["withheld"] if w["row"] == "net_debt_cash_only" and "not stated" in w["reason"]) == 5
+
+
+def test_working_capital_days_are_withheld_under_one_crore_of_revenue_or_above_ten_years_of_it():
+    # C2, 22 Dec 2026: GLOBUSCON (526025) FY24 revenue 0.04 against receivables 9.53 (86,688 days); NKIND receivables 1,620 against revenue 12-20
+    st = DRF.statements_of(CASES["526025"], lender=False)
+    i = st["balance_sheet"]["years"].index("FY24")
+    assert st["worked_out"]["receivable_days"][i] is None
+    assert {"table": "worked_out", "row": "receivable_days", "year": "FY24", "reason": "revenue under ₹1 Cr: days not meaningful"} in st["withheld"]
+    nk = DRF.statements_of(CASES["NKIND"], lender=False)
+    assert nk["worked_out"]["receivable_days"] and all(d is None for d in nk["worked_out"]["receivable_days"])
+    assert all("more than ten years" in w["reason"] for w in nk["withheld"] if w["row"] == "receivable_days")
+    assert all(d is not None for d in nk["worked_out"]["inventory_days"])                   # its inventory days are ordinary: kept
+    assert DRF.statements_of(CASES["ULTRACEMCO"], lender=False)["worked_out"]["receivable_days"][-1] == 25
