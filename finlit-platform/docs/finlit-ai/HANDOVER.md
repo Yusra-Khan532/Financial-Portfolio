@@ -22,6 +22,49 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 22 Dec 2026, 08:50 UTC (14:20 IST): changes since 06:20 (read first)
+- **Three merge-train lanes.** Lane 1 TRAIN (session_01BUFeL8zQjheXTppBz7HTbj, branch `claude/merge-train`, PR #2190). Lane 2 TRAIN2
+  (session_01BUFeL8r3hXqrqbgCpoDiB8, its own branch, PR #2203). Lane 3 TRAIN3 (session_01BUFeL5qvvonaXiQZokvE17, branch
+  `claude/merge-train-3`, PR #2210). Each train PR is "never merge" (held in pending_holds). A lane session pushes only to its own branch;
+  it can't open a second train, so a new lane means a new session. Trains stack: train 2 is built on train 1's head and train 3 on train 2's,
+  so all three run CI at once. Train records live in the scratchpad `trains/<n>.{txt,in,pr,head,parent,merged,done}`:
+  - `trainbuild.sh <n> [max] [base]`: picks queued PRs that pass everything but freshness, skipping held PRs (a hold counts as met when its
+    PR rides this train or an open one) and PRs already on an open train.
+  - `trainwatch2.sh` (background): every 3 minutes, `trainmerge.sh <n>` for each open train, oldest first.
+  - `trainmerge.sh`: an unstacked train needs `VERIFYONLY=1 mergeknown.sh <trainPR>` (green and fresh). A stacked one needs its parent
+    `.done` and merged whole, its checks green, and `trainfresh.py` (main since its run's base holds only ancestor trains' merges, from the
+    `.allowed` file built from every ancestor's `.merged`). Then it squash-merges each PR with its exact head, back to back, stopping on any
+    head move or anyone else's commit.
+  - `mergeknown.sh`: a queued "backend" summary job is ignored when all 4 shards succeeded (#2196 removes that job), and `pr_freshness.py`
+    accepts a started-but-unfinished run.
+  - Single update-branch refreshes are switched off: stale PRs go by train.
+- **Trains going stale.** Other chats merge to main in bursts (7 commits in 30 minutes at 08:05), with a runner queue of about 2 h (92 queued runs).
+  The fix within the owner's freshness rule: refresh each train by a plain merge of main (lane 1), then of the parent train's new head (lanes 2
+  and 3), and record the new `.head`s. The rule is unchanged. CI-speed measured 9 h (18,289 runner-min): 29% went to PR runs later cancelled,
+  mostly superseded by another push to the same PR (a full Platform CI run is 139 runner-min). Every session has push discipline (push only
+  when local suites are green, one push per fix set; don't merge main into a green PR unless asked). After #2165 (draft gate) merges:
+  broadcast "open new PRs as draft, mark ready once". Early main-red alarm #2216. GitHub's merge queue may need an org-owned repository
+  (the owner checks Settings > Rules); CI-speed's `claude/ci-merge-group-ready` is prepared, not opened.
+- **Trains now.** Train 1 (#2190, refreshed head cf141fde on main 3ba92e40): #2095 #2139 #2120 #2068 #2101 #2103 #2059 #2062 #2084 #2055.
+  Train 2 (#2203, head 16fd01e7): #2165 #2121 #2179 #2170 #2177 #2175 #2173 #2161 #2106 #2130. Train 3 (#2210, head fa59cd80): #2163 #2168
+  #2164 #2147 #2167. These conflict with train 1/2 content, so their owners merge main in after trains 1 and 2 land: #2176 (launch, PLAN.md),
+  #2183 (with #2084 in deep_report_facts.py; A3-auto has it resolved locally), #2155, #2160, #2162.
+- **Vanished stored statements (data-even 07:19).** 152 of 483 companies cited by A3 even batches 6-9 read null (80 are ₹1,000 Cr+). Cause: the
+  21 Dec 21:10 UTC prune ran pre-#2024 code (jobs had not moved yet) and kept only the top 500. Fixed in jobs since 03:04. #2206: prune keeps a
+  company unless the capture holds its annual P&L, and names each drop with its reason; a capture-only rebuild test found one gap
+  (per-company announcements) and closed it, so a company can be rebuilt with no FinEdge call after 26 Dec. #2171: ingest-day 40 min, cited
+  companies (2,814, from every live deep report's links) built first; DEEPA/ARCOTECH linked in data-even batch 10. #789 reopened. C2's
+  read-only SQL (pruned vs never stored) waits for the owner.
+- **Jobs.** The nightly ingest skipped 21 Dec night by the 20-hour rule (the day run was late); #2171's ingest-day covers it. market-mood
+  (465 MB p95) holds the run-alone turn behind technicals; it can and does run. #2213 (on #2197): backfill (a light job starts beside only if
+  it fits now and ends first), aloneTurn on /api/jobs/status, a "not in the jobs code yet" reason. #2211: sentiment one text at a time (batch
+  scores depended on batch-mates, about 3% band noise; peak 492 → 174 MB). Re-score with a one-line version bump once #2211 and #2205 are
+  live, run on Actions. Jobs container moved to cb14069 at about 08:45.
+- **New PRs:** #2204 (TCS/LRS sense), #2205 (news-sentiment to Actions), #2206, #2207 (money sums, after #2201), #2211, #2212 (B7 cards:
+  flows, index high, trend, breadth, glossary), #2213, #2214 (B3 COM profile/mix + M6 table; partial cards 3 → 0), #2215 (stablecoins, after
+  #2202), #2216, #2217 (free Learn embeddings to Actions, after #2205). The session list gained TRAIN3, OWN-AI (session_01BUFeL5UFwKfqSMzxsecdfb)
+  and RESULTS-READER (session_01BUFeL9LSFhy1Xu3hoPwbN2, #923).
+
 ## 22 Dec 2026, 06:20 UTC (11:50 IST): changes since 03:40 (read first)
 - **Merge train (new, the fix for the freshness deadlock):** the freshness rule (#2052, `pr_freshness.py`) re-tests a PR whose green run is older than
   main's risky changes; main moves hourly and the job queue is about 2 h long, so PRs refreshed one by one never caught up. Session **TRAIN**
