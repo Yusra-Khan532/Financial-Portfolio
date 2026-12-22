@@ -44,7 +44,8 @@ describe("the whole style sheet as the landing page is left", () => {
     const l = put(); l.ready = true; l.setAttribute("href", "/assets/frontend-a1.css");
     let seen = "", go = () => undefined as void;
     const Landing = () => { useInsertionEffect(() => sheetOn, []); return <p>home</p>; };   // as in pages/Home.tsx
-    const Next = lazyPage(async () => ({ default: () => { useLayoutEffect(() => { seen = l.media; }, []); return <p>next</p>; } }));
+    const Page = () => { useLayoutEffect(() => { seen = l.media; }, []); return <p>next</p>; };
+    const Next = lazyPage(async () => ({ default: Page }));
     const App = () => { const [n, setN] = useState(false); go = () => setN(true); return <Suspense fallback={null}>{n ? <Next /> : <Landing />}</Suspense>; };
     render(<App />);
     expect(l.media).toBe("print");
