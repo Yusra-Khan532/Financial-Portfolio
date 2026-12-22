@@ -478,7 +478,7 @@ def _statement_blocks(f: Dict[str, Any], lender: bool) -> Tuple[List[Block], Dic
 
     def cell(v: Optional[float], unit: str = "") -> str:
         if v is None:
-            return dash("not in the company's stored statements for that year")
+            return dash("not in the company's stored statements for that year, or withheld (see the fact file's reason)")
         return esc(f"{inr(v)}{unit}") if unit != "%" else esc(f"{v:.1f}%")
 
     for r in f.get("results_top") or []:
@@ -487,18 +487,20 @@ def _statement_blocks(f: Dict[str, Any], lender: bool) -> Tuple[List[Block], Dic
         if not cf.get("years"):
             continue
         y = cf["years"][-1]
+        changed = next((p_ for p_ in st.get("periods") or [] if p_.get("year") == y and p_.get("changed")), None)
+        ylabel = esc(f"{y} (period to {changed['end']}, not a full year)") if changed else esc(y)
         year = year or y
         name = link(r["symbol"], short_name(r.get("name") or r["symbol"]))
         cr = cf.get("rows") or {}
-        row = [name, esc(y), cell(last(cr.get("operating"))), cell(last(cr.get("capex"))), cell(last(cr.get("free_cash_flow"))),
+        row = [name, ylabel, cell(last(cr.get("operating"))), cell(last(cr.get("capex"))), cell(last(cr.get("free_cash_flow"))),
                cell(last(wk.get("capex_to_revenue_pct")), "%")]
         if not lender:
             row.append(cell(last(wk.get("cash_conversion_pct")), "%"))
         rows_cf.append(row)
         if not lender and bs.get("years"):
             br = bs.get("rows") or {}
-            rows_wc.append([name, esc(bs["years"][-1]), cell(last(wk.get("receivable_days")), " days"), cell(last(wk.get("inventory_days")), " days"),
-                            cell(last(wk.get("net_debt"))), cell(last(br.get("borrowings")))])
+            rows_wc.append([name, ylabel, cell(last(wk.get("receivable_days")), " days"), cell(last(wk.get("inventory_days")), " days"),
+                            cell(last(wk.get("net_debt_cash_only"))), cell(last(br.get("borrowings")))])
     if not rows_cf:
         return [], {}
     blocks, ev = [], {}
@@ -508,14 +510,16 @@ def _statement_blocks(f: Dict[str, Any], lender: bool) -> Tuple[List[Block], Dic
     ev["capex"] = cap
     if rows_wc:
         cap2 = f"Working capital and debt of the largest companies, latest fiscal year ({year}), FinLit's stored statements, ₹ Cr"
-        blocks.append(Block(html=table(cap2, ["Company", "Year", "Receivable days", "Inventory days", "Net debt", "Borrowings"], rows_wc, wide=True)))
+        blocks.append(Block(html=table(cap2, ["Company", "Year", "Receivable days", "Inventory days", "Net debt (cash only)", "Borrowings"], rows_wc, wide=True)))
         ev["working_capital"] = cap2
     blocks.append(Block(html=("<p>Capital spending is shown as the cash flow statement prints it (spending is negative); capex over revenue is "
                               "worked out from the company's own stored statements only. A bank's cash flow moves with its deposits and loans, so no "
                               "conversion ratio or working capital is shown for it.</p>") if lender else
                         ("<p>Capital spending is shown as the cash flow statement prints it (spending is negative). Cash conversion is cash "
                          "from operations over net profit; receivable and inventory days are the year-end balance over the year's revenue, times "
-                         "365; net debt is borrowings less cash. Each is worked out from the company's own stored statements only.</p>")))
+                         "365; net debt (cash only) is borrowings less cash, as the stored balance sheet holds no current investments. Each is worked out from the "
+                         "company's own stored statements only; a blank says why (a figure the stored statements do not hold, or one withheld as "
+                         "not the company's own).</p>")))
     return blocks, ev
 
 

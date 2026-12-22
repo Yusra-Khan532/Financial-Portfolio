@@ -132,7 +132,12 @@ results, so no new request), and a few figures worked out from those rows only (
 conversion, net debt, receivable and inventory days). The KPI registry's per-company rows (each figure with its document, page and date) were
 already in `kpis`. The audit accepts any number in the fact file, so a figure from these fields passes as a results figure does and a figure
 in no field still fails (`tests/test_a3auto_862_statements.py`). Existing files take the block with `--refresh statements`, which keeps
-every other figure, price and date. About 2 KB per company (measured on three); the builder runs on the writers' machines and the runner,
+every other figure, price and date. Guards (A3-odd's dry run, 21 Dec 2026), each withheld figure blank with its reason in `withheld`:
+capex above revenue, or more than 5 times the net investing outflow and more than 25% of revenue (Hero FY26, Mphasis); capex stored as 0
+beside an investing outflow of ₹100 Cr or more (OIL); a year ending in another month than the company's usual one is a changed period
+(`periods`) whose revenue ratios are withheld (Siemens, Ambuja FY22); net debt is against cash only (`net_debt_cash_only`) and a missing
+borrowings row is not stated, never zero (Infosys). Measured on Cement's and Banks' 49 companies: a 1.5x capex rule would have withheld most
+cement companies' FY22 (net investing is capex less asset sales), so the rule needs both conditions. About 2 KB per company (measured on three); the builder runs on the writers' machines and the runner,
 never on the server.
 
 The pipeline's reports show them: the balance sheets section gains a table of each company's cash from operations, capital spending, free

@@ -34,7 +34,7 @@ def test_a_company_s_balance_sheet_and_cash_flow_come_five_years_dated_with_the_
     assert st["cash_flow"]["rows"]["operating"][-1] == 15315.9 and st["cash_flow"]["rows"]["capex"][-1] == -9677.8
     assert set(st["balance_sheet"]["rows"]) >= {"borrowings", "cash", "receivables", "inventories", "total_equity", "fixed_assets"}
     w = st["worked_out"]
-    assert w["cash_conversion_pct"][-1] == 187.6 and w["capex_to_revenue_pct"][-1] == 10.9 and w["net_debt"][-1] == 22426.2
+    assert w["cash_conversion_pct"][-1] == 187.6 and w["capex_to_revenue_pct"][-1] == 10.9 and w["net_debt_cash_only"][-1] == 22426.2
     assert w["receivable_days"][-1] == 25 and w["inventory_days"][-1] == 40 and "never estimated" in w["rule"]
     assert "batch" in st["source"] and "crore" in st["source"]
 
@@ -114,3 +114,64 @@ def test_a_bank_report_shows_cash_flow_but_no_cash_conversion_or_working_capital
     from finlit.learn.autowrite import handles, sections
     blocks, ev = sections._statement_blocks(f2, lender=True)
     assert blocks == [] and ev == {}                                                               # no statements in the file: no table
+
+
+def _ultra():
+    return json.loads(json.dumps(BATCH["ULTRACEMCO"]))
+
+
+def test_capex_above_revenue_or_far_above_the_investing_outflow_is_withheld_with_its_reason():
+    # A3-odd's dry run, 21 Dec 2026: HEROMOTOCO FY26 capex 53,684.5 against revenue 47,411 and investing 4,477.8; MPHASIS 8,801.3 against 210.7
+    f = _ultra()
+    cf = f["yearly"]["cf"]["rows"]
+    cf["capex"][-1] = -(f["yearly"]["pl"]["rows"]["revenue"][-1] + 1000)
+    cf["capex"][-2], cf["investing"][-2] = -0.6 * f["yearly"]["pl"]["rows"]["revenue"][-2], -210.7     # MPHASIS-like: 60% of revenue, 42x the outflow
+    cf["capex"][-3], cf["investing"][-3] = -5613.4, -2257.0                                             # UltraTech FY22-like: real, kept
+    st = DRF.statements_of(f, lender=False)
+    assert st["cash_flow"]["rows"]["capex"][-1] is None and st["cash_flow"]["rows"]["free_cash_flow"][-1] is None
+    assert st["cash_flow"]["rows"]["capex"][-2] is None and st["worked_out"]["capex_to_revenue_pct"][-2:] == [None, None]
+    why = {(w["row"], w["year"]): w["reason"] for w in st["withheld"]}
+    assert "above the year's revenue" in why[("capex", "FY26")] and "net investing outflow" in why[("capex", "FY25")]
+    assert ("free_cash_flow", "FY26") in why
+    assert st["cash_flow"]["rows"]["capex"][-3] == -5613.4                                           # capex above a NET outflow alone is real
+
+
+def test_capex_stored_as_zero_beside_a_large_investing_outflow_is_not_stated_never_zero():
+    f = _ultra()
+    f["yearly"]["cf"]["rows"]["capex"][-1], f["yearly"]["cf"]["rows"]["investing"][-1] = 0.0, -10381.4      # OIL FY26
+    st = DRF.statements_of(f, lender=False)
+    assert st["cash_flow"]["rows"]["capex"][-1] is None and st["worked_out"]["capex_to_revenue_pct"][-1] is None
+    assert any(w["row"] == "capex" and "not stated, never zero" in w["reason"] for w in st["withheld"])
+
+
+def test_a_year_ending_in_another_month_is_a_changed_period_and_its_revenue_ratios_are_withheld():
+    # SIEMENS: a year to 30 Sep 2025 then one to 31 Mar 2026
+    f = _ultra()
+    for t in ("bs", "cf"):
+        ends = f["yearly"][t]["periodEnds"]
+        ends[-2] = ends[-2][:5] + "09-30"
+    st = DRF.statements_of(f, lender=False)
+    changed = [p for p in st["periods"] if p["changed"]]
+    assert [p["year"] for p in changed] == ["FY25"] and len(st["periods"]) == 5
+    w = st["worked_out"]
+    assert w["capex_to_revenue_pct"][-2] is None and w["receivable_days"][-2] is None and w["inventory_days"][-2] is None
+    assert w["receivable_days"][-1] == 25                                                            # the full years keep theirs
+    assert any(x["year"] == "FY25" and "changed or partial period" in x["reason"] for x in st["withheld"])
+
+
+def test_net_debt_is_against_cash_only_and_a_missing_borrowings_row_is_not_stated_never_zero():
+    f = _ultra()
+    del f["yearly"]["bs"]["rows"]["borrowings"]                                                     # Infosys: no borrowings row
+    st = DRF.statements_of(f, lender=False)
+    assert "net_debt" not in st["worked_out"] and st["worked_out"]["net_debt_cash_only"] == [None] * 5
+    assert sum(1 for w in st["withheld"] if w["row"] == "net_debt_cash_only" and "not stated" in w["reason"]) == 5
+
+
+def test_a_changed_period_is_labelled_in_the_table_and_withheld_figures_show_a_dash_with_why():
+    from finlit.learn.autowrite import sections
+    st = DRF.statements_of(_ultra(), lender=False)
+    st["periods"][-1]["changed"], st["periods"][-1]["end"] = True, "2026-09-30"
+    f = {"results_top": [{"symbol": "ULTRACEMCO", "name": "UltraTech Cement Ltd", "statements": st}]}
+    blocks, ev = sections._statement_blocks(f, lender=False)
+    h = "".join(b.html for b in blocks)
+    assert "FY26 (period to 2026-09-30, not a full year)" in h and "Net debt (cash only)" in h and set(ev) == {"capex", "working_capital"}
