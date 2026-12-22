@@ -28,6 +28,17 @@ IGNORES: List[Dict[str, str]] = [
                 "(guarded by tests/test_audit_ignores.py), Pillow comes only through reportlab and pdfplumber, and neither they nor any other "
                 "installed package outside PIL's own ImageMath.py uses ImageMath. No fixed Pillow release exists yet."),
     },
+    {
+        # The same advisory reaches site-api through reportlab 4.5.1 (pillow>=9.0.0). Added the same day, with the same date and the same rule:
+        # replace it with the Pillow upgrade the day a fixed release ships.
+        "id": "GHSA-rr9w-vmjp-9cg9",
+        "alias": "CVE-2026-137940",
+        "file": "finlit-platform/site-api/backend/requirements.txt",
+        "until": "2026-12-29",
+        "why": ("Pillow ImageMath integer divide/modulo (INT32_MIN by -1) can crash the process. Not reachable from site-api: no site-api code "
+                "imports PIL (guarded by tests/test_audit_ignores.py), Pillow comes only through reportlab, and no installed package outside "
+                "PIL's own ImageMath.py uses ImageMath. No fixed Pillow release exists yet."),
+    },
 ]
 
 
