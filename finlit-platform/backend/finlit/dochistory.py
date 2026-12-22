@@ -65,6 +65,16 @@ MAX_PAGES = 120                         # ask/pages.MAX_PAGES_READ: FinLit AI re
 KINDS = ("Results filing", "Investor presentation", "Call transcript", "Annual report", "Investor day")
 RAW_PATHS = ("/corp-announcements", "/investor-call-transcripts")
 
+# Task #887 (A14, the coordinator's approval of 21 Dec 2026): the companies of the KPI registry's industries (kpireg/registry: banks, IT, pharma,
+# cement, autos, insurance, finance) outside the 500 largest, at the lowest priority. Only their results filings and investor presentations, only
+# the newest 2 quarters, newest quarter first, and only from what is left of a run's budget once every pending filing of the 500 largest is
+# taken (the run's request budget, `limit * 3 + 40`, is the same); the same polite fetcher; the first refusal on one of these stops them for the
+# run. They let the registry's rule readers fill the per-company KPI tables of smaller companies. DOC_HISTORY_REGISTRY=0 leaves them out.
+REGISTRY_KINDS = ("Results filing", "Investor presentation")
+REGISTRY_QUARTERS = 2
+REGISTRY_DAYS = 200                     # the stored feed read for them: the newest 2 quarters and the weeks their filings take
+META_REGISTRY_CURSOR = "doc-history:registry-cursor"   # flows_meta: how far their index has read the stored feed
+
 
 def env_int(name: str, default: int) -> int:
     try:
@@ -232,6 +242,50 @@ async def universe(conn: Any, n: int) -> List[str]:
     """The n largest companies by market cap (the earnings-call job's own list)."""
     from .earnings.service import universe as top
     return await top(conn, n)
+
+
+async def registry_extras(conn: Any, uni: List[str]) -> List[str]:
+    """The companies of the KPI registry's industries outside `uni` (the n largest), largest first (no market value: last). Empty when
+    DOC_HISTORY_REGISTRY=0."""
+    if env_int("DOC_HISTORY_REGISTRY", 1) == 0:
+        return []
+    from .kpireg import registry as KR
+    names = sorted({nse for ind in KR.INDUSTRIES for level, nse in ind.levels if level == "industry"})
+    rows = await conn.fetch("SELECT c.symbol FROM company_classification c LEFT JOIN listing_quotes q ON q.symbol = c.symbol "
+                            "WHERE c.industry = ANY($1::text[]) AND NOT (c.symbol = ANY($2::text[])) "
+                            "ORDER BY q.market_cap DESC NULLS LAST, c.symbol", names, uni)
+    return [r["symbol"] for r in rows]
+
+
+def registry_periods(today: date) -> List[Tuple[int, int]]:
+    """The newest REGISTRY_QUARTERS quarters (fy, q), newest first."""
+    return wanted(today)[0][:REGISTRY_QUARTERS]
+
+
+def registry_wanted(row: Dict[str, Any], today: date) -> bool:
+    """A history row a registry company outside the 500 largest keeps: a results filing or presentation of the newest 2 quarters. Pure."""
+    return row["kind"] in REGISTRY_KINDS and (row["fy"], row["quarter"]) in registry_periods(today)
+
+
+async def registry_index(store: Any, extras: List[str], today: date) -> Dict[str, Any]:
+    """Their history rows from the stored feed (database only), with its own cursor, so their filings already in the feed are found too."""
+    rep: Dict[str, Any] = {"feed": 0, "added": 0}
+    if not extras:
+        return rep
+    async with store.pool.acquire() as conn:
+        cur = await _meta(conn, META_REGISTRY_CURSOR)
+        last = int(cur.get("feedId") or 0)
+        top_id = int(await conn.fetchval("SELECT coalesce(max(id), 0) FROM feed_items") or 0)
+        rows = await conn.fetch("SELECT id, kind, symbol, title, category, link, item_date FROM feed_items WHERE id > $1 AND id <= $4 "
+                                "AND kind IN ('document', 'result') AND symbol = ANY($2::text[]) AND link LIKE 'https://%' "
+                                "AND item_date >= current_date - $3::int ORDER BY id LIMIT $5", last, extras, REGISTRY_DAYS, top_id, FEED_BATCH)
+        found = [c for r in rows if (c := candidate(r["symbol"], r["category"], r["title"] or "", r["link"], r["item_date"], "feed", today,
+                                                    feed_kind=r["kind"])) and registry_wanted(c, today)]
+        rep["feed"] = len(found)
+        rep["added"] = await save_rows(conn, found)
+        cur["feedId"] = rows[-1]["id"] if len(rows) >= FEED_BATCH else top_id
+        await _set_meta(conn, META_REGISTRY_CURSOR, cur)
+    return rep
 
 
 async def save_rows(conn: Any, rows: List[Dict[str, Any]]) -> int:
@@ -417,6 +471,27 @@ ORDER BY (h.filed >= current_date - $3::int) DESC, u.rank, h.fy DESC, h.quarter 
 LIMIT $4
 """
 
+# the registry companies outside the 500 largest (REGISTRY_KINDS, the newest 2 quarters): newest quarter first, then the largest company
+REGISTRY_TODO_SQL = """
+SELECT h.link, h.symbol, h.kind, h.title, h.filed, h.fy, h.quarter, h.attempts FROM doc_history h
+JOIN unnest($1::text[]) WITH ORDINALITY AS u(symbol, rank) ON u.symbol = h.symbol
+WHERE (h.state = 'pending' OR (h.state = 'failed' AND h.attempts < $2 AND h.tried_at < now() - make_interval(days => 3 * h.attempts)))
+  AND h.kind = ANY($3::text[]) AND (h.fy * 10 + h.quarter) = ANY($4::int[])
+ORDER BY h.fy DESC, h.quarter DESC, u.rank, h.filed DESC
+LIMIT $5
+"""
+
+
+async def todo_rows(conn: Any, uni: List[str], extras: List[str], limit: int, today: date) -> List[Dict[str, Any]]:
+    """The run's filings to read, in order: every pending filing of the 500 largest first (TODO_SQL, up to `limit`); the registry companies
+    outside them only in what is left of `limit` (REGISTRY_TODO_SQL), each marked `registry`. Tested (the order is the coordinator's condition)."""
+    todo = [dict(r) for r in await conn.fetch(TODO_SQL, uni, MAX_ATTEMPTS, NEW_DAYS, limit)]
+    left = limit - len(todo)
+    if left > 0 and extras:
+        periods = [fy * 10 + q for fy, q in registry_periods(today)]
+        todo += [dict(r, registry=True) for r in await conn.fetch(REGISTRY_TODO_SQL, extras, MAX_ATTEMPTS, list(REGISTRY_KINDS), periods, left)]
+    return todo
+
 
 async def _mark(store: Any, link: str, state: str, reason: Optional[str] = None, pages: Optional[int] = None, chars: Optional[int] = None,
                 tried: bool = True) -> None:
@@ -517,11 +592,18 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
     if symbols:
         want = {s.upper() for s in symbols}
         uni = [s for s in uni if s in want] or sorted(want)
+    extras: List[str] = []
     if not symbols:                             # a company no longer among the largest: its unread filings are left, with the reason
         async with store.pool.acquire() as conn:
+            extras = await registry_extras(conn, uni)
             await conn.execute("UPDATE doc_history SET state = 'skipped', reason = $2 WHERE state IN ('pending', 'failed') AND NOT (symbol = ANY($1::text[]))",
-                               uni, f"no longer among the {n} largest companies")
-    rep: Dict[str, Any] = {"companies": len(uni), "read": 0, "kept": 0, "letters": 0, "scans": 0, "failed": 0, "fromKeptText": 0, "refused": 0, "stoppedBecause": None}
+                               uni + extras, f"no longer among the {n} largest companies")
+            periods = [fy * 10 + q for fy, q in registry_periods(today)]
+            await conn.execute("UPDATE doc_history SET state = 'skipped', reason = $4 WHERE state IN ('pending', 'failed') AND symbol = ANY($1::text[]) "
+                               "AND NOT (kind = ANY($2::text[]) AND (fy * 10 + quarter) = ANY($3::int[]))", extras, list(REGISTRY_KINDS), periods,
+                               f"a company of the KPI registry outside the {n} largest: only its results filings and presentations of the newest "
+                               f"{REGISTRY_QUARTERS} quarters are kept")
+    rep: Dict[str, Any] = {"companies": len(uni), "registryCompanies": len(extras), "registryRead": 0, "read": 0, "kept": 0, "letters": 0, "scans": 0, "failed": 0, "fromKeptText": 0, "refused": 0, "stoppedBecause": None}
     given_up: Dict[str, str] = {}               # archive hosts left for this run, with the reason
     refusals: Dict[str, int] = {}               # files refused in a row, per host
     try:
@@ -529,6 +611,11 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
     except Exception as e:                      # the index never stops the read of what is already found
         log.exception("doc-history: index failed")
         rep["index"] = {"error": type(e).__name__}
+    try:
+        rep["registryIndex"] = await registry_index(store, extras, today)
+    except Exception as e:                      # never stops the read of the 500 largest
+        log.exception("doc-history: registry index failed")
+        rep["registryIndex"] = {"error": type(e).__name__}
     stop = disk_full()
     mb = await store_mb(store)
     cap = env_int("DOC_HISTORY_STORE_CAP_MB", STORE_CAP_MB)
@@ -545,9 +632,14 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                 rep["yielded"] = True
         if stop is None:
             async with store.pool.acquire() as conn:
-                todo = [dict(r) for r in await conn.fetch(TODO_SQL, uni, MAX_ATTEMPTS, NEW_DAYS, limit)]
+                todo = await todo_rows(conn, uni, extras, limit, today)
             rep["todo"] = len(todo)
+            rep["registryTodo"] = sum(1 for r in todo if r.get("registry"))
+            registry_stop: Optional[str] = None
             for row in todo:
+                if row.get("registry") and registry_stop:
+                    continue                    # the first refusal on a registry company stopped them for this run
+
                 if time.monotonic() >= deadline:
                     stop = f"reached its {max_minutes:g}-minute run; the next run continues"
                     break
@@ -564,6 +656,10 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                     state = await read_one(store, f, row)
                     refusals.pop(host, None)
                 except Blocked as e:
+                    if row.get("registry"):     # the lowest priority: the first refusal stops them for this run (a refused file is asked again in 3 days)
+                        registry_stop = str(e)[:160]
+                        rep["registryStopped"] = registry_stop
+                        continue
                     # Live 7 Dec 2026: NSE's archive refused robots.txt once and the whole run ended after one file. As filing_text does: robots.txt
                     # refused leaves that host for this run (the file is not blamed); a refused file is kept as failed and the host is asked for the
                     # next file, left only after HOST_REFUSALS refusals in a row. The other hosts (BSE's archive) are still read.
@@ -589,6 +685,7 @@ async def run(store: Any, limit: int = 300, max_minutes: float = 25.0, symbols: 
                     await _mark(store, row["link"], "failed", f"could not be read ({type(e).__name__})")
                     state = "failed"
                 rep["read"] += 1
+                rep["registryRead"] += 1 if row.get("registry") else 0
                 rep[{"kept": "kept", "letter": "letters", "scan": "scans"}.get(state, "failed")] += 1
                 if rep["read"] % 10 == 0:                # a line now and then: the supervisor sees the run is alive (stall_min)
                     print(json.dumps({"progress": {k: rep[k] for k in ("read", "kept", "letters", "scans", "failed")}}), flush=True)
