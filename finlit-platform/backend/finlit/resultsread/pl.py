@@ -175,6 +175,7 @@ TAX_PARTS = ("tax_current", "tax_deferred", "tax_earlier")
 _NOT_PAT = re.compile(r"comprehensive|before|attributable|continuing|discontinued|share\s+of|margin|%|per\s+share", re.I)
 _FACE = (re.compile(r"face\s+value[^0-9\n]{0,25}?(\d+(?:\.\d+)?)\s*(?:/-|each|per\b|\))", re.I),
          re.compile(r"face\s+value[^\n]{0,80}?(?<![\d,.])(\d{1,3}(?:\.\d+)?)\s*/-", re.I),      # a scan put the figures between: "... 222 222 1/- per share"
+         re.compile(r"(?<![\d,.])(\d{1,4}(?:\.\d+)?)\s*/\s*[-·]\s*each", re.I),     # "(of ₹ 10/- each)" printed cleanly elsewhere: before a scan's "f 101-"
          re.compile(r"face\s+value[^0-9\n]{0,25}?(\d+(?:\.\d+)?)", re.I),
          re.compile(r"(?:₹|rs\.?|re\.?|inr)\s*(\d+(?:\.\d+)?)\s*(?:/-\s*)?(?:each|per\s+share)", re.I))
 _EPS_HEAD = re.compile(r"earnings?\s+per\s+(?:equity\s+)?share|\beps\b", re.I)
@@ -196,7 +197,19 @@ def classify(label: str) -> Optional[str]:
             k = _classify(" ".join(words[:i - 1] + [words[i - 1] + words[i]] + words[i + 1:]))
             if k is not None:
                 found.add(k)
+    if not found:
+        # letters a scan confused ("Defen-ed" for Deferred, "fo," for for, "ExcepUonal" for Exceptional): each swap tried alone, the same rule
+        for bad, good in _OCR_SWAPS:
+            alt = re.sub(bad, good, label)
+            if alt != label:
+                k = _classify(alt)
+                if k is not None:
+                    found.add(k)
     return found.pop() if len(found) == 1 else None
+
+
+_OCR_SWAPS = ((r"(?<=[a-z])n-(?=[a-z])", "rr"), (r"\bfo,", "for"), (r"(?<=[a-z])U(?=[a-z])", "ti"), (r"(?<=[a-z])rn(?=[a-z])", "m"),
+              (r"(?<=[a-z])1(?=[a-z])", "l"), (r"(?<=[a-z])0(?=[a-z])", "o"))
 
 
 def _classify(label: str) -> Optional[str]:

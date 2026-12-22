@@ -665,3 +665,19 @@ def test_decimals_a_scan_split_off_are_put_back():
     # a line without two-decimal figures, or two loose fractions: left as it is
     assert pl._mend_decimals("Shares 12 13 .5 14") == "Shares 12 13 .5 14"
     assert pl._mend_decimals("Other .18 .20 38.57 71.94 79") == "Other .18 .20 38.57 71.94 79"
+
+
+@pytest.mark.parametrize("label,key", [("Defen-ed Tax Charge", "tax_deferred"), ("9 Net Profit fo, the period (7-8)", "pat"),
+                                       ("6 ExcepUonal Items :", "exceptional")])
+def test_letters_a_scan_confused_are_read_through_when_every_reading_agrees(label, key):
+    assert pl.classify(label) == key
+
+
+def test_the_face_value_printed_cleanly_wins_over_a_scans_misreading():
+    assert pl.face_value("12 Paid-up Equity Share Capital (Face Value f 101- Per Shere)\n14 Earnings per equity share (of, 10/- each)") == 10.0
+    assert pl.face_value("Paid up Equity Share Capital (Equity Shares of face value of f 10/· each)") == 10.0
+
+
+def test_reliance_standalone_eps_ties_with_the_face_value_of_its_capital_line():
+    stand = {t["basis"]: t for t in pl.read(_ril())}["standalone"]
+    assert stand["counts"]["dropped"] == 0 and stand["faceValue"] == 10.0

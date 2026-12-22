@@ -140,7 +140,7 @@ Reliance's integrated filing prints the usual six columns, but its text layer gi
 - On the statement's next page (EPS, ratios) such a block's cells stay blank ("-"), never shifted: Reliance's year column there has one row more than the others.
 - Short dates take the month's last day, OCR'd months are mapped (Seo, Sec to Sep), and OCR'd brackets ("{8,421)", "(5,554}") and split figures ("(4,1 40)") are mended first.
 - The stitch is tried before the usual head finder, which would otherwise pair dates of separate blocks.
-- Every figure still has to tie. Reliance Sep 2026: consolidated 106 figures kept, 0 dropped, all six columns tied; standalone 65 kept, 15 dropped (its EPS: the scan prints the face value "₹10/-" as "1 Of-", so the EPS tie fails and the EPS is dropped). Against the stored quarters: 22 of 22 lines the same.
+- Every figure still has to tie. Reliance Sep 2026: consolidated 106 figures kept, 0 dropped, all six columns tied; standalone 75 kept, 0 dropped (its EPS heading prints the face value as "1 Of-"; the capital line's clean "10/· each" is read first). Against the stored quarters: 22 of 22 lines the same.
 - "Profit After Tax and Share of Profit/(Loss) of Associates and Joint Ventures" is the profit after tax; the "Profit After Tax" above it is the figure before that share.
 
 ### Scan damage mended without changing a digit (Tata Consumer, Tata Steel, 22 Dec 2026)
@@ -149,7 +149,9 @@ Reliance's integrated filing prints the usual six columns, but its text layer gi
 - Decimals split off a figure, on a line whose other figures carry two decimals:
   - "406. 70" becomes "406.70";
   - a lone ".18" in the label, with the line's last figure printed without decimals, joins that figure ("79" becomes "79.18").
-- Every figure still has to tie. Tata Steel consolidated went from 102 kept and 12 dropped to 120 and 0; Tata Consumer consolidated from 18 kept to 54. The local proof stays at 194 of 199 lines the same (the 5 differences are the known EPS share-count convention).
+- Letters a scan confused ("Defen-ed" for Deferred, "fo," for for, "ExcepUonal"), each swap tried alone, under the same agreement rule.
+- A face value printed cleanly ("10/- each", "10/· each") is read before a scan's "f 101-".
+- Every figure still has to tie. UltraTech standalone now reads fully: 84 kept, 0 dropped (it was 66 and 24). Tata Steel consolidated went from 102 kept and 12 dropped to 120 and 0; Tata Consumer consolidated from 18 kept to 54. The local proof stays at 194 of 199 lines the same (the 5 differences are the known EPS share-count convention).
 
 ### Rows whose label the PDF lost (the coordinator's rule of 22 Dec 2026)
 
