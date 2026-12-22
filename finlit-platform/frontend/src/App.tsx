@@ -161,6 +161,7 @@ export default function App() {
             <Route path="data-sources" element={<DataSourcesPage />} />
             <Route path="screener" element={<Screener />} />
             <Route path="query-builder" element={<QueryBuilder />} />
+            <Route path="ai" element={<Navigate to="/?ask=1" replace />} />{/* task #876: /ai opens FinLit AI's panel (the server sends /ai?q=... to /?ask=1&q=...) */}
             <Route path="baskets" element={<Navigate to="/query-builder?view=baskets" replace />} />{/* founder, 25 Nov 2026: My baskets is on the Query builder page */}
             {/* task #283: the Basic stock screener is retired with its score; an old link (any query string) opens the Advanced stock screener. The server answers 301 too (finlit/seo.py REDIRECTS). */}
             <Route path="score-screener" element={<Navigate to="/advanced-score-screener" replace />} />
