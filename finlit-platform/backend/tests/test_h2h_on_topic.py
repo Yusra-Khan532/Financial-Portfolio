@@ -37,3 +37,25 @@ def test_holds_nothing_and_does_not_keep_are_honest_gaps():
 
 def test_without_the_question_the_verdict_is_as_before():
     assert irischeck.verdict(80, OK, True, OFF) == "pass"
+
+
+def test_a_label_sentence_is_read_with_the_sentence_it_heads():
+    # M6-07, under-called before (hand-read partial): "Income." alone named nothing; with its sentence it is on the question
+    q = "How did the banking industry's combined net interest income and profit grow in the latest quarter, year on year?"
+    a = INTRO + "\n- Income. Their interest earned, a bank's revenue line, was ₹6,27,938 Cr in Jul–Sep 2026, up 12.1% on a year earlier."
+    assert G.on_topic(q, a) >= G.ON_TOPIC
+
+
+def test_a_short_name_matches_its_long_form():
+    # CBK-17, under-called before: the question says "Fed", the answer "Federal Reserve"
+    q = "How does a Fed rate cut affect the rupee and Indian stocks?"
+    a = INTRO + "\n- The US Federal Reserve rate cut lowers the pull on money leaving India, so the rupee and stocks can firm, 2026."
+    assert G.on_topic(q, a) >= G.ON_TOPIC
+
+
+def test_the_page_company_counts_as_the_subject_of_the_company():
+    q = "Is the company's growth coming from volume, price or acquisitions?"
+    a = "Hindustan Unilever's growth came from volume and price: volumes rose 7% and price and mix added 8% in Jul–Sep 2026."
+    from finlit.ask import ontopic
+    assert ontopic.on_topic(q, a, named="Hindustan Unilever") >= G.ON_TOPIC
+    assert ontopic.on_topic("What is TCS's revenue growth?", a, named="Hindustan Unilever") < G.ON_TOPIC     # another company asked: off topic

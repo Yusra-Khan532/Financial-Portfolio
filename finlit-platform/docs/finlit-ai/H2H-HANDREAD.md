@@ -12,14 +12,20 @@ test database's data (one company's report, no Learn docs beyond the fixtures' o
 | | Pass | Partial | Fail | Honest gap |
 |---|---|---|---|---|
 | Grader before (strict direct and the first honest-gap line only; run 31) | 33 | 93 | 4 | 0 |
-| Grader now (strict direct, on-topic check, not-held replies as gaps) | 10 | 15 | 89 | 16 |
+| Grader now (strict direct, on-topic check, not-held replies as gaps) | 12 | 20 | 82 | 16 |
 
 ## Agreement with the hand-read
 
 * The report's sample (the 20 prompts `irischeck.handread` picks): the grader now agrees on 17 of 20 (85%); before, 3 of 20. These 20 were
   read first and the on-topic threshold was set on them, so 17 of 20 is not an independent figure.
-* A fresh 20 (the next 20 prompts in the same order), read before the new grader was run on them: 16 of 20 (80%); before, 1 of 20. This is the
-  independent figure. Of the 4 misses, 2 overstate (MAC-03 partial, REG-03 pass: both off-topic) and 2 understate (M6-07, CBK-17: partly on topic).
+* A fresh 20 (the next 20 prompts in the same order), read before the new grader was run on them: 16 of 20 (80%) at first reading (before,
+  1 of 20). That was the independent figure. Its 2 under-calls (M6-07: a label sentence "Income." cut from its text; CBK-17: "Fed" against
+  "Federal Reserve") were then fixed, so it now agrees on 17 of 20, and it too is no longer independent. The remaining misses: MAC-03 and
+  REG-03 (off-topic, graded partial and pass) and CBK-17 (partial, graded pass).
+* As a serve-time guard (ask/ontopic.on_topic below 0.1 = hide the answer and give the honest not-held reply): over the 40 reads it would hide
+  1 of 6 answers a person judged pass or partial (T1, which answers the question's second part in other words) and let 2 of 26 off-topic
+  answers through (MAC-03, REG-03). Tried and rejected, as worse on the same 40: reading every sentence of a line (13 of 20 on the fresh 20),
+  sentence pairs, and scoring each clause of a multi-part question (7 off-topic answers through).
 
 Hand rule: pass = answers the question, sourced; partial = answers part of it, or a closely related figure; fail = says nothing on the
 question (an off-topic excerpt) or no answer; honest gap = says FinLit does not hold or keep what was asked.
@@ -56,7 +62,7 @@ question (an off-topic excerpt) or no answer; honest gap = says FinLit does not 
 | PFT-03 | How much do I need to retire at 50, given my expenses and inflation? | fail | partial | fail |
 | CTY-TW-01 | How much of Taiwan's stock market is TSMC? | fail | partial | fail |
 | BND-10 | What are state development loans, and why do they yield more than G-secs? | fail | pass | fail |
-| M6-07 | How did the banking industry's combined net interest income and profit grow in the latest … | partial | partial | fail |
+| M6-07 | How did the banking industry's combined net interest income and profit grow in the latest … | partial | partial | partial |
 | M6-25 | Which recent IPOs in capital goods listed in 2026, and how have they performed since listi… | fail | partial | fail |
 | S10 | Give Bajaj Finance's Q2 FY27 Stage 1, Stage 2 and Stage 3 assets and ECL provisions, with … | gap | fail | gap |
 | MAC-03 | Which major economies are growing fastest this year? | fail | partial | partial |
@@ -72,7 +78,7 @@ question (an off-topic excerpt) or no answer; honest gap = says FinLit does not 
 | MAC-17 | How many rate cuts or hikes do markets expect from the Fed, ECB and RBI next year? | fail | partial | fail |
 | CTY-US-03 | What are the Magnificent Seven, and how much of the index's return came from them? | fail | partial | fail |
 | VCS-17 | What is the typical time from first funding to IPO or acquisition? | fail | partial | fail |
-| CBK-17 | How does a Fed rate cut affect the rupee and Indian stocks? | partial | pass | fail |
+| CBK-17 | How does a Fed rate cut affect the rupee and Indian stocks? | partial | pass | pass |
 
 ## Known limits
 
