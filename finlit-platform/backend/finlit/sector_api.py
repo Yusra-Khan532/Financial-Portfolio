@@ -418,7 +418,17 @@ async def board(request: Request, show: Optional[str] = None) -> Response:
     out = redact_sector_board(public_board(data), await _plan(request))
     if show == "sectors":
         out = with_every_industry(out)
-    return _reply(request, {**out, "show": "sectors" if show == "sectors" else "industries"}, started)
+    return _reply(request, {**out, "show": "sectors" if show == "sectors" else "industries", "latest_session": await _latest_session(request)}, started)
+
+
+async def _latest_session(request: Request) -> Optional[str]:
+    """For #898: the newest session the board should already show (sector_job.board_due_session, the market's calendar), so the page can say
+    "Not yet updated for ..." while it is a session behind; None when it cannot be read (the page then says nothing extra)."""
+    try:
+        from .sector_job import board_due_session
+        return (await board_due_session(request.app.state.store)).isoformat()
+    except Exception:
+        return None
 
 
 def with_every_industry(board: Dict[str, Any]) -> Dict[str, Any]:

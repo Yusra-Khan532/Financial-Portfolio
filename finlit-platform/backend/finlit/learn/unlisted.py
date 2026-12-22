@@ -58,6 +58,21 @@ def _basic_industries() -> set:
     return {r["basic_industry"].strip() for r in rows}
 
 
+# a rating agency's own document host for its rationales, accepted for a rating rationale only, on that path only (the coordinator, 21 Dec 2026:
+# Brickwork Ratings' own site, brickworkratings.com, links every rating rationale at bcrisp.in/BLRHTML/HTMLDocument/ViewRatingRationale...,
+# seen on its home page on 21 Dec 2026: 32 links, none elsewhere). Never a general host: any other bcrisp.in page is refused.
+RATIONALE_DOC_HOSTS = {"bcrisp.in": ("brickworkratings.com", re.compile(r"^/+BLRHTML/HTMLDocument/ViewRatingRationale[A-Za-z]*$", re.I))}
+
+
+def _rationale_doc(link: str) -> bool:
+    from urllib.parse import urlsplit
+    u = urlsplit(link or "")
+    host = (u.hostname or "").lower()
+    host = host[4:] if host.startswith("www.") else host
+    rule = RATIONALE_DOC_HOSTS.get(host)
+    return bool(rule and u.scheme == "https" and rule[1].match(u.path or ""))
+
+
 def validate(data: Dict[str, Any]) -> List[str]:
     """Errors in one unlisted file: a company without its fields, a figure without value, unit, period, source kind, link or quote, a link on a
     host that may not source it, a price figure, or a figure of a company the file does not name."""
@@ -93,7 +108,7 @@ def validate(data: Dict[str, Any]) -> List[str]:
         host = _host(f.get("link") or "")
         own = _host(co.get("site") or "") if co.get("site") else ""
         if f.get("source_kind") == "rating_rationale":
-            ok = _on(host, REGULATED_DISCLOSURE)
+            ok = _on(host, REGULATED_DISCLOSURE) or _rationale_doc(f.get("link") or "")
         else:
             ok = _on(host, OFFICIAL) or (own and _on(host, (own,)))
         if not ok:
