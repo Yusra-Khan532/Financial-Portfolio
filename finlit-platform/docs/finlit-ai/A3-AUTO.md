@@ -281,8 +281,9 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
   every layer on the GPU (`OFFLOAD_GPU_LAYERS=-1`). Steps on kaggle.com: (1) a new notebook, one code cell with the file's text; (2) Settings >
   Accelerator: a GPU (T4 or P100); Settings > Internet: on; (3) Add-ons > Secrets: `OFFLOAD_SECRET` (the owner enters it; the same value as the
   server's `/opt/finlit/.env.aws` and the repository's Actions secret; never in chat or in the repository) and `OFFLOAD_TASK` = `deep-writer`;
-  (4) Run all, after the server's Saturday 23:00 IST export (the notebook takes that week's export; a run before it is told there is nothing to
-  do). The notebook's output shows counts only. Parallel runs: the contract gives one export and one result per run id (a second post is a
+  (4) Run all, at any time outside the Saturday 23:00 IST to 01:00 IST Actions run. The server makes the export when it is asked, from the docs
+  not yet written at that moment (rewrites due, the queue, up to 3 shadow docs), so a Kaggle run writes those and Saturday's run takes the next
+  ones; two runs at the same moment would be given the same docs. The notebook's output shows counts only. Parallel runs: the contract gives one export and one result per run id (a second post is a
   duplicate), so three runners side by side would write the same docs; sharding the export is a later change.
 - Hooks for the upgrade layers (UPGRADE-PLAN.md, the coordinator 15:08 UTC): each aspect is its own slot or code block, so a new aspect
   (#871, #872) or a per-company KPI table (#887) arrives as a new section block, not a rewrite; charts, Key highlights and filing-page links
