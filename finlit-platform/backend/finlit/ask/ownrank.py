@@ -43,6 +43,7 @@ class CrossEncoder:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = int(os.environ.get("RERANK_THREADS", "1"))
         opts.inter_op_num_threads = 1
+        opts.enable_cpu_mem_arena = os.environ.get("ORT_CPU_ARENA", "on").strip().lower() != "off"   # off in the shared model process (finlit/models_svc.py)
         self._s = ort.InferenceSession(str(folder / "model.onnx"), opts, providers=["CPUExecutionProvider"])
         self._inputs = {i.name for i in self._s.get_inputs()}
         self._t = Tokenizer.from_file(str(folder / "tokenizer.json"))
