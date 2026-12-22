@@ -50,7 +50,7 @@ import { PhoneFold, foldAnchor, revealFold } from "../components/PhoneFold";
 import { activeSection } from "../lib/scrollSpy";
 import "../styles/task532b.css";   // task #532 (dev pack 44c): the top area in two layouts, under .co-report (after every sheet it adjusts)
 import { PreparingReport, type PreparingMode } from "./PreparingReport";
-import { ServerCopy } from "./ServerCopy";
+import { ServerCopy, WaitingWithText } from "./ServerCopy";
 import { serverPage } from "../lib/serverPage";
 import { coTitle, shortLabel } from "../lib/companyLabel";
 import { SwotStrip } from "../swot/SwotBits";   // task #551: "In your portfolio", the member's own AI summary lines about this stock
@@ -212,9 +212,9 @@ export function StockPage() {
     : null;
   if (mode) {
     const known = names.data?.rows.find((r) => r[0] === symbol);
-    const prep = <PreparingReport symbol={symbol} name={err?.body.company?.name ?? known?.[1] ?? null} sector={err?.body.company?.sector} mode={mode} done={err?.body.done} total={err?.body.total} onRetry={() => sum.refetch()} />;
-    // task #758: the server's text for this company under the waiting card (after 4 s while a report opens, so a quick load does not flash it)
-    return kept ? <>{prep}<ServerCopy page={kept} after={mode === "loading" ? 4000 : 0} /></> : prep;
+    const prep = (textBelow: boolean) => <PreparingReport textBelow={textBelow} symbol={symbol} name={err?.body.company?.name ?? known?.[1] ?? null} sector={err?.body.company?.sector} mode={mode} done={err?.body.done} total={err?.body.total} onRetry={() => sum.refetch()} />;
+    // task #758: the server's text for this company right under the waiting card (after 4 s while a report opens, so a quick load does not flash it)
+    return kept ? <WaitingWithText page={kept} after={mode === "loading" ? 4000 : 0} card={prep} /> : prep(false);
   }
   if (sum.isError || !s) {
     const st = (sum.error as ApiError | null)?.status;

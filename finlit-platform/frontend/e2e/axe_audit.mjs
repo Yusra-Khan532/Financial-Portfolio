@@ -1,4 +1,4 @@
-// ACCESSIBILITY AUDIT (task #671, launch pipeline L5): axe-core on the 15 main pages, light and dark, 1280 px and 390 px.
+// ACCESSIBILITY AUDIT (task #671, launch pipeline L5): axe-core on the main public pages (PAGES below), light and dark, 1280 px and 390 px.
 //   node e2e/axe_audit.mjs                          builds the demo site (VITE_DEMO=1: no backend, saved sample answers), serves it, audits, and checks
 //                                                   the result against e2e/axe-baseline.json (exit 1 on a NEW serious or critical finding)
 //   node e2e/axe_audit.mjs http://127.0.0.1:5199 [http://127.0.0.1:5200]
@@ -7,6 +7,7 @@
 //   AXE_REPORT=1   also writes the dated report docs/launch-readiness/A11Y-AXE-<yyyy-mm-dd>.md (the measured table and every finding)
 //   AXE_BASELINE=1 rewrites e2e/axe-baseline.json from this run (only when findings were FIXED, or when a new page is added: say why in the PR)
 //   AXE_ONLY=glossary  only the pages whose name contains this text
+//   AXE_JSON=/path/out.json  also writes every finding with its elements (up to 4 per rule and view)
 // The guard: for each page, the serious and critical rules axe finds must be in that page's baseline list. A page whose list is empty is clean, and
 // any serious or critical finding there fails. Moderate and minor findings are reported, not guarded. Every rule of WCAG 2.0, 2.1 and 2.2 A and AA
 // runs, plus axe's best practices (landmarks, heading order); no rule is switched off. A page that did not render (no h1) fails too, so a blank
@@ -26,7 +27,7 @@ const BASELINE_FILE = path.join(HERE, "axe-baseline.json");
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const GUARDED = new Set(["serious", "critical"]);
 
-// The 15 main pages (the coordinator's list for L5): name, path. Ids are ones the demo build holds (sample data, no member data).
+// The 15 main pages (the coordinator's list for L5) and the public pages added since (22 Dec 2026): name, path. Ids are ones the demo build holds (sample data, no member data).
 export const PAGES = [
   ["home", "/"],
   ["company", "/stocks/RELIANCE"],
@@ -42,6 +43,11 @@ export const PAGES = [
   ["plans", "/plans"],
   ["about", "/about"],
   ["contact", "/contact"],
+  ["editorial-policy", "/editorial-policy"],
+  ["corrections", "/corrections"],
+  ["data-sources", "/data-sources"],
+  ["data-stories", "/research/data"],
+  ["data-story", "/research/data/debt-free-listed-companies-india-december-2026"],
   ["login", "/login", { api: true }],   // the demo build has no accounts and sends /login to the dashboard: a normal build, /api mocked as a signed-out visitor
 ];
 const THEMES = ["light", "dark"];
@@ -131,8 +137,9 @@ for (const [name] of pages) {
   for (const id of allowed) if (!seen.has(id)) fixed.push(`${name}: "${id}" no longer found (remove it from e2e/axe-baseline.json with AXE_BASELINE=1)`);
 }
 
-// ---- the dated report and the baseline, when asked
+// ---- the dated report, the raw results and the baseline, when asked
 const today = new Date().toISOString().slice(0, 10);
+if (process.env.AXE_JSON) fs.writeFileSync(process.env.AXE_JSON, JSON.stringify(results, null, 1));   // every finding with its elements, for working on fixes
 if (process.env.AXE_REPORT === "1") {
   const file = path.resolve(FRONT, `../docs/launch-readiness/A11Y-AXE-${today}.md`);
   fs.writeFileSync(file, report(today));
