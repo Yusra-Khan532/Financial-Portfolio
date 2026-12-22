@@ -38,7 +38,8 @@ def session_options():
     opts = ort.SessionOptions()
     opts.intra_op_num_threads = int(os.environ.get("SENTIMENT_THREADS", "1"))
     opts.inter_op_num_threads = 1
-    opts.enable_cpu_mem_arena = False
+    from .ortopts import apply as _ort_apply
+    _ort_apply(opts)                    # the memory arena off (finlit/ortopts.py, 22 Dec 2026; ORT_CPU_ARENA=on switches it back)
     opts.enable_mem_pattern = False
     return opts
 
