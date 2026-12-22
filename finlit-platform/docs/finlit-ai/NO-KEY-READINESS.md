@@ -52,6 +52,10 @@ Platinum answers on the same paths. The drill's administrator (Answer check flag
 |---|---|---|---|
 | 20 | 2.8 s | 2.8 s | 211 MB (+57) |
 | 50 | 5.2 s | 5.2 s | 214 MB (+60) |
+| 100 (with PR2 and PR3) | 6.0 s | 6.0 s | 220 MB (+69) |
+| 200 (with PR2 and PR3) | 8.4 s | 8.4 s | 218 MB (+67) |
+
+Memory does not grow with the number of askers past about 50 (the reads are small and short-lived), so pacing is about time, not memory.
 
 ## 3. Weak answers, by class (what "no dead end" hides)
 The bank's code checks are lenient: a list of pieces that mention the right kind of thing scores 80 to 100. So the readiness bar adds a
@@ -85,6 +89,13 @@ data rung, precomputed answer), so its cost is database reads and Python. No mod
 - **Memory:** 50 at once in one worker is about 214 MB. Two workers each at 214 MB is about 430 MB, under the 500 MB limit with about 70 MB to
   spare. A live worker's baseline after warm-ups is not measured here; it is read from hostwatch before any change.
 
+**Our own models in the web process, measured (22 Dec 2026, this container):**
+
+| Model | Added to one web process | Speed | Quality gain on the bank | Decision |
+|---|---|---|---|---|
+| bge-small int8 query vector (`OWN_QUERY_VECTORS=on`; the 26,906 pieces embedded locally by `own-embed`: 318 MB in the job, about 28 minutes) | +140 MB at its peak (322 MB against 182 MB); p50 0.08 s to 0.26 s | | quoted answers 80 against 84; weak lists 65 against 71: no real gain | not in the web process; worth a shared process (task #898) only together with a measured gain |
+| MiniLM-L6 int8 cross-encoder (`ownrank`) | +75 MB (66 MB to load, 9 MB while scoring) | 1.9 to 6 ms a pair | off-subject quoted sentences score below 0 (read on 30) | not in the web process (2 workers at a 50-question burst would pass 500 MB); used in a nightly job instead (precomputed answers, section 6) or a shared process |
+
 **Pacing that keeps every answer under the targets** (figure answers under 10 s; PR4, after PR1-PR3):
 1. Per worker, at most 8 no-model answers run at once (an `asyncio.Semaphore`). That bounds memory to about baseline + 60 MB at any burst.
 2. A question waiting for a slot holds its place for at most 8 s. The stream says "Answering…" at once, so the member sees it start. Past
@@ -115,5 +126,9 @@ NO-API.md says local must be at least equal on the same checks. Measured daily b
 2. **PR2, F5 quoted-sentence answers** for explain / why / how / what changed (W2, W1).
 3. **PR3, the relevance gate on the data rung** (W1): off-topic pieces dropped; an empty list becomes "what FinLit has on this".
 4. **PR4, pacing per worker** (section 4).
-5. Then: wider company cards with B3 (W3); the slow reads, if live shows them (W4); F4's shared question-vector and re-ranker process on
+5. **Precomputed quoted answers, checked by our own re-ranker** (F6 groundwork, no model on the web server): every night, in the jobs
+   container's quiet hours, the bank's and the most-asked questions get their quoted answer, and each sentence is scored by the MiniLM
+   cross-encoder. Sentences below 0 are dropped. The answers that pass are stored and served at once by the ladder's `own` rung, under its
+   existing checks.
+6. Then: wider company cards with B3 (W3); the slow reads, if live shows them (W4); F4's shared question-vector and re-ranker process on
    the 2 GB server (task #898); the Prism summary and concall summaries locally (F3).
