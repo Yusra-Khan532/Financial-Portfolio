@@ -1,0 +1,542 @@
+{
+ "doc_id": "A-B-financial-services--capital-markets--other-capital-market-related-services",
+ "path": "/learn/sectors/financial-services/capital-markets/other-capital-market-related-services",
+ "title": "Other Capital Market related Services",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's small listed merchant bankers and other capital market firms earn fees on share issues, what their latest results, Gretex's mandates and subsidiary, debt and valuations show, from FinLit data and the companies' own filings.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-financial-services--capital-markets--other-capital-market-related-services.json",
+ "type": "full",
+ "questions": [
+  "What do companies in this group do?",
+  "How did Gretex Corporate Services do in Jul–Sep 2026?",
+  "Why do merchant bankers' results swing so much?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">5</span> small listed firms are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,697</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), Gretex Corporate Services <span class=\"lv\" data-lv=\"c:GCSL:share_of_value_pct:1\">84.9</span>% of it; Gretex's Jul–Sep 2026 revenue was ₹75.6 Cr, down 5.0% on a year earlier, and its net profit ₹5.5 Cr, down 51.5%.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,697</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/GCSL\">Gretex Corporate Services</a>, an SME merchant banker, holds <span class=\"lv\" data-lv=\"c:GCSL:share_of_value_pct:1\">84.9</span>% of that value.</span></li><li><b>The quarter.</b> <span>Gretex Corporate Services' Jul–Sep 2026 revenue was ₹75.6 Cr (−5.0%) and its net profit attributable to shareholders ₹5.5 Cr (−51.5%); its operating margin was 12.7% against 39.9% a year earlier.</span></li><li><b>Issues managed.</b> <span>Gretex completed the listing of 11 IPOs on the SME platforms of BSE and NSE in FY26, with 3 open offers, 1 delisting and 25 valuation assignments, its annual report states.</span></li><li><b>Swings.</b> <span>Gretex's revenue was ₹109 Cr in FY24, ₹259 Cr in FY25 and ₹179 Cr in FY26, and its net profit ₹27 Cr, ₹1 Cr and ₹28 Cr: income follows how many issues come to market.</span></li><li><b>Results not stored.</b> <span>FinLit had not stored the statements of 3 of the companies when this report was built, Quest Capital Markets among them, so the quarter's figures are Gretex's alone.</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; Gretex moved <span class=\"lv\" data-lv=\"c:GCSL:return_1y:1s\">+159.3</span>%.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 193
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Overview",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed firms help companies raise money in the stock market and advise on deals, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,697</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Gretex Corporate Services, a Category-I merchant banker for SME issues, holds <span class=\"lv\" data-lv=\"c:GCSL:share_of_value_pct:1\">84.9</span>% of that value.",
+   "body_html": "<p>This is a catch-all group of capital market services that do not fit NSE's other labels for brokers, exchanges, depositories, fund managers, distributors or rating agencies. Its members help companies raise money in the stock market, mainly small and medium companies, and advise on deals, FinLit's Quick view of 11 Dec 2026 states. A merchant banker manages a share issue: it prepares the offer document, prices the issue with the company, deals with the regulator and the exchange, and brings in investors. It earns fees on each issue it manages, plus advisory and placement fees.</p><p><b>What the companies do.</b> Gretex Corporate Services is a SEBI-registered Category-I merchant banker that has managed dozens of SME IPOs, the Quick view states. Its <a class=\"kd-lk2\" href=\"https://www.gretexcorporate.com/assets/documents/investor-relations/annual-reports/annual-report-2025-2026.pdf\">annual report for FY26</a> says it is primarily engaged in merchant banking and offers capital markets advisory, corporate finance, corporate restructuring, debt syndication and compliance advisory. It owns Gretex Share Broking Limited, a SEBI-registered NSE and BSE broker and market maker, and holds an associate, Gretex Industries, listed on NSE's Emerge platform, which deals in musical instruments. The other members, Quest Capital Markets, 21st Century Management Services, Mefcom Capital Markets and Interactive Financial Services, are much smaller, the Quick view notes; FinLit's sources do not describe their businesses further.</p><p><b>The value chain.</b> A company that wants to list hires a merchant banker, which prepares the offer document and takes it through the regulator and the exchange's SME or main platform. Brokers, among them Gretex Share Broking, bring in investors and make a market in the new shares after listing; registrars, depositories and the exchange handle the shares themselves. The merchant banker is paid by the issuing company; its income depends on how many companies come to market, so it swings sharply from quarter to quarter.</p><p><b>Shape and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,697</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/GCSL\">Gretex Corporate Services</a> holds <span class=\"lv\" data-lv=\"c:GCSL:share_of_value_pct:1\">84.9</span>% of that value and <a class=\"kd-lk2\" href=\"/stocks/500069\">Quest Capital Markets</a> <span class=\"lv\" data-lv=\"c:500069:share_of_value_pct:1\">9.2</span>% (prices of 21 Dec 2026); the other three are each worth less than ₹100 Cr. Only <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> are worth ₹100 Cr or more, so the group's medians cover two companies and its results one.</p><p><b>Where it sits.</b> Other Capital Market related Services is one of NSE's basic industries inside Capital Markets. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/capital-markets\">Capital Markets deep report</a> counted its 5 listed companies in FinLit's data of 18 Dec 2026 at 0.2% of the industry's value; that report covers the industry and this one does not repeat it. Brokers are covered in the <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/capital-markets/stockbroking-allied\">Stockbroking &amp; Allied report</a>.</p><p><b>Listed and unlisted.</b> Merchant banking in India is done by many firms, most of them unlisted or part of larger banking groups. FinLit holds no official count of registered merchant bankers on a source this report may use. The one unlisted business this report gives figures for is Gretex Share Broking Limited, Gretex's material subsidiary, whose FY26 consolidated operating revenue was ₹14,541.96 lakh; its results sit inside its parent's consolidated figures and are kept out of every sum.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">5</span></td><td>21 Dec 2026</td><td>FinLit's classification table (NSE basic industry)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,697</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Listed companies only</td></tr><tr><td>Gretex's share of value</td><td><span class=\"lv\" data-lv=\"c:GCSL:share_of_value_pct:1\">84.9</span>%</td><td>21 Dec 2026</td><td>One firm is most of the group</td></tr><tr><td>Gretex's revenue</td><td>₹75.6 Cr</td><td>Jul–Sep 2026</td><td>−5.0% on a year earlier</td></tr><tr><td>Gretex's net profit</td><td>₹5.5 Cr</td><td>Jul–Sep 2026</td><td>−51.5% on a year earlier</td></tr><tr><td>IPOs listed by Gretex</td><td>11</td><td>FY26</td><td>On BSE's and NSE's SME platforms (its annual report)</td></tr><tr><td>Gretex Share Broking's operating revenue</td><td>₹14,541.96 lakh</td><td>FY26</td><td>Subsidiary, inside Gretex's results</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 499
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Demand is the flow of companies coming to market: Gretex completed 11 IPO listings on the SME platforms in FY26, and its revenue moved from ₹259 Cr in FY25 to ₹179 Cr in FY26 as that flow changed.",
+   "body_html": "<p>A merchant banker's customers are companies raising money and their promoters. Its demand is the number and size of share issues, open offers, delistings and advisory mandates, which rise when markets are strong and fall when they are weak, the Quick view notes: issues dry up when markets fall. FinLit holds no exchange's own published count of SME or main-board issues on a source this report may use, so the market's activity is described here only through the companies' own figures.</p><p><b>Gretex's mandates.</b> In FY26 Gretex completed the listing of 11 IPOs on the SME Platform of BSE and the Emerge Platform of NSE, executed 3 open offers under SEBI's rules, completed 1 delisting and delivered 25 valuation assignments, its annual report states. It names its target customers as SMEs and mid-sized corporates, promoter-driven businesses and companies moving to the main board, and says it is expanding into main-board transactions.</p><p><b>Revenue as the measure of demand.</b> Gretex's consolidated revenue was ₹4 Cr in FY22, ₹13 Cr in FY23, ₹109 Cr in FY24, ₹259 Cr in FY25 and ₹179 Cr in FY26, a four-year rate of 156.4% from a small base. Its quarterly revenue was ₹79.6 Cr in Jul–Sep 2025, ₹42.2 Cr, ₹34.8 Cr and ₹37.5 Cr in the next three quarters, and ₹75.6 Cr in Jul–Sep 2026. Part of that revenue is broking: Gretex Share Broking's own consolidated operating revenue was ₹14,541.96 lakh in FY26 against ₹23,986.24 lakh in FY25, inside Gretex's consolidated figures.</p><p><b>Mefcom Capital Markets.</b> Its revenue was ₹221 Cr in FY25 and ₹114 Cr in FY26, and ₹50.0 Cr in Apr–Jun 2026 against ₹49.0 Cr a year earlier. FinLit's sources do not say what that revenue is made of.</p><p><b>Market size.</b> No official figure in FinLit's sources gives the size of India's merchant banking market or the listed firms' share of it.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Gretex Corporate Services: mandates and revenue</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>IPOs listed on BSE SME and NSE Emerge</td><td>11</td><td>FY26</td><td>Annual report, page 39</td></tr><tr><td>Open offers executed</td><td>3</td><td>FY26</td><td>Annual report, page 39</td></tr><tr><td>Delistings completed</td><td>1</td><td>FY26</td><td>Annual report, page 39</td></tr><tr><td>Valuation assignments</td><td>25</td><td>FY26</td><td>Annual report, page 39</td></tr><tr><td>Consolidated revenue</td><td>₹179 Cr</td><td>FY26</td><td>FinLit results data; ₹259 Cr in FY25</td></tr><tr><td>Quarterly revenue</td><td>₹75.6 Cr</td><td>Jul–Sep 2026</td><td>FinLit results data; −5.0%</td></tr><tr><td>Gretex Share Broking's operating revenue</td><td>₹14,541.96 lakh</td><td>FY26</td><td>Annual report, page 42; ₹23,986.24 lakh in FY25</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 305
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Gretex turned ₹75.6 Cr of Jul–Sep 2026 revenue into ₹9.6 Cr of operating profit, a 12.7% margin, and ₹5.5 Cr of net profit; a year earlier ₹79.6 Cr of revenue gave ₹31.8 Cr and ₹11.4 Cr.",
+   "body_html": "<p>A merchant banker earns issue management fees, a share of the money raised, plus advisory, consulting and placement fees, the Quick view states; some firms also run broking or hold securities, so investment gains and losses move their profit. Gretex lists its revenue streams as issue management fees, advisory and consulting fees, retainer-based engagements and success-linked earnings, in its annual report. Costs are mostly people and offices, so when few companies list, income falls fast and profit faster.</p><p><b>A worked example: Gretex Corporate Services, Jul–Sep 2026.</b> Its revenue from operations was ₹75.6 Cr, against ₹79.6 Cr a year earlier, down 5.0%. Operating profit (EBITDA: before interest, depreciation, other income and tax) was ₹9.6 Cr, a margin of 12.7% against 39.9%. Other income was ₹0.9 Cr, so total income was ₹76.5 Cr. Net profit attributable to shareholders was ₹5.5 Cr against ₹11.4 Cr, down 51.5%. Revenue barely moved but operating profit fell by more than two-thirds; FinLit's results data does not split the costs, so this report does not say which rose.</p><p><b>Other income can swing the result.</b> Gretex's other income was −₹12.2 Cr in Jul–Sep 2025 and ₹12.6 Cr in Oct–Dec 2025, so its total income was below its revenue in one quarter and above it in the next. In Oct–Dec 2025 it had an operating loss of ₹0.3 Cr yet a net profit of ₹1.6 Cr. The data does not say what the other income was; the Quick view notes that some members hold securities.</p><p><b>The smaller members.</b> Mefcom Capital Markets turned ₹50.0 Cr of Apr–Jun 2026 revenue into ₹7.5 Cr of operating profit and ₹6.8 Cr of net profit, after operating losses in the three quarters before. Quest Capital Markets' Jul–Sep 2026 revenue was ₹25 Cr and its profit ₹19 Cr, FinLit's Quick view of 11 Dec 2026 recorded; FinLit had not stored its statements when this report was built.</p><p><b>Unit economics.</b> Gretex's annual report gives the count of mandates, 11 IPO listings in FY26, but not the fee earned on each, so revenue per issue is not worked out here.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 343
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Only Gretex Corporate Services has five quarters of results: its Jul–Sep 2026 revenue was ₹75.6 Cr, down 5.0% on a year earlier and up 101.6% on Apr–Jun, and its net profit ₹5.5 Cr, down 51.8%.",
+   "body_html": "<p>Of the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies, only Gretex Corporate Services has all five quarters to Jul–Sep 2026 in FinLit's stored results, so the sub-industry's quarter is its quarter. Revenue was ₹75.6 Cr, against ₹79.6 Cr a year earlier (−5.0%) and ₹37.5 Cr in Apr–Jun 2026 (+101.6%). Net profit attributable to shareholders was ₹5.5 Cr, against ₹11.4 Cr (−51.8% on the group's rounded sums; −51.5% on the company's own line) and ₹9.3 Cr (−40.9%). The operating margin was 12.7% against 39.9%.</p><p><b>Who grew and who fell.</b> Of the companies with Jul–Sep 2026 results, net profit fell at 1, Gretex, and grew at none; none was in a loss. Mefcom Capital Markets' latest quarter in FinLit's data is Apr–Jun 2026: revenue of ₹50.0 Cr, up 2.1% on a year earlier and up 133.9% on Jan–Mar, and net profit of ₹6.8 Cr, up 34.7%, after losses in the three quarters before.</p><p><b>The companies outside the sums.</b> Quest Capital Markets, Interactive Financial Services and 21st Century Management Services are left out because FinLit had not stored their results; they are named in the method. The Quick view of 11 Dec 2026, built before that, recorded Quest Capital Markets' Jul–Sep 2026 revenue at ₹25 Cr, up 2049.1%, and its profit at ₹19 Cr, up 2417.1%, from FinLit's figures then.</p><p><b>What the company said.</b> Gretex said in its annual report for FY26 that it moved from the SME platform of BSE to the main boards of BSE and NSE with effect from 4 Sep 2025, and that it is expanding its main-board IPO portfolio. FinLit reports this and makes no forecast.</p><p><b>Seasonality.</b> Gretex's revenue was highest in Jul–Sep in both years in FinLit's data, ₹79.6 Cr and ₹75.6 Cr, and between ₹34.8 Cr and ₹42.2 Cr in the quarters between. That is one firm's pattern of mandates; five quarters are too few to call a season.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Gretex Corporate Services by quarter (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">79.6</td><td class=\"kd-r\">31.8</td><td class=\"kd-r\">39.9%</td><td class=\"kd-r\">−12.2</td><td class=\"kd-r\">11.4</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">42.2</td><td class=\"kd-r\">−0.3</td><td class=\"kd-r\">−0.8%</td><td class=\"kd-r\">12.6</td><td class=\"kd-r\">1.6</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">34.8</td><td class=\"kd-r\">9.7</td><td class=\"kd-r\">27.9%</td><td class=\"kd-r\">−0.6</td><td class=\"kd-r\">7.2</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">37.5</td><td class=\"kd-r\">17.1</td><td class=\"kd-r\">45.7%</td><td class=\"kd-r\">0.6</td><td class=\"kd-r\">9.3</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">75.6</td><td class=\"kd-r\">9.6</td><td class=\"kd-r\">12.7%</td><td class=\"kd-r\">0.9</td><td class=\"kd-r\">5.5</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Mefcom Capital Markets by quarter (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Apr–Jun 2025</td><td class=\"kd-r\">49.0</td><td class=\"kd-r\">5.3</td><td class=\"kd-r\">10.8%</td><td class=\"kd-r\">5.0</td></tr><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">17.3</td><td class=\"kd-r\">−1.2</td><td class=\"kd-r\">−7.2%</td><td class=\"kd-r\">−1.3</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">26.0</td><td class=\"kd-r\">−1.1</td><td class=\"kd-r\">−4.4%</td><td class=\"kd-r\">−1.2</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">21.4</td><td class=\"kd-r\">−4.5</td><td class=\"kd-r\">−21.1%</td><td class=\"kd-r\">−4.7</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">50.0</td><td class=\"kd-r\">7.5</td><td class=\"kd-r\">14.9%</td><td class=\"kd-r\">6.8</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 308
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Gretex Corporate Services is the largest by value at ₹2,289 Cr (prices of 21 Dec 2026), with an ROE of 9.4% and little debt; Quest Capital Markets trades at <span class=\"lv\" data-lv=\"c:500069:pb:2\">0.19</span>× its book value.",
+   "body_html": "<p>The table sets all <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies side by side, by market value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). P/E is on one basis: market value over the last four quarters' net profit attributable to shareholders; only Gretex has four quarters of results with a profit here. ROE, ROCE, operating margin and debt to equity are FinLit's trailing figures.</p><p><b>The merchant banker.</b> <a class=\"kd-lk2\" href=\"/stocks/GCSL\">Gretex Corporate Services</a> has an ROE of 9.4%, an ROCE of 15.8% and a trailing operating margin of 23.5%, with debt of 0.03 times its equity. Its five-year sales growth is 156.4% a year and its profit growth 67.2%, both from a small base.</p><p><b>The others.</b> <a class=\"kd-lk2\" href=\"/stocks/500069\">Quest Capital Markets</a>, whose results were not stored, shows an ROE of 3.3% and a trailing operating margin of 98.5% with no debt. <a class=\"kd-lk2\" href=\"/stocks/539692\">Interactive Financial Services</a> shows an ROE of 10.2%. <a class=\"kd-lk2\" href=\"/stocks/531176\">Mefcom Capital Markets</a> has an ROE of −12.5% and debt of 1.18 times equity, the highest in the group. <a class=\"kd-lk2\" href=\"/stocks/21STCENMGM\">21st Century Management Services</a> shows an ROE of −1.3%.</p><p><b>Share of revenue.</b> Gretex's revenue fell from ₹259 Cr in FY25 to ₹179 Cr in FY26, and Mefcom's from ₹221 Cr to ₹114 Cr. FinLit's data gives no market size, so these are each firm's own changes, not shares of a market.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>All companies by market value (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GCSL\">Gretex Corporate Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GCSL:market_cap:0g\">2,289</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GCSL:pe_ttm:1\">96.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GCSL:pb:2\">8.79</span>×</td><td class=\"kd-r\">9.4%</td><td class=\"kd-r\">15.8%</td><td class=\"kd-r\">23.5%</td><td class=\"kd-r\">0.03</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GCSL:return_1y:1s\">+159.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/500069\">Quest Capital Markets</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500069:market_cap:0g\">249</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500069:pb:2\">0.19</span>×</td><td class=\"kd-r\">3.3%</td><td class=\"kd-r\">3.9%</td><td class=\"kd-r\">98.5%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500069:return_1y:1s\">−19.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539692\">Interactive Financial Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539692:market_cap:0g\">59</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539692:pb:2\">1.93</span>×</td><td class=\"kd-r\">10.2%</td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\">58.8%</td><td class=\"kd-r\">0.07</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539692:return_1y:1s\">−45.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531176\">Mefcom Capital Markets</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531176:market_cap:0g\">50</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531176:pb:2\">3.02</span>×</td><td class=\"kd-r\">−12.5%</td><td class=\"kd-r\">−3.2%</td><td class=\"kd-r\">2.1%</td><td class=\"kd-r\">1.18</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531176:return_1y:1s\">−18.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/21STCENMGM\">21st Century Management Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:21STCENMGM:market_cap:0g\">50</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:21STCENMGM:pb:2\">0.82</span>×</td><td class=\"kd-r\">−1.3%</td><td class=\"kd-r\">2.0%</td><td class=\"kd-r\">15.2%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:21STCENMGM:return_1y:1s\">+25.4</span>%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 208
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Gretex's operating margin was 33.2% in FY22, 51.5% in FY23, 39.4% in FY24, 0.5% in FY25 and 24.0% in FY26; by quarter it ran from −0.8% to 45.7% over the five quarters to Jul–Sep 2026.",
+   "body_html": "<p>Operating margin is operating profit (before interest, depreciation, other income and tax) as a share of revenue. For a fee business with mostly fixed staff costs it swings with the number of mandates. The median trailing operating margin of the 2 companies worth ₹100 Cr or more is 61.0%, a median of Gretex's 23.5% and Quest Capital Markets' 98.5%.</p><p><b>Five quarters.</b> Gretex's margin was 39.9% in Jul–Sep 2025, −0.8% in Oct–Dec 2025, 27.9% in Jan–Mar 2026, 45.7% in Apr–Jun 2026 and 12.7% in Jul–Sep 2026; its net profit was ₹11.4 Cr, ₹1.6 Cr, ₹7.2 Cr, ₹9.3 Cr and ₹5.5 Cr. Mefcom's margin went from 10.8% in Apr–Jun 2025 to −7.2%, −4.4% and −21.1% and back to 14.9% in Apr–Jun 2026.</p><p><b>Five years.</b> Gretex's revenue rose from ₹4 Cr in FY22 to ₹259 Cr in FY25 and fell to ₹179 Cr in FY26. Its operating margin fell from 39.4% in FY24 to 0.5% in FY25 and recovered to 24.0% in FY26, and its net profit went from ₹27 Cr to ₹1 Cr and ₹28 Cr. The FY25 year had the most revenue and almost no profit; the data does not say why, and FY25 is also the year Gretex Share Broking's revenue was highest, ₹23,986.24 lakh, with a profit after tax of ₹154.26 lakh.</p><p><b>Cycles.</b> The only cycle on record is Gretex's FY25: revenue up, margin down to 0.5%. The Quick view's description of the business is the history to set beside it: issues dry up when markets fall, and income falls fast. FinLit holds no series of SME issues to date the cycle.</p><p><b>Pricing power.</b> A merchant banker sets its fee with each client, and the history shows that margins did not hold when mandates fell: Gretex's quarterly margin ranged from −0.8% to 45.7% within five quarters.</p><p><b>Entry barriers.</b> A merchant banker must be registered with SEBI, the Quick view states, and Gretex is registered in Category I, which lets it lead public issues such as its 11 IPO listings of FY26; its annual report describes SEBI's framework as admitting only financially sound and professionally managed firms. FinLit's sources give no count of registered merchant bankers or capital needed. Gretex Share Broking, as a broker and market maker, needs its own registration with NSE and BSE.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>By year: Gretex Corporate Services and Mefcom Capital Markets (₹ Cr)</caption><thead><tr><th>Company and year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Gretex Corporate Services, FY22</td><td class=\"kd-r\">4</td><td class=\"kd-r\">1</td><td class=\"kd-r\">33.2%</td><td class=\"kd-r\">4</td></tr><tr><td>Gretex Corporate Services, FY23</td><td class=\"kd-r\">13</td><td class=\"kd-r\">6</td><td class=\"kd-r\">51.5%</td><td class=\"kd-r\">18</td></tr><tr><td>Gretex Corporate Services, FY24</td><td class=\"kd-r\">109</td><td class=\"kd-r\">43</td><td class=\"kd-r\">39.4%</td><td class=\"kd-r\">27</td></tr><tr><td>Gretex Corporate Services, FY25</td><td class=\"kd-r\">259</td><td class=\"kd-r\">1</td><td class=\"kd-r\">0.5%</td><td class=\"kd-r\">1</td></tr><tr><td>Gretex Corporate Services, FY26</td><td class=\"kd-r\">179</td><td class=\"kd-r\">43</td><td class=\"kd-r\">24.0%</td><td class=\"kd-r\">28</td></tr><tr><td>Mefcom Capital Markets, FY25</td><td class=\"kd-r\">221</td><td class=\"kd-r\">−2</td><td class=\"kd-r\">−0.9%</td><td class=\"kd-r\">−2</td></tr><tr><td>Mefcom Capital Markets, FY26</td><td class=\"kd-r\">114</td><td class=\"kd-r\">−2</td><td class=\"kd-r\">−1.4%</td><td class=\"kd-r\">−2</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 376
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Gretex's debt is 0.03 times its equity and Quest Capital Markets has none; Mefcom Capital Markets' is 1.18 times, the highest; the median debt to equity of the 2 companies worth ₹100 Cr or more is 0.0.",
+   "body_html": "<p>A merchant banker needs little capital for plant; its balance sheet holds cash, receivables from clients and, for some, securities. A broking subsidiary adds client money and margins with the exchanges. Among the 2 companies worth ₹100 Cr or more the median debt to equity is 0.0, the median ROE 6.3% and the median ROCE 9.8%. <a class=\"kd-lk2\" href=\"/stocks/GCSL\">Gretex Corporate Services</a>'s debt is 0.03 times its equity and <a class=\"kd-lk2\" href=\"/stocks/500069\">Quest Capital Markets</a> has none; <a class=\"kd-lk2\" href=\"/stocks/531176\">Mefcom Capital Markets</a>'s is 1.18 times and <a class=\"kd-lk2\" href=\"/stocks/539692\">Interactive Financial Services</a>'s 0.07.</p><p><b>Working capital and cash.</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much of each firm's profit turns into cash is not measured here. Gretex's other income, which moved from −₹12.2 Cr to ₹12.6 Cr between two quarters, shows that what it holds on its balance sheet can move its profit.</p><p><b>Capital and the subsidiary.</b> Gretex subscribed to further shares of Gretex Share Broking on a preferential basis during FY26 and allotted bonus shares to its own shareholders in the ratio of 9:10, its annual report states. FinLit's data holds no capital spending figures from the cash-flow statements.</p><p><b>The industry's KPIs.</b> A capital markets firm is judged by the family's measures, average daily turnover, active clients, assets under management and market share, and a merchant banker by the ones the Quick view names: issues managed, fee income, investment gains and regulatory orders. FinLit's KPI registry does not read them from the companies' filings for this sub-industry yet; where Gretex's annual report gives a figure with its period, the table carries it.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns, all companies</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GCSL\">Gretex Corporate Services</a></td><td class=\"kd-r\">0.03</td><td class=\"kd-r\">9.4%</td><td class=\"kd-r\">15.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GCSL:dividend_yield:2\">0.08</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/500069\">Quest Capital Markets</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">3.3%</td><td class=\"kd-r\">3.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:500069:dividend_yield:2\">1.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539692\">Interactive Financial Services</a></td><td class=\"kd-r\">0.07</td><td class=\"kd-r\">10.2%</td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539692:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/531176\">Mefcom Capital Markets</a></td><td class=\"kd-r\">1.18</td><td class=\"kd-r\">−12.5%</td><td class=\"kd-r\">−3.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:531176:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/21STCENMGM\">21st Century Management Services</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">−1.3%</td><td class=\"kd-r\">2.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:21STCENMGM:dividend_yield:2\">0.00</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Named by</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Average daily turnover</td><td>Capital markets family</td><td>Not read yet: FinLit's KPI registry does not cover Other Capital Market related Services yet (the registry's task, UPGRADE-PLAN layer L1a); a broking measure, for Gretex Share Broking</td></tr><tr><td>Active clients</td><td>Capital markets family</td><td>Not read yet: FinLit's KPI registry does not cover Other Capital Market related Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Assets under management</td><td>Capital markets family</td><td>Not read yet: FinLit's KPI registry does not cover Other Capital Market related Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Market share</td><td>Capital markets family</td><td>Not read yet: FinLit's KPI registry does not cover Other Capital Market related Services yet (the registry's task, UPGRADE-PLAN layer L1a); FinLit's sources give no count of SME issues to share</td></tr><tr><td>Issues managed</td><td>FinLit's Quick view of 11 Dec 2026</td><td>Gretex: 11 IPO listings on BSE SME and NSE Emerge, 3 open offers and 1 delisting in FY26 (its annual report, page 39)</td></tr><tr><td>Fee income</td><td>FinLit's Quick view of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Other Capital Market related Services yet (the registry's task, UPGRADE-PLAN layer L1a); Gretex's annual report names its fee streams but gives no total for them</td></tr><tr><td>Investment gains</td><td>FinLit's Quick view of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Other Capital Market related Services yet (the registry's task, UPGRADE-PLAN layer L1a); Gretex's other income was −₹12.2 Cr in Jul–Sep 2025 and ₹0.9 Cr in Jul–Sep 2026 (FinLit results data)</td></tr><tr><td>Regulatory orders</td><td>FinLit's Quick view of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Other Capital Market related Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 261
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The flow of share issues, the move to larger mandates, broking and the firms' own holdings drive this group: Gretex listed 11 SME IPOs in FY26 and its revenue moved from ₹259 Cr in FY25 to ₹179 Cr.",
+   "body_html": "<h3>The flow of SME issues</h3><p>A merchant banker's income depends on how many issues come to market, the Quick view states. Gretex completed 11 IPO listings on the SME platforms of BSE and NSE in FY26, with 3 open offers, 1 delisting and 25 valuation assignments, its annual report says. Its revenue was ₹179 Cr in FY26 against ₹259 Cr in FY25, and its quarterly revenue ran from ₹34.8 Cr to ₹79.6 Cr over the five quarters to Jul–Sep 2026. FinLit holds no exchange's own count of SME issues, so the market's flow is not set beside these figures here. Mefcom Capital Markets' revenue also fell, from ₹221 Cr in FY25 to ₹114 Cr in FY26, though FinLit's sources do not say whether issues were behind it.</p><h3>Moving to the main board</h3><p>Gretex moved its own listing from BSE's SME platform to the main boards of BSE and NSE with effect from 4 Sep 2025, and says it is expanding into main-board IPOs and larger mandates, with companies moving to the main board among its target customers. Larger issues bring larger fees per mandate, though the annual report gives no fee per issue. Its operating margin was 24.0% in FY26 against 0.5% in FY25. It also raised its own capital in FY26, converting warrants issued on a preferential basis into shares and making a bonus issue of 9 shares for every 10 held, its annual report states.</p><h3>Broking and market making</h3><p>Gretex Share Broking, the material subsidiary, is an NSE and BSE broker and market maker offering depository participant, market making, institutional and retail broking services. Its consolidated operating revenue was ₹14,541.96 lakh in FY26 against ₹23,986.24 lakh in FY25, and its profit after tax ₹1,458.74 lakh against ₹154.26 lakh, Gretex's annual report states. A market maker in SME shares earns from the same issues the merchant banker brings, so the two businesses rise and fall together.</p><h3>Holdings and other income</h3><p>Some members hold securities, the Quick view notes, so market prices reach their profit through other income. Gretex's other income was −₹12.2 Cr in Jul–Sep 2025, ₹12.6 Cr in Oct–Dec 2025 and ₹0.9 Cr in Jul–Sep 2026. Quest Capital Markets' trailing operating margin of 98.5% and its price of <span class=\"lv\" data-lv=\"c:500069:pb:2\">0.19</span>× book describe a firm whose figures FinLit had not stored; its sources do not say what its assets are. The change in technology the group's largest firm describes is digital: e-KYC and online processes for issues, in its annual report.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 412
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "SEBI registers merchant bankers and sets the rules for SME and main-board issues; Gretex moved its own listing to the main boards of BSE and NSE with effect from 4 Sep 2025.",
+   "body_html": "<p>The rules that matter here are SEBI's: it registers merchant bankers and sets their conduct rules, and the exchanges' SME platforms set listing rules for small companies, the Quick view lists, with company law on share issues from the Ministry of Corporate Affairs. A merchant banker registered in Category I, as Gretex is, may manage public issues. Open offers and delistings run under SEBI's takeover and delisting rules; Gretex executed 3 open offers and 1 delisting in FY26 under them, its annual report states.</p><p><b>What this report does not have.</b> FinLit's sources give no dated rule change for merchant bankers or SME issues in 2026, and SEBI's own pages were not read for this report, so no rule's date or text is quoted beyond what the Quick view and Gretex's annual report state. A change in SME listing rules would reach these firms' mandates first.</p><p><b>Where the group sits under the rules.</b> Gretex sits on both sides of the SME rules: as Category-I merchant banker it brings companies to the SME platforms, its subsidiary Gretex Share Broking is registered with NSE and BSE as a broker and market maker, and its associate Gretex Industries is itself listed on NSE's Emerge platform. Its own shares moved from BSE's SME platform to the main boards with effect from 4 Sep 2025, so the main board's listing rules now apply to it. For the four smaller members FinLit's sources name no registration or rule.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Merchant banker registration and conduct (SEBI)</td><td>Named in FinLit's Quick view of 11 Dec 2026</td><td>All merchant bankers</td></tr><tr><td>SME platform listing rules (NSE Emerge, BSE SME)</td><td>Named in FinLit's Quick view of 11 Dec 2026</td><td>SME issuers and their bankers</td></tr><tr><td>Company law on share issues (Ministry of Corporate Affairs)</td><td>Named in FinLit's Quick view of 11 Dec 2026</td><td>Issuers</td></tr><tr><td>Gretex's move to the main boards of BSE and NSE</td><td>4 Sep 2025</td><td>Gretex Corporate Services</td></tr><tr><td>Takeover and delisting rules: 3 open offers, 1 delisting by Gretex</td><td>FY26</td><td>Acquirers and promoters</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 241
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Gretex Corporate Services, the only company worth ₹100 Cr or more with four quarters of profit, trades at <span class=\"lv\" data-lv=\"c:GCSL:pe_ttm:1\">96.7</span>× its last four quarters' profit of ₹23.68 Cr and <span class=\"lv\" data-lv=\"c:GCSL:pb:2\">8.79</span>× its book value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).",
+   "body_html": "<p>P/E here is market value over the last four quarters' net profit attributable to shareholders. Among the companies worth ₹100 Cr or more, only <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">1</span> has four quarters of results and a profit over them, Gretex; the group's median P/E is its P/E, <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">96.7</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), and says nothing about the others. The median P/B of the 2 companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">4.5</span>×.</p><p><b>Each company against its earnings.</b> <a class=\"kd-lk2\" href=\"/stocks/GCSL\">Gretex Corporate Services</a> trades at <span class=\"lv\" data-lv=\"c:GCSL:pe_ttm:1\">96.7</span>× its four-quarter profit of ₹23.68 Cr and <span class=\"lv\" data-lv=\"c:GCSL:pb:2\">8.79</span>× its book value. <a class=\"kd-lk2\" href=\"/stocks/500069\">Quest Capital Markets</a> trades at <span class=\"lv\" data-lv=\"c:500069:pb:2\">0.19</span>× book, <a class=\"kd-lk2\" href=\"/stocks/539692\">Interactive Financial Services</a> at <span class=\"lv\" data-lv=\"c:539692:pb:2\">1.93</span>×, <a class=\"kd-lk2\" href=\"/stocks/531176\">Mefcom Capital Markets</a> at <span class=\"lv\" data-lv=\"c:531176:pb:2\">3.02</span>× and <a class=\"kd-lk2\" href=\"/stocks/21STCENMGM\">21st Century Management Services</a> at <span class=\"lv\" data-lv=\"c:21STCENMGM:pb:2\">0.82</span>×. These are comparisons of the figures, not a view on any share.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+69.7</span>%. <a class=\"kd-lk2\" href=\"/stocks/GCSL\">Gretex Corporate Services</a> moved <span class=\"lv\" data-lv=\"c:GCSL:return_1y:1s\">+159.3</span>%, <a class=\"kd-lk2\" href=\"/stocks/500069\">Quest Capital Markets</a> <span class=\"lv\" data-lv=\"c:500069:return_1y:1s\">−19.9</span>%, <a class=\"kd-lk2\" href=\"/stocks/21STCENMGM\">21st Century Management Services</a> <span class=\"lv\" data-lv=\"c:21STCENMGM:return_1y:1s\">+25.4</span>%, <a class=\"kd-lk2\" href=\"/stocks/539692\">Interactive Financial Services</a> <span class=\"lv\" data-lv=\"c:539692:return_1y:1s\">−45.1</span>% and <a class=\"kd-lk2\" href=\"/stocks/531176\">Mefcom Capital Markets</a> <span class=\"lv\" data-lv=\"c:531176:return_1y:1s\">−18.6</span>%. Over six months Gretex moved <span class=\"lv\" data-lv=\"c:GCSL:ret_6m:1s\">+110.2</span>% and is <span class=\"lv\" data-lv=\"c:GCSL:pct_from_high:1\">14.9</span>% below its high of the past year.</p><p><b>Dividends.</b> <a class=\"kd-lk2\" href=\"/stocks/500069\">Quest Capital Markets</a>'s dividend yield is <span class=\"lv\" data-lv=\"c:500069:dividend_yield:2\">1.00</span>% and <a class=\"kd-lk2\" href=\"/stocks/GCSL\">Gretex Corporate Services</a>'s <span class=\"lv\" data-lv=\"c:GCSL:dividend_yield:2\">0.08</span>%; the median of the companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.5</span>%.</p><p><b>Ownership and flows.</b> FinLit's shareholding data has both Jun 2026 and Sep 2026 filings for 2 of the companies. At Gretex the promoters held 60.54% at Sep 2026, down from 61.64%; foreign institutions 2.5%, up from 1.99%; domestic institutions none; and retail and others 36.96%. None of the promoters' shares was pledged. At Mefcom Capital Markets the promoters held 74.43%. Mutual funds alone are not in FinLit's data yet.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 310
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Fewer issues would show first: Gretex's operating margin fell from 39.4% in FY24 to 0.5% in FY25 as its revenue rose, and its Jul–Sep 2026 net profit fell 51.5% on revenue down 5.0%.",
+   "body_html": "<h3>Fewer issues</h3><p>When markets fall, issues dry up and a merchant banker's income falls fast, the Quick view states. Gretex is the most exposed by size: its Jul–Sep 2026 net profit fell 51.5% on revenue down 5.0%, and its quarterly margin ranged from −0.8% to 45.7% within five quarters. Its fee income comes from mandates that close one by one, 11 IPO listings in FY26, so a few delayed issues move a quarter.</p><h3>Regulatory action</h3><p>A merchant banker works under SEBI registration; an order against it would reach its licence and reputation, the Quick view notes. FinLit's sources record no order against any of these firms, and FinLit does not yet hold SEBI's orders, so exposure cannot be ranked. Gretex, as the Category-I banker with 11 IPO listings in FY26, and its broking subsidiary, as a market maker, carry the most regulated activity here.</p><h3>Market falls and holdings</h3><p>Firms that hold securities lose when prices fall. Gretex's other income was −₹12.2 Cr in Jul–Sep 2025, which took its total income below its revenue that quarter. Quest Capital Markets, whose trailing operating margin is 98.5% and whose results were not stored, may be exposed in the same way, but FinLit's sources do not say what it holds.</p><h3>Debt and losses at the smaller members</h3><p>Mefcom Capital Markets' debt is 1.18 times its equity and its ROE −12.5%; it made net losses of ₹2 Cr in both FY25 and FY26 and operating losses in three of the five quarters to Apr–Jun 2026. 21st Century Management Services shows an ROE of −1.3%. Small firms with losses and debt are the ones most exposed when mandates fall.</p><h3>One firm and thin data</h3><p><a class=\"kd-lk2\" href=\"/stocks/GCSL\">Gretex Corporate Services</a> holds <span class=\"lv\" data-lv=\"c:GCSL:share_of_value_pct:1\">84.9</span>% of the group's value (prices of 21 Dec 2026) and is the only company with five quarters of results, while FinLit had not stored the results of 3 of the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies. The group's figures are Gretex's, and anything that moves Gretex, its mandates, its broking subsidiary or its holdings, moves them.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 335
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: the Oct–Dec 2026 results, Gretex's count of issues listed in its next annual report against 11 in FY26, and FinLit's refill of the 3 companies' stored results.",
+   "body_html": "<p>The numbers that will show where these firms are heading are the issues they bring to market and the fees and holdings behind their results. The Oct–Dec 2026 results, due in the coming results season, will show whether Gretex's operating margin moves back towards the 45.7% of Apr–Jun 2026 or stays near the 12.7% of Jul–Sep 2026, and whether Mefcom's return to profit in Apr–Jun 2026 holds. Gretex's next annual report will give its count of IPO listings, open offers and delistings against 11, 3 and 1 in FY26, and its broking subsidiary's revenue against ₹14,541.96 lakh. Gretex's other income each quarter, −₹12.2 Cr in Jul–Sep 2025 and ₹0.9 Cr in Jul–Sep 2026, shows what its holdings add or take away.</p><p><b>FinLit's own data.</b> FinLit is refilling the stored results of the 3 companies left out of this report's sums; once they are back, the sums will cover Quest Capital Markets too. FinLit makes no forecast; these are the dates and indicators, not a view on them.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>Fees and margins</td><td>Next results season</td></tr><tr><td>Gretex's IPO listings in its next annual report</td><td>Mandates against 11 in FY26</td><td>Next annual report</td></tr><tr><td>Gretex's other income</td><td>Holdings and investment gains</td><td>Each quarter</td></tr><tr><td>FinLit's refill of stored results</td><td>The 3 companies back in the sums</td><td>After the refill</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 167
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "All <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed firms are profiled by value, and Gretex Share Broking, Gretex's unlisted subsidiary, after them; Gretex holds <span class=\"lv\" data-lv=\"c:GCSL:share_of_value_pct:1\">84.9</span>% of the listed value.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies are profiled, largest first by value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), then the one unlisted business with figures on a source this report may use. Where FinLit had not stored a company's results, its snapshot says so.</p><h3>Gretex Corporate Services</h3><p>Gretex Corporate Services is a SEBI-registered Category-I merchant banker for SME and main-board issues. In Jul–Sep 2026 its revenue was ₹75.6 Cr (−5.0%), its operating margin 12.7% and its net profit ₹5.5 Cr (−51.5%). FY26 revenue was ₹179 Cr. In FY26 it completed 11 IPO listings on the SME platforms. It is worth ₹<span class=\"lv\" data-lv=\"c:GCSL:market_cap:0g\">2,289</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:GCSL:pb:2\">8.79</span>×, an ROE of 9.4% and debt to equity of 0.03, and the share moved <span class=\"lv\" data-lv=\"c:GCSL:return_1y:1s\">+159.3</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:GCSL:pe_ttm:1\">96.7</span>×. <a class=\"kd-lk2\" href=\"/stocks/GCSL\">Open the Gretex Corporate Services report</a></p><h3>Quest Capital Markets</h3><p>Quest Capital Markets offers capital market services, the Quick view states. FinLit had not stored its results when this report was built, so it is in no sum or P/E median here. The Quick view of 11 Dec 2026 recorded its Jul–Sep 2026 revenue at ₹25 Cr and profit at ₹19 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:500069:market_cap:0\">249</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:500069:pb:2\">0.19</span>×, an ROE of 3.3% and debt to equity of 0.00, and the share moved <span class=\"lv\" data-lv=\"c:500069:return_1y:1s\">−19.9</span>% in a year. Its dividend yield is <span class=\"lv\" data-lv=\"c:500069:dividend_yield:2\">1.00</span>%. <a class=\"kd-lk2\" href=\"/stocks/500069\">Open the Quest Capital Markets report</a></p><h3>Interactive Financial Services</h3><p>Interactive Financial Services is worth less than ₹100 Cr, so it is in no median. FinLit had not stored its results when this report was built, so it is in no sum or P/E median here. It is worth ₹<span class=\"lv\" data-lv=\"c:539692:market_cap:0\">59</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:539692:pb:2\">1.93</span>×, an ROE of 10.2% and debt to equity of 0.07, and the share moved <span class=\"lv\" data-lv=\"c:539692:return_1y:1s\">−45.1</span>% in a year. Its trailing operating margin is 58.8% and its five-year sales growth 63.0% a year. FinLit's sources do not describe its business. <a class=\"kd-lk2\" href=\"/stocks/539692\">Open the Interactive Financial Services report</a></p><h3>Mefcom Capital Markets</h3><p>Mefcom Capital Markets' latest quarter in FinLit's data is Apr–Jun 2026: revenue of ₹50.0 Cr (+2.1%), operating profit of ₹7.5 Cr and net profit of ₹6.8 Cr, after losses in the three quarters before. Its FY26 revenue was ₹114 Cr with a net loss of ₹2 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:531176:market_cap:0\">50</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:531176:pb:2\">3.02</span>×, an ROE of −12.5% and debt to equity of 1.18, and the share moved <span class=\"lv\" data-lv=\"c:531176:return_1y:1s\">−18.6</span>% in a year. Its promoters held 74.43% at Sep 2026. <a class=\"kd-lk2\" href=\"/stocks/531176\">Open the Mefcom Capital Markets report</a></p><h3>21st Century Management Services</h3><p>21st Century Management Services is the smallest company here by value. FinLit had not stored its results when this report was built, so it is in no sum or P/E median here. It is worth ₹<span class=\"lv\" data-lv=\"c:21STCENMGM:market_cap:0\">50</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:21STCENMGM:pb:2\">0.82</span>×, an ROE of −1.3% and debt to equity of 0.00, and the share moved <span class=\"lv\" data-lv=\"c:21STCENMGM:return_1y:1s\">+25.4</span>% in a year. Its trailing operating margin is 15.2% and it has no debt. FinLit's sources do not describe its business beyond the exchanges' classification. <a class=\"kd-lk2\" href=\"/stocks/21STCENMGM\">Open the 21st Century Management Services report</a></p><h3>Gretex Share Broking Limited (unlisted)</h3><p>Gretex Share Broking is the material subsidiary of Gretex Corporate Services: a SEBI-registered NSE and BSE broker and market maker offering depository participant, market making, institutional broking and retail broking services. Its consolidated operating revenue was ₹14,541.96 lakh in FY26 against ₹23,986.24 lakh in FY25, and its profit after tax ₹1,458.74 lakh against ₹154.26 lakh, its parent's annual report states. Its results sit inside Gretex's consolidated figures and are counted in no sum here. As an unlisted company it has no share price. <a class=\"kd-lk2\" href=\"https://www.gretexcorporate.com/assets/documents/investor-relations/annual-reports/annual-report-2025-2026.pdf\">Gretex Corporate Services annual report FY26, page 42</a></p><h3>Gretex Corporate Services in more detail</h3><p><b>What it does.</b> Its annual report for FY26 describes it as primarily engaged in merchant banking, with capital markets advisory, corporate finance, corporate restructuring, debt syndication and compliance advisory. Besides the 11 IPO listings it executed 3 open offers, 1 delisting and 25 valuation assignments in FY26. It moved from BSE's SME platform to the main boards of BSE and NSE with effect from 4 Sep 2025, and its associate Gretex Industries, listed on NSE Emerge, deals in musical instruments.</p><p><b>Five years.</b> Its revenue was ₹4 Cr in FY22, ₹13 Cr in FY23, ₹109 Cr in FY24, ₹259 Cr in FY25 and ₹179 Cr in FY26, and its net profit ₹4 Cr, ₹18 Cr, ₹27 Cr, ₹1 Cr and ₹28 Cr. Over three months the share moved <span class=\"lv\" data-lv=\"c:GCSL:ret_3m:1s\">+47.9</span>%. Its P/E on this report's basis, <span class=\"lv\" data-lv=\"c:GCSL:pe_ttm:1\">96.7</span>×, differs from the P/E on its stock page by more than 2%; this report uses its own basis.</p><h3>Quest Capital Markets in more detail</h3><p>Its trailing ROCE is 3.9%, its five-year sales growth −7.3% a year and its profit growth 9.6% a year, on FinLit's figures. Over three months the share moved <span class=\"lv\" data-lv=\"c:500069:ret_3m:1s\">−4.7</span>% and over six months <span class=\"lv\" data-lv=\"c:500069:ret_6m:1s\">−10.3</span>%, and it is <span class=\"lv\" data-lv=\"c:500069:pct_from_high:1\">22.0</span>% below its high of the past year. FinLit's sources do not say what its capital market services are or what assets it holds; its results return after the refill.</p><h3>Interactive Financial Services in more detail</h3><p>Its trailing ROCE is 13.1% and its five-year profit growth 49.6% a year, with debt of 0.07 times equity. Over three months the share moved <span class=\"lv\" data-lv=\"c:539692:ret_3m:1s\">−29.0</span>% and over six months <span class=\"lv\" data-lv=\"c:539692:ret_6m:1s\">−33.3</span>%, and it is <span class=\"lv\" data-lv=\"c:539692:pct_from_high:1\">57.1</span>% below its high of the past year.</p><h3>Mefcom Capital Markets in more detail</h3><p>Its quarterly revenue was ₹49.0 Cr in Apr–Jun 2025, ₹17.3 Cr, ₹26.0 Cr and ₹21.4 Cr in the next three quarters, and ₹50.0 Cr in Apr–Jun 2026; its net result went from a profit of ₹5.0 Cr to losses of ₹1.3 Cr, ₹1.2 Cr and ₹4.7 Cr, and back to a profit of ₹6.8 Cr. Its four-quarter result to Apr–Jun 2026 was a loss of ₹0.49 Cr, so it has no P/E. Over three months the share moved <span class=\"lv\" data-lv=\"c:531176:ret_3m:1s\">−8.0</span>%.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1016
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eight short answers, each with its figure: Gretex completed 11 SME IPO listings in FY26.",
+   "body_html": "<details><summary>What do companies in this group do?</summary><p>They help companies raise money in the stock market, mainly small and medium companies, and advise on deals. The largest, Gretex Corporate Services, is a Category-I merchant banker that completed 11 IPO listings on the SME platforms in FY26.</p></details><details><summary>What is a merchant banker?</summary><p>A firm registered with SEBI that manages share issues such as IPOs, open offers and delistings: it prepares the offer document, prices the issue and brings in investors, and earns fees on each mandate. Gretex executed 3 open offers and 1 delisting in FY26.</p></details><details><summary>How did Gretex do in Jul–Sep 2026?</summary><p>Revenue was ₹75.6 Cr, down 5.0%, and net profit ₹5.5 Cr, down 51.5%; its operating margin was 12.7% against 39.9% a year earlier.</p></details><details><summary>Why do these firms' results swing so much?</summary><p>Income depends on how many issues come to market. Gretex's revenue was ₹259 Cr in FY25 and ₹179 Cr in FY26, and its operating margin 0.5% and 24.0%; its quarterly margin ranged from −0.8% to 45.7% within five quarters.</p></details><details><summary>Does Gretex also run a broking business?</summary><p>Yes. Gretex Share Broking, its material subsidiary, is an NSE and BSE broker and market maker; its consolidated operating revenue was ₹14,541.96 lakh in FY26 against ₹23,986.24 lakh in FY25.</p></details><details><summary>Why is the data thin?</summary><p>The members are very small, and FinLit had not stored the results of 3 of the 5 when this report was built, so only Gretex has five quarters of results here.</p></details><details><summary>How much debt do these firms carry?</summary><p>Little at the largest: Gretex's debt is 0.03 times its equity and Quest Capital Markets has none. Mefcom Capital Markets' is 1.18 times.</p></details><details><summary>What is the group's P/E?</summary><p>Only Gretex has four quarters of profit among the companies worth ₹100 Cr or more; it trades at <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">96.7</span>× its four-quarter profit of ₹23.68 Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), which is also the group's median, <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">96.7</span>×.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 319
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Ten terms used in this report, each in plain words; P/E here is market value over 4 quarters' profit.",
+   "body_html": "<dl><dt>Merchant banker</dt><dd>A SEBI-registered firm that manages share issues, open offers and delistings, and advises on raising capital.</dd><dt>Category-I merchant banker</dt><dd>A merchant banker registered to manage public issues as lead manager.</dd><dt>SME platform</dt><dd>An exchange's separate market for small and medium companies' shares: NSE Emerge and BSE SME.</dd><dt>Main board</dt><dd>An exchange's main market, with larger listing requirements than the SME platform.</dd><dt>Open offer</dt><dd>An offer an acquirer must make to a listed company's other shareholders under SEBI's takeover rules.</dd><dt>Market maker</dt><dd>A broker that stands ready to buy and sell a share, often an SME share, to keep it traded.</dd><dt>Other income</dt><dd>Income outside the main business, such as interest, dividends and gains or losses on holdings.</dd><dt>Operating margin (Op. margin)</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>Net profit</dt><dd>Consolidated net profit attributable to shareholders, after minority interests.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 161
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies, results to Jul–Sep 2026, with 3 companies' results not stored; Gretex's mandates and subsidiary from its annual report for FY26.",
+   "body_html": "<p><b>Gaps first.</b> FinLit had not stored the statements of 3 of the 5 companies in FinLit's data of 21 Dec 2026 when the fact file was built (a prune; the refill is under way): 21st Century Management Services, Quest Capital Markets and Interactive Financial Services. The one of them worth ₹100 Cr or more is Quest Capital Markets. Their results are not stored, which is not the same as having no results: they are left out of every results sum and every P/E median, and each snapshot says so. They will be folded back in after the refill. Of the other two, only Gretex has the five quarters to Jul–Sep 2026; Mefcom Capital Markets' latest is Apr–Jun 2026. No exchange's own count of SME issues and no SEBI page was read for this report (SEBI's site is held by another session), so market activity is described only from Gretex's own annual report.</p><p><b>What the figures cover.</b> This report covers the 5 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Other Capital Market related Services, in FinLit's data of 21 Dec 2026. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 2 companies worth ₹100 Cr or more, each median over those with the figure (P/E: the 1 with a profit over the last four quarters in FinLit's results data; one-year return: the 2 with a price record). ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. No company here sits inside another's results in FinLit's list and none has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. Quest Capital Markets' Jul–Sep 2026 figures are as FinLit's Quick view of 11 Dec 2026 recorded them, from FinLit's data then.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date; for Gretex Corporate Services the two differ by 3.1%. Companies without four quarters of results have no P/E here.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the sub-industry's quarter is Gretex's alone, the 1 company with those quarters, and its net profit change reads −51.8% on the rounded sums and −51.5% on the company's own line. Yearly figures are FY22 to FY26 where FinLit holds them. A quarter label names the quarter's last month.</p><p><b>Gretex's own figures and the unlisted subsidiary.</b> Gretex's mandates (11 IPO listings, 3 open offers, 1 delisting, 25 valuation assignments), its revenue streams, its move to the main boards and its subsidiary's figures are from its <a class=\"kd-lk2\" href=\"https://www.gretexcorporate.com/assets/documents/investor-relations/annual-reports/annual-report-2025-2026.pdf\">annual report for FY26</a> on its own site (pages 19, 39 and 42), read on 22 Dec 2026 at 04:18 IST. Gretex Share Broking's figures are its own consolidated figures in lakh, as the report gives them; they sit inside Gretex's consolidated results and are kept out of every sum. No other unlisted firm with figures was found on a source this report may use, and no rating agency's site was used.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://www.gretexcorporate.com/assets/documents/investor-relations/annual-reports/annual-report-2025-2026.pdf\">Gretex Corporate Services</a>: Annual Report 2025-26, pages 19, 39 and 42 (FY26; page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: company results filings for Jul–Sep 2026 (Oct–Nov 2026), as stored by FinLit</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at Jun 2026 and Sep 2026; Quick view, 11 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 5 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised:</b> FinLit holds no official count of registered merchant bankers on a source this report may use, so no share of listed against unlisted firms can be given</li><li><b>Market size and growth:</b> No official figure in FinLit's sources gives the size of India's merchant banking market, and no exchange's own count of SME issues was read for this report</li><li><b>End markets and segments:</b> FinLit's sources give no split of the firms' revenue by type of client or issue; Gretex's target customers are named in Demand, without figures</li><li><b>Product split within the industry:</b> No filing in FinLit's sources splits the firms' revenue between issue fees, advisory, broking and investment income</li><li><b>Working capital and cash conversion:</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much profit turns into cash is not measured</li><li><b>Capital spending:</b> FinLit's results data does not yet hold the companies' cash-flow statements; Gretex's investment in its broking subsidiary is stated without a figure this report may use</li><li><b>Unit economics:</b> Gretex's annual report gives its count of mandates but not the fee per mandate, and FinLit's KPI registry does not cover this sub-industry yet</li><li><b>Market-share moves:</b> FinLit's data gives no market size, and the companies report different periods, so no like-for-like change in shares can be worked out</li><li><b>Insider and SAST trades:</b> FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures; they reach the fact files with task #2082 (plan A13); the promoters' holdings FinLit does hold are in Valuation</li><li><b>Government schemes:</b> No central scheme applies to merchant bankers in FinLit's sources</li><li><b>Taxes and duties:</b> FinLit's sources give no tax or duty in force on merchant banking or share issues, and the GST Council's rate tables were not read for this report</li><li><b>The world:</b> These firms work on Indian issues only, and FinLit's sources give no world figure that moves them</li><li><b>Currency and interest rates:</b> FinLit does not yet hold RBI and FBIL series on interest rates, which move markets and so the flow of issues, nor the firms' own exposure from filings</li><li><b>Energy, labour and logistics:</b> FinLit's results data does not split staff and office costs, a merchant banker's main costs, and no official cost series for them is in FinLit's sources</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules; Gretex's annual report mentions ESG only in words</li><li><b>ESG operating measures:</b> FinLit does not yet hold the companies' BRSR operating measures, so none is given with its year</li><li><b>Regulatory transition per company:</b> FinLit's sources give no dated rule change for merchant bankers or SME issues with what each firm said it means, and SEBI's pages were not read for this report</li><li><b>Raw materials and input costs:</b> a services business buys no raw materials; its main cost is people (under energy, labour and logistics)</li><li><b>Capacity and its use:</b> a services business has no plant capacity; its capacity is its people (headcount and utilisation in the KPIs)</li><li><b>Exports and imports:</b> market services are not traded abroad as goods</li><li><b>Industry KPI table per company:</b> The Industry KPI registry does not cover Other Capital Market related Services yet, so no per-company table of issues managed, fee income or investment gains for five quarters can be shown; the fact file's kpis hold no rows for this family</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1317
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A merchant banker manages a share issue"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A company that wants to list hires a merchant banker"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "so the group's medians cover two companies"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "listed companies in FinLit's data of 18 Dec 2026 at 0.2% of the industry's value"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "whose FY26 consolidated operating revenue was ₹14,541.96 lakh"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations was ₹75.6 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue was ₹75.6 Cr, against ₹79.6 Cr a year earlier"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "net profit fell at 1, Gretex, and grew at none"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Gretex's revenue was highest in Jul–Sep in both years"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "with effect from 4 Sep 2025"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "has an ROE of 9.4%, an ROCE of 15.8%"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Gretex's margin was 39.9% in Jul–Sep 2025"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating margin fell from 39.4% in"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The only cycle on record is Gretex's FY25"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "quarterly margin ranged from −0.8% to 45.7%"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Gretex is registered in Category I"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "the median debt to equity is 0.0"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Gretex: 11 IPO listings on BSE SME and NSE Emerge"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "e-KYC and online processes for issues"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "making a bonus issue of 9 shares for every 10 held"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "executed 3 open offers and 1 delisting in FY26"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "the group's median P/E is its P/E"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more rose and"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "At Gretex the promoters held"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions 2.5%, up from 1.99%"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "net profit fell 51.5% on revenue down 5.0%"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "Oct–Dec 2026 results, due in the coming results season"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Its FY26 revenue was ₹114 Cr"
+  },
+  "named_midsize": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "revenue of ₹50.0 Cr (+2.1%)"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 5 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official count of registered merchant bankers on a source this report may use, so no share of listed against unlisted firms can be given"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No official figure in FinLit's sources gives the size of India's merchant banking market, and no exchange's own count of SME issues was read for this report"
+  },
+  "end_markets": {
+   "status": "no_data",
+   "reason": "FinLit's sources give no split of the firms' revenue by type of client or issue; Gretex's target customers are named in Demand, without figures"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "No filing in FinLit's sources splits the firms' revenue between issue fees, advisory, broking and investment income"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, so how much profit turns into cash is not measured"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements; Gretex's investment in its broking subsidiary is stated without a figure this report may use"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "Gretex's annual report gives its count of mandates but not the fee per mandate, and FinLit's KPI registry does not cover this sub-industry yet"
+  },
+  "share_moves": {
+   "status": "no_data",
+   "reason": "FinLit's data gives no market size, and the companies report different periods, so no like-for-like change in shares can be worked out"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures; they reach the fact files with task #2082 (plan A13); the promoters' holdings FinLit does hold are in Valuation"
+  },
+  "schemes": {
+   "status": "not_applicable",
+   "reason": "No central scheme applies to merchant bankers in FinLit's sources"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources give no tax or duty in force on merchant banking or share issues, and the GST Council's rate tables were not read for this report"
+  },
+  "world": {
+   "status": "not_applicable",
+   "reason": "These firms work on Indian issues only, and FinLit's sources give no world figure that moves them"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series on interest rates, which move markets and so the flow of issues, nor the firms' own exposure from filings"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split staff and office costs, a merchant banker's main costs, and no official cost series for them is in FinLit's sources"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules; Gretex's annual report mentions ESG only in words"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures, so none is given with its year"
+  },
+  "reg_transition": {
+   "status": "no_data",
+   "reason": "FinLit's sources give no dated rule change for merchant bankers or SME issues with what each firm said it means, and SEBI's pages were not read for this report"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Other Capital Market related Services yet, so no per-company table of issues managed, fee income or investment gains for five quarters can be shown; the fact file's kpis hold no rows for this family"
+  }
+ },
+ "standard": 2
+}
