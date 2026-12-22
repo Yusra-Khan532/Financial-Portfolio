@@ -15,7 +15,7 @@ import signal as sigmod
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
-from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional
+from typing import Any, Awaitable, Callable, Dict, List, Mapping, Optional, Tuple
 
 from .deploy_gate import LONG_CLASSES, draining, hold_reason, read_hold, yields_to_move
 from .due import DEGRADED_RETRY_MIN, HELD_RETRY_MIN, YIELD_RETRY_MIN, Ctx, JobState, Verdict, continues_after_hours, evaluate, retry_delay_min, sla_status
@@ -73,6 +73,12 @@ IDLE_KEY = "jobs:idle-free"
 STARVE_GRACE_H = 3.0
 # for #881 (21 Dec 2026): a starved job due this long that does not fit takes the run-alone turn itself (supervisor._blocker), so no job waits for ever
 STARVED_WAIT_S = 3600
+# 22 Dec 2026 (for #899, the coordinator: listing, a 6-hour promise, 6.8 hours late at 02:10 UTC, waited behind finedge-capture's run-alone turn):
+# a job past a MARKET-FACING promise (kind active or session, or hours under MARKET_PROMISE_H) goes before a due_by job (finedge-capture, overdue
+# whenever due until FinEdge ends), which takes its turn right after. A due_by job passed over for DUE_BY_PASSED_MAX_S in a row takes the next
+# turn whatever is late, so it can never be starved (Supervisor._market_late, _due_by_passed).
+MARKET_PROMISE_H = 12.0
+DUE_BY_PASSED_MAX_S = 2 * 3600
 # 22 Dec 2026 (for #899, the coordinator from A13's 13:46Z reading: company-mix had never run after 5 hours, each time behind another run-alone job):
 # in active hours a job past an active promise and the held run-alone claim were ordered before every starved job, and on this host results,
 # market-mood and calendars are late again every cycle, so a starved light job had no bound. A starved job waiting longer than its own rhythm plus
@@ -169,6 +175,8 @@ class Plan:
     alone_info: Optional[Dict[str, Any]] = None        # the run-alone turn's numbers for the status page (22 Dec 2026, for #899)
     starved: List[str] = field(default_factory=list)   # due jobs past their own rhythm plus STARVE_GRACE_H, longest wait first (a fair turn)
     first: Optional[str] = None            # the job that has the long-job lane to itself now (Job.first_in: the sector job on weekend nights)
+    demoted: List[str] = field(default_factory=list)     # due_by jobs that go after the market-facing late jobs this tick (MARKET_PROMISE_H)
+    due_by_first: List[str] = field(default_factory=list)  # due_by jobs passed over for DUE_BY_PASSED_MAX_S: they take the next turn
     idle: List[str] = field(default_factory=list)        # running jobs with a progress key that sent nothing for IDLE_YIELD_S (_idle_running)
     late_due: List[str] = field(default_factory=list)   # due jobs past their promise, not running (they come before a run-alone turn, #881)
     deadline: List[str] = field(default_factory=list)   # due jobs inside their own start hours with a hard end (the sector build, #898)
@@ -225,6 +233,7 @@ class Supervisor:
         self._between: set = set()
         self._alone_info: Optional[Dict[str, Any]] = None   # the last decision's run-alone turn (Plan.alone_info), published in the heartbeat
         self._last_busy: float = clock.now().timestamp()   # task #881: a start counts as busy, so the steady wait begins after it
+        self._due_by_passed: Dict[str, float] = {}  # due_by job -> since when it has been passed over for a market-facing late job, unbroken
         self._alone_claim: Optional[str] = None     # the job waiting to run alone: it is looked at first, so frequent jobs cannot keep it out
         self._draining = False                      # the last deploy flag read was a draining (or deploying) one
 
@@ -358,7 +367,7 @@ class Supervisor:
                 if name != job.name and self.jobs[name].group == job.group:
                     return f"waiting for {name} (one {job.group} job at a time)"
         overdue = self.no_promise_overdue(job, plan.states.get(job.name), now) is not None and not market_open(now)   # #899; never in market hours
-        late = self._late_memory_wait(plan, now) if yields_to_move(job) and not overdue else None
+        late = self._late_memory_wait(plan, now) if yields_to_move(job) and (not overdue or job.name in plan.demoted) else None
         if late:
             # 12 Dec 2026: after the move, finedge-capture (no time promise, about 180 MB) slipped into the memory sectors (44 hours late, needs
             # about 550 MB) was waiting for, and sectors waited for its whole run. A late job with a promise gets the memory first.
@@ -720,11 +729,20 @@ class Supervisor:
         # nothing changes.
         deadline = {n for n, j in self.jobs.items() if verdicts[n].due and n not in self.running and self._in_deadline_hours(j, now)}
         plan.deadline = sorted(deadline)
-        starved_first = {n for n, w in starved.items() if w >= self.period_min(self.jobs[n]) / 60 + STARVE_GRACE_H + STARVED_FIRST_EXTRA_H}
+        market_late = {n for n in plan.late_due if self._market_facing(self.jobs[n])}
+        plan.demoted, plan.due_by_first = self._demote_due_by(starved, market_late, now)
+        demoted, first = set(plan.demoted), set(plan.due_by_first)
+        # while a due_by job is demoted: the market-facing late jobs first, then it, then the rest by the usual order. One passed over for
+        # DUE_BY_PASSED_MAX_S goes before them all (a run-alone claim included), so it is never starved. Otherwise nothing changes.
+        rank = ((lambda n: 0 if n in first else 1 if n in market_late else 2 if n in demoted else 3) if demoted or first else (lambda n: 0))
+        # a due_by job keeps its own bound (DUE_BY_PASSED_MAX_S) and stays after the market-facing late jobs (#2155)
+        starved_first = {n for n, w in starved.items() if w >= self.period_min(self.jobs[n]) / 60 + STARVE_GRACE_H + STARVED_FIRST_EXTRA_H
+                         and not self.jobs[n].due_by}
         if claim and starved_first and claim not in starved_first:
             claim = None              # the claim goes back to the queue behind a job starved past the bound (STARVED_FIRST_EXTRA_H)
-        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in deadline, j.name not in starved_first,
-                                                     j.name not in active_late, j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
+        # a due_by job passed over for DUE_BY_PASSED_MAX_S takes the next turn whatever is late or starved (#2155: never starved itself)
+        for job in sorted(self.order, key=lambda j: (j.name != plan.first, j.name not in live, j.name not in deadline, j.name not in first,
+                                                     j.name not in starved_first, j.name not in active_late, rank(j.name), j.name != claim, j.name not in starved, -starved.get(j.name, 0.0),
                                                      j.name not in late_light, last[j.name], j.name in yields, j.priority_at(now),
                                                      self._due_since.get(j.name, 0.0), j.name)):
             if not verdicts[job.name].due:
@@ -742,6 +760,32 @@ class Supervisor:
         if prev and self._alone_info and prev.get("job") == self._alone_info.get("job"):
             self._alone_info["since"] = prev.get("since")          # the turn's start, not this tick's
         return plan
+
+    @staticmethod
+    def _market_facing(job: Job) -> bool:
+        """A promise members see the day by: kind active or session, or hours under MARKET_PROMISE_H for a job that owns a dataset (listing:
+        quotes and the ticker). Not the world jobs (1 to 3-hour promises, late most of the time on this host: they would hold the capture back
+        nearly always) nor internal jobs that own no dataset (offload-dispatch, filing-lines). Pure: tested."""
+        if job.sla.kind in ("active", "session"):
+            return True
+        return (job.sla.kind == "hours" and 0 < job.sla.hours < MARKET_PROMISE_H and bool(job.owns) and not job.name.startswith("world-"))
+
+    def _demote_due_by(self, starved: Dict[str, float], market_late: set, now: datetime) -> Tuple[List[str], List[str]]:
+        """(the due_by jobs, starved because overdue, that go after the market-facing late jobs this tick; those passed over for more than
+        DUE_BY_PASSED_MAX_S in a row, which take the next turn). The count starts again once a job is not passed over (it ran, or nothing
+        market-facing is late)."""
+        out: List[str] = []
+        first: List[str] = []
+        for n in list(starved):
+            j = self.jobs[n]
+            if not j.due_by or not market_late:
+                self._due_by_passed.pop(n, None)
+                continue
+            since = self._due_by_passed.setdefault(n, now.timestamp())
+            (out if now.timestamp() - since <= DUE_BY_PASSED_MAX_S else first).append(n)
+        for n in [k for k in self._due_by_passed if k not in starved]:
+            self._due_by_passed.pop(n, None)          # it ran (or is no longer due): the next wait counts from nothing
+        return out, first
 
     async def _load_idle(self, now: datetime) -> None:
         """Once after a start: the idle readings of the last IDLE_WINDOW_S kept in Redis (IDLE_KEY), before this run's own. Any failure (no Redis,
