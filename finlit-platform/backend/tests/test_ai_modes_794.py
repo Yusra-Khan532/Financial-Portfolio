@@ -38,8 +38,8 @@ def test_the_ai_hosts_and_only_them():
 
 
 def test_modes_the_global_switch_forces_local_and_off_stays_off():
-    assert ai_modes.mode_of("ask") == "outside" and ai_modes.outside("rerank")          # nothing set: today's behaviour
-    ai_modes._state.update(modes={"rerank": "local", "doc_kpis": "off"}, loaded=True)
+    assert ai_modes.mode_of("ask") == "local" and not ai_modes.outside("rerank")        # nothing read yet: off (the owner, 22 Dec 2026; it was on)
+    ai_modes._state.update(outside=True, modes={"rerank": "local", "doc_kpis": "off"}, loaded=True)      # the switch read as on
     assert ai_modes.mode_of("rerank") == "local" and ai_modes.mode_of("doc_kpis") == "off" and ai_modes.outside("ask")
     ai_modes._state.update(outside=False)
     assert [ai_modes.mode_of(f) for f in ("ask", "rerank", "doc_kpis")] == ["local", "local", "off"]
@@ -166,6 +166,8 @@ async def test_the_console_sets_a_mode_and_the_global_switch_and_the_chat_follow
 async def test_the_drill_runs_with_outside_ai_off_and_compares_correctness(app):
     from test_auth import make_admin
     await make_admin(app, "drill794@example.com")
+    await ai_modes.load(app.state.store.pool, force=True)          # this process reads the switch: on in the shared test database
+    assert ai_modes.mode_of("ask") == "outside"
     res = await drill.run(make_settings(anthropic_api_key="sk-x"), app.state.store, n=4, gap=0.0)
     assert res["asked"] == 4 and res["byRung"].get("none", 0) == 0 and res["outsideCallsRefused"] == 0
     assert res["correct"]["overlap"] == 0 and res["correct"]["localAll"] is not None

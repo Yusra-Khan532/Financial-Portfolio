@@ -91,7 +91,8 @@ async def _row(st, symbol):
 async def _clean(st):
     async with st.pool.acquire() as conn:
         await conn.execute("DELETE FROM seo_facts WHERE symbol LIKE 'ZZI%'")
-        await conn.execute("DELETE FROM indexnow_sent WHERE path LIKE '/stocks/ZZI%' OR path LIKE '/zzi-%'")
+        await conn.execute("DELETE FROM indexnow_sent")   # all of it: the first call depends on whether anything was ever accepted
+    await st.redis.delete(indexnow.REFUSED_KEY)
 
 
 def _with_price(price):
@@ -143,18 +144,20 @@ async def test_changed_at_moves_only_when_the_company_s_own_figures_change(store
 class FakeWeb:
     """The site itself (its key file and sitemap) and the IndexNow endpoint, as one httpx transport."""
 
-    def __init__(self, paths, status=200, key=None):
+    def __init__(self, paths, status=200, key=None, answer=None, key_headers=None):
         self.paths, self.status, self.key, self.posts, self.gets = list(paths), status, key, [], []
+        self.answer, self.key_headers, self.raw = answer, key_headers or {}, []
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         url = str(request.url)
         if request.method == "POST":
             assert url == indexnow.ENDPOINT
+            self.raw.append(request)
             self.posts.append(json.loads(request.content))
-            return httpx.Response(self.status)
+            return httpx.Response(self.status, text=self.answer or "")
         self.gets.append(url)
         if url.endswith(".txt"):
-            return httpx.Response(200, text=self.key or indexnow.key(SECRET))
+            return httpx.Response(200, text=self.key or indexnow.key(SECRET), headers=self.key_headers)
         if url == f"{SITE}/sitemap.xml":
             locs = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in self.paths) + "<url><loc>https://elsewhere.test/zzi-x</loc></url>"
             return httpx.Response(200, text=f'<?xml version="1.0"?><urlset>{locs}</urlset>')
@@ -180,9 +183,12 @@ async def test_the_job_sends_everything_once_then_only_new_and_changed_addresses
         web = FakeWeb(paths)
         async with web.client() as c:
             out = await indexnow.run(store, PROD, client=c)
-        assert out["listed"] == 4 and out["due"] == 4 and out["sent"] == 4 and web.sent() == paths   # the first run: the whole sitemap, own host only
+        assert out["listed"] == 4 and out["due"] == 4 and out["sent"] == 4 and out["left"] == 0 and web.sent() == paths   # own host only
+        assert [len(p["urlList"]) for p in web.posts] == [1, 3]                      # the first address alone, the rest once it was accepted
         body = web.posts[0]
-        assert body["host"] == "example-site.test" and body["key"] == indexnow.key(SECRET) and body["keyLocation"] == f"{SITE}/{body['key']}.txt"
+        assert body["host"] == "example-site.test" and body["key"] == indexnow.key(SECRET)
+        assert set(body) == {"host", "key", "urlList"}                               # the key file is at the root: no keyLocation
+        assert web.raw[0].headers["content-type"] == "application/json; charset=utf-8"
 
         web = FakeWeb(paths)
         async with web.client() as c:
@@ -204,7 +210,7 @@ async def test_the_job_sends_everything_once_then_only_new_and_changed_addresses
 
 
 @pg
-@pytest.mark.parametrize("status", [403, 422, 429, 500])
+@pytest.mark.parametrize("status", [301, 400, 422, 429, 500])
 async def test_a_refused_call_marks_nothing_so_the_next_run_sends_it_again(store, status):  # noqa: F811
     await _clean(store)
     try:
@@ -212,9 +218,11 @@ async def test_a_refused_call_marks_nothing_so_the_next_run_sends_it_again(store
         async with web.client() as c:
             with pytest.raises(RuntimeError, match=str(status)):
                 await indexnow.run(store, PROD, client=c)
-        web = FakeWeb(["/zzi-a", "/zzi-b"], status=202)                          # 202: received, the key is still being checked
+        web = FakeWeb(["/zzi-a", "/zzi-b"], status=202)                          # 202: received, the key is still being checked: the rest waits
         async with web.client() as c:
-            assert (await indexnow.run(store, PROD, client=c))["sent"] == 2 and web.sent() == ["/zzi-a", "/zzi-b"]
+            out = await indexnow.run(store, PROD, client=c)
+            assert out["sent"] == 1 and out["left"] == 1 and "still checking" in out["note"] and web.sent() == ["/zzi-a"]
+            assert (await indexnow.run(store, PROD, client=c))["sent"] == 1 and web.sent() == ["/zzi-a", "/zzi-b"]
     finally:
         await _clean(store)
 
@@ -249,37 +257,112 @@ async def test_outside_production_nothing_is_fetched_or_sent(settings):
     assert web.gets == [] and web.posts == []
 
 
-async def test_more_than_ten_thousand_addresses_go_in_calls_of_at_most_ten_thousand(monkeypatch):
-    sent, marked = [], []
+@pg
+async def test_a_403_before_anything_was_accepted_waits_two_days_with_indexnow_s_own_words_then_fails(store):  # noqa: F811
+    k = indexnow.key(SECRET)
+    answer = json.dumps({"errorCode": "SomeCode", "message": f"The key {k.upper()} is\nnot verified. " + "x" * 400, "details": None})
+    await _clean(store)
+    try:
+        web = FakeWeb(["/zzi-a", "/", "/zzi-b"], status=403, answer=answer)
+        async with web.client() as c:
+            out = await indexnow.run(store, PROD, client=c)
+            assert web.sent() == ["/"] and out["sent"] == 0 and out["left"] == 3                       # the home page only, and nothing is marked
+            why = out["waiting"]
+            assert "IndexNow answered 403 for 1 address (0 sent before it): SomeCode: The key <key> is not verified." in why
+            assert k not in why.lower() and len(why) < 520
+            since = await store.redis.get(indexnow.REFUSED_KEY)
+            assert "waiting" in await indexnow.run(store, PROD, client=c)
+            assert await store.redis.get(indexnow.REFUSED_KEY) == since                                # the count runs from the first refusal
+            await store.redis.set(indexnow.REFUSED_KEY, str(float(since) - 49 * 3600))
+            with pytest.raises(RuntimeError, match="403.*SomeCode"):
+                await indexnow.run(store, PROD, client=c)
+        web = FakeWeb(["/zzi-a", "/", "/zzi-b"])
+        async with web.client() as c:
+            assert (await indexnow.run(store, PROD, client=c))["sent"] == 3 and web.sent() == ["/", "/zzi-a", "/zzi-b"]
+        assert await store.redis.get(indexnow.REFUSED_KEY) is None
+        web = FakeWeb(["/", "/zzi-new"], status=403)                             # refused after calls were accepted: a real failure at once
+        async with web.client() as c:
+            with pytest.raises(RuntimeError, match="403"):
+                await indexnow.run(store, PROD, client=c)
+    finally:
+        await _clean(store)
 
-    class Conn:
-        async def fetchval(self, q):
-            return "2026-12-13T00:00:00+00:00"
 
-        async def fetch(self, q):
-            return []
+@pg
+async def test_the_backlog_goes_out_a_few_at_a_time_changed_companies_first(store, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(indexnow, "NEVER_SENT_A_RUN", 3)
+    monkeypatch.setattr(indexnow, "MAX_URLS", 2)
+    await _clean(store)
+    paths = ["/", "/zzi-1", "/zzi-2", "/zzi-3", "/stocks/ZZIONE", "/stocks/ZZITWO"]
+    try:
+        for sym in ("ZZIONE", "ZZITWO"):
+            assert await seofacts.keep(store, sym, "consolidated", sections())
+        assert await seofacts.keep(store, "ZZITWO", "consolidated", _with_quarter("Dec 2026"))
+        web = FakeWeb(paths)
+        async with web.client() as c:
+            out = await indexnow.run(store, PROD, client=c)
+            assert [p["urlList"][0].removeprefix(SITE) for p in web.posts][:2] == ["/", "/stocks/ZZITWO"]
+            assert max(len(p["urlList"]) for p in web.posts) == 2 and out["left"] == 6 - out["sent"] and 3 <= out["sent"] <= 4
+            for _ in range(3):
+                out = await indexnow.run(store, PROD, client=c)
+        assert out["due"] == 0 and sorted(web.sent()) == sorted(paths)           # everything once, nothing twice
+    finally:
+        await _clean(store)
 
-        async def executemany(self, q, rows):
-            marked.extend(p for p, _ in rows)
 
-    class Acq:
-        async def __aenter__(self):
-            return Conn()
-
-        async def __aexit__(self, *a):
-            return False
-
-    async def submit(client, base, k, paths):
-        sent.append(len(paths))
-        return 200
-
-    monkeypatch.setattr(indexnow, "submit", submit)
-    paths = [f"/zzi-{i}" for i in range(11_027)]
-    web = FakeWeb(paths)
-    store = SimpleNamespace(pool=SimpleNamespace(acquire=lambda: Acq()))
+async def test_addresses_are_escaped_as_the_protocol_asks_and_ampersands_stay():
+    web = FakeWeb([])
     async with web.client() as c:
-        out = await indexnow.run(store, PROD, client=c)
-    assert sent == [10_000, 1_027] and out["sent"] == 11_027 and marked == paths
+        await indexnow.submit(c, SITE, "k" * 32, ["/stocks/M&M", "/a b", "/q?x=1&y=%20z", "/caf\u00e9"])
+    assert web.posts[0]["urlList"] == [f"{SITE}/stocks/M&M", f"{SITE}/a%20b", f"{SITE}/q?x=1&y=%20z", f"{SITE}/caf%C3%A9"]
+
+
+def test_an_answer_without_json_is_kept_too_and_never_the_key():
+    k = indexnow.key(SECRET)
+    assert indexnow.said(httpx.Response(403, text=f"<b>no {k}</b>"), k) == "<b>no <key></b>"
+    assert indexnow.said(httpx.Response(403, text="[1]"), k) == "[1]" and indexnow.said(httpx.Response(403), k) == "no text"
+    assert len(indexnow.said(httpx.Response(500, text="y" * 9000), k)) == 300
+
+
+async def test_a_key_file_with_noindex_stops_the_job_before_any_call():
+    web = FakeWeb(["/zzi-a"], key_headers={"X-Robots-Tag": "noindex, nofollow"})
+    async with web.client() as c:
+        with pytest.raises(RuntimeError, match="noindex"):
+            await indexnow.run(SimpleNamespace(pool=None), PROD, client=c)
+    assert web.posts == []
+
+
+@pg
+async def test_waiting_for_the_key_is_shown_as_degraded_with_its_reason_not_as_a_broken_job(store, monkeypatch, capsys):  # noqa: F811
+    from finlit import worker
+    from finlit.jobs.reasons import PARTIAL_EXIT
+
+    async def close():
+        pass
+
+    async def connect(*a, **kw):
+        return store
+
+    async def run(st, settings):
+        return result
+
+    monkeypatch.setattr(store, "close", close)   # the fixture closes it
+    monkeypatch.setattr(worker.Store, "connect", connect)
+    monkeypatch.setattr(indexnow, "run", run)
+    result = {"waiting": "IndexNow answered 403 for 1 address: SomeCode"}
+    assert await worker.main(["indexnow"], settings=make_settings()) == PARTIAL_EXIT and capsys.readouterr().out.strip().endswith("SomeCode")
+    from finlit.jobs.status import short
+    from finlit.jobs.reasons import explain
+    from finlit.mf import _meta
+    async with store.pool.acquire() as conn:
+        kept = await _meta(conn, "run:indexnow")
+    assert kept["status"] == "partial" and short(explain(kept)) == "IndexNow answered 403 for 1 address: SomeCode"   # what /api/jobs/status shows
+    result = {"sent": 3, "left": 9}
+    assert await worker.main(["indexnow"], settings=make_settings()) == 0
+    async with store.pool.acquire() as conn:
+        kept = await _meta(conn, "run:indexnow")
+        await conn.execute("DELETE FROM mf_meta WHERE key = 'run:indexnow'")
+    assert (kept["status"], kept["error"], kept["sent"], kept["left"]) == ("ok", None, 3, 9)
 
 
 @pg
@@ -291,4 +374,7 @@ async def test_the_app_serves_the_key_file_before_the_website_s_catch_all(store,
     k = indexnow.key(settings.secret_key)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
         r = await c.get(f"/{k}.txt")
-    assert r.status_code == 200 and r.text == k
+        h = await c.head(f"/{k}.txt")
+        bot = await c.get(f"/{k}.txt", headers={"User-Agent": "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)"})
+    assert r.status_code == 200 and r.text == k and h.status_code == 200 and bot.status_code == 200 and bot.text == k
+    assert all("x-robots-tag" not in x.headers and x.headers["content-type"].startswith("text/plain") for x in (r, h, bot))

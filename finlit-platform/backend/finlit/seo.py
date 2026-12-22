@@ -532,7 +532,8 @@ def web_page(base: str, p: str) -> Dict[str, Any]:
             "isPartOf": {"@type": "WebSite", "name": BRAND, "url": base + "/"}, "publisher": {"@type": "Organization", "name": SITE_NAME, "url": base + "/"}}
 
 
-def render_static(base: str, path: str) -> Rendered:
+def render_static(base: str, path: str, listed: str = "") -> Rendered:
+    """`listed`: a hub's own list as HTML (task #921, seo_lists.of), after the page's own words and before the site's shared links."""
     p = clean(path)
     if p == "blog":
         return render_blog_home(base)
@@ -547,7 +548,7 @@ def render_static(base: str, path: str) -> Rendered:
     if own is None:
         return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras + [SITE_NOTE], NAV, p), "index", pg.title)   # the note: task #687
     lead, used = seo_pages.lead_html(own)
-    return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p, lead=lead + f"<p>{_e(SITE_NOTE)}</p>", lead_links=used), "index", pg.title)
+    return Rendered(200, _head(base, p, pg.title, pg.description, True, ld), _body(pg.h1, paras, NAV, p, lead=lead + listed + f"<p>{_e(SITE_NOTE)}</p>", lead_links=used), "index", pg.title)
 
 
 def render_private(base: str, path: str) -> Rendered:
@@ -1491,7 +1492,7 @@ def render_data_story(base: str, story: Any, fig: Dict[str, Any], read_on: date)
     lead += "<h2>Method</h2>" + "".join(f"<p>{_e(x)}</p>" for x in t["method"])
     lead += "<h2>Sources</h2><ol>" + "".join(f'<li><a href="{_e(x["url"])}" rel="noopener" target="_blank">{_e(x["title"])}</a></li>' for x in t["sources"]) + "</ol>"
     lead += ("<h2>Download and reuse</h2>"
-             f'<p><a href="/api/data-stories/{_e(story.slug)}.csv">Download the table as CSV</a> · <a href="/{_e(path)}.md">Read this page as Markdown</a> · '
+             f'<p><a href="/api/data-stories/{_e(story.slug)}.csv" rel="nofollow">Download the table as CSV</a> · <a href="/{_e(path)}.md">Read this page as Markdown</a> · '
              f'<a href="/{DATA_STORIES}">All FinLit data stories</a></p>'
              "<p>Free to quote with a link to this page, citing FinLit Ventures and the date the figures were read.</p>"
              "<p>Terms used: " + ", ".join(f'<a href="/glossary/{tid}">{_e(name)}</a>' for tid, name in DATA_TERMS) + ".</p>"
@@ -1854,7 +1855,7 @@ def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
         own += "<p>Offer documents: " + ", ".join(f'<a href="{_e(u)}" rel="nofollow noopener">{_e(lbl)}</a>' for lbl, u in docs) + ".</p>"
     sym = r.get("symbol")
     if r.get("companyPage") and sym:
-        u = f"/stocks/{quote(str(sym), safe='')}"
+        u = f"/stocks/{quote(str(sym), safe='&')}"      # M&M: the "&" as the company's own address, the sitemap and the other links write it
         own += f'<p>FinLit\'s company report on it: <a href="{_e(u)}">{_e(r.get("name") or sym)}</a>, from its filings.</p>'
         used.append(u)
     board = "sme-ipo" if str(r.get("board") or "").lower() == "sme" else "mainboard-ipo"
@@ -2159,11 +2160,11 @@ def render_paths_hub(base: str) -> Rendered:
         lead += (f'<li><a href="/learn/paths/{_e(x["slug"])}">{_e(x["title"])}</a>: {_e(x["short"])} {len(steps)} steps, starting with '
                  + ", ".join(_e(n) for n, _, _, _ in steps[:3]) + ".</li>")
     lead += f'</ol><p>{_e(hub.get("line", ""))}</p><p><a href="/glossary">All glossary terms, A to Z</a></p><p>{_e(PATHS_NOTE)}</p>'
-    ld = [_crumbs(base, [("Learn", "/learn"), ("Learning paths", "/learn/paths")]),
+    ld = [_crumbs(base, [("Learn", "/learn"), ("Learning paths", "/learn/paths")]), web_page(base, "learn/paths"),     # task #913's WebPage data, as every fixed page
           {"@context": "https://schema.org", "@type": "ItemList", "name": "FinLit learning paths", "url": f"{base}/learn/paths",
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["title"], "url": f"{base}/learn/paths/{x['slug']}"} for i, x in enumerate(paths)]}]
     return Rendered(200, _head(base, "learn/paths", pg.title, pg.description, True, ld),
-                    _body(pg.h1, [hub.get("intro", pg.intro)], NAV, "learn/paths", lead=lead,
+                    _body(pg.h1, [hub.get("intro", pg.intro), pg.description], NAV, "learn/paths", lead=lead,
                           lead_links=tuple(f"/learn/paths/{x['slug']}" for x in paths) + ("/glossary",)), "index", pg.title)
 
 
@@ -2348,12 +2349,27 @@ def sitemap_set(base: str, rows: List[Tuple[str, str, Optional[date]]]) -> Dict[
     return out
 
 
+# What the crawler pages keep in this process, oldest first. Task #920: past PAGE_LIMIT the entries whose time is over go first, then the oldest,
+# down to nine tenths of it. Before, everything went at once, so one crawl of the 5,849 companies kept emptying it, the company list with it.
+# PINNED entries (the one company list) are never dropped to make room and do not count; like every entry, they still end with their own time.
+PAGE_LIMIT = 4000
+PINNED = ("dir:all",)
 _cache: Dict[str, Tuple[float, Optional[Tuple[str, Optional[str]]]]] = {}
 
 
+def _make_room() -> None:
+    now, keep = time.monotonic(), PAGE_LIMIT * 9 // 10
+    for k in [k for k, (until, _) in _cache.items() if until <= now]:
+        del _cache[k]
+    loose = [k for k in _cache if k not in PINNED]
+    for k in loose[:max(0, len(loose) - keep)]:
+        del _cache[k]
+
+
 def remember(symbol: str, value: Optional[Tuple[str, Optional[str]]], ttl: float = 600.0) -> None:
-    if len(_cache) > 4000:
-        _cache.clear()
+    _cache.pop(symbol, None)        # kept again: it moves to the young end
+    if symbol not in PINNED and len(_cache) - sum(k in _cache for k in PINNED) >= PAGE_LIMIT:
+        _make_room()
     _cache[symbol] = (time.monotonic() + ttl, value)
 
 
