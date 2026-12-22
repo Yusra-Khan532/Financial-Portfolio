@@ -120,20 +120,45 @@ def _ultra():
     return json.loads(json.dumps(BATCH["ULTRACEMCO"]))
 
 
-def test_capex_above_revenue_or_far_above_the_investing_outflow_is_withheld_with_its_reason():
-    # A3-odd's dry run, 21 Dec 2026: HEROMOTOCO FY26 capex 53,684.5 against revenue 47,411 and investing 4,477.8; MPHASIS 8,801.3 against 210.7
-    f = _ultra()
-    cf = f["yearly"]["cf"]["rows"]
-    cf["capex"][-1] = -(f["yearly"]["pl"]["rows"]["revenue"][-1] + 1000)
-    cf["capex"][-2], cf["investing"][-2] = -0.6 * f["yearly"]["pl"]["rows"]["revenue"][-2], -210.7     # MPHASIS-like: 60% of revenue, 42x the outflow
-    cf["capex"][-3], cf["investing"][-3] = -5613.4, -2257.0                                             # UltraTech FY22-like: real, kept
+CASES = json.loads((Path(__file__).parent / "fixtures" / "facts_statements" / "capex_cases.json").read_text(encoding="utf-8"))["items"]
+FAULTY = {("HEROMOTOCO", "FY26"), ("MPHASIS", "FY26"), ("BERGEPAINT", "FY26"), ("ZFCVINDIA", "FY22"), ("ZFCVINDIA", "FY24"), ("OIL", "FY26"),
+          ("SONACOMS", "FY22")} | {("SUMICHEM", y) for y in ("FY22", "FY23", "FY24", "FY25", "FY26")}
+GOOD = {"RELIANCE": None, "IOC": None, "CUMMINSIND": None, "ULTRACEMCO": "FY22"}           # None: every year
+
+
+def _withheld_capex(sym):
+    st = DRF.statements_of(CASES[sym], lender=False)
+    return {w["year"]: w["reason"] for w in st.get("withheld", []) if w["row"] == "capex"}, st
+
+
+def test_the_capex_plausibility_rule_withholds_every_known_fault_with_its_reason():
+    # A3-odd's rule, adopted 22 Dec 2026: capex above year-end fixed assets + CWIP, or above revenue, or 0 beside a real investing outflow
+    for sym, year in sorted(FAULTY):
+        why, st = _withheld_capex(sym)
+        assert year in why, (sym, year)
+        i = st["cash_flow"]["years"].index(year)
+        assert st["cash_flow"]["rows"]["capex"][i] is None and st["cash_flow"]["rows"]["free_cash_flow"][i] is None
+        assert st["worked_out"]["capex_to_revenue_pct"][i] is None
+    assert "fixed assets plus capital work in progress" in _withheld_capex("BERGEPAINT")[0]["FY26"]
+    assert "not stated, never zero" in _withheld_capex("SONACOMS")[0]["FY22"] and "not stated, never zero" in _withheld_capex("OIL")[0]["FY26"]
+
+
+def test_the_capex_plausibility_rule_keeps_the_known_good_companies():
+    for sym, year in GOOD.items():
+        why, _ = _withheld_capex(sym)
+        assert (year not in why) if year else why == {}, (sym, why)
+
+
+def test_without_fixed_assets_only_the_revenue_and_zero_tests_apply_and_the_reason_says_so():
+    f = json.loads(json.dumps(CASES["BERGEPAINT"]))
+    del f["yearly"]["bs"]["rows"]["fixed_assets"]
     st = DRF.statements_of(f, lender=False)
-    assert st["cash_flow"]["rows"]["capex"][-1] is None and st["cash_flow"]["rows"]["free_cash_flow"][-1] is None
-    assert st["cash_flow"]["rows"]["capex"][-2] is None and st["worked_out"]["capex_to_revenue_pct"][-2:] == [None, None]
-    why = {(w["row"], w["year"]): w["reason"] for w in st["withheld"]}
-    assert "above the year's revenue" in why[("capex", "FY26")] and "net investing outflow" in why[("capex", "FY25")]
-    assert ("free_cash_flow", "FY26") in why
-    assert st["cash_flow"]["rows"]["capex"][-3] == -5613.4                                           # capex above a NET outflow alone is real
+    caps = {w["year"]: w["reason"] for w in st.get("withheld", []) if w["row"] == "capex"}
+    assert "FY26" not in caps                     # without fixed assets the asset test cannot run: FY26 (47% of revenue, below it) passes
+    f["yearly"]["cf"]["rows"]["capex"][-1] = -(f["yearly"]["pl"]["rows"]["revenue"][-1] + 1)
+    st = DRF.statements_of(f, lender=False)
+    caps = {w["year"]: w["reason"] for w in st.get("withheld", []) if w["row"] == "capex"}
+    assert "larger than the year's revenue" in caps["FY26"] and "fixed assets not stored" in caps["FY26"]
 
 
 def test_capex_stored_as_zero_beside_a_large_investing_outflow_is_not_stated_never_zero():
