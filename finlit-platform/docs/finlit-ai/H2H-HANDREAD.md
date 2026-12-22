@@ -145,10 +145,11 @@ never "states" for "statements"); measures written in capitals (P/E, GDP, FIIs, 
 are one word ("foreign institutions" = FII, "foreign exchange" = forex, "crude oil" = crude); a few word forms are joined (grew/growth/grow,
 highest/high, yielded/yield, taxed/tax, Treasuries/Treasury).
 
-The 3 finance answers still refused share no word with their question ("How is the stock market doing today?" answered "The Nifty 50 closed
+The 3 finance answers once refused shared no word with their question ("How is the stock market doing today?" answered "The Nifty 50 closed
 at ..."; "the value of the Indian stock market" answered "Listed Indian companies are worth ..."; "Maruti Suzuki's market share in cars"
-answered "sold 41.2% of India's passenger vehicles"): a word test cannot see them without a list of synonyms, and they are named in the test so
-any change shows. On the 41 hand reads the guard hides none of the 7 good answers and shows 2 of 26 weak ones (M6-25, M6-29: their words are truly asked).
+answered "sold 41.2% of India's passenger vehicles"). The market's own names are now joined (the follow-up to #2270, after the freeze): a
+line on the Nifty or the Sensex is on "the market", worth is value, a market cap is a company's value, passenger vehicles are cars. Finance
+refused: 0 of 200 and 0 of 50 held out; off-topic shown still 0 of 207 and 0 of 50; real answers hidden still 0 of 60. On the 41 hand reads the guard hides none of the 7 good answers and shows 2 of 26 weak ones (M6-25, M6-29: their words are truly asked).
 
 ## Known limits
 
