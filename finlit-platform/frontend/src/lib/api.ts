@@ -49,7 +49,7 @@ export type PillarInput = { key: string; label: string; value: number | null; sc
 export type Ratios = {
   meta: Meta; notes: string[]; latest: Record<string, RatioEntry>;
   groups: { id: string; label: string; pillar: string; keys: string[] }[];
-  history: { periods: string[]; rows: Record<string, Series> };
+  history: { periods: string[]; rows: Record<string, Series>; periodEnds?: (string | null)[] };   // periodEnds: #899, each year's end (absent on older reports)
   valuationHistory: { periods: string[]; rows: Record<"pe" | "pb" | "ps" | "average_price", Series> };
   /** Task #283 PR C: no longer sent (the retired overall score's pillar drawer). */
   score?: { model: string; overall: number | null; band: Band; pillars: (PillarSummary & { inputs: PillarInput[] })[] };
