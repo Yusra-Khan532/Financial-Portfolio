@@ -188,6 +188,12 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
 - **Without a written answer**: no engine key, the Free plan (after the guard and the advice reply, which come first), and the month's questions or
   summaries used up are answered by rungs 3 and 4 with their note first (the plans on Free, `done.upgrade: true`; when they renew otherwise). They
   were a 503, a 403 and a 429. Read as the member, so the plan shows exactly what the website shows them.
+- **Only pieces on the subject** (OWN-AI, 22 Dec 2026; `ladder.relevant`, `docs/finlit-ai/NO-KEY-READINESS.md` W1): rung 3 lists only the
+  FinLit Learn pieces that carry at least half of the question's own words, the rule the drill measures. With none on the subject and nothing
+  else read, rung 4 answers. Measured with every key off: 330 of 549 piece lists held no piece on the question before this. Rung 4 names the
+  question it has no figure for (`ladder.asked_about`). With no model (no key, local mode, a plan without written answers) it never promises
+  "a full written answer in a few minutes" (`HAVE_NARROW`). The facts kept under a withdrawn or timed-out written answer are read without a
+  question, so they keep every piece, as before. Tests: `backend/tests/test_relevance_gate_own.py`.
 - **Redis down**: the per-minute limit (`ask:min`) fails **open** for this limiter only (it failed closed: every question got 429). Safe because the
   month's allowance in Postgres still caps each member's written answers, and the site-wide limits still apply; every other costly path still
   closes. **Postgres down**: the allowance cannot be taken, so the question is answered and owed in Redis (`ask:quota:owed:<kind>:<month>:<user>`),
