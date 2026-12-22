@@ -275,6 +275,15 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
 - `offload-deep-writer.yml` (Actions, the fallback; 355 minutes, under the 6-hour limit) and the model pin in `deep_writer.MODEL` (Qwen3 4B,
   Q4_K_M, revision bc640142, SHA-256 7485fe6f…fdf5); on Kaggle's GPU `OFFLOAD_GPU_LAYERS=-1` puts every layer on the GPU (the Kaggle notebook
   of F6 runs `client deep-writer --runner kaggle`; the team sets it up once, as for F6).
+- **The Kaggle route, set up once by the team** (22 Dec 2026: no notebook existed, so the first shadow run on Sat 26 Dec goes on Actions, about
+  2 reports a run). `world/offload/runners/kaggle_notebook.py` runs the deep writer since this change: with `OFFLOAD_TASK=deep-writer` it checks
+  out the backend's `finlit` and `scripts` (as the Actions workflow), installs the model runner, built for CUDA when a GPU is present, and puts
+  every layer on the GPU (`OFFLOAD_GPU_LAYERS=-1`). Steps on kaggle.com: (1) a new notebook, one code cell with the file's text; (2) Settings >
+  Accelerator: a GPU (T4 or P100); Settings > Internet: on; (3) Add-ons > Secrets: `OFFLOAD_SECRET` (the owner enters it; the same value as the
+  server's `/opt/finlit/.env.aws` and the repository's Actions secret; never in chat or in the repository) and `OFFLOAD_TASK` = `deep-writer`;
+  (4) Run all, after the server's Saturday 23:00 IST export (the notebook takes that week's export; a run before it is told there is nothing to
+  do). The notebook's output shows counts only. Parallel runs: the contract gives one export and one result per run id (a second post is a
+  duplicate), so three runners side by side would write the same docs; sharding the export is a later change.
 - Hooks for the upgrade layers (UPGRADE-PLAN.md, the coordinator 15:08 UTC): each aspect is its own slot or code block, so a new aspect
   (#871, #872) or a per-company KPI table (#887) arrives as a new section block, not a rewrite; charts, Key highlights and filing-page links
   (#890) attach to the code-filled blocks, and figures carry document and page wherever the fact file gives them (the KPI table already does).
