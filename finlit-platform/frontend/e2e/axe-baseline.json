@@ -4,56 +4,24 @@
   "measured": "2026-12-18",
   "pages": {
     "home": [
-      "aria-allowed-attr",
-      "aria-required-children",
       "label-content-name-mismatch",
       "nested-interactive"
     ],
-    "company": [
-      "label-content-name-mismatch"
-    ],
-    "screener": [
-      "label-content-name-mismatch",
-      "nested-interactive"
-    ],
+    "company": [],
+    "screener": [],
     "fund": [
-      "color-contrast",
-      "label-content-name-mismatch",
       "nested-interactive"
     ],
-    "etf": [
-      "label-content-name-mismatch"
-    ],
-    "glossary-term": [
-      "label-content-name-mismatch"
-    ],
-    "learn": [
-      "label-content-name-mismatch"
-    ],
-    "news-journal": [
-      "label-content-name-mismatch"
-    ],
-    "global-desk": [
-      "label-content-name-mismatch"
-    ],
-    "calculators": [
-      "label-content-name-mismatch"
-    ],
-    "sip-calculator": [
-      "aria-valid-attr-value",
-      "label-content-name-mismatch",
-      "scrollable-region-focusable"
-    ],
-    "plans": [
-      "aria-required-children",
-      "label-content-name-mismatch"
-    ],
-    "about": [
-      "label-content-name-mismatch"
-    ],
-    "contact": [
-      "label-content-name-mismatch"
-    ],
+    "etf": [],
+    "glossary-term": [],
+    "learn": [],
+    "news-journal": [],
+    "global-desk": [],
+    "calculators": [],
+    "sip-calculator": [],
+    "plans": [],
+    "about": [],
+    "contact": [],
     "login": []
   }
 }
