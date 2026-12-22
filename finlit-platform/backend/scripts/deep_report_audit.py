@@ -722,6 +722,7 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
         for sym in (lists.get(key) or {}):
             rules.setdefault(sym, []).append(("days", None))
     present = {s: r for s, r in rules.items() if s in comps}
+    industries = {(c.get("basic_industry") or "").lower() for c in comps.values()} | {(c.get("cls_industry") or "").lower() for c in comps.values()}
     if not present:
         return []
     out: List[str] = []
@@ -734,6 +735,8 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
             for sym, rl in present.items():
                 c = comps[sym]
                 key = " ".join(_short(c.get("name") or sym).split()[:2])
+                if key.lower() in industries:            # "General Insurance" (Corporation of India) is also a group's name
+                    key = _short(c.get("name") or sym)
                 kre = re.compile(r"(?<![\w])" + re.escape(key) + r"(?![\w])", re.I)
                 longer = [_short(o.get("name") or "") for o2, o in comps.items() if o2 != sym and kre.search(_short(o.get("name") or ""))]
 

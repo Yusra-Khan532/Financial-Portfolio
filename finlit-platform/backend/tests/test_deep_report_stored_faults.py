@@ -115,3 +115,11 @@ def test_a_name_inside_another_name_or_word_is_not_the_company():
 
 def test_a_unit_year_of_another_company_in_the_sentence_is_not_this_companys():
     assert not _hits("The thinnest margins were Lotus Chocolate (2.6%) and Godrej Agrovet, whose margin fell to 5.6% in FY22.")
+
+
+def test_a_name_that_is_also_a_groups_name_needs_the_full_name():
+    facts = {"companies": FACTS["companies"] + [{"symbol": "GICRE", "name": "General Insurance Corporation of India", "basic_industry": "General Insurance"}]}
+    lists = dict(LISTS, ttm_de_vs_year=[["GICRE", 2.09, 0.0, "FY26", False]])
+    a = _audit()
+    assert not a.stored_faults(_doc("New India Assurance (General Insurance) wrote premium of ₹12,601 Cr, D/E 2.09 across the group."), facts, lists)
+    assert a.stored_faults(_doc("General Insurance Corporation of India carries debt of 2.09 times equity."), facts, lists)
