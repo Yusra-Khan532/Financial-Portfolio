@@ -22,7 +22,7 @@ jobs:
   # The backend suite (every tests/test_*.py) is split into 4 shards that run at the same time, each with its own database and Redis.
   # The shards are balanced by each file's measured seconds (backend/tests/ci_timings.json, greedy packing; a new file counts as the median file),
   # not by file name. Rerun a shard's exact file list locally: python -m pytest -q $(python scripts/ci_shards.py list --shard N)
-  # The job named "backend" below waits for all shards, so the check name PRs and the deploy gate see is unchanged.
+  # The job named "backend" below turns the run red when the shards did not all pass; the deploy gate reads the run's conclusion, not job names.
   backend-shard:
     name: backend shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
@@ -142,7 +142,10 @@ jobs:
     needs: backend-shard
     # !cancelled(), not always(): an always() job still runs after the run is cancelled, so a cancelled run (a newer push to the PR)
     # stayed "queued" until this job got a runner, and the newer run waited behind it in the PR's concurrency group.
-    if: ${{ !cancelled() }}
+    # Only when the shards did not all pass (22 Dec 2026): when they did, this job is skipped at once, without a runner. Before, it queued for one after
+    # the last test (green main runs: median 11 min, worst 109 min) and held the deploy and main's next run meanwhile. It is not removed, because GitHub
+    # counts skipped shards as a success: without it a run that tested nothing would be green. Guarded by tests/test_ci_backend_job.py.
+    if: ${{ !cancelled() && needs.backend-shard.result != 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: All backend shards passed

@@ -295,7 +295,8 @@ async def test_a_card_answers_without_the_model_and_without_using_a_question(app
     assert done["engine"] == "card" and done["card"] == "define" and done["label"] == cards.LABEL and done["level"] == "brief"
     assert done["pages"][0]["to"] == "/glossary#return-on-equity-roe" and "not investment advice" in done["disclaimer"]
     assert next(d for e, d in ev if e == "meta")["subject"] == {"kind": "concept", "id": "return-on-equity-roe"}
-    assert (await m.get("/api/ask/quota")).json()["used"] == before, "a card uses no question of the month"
+    # task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (it used none)
+    assert done["counted"] is True and (await m.get("/api/ask/quota")).json()["used"] == before + 1
     day = datetime.now(service.IST).date().isoformat()
     served = await app.state.store.redis.hgetall(f"ask:served:{day}")
     got = {(k.decode() if isinstance(k, bytes) else k): int(v) for k, v in served.items()}
