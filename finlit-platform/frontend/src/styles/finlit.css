@@ -102,7 +102,7 @@ body { margin: 0; color: var(--text); background: var(--page-glow), var(--bg); b
 button { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
-[hidden] { display: none !important; }
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }   /* until-found (task #671): shut, but the browser's find-in-page can reach it; :where keeps the rule's weight */
 .label { font-size: var(--fs-12); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
 .eyebrow { font-size: var(--fs-12); font-weight: 600; text-transform: uppercase; letter-spacing: .18em; color: var(--gold); }
 .mono { font-family: var(--mono); }
