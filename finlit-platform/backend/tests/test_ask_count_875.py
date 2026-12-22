@@ -40,6 +40,9 @@ class _Redis:
     async def delete(self, k):
         return 1 if self.d.pop(k, None) is not None else 0
 
+    async def exists(self, k):
+        return 1 if k in self.d else 0
+
     async def set(self, k, v, nx=False, ex=None):
         if nx and k in self.d:
             return None
@@ -61,10 +64,14 @@ async def test_the_marks_a_cut_answer_is_free_once_and_a_question_still_running_
     await repeat.finished(r, "k", received=False, owner=True)          # the first was cut before its end
     assert r.d == {"ask:retry:k": "1"}
     assert await repeat.claim(r, "k") == (True, True)                  # "Ask again": not counted
-    await repeat.finished(r, "k", received=True, owner=True)           # received in full: no mark left
-    assert r.d == {} and await repeat.claim(r, "k") == (False, True)   # asked again later: counted, as a new question
+    await repeat.finished(r, "k", received=True, owner=True)           # received in full: only the one-minute mark of a client's retry
+    assert r.d == {"ask:done:k": "1"} and await repeat.claim(r, "k") == (True, True)     # the same request within the minute: not counted
+    await repeat.finished(r, "k", received=True, owner=True)
+    del r.d["ask:done:k"]                                              # the minute has passed (the mark expires after DONE_SECONDS)
+    assert repeat.DONE_SECONDS == 60 and repeat.RETRY_SECONDS == 600
+    assert await repeat.claim(r, "k") == (False, True)                 # asked again later: counted, as a new question
     await repeat.finished(r, "k", received=True, owner=False)          # a request that did not set the mark never clears it
-    assert r.d == {"ask:inflight:k": "1"}
+    assert r.d == {"ask:inflight:k": "1", "ask:done:k": "1"}
     assert await repeat.claim(_Down(), "k") == (False, False)          # Redis down: counted as before, never an error
     await repeat.finished(_Down(), "k", received=False, owner=True)
 
@@ -196,3 +203,101 @@ async def test_a_facts_only_answer_where_time_ran_out_is_not_counted(app):  # no
     q = (await m.get("/api/ask/quota")).json()
     assert (q["limit"], q["used"], q["left"]) == (60, 0, 60)
     await m.aclose()
+
+
+# ---------------------------------------------------------------- what is counted (the coordinator for the owner, 22 Dec 2026): delivered answers
+# Card, data, quoted and written answers delivered on a plan with questions are counted; refusals, the no-estimates reply, clarifying questions,
+# errors, the links-only fallback, a cut stream's repeat and "ran out of time" are not. Free and the one-area plans keep cards and the data answer
+# uncounted (task #621); a used-up month still answers, with the renew note.
+from finlit.ask import api as ask_api, quota  # noqa: E402
+
+
+async def _used(m):
+    q = (await m.get("/api/ask/quota")).json()
+    return q["used"], q["left"]
+
+
+@pg
+async def test_an_answer_card_is_counted_on_a_plan_with_questions_and_not_on_free(app, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("ASK_CARDS", "on")
+    enable(app, FakeClient([]))
+    g = await signed_in(app, "card875-gold@example.com", plan="gold")
+    r, ev = await ask(g, "What is ROE?")
+    done = ev[-1][1]
+    assert r.status_code == 200 and done["engine"] == "card" and done["counted"] is True
+    assert await _used(g) == (1, 499)
+    r, ev = await ask(g, "What is ROE?")                       # the same request within a minute (a client's retry): not counted again
+    assert ev[-1][1]["engine"] == "card" and ev[-1][1]["counted"] is False and await _used(g) == (1, 499)
+    f = await signed_in(app, "card875-free@example.com", plan=None)
+    r, ev = await ask(f, "What is ROE?")
+    assert ev[-1][1]["engine"] == "card" and ev[-1][1]["counted"] is False and (await f.get("/api/ask/quota")).json()["used"] == 0
+    for m in (g, f):
+        await m.aclose()
+
+
+@pg
+async def test_a_used_up_month_still_gets_the_card_with_the_renew_note_uncounted(app, monkeypatch):  # noqa: F811
+    monkeypatch.setenv("ASK_CARDS", "on")
+    enable(app, FakeClient([]))
+    c = await signed_in(app, "card875-full@example.com", plan="combined")
+    uid = (await c.get("/api/auth/me")).json()["user"]["id"]
+    async with app.state.store.pool.acquire() as conn:
+        await conn.execute("INSERT INTO ai_usage (user_id, month, used) VALUES ($1, $2, 60)", uid, quota.month_of())
+    r, ev = await ask(c, "What is ROE?")
+    text = "".join(d["text"] for e, d in ev if e == "text")
+    assert r.status_code == 200 and ev[-1][1]["engine"] == "card" and ev[-1][1]["counted"] is False and ev[0][1]["left"] == 0
+    assert text.startswith("You have used all 60 FinLit AI questions of your plan this month; they renew on ") and "Gold includes 500 a month." in text
+    assert "This answer card did not use one." in text and await _used(c) == (60, 0)
+    await c.aclose()
+
+
+@pg
+async def test_without_a_key_the_data_answer_is_counted_on_a_plan_with_questions_and_the_links_only_one_is_not(app, ingested):  # noqa: F811
+    g = await signed_in(app, "data875-gold@example.com", plan="gold")
+    r, ev = await ask(g, "What are TCS's revenue and profit?")       # no engine key: FinLit's own data answers, with TCS's figures
+    done = ev[-1][1]
+    assert r.status_code == 200 and done["engine"] == "finlit-data" and done["fallback"] == "data" and done["reason"] == "no_key"
+    assert done["counted"] is True and await _used(g) == (1, 499)
+    r, ev = await ask(g, "Qwzx vbnm plok?")                       # nothing FinLit holds: the links-only "what FinLit has", never counted
+    done = ev[-1][1]
+    assert done["fallback"] == "have" and done["counted"] is False and await _used(g) == (1, 499)
+    f = await signed_in(app, "data875-free@example.com", plan=None)
+    r, ev = await ask(f, "What are TCS's revenue and profit?")
+    assert ev[-1][1]["engine"] == "finlit-data" and ev[-1][1]["counted"] is False and ev[-1][1].get("upgrade") is True
+    assert (await f.get("/api/ask/quota")).json()["used"] == 0
+    for m in (g, f):
+        await m.aclose()
+
+
+@pg
+async def test_a_same_day_replay_is_free_for_the_member_who_paid_and_counted_for_another(app):  # noqa: F811
+    enable(app, FakeClient([{"text": ["A P/E of 30 means the price is 30 times a year's earnings per share."]}]))
+    a = await signed_in(app, "replay875-a@example.com", plan="gold")
+    b = await signed_in(app, "replay875-b@example.com", plan="gold")
+    q = "What does a P/E of 30 mean for a company?"
+    r, ev = await ask(a, q)
+    assert ev[0][1]["cached"] is False and ev[-1][0] == "done" and await _used(a) == (1, 499)
+    for _ in range(40):                                        # the paid mark is written as the stream closes
+        if await app.state.store.redis.exists(repeat.paid_key(repeat.key((await a.get("/api/auth/me")).json()["user"]["id"], q, None), ask_api.ist_today())):
+            break
+        await asyncio.sleep(0.05)
+    await app.state.store.redis.delete(f"ask:done:{repeat.key((await a.get('/api/auth/me')).json()['user']['id'], q, None)}")   # past the retry minute
+    r, ev = await ask(a, q)                                       # the same member, the same day: the replay, free
+    assert ev[0][1]["cached"] is True and ev[-1][1]["counted"] is False and await _used(a) == (1, 499)
+    r, ev = await ask(b, q)                                       # another member's question answered from the cache: counted
+    assert ev[0][1]["cached"] is True and ev[-1][1]["counted"] is True and await _used(b) == (1, 499)
+    for m in (a, b):
+        await m.aclose()
+
+
+@pg
+async def test_refusals_the_no_estimates_reply_and_clarifying_questions_are_never_counted(app, ingested):  # noqa: F811
+    enable(app, FakeClient([]))
+    g = await signed_in(app, "refuse875@example.com", plan="gold")
+    r, ev = await ask(g, "Should I buy TCS shares now?")          # advice: the fixed reply
+    assert ev[-1][1].get("refusal") is True and ev[-1][1]["counted"] is False
+    r, ev = await ask(g, "What is the consensus EPS estimate for TCS next year?")   # FinLit keeps no analysts' estimates: the fixed reply
+    assert ev[-1][1]["counted"] is False
+    r, ev = await ask(g, "How has TCS done lately?")              # too open: FinLit AI asks back first, before anything is counted
+    assert ev[-1][1]["engine"] == "clarify" and await _used(g) == (0, 500)
+    await g.aclose()

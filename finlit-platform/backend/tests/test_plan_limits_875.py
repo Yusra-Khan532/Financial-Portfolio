@@ -78,3 +78,31 @@ async def test_a_one_area_member_gets_the_cards_and_the_data_answer_exactly_as_a
         q = (await m.get("/api/ask/quota")).json()
         assert q["limit"] == 0 and q["used"] == 0, plan                         # nothing counted, nothing to count
         await m.aclose()
+
+
+# ------------------------------------------------------------------------------------- no model names, no old figures (the coordinator, 22 Dec)
+import re  # noqa: E402
+
+from finlit.ask import ladder, opencards, service  # noqa: E402
+
+NAMES = re.compile(r"\b(Claude|Anthropic|OpenAI|ChatGPT|GPT-?\d|Perplexity|Gemini|Llama|Mistral|Groq|Grok|Copilot)\b", re.I)
+
+
+def test_finlit_ais_member_facing_notes_name_no_model_or_provider():
+    """Answers run on FinLit's own AI or an outside one: the notes members read about FinLit AI and their plan name neither."""
+    notes = [opencards.WRITTEN, opencards.NO_CARD_WRITTEN, ladder.FREE_NOTE, ladder.ALLOWANCE_NOTE, ladder.DATA_INTRO, ladder.DATA_INTRO_NO_MODEL,
+             ladder.HAVE_INTRO, service.INCOMPLETE, service.CUT_SHORT, service.WITHDRAWN, service.ran_out([("get_company_card", {"symbol": "TCS"})])]
+    notes += [service.disclaimer_for(k) for k in ("company", "general", "mine", "sector", "economy", None)]
+    for n in notes:
+        assert isinstance(n, str) and n.strip() and not NAMES.search(n), n
+
+
+def test_the_old_100_and_300_a_month_are_gone_from_the_code_members_read():
+    """The owner's 22 Dec figures (Gold 500, Platinum 1000): no member-facing 100 or 300 written answers a month is left in the backend or the
+    frontend (the history in comments says "were 100 and 300", which this does not match)."""
+    root = Path(__file__).resolve().parents[2]
+    old = re.compile(r"\b(100|300) questions a month|\((100|300) a month\)|\"(100|300) a month\"|300 on Platinum|Gold includes 100 a month")
+    files = [p for p in (root / "backend" / "finlit").rglob("*.py")]
+    files += [p for p in (root / "frontend" / "src").rglob("*") if p.suffix in (".ts", ".tsx", ".js", ".json") and ".test." not in p.name]
+    hits = [f"{p.relative_to(root)}: {m.group(0)}" for p in files for m in [old.search(p.read_text(encoding="utf-8", errors="ignore"))] if m]
+    assert hits == []

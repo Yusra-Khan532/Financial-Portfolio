@@ -114,3 +114,19 @@ def test_the_console_switch_accepts_the_name():
     assert '"ai_cards_open"' in src and "opencards.reset()" in src
     mig = (Path(__file__).parents[1] / "finlit/migrations/314_ai_cards_open.sql").read_text()
     assert "('ai_cards_open', false)" in mig and "ON CONFLICT (name) DO NOTHING" in mig
+
+
+@pg
+async def test_a_card_miss_never_tells_a_member_with_written_answers_they_are_a_paid_feature(app, cards_on):  # noqa: F811
+    """Task #875 (22 Dec 2026, the coordinator): a Gold, Platinum or Combined member whose question has no card is told their plan includes
+    written answers, never that written answers are part of the paid plans; a Free member keeps that note."""
+    for plan in ("gold", "platinum", "combined"):
+        m = await signed_in(app, f"miss875-{plan}@example.com", plan=plan)
+        b = (await m.post("/api/ask/card", json={"question": "Why did TCS fall today?"})).json()
+        assert b["card"] is None and b["code"] == "no_card" and b["note"] == O.NO_CARD_WRITTEN, plan
+        assert "part of the combined plan" not in b["note"] and "paid" not in b["note"].lower() and isinstance(b["pages"], list), plan
+        await m.aclose()
+    f = await signed_in(app, "miss875-free@example.com", plan="free")
+    b = (await f.post("/api/ask/card", json={"question": "Why did TCS fall today?"})).json()
+    assert b["code"] == "no_card" and b["note"] == O.WRITTEN and b["used"] == 0
+    await f.aclose()

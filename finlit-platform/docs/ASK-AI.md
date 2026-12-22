@@ -152,10 +152,17 @@ FinLit AI's summary has no scores.
   none (task #621). An administrator counts as Platinum unless previewing a plan. One source: `auth/entitlements.AI_QUESTIONS_BY_PLAN`, exported to
   `frontend/src/landing/planLimits.json` (`scripts/export_plan_limits.py`), read by the plans page, the account page and the panel's plan note;
   `tests/test_plan_limits_875.py` checks the quota, the file and the plans page agree for every plan.
-- Counted once (task #875, `ask/repeat.py`): an answer cut before its end (Stop, a closed panel, a dropped connection, a deploy) stays counted once,
-  and asking it again in the same chat within ten minutes ("Ask again") is not counted again; the same question sent twice at once is counted
-  once; an answer that calls the model several times is one question. An answer where time ran out before any written word (only what FinLit
-  read) is given back, like every answer without a written one (`counted: false`). Redis down: counted as before. Tests: `tests/test_ask_count_875.py`.
+- What is counted (task #875, the coordinator for the owner, 22 Dec 2026): each delivered answer on a plan with questions (Combined, Gold,
+  Platinum): an answer card, FinLit's data answer (no key or local mode, rung "data"), a quoted answer (OWN-AI's F5: `api.count_delivered` at
+  delivery), a written answer, and a same-day cache replay of another member's question (free for the member who already paid for it that day).
+  Not counted: refusals and the advice reply, the no-estimates reply, the guard, clarifying questions, errors (the ladder after an engine
+  failure is given back), the links-only "what FinLit has" (rung "have"), and an answer where time ran out before any written word (given back).
+  Free and the one-area plans keep cards and the data answer uncounted (task #621); a used-up month still answers with cards and the data answer
+  plus the renew note, uncounted. Each `done` says `counted`.
+- Counted once (`ask/repeat.py`): an answer cut before its end (Stop, a closed panel, a dropped connection, a deploy) stays counted once, and
+  asking it again in the same chat within ten minutes ("Ask again") is not counted again; the same question sent twice at once, or the same
+  request again within a minute of a delivered answer (a client's retry), is counted once; an answer that calls the model several times is one
+  question. Redis down: counted as before. Tests: `tests/test_ask_count_875.py`.
 
 ## Never a dead end (task #771, FinLit AI plan B7, 18 Dec 2026)
 
