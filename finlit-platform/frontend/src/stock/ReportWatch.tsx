@@ -29,7 +29,7 @@ export function ReportWatch({ symbol, watch, toggleWatch, canAdd, addTo, locked,
   };
   return (
     <span ref={box} className="rw-box" onKeyDown={(e) => { if (e.key === "Escape" && open) { e.stopPropagation(); setOpen(false); } }}>
-      <button type="button" className={className} aria-pressed={watch} aria-label={watch ? `${symbol} is on your watchlist; press to remove it` : `Add ${symbol} to a watchlist`}
+      <button type="button" className={className} aria-pressed={watch} aria-label={watch ? `On watchlist: ${symbol}; press to remove it` : `Add to watchlist: ${symbol}`}
         {...(!watch && lists.length > 1 ? { "aria-haspopup": "menu" as const, "aria-expanded": open, "aria-controls": id } : {})} onClick={press}>
         <Icon name="spark" /><span>{watch ? WATCH_ON : WATCH_ADD}</span>{locked && <Icon name="lock" className="lk" />}
       </button>
@@ -60,7 +60,7 @@ function AlertCount({ symbol, className, label }: { symbol: string; className: s
   const n = alerts.filter((a) => a.symbol === symbol && a.status !== "done").length;
   if (!n) return <AlertButton symbol={symbol} className={className} label={label} />;
   return (
-    <Link className={className} to={`/alerts?q=${encodeURIComponent(symbol)}`} aria-label={`${n} ${n === 1 ? "alert" : "alerts"} set for ${symbol}: see ${n === 1 ? "it" : "them"}`}>
+    <Link className={className} to={`/alerts?q=${encodeURIComponent(symbol)}`} aria-label={`Alert set · ${n}: ${n === 1 ? "one alert" : `${n} alerts`} for ${symbol}, see ${n === 1 ? "it" : "them"}`}>
       <Icon name="bell" /><span>Alert set · {n}</span>
     </Link>
   );

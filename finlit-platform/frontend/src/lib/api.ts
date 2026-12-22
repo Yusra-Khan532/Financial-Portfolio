@@ -270,7 +270,7 @@ function sectionQuery<T>(symbol: string, path: string, extra?: Partial<UseQueryO
     staleTime: SECTION_STALE,
     // A stock that has never been opened is prepared on demand: the first request itself waits (server side) for its key numbers, so most open at once.
     // Past that wait the answer is 202 and the page keeps asking, 1 s then 2 s, for about 45 s (the server counts only the first request).
-    // 429 means many reports are being prepared at once: wait as told and ask again. 503 build_failed (the provider did not answer) and build_rejected (our accuracy checks refused it) are final.
+    // 429 means many reports are being prepared at once: wait as told and ask again (task #916: there is no per-visitor hourly limit). 503 build_failed (the provider did not answer) and build_rejected (our accuracy checks refused it) are final.
     retry: shouldRetry,
     retryDelay: retryDelayMs,
     ...extra,

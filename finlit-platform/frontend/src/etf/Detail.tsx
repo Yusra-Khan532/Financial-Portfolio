@@ -89,7 +89,7 @@ export function EtfDetailPage() {
           </header>
           <figure className="etf-hchart" aria-labelledby="h-chart">
             <ChartZoom label={"Price chart"} className="cz-r">
-            <div className="card-h"><h3 id="h-chart"><span className="ci"><Icon name="line" /></span>Price chart</h3>
+            <div className="card-h"><h3 id="h-chart" aria-level={2}><span className="ci"><Icon name="line" /></span>Price chart</h3>
               <div className="etf-ranges-btns" role="group" aria-label="Chart range">{RANGES.map((r) => {
                 const a = d.ranges[r];
                 return <button key={r} className={"chip-b" + (r === range ? " on" : "")} aria-pressed={r === range} disabled={a && !a.available && r !== range} title={a && !a.available ? a.why ?? undefined : undefined}

@@ -671,6 +671,19 @@ async def serve_one(client: FinEdgeClient, store: Store, symbol: str, statement:
     return result
 
 
+async def _visitor_waits(store: Store, items: List[Tuple[str, str]]) -> List[Tuple[str, str]]:
+    """Task #916: of the claimed companies, those a visitor is waiting for right now (the API sets pending:<symbol>:<statement> for every build it waits
+    on; a background refresh from the refresh lane has none). Redis trouble counts as waiting, as before."""
+    out = []
+    for sym, st in items:
+        try:
+            if await store.redis.exists(f"pending:{sym.upper()}:{st}"):
+                out.append((sym, st))
+        except Exception:
+            out.append((sym, st))
+    return out
+
+
 async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, idle_seconds: float = 0.5, recheck_seconds: float = QUEUE_RECHECK_S,
                       lanes: int = ONDEMAND_LANES) -> int:
     """With loop=True the idle wait watches a Redis flag set by enqueue, and looks at Postgres only when the flag is up (or every
@@ -704,12 +717,12 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
     serving: set = set()      # the visitor lanes now running (not the pre-warm one): while any runs, the bulk jobs' flag is kept up
     flag_at = [0.0]
 
-    def start(items, low: bool = False):
+    def start(items, low: bool = False, refresh: bool = False):
         for sym, st in items:
             task = asyncio.create_task(lane_low(sym, st) if low else lane(sym, st))
             active.add(task)
             task.add_done_callback(active.discard)
-            if not low:
+            if not low and not refresh:   # task #916: a background refresh holds a lane but does not keep the bulk jobs waiting
                 serving.add(task)
                 task.add_done_callback(serving.discard)
                 flag_at[0] = time.monotonic()
@@ -746,12 +759,15 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
                     more = len(items) >= free
                     if items:
                         log.info("claimed %s (lanes busy %d of %d)", ", ".join(f"{a}/{b[:4]}" for a, b in items), len(active) + len(items), lanes)
-                        try:
-                            await store.redis.set(store.READER_FLAG, 1, ex=120)   # tells the bulk jobs to wait while these are prepared
-                        except Exception:   # nosec B110
-                            pass
+                        waited = await _visitor_waits(store, items)
+                        if waited:
+                            try:
+                                await store.redis.set(store.READER_FLAG, 1, ex=120)   # tells the bulk jobs to wait while these are prepared
+                            except Exception:   # nosec B110
+                                pass
                         total += len(items)
-                        start(items)
+                        start([it for it in items if it in waited])
+                        start([it for it in items if it not in waited], refresh=True)
                         continue   # more may be waiting and a lane may still be free
                     if not active:
                         try:
@@ -1280,6 +1296,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_prune = sub.add_parser("prune", help="keep the database inside its storage limit (reports outside the top INGEST_LIMIT nobody opened lately, old prices and logs)")
     p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: PRUNE_KEEP, else 2500, never below INGEST_LIMIT)")
     sub.add_parser("refresh-calendars", help="IPO and results calendars from the data provider")
+    sub.add_parser("indexnow", help="tell Bing and the other IndexNow engines which public addresses are new or changed (task #664)")
     p_ip = sub.add_parser("refresh-ipo-prices", help="listed IPOs' listing-day prices and latest close from the NSE and BSE daily price files")
     p_ip.add_argument("--max-dates", type=int, default=60, help="listing dates read in this run")
     p_ip.add_argument("--max-minutes", type=float, default=10.0, help="start no new file after this many minutes")
@@ -1522,6 +1539,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ul.add_argument("--family", action="append", help="only this family (amfi, trai, gic, fada, sebi); may be given more than once")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
     p_wg.add_argument("--max-minutes", type=float, default=5.0, help="no new file and no DOC API call after this long; files not reached go first next run")
+    p_dc = sub.add_parser("audit-data-checks", help="nightly, read-only (launch pipeline L9, task #675): 20 date-seeded companies against a second source (the exchange's own close, the annual accounts' share count, Upstox's quarterly results when a token is set), splits and bonuses end to end, and last-updated dates on company pages, fund pages and the sitemap; stores the result for Console > Data health (finlit/datachecks.py)")
+    p_dc.add_argument("--max-minutes", type=float, default=6.0, help="no new company after this long; the result is stored with what was checked")
+    p_dc.add_argument("--date", default=None, help="repeat the draw of this day (YYYY-MM-DD); default today (IST)")
     p_ac = sub.add_parser("run-ai-canary", help="daily: the AI router's canary, a small fixed set through each enabled provider, one batched call each; a provider whose score drops is demoted (ai/canary.py; docs/WORLD.md Part 23)")
     p_ac.add_argument("--max-minutes", type=float, default=4.0, help="ask no new provider after this long; the run is recorded with what it has")
     p_od = sub.add_parser("offload-dispatch", help="every 30 minutes: Global Desk offloaded compute; sends each offloaded task to its free runner in the NIGHT window (GitHub workflow_dispatch), expires runs past their deadline, runs the reduced version on the server when a runner did not deliver (world/offload/dispatch.py; docs/WORLD.md Part 24)")
@@ -1914,6 +1934,19 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
+        if args.cmd == "audit-data-checks":
+            from . import datachecks
+            from .mf import record_run
+            from .upstox import UpstoxClient
+            from datetime import date as _date
+            up = UpstoxClient(settings, store.redis)
+            try:
+                res = await datachecks.run(store, up if up.enabled else None, _date.fromisoformat(args.date) if args.date else None, budget_s=args.max_minutes * 60)
+            finally:
+                await up.aclose()
+            await record_run(store, args.cmd, {"status": "ok", "level": res["level"], **{c["key"]: f"{c['bad']}/{c['checked']}" for c in res["checks"]}})
+            print(res["level"], {c["key"]: c["message"] for c in res["checks"]})
+            return 0
         if args.cmd == "run-ai-canary":
             from .ai import canary as ai_canary
             from .mf import record_run
@@ -2921,6 +2954,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 print(await jobs.rebuild_metrics(store, args.only_missing), "companies updated")
             else:
                 print(await jobs.refresh_indices(store))
+            return 0
+        if args.cmd == "indexnow":   # task #664: no FinEdge call; the site's own sitemap and the IndexNow endpoint
+            from . import indexnow
+            print(json.dumps(await indexnow.run(store, settings), default=str))
             return 0
         if args.cmd == "shadow-compare":   # Part 13: no FinEdge call at all (the stored answers against the platform)
             from . import data_source
