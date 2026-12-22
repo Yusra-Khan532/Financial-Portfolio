@@ -18,8 +18,9 @@ afterEach(cleanup);
 describe("task #549: Follow on LinkedIn and Follow on Instagram at the bottom of every page", () => {
   it("draws the two buttons with the team's profiles, each opening in a new tab", () => {
     render(<SocialFollow />);
-    const li = screen.getByRole("link", { name: /Follow FinLit Ventures on LinkedIn \(opens in a new tab\)/ });
-    const ig = screen.getByRole("link", { name: /Follow FinLit Ventures on Instagram \(opens in a new tab\)/ });
+    // task #671 (WCAG 2.5.3, label in name): the name starts with the visible words, so a voice user saying "Follow on LinkedIn" reaches it
+    const li = screen.getByRole("link", { name: /^Follow on LinkedIn: FinLit Ventures \(opens in a new tab\)$/ });
+    const ig = screen.getByRole("link", { name: /^Follow on Instagram: FinLit Ventures \(opens in a new tab\)$/ });
     expect(li.getAttribute("href")).toBe("https://www.linkedin.com/company/finlitventures/");
     expect(ig.getAttribute("href")).toBe("https://www.instagram.com/finlit.ventures/");
     for (const a of [li, ig]) {
