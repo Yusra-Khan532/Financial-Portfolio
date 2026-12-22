@@ -149,6 +149,19 @@ cash flow, capex over revenue and (not for a lender) cash conversion, and a tabl
 each for its latest fiscal year, every figure the fact file's own (`sections._statement_blocks`). They cover the capex and working-capital
 aspects, the third and seventh most often missing in the first coverage run.
 
+### Rupee, rates, commodities, schemes and tax in the fact file (the coordinator, 21 Dec 2026)
+- `macro_of()` (`macro`): the rupee, the repo rate, the real rate, the reserves and credit growth, each with its latest dated value, the value
+  a year before and the change (points for a rate, % for a level), from FinLit's macro page (`/api/macro`), with each series' source; plus the
+  group's own commodity series from one code table (`COMMODITIES`: Brent, natural gas, copper, aluminium, each industry with why), never a
+  guess: an industry whose main input is not a stored series (cement, power, autos: coal, petcoke, steel) gets none.
+- `schemes_of()` (`schemes`): the central schemes whose industries include the group, from FinLit's scheme table (`/api/schemes`), an outlay
+  or period only with the release that states it. The live table was empty on 21 Dec 2026 (0 schemes, never read), so every file says so.
+- `statements_of()` adds each company's finance costs and its effective tax rate (tax over profit before tax), blank with the reason for a
+  loss, a nil profit or a tax credit.
+- Reachable, by the 21 Dec coverage run: currency and rates 128 reports (+256 questions), taxes 127 (+254, the companies' rates; the duties
+  themselves are not stored), energy and inputs 21 of 157 (+42: only the industries the table maps), schemes 0 until the table is filled.
+  Refresh an existing file with `--refresh macro,schemes,statements`.
+
 ### The measure, built (21 Dec 2026)
 `learn/autowrite/coverage.py` scores every deep report Learn serves: the standard's questions for each applicable aspect (task #871's
 `aspect_meta.META`), answered when the aspect is covered with its evidence (the audit's own rule), and the question bank (596) counted by
