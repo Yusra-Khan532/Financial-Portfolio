@@ -22,13 +22,15 @@ from . import briefs as BR
 from . import companies as C
 
 ABOUT = re.compile(r"\bwhat (?:does|do) .+? do\b|\bwhat (?:business|businesses|line of business|kind of (?:company|business)|sort of (?:company|"
-                   r"business)) (?:is|are|does) .+?(?: in)?\b|\bwhat (?:is|are) .+?'s? (?:business(?:es)?|line of business|core business)\b|"
-                   r"\bdescribe .+?'s? business\b|\bwhat .+? does\b|\bwhat is .+? (?:known for|in the business of)\b")
+                   r"business)) (?:is|are|does) .+?(?: in)?\b|\bwhat (?:is|are) .+?'s? (?:business(?:es)?|line of business|core business)\b(?! segments?| mix| "
+                   r"verticals?| model)|\bwhat (?:is|are) .+?'s? business model\b|\bdescribe .+?'s? business\b(?! segments?| mix)|\bwhat .+? does\b|\bwhat is .+? (?:known for|in the business of)\b")
 BUSINESS = re.compile(r"\b(?:business |operating |reportable )?segments?\b|\brevenue (?:mix|split|breakdown|break-up|break up|by segments?|by "
                       r"business(?:es)?|by vertical)\b|\bsegment(?:al)? (?:mix|revenue|split|breakdown)\b|\bbusiness mix\b|\bverticals?\b")
 GEOGRAPHY = re.compile(r"\b(?:revenue|sales|income)? ?(?:by|across) (?:geography|geographies|region|regions|country|countries|markets?)\b|"
                        r"\bgeographic(?:al)? (?:mix|split|breakdown|revenue|segments?|spread)\b|\bgeography (?:mix|split|wise)\b|"
                        r"\bwhere does .+? (?:earn|make|get) (?:its |their )?(?:money|revenue|sales)\b")
+# "Where does its revenue come from?": the revenue mix (by segment, the way the company is managed).
+REVENUE_FROM = re.compile(r"\bwhere (?:does|do) (?:most of )?.+? (?:revenues?|sales|income) come from\b|\b(?:revenues?|sales) comes? from\b")
 # Anything beyond describing the company as its filings print it goes to the written answer.
 OTHER = re.compile(r"\b(?:why|should|buy|sell|hold|target|forecast|predict|will|would|outlook|future|expect|next (?:year|quarter)|compare[sd]?|"
                    r"comparison|vs|versus|better|best|worst|peers?|rivals?|competitors?|today|now|grow(?:th|n|ing|s)?|grew|rise|rising|fall|fell|"
@@ -44,17 +46,21 @@ def norm(question: str) -> str:
 
 
 def asks_profile(question: str) -> Optional[str]:
-    """'about', 'business' or 'geography' when the question asks only what a company does or its revenue mix; else None. Pure: tested."""
+    """What the question asks, so a card answers all of it (B3's launch run, 22 Dec 2026: never half a card): 'about', 'business', 'geography',
+    'both' (segment and geography), 'about+business' or 'about+geography'; None for anything else. Pure: tested."""
     q = norm(question)
     if not q or OTHER.search(q):
         return None
-    if GEOGRAPHY.search(q):
+    geo, bus, about = bool(GEOGRAPHY.search(q)), bool(BUSINESS.search(q) or REVENUE_FROM.search(q)), bool(ABOUT.search(q))
+    if geo and bus:
+        return "both" if not about else None          # three asks in one: the written answer
+    if about and (geo or bus):
+        return "about+geography" if geo else "about+business"
+    if geo:
         return "geography"
-    if BUSINESS.search(q):
+    if bus:
         return "business"
-    if ABOUT.search(q):
-        return "about"
-    return None
+    return "about" if about else None
 
 
 def _day(iso: Any) -> str:
@@ -134,9 +140,14 @@ def _revenue(cell: Dict[str, Any]) -> str:
 
 
 def mix_card(sym: str, body: Dict[str, Any], kind: str) -> Optional[Dict[str, Any]]:
-    """The revenue-mix card from the mix route's answer (kpireg/mix.company_mix) for the kind asked, or None when the company has no segment
-    table FinLit read. A company that prints only the other kind: the route's reason, then the kind it prints. Pure: tested."""
+    """The revenue-mix card from the mix route's answer (kpireg/mix.company_mix) for the kind asked ('business', 'geography' or 'both'), or
+    None when the company has no segment table FinLit read. A kind the company does not print: the route's reason, then the kind it prints.
+    Pure: tested."""
     mix = body.get("mix") or {}
+    if kind == "both":
+        if "business" in mix and "geography" in mix:
+            return combined_card(mix_card(sym, body, "business"), mix_card(sym, body, "geography"), kind="mix")
+        return mix_card(sym, body, "geography" if "business" in mix else "business")   # the reason for the missing half, then the other
     name = body.get("name") or sym
     note = None
     if kind not in mix:
@@ -174,6 +185,15 @@ def mix_card(sym: str, body: Dict[str, Any], kind: str) -> Optional[Dict[str, An
             "subject": {"kind": "company", "id": sym}}
 
 
+def combined_card(first: Optional[Dict[str, Any]], second: Optional[Dict[str, Any]], kind: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """Two cards that together answer one question, as one card; None when either is missing (never half an answer). Pure: tested."""
+    if not first or not second:
+        return None
+    pages = list(first.get("pages") or []) + [p for p in second.get("pages") or [] if p not in (first.get("pages") or [])]
+    return {**first, "kind": kind or first["kind"], "text": first["text"] + "\n" + second["text"], "pages": pages[:4],
+            "sources": sorted(set(first.get("sources") or []) | set(second.get("sources") or []))}
+
+
 async def profile_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     """The profile card for a question naming one company, or None (another ask, not one company, no published brief, no segment table)."""
     kind = asks_profile(question)
@@ -184,11 +204,15 @@ async def profile_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     if len(found) != 1:
         return None
     sym = found[0]
-    if kind == "about":
+    about = None
+    if kind.startswith("about"):
         brief = BR.compact(await gw.json(BR.ROUTE.format(s=sym), subject=f"The company brief of {sym}"))
         try:
             cls = await gw.json(f"/api/taxonomy/company/{sym}", subject="The classification")
         except Exception:         # the brief stands without its classification line
             cls = None
-        return about_card(sym, brief, cls)
-    return mix_card(sym, await gw.json(f"/api/company-mix/{sym}", subject=f"The revenue mix of {sym}"), kind)
+        about = about_card(sym, brief, cls)
+        if kind == "about" or about is None:
+            return about
+    mix = mix_card(sym, await gw.json(f"/api/company-mix/{sym}", subject=f"The revenue mix of {sym}"), kind.split("+")[-1])
+    return combined_card(about, mix) if about is not None else mix

@@ -88,8 +88,13 @@ OTHER = re.compile(r"\b(?:why|how come|reason|reasons|explain|because|cause[sd]?
 MOST = 3            # filed quarters listed, newest first
 
 
+# "gross and net NPA" asks both KPIs (B3's launch run, 22 Dec 2026: the bank's BNK-06 was read as net NPA only)
+_BOTH = re.compile(r"\bgross (?:and|&) net (npas?|non performing (?:assets?|loans?)|stage 3(?: loans?)?)\b")
+
+
 def norm(question: str) -> str:
-    return " ".join(re.sub(r"[^a-z0-9%&/ ]+", " ", (question or "").lower().replace("'s", " ").replace("’s", " ")).split())
+    q = " ".join(re.sub(r"[^a-z0-9%&/ ]+", " ", (question or "").lower().replace("'s", " ").replace("’s", " ")).split())
+    return _BOTH.sub(lambda m: f"gross {m.group(1)} and net {m.group(1)}", q)
 
 
 def asks_kpi(question: str) -> bool:

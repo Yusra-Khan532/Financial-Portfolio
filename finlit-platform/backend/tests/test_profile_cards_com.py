@@ -170,3 +170,29 @@ async def test_a_route_that_does_not_answer_gives_no_card_never_an_error(cards_o
     gw = _Gw({"/api/stocks/search-index": INDEX})                 # the brief route fails
     assert await cards.card_for(_Store(), gw, "What does Reliance do?", ["free"]) is None
     assert await cards.card_for(_Store(), gw, "What does Reliance and XYZ do?", ["free"]) is None       # two companies: not one
+
+
+# ------------------------------------------------------------------------------------------------ never half a card (B3's launch run, 22 Dec 2026)
+# The question bank's COM-02 asks for the revenue split by segment AND by geography, and COM-01 what the company does AND where its revenue
+# comes from: each got a card answering one half. Both halves now, or the reason a half is missing.
+def test_both_kinds_asked_get_both():
+    assert PC.asks_profile("What is Reliance's revenue split by segment and by geography?") == "both"
+    assert PC.asks_profile("What does Titan do, and where does most of its revenue come from?") == "about+business"
+    assert PC.asks_profile("Where does most of Titan's revenue come from?") == "business"
+
+
+def test_the_mix_card_for_both_kinds_gives_each_or_says_why_one_is_missing():
+    body = _mix()
+    c = PC.mix_card("XYZ", body, "both")
+    lines = c["text"].splitlines()
+    assert lines[0].startswith("XYZ Ltd (XYZ), revenue by segment, Q2 FY27:")
+    assert any(l.startswith("- XYZ Ltd's quarterly results print its segments by business, not by geography;") for l in lines)   # the half not printed
+    assert sum(1 for l in lines if l.endswith("p.1]")) == 4                                 # the business mix itself
+
+
+def test_about_and_where_revenue_comes_from_gets_the_brief_and_the_mix():
+    b = briefs.compact(_published())
+    c = PC.combined_card(PC.about_card("RELIANCE", b, None), PC.mix_card("RELIANCE", _mix(), "business"))
+    assert c["kind"] == "profile" and "what the company does" in c["text"].splitlines()[0]
+    assert "revenue by segment, Q2 FY27" in c["text"] and c["text"].count("[Results filing for Q2 FY27") == 4
+    assert PC.combined_card(PC.about_card("RELIANCE", b, None), None) is None              # half missing: no card, the written answer

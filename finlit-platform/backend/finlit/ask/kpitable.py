@@ -61,12 +61,9 @@ MOST_COMPANIES = 6
 DEFAULT_GROUP = 5
 
 
-_BOTH = re.compile(r"\bgross (?:and|&) net (npas?|non performing (?:assets?|loans?)|stage 3(?: loans?)?)\b")
-
-
 def norm(question: str) -> str:
-    """kpicards.norm, with "gross and net NPA" read as both KPIs ("gross npa and net npa"). Pure: tested."""
-    return _BOTH.sub(lambda m: f"gross {m.group(1)} and net {m.group(1)}", KC.norm(question))
+    """kpicards.norm (which reads "gross and net NPA" as both KPIs). Pure: tested."""
+    return KC.norm(question)
 
 
 def group_of(question: str) -> Optional[Tuple[str, str, str, Tuple[int, int]]]:
