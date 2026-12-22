@@ -34,6 +34,7 @@ ASKED = {
     "B49": {"BNK-17": "What caused past bank failures like Silicon Valley Bank, and could it happen here?"},
     "B50": {"CUR-10": "What share of world reserves is held in dollars, and is it falling?"},
     "B51": {"EDU-24": "What causes a balance-of-payments crisis, with India's 1991 crisis as the example?"},
+    "B52": {"ALT-10": "What are stablecoins, and how are they regulated in the US and India?"},
 }
 KEYS = {"doc_id", "path", "title", "level", "view", "eb", "sub", "meta", "bc", "type", "as_of", "reviewed", "glossary", "questions", "ai_answers",
         "sections"}
