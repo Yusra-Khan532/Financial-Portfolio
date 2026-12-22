@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 // Task #671: on a phone the data story's two tables scroll sideways inside their boxes, so each box is a named region that a keyboard can focus.
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, render, screen } from "@testing-library/react";

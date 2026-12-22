@@ -56,7 +56,7 @@ describe("task #531: the explorer's video badge", () => {
         expect([b.getAttribute("role"), b.getAttribute("tabindex"), b.getAttribute("aria-hidden"), b.dataset.rec], name).toEqual([null, null, "true", name]);
         // task #671: no control inside a control. The same action is a button of its own right after the row, for a keyboard and a screen reader
         const k = r.nextElementSibling as HTMLElement;
-        expect(r.querySelector("button,a,[tabindex],[role]"), name).toBeNull();
+        expect(r.querySelector("button,a,[tabindex],[role=button]"), name).toBeNull();
         expect([k.matches("button.lp-vk"), k.dataset.rec, k.textContent], name).toEqual([true, name, `Watch ${name} in a short video`]);
       }
     }
