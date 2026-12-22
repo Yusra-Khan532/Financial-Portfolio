@@ -774,6 +774,11 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
                         out[k] = (str(opm.get("label") or "Operating margin (after interest)"), fmt_unit(float(opm["value"]), opm.get("unit")),
                                   str(opm.get("period") or ""), src)
                         continue
+                    if k == "debt_to_equity":       # an NBFC files its own (SEBI Regulation 52): the KPI registry's filed value, with its filing
+                        filed = await _lender_filed_de(gw, sym)
+                        if filed:
+                            out[k] = filed
+                            continue
                     out[k] = (LABELS.get(k) or LENDER_LABELS[k], LENDER_LINES[k], "", "FinLit company report")
                     continue
             missing.append(k)
@@ -795,6 +800,21 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
                           f"to cash")
             out[k] = (LABELS[k], shown, "", "FinLit company report, balance sheet" + (f" · {basis}" if basis else ""))   # the period is in the line
     return {"symbol": sym, "name": name, "figures": out, "missing": missing}
+
+
+async def _lender_filed_de(gw: Any, sym: str) -> Optional[Tuple[str, str, str, str]]:
+    """A lender's debt to equity as it files it (SEBI Regulation 52, an NBFC's results), from the KPI registry: the newest filed value, its
+    quarter and its filing as the source; None when the registry holds none (the lender line stands). The coordinator, 22 Dec 2026."""
+    from . import kpicards as KC
+    try:
+        block = await gw.json(f"/api/kpi-registry/company/{sym}", subject="The KPI registry")
+    except Exception:
+        return None
+    cells = KC._filed((block or {}).get("company") or {}, "debt_equity")
+    if not cells:
+        return None
+    c = cells[0]
+    return ("Debt to equity, as the company files it (SEBI Regulation 52)", str(c["valueText"]), str(c.get("quarter") or ""), KC.cite(c))
 
 
 async def _is_lender(gw: Any, sym: str) -> bool:
@@ -1359,7 +1379,9 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
     """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
     or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead."""
     from . import kpicards as KC
-    if not KC.not_comparable(question) and not KC.asks_kpi(question):
+    from . import kpitable as KT
+    table = KT.asks_table(question)
+    if not KC.not_comparable(question) and not KC.asks_kpi(question) and not table:
         return None
     try:
         names, symbols = await C.load(gw)
@@ -1367,11 +1389,28 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
         why = KC.not_ranked_card(question, n)          # a KPI each company prints on its own base is never ranked (registry: comparable)
         if why is not None:
             return passes_guard(why)
+        if table:                                      # M6 (B3, 22 Dec 2026): several companies of one industry, or an NSE group
+            t = await KT.kpi_table_card(conn, question, names, symbols)
+            if t is not None:
+                return passes_guard(t)
         if not KC.asks_kpi(question):
             return None
         return passes_guard(await KC.kpi_card(conn, question, names, symbols))
     except Exception as e:       # the registry tables missing on an older database: the ladder goes on
         log.warning("ask cards: the KPI card was not read (%s)", type(e).__name__)
+        return None
+
+
+async def profile_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """COM: one company's profile (what it does, from its published brief) or its revenue mix by segment or geography (from its own results
+    filings), ask/profilecards.py; never kept (a brief is republished, a new quarter is filed)."""
+    from . import profilecards as PC
+    if PC.asks_profile(question) is None:
+        return None
+    try:
+        return passes_guard(await PC.profile_card(gw, question))
+    except Exception as e:       # a route that does not answer: the ladder goes on
+        log.warning("ask cards: the profile card was not read (%s)", type(e).__name__)
         return None
 
 
@@ -1456,6 +1495,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     if card is None:
         async with store.pool.acquire() as conn:
             card = await kpi_card(gw, conn, question)
+            if card is None:
+                card = await profile_card(gw, question)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
             if card is None:
                 card = await library_card(conn, question, levels)
     if fresh and card is not None and card.get("shared"):
