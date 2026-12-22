@@ -68,3 +68,30 @@ def test_the_status_shows_the_starved_count_and_the_longest_waits():
     assert s["oldest"] == [{"job": "reported-eps", "waitedH": 40.0}, {"job": "alt-data", "waitedH": 29.7}]
     idle = [{"name": "alt-data", "state": "idle"}, {"name": "reported-eps", "state": "running"}, {"name": "fresh", "state": "idle"}]
     assert starved_summary(jobs, states, idle, NOON)["count"] == 0                     # only waiting jobs count
+
+
+async def test_at_0_mb_with_nothing_of_ours_running_the_turn_starts_after_one_minute():
+    """The coordinator's (b2): the settle lets memory our last job held come back; at 0 MB with nothing of ours running there is none to give back,
+    so the turn starts after ALONE_ZERO_STEADY_S (two readings), not ALONE_STEADY_S. Fails without the rule: it waited the 3 minutes."""
+    from finlit.jobs.supervisor import ALONE_STEADY_S, ALONE_ZERO_STEADY_S
+    assert ALONE_ZERO_STEADY_S == 60 < ALONE_STEADY_S
+    big = light("big", 10, weight_mb=300)
+    sup, clock = make([big], free=0)
+    sup._idle_free = [(clock.now().timestamp() - 3600, 262)]                    # the most seen free with nothing running: 262 MB (live)
+    sup._last_busy = clock.now().timestamp()                                    # a job of ours has just finished
+    await sup.step()
+    assert sup.runner.started == []                                             # right after a job of ours: it still waits
+    clock.advance(seconds=61)
+    await sup.step()
+    assert sup.runner.started == ["big"]                                        # 0 MB twice, a minute with nothing of ours: it starts
+
+
+async def test_above_0_mb_the_three_minute_settle_is_unchanged():
+    big = light("big", 10, weight_mb=300)
+    sup, clock = make([big], free=40)                                           # some memory free: it may still be coming back
+    sup._idle_free = [(clock.now().timestamp() - 3600, 262)]
+    sup._last_busy = clock.now().timestamp()
+    await sup.step()
+    clock.advance(seconds=61)
+    await sup.step()
+    assert sup.runner.started == []                                             # the 3-minute settle as before

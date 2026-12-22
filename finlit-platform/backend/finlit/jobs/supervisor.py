@@ -48,6 +48,12 @@ ALONE_NEAR_MB = 50
 # at 14:46 UTC that day, with nothing running. With a 60 s tick this is three readings in a row.
 ALONE_STEADY_S = 180.0
 ALONE_STEADY_MB = 30
+# 22 Dec 2026 (for #899, the coordinator: 55 jobs waiting, each a run-alone turn): when the free memory reads ALONE_ZERO_MB or less on two ticks
+# in a row with nothing of ours running for ALONE_ZERO_STEADY_S, the turn starts then. The settle exists so memory our last job, the report lane
+# or the page cache still hold can come back before a job starts below its weight; at 0 MB there is nothing of ours left to give back (the
+# readings are the server's MemAvailable less HOST_RESERVE_MB, held by the website and the database), so two minutes more cannot change it.
+ALONE_ZERO_MB = 10
+ALONE_ZERO_STEADY_S = 60.0
 IDLE_WINDOW_S = 6 * 3600.0
 # 21 Dec 2026 (for #881, the coordinator): the idle readings above lived only in the supervisor's memory, so every restart of the jobs container
 # (23:00, 00:54 and 02:20 UTC that night) wiped them; for a while after each one the most seen free was a few minutes' worth, and 200 MB jobs
@@ -692,6 +698,9 @@ class Supervisor:
         """True when no job of ours has run for ALONE_STEADY_S and the free memory read in that time (at least three readings) moved by no more than
         ALONE_STEADY_MB: nothing of ours is still giving memory back, so the rest of a run-alone job's wait cannot free more (task #881)."""
         t = now.timestamp()
+        zero = [f for ts, f in self._idle_free if ts >= self._last_busy]     # the readings since a job of ours last ran
+        if t - self._last_busy >= ALONE_ZERO_STEADY_S and len(zero) >= 2 and max(zero) <= ALONE_ZERO_MB:
+            return True       # 0 MB on two ticks with nothing of ours running: nothing left to give back (ALONE_ZERO_STEADY_S)
         if t - self._last_busy < ALONE_STEADY_S:
             return False
         recent = [f for ts, f in self._idle_free if ts >= t - ALONE_STEADY_S]
