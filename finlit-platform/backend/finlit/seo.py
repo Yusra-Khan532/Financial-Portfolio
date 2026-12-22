@@ -2096,12 +2096,27 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows[:49000]) + "\n</urlset>\n"
 
 
+# What the crawler pages keep in this process, oldest first. Task #920: past PAGE_LIMIT the entries whose time is over go first, then the oldest,
+# down to nine tenths of it. Before, everything went at once, so one crawl of the 5,849 companies kept emptying it, the company list with it.
+# PINNED entries (the one company list) are never dropped to make room and do not count; like every entry, they still end with their own time.
+PAGE_LIMIT = 4000
+PINNED = ("dir:all",)
 _cache: Dict[str, Tuple[float, Optional[Tuple[str, Optional[str]]]]] = {}
 
 
+def _make_room() -> None:
+    now, keep = time.monotonic(), PAGE_LIMIT * 9 // 10
+    for k in [k for k, (until, _) in _cache.items() if until <= now]:
+        del _cache[k]
+    loose = [k for k in _cache if k not in PINNED]
+    for k in loose[:max(0, len(loose) - keep)]:
+        del _cache[k]
+
+
 def remember(symbol: str, value: Optional[Tuple[str, Optional[str]]], ttl: float = 600.0) -> None:
-    if len(_cache) > 4000:
-        _cache.clear()
+    _cache.pop(symbol, None)        # kept again: it moves to the young end
+    if symbol not in PINNED and len(_cache) - sum(k in _cache for k in PINNED) >= PAGE_LIMIT:
+        _make_room()
     _cache[symbol] = (time.monotonic() + ttl, value)
 
 
