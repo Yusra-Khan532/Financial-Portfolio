@@ -22,6 +22,34 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 22 Dec 2026, 06:20 UTC (11:50 IST): changes since 03:40 (read first)
+- **Merge train (new, the fix for the freshness deadlock):** the freshness rule (#2052, `pr_freshness.py`) re-tests a PR whose green run is older than
+  main's risky changes; main moves hourly and the job queue is about 2 h long, so PRs refreshed one by one never caught up. Session **TRAIN**
+  (session_01BUFeL8zQjheXTppBz7HTbj) owns branch `claude/merge-train` and PR **#2190 "[merge train: CI only, never merge]"** (held in
+  pending_holds as NEVER-MERGE-TRAIN). The coordinator picks up to 10 queued PRs that pass every merge check except freshness
+  (`CHECKONLY=1 mergeknown.sh`, via `trainbuild.sh <n>`), sends TRAIN "TRAIN <n>: base <sha>; <pr>:<sha> ...", TRAIN merges them onto main in
+  order (skipping conflicts) and pushes. When #2190's run is green and fresh (`VERIFYONLY=1 mergeknown.sh 2190`), `trainmerge.sh <n>` squash-merges
+  each PR with its exact head sha, back to back, stopping if any head moved or anyone else's commit lands on main in between (then rebuild).
+  `trainwatch.sh` runs this every 3 minutes. Train 1 (head dfbbb903): #2095 #2139 #2120 #2068 #2101 #2103 #2059 #2062 #2084 #2055.
+- **Slot fix:** `updating.txt` slots were never freed after an update finished green-but-stale again; mergeknown now frees a slot whenever it reaches
+  that PR with no pending checks. The PAUSE-after-merge step is dropped (auto-deploy deploys the newest green commit regardless).
+- **Launch block (queue front):** #2176 (FinLit AI for paid members, no key), #2121 (500/1000 quotas), #2163 (owner-approved Legal wording,
+  ai_outside off, migration 334), #2179 (lender basis at read time), #2183 (fact-builder lender flag), #2191 (C2 data correctness; #2141 then
+  #2150 hold on it), #2175, #2173.
+- **New PRs:** #2181 A14 five charts; #2182 C2 batch lender flag (after #2179); #2183 A3-auto lender flag; #2185 OWN-AI FAQ question matching
+  (section leads stripped); #2186 MEM results-quarters LRU (6 kept, 2 pinned); #2187 MEM cache byte caps (deals 16, table 16, traits 8 MB);
+  #2188 AI-CONTENT rates and bonds concepts; #2189 B7 central-bank names skip the Banks industry; #2191 C2 data correctness. Migration 335 =
+  #2178 learn_source_marks; next free 336.
+- **AI quality (honest):** strict grader 12 pass / 20 partial / 82 fail / 16 gap of 130 (local). OWN-AI's serve-time on-topic guard (branch
+  claude/own-ai-ontopic-guard, on B7's claude/h2h-grader-strict) hides 1 real answer per 20 switched in the worse sample; B7's fixes (Source lines,
+  regulator as soft subject, MFD-03 must-pass) are in. After the guard about 74% of no-key bank questions end in honest gaps: the headline for
+  the owner; OWN-AI is sending the top gap subjects for AI-CONTENT and the card sessions.
+- **Lender margins:** A3-odd-2's rewrite of 7 Learn reports is drafted on #2183 (flipped sentences rewritten, summed totals removed); it rebuilds
+  the fact files and runs the exact-match test once #2179 is live. A true after-interest margin above 50% is real (Aptus, Authum, IFCI, Tourism
+  Finance); under Rs 1 Cr quarterly revenue shows n.m.
+- **Memory:** web RSS step at market open was a one-time library import (#2095 removes it); results._entries was the only unbounded cache (#2186).
+- **B3:** #2163 pushed (9cacd84); faq_match off-subject fix (4 of 6 wrong) in progress, sharing one page-pointing helper with OWN-AI.
+
 ## 22 Dec 2026, 03:40 UTC (09:10 IST): changes since 01:45 (read first)
 - **FinEdge freeze (the key finding):** the owner's read-only Console compares (TIMKEN, NATIONALUM, 512065, 504346, MMTC, then RELIANCE) show every platform financial dataset is `X-FDP-Source: finedge-copy` (statements including Sep 2026, segments, ratios, basic, price ratios, shareholding, dividends, corporate actions, profile, peers); only `quote` is the platform's own. From 27 Dec those figures freeze. Nothing breaks on 25-27 Dec (figures stay dated), but the Oct-Dec 2026 results (from about 10 Jan) need FinLit's own reader. Posted on #899 and #923.
 - **New session RESULTS-READER (session_01BUFeL9LSFhy1Xu3hoPwbN2, task #923):** rule-based quarterly results reader over the filing text already in document_pages (no new fetch path; the Worker relay route is the documented one). Every figure is tied to the filing's totals or dropped and counted; a row whose label the PDF lost is kept only when the layout fixes its identity ("label inferred", counted). #2156 (reader v1, pure code) is queued. Proof on 20 IR filings from 17 NIFTY 50 companies: 152 of 159 lines match; the 7 differences are 5 EPS (store divides by gross shares incl. treasury; filing right), 1 restated, 1 derived. Dates: proof 24 Dec, store path on migration 333 26-29 Dec, job 30 Dec-2 Jan, live 5 Jan 2027. Its read-only server proof command (after #2156 is live): `bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh compose exec -T jobs python -m finlit.worker results-reader-check`. **A13** builds lenders and insurers on the same contract (branch claude/923-pl-lenders, merges after #2156).
