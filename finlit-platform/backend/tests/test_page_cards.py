@@ -139,3 +139,20 @@ async def test_card_for_uses_the_page_company_only_when_the_question_names_none(
     other = await cards.card_for(S(), gw, "What is the dividend yield and payout history?", ["free"])   # no page company: never a page card
     assert other is None or other["kind"] != "page"
     companies._cache.update(at=0.0, names=[], symbols=set())
+
+
+@pytest.mark.parametrize("q", ["What is Adani's dividend yield and payout history?", "Have insiders bought or sold Tata's shares recently?",
+                               "What is HDFC’s dividend yield?"])
+async def test_a_company_the_index_does_not_resolve_is_never_answered_for_the_page_company(q):
+    # B3's check layer (22 Dec): "Adani's" names a company FinLit's index does not resolve on its own; the page's company must not answer it
+    assert PG.asks_page(q) is not None
+    assert await PG.page_card(gw_for(), q, "RELIANCE") is None
+
+
+async def test_the_page_company_own_words_still_get_the_card():
+    for q in ("What is the company's dividend yield and payout history?", "What is the bank's dividend yield?", "What is its dividend yield?"):
+        assert await PG.page_card(gw_for(), q, "RELIANCE") is not None, q
+
+
+def test_plural_possessives_of_holders_are_not_another_company():
+    assert not PG.OTHER_NAME.search("What is the FIIs' stake in this stock?") and not PG.OTHER_NAME.search("Have DIIs’ holdings risen in this stock?")
