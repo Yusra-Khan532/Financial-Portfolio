@@ -27,8 +27,37 @@ jobs:
   # Draft gate (22 Dec 2026, the coordinator and the owner): a DRAFT pull request runs no CI here; marking it ready for review starts the full run
   # on the same head. GitHub refuses to merge a draft, so a skipped draft run never lets untested code merge. Pushes to main, and the weekly
   # runs, always run everything (github.event.pull_request is empty there, so the guard is true). Guarded by tests/test_ci_draft_gate.py.
+  # Backend scope (CI speed, 22 Dec 2026): on a pull request, the backend shards run only when a changed file is an input of the backend tests: the
+  # committed, MEASURED list finlit-platform/backend/tests/ci_backend_inputs.json (what the shards' tests open, list and start, recorded by
+  # tests/read_trace.py), read by .github/scripts/backend_scope.py. Anything unclear runs them (the scope failed, the files could not be listed, the
+  # list or the script or this workflow changed). Every push to main runs them; each shard's drift check fails when its tests read an undeclared file.
+  scope:
+    if: ${{ github.event_name == 'pull_request' && !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read   # lists the pull request's changed files
+    outputs:
+      backend: ${{ steps.scope.outputs.backend }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            finlit-platform/backend/tests/ci_backend_inputs.json
+          sparse-checkout-cone-mode: false
+      - name: Does this pull request change an input of the backend tests?
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: python3 .github/scripts/backend_scope.py decide
+
   backend-shard:
-    if: ${{ !github.event.pull_request.draft }}
+    needs: scope
+    if: ${{ !cancelled() && !github.event.pull_request.draft && (github.event_name != 'pull_request' || needs.scope.result != 'success' || needs.scope.outputs.backend == 'true') }}
     name: backend shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
     permissions:
@@ -108,6 +137,7 @@ jobs:
       - name: Backend tests (this shard's files)
         env:
           PYTEST_FILE_TIMINGS: ${{ runner.temp }}/timings-${{ matrix.shard }}.json
+          PYTEST_READ_FILES: ${{ runner.temp }}/reads-${{ matrix.shard }}.json
           LEARN_CLEAN_CACHE: ${{ runner.temp }}/learn-clean.json.gz
           LEARN_CLEAN_VERIFY: ${{ matrix.shard == 0 && 'all' || '' }}
         run: |
@@ -126,12 +156,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 .github/scripts/main_red_alarm.py --early --shard "${{ matrix.shard }}" --log "$RUNNER_TEMP/pytest-${{ matrix.shard }}.log"
+      # The drift guard: every file, directory and program path this shard's tests read must be declared in ci_backend_inputs.json, else a pull
+      # request changing only that file could skip the tests that read it. A failure names the files to add (in the same pull request).
+      - name: Every file the tests read is a declared input (backend scope)
+        if: ${{ !cancelled() }}
+        working-directory: .
+        run: python3 .github/scripts/backend_scope.py check "$RUNNER_TEMP/reads-${{ matrix.shard }}.json"
       - name: Upload this shard's per-file timings
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: backend-timings-${{ matrix.shard }}
-          path: ${{ runner.temp }}/timings-${{ matrix.shard }}.json
+          path: |
+            ${{ runner.temp }}/timings-${{ matrix.shard }}.json
+            ${{ runner.temp }}/reads-${{ matrix.shard }}.json
           retention-days: 30
           if-no-files-found: warn
       - name: AWS deployment automation checks
@@ -175,14 +213,16 @@ jobs:
         run: REQUIRE_CADDY=1 bash finlit-platform/deploy/aws/test-app-host.sh
 
   backend:
-    needs: backend-shard
+    needs: [scope, backend-shard]
     # !cancelled(), not always(): an always() job still runs after the run is cancelled, so a cancelled run (a newer push to the PR)
     # stayed "queued" until this job got a runner, and the newer run waited behind it in the PR's concurrency group.
     # Only when the shards did not all pass (22 Dec 2026): when they did, this job is skipped at once, without a runner. Before, it queued for one after
     # the last test (green main runs: median 11 min, worst 109 min) and held the deploy and main's next run meanwhile. It is not removed, because GitHub
     # counts skipped shards as a success: without it a run that tested nothing would be green. Guarded by tests/test_ci_backend_job.py.
     # On a draft the shards are skipped too (draft gate), so this job also skips there: without the draft guard it would run and fail every draft.
-    if: ${{ !cancelled() && !github.event.pull_request.draft && needs.backend-shard.result != 'success' }}
+    # Backend scope: when a pull request's scope SAID the shards are not needed (it ran, succeeded and found no input of the backend tests changed),
+    # their skip is the decision, not a fault, and this job is skipped too. Every other skip of the shards still turns the run red here.
+    if: ${{ !cancelled() && !github.event.pull_request.draft && needs.backend-shard.result != 'success' && !(github.event_name == 'pull_request' && needs.scope.result == 'success' && needs.scope.outputs.backend == 'false') }}
     runs-on: ubuntu-latest
     steps:
       - name: All backend shards passed
