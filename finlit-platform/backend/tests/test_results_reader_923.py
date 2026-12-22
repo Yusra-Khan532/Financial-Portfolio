@@ -361,3 +361,57 @@ def test_a_dash_in_the_filing_and_zero_in_the_store_are_the_same():
     res = proof.compare("LT", _lt_readings(), _stored_section_from(ours, "consolidated", {(sep, "exceptional_items"): 0.0}), quarters=3)
     line = [ln for ln in res["lines"] if ln["periodEnd"] == sep and ln["key"] == "exceptional_items"]
     assert line and line[0]["status"] == "same"
+
+
+# ------------------------------------------------------------------------------------------------ results-reader-check (read-only)
+class _Conn:
+    def __init__(self, docs):
+        self.docs, self.writes = docs, []
+
+    async def fetch(self, sql, *args):
+        assert sql.lstrip().upper().startswith("SELECT"), sql
+        if "GROUP BY symbol" in sql:
+            return [{"symbol": "LT", "n": len(self.docs), "last": None}]
+        return [{"link": d["link"], "filed": d["filed"]} for d in self.docs]
+
+    async def fetchval(self, sql, *args):
+        assert sql.lstrip().upper().startswith("SELECT"), sql
+        return json.dumps(next(d["pages"] for d in self.docs if d["link"] == args[0]))
+
+    async def execute(self, *a):
+        self.writes.append(a)
+        raise AssertionError("the check writes nothing")
+
+
+class _Acquire:
+    def __init__(self, conn):
+        self.conn = conn
+
+    async def __aenter__(self):
+        return self.conn
+
+    async def __aexit__(self, *a):
+        return False
+
+
+class _Store:
+    def __init__(self, docs, section):
+        self.conn, self.section = _Conn(docs), section
+        self.pool = type("P", (), {"acquire": lambda _s: _Acquire(self.conn)})()
+
+    async def get_section(self, symbol, statement, section):
+        return (json.dumps(self.section).encode(), "etag") if symbol == "LT" else None
+
+
+def test_the_check_reads_the_kept_filings_and_writes_nothing():
+    import asyncio
+    from finlit.resultsread import check
+    store = _Store([{"link": "https://example.invalid/lt-sep-2026.pdf", "filed": None, "pages": _lt()}],
+                   _stored_section_from(_lt_ours(), "consolidated"))
+    res = asyncio.run(check.run(store, max_minutes=5))
+    assert res["writes"] == 0 and store.conn.writes == []
+    assert res["summary"]["sharePct"] == 100.0 and res["summary"]["compared"] >= 30
+    assert res["companies"]["LT"]["basis"] == "consolidated"
+    assert res["peakMb"] > 0 and res["status"] == "ok"
+    res2 = asyncio.run(check.run(store, symbols=["NOPE"]))
+    assert res2["skipped"] == {"NOPE": "no stored financials section"}

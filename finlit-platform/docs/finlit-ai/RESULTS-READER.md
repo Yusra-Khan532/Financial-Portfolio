@@ -117,7 +117,16 @@ Measured on 22 Dec 2026 (17 NIFTY 50 companies, one filing each, from their own 
 - No difference is in a figure the reader keeps from its own quarter's column.
 - L&T 36/36, Cipla 24/24 and Tata Steel 16/16 are the same.
 - Companies whose filing has no table the reader finds yet (Airtel, ITC, Reliance's integrated filing, Sun Pharma, Titan, Wipro, Tech Mahindra consolidated, ONGC, UltraTech consolidated, Adani Enterprises) count as missing, not as compared.
-- The 99% target is measured on the server's own `document_pages` with the read-only check (next).
+- The 99% target is measured on the server's own `document_pages` with the read-only check below.
+
+### The check on the server: `results-reader-check` (`backend/finlit/resultsread/check.py`)
+
+`docker exec finlit-jobs-1 python -m finlit.worker results-reader-check` (the team, at the coordinator's call; not a session).
+
+- It reads the results filings FinLit already keeps (`document_pages`), the newest 6 per company, one filing's pages in memory at a time.
+- It compares them with the stored quarters (the same `proof.compare`) and prints one JSON: the summary, each company's counts, up to 200 differences with their causes, the peak memory (`peakMb`) and `writes: 0`.
+- Read-only: no migration, nothing written to the database or the cache, no fetch.
+- Defaults: the 50 companies with the most results filings kept. Name companies to check those (`results-reader-check LT CIPLA`); `--filings`, `--quarters`, `--max-minutes 20` and `--show` are its knobs.
 
 ## Build order (approved 22 Dec 2026)
 

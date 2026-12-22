@@ -1389,6 +1389,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
     p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
     p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    p_rr = sub.add_parser("results-reader-check", help="task #923: the rule reader of results filings (finlit/resultsread) run on the kept filings "
+                          "(document_pages) and compared with the stored quarters, every difference with its cause; read-only, nothing written, no fetch")
+    p_rr.add_argument("symbols", nargs="*", help="companies to check; none: the companies with the most results filings kept")
+    p_rr.add_argument("--limit", type=int, default=50, help="companies checked when none are named")
+    p_rr.add_argument("--filings", type=int, default=6, help="newest results filings read per company")
+    p_rr.add_argument("--quarters", type=int, default=4, help="newest stored quarters compared per company")
+    p_rr.add_argument("--max-minutes", type=float, default=20.0, help="start no new company after this many minutes")
+    p_rr.add_argument("--show", type=int, default=200, help="differences printed")
     p_cm = sub.add_parser("company-mix", help="a company's revenue by segment and geography (task #889; finlit/kpireg/mix.py): the segment revenue table of each kept results filing, read by rules, no model, newest first")
     p_cm.add_argument("--limit", type=int, default=300, help="documents read in this run")
     p_cm.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
@@ -1660,6 +1668,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             return 0 if d.go else 3
         finally:
             await store.close()
+    if args.cmd == "results-reader-check":   # read-only (task #923): no migration, nothing written; one JSON on stdout
+        from .resultsread import check as rr_check
+        store = await Store.connect(settings, migrate=False)
+        try:
+            res = await rr_check.run(store, symbols=args.symbols, limit=args.limit, filings=args.filings, quarters=args.quarters,
+                                     max_minutes=args.max_minutes, show=args.show)
+        finally:
+            await store.close()
+        print(json.dumps(res, indent=1, default=str))
+        return 0
     if args.cmd == "jobs-status":
         store = await Store.connect(settings, migrate=False)
         try:
