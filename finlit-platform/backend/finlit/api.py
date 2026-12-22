@@ -296,6 +296,22 @@ def _universe_body(rows, isins, nse, cls, stored, prism_read, lead, scored, leve
     return body, etag, gz
 
 
+async def single_flight(flights: dict, key: str, start):
+    """One build per key at a time: a caller that arrives while one runs waits for it instead of starting another. `start` makes the coroutine.
+    22 Dec 2026 (memory headroom): the entry is dropped the moment the build ends (success or failure), so the process does not keep its result:
+    the screener universe's whole list (about 5 MB of JSON per level) stayed in memory for ever, though Redis keeps the copy that serves.
+    Callers already waiting hold their own reference; a cancelled caller never cancels the shared build (shield). Tested: tests/test_universe_flight.py."""
+    flight = flights.get(key)
+    if flight is None or flight.done():
+        flight = flights[key] = asyncio.ensure_future(start())
+
+        def release(f, key=key):
+            if flights.get(key) is f:
+                flights.pop(key, None)
+        flight.add_done_callback(release)
+    return await asyncio.shield(flight)
+
+
 def create_app(settings: Optional[Settings] = None, store: Optional[Store] = None) -> FastAPI:
     settings = settings or get_settings()
     problems = settings.validate()
@@ -307,10 +323,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     async def build_universe(level: str):
         """Build the screener list for one access level and keep it in Redis: fresh for UNIVERSE_FRESH_S, kept UNIVERSE_KEEP_S (see `universe`).
         One build per level at a time in this process: a caller that arrives while one runs waits for it instead of starting another."""
-        flight = universe_flights.get(level)
-        if flight is None or flight.done():
-            flight = universe_flights[level] = asyncio.ensure_future(_build_universe(level))
-        return await asyncio.shield(flight)
+        return await single_flight(universe_flights, level, lambda: _build_universe(level))   # the finished build is not kept (22 Dec 2026)
 
     async def _build_universe(level: str):
         rows = await app.state.store.screener_rows()
