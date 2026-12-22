@@ -28,6 +28,8 @@ const DATA: Record<string, unknown> = {
     engines: { claude: true, openai: true }, sets: { fixed: 48, bank: 102, iris: 13 } },
   "/api/admin/ask-check/1": { run: run(1, "claude", "fixed", 70), answers: [] },
   "/api/admin/ask-check/7": { run: run(7, "claude", "iris", 72), answers: [answer("Q5"), answer("T2")], iris: IRIS },
+  "/api/admin/ask-check/8": { run: run(8, "claude", "iris", 72), answers: [answer("Q5"), answer("T2")],
+    iris: { ...IRIS, handRead: { size: 20, sample: ["Q5"], read: 0, agree: 0, rate: null, disagree: [] } } },
 };
 vi.mock("../../lib/api", async (orig) => ({ ...(await orig<typeof import("../../lib/api")>()),
   apiGet: async (p: string) => DATA[p], apiSend: async (...a: unknown[]) => { sent.push(a); return { id: 8, questions: 13, minutes: 3 }; } }));
@@ -51,9 +53,35 @@ describe("the head-to-head totals (pure)", () => {
     expect(irisLines({ ...IRIS, gaps: { now: 0, bank: 0, m6: 0, groups: {} } })).toEqual(irisLines(IRIS));
     expect(VERDICT.gap).toBe("Honest gap");
   });
+  it("counts the answers a card gave", () => {
+    expect(irisLines({ ...IRIS, cards: { now: 1, bank: 2, m6: 0 } }).at(-1)).toBe("3 answered by an answer card first, as a member gets them (1 head-to-head, 2 question bank, 0 industry).");
+    expect(irisLines({ ...IRIS, cards: { now: 0, bank: 0, m6: 0 } })).toEqual(irisLines(IRIS));
+  });
+  it("gives the hand-read agreement, or says it is not measured", () => {
+    const h = { size: 20, sample: Array(20).fill("Q5"), read: 0, agree: 0, rate: null, disagree: [] };
+    expect(irisLines({ ...IRIS, handRead: h }).at(-1)).toBe("Hand-read check: none of the 20 sampled answers read yet, so the grader's agreement is not measured for this run.");
+    expect(irisLines({ ...IRIS, handRead: { ...h, read: 20, agree: 17, rate: 85 } }).at(-1)).toBe("Hand-read check: the grader agrees with a person on 17 of 20 sampled answers (85%).");
+    expect(irisLines({ ...IRIS, handRead: { ...h, read: 20, agree: 17, rate: 85, local: 20 } }).at(-1)).toBe(
+      "Hand-read check: the grader agrees with a person on 17 of 20 sampled answers (85%); 20 of the reads are local (a test database before the live run).");
+  });
 });
 
 describe("the Console panel", () => {
+  it("lets an administrator keep a hand verdict on a sampled answer", async () => {
+    DATA["/api/admin/ask-check"] = { ...(DATA["/api/admin/ask-check"] as object), runs: [run(8, "claude", "iris", 72), run(1, "claude", "fixed", 70)] };
+    try {
+      show();
+      await screen.findByText(/Iris head-to-head \(6 Dec 2026\)/);
+      fireEvent.click(screen.getByText(/5-year EPS CAGR/));
+      fireEvent.click(await screen.findByLabelText("Hand verdict: Fail"));
+      await waitFor(() => expect(sent).toHaveLength(1));
+      expect(sent[0]).toEqual(["POST", "/api/admin/ask-check/8/hand", { qid: "Q5", verdict: "fail" }]);
+      fireEvent.click(screen.getByText(/made-up stocks saw fund ownership/));
+      expect(screen.queryAllByLabelText("Hand verdict: Pass")).toHaveLength(0);      // T2 (now open, Q5 closed) is not in the sample: no buttons
+    } finally {
+      DATA["/api/admin/ask-check"] = { ...(DATA["/api/admin/ask-check"] as object), runs: [run(7, "claude", "iris", 72), run(1, "claude", "fixed", 70)] };
+    }
+  });
   it("shows each prompt's verdict next to 6 Dec, opens an answer, and starts an Iris run when chosen", async () => {
     show();
     await screen.findByText(/Iris head-to-head \(6 Dec 2026\)/);

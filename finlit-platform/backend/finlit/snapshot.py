@@ -180,6 +180,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     ratio_view.pop("_pe_loss", None)
     ratio_view.pop("_pe_loss_year", None)
     sanity.blank_ratio_view(ratio_view, pl)   # task #789: margins and revenue growth of a negative-revenue year: "not meaningful with negative revenue"
+    _history_ends(ratio_view, pl)              # #899: each ratio year's end date, so the page shows "year to Sep 2026" beside a non-March year
 
     metrics: Dict[str, Optional[float]] = {k: v["value"] for k, v in ratio_view["latest"].items()}
     metrics.update({k: v for k, v in computed.items() if v is not None})
@@ -330,6 +331,16 @@ NOT_FOR_LENDERS = ("operating_margin", "gross_margin", "ebitda_margin", "ebit_ma
                    "cfo_to_pat", "fcf_to_pat", "ev_ebitda", "pfcf", "liabilities_to_assets")
 # With zero or negative equity these ratios flip sign or explode and say the opposite of the truth.
 NOT_FOR_NEGATIVE_EQUITY = ("roe", "debt_to_equity", "lt_debt_to_equity", "financial_leverage", "pb")
+
+
+def _history_ends(ratio_view: dict, pl: dict) -> None:
+    """#899 (22 Dec 2026): the ratio history's period end per year, from the statements' year of the same name (None for TTM or a year the
+    statements do not hold), so a page can say "FY26, year to Sep 2026" beside a year that does not end in March, as it does for the statements."""
+    hist = ratio_view.get("history")
+    if not isinstance(hist, dict):
+        return
+    ends = dict(zip(pl.get("periods") or [], pl.get("periodEnds") or []))
+    hist["periodEnds"] = [ends.get(p) for p in hist.get("periods") or []]
 
 
 def _apply_applicability(ratio_view: dict, lender: bool, equity: Optional[float]) -> None:
