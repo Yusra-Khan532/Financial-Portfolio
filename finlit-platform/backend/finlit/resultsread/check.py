@@ -61,15 +61,29 @@ async def check_company(store: Any, symbol: str, filings: int = 6, quarters: int
         pages = None
         readings.append({"link": d["link"], "filed": str(d["filed"] or ""), "tables": tables})
         read_log.append({"link": d["link"], "filed": str(d["filed"] or ""),
-                         "tables": [{"basis": t["basis"], "page": t.get("page"), "kept": t["counts"]["kept"], "dropped": t["counts"]["dropped"]}
-                                    for t in tables]})
+                         "tables": [{"basis": t["basis"], "page": t.get("page"), "kept": t["counts"]["kept"], "dropped": t["counts"]["dropped"],
+                                     "labelInferred": t["counts"].get("labelInferred", 0)} for t in tables]})
     res = proof.compare(symbol, readings, section, quarters=quarters)
     res["filings"] = read_log
     return res
 
 
-async def run(store: Any, symbols: Optional[Sequence[str]] = None, limit: int = 50, filings: int = 6, quarters: int = 4,
-              max_minutes: float = 20.0, show: int = 200) -> Dict[str, Any]:
+def coverage(results: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """How much of what is kept the reader could read, apart from how well what it read matches: filings read / filings stored, and the rows
+    named by their place (the label the PDF lost) by what fixed them. Pure."""
+    logs = [f for r in results for f in r.get("filings") or [] if "tables" in f]
+    stored = len(logs)
+    read = sum(1 for f in logs if f["tables"])
+    kept = sum(t["kept"] for f in logs for t in f["tables"])
+    dropped = sum(t["dropped"] for f in logs for t in f["tables"])
+    return {"filingsStored": stored, "filingsRead": read, "filingsReadPct": round(100.0 * read / stored, 2) if stored else None,
+            "figuresKept": kept, "figuresDropped": dropped,
+            "labelInferred": sum(t.get("labelInferred", 0) for f in logs for t in f["tables"]),
+            "notRead": [f["link"] for f in logs if not f["tables"]][:50]}
+
+
+async def run(store: Any, symbols: Optional[Sequence[str]] = None, limit: int = 20, filings: int = 6, quarters: int = 4,
+              max_minutes: float = 10.0, show: int = 200) -> Dict[str, Any]:
     """The proof over `symbols` (or the `limit` companies with the most results filings kept). Returns the summary, each company's counts and
     up to `show` differences with their causes. Read-only."""
     started = time.monotonic()
@@ -89,7 +103,7 @@ async def run(store: Any, symbols: Optional[Sequence[str]] = None, limit: int = 
             continue
         results.append(r)
     diffs = [ln for r in results for ln in r["lines"] if ln["status"] == "differs"]
-    return {"status": status, "reader": PL.READER, "summary": proof.summary(results), "skipped": skipped,
+    return {"status": status, "reader": PL.READER, "coverage": coverage(results), "summary": proof.summary(results), "skipped": skipped,
             "companies": {r["symbol"]: dict(r["counts"], basis=r["basis"]) for r in results},
             "differences": diffs[:show], "differencesShown": min(len(diffs), show), "differencesAll": len(diffs),
             "peakMb": _peak_mb(), "seconds": round(time.monotonic() - started, 1), "writes": 0}

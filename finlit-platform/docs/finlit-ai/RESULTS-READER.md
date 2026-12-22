@@ -124,12 +124,22 @@ Measured on 22 Dec 2026 (17 NIFTY 50 companies, one filing each, from their own 
 
 ### The check on the server: `results-reader-check` (`backend/finlit/resultsread/check.py`)
 
-`docker exec finlit-jobs-1 python -m finlit.worker results-reader-check` (the team, at the coordinator's call; not a session).
+`bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh compose exec -T jobs python -m finlit.worker results-reader-check` (the owner runs it once the coordinator sends it; not a session).
 
 - It reads the results filings FinLit already keeps (`document_pages`), the newest 6 per company, one filing's pages in memory at a time.
-- It compares them with the stored quarters (the same `proof.compare`) and prints one JSON: the summary, each company's counts, up to 200 differences with their causes, the peak memory (`peakMb`) and `writes: 0`.
+- It compares them with the stored quarters (the same `proof.compare`) and prints one JSON: the coverage, the summary, each company's counts, up to 200 differences with their causes, the peak memory (`peakMb`) and `writes: 0`.
+- Coverage and match rate are reported apart, so layouts the reader does not read yet stay visible. `coverage` gives filings read / filings stored, the figures kept and dropped, the rows named by their place (`labelInferred`) and the filings not read. `summary` gives lines the same / lines compared.
+- The stored quarters come from the snapshots table (`store.get_section`): no provider call, and a company with no stored section is skipped with that reason.
 - Read-only: no migration, nothing written to the database or the cache, no fetch.
-- Defaults: the 50 companies with the most results filings kept. Name companies to check those (`results-reader-check LT CIPLA`); `--filings`, `--quarters`, `--max-minutes 20` and `--show` are its knobs.
+- Defaults: the 20 companies with the most results filings kept, at most 10 minutes (a few minutes in practice; never past 20). `--companies 50` checks 50; naming companies checks those (`results-reader-check LT CIPLA`); `--filings`, `--quarters`, `--max-minutes` and `--show` are its other knobs.
+
+### Rows whose label the PDF lost (the coordinator's rule of 22 Dec 2026)
+
+A single tie can hold even when two unlabelled lines are swapped, so a row named only by its place is kept only when its identity is fixed, in one of two ways:
+- the layout: the filing's other table (the other basis), or the company's previous filing (`read(pages, known=...)`), prints that label at that position, after the same labelled row;
+- the arithmetic: in every column the row sits in two or more ties that hold, and no tie it is in has another row named by its place.
+
+Otherwise its figures are dropped with the reason "a row whose label the PDF lost, at a position no labelled row of this filing fixes". Each kept one is counted (`counts.labelInferred`, and `labelInferredBy` layout or ties) and the check reports the total. L&T prints its profit before exceptional items and its profit after associates without labels; both are fixed by two ties each.
 
 ## Build order (approved 22 Dec 2026)
 

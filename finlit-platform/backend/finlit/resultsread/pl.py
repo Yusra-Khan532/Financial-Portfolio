@@ -418,7 +418,8 @@ def _tol(decs: Sequence[int], n: int) -> float:
     return (n + 1) * (10 ** -d) + 1e-9
 
 
-def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_page: Optional[str] = None) -> Optional[Dict[str, Any]]:
+def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_page: Optional[str] = None,
+               infer: Optional[set] = None) -> Optional[Dict[str, Any]]:
     """One statement of results (its page text, the next page appended when the table runs over): the columns, the basis, the unit, every
     figure kept (by FinEdge field, in rupees) per column, and every figure dropped with its reason. None when the text has no results table
     (no SEBI column shape, or no profit before tax row). Pure."""
@@ -445,8 +446,16 @@ def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_
     income_block, rev_cands = True, []
     exc_parts: List[Tuple[str, List[Tuple[Optional[float], int]]]] = []
     assoc_after_pat = False      # a share of associates row (read or not) printed after the profit after tax
+    seq: List[str] = []                 # the keys of the labelled rows with figures, in order: what fixes a position (read())
+    inferred: List[Tuple[str, str]] = []  # rows named by their place: (the key before, the key given)
+    unnamed: List[Tuple[str, List[str]]] = []
+    seq_done = False
     for lab, fs in rows:
         key = classify(lab) if lab else None
+        if key and fs and seq and seq[-1].startswith("eps") and not key.startswith("eps"):
+            seq_done = True                 # rows after the EPS lines (notes, segments) fix no position of the statement
+        if key and fs and not seq_done:
+            seq.append(key)
         if key == "associates" and "pat" in got and "pat_pre" not in got:
             assoc_after_pat = True
         low = clean_label(lab)
@@ -487,6 +496,13 @@ def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_
                 key = "pre_exc"
             elif prev == "associates" and "pat" in got and "pat_pre" not in got:
                 key = "pat"
+            if key is not None:
+                if infer is not None and (prev or "", key) not in infer:
+                    # the filing prints no labelled row at this position anywhere else: its identity is not fixed, so it is not named
+                    unnamed.append((key, fs))
+                    key = None
+                else:
+                    inferred.append((prev or "", key))
         if key is None:
             if lab or fs:
                 prev = None if fs else prev
@@ -539,7 +555,19 @@ def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_
         return None
     if not any(k in got for k in ("total_income", "total_expenses")) and sum(k in got for k in EXPENSE_LINES) < 3:
         return None      # a summary of a few items ("the specified items of the standalone results") or a segment table: not the statement
-    return _tie(cols, _basis(head, own_page if own_page is not None else text), unit, face, got, extra_lines, labels, skipped, unread)
+    res = _tie(cols, _basis(head, own_page if own_page is not None else text), unit, face, got, extra_lines, labels, skipped, unread)
+    res["counts"]["labelInferred"] = len(inferred)
+    res["counts"]["labelInferredBy"] = {"layout": 0, "ties": 0}
+    res["_inferred"], res["_seq"] = inferred, seq
+    for key, fs in unnamed:
+        for c, f in zip(cols, fs):
+            v = value_of(f)[0]
+            if v is None:
+                continue
+            res["dropped"].append({"column": c.isoformat(), "field": FIELD_OF.get(key) or key, "label": "", "value": v,
+                                   "reason": "a row whose label the PDF lost, at a position no labelled row of this filing fixes"})
+            res["counts"]["dropped"] += 1
+    return res
 
 
 def place(figs: Sequence[Tuple[Optional[float], int]], residual: Sequence[Optional[float]], tol: float) -> Optional[List[Tuple[Optional[float], int]]]:
@@ -773,7 +801,8 @@ def _tie(cols: List[date], basis: str, unit: Optional[Tuple[float, str]], face: 
                         and (val("associates") or 0.0) != 0.0)
         failed = [(n, ks) for n, ks, ok in ties if not ok]
         inconsistent = [n for n, ks in failed if all(k in passed for k in ks)]
-        col: Dict[str, Any] = {"periodEnd": end.isoformat(), "kind": kinds[i], "ties": {n: ok for n, _, ok in ties}, "row": {}}
+        col: Dict[str, Any] = {"periodEnd": end.isoformat(), "kind": kinds[i], "ties": {n: ok for n, _, ok in ties}, "row": {},
+                               "_members": [(n, list(ks), ok) for n, ks, ok in ties]}
         for key in list(got.keys()):
             v = val(key)
             fe = FIELD_OF.get(key)
@@ -826,7 +855,7 @@ def page_text(p: Any) -> str:
     return str(p or "")
 
 
-def read(pages: Sequence[Any]) -> List[Dict[str, Any]]:
+def read(pages: Sequence[Any], known: Optional[Sequence[Sequence[str]]] = None) -> List[Dict[str, Any]]:
     """Every statement of results in a filing's pages (standalone and consolidated), each with its page number. A table that runs over is read
     with the next page appended (the next page's own head, when it has one, starts a table of its own). The first table of each basis wins.
     Pure."""
@@ -846,8 +875,48 @@ def read(pages: Sequence[Any]) -> List[Dict[str, Any]]:
             continue
         seen.add(tab["basis"])
         tab["page"] = i + 1
+        tab["_text"] = (joined, t)
         out.append(tab)
+    # a row named by its place stays named only when another table of the same filing prints that label at that position (after the same
+    # labelled row); otherwise the table is read again without naming it, and its figures are dropped with the reason
+    for k, tab in enumerate(out):
+        if tab.get("_inferred"):
+            others = [x.get("_seq") or [] for j, x in enumerate(out) if j != k] + [list(sq) for sq in (known or [])]
+            fixed = set()
+            for a, b in tab["_inferred"]:
+                if any((a, b) in zip(sq, sq[1:]) for sq in others):
+                    fixed.add((a, b))
+                    tab["counts"]["labelInferredBy"]["layout"] += 1
+                elif _fixed_by_ties(tab, b, {y for _, y in tab["_inferred"]} - {b}):
+                    fixed.add((a, b))
+                    tab["counts"]["labelInferredBy"]["ties"] += 1
+            if len(fixed) < len(tab["_inferred"]):
+                again = read_table(tab["_text"][0], default_unit, own_page=tab["_text"][1], infer=fixed)
+                if again:
+                    again["page"] = tab["page"]
+                    again["counts"]["labelInferredBy"] = dict(tab["counts"]["labelInferredBy"])
+                    out[k] = again
+    for tab in out:
+        tab["labelled"] = list(tab.get("_seq") or [])      # the labelled rows' keys in order: `known` for the company's next filing
+        for priv in ("_inferred", "_seq", "_text"):
+            tab.pop(priv, None)
+        for col in tab.get("columns") or []:
+            col.pop("_members", None)
     return out
+
+
+def _fixed_by_ties(tab: Dict[str, Any], key: str, other_unlabelled: set) -> bool:
+    """A row named by its place whose identity the arithmetic fixes: in every column it has a figure, it is in two or more ties that hold, and no
+    tie it is in has another row named by its place (two such rows in one tie could be swapped and still tie). Pure."""
+    seen = False
+    for col in tab.get("columns") or []:
+        mine = [(n, ks, ok) for n, ks, ok in col.get("_members") or [] if key in ks]
+        if not mine:
+            continue
+        seen = True
+        if sum(1 for _, _, ok in mine if ok) < 2 or any(other_unlabelled & set(ks) for _, ks, _ in mine):
+            return False
+    return seen
 
 
 def quarter_rows(tables: Iterable[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:

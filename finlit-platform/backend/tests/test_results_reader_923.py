@@ -413,6 +413,9 @@ def test_the_check_reads_the_kept_filings_and_writes_nothing():
     assert res["summary"]["sharePct"] == 100.0 and res["summary"]["compared"] >= 30
     assert res["companies"]["LT"]["basis"] == "consolidated"
     assert res["peakMb"] > 0 and res["status"] == "ok"
+    # coverage apart from the match rate (coordinator, 22 Dec): filings read of those kept, and the rows named by their place
+    assert res["coverage"]["filingsStored"] == 1 and res["coverage"]["filingsRead"] == 1 and res["coverage"]["filingsReadPct"] == 100.0
+    assert res["coverage"]["labelInferred"] == 3 and res["coverage"]["notRead"] == []
     res2 = asyncio.run(check.run(store, symbols=["NOPE"]))
     assert res2["skipped"] == {"NOPE": "no stored financials section"}
 
@@ -540,3 +543,59 @@ def test_an_exceptional_expense_with_blank_cells_is_placed_by_the_pbt_tie_as_a_c
     exc = [c["row"].get("exceptionalItemsBeforeTax") for c in tab["columns"]]
     assert exc == [pytest.approx(-25 * CR), 0.0, 0.0, pytest.approx(-25 * CR), 0.0, 0.0]
     assert all(c["ties"]["pbt"] for c in tab["columns"]) and tab["counts"]["dropped"] == 0
+
+
+# ------------------------------------------------------------------------------------------------ rows whose label the PDF lost (coordinator, 22 Dec)
+def _lt_sep():
+    return json.loads((FIX / "lt_sep2026_pages.json").read_text(encoding="utf-8"))["pages"]
+
+
+def test_a_row_named_by_its_place_is_kept_only_when_its_identity_is_fixed_and_counted():
+    tabs = {t["basis"]: t for t in pl.read(_lt_sep())}
+    # L&T prints no label for profit before exceptional items and for the profit after the share of associates; each sits in two ties that
+    # hold (income less expenses, and pbt; pat plus associates, and owners plus minorities) with no other unlabelled row in them
+    assert tabs["consolidated"]["counts"]["labelInferred"] == 2
+    assert tabs["consolidated"]["counts"]["labelInferredBy"] == {"layout": 0, "ties": 2}
+    assert tabs["consolidated"]["counts"]["dropped"] == 0
+    assert tabs["consolidated"]["labelled"][:2] and "pre_exc" not in tabs["consolidated"]["labelled"]
+
+
+def test_a_row_not_fixed_is_dropped_with_its_reason():
+    texts = [pl._norm(pl.page_text(p)) for p in _lt_sep()]
+    i = next(k for k, t in enumerate(texts) if pl._head_and_columns(t))
+    joined = texts[i] + ("\n" + texts[i + 1] if not pl._head_and_columns(texts[i + 1]) else "")
+    tab = pl.read_table(joined, own_page=texts[i], infer=set())
+    reasons = {d["reason"] for d in tab["dropped"]}
+    assert "a row whose label the PDF lost, at a position no labelled row of this filing fixes" in reasons
+    assert not any("profitBeforeExceptionalItemsAndTax" in c["row"] for c in tab["columns"])
+
+
+def test_two_unlabelled_rows_inside_one_tie_fix_neither():
+    tab = {"columns": [{"_members": [("income", ["total_income", "total_expenses", "pre_exc"], True), ("pbt", ["pre_exc", "exceptional", "pbt"], True)]}]}
+    assert pl._fixed_by_ties(tab, "pre_exc", set()) is True
+    assert pl._fixed_by_ties(tab, "pre_exc", {"pbt"}) is False                 # another row named by its place shares a tie: could be swapped
+    one = {"columns": [{"_members": [("income", ["total_income", "total_expenses", "pre_exc"], True)]}]}
+    assert pl._fixed_by_ties(one, "pre_exc", set()) is False                   # a single tie does not fix it
+
+
+def test_the_companys_previous_filing_can_fix_a_position():
+    known = [["total_income", "total_expenses", "pre_exc", "exceptional", "pbt"], ["associates", "pat", "owners"]]
+    tabs = {t["basis"]: t for t in pl.read(_lt_sep(), known=known)}
+    assert tabs["consolidated"]["counts"]["labelInferredBy"] == {"layout": 2, "ties": 0}
+
+
+@pytest.mark.parametrize("label,key", [("(I) Total revenue from operations", "revenue"), ("Total revenue from operations", "revenue"),
+                                       ("(III) Total income (I+II)", "total_income")])
+def test_division_three_total_revenue_from_operations_is_revenue_not_total_income(label, key):
+    assert pl.classify(label) == key
+
+
+def test_the_check_defaults_to_20_companies_and_never_runs_past_20_minutes():
+    import inspect
+    from finlit.resultsread import check
+    sig = inspect.signature(check.run)
+    assert sig.parameters["limit"].default == 20 and sig.parameters["max_minutes"].default <= 10
+    src = (Path(__file__).resolve().parents[1] / "finlit" / "worker.py").read_text(encoding="utf-8")
+    assert '"--companies", "--limit", dest="limit", type=int, default=20' in src and "min(args.max_minutes, 20.0)" in src
+    doc = (Path(__file__).resolve().parents[2] / "docs" / "finlit-ai" / "RESULTS-READER.md").read_text(encoding="utf-8")
+    assert "deploy/aws/deploy.sh compose exec -T jobs python -m finlit.worker results-reader-check" in doc and "docker exec" not in doc
