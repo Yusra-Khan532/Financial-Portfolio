@@ -63,6 +63,22 @@ NOT_MGMT = re.compile(r"\brbi\b|\bsebi\b|\birdai\b|\bpfrda\b|\bgovernment'?s?\b|
                       r"\bministry\b|\bminister\b|\bfed\b|\bfederal reserve\b|\bcentral bank\b|\becb\b|\bimf\b|\bworld bank\b")
 
 
+# The subject and the period (B3's sector probe, 22 Dec 2026, across banks, NBFCs, IT, pharma, cement, autos, insurance, FMCG and metals): a card
+# that shows the latest figures never answers a question about a past period; no card answers for the member's own money, a regulator or the
+# government, or a related company (a parent, a subsidiary). History cards (a ratio's trend, P/E against its own past) take a past span.
+PAST_PERIOD = re.compile(r"\b(?:19|20)\d{2}\b|\bfy ?'?\d{2}\b|\bq[1-4] ?fy ?'?\d{2}\b|\b(?:last|previous|past) (?:year|quarter|fiscal|financial year)\b|"
+                         r"\b(?:one|two|three|four|five|six|seven|eight|nine|ten|\d{1,2}) (?:years?|quarters?) ago\b|\byears? ago\b")
+MEMBER = re.compile(r"\bmy\b|\bmine\b|\b(?:do|did|have|had|am|can|should|could) i\b|\bi (?:have|hold|own|bought|sold|am|did|owe|need)\b")
+RELATED = re.compile(r"\bparent\b|\bsubsidiar\w*\b|\bholding company\b|\bgroup compan\w*\b|\bsister compan\w*\b|\bjoint venture\b|\bassociates?\b")
+
+
+def wrong_subject(question: str, history: bool = False) -> bool:
+    """True when a card must not answer: the member's own money, a regulator or the government, a related company, or (for a card that shows the
+    latest figures, history False) a past period. Pure: tested."""
+    q = norm(question)
+    return bool(MEMBER.search(q) or NOT_MGMT.search(q) or RELATED.search(q) or (not history and PAST_PERIOD.search(q)))
+
+
 def call_topics(question: str) -> List[str]:
     """The sections (at most two, in TOPICS order) a question about what management said in its last call asks for: 'demand', 'guidance',
     'margins', 'capex', 'risks'; [] when it is not such a question. Pure: tested."""
@@ -180,6 +196,13 @@ def doc_ask(question: str) -> Optional[Tuple[str, Tuple[str, ...], str]]:
 
 
 def asks_page(question: str) -> Optional[str]:
+    """The page card a question asks for, or None: never for another period (but a trend's span), the member, a regulator or a related company.
+    Pure: tested."""
+    kind = _asks_page(question)
+    return kind if kind and not wrong_subject(question, history=kind == "trend") else None
+
+
+def _asks_page(question: str) -> Optional[str]:
     """The page card a question asks for: 'dates', 'call', 'dividends', 'range52', 'insiders' or 'holders', or None. Pure: tested."""
     q = norm(question)
     if q and DATES.search(q):
@@ -328,7 +351,7 @@ CAPITAL = ("car", "cet1")
 # from, a BRSR disclosure) about nothing else (a fund, a country, the economy).
 POINTS_KPI = re.compile(r"\b(?:the|this) (?:bank|company|lender|nbfc|business|stock|firm)(?:'s)?\b|\bits\b")
 NOT_KPI = re.compile(r"\bguid\w*\b|\bcoming from\b|\bdriven by\b|\bbreakdown\b|\bsplit\b|\bbrsr\b|\bdisclos\w*\b|\bfunds?\b|\bgdp\b|"
-                     r"\bindia'?s?\b|\bus\b|\bchina'?s?\b|\beurope\b|\bcountry\b|\beconomy\b|\bgovernment\b")
+                     r"\bindia'?s?\b|\bus\b(?! (?:revenue|sales|business|generics?|market|formulations?))|\bchina'?s?\b|\beurope\b|\bcountry\b|\beconomy\b|\bgovernment\b")
 
 
 def asks_page_kpi(question: str) -> Optional[Tuple[str, bool, bool]]:
@@ -336,7 +359,7 @@ def asks_page_kpi(question: str) -> Optional[Tuple[str, bool, bool]]:
     no KPI word, a ranking or comparison across companies, a view, a definition. Pure: tested."""
     from . import kpicards as KC
     q = norm(question)
-    if not q:
+    if not q or wrong_subject(q):
         return None
     why = bool(KPI_WHY.search(q))
     rest = KPI_WHY.sub(" ", q)
