@@ -1,0 +1,191 @@
+{
+ "doc_id": "B42",
+ "path": "/learn/economy/central-bank-meetings-and-neutral-rate",
+ "title": "Central bank meetings and the neutral rate",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · RBI and rates",
+ "sub": "When the RBI, the US Federal Reserve and the ECB decide next, every 2027 meeting date, and what each central bank's estimate of the neutral interest rate says.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Fed projections</b>, released 9 Dec 2026</span><span>Next release <b>FOMC, 27 Jan 2027</b></span><span>Source: RBI, Federal Reserve, ECB</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "RBI and rates",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "Neutral rate": "The policy interest rate that neither speeds up nor slows the economy once inflation is at target and output is at its potential; also called the natural rate or r-star.",
+  "Real interest rate": "An interest rate after taking out inflation: roughly the nominal rate minus expected inflation.",
+  "Summary of Economic Projections": "The Fed's quarterly table of each FOMC participant's forecasts for growth, unemployment, inflation and the federal funds rate, including a 'longer run' value.",
+  "Governing Council": "The ECB's decision-making body: the six Executive Board members and the governors of the euro area's national central banks."
+ },
+ "questions": [
+  "When is the next RBI MPC, FOMC and ECB meeting?",
+  "What is the neutral interest rate, and where do central banks think it is?"
+ ],
+ "ai_answers": [
+  {
+   "q": "When is the next RBI MPC, FOMC and ECB meeting?",
+   "a": "FOMC 26–27 Jan 2027; ECB 3–4 Feb 2027; RBI MPC 3–5 Feb 2027.",
+   "src": "From Central bank meetings and the neutral rate › Meeting calendar · Federal Reserve, ECB, RBI"
+  },
+  {
+   "q": "What is the neutral interest rate, and where do central banks think it is?",
+   "a": "Fed officials' median long-run rate is 3.4% (Dec 2026); ECB staff estimate 1¾–2¼% nominal; an RBI Bulletin article estimates India's real rate at 1.4–1.9%.",
+   "src": "From Central bank meetings and the neutral rate › Where each central bank puts it · Federal Reserve, ECB, RBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The Fed decides next on 27 Jan 2027, the ECB on 4 Feb and the RBI on 5 Feb; the Fed's officials put the long-run US policy rate at 3.4%.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Next FOMC</small><b>26–27 Jan 2027</b><span>Decision 27 Jan · Fed</span></div><div class=\"kd-tile\"><small>Next ECB</small><b>3–4 Feb 2027</b><span>Decision 4 Feb · ECB</span></div><div class=\"kd-tile\"><small>Next RBI MPC</small><b>3–5 Feb 2027</b><span>Decision 5 Feb · RBI</span></div><div class=\"kd-tile\"><small>Fed long-run rate</small><b>3.4%</b><span>Median, Dec 2026 · Fed</span></div><div class=\"kd-tile\"><small>ECB staff estimate</small><b>1¾–2¼%</b><span>Nominal, end-2024 data · ECB</span></div><div class=\"kd-tile\"><small>India, real</small><b>1.4–1.9%</b><span>Jan–Mar 2024 · RBI Bulletin</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 57
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "On 9 Dec 2026 the Fed's officials raised their median long-run rate to 3.4% from 3.2% in September, the same day they raised the policy rate to 4.00–4.25%.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>9 Dec 2026</time><span>FOMC participants' median longer-run federal funds rate rose to 3.4% from 3.2% in September; central tendency 3.1–3.6%. <a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a></span></li><li><time>9 Dec 2026</time><span>The FOMC raised the federal funds target to 4.00–4.25%. <a class=\"kd-lk2\" href=\"/learn/economy/us-fed-and-global-markets\">FinLit: US Fed and global markets</a></span></li><li><time>4 Dec 2026</time><span>The RBI raised the repo rate by 0.5 point to 6.00%; next meeting 3–5 Feb 2027. <a class=\"kd-lk2\" href=\"/learn/economy/rbi-monetary-policy\">FinLit: RBI monetary policy</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 63
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "What the neutral rate is",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The neutral rate is the policy rate at which monetary policy neither pushes growth up nor holds it back once inflation is at target; it is estimated by models, never observed.",
+   "body_html": "<p>Above the <span class=\"kd-term\">Neutral rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Neutral rate\" aria-label=\"What is Neutral rate?\">i</button> a policy rate restrains demand and inflation; below it, it adds to them. Economists also call it the natural rate or r-star. It moves slowly with the economy's potential growth, savings and demand for investment, so each central bank estimates it with several models and reports a range. A <span class=\"kd-term\">Real interest rate</span><button type=\"button\" class=\"kd-i\" data-g=\"Real interest rate\" aria-label=\"What is Real interest rate?\">i</button> takes out inflation; adding expected inflation to a real estimate gives the nominal figure that can be set beside a policy rate.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 80
+  },
+  {
+   "no": 4,
+   "key": "est",
+   "title": "Where each central bank puts it",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Fed officials: 3.4% nominal for the US (median, Dec 2026). ECB staff: 1¾–2¼% nominal for the euro area (end-2024). RBI Bulletin article: 1.4–1.9% real for India (Jan–Mar 2024).",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Central bank</th><th>Estimate</th><th>Kind</th><th>Date and basis</th></tr></thead><tbody><tr><td>US Federal Reserve</td><td>3.4% (central tendency 3.1–3.6%; range 3.0–4.0%)</td><td>Nominal; with 2.0% long-run inflation, about 1.4% real</td><td>Median 'longer run' federal funds rate of the <span class=\"kd-term\">Summary of Economic Projections</span><button type=\"button\" class=\"kd-i\" data-g=\"Summary of Economic Projections\" aria-label=\"What is Summary of Economic Projections?\">i</button>, 9 Dec 2026; 3.2% in September 2026</td></tr><tr><td>European Central Bank</td><td>1¾–2¼% (1¾–3% with three more model variants)</td><td>Nominal; −½% to +½% real</td><td>Staff estimates updated to the end of 2024, ECB Economic Bulletin 1/2025 (7 Feb 2025); the ECB calls the ranges merely indicative</td></tr><tr><td>Reserve Bank of India</td><td>1.4–1.9%</td><td>Real; about 5.4–5.9% with the 4% inflation target added (FinLit's sum)</td><td>RBI Bulletin article of 18 Jul 2024 for Jan–Mar 2024 (earlier 0.8–1.0% for Oct–Dec 2021); articles give the authors' views, not the RBI's</td></tr></tbody></table></div><p>For comparison, the policy rates now are 4.00–4.25% at the Fed (from 9 Dec 2026) and 6.00% at the RBI (from 4 Dec 2026). The same Fed table gives its officials' median path for the federal funds rate, the midpoint of the range at each year's end: 4.6% for 2027, 4.1% for 2028 and 3.6% for 2029, against 4.1%, 3.9% and 3.6% in September 2026. These are the officials' own projections, not market pricing.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 195
+  },
+  {
+   "no": 5,
+   "key": "cal",
+   "title": "Meeting calendar",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The Fed lists eight FOMC meetings in 2027 and the ECB eight monetary policy meetings; the RBI's next MPC meeting is 3–5 Feb 2027.",
+   "body_html": "<p><b>US Federal Reserve, FOMC, 2027.</b> Each date is tentative until confirmed at the meeting before it; the next after these is 25–26 Jan 2028.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Meeting</th><th>New economic projections</th></tr></thead><tbody><tr><td>26–27 Jan</td><td>No</td></tr><tr><td>16–17 Mar</td><td>Yes</td></tr><tr><td>27–28 Apr</td><td>No</td></tr><tr><td>8–9 Jun</td><td>Yes</td></tr><tr><td>27–28 Jul</td><td>No</td></tr><tr><td>14–15 Sep</td><td>Yes</td></tr><tr><td>26–27 Oct</td><td>No; listed with a monetary policy strategy meeting</td></tr><tr><td>16–17 Nov</td><td>Yes</td></tr></tbody></table></div><p><b>European Central Bank, Governing Council monetary policy meetings, 2027.</b> The decision comes on the second day, followed by a press conference.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Meeting</th><th>Decision day</th></tr></thead><tbody><tr><td>3–4 Feb</td><td>4 Feb</td></tr><tr><td>17–18 Mar</td><td>18 Mar</td></tr><tr><td>28–29 Apr</td><td>29 Apr</td></tr><tr><td>9–10 Jun</td><td>10 Jun</td></tr><tr><td>21–22 Jul</td><td>22 Jul</td></tr><tr><td>8–9 Sep</td><td>9 Sep</td></tr><tr><td>27–28 Oct (hosted by the Bulgarian National Bank)</td><td>28 Oct</td></tr><tr><td>15–16 Dec</td><td>16 Dec</td></tr></tbody></table></div><p><b>Reserve Bank of India, MPC.</b> Next meeting 3–5 Feb 2027, resolution on the last day; see <a class=\"kd-lk2\" href=\"/learn/economy/rbi-monetary-policy\">FinLit: RBI monetary policy</a> for each decision.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 144
+  },
+  {
+   "no": 6,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read a neutral-rate estimate as a wide range, real or nominal as stated, never as a fixed line: each central bank says its estimates are uncertain.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Real or nominal</td><td>A real 1.4% and a nominal 3.4% can describe the same view once inflation is added</td></tr><tr><td>The range, not the midpoint</td><td>The ECB calls its ranges merely indicative; the RBI article says its estimates sit in wide bands of uncertainty</td></tr><tr><td>Date of the estimate</td><td>Estimates move as data are revised: the RBI article raised its 2021 estimate from 0.8–1.0% to 1.1–1.3% after GDP revisions</td></tr><tr><td>Whose number</td><td>The Fed figure is its officials' median view; the ECB and RBI figures are staff or authors' model estimates</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 92
+  },
+  {
+   "no": 7,
+   "key": "sec",
+   "title": "What it means for sectors",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Describes links between policy rates and industries; it makes no call on any stock.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Industry</th><th>Link</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks\">Banks</a></td><td>Repo-linked loans reprice within weeks of a decision; deposits reprice as they renew.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/finance\">Finance companies</a></td><td>Borrowing costs follow bond yields and the repo rate.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/realty\">Realty</a></td><td>Home-loan rates move with the repo rate.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/interest-rates-and-bond-yields\">Bond yields</a></td><td>Yields price the expected path of policy rates.</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 45
+  },
+  {
+   "no": 8,
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "paid",
+   "layer": "live",
+   "lead": "FOMC decision on 27 Jan 2027, ECB on 4 Feb and RBI on 5 Feb; the Fed's next projections come with the 16–17 Mar meeting.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>27 Jan 2027</time><span>FOMC decision <span class=\"kd-mut kd-sm\">· Federal Reserve</span></span></li><li><time>4 Feb 2027</time><span>ECB monetary policy decision <span class=\"kd-mut kd-sm\">· ECB</span></span></li><li><time>5 Feb 2027</time><span>RBI MPC resolution <span class=\"kd-mut kd-sm\">· RBI</span></span></li><li><time>17 Mar 2027</time><span>FOMC decision with new economic projections, including the longer-run rate <span class=\"kd-mut kd-sm\">· Federal Reserve</span></span></li><li><time>18 Mar 2027</time><span>ECB monetary policy decision <span class=\"kd-mut kd-sm\">· ECB</span></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 50
+  },
+  {
+   "no": 9,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about central bank meetings and the neutral rate.",
+   "body_html": "<details class=\"kd-dd\" open><summary>When is the next RBI MPC, FOMC and ECB meeting?</summary><div><p>The US Federal Reserve's FOMC meets on 26–27 Jan 2027 and announces on 27 Jan; the ECB's Governing Council meets on 3–4 Feb 2027 and announces on 4 Feb; the RBI's MPC meets on 3–5 Feb 2027 and announces on 5 Feb. Sources: Federal Reserve and ECB calendars; RBI.</p></div></details><details class=\"kd-dd\"><summary>What is the neutral interest rate, and where do central banks think it is?</summary><div><p>It is the policy rate that neither speeds up nor slows the economy once inflation is at target. Fed officials' median long-run rate is 3.4% (December 2026 projections); ECB staff put the euro area's at 1¾–2¼% in nominal terms (end-2024 data); an RBI Bulletin article put India's real rate at 1.4–1.9% for Jan–Mar 2024. None of them can be observed directly.</p></div></details><details class=\"kd-dd\"><summary>What is the difference between the real and the nominal neutral rate?</summary><div><p>The real rate leaves out inflation; the nominal rate adds expected inflation to it. India's real estimate of 1.4–1.9% plus the RBI's 4% inflation target gives about 5.4–5.9% in nominal terms, a sum worked out here, not an RBI figure.</p></div></details><details class=\"kd-dd\"><summary>Where do Fed officials expect US rates to be at the end of 2027?</summary><div><p>At 4.6%, the median of their projections of 9 Dec 2026 for the midpoint of the federal funds range, up from 4.1% in September; 4.1% for 2028 and 3.6% for 2029. The policy range is 4.00–4.25% now. These are officials' projections, not market pricing.</p></div></details><details class=\"kd-dd\"><summary>How many times will the Fed and the ECB meet in 2027?</summary><div><p>The Fed's 2027 calendar lists eight FOMC meetings, four of them with new economic projections; the ECB's lists eight monetary policy meetings, each followed by a press conference.</p></div></details><details class=\"kd-dd\"><summary>Is the repo rate above or below the neutral rate?</summary><div><p>The repo rate is 6.00% from 4 Dec 2026, above the roughly 5.4–5.9% that the RBI Bulletin article's real estimate and the 4% target add up to. The article says its estimates sit in wide bands of uncertainty, so the gap is a reading, not a measurement.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 341
+  },
+  {
+   "no": 10,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Meeting dates are the Federal Reserve's and the ECB's own calendars; estimates are the Fed's projections, the ECB's Economic Bulletin and the RBI Bulletin.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: Meeting calendars, statements and minutes, last updated 9 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: Summary of Economic Projections, Table 1, 9 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a>: Meeting calendars for the Governing Council, read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.ecb.europa.eu/press/economic-bulletin/focus/2025/html/ecb.ebbox202501_08~3be5a005f9.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a>: Natural rate estimates for the euro area: insights, uncertainties and shortcomings, Economic Bulletin 1/2025, 7 Feb 2025</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=22718\" target=\"_blank\" rel=\"noopener\">RBI Bulletin</a>: Updating Estimates of the Natural Rate of Interest for India with Post-Pandemic Evidence, 18 Jul 2024</li><li><a class=\"kd-lk2\" href=\"/learn/economy/rbi-monetary-policy\">FinLit: RBI monetary policy</a>: repo rate and next meeting, from the MPC resolution of 4 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 93
+  }
+ ]
+}

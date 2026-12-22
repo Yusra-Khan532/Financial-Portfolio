@@ -1,0 +1,191 @@
+{
+ "doc_id": "B43",
+ "path": "/learn/economy/state-development-loans-and-rbi-retail-direct",
+ "title": "State development loans and RBI Retail Direct",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · RBI and rates",
+ "sub": "What state government bonds are, how far their yields sit above central government bonds and why, and how an individual buys government securities directly from the RBI.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>RBI Monetary Policy Report</b>, Oct 2026</span><span>Next release <b>Monetary Policy Report, Apr 2027</b></span><span>Source: RBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "RBI and rates",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "State development loan": "A bond issued by a state government in India and auctioned by the RBI; also called a State Government Security (SGS).",
+  "Non-competitive bidding": "A way to buy in a government securities auction without quoting a yield: the bid is filled at the weighted average price of the accepted competitive bids.",
+  "Retail Direct Gilt account": "A government securities account that an individual holds directly with the RBI, opened through the Retail Direct portal.",
+  "Cut-off yield": "The highest yield the issuer accepts in an auction; every successful bid is priced at or below it."
+ },
+ "questions": [
+  "What are state development loans, and why do they yield more than G-secs?",
+  "How can I buy government bonds through RBI Retail Direct?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What are state development loans, and why do they yield more than G-secs?",
+   "a": "State government bonds; their auction yields averaged 51 basis points above comparable central government securities in Apr–Sep 2026.",
+   "src": "From State development loans and RBI Retail Direct › Why they yield more · RBI"
+  },
+  {
+   "q": "How can I buy government bonds through RBI Retail Direct?",
+   "a": "Open a free Retail Direct Gilt account at rbiretaildirect.org.in, then bid in the non-competitive segment of auctions or trade on NDS-OM, from ₹10,000.",
+   "src": "From State development loans and RBI Retail Direct › RBI Retail Direct · RBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "State bonds' auction yields averaged 51 basis points above comparable central government bonds in Apr–Sep 2026, down from 57 in Oct 2025–Mar 2026.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>SDL spread over G-sec</small><b>51 bps</b><span>Apr–Sep 2026 · RBI</span></div><div class=\"kd-tile\"><small>Previous half-year</small><b>57 bps</b><span>Oct 2025–Mar 2026 · RBI</span></div><div class=\"kd-tile\"><small>Spread between states</small><b>6 bps</b><span>10-year, Apr–Sep 2026 · RBI</span></div><div class=\"kd-tile\"><small>10-year G-sec</small><b>7.34%</b><span>4 Dec 2026 · FBIL</span></div><div class=\"kd-tile\"><small>SDL auctions</small><b>Tuesdays</b><span>Usually weekly · RBI</span></div><div class=\"kd-tile\"><small>Retail Direct minimum</small><b>₹10,000</b><span>No RBI fee · RBI</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 53
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "The spread narrowed to 51 basis points in Apr–Sep 2026 after widening to 57 in Oct 2025–Mar 2026 from 38 in Apr–Sep 2025.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>23 Oct 2026</time><span>Weighted average spread of SDL cut-off yields over comparable G-secs 51 bps in Apr–Sep 2026, against 57 bps; spread between states on 10-year issues 6 bps, against 12. <a class=\"kd-lk2\" href=\"https://rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24513\" target=\"_blank\" rel=\"noopener\">RBI</a></span></li><li><time>23 Apr 2026</time><span>The spread was 57 bps in Oct 2025–Mar 2026, against 38 bps in Apr–Sep 2025. <a class=\"kd-lk2\" href=\"https://rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24106\" target=\"_blank\" rel=\"noopener\">RBI</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 51
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "What state development loans are",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "SDLs are the dated bonds of state governments, auctioned by the RBI on the same platform as central government securities and paying interest every half-year.",
+   "body_html": "<p>The central government issues Treasury bills and dated securities; the states issue only dated securities, called <span class=\"kd-term\">State development loan</span><button type=\"button\" class=\"kd-i\" data-g=\"State development loan\" aria-label=\"What is State development loan?\">i</button>s. The RBI manages the market borrowing of states that have an agreement with it and auctions their bonds, usually on Tuesdays, on its E-Kuber platform. Like central government securities, SDLs count towards banks' statutory liquidity ratio and can be pledged in market repo and with the RBI. In each SDL auction 10% of the notified amount is kept for <span class=\"kd-term\">Non-competitive bidding</span><button type=\"button\" class=\"kd-i\" data-g=\"Non-competitive bidding\" aria-label=\"What is Non-competitive bidding?\">i</button>, with one bid capped at 1% of the notified amount.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 94
+  },
+  {
+   "no": 4,
+   "key": "why",
+   "title": "Why they yield more",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "RBI research links the gap to thinner trading in state bonds and to how much states borrow; it finds little difference in yields between states with different finances.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Reason</th><th>What the RBI's research found</th></tr></thead><tbody><tr><td>Trading</td><td>State bonds are issued in many small lines and mostly held to maturity, so they trade less than central bonds; a 2017 RBI Mint Street Memo found the spread 'caused by illiquidity and prevailing market conditions'. <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/MSM_Mintstreetmemos8.aspx\" target=\"_blank\" rel=\"noopener\">RBI</a></td></tr><tr><td>Supply</td><td>A study of 26 states over 2015–2022 found that more borrowing goes with a wider spread. <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=21669\" target=\"_blank\" rel=\"noopener\">RBI Bulletin</a></td></tr><tr><td>Little difference between states</td><td>Both studies found states with different finances pay similar yields, and name the perceived implicit backing of the central government as a reason. The spread between states on new 10-year bonds was 6 bps in Apr–Sep 2026. <a class=\"kd-lk2\" href=\"https://rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24513\" target=\"_blank\" rel=\"noopener\">RBI</a></td></tr></tbody></table></div><p>RBI Bulletin articles and Mint Street Memos give their authors' views, not the RBI's.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 119
+  },
+  {
+   "no": 5,
+   "key": "rdg",
+   "title": "RBI Retail Direct",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Since 12 Nov 2021 an individual can hold government securities in a free account with the RBI and buy T-bills, central government securities and SDLs from ₹10,000.",
+   "body_html": "<p>The <span class=\"kd-term\">Retail Direct Gilt account</span><button type=\"button\" class=\"kd-i\" data-g=\"Retail Direct Gilt account\" aria-label=\"What is Retail Direct Gilt account?\">i</button> is opened online at <a class=\"kd-lk2\" href=\"https://rbiretaildirect.org.in\" target=\"_blank\" rel=\"noopener\">rbiretaildirect.org.in</a>: register with name, PAN, mobile, email, address and savings bank account; confirm the mobile and email by OTP; complete KYC (CKYC or video KYC); name a nominee, which is required; the bank account is linked by a small token credit. One account per person; joint accounts are allowed. Non-residents eligible to invest in government securities under FEMA can open one too.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>What</th><th>Rule (RBI FAQ, as on 12 Nov 2021)</th></tr></thead><tbody><tr><td>Securities</td><td>Treasury bills, central government dated securities, state development loans and Sovereign Gold Bonds</td></tr><tr><td>Primary auctions</td><td>Non-competitive segment only: the bid is filled at the weighted average price of accepted competitive bids</td></tr><tr><td>Secondary market</td><td>Trades on NDS-OM, both ways, through the portal</td></tr><tr><td>Minimum</td><td>₹10,000 for T-bills, dated securities and SDLs</td></tr><tr><td>Maximum in an auction</td><td>₹2 crore face value per security for dated securities; 1% of the notified amount for SDLs; all non-competitive T-bill bids together at most 5% of the issue</td></tr><tr><td>Charges</td><td>No RBI fee to open, keep or bid; payment gateway charges are the investor's; the markup paid with a bid is refunded as the allotment price allows</td></tr><tr><td>Settlement</td><td>Usually one working day after the auction or trade; held in the gilt account at the RBI</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 209
+  },
+  {
+   "no": 6,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "A spread in basis points is the extra yield over a central government bond of the same maturity; 51 bps means 0.51 percentage point.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>Spread</td><td>Extra yield over a comparable central government security, at the auction's cut-off</td></tr><tr><td><span class=\"kd-term\">Cut-off yield</span><button type=\"button\" class=\"kd-i\" data-g=\"Cut-off yield\" aria-label=\"What is Cut-off yield?\">i</button></td><td>The highest yield accepted in the auction</td></tr><tr><td>Price and yield</td><td>Move in opposite directions: a bond's price falls when yields rise, so a holder who sells before maturity can gain or lose</td></tr><tr><td>Spread between states</td><td>How differently the market prices one state's bonds from another's</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 66
+  },
+  {
+   "no": 7,
+   "key": "sec",
+   "title": "What it means for sectors",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Describes links between state borrowing and industries; it makes no call on any stock.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Industry</th><th>Link</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks\">Banks</a></td><td>Hold SDLs towards their statutory liquidity ratio and use them as repo collateral.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/government-finances\">Government finances</a></td><td>State borrowing adds to the government bonds the market must absorb.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/interest-rates-and-bond-yields\">Bond yields</a></td><td>SDL yields move with central government yields plus the spread.</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 41
+  },
+  {
+   "no": 8,
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "paid",
+   "layer": "live",
+   "lead": "SDL auctions run most Tuesdays; the RBI's next Monetary Policy Report, due in April 2027, updates the spread for Oct 2026–Mar 2027.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>Most Tuesdays</time><span>SDL auctions, results the same day <span class=\"kd-mut kd-sm\">· RBI</span></span></li><li><time>3–5 Feb 2027</time><span>RBI MPC meeting <span class=\"kd-mut kd-sm\">· RBI</span></span></li><li><time>April 2027</time><span>Monetary Policy Report with the spread for Oct 2026–Mar 2027 <span class=\"kd-mut kd-sm\">· RBI</span></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 32
+  },
+  {
+   "no": 9,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about state development loans and RBI Retail Direct.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What are state development loans, and why do they yield more than G-secs?</summary><div><p>They are bonds issued by India's state governments, auctioned by the RBI like central government securities. In Apr–Sep 2026 their cut-off yields were on average 51 basis points above central government securities of similar maturity (RBI). RBI studies link the gap to thinner trading and to how much states borrow, more than to each state's finances.</p></div></details><details class=\"kd-dd\"><summary>How can I buy government bonds through RBI Retail Direct?</summary><div><p>Open a free Retail Direct Gilt account with the RBI at rbiretaildirect.org.in using a savings bank account in India, PAN, a KYC document, email and mobile number. Through it an individual bids in the non-competitive part of primary auctions of T-bills, central government securities and state development loans, or trades on NDS-OM, from ₹10,000.</p></div></details><details class=\"kd-dd\"><summary>Is there a fee for RBI Retail Direct?</summary><div><p>The RBI charges nothing to open or keep the account or to bid; the investor pays the payment gateway's charges. The markup paid with an auction bid is refundable, not a fee.</p></div></details><details class=\"kd-dd\"><summary>How much can one person put into a state development loan auction?</summary><div><p>Up to 1% of the notified amount in a single non-competitive bid; 10% of each SDL auction is kept for such bids (RBI).</p></div></details><details class=\"kd-dd\"><summary>Do state development loans carry a central government guarantee?</summary><div><p>No explicit one. RBI research finds that investors behave as if the centre stood behind state debt, which it names as a reason states with different finances pay similar yields.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 247
+  },
+  {
+   "no": 10,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Spreads are from the RBI's Monetary Policy Reports; the rules are the RBI's government securities primer and Retail Direct FAQ.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24513\" target=\"_blank\" rel=\"noopener\">RBI</a>: Monetary Policy Report, October 2026 (released 23 Oct 2026), section II.2</li><li><a class=\"kd-lk2\" href=\"https://rbi.org.in/scripts/BS_ViewBulletin.aspx?Id=24106\" target=\"_blank\" rel=\"noopener\">RBI</a>: Monetary Policy Report, April 2026 (released 23 Apr 2026), section II.2</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=79\" target=\"_blank\" rel=\"noopener\">RBI</a>: Government Securities Market in India – A Primer, 1 Apr 2020</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=145\" target=\"_blank\" rel=\"noopener\">RBI</a>: Retail Direct Scheme, Frequently Asked Questions, 12 Nov 2021</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/MSM_Mintstreetmemos8.aspx\" target=\"_blank\" rel=\"noopener\">RBI</a>: Mint Street Memo No. 08, State Government Yield Spreads – Do Fiscal Metrics Matter?, 8 Dec 2017</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=21669\" target=\"_blank\" rel=\"noopener\">RBI Bulletin</a>: State Government Securities pricing study, 21 Mar 2023</li><li><a class=\"kd-lk2\" href=\"/learn/economy/interest-rates-and-bond-yields\">FinLit: Interest rates and bond yields</a>: 10-year G-sec par yield (FBIL), 4 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 95
+  }
+ ]
+}
