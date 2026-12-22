@@ -57,6 +57,12 @@ Every change to what the server keeps is written here: what changed, what was re
 |---|---|---|---|
 | `web_vitals` (migration 283, `finlit/vitals.py`): real-visitor page speed as daily counts only, per India day, page TYPE, phone or desktop, measure (LCP, INP, CLS, FCP, TTFB), rating and value bucket; no address, query, member id, IP address or browser string, and no single measurement is ever stored | new table; counts older than 180 days are deleted when an administrator opens the report (no job). Measured on the test database: 146 bytes a row with its indexes; a busy day (20 page types x 2 screens x 5 measures x 20 buckets = 4,000 rows) is about 0.6 MB, so 180 days stay under about 105 MB at most, and at today's traffic (one page load in five measured) a few MB | Postgres (aggregates only; nothing elsewhere depends on them) | revert the PR; `DROP TABLE web_vitals` and delete its `schema_migrations` row `283_web_vitals` only if the table must go |
 
+**18 Dec 2026, task #672 part 2** (new Redis keys, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `errs:day:YYYY-MM-DD`, `errs:info:YYYY-MM-DD`, `errs:last:YYYY-MM-DD` (`finlit/errortrack.py`): the day's errors by fingerprint (server answers of 500 or more by route, browser errors by kind and page type), with the cleaned message, the place in the code and first and last time; no address with its query, IP address, browser string, member id or e-mail address | new keys; each expires 30 days after its last write; at most 300 fingerprints a day (more fold into one "other" row). Measured on the test Redis: a full day of 300 fingerprints is 126,704 bytes, so 30 days stay under about 4 MB | Redis (counts only; nothing elsewhere depends on them) | revert the PR; the keys expire by themselves |
+
 **14 Dec 2026, task #723** (the Learn docs of the analysts' pack v44; files in the app image, no server folder touched; the doc tables are refilled by the nightly `learn-docs` job, as before):
 
 | What | Done | Where it is now | Undo |
