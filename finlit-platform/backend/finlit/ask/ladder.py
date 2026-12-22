@@ -367,12 +367,30 @@ _CENTRAL_BANK = re.compile(r"\b(?:central\s+banks?|reserve\s+bank(?:\s+of\s+\w+)
                            r"(?:asian|african|new)\s+development\s+bank|rbi|fed|fomc|ecb|boj|boe|pboc|mpc|imf)\b", re.I)
 
 
+# A question about another country's economy is not about an Indian industry (AI-CONTENT's routing check, 22 Dec 2026: "How deep is China's
+# property crisis, and how exposed are banks and local governments?" read India's Banks doc ahead of the China doc). "US" counts only in
+# capitals ("us" is a word); a question that also names India ("US tariffs on Indian textiles") keeps its industry.
+_ABROAD = re.compile(r"\b(?:china|chinese|taiwan(?:ese)?|japan(?:ese)?|korea(?:n)?|hong kong|singapore(?:an)?|united states|america(?:n)?|"
+                     r"euro ?(?:area|zone)|europe(?:an)?|germany|german|france|french|britain|british|united kingdom|brazil(?:ian)?|"
+                     r"russia(?:n)?|indonesia(?:n)?|vietnam(?:ese)?|australia(?:n)?|canada|canadian|mexico|mexican|saudi|uae|turkey|turkish|"
+                     r"argentin\w*|south africa(?:n)?|silicon valley|wall street)\b", re.I)
+_ABROAD_CAPS = re.compile(r"\b(?:US|U\.S\.|USA|UK|EU)\b")
+_INDIA = re.compile(r"\b(?:india|indian|indians|nse|bse|sensex|nifty|rbi|sebi|₹|rupees?|crore|lakh)\b", re.I)
+
+
+def abroad_only(question: str) -> bool:
+    """True when the question names another country or region and nothing Indian. Pure: tested."""
+    q = question or ""
+    return bool((_ABROAD.search(q) or _ABROAD_CAPS.search(q)) and not _INDIA.search(q))
+
+
 def industry_doc(question: str) -> Optional[str]:
     """The address of the one industry's FinLit Learn doc the question names (ownreports' industry words, deep report or not), or None (no
-    industry, or two, or no doc published). A central bank's name does not name the Banks industry. Pure: tested."""
+    industry, or two, or no doc published). A central bank's name does not name the Banks industry, and a question about another country
+    and nothing Indian names no Indian industry (abroad_only). Pure: tested."""
     from . import ownreports
     from ..learn import tree
-    hit = ownreports.any_industry_of(_CENTRAL_BANK.sub(" ", question or ""))
+    hit = None if abroad_only(question) else ownreports.any_industry_of(_CENTRAL_BANK.sub(" ", question or ""))
     if not hit:
         return None
     d = tree.by_id().get(hit[0])
