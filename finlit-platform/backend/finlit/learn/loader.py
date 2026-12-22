@@ -20,6 +20,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import logging
+import os
 from collections import Counter
 from datetime import date, datetime, time, timezone
 from typing import Any, Dict, Iterator, List, Optional, Tuple
@@ -30,6 +31,39 @@ from . import checks, chunker, content, figures, groups, pack, templates, tree
 log = logging.getLogger(__name__)
 
 PACK_KEY = "learn:pack"      # flows_meta: the Learn pack the stored docs were last written from (task #723 follow-up)
+RELEASES_KEY = "learn:releases"   # flows_meta: when each release (APP_VERSION) first reached the docs, to tell an older release from a newer one
+ALLOW_OLDER_ENV = "LEARN_DOCS_ALLOW_OLDER_RELEASE"   # set to 1 (or `refresh-learn-docs --allow-older-release`) after a deliberate rollback: the older release writes the docs
+
+
+def allow_older_release() -> bool:
+    """The explicit rollback override (deploy/aws/README.md, Rollback): never automatic, only this environment flag or the worker option."""
+    return (os.getenv(ALLOW_OLDER_ENV) or "").strip().lower() in ("1", "true", "yes")
+
+
+def release() -> Optional[str]:
+    """The commit this process was built from (the image's APP_VERSION), or None outside an image (tests, a hand run)."""
+    v = (os.getenv("APP_VERSION") or "").strip()
+    return None if v in ("", "unknown") else v
+
+
+async def _older_than_writer(conn, me: Optional[str], writer: Optional[str]) -> bool:
+    """True when this process's release first reached the docs before the release that last wrote them (22 Dec 2026, #910: the jobs container,
+    still on the previous release while the website ran the new one, wrote the docs back from its own older deep reports once an hour; the team
+    pack's number, the only guard, does not change when deep reports do). Each release's first sighting is recorded here, once; a process
+    without a known release (tests, a hand run) is never held back. A deliberate rollback to a release seen before is held too, unless the
+    explicit override is given (LEARN_DOCS_ALLOW_OLDER_RELEASE=1, or `refresh-learn-docs --allow-older-release`)."""
+    if me is None:
+        return False
+    raw = await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", RELEASES_KEY)
+    seen: Dict[str, str] = (jsonx.loads(raw) if isinstance(raw, (str, bytes)) else dict(raw)) if raw else {}
+    if me not in seen:
+        seen[me] = datetime.now(timezone.utc).isoformat(timespec="microseconds")
+        await conn.execute("""INSERT INTO flows_meta (key, body, updated_at) VALUES ($1, $2::jsonb, now())
+                              ON CONFLICT (key) DO UPDATE SET body = flows_meta.body || EXCLUDED.body, updated_at = now()""",
+                           RELEASES_KEY, jsonx.dumps({me: seen[me]}).decode())
+        raw = await conn.fetchval("SELECT body FROM flows_meta WHERE key = $1", RELEASES_KEY)   # another process may have recorded it first
+        seen = (jsonx.loads(raw) if isinstance(raw, (str, bytes)) else dict(raw)) if raw else seen
+    return bool(writer and writer != me and writer in seen and seen[me] < seen[writer])
 
 
 def pack_number(v: Any) -> Optional[int]:
@@ -223,7 +257,7 @@ async def _write(conn, stamp: str, data_date: Optional[str] = None) -> Dict[str,
     return counts
 
 
-async def sync(pool, force: bool = False, data_date: Optional[str] = None) -> Dict[str, Any]:
+async def sync(pool, force: bool = False, data_date: Optional[str] = None, allow_older: bool = False) -> Dict[str, Any]:
     """Write the docs when the package's content changed (or `force`), stamped with `data_date` (the nightly data date) when given. Never raises."""
     try:
         try:                                    # task #862: the published pipeline reports, laid over the repo seed before anything is written
@@ -247,6 +281,15 @@ async def sync(pool, force: bool = False, data_date: Optional[str] = None) -> Di
             if held is not None and mine is not None and pack_number(held) is not None and pack_number(held) > mine:
                 log.info("learn docs: pack %s already written; this process holds the older pack %s and leaves them alone", held, pack.version())
                 return {"skipped": True, "newer_pack": held}
+            writer = await conn.fetchval("SELECT body->>'writer' FROM flows_meta WHERE key = $1", PACK_KEY)
+            me = release()
+            if await _older_than_writer(conn, me, writer):
+                if allow_older or allow_older_release():
+                    log.warning("learn docs: release %s wrote them last; this process runs the older release %s and writes them anyway "
+                                "(the explicit rollback override)", writer, me)
+                else:
+                    log.info("learn docs: release %s already wrote them; this process runs the older release %s and leaves them alone", writer, me)
+                    return {"skipped": True, "newer_release": writer}
             if not force:
                 have = await conn.fetchval("SELECT count(*) FROM doc WHERE content_hash = $1", stamp)
                 if have == len(tree.doc_list()):
@@ -256,7 +299,7 @@ async def sync(pool, force: bool = False, data_date: Optional[str] = None) -> Di
                 if pack.version():
                     await conn.execute("""INSERT INTO flows_meta (key, body, updated_at) VALUES ($1, $2::jsonb, now())
                                           ON CONFLICT (key) DO UPDATE SET body = EXCLUDED.body, updated_at = now()""",
-                                       PACK_KEY, jsonx.dumps({"pack": pack.version(), "content_hash": stamp}).decode())
+                                       PACK_KEY, jsonx.dumps({"pack": pack.version(), "content_hash": stamp, "writer": me}).decode())
         log.info("learn docs loaded: %s", counts)
         return counts
     except Exception:
@@ -285,11 +328,11 @@ async def has_work(store) -> Optional[bool]:
         return None
 
 
-async def nightly(store) -> Dict[str, Any]:
+async def nightly(store, allow_older: bool = False) -> Dict[str, Any]:
     """`refresh-learn-docs`: the docs written again with the nightly data date (checks, versions, FinLit AI's chunks, the live sections' as-of)."""
     from . import live
     data_date = live.data_date()
-    counts = await sync(store.pool, force=True, data_date=data_date)
+    counts = await sync(store.pool, force=True, data_date=data_date, allow_older=allow_older)
     from ..hotcache import bump_version          # task #728: the website's kept hub is built again on the next visit (never raises)
     await bump_version(store, "learn")
     if counts.get("error"):
