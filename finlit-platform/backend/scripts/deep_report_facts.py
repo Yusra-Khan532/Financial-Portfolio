@@ -990,10 +990,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         same_all = [r for r in full if r["quarters"] == qp]
         same = [r for r in same_all if r["symbol"] not in left]          # point 6: a company inside another's results is not added twice
         keys = ("revenue", "net_profit") + (("other_income", "total_income") if lender else ())
-        def at(r, k, i):    # a company whose other income or total income is not stored (an empty list, e.g. BSE 523465) adds nothing, as a null does
-            v = r.get(k) or []
-            return v[i] if i < len(v) else None
-        sums = {k: [round(sum((at(r, k, i) or 0) for r in same), 1) for i in range(5)] for k in keys}
+        sums = {k: [round(sum((r[k][i] or 0) for r in same), 1) for i in range(5)] for k in keys}
         def mb(r):      # the margin's base, company by company (task #776: a group of banks and others): a bank's total income
             return r["total_income"] if r.get("lender") and all(x is not None for x in (r.get("total_income") or [None])) else r["revenue"]
         ops = [r for r in same if len(r["operating_profit"]) == 5 and all(x is not None for x in r["operating_profit"]) and len(mb(r)) == 5]
