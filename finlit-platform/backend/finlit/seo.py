@@ -1478,9 +1478,9 @@ def render_data_stories(base: str, days: Dict[str, date]) -> Rendered:
            "hasPart": [{"@type": "Article", "headline": s.title, "url": f"{base}/{s.path}"} for s in items]}]
     lead = "<h2>The stories</h2><ul>" + "".join(
         f'<li><a href="/{_e(s.path)}">{_e(s.title)}</a>: {_e(s.dek)}' + (f" Figures read on {_e(datastory.day_text(days[s.slug]))}." if s.slug in days else "") + "</li>"
-        for s in items) + "</ul>" + f"<p>{_e(datastory.DISCLAIMER)}</p>"
-    body = _body("FinLit data stories", ["Original figures on listed Indian companies, worked out from FinLit's own stored filings once a month. Each story "
-                                         "gives its method, its sources and its table as a CSV file. They describe; they never advise."],
+        for s in items) + "</ul>"
+    lead += f"<h2>{_e(datastory.HOW_HEADING)}</h2>" + "".join(f"<p>{_e(x)}</p>" for x in datastory.HOW) + f"<p>{_e(datastory.DISCLAIMER)}</p>"
+    body = _body("FinLit data stories", [datastory.OPENING],
                  NAV[:5], path, lead=lead, lead_links=tuple("/" + s.path for s in items))
     return Rendered(200, _head(base, path, title, desc, True, ld), body, "index", title)
 
@@ -1847,11 +1847,18 @@ def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
     lp = _num(r.get("listingPrice")) if r.get("status") == "listed" else None
     facts = [x for x in (f"bidding {opened} to {closed}" if opened and closed else "", band, f"issue size ₹{inr(size, 2 if size < 100 else 0)} crore" if size else "",
                          f"subscribed {sub:.2f} times" if sub else "", f"listed on {listed_on} at {_rs(lp)}" if lp and listed_on else "") if x]
-    what = f"{name} IPO: {'an' if board == 'SME' else 'a'} {board} issue" + (f" in {r['sector']}" if r.get("sector") else "") + "."
     desc = _clip(f"{name} IPO ({board}" + (f", {r['sector']}" if r.get("sector") else "") + "): " + (", ".join(facts) + ". " if facts else "")
                  + "Timetable, subscription by category, listing and offer documents.")
     more, own, used = ipo_facts(r)
-    paras = [what] + ([" ".join(f[0].upper() + f[1:] + "." for f in facts)] if facts else []) + more + [Heading("What the page shows"),
+    # task #913: the first paragraph answers "what is this IPO, when, at what price?" in full sentences (it was the name and the board alone)
+    first = f"{name} IPO is {'an' if board == 'SME' else 'a'} {board} share issue" + (f" in {r['sector']}" if r.get("sector") else "")
+    first += (f", with bidding from {opened} to {closed}" if opened and closed else "")
+    first += (f", at {band.replace('price band', 'a price band of').replace('issue price', 'an issue price of')} a share." if band else ".")
+    said = [first] + ([f"The issue size is ₹{inr(size, 2 if size < 100 else 0)} crore."] if size else []) + ([f"It was subscribed {sub:.2f} times."] if sub else [])
+    said += [f"It listed on {listed_on} at {_rs(lp)}."] if lp and listed_on else []
+    if more and IPO_STATUS.get(str(r.get("status") or "")) and not isinstance(more[0], Heading):   # where the issue stands (ipo_facts says it first)
+        said.append(more.pop(0))
+    paras = [" ".join(said)] + more + [Heading("What the page shows"),
         "The page shows the timetable, the subscription of each investor category, the reservation, the listing and the offer documents, each with its source."]
     ld = [_crumbs(base, [("IPOs", "/ipo"), (f"{name} IPO", "/" + path)])]
     return Rendered(200, _head(base, path, title, desc, True, ld, "article"),

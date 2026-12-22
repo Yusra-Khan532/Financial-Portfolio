@@ -109,6 +109,10 @@ The columns show the state **before**.
 | Company pages | 5,849 | "P/E ratio was 17.60 as of last twelve months" | "was 17.60 on the earnings of the last twelve months" (the report shows the same words) |
 | Every page that may be indexed | about 11,400 | Markdown copies existed, but only `llms.txt` said so | Each page's head names its copy (`rel="alternate" type="text/markdown"`) |
 
+**Second part (same pull request; not counted in the scores above):**
+- `/research/data` had 105 words of its own. It now opens with what the data stories are, how often they come and what they are made from, then lists each story with the day its figures were read, then says how a story is made. The page shows the same words.
+- An IPO page opened with its name and board only. Its first paragraph now says what the issue is, its bidding dates, its price, its size and where it stands. A figure that is not stored is left out.
+
 ## Texts that still promised a public MCP server
 The server, its page and `/.well-known/mcp.json` are for administrators only since 21 Dec 2026 (the owner, task #905).
 - **Public, fixed here:** the glossary term "MCP (Model Context Protocol)" offered "a free, read-only MCP connection". It was on its page, in its JSON-LD, in the Markdown copy, in FinLit AI's glossary and in the browser extension. It now only explains the term.

@@ -7,11 +7,12 @@
 Every company, fund and figure here is made up."""
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 import pytest
 
-from finlit import seo, seo_md
+from finlit import datastory, seo, seo_md
 from finlit.learn import crawlhtml, pack, tree
 from finlit.learn.sanitize import clean
 from test_seo import BASE
@@ -145,6 +146,30 @@ def test_an_ipo_page_has_named_parts():
                                         "listingPct": 10.0, "subQib": 2.0, "subNii": 3.0, "subRetail": 4.0, "nse": "EXAMPLE"}))
     heads = re.findall(r"<h2>(.*?)</h2>", own)
     assert heads == ["Subscription", "Listing and trading", "What the page shows"] and not re.search(r"</h2>(?:<h2>|$)", own)
+
+
+def test_an_ipo_page_opens_with_what_when_and_at_what_price():
+    row = {"name": "Example Containers", "board": "mainboard", "sector": "Industrial Products", "status": "closed", "openDate": "2026-12-17", "closeDate": "2026-12-21",
+           "listingDate": "2026-12-24", "priceLow": 774.0, "priceHigh": 819.0, "issuePrice": 819.0, "issueSizeCr": 306.72, "kind": "Book built", "exchanges": ["BSE", "NSE"]}
+    first = lambda r: re.search(r"<p>(.*?)</p>", _own(seo.render_ipo(BASE, 7, r))).group(1)   # noqa: E731
+    assert first(row) == ("Example Containers IPO is a mainboard share issue in Industrial Products, with bidding from 17 Dec 2026 to 21 Dec 2026, at a price band of ₹774 to ₹819 a share. "
+                          "The issue size is ₹307 crore. Bidding closed on 21 Dec 2026; the timetable gives 24 Dec 2026 as the listing date.")
+    assert _own(seo.render_ipo(BASE, 7, row)).count("Bidding closed on") == 1                                      # said once
+    bare = first({"name": "Example Ltd", "board": "sme", "status": "upcoming"})
+    assert bare == "Example Ltd IPO is an SME share issue. The issue has not opened for bids yet."                 # a missing figure is left out, never guessed
+
+
+# ---- the data stories list
+def test_the_data_stories_list_says_what_they_are_as_the_page_does():
+    s = datastory.STORIES[0]
+    own = seo.html.unescape(_own(seo.render_data_stories(BASE, {s.slug: date(2026, 12, 21)})))
+    page = (ROOT / "frontend/src/datastory/api.ts").read_text(encoding="utf-8")
+    assert re.search(r"<p>(.*?)</p>", own).group(1).endswith(datastory.OPENING) and 40 <= len(datastory.OPENING.split()) <= 60
+    for x in (datastory.OPENING, *datastory.HOW):
+        assert x in own and json.dumps(x) in page, x                     # one text for people and crawlers
+    assert f"<h2>{datastory.HOW_HEADING}</h2>" in own and datastory.HOW_HEADING in (ROOT / "frontend/src/datastory/DataStory.tsx").read_text(encoding="utf-8")
+    assert f"{s.title}</a>: {s.dek} Figures read on 21 December 2026." in own
+    assert "Figures read on" not in _own(seo.render_data_stories(BASE, {}))                                         # no date until the figures are read
 
 
 # ---- every page
