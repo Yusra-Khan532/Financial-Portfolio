@@ -1387,7 +1387,28 @@ def _disk_pct() -> Optional[float]:
     return disk_percent("/")
 
 
+# 22 Dec 2026 (for #899): the time of the latest request sent, for the supervisor (Job.progress_key): a capture pass that sends nothing for ten
+# minutes gives the memory up to a run-alone or late job waiting for it. Written at most every PROGRESS_EVERY_S; a failure here never stops a request.
+PROGRESS_KEY = "finedge:capture:last_request"
+PROGRESS_EVERY_S = 30.0
+
+
+async def note_request(client, now: Optional[float] = None) -> None:
+    redis = getattr(client, "progress_redis", None)
+    if redis is None:
+        return
+    now = time.time() if now is None else now
+    if now - getattr(client, "_progress_at", float("-inf")) < PROGRESS_EVERY_S:
+        return
+    client._progress_at = now
+    try:
+        await redis.set(PROGRESS_KEY, f"{now:.0f}", ex=86400)
+    except Exception:   # nosec B110 - the mark is advisory: the supervisor treats an unreadable mark as working
+        pass
+
+
 async def _fetch(client, row: Dict[str, Any]) -> Tuple[Dict[str, Any], Optional[int], bytes, Optional[Exception]]:
+    await note_request(client)
     try:
         status, body = await client.get_raw(row["path"], row["params"], timeout=60)
         return row, status, body, None
@@ -1546,6 +1567,8 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     install_redaction(client.settings.finedge_api_key or "")
     from .finedge import PACE_MAX_BOUNDED
     client.pace_max = min(getattr(client, "pace_max", PACE_MAX_BOUNDED), PACE_MAX_BOUNDED)   # a time-boxed run: a throttle never holds a request past 2 s here
+    if getattr(client, "progress_redis", None) is None:   # #899: the time of each request sent, for the supervisor (note_request, Job.progress_key)
+        client.progress_redis = getattr(store, "redis", None)
     client.routed = False                       # Part 13: FinEdge itself, never the data source modes
     host = finedge_host(client)
     now_ist = now_ist or (lambda: datetime.now(IST))
