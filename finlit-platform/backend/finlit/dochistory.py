@@ -80,7 +80,7 @@ META_REGISTRY_CURSOR = "doc-history:registry-cursor"   # flows_meta: how far the
 # Task #887, point 9 (A14; the coordinator's approval of 22 Dec 2026, "behind a switch shipped OFF"): the newest annual report of every listed
 # company outside the 500 largest (about 1,150 more, AR_MAX at most), so FinLit AI and the registry's annual-report readers have it. Only that one
 # document per company; only from what is left of a run once the 500 largest and the registry companies have had theirs; the same polite
-# fetcher, and the first refusal stops them for the run. Off until the switch `doc_history_ar_all` (feature_flags, migration 336, Console >
+# fetcher, and the first refusal stops them for the run. Off until the switch `doc_history_ar_all` (feature_flags, migration 337, Console >
 # Feature switches) is turned on, which waits for the live size stats (/api/jobs/doc-history `sizes`), a measured memory peak and the disk below
 # AR_DISK_STOP: at or above it they are not read (said so in the status), whatever the switch says.
 AR_FLAG = "doc_history_ar_all"

@@ -1,5 +1,5 @@
 """Task #887, point 9 (A14; the coordinator's approval of 22 Dec 2026, "behind a switch shipped OFF"): doc-history keeps the newest annual
-report of every listed company outside the 500 largest, only with the switch `doc_history_ar_all` on (migration 336, off), only from what is
+report of every listed company outside the 500 largest, only with the switch `doc_history_ar_all` on (migration 337, off), only from what is
 left of a run after the 500 largest and the registry companies, largest first, never while the disk is at or above 75%, and the first refusal
 stops them for the run. Off, nothing changes: their filings stay skipped, as before."""
 from __future__ import annotations
@@ -35,7 +35,7 @@ def test_the_wanted_annual_report_is_the_newest_years_only():
 
 def test_the_switch_ships_off():
     from pathlib import Path
-    sql = (Path(DH.__file__).parent / "migrations" / "336_doc_history_ar_all.sql").read_text()
+    sql = (Path(DH.__file__).parent / "migrations" / "337_doc_history_ar_all.sql").read_text()
     assert "('doc_history_ar_all', false)" in sql and "ON CONFLICT (name) DO NOTHING" in sql
 
 
