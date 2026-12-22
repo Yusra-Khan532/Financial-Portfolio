@@ -26,7 +26,7 @@ import json
 import logging
 import re
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Literal, Optional, Tuple
 
 anthropic = lazy("anthropic")   # loaded on first use, not at the website's start (finlit/lazymod.py, 18 Dec 2026)
 import httpx
@@ -227,10 +227,11 @@ async def member_rows(pool, limit: Optional[int] = None, only: Optional[List[str
 
 
 async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, origin: str, host: str, only: Optional[List[str]] = None,
-              engine: str = "claude", qset: str = "fixed", limit: Optional[int] = None) -> None:
+              engine: str = "claude", qset: str = "fixed", limit: Optional[int] = None, cards: bool = False) -> None:
     """One run, question by question, kept as it goes (a run that stops half-way keeps what it answered). `engine`: Claude, ChatGPT or Perplexity answers
     (ask/engine.py); the grade is always by the same Claude model, so both engines are graded alike (a judge may favour its own family's
-    writing a little: read the answers side by side as well)."""
+    writing a little: read the answers side by side as well). `cards` (the finlit-own head-to-head, 22 Dec 2026): each question tries the answer
+    card first, as a member's does; a card answer is kept with engine "card" and its kind (cardKind)."""
     st, pool = app.state.settings, app.state.store.pool
     client = anthropic.AsyncAnthropic(api_key=st.anthropic_api_key) if st.anthropic_api_key else None
     if qset in FACT_SETS:             # task #617: the correctness sets (live gold, IndFin-Bench)
@@ -253,7 +254,8 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
             for i, (qid, question, kind_expected, must, avoid) in enumerate(qs):
                 started = time.monotonic()
                 try:
-                    async with http.stream("POST", "/api/ask", json={"question": question, "variant": style, "check": True, "engine": engine}) as resp:
+                    async with http.stream("POST", "/api/ask", json={"question": question, "variant": style, "check": True, "engine": engine,
+                                                                     **({"cards": True} if cards else {})}) as resp:
                         got = await read_stream(resp) if resp.status_code == 200 else {"text": "", "done": None, "error": f"HTTP {resp.status_code}"}
                 except Exception as e:   # one question that fails is kept as failed; the run goes on
                     got = {"text": "", "done": None, "error": type(e).__name__}
@@ -277,7 +279,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     kind_expected = row["intent"]
                     if qset == "iris":      # task #566: the verdict against the 6 Dec head-to-head
                         extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
-                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"])
+                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"], row["question"])
                 else:
                     fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"))
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
@@ -294,7 +296,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11) ON CONFLICT (run_id, qid) DO NOTHING",
                         run_id, qid, question, kind_expected if qset in ("bank", "iris", "members") else (info.get("kind") or kind_expected), got["text"], score,
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
-                                    "model": info.get("model"), **extra}),
+                                    "model": info.get("model"), **({"cardKind": info.get("card")} if info.get("engine") == "card" else {}), **extra}),
                         seconds, usage.get("input"), usage.get("output"), got["error"])
                     qbank_pair(qset, qid, question, got["text"], score, info)
                     await conn.execute("UPDATE ask_check_runs SET done = done + 1 WHERE id = $1", run_id)
@@ -444,6 +446,28 @@ async def start(request: Request, body: StartIn, ctx: Ctx = Depends(admin_ctx)) 
     spawn(run(app, run_id, body.style, (name, cookie), request.headers.get("x-csrf-token", ""), request.headers.get("origin", ""),
               request.headers.get("host", "localhost"), body.only, body.engine, body.qset, body.limit))
     return _reply({"id": run_id, "questions": n, "minutes": round(n * GAP_SECONDS / 60, 1)}, 202)
+
+
+class HandIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    qid: str = Field(min_length=1, max_length=40)
+    verdict: Literal["pass", "partial", "fail", "gap"]
+    # "local": read by a session on a test database before the first live run (the coordinator, 22 Dec 2026), shown apart from a person's Console read
+    source: Literal["console", "local"] = "console"
+
+
+@admin.post("/{run_id}/hand")
+async def hand(request: Request, run_id: int, body: HandIn, ctx: Ctx = Depends(admin_ctx)) -> Response:
+    """The head-to-head's hand-read check (22 Dec 2026): a person's verdict on one answer of a run, kept on that answer next to the grader's
+    (checks.hand: the verdict and when; never who). irischeck.handread counts the agreement."""
+    async with request.app.state.store.pool.acquire() as conn:
+        n = await conn.fetchval(
+            "WITH u AS (UPDATE ask_check_answers SET checks = coalesce(checks, '{}'::jsonb) || jsonb_build_object('hand', "
+            "jsonb_build_object('verdict', $3::text, 'source', $4::text, 'at', now())) WHERE run_id = $1 AND qid = $2 RETURNING 1) SELECT count(*) FROM u",
+            run_id, body.qid, body.verdict, body.source)
+    if not n:
+        return _reply({"status": "not_found", "detail": "No such answer in this run."}, 404)
+    return _reply({"id": run_id, "qid": body.qid, "hand": body.verdict, "source": body.source})
 
 
 @admin.post("/{run_id}/stop")

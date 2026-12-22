@@ -1,25 +1,27 @@
 # Merge train, lane 2
 
 This branch (`claude/merge-train-2`) and its pull request (#2203) exist only so the FinLit AI
-coordinator can test batches of other pull requests together against main in one CI run
-(a stacked second lane beside lane 1, `claude/merge-train`, #2190). The pull request is CI
-only and must never be merged. Each train rebuilds this branch from its base; this file is
-the only thing the lane authors.
+coordinator can test batches of other pull requests together against main in one CI run.
+The pull request is CI only and must never be merged. This file is the only thing the lane
+authors.
 
 ## Current train
 
-Train 2 (stacked on lane 1's train 1)
+TRAIN 11, stacked on train 10 (#2224, head `c5cb02cb7955b64bb9edc1cf1453eb81e0330187`).
 
-- Base: `dfbbb903c571bde6f54103f47651b8943e810096` (head of `claude/merge-train`, lane 1 train 1)
-- In, in merge order:
-  - #2165 `1ab10e28bcc4c13d9f720804852244343fe149f2`
-  - #2121 `2d63f436bdc112e6d36b4d1c6ea9352c09ed4dc7`
-  - #2179 `c06f2003306acd34f7e6eaac740b513ab0279f7f`
-  - #2170 `6aac15d419ac0f801fa281aa670d0b679fecc53b`
-  - #2177 `aa373b6a654cd6070032d8d54f0668737fc6796b`
-  - #2175 `35fe378aa7129014ae23288d89442fae44e82134`
-  - #2173 `950901402cd7ea561f51ba0ee45102413969284f`
-  - #2161 `282d9699c0ecd8490d4e44896a698d97446d7e82`
-  - #2106 `3c55c252327fe5695f4f7d8a00a899b688954064`
-  - #2130 `ae8dea02d3a2c6874a9b3689aa0aa50aa950521d`
+- Base: the lane moved to train 10 with a two-parent commit (`2dbf7232`, parents
+  `d2620293` and `c5cb02cb`) whose tree is identical to `c5cb02cb` (`git diff c5cb02cb HEAD`
+  was empty), so no force push was needed.
+- In, in merge order (B3's stack). **These land with MERGE COMMITS, not squashes: it is a stack.**
+  - #2220 `fa4ef4d9e2bad5b95b9a7bf896a03b146c9f6c0f`
+  - #2229 `b94f9d1eeb87a5c4f4e81a88d4fbe8c552276b77`
+  - #2236 `b77d02e6fa1ed91fc2172e3d7cd5320ea65d9efc`
+  - #2237 `4752e10d91bc74e5f91dfb73d95c3f1f779bc4ac`
+  - #2238 `83b707b9446ba414316f67a082dc29ea35714f87`
+  - #2241 `df3c0890b262eafaa243851aaa94d0ad6522799b`
+  - #2243 `c302fdeb281d0868189ea635d24f642b4b407cc0`
+  - #2244 `da49ae26820dddfdfbba829c2cec74d09e147db2`
+  - #2245 `abc734a57463e921f5dad674e785d8e7882c2f2a`
+  - #2247 `5531db9c61a1d5d80c41f1477e5ca67261545515`
+  - #2265 `7a11e373518b4de83e29060c503a55a2f5a0d679`
 - Skipped: none
