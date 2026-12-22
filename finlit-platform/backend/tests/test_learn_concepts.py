@@ -46,6 +46,9 @@ ASKED = {
             "CTY-JP-03": "What happens to global markets if the yen carry trade unwinds?"},
     "B56": {"CTY-CN-01": "Is China facing deflation, and why?",
             "CTY-CN-02": "How deep is China's property crisis, and how exposed are banks and local governments?"},
+    "B57": {"CTY-TW-01": "How much of Taiwan's stock market is TSMC?",
+            "CTY-TW-02": "How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?",
+            "CTY-TW-05": "What is Taiwan's central bank doing on rates and the Taiwan dollar?"},
 }
 KEYS = {"doc_id", "path", "title", "level", "view", "eb", "sub", "meta", "bc", "type", "as_of", "reviewed", "glossary", "questions", "ai_answers",
         "sections"}
@@ -63,6 +66,7 @@ NEXT_RELEASE = {
     "B54": date(2027, 1, 7),     # Eurostat unemployment for November; then inflation 19 Jan 2027, GDP 5 Mar 2027
     "B55": date(2027, 1, 15),    # the TSE's disclosure list as of end-December (monthly); the BOJ meets 21-22 Jan 2027
     "B56": date(2027, 1, 12),    # NBS China prices for December, January 2027 (November's came on 10 Dec 2026; refresh with the release)
+    "B57": date(2027, 1, 8),     # Taiwan's trade figures for December (Ministry of Finance, 16:00 Taipei)
     "B51": date(2027, 3, 31),    # RBI balance of payments for Oct-Dec 2026, end-March 2027 (the reserves figure is dated; the weekly one is in B14)
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49", "B52"}     # rules and history: no scheduled release; their sources carry the date they were read
