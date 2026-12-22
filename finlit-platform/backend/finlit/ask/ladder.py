@@ -25,6 +25,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import re
 import time
 from datetime import datetime
@@ -339,13 +340,17 @@ def describe_only(lines: List[str]) -> List[str]:
     return [x for x in lines if not x.strip() or not reads_like_advice(x)]
 
 
-def have_text(question: str, named: Sequence[str]) -> Tuple[str, List[Dict[str, str]]]:
+def have_text(question: str, named: Sequence[str], nearest: Sequence[Dict[str, str]] = ()) -> Tuple[str, List[Dict[str, str]]]:
     """Rung 4, "what FinLit has on this": says plainly that FinLit holds no figure that answers it, why that can be, and the FinLit pages
-    with the nearest figures (the companies named, the pages the question's words point to, Learn). Never empty. Pure: tested."""
+    with the nearest figures (the companies named, the Learn pages an answer held back by the on-topic guard read (`nearest`, at most 2), the
+    pages the question's words point to, Learn). Never empty. Pure: tested."""
     from . import site_pages
     links: List[Dict[str, str]] = []
     for s in list(dict.fromkeys(x.upper() for x in named if x))[:3]:
         links.append({"to": f"/stocks/{s}", "label": f"{s} company report"})
+    for x in [y for y in nearest if str(y.get("to") or "").startswith("/learn")][:2]:
+        if not any(z["to"] == x["to"] for z in links):
+            links.append({"to": str(x["to"]), "label": str(x.get("label") or "FinLit Learn")})
     for p in site_pages.pages_for(question, 3):
         to = site_pages.link_of(p, {})
         if not any(x["to"] == to for x in links):
@@ -427,12 +432,65 @@ async def _own_answer(gw: Any, question: str, until: float) -> Optional[Dict[str
         return None
 
 
+ON_TOPIC_ENV = "ASK_ONTOPIC"      # "off" stops the serve-time on-topic guard (default on)
+ON_TOPIC_KEY = "ask:ontopic:{day}"
+
+
+def _on_topic_min() -> float:
+    from .ontopic import ON_TOPIC
+    return ON_TOPIC
+
+
+_LEARN_CITE = re.compile(r"\(FinLit Learn: ([^›·()]+?) ›[^()]*?,\s*finlitventures\.com(/learn/[^\s()]+)\)")
+
+
+def learn_pages(lines: Sequence[str]) -> List[Dict[str, str]]:
+    """The Learn pages a no-model answer's lines cite, in order, once each: {"to", "label"}. Pure: tested."""
+    out: List[Dict[str, str]] = []
+    for line in lines:
+        for doc, to in _LEARN_CITE.findall(line or ""):
+            if not any(x["to"] == to for x in out):
+                out.append({"to": to, "label": f"FinLit Learn: {doc.strip()}"})
+    return out
+
+
+def topic_score(question: str, text: str, named: str = "") -> Optional[float]:
+    """OWN-AI, the coordinator's decision of 22 Dec 2026 ("an off-topic excerpt is worse than an honest 'not held'"): how far the best line of a
+    no-model data answer is on the question's subject and topic, by B7's strict test (ask/ontopic.on_topic, the one the head-to-head grades
+    with). None when the guard is off or the test fails, so the answer is served as before. Only the data rung's list of figures and Learn
+    lines goes through it, and only when it holds Learn lines alone: answer cards, our own writer, Learn FAQ answers and a named company's
+    figures are built for their question. Pure apart from the switch: tested."""
+    if (os.environ.get(ON_TOPIC_ENV) or "on").strip().lower() == "off":
+        return None
+    try:
+        from . import ontopic
+        return float(ontopic.on_topic(question, text, named))
+    except Exception:
+        log.warning("ask ladder: the on-topic test failed; the answer is served as it is", exc_info=True)
+        return None
+
+
+async def count_topic(redis: Any, res: Dict[str, Any], tz: Any = None, checking: bool = False) -> None:
+    """Today's guard counts (`ask:ontopic:<day>`: tested, hidden), so a week of member questions gives the hide rate. No question text."""
+    if checking or redis is None or not ("onTopic" in res or "offTopic" in res):
+        return
+    try:
+        key = ON_TOPIC_KEY.format(day=_today(tz))
+        await redis.hincrby(key, "tested", 1)
+        if "offTopic" in res:
+            await redis.hincrby(key, "hidden", 1)
+        await redis.expire(key, KEEP_DAYS * 86400)
+    except Exception:
+        log.warning("ask ladder: the on-topic count could not be kept", exc_info=True)
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
     """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty."""
     until = time.monotonic() + seconds
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
+    hidden: Optional[Dict[str, Any]] = None       # OWN-AI: the data answer the on-topic guard held back (its score and Learn links)
     try:
         if card_hook is not None:                  # B3: the answer cards, when they are in
             try:
@@ -460,8 +518,19 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                 links = [x for x in links if x.get("to") != "/documents"]
             gap = unheld(question, lines)
             head = [intro, "", gap, ""] if gap else [intro, ""]
-            return {"rung": "data", "text": "\n".join(head + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
+            text = "\n".join(head + lines).strip()
+            learn_only = all(n == "search_documents" for n, _ in used)     # a company's figures are read for a company the question named
+            score = topic_score(question, text, " ".join(who)) if learn_only else None
+            if score is None or score >= _on_topic_min():
+                return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
+                        **({"onTopic": round(score, 3)} if score is not None else {})}
+            hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
+    if hidden:
+        text, links = have_text(question, who, nearest=hidden["pages"])
+        if hidden.get("gap"):                    # it said what FinLit holds nothing on: keep that, without "the nearest facts follow"
+            text = hidden["gap"].split(";")[0].rstrip(".") + ".\n" + text
+        return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links, "offTopic": hidden["score"]}
     text, links = have_text(question, who)
     return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}

@@ -984,6 +984,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 await gw.aclose()
             rung = fb["rung"]
             await ladder.count(store.redis, why or "failed", rung, checking=checking)
+            await ladder.count_topic(store.redis, fb, checking=checking)
             await served(store, "fallback", checking)
             if took:
                 await give_back_safe(store, ctx.user_id, month, kind, owed)
@@ -1195,6 +1196,7 @@ def data_answer(request: Request, st, ctx: Ctx, body: "AskIn", question: str, ki
         finally:
             await gw.aclose()
         await ladder.count(store.redis, reason, fb["rung"], checking=checking)
+        await ladder.count_topic(store.redis, fb, checking=checking)
         await served(store, "fallback", checking)
         yield sse("text", {"text": (note + "\n\n" if note else "") + fb["text"]})
         yield sse("done", {"disclaimer": service.disclaimer_for("company" if named else "general"), "sources": sorted(set(fb["tools"])),
