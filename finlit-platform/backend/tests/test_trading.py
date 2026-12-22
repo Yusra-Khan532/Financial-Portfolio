@@ -91,6 +91,19 @@ async def test_trading_endpoint_matches_like_the_quotes_and_is_cached(app):  # n
         await st.redis.delete("trading:RELIANCE")
         assert (await c.get("/api/stocks/RELIANCE/trading")).json()["surveillance"] == {"stage": None}
         assert (await c.get("/api/stocks/RELIANCE/ratios")).status_code == 200      # the section route still answers the rest
+        async with st.pool.acquire() as conn:          # task #789: a listing missing from the market-wide list for weeks says so, with why
+            await conn.execute("INSERT INTO companies (symbol, name) VALUES ('ZZGONE789', 'Zz Gone Ltd') ON CONFLICT (symbol) DO NOTHING")
+            await conn.execute("INSERT INTO listing_seen (symbol, missing_since, last_close) VALUES ('ZZGONE789', '2025-03-22', '2025-03-21') "
+                               "ON CONFLICT (symbol) DO UPDATE SET missing_since = EXCLUDED.missing_since, last_close = EXCLUDED.last_close")
+        try:
+            gone = (await c.get("/api/stocks/ZZGONE789/trading")).json()["notTrading"]
+            assert gone["since"] == "2025-03-21" and gone["missingSince"] == "2025-03-22" and "whole-market quote list" in gone["source"]
+        finally:                                       # the other tests' listings keep trading
+            async with st.pool.acquire() as conn:
+                await conn.execute("DELETE FROM listing_seen WHERE symbol = 'ZZGONE789'")
+                await conn.execute("DELETE FROM companies WHERE symbol = 'ZZGONE789'")
+            await st.redis.delete("trading:ZZGONE789")
+        assert "notTrading" not in (await c.get("/api/stocks/RELIANCE/trading")).json()     # a listing that trades carries no such record
 
 
 # ------------------------------------------------------------------ the screener filter
@@ -141,8 +154,11 @@ async def test_a_band_never_outlives_the_quote_it_came_with(ingested):  # noqa: 
     from finlit.finedge import FinEdgeClient
     await put(ingested, ("NSE", "2885", "RELIANCE", "EQ", "N", None, None, False, None))
     await set_quote(ingested, price=1400.0, previousClose=1400.0)
+    # the band's quote is timed just before the fallback's recorded quote (29 Sep 2026): the fallback guard of #899 writes a fallback price only when
+    # it is not older than the price held, and this test is about the band leaving with its quote when a newer one replaces it
+    raw = {**RAW, "last_trade_time": "28/09/2026 15:29:58"}
     async with FinEdgeClient(make_settings()) as fe:
-        assert await worker.refresh_quotes(fe, ingested, dhan_client=FakeDhan({("NSE_EQ", "2885"): RAW})) == 1
+        assert await worker.refresh_quotes(fe, ingested, dhan_client=FakeDhan({("NSE_EQ", "2885"): raw})) == 1
         q = (await summary(ingested))["quote"]
         assert (q["price"], q["upperCircuit"], q["lowerCircuit"]) == (1420.5, 1540, 1260)
         assert await worker.refresh_quotes(fe, ingested, dhan_client=FakeDhan(fail=True)) == 1     # FinEdge's quote has no band

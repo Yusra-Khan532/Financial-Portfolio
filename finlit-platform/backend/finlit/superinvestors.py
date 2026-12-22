@@ -408,7 +408,10 @@ def age_of(out: Optional[dict]) -> float:
 # touched every TOUCH_SECONDS while it is served from memory so the LRU never picks it, and the build's reads have their own, longer limit.
 TOUCH_SECONDS = 600
 BUILD_QUERY_TIMEOUT = 120.0    # seconds for the build's reads (the API's own limit is 10 s); visitors never wait on it while a copy exists
-_touched = [0.0]
+# When the copy was last touched, on the monotonic clock. That clock counts from the machine's boot, so the start value is minus infinity, not 0: with 0,
+# a machine up for less than TOUCH_SECONDS skipped the first touch (workspace #721: the test failed on fresh CI machines).
+_touched = [float("-inf")]
+_clock = time.monotonic
 
 
 def _encode(out: dict) -> bytes:
@@ -436,9 +439,10 @@ async def _cached(app) -> Optional[dict]:
 
 async def _keep_copy(app) -> None:
     """Marks the Redis copy as used (TOUCH), at most once every TOUCH_SECONDS, so the LRU keeps it for the next restart."""
-    if time.monotonic() - _touched[0] < TOUCH_SECONDS:
+    now = _clock()
+    if now - _touched[0] < TOUCH_SECONDS:
         return
-    _touched[0] = time.monotonic()
+    _touched[0] = now
     try:
         await app.state.store.redis.touch(CACHE_KEY)
     except Exception:   # nosec B110 - a convenience: the copy is written again by the next build

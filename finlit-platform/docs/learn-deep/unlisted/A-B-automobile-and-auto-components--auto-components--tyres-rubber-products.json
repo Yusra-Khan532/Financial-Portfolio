@@ -1,0 +1,460 @@
+{
+ "doc_id": "A-B-automobile-and-auto-components--auto-components--tyres-rubber-products",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "atctires",
+   "name": "ATC Tires Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Tyres & Rubber Products",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Yokohama Off-Highway Tires K.K., part of Yokohama Rubber Company (Japan)",
+   "what": "Makes off-highway tyres for farm, construction, industrial and earth-moving machines under the Alliance, Galaxy and Primex brands at Tirunelveli, Dahej and Visakhapatnam, and has started passenger car radial tyres.",
+   "aliases": [
+    "ATC Tires",
+    "ATPL",
+    "Yokohama Off-Highway Tires"
+   ],
+   "site": null
+  },
+  {
+   "key": "mahansaria",
+   "name": "Mahansaria Tyres Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Tyres & Rubber Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Mahansaria family",
+   "what": "Makes off-highway tyres under the Ascenso brand at Panoli in Gujarat and sells them abroad through its own distributors in Germany, the US and the UK.",
+   "aliases": [
+    "Mahansaria Tyres",
+    "MTPL",
+    "Ascenso"
+   ],
+   "site": null
+  },
+  {
+   "key": "ralsonindia",
+   "name": "Ralson (India) Ltd",
+   "cin": null,
+   "basic_industry": "Tyres & Rubber Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Ludhiana maker of bicycle tyres and tubes, the largest in that segment in India, which also makes motorcycle tyres.",
+   "aliases": [
+    "Ralson India",
+    "RIL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ralsontyres",
+   "name": "Ralson Tyres Ltd",
+   "cin": null,
+   "basic_industry": "Tyres & Rubber Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Ralson group (shareholding moved to the promoter family after the group's reorganisation)",
+   "what": "Makes truck and bus radial tyres in Madhya Pradesh, mostly for overseas customers; its plant began work in February 2023.",
+   "aliases": [
+    "Ralson Tyres",
+    "RTL"
+   ],
+   "site": null
+  },
+  {
+   "key": "mrltyres",
+   "name": "MRL Tyres Ltd",
+   "cin": null,
+   "basic_industry": "Tyres & Rubber Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Malhotra family",
+   "what": "Makes off-highway tyres for farm, industrial, construction and mining vehicles at Greater Noida and exports about 85% of its production.",
+   "aliases": [
+    "MRL Tyres",
+    "MRL"
+   ],
+   "site": null
+  },
+  {
+   "key": "metrotyres",
+   "name": "Metro Tyres Ltd",
+   "cin": null,
+   "basic_industry": "Tyres & Rubber Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Metro Group",
+   "what": "A Ludhiana maker of bicycle and rickshaw tyres, tubes and chains and two- and three-wheeler tyres, with a long technical tie-up with Continental AG.",
+   "aliases": [
+    "Metro Tyres",
+    "MTL"
+   ],
+   "site": null
+  },
+  {
+   "key": "spinnmax",
+   "name": "Spinnmax Tyres Pvt Ltd",
+   "cin": null,
+   "basic_industry": "Tyres & Rubber Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Exel Group",
+   "what": "Makes two-wheeler and passenger car tyres near Hyderabad on conversion (job-work) for tyre brands including Michelin, Apollo Tyres and Goodyear.",
+   "aliases": [
+    "Spinnmax Tyres",
+    "STPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "atctires",
+   "measure": "total_income",
+   "label": "Total operating income (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5838.51,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 5,502.64 5,838.51 2,457.16"
+  },
+  {
+   "company": "atctires",
+   "measure": "net_profit",
+   "label": "Profit after tax (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 528.08,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 687.10 528.08 231.06"
+  },
+  {
+   "company": "atctires",
+   "measure": "op_margin",
+   "label": "PBILDT (operating) margin",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 22.22,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+   "page": 2,
+   "quote": "of PBILDT margin to 22.22% in FY25 (PY: 26.29%)"
+  },
+  {
+   "company": "atctires",
+   "measure": "capacity",
+   "label": "Installed capacity",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 63700,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+   "page": 2,
+   "quote": "from 13,800 tonnes per annum (TPA) in FY23 to over 63,700 TPA in FY25"
+  },
+  {
+   "company": "atctires",
+   "measure": "group_sales_share",
+   "label": "Share of revenue from sales to Yokohama group companies in the US and Europe",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 69,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+   "page": 2,
+   "quote": "revenue—69% in FY25 (PY: 72%)—is derived from sales to fellow group companies in the US and Europe (subsidiaries of YRC)"
+  },
+  {
+   "company": "atctires",
+   "measure": "capex",
+   "label": "Project cost of Phase 1 of the Visakhapatnam expansion (completed, added 50,000 tonnes)",
+   "period": "to FY25",
+   "period_end": "2025-12-05",
+   "value": 160,
+   "unit": "USD million",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+   "page": 2,
+   "quote": "Phase 1, with a project cost of USD 160 million, is completed and added 50,000 tonnes of capacity."
+  },
+  {
+   "company": "atctires",
+   "measure": "capex",
+   "label": "Estimated cost of Phase 2 (50,000 to 96,000 tonnes, due by Jan-Mar 2026)",
+   "period": "to FY26",
+   "period_end": "2025-12-05",
+   "value": 129.5,
+   "unit": "USD million",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+   "page": 2,
+   "quote": "Phase 2, estimated at USD 129.5 million, will enhance capacity from 50,000 tonnes to 96,000 tonnes and is expected to be"
+  },
+  {
+   "company": "atctires",
+   "measure": "debt",
+   "label": "Total debt excluding Yokohama group borrowings",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2840.32,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512121201_ATC_Tires_Private_Limited.pdf",
+   "page": 2,
+   "quote": "Total debt (excluding YRC borrowings) rose to ₹2,840.32 crore by end-FY25"
+  },
+  {
+   "company": "ralsontyres",
+   "measure": "us_revenue_share",
+   "label": "Share of revenue from exports to the US",
+   "period": "2026",
+   "period_end": "2026-04-06",
+   "value": 60,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+   "page": null,
+   "quote": "as RTL generates around 60% of its revenue from exports to the US"
+  },
+  {
+   "company": "mahansaria",
+   "measure": "total_income",
+   "label": "Operating income (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1605,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MahansariaTyresPrivateLimited_July%2027_%202026_RR_399538.html",
+   "page": null,
+   "quote": "Operating income Rs crore 1605 1309"
+  },
+  {
+   "company": "mahansaria",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (consolidated)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 139,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MahansariaTyresPrivateLimited_July%2027_%202026_RR_399538.html",
+   "page": null,
+   "quote": "Reported profit after tax Rs crore 139 142"
+  },
+  {
+   "company": "ralsonindia",
+   "measure": "revenue",
+   "label": "Revenue (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1120,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+   "page": null,
+   "quote": "At standalone level, RIL’s revenue has remained stable at Rs 1,120 crore for fiscal 2025 against Rs 1,078 crore for fiscal 2024"
+  },
+  {
+   "company": "ralsonindia",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 37.19,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+   "page": null,
+   "quote": "Reported profit after tax (PAT) Rs crore 37.19 71.55"
+  },
+  {
+   "company": "ralsontyres",
+   "measure": "revenue",
+   "label": "Revenue (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 554,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+   "page": null,
+   "quote": "For RTL, revenue increased to Rs 554 crore in fiscal 2025 from Rs 288.36 crores in the previous fiscal"
+  },
+  {
+   "company": "ralsontyres",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 12,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+   "page": null,
+   "quote": "Reported profit after tax (PAT) Rs crore 12 -62"
+  },
+  {
+   "company": "ralsontyres",
+   "measure": "capacity",
+   "label": "Truck and bus tyre capacity",
+   "period": "2026",
+   "period_end": "2026-04-06",
+   "value": 900000,
+   "unit": "tyres a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RalsonTyresLimited_April%2006_%202026_RR_392831.html",
+   "page": null,
+   "quote": "to manufacture bus and truck tyres with capacity of more than 900,000 tyres per annum in Madhya Pradesh"
+  },
+  {
+   "company": "mrltyres",
+   "measure": "total_income",
+   "label": "Total operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 559.48,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130326_MRL_Tyres_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 509.17 559.48"
+  },
+  {
+   "company": "mrltyres",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 22.54,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130326_MRL_Tyres_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 21.07 22.54"
+  },
+  {
+   "company": "mrltyres",
+   "measure": "capacity",
+   "label": "Installed capacity",
+   "period": "2026",
+   "period_end": "2026-03-30",
+   "value": 26800,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130326_MRL_Tyres_Limited.pdf",
+   "page": 3,
+   "quote": "The annual installed capacity is of 26800 MT with current utilization at 76%."
+  },
+  {
+   "company": "mrltyres",
+   "measure": "capacity_utilisation",
+   "label": "Capacity utilisation",
+   "period": "2026",
+   "period_end": "2026-03-30",
+   "value": 76,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603130326_MRL_Tyres_Limited.pdf",
+   "page": 3,
+   "quote": "The annual installed capacity is of 26800 MT with current utilization at 76%."
+  },
+  {
+   "company": "metrotyres",
+   "measure": "capacity",
+   "label": "Installed capacity, bicycle tyres",
+   "period": "30 Sep 2024",
+   "period_end": "2024-09-30",
+   "value": 30.0,
+   "unit": "million pieces a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120140_Metro_Tyres_Limited.pdf",
+   "page": 3,
+   "quote": "with total installed capacity of 30.0 million pieces of cycle tyres, 40.0 million pieces of cycle"
+  },
+  {
+   "company": "mahansaria",
+   "measure": "limit_utilisation",
+   "label": "Average use of fund-based bank limits, 12 months to June 2026",
+   "period": "12 months to June 2026",
+   "period_end": "2026-06-30",
+   "value": 70,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/MahansariaTyresPrivateLimited_July%2027_%202026_RR_399538.html",
+   "page": null,
+   "quote": "Fund based bank limits utilization averaged around 70 % for the past 12 months ended June 2026"
+  },
+  {
+   "company": "metrotyres",
+   "measure": "total_income",
+   "label": "Total operating income",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 524.66,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120140_Metro_Tyres_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 650.87 524.66 295.52"
+  },
+  {
+   "company": "metrotyres",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 6.56,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501120140_Metro_Tyres_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 10.44 6.56 2.96"
+  },
+  {
+   "company": "spinnmax",
+   "measure": "total_income",
+   "label": "Total operating income (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 146.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140446_Spinnmax_Tyres_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 111.97 146.70 152.94"
+  },
+  {
+   "company": "spinnmax",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -1.18,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140446_Spinnmax_Tyres_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 8.45 -1.18 11.70"
+  }
+ ]
+}

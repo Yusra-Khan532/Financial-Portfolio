@@ -1,0 +1,3059 @@
+{
+ "doc_id": "A-B-healthcare--healthcare-equipment-supplies--medical-equipment-supplies",
+ "industry": "Healthcare Equipment & Supplies",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T18:11:48+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Medical Equipment & Supplies",
+  "column": "basic_industry",
+  "value": "Medical Equipment & Supplies",
+  "industry": "Healthcare Equipment & Supplies",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Medical%20Equipment%20%26%20Supplies answered 404"
+ },
+ "results_not_stored": [
+  {
+   "symbol": "530427",
+   "name": "Choksi Asia Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "531380",
+   "name": "Centenial Surgical Suture Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "543363",
+   "name": "Prevest Denpro Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "544169",
+   "name": "Amkay Products Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "APRAMEYA",
+   "name": "Aprameya Engineering Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "INTEGRIS",
+   "name": "Integris Medtech Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "LAXMIDENTL",
+   "name": "Laxmi Dental Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "MHHL",
+   "name": "Mohini Health & Hygiene Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "NURECA",
+   "name": "Nureca Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "OSELDEVICE",
+   "name": "Osel Devices Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "TARSONS",
+   "name": "Tarsons Products Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-healthcare--healthcare-equipment-supplies--medical-equipment-supplies",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "meril",
+    "name": "Meril Group",
+    "cin": null,
+    "basic_industry": "Medical Equipment & Supplies",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes heart valves, stents, balloon catheters, hip, knee and trauma implants, hernia mesh and surgical staplers and clips at a medical device facility at Vapi, Gujarat, approved under the PLI scheme for medical devices.",
+    "aliases": [
+     "Meril",
+     "Meril Group"
+    ],
+    "site": null
+   },
+   {
+    "key": "bplmed",
+    "name": "BPL Medical Technologies",
+    "cin": null,
+    "basic_industry": "Medical Equipment & Supplies",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Makes X-ray, ultrasound, anaesthesia, ECG, patient monitoring, defibrillator and syringe pump products at a facility in the Jigani Industrial Area near Bangalore, approved under the PLI scheme for medical devices.",
+    "aliases": [
+     "BPL Medical Technologies",
+     "BPL Technologies"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "meril",
+    "measure": "pli_investment",
+    "label": "Total investment in its medical device manufacturing facility at Vapi, Gujarat, under the PLI scheme for medical devices (Department of Pharmaceuticals, Annual Report 2025-26) (read 21 Dec 2026 23:48 IST)",
+    "period": "Project inaugurated 29 Oct 2024",
+    "period_end": "2024-10-29",
+    "value": 1400,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 31,
+    "quote": "Meril Group - 1,400 Heart Valves, Stents, PTCA Ballon Catheter,"
+   },
+   {
+    "company": "bplmed",
+    "measure": "pli_investment",
+    "label": "Total investment in its facility at Jigani Industrial Area, Bangalore, under the PLI scheme for medical devices (Department of Pharmaceuticals, Annual Report 2025-26) (read 21 Dec 2026 23:48 IST)",
+    "period": "Project inaugurated 29 Oct 2024",
+    "period_end": "2024-10-29",
+    "value": 317,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 31,
+    "quote": "BPL Technologies - 317 Surgical X-Ray C-Arm, Fixed LF and HF X-Ray"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "device_exports",
+    "label": "India's exports of medical devices, all segments (US$ million; DGCI&S data in the Department of Pharmaceuticals' Annual Report 2025-26, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 4014,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Surgical Instruments 54 71 72 79 86.2 TOTAL 2,532 2,923 3,391 3,785 4,014"
+   },
+   {
+    "measure": "device_exports_fy24",
+    "label": "India's exports of medical devices, a year earlier (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY24",
+    "value": 3785,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Surgical Instruments 54 71 72 79 86.2 TOTAL 2,532 2,923 3,391 3,785 4,014"
+   },
+   {
+    "measure": "device_exports_fy21",
+    "label": "India's exports of medical devices (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY21",
+    "value": 2532,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Surgical Instruments 54 71 72 79 86.2 TOTAL 2,532 2,923 3,391 3,785 4,014"
+   },
+   {
+    "measure": "device_imports",
+    "label": "India's imports of medical devices, all segments (US$ million; DGCI&S data in the Department of Pharmaceuticals' Annual Report 2025-26, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 8822,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Surgical Instruments 104 169 210 205 263 TOTAL 6,242 8,540 7,492 8,188 8,822"
+   },
+   {
+    "measure": "device_imports_fy24",
+    "label": "India's imports of medical devices, a year earlier (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY24",
+    "value": 8188,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Surgical Instruments 104 169 210 205 263 TOTAL 6,242 8,540 7,492 8,188 8,822"
+   },
+   {
+    "measure": "device_imports_fy21",
+    "label": "India's imports of medical devices (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY21",
+    "value": 6242,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Surgical Instruments 104 169 210 205 263 TOTAL 6,242 8,540 7,492 8,188 8,822"
+   },
+   {
+    "measure": "exports_consumables",
+    "label": "Exports of consumables and disposables (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 1863.1,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Consumables & Disposables 1,290 1,378 1,605 1,752 1,863.1"
+   },
+   {
+    "measure": "exports_electro",
+    "label": "Exports of electro-medical equipment (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 1483,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Electro-Medical Equip. 985 1,163 1,335 1,472 1483"
+   },
+   {
+    "measure": "exports_implants",
+    "label": "Exports of implants (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 350,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Implants 99 135 188 266 350"
+   },
+   {
+    "measure": "exports_ivd",
+    "label": "Exports of in-vitro diagnostics (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 231.7,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "In-Vitro Diagnostics 104 176 191 216 231.7"
+   },
+   {
+    "measure": "exports_surgical",
+    "label": "Exports of surgical instruments (US$ million, Table 1.2) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 86.2,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Surgical Instruments 54 71 72 79 86.2 TOTAL 2,532 2,923 3,391 3,785 4,014"
+   },
+   {
+    "measure": "imports_consumables",
+    "label": "Imports of consumables and disposables (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 1719.6,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Consumables & Disposables 1,471 1,624 1,091 1,185 1,719.6"
+   },
+   {
+    "measure": "imports_electro",
+    "label": "Imports of electro-medical equipment (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 5284,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Electro-Medical Equip. 3,569 5,441 4,884 5,408 5,284"
+   },
+   {
+    "measure": "imports_implants",
+    "label": "Imports of implants (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 640,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Implants 226 423 540 586 640"
+   },
+   {
+    "measure": "imports_ivd",
+    "label": "Imports of in-vitro diagnostics (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 915.4,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "In-Vitro Diagnostics 872 883 767 804 915.4"
+   },
+   {
+    "measure": "imports_surgical",
+    "label": "Imports of surgical instruments (US$ million, Table 1.3) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 263,
+    "unit": "US$ million",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 12,
+    "quote": "Surgical Instruments 104 169 210 205 263 TOTAL 6,242 8,540 7,492 8,188 8,822"
+   },
+   {
+    "measure": "market_growth",
+    "label": "Expected growth rate of India's medical devices market, as the Department of Pharmaceuticals states it (per cent a year) (read 21 Dec 2026 23:48 IST)",
+    "period": "Annual Report 2025-26",
+    "value": 15,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 11,
+    "quote": "India is one of the fastest growing markets in the global medical devices industry, expected to grow at a CAGR of 15 per cent."
+   },
+   {
+    "measure": "market_rank_asia",
+    "label": "India's rank among Asian medical devices markets, as the Department of Pharmaceuticals states it (read 21 Dec 2026 23:48 IST)",
+    "period": "Annual Report 2025-26",
+    "value": 4,
+    "unit": "rank",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 11,
+    "quote": "India is the 4th largest Asian medical devices market after Japan, China, and South Korea"
+   },
+   {
+    "measure": "fdi_devices_cum",
+    "label": "FDI inflows into the medical devices sector, April 2000 to June 2025 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+    "period": "Apr 2000 to Jun 2025",
+    "value": 27900,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 13,
+    "quote": "₹1,80,554 crore (₹1,52,654 crore in pharmaceutical and ₹27,900 crore in medical devices)"
+   },
+   {
+    "measure": "fdi_devices_fy25",
+    "label": "FDI inflows into the medical devices sector (₹ crore, Table 1.4) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 5253,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 13,
+    "quote": "2024-25 7,500 5,253 12,753"
+   },
+   {
+    "measure": "fdi_devices_fy24",
+    "label": "FDI inflows into the medical devices sector (₹ crore, Table 1.4) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY24",
+    "value": 3978,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 13,
+    "quote": "2023-24 8,844 3,978 12,822"
+   },
+   {
+    "measure": "pli_devices_outlay",
+    "label": "Total financial outlay of the PLI scheme for medical devices, FY21 to FY28 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY21 to FY28",
+    "value": 3420,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 28,
+    "quote": "with a total ﬁnancial outlay of ₹3,420 crore."
+   },
+   {
+    "measure": "pli_devices_rate",
+    "label": "Incentive under the PLI scheme for medical devices, share of incremental sales (per cent) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY23 to FY27",
+    "value": 5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 28,
+    "quote": "at the rate of 5% of incremental sales of medical devices manufactured in India"
+   },
+   {
+    "measure": "pli_devices_cat_a_cap",
+    "label": "Incentive limit per Category A applicant, PLI scheme for medical devices (₹ crore) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY23 to FY27",
+    "value": 121,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 28,
+    "quote": "5%, limited to ₹121 crore per applicant"
+   },
+   {
+    "measure": "pli_devices_cat_b_cap",
+    "label": "Incentive limit per Category B applicant, PLI scheme for medical devices (₹ crore) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY23 to FY27",
+    "value": 40,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 28,
+    "quote": "5%, limited to ₹40 crore per applicant"
+   },
+   {
+    "measure": "pli_devices_sales",
+    "label": "Cumulative sales by applicants under the PLI scheme for medical devices, up to September 2025 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+    "period": "Up to Sep 2025",
+    "value": 12344.37,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 30,
+    "quote": "The cumulative sales made by the applicants under the scheme is ₹12,344.37 crore (which included exports worth ₹5,869.36 crore) up to September 2025."
+   },
+   {
+    "measure": "pli_devices_exports",
+    "label": "Exports within the cumulative sales under the PLI scheme for medical devices, up to September 2025 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+    "period": "Up to Sep 2025",
+    "value": 5869.36,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 30,
+    "quote": "The cumulative sales made by the applicants under the scheme is ₹12,344.37 crore (which included exports worth ₹5,869.36 crore) up to September 2025."
+   },
+   {
+    "measure": "pli_ivd_sales",
+    "label": "Cumulative sales of IVD devices under the PLI scheme for pharmaceuticals, up to September 2025 (₹ crore, Table 3.6) (read 21 Dec 2026 23:48 IST)",
+    "period": "Up to Sep 2025",
+    "value": 4597,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 33,
+    "quote": "IVD devices 248 4,597 1,784"
+   },
+   {
+    "measure": "pli_ivd_exports",
+    "label": "Exports of IVD devices under the PLI scheme for pharmaceuticals, up to September 2025 (₹ crore, Table 3.6) (read 21 Dec 2026 23:48 IST)",
+    "period": "Up to Sep 2025",
+    "value": 1784,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 33,
+    "quote": "IVD devices 248 4,597 1,784"
+   },
+   {
+    "measure": "pli_ivd_products",
+    "label": "IVD device products under the PLI scheme for pharmaceuticals (Table 3.6) (read 21 Dec 2026 23:48 IST)",
+    "period": "Up to Sep 2025",
+    "value": 248,
+    "unit": "products",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 33,
+    "quote": "IVD devices 248 4,597 1,784"
+   },
+   {
+    "measure": "smdi_outlay",
+    "label": "Outlay of the scheme Strengthening of Medical Device Industry, launched 8 Nov 2024 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+    "period": "Launched 8 Nov 2024",
+    "value": 500,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 39,
+    "quote": "has been launched on 8.11.2024 with a ﬁnancial outlay of ₹ 500 crore."
+   },
+   {
+    "measure": "smdi_import_outlay",
+    "label": "Outlay of the Marginal Investment Scheme for Reducing Import Dependence (₹ crore) (read 21 Dec 2026 23:48 IST)",
+    "period": "Launched 8 Nov 2024",
+    "value": 180,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 39,
+    "quote": "The total outlay under this sub-scheme is ₹180 crore. A total of 10 projects have so far been approved under this sub-scheme."
+   },
+   {
+    "measure": "smdi_import_projects",
+    "label": "Projects approved under the Marginal Investment Scheme for Reducing Import Dependence (read 21 Dec 2026 23:48 IST)",
+    "period": "Annual Report 2025-26",
+    "value": 10,
+    "unit": "projects",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 39,
+    "quote": "The total outlay under this sub-scheme is ₹180 crore. A total of 10 projects have so far been approved under this sub-scheme."
+   },
+   {
+    "measure": "parks_outlay",
+    "label": "Outlay of the scheme Promotion of Medical Device Parks (₹ crore) (read 21 Dec 2026 23:48 IST)",
+    "period": "FY21 to FY26",
+    "value": 400,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 40,
+    "quote": "The total ﬁnancial outlay of the Scheme was ₹400 crore,"
+   },
+   {
+    "measure": "parks_units",
+    "label": "Medical device makers allotted land in the approved medical device parks, as on September 2025 (read 21 Dec 2026 23:48 IST)",
+    "period": "Sep 2025",
+    "value": 194,
+    "unit": "companies",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 40,
+    "quote": "As on September 2025, land has been allotted to 194 medical device manufacturers in the approved Medical Device Parks (Uttar Pradesh – 101, Madhya Pradesh – 66, and Tamil Nadu – 27)."
+   },
+   {
+    "measure": "parks_investment",
+    "label": "Projected investment by the makers allotted land in the medical device parks (₹ crore) (read 21 Dec 2026 23:48 IST)",
+    "period": "Sep 2025",
+    "value": 4775.5,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 40,
+    "quote": "with a projected investment of ₹4,775.50 crore and projected employment of 27,362 persons."
+   },
+   {
+    "measure": "prip_outlay",
+    "label": "Outlay of the Promotion of Research and Innovation in Pharma-MedTech Sector (PRIP) scheme, up to FY30 (₹ crore) (read 21 Dec 2026 23:48 IST)",
+    "period": "Up to FY30",
+    "value": 5000,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 40,
+    "quote": "has been launched by the Department of Pharmaceuticals with an approved outlay of ₹5,000 crore for the period up to the ﬁnancial year 2029–30."
+   },
+   {
+    "measure": "stent_wpi",
+    "label": "Rise in coronary stent ceiling prices allowed by NPPA's notification of 27 Mar 2025, by the WPI for calendar 2024 (per cent) (read 21 Dec 2026 23:48 IST)",
+    "period": "27 Mar 2025",
+    "value": 1.74028,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 139,
+    "quote": "S.O.1473 (E) dated 27.3.2025 has revised the ceiling prices considering WPI @1.74028%"
+   },
+   {
+    "measure": "o2_trade_margin",
+    "label": "Trade margin cap on oxygen concentrators at price-to-distributor level, notified 3 Jun 2021, last extended to 30 Jun 2023 (per cent) (read 21 Dec 2026 23:48 IST)",
+    "period": "3 Jun 2021 to 30 Jun 2023",
+    "value": 70,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 140,
+    "quote": "had capped the trade margin for Oxygen Concentrators at 70% on Price to Distributor (PTD) level."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 26,
+  "companies_100cr_plus": 16,
+  "total_value_cr": 55100,
+  "total_value_text": "55,100",
+  "top5_share_pct": 88.1,
+  "top10_share_pct": 96.3,
+  "median_pe": 36.8,
+  "median_pb": 2.9,
+  "median_roe": 8.1,
+  "median_roce": 12.5,
+  "median_operating_margin": 11.0,
+  "median_sales_cagr": 24.7,
+  "median_profit_cagr": 18.9,
+  "median_return_1y": -26.8,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 59.5,
+  "with_pe_ttm": 4,
+  "rose_1y": 4,
+  "fell_1y": 9,
+  "with_return_1y": 13,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 16,
+  "pe_stored_differs": [
+   {
+    "symbol": "POLYMED",
+    "pe_stored": 49.35,
+    "pe_ttm": 60.04,
+    "differs_pct": -17.8
+   },
+   {
+    "symbol": "DENTALKART",
+    "pe_stored": 67.29,
+    "pe_ttm": 59.06,
+    "differs_pct": 13.9
+   },
+   {
+    "symbol": "FABTECH",
+    "pe_stored": 17.77,
+    "pe_ttm": 17.36,
+    "differs_pct": 2.4
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 5,
+   "revenue": [
+    688.5,
+    718.7,
+    825.9,
+    720.2,
+    818.9
+   ],
+   "net_profit": [
+    136.7,
+    84.9,
+    82.6,
+    95.8,
+    112.7
+   ],
+   "revenue_text": [
+    "688",
+    "719",
+    "826",
+    "720",
+    "819"
+   ],
+   "net_profit_text": [
+    "137",
+    "85",
+    "83",
+    "96",
+    "113"
+   ],
+   "revenue_yoy_pct": 18.9,
+   "revenue_qoq_pct": 13.7,
+   "net_profit_yoy_pct": -17.6,
+   "net_profit_qoq_pct": 17.6,
+   "op_margin_pct": [
+    24.2,
+    17.1,
+    16.7,
+    20.0,
+    19.6
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 4,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "POLYMED",
+   "isin": "INE205C01021",
+   "name": "Poly Medicure Ltd",
+   "market_cap": 19114.73,
+   "pe": 49.35,
+   "pb": 4.81,
+   "roe": 9.75,
+   "roce": 12.7,
+   "dividend_yield": 0.18,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 18.98,
+   "profit_cagr": 18.85,
+   "operating_margin": 19.83,
+   "return_1y": -17.25,
+   "ret_3m": -10.47,
+   "ret_6m": 5.24,
+   "pct_from_high": 2.98,
+   "sector": "Medical Equipment & Supplies",
+   "market_cap_text": "19,115",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": 318.38,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 60.04,
+   "pe_stored_vs_ttm_pct": -17.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 34.7
+  },
+  {
+   "symbol": "MOLBIO",
+   "isin": "INE869T01028",
+   "name": "Molbio Diagnostics Ltd",
+   "market_cap": 16207.36,
+   "pe": 98.74,
+   "pb": 12.38,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 62.77,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": 9.8,
+   "ret_6m": null,
+   "pct_from_high": 16.61,
+   "sector": "Healthcare",
+   "market_cap_text": "16,207",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 29.4
+  },
+  {
+   "symbol": "INTEGRIS",
+   "isin": "INE05GT01023",
+   "name": "Integris Medtech Ltd",
+   "market_cap": 5893.82,
+   "pe": 20.21,
+   "pb": 2.55,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 24.71,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 7.55,
+   "sector": "Healthcare",
+   "market_cap_text": "5,894",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 10.7
+  },
+  {
+   "symbol": "SMT",
+   "isin": "INE356Y01018",
+   "name": "Sahajanand Medical Technologies Ltd",
+   "market_cap": 5862.98,
+   "pe": 84.87,
+   "pb": 8.35,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 14.91,
+   "profit_cagr": 79.57,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 2.88,
+   "sector": "Healthcare",
+   "market_cap_text": "5,863",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 10.6
+  },
+  {
+   "symbol": "FISCHER",
+   "isin": "INE771F01041",
+   "name": "Fischer Medical Ventures Ltd",
+   "market_cap": 1454.66,
+   "pe": 87.11,
+   "pb": 2.92,
+   "roe": 3.59,
+   "roce": 9.16,
+   "dividend_yield": 0.24,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 283.51,
+   "profit_cagr": 310.59,
+   "operating_margin": 11.8,
+   "return_1y": -52.87,
+   "ret_3m": -36.66,
+   "ret_6m": -42.07,
+   "pct_from_high": 55.21,
+   "sector": "Healthcare",
+   "market_cap_text": "1,455",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": 16.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 87.11,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.6
+  },
+  {
+   "symbol": "TARSONS",
+   "isin": "INE144Z01023",
+   "name": "Tarsons Products Ltd",
+   "market_cap": 1418.48,
+   "pe": 190.66,
+   "pb": 2.25,
+   "roe": 1.17,
+   "roce": 4.07,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.61,
+   "sales_cagr": 19.4,
+   "profit_cagr": -42.05,
+   "operating_margin": 7.97,
+   "return_1y": 15.76,
+   "ret_3m": -21.59,
+   "ret_6m": 0.32,
+   "pct_from_high": 28.79,
+   "sector": "Medical Equipment & Supplies",
+   "market_cap_text": "1,418",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.6
+  },
+  {
+   "symbol": "LAXMIDENTL",
+   "isin": "INE0WO601020",
+   "name": "Laxmi Dental Ltd",
+   "market_cap": 1122.6,
+   "pe": 34.63,
+   "pb": 4.23,
+   "roe": 12.23,
+   "roce": 12.49,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 16.21,
+   "profit_cagr": -8.78,
+   "operating_margin": 13.47,
+   "return_1y": -23.85,
+   "ret_3m": 0.15,
+   "ret_6m": -9.73,
+   "pct_from_high": 29.04,
+   "sector": "Medical Equipment & Supplies",
+   "market_cap_text": "1,123",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "DENTALKART",
+   "isin": "INE0N5801013",
+   "name": "Vasa Denticity Ltd",
+   "market_cap": 710.5,
+   "pe": 67.29,
+   "pb": 4.63,
+   "roe": 6.91,
+   "roce": 8.16,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 27.64,
+   "profit_cagr": -17.6,
+   "operating_margin": 4.91,
+   "return_1y": -28.45,
+   "ret_3m": -2.14,
+   "ret_6m": 9.08,
+   "pct_from_high": 33.64,
+   "sector": "Healthcare",
+   "market_cap_text": "710",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": 12.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 59.06,
+   "pe_stored_vs_ttm_pct": 13.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "543916",
+   "isin": "INE0GYI01028",
+   "name": "Hemant Surgical Industries Ltd",
+   "market_cap": 677.44,
+   "pe": 21.45,
+   "pb": 10.72,
+   "roe": 49.97,
+   "roce": 53.77,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.49,
+   "sales_cagr": 117.38,
+   "profit_cagr": 126.24,
+   "operating_margin": 10.42,
+   "return_1y": 60.79,
+   "ret_3m": 11.95,
+   "ret_6m": 23.83,
+   "pct_from_high": 31.37,
+   "sector": "Healthcare",
+   "market_cap_text": "677",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.2
+  },
+  {
+   "symbol": "FABTECH",
+   "isin": "INE0HF201011",
+   "name": "Fabtech Technologies Ltd",
+   "market_cap": 618.22,
+   "pe": 17.77,
+   "pb": 1.44,
+   "roe": 8.11,
+   "roce": 11.56,
+   "dividend_yield": 0.43,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 27.13,
+   "profit_cagr": 20.86,
+   "operating_margin": 10.97,
+   "return_1y": -36.22,
+   "ret_3m": -4.58,
+   "ret_6m": -9.96,
+   "pct_from_high": 38.72,
+   "sector": "Healthcare",
+   "market_cap_text": "618",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": 35.61,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.36,
+   "pe_stored_vs_ttm_pct": 2.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "OSELDEVICE",
+   "isin": "INE0RMF01018",
+   "name": "Osel Devices Ltd",
+   "market_cap": 544.51,
+   "pe": 16.65,
+   "pb": 2.67,
+   "roe": 14.31,
+   "roce": 25.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.46,
+   "sales_cagr": 56.84,
+   "profit_cagr": 45.69,
+   "operating_margin": 18.27,
+   "return_1y": -50.1,
+   "ret_3m": -19.16,
+   "ret_6m": -33.02,
+   "pct_from_high": 54.32,
+   "sector": "Healthcare",
+   "market_cap_text": "545",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "543363",
+   "isin": "INE0GAO01018",
+   "name": "Prevest Denpro Ltd",
+   "market_cap": 408.1,
+   "pe": 18.03,
+   "pb": 3.26,
+   "roe": 18.09,
+   "roce": 23.96,
+   "dividend_yield": 0.59,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 12.81,
+   "profit_cagr": 12.67,
+   "operating_margin": 36.16,
+   "return_1y": -26.84,
+   "ret_3m": -13.22,
+   "ret_6m": -12.91,
+   "pct_from_high": 33.85,
+   "sector": "Healthcare",
+   "market_cap_text": "408",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "NURECA",
+   "isin": "INE0DSF01015",
+   "name": "Nureca Ltd",
+   "market_cap": 287.46,
+   "pe": 63.39,
+   "pb": 1.55,
+   "roe": 2.53,
+   "roce": 5.26,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -7.19,
+   "profit_cagr": -46.25,
+   "operating_margin": 5.62,
+   "return_1y": 0.58,
+   "ret_3m": -9.34,
+   "ret_6m": 28.37,
+   "pct_from_high": 19.67,
+   "sector": "Medical Equipment & Supplies",
+   "market_cap_text": "287",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "APRAMEYA",
+   "isin": "INE0LQG01010",
+   "name": "Aprameya Engineering Ltd",
+   "market_cap": 198.97,
+   "pe": 39.02,
+   "pb": 2.87,
+   "roe": 7.35,
+   "roce": 15.23,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.1,
+   "sales_cagr": -59.55,
+   "profit_cagr": -68.36,
+   "operating_margin": 5.61,
+   "return_1y": -65.91,
+   "ret_3m": -8.98,
+   "ret_6m": -31.25,
+   "pct_from_high": 68.82,
+   "sector": "Healthcare",
+   "market_cap_text": "199",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "544549",
+   "isin": "INE1A8F01035",
+   "name": "Earkart Ltd",
+   "market_cap": 143.04,
+   "pe": 33.66,
+   "pb": 2.17,
+   "roe": 6.43,
+   "roce": 9.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": 10.43,
+   "return_1y": -40.25,
+   "ret_3m": -20.79,
+   "ret_6m": -13.33,
+   "pct_from_high": 44.38,
+   "sector": "Healthcare",
+   "market_cap_text": "143",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "530427",
+   "isin": "INE865B01016",
+   "name": "Choksi Asia Ltd",
+   "market_cap": 121.43,
+   "pe": 23.47,
+   "pb": 2.61,
+   "roe": 11.11,
+   "roce": 16.8,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 34.94,
+   "profit_cagr": 22.83,
+   "operating_margin": 16.71,
+   "return_1y": 56.26,
+   "ret_3m": -14.09,
+   "ret_6m": 40.7,
+   "pct_from_high": 20.06,
+   "sector": "Healthcare",
+   "market_cap_text": "121",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "MHHL",
+   "isin": "INE450S01011",
+   "name": "Mohini Health & Hygiene Ltd",
+   "market_cap": 52.61,
+   "pe": null,
+   "pb": 0.48,
+   "roe": -7.41,
+   "roce": 0.33,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.37,
+   "sales_cagr": -13.89,
+   "profit_cagr": null,
+   "operating_margin": 4.38,
+   "return_1y": -30.61,
+   "ret_3m": -18.32,
+   "ret_6m": -18.68,
+   "pct_from_high": 37.15,
+   "sector": "Healthcare",
+   "market_cap_text": "53",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "527005",
+   "isin": "INE847D01010",
+   "name": "Shree Pacetronix Ltd",
+   "market_cap": 48.75,
+   "pe": 16.63,
+   "pb": 2.54,
+   "roe": 15.24,
+   "roce": 21.55,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 23.41,
+   "profit_cagr": 126.28,
+   "operating_margin": 20.83,
+   "return_1y": -40.15,
+   "ret_3m": -15.31,
+   "ret_6m": -3.57,
+   "pct_from_high": 45.37,
+   "sector": "Healthcare",
+   "market_cap_text": "49",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": 3.05,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.98,
+   "pe_stored_vs_ttm_pct": 4.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "540468",
+   "isin": "INE870V01014",
+   "name": "Kms Medisurgi Ltd",
+   "market_cap": 43.71,
+   "pe": 174.84,
+   "pb": 5.41,
+   "roe": -2.59,
+   "roce": -1.05,
+   "dividend_yield": 0.04,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 10.21,
+   "profit_cagr": 9.16,
+   "operating_margin": -0.8,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": -0.26,
+   "pct_from_high": 4.99,
+   "sector": "Healthcare",
+   "market_cap_text": "44",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544169",
+   "isin": "INE0QSB01016",
+   "name": "Amkay Products Ltd",
+   "market_cap": 43.28,
+   "pe": 75.76,
+   "pb": 1.8,
+   "roe": 2.37,
+   "roce": 5.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 14.07,
+   "profit_cagr": 14.22,
+   "operating_margin": 3.13,
+   "return_1y": 8.7,
+   "ret_3m": -12.28,
+   "ret_6m": -12.97,
+   "pct_from_high": 39.02,
+   "sector": "Healthcare",
+   "market_cap_text": "43",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "531380",
+   "isin": "INE405H01018",
+   "name": "Centenial Surgical Suture Ltd",
+   "market_cap": 36.77,
+   "pe": null,
+   "pb": 1.17,
+   "roe": -2.48,
+   "roce": 6.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.35,
+   "sales_cagr": 7.83,
+   "profit_cagr": null,
+   "operating_margin": 5.49,
+   "return_1y": -6.52,
+   "ret_3m": -1.53,
+   "ret_6m": 6.55,
+   "pct_from_high": 11.96,
+   "sector": "Healthcare",
+   "market_cap_text": "37",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544143",
+   "isin": "INE0QQG01019",
+   "name": "Royal Sense Ltd",
+   "market_cap": 34.77,
+   "pe": 5.13,
+   "pb": 1.25,
+   "roe": 24.46,
+   "roce": 39.78,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 140.79,
+   "profit_cagr": 112.06,
+   "operating_margin": 10.39,
+   "return_1y": -69.2,
+   "ret_3m": -30.86,
+   "ret_6m": -43.97,
+   "pct_from_high": 71.61,
+   "sector": "Healthcare",
+   "market_cap_text": "35",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "GML",
+   "isin": "INE09A801015",
+   "name": "Galaxy Medicare Ltd",
+   "market_cap": 25.94,
+   "pe": 9.3,
+   "pb": 0.64,
+   "roe": 7.41,
+   "roce": 11.02,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 7.69,
+   "profit_cagr": 29.63,
+   "operating_margin": 10.19,
+   "return_1y": -14.71,
+   "ret_3m": -2.01,
+   "ret_6m": -11.4,
+   "pct_from_high": 28.15,
+   "sector": "Healthcare",
+   "market_cap_text": "26",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "GKB",
+   "isin": "INE265D01015",
+   "name": "GKB Ophthalmics Ltd",
+   "market_cap": 25.28,
+   "pe": 11.19,
+   "pb": 0.47,
+   "roe": 4.18,
+   "roce": 12.54,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.19,
+   "sales_cagr": 21.25,
+   "profit_cagr": null,
+   "operating_margin": 6.14,
+   "return_1y": null,
+   "ret_3m": -25.0,
+   "ret_6m": null,
+   "pct_from_high": 34.76,
+   "sector": "Healthcare",
+   "market_cap_text": "25",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": 2.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.99,
+   "pe_stored_vs_ttm_pct": 1.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "542765",
+   "isin": "INE06YD01010",
+   "name": "Transpact Enterprises Ltd",
+   "market_cap": 4.23,
+   "pe": 51.64,
+   "pb": 8.94,
+   "roe": 17.3,
+   "roce": 13.75,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 43.1,
+   "profit_cagr": null,
+   "operating_margin": 36.81,
+   "return_1y": -17.08,
+   "ret_3m": null,
+   "ret_6m": -45.2,
+   "pct_from_high": 53.38,
+   "sector": "Healthcare",
+   "market_cap_text": "4",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "QMSMEDI",
+   "isin": "INE0FMW01018",
+   "name": "QMS Medical Allied Services Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": 12.32,
+   "roce": 21.26,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.96,
+   "sales_cagr": 18.75,
+   "profit_cagr": 15.08,
+   "operating_margin": 12.12,
+   "return_1y": 62.76,
+   "ret_3m": -17.13,
+   "ret_6m": 44.44,
+   "pct_from_high": 32.21,
+   "sector": "Healthcare",
+   "market_cap_text": null,
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Equipment & Supplies",
+   "nse_industry": "Healthcare Equipment & Supplies",
+   "basic_industry": "Medical Equipment & Supplies",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "POLYMED",
+   "name": "Poly Medicure Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    443.9,
+    493.7,
+    534.5,
+    525.4,
+    580.5
+   ],
+   "operating_profit": [
+    114.7,
+    111.2,
+    110.4,
+    125.1,
+    137.6
+   ],
+   "net_profit": [
+    91.8,
+    70.9,
+    66.3,
+    86.0,
+    95.1
+   ],
+   "other_income": [
+    33.9,
+    26.3,
+    17.8,
+    33.4,
+    19.0
+   ],
+   "total_income": [
+    477.8,
+    519.9,
+    552.3,
+    558.8,
+    599.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 30.8,
+   "revenue_qoq_pct": 10.5,
+   "net_profit_yoy_pct": 3.6,
+   "op_margin_pct": [
+    25.8,
+    22.5,
+    20.7,
+    23.8,
+    23.7
+   ],
+   "revenue_text": [
+    "444",
+    "494",
+    "535",
+    "525",
+    "581"
+   ],
+   "net_profit_text": [
+    "92",
+    "71",
+    "66",
+    "86",
+    "95"
+   ],
+   "other_income_text": [
+    "34",
+    "26",
+    "18",
+    "33",
+    "19"
+   ],
+   "total_income_text": [
+    "478",
+    "520",
+    "552",
+    "559",
+    "600"
+   ],
+   "total_income_yoy_pct": 25.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    923,
+    1115,
+    1376,
+    1670,
+    1875
+   ],
+   "net_profit_yearly": [
+    147,
+    179,
+    258,
+    339,
+    322
+   ],
+   "operating_profit_yearly": [
+    213,
+    265,
+    358,
+    453,
+    442
+   ],
+   "op_margin_yearly_pct": [
+    23.1,
+    23.8,
+    26.0,
+    27.1,
+    23.6
+   ],
+   "revenue_cagr_4y_pct": 19.4,
+   "ttm_net_profit": 318.38,
+   "pe_ttm": 60.04
+  },
+  {
+   "symbol": "MOLBIO",
+   "name": "Molbio Diagnostics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    408.4,
+    259.0
+   ],
+   "operating_profit": [
+    100.6,
+    44.0
+   ],
+   "net_profit": [
+    58.8,
+    15.1
+   ],
+   "other_income": [
+    3.1,
+    5.8
+   ],
+   "total_income": [
+    411.5,
+    264.8
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    337,
+    841,
+    1028,
+    1455
+   ],
+   "net_profit_yearly": [
+    -3,
+    84,
+    139,
+    164
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "INTEGRIS",
+   "name": "Integris Medtech Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "SMT",
+   "name": "Sahajanand Medical Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    373.4
+   ],
+   "operating_profit": [
+    65.5
+   ],
+   "net_profit": [
+    25.8
+   ],
+   "other_income": [
+    2.2
+   ],
+   "total_income": [
+    375.6
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    803,
+    909,
+    1036,
+    1219
+   ],
+   "net_profit_yearly": [
+    12,
+    -7,
+    25,
+    69
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "FISCHER",
+   "name": "Fischer Medical Ventures Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    86.3,
+    101.1,
+    97.7,
+    81.9,
+    107.4
+   ],
+   "operating_profit": [
+    16.3,
+    21.6,
+    1.0,
+    11.2,
+    8.9
+   ],
+   "net_profit": [
+    13.9,
+    19.2,
+    -7.1,
+    3.8,
+    0.8
+   ],
+   "other_income": [
+    2.5,
+    1.1,
+    1.3,
+    1.5,
+    4.6
+   ],
+   "total_income": [
+    88.8,
+    102.2,
+    99.0,
+    83.4,
+    112.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.5,
+   "revenue_qoq_pct": 31.2,
+   "net_profit_yoy_pct": -94.2,
+   "op_margin_pct": [
+    18.8,
+    21.3,
+    1.0,
+    13.7,
+    8.3
+   ],
+   "revenue_text": [
+    "86",
+    "101",
+    "98",
+    "82",
+    "107"
+   ],
+   "net_profit_text": [
+    "14",
+    "19",
+    "−7",
+    "4",
+    "1"
+   ],
+   "other_income_text": [
+    "2",
+    "1",
+    "1",
+    "1",
+    "5"
+   ],
+   "total_income_text": [
+    "89",
+    "102",
+    "99",
+    "83",
+    "112"
+   ],
+   "total_income_yoy_pct": 26.2,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    21,
+    111,
+    309
+   ],
+   "net_profit_yearly": [
+    2,
+    1,
+    31
+   ],
+   "operating_profit_yearly": [
+    2,
+    3,
+    43
+   ],
+   "op_margin_yearly_pct": [
+    8.9,
+    3.0,
+    14.0
+   ],
+   "ttm_net_profit": 16.7,
+   "pe_ttm": 87.11
+  },
+  {
+   "symbol": "TARSONS",
+   "name": "Tarsons Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "LAXMIDENTL",
+   "name": "Laxmi Dental Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "DENTALKART",
+   "name": "Vasa Denticity Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    72.2,
+    73.3,
+    83.1,
+    87.1
+   ],
+   "operating_profit": [
+    1.8,
+    0.3,
+    5.1,
+    7.2
+   ],
+   "net_profit": [
+    1.4,
+    1.3,
+    4.1,
+    5.2
+   ],
+   "other_income": [
+    0.9,
+    2.0,
+    0.9,
+    0.5
+   ],
+   "total_income": [
+    73.0,
+    75.3,
+    84.1,
+    87.6
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    171,
+    249,
+    279
+   ],
+   "net_profit_yearly": [
+    15,
+    17,
+    10
+   ],
+   "operating_profit_yearly": [
+    null,
+    23,
+    11
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    9.2,
+    3.9
+   ],
+   "ttm_net_profit": 12.03,
+   "pe_ttm": 59.06
+  },
+  {
+   "symbol": "543916",
+   "name": "Hemant Surgical Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    107,
+    232
+   ],
+   "net_profit_yearly": [
+    8,
+    18
+   ],
+   "operating_profit_yearly": [
+    9,
+    23
+   ],
+   "op_margin_yearly_pct": [
+    8.4,
+    10.0
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "FABTECH",
+   "name": "Fabtech Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    121.5,
+    62.8,
+    158.5,
+    75.0,
+    92.1
+   ],
+   "operating_profit": [
+    30.4,
+    -11.5,
+    22.2,
+    4.2,
+    10.1
+   ],
+   "net_profit": [
+    28.1,
+    -5.7,
+    22.1,
+    4.2,
+    15.0
+   ],
+   "other_income": [
+    2.8,
+    7.1,
+    9.7,
+    3.2,
+    5.5
+   ],
+   "total_income": [
+    124.3,
+    69.9,
+    168.2,
+    78.2,
+    97.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -24.2,
+   "revenue_qoq_pct": 22.8,
+   "net_profit_yoy_pct": -46.6,
+   "op_margin_pct": [
+    25.1,
+    -18.3,
+    14.0,
+    5.7,
+    11.0
+   ],
+   "revenue_text": [
+    "121",
+    "63",
+    "159",
+    "75",
+    "92"
+   ],
+   "net_profit_text": [
+    "28",
+    "−6",
+    "22",
+    "4",
+    "15"
+   ],
+   "other_income_text": [
+    "3",
+    "7",
+    "10",
+    "3",
+    "5"
+   ],
+   "total_income_text": [
+    "124",
+    "70",
+    "168",
+    "78",
+    "98"
+   ],
+   "total_income_yoy_pct": -21.5,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    200,
+    230,
+    336,
+    411
+   ],
+   "net_profit_yearly": [
+    22,
+    27,
+    46,
+    38
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    35
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    8.5
+   ],
+   "ttm_net_profit": 35.61,
+   "pe_ttm": 17.36
+  },
+  {
+   "symbol": "OSELDEVICE",
+   "name": "Osel Devices Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "543363",
+   "name": "Prevest Denpro Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "NURECA",
+   "name": "Nureca Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "APRAMEYA",
+   "name": "Aprameya Engineering Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544549",
+   "name": "Earkart Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    54
+   ],
+   "net_profit_yearly": [
+    5
+   ],
+   "operating_profit_yearly": [
+    8
+   ],
+   "op_margin_yearly_pct": [
+    15.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "530427",
+   "name": "Choksi Asia Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MHHL",
+   "name": "Mohini Health & Hygiene Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "527005",
+   "name": "Shree Pacetronix Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6.6,
+    4.3,
+    5.4,
+    4.9,
+    6.1
+   ],
+   "operating_profit": [
+    2.0,
+    0.4,
+    1.6,
+    1.2,
+    1.7
+   ],
+   "net_profit": [
+    1.3,
+    0.1,
+    1.1,
+    0.8,
+    1.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    6.6,
+    4.4,
+    5.4,
+    4.9,
+    6.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -6.8,
+   "revenue_qoq_pct": 25.3,
+   "net_profit_yoy_pct": -14.5,
+   "op_margin_pct": [
+    30.5,
+    9.9,
+    30.4,
+    24.3,
+    27.4
+   ],
+   "revenue_text": [
+    "7",
+    "4",
+    "5",
+    "5",
+    "6"
+   ],
+   "net_profit_text": [
+    "1",
+    "0",
+    "1",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "7",
+    "4",
+    "5",
+    "5",
+    "6"
+   ],
+   "total_income_yoy_pct": -6.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    9,
+    20,
+    22,
+    17,
+    22
+   ],
+   "net_profit_yearly": [
+    1,
+    3,
+    3,
+    1,
+    3
+   ],
+   "operating_profit_yearly": [
+    2,
+    5,
+    6,
+    2,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    19.3,
+    26.9,
+    26.3,
+    13.8,
+    24.2
+   ],
+   "revenue_cagr_4y_pct": 23.7,
+   "ttm_net_profit": 3.05,
+   "pe_ttm": 15.98
+  },
+  {
+   "symbol": "540468",
+   "name": "Kms Medisurgi Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2020"
+   ],
+   "revenue": [
+    5.2
+   ],
+   "operating_profit": [
+    0.4
+   ],
+   "net_profit": [
+    0.1
+   ],
+   "other_income": [],
+   "total_income": [
+    5.2
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    10,
+    11,
+    14,
+    14,
+    12
+   ],
+   "net_profit_yearly": [
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "op_margin_yearly_pct": [
+    5.4,
+    8.7,
+    5.6,
+    6.7,
+    7.4
+   ],
+   "revenue_cagr_4y_pct": 4.3,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544169",
+   "name": "Amkay Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "531380",
+   "name": "Centenial Surgical Suture Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "544143",
+   "name": "Royal Sense Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    18,
+    62,
+    103
+   ],
+   "net_profit_yearly": [
+    2,
+    6,
+    7
+   ],
+   "operating_profit_yearly": [
+    null,
+    9,
+    11
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    14.4,
+    10.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GML",
+   "name": "Galaxy Medicare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    32,
+    37,
+    40,
+    40
+   ],
+   "net_profit_yearly": [
+    2,
+    4,
+    3,
+    3
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    10.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "GKB",
+   "name": "GKB Ophthalmics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    30.2,
+    56.8,
+    29.8,
+    33.0,
+    32.8
+   ],
+   "operating_profit": [
+    3.0,
+    1.4,
+    3.1,
+    2.7,
+    2.6
+   ],
+   "net_profit": [
+    1.6,
+    0.4,
+    0.2,
+    1.0,
+    0.7
+   ],
+   "other_income": [
+    0.4,
+    0.9,
+    0.8,
+    0.7,
+    0.6
+   ],
+   "total_income": [
+    30.5,
+    57.6,
+    30.6,
+    33.8,
+    33.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.6,
+   "revenue_qoq_pct": -0.9,
+   "net_profit_yoy_pct": -58.8,
+   "op_margin_pct": [
+    10.1,
+    2.4,
+    10.4,
+    8.2,
+    7.9
+   ],
+   "revenue_text": [
+    "30",
+    "57",
+    "30",
+    "33",
+    "33"
+   ],
+   "net_profit_text": [
+    "2",
+    "0",
+    "0",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "31",
+    "58",
+    "31",
+    "34",
+    "33"
+   ],
+   "total_income_yoy_pct": 9.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    71,
+    75,
+    88,
+    109,
+    149
+   ],
+   "net_profit_yearly": [
+    1,
+    0,
+    -3,
+    -7,
+    1
+   ],
+   "operating_profit_yearly": [
+    5,
+    4,
+    1,
+    -3,
+    9
+   ],
+   "op_margin_yearly_pct": [
+    6.8,
+    4.9,
+    0.7,
+    -2.6,
+    5.8
+   ],
+   "revenue_cagr_4y_pct": 20.4,
+   "ttm_net_profit": 2.3,
+   "pe_ttm": 10.99
+  },
+  {
+   "symbol": "542765",
+   "name": "Transpact Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2024"
+   ],
+   "revenue": [],
+   "operating_profit": [
+    -0.0
+   ],
+   "net_profit": [
+    -0.1
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    null,
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    -140.0,
+    -7.9,
+    null,
+    50.0,
+    66.7
+   ],
+   "revenue_cagr_4y_pct": 4.7,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "25 listed companies, worth ₹0.43 lakh Cr. Revenue rose 21% in Jul–Sep 2026 and profit −14.4% (−6.0% without Fischer); the median stock trades at 69.5× earnings and is down 23% in a year.",
+     "text": "Companies 25 8 with full data Total market value ₹43,019 Cr Largest 5 hold 96% · 11 Dec 2026 Net profit, Jul–Sep 2026 −14.4% 5 companies, on a year earlier Median P/E i 69.5× Companies with a profit Median 1-year move −23.3% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Device makers grew revenue about 20%; profits were mixed.",
+     "text": "Jul–Sep Poly Medicure revenue +30.8%, profit +3.6%; Laxmi Dental profit +17.6% (FinLit). Recent Molbio and SMT are recent listings; FinLit has no year-ago quarter for them yet."
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make medical devices, consumables, diagnostic kits and lab supplies.",
+     "text": "Poly Medicure makes catheters and infusion devices, mostly for export, under the Medical Device Rules i ; Molbio makes portable test kits; SMT makes heart stents and valves; Tarsons makes lab plastics. Who does what Company What it does Molbio Diagnostics Portable diagnostic test kits (recently listed) Poly Medicure Catheters and infusion devices Sahajanand Medical Technologies Heart stents and valves (recently listed) Fischer Medical Ventures Medical imaging equipment Tarsons Products Lab plastics Laxmi Dental Dental products"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 96% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Medical devices Poly Medicure , Sahajanand Medical Technologies , Laxmi Dental ₹0.22 lakh Cr +27.9% ₹105 Cr +4.8% Diagnostics and lab supplies Molbio Diagnostics , Tarsons Products ₹0.18 lakh Cr +20.8% Loss ₹0 Cr Loss Others Fischer Medical Ventures , Fabtech Technologies , Nureca ₹0.03 lakh Cr +5.1% ₹20 Cr −56.5% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Revenue rose 21% in Jul–Sep 2026 across listed device makers.",
+     "text": "Measure Latest Period What it tells you Poly Medicure revenue +30.8% Jul–Sep 2026 Devices CPI 6.09% Oct 2026 Costs Sources: FinLit; MoSPI."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Makers earn on volumes of consumables and on exports; price caps limit some products. Operating margin was 23.7% against 25.8%.",
+     "text": "Consumables. Repeat sales to hospitals. Exports. Europe and the US. Price caps. On stents and some implants."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a company here",
+     "lead": "Read export share and margins; several companies are newly listed.",
+     "text": "Check What it tells you Export share Global demand Margins Pricing Approvals New products New listings No year-ago data Median P/E here is 69.5×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 7 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 21.5% below its high and moved −9.3% in three months.",
+     "text": "Above 50-day average i 2 of 7 11 Dec 2026 Within 10% of 52-week high 0 of 8 11 Dec 2026 Median from 52-week high −21.5% Latest price Median 3-month move −9.3% Weekly closes Value-weighted 3 months −8.6% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can Indian device makers grow beyond exports? Revenue rose 21%, but the median stock is down 23% in a year.",
+     "text": "Supporting Pressuring Hospital capacity growing Price caps Exports Import competition New listings High valuations What would answer it: growth and margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 6 companies that reported, revenue rose 20.6% and net profit fell 14.4%. Profit grew at 3 of 6; the median company's sales grew 22.7%.",
+     "text": "Companies reported 6 of 8 Jul–Sep 2026 Revenue +20.6% ₹1,042 Cr combined Operating profit +20.0% Margin 23.7% (was 25.8%) Net profit −14.4% ₹125 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Poly Medicure ₹581 Cr +30.8% +20.0% 23.7% ₹95 Cr +3.6% Fischer Medical Ventures ₹107 Cr +24.5% – 8.3% ₹1 Cr −94.2% Tarsons Products ₹124 Cr +20.8% – 25.1% ₹−0 Cr Loss Laxmi Dental ₹80 Cr +10.0% – 19.2% ₹10 Cr +17.6% Fabtech Technologies ₹92 Cr −24.2% – 11.0% ₹15 Cr −46.6% Nureca ₹59 Cr +55.1% – 8.9% ₹4 Cr +11.6% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 8 companies of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Molbio Diagnostics is the largest at ₹16,826 Cr, 39% of the group's value; the top five hold 96%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Molbio Diagnostics Portable diagnostic test kits (recently listed) 16,826 102.5× – – – Poly Medicure Catheters and infusion devices 15,912 49.4× 9.8% +30.8% −17.2% Sahajanand Medical Technologies Heart stents and valves (recently listed) 5,220 75.6× – – – Fischer Medical Ventures Medical imaging equipment 1,612 90.4× 3.6% +24.5% −47.7% Tarsons Products Lab plastics 1,527 203.9× 1.2% +20.8% +23.2% Laxmi Dental Dental products 1,033 31.4× 12.2% +10.0% −29.4% Fabtech Technologies FABTECH 602 18.0× 8.1% −24.2% −38.3% Nureca NURECA 287 63.4× 2.5% +55.1% +0.6% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 8 companies of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 4.9% (−4.97 pts in a year) and domestic institutions 12.8% (+1.50 pts); promoters hold 60.6%.",
+     "text": "Foreign institutions 4.9% −4.97 pts in a year Domestic institutions 12.8% +1.50 pts in a year Promoters 60.6% +0.18 pts in a year Over the year, foreign investors added most at Fischer Medical Ventures (+1.14 pts); cut most at Laxmi Dental (−25.81 pts); domestic institutions added most at Poly Medicure (+2.36 pts). Company Promoter Change Foreign Change Domestic Change Molbio Diagnostics 41.29% – 1.59% – 19.08% – Poly Medicure 62.41% 0.00 pts 5.35% −4.42 pts 15.90% +2.36 pts Sahajanand Medical Technologies 36.20% – 35.10% – 11.83% – Fischer Medical Ventures 63.09% +1.29 pts 6.71% +1.14 pts 1.26% −0.16 pts Tarsons Products 47.30% −0.01 pts 0.55% −5.27 pts 0.61% +0.53 pts Laxmi Dental 41.75% +0.05 pts 6.58% −25.81 pts 10.68% −1.17 pts Fabtech Technologies 69.03% +0.09 pts 0.02% −1.89 pts 2.45% −9.18 pts Nureca 70.68% +5.71 pts 0.22% +0.15 pts 0.24% +0.20 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 6 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Every device needs a CDSCO licence, and stents and some implants have price caps.",
+     "text": "Rule What it does Source Medical Device Rules Licensing of devices. CDSCO Price caps On stents and some implants. NPPA PLI for devices Incentives for local manufacturing. Department of Pharmaceuticals"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Price caps, cheaper imports and high valuations are the main risks for device makers here.",
+     "text": "Risk The number that would show it early Price caps Margins Imports Competition Valuations P/E"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 25 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from a section above.",
+     "text": "Who are the largest device makers? Molbio and Poly Medicure by value. Are device prices controlled? Some are: stents and certain implants have price caps."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "CDSCO NPPA FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "3 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +20.6%, profit −14.4%. Source: FinLit. Revenue. +21%. Source: FinLit. Valuation. Median P/E 69.5×; median one-year return −23.3%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +20.6%, operating profit +20.0%, net profit −14.4% on a year earlier, across 6 companies; operating margin 23.7% against 25.8%.",
+     "text": "Revenue ₹1,042 Cr +20.6% YoY Operating profit ₹138 Cr +20.0% YoY Operating margin 23.7% was 25.8% Net profit ₹125 Cr −14.4% YoY Profit grew at 3 of 6 Year on year In a loss 1 of 6 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +10.5% and operating profit +10.0%. FinLit quarterly results data. Figures cover 8 companies of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 8 companies side by side. ROE runs from 1.2% to 12.2%, median 5.8%; median P/E 69.5×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Molbio Diagnostics 16,826 102.5× 12.86× – – – – – – – Poly Medicure 15,912 49.4× 4.81× 27.8× 9.8% 12.7% 0.12 23.6% 19.0% −17.2% Sahajanand Medical Technologies 5,220 75.6× 7.43× – – – – – – – Fischer Medical Ventures 1,612 90.4× 3.30× 32.7× 3.6% 9.2% 0.11 14.0% – −47.7% Tarsons Products 1,527 203.9× 2.40× 12.8× 1.2% 4.1% 0.61 27.9% – +23.2% Laxmi Dental 1,033 31.4× 3.84× 19.2× 12.2% 12.5% 0.00 15.6% – −29.4% Fabtech Technologies 602 18.0× 1.46× 9.5× 8.1% 11.6% 0.07 8.5% – −38.3% Nureca 287 63.4× 1.55× 22.9× 2.5% 5.3% 0.01 0.1% -7.2% +0.6% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 8 companies of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 88% of the group's ₹6,116 Cr of annual revenue, against 96% of its market value. Poly Medicure sells the most (31%).",
+     "text": "Poly Medicure, Molbio, SMT and Laxmi Dental lead listed device makers; global firms dominate many hospital devices. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Poly Medicure 1,875 30.7% 322 17.2% 12.7% 19.0% Molbio Diagnostics 1,455 23.8% 164 11.3% – – Sahajanand Medical Technologies 1,219 19.9% 69 5.7% – – Tarsons Products 423 6.9% 14 3.4% 4.1% – Fabtech Technologies 411 6.7% 38 9.3% 11.6% – Fischer Medical Ventures 309 5.0% 31 10.1% 9.2% – Laxmi Dental 278 4.5% 29 10.4% 12.5% – Nureca 147 2.4% 2 1.4% 5.3% -7.2% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 8 companies of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "3 of 6 companies with a figure hold more cash than debt; median debt is 0.09× equity. Most stretched: Tarsons Products, with net debt 3.0× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Poly Medicure 0.12× 0.7× 12.7% 9.8% Fischer Medical Ventures 0.11× 1.4× 9.2% 3.6% Tarsons Products 0.61× 3.0× 4.1% 1.2% Laxmi Dental 0.00× Net cash 12.5% 12.2% Fabtech Technologies 0.07× Net cash 11.6% 8.1% Nureca 0.01× Net cash 5.3% 2.5% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 8 companies of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 21%: hospital growth, exports and local manufacturing drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Hospitals Consumables Bed additions Exports Devices Poly Medicure Local manufacturing PLI Approvals"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Poly Medicure's revenue rose +30.8% (FinLit).",
+     "text": "Company What management said When Poly Medicure Revenue +30.8%, profit +3.6% (FinLit). Jul–Sep 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 69.5×, median P/B 3.57×, median EV/EBITDA 21.1×. Lowest P/B: Fabtech Technologies (1.46×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Molbio Diagnostics 102.5× 12.86× – 0.00% Poly Medicure 49.4× 4.81× 27.8× 0.22% Sahajanand Medical Technologies 75.6× 7.43× – 0.00% Fischer Medical Ventures 90.4× 3.30× 32.7× 0.21% Tarsons Products 203.9× 2.40× 12.8× 0.00% Laxmi Dental 31.4× 3.84× 19.2× 0.00% Fabtech Technologies 18.0× 1.46× 9.5× 0.45% Nureca 63.4× 1.55× 22.9× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 4.9% (−4.97 pts in a year) and domestic institutions 12.8% (+1.50 pts); promoters hold 60.6%.",
+     "text": "Over the year, foreign investors added most at Fischer Medical Ventures (+1.14 pts); cut most at Laxmi Dental (−25.81 pts); domestic institutions added most at Poly Medicure (+2.36 pts). Company Promoter Change Foreign Change Domestic Change Molbio Diagnostics 41.29% – 1.59% – 19.08% – Poly Medicure 62.41% 0.00 pts 5.35% −4.42 pts 15.90% +2.36 pts Sahajanand Medical Technologies 36.20% – 35.10% – 11.83% – Fischer Medical Ventures 63.09% +1.29 pts 6.71% +1.14 pts 1.26% −0.16 pts Tarsons Products 47.30% −0.01 pts 0.55% −5.27 pts 0.61% +0.53 pts Laxmi Dental 41.75% +0.05 pts 6.58% −25.81 pts 10.68% −1.17 pts Fabtech Technologies 69.03% +0.09 pts 0.02% −1.89 pts 2.45% −9.18 pts Nureca 70.68% +5.71 pts 0.22% +0.15 pts 0.24% +0.20 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 96% of the group's ₹43,019 Cr; Molbio Diagnostics alone holds 39%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Molbio Diagnostics 16,826 39.1% ₹1,455 Cr Poly Medicure 15,912 37.0% ₹1,875 Cr Sahajanand Medical Technologies 5,220 12.1% ₹1,219 Cr Fischer Medical Ventures 1,612 3.7% ₹309 Cr Tarsons Products 1,527 3.5% ₹423 Cr Laxmi Dental 1,033 2.4% ₹278 Cr Fabtech Technologies 602 1.4% ₹411 Cr Nureca 287 0.7% ₹147 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 8 companies of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −9.3%; over a year −23.3%, against −17.6% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Molbio Diagnostics +8.2% −4.3% – −13.4% Poly Medicure −7.0% −10.5% −17.2% −17.9% Sahajanand Medical Technologies +5.7% – – −11.2% Fischer Medical Ventures −6.2% −32.7% −47.7% −51.4% Tarsons Products −1.5% −17.6% +23.2% −23.3% Laxmi Dental +3.4% −4.2% −29.4% −34.7% Fabtech Technologies +7.2% −1.5% −38.3% −47.3% Nureca −1.1% −9.3% +0.6% −19.7% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 8 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Molbio Diagnostics ₹16,826 Cr Portable diagnostic test kits (recently listed) P/E 102.5×, ROE –, debt/equity –, 1 year –. Open the company report Poly Medicure ₹15,912 Cr Catheters and infusion devices Jul–Sep 2026: revenue ₹581 Cr ( +30.8% ), operating profit ₹138 Cr ( +20.0% ), net profit ₹95 Cr ( +3.6% ). P/E 49.4×, ROE 9.8%, debt/equity 0.12, 1 year −17.2% . Open the company report Sahajanand Medical Technologies ₹5,220 Cr Heart stents and valves (recently listed) P/E 75.6×, ROE –, debt/equity –, 1 year –. Open the company report Fischer Medical Ventures ₹1,612 Cr Medical imaging equipment Jul–Sep 2026: revenue ₹107 Cr ( +24.5% ), operating profit ₹9 Cr (–), net profit ₹1 Cr ( −94.2% ). P/E 90.4×, ROE 3.6%, debt/equity 0.11, 1 year −47.7% . Open the company report Tarsons Products ₹1,527 Cr Lab plastics Jul–Sep 2026: revenue ₹124 Cr ( +20.8% ), operating profit ₹31 Cr (–), net profit ₹−0 Cr. P/E 203.9×, ROE 1.2%, debt/equity 0.61, 1 year +23.2% . Open the company report Laxmi Dental ₹1,033 Cr Dental products Jul–Sep 2026: revenue ₹80 Cr ( +10.0% ), operating profit ₹15 Cr (–), net profit ₹10 Cr ( +17.6% ). P/E 31.4×, ROE 12.2%, debt/equity 0.00, 1 year −29.4% . Open the company report Fabtech Technologies ₹602 Cr . Jul–Sep 2026: revenue ₹92 Cr ( −24.2% ), operating profit ₹10 Cr (–), net profit ₹15 Cr ( −46.6% ). P/E 18.0×, ROE 8.1%, debt/equity 0.07, 1 year −38.3% . Open the company report Nureca ₹287 Cr . Jul–Sep 2026: revenue ₹59 Cr ( +55.1% ), operating profit ₹5 Cr (–), net profit ₹4 Cr ( +11.6% ). P/E 63.4×, ROE 2.5%, debt/equity 0.01, 1 year +0.6% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Price caps, cheaper imports and high valuations are the main risks for device makers here.",
+     "text": "Risk Most exposed Why Price caps Companies here Margins Imports Companies here Competition Valuations Companies here P/E"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Revenue rose 21%; demand is steady, but valuations are high.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Devices Hospitals, exports Price caps Growth Diagnostics Testing Prices Volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results, due by 14 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "2 short answers, each taken from this page.",
+     "text": "Who are the largest device makers? Molbio and Poly Medicure by value. Are device prices controlled? Some are: stents and certain implants have price caps."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Medical Device Rules The 2017 rules under which CDSCO licenses medical devices by risk class."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 8 companies of the 25 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources CDSCO NPPA FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

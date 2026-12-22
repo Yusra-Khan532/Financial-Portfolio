@@ -6,7 +6,7 @@ import { badgeView, marketCapLine, marketCapText, type Plan, type PrismInput } f
 import { priceBand, useTrading } from "../lib/trading";
 import { Link } from "react-router";
 import { Icon } from "../lib/icons";
-import { MINUS, fmtDateTime, fmtUnit, nf, signed } from "../lib/format";
+import { MINUS, fmtDate, fmtDateTime, fmtUnit, nf, signed } from "../lib/format";
 import { useUI } from "../lib/ui";
 import { ThemeChips } from "./DiscoverThemes";
 import { Spark } from "../charts/Small";
@@ -70,12 +70,15 @@ export function LayoutPick({ value, onPick, hidden }: { value: ReportLayout; onP
 /** The price, its change and the last trade time (or why no price is shown). */
 function PriceBlock({ s }: { s: Summary }) {
   const q = s.quote, good = (q.change ?? 0) >= 0, cov = s.dataQuality.coverage;
+  const gone = useTrading(s.profile.symbol).data?.notTrading;   // task #789: a listing that no longer trades says so, with since when and why
   return (
     <div className="hxd-px">
       <span className="hx-price"><span className="hx-rs">₹</span>{q.price == null ? MINUS : nf(q.price)}</span>
       {q.change != null && <span className={"chip " + (good ? "up" : "down")}>{(q.change > 0 ? "+" : q.change < 0 ? MINUS : "") + nf(Math.abs(q.change))} · {capFirst(signed(q.changePct))}</span>}
       {q.price != null && tradeTime(q.asOf) && <span className="hx-asof" title="Time of the last trade in this price (NSE). It updates every 30 seconds while the market is open.">Last trade {tradeTime(q.asOf)}</span>}
       {q.price == null && cov && cov.reasons.length > 0 && <span className="cov-note" role="note">No price shown: {cov.reasons[0]}.</span>}
+      {gone && <span className="cov-note" role="note">Not trading since {fmtDate(gone.since || gone.missingSince)}: {gone.source}. Its last price and
+        market value are left out of FinLit's counts, sums and screens.</span>}
     </div>
   );
 }
@@ -189,12 +192,14 @@ export function Hero({ s, ratios, jump }: { s: Summary; ratios?: Ratios; jump: (
           {KPI_SPEC.filter(([key]) => key !== "market_cap").map(([key, label, icon, color]) => {
             const m = metric(s, key), e = ratios?.latest[key], val = key === "market_cap" ? (s.profile.marketCapCr ?? m?.value ?? e?.value) : (m?.value ?? e?.value), unit = m?.unit ?? e?.unit, period = m?.period ?? e?.period;
             const why = val == null ? blankWhy(key, label, s.dataQuality.isBank, ratios?.blanks) : null;   // task #197: a blank tile says why
+            // task #874: a P/E says its basis (consolidated or standalone, last four quarters, profit attributable to shareholders) in place of the bare period
+            const basis = val != null ? m?.basis : undefined, basisLong = basis ? e?.note : undefined;
             return (
-              <div className="kpi" key={key} style={{ "--kc": `var(${color})` } as React.CSSProperties} title={why?.long}>
+              <div className="kpi" key={key} style={{ "--kc": `var(${color})` } as React.CSSProperties} title={why?.long ?? basisLong}>
                 <div className="kl"><Icon name={icon} /><KpiLabel label={label} i={<Info g={ratios?.glossary[key]} />} /></div>
                 <div className="v">{key === "market_cap" && val != null ? <>₹{val >= 100000 ? nf(val / 100000) : nf(val, 0)}<span className="unit">{val >= 100000 ? "L Cr" : "Cr"}</span></> : fmtUnit(val, unit)}</div>
                 {why ? <div className="s kpi-why">{why.short}<span className="sr-only">. {why.long}</span></div>
-                  : <div className="s">{period === "latest" ? "Latest" : period || ""}{key === "roe" && val != null ? " · Reported, year-end equity" : ""}</div>}
+                  : <div className="s">{basis ?? (period === "latest" ? "Latest" : period || "")}{key === "roe" && val != null ? " · Reported, year-end equity" : ""}</div>}
               </div>
             );
           })}

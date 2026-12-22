@@ -1,0 +1,2089 @@
+{
+ "doc_id": "A-B-financial-services--finance--financial-institution",
+ "industry": "Finance",
+ "path": null,
+ "as_of": "2026-12-18",
+ "fetched_at": "2026-12-18T11:12:39+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Financial Institution",
+  "column": "basic_industry",
+  "value": "Financial Institution",
+  "industry": "Finance",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-financial-services--finance--financial-institution",
+  "checked_on": "2026-12-18",
+  "companies": [
+   {
+    "key": "sidbi",
+    "name": "Small Industries Development Bank of India",
+    "cin": null,
+    "basic_industry": "Financial Institution",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India 27.57%, State Bank of India 14.32%, LIC 12.20%, NABARD 8.56% (31 Mar 2026, per CARE Ratings)",
+    "what": "The apex financial institution for small businesses: it refinances banks, NBFCs and microfinance lenders that lend to micro, small and medium enterprises, and also lends to them directly.",
+    "aliases": [
+     "SIDBI"
+    ],
+    "site": "sidbi.in"
+   },
+   {
+    "key": "exim",
+    "name": "Export-Import Bank of India",
+    "cin": null,
+    "basic_industry": "Financial Institution",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (its capital is wholly subscribed by the Central Government)",
+    "what": "Finances India's exports and project exports abroad: loans to exporters and overseas buyers, lines of credit and guarantees.",
+    "aliases": [
+     "Exim Bank",
+     "India Exim Bank"
+    ],
+    "site": "eximbankindia.in"
+   },
+   {
+    "key": "nabfid",
+    "name": "National Bank for Financing Infrastructure and Development",
+    "cin": null,
+    "basic_industry": "Financial Institution",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India",
+    "what": "A development finance institution set up by an Act of Parliament in 2021 to lend long term to infrastructure projects.",
+    "aliases": [
+     "NaBFID"
+    ],
+    "site": "nabfid.org"
+   },
+   {
+    "key": "nhb",
+    "name": "National Housing Bank",
+    "cin": null,
+    "basic_industry": "Financial Institution",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India",
+    "what": "The apex development finance institution for housing finance: it refinances housing loans made by housing finance companies and banks, and inspects housing finance companies.",
+    "aliases": [
+     "NHB"
+    ],
+    "site": "nhb.org.in"
+   }
+  ],
+  "figures": [
+   {
+    "company": "sidbi",
+    "measure": "total_assets",
+    "label": "Total assets, consolidated, 31 Mar 2026 (₹6,60,519 crore)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 660519,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+    "page": 5,
+    "quote": "Total assets^ 5,58,909 5,98,501 6,60,519"
+   },
+   {
+    "company": "sidbi",
+    "measure": "total_income",
+    "label": "Total income, consolidated, FY26 (₹43,980 crore)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 43980,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+    "page": 5,
+    "quote": "Total income* 34,004 40,496 43,980"
+   },
+   {
+    "company": "sidbi",
+    "measure": "net_profit",
+    "label": "Profit after tax, consolidated, FY26 (₹5,912 crore)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 5912,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+    "page": 5,
+    "quote": "Profit after tax (PAT) 4,822 5,596 5,912"
+   },
+   {
+    "company": "sidbi",
+    "measure": "advances",
+    "label": "Net advances, consolidated, 31 Mar 2026 (₹6,11,318 crore)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 611318,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+    "page": 3,
+    "quote": "On a consolidated basis, net advances increased to ₹611,318 crore as on March 31, 2026, from ₹523,039 crore as on March 31, 2025 (16.88% y-o-y growth)."
+   },
+   {
+    "company": "sidbi",
+    "measure": "car_pct",
+    "label": "Capital adequacy ratio, consolidated, 31 Mar 2026 (21.79%)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 21.79,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+    "page": 2,
+    "quote": "On a consolidated basis, capital adequacy ratio (CAR) stood at 21.79%"
+   },
+   {
+    "company": "sidbi",
+    "measure": "gnpa_pct",
+    "label": "Gross NPA ratio, consolidated, 31 Mar 2026 (0.11%)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 0.11,
+    "unit": "%",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+    "page": 3,
+    "quote": "On a consolidated basis, the GNPA ratio moved to 0.11% as on March 31, 2026, from 0.03% as on March 31, 2025"
+   },
+   {
+    "company": "exim",
+    "measure": "advances",
+    "label": "Net loan assets, 31 Mar 2026 (₹2,077.79 billion, ₹2,07,779 crore)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 2077.79,
+    "unit": "₹ billion",
+    "source_kind": "annual_report",
+    "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+    "page": 25,
+    "quote": "Net loan assets as on March 31, 2026, were H 2,077.79 billion, registering an increase of 11.87 per cent vis-à-vis the previous year."
+   },
+   {
+    "company": "exim",
+    "measure": "disbursements",
+    "label": "Loan disbursements, FY26 (₹1,600.75 billion, ₹1,60,075 crore)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1600.75,
+    "unit": "₹ billion",
+    "source_kind": "annual_report",
+    "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+    "page": 25,
+    "quote": "Loan disbursements during FY 2025-26 were H 1,600.75 billion, as against H 1,209.22 billion during FY 2024-25"
+   },
+   {
+    "company": "exim",
+    "measure": "net_profit",
+    "label": "Profit after tax, FY26 (₹42.73 billion, ₹4,273 crore)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 42.73,
+    "unit": "₹ billion",
+    "source_kind": "annual_report",
+    "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+    "page": 25,
+    "quote": "profit after tax amounted to H 42.73 billion during FY 2025-26 as against a profit after tax of H 32.43 billion during FY 2024-25"
+   },
+   {
+    "company": "exim",
+    "measure": "borrowings",
+    "label": "Total borrowings, 31 Mar 2026 (₹2,053.06 billion, ₹2,05,306 crore)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 2053.06,
+    "unit": "₹ billion",
+    "source_kind": "annual_report",
+    "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+    "page": 25,
+    "quote": "Total borrowings of the Bank were at H 2,053.06 billion as on March 31, 2026, which is 15.65 per cent higher than the total borrowings of H 1,791.81 billion as on March 31, 2025."
+   },
+   {
+    "company": "exim",
+    "measure": "gnpa_pct",
+    "label": "Gross NPA ratio, 31 Mar 2026 (0.57%)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 0.57,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+    "page": 11,
+    "quote": "As on March 31, 2026, gross NPAs of the Bank reduced to 0.57 per cent of the total loans and advances"
+   },
+   {
+    "company": "exim",
+    "measure": "car_pct",
+    "label": "Capital to risk assets ratio, 31 Mar 2026 (26.34%)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 26.34,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+    "page": 27,
+    "quote": "The Capital to Risk Assets Ratio (CRAR) was 26.34 per cent (consolidated 26.39 per cent) as on March 31,"
+   },
+   {
+    "company": "nabfid",
+    "measure": "net_profit",
+    "label": "Net profit after tax, Jul-Sep 2026 (₹1,071 crore)",
+    "period": "Jul-Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 1071,
+    "unit": "₹ crore",
+    "source_kind": "listed_debt_results",
+    "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+    "page": 3,
+    "quote": "Net Profit after tax of the institution stood at Rs. 1,071 crores"
+   },
+   {
+    "company": "nabfid",
+    "measure": "net_profit_h1",
+    "label": "Net profit after tax, Apr-Sep 2026 (₹1,873 crore)",
+    "period": "Apr-Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 1873,
+    "unit": "₹ crore",
+    "source_kind": "listed_debt_results",
+    "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+    "page": 3,
+    "quote": "Net Profit after tax of the institution stood at Rs. 1,873 crore"
+   },
+   {
+    "company": "nabfid",
+    "measure": "net_interest_income",
+    "label": "Net interest income, Jul-Sep 2026 (₹1,081 crore)",
+    "period": "Jul-Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 1081,
+    "unit": "₹ crore",
+    "source_kind": "listed_debt_results",
+    "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+    "page": 3,
+    "quote": "Net interest income stood at Rs. 1,081 crores"
+   },
+   {
+    "company": "nabfid",
+    "measure": "advances",
+    "label": "Loans and advances, 30 Sep 2026 (₹1,16,936 crore)",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 116936,
+    "unit": "₹ crore",
+    "source_kind": "listed_debt_results",
+    "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+    "page": 3,
+    "quote": "Total Credit exposure includes Loan and Advances of Rs. 1,16,936 crores"
+   },
+   {
+    "company": "nabfid",
+    "measure": "credit_exposure",
+    "label": "Total credit exposure, 30 Sep 2026 (₹1,37,739 crore)",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 137739,
+    "unit": "₹ crore",
+    "source_kind": "listed_debt_results",
+    "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+    "page": 3,
+    "quote": "Total Credit exposure of the institution stood at Rs. 1,37,739 crores"
+   },
+   {
+    "company": "nabfid",
+    "measure": "total_assets",
+    "label": "Balance sheet size, 30 Sep 2026 (₹1,79,898 crore)",
+    "period": "30 Sep 2026",
+    "period_end": "2026-09-30",
+    "value": 179898,
+    "unit": "₹ crore",
+    "source_kind": "listed_debt_results",
+    "link": "https://nabfid.org/uploads/files/BMOutcome_31102026.pdf",
+    "page": 3,
+    "quote": "The Balance Sheet size ofthe institution has reached to Rs. 1,79,898 crores mark as of September 30,2026"
+   },
+   {
+    "company": "nhb",
+    "measure": "total_income",
+    "label": "Total income, NHB's FY 2025-26, Jul 2025-Jun 2026 (₹7,853 crore)",
+    "period": "NHB's FY 2025-26 (Jul 2025-Jun 2026)",
+    "period_end": "2026-06-30",
+    "value": 7853,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+    "page": 28,
+    "quote": "Total Income for FY 2025-26 stood at `7,853 crore."
+   },
+   {
+    "company": "nhb",
+    "measure": "net_profit",
+    "label": "Profit after tax, NHB's FY 2025-26, Jul 2025-Jun 2026 (₹1,700.16 crore)",
+    "period": "NHB's FY 2025-26 (Jul 2025-Jun 2026)",
+    "period_end": "2026-06-30",
+    "value": 1700.16,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+    "page": 28,
+    "quote": "Profit after tax stood at `1,700.16 crore in FY 2025-26 with ROA of 1.40%."
+   },
+   {
+    "company": "nhb",
+    "measure": "disbursements",
+    "label": "Refinance disbursed, NHB's FY 2025-26, Jul 2025-Jun 2026 (₹45,403 crore)",
+    "period": "NHB's FY 2025-26 (Jul 2025-Jun 2026)",
+    "period_end": "2026-06-30",
+    "value": 45403,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+    "page": 35,
+    "quote": "During FY 2025-26, the Bank has disbursed `45,403 crores – the highest during a FY since inception."
+   },
+   {
+    "company": "nhb",
+    "measure": "advances",
+    "label": "Refinance outstanding, 30 Jun 2026 (₹1,23,974 crore)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 123974,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+    "page": 35,
+    "quote": "As of June 2026, the outstanding refinance portfolio of the bank stood at `1,23,974 crore with y-o-y growth of approximately 15 per cent."
+   },
+   {
+    "company": "nhb",
+    "measure": "gnpa_pct",
+    "label": "Gross NPA ratio, 30 Jun 2026 (0.58%)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 0.58,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+    "page": 28,
+    "quote": "the GNPA percentage improved from 0.60 percent as of June 2025 to 0.58 percent as of June 2026."
+   },
+   {
+    "company": "nhb",
+    "measure": "car_pct",
+    "label": "CRAR, 30 Jun 2026 (43.53%)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 43.53,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+    "page": 28,
+    "quote": "NHB stands adequately capitalised maintaining a healthy CRAR of 43.53 percent as on June 2026."
+   },
+   {
+    "company": "sidbi",
+    "measure": "equity_infusion",
+    "label": "Equity received from the Government in FY26 (₹3,000 crore of ₹5,000 crore approved)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 3000,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+    "page": 2,
+    "quote": "Of the proposed capital infusion of ₹5,000 crore approved by the Union Cabinet, ₹3,000 crore was received in FY26"
+   },
+   {
+    "company": "sidbi",
+    "measure": "mse_refinance_fund",
+    "label": "Allocation under the MSE Refinance Fund, FY26 (₹54,500 crore)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 54500,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202608120845_Small_Industries_Development_Bank_of_India.pdf",
+    "page": 3,
+    "quote": "In FY26, SIDBI was allocated ₹54,500 crore under the MSE Refinance Fund."
+   },
+   {
+    "company": "exim",
+    "measure": "foreign_currency_loans_pct",
+    "label": "Share of net loan assets in foreign currency, 31 Mar 2026 (58%)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 58,
+    "unit": "%",
+    "source_kind": "annual_report",
+    "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+    "page": 25,
+    "quote": "Rupee loans and advances accounted for 42 per cent of net loan assets as on March 31, 2026, while the balance 58 per cent was in foreign currency."
+   },
+   {
+    "company": "exim",
+    "measure": "project_exports",
+    "label": "Project export contracts supported, FY26 (142 contracts worth ₹696 billion, ₹69,600 crore, in 49 countries)",
+    "period": "FY26 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 696,
+    "unit": "₹ billion",
+    "source_kind": "annual_report",
+    "link": "https://www.eximbankindia.in/sites/default/files/2026-07/Annual%20Report%202025-26.pdf",
+    "page": 11,
+    "quote": "The Bank supported 142 project export contracts worth H 696 billion in 49 countries across various sectors during the year."
+   },
+   {
+    "company": "nhb",
+    "measure": "affordable_housing_fund",
+    "label": "Disbursed under the Affordable Housing Fund since FY 2018-19, to 30 Jun 2026 (₹64,843.55 crore)",
+    "period": "FY 2018-19 to 30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 64843.55,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+    "page": 36,
+    "quote": "Under Affordable Housing Fund, the Bank disbursed `64,843.55 crore as on 30.06.2026 benefitting 6.12 lakh dwelling units."
+   },
+   {
+    "company": "nhb",
+    "measure": "clss_subsidy",
+    "label": "Subsidy disbursed under PMAY (Urban) CLSS as a central nodal agency, cumulative (₹49,450 crore)",
+    "period": "cumulative, to 30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 49450,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://www.nhb.org.in/wp-content/uploads/2026/09/NHB-Annual-Report-2025-26-English-1.pdf",
+    "page": 29,
+    "quote": "NHB as a CNA cumulatively disbursed subsidy amounting to `49,450 crore benefitting around 21.06 lakh households."
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 9,
+  "companies_100cr_plus": 8,
+  "total_value_cr": 289057,
+  "total_value_text": "2,89,057",
+  "top5_share_pct": 96.8,
+  "top10_share_pct": 100.0,
+  "total_value_cr_with_overlap": 363116,
+  "total_value_text_with_overlap": "3,63,116",
+  "overlap": [
+   {
+    "leave_out": "RECLTD",
+    "inside": "PFC",
+    "why": "REC is a subsidiary of Power Finance Corporation (its promoter, PFC, holds 52.63%): PFC's consolidated results and its market value include REC's.",
+    "source": "FinLit shareholding data (REC's promoter holding 52.63%, Sep 2026) and the team's pack (PFC's group loan book and consolidated profit); PFC's consolidated results; found by A3 batch 5 (task #824)"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
+  "median_pe": 15.5,
+  "median_pb": 1.5,
+  "median_roe": 12.9,
+  "median_roce": 7.5,
+  "median_operating_margin": 91.5,
+  "median_sales_cagr": 11.2,
+  "median_profit_cagr": 17.1,
+  "median_return_1y": -12.0,
+  "median_dividend_yield": 2.0,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 13.6,
+  "with_pe_ttm": 7,
+  "rose_1y": 2,
+  "fell_1y": 5,
+  "with_return_1y": 7,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 8,
+  "pe_stored_differs": [
+   {
+    "symbol": "IREDA",
+    "pe_stored": 17.21,
+    "pe_ttm": 16.49,
+    "differs_pct": 4.4
+   },
+   {
+    "symbol": "HUDCO",
+    "pe_stored": 6.9,
+    "pe_ttm": 6.7,
+    "differs_pct": 3.0
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    41337.2,
+    41843.1,
+    42538.1,
+    43162.8,
+    44110.4
+   ],
+   "net_profit": [
+    8951.4,
+    9409.5,
+    11201.4,
+    10223.5,
+    9643.7
+   ],
+   "revenue_text": [
+    "41,337",
+    "41,843",
+    "42,538",
+    "43,163",
+    "44,110"
+   ],
+   "net_profit_text": [
+    "8,951",
+    "9,410",
+    "11,201",
+    "10,224",
+    "9,644"
+   ],
+   "revenue_yoy_pct": 6.7,
+   "revenue_qoq_pct": 2.2,
+   "net_profit_yoy_pct": 7.7,
+   "net_profit_qoq_pct": -5.7,
+   "op_margin_pct": [
+    94.9,
+    95.3,
+    95.9,
+    98.1,
+    95.5
+   ],
+   "left_out": [
+    "RECLTD"
+   ],
+   "with_overlap": {
+    "companies": 7,
+    "revenue_text": [
+     "56,490",
+     "56,861",
+     "57,102",
+     "57,598",
+     "59,111"
+    ],
+    "net_profit_text": [
+     "13,366",
+     "13,462",
+     "14,576",
+     "14,416",
+     "13,121"
+    ],
+    "note": "The plain sums, with the companies left out above counted twice; never quote them as the industry's."
+   }
+  },
+  "quarter_profit_grew": 6,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "PFC",
+   "isin": "INE134E01011",
+   "name": "Power Finance Corporation Ltd",
+   "market_cap": 102831.13,
+   "pe": 3.93,
+   "pb": 0.7,
+   "roe": 17.93,
+   "roce": 8.89,
+   "dividend_yield": 6.16,
+   "debt_to_equity": null,
+   "sales_cagr": 10.01,
+   "profit_cagr": 17.13,
+   "operating_margin": 97.47,
+   "return_1y": -6.83,
+   "ret_3m": -9.48,
+   "ret_6m": -26.74,
+   "pct_from_high": 35.94,
+   "sector": "Financial Institution",
+   "market_cap_text": "1,02,831",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Financial Institution",
+   "ttm_net_profit": 26336.75,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 3.9,
+   "pe_stored_vs_ttm_pct": 0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 35.6
+  },
+  {
+   "symbol": "IRFC",
+   "isin": "INE053F01010",
+   "name": "Indian Railway Finance Corporation Ltd",
+   "market_cap": 100483.74,
+   "pe": 13.74,
+   "pb": 1.67,
+   "roe": 12.17,
+   "roce": 5.71,
+   "dividend_yield": 2.86,
+   "debt_to_equity": 7.12,
+   "sales_cagr": 11.59,
+   "profit_cagr": 9.68,
+   "operating_margin": 98.96,
+   "return_1y": -30.61,
+   "ret_3m": -5.66,
+   "ret_6m": -23.21,
+   "pct_from_high": 43.92,
+   "sector": "Financial Institution",
+   "market_cap_text": "1,00,484",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Financial Institution",
+   "ttm_net_profit": 7372.19,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.63,
+   "pe_stored_vs_ttm_pct": 0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 34.8
+  },
+  {
+   "symbol": "RECLTD",
+   "isin": "INE020B01018",
+   "name": "REC Ltd",
+   "market_cap": 74059.44,
+   "pe": 4.97,
+   "pb": 0.79,
+   "roe": 15.86,
+   "roce": 8.27,
+   "dividend_yield": 6.08,
+   "debt_to_equity": null,
+   "sales_cagr": 10.88,
+   "profit_cagr": 14.25,
+   "operating_margin": 94.16,
+   "return_1y": -16.86,
+   "ret_3m": -7.7,
+   "ret_6m": -19.07,
+   "pct_from_high": 27.47,
+   "sector": "Financial Institution",
+   "market_cap_text": "74,059",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Financial Institution",
+   "ttm_net_profit": 15098.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.91,
+   "pe_stored_vs_ttm_pct": 1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "IREDA",
+   "isin": "INE202E01016",
+   "name": "Indian Renewable Energy Development Agency Ltd",
+   "market_cap": 32460.69,
+   "pe": 17.21,
+   "pb": 2.36,
+   "roe": 13.73,
+   "roce": 7.81,
+   "dividend_yield": 1.17,
+   "debt_to_equity": null,
+   "sales_cagr": 46.28,
+   "profit_cagr": 75.55,
+   "operating_margin": 85.74,
+   "return_1y": -11.96,
+   "ret_3m": 5.99,
+   "ret_6m": 0.08,
+   "pct_from_high": 22.68,
+   "sector": "Financial Institution",
+   "market_cap_text": "32,461",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Financial Institution",
+   "ttm_net_profit": 1968.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.49,
+   "pe_stored_vs_ttm_pct": 4.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 11.2
+  },
+  {
+   "symbol": "HUDCO",
+   "isin": "INE031A01017",
+   "name": "Housing & Urban Development Corporation Ltd",
+   "market_cap": 29874.35,
+   "pe": 6.9,
+   "pb": 1.34,
+   "roe": 19.41,
+   "roce": 7.1,
+   "dividend_yield": 4.35,
+   "debt_to_equity": null,
+   "sales_cagr": 12.7,
+   "profit_cagr": 20.64,
+   "operating_margin": 92.65,
+   "return_1y": -28.52,
+   "ret_3m": -9.09,
+   "ret_6m": -26.71,
+   "pct_from_high": 36.61,
+   "sector": "Financial Institution",
+   "market_cap_text": "29,874",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Financial Institution",
+   "ttm_net_profit": 4456.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.7,
+   "pe_stored_vs_ttm_pct": 3.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 10.3
+  },
+  {
+   "symbol": "IFCI",
+   "isin": "INE039A01010",
+   "name": "IFCI Ltd",
+   "market_cap": 14226.04,
+   "pe": 79.21,
+   "pb": 1.25,
+   "roe": 1.58,
+   "roce": 3.27,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.28,
+   "sales_cagr": 0.02,
+   "profit_cagr": null,
+   "operating_margin": 47.13,
+   "return_1y": 9.18,
+   "ret_3m": -31.05,
+   "ret_6m": -40.78,
+   "pct_from_high": 50.86,
+   "sector": "Financial Institution",
+   "market_cap_text": "14,226",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Financial Institution",
+   "ttm_net_profit": 180.64,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 78.75,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.9
+  },
+  {
+   "symbol": "TFCILTD",
+   "isin": "INE305A01023",
+   "name": "Tourism Finance Corporation Of India Ltd",
+   "market_cap": 7909.97,
+   "pe": 47.71,
+   "pb": 5.6,
+   "roe": 11.75,
+   "roce": 11.96,
+   "dividend_yield": 0.35,
+   "debt_to_equity": null,
+   "sales_cagr": 0.82,
+   "profit_cagr": 8.79,
+   "operating_margin": 90.3,
+   "return_1y": 166.41,
+   "ret_3m": 22.37,
+   "ret_6m": 129.33,
+   "pct_from_high": 4.63,
+   "sector": "Financial Institution",
+   "market_cap_text": "7,910",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Financial Institution",
+   "ttm_net_profit": 163.64,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 48.34,
+   "pe_stored_vs_ttm_pct": -1.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.7
+  },
+  {
+   "symbol": "530927",
+   "isin": "INE737G01016",
+   "name": "Haryana Financial Corporation Ltd",
+   "market_cap": 1188.84,
+   "pe": 163.57,
+   "pb": 6.95,
+   "roe": 4.28,
+   "roce": 4.66,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 168.81,
+   "profit_cagr": 120.61,
+   "operating_margin": 65.74,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": -9.81,
+   "pct_from_high": 39.08,
+   "sector": "Financial Services",
+   "market_cap_text": "1,189",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Finance",
+   "basic_industry": "Financial Institution",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "532160",
+   "isin": "INE944A01011",
+   "name": "Gujarat State Financial Corporation",
+   "market_cap": 82.17,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -20.1,
+   "profit_cagr": 0.7,
+   "operating_margin": -627.74,
+   "return_1y": -23.58,
+   "ret_3m": -7.91,
+   "ret_6m": -18.06,
+   "pct_from_high": 29.08,
+   "sector": "Financial Services",
+   "market_cap_text": "82",
+   "cls_macro": "Financial Services",
+   "cls_sector": "Financial Services",
+   "nse_sector": "Financial Services",
+   "cls_industry": "Finance",
+   "nse_industry": "Banks",
+   "basic_industry": "Financial Institution",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "PFC",
+   "name": "Power Finance Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    28890.2,
+    29094.8,
+    28919.5,
+    28526.9,
+    29044.5
+   ],
+   "operating_profit": [
+    27375.9,
+    28064.0,
+    28503.7,
+    28492.2,
+    27665.2
+   ],
+   "net_profit": [
+    5743.2,
+    6292.5,
+    6998.0,
+    7012.0,
+    6034.3
+   ],
+   "other_income": [
+    11.0,
+    45.8,
+    -62.9,
+    36.3,
+    189.9
+   ],
+   "total_income": [
+    28901.2,
+    29140.6,
+    28856.6,
+    28563.2,
+    29234.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.5,
+   "revenue_qoq_pct": 1.8,
+   "net_profit_yoy_pct": 5.1,
+   "op_margin_pct": [
+    94.8,
+    96.5,
+    98.6,
+    99.9,
+    95.3
+   ],
+   "revenue_text": [
+    "28,890",
+    "29,095",
+    "28,920",
+    "28,527",
+    "29,044"
+   ],
+   "net_profit_text": [
+    "5,743",
+    "6,292",
+    "6,998",
+    "7,012",
+    "6,034"
+   ],
+   "other_income_text": [
+    "11",
+    "46",
+    "−63",
+    "36",
+    "190"
+   ],
+   "total_income_text": [
+    "28,901",
+    "29,141",
+    "28,857",
+    "28,563",
+    "29,234"
+   ],
+   "total_income_yoy_pct": 1.2,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    76262,
+    77568,
+    91097,
+    106502,
+    115444
+   ],
+   "net_profit_yearly": [
+    14015,
+    15889,
+    19761,
+    22991,
+    25901
+   ],
+   "operating_profit_yearly": [
+    68065,
+    73508,
+    91526,
+    103261,
+    112263
+   ],
+   "op_margin_yearly_pct": [
+    89.3,
+    94.8,
+    100.5,
+    97.0,
+    97.2
+   ],
+   "revenue_cagr_4y_pct": 10.9,
+   "ttm_net_profit": 26336.75,
+   "pe_ttm": 3.9
+  },
+  {
+   "symbol": "IRFC",
+   "name": "Indian Railway Finance Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6371.9,
+    6661.4,
+    7336.1,
+    8261.1,
+    7866.4
+   ],
+   "operating_profit": [
+    6322.7,
+    6557.8,
+    7218.1,
+    8219.2,
+    7819.6
+   ],
+   "net_profit": [
+    1777.0,
+    1802.2,
+    1684.3,
+    1927.2,
+    1958.5
+   ],
+   "other_income": [
+    0.0,
+    57.9,
+    -7.4,
+    130.2,
+    58.0
+   ],
+   "total_income": [
+    6371.9,
+    6719.2,
+    7328.7,
+    8391.3,
+    7924.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 23.5,
+   "revenue_qoq_pct": -4.8,
+   "net_profit_yoy_pct": 10.2,
+   "op_margin_pct": [
+    99.2,
+    98.4,
+    98.4,
+    99.5,
+    99.4
+   ],
+   "revenue_text": [
+    "6,372",
+    "6,661",
+    "7,336",
+    "8,261",
+    "7,866"
+   ],
+   "net_profit_text": [
+    "1,777",
+    "1,802",
+    "1,684",
+    "1,927",
+    "1,958"
+   ],
+   "other_income_text": [
+    "0",
+    "58",
+    "−7",
+    "130",
+    "58"
+   ],
+   "total_income_text": [
+    "6,372",
+    "6,719",
+    "7,329",
+    "8,391",
+    "7,924"
+   ],
+   "total_income_yoy_pct": 24.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    20299,
+    23892,
+    26645,
+    27152,
+    27285
+   ],
+   "net_profit_yearly": [
+    6090,
+    6337,
+    6412,
+    6502,
+    7009
+   ],
+   "operating_profit_yearly": [
+    20177,
+    23757,
+    26512,
+    26998,
+    26967
+   ],
+   "op_margin_yearly_pct": [
+    99.4,
+    99.4,
+    99.5,
+    99.4,
+    98.8
+   ],
+   "revenue_cagr_4y_pct": 7.7,
+   "ttm_net_profit": 7372.19,
+   "pe_ttm": 13.63
+  },
+  {
+   "symbol": "RECLTD",
+   "name": "REC Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    15152.7,
+    15017.7,
+    14563.8,
+    14434.9,
+    15000.4
+   ],
+   "operating_profit": [
+    14676.6,
+    14363.1,
+    13332.6,
+    13988.0,
+    13909.9
+   ],
+   "net_profit": [
+    4414.9,
+    4052.4,
+    3375.1,
+    4192.8,
+    3477.7
+   ],
+   "other_income": [
+    9.7,
+    40.9,
+    19.6,
+    34.6,
+    10.0
+   ],
+   "total_income": [
+    15162.4,
+    15058.6,
+    14583.4,
+    14469.5,
+    15010.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -1.0,
+   "revenue_qoq_pct": 3.9,
+   "net_profit_yoy_pct": -21.2,
+   "op_margin_pct": [
+    96.9,
+    95.6,
+    91.5,
+    96.9,
+    92.7
+   ],
+   "revenue_text": [
+    "15,153",
+    "15,018",
+    "14,564",
+    "14,435",
+    "15,000"
+   ],
+   "net_profit_text": [
+    "4,415",
+    "4,052",
+    "3,375",
+    "4,193",
+    "3,478"
+   ],
+   "other_income_text": [
+    "10",
+    "41",
+    "20",
+    "35",
+    "10"
+   ],
+   "total_income_text": [
+    "15,162",
+    "15,059",
+    "14,583",
+    "14,469",
+    "15,010"
+   ],
+   "total_income_yoy_pct": -1.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    39269,
+    39478,
+    47505,
+    56367,
+    59584
+   ],
+   "net_profit_yearly": [
+    10036,
+    11167,
+    14145,
+    15884,
+    16308
+   ],
+   "operating_profit_yearly": [
+    34441,
+    37613,
+    47865,
+    54206,
+    57006
+   ],
+   "op_margin_yearly_pct": [
+    87.7,
+    95.3,
+    100.8,
+    96.2,
+    95.7
+   ],
+   "revenue_cagr_4y_pct": 11.0,
+   "ttm_net_profit": 15098.01,
+   "pe_ttm": 4.91
+  },
+  {
+   "symbol": "IREDA",
+   "name": "Indian Renewable Energy Development Agency Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2057.3,
+    2130.2,
+    2175.3,
+    2249.5,
+    2345.9
+   ],
+   "operating_profit": [
+    1919.2,
+    1951.0,
+    1866.6,
+    1763.8,
+    2091.0
+   ],
+   "net_profit": [
+    549.3,
+    585.2,
+    492.6,
+    338.5,
+    552.2
+   ],
+   "other_income": [
+    0.6,
+    9.7,
+    5.9,
+    1.1,
+    1.0
+   ],
+   "total_income": [
+    2057.8,
+    2139.9,
+    2181.3,
+    2250.6,
+    2346.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.0,
+   "revenue_qoq_pct": 4.3,
+   "net_profit_yoy_pct": 0.5,
+   "op_margin_pct": [
+    93.3,
+    91.6,
+    85.8,
+    78.4,
+    89.1
+   ],
+   "revenue_text": [
+    "2,057",
+    "2,130",
+    "2,175",
+    "2,249",
+    "2,346"
+   ],
+   "net_profit_text": [
+    "549",
+    "585",
+    "493",
+    "339",
+    "552"
+   ],
+   "other_income_text": [
+    "1",
+    "10",
+    "6",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "2,058",
+    "2,140",
+    "2,181",
+    "2,251",
+    "2,347"
+   ],
+   "total_income_yoy_pct": 14.0,
+   "years": [
+    "FY21",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2655,
+    4964,
+    6743,
+    8310
+   ],
+   "net_profit_yearly": [
+    346,
+    1252,
+    1698,
+    1874
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    6271,
+    7258
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    93.0,
+    87.3
+   ],
+   "ttm_net_profit": 1968.49,
+   "pe_ttm": 16.49
+  },
+  {
+   "symbol": "HUDCO",
+   "name": "Housing & Urban Development Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3219.0,
+    3431.2,
+    3562.9,
+    3717.2,
+    4040.4
+   ],
+   "operating_profit": [
+    3072.5,
+    3111.3,
+    2975.9,
+    3608.6,
+    3971.1
+   ],
+   "net_profit": [
+    709.8,
+    713.0,
+    1981.3,
+    851.1,
+    911.0
+   ],
+   "other_income": [
+    32.0,
+    74.4,
+    62.2,
+    20.3,
+    11.0
+   ],
+   "total_income": [
+    3251.0,
+    3505.6,
+    3625.1,
+    3737.5,
+    4051.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.5,
+   "revenue_qoq_pct": 8.7,
+   "net_profit_yoy_pct": 28.3,
+   "op_margin_pct": [
+    95.4,
+    90.7,
+    83.5,
+    97.1,
+    98.3
+   ],
+   "revenue_text": [
+    "3,219",
+    "3,431",
+    "3,563",
+    "3,717",
+    "4,040"
+   ],
+   "net_profit_text": [
+    "710",
+    "713",
+    "1,981",
+    "851",
+    "911"
+   ],
+   "other_income_text": [
+    "32",
+    "74",
+    "62",
+    "20",
+    "11"
+   ],
+   "total_income_text": [
+    "3,251",
+    "3,506",
+    "3,625",
+    "3,737",
+    "4,051"
+   ],
+   "total_income_yoy_pct": 24.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    6954,
+    7086,
+    7784,
+    10311,
+    13150
+   ],
+   "net_profit_yearly": [
+    1716,
+    1701,
+    2117,
+    2709,
+    4034
+   ],
+   "operating_profit_yearly": [
+    6843,
+    6808,
+    7650,
+    10358,
+    11988
+   ],
+   "op_margin_yearly_pct": [
+    98.4,
+    96.1,
+    98.3,
+    100.4,
+    91.2
+   ],
+   "revenue_cagr_4y_pct": 17.3,
+   "ttm_net_profit": 4456.46,
+   "pe_ttm": 6.7
+  },
+  {
+   "symbol": "IFCI",
+   "name": "IFCI Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    732.3,
+    455.9,
+    470.4,
+    327.1,
+    733.0
+   ],
+   "operating_profit": [
+    489.5,
+    130.2,
+    156.2,
+    188.6,
+    521.9
+   ],
+   "net_profit": [
+    143.0,
+    -15.2,
+    13.2,
+    33.5,
+    149.1
+   ],
+   "other_income": [
+    19.9,
+    10.8,
+    0.1,
+    30.7,
+    1.1
+   ],
+   "total_income": [
+    752.2,
+    466.6,
+    470.6,
+    357.7,
+    734.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 0.1,
+   "revenue_qoq_pct": 124.1,
+   "net_profit_yoy_pct": 4.3,
+   "op_margin_pct": [
+    66.8,
+    28.6,
+    33.2,
+    57.7,
+    71.2
+   ],
+   "revenue_text": [
+    "732",
+    "456",
+    "470",
+    "327",
+    "733"
+   ],
+   "net_profit_text": [
+    "143",
+    "−15",
+    "13",
+    "34",
+    "149"
+   ],
+   "other_income_text": [
+    "20",
+    "11",
+    "0",
+    "31",
+    "1"
+   ],
+   "total_income_text": [
+    "752",
+    "467",
+    "471",
+    "358",
+    "734"
+   ],
+   "total_income_yoy_pct": -2.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1552,
+    1485,
+    1987,
+    1876,
+    2069
+   ],
+   "net_profit_yearly": [
+    -1831,
+    -208,
+    104,
+    171,
+    181
+   ],
+   "operating_profit_yearly": [
+    -556,
+    709,
+    1272,
+    1182,
+    972
+   ],
+   "op_margin_yearly_pct": [
+    -35.8,
+    47.7,
+    64.0,
+    63.0,
+    47.0
+   ],
+   "revenue_cagr_4y_pct": 7.4,
+   "ttm_net_profit": 180.64,
+   "pe_ttm": 78.75
+  },
+  {
+   "symbol": "TFCILTD",
+   "name": "Tourism Finance Corporation Of India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    66.5,
+    69.6,
+    73.9,
+    81.0,
+    80.2
+   ],
+   "operating_profit": [
+    60.1,
+    63.2,
+    65.2,
+    70.5,
+    73.2
+   ],
+   "net_profit": [
+    29.1,
+    31.8,
+    32.0,
+    61.2,
+    38.6
+   ],
+   "other_income": [
+    0.0,
+    0.9,
+    0.1,
+    34.1,
+    1.2
+   ],
+   "total_income": [
+    66.5,
+    70.6,
+    73.9,
+    115.2,
+    81.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 20.7,
+   "revenue_qoq_pct": -1.0,
+   "net_profit_yoy_pct": 32.7,
+   "op_margin_pct": [
+    90.4,
+    90.8,
+    88.3,
+    87.0,
+    91.3
+   ],
+   "revenue_text": [
+    "66",
+    "70",
+    "74",
+    "81",
+    "80"
+   ],
+   "net_profit_text": [
+    "29",
+    "32",
+    "32",
+    "61",
+    "39"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "0",
+    "34",
+    "1"
+   ],
+   "total_income_text": [
+    "66",
+    "71",
+    "74",
+    "115",
+    "81"
+   ],
+   "total_income_yoy_pct": 22.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    254,
+    231,
+    242,
+    252,
+    274
+   ],
+   "net_profit_yearly": [
+    85,
+    88,
+    91,
+    104,
+    123
+   ],
+   "operating_profit_yearly": [
+    229,
+    201,
+    215,
+    221,
+    246
+   ],
+   "op_margin_yearly_pct": [
+    90.2,
+    87.0,
+    88.9,
+    87.7,
+    90.0
+   ],
+   "revenue_cagr_4y_pct": 1.9,
+   "ttm_net_profit": 163.64,
+   "pe_ttm": 48.34
+  },
+  {
+   "symbol": "530927",
+   "name": "Haryana Financial Corporation Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "532160",
+   "name": "Gujarat State Financial Corporation",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "9 listed companies, worth ₹3.62 lakh Cr. Revenue rose 5% in Jul–Sep 2026 and profit −1.9%; the median stock trades at 10.5× earnings and is down 11% in a year.",
+     "text": "Companies 9 6 with full data Total market value ₹3.62 lakh Cr Largest 5 hold 96% · 11 Dec 2026 Net profit, Jul–Sep 2026 −1.9% 6 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 10.5× Companies with a profit Median 1-year move −10.7% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit fell 1.9% across the group: IRFC and HUDCO grew, REC fell 21% and PFC slipped 2%.",
+     "text": "4 Nov PFC : consolidated profit ₹7,682 Cr (−2%); group loan book i ₹11.89 lakh Cr; renewable loans ₹1.76 lakh Cr. Oct REC : profit −21% despite the loan book rising 5% in the quarter to ₹6.17 lakh Cr; disbursements ₹53,541 Cr; net NPA i 0.11%. 19 Oct IREDA : loan book ₹97,411 Cr (+15%); disbursements +31%; profit ₹552 Cr (+0.5%). 4 Dec RBI raised the repo rate to 6.00%; these lenders borrow mostly through bonds, whose rates follow. RBI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "State-owned lenders that fund power, railways, renewable energy, housing and city infrastructure.",
+     "text": "PFC and REC (now in the PFC group) lend to power generators, transmission and distribution companies. IRFC finances Indian Railways' trains and wagons. IREDA lends to renewable energy projects; HUDCO to housing and urban infrastructure; IFCI is an older development lender. They borrow through bonds at near-government rates and lend at a margin; bad loans are low because most borrowers are state entities. Who does what Company What it does Power Finance Corporation Lender to power companies; state-owned Indian Railway Finance Corporation Railway rolling-stock finance; state-owned REC Lender to power companies (PFC group) Indian Renewable Energy Development Agency Renewable energy lender; state-owned Housing & Urban Development Corporation Housing and urban infrastructure lender; state-owned IFCI Development lender; state-owned"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 96% of the value.",
+     "text": "By what they finance Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Power lenders Power Finance Corporation , REC ₹1.81 lakh Cr +0.0% ₹9,512 Cr −6.4% Railway finance Indian Railway Finance Corporation ₹1.03 lakh Cr +23.4% ₹1,958 Cr +10.2% Renewables, housing and other Indian Renewable Energy Development Agency , Housing & Urban Development Corporation , IFCI ₹0.78 lakh Cr +18.5% ₹1,612 Cr +15.0% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Lender by lender Lender Loan book Profit, Jul–Sep 2026 Note Reported PFC (group) ₹11.89 lakh Cr (group) ₹7,682 Cr, −2% (consolidated) Renewable loans ₹1.76 lakh Cr 4 Nov REC ₹6.17 lakh Cr, +5% on the quarter −21.2% (FinLit) Net NPA 0.11%; renewables ₹86,660 Cr (+27%) Oct IRFC – ₹1,958 Cr, +10% Revenue +23%; no bad loans 15 Oct IREDA ₹97,411 Cr, +15% ₹552 Cr, +0.5% Disbursements ₹10,579 Cr, +31% 19 Oct HUDCO – ₹911 Cr, +28% Housing and urban infrastructure Nov IFCI – +4.3% (FinLit) – Nov Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Power use rose 11% in November 2026, keeping demand for power-sector loans strong; RBI raised the repo rate to 6.00% on 4 December.",
+     "text": "Measure Latest Period What it tells you Repo rate 6.00% From 4 Dec 2026 Borrowing costs Power use 136.54 BU (+11%) Nov 2026 Demand for power projects REC disbursements ₹53,541 Cr Jul–Sep 2026 Highest among power lenders IREDA disbursements ₹10,579 Cr (+31%) Jul–Sep 2026 Renewable finance Sources: RBI ; Ministry of Power ; REC and IREDA results."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "These lenders earn the spread between bond borrowing costs and loan rates, on very large books. Operating margin was 94.8% against 95.4%.",
+     "text": "Spread. A small margin on a large loan book i ; costs are tiny, so operating margins are above 90%. Borrowing. Bonds, bank loans and foreign loans; rates follow the repo rate and government bond yields. Bad loans. Low, as most borrowers are state utilities and railways; net NPA i at REC was 0.11%. Growth. Power, renewables, railways and city projects."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a state lender",
+     "lead": "Loan growth, spread and bad loans matter most; profit swings with provisions and write-backs.",
+     "text": "Check What it tells you Loan book growth i Business growth Spread Margin between borrowing and lending Net NPA i Loan quality Capital adequacy Room to grow Sector concentration Power, railways, housing Median P/E here is 10.5×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 6 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 35.7% below its high and moved −8.7% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 1 of 6 11 Dec 2026 Within 10% of 52-week high 0 of 6 11 Dec 2026 Median from 52-week high −35.7% Latest price Median 3-month move −8.7% Weekly closes Value-weighted 3 months −7.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can profit grow when spreads are tight? Revenue rose 4.6% and profit fell 1.9% in Jul–Sep 2026.",
+     "text": "Supporting Pressuring Power and renewable demand Repo rate up to 6.00% IREDA book +15% Spreads under pressure Very low bad loans Concentration in state utilities What would answer it: spreads and loan growth in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 6 companies that reported, revenue rose 4.6% and net profit fell 1.9%. Profit grew at 5 of 6; the median company's sales grew 7.3%.",
+     "text": "Companies reported 6 of 6 Jul–Sep 2026 Revenue +4.6% ₹59,031 Cr combined Operating profit +3.9% Margin 94.8% (was 95.4%) Net profit −1.9% ₹13,083 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Power Finance Corporation ₹29,044 Cr +0.5% +1.1% 95.2% ₹6,034 Cr +5.1% Indian Railway Finance Corporation ₹7,866 Cr +23.4% +23.7% 99.4% ₹1,958 Cr +10.2% REC ₹15,000 Cr −1.0% −5.2% 92.7% ₹3,478 Cr −21.2% Indian Renewable Energy Development Agency ₹2,346 Cr +14.0% +9.0% 89.1% ₹552 Cr +0.5% Housing & Urban Development Corporation ₹4,040 Cr +25.5% +29.2% 98.3% ₹911 Cr +28.4% IFCI ₹733 Cr +0.1% +6.6% 71.2% ₹149 Cr +4.3% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 6 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Power Finance Corporation is the largest at ₹1.05 lakh Cr, 29% of the group's value; the top five hold 96%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Power Finance Corporation Lender to power companies 1,04,976 4.0× 17.9% +0.5% −7.7% Indian Railway Finance Corporation Railway rolling-stock finance 1,03,320 14.2× 12.2% +23.4% −28.4% REC Lender to power companies (PFC group) 75,876 5.2× 15.9% −1.0% −13.6% Indian Renewable Energy Development Agency Renewable energy lender 33,258 17.4× 13.7% +14.0% −7.0% Housing & Urban Development Corporation Housing and urban infrastructure lender 29,752 6.8× 19.4% +25.5% −29.5% IFCI Development lender 14,703 82.5× 1.6% +0.1% +13.5% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 6 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 9.6% (−0.36 pts in a year) and domestic institutions 10.3% (+0.65 pts); promoters hold 66.7%.",
+     "text": "Foreign institutions 9.6% −0.36 pts in a year Domestic institutions 10.3% +0.65 pts in a year Promoters 66.7% −0.99 pts in a year Over the year, foreign investors added most at IFCI (+0.83 pts); cut most at REC (−1.19 pts); domestic institutions added most at Indian Railway Finance Corporation (+2.48 pts). Company Promoter Change Foreign Change Domestic Change Power Finance Corporation 55.99% 0.00 pts 17.83% −1.01 pts 15.75% −0.28 pts Indian Railway Finance Corporation 82.90% −3.46 pts 1.15% +0.18 pts 3.97% +2.48 pts REC 52.63% 0.00 pts 16.78% −1.19 pts 16.55% +0.69 pts Indian Renewable Energy Development Agency 71.76% 0.00 pts 2.57% +0.65 pts 2.53% −0.04 pts Housing & Urban Development Corporation 75.00% 0.00 pts 2.40% +0.46 pts 9.51% −1.41 pts IFCI 72.57% 0.00 pts 3.43% +0.83 pts 1.66% +0.03 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 6 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The RBI regulates these lenders; ministries set the sectors they serve.",
+     "text": "Rule What it does Source Monetary policy Repo rate 6.00% from 4 Dec 2026. RBI Power sector Distribution reforms and late payment rules. Ministry of Power Renewables Capacity targets that IREDA finances. MNRE Railways Rolling stock that IRFC finances. Ministry of Railways"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Higher borrowing costs, tighter spreads and utility payment delays would show first.",
+     "text": "Risk The number that would show it early Borrowing costs Bond yields Spreads Net interest margin Utility payments Net NPA Concentration Share of state borrowers"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 9 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did REC's profit fall 21%? Its loan book grew, but profit fell; REC's results also show net NPA at a low 0.11%. Which lender grew fastest? HUDCO: profit +28%; IREDA's loan book +15%. What does IRFC finance? Trains, wagons and other rolling stock for Indian Railways; it reported no bad loans."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "RBI : repo rate, 4 Dec 2026 Ministry of Power : November 2026 demand Company results for Jul–Sep 2026: PFC, REC, IRFC, IREDA, HUDCO FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +4.6%, profit −1.9%. Source: FinLit. PFC. Group loans ₹11.89 lakh Cr. Source: PFC. REC. Net NPA 0.11%. Source: REC. IREDA. Loan book +15%. Source: IREDA. Valuation. Median P/E 10.5×; median one-year return −10.7%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +4.6%, operating profit +3.9%, net profit −1.9% on a year earlier, across 6 companies; operating margin 94.8% against 95.4%.",
+     "text": "Revenue ₹59,031 Cr +4.6% YoY Operating profit ₹55,979 Cr +3.9% YoY Operating margin 94.8% was 95.4% Net profit ₹13,083 Cr −1.9% YoY Profit grew at 5 of 6 Year on year In a loss 0 of 6 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +2.6% and operating profit −0.5%. FinLit quarterly results data. Figures cover 6 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 6 banks side by side. ROE runs from 1.6% to 19.4%, median 14.8%; median P/B 1.31×.",
+     "text": "Bank Value ₹ Cr P/E P/B ROE Dividend yield Revenue 5-yr 1 year Power Finance Corporation 1,04,976 4.0× 0.72× 17.9% 6.03% 10.0% −7.7% Indian Railway Finance Corporation 1,03,320 14.2× 1.72× 12.2% 2.78% 11.6% −28.4% REC 75,876 5.2× 0.82× 15.9% 5.94% 10.9% −13.6% Indian Renewable Energy Development Agency 33,258 17.4× 2.39× 13.7% 1.14% – −7.0% Housing & Urban Development Corporation 29,752 6.8× 1.32× 19.4% 4.37% 12.7% −29.5% IFCI 14,703 82.5× 1.31× 1.6% 0.00% 0.0% +13.5% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, revenue growth a year on average over five years, 1-year move from weekly closes. Operating margin, EV/EBITDA and debt/equity are left out: they do not apply to lenders and insurers. Figures cover 6 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 99% of the group's ₹2.26 lakh Cr of annual revenue, against 96% of its market value. Power Finance Corporation sells the most (51%).",
+     "text": "PFC and REC dominate power lending; IRFC is the railways' financier; IREDA leads renewable lending; HUDCO leads urban and housing finance. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROE Sales 5-yr Power Finance Corporation 1,15,444 51.1% 25,901 22.4% 17.9% 10.0% REC 59,584 26.4% 16,308 27.4% 15.9% 10.9% Indian Railway Finance Corporation 27,285 12.1% 7,009 25.7% 12.2% 11.6% Housing & Urban Development Corporation 13,150 5.8% 4,034 30.7% 19.4% 12.7% Indian Renewable Energy Development Agency 8,310 3.7% 1,874 22.5% 13.7% – IFCI 2,069 0.9% 181 8.7% 1.6% 0.0% FinLit data: revenue and net profit for the last full year (FY26), return on equity and five-year sales growth as of 10 Dec 2026. Figures cover 6 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Power use rose 11% in November: power, renewables and railways drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Power Generation and grid loans REC disbursements ₹53,541 Cr Renewables Solar, wind, storage IREDA +31% Railways Rolling stock IRFC revenue +23% Cities Housing and infrastructure HUDCO +28%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "REC grew its loan book 5% in a quarter; IREDA's disbursements rose 31%.",
+     "text": "Company What management said When REC Loan book ₹6.17 lakh Cr; renewable portfolio ₹86,660 Cr (+27%). Results, Oct 2026 PFC Standalone profit ₹4,987 Cr; group renewable loans ₹1,75,969 Cr. Results, 4 Nov 2026 IREDA Loan book ₹97,411 Cr (+15%); disbursements ₹10,579 Cr (+31%). Results, 19 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/B is 1.31×, median P/E 10.5×. Lowest P/B: Power Finance Corporation (0.72×).",
+     "text": "Bank P/B ROE P/E Dividend yield Power Finance Corporation 0.72× 17.9% 4.0× 6.03% Indian Railway Finance Corporation 1.72× 12.2% 14.2× 2.78% REC 0.82× 15.9% 5.2× 5.94% Indian Renewable Energy Development Agency 2.39× 13.7% 17.4× 1.14% Housing & Urban Development Corporation 1.32× 19.4% 6.8× 4.37% IFCI 1.31× 1.6% 82.5× 0.00% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 9.6% (−0.36 pts in a year) and domestic institutions 10.3% (+0.65 pts); promoters hold 66.7%.",
+     "text": "Over the year, foreign investors added most at IFCI (+0.83 pts); cut most at REC (−1.19 pts); domestic institutions added most at Indian Railway Finance Corporation (+2.48 pts). Company Promoter Change Foreign Change Domestic Change Power Finance Corporation 55.99% 0.00 pts 17.83% −1.01 pts 15.75% −0.28 pts Indian Railway Finance Corporation 82.90% −3.46 pts 1.15% +0.18 pts 3.97% +2.48 pts REC 52.63% 0.00 pts 16.78% −1.19 pts 16.55% +0.69 pts Indian Renewable Energy Development Agency 71.76% 0.00 pts 2.57% +0.65 pts 2.53% −0.04 pts Housing & Urban Development Corporation 75.00% 0.00 pts 2.40% +0.46 pts 9.51% −1.41 pts IFCI 72.57% 0.00 pts 3.43% +0.83 pts 1.66% +0.03 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 96% of the group's ₹3.62 lakh Cr; Power Finance Corporation alone holds 29%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Power Finance Corporation 1,04,976 29.0% ₹1,15,444 Cr Indian Railway Finance Corporation 1,03,320 28.6% ₹27,285 Cr REC 75,876 21.0% ₹59,584 Cr Indian Renewable Energy Development Agency 33,258 9.2% ₹8,310 Cr Housing & Urban Development Corporation 29,752 8.2% ₹13,150 Cr IFCI 14,703 4.1% ₹2,069 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 6 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −8.7%; over a year −10.7%, against −15.7% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Power Finance Corporation −8.2% −10.5% −7.7% −34.6% Indian Railway Finance Corporation −0.7% −2.7% −28.4% −42.3% REC −0.5% −6.9% −13.6% −25.7% Indian Renewable Energy Development Agency +9.6% +8.7% −7.0% −20.8% Housing & Urban Development Corporation −8.4% −15.9% −29.5% −36.9% IFCI −13.6% −33.6% +13.5% −49.2% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 6 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Power Finance Corporation ₹1,04,976 Cr Lender to power companies; state-owned Jul–Sep 2026: revenue ₹29,044 Cr ( +0.5% ), net profit ₹6,034 Cr ( +5.1% ). P/E 4.0×, ROE 17.9%, debt/equity –, 1 year −7.7% . Open the company report Indian Railway Finance Corporation ₹1,03,320 Cr Railway rolling-stock finance; state-owned Jul–Sep 2026: revenue ₹7,866 Cr ( +23.4% ), operating profit ₹7,820 Cr ( +23.7% ), net profit ₹1,958 Cr ( +10.2% ). P/E 14.2×, ROE 12.2%, debt/equity 7.12, 1 year −28.4% . Open the company report REC ₹75,876 Cr Lender to power companies (PFC group) Jul–Sep 2026: revenue ₹15,000 Cr ( −1.0% ), net profit ₹3,478 Cr ( −21.2% ). P/E 5.2×, ROE 15.9%, debt/equity –, 1 year −13.6% . Open the company report Indian Renewable Energy Development Agency ₹33,258 Cr Renewable energy lender; state-owned Jul–Sep 2026: revenue ₹2,346 Cr ( +14.0% ), net profit ₹552 Cr ( +0.5% ). P/E 17.4×, ROE 13.7%, debt/equity –, 1 year −7.0% . Open the company report Housing & Urban Development Corporation ₹29,752 Cr Housing and urban infrastructure lender; state-owned Jul–Sep 2026: revenue ₹4,040 Cr ( +25.5% ), net profit ₹911 Cr ( +28.4% ). P/E 6.8×, ROE 19.4%, debt/equity –, 1 year −29.5% . Open the company report IFCI ₹14,703 Cr Development lender; state-owned Jul–Sep 2026: revenue ₹733 Cr ( +0.1% ), operating profit ₹522 Cr ( +6.6% ), net profit ₹149 Cr ( +4.3% ). P/E 82.5×, ROE 1.6%, debt/equity 0.28, 1 year +13.5% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Higher borrowing costs, tighter spreads and utility payment delays would show first.",
+     "text": "Risk Most exposed Why Borrowing costs Companies here Bond yields Spreads Companies here Net interest margin Utility payments Companies here Net NPA Concentration Companies here Share of state borrowers"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Renewable and railway lending look steadiest; margins depend on bond rates.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Power Demand, grid build-out Tight spreads Disbursements Renewables Capacity targets Project delays Loan book Railways Rolling stock Government budget Revenue Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; RBI policy in February.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Feb 2027 RBI monetary policy · RBI Rates. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did REC's profit fall 21%? Its loan book grew, but profit fell; REC's results also show net NPA at a low 0.11%. Which lender grew fastest? HUDCO: profit +28%; IREDA's loan book +15%. What does IRFC finance? Trains, wagons and other rolling stock for Indian Railways; it reported no bad loans."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Loan book The total amount a lender has lent and not yet been repaid. Interest on it is the main source of income. Net NPA Bad loans (unpaid for 90 days or more) after the provisions set aside for them, as a share of loans."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 6 companies of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources RBI : repo rate, 4 Dec 2026 Ministry of Power : November 2026 demand Company results for Jul–Sep 2026: PFC, REC, IRFC, IREDA, HUDCO FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

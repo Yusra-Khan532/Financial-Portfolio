@@ -1,0 +1,364 @@
+{
+ "doc_id": "A-I-capital-goods--electrical-equipment",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "renew_pv",
+   "name": "ReNew Photovoltaics Private Limited",
+   "cin": null,
+   "basic_industry": "Other Electrical Equipment",
+   "ownership": [
+    "private"
+   ],
+   "parent": "ReNew Private Limited (the ReNew renewable energy group)",
+   "what": "The ReNew group's maker of solar cells and modules, selling to group power projects and to outside customers.",
+   "aliases": [
+    "ReNew Photovoltaics",
+    "RPVPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "goldi",
+   "name": "Goldi Solar Private Limited",
+   "cin": null,
+   "basic_industry": "Other Electrical Equipment",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Surat-based solar module maker; its rating covers the Goldi group's consolidated figures.",
+   "aliases": [
+    "Goldi Solar",
+    "Goldi group"
+   ],
+   "site": null
+  },
+  {
+   "key": "fuji_india",
+   "name": "Fuji Electric India Private Limited",
+   "cin": null,
+   "basic_industry": "Other Electrical Equipment",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Fuji Electric Co., Ltd. (Japan)",
+   "what": "A wholly owned subsidiary of Japan's Fuji Electric that makes and services UPS units, inverters, stabilisers, drives and power semiconductors.",
+   "aliases": [
+    "Fuji Electric India",
+    "FEI"
+   ],
+   "site": null
+  },
+  {
+   "key": "vijai",
+   "name": "Vijai Electricals Limited",
+   "cin": null,
+   "basic_industry": "Heavy Electrical Equipment",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Hyderabad-based maker of distribution transformers (5 kVA to 10 MVA), cables and conductors, operating since 1973.",
+   "aliases": [
+    "Vijai Electricals"
+   ],
+   "site": null
+  },
+  {
+   "key": "schneider_india",
+   "name": "Schneider Electric India Private Limited",
+   "cin": null,
+   "basic_industry": "Other Electrical Equipment",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": "Schneider Electric SE (France)",
+   "what": "Schneider's largest subsidiary in India, making low- and medium-voltage electrical products and industrial automation equipment; it took over L&T's electrical and automation business.",
+   "aliases": [
+    "Schneider Electric India",
+    "SEIPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "tp_solar",
+   "name": "TP Solar Limited",
+   "cin": null,
+   "basic_industry": "Other Electrical Equipment",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Tata Power Renewable Energy Limited, a subsidiary of The Tata Power Company Limited",
+   "what": "The Tata Power group's solar cell and module maker, with its plant in Tamil Nadu.",
+   "aliases": [
+    "TP Solar",
+    "TPSL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "renew_pv",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, unaudited)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 6633,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130631_Renew_Photovoltaics_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 4,083 6,633"
+  },
+  {
+   "company": "renew_pv",
+   "measure": "revenue_prev",
+   "label": "Total operating income, FY25 (Brief Financials, audited)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4083,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130631_Renew_Photovoltaics_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 4,083 6,633"
+  },
+  {
+   "company": "renew_pv",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials, unaudited)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1214,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130631_Renew_Photovoltaics_Private_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 505 1,214"
+  },
+  {
+   "company": "goldi",
+   "measure": "revenue",
+   "label": "Operating income, Goldi group consolidated (Key financial indicators) (read 18 Dec 2026 18:10 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 3430.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141612",
+   "page": 4,
+   "quote": "Operating income (OI) 1,756.6 3,430.1 5,043.8"
+  },
+  {
+   "company": "goldi",
+   "measure": "revenue_9m",
+   "label": "Operating income, Goldi group consolidated, nine months (Key financial indicators) (read 18 Dec 2026 18:10 IST)",
+   "period": "9M FY26 (Apr-Dec 2025)",
+   "period_end": "2025-12-31",
+   "value": 5043.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141612",
+   "page": 4,
+   "quote": "Operating income (OI) 1,756.6 3,430.1 5,043.8"
+  },
+  {
+   "company": "goldi",
+   "measure": "net_profit",
+   "label": "Profit after tax, Goldi group consolidated (read 18 Dec 2026 18:10 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 145.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/141612",
+   "page": 4,
+   "quote": "PAT 59.4 145.9 314.0"
+  },
+  {
+   "company": "fuji_india",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, audited)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1503.79,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120306_Fuji_Electric_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 1,201.19 1,503.79 1,279.70"
+  },
+  {
+   "company": "fuji_india",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials, audited)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 57.01,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603120306_Fuji_Electric_India_Private_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 49.62 57.01 NA"
+  },
+  {
+   "company": "vijai",
+   "measure": "revenue",
+   "label": "Total operating income (Brief Financials, audited)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 760.98,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140436_Vijai_Electricals_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 361.78 760.98 346.19"
+  },
+  {
+   "company": "vijai",
+   "measure": "net_profit",
+   "label": "Profit after tax (Brief Financials, audited)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 48.35,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202604140436_Vijai_Electricals_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 6.57 48.35 29.21"
+  },
+  {
+   "company": "renew_pv",
+   "measure": "capacity",
+   "label": "Solar cell manufacturing capacity",
+   "period": "at present (June 2026)",
+   "period_end": "2026-06-24",
+   "value": 2.5,
+   "unit": "GW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130631_Renew_Photovoltaics_Private_Limited.pdf",
+   "page": 3,
+   "quote": "homegrown solar cell players such as RPVPL having 2.5 GW of solar cell manufacturing capacity at present"
+  },
+  {
+   "company": "renew_pv",
+   "measure": "utilisation_cells",
+   "label": "Capacity utilisation factor of the cell facilities",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 90,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130631_Renew_Photovoltaics_Private_Limited.pdf",
+   "page": 2,
+   "quote": "achieved capacity utilisation factor (CUF) of ~90% for cell facilities and ~80% for module facilities in FY26"
+  },
+  {
+   "company": "renew_pv",
+   "measure": "utilisation_modules",
+   "label": "Capacity utilisation factor of the module facilities",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 80,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202606130631_Renew_Photovoltaics_Private_Limited.pdf",
+   "page": 2,
+   "quote": "achieved capacity utilisation factor (CUF) of ~90% for cell facilities and ~80% for module facilities in FY26"
+  },
+  {
+   "company": "schneider_india",
+   "measure": "revenue",
+   "label": "Operating income (Key Financial Indicators, Crisil Ratings-adjusted; read 20 Dec 2026 18:43 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 17507,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
+   "page": null,
+   "quote": "Operating income Rs crore 17,507 14,713"
+  },
+  {
+   "company": "schneider_india",
+   "measure": "revenue_prev",
+   "label": "Operating income, FY24 (Key Financial Indicators, Crisil Ratings-adjusted; read 20 Dec 2026 18:43 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 14713,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
+   "page": null,
+   "quote": "Operating income Rs crore 17,507 14,713"
+  },
+  {
+   "company": "schneider_india",
+   "measure": "net_profit",
+   "label": "Profit after tax (Key Financial Indicators; read 20 Dec 2026 18:43 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1252,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 1,252 935"
+  },
+  {
+   "company": "tp_solar",
+   "measure": "revenue",
+   "label": "Operating income (Key Financial Indicators; read 20 Dec 2026 18:43 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5337,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TPSolarLimited_July%2018_%202025_RR_374246.html",
+   "page": null,
+   "quote": "Operating income Rs crore 5,337 233"
+  },
+  {
+   "company": "tp_solar",
+   "measure": "net_profit",
+   "label": "Profit after tax (Key Financial Indicators; read 20 Dec 2026 18:43 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 422,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TPSolarLimited_July%2018_%202025_RR_374246.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs crore 422 -36"
+  },
+  {
+   "company": "schneider_india",
+   "measure": "stake_to_be_acquired",
+   "label": "Stake held by Temasek that Schneider Electric agreed in July 2025 to acquire (read 20 Dec 2026 18:43 IST)",
+   "period": "July 2025",
+   "period_end": "2025-07-31",
+   "value": 35,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
+   "page": null,
+   "quote": "In July 2025 Schneider Electric has signed an agreement to acquire the remaining 35% stake of (“SEIPL”) from Temasek to reach full ownership."
+  },
+  {
+   "company": "schneider_india",
+   "measure": "acquisition_consideration",
+   "label": "Consideration paid for L&T's electrical and automation (LK) business (read 20 Dec 2026 18:43 IST)",
+   "period": "at the acquisition",
+   "period_end": "2020-09-01",
+   "value": 14000,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/SchneiderElectricIndiaPrivateLimited_December%2017_%202025_RR_384846.html",
+   "page": null,
+   "quote": "The LK business was acquired for a consideration of Rs 14,000 crores."
+  }
+ ],
+ "totals": []
+}

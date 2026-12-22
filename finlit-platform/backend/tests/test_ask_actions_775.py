@@ -219,7 +219,8 @@ async def test_the_free_plan_gets_actions_too_but_no_written_answers(app):  # no
     m = await signed_in(app, "act775free@example.com")
     r, ev = await ask(m, "remove Wipro from my watchlist")
     assert r.status_code == 200 and dict(ev)["action"]["kind"] == "watch_remove"
-    assert (await ask(m, "What is ROCE?"))[0].status_code == 403                          # written answers stay on the paid plans
+    r2, ev2 = await ask(m, "What is ROCE?")                                                # written answers stay on the paid plans: task #771,
+    assert r2.status_code == 200 and ev2[-1][1]["engine"] == "finlit-data" and ev2[-1][1]["upgrade"] is True   # FinLit's data, no model
     await m.aclose()
 
 
@@ -291,8 +292,9 @@ def test_no_rule_runs_long_on_any_input():
     """CodeQL (PR #1754): no pattern may run long on many repeated spaces or words; the question is cut to single spaces first."""
     for q in ["save" + " " * 5000 + "screen", "add " + "a " * 140 + "to my watchlist", "remove " + "x " * 140 + "from", "alert me " + "1 " * 140,
               "set " + "the " * 70 + "alert", "please " * 40 + "add TCS to my watchlist"]:
-        t = time.perf_counter()
+        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+        t = time.thread_time()
         actions.detect(q)
         clarify.period(q, date(2026, 12, 18))
-        assert time.perf_counter() - t < 0.05, q[:40]
+        assert time.thread_time() - t < 0.05, q[:40]
     assert actions.detect("save   this    screen").kind == "screen_save" and actions.detect("add TCS to my watch-list").kind == "watch_add"

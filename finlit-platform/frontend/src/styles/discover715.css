@@ -498,6 +498,9 @@
      a little less space between the words keeps it on one line at 375 px, and it may take a second line on a narrower phone, so the i stays on screen
      with its 44 px tap area */
   .d715 .d7-skey.d7-skph { flex-wrap: wrap; gap: 2px 5px; overflow: visible; }
+  /* the i's 44 px tap area reaches 22 px below its middle, past the row's 8 px gap: the theme card's button took its bottom 5 px (44 × 39 on live,
+     18 Dec). 14 px under the key keeps the whole 44 × 44 the i's own. */
+  .d715 .d7-skey.d7-skph { margin-bottom: 14px; }
   .d715 .d7-skey.d7-skph span { gap: 3px; }
   .d715 .d7-howl, .d715 .d7-nb-s a { position: relative; }
   .d715 .d7-howl::after, .d715 .d7-nb-s a::after { content: ""; position: absolute; left: -4px; right: -4px; top: calc(50% - var(--ui-ctl-h) / 2); bottom: calc(50% - var(--ui-ctl-h) / 2); }

@@ -10,6 +10,7 @@ import { LETTERS, TERMS, TOPICS, search, type Term } from "../lib/glossary";
 import { DESC, EDU, FINLIT_WORDS, FOOT, SEARCH_HINT, badge, fmtCount, countLine, counts, firstLetter, letterCounts, pick, tabs, tiles, type Tab } from "../lib/glossaryPack";
 import { useDocTitle } from "../lib/title";
 import { GlossParts } from "../p1/gloss/GlossParts";
+import { EXAMPLE_TERMS, GlossExamples } from "../p1/gloss/GlossExamples";
 import { YourBookmarks } from "../components/dashboard/NewsBlocks";
 import "../styles/sectors-pack.css";
 import "../styles/glossary-pack.css";
@@ -33,6 +34,7 @@ function Row({ t, open, onToggle, solo }: { t: Term; open: boolean; onToggle: ()
           {t.formula && <div className="gp-f"><span className="gp-k">Formula</span><code>{t.formula}</code></div>}
           {t.finlit && <div className="gp-n"><span className="gp-k">How FinLit measures it</span><p>{t.finlit}</p></div>}
           <GlossParts t={t} />{/* task #621 (pack 06): Where to find it on FinLit and Worked example, after How FinLit measures it */}
+          {solo && EXAMPLE_TERMS.has(t.id) && <GlossExamples id={t.id} />}{/* task #786: the formula on two listed companies' stored figures, on the term's own page */}
           {!solo && <Link className="gp-own" to={`/glossary/${t.id}`}>Open “{t.term}” on its own page</Link>}
         </div>)}
     </li>

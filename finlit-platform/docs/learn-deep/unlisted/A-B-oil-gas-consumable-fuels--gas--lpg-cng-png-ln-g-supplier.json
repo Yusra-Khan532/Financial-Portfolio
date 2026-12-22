@@ -1,0 +1,1049 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--gas--lpg-cng-png-ln-g-supplier",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "torrent_gas",
+   "name": "Torrent Gas Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ownership": [
+    "private",
+    "ipo_candidate"
+   ],
+   "parent": "Torrent Investments Limited (its promoter and the selling shareholder in its proposed offer for sale)",
+   "what": "An integrated city gas distribution company selling CNG, piped natural gas and compressed biogas in its authorised areas; it filed an updated draft red herring prospectus dated 8 Sep 2026.",
+   "aliases": [
+    "Torrent Gas",
+    "TGL"
+   ],
+   "site": "torrentgas.com"
+  },
+  {
+   "key": "ioagpl",
+   "name": "IndianOil-Adani Gas Private Limited",
+   "cin": "U40300DL2013PTC258690",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "private"
+   ],
+   "parent": "A joint venture of Indian Oil Corporation and Adani Total Gas (both listed)",
+   "what": "A city gas distributor present in 19 geographical areas across 10 states and 3 union territories, a joint venture of Indian Oil and Adani Total Gas.",
+   "aliases": [
+    "IndianOil-Adani Gas",
+    "Indian Oil-Adani Gas",
+    "IOAGPL"
+   ],
+   "site": "ioagpl.com"
+  },
+  {
+   "key": "mngl",
+   "name": "Maharashtra Natural Gas Limited",
+   "cin": "U11102PN2006PLC021839",
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "government",
+    "ipo_candidate"
+   ],
+   "parent": "A joint venture of GAIL (India) and Bharat Petroleum (both listed)",
+   "what": "The city gas distributor of Pune and five other authorised geographical areas in Maharashtra, a joint venture of GAIL and BPCL whose annual report looks ahead to an initial public offering.",
+   "aliases": [
+    "Maharashtra Natural Gas",
+    "MNGL"
+   ],
+   "site": "mngl.in"
+  },
+  {
+   "key": "aavantika",
+   "name": "Aavantika Gas Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "government"
+   ],
+   "parent": "Promoted by GAIL (India) and Hindustan Petroleum with equal stakes (both listed)",
+   "what": "The sole city gas distributor in Indore and Gwalior, promoted by GAIL and HPCL with equal stakes.",
+   "aliases": [
+    "Aavantika Gas",
+    "AGL Indore"
+   ],
+   "site": null
+  },
+  {
+   "key": "gail_gas",
+   "name": "GAIL Gas Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "government"
+   ],
+   "parent": "GAIL (India) Limited (listed)",
+   "what": "The city gas distribution arm of GAIL, authorised for 16 geographical areas.",
+   "aliases": [
+    "GAIL Gas"
+   ],
+   "site": null
+  },
+  {
+   "key": "megha",
+   "name": "Megha City Gas Distribution Private Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private city gas distributor authorised for 22 geographical areas.",
+   "aliases": [
+    "Megha City Gas Distribution",
+    "Megha City Gas"
+   ],
+   "site": null
+  },
+  {
+   "key": "hazira_lng",
+   "name": "Hazira LNG Private Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Operates the Hazira LNG import and regasification terminal in Gujarat, commissioned in 2005.",
+   "aliases": [
+    "Hazira LNG"
+   ],
+   "site": null
+  },
+  {
+   "key": "konkan_lng",
+   "name": "Konkan LNG Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": null,
+   "what": "Operates the Dabhol LNG terminal in Maharashtra, commissioned in 2013.",
+   "aliases": [
+    "Konkan LNG"
+   ],
+   "site": null
+  },
+  {
+   "key": "indianoil_lng",
+   "name": "Indian Oil LNG Private Limited",
+   "cin": null,
+   "basic_industry": "LPG/CNG/PNG/LN G Supplier",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": null,
+   "what": "Operates the Ennore LNG terminal in Tamil Nadu, commissioned in 2019.",
+   "aliases": [
+    "Indian Oil LNG",
+    "Ennore LNG"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "torrent_gas",
+   "measure": "revenue",
+   "label": "Revenue from operations, FY26 (₹59,333.92 million, about ₹5,933 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 59333.92,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 10,
+   "quote": "Revenue from operations 17,880.11 13,967.81 59,333.92 44,017.39 31,536.28"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "revenue",
+   "label": "Revenue from operations, Apr-Jun 2026 (₹17,880.11 million, about ₹1,788 crore)",
+   "period": "Apr-Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 17880.11,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 10,
+   "quote": "Revenue from operations 17,880.11 13,967.81 59,333.92 44,017.39 31,536.28"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "revenue",
+   "label": "Revenue from operations, FY25 (₹44,017.39 million, about ₹4,402 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 44017.39,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 10,
+   "quote": "Revenue from operations 17,880.11 13,967.81 59,333.92 44,017.39 31,536.28"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "revenue_growth",
+   "label": "Growth in revenue from operations, FY26 (34.80%)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 34.8,
+   "unit": "percent",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 10,
+   "quote": "Growth in Revenue (in %) 28.01 N.A.* 34.80 39.58 N.A.*"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "net_profit",
+   "label": "Restated profit for the year, FY26 (₹2,808.54 million, about ₹281 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2808.54,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 10,
+   "quote": "Restated Profit / (Loss) for 1,298.54 556.78 2,808.54 1,350.48 (173.49)"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "net_profit",
+   "label": "Restated profit for the year, FY25 (₹1,350.48 million, about ₹135 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1350.48,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 10,
+   "quote": "Restated Profit / (Loss) for 1,298.54 556.78 2,808.54 1,350.48 (173.49)"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "ebitda",
+   "label": "EBITDA, FY26 (₹8,507.94 million, about ₹851 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8507.94,
+   "unit": "rupees million",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 10,
+   "quote": "Earnings Before Interest 3,067.44 1,851.91 8,507.94 6,687.08 4,006.52"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "sales_volume",
+   "label": "Gas volume excluding trading, FY26 (947.73 MMSCM)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 947.73,
+   "unit": "MMSCM",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 11,
+   "quote": "Volume (Excluding. (in 278.89 219.77 947.73 703.60 504.95"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "ebitda_per_unit",
+   "label": "EBITDA per SCM, FY26 (₹8.98 per SCM)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 8.98,
+   "unit": "rupees per SCM",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 11,
+   "quote": "EBITDA per SCM(5) (in ₹ / 11.00 8.43 8.98 9.50 7.93"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "cng_stations",
+   "label": "CNG stations, 30 Jun 2026 (557)",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 557,
+   "unit": "stations",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 3,
+   "quote": "comprised 557 CNG stations, approximately 271,983 PNG consumers (including 270,242 domestic PNG"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "png_connections",
+   "label": "PNG consumers, 30 Jun 2026 (about 271,983)",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 271983,
+   "unit": "consumers",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 3,
+   "quote": "comprised 557 CNG stations, approximately 271,983 PNG consumers (including 270,242 domestic PNG"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "net_debt_to_equity",
+   "label": "Net debt to equity, FY26 (1.52 times)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1.52,
+   "unit": "times",
+   "source_kind": "offer_document",
+   "link": "https://www.torrentgas.com/Users/images/investors/IPO%20Kit/Torrent%20Gas%20Limited%20-%20Draft%20Abridged%20Prospectus.pdf",
+   "page": 11,
+   "quote": "Net Debt to Equity (number of 1.38 1.46 1.52 1.31 1.29"
+  },
+  {
+   "company": "torrent_gas",
+   "measure": "geographical_areas",
+   "label": "Authorised geographical areas of Torrent Gas Limited, 31 Mar 2026 (14)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 14,
+   "unit": "geographical areas",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 20,
+   "quote": "56 Torrent Gas Limited 14"
+  },
+  {
+   "company": "ioagpl",
+   "measure": "revenue",
+   "label": "Revenue from operations, FY26 (₹3,57,256.86 lakh, about ₹3,573 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 357256.86,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+   "page": 35,
+   "quote": "i. Revenue from Operations 25 357,256.86 287,007.24"
+  },
+  {
+   "company": "ioagpl",
+   "measure": "net_profit",
+   "label": "Net profit for the year, FY26 (₹49.10 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 49.1,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+   "page": 6,
+   "quote": "Net profit for the year stood at Rs. 49.10 Crore"
+  },
+  {
+   "company": "ioagpl",
+   "measure": "ebitda",
+   "label": "EBITDA, FY26 (₹361 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 361,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+   "page": 6,
+   "quote": "The Company reported total revenue of Rs. 3,309 Crore and an EBITDA of Rs. 361 Crore"
+  },
+  {
+   "company": "ioagpl",
+   "measure": "sales_volume",
+   "label": "Total sales volume, FY26 (681 MMSCM, of which 512 MMSCM from city gas sales)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 681,
+   "unit": "MMSCM",
+   "source_kind": "annual_report",
+   "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+   "page": 6,
+   "quote": "The total sales volume for the year stood at 681 MMSCM, including 512 MMSCM from CGD sales."
+  },
+  {
+   "company": "ioagpl",
+   "measure": "cng_stations",
+   "label": "CNG stations, FY26 (464)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 464,
+   "unit": "stations",
+   "source_kind": "annual_report",
+   "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+   "page": 7,
+   "quote": "commissioned 39 new CNG stations taking the total number of stations to 464"
+  },
+  {
+   "company": "ioagpl",
+   "measure": "excise_duty_paid",
+   "label": "Excise duty on sale of CNG, FY26 (₹26,307.62 lakh, about ₹263 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 26307.62,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://ioagpl.com/wp-content/uploads/2021/10/AR_FY-2025_26_Final.pdf",
+   "page": 35,
+   "quote": "c Excise duty on sale of Compressed Natural Gas (CNG) 26,307.62 21,601.96"
+  },
+  {
+   "company": "ioagpl",
+   "measure": "geographical_areas",
+   "label": "Authorised geographical areas of Indian Oil-Adani Gas, 31 Mar 2026 (19)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 19,
+   "unit": "geographical areas",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 20,
+   "quote": "38 Indian Oil-Adani Gas Private Limited 19"
+  },
+  {
+   "company": "mngl",
+   "measure": "revenue",
+   "label": "Revenue from operations, FY25 (₹3,59,182.41 lakh, about ₹3,592 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 359182.41,
+   "unit": "rupees lakh",
+   "source_kind": "annual_report",
+   "link": "https://mngl.in/storage/109733/MNGL_AR2025_12.09.2025.pdf",
+   "page": 90,
+   "quote": "Revenue from Operations 21 3,59,182.41 2,99,354.99"
+  },
+  {
+   "company": "mngl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (₹652.53 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 652.53,
+   "unit": "rupees crore",
+   "source_kind": "annual_report",
+   "link": "https://mngl.in/storage/109733/MNGL_AR2025_12.09.2025.pdf",
+   "page": 21,
+   "quote": "Profit After Tax (PAT) 652.53 610.12"
+  },
+  {
+   "company": "mngl",
+   "measure": "cng_stations",
+   "label": "CNG stations, 31 Mar 2025 (298)",
+   "period": "31 Mar 2025",
+   "period_end": "2025-03-31",
+   "value": 298,
+   "unit": "stations",
+   "source_kind": "annual_report",
+   "link": "https://mngl.in/storage/109733/MNGL_AR2025_12.09.2025.pdf",
+   "page": 22,
+   "quote": "to 298 as on March 31, 2025, compared to 246 stations in"
+  },
+  {
+   "company": "mngl",
+   "measure": "geographical_areas",
+   "label": "Authorised geographical areas of Maharashtra Natural Gas, 31 Mar 2026 (6)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 6,
+   "unit": "geographical areas",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 20,
+   "quote": "43 Maharashtra Natural Gas Limited 6"
+  },
+  {
+   "company": "aavantika",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (₹761 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 761,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 678 761 644"
+  },
+  {
+   "company": "aavantika",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (₹80 crore)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 80,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+   "page": 4,
+   "quote": "Profit after tax (PAT) 76 80 69"
+  },
+  {
+   "company": "aavantika",
+   "measure": "sales_volume",
+   "label": "Gas sales volume, FY25 (148.34 MMSCM)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 148.34,
+   "unit": "MMSCM",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+   "page": 2,
+   "quote": "MMSCM in FY21 to 148.34 MMSCM in FY25. In FY25, the company reported 12% growth in volumes from FY24 (FY24: 132.84"
+  },
+  {
+   "company": "aavantika",
+   "measure": "cng_stations",
+   "label": "CNG stations, 31 Dec 2025 (117)",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 117,
+   "unit": "stations",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+   "page": 2,
+   "quote": "2025, the company has 117 CNG stations and over 2 lakh PNG-Domestic connections. The established network supported"
+  },
+  {
+   "company": "aavantika",
+   "measure": "ebitda_margin",
+   "label": "PBILDT margin, FY25 (18.95%)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 18.95,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+   "page": 1,
+   "quote": "they continued to remain satisfactory. PBILDT margins stood at 18.95% in FY25 (FY24: 20.08%) and 17.79% in 9MFY26."
+  },
+  {
+   "company": "aavantika",
+   "measure": "infrastructure_exclusivity",
+   "label": "Infrastructure exclusivity under PNGRB guidelines (25 years from authorisation)",
+   "period": "from authorisation",
+   "period_end": "2026-03-31",
+   "value": 25,
+   "unit": "years",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140335_Aavantika_Gas_Limited.pdf",
+   "page": 2,
+   "quote": "and infrastructure exclusivity of 25 years from the date of authorisation, where other players are not allowed to operate within"
+  },
+  {
+   "company": "gail_gas",
+   "measure": "geographical_areas",
+   "label": "Authorised geographical areas of GAIL Gas, 31 Mar 2026 (16)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 16,
+   "unit": "geographical areas",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 19,
+   "quote": "17 GAIL Gas Limited 16"
+  },
+  {
+   "company": "megha",
+   "measure": "geographical_areas",
+   "label": "Authorised geographical areas of Megha City Gas Distribution, 31 Mar 2026 (22)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 22,
+   "unit": "geographical areas",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 20,
+   "quote": "44 Megha City Gas Distribution Private Limited 22"
+  },
+  {
+   "company": "hazira_lng",
+   "measure": "capacity",
+   "label": "Hazira LNG terminal capacity, 31 Mar 2026 (6.0 MMTPA)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 6.0,
+   "unit": "MMTPA",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 53,
+   "quote": "Hazira Gujarat Hazira LNG Pvt. Ltd. 6.0 2005"
+  },
+  {
+   "company": "hazira_lng",
+   "measure": "utilisation",
+   "label": "Hazira terminal capacity utilisation, FY26 (27.2%)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 27.2,
+   "unit": "percent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 54,
+   "quote": "Hazira 6.0 27.2%"
+  },
+  {
+   "company": "konkan_lng",
+   "measure": "capacity",
+   "label": "Dabhol LNG terminal capacity, 31 Mar 2026 (5.0 MMTPA)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 5.0,
+   "unit": "MMTPA",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 53,
+   "quote": "Dabhol Maharashtra Konkan LNG Ltd. 5.0 2013"
+  },
+  {
+   "company": "konkan_lng",
+   "measure": "utilisation",
+   "label": "Dabhol terminal capacity utilisation, FY26 (34.5%)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 34.5,
+   "unit": "percent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 54,
+   "quote": "Dabhol 5.0 34.5%"
+  },
+  {
+   "company": "indianoil_lng",
+   "measure": "capacity",
+   "label": "Ennore LNG terminal capacity, 31 Mar 2026 (5.0 MMTPA)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 5.0,
+   "unit": "MMTPA",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 53,
+   "quote": "Ennore Tamil Nadu 5.0 2019"
+  },
+  {
+   "company": "indianoil_lng",
+   "measure": "utilisation",
+   "label": "Ennore terminal capacity utilisation, FY26 (25.10%)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 25.1,
+   "unit": "percent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 54,
+   "quote": "Ennore 5.0 25.10%"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "geographical_areas",
+   "label": "City gas geographical areas authorised, 31 Mar 2026 (307)",
+   "period": "31 Mar 2026",
+   "value": 307,
+   "unit": "geographical areas",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "Geographical Areas (GAs) authorized 307"
+  },
+  {
+   "measure": "cng_stations",
+   "label": "CNG stations in India, 31 Mar 2026 (8,916)",
+   "period": "31 Mar 2026",
+   "value": 8916,
+   "unit": "stations",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "CNG stations 8,916"
+  },
+  {
+   "measure": "cng_stations_added",
+   "label": "CNG stations added in FY26 (849)",
+   "period": "FY26",
+   "value": 849,
+   "unit": "stations",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "CNG stations added during FY 849"
+  },
+  {
+   "measure": "domestic_png_connections",
+   "label": "Domestic PNG connections, 31 Mar 2026 (1.69 crore)",
+   "period": "31 Mar 2026",
+   "value": 1.69,
+   "unit": "crore connections",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "Domestic PNG connections 1.69 crore"
+  },
+  {
+   "measure": "png_connections_added",
+   "label": "PNG domestic connections added in FY26 (19.08 lakh)",
+   "period": "FY26",
+   "value": 19.08,
+   "unit": "lakh connections",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "PNG Domestic connections added during FY 19.08 lakh"
+  },
+  {
+   "measure": "cgd_sales",
+   "label": "Total city gas sales, FY26 (17,061 MMSCM)",
+   "period": "FY26",
+   "value": 17061,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "Total CGD gas sales 17,061 MMSCM"
+  },
+  {
+   "measure": "cng_sales",
+   "label": "CNG sales, FY26 (about 10,721 MMSCM)",
+   "period": "FY26",
+   "value": 10721,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "CNG sales ~10,721 MMSCM"
+  },
+  {
+   "measure": "png_industrial_sales",
+   "label": "Industrial piped gas sales, FY26 (about 4,663 MMSCM)",
+   "period": "FY26",
+   "value": 4663,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "PNG-I sales ~4,663 MMSCM"
+  },
+  {
+   "measure": "png_domestic_sales",
+   "label": "Domestic piped gas sales, FY26 (about 1,328 MMSCM)",
+   "period": "FY26",
+   "value": 1328,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "PNG-D sales ~1,328 MMSCM"
+  },
+  {
+   "measure": "png_commercial_sales",
+   "label": "Commercial piped gas sales, FY26 (about 350 MMSCM)",
+   "period": "FY26",
+   "value": 350,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "PNG-C sales ~350 MMSCM"
+  },
+  {
+   "measure": "industrial_png_customers",
+   "label": "Industrial PNG customers, 31 Mar 2026 (21,831)",
+   "period": "31 Mar 2026",
+   "value": 21831,
+   "unit": "customers",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "Industrial PNG customers 21,831"
+  },
+  {
+   "measure": "commercial_png_customers",
+   "label": "Commercial PNG customers, 31 Mar 2026 (49,994)",
+   "period": "31 Mar 2026",
+   "value": 49994,
+   "unit": "customers",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "Commercial PNG customers 49,994"
+  },
+  {
+   "measure": "lng_terminals",
+   "label": "Operational LNG terminals, 31 Mar 2026 (8)",
+   "period": "31 Mar 2026",
+   "value": 8,
+   "unit": "terminals",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 16,
+   "quote": "Operational LNG terminals 8"
+  },
+  {
+   "measure": "regas_capacity",
+   "label": "LNG regasification capacity, 31 Mar 2026 (53.5 MMTPA)",
+   "period": "31 Mar 2026",
+   "value": 53.5,
+   "unit": "MMTPA",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 16,
+   "quote": "Total regasification capacity (MMTPA) 53.5"
+  },
+  {
+   "measure": "lng_imports",
+   "label": "LNG imports, FY26 (34,216 MMSCM, down 4.21%)",
+   "period": "FY26",
+   "value": 34216,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "LNG imports (MMSCM) 34,216 35,720 −4.21%"
+  },
+  {
+   "measure": "gas_production",
+   "label": "Gross natural gas production, FY26 (34,326 MMSCM, down 3.56%)",
+   "period": "FY26",
+   "value": 34326,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "Gross Natural gas production (MMSCM) 34,326 35,594 −3.56%"
+  },
+  {
+   "measure": "gas_consumption",
+   "label": "Natural gas consumption, FY26 (68,542 MMSCM, down 3.89%)",
+   "period": "FY26",
+   "value": 68542,
+   "unit": "MMSCM",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "Natural Gas consumption (MMSCM) 68,542 71,314 −3.89%"
+  },
+  {
+   "measure": "dahej_capacity",
+   "label": "Dahej terminal capacity, 31 Mar 2026 (17.5 MMTPA)",
+   "period": "31 Mar 2026",
+   "value": 17.5,
+   "unit": "MMTPA",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 53,
+   "quote": "Dahej Gujarat Petronet LNG Ltd. 17.5 2004"
+  },
+  {
+   "measure": "dahej_utilisation",
+   "label": "Dahej terminal capacity utilisation, FY26 (91.9%)",
+   "period": "FY26",
+   "value": 91.9,
+   "unit": "percent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 54,
+   "quote": "Dahej 17.5 91.9%"
+  },
+  {
+   "measure": "kochi_utilisation",
+   "label": "Kochi terminal capacity utilisation, FY26 (26.30%)",
+   "period": "FY26",
+   "value": 26.3,
+   "unit": "percent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 54,
+   "quote": "Kochi 5.0 26.30%"
+  },
+  {
+   "measure": "geographical_areas_gujarat_gas",
+   "label": "Authorised geographical areas of Gujarat Gas Limited, 31 Mar 2026 (27)",
+   "period": "31 Mar 2026",
+   "value": 27,
+   "unit": "geographical areas",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 20,
+   "quote": "24 Gujarat Gas Limited 27"
+  },
+  {
+   "measure": "geographical_areas_atgl",
+   "label": "Authorised geographical areas of Adani Total Gas, 31 Mar 2026 (33)",
+   "period": "31 Mar 2026",
+   "value": 33,
+   "unit": "geographical areas",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 19,
+   "quote": "2 Adani Total Gas Limited 33"
+  },
+  {
+   "measure": "geographical_areas_igl",
+   "label": "Authorised geographical areas of Indraprastha Gas, 31 Mar 2026 (10)",
+   "period": "31 Mar 2026",
+   "value": 10,
+   "unit": "geographical areas",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 20,
+   "quote": "39 Indraprastha Gas Limited 10"
+  },
+  {
+   "measure": "geographical_areas_mgl",
+   "label": "Authorised geographical areas of Mahanagar Gas, 31 Mar 2026 (3)",
+   "period": "31 Mar 2026",
+   "value": 3,
+   "unit": "geographical areas",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 20,
+   "quote": "42 Mahanagar Gas Limited 3"
+  },
+  {
+   "measure": "geographical_areas_irm",
+   "label": "Authorised geographical areas of IRM Energy, 31 Mar 2026 (4)",
+   "period": "31 Mar 2026",
+   "value": 4,
+   "unit": "geographical areas",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 20,
+   "quote": "40 IRM Energy Private Limited 4"
+  },
+  {
+   "measure": "cng_station_target_achievement",
+   "label": "Achievement against pro-rata MWP targets, FY26 (DPNG 41%, CNG stations 133%, pipeline 82%)",
+   "period": "FY26",
+   "value": 133,
+   "unit": "percent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "DPNG — 41% | CNG Stations — 133% | Pipeline — 82%"
+  },
+  {
+   "measure": "uft_zone1_tariff",
+   "label": "Unified pipeline tariff, Zone-1, Jan-Mar 2026 (₹54/MMBTU), applied to CNG and domestic piped gas irrespective of distance",
+   "period": "Jan-Mar 2026",
+   "value": 54,
+   "unit": "rupees per MMBTU",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 8,
+   "quote": "revised further with Zone-1 at ₹54/MMBTU and Zone-2 at ₹102.86/MMBTU for January–March 2026."
+  },
+  {
+   "measure": "uft_zone2_tariff",
+   "label": "Unified pipeline tariff, Zone-2, Jan-Mar 2026 (₹102.86/MMBTU)",
+   "period": "Jan-Mar 2026",
+   "value": 102.86,
+   "unit": "rupees per MMBTU",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 8,
+   "quote": "revised further with Zone-1 at ₹54/MMBTU and Zone-2 at ₹102.86/MMBTU for January–March 2026."
+  },
+  {
+   "measure": "uft_cgd_saving",
+   "label": "Estimated cut in city gas transport costs from Zone-1 treatment (about ₹1,000 crore a year)",
+   "period": "2025-26",
+   "value": 1000,
+   "unit": "rupees crore a year",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 8,
+   "quote": "reform estimated to reduce CGD-sector transportation costs by approximately ₹1,000 crore annually,"
+  },
+  {
+   "measure": "cbg_plants",
+   "label": "Functional compressed biogas plants, 31 Mar 2026 (207)",
+   "period": "31 Mar 2026",
+   "value": 207,
+   "unit": "plants",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 17,
+   "quote": "Functional CBG plants 207"
+  },
+  {
+   "measure": "billed_dpng",
+   "label": "Billed domestic PNG connections, 31 Mar 2026 (1.07 crore)",
+   "period": "31 Mar 2026",
+   "value": 1.07,
+   "unit": "crore connections",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "Billed domestic PNG connections 1.07 crore"
+  },
+  {
+   "measure": "billed_ratio",
+   "label": "Billed to connected domestic PNG ratio, 31 Mar 2026 (about 63%)",
+   "period": "31 Mar 2026",
+   "value": 63,
+   "unit": "percent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "Billed / connected DPNG ratio ~63%"
+  },
+  {
+   "measure": "districts",
+   "label": "Districts covered by city gas areas, 31 Mar 2026 (748)",
+   "period": "31 Mar 2026",
+   "value": 748,
+   "unit": "districts",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 15,
+   "quote": "No. of Districts covered 748"
+  },
+  {
+   "measure": "mundra_utilisation",
+   "label": "Mundra terminal capacity utilisation, FY26 (17.40%)",
+   "period": "FY26",
+   "value": 17.4,
+   "unit": "percent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 54,
+   "quote": "Mundra 5.0 17.40%"
+  },
+  {
+   "measure": "dhamra_utilisation",
+   "label": "Dhamra terminal capacity utilisation, FY26 (34.10%)",
+   "period": "FY26",
+   "value": 34.1,
+   "unit": "percent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 54,
+   "quote": "Dhamra 5.0 34.10%"
+  },
+  {
+   "measure": "chhara_utilisation",
+   "label": "Chhara terminal capacity utilisation, FY26 (6.2%)",
+   "period": "FY26",
+   "value": 6.2,
+   "unit": "percent",
+   "source_kind": "regulator_table",
+   "link": "https://www.pngrb.gov.in/pdf/e-publication/20260930_PNGRB_Statistical_Booklet.pdf",
+   "page": 54,
+   "quote": "Chhara 5.0 6.2%"
+  }
+ ]
+}

@@ -17,9 +17,15 @@ MAX_BATCH = 20
 PARSE_ERROR, INVALID_REQUEST, METHOD_NOT_FOUND, INVALID_PARAMS, INTERNAL_ERROR = -32700, -32600, -32601, -32602, -32603
 # Says what the server is and what its results hold, never how to behave (task #719: Claude's connector directory asks that a server's
 # descriptions do not steer the model; the tool descriptions in tools.py follow the same rule, and tests/test_mcp_describe_719.py checks both).
-INSTRUCTIONS = ("Read-only Indian stock market data from FinLit Ventures (company filings and market prices). Every figure in a result comes from "
-                "FinLit's research database; a figure that is missing is returned as null, never estimated. Each result carries source, asOf and a "
-                "disclaimer: it describes the company's financial health from its filings and prices and is not a recommendation.")
+# It names what the data holds in the words a question uses ("latest quarterly results", "revenue", "net profit"): Claude's directory self-test of
+# 14 Dec 2026 still sent "TCS latest quarter" to web search, because a connector's tools are loaded only when its text fits the question.
+INSTRUCTIONS = ("Read-only data on companies listed in India (NSE and BSE) and on Indian mutual funds and ETFs, from FinLit Ventures. It holds each "
+                "company's latest quarterly results (revenue, operating profit, net profit and EPS, with the quarter-end date), its annual profit and loss, "
+                "balance sheet and cash flow, financial ratios, shareholding pattern, share prices and price history, and the results calendar; a stock "
+                "screener, the FinLit Prism score, the market overview, FII and DII flows, IPOs, bulk and block deals, mutual funds and ETFs. Figures are in "
+                "crore rupees and come from FinLit's research database (company filings and market prices); a figure that is missing is returned as null, "
+                "never estimated. Each result carries source, asOf and a disclaimer: it describes the company's financial health from its filings and "
+                "prices and is not a recommendation.")
 
 
 class RpcError(Exception):
