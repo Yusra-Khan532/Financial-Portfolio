@@ -31,9 +31,9 @@ def test_a_message_keeps_its_shape_and_loses_its_values():
 def test_cleaning_stays_fast_on_long_or_crafted_messages():
     import time
     for bad in ("+" * 100_000, "0" * 100_000, "a" * 100_000, "a1" * 50_000, ("x." * 40_000) + "@", "a@" + "b." * 50_000):
-        t = time.perf_counter()
+        t = time.thread_time()          # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
         out = E.clean(bad)
-        assert time.perf_counter() - t < 0.05 and len(out) <= 160, bad[:10]
+        assert time.thread_time() - t < 0.05 and len(out) <= 160, bad[:10]
     assert E.clean("trace 5f3a9c1e and 0xdeadbeef1 but not cafe or 1234") == "trace <id> and <id> but not cafe or #"
 
 
