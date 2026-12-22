@@ -1,0 +1,553 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--trading-chemicals",
+ "path": "/learn/sectors/chemicals/chemicals-petrochemicals/trading-chemicals",
+ "title": "Trading - Chemicals",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed chemical traders earn a thin spread on imported and bulk chemicals, what their latest results, India's chemical imports, debt and valuations show, from FinLit data, DCPC's statistics and the companies' filings.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-chemicals--chemicals-petrochemicals--trading-chemicals.json",
+ "type": "full",
+ "questions": [
+  "What do chemical trading companies do and how do they earn?",
+  "How did Vinyl Chemicals do in Jul–Sep 2026?",
+  "How much of India's VAM and other chemicals is imported?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed chemical traders are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,077</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">71.1</span>% of that, and Vinyl Chemicals reported Jul–Sep 2026 revenue of ₹218.6 Cr, up 43.9%.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,077</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">71.1</span>% of that value and the ten largest <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">96.5</span>%.</span></li><li><b>Thin margins.</b> <span>The median operating margin of the 8 companies worth ₹100 Cr or more is 5.4%; Shiv Texchem, the largest by revenue, turned ₹2,776 Cr of FY26 revenue into ₹78 Cr of net profit attributable to shareholders.</span></li><li><b>The largest trader's quarter.</b> <span>Vinyl Chemicals (India), which mainly trades vinyl acetate monomer (VAM), reported Jul–Sep 2026 revenue of ₹218.6 Cr (+43.9%) and profit of ₹11.4 Cr against ₹2.9 Cr a year earlier, in its results of 26 Oct 2026.</span></li><li><b>Imports.</b> <span>India imported vinyl acetate monomer worth ₹1,598 Cr in FY25, and DCPC's monitored plants made none that year; India's imports of chemicals and petrochemicals (excluding pharmaceuticals and fertilizers) were ₹6,31,898 Cr in FY25 (DCPC).</span></li><li><b>Results not stored.</b> <span>FinLit had not stored the statements of 7 of the companies when this report was built, Vinyl Chemicals among them, so the quarter's sums cover only the 3 companies with five quarters of results.</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">8</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">6</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−25.1</span>%.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 213
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Overview",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed companies buy industrial chemicals in bulk, often imported, and sell them to factories; together they are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,077</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), and two of them describe their trade: Vinyl Chemicals (VAM) and Uniphos Enterprises (a holding company).",
+   "body_html": "<p>A chemical trader does not make the chemicals it sells. It imports them or buys them in bulk from makers and sells them on, in smaller lots and on credit, to the factories that use them: paint, adhesive and textile makers among them, FinLit's Quick view of 11 Dec 2026 states. Its profit depends on the spread between the price it pays and the price it gets, and on how prices move while it holds stock. Most listed chemical traders are small. The makers of commodity, specialty and petrochemicals are covered in the <a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals/commodity-chemicals\">Commodity Chemicals report</a>, the <a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals/specialty-chemicals\">Specialty Chemicals report</a> and the <a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals/petrochemicals\">Petrochemicals report</a>; this report keeps to the traders and does not repeat them.</p><p><b>What the companies trade.</b> FinLit's sources describe the trade of two of the companies. Vinyl Chemicals (India), part of the Parekh group, mainly trades VAM, vinyl acetate monomer, a chemical used in paints, adhesives and textiles. Uniphos Enterprises, also in this group, is mainly a holding company, so its income is mostly not trading income. For the other companies FinLit's sources do not say which chemicals they trade; their place here is the exchanges' classification, which FinLit's table follows. This report does not describe a product a company has not stated.</p><p><b>The value chain.</b> A chemical moves from a maker, in India or abroad, to the trader, and from the trader to the factory that uses it. For an imported chemical the trader pays in dollars, carries the shipment through customs, holds it in tanks or warehouses and delivers it to customers who pay weeks later, the Quick view notes. VAM is the clearest case here: India imported ₹1,598 Cr of it in FY25 and the large and medium plants that the Department of Chemicals and Petrochemicals (DCPC) monitors reported no VAM production in any year from FY18 to FY25, so the trader that brings it in stands between foreign makers and Indian factories.</p><p><b>Shape and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">14</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,077</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">71.1</span>% of that value and the ten largest <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">96.5</span>%. Only <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">8</span> are worth ₹100 Cr or more. By value, <a class=\"kd-lk2\" href=\"/stocks/UNIENTER\">Uniphos Enterprises</a> holds 23.4%, <a class=\"kd-lk2\" href=\"/stocks/VINYLINDIA\">Vinyl Chemicals (India)</a> 18.4% and <a class=\"kd-lk2\" href=\"/stocks/SRD\">Shankar Lal Rampal Dye-Chem</a> 11.0% (prices of 21 Dec 2026). By revenue the order differs: Shiv Texchem's FY26 revenue of ₹2,776 Cr is the largest FinLit holds for any company here, while Uniphos Enterprises' FY26 revenue was ₹32 Cr.</p><p><b>Where it sits.</b> Trading - Chemicals is one of NSE's basic industries inside Chemicals &amp; Petrochemicals. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/chemicals/chemicals-petrochemicals\">Chemicals &amp; Petrochemicals deep report</a> counted its 14 listed companies in FinLit's data of 18 Dec 2026 at 0.3% of the industry's value, the second-smallest of its nine sub-industries; that report covers the industry and this one does not repeat it.</p><p><b>Listed and unlisted.</b> Chemical trading also runs through many unlisted distributors and importers. FinLit holds no official count of them, and found no unlisted trader with figures on a source this report may use, so sums, shares of value and medians here cover the listed companies only. FinLit's Quick view of 11 Dec 2026 also listed Veritas (India), a chemical and polymer trader with Jul–Sep 2026 revenue of ₹712 Cr (−29.2%) and a loss of ₹5 Cr; FinLit's classification table does not place it in this sub-industry, so it is in no figure of this report.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">14</span></td><td>21 Dec 2026</td><td>FinLit's classification table (NSE basic industry)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,077</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Listed companies only</td></tr><tr><td>Share of the five largest</td><td><span class=\"lv\" data-lv=\"a:top5_share_pct:1\">71.1</span>%</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Concentration of value</td></tr><tr><td>Vinyl Chemicals' revenue</td><td>₹218.6 Cr</td><td>Jul–Sep 2026</td><td>+43.9% on a year earlier (company results)</td></tr><tr><td>Vinyl Chemicals' profit</td><td>₹11.4 Cr</td><td>Jul–Sep 2026</td><td>₹2.9 Cr a year earlier</td></tr><tr><td>India's VAM imports</td><td>₹1,598 Cr</td><td>FY25</td><td>DCPC, Statistics at a Glance 2025</td></tr><tr><td>India's chemical and petrochemical imports</td><td>₹6,31,898 Cr</td><td>FY25</td><td>Excluding pharmaceuticals and fertilizers (DCPC)</td></tr><tr><td>Median operating margin</td><td>5.4%</td><td>21 Dec 2026</td><td>The 8 companies worth ₹100 Cr or more</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 565
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India imported chemicals and petrochemicals worth ₹6,31,898 Cr in FY25, up from ₹3,17,855 Cr in FY18 (DCPC); VAM, the chemical Vinyl Chemicals trades, was ₹1,598 Cr of it.",
+   "body_html": "<p>A trader's demand is its customers' demand. The Quick view names paints, adhesives and textiles as the users of VAM and of similar chemicals, and factory output as the measure to follow. FinLit holds no official series of chemical trading itself; the closest dated official figures are DCPC's import and production tables and the index of industrial production, in DCPC's Chemical and Petrochemical Statistics at a Glance 2025.</p><p><b>Imports.</b> India's imports of chemicals and petrochemicals, excluding pharmaceutical products and fertilizers, rose from ₹3,17,855 Cr in FY18 to ₹6,31,898 Cr in FY25, DCPC reports, and were 10.36% of India's total imports in FY25, against 10.59% in FY18. Net imports, imports less exports, rose from ₹98,574 Cr to ₹2,39,127 Cr over the same years. Exports were ₹3,92,770 Cr in FY25. Imported chemicals are what an importing trader sells, so these are the size of the pool the traders draw from, not their sales.</p><p><b>The chemicals imported most.</b> Among chemicals, methanol was the largest import in FY25 at ₹7,755 Cr and acetic acid next at ₹4,034 Cr, DCPC's table of products imported for more than ₹1,000 Cr shows. Vinyl acetate monomer, counted by DCPC among petrochemicals, was ₹1,598 Cr, and its net imports ₹1,497 Cr. FinLit's sources do not say which of these chemicals the listed traders other than Vinyl Chemicals handle.</p><p><b>Factory demand.</b> Production of chemicals and chemical products, on the index of industrial production, rose 6.9% in FY23, fell 1.5% in FY24 and rose 1.5% in FY25 (DCPC, from MoSPI). Consumer durables output rose 21.4% in October 2026 (MoSPI), and India's goods exports reached $49.47 billion in October 2026, the Quick view records. These describe the factories that buy from traders; FinLit's data does not link them to any company's sales.</p><p><b>Market size and the listed share.</b> No official source in FinLit's data gives the size of India's chemical trading market or the listed traders' share of it. Shiv Texchem's FY26 revenue of ₹2,776 Cr, the largest here, is small beside ₹6,31,898 Cr of imports, but the two are not on the same footing: imports are valued at the border, a trader's revenue at its selling price, and much trade does not pass through listed companies.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>India's chemical trade and output: official figures (DCPC, Statistics at a Glance 2025)</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>Note</th></tr></thead><tbody><tr><td>Imports of chemicals and petrochemicals</td><td>₹6,31,898 Cr</td><td>FY25</td><td>₹3,17,855 Cr in FY18; excluding pharmaceuticals and fertilizers</td></tr><tr><td>Share of India's total imports</td><td>10.36%</td><td>FY25</td><td>10.59% in FY18</td></tr><tr><td>Exports of chemicals and petrochemicals</td><td>₹3,92,770 Cr</td><td>FY25</td><td>Excluding pharmaceuticals and fertilizers</td></tr><tr><td>Net imports</td><td>₹2,39,127 Cr</td><td>FY25</td><td>₹98,574 Cr in FY18</td></tr><tr><td>Methanol imports</td><td>₹7,755 Cr</td><td>FY25</td><td>The largest chemical import</td></tr><tr><td>Acetic acid imports</td><td>₹4,034 Cr</td><td>FY25</td><td>Chemical</td></tr><tr><td>Vinyl acetate monomer imports</td><td>₹1,598 Cr</td><td>FY25</td><td>Net imports ₹1,497 Cr</td></tr><tr><td>Chemicals output growth (IIP)</td><td>1.5%</td><td>FY25</td><td>−1.5% in FY24, 6.9% in FY23 (MoSPI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 365
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A chemical trader earns a thin spread: Shiv Texchem turned ₹2,776 Cr of FY26 revenue into ₹136 Cr of operating profit, a 4.9% margin, and ₹78 Cr of net profit; the 8 companies worth ₹100 Cr or more have a median operating margin of 5.4%.",
+   "body_html": "<p>A trader's revenue is the value of the chemicals it sells, so revenue is large against profit. What it keeps is the spread between its buying and selling prices, less the cost of storing, moving and financing the stock. The Quick view lists the four things that decide it: the spread, the price moves on stock held, the rupee, since imports are priced in dollars, and credit, since factories pay weeks after delivery. A rise in prices while stock is held lifts profit and a fall cuts it.</p><p><b>A worked example: Shiv Texchem, FY26.</b> FinLit holds Shiv Texchem's yearly results. Its revenue from operations, the sales of its main business, was ₹2,776 Cr in FY26, against ₹2,202 Cr in FY25, ₹1,537 Cr in FY24 and ₹1,119 Cr in FY23. Operating profit (EBITDA: before interest, depreciation, other income and tax) was ₹136 Cr, a margin of 4.9%, against ₹86 Cr and 3.9% in FY25. Net profit attributable to shareholders was ₹78 Cr, against ₹48 Cr. So about ₹5 of every ₹100 of sales was left as operating profit and less than ₹3 as net profit, which is the shape of a trading business.</p><p><b>Other examples.</b> Bhavik Enterprises' FY26 revenue was ₹628 Cr with operating profit of ₹17 Cr, a 2.7% margin, and net profit of ₹14 Cr. Dhariwalcorp's FY26 revenue was ₹236 Cr, its operating profit ₹6 Cr (2.6%) and its net profit ₹9 Cr. Evexia Lifecare ran at an operating margin of 1.7% in Apr–Jun 2026 on revenue of ₹31 Cr. Vinyl Chemicals' Jul–Sep 2026 profit of ₹11.4 Cr on revenue of ₹218.6 Cr, from its own results, is in the same range.</p><p><b>The holding company.</b> Uniphos Enterprises does not fit the model. Its revenue in FinLit's stored results was ₹25.2 Cr in Jul–Sep 2026 and ₹0.2 Cr in Apr–Jun 2026, with operating losses every quarter; its yearly net profit was ₹55 Cr in FY22, ₹39 Cr in FY23 and FY24, ₹0 Cr in FY25 and ₹21 Cr in FY26. The stored results show its other income at the same figure as its revenue in Jul–Sep 2026, and its total income at ₹25.2 Cr too, so the lines do not add up as they do for the others; the data does not say why, and this report does not guess.</p><p><b>Unit economics.</b> FinLit does not hold tonnes sold, price per tonne or spread per tonne from the companies' filings, so revenue or profit per unit is not worked out here.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 410
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 3 companies with five quarters of results reported Jul–Sep 2026 revenue of ₹30 Cr, up 8.8% on a year earlier, and net profit of ₹20 Cr, up 9.0%; Uniphos Enterprises made ₹25 Cr and ₹22 Cr of it.",
+   "body_html": "<p>Only three of the <span class=\"lv\" data-lv=\"a:companies:0\">14</span> companies have all five quarters to Jul–Sep 2026 in FinLit's stored results: Uniphos Enterprises, Laffans Petrochemicals and Chd Chemicals. Together they reported revenue of ₹30 Cr in Jul–Sep 2026, up 8.8% on a year earlier, and net profit attributable to shareholders of ₹20 Cr, up 9.0%. On Apr–Jun 2026 the rises were 924.1% and 454.1%, because Uniphos Enterprises' revenue swings between quarters. Uniphos made most of the total, so the sums read as its quarter and say little about trading.</p><p><b>Who grew and who fell.</b> Of the 3, net profit grew at none on a year earlier, fell at 1 and was a loss at 1. Uniphos Enterprises' revenue rose 3.1% and its net profit fell 4.1%. Laffans Petrochemicals' revenue rose 52.8% to ₹2.7 Cr, but it made a net loss of ₹1.9 Cr as its other income was negative. Chd Chemicals' revenue rose 58.4% to ₹1.8 Cr and it moved from a small loss to a net profit of ₹0.2 Cr.</p><p><b>The companies outside the sums.</b> Evexia Lifecare's latest quarter in FinLit's data is Apr–Jun 2026: revenue of ₹30.9 Cr, up 39.8% on a year earlier and down 16.0% on Jan–Mar, and net profit of ₹0.4 Cr, down 34.9%. Bhavik Enterprises, Shiv Texchem and Dhariwalcorp have yearly results but no recent quarters in FinLit's data. The 7 companies whose results were not stored are left out of every sum; they are named in the method.</p><p><b>What the largest trader reported.</b> Vinyl Chemicals (India), whose statements FinLit had not stored, reported on 26 Oct 2026 Jul–Sep 2026 revenue of ₹218.6 Cr, up 43.9%, and profit of ₹11.4 Cr against ₹2.9 Cr, up 296%. It gave no numeric guidance with its results, the Quick view records. Its figures are as the company reported them and are not in the sums.</p><p><b>Seasonality.</b> The 3 companies' combined revenue was ₹27 Cr, ₹2 Cr, ₹30 Cr, ₹3 Cr and ₹30 Cr over the five quarters: it follows Uniphos Enterprises' income, which comes in Jul–Sep and Jan–Mar. That is one company's pattern, not a trading season, and five quarters are too few to call one.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 results, the 3 companies with five quarters (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Profit YoY</th><th class=\"kd-r\">Op. margin %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/UNIENTER\">Uniphos Enterprises</a></td><td class=\"kd-r\">25</td><td class=\"kd-r\"><span class=\"kd-up\">+3.1%</span></td><td class=\"kd-r\">22</td><td class=\"kd-r\"><span class=\"kd-dn\">−4.1%</span></td><td class=\"kd-r\">−11.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/524522\">Laffans Petrochemicals</a></td><td class=\"kd-r\">3</td><td class=\"kd-r\"><span class=\"kd-up\">+52.8%</span></td><td class=\"kd-r\">−2</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−18.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539800\">Chd Chemicals</a></td><td class=\"kd-r\">2</td><td class=\"kd-r\"><span class=\"kd-up\">+58.4%</span></td><td class=\"kd-r\">0</td><td class=\"kd-r\">–</td><td class=\"kd-r\">12.3%</td></tr><tr><td><b>Total, the 3 companies</b></td><td class=\"kd-r\"><b>30</b></td><td class=\"kd-r\"><span class=\"kd-up\">+8.8%</span></td><td class=\"kd-r\"><b>20</b></td><td class=\"kd-r\"><span class=\"kd-up\">+9.0%</span></td><td class=\"kd-r\">−10.4%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 3 companies' combined results by quarter (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Op. margin %</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">27</td><td class=\"kd-r\">19</td><td class=\"kd-r\">−6.2%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">2</td><td class=\"kd-r\">0</td><td class=\"kd-r\">−66.7%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">30</td><td class=\"kd-r\">−4</td><td class=\"kd-r\">−5.8%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">3</td><td class=\"kd-r\">4</td><td class=\"kd-r\">−69.0%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">30</td><td class=\"kd-r\">20</td><td class=\"kd-r\">−10.4%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 355
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Uniphos Enterprises is the largest by value at ₹719 Cr (prices of 21 Dec 2026); Shiv Texchem has the largest revenue, ₹2,776 Cr in FY26, and an ROE of 24.5% with debt of 1.23 times its equity.",
+   "body_html": "<p>The table sets all <span class=\"lv\" data-lv=\"a:companies:0\">14</span> companies side by side, by market value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). P/E is on one basis: market value over the last four quarters' net profit attributable to shareholders; only Uniphos Enterprises, Evexia Lifecare and Laffans Petrochemicals have four quarters of results with a profit here. ROE, ROCE, operating margin and debt to equity are FinLit's trailing figures.</p><p><b>The traders with yearly results.</b> <a class=\"kd-lk2\" href=\"/stocks/544272\">Shiv Texchem</a> has an ROE of 24.5%, an ROCE of 34.3% and an operating margin of 5.4%, with debt of 1.23 times its equity. <a class=\"kd-lk2\" href=\"/stocks/544551\">Bhavik Enterprises</a> has an ROE of 8.2% and no debt. <a class=\"kd-lk2\" href=\"/stocks/DHARIWAL\">Dhariwalcorp</a> has an ROE of 14.0% and debt of 0.12 times equity. <a class=\"kd-lk2\" href=\"/stocks/524444\">Evexia Lifecare</a> earns an ROE of 0.4% on an operating margin of 2.0%.</p><p><b>The holding company.</b> <a class=\"kd-lk2\" href=\"/stocks/UNIENTER\">Uniphos Enterprises</a> has an ROE of 0.8% and a trailing operating margin of 37.4%, a figure that reflects its holding income rather than trading. It has no debt.</p><p><b>The companies with results not stored.</b> FinLit's trailing ratios still show <a class=\"kd-lk2\" href=\"/stocks/VINYLINDIA\">Vinyl Chemicals (India)</a> with an ROE of 20.1% and an ROCE of 26.9% and no debt, <a class=\"kd-lk2\" href=\"/stocks/SRD\">Shankar Lal Rampal Dye-Chem</a> with an ROE of 16.6%, and <a class=\"kd-lk2\" href=\"/stocks/542012\">A-1</a> with an ROE of 17.9% and debt of 0.80 times equity. <a class=\"kd-lk2\" href=\"/stocks/544772\">Aureate Tradde</a>'s debt is 1.85 times its equity, the highest in the group.</p><p><b>Share of revenue.</b> Shiv Texchem's revenue rose from ₹1,119 Cr in FY23 to ₹2,776 Cr in FY26, and Bhavik Enterprises' from ₹491 Cr to ₹628 Cr. FinLit's data does not give the market's size, so these are each company's own growth, not shares of a market.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>All companies by market value (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/UNIENTER\">Uniphos Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UNIENTER:market_cap:0g\">719</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UNIENTER:pe_ttm:1\">37.2</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UNIENTER:pb:2\">0.31</span>×</td><td class=\"kd-r\">0.8%</td><td class=\"kd-r\">0.8%</td><td class=\"kd-r\">37.4%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UNIENTER:return_1y:1s\">−24.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VINYLINDIA\">Vinyl Chemicals (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VINYLINDIA:market_cap:0g\">567</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VINYLINDIA:pb:2\">4.40</span>×</td><td class=\"kd-r\">20.1%</td><td class=\"kd-r\">26.9%</td><td class=\"kd-r\">5.4%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VINYLINDIA:return_1y:1s\">+35.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SRD\">Shankar Lal Rampal Dye-Chem</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SRD:market_cap:0g\">338</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SRD:pb:2\">2.23</span>×</td><td class=\"kd-r\">16.6%</td><td class=\"kd-r\">22.6%</td><td class=\"kd-r\">5.9%</td><td class=\"kd-r\">0.18</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SRD:return_1y:1s\">−21.4</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544551\">Bhavik Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544551:market_cap:0g\">289</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544551:pb:2\">1.74</span>×</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">11.3%</td><td class=\"kd-r\">8.7%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544551:return_1y:1\">0.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/524444\">Evexia Lifecare</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524444:market_cap:0g\">275</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524444:pe_ttm:1\">151.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524444:pb:2\">0.63</span>×</td><td class=\"kd-r\">0.4%</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\">2.0%</td><td class=\"kd-r\">0.01</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524444:return_1y:1s\">−25.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544272\">Shiv Texchem</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544272:market_cap:0g\">244</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544272:pb:2\">0.73</span>×</td><td class=\"kd-r\">24.5%</td><td class=\"kd-r\">34.3%</td><td class=\"kd-r\">5.4%</td><td class=\"kd-r\">1.23</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544272:return_1y:1s\">−32.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/542012\">A-1</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:542012:market_cap:0g\">216</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:542012:pb:2\">3.85</span>×</td><td class=\"kd-r\">17.9%</td><td class=\"kd-r\">28.6%</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\">0.80</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:542012:return_1y:1s\">−89.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DHARIWAL\">Dhariwalcorp</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DHARIWAL:market_cap:0g\">165</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DHARIWAL:pb:2\">2.70</span>×</td><td class=\"kd-r\">14.0%</td><td class=\"kd-r\">20.0%</td><td class=\"kd-r\">4.8%</td><td class=\"kd-r\">0.12</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DHARIWAL:return_1y:1s\">−51.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MYSORPETRO\">Mysore Petro Chemicals</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MYSORPETRO:market_cap:0g\">77</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MYSORPETRO:pb:2\">0.32</span>×</td><td class=\"kd-r\">8.1%</td><td class=\"kd-r\">1.1%</td><td class=\"kd-r\">4.5%</td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544772\">Aureate Tradde</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544772:market_cap:0g\">77</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544772:pb:2\">4.24</span>×</td><td class=\"kd-r\">28.9%</td><td class=\"kd-r\">44.8%</td><td class=\"kd-r\">5.5%</td><td class=\"kd-r\">1.85</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539939\">Yash Chemex</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539939:market_cap:0g\">71</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539939:pb:2\">1.80</span>×</td><td class=\"kd-r\">5.4%</td><td class=\"kd-r\">7.6%</td><td class=\"kd-r\">3.7%</td><td class=\"kd-r\">0.40</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539939:return_1y:1s\">−21.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/524522\">Laffans Petrochemicals</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524522:market_cap:0g\">20</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524522:pe_ttm:1\">14.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524522:pb:2\">0.30</span>×</td><td class=\"kd-r\">2.0%</td><td class=\"kd-r\">1.7%</td><td class=\"kd-r\">11.1%</td><td class=\"kd-r\">0.02</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524522:return_1y:1s\">−19.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544324\">Citichem India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544324:market_cap:0g\">10</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544324:pb:2\">0.51</span>×</td><td class=\"kd-r\">3.7%</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">16.8%</td><td class=\"kd-r\">0.27</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544324:return_1y:1s\">−44.4</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539800\">Chd Chemicals</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539800:market_cap:0g\">8</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539800:pb:2\">0.62</span>×</td><td class=\"kd-r\">−0.1%</td><td class=\"kd-r\">1.0%</td><td class=\"kd-r\">2.7%</td><td class=\"kd-r\">0.36</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539800:return_1y:1s\">+42.3</span>%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 267
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Shiv Texchem's operating margin rose from 3.9% in FY25 to 4.9% in FY26 and Bhavik Enterprises' was 2.7%; Evexia Lifecare's quarterly margin ran between 0.4% and 4.9% over the five quarters to Apr–Jun 2026.",
+   "body_html": "<p>Operating margin is operating profit (before interest, depreciation, other income and tax) as a share of revenue. In a trading business it is small, because revenue includes the full cost of the chemicals sold. Among the 8 companies worth ₹100 Cr or more the median operating margin is 5.4%, on FinLit's trailing figures.</p><p><b>The quarters.</b> Evexia Lifecare's margin was 4.9% in Apr–Jun 2025, 0.4% in Jul–Sep 2025, 1.0% in Oct–Dec 2025, 3.0% in Jan–Mar 2026 and 1.7% in Apr–Jun 2026; its net profit stayed between ₹0.3 Cr and ₹0.8 Cr. Chd Chemicals' margin moved from small negatives to 12.3% in Jul–Sep 2026 on revenue of ₹1.8 Cr. Laffans Petrochemicals made operating losses in all five quarters, with margins from −60.7% to −18.8%, and its net result swung with its other income, from a loss of ₹4.3 Cr to a profit of ₹5.0 Cr.</p><p><b>Five years.</b> Shiv Texchem's revenue grew each year from ₹1,119 Cr in FY23 to ₹2,776 Cr in FY26, and its net profit from ₹16 Cr to ₹78 Cr; its operating margin, held for two years, rose from 3.9% to 4.9%. Bhavik Enterprises' revenue went from ₹491 Cr to ₹628 Cr over the same years, while its net profit fell from ₹16 Cr in FY23 to ₹6 Cr in FY25 and rose to ₹14 Cr in FY26. Evexia Lifecare's yearly margin stayed between 0.8% and 3.7% from FY22 to FY26.</p><p><b>Cycles.</b> FinLit's data holds no full downturn for these traders. The one swing on record is Bhavik Enterprises' profit falling from ₹16 Cr in FY23 to ₹8 Cr in FY24 and ₹6 Cr in FY25 while its revenue rose; the data does not say why. Laffans Petrochemicals' revenue fell from ₹22 Cr in FY22 to ₹5 Cr in FY26, a four-year rate of −31.1%.</p><p><b>Inputs and pricing power.</b> A trader's input is the chemical it buys, so its cost moves with chemical prices and the rupee. FinLit holds no official price series for VAM or other traded chemicals. The rupee was ₹83.00 to the dollar in March 2024 and ₹86.64 in March 2025 (DCPC), so a dollar of imports cost more rupees. Margins in FinLit's data stayed in a narrow band: Shiv Texchem's between 3.9% and 4.9%, Bhavik's 2.7% in FY26, which suggests the traders pass most cost changes on rather than set prices, though FinLit's data cannot show the mechanism.</p><p><b>Entry barriers.</b> A trader needs no plant, so the barriers are working capital, import access and customers. Shiv Texchem's debt of 1.23 times its equity and Aureate Tradde's 1.85 times show the borrowing that holding stock and giving credit can take; Bhavik Enterprises has no debt. FinLit's sources give no licence count for chemical traders.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by quarter (%)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/524444\">Evexia Lifecare</a> (Apr–Jun 2025 to Apr–Jun 2026)</td><td class=\"kd-r\">4.9%</td><td class=\"kd-r\">0.4%</td><td class=\"kd-r\">1.0%</td><td class=\"kd-r\">3.0%</td><td class=\"kd-r\">1.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539800\">Chd Chemicals</a></td><td class=\"kd-r\">0.0%</td><td class=\"kd-r\">−7.6%</td><td class=\"kd-r\">−3.9%</td><td class=\"kd-r\">−5.6%</td><td class=\"kd-r\">12.3%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>By year: the traders with yearly results (₹ Cr)</caption><thead><tr><th>Company and year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Shiv Texchem, FY23</td><td class=\"kd-r\">1,119</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">16</td></tr><tr><td>Shiv Texchem, FY24</td><td class=\"kd-r\">1,537</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">30</td></tr><tr><td>Shiv Texchem, FY25</td><td class=\"kd-r\">2,202</td><td class=\"kd-r\">86</td><td class=\"kd-r\">3.9%</td><td class=\"kd-r\">48</td></tr><tr><td>Shiv Texchem, FY26</td><td class=\"kd-r\">2,776</td><td class=\"kd-r\">136</td><td class=\"kd-r\">4.9%</td><td class=\"kd-r\">78</td></tr><tr><td>Bhavik Enterprises, FY23</td><td class=\"kd-r\">491</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">16</td></tr><tr><td>Bhavik Enterprises, FY24</td><td class=\"kd-r\">500</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">8</td></tr><tr><td>Bhavik Enterprises, FY25</td><td class=\"kd-r\">531</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">6</td></tr><tr><td>Bhavik Enterprises, FY26</td><td class=\"kd-r\">628</td><td class=\"kd-r\">17</td><td class=\"kd-r\">2.7%</td><td class=\"kd-r\">14</td></tr><tr><td>Dhariwalcorp, FY26</td><td class=\"kd-r\">236</td><td class=\"kd-r\">6</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\">9</td></tr><tr><td>Evexia Lifecare, FY22</td><td class=\"kd-r\">76</td><td class=\"kd-r\">2</td><td class=\"kd-r\">3.2%</td><td class=\"kd-r\">1</td></tr><tr><td>Evexia Lifecare, FY23</td><td class=\"kd-r\">70</td><td class=\"kd-r\">1</td><td class=\"kd-r\">0.8%</td><td class=\"kd-r\">1</td></tr><tr><td>Evexia Lifecare, FY24</td><td class=\"kd-r\">56</td><td class=\"kd-r\">2</td><td class=\"kd-r\">3.5%</td><td class=\"kd-r\">1</td></tr><tr><td>Evexia Lifecare, FY25</td><td class=\"kd-r\">110</td><td class=\"kd-r\">4</td><td class=\"kd-r\">3.7%</td><td class=\"kd-r\">1</td></tr><tr><td>Evexia Lifecare, FY26</td><td class=\"kd-r\">110</td><td class=\"kd-r\">3</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\">2</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 448
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median debt to equity of the 8 companies worth ₹100 Cr or more is 0.1; Aureate Tradde's debt is 1.85 times its equity and Shiv Texchem's 1.23 times, while Uniphos Enterprises, Vinyl Chemicals and Bhavik Enterprises have none.",
+   "body_html": "<p>A trader's balance sheet is mostly stock and money owed by customers, paid for by its own capital, supplier credit and borrowing. Debt matters because it funds that working capital. Among the 8 companies worth ₹100 Cr or more the median debt to equity is 0.1, the median ROE 15.3% and the median ROCE 21.3%. <a class=\"kd-lk2\" href=\"/stocks/544272\">Shiv Texchem</a> carries debt of 1.23 times its equity and <a class=\"kd-lk2\" href=\"/stocks/542012\">A-1</a> 0.80; <a class=\"kd-lk2\" href=\"/stocks/UNIENTER\">Uniphos Enterprises</a>, <a class=\"kd-lk2\" href=\"/stocks/VINYLINDIA\">Vinyl Chemicals (India)</a>, <a class=\"kd-lk2\" href=\"/stocks/544551\">Bhavik Enterprises</a> and <a class=\"kd-lk2\" href=\"/stocks/524444\">Evexia Lifecare</a> have little or none. Below ₹100 Cr, <a class=\"kd-lk2\" href=\"/stocks/544772\">Aureate Tradde</a> has the highest debt in the group, 1.85 times its equity.</p><p><b>Working capital and cash.</b> FinLit's results data does not yet hold the companies' cash-flow statements or their stock and receivable days, so how much of each trader's profit turns into cash is not measured here. The Quick view's point stands as a description: factories pay weeks after delivery, so a trader that grows its sales needs more working capital, and Shiv Texchem's revenue rose from ₹2,202 Cr in FY25 to ₹2,776 Cr in FY26 while its debt stood at 1.23 times equity.</p><p><b>Capital spending.</b> A trader needs little plant. FinLit's data holds no capital spending figures from the companies' cash-flow statements, and FinLit's sources name no expansion plan for any of them.</p><p><b>The industry's KPIs.</b> A chemical company is judged by the chemicals family's measures, volumes, realisation, capacity utilisation and subsidy receivables, and a trader by the four the Quick view names: spread, inventory, currency and receivables. FinLit's KPI registry does not read them from the companies' filings for this sub-industry yet, so the table says where FinLit stands on each.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns, companies worth ₹100 Cr or more</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/UNIENTER\">Uniphos Enterprises</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">0.8%</td><td class=\"kd-r\">0.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UNIENTER:dividend_yield:2\">3.39</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VINYLINDIA\">Vinyl Chemicals (India)</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">20.1%</td><td class=\"kd-r\">26.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VINYLINDIA:dividend_yield:2\">2.26</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SRD\">Shankar Lal Rampal Dye-Chem</a></td><td class=\"kd-r\">0.18</td><td class=\"kd-r\">16.6%</td><td class=\"kd-r\">22.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SRD:dividend_yield:2\">0.10</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544551\">Bhavik Enterprises</a></td><td class=\"kd-r\">0.00</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">11.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544551:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/524444\">Evexia Lifecare</a></td><td class=\"kd-r\">0.01</td><td class=\"kd-r\">0.4%</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:524444:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544272\">Shiv Texchem</a></td><td class=\"kd-r\">1.23</td><td class=\"kd-r\">24.5%</td><td class=\"kd-r\">34.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544272:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/542012\">A-1</a></td><td class=\"kd-r\">0.80</td><td class=\"kd-r\">17.9%</td><td class=\"kd-r\">28.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:542012:dividend_yield:2\">1.07</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DHARIWAL\">Dhariwalcorp</a></td><td class=\"kd-r\">0.12</td><td class=\"kd-r\">14.0%</td><td class=\"kd-r\">20.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:DHARIWAL:dividend_yield:2\">0.00</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Named by</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Volumes (tonnes sold)</td><td>Chemicals family</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Chemicals yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Realisation (price per tonne)</td><td>Chemicals family</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Chemicals yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Capacity utilisation</td><td>Chemicals family</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Chemicals yet (the registry's task, UPGRADE-PLAN layer L1a); a trader has no plant, so the measure is its storage, which no filing in FinLit's data gives</td></tr><tr><td>Subsidy receivables</td><td>Chemicals family</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Chemicals yet (the registry's task, UPGRADE-PLAN layer L1a); FinLit's sources name no subsidy paid to chemical traders</td></tr><tr><td>Spread (buying against selling price)</td><td>FinLit's Quick view of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Chemicals yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Inventory (stock held)</td><td>FinLit's Quick view of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Chemicals yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Currency (import cost in rupees)</td><td>FinLit's Quick view of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Chemicals yet (the registry's task, UPGRADE-PLAN layer L1a); the rupee was ₹86.64 to the dollar in March 2025 (DCPC)</td></tr><tr><td>Receivables (customer credit)</td><td>FinLit's Quick view of 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Trading - Chemicals yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 270
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Chemical prices, factory demand, duties and the rupee drive this group: Vinyl Chemicals' Jul–Sep 2026 profit rose to ₹11.4 Cr from ₹2.9 Cr as revenue rose 43.9%, and the rupee moved from ₹83.00 to ₹86.64 a dollar over FY25.",
+   "body_html": "<h3>Chemical prices and stock held</h3><p>A trader holds stock between buying and selling, so a price rise in that time adds to profit and a fall takes from it, the Quick view explains. Vinyl Chemicals' quarter shows how much this can move a thin margin: its revenue rose 43.9% to ₹218.6 Cr in Jul–Sep 2026 and its profit to ₹11.4 Cr from ₹2.9 Cr, up 296%. The company's results do not split that rise between volume, price and stock gains, and FinLit holds no VAM price series, so this report does not say which did the work.</p><h3>Import dependence</h3><p>Where Indian plants make little of a chemical, imports and the traders that handle them fill the gap. DCPC's monitored large and medium plants had 30.0 thousand tonnes of installed VAM capacity in FY24 and reported no VAM production in any year from FY18 to FY25; India imported ₹1,598 Cr of it in FY25, and its net imports were ₹1,497 Cr, close to the import figure, so India sold little VAM abroad. Across chemicals and petrochemicals, excluding pharmaceuticals and fertilizers, imports doubled from ₹3,17,855 Cr in FY18 to ₹6,31,898 Cr in FY25. A trader that imports is exposed to that flow, both its size and its price.</p><h3>Factory demand</h3><p>The traders' customers are factories: the Quick view names paint and adhesive makers for VAM. Chemicals output on the index of industrial production rose 6.9% in FY23, fell 1.5% in FY24 and rose 1.5% in FY25, and consumer durables output rose 21.4% in October 2026 (MoSPI). Goods exports reached a record $49.47 billion in October 2026. FinLit's data does not tie these to any trader's volumes, which the companies do not report in FinLit's sources. India also exported ₹3,92,770 Cr of chemicals and petrochemicals in FY25, so the same factories that buy imported inputs sell part of their output abroad.</p><h3>Duties and the rupee</h3><p>Import duties and anti-dumping duties set what an imported chemical costs when it lands, and the rupee sets what a dollar price costs in rupees, the Quick view notes. The rupee was ₹83.00 to the dollar in March 2024 and ₹86.64 in March 2025, DCPC's table shows, so the same dollar cargo cost more rupees. Whether a trader passes that on depends on its customers; FinLit's figures show margins in a narrow band, Shiv Texchem's between 3.9% and 4.9% in FY25 and FY26. Trading itself changes little in technology: the change in FinLit's sources is in who supplies, as imports grow faster than exports.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 416
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Import duties, anti-dumping duties, quality control orders and GST rates shape this group; DCPC's Statistics at a Glance 2025 records ₹6,31,898 Cr of chemical and petrochemical imports in FY25.",
+   "body_html": "<p>The rules that touch a chemical trader are the ones on imports and on the chemicals themselves. The Quick view lists four: the chemical industry policy of the Department of Chemicals and Petrochemicals (DCPC), import and anti-dumping duties set through the Ministry of Commerce and the Ministry of Finance, quality control orders of the Bureau of Indian Standards (BIS), and GST rates. FinLit's sources give no rate or date in force for any of them that applies to the chemicals these companies trade, and this report adds none.</p><p><b>What each does.</b> An anti-dumping duty raises the landed cost of a chemical from a named country; a quality control order requires a BIS standard mark before a chemical can be sold, which an importer must meet for each shipment; GST is charged on each sale along the chain and is set off against the tax paid on purchases. Each changes a trader's cost or paperwork rather than its model.</p><p><b>Data.</b> DCPC publishes production, capacity, imports and exports of major chemicals in its Chemical and Petrochemical Statistics at a Glance; the 2025 edition gives figures to FY25. The Ministry of Commerce releases India's trade each month, around the middle of the next month, and the Union Budget on 1 Feb 2027 will set customs duties for the year.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Chemical industry policy (DCPC)</td><td>Named in FinLit's Quick view of 11 Dec 2026</td><td>All chemical companies</td></tr><tr><td>Import and anti-dumping duties (Ministry of Commerce)</td><td>Named in FinLit's Quick view of 11 Dec 2026</td><td>Importing traders</td></tr><tr><td>Quality control orders (BIS)</td><td>Named in FinLit's Quick view of 11 Dec 2026</td><td>Importers and sellers of covered chemicals</td></tr><tr><td>GST rates</td><td>Named in FinLit's Quick view of 11 Dec 2026</td><td>Every sale in the chain</td></tr><tr><td>Union Budget: customs duties</td><td>1 Feb 2027</td><td>Importing traders</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 216
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">94.2</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); the median P/B of the 8 worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.0</span>×.",
+   "body_html": "<p>P/E here is market value over the last four quarters' net profit attributable to shareholders. Among the companies worth ₹100 Cr or more, only <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> have four quarters of results and a profit over them, Uniphos Enterprises and Evexia Lifecare; their median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">94.2</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). A median of two companies says little about the group. The companies whose results were not stored are in no P/E median. The median P/B of the 8 companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.0</span>×.</p><p><b>Each company against its earnings.</b> <a class=\"kd-lk2\" href=\"/stocks/UNIENTER\">Uniphos Enterprises</a> trades at <span class=\"lv\" data-lv=\"c:UNIENTER:pe_ttm:1\">37.2</span>× its four-quarter profit of ₹19.32 Cr and <span class=\"lv\" data-lv=\"c:UNIENTER:pb:2\">0.31</span>× its book value. <a class=\"kd-lk2\" href=\"/stocks/524444\">Evexia Lifecare</a> trades at <span class=\"lv\" data-lv=\"c:524444:pe_ttm:1\">151.1</span>× a four-quarter profit of ₹1.82 Cr, small against its value, and <span class=\"lv\" data-lv=\"c:524444:pb:2\">0.63</span>× book. <a class=\"kd-lk2\" href=\"/stocks/524522\">Laffans Petrochemicals</a>, below ₹100 Cr, trades at <span class=\"lv\" data-lv=\"c:524522:pe_ttm:1\">14.8</span>× a profit of ₹1.35 Cr. <a class=\"kd-lk2\" href=\"/stocks/544272\">Shiv Texchem</a> trades at <span class=\"lv\" data-lv=\"c:544272:pb:2\">0.73</span>× book and <a class=\"kd-lk2\" href=\"/stocks/VINYLINDIA\">Vinyl Chemicals (India)</a> at <span class=\"lv\" data-lv=\"c:VINYLINDIA:pb:2\">4.40</span>×. These are comparisons of the figures, not a view on any share.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">8</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">6</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−25.1</span>%. <a class=\"kd-lk2\" href=\"/stocks/VINYLINDIA\">Vinyl Chemicals (India)</a> moved <span class=\"lv\" data-lv=\"c:VINYLINDIA:return_1y:1s\">+35.8</span>%, <a class=\"kd-lk2\" href=\"/stocks/UNIENTER\">Uniphos Enterprises</a> <span class=\"lv\" data-lv=\"c:UNIENTER:return_1y:1s\">−24.9</span>%, <a class=\"kd-lk2\" href=\"/stocks/544272\">Shiv Texchem</a> <span class=\"lv\" data-lv=\"c:544272:return_1y:1s\">−32.8</span>% and <a class=\"kd-lk2\" href=\"/stocks/542012\">A-1</a> <span class=\"lv\" data-lv=\"c:542012:return_1y:1s\">−89.9</span>%. Over three months Vinyl Chemicals moved <span class=\"lv\" data-lv=\"c:VINYLINDIA:ret_3m:1s\">+46.2</span>% and is <span class=\"lv\" data-lv=\"c:VINYLINDIA:pct_from_high:1\">10.1</span>% below its 52-week high.</p><p><b>Dividends.</b> <a class=\"kd-lk2\" href=\"/stocks/UNIENTER\">Uniphos Enterprises</a>'s dividend yield is <span class=\"lv\" data-lv=\"c:UNIENTER:dividend_yield:2\">3.39</span>% and <a class=\"kd-lk2\" href=\"/stocks/VINYLINDIA\">Vinyl Chemicals (India)</a>'s <span class=\"lv\" data-lv=\"c:VINYLINDIA:dividend_yield:2\">2.26</span>%; the median of the companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.1</span>%.</p><p><b>Ownership and flows.</b> FinLit's shareholding data has both Jun 2026 and Sep 2026 filings for 5 of the companies. Weighted by market value, promoters held 59.05% of them at Sep 2026, up 1.14 points on Jun 2026; foreign institutions 9.0%, unchanged; domestic institutions 1.36%; and retail and others 30.59%, down 1.12 points. Uniphos Enterprises' promoters held 73.78% and foreign institutions 15.82%; Shiv Texchem's promoters 73.65% and domestic institutions 6.93%. At Evexia Lifecare the promoters' holding rose from 3.36% to 8.6%, and 10.49% of the promoters' shares were pledged at Sep 2026. Mutual funds alone are not in FinLit's data yet.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 365
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A fall in chemical prices on stock held would show first: margins are thin, with a median operating margin of 5.4% across the 8 companies worth ₹100 Cr or more, so a small price move takes a large share of profit.",
+   "body_html": "<h3>Price falls on stock held</h3><p>A trader that holds stock when prices fall sells below its cost, the Quick view states. With operating margins around 5%, a small fall wipes out a large share of profit. Vinyl Chemicals' profit rose to ₹11.4 Cr from ₹2.9 Cr in Jul–Sep 2026 on revenue up 43.9%; the same leverage works in reverse. The traders with the largest stock against their margin, Shiv Texchem with ₹2,776 Cr of FY26 revenue on a 4.9% margin and Bhavik Enterprises at 2.7%, are most exposed per FinLit's figures.</p><h3>Duties and import rules</h3><p>A new anti-dumping duty or quality control order can raise an importer's cost or hold up shipments. VAM, Vinyl Chemicals' main product, was ₹1,598 Cr of India's imports in FY25 and DCPC's monitored plants made none, so the trade depends on imports continuing on the same terms. FinLit's sources give no duty change for the chemicals these companies trade; the Union Budget on 1 Feb 2027 is the next date for customs duties.</p><h3>The rupee</h3><p>Imports are priced in dollars. The rupee was ₹83.00 to the dollar in March 2024 and ₹86.64 in March 2025 (DCPC). A trader that buys in dollars and sells in rupees loses when the rupee weakens between order and sale, unless it hedges or passes the cost on. FinLit holds none of the companies' foreign-currency exposure, so which is most exposed cannot be ranked; the importers, Vinyl Chemicals first, are the ones the Quick view names.</p><h3>Customer credit and debt</h3><p>Factories pay weeks after delivery, so a trader carries its customers' credit risk and often borrows to do it. Aureate Tradde's debt is 1.85 times its equity, Shiv Texchem's 1.23 and A-1's 0.80, the highest in the group; the median of the 8 companies worth ₹100 Cr or more is 0.1. FinLit holds no receivable days or bad-debt figures, which the Quick view names as the early sign.</p><h3>Thin data and one large holding company</h3><p>FinLit had not stored the results of 7 of the <span class=\"lv\" data-lv=\"a:companies:0\">14</span> companies when this report was built, Vinyl Chemicals among them, and the 3 with five quarters are led by a holding company. <a class=\"kd-lk2\" href=\"/stocks/UNIENTER\">Uniphos Enterprises</a> holds <span class=\"lv\" data-lv=\"c:UNIENTER:share_of_value_pct:1\">23.4</span>% of the group's value (prices of 21 Dec 2026), and its income is not trading income. Figures for the group can therefore move with one company's holdings rather than with chemical trade.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 394
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: trade data for November around 15 Dec 2026, Oct–Dec 2026 results by 14 Feb 2027 and the Union Budget on 1 Feb 2027; FinLit's refill of the 7 companies' stored results.",
+   "body_html": "<p>The numbers that will show where chemical trading is heading are the traders' margins and the flow of imports. The Oct–Dec 2026 results, due by 14 Feb 2027, will show whether Vinyl Chemicals' margin held after its Jul–Sep 2026 profit of ₹11.4 Cr, the question the Quick view asks. The Ministry of Commerce's monthly trade data, released around the 15th, shows imports. The Union Budget on 1 Feb 2027 sets customs duties. DCPC's next Statistics at a Glance will carry FY26 imports, capacity and production.</p><p><b>FinLit's own data.</b> FinLit is refilling the stored results of the 7 companies left out of this report's sums; once they are back, the sums and medians will cover Vinyl Chemicals, Shankar Lal Rampal Dye-Chem and A-1 too. FinLit makes no forecast; these are the dates and indicators, not a view on them. Evexia Lifecare's Jul–Sep 2026 quarter, and the first stored quarters of Bhavik Enterprises, Shiv Texchem and Dhariwalcorp, will also widen the quarter's sums beyond the 3 companies now in them.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Trade data for November 2026 (Ministry of Commerce)</td><td>Imports and exports</td><td>Around 15 Dec 2026</td></tr><tr><td>Oct–Dec 2026 results</td><td>Margins and revenue</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>Customs and anti-dumping duties</td><td>1 Feb 2027</td></tr><tr><td>Index of industrial production (MoSPI)</td><td>Factory demand</td><td>Monthly</td></tr><tr><td>DCPC Statistics at a Glance</td><td>Imports, capacity and production of each chemical</td><td>Yearly</td></tr><tr><td>FinLit's refill of stored results</td><td>The 7 companies back in the sums</td><td>After the refill</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 168
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "All <span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed traders are profiled by value: Uniphos Enterprises, mainly a holding company, is the largest (prices of 21 Dec 2026), and Shiv Texchem has the largest revenue, ₹2,776 Cr in FY26.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed companies are profiled, largest first by value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Where FinLit had not stored a company's results, its snapshot says so and gives its value and trailing ratios only. No unlisted chemical trader with figures on a source this report may use was found, so none is profiled.</p><h3>Uniphos Enterprises</h3><p>Uniphos Enterprises is mainly a holding company, the Quick view states, and the largest company here by value (prices of 21 Dec 2026). In FinLit's stored results its revenue was ₹25.2 Cr in Jul–Sep 2026 (+3.1%) and its net profit ₹22.2 Cr (−4.1%), with operating losses each quarter; FY26 net profit was ₹21 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:UNIENTER:market_cap:0\">719</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:UNIENTER:pb:2\">0.31</span>×, an ROE of 0.8% and debt to equity of 0.00, and the share moved <span class=\"lv\" data-lv=\"c:UNIENTER:return_1y:1s\">−24.9</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:UNIENTER:pe_ttm:1\">37.2</span>× on a four-quarter profit of ₹19.32 Cr, and its dividend yield <span class=\"lv\" data-lv=\"c:UNIENTER:dividend_yield:2\">3.39</span>%. <a class=\"kd-lk2\" href=\"/stocks/UNIENTER\">Open the Uniphos Enterprises report</a></p><h3>Vinyl Chemicals (India)</h3><p>Vinyl Chemicals (India), part of the Parekh group, mainly trades vinyl acetate monomer (VAM), used in paints, adhesives and textiles. On 26 Oct 2026 it reported Jul–Sep 2026 revenue of ₹218.6 Cr (+43.9%) and profit of ₹11.4 Cr against ₹2.9 Cr. FinLit had not stored its results when this report was built, so it is in no sum or P/E median here. It is worth ₹<span class=\"lv\" data-lv=\"c:VINYLINDIA:market_cap:0\">567</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:VINYLINDIA:pb:2\">4.40</span>×, an ROE of 20.1% and debt to equity of 0.00, and the share moved <span class=\"lv\" data-lv=\"c:VINYLINDIA:return_1y:1s\">+35.8</span>% in a year. Its trailing ROCE is 26.9%. <a class=\"kd-lk2\" href=\"/stocks/VINYLINDIA\">Open the Vinyl Chemicals (India) report</a></p><h3>Shankar Lal Rampal Dye-Chem</h3><p>Shankar Lal Rampal Dye-Chem is classified in Trading - Chemicals by NSE; FinLit's sources do not describe which chemicals it trades. FinLit had not stored its results when this report was built, so it is in no sum or P/E median here. It is worth ₹<span class=\"lv\" data-lv=\"c:SRD:market_cap:0\">338</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:SRD:pb:2\">2.23</span>×, an ROE of 16.6% and debt to equity of 0.18, and the share moved <span class=\"lv\" data-lv=\"c:SRD:return_1y:1s\">−21.4</span>% in a year. Its trailing ROCE is 22.6%, its operating margin 5.9% and its five-year sales growth 21.2% a year, on FinLit's trailing figures. <a class=\"kd-lk2\" href=\"/stocks/SRD\">Open the Shankar Lal Rampal Dye-Chem report</a></p><h3>Bhavik Enterprises</h3><p>Bhavik Enterprises has yearly results in FinLit's data but no recent quarters. Its revenue was ₹491 Cr in FY23, ₹500 Cr in FY24, ₹531 Cr in FY25 and ₹628 Cr in FY26; its FY26 operating profit was ₹17 Cr, a 2.7% margin, and its net profit ₹14 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:544551:market_cap:0\">289</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:544551:pb:2\">1.74</span>×, an ROE of 8.2% and debt to equity of 0.00, and the share moved <span class=\"lv\" data-lv=\"c:544551:return_1y:1\">0.0</span>% in a year. It has no P/E here, as four quarters are not stored. <a class=\"kd-lk2\" href=\"/stocks/544551\">Open the Bhavik Enterprises report</a></p><h3>Evexia Lifecare</h3><p>Evexia Lifecare's latest quarter in FinLit's data is Apr–Jun 2026: revenue of ₹30.9 Cr (+39.8% on a year earlier), an operating margin of 1.7% and net profit of ₹0.4 Cr (−34.9%). FY26 revenue was ₹110 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:524444:market_cap:0\">275</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:524444:pb:2\">0.63</span>×, an ROE of 0.4% and debt to equity of 0.01, and the share moved <span class=\"lv\" data-lv=\"c:524444:return_1y:1s\">−25.3</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:524444:pe_ttm:1\">151.1</span>× on a four-quarter profit of ₹1.82 Cr, and 10.49% of its promoters' shares were pledged at Sep 2026. <a class=\"kd-lk2\" href=\"/stocks/524444\">Open the Evexia Lifecare report</a></p><h3>Shiv Texchem</h3><p>Shiv Texchem has the largest revenue FinLit holds for any company here: ₹2,776 Cr in FY26, up from ₹2,202 Cr in FY25, with operating profit of ₹136 Cr (4.9%) and net profit of ₹78 Cr. The only quarter stored is Apr–Jun 2024, with revenue of ₹567.1 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:544272:market_cap:0\">244</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:544272:pb:2\">0.73</span>×, an ROE of 24.5% and debt to equity of 1.23, and the share moved <span class=\"lv\" data-lv=\"c:544272:return_1y:1s\">−32.8</span>% in a year. Its promoters held 73.65% at Sep 2026. <a class=\"kd-lk2\" href=\"/stocks/544272\">Open the Shiv Texchem report</a></p><h3>A-1</h3><p>A-1 is classified in Trading - Chemicals by NSE; FinLit's sources do not describe its products. FinLit had not stored its results when this report was built, so it is in no sum or P/E median here. It is worth ₹<span class=\"lv\" data-lv=\"c:542012:market_cap:0g\">216</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:542012:pb:2\">3.85</span>×, an ROE of 17.9% and debt to equity of 0.80, and the share moved <span class=\"lv\" data-lv=\"c:542012:return_1y:1s\">−89.9</span>% in a year. Its trailing ROCE is 28.6% and its operating margin 2.6%. Its one-year move was the largest fall in the group (prices of 21 Dec 2026), and FinLit's data does not say why. <a class=\"kd-lk2\" href=\"/stocks/542012\">Open the A-1 report</a></p><h3>Dhariwalcorp</h3><p>Dhariwalcorp has one year of results in FinLit's data: FY26 revenue of ₹236 Cr, operating profit of ₹6 Cr, a 2.6% margin, and net profit of ₹9 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:DHARIWAL:market_cap:0\">165</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:DHARIWAL:pb:2\">2.70</span>×, an ROE of 14.0% and debt to equity of 0.12, and the share moved <span class=\"lv\" data-lv=\"c:DHARIWAL:return_1y:1s\">−51.8</span>% in a year. Its trailing ROE is 14.0% and ROCE 20.0%. It has no P/E here, as four quarters are not stored, and it is <span class=\"lv\" data-lv=\"c:DHARIWAL:pct_from_high:1\">63.6</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/DHARIWAL\">Open the Dhariwalcorp report</a></p><h3>Mysore Petro Chemicals</h3><p>Mysore Petro Chemicals is worth less than ₹100 Cr, so it is in no median. FinLit had not stored its results when this report was built, so it is in no sum or P/E median here. It is worth ₹<span class=\"lv\" data-lv=\"c:MYSORPETRO:market_cap:0\">77</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:MYSORPETRO:pb:2\">0.32</span>× and a dividend yield of <span class=\"lv\" data-lv=\"c:MYSORPETRO:dividend_yield:2\">1.70</span>%. Its trailing ROE is 8.1%, its ROCE 1.1% and it has no debt. FinLit holds no one-year return for it, and its sources do not describe its products. <a class=\"kd-lk2\" href=\"/stocks/MYSORPETRO\">Open the Mysore Petro Chemicals report</a></p><h3>Aureate Tradde</h3><p>Aureate Tradde is worth less than ₹100 Cr. FinLit had not stored its results when this report was built, so it is in no sum or P/E median here. It is worth ₹<span class=\"lv\" data-lv=\"c:544772:market_cap:0\">77</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:544772:pb:2\">4.24</span>×, an ROE of 28.9% and debt to equity of 1.85. Its debt of 1.85 times equity is the highest in the group, and its trailing ROE is 28.9% and ROCE 44.8%. FinLit holds no one-year return for it, and its sources do not describe what it trades. <a class=\"kd-lk2\" href=\"/stocks/544772\">Open the Aureate Tradde report</a></p><h3>Yash Chemex</h3><p>Yash Chemex is worth less than ₹100 Cr. FinLit had not stored its results when this report was built, so it is in no sum or P/E median here. It is worth ₹<span class=\"lv\" data-lv=\"c:539939:market_cap:0\">71</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:539939:pb:2\">1.80</span>×, an ROE of 5.4% and debt to equity of 0.40, and the share moved <span class=\"lv\" data-lv=\"c:539939:return_1y:1s\">−21.9</span>% in a year. Its trailing operating margin is 3.7%, its ROCE 7.6% and its five-year sales growth 20.6% a year. FinLit's sources do not describe the chemicals it trades. <a class=\"kd-lk2\" href=\"/stocks/539939\">Open the Yash Chemex report</a></p><h3>Laffans Petrochemicals</h3><p>Laffans Petrochemicals is small: revenue of ₹2.7 Cr in Jul–Sep 2026 (+52.8%), an operating loss, and a net loss of ₹1.9 Cr as its other income was negative. Its yearly revenue fell from ₹22 Cr in FY22 to ₹5 Cr in FY26. It is worth ₹<span class=\"lv\" data-lv=\"c:524522:market_cap:0\">20</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:524522:pb:2\">0.30</span>×, an ROE of 2.0% and debt to equity of 0.02, and the share moved <span class=\"lv\" data-lv=\"c:524522:return_1y:1s\">−19.2</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:524522:pe_ttm:1\">14.8</span>× on a four-quarter profit of ₹1.35 Cr, which came from other income. <a class=\"kd-lk2\" href=\"/stocks/524522\">Open the Laffans Petrochemicals report</a></p><h3>Citichem India</h3><p>Citichem India is among the smallest companies here. FinLit had not stored its results when this report was built, so it is in no sum or P/E median here. It is worth ₹<span class=\"lv\" data-lv=\"c:544324:market_cap:0\">10</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:544324:pb:2\">0.51</span>×, an ROE of 3.7% and debt to equity of 0.27, and the share moved <span class=\"lv\" data-lv=\"c:544324:return_1y:1s\">−44.4</span>% in a year. Its trailing operating margin is 16.8%, its ROCE 6.7% and its five-year sales growth −11.0% a year. FinLit's sources do not describe what it trades. <a class=\"kd-lk2\" href=\"/stocks/544324\">Open the Citichem India report</a></p><h3>Chd Chemicals</h3><p>Chd Chemicals is the smallest company here. Its revenue rose each quarter, from ₹1.1 Cr in Jul–Sep 2025 to ₹1.8 Cr in Jul–Sep 2026 (+58.4%), and it moved from small losses to a net profit of ₹0.2 Cr, a 12.3% operating margin. It is worth ₹<span class=\"lv\" data-lv=\"c:539800:market_cap:0\">8</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:539800:pb:2\">0.62</span>×, an ROE of −0.1% and debt to equity of 0.36, and the share moved <span class=\"lv\" data-lv=\"c:539800:return_1y:1s\">+42.3</span>% in a year. It has no P/E, as its four-quarter result was a small loss. <a class=\"kd-lk2\" href=\"/stocks/539800\">Open the Chd Chemicals report</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1490
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eight short answers, each with its figure: Vinyl Chemicals' Jul–Sep 2026 revenue rose 43.9% to ₹218.6 Cr.",
+   "body_html": "<details><summary>What do chemical traders do?</summary><p>They import or buy industrial chemicals in bulk and sell them to factories, earning the spread between buying and selling prices. Vinyl Chemicals (India), for example, mainly trades vinyl acetate monomer (VAM), used in paints, adhesives and textiles.</p></details><details><summary>How did Vinyl Chemicals do in Jul–Sep 2026?</summary><p>It reported revenue of ₹218.6 Cr, up 43.9%, and profit of ₹11.4 Cr against ₹2.9 Cr a year earlier, in its results of 26 Oct 2026. FinLit had not stored its statements when this report was built, so the figures are as the company reported them.</p></details><details><summary>Why are trading margins so thin?</summary><p>A trader's revenue includes the full cost of what it sells, so what it keeps is small: Shiv Texchem turned ₹2,776 Cr of FY26 revenue into ₹136 Cr of operating profit (4.9%) and ₹78 Cr of net profit, and the median operating margin of the 8 companies worth ₹100 Cr or more is 5.4%.</p></details><details><summary>Does India import VAM?</summary><p>Yes. India imported ₹1,598 Cr of vinyl acetate monomer in FY25, net imports were ₹1,497 Cr, and DCPC's monitored large and medium plants reported no VAM production from FY18 to FY25.</p></details><details><summary>How big are India's chemical imports?</summary><p>₹6,31,898 Cr in FY25, excluding pharmaceuticals and fertilizers, up from ₹3,17,855 Cr in FY18, and 10.36% of India's total imports (DCPC). Methanol, at ₹7,755 Cr, was the largest chemical import.</p></details><details><summary>How does the rupee affect a chemical trader?</summary><p>Imports are priced in dollars, so a weaker rupee raises a trader's cost unless it passes it on. The rupee was ₹83.00 to the dollar in March 2024 and ₹86.64 in March 2025 (DCPC).</p></details><details><summary>Which traders carry the most debt?</summary><p>Aureate Tradde's debt is 1.85 times its equity, Shiv Texchem's 1.23 and A-1's 0.80; the median of the 8 companies worth ₹100 Cr or more is 0.1.</p></details><details><summary>What is the sub-industry's P/E?</summary><p>Only <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more have four quarters of profit in FinLit's data; their median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">94.2</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), too few to describe the group.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 341
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Ten terms used in this report, each in plain words; P/E here is market value over 4 quarters' profit.",
+   "body_html": "<dl><dt>Chemical trader</dt><dd>A company that buys chemicals, often imported, and sells them on to factories without making them.</dd><dt>Spread</dt><dd>The difference between the price a trader pays for a chemical and the price it sells at.</dd><dt>Vinyl acetate monomer (VAM)</dt><dd>A chemical used in paints, adhesives and textiles; the main product Vinyl Chemicals (India) trades.</dd><dt>Inventory gain or loss</dt><dd>The profit or loss a trader makes when prices move while it holds stock.</dd><dt>Anti-dumping duty</dt><dd>An extra import duty on a product from a named country, set after a trade investigation.</dd><dt>Net imports</dt><dd>Imports less exports of the same goods.</dd><dt>Holding company</dt><dd>A company whose income comes mainly from its stakes in other companies rather than from its own trade.</dd><dt>Operating margin (Op. margin)</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>Net profit</dt><dd>Consolidated net profit attributable to shareholders, after minority interests.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 162
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">14</span> listed companies, results to Jul–Sep 2026, with 7 companies' results not stored; India's chemical figures are from DCPC's Statistics at a Glance 2025.",
+   "body_html": "<p><b>Gaps first.</b> FinLit had not stored the statements of 7 of the 14 companies in FinLit's data of 21 Dec 2026 when the fact file was built (a prune; the refill is under way): Yash Chemex, A-1, Citichem India, Aureate Tradde, Mysore Petro Chemicals, Shankar Lal Rampal Dye-Chem and Vinyl Chemicals (India). The 3 of them worth ₹100 Cr or more are A-1, Shankar Lal Rampal Dye-Chem and Vinyl Chemicals (India). Their results are not stored, which is not the same as having no results: they are left out of every results sum and every P/E median, and each snapshot says so. They will be folded back in after the refill. Of the other 7, only 3 have the five quarters to Jul–Sep 2026; Evexia Lifecare's latest is Apr–Jun 2026, and Bhavik Enterprises, Shiv Texchem and Dhariwalcorp have yearly results only.</p><p><b>What the figures cover.</b> This report covers the 14 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Trading - Chemicals, in FinLit's data of 21 Dec 2026. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 8 companies worth ₹100 Cr or more, each median over those with the figure (P/E: the 2 with a profit over the last four quarters in FinLit's results data; one-year return: the 8 with a price record). ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. No company here sits inside another's results in FinLit's list and none has stopped trading. Veritas (India), named in FinLit's Quick view of 11 Dec 2026, is not in this group in FinLit's classification table and is in no figure here.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. Vinyl Chemicals' Jul–Sep 2026 figures are as the company reported them on 26 Oct 2026, carried in FinLit's Quick view of 11 Dec 2026, and are not on FinLit's stored basis.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026; for Evexia Lifecare, Jul–Sep 2025 to Apr–Jun 2026, its latest four in FinLit's data), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. It can differ from the P/E on a company's stock page; for none of the companies here do the two differ by more than 2%. Companies without four quarters of results have no P/E here.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the combined sums add the own lines of the 3 companies with those quarters: Uniphos Enterprises, Laffans Petrochemicals and Chd Chemicals. Yearly figures are FY22 to FY26 where FinLit holds them. A quarter label names the quarter's last month. The companies' descriptions, Vinyl Chemicals' results and the dates ahead are from FinLit's Quick view of 11 Dec 2026, which cites the companies' filings and the official sources named.</p><p><b>Official figures.</b> India's imports, exports and net imports of chemicals and petrochemicals, the product imports, VAM capacity and production, the chemicals output index and the rupee are from DCPC's Chemical and Petrochemical Statistics at a Glance 2025 (pages 32 to 35, 163, 221 and 229), read on 22 Dec 2026 at 03:59 IST. The rupee and output series there come from the RBI and MoSPI as DCPC states.</p><p><b>Sources tried and not used.</b> The companies' own sites were tried for descriptions of what they trade: vinylchemicals.com answered with a bot check and no page, and shivtexchem.com and srdyechem.com could not be reached, at 03:58 to 04:02 IST on 22 Dec 2026; no description from them is used. No rating agency's site was used for this report.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf\">Department of Chemicals and Petrochemicals</a>: Chemical and Petrochemical Statistics at a Glance 2025, pages 32 to 35, 163, 221 and 229 (data to FY25; page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: index of industrial production, October 2026 (released Nov 2026), as carried in FinLit's Quick view of 11 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://commerce.gov.in\">Ministry of Commerce</a>: India's trade, October 2026 (released Nov 2026), as carried in FinLit's Quick view of 11 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Vinyl Chemicals (India) results for Jul–Sep 2026, 26 Oct 2026</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at Jun 2026 and Sep 2026; Quick view, 11 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 14 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised:</b> FinLit holds no official count of unlisted chemical traders and distributors, so no share of organised or listed against unorganised trade can be given</li><li><b>Market size and growth:</b> No official source in FinLit's data gives the size of India's chemical trading market; DCPC's import figures, given in Demand, are the pool traders draw from, not the market's size</li><li><b>Capacity and its use:</b> A trader has no plant; the capacity measure would be storage, which no filing in FinLit's sources gives, and DCPC's capacity figures are for makers</li><li><b>Product split within the industry:</b> No filing or official table in FinLit's sources splits the traders' revenue by chemical; only Vinyl Chemicals' main product (VAM) is stated</li><li><b>Unit economics:</b> FinLit does not yet hold tonnes sold, realisation or spread per tonne from the companies' filings; its KPI registry does not cover Trading - Chemicals yet</li><li><b>Working capital and cash conversion:</b> FinLit's results data does not yet hold the companies' cash-flow statements, stock days or receivable days, so how much profit turns into cash is not measured</li><li><b>Capital spending:</b> FinLit's results data does not yet hold the companies' cash-flow statements, and its sources name no expansion plan for any of them</li><li><b>Market-share moves:</b> FinLit's data gives no market size and the companies report different periods (yearly for Shiv Texchem and Bhavik Enterprises, Apr–Jun 2026 for Evexia Lifecare), so no like-for-like change in shares can be worked out</li><li><b>Unlisted and foreign-owned players:</b> FinLit holds no official count of unlisted chemical traders, and no unlisted trader with figures was found on a source this report may use; the official figures in the unlisted file are DCPC's industry totals</li><li><b>Deals, mergers, demergers and IPOs:</b> FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it</li><li><b>Insider and SAST trades:</b> FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Government schemes:</b> FinLit's sources for this report name no central scheme for chemical traders, and FinLit does not yet hold the ministries' scheme pages</li><li><b>Taxes and duties:</b> FinLit's sources name import, anti-dumping and GST duties but give no rate in force for the chemicals these companies trade, and FinLit does not yet hold CBIC's and the GST Council's rate tables</li><li><b>Energy, labour and logistics:</b> FinLit's results data does not split freight, storage, staff or power costs for the traders, and no official cost series for them is in FinLit's sources</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures:</b> FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year</li><li><b>Industry KPI table per company:</b> The Industry KPI registry does not cover Trading - Chemicals yet, so no per-company table of volumes, realisation, spread or inventory for five quarters can be shown; the fact file's kpis hold no rows for this family</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1386
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A chemical trader does not make the chemicals it sells"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A chemical moves from a maker, in India or abroad, to the trader"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest hold"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "listed companies in FinLit's data of 18 Dec 2026 at 0.3% of the industry's value"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Consumer durables output rose 21.4% in October 2026"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "rose from ₹3,17,855 Cr in FY18 to"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they reported revenue of ₹30 Cr in Jul–Sep 2026"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "net profit grew at none on a year earlier"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "combined revenue was ₹27 Cr, ₹2 Cr, ₹30 Cr"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "reported on 26 Oct 2026 Jul–Sep 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "has an ROE of 24.5%, an ROCE of 34.3%"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Evexia Lifecare's margin was 4.9% in Apr–Jun 2025"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Shiv Texchem's revenue grew each year from ₹1,119 Cr in FY23"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The one swing on record is Bhavik Enterprises' profit falling"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The rupee was ₹83.00 to the dollar in March 2024"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Margins in FinLit's data stayed in a narrow band"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Shiv Texchem's debt of 1.23 times"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "the median debt to equity is 0.1"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "the rupee was ₹86.64 to the dollar in March 2025 (DCPC)"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "India imported ₹1,598 Cr of it in FY25"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Trading itself changes little in technology"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The rupee was ₹83.00 to the dollar in March 2024 and ₹86.64 in March 2025"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "the 2025 edition gives figures to FY25"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "their median P/E is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more rose and"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 59.05% of them at Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions 9.0%, unchanged"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Shiv Texchem with ₹2,776 Cr of FY26 revenue on a 4.9% margin"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Its revenue was ₹491 Cr in FY23"
+  },
+  "named_midsize": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "FY26 revenue of ₹236 Cr, operating profit of ₹6 Cr"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 14 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official count of unlisted chemical traders and distributors, so no share of organised or listed against unorganised trade can be given"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "No official source in FinLit's data gives the size of India's chemical trading market; DCPC's import figures, given in Demand, are the pool traders draw from, not the market's size"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "A trader has no plant; the capacity measure would be storage, which no filing in FinLit's sources gives, and DCPC's capacity figures are for makers"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "No filing or official table in FinLit's sources splits the traders' revenue by chemical; only Vinyl Chemicals' main product (VAM) is stated"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold tonnes sold, realisation or spread per tonne from the companies' filings; its KPI registry does not cover Trading - Chemicals yet"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, stock days or receivable days, so how much profit turns into cash is not measured"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, and its sources name no expansion plan for any of them"
+  },
+  "share_moves": {
+   "status": "no_data",
+   "reason": "FinLit's data gives no market size and the companies report different periods (yearly for Shiv Texchem and Bhavik Enterprises, Apr–Jun 2026 for Evexia Lifecare), so no like-for-like change in shares can be worked out"
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "FinLit holds no official count of unlisted chemical traders, and no unlisted trader with figures was found on a source this report may use; the official figures in the unlisted file are DCPC's industry totals"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report name no central scheme for chemical traders, and FinLit does not yet hold the ministries' scheme pages"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources name import, anti-dumping and GST duties but give no rate in force for the chemicals these companies trade, and FinLit does not yet hold CBIC's and the GST Council's rate tables"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split freight, storage, staff or power costs for the traders, and no official cost series for them is in FinLit's sources"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Trading - Chemicals yet, so no per-company table of volumes, realisation, spread or inventory for five quarters can be shown; the fact file's kpis hold no rows for this family"
+  }
+ },
+ "standard": 2
+}
