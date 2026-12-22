@@ -405,11 +405,28 @@ def card_line(cards: int, card_ms: int) -> Tuple[str, Dict[str, Any]]:
             f"(target: under 2 s)."), {"cards": cards, "cardSeconds": avg}
 
 
-def speed_row(first: Sequence[float], whole: Sequence[float], cards: int = 0, card_ms: int = 0) -> Dict[str, Any]:
-    """Measure 8: seconds to the first words and to the whole answer, fresh answers of the window; and the answer cards' time. Pure: tested."""
+FIGURE_TARGET_S = 10.0   # the upgrade plan (20 Dec 2026): answers with figures, half within 10 s (Iris about 11 s)
+
+
+def figure_line(figure: Sequence[float]) -> Tuple[str, Dict[str, Any]]:
+    """The upgrade plan's speed target: answers that carry figures (fresh answers with a figure line, and answer cards), half within 10 s.
+    Pure: tested."""
+    if not figure:
+        return f"Answers with figures: none timed yet (target: half within {FIGURE_TARGET_S:g} s).", {}
+    med, p90 = quantile(figure, 0.5), quantile(figure, 0.9)
+    met = med is not None and med < FIGURE_TARGET_S
+    return (f"Answers with figures: half within {med} s, 9 in 10 within {p90} s ({len(figure)} answers); target half within "
+            f"{FIGURE_TARGET_S:g} s: {'met' if met else 'not met yet'}.",
+            {"figureMedian": med, "figureP90": p90, "figureN": len(figure), "figureTargetMet": met})
+
+
+def speed_row(first: Sequence[float], whole: Sequence[float], cards: int = 0, card_ms: int = 0, figure: Sequence[float] = ()) -> Dict[str, Any]:
+    """Measure 8: seconds to the first words and to the whole answer, fresh answers of the window; the answer cards' time; and the answers with
+    figures against the upgrade plan's 10 s. Pure: tested."""
     src = "One row per fresh answer (the cost table): seconds to the first words (since this task) and to the end"
     lines: List[str] = []
     nums: Dict[str, Any] = {}
+    fl, fn = figure_line(figure)
     if whole:
         nums.update(wholeMedian=quantile(whole, 0.5), wholeP90=quantile(whole, 0.9), n=len(whole))
         lines.append(f"Whole answer: half within {nums['wholeMedian']} s, 9 in 10 within {nums['wholeP90']} s ({len(whole)} answers, last {WINDOW_DAYS} days).")
@@ -417,7 +434,8 @@ def speed_row(first: Sequence[float], whole: Sequence[float], cards: int = 0, ca
         lines.append("The first words are timed from this release on (none timed yet).")
         cl, cn = card_line(cards, card_ms)
         lines.append(cl)
-        nums.update(cn)
+        lines.append(fl)
+        nums.update(cn, **fn)
         return row("speed", "not_measured" if not whole else "partial", f"Whole answer: half within {nums['wholeMedian']} s" if whole else "Not timed yet",
                    lines, None, src, nums)
     med, p90 = quantile(first, 0.5), quantile(first, 0.9)
@@ -428,6 +446,8 @@ def speed_row(first: Sequence[float], whole: Sequence[float], cards: int = 0, ca
     lines.append(cl)
     nums.update(cn)
     lines.append("The 2 s target is set for answer cards (step B3); here it is read on every fresh answer too.")
+    lines.append(fl)
+    nums.update(fn)
     return row("speed", "met" if med is not None and med <= 2 else "short", f"First words: half within {med} s", lines, None, src, nums)
 
 
@@ -636,6 +656,22 @@ async def _costs(conn, today: date) -> Tuple[int, float, List[float], List[float
     return int(r["n"]), float(r["cost"] or 0), first, whole
 
 
+async def figure_seconds(redis: Any, today: date) -> List[float]:
+    """The seconds of each answer with figures over the window (ask/api.figure_speed, Redis ask:figspeed:<day>)."""
+    out: List[float] = []
+    for i in range(WINDOW_DAYS):
+        try:
+            got = await redis.lrange(f"ask:figspeed:{(today - timedelta(days=i)).isoformat()}", 0, -1)
+        except Exception:
+            got = []
+        for x in got or []:
+            try:
+                out.append(round(float(x.decode() if isinstance(x, bytes) else x), 2))
+            except (TypeError, ValueError):
+                continue
+    return out
+
+
 async def _inr(app) -> Tuple[Optional[float], Optional[str]]:
     from .. import global_markets
     data = await global_markets.data(app)
@@ -720,7 +756,7 @@ async def build(app) -> Dict[str, Any]:
             async with store.pool.acquire() as conn:
                 _, _, first, whole = await _costs(conn, today)
             costs.update(first=first, whole=whole)
-        return speed_row(costs["first"], costs["whole"], served.get("card", 0), served.get("card_ms", 0))
+        return speed_row(costs["first"], costs["whole"], served.get("card", 0), served.get("card_ms", 0), await figure_seconds(store.redis, today))
 
     async def m_feed() -> Dict[str, Any]:
         from .. import filingfeed
