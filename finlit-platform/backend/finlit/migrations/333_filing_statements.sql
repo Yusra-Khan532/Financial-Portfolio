@@ -6,7 +6,10 @@
 --
 -- filing_statement_rows: one row per company, basis, statement and period read from a filing, in FinEdge's field names (rupees; EPS in rupees per
 -- share), so the site's own normalisation and guards read it unchanged. source is 'filing'.
---   role        current (the filing's own period, its first column) | comparative (an earlier period printed beside it, possibly restated)
+--   statement   pl_quarterly (the quarters, step 4) | bs, cf (the balance sheet and cash flow of the half year and the year, step 5: read by
+--               resultsread/bs.py and cf.py, merged into the yearly tables by resultsread/statements.py)
+--   role        current (the filing's own period, its first column) | comparative (an earlier period printed beside it) | restated (a
+--               comparative the filing's notes say was restated: kept, never merged as the year's figures as first reported)
 --   overrides   the fields of a period the stored provider copy already holds that the filing's own column ties and gives differently (each also
 --               in filing_statement_changes); empty for a period the copy lacks, which the row fills whole
 -- A row is never updated in place: a new reading that gives other figures adds a row and the old one gets superseded_at (both kept).
@@ -14,12 +17,12 @@ CREATE TABLE IF NOT EXISTS filing_statement_rows (
     id             bigserial   PRIMARY KEY,
     symbol         text        NOT NULL,
     basis          text        NOT NULL CHECK (basis IN ('consolidated', 'standalone')),
-    statement      text        NOT NULL DEFAULT 'pl_quarterly' CHECK (statement IN ('pl_quarterly')),
+    statement      text        NOT NULL DEFAULT 'pl_quarterly' CHECK (statement IN ('pl_quarterly', 'bs', 'cf')),
     period_end     date        NOT NULL,
     row            jsonb       NOT NULL,
     overrides      text[]      NOT NULL DEFAULT '{}',
     source         text        NOT NULL DEFAULT 'filing' CHECK (source = 'filing'),
-    role           text        NOT NULL CHECK (role IN ('current', 'comparative')),
+    role           text        NOT NULL CHECK (role IN ('current', 'comparative', 'restated')),
     source_link    text        NOT NULL,
     filed          date,
     page           integer     CHECK (page IS NULL OR page >= 1),
