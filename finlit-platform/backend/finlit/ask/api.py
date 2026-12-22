@@ -461,8 +461,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # Task #767 (docs/finlit-ai/PLAN.md B3): an answer card without a model. A first question the Glossary, the Learn docs or the company report
     # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
     # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
-    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history and not checking \
-        and body.depth != "deep" else None
+    # OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md): with no model key or in local mode, a test question (the Answer check, the daily no-model
+    # drill) gets the card too: there is no written answer to test, and the drill must see what a member gets. With a key, as before.
+    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history \
+        and (not checking or no_key or local) and body.depth != "deep" else None
     if cd is not None:
         n_c = await quota.used(store.pool, ctx.user_id, month, kind)
         await served(store, "computed", checking, card=1, card_ms=int((time.monotonic() - started) * 1000))
