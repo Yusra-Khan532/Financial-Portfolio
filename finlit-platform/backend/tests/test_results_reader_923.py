@@ -501,3 +501,20 @@ def test_the_proof_never_compares_a_line_the_reader_did_not_keep():
     assert lines[(sep, "revenue")]["status"] == "missing_ours"
     assert lines[(sep, "operating_profit")]["status"] == "missing_ours"
     assert res["counts"]["differs"] == 0
+
+
+@pytest.mark.parametrize("label,key", [("I Revenue from operations", "revenue"), ("III Total income (I+II)", "total_income"),
+                                       ("VI Profit before tax", "pbt"), ("IV EXPENSES", None), ("Income", None)])
+def test_bare_upper_case_roman_serials_are_stripped(label, key):
+    assert pl.classify(label) == key
+
+
+def test_a_segment_table_is_not_a_statement():
+    # ONGC, Sep 2026: the segment table has revenue from operations, a finance cost and profit before tax, and nothing to tie them to
+    text = ("STANDALONE SEGMENT WISE REVENUE, RESULTS, ASSETS & LIABILITIES\n(₹ in Crore)\n"
+            "Particulars 30.09.2026 30.06.2026 30.09.2025 30.09.2026 30.09.2025 31.03.2026\n"
+            "Segment Revenue\na) Offshore 30,935.91 33,337.24 22,898.05 64,273.15 44,983.62 92,406.31\n"
+            "Revenue from operations 43,875.15 46,460.45 33,030.56 90,335.60 65,033.45 132,508.14\n"
+            "i. Finance Cost 1,078.57 1,085.59 1,109.80 2,164.16 2,230.66 4,529.26\n"
+            "Profit before Tax 19,771.61 22,848.02 12,544.71 42,619.63 23,289.04 42,414.89\n")
+    assert pl.read([text]) == []

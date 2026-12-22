@@ -117,10 +117,14 @@ _BRACKET = re.compile(r"\(([^()]*)\)")
 _PREFIX = re.compile(r"^\s*(?:\d{1,2}\s+)?(?:\(?[ivxlc]{1,5}\)|[ivxlc]{1,5}\s?\.(?=\s)|\(?[a-h]\)|[a-h]\.|\d{1,2}[.)])?\s*", re.I)
 
 
+_ROMAN = re.compile(r"^\s*(?:XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)\s+(?=[A-Za-z(])")
+
+
 def clean_label(label: str) -> str:
     """The label without its serial ("1", "(a)", "ii)", "3.") and without bracketed references ("(1-2)", "(refer note 4)"). Pure."""
     s = (label or "").replace("{", "(").replace("}", ")")       # a scan's brace for a bracket: "Net Profit/ {Loss)"
-    s = re.sub(r"^(?:\s*[-–—]\s+)+", "", s)          # "- - 12. Paid-up equity ...": blank cells of a column printed before the label
+    s = re.sub(r"^(?:\s*[-–—]\s+)+", "", s)
+    s = _ROMAN.sub("", s, count=1)                                 # "IV EXPENSES", "III Total income (I+II)": a bare upper-case Roman serial          # "- - 12. Paid-up equity ...": blank cells of a column printed before the label
     s = _PREFIX.sub("", s, count=1)
     # each bracket's inside is matched by a linear pattern, then judged in code (no pattern that backtracks over the inside: CodeQL, #887)
     s = _BRACKET.sub(lambda m: " " if (any(ch.isdigit() for ch in m.group(1)) or m.group(1).strip().lower().startswith(("refer", "note")))
@@ -524,8 +528,8 @@ def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_
     _place_partial(cols, got, extra_lines, labels, unread, skipped, partial)
     if "pbt" not in got and "pat" not in got:
         return None
-    if not any(k in got for k in ("total_income", "total_expenses", "other_income")) and not any(k in got for k in EXPENSE_LINES):
-        return None      # a summary of a few items ("the specified items of the standalone results"), not the statement: nothing to tie it to
+    if not any(k in got for k in ("total_income", "total_expenses")) and sum(k in got for k in EXPENSE_LINES) < 3:
+        return None      # a summary of a few items ("the specified items of the standalone results") or a segment table: not the statement
     return _tie(cols, _basis(head, own_page if own_page is not None else text), unit, face, got, extra_lines, labels, skipped, unread)
 
 
