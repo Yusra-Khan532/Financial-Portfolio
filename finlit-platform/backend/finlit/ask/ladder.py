@@ -23,6 +23,7 @@ with the same advice check as a written answer, and the figures are FinLit's own
 from __future__ import annotations
 
 import asyncio
+import html
 import json
 import logging
 import os
@@ -311,6 +312,18 @@ def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[st
     return out
 
 
+def plain_pieces(pieces: Any) -> List[Any]:
+    """Learn pieces with their text as a reader sees it: some are stored HTML-escaped ("F&amp;O", "Oil &amp; Natural Gas"), which a member saw
+    as written in the no-model answer (83 of 1,081 drilled answers, OWN-AI, 22 Dec 2026) and which hid "F&O" from the relevance gate and the
+    on-topic guard (SEBI's F&O finding, TRD-20, read as off its subject). Unescaped once, here, before either reads them. Pure: tested."""
+    out: List[Any] = []
+    for p in pieces or []:
+        if isinstance(p, dict):
+            p = {k: (html.unescape(v) if isinstance(v, str) and k != "link" else v) for k, v in p.items()}
+        out.append(p)
+    return out
+
+
 def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "") -> Tuple[List[str], List[Tuple[str, Dict[str, Any]]]]:
     """The readable facts of what an answer read (memory.tool_results_of), and the reads they came from. Company cards and Learn pieces (also
     inside a document search) become lines; other reads are left to their page links. Pure: tested."""
@@ -331,7 +344,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
         elif name == "search_documents" and isinstance(data.get("learn"), list):
             # OWN-AI (NO-KEY-READINESS.md W1): only the pieces on the question's subject; with none, no Learn lines (the next rung says what
             # FinLit has). Asked without a question (a withdrawn or timed-out written answer), every piece read is kept, as before.
-            got = piece_lines(relevant(data["learn"], question), question or str((args or {}).get("query") or ""))
+            got = piece_lines(relevant(plain_pieces(data["learn"]), question), question or str((args or {}).get("query") or ""))
             if got:
                 lines += ([""] if lines else []) + ["From FinLit Learn:"] + got
                 used.append((name, args))

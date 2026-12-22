@@ -52,6 +52,19 @@ CORE_PARTS = ("profile", "quote", "pl_annual", "bs_annual", "daily_quotes", "rat
 
 
 
+async def _hold_quote(store: Store, symbol: str, bundle: dict) -> None:
+    """Task #923, B2: the quote the stored report holds, for the build to compare with the bundle's (market.newest_quote): a rebuild from the
+    stored copy or the platform never puts an older price back. One cached read; nothing stored, or a read that fails, changes nothing."""
+    statement = bundle.get("requestedStatement") or bundle.get("statement") or "consolidated"
+    try:
+        hit = await store.get_section(symbol, statement, "summary")
+        held = (jsonx.loads(hit[0]) or {}).get("quote") if hit else None
+    except Exception:
+        held = None
+    if isinstance(held, dict) and held.get("price"):
+        bundle["heldQuote"] = held
+
+
 KEPT_NOTE_S = 3 * 86400     # task #923: how long the "kept the stored report" note stays in Redis (ingest:kept:<symbol>:<statement>)
 
 
@@ -143,6 +156,7 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
     failed_core = sorted(k for k, why in (bundle.get("errors") or {}).items() if (k in CORE_PARTS and why != "404") or why == "keep")
     if failed_core:   # never store a half-loaded report (price 0, empty sections): keep the last good one and try again later
         raise FinEdgeError("bundle", None, "provider did not answer for " + ", ".join(failed_core))
+    await _hold_quote(store, symbol, bundle)
     sections = snapshot.build(bundle)
     await _keep_if_thinner(store, symbol, bundle, sections)   # task #923: never overwrite a stored report with less
     checks = sections["summary"]["dataQuality"]["checks"]
@@ -457,16 +471,10 @@ def one_market_cap(summary: Dict[str, Any]) -> None:
 
 def fallback_not_older(new_as_of: Optional[str], held_as_of: Optional[str]) -> bool:
     """For #899: may a fallback quote (asked when Dhan has no plausible price) be written over the quote held? Only when its trade time is known
-    and not older than the held quote's (a held quote with no time gives way). A fallback with no time, or one that cannot be read, never is. Pure: tested."""
-    from datetime import datetime as _dt
-    if not new_as_of:
-        return False
-    if not held_as_of:
-        return True
-    try:
-        return _dt.fromisoformat(str(new_as_of)) >= _dt.fromisoformat(str(held_as_of))
-    except (TypeError, ValueError):
-        return False
+    and not older than the held quote's (a held quote with no time gives way). A fallback with no time, or one that cannot be read, never is. Pure: tested.
+    Task #923: the same rule every report build uses (normalize/market.not_older); a time with no offset is Indian time, a date alone its close."""
+    from .normalize.market import not_older
+    return not_older(new_as_of, held_as_of)
 
 
 PRUNE_KEEP_DEFAULT = 2500
@@ -1356,7 +1364,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("send-whatsapp", help="send members' fresh alerts on WhatsApp (opted-in paid members only; needs WAHA_URL)")
     sub.add_parser("check-screens", help="email members when a company newly matches one of their saved screens")
     sub.add_parser("send-digest", help="send the weekly week-ahead email to members who switched it on")
-    sub.add_parser("errors-mail", help="mail the team today's errors list (server 5xx and browser errors by fingerprint; task #672)")
+    sub.add_parser("errors-mail", help="mail the team yesterday's errors list (server 5xx and browser errors by fingerprint; task #672)")
     p_q = sub.add_parser("refresh-quotes")
     p_q.add_argument("--max-minutes", type=float, default=QUOTES_BUDGET_S / 60, help="no new slice of companies after this long (the rest waits for the next run)")
     p_aud = sub.add_parser("audit-coverage", help="compare what the provider sends with what the reports show, for a random sample (exit 1 on any mismatch)")
@@ -2941,7 +2949,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .kpireg import service as kpireg
             from .mf import record_run
             try:
+                started = time.monotonic()
                 res = await kpireg.run(store, max_minutes=args.max_minutes, limit=args.limit)
+                # task #887 (A14): then the generic operating figures of the companies no registry reader covers, in the minutes left
+                from .kpireg import ops_results as kpiops
+                left = max(0.5, args.max_minutes - (time.monotonic() - started) / 60)
+                try:
+                    res["ops"] = await kpiops.run(store, max_minutes=left, limit=args.limit)
+                except Exception as e:   # noqa: BLE001 - the registry readers' work stands; recorded
+                    res["ops"] = {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:200]}"}
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise

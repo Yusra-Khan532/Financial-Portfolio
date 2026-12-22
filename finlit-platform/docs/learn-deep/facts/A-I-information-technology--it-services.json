@@ -409,29 +409,29 @@
     "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
    }
   ],
-  "companies": 117,
-  "companies_100cr_plus": 73,
-  "total_value_cr": 301559,
-  "total_value_text": "3,01,559",
-  "top5_share_pct": 49.6,
-  "top10_share_pct": 76.1,
-  "median_pe": 21.9,
+  "companies": 116,
+  "companies_100cr_plus": 72,
+  "total_value_cr": 298074,
+  "total_value_text": "2,98,074",
+  "top5_share_pct": 50.2,
+  "top10_share_pct": 77.0,
+  "median_pe": 22.4,
   "median_pb": 3.1,
-  "median_roe": 12.0,
+  "median_roe": 11.8,
   "median_roce": 13.7,
-  "median_operating_margin": 14.1,
-  "median_sales_cagr": 27.6,
-  "median_profit_cagr": 26.5,
-  "median_return_1y": -15.4,
+  "median_operating_margin": 14.0,
+  "median_sales_cagr": 28.3,
+  "median_profit_cagr": 27.0,
+  "median_return_1y": -14.6,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.1,
-  "median_pe_ttm": 18.9,
-  "with_pe_ttm": 36,
+  "median_pe_ttm": 19.7,
+  "with_pe_ttm": 35,
   "rose_1y": 21,
-  "fell_1y": 38,
-  "with_return_1y": 59,
+  "fell_1y": 37,
+  "with_return_1y": 58,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 66,
+  "with_pe": 65,
   "pe_stored_differs": [
    {
     "symbol": "LTTS",
@@ -581,7 +581,16 @@
   },
   "quarter_profit_grew": 14,
   "quarter_profit_fell": 2,
-  "quarter_in_loss": 0
+  "quarter_in_loss": 0,
+  "no_longer_listed": [
+   {
+    "symbol": "CIGNITITEC",
+    "into": "",
+    "why": "Cigniti Technologies has not traded since 14 May 2026, its last close (₹1,258.9) in FinLit's prices; its stored results stop at Oct-Dec 2025. The cause is not quoted here (the exchange archive refuses automated reads), so no merger is named.",
+    "source": "FinLit's own price store: /api/stocks/CIGNITITEC/price-1Y, priceAsOf 2026-05-14 (read 21 Dec 2026): https://finlitventures.com/api/stocks/CIGNITITEC; found by A3-odd-2"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source."
  },
  "companies": [
   {
@@ -620,7 +629,7 @@
    "pe_ttm": 34.89,
    "pe_stored_vs_ttm_pct": -11.3,
    "pe_stored_differs": true,
-   "share_of_value_pct": 15.9
+   "share_of_value_pct": 16.0
   },
   {
    "symbol": "TATATECH",
@@ -658,7 +667,7 @@
    "pe_ttm": 47.87,
    "pe_stored_vs_ttm_pct": 1.9,
    "pe_stored_differs": false,
-   "share_of_value_pct": 8.9
+   "share_of_value_pct": 9.0
   },
   {
    "symbol": "NETWEB",
@@ -696,7 +705,7 @@
    "pe_ttm": 72.7,
    "pe_stored_vs_ttm_pct": -2.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 8.8
+   "share_of_value_pct": 8.9
   },
   {
    "symbol": "IKS",
@@ -734,7 +743,7 @@
    "pe_ttm": 32.53,
    "pe_stored_vs_ttm_pct": -1.6,
    "pe_stored_differs": false,
-   "share_of_value_pct": 8.6
+   "share_of_value_pct": 8.7
   },
   {
    "symbol": "AFFLE",
@@ -772,7 +781,7 @@
    "pe_ttm": 44.82,
    "pe_stored_vs_ttm_pct": -8.5,
    "pe_stored_differs": true,
-   "share_of_value_pct": 7.4
+   "share_of_value_pct": 7.5
   },
   {
    "symbol": "SAGILITY",
@@ -810,7 +819,7 @@
    "pe_ttm": 19.72,
    "pe_stored_vs_ttm_pct": -0.3,
    "pe_stored_differs": false,
-   "share_of_value_pct": 6.7
+   "share_of_value_pct": 6.8
   },
   {
    "symbol": "BBOX",
@@ -848,7 +857,7 @@
    "pe_ttm": 82.03,
    "pe_stored_vs_ttm_pct": -2.9,
    "pe_stored_differs": true,
-   "share_of_value_pct": 6.6
+   "share_of_value_pct": 6.7
   },
   {
    "symbol": "CYIENT",
@@ -1147,44 +1156,6 @@
    "pe_ttm": 41.81,
    "pe_stored_vs_ttm_pct": -4.6,
    "pe_stored_differs": true,
-   "share_of_value_pct": 1.2
-  },
-  {
-   "symbol": "CIGNITITEC",
-   "isin": null,
-   "name": "Cigniti Technologies Ltd",
-   "market_cap": 3484.97,
-   "pe": 11.45,
-   "pb": 3.06,
-   "roe": 26.76,
-   "roce": 50.32,
-   "dividend_yield": 0.0,
-   "debt_to_equity": 0.0,
-   "sales_cagr": 18.23,
-   "profit_cagr": 10.48,
-   "operating_margin": 25.75,
-   "return_1y": -19.96,
-   "ret_3m": -5.95,
-   "ret_6m": -27.77,
-   "pct_from_high": 34.09,
-   "sector": "IT Enabled Services",
-   "market_cap_text": "3,485",
-   "cls_macro": "Information Technology",
-   "cls_sector": "Information Technology",
-   "nse_sector": "Information Technology",
-   "cls_industry": "IT - Services",
-   "nse_industry": "IT - Services",
-   "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 301.95,
-   "ttm_quarters": [
-    "Mar 2025",
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025"
-   ],
-   "pe_ttm": 11.54,
-   "pe_stored_vs_ttm_pct": -0.8,
-   "pe_stored_differs": false,
    "share_of_value_pct": 1.2
   },
   {
@@ -1710,7 +1681,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.3
+   "share_of_value_pct": 0.4
   },
   {
    "symbol": "GENESYS",
@@ -6375,132 +6346,6 @@
    "revenue_cagr_4y_pct": 26.6,
    "ttm_net_profit": 84.12,
    "pe_ttm": 41.81
-  },
-  {
-   "symbol": "CIGNITITEC",
-   "name": "Cigniti Technologies Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [
-    "Dec 2024",
-    "Mar 2025",
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025"
-   ],
-   "revenue": [
-    516.4,
-    530.3,
-    534.2,
-    567.3,
-    579.4
-   ],
-   "operating_profit": [
-    85.0,
-    172.8,
-    177.8,
-    96.2,
-    103.9
-   ],
-   "net_profit": [
-    63.6,
-    73.2,
-    65.9,
-    82.6,
-    80.3
-   ],
-   "other_income": [
-    9.4,
-    16.8,
-    8.3,
-    20.4,
-    15.0
-   ],
-   "total_income": [
-    525.8,
-    547.1,
-    542.5,
-    587.7,
-    594.4
-   ],
-   "latest_quarter": "Dec 2025",
-   "revenue_yoy_pct": 12.2,
-   "revenue_qoq_pct": 2.1,
-   "net_profit_yoy_pct": 26.3,
-   "op_margin_pct": [
-    16.5,
-    32.6,
-    33.3,
-    17.0,
-    17.9
-   ],
-   "revenue_text": [
-    "516",
-    "530",
-    "534",
-    "567",
-    "579"
-   ],
-   "net_profit_text": [
-    "64",
-    "73",
-    "66",
-    "83",
-    "80"
-   ],
-   "other_income_text": [
-    "9",
-    "17",
-    "8",
-    "20",
-    "15"
-   ],
-   "total_income_text": [
-    "526",
-    "547",
-    "542",
-    "588",
-    "594"
-   ],
-   "total_income_yoy_pct": 13.0,
-   "years": [
-    "FY21",
-    "FY22",
-    "FY23",
-    "FY24",
-    "FY25"
-   ],
-   "revenue_yearly": [
-    897,
-    1242,
-    1648,
-    1815,
-    2014
-   ],
-   "net_profit_yearly": [
-    105,
-    92,
-    168,
-    166,
-    200
-   ],
-   "operating_profit_yearly": [
-    145,
-    129,
-    238,
-    508,
-    560
-   ],
-   "op_margin_yearly_pct": [
-    16.2,
-    10.4,
-    14.4,
-    28.0,
-    27.8
-   ],
-   "revenue_cagr_4y_pct": 22.4,
-   "ttm_net_profit": 301.95,
-   "pe_ttm": 11.54
   },
   {
    "symbol": "PROTEAN",

@@ -211,7 +211,9 @@ function OneInvestor({ byName }: { byName: boolean }) {
   if (kept.view) return kept.view;
   const desc = d && d.kind_of_page === "tracked"
     ? <>Named with 1% or more in <b>{d.companies}</b> listed {d.companies === 1 ? "company" : "companies"} under {d.groupedNames === 1 ? "one name" : `${d.groupedNames} names`}, worth <b>{crore(d.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</>
-    : (d ?? brief) ? <>Named with 1% or more in <b>{(d ?? brief)!.companies}</b> listed {(d ?? brief)!.companies === 1 ? "company" : "companies"}, worth <b>{crore((d ?? brief)!.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</> : undefined;
+    : (d ?? brief) ? <>Named with 1% or more in <b>{(d ?? brief)!.companies}</b> listed {(d ?? brief)!.companies === 1 ? "company" : "companies"}, worth <b>{crore((d ?? brief)!.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</>
+      // task #918: while the filings are read, a line of about the same length, so the page does not move down when the figures come
+      : list.isPending || (gold && q.isPending) ? <>Stakes of 1% or more named in listed companies' own shareholding filings, with their value at today's prices. Information only, not investment advice.</> : undefined;
   return (
     <>
       <PageHeader wrap eyebrow={<span className="sx-eye"><Link to={BASE}>Superinvestor portfolios</Link>{gold && d?.kind_of_page === "tracked" && <FollowButton k={d.key} name={d.name} f={f} />}</span>} plan="gold" title={name} links={[BASE, "/research"]} description={desc} />
