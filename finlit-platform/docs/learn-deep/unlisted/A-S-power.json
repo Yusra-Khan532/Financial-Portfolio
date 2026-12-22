@@ -1,0 +1,467 @@
+{
+ "doc_id": "A-S-power",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "nvvn",
+   "name": "NTPC Vidyut Vyapar Nigam Limited",
+   "cin": null,
+   "basic_industry": "Power Trading",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "NTPC Ltd (wholly owned)",
+   "what": "NTPC's power trading arm: it buys and sells electricity between generators and distribution companies, on exchanges and across borders with Bangladesh, Bhutan and Nepal.",
+   "aliases": [
+    "NVVN",
+    "NTPC Vidyut Vyapar Nigam"
+   ],
+   "site": null
+  },
+  {
+   "key": "msetcl",
+   "name": "Maharashtra State Electricity Transmission Company Limited",
+   "cin": null,
+   "basic_industry": "Power - Transmission",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of Maharashtra (through Maharashtra State Electricity Holding Company)",
+   "what": "Maharashtra's state transmission utility, which builds and runs the state's high-voltage lines and substations and earns a regulated tariff.",
+   "aliases": [
+    "MSETCL",
+    "Maharashtra State Electricity Transmission"
+   ],
+   "site": null
+  },
+  {
+   "key": "bypl",
+   "name": "BSES Yamuna Power Limited",
+   "cin": null,
+   "basic_industry": "Power Distribution",
+   "ownership": [
+    "subsidiary_of_listed_group",
+    "government"
+   ],
+   "parent": "Reliance Infrastructure (51%) and the Government of Delhi (49%)",
+   "what": "The distribution company that supplies electricity to Central and East Delhi under tariffs set by the Delhi regulator.",
+   "aliases": [
+    "BSES Yamuna",
+    "BYPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "guvnl",
+   "name": "Gujarat Urja Vikas Nigam Limited",
+   "cin": null,
+   "basic_industry": "Integrated Power Utilities",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of Gujarat",
+   "what": "Gujarat's state power holding company: it buys power from generators and sells it to the state's distribution companies, and owns the state's generation, transmission and distribution companies.",
+   "aliases": [
+    "GUVNL",
+    "Gujarat Urja Vikas Nigam"
+   ],
+   "site": null
+  },
+  {
+   "key": "sasan",
+   "name": "Sasan Power Limited",
+   "cin": null,
+   "basic_industry": "Power Generation",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Reliance Power Ltd (wholly owned)",
+   "what": "The company that runs the 3,960 MW coal-fired ultra mega power project at Sasan in Madhya Pradesh, with its own coal mines, selling all its power to distribution companies under long contracts.",
+   "aliases": [
+    "Sasan Power",
+    "Sasan UMPP"
+   ],
+   "site": null
+  },
+  {
+   "key": "renew",
+   "name": "Renew Private Limited",
+   "cin": null,
+   "basic_industry": "Power Generation",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": null,
+   "what": "A renewable power developer that builds and runs wind and solar plants and sells their power under long contracts.",
+   "aliases": [
+    "ReNew Private",
+    "ReNew"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "nvvn",
+   "measure": "operating_income",
+   "label": "Total operating income, FY24 (Acuité rationale of 18 Sep 2024), read 20 Dec 2026 13:21 IST",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 5297.66,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/28442-RR-20240918.pdf",
+   "page": 3,
+   "quote": "The total operating income of the company stood at Rs.5297.66 Cr. during FY24"
+  },
+  {
+   "company": "nvvn",
+   "measure": "operating_income_prev",
+   "label": "Total operating income, FY23 (Acuité rationale of 18 Sep 2024), read 20 Dec 2026 13:21 IST",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 4440.17,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/28442-RR-20240918.pdf",
+   "page": 3,
+   "quote": "The total operating income of the company stood at Rs.5297.66 Cr. during FY24 as against Rs.4440.17 Cr. during FY23"
+  },
+  {
+   "company": "nvvn",
+   "measure": "net_profit",
+   "label": "Net profit, FY24 (Acuité rationale of 18 Sep 2024), read 20 Dec 2026 13:21 IST",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 160.94,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.acuite.in/documents/ratings/revised/28442-RR-20240918.pdf",
+   "page": 5,
+   "quote": "PAT Rs. Cr. 160.94 175.90"
+  },
+  {
+   "company": "guvnl",
+   "measure": "operating_income",
+   "label": "Total operating income, FY24 consolidated (CareEdge rationale of Mar 2025), read 20 Dec 2026 13:22 IST",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 82465,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120305_Gujarat_Urja_Vikas_Nigam_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 74,410 82,465"
+  },
+  {
+   "company": "guvnl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY24 consolidated (CareEdge rationale of Mar 2025), read 20 Dec 2026 13:22 IST",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 6225,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120305_Gujarat_Urja_Vikas_Nigam_Limited.pdf",
+   "page": 5,
+   "quote": "PAT 1,518 6,225"
+  },
+  {
+   "company": "msetcl",
+   "measure": "operating_income",
+   "label": "Total operating income, FY24 (CareEdge rationale of Apr 2025), read 20 Dec 2026 13:22 IST",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 6570.43,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 4,918.70 6,570.43"
+  },
+  {
+   "company": "msetcl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY24 (CareEdge rationale of Apr 2025), read 20 Dec 2026 13:22 IST",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 1776.46,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 1,036.68 1,776.46"
+  },
+  {
+   "company": "msetcl",
+   "measure": "line_length_ckm",
+   "label": "Transmission lines, 31 Mar 2024 (CareEdge rationale of Apr 2025), read 20 Dec 2026 13:22 IST",
+   "period": "31 Mar 2024",
+   "period_end": "2024-03-31",
+   "value": 51862,
+   "unit": "circuit km",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504120450_Maharashtra_State_Electricity_Transmission_Company_Limited.pdf",
+   "page": 2,
+   "quote": "a transmission network of 51,862 circuit km of electrical transmission lines and 742 extra high voltage (EHV) substations"
+  },
+  {
+   "company": "bypl",
+   "measure": "operating_income",
+   "label": "Total operating income, FY25 (CareEdge rationale of Feb 2026), read 20 Dec 2026 13:23 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 7612,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 7,162 7,612 3,738"
+  },
+  {
+   "company": "bypl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (CareEdge rationale of Feb 2026), read 20 Dec 2026 13:23 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2174,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+   "page": 4,
+   "quote": "PAT 382 2,174 700"
+  },
+  {
+   "company": "bypl",
+   "measure": "atc_loss",
+   "label": "AT&C loss, FY25 (CareEdge rationale of Feb 2026), read 20 Dec 2026 13:23 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 6.02,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+   "page": 1,
+   "quote": "aggregate technical and commercial (AT&C) losses of 6.02% in FY25"
+  },
+  {
+   "company": "bypl",
+   "measure": "customers",
+   "label": "Customers (CareEdge rationale of Feb 2026), read 20 Dec 2026 13:23 IST",
+   "period": "Feb 2026",
+   "period_end": "2026-02-28",
+   "value": 2.01,
+   "unit": "million customers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202602140243_BSES_Yamuna_Power_Limited.pdf",
+   "page": 4,
+   "quote": "2.01 million customers across Central and East Delhi"
+  },
+  {
+   "company": "sasan",
+   "measure": "operating_income",
+   "label": "Total operating income, FY25 (CareEdge rationale of Oct 2025), read 20 Dec 2026 13:23 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 4496,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121015_Sasan_Power_Limited.pdf",
+   "page": 5,
+   "quote": "Total Operating Income 4,612 4,496 1,123"
+  },
+  {
+   "company": "sasan",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (CareEdge rationale of Oct 2025), read 20 Dec 2026 13:23 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 15,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121015_Sasan_Power_Limited.pdf",
+   "page": 5,
+   "quote": "PAT -178 15 76"
+  },
+  {
+   "company": "sasan",
+   "measure": "net_profit_prev",
+   "label": "Profit after tax, FY24 (CareEdge rationale of Oct 2025), read 20 Dec 2026 13:23 IST",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": -178,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121015_Sasan_Power_Limited.pdf",
+   "page": 5,
+   "quote": "PAT -178 15 76"
+  },
+  {
+   "company": "sasan",
+   "measure": "capacity_mw",
+   "label": "Installed capacity (CareEdge rationale of Oct 2025), read 20 Dec 2026 13:23 IST",
+   "period": "Oct 2025",
+   "period_end": "2025-10-31",
+   "value": 3960,
+   "unit": "MW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121015_Sasan_Power_Limited.pdf",
+   "page": 1,
+   "quote": "long-term power purchase agreements (PPAs) for its entire 3,960 MW"
+  },
+  {
+   "company": "sasan",
+   "measure": "plf",
+   "label": "Plant load factor, FY25 (CareEdge rationale of Oct 2025), read 20 Dec 2026 13:23 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 90.6,
+   "unit": "per cent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121015_Sasan_Power_Limited.pdf",
+   "page": 1,
+   "quote": "PLF of 90.6% (PY: 93.5%)"
+  },
+  {
+   "company": "renew",
+   "measure": "operating_income",
+   "label": "Total operating income, FY26 consolidated (CareEdge rationale of Oct 2026), read 20 Dec 2026 13:23 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 14391,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+   "page": 8,
+   "quote": "Total operating income 9384 10740 14391"
+  },
+  {
+   "company": "renew",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26 consolidated (CareEdge rationale of Oct 2026), read 20 Dec 2026 13:23 IST",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1335,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+   "page": 8,
+   "quote": "Profit after tax (PAT) 683 697 1335"
+  },
+  {
+   "company": "renew",
+   "measure": "capacity_gw",
+   "label": "Operational capacity, 30 Jun 2026 (CareEdge rationale of Oct 2026), read 20 Dec 2026 13:23 IST",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 13.5,
+   "unit": "GW",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202610141003_Renew_Solar_Energy_(Jharkhand_One)_Private_Limited.pdf",
+   "page": 4,
+   "quote": "The Renew Group’s operational portfolio increased to 13.5 GW as on June 30, 2026"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "installed_capacity_all_india",
+   "label": "All-India installed capacity, 30 Nov 2026 (CEA), read 20 Dec 2026 13:23 IST",
+   "period": "30 Nov 2026",
+   "value": 569346.92,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_coal",
+   "label": "All-India coal capacity, 30 Nov 2026 (CEA), read 20 Dec 2026 13:23 IST",
+   "period": "30 Nov 2026",
+   "value": 225067.51,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_thermal",
+   "label": "All-India thermal capacity (coal, lignite, gas, diesel), 30 Nov 2026 (CEA), read 20 Dec 2026 13:23 IST",
+   "period": "30 Nov 2026",
+   "value": 250869.87,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_hydro",
+   "label": "All-India hydro capacity, 30 Nov 2026 (CEA), read 20 Dec 2026 13:23 IST",
+   "period": "30 Nov 2026",
+   "value": 52314.66,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_res",
+   "label": "All-India renewable (RES) capacity excluding large hydro, 30 Nov 2026 (CEA), read 20 Dec 2026 13:23 IST",
+   "period": "30 Nov 2026",
+   "value": 257382.39,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_nuclear",
+   "label": "All-India nuclear capacity, 30 Nov 2026 (CEA), read 20 Dec 2026 13:23 IST",
+   "period": "30 Nov 2026",
+   "value": 8780.0,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "Total of ALL INDIA 225067.51 6370.00 19144.01 288.34 250869.87 52314.66 257382.39 8780.00 569346.92"
+  },
+  {
+   "measure": "installed_capacity_central",
+   "label": "Central sector installed capacity, 30 Nov 2026 (CEA), read 20 Dec 2026 13:23 IST",
+   "period": "30 Nov 2026",
+   "value": 126557.92,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "18 CENTRAL SECTOR 74930.00 3640.00 7237.91 0.00 85807.91 18788.72 13181.29 8780.00 126557.92"
+  },
+  {
+   "measure": "installed_capacity_state",
+   "label": "State sector installed capacity, 30 Nov 2026 (CEA), read 20 Dec 2026 13:23 IST",
+   "period": "30 Nov 2026",
+   "value": 130638.03,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "16 STATE SECTOR 77045.00 900.00 6497.60 216.35 84658.96 27524.94 18454.13 0.00 130638.03"
+  },
+  {
+   "measure": "installed_capacity_private",
+   "label": "Private sector installed capacity, 30 Nov 2026 (CEA), read 20 Dec 2026 13:23 IST",
+   "period": "30 Nov 2026",
+   "value": 312150.97,
+   "unit": "MW",
+   "source_kind": "regulator_table",
+   "link": "https://npp.gov.in/public-reports/cea/monthly/installcap/2026/NOV/capacity1-2026-11.pdf",
+   "page": 1,
+   "quote": "17 PVT SECTOR 73092.51 1830.00 5408.50 71.99 80403.00 6001.00 225746.97 0.00 312150.97"
+  }
+ ]
+}

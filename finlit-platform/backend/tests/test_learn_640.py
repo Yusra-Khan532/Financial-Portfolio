@@ -13,7 +13,7 @@ import pytest
 from fastapi import FastAPI
 
 from finlit import p2a_flags, seo
-from finlit.learn import access, checks, chunker, content, loader, templates, tree
+from finlit.learn import access, checks, chunker, content, loader, pack, templates, tree
 from finlit.learn import api as learn_api
 from finlit.web import mount_frontend
 from test_auth import ORIGIN, app, new_client, signed_in  # noqa: F401  (fixtures + helpers)
@@ -90,7 +90,8 @@ def test_every_page_of_the_pack_is_published_with_its_path_from_the_sheet():
     assert all(sheet[d["slug"]]["doc_id"] == d["doc_id"] and sheet[d["slug"]]["key"] for d in p1)
     assert tree.by_slug()["/learn/indices/nifty-50"]["doc_id"] == "C01" and tree.by_slug()["/learn/tools/stock-screener"]["doc_id"] == "D01"
     assert tree.by_id()["B41"]["slug"] == "/learn/economy/mutual-fund-categories" and tree.by_id()["B36"]["name"] == "Income tax and capital gains tax"
-    assert sum(1 for d in p1 if d.get("full_report")) == 227 and tree.by_id()["A-M-energy"]["full_report"]
+    team_full = {k[0] for k in pack._index() if k[1] == "full"}       # the team pack's Full reports (a session's hand-written A3-extra deep report is not one)
+    assert sum(1 for d in p1 if d["doc_id"] in team_full) == 227 and tree.by_id()["A-M-energy"]["full_report"]
     groups = Counter(d["group"] for d in p1 if d["family"] == "D")
     assert groups == {"Discover": 8, "Company 360": 7, "Quant Lab": 8, "Track & manage": 6, "Follow the market": 10, "Learn & connect": 5}   # 21 Dec 2026: Connect AI assistants unpublished
 
@@ -261,7 +262,11 @@ async def test_the_loader_writes_every_doc_and_phase_1_sections(store):  # noqa:
         assert not await conn.fetchval("""SELECT count(*) FROM ai_chunk c JOIN doc_section s ON s.doc_id = c.doc_id AND s.view = c.view
                                           AND s.section_key = c.section_key AND s.is_current WHERE s.held OR s.writing""")
         assert await conn.fetchval("SELECT count(*) FROM check_result WHERE level = 'error'") == 0          # the v44 text passes every check
-        assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 589   # 590 before D45 (Connect AI assistants) was unpublished on 21 Dec 2026
+        # 589 views in the team's pack (590 before D45, Connect AI assistants, was unpublished on 21 Dec 2026), plus one Full view for each
+        # A3-extra doc whose first Full report is a session's hand-written deep report (A3-even-2, ranks 228-245)
+        from finlit.learn import pack
+        extra_full = [d for d in pack.deep_ids() if (d, "full") not in pack._index()]
+        assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 589 + len(extra_full)
         fam = dict(await conn.fetch("SELECT family, count(*) FROM doc WHERE status = 'live' GROUP BY family"))
         assert fam == {"A": 290, "B": 41, "C": 7, "D": 44}   # 21 Dec 2026: D45 written but unpublished (tree.UNPUBLISHED)
         n = await conn.fetchval("SELECT count(*) FROM doc_change")
@@ -421,13 +426,29 @@ def test_e1_shows_the_first_sentence_of_the_latest_change_as_plain_text():
     assert f("A &amp; B rose.") == "A & B rose." and f("") == ""
 
 
+def team_written_doc(keys=("money",)):
+    """The first doc (sector, then industry, then sub-industry, in the tree's order) whose Quick view the team wrote (no deep report in
+    data/deep: a deep report's Quick view is composed from its Full report, #1923) and has every section in `keys`: (doc_id, path). Chosen by
+    this rule, not by name, because the A3 batches keep turning named docs into deep reports (21 Dec 2026: #1888 named Forest Materials, which
+    #2049 had made a deep report an hour before, and main went red). Fails plainly when no such doc is left. Also used by test_learn_640_rework."""
+    deep = set(pack.deep_ids())
+    for level in ("sector", "industry", "sub"):
+        for d in tree.phase1():
+            if d.get("level") == level and d["doc_id"] not in deep and not d.get("canonical"):
+                if set(keys) <= {s.get("key") for s in (pack.doc(d["doc_id"], "quick") or {}).get("sections") or []}:
+                    return d["doc_id"], d["slug"]
+    raise AssertionError(f"no doc with a team-written Quick view holding {keys} is left; this test needs a new subject")
+
+
 @pg
 async def test_the_ai_read_names_doc_section_and_date_and_reads_only_what_the_plan_opens(app):  # noqa: F811
     await _seed(app.state.store)
     q = "Explain 'How it makes money' in plain words"
-    # a team-written Quick view: a deep report's Quick view is composed from its Full report (#1923), and Aerospace & Defense became one in A3
-    # batch 5, so the doc here is Metals & Mining (its "How it makes money" is a paid section, as Aerospace & Defense's was)
-    mm, path = "A-S-metals-mining", "/learn/sectors/metals-mining"
+    # a team-written Quick view: a deep report's Quick view is composed from its Full report (#1923). A doc named here kept becoming a deep report
+    # (Aerospace & Defense in A3 batch 5, Metals & Mining in A3 even batch 4, then Forest Materials in A3 even batch 9 (#2049) while #1888 moved this
+    # test onto it, which turned main red on 21 Dec 2026), so the doc is the first one that still has a team-written Quick view with "How it makes
+    # money" (a paid section), by a rule (team_written_doc)
+    mm, path = team_written_doc(("money",))
     c = await signed_in(app, "ai640@example.com", plan="free")
     try:
         r = (await c.get("/api/learn/ai", params={"id": path, "q": q})).json()
