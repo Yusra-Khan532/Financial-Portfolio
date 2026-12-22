@@ -28,7 +28,7 @@ from ..config import Settings
 from ..security import client_ip
 from . import crypto, mailer as mail
 from .entitlements import KEY_RANK, LIMITS, PAID_KEYS, PLANS, has, in_area, part_of, plan_key
-from .service import ANON, Ctx, audit, cookie_name, create_session, current, forget_cached, revoke_all
+from .service import ANON, Ctx, audit, cookie_name, create_session, current, forget_cached, renew_admin_session, revoke_all
 
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 IST = ZoneInfo("Asia/Kolkata")
@@ -868,7 +868,14 @@ async def me(request: Request):
             "showcase": sorted(request.app.state.settings.showcase_symbols),  # the free example companies: their reports are sent in full to everyone
             "prismReportsPerDay": prism_reports_per_day(ctx),
             "features": await features_of(request.app.state.store.pool, ctx)}   # admin-granted features (Trading Lab), whatever the plan
-    return Response(content=json.dumps(body), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})
+    if ctx.authed and ctx.role == "admin":
+        body["user"]["staySignedIn"] = request.app.state.settings.admin_stay_signed_in   # task #914: the account page says so to the admin
+    response = Response(content=json.dumps(body), media_type="application/json", headers={**NO_STORE, "Vary": "Cookie"})
+    # Task #914: every page load asks /auth/me, so an administrator's session and cookie are renewed here (at most once a day) and never run out
+    # while ADMIN_STAY_SIGNED_IN is on; only signing out ends them.
+    if ctx.authed and ctx.role == "admin" and await renew_admin_session(request.app, ctx):
+        set_session_cookie(request, response, request.cookies.get(cookie_name(request.app.state.settings), ""), ctx.role)
+    return response
 
 
 @router.get("/me/profile")

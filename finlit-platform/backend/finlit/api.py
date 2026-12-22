@@ -61,6 +61,8 @@ from . import ext_api
 from . import macro as macro_api
 from . import clienterrors as clienterrors_api
 from . import visits as visits_api
+from . import vitals as vitals_api
+from . import errortrack
 from . import markets as markets_api
 from . import flows as flows_api
 from . import flows_sectors   # task #562: NSDL's fortnightly FPI flows by sector
@@ -200,6 +202,7 @@ def install_error_handlers(app: FastAPI) -> None:
         @app.exception_handler(exc_type)
         async def database_down(request: Request, exc: Exception):
             log.warning("%s %s: database refused or lost the connection (%s), answered 503", request.method, request.url.path, type(exc).__name__)
+            request.scope[errortrack.SCOPE_NOTE] = type(exc).__name__   # task #672: the 503 is counted in "errors today" by its cause
             return JSONResponse({"status": "db_unavailable", "detail": wake.DB_DOWN_MESSAGE}, status_code=503,
                                 headers={"Cache-Control": "no-store", "Retry-After": "60"})
 
@@ -207,6 +210,7 @@ def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(asyncio.TimeoutError)
     async def unavailable(request: Request, exc: Exception):
         log.warning("%s %s: %s, answered 503", request.method, request.url.path, type(exc).__name__)
+        request.scope[errortrack.SCOPE_NOTE] = type(exc).__name__   # task #672: the 503 is counted in "errors today" by its cause
         return JSONResponse(busy, status_code=503, headers={"Cache-Control": "no-store", "Retry-After": "5"})
 
     @app.exception_handler(asyncpg.exceptions.DataError)
@@ -514,6 +518,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.add_middleware(HealthSafeTrustedHost, allowed_hosts=settings.allowed_hosts)
     app.add_middleware(SecurityHeadersMiddleware)
     from .crawlers import CrawlerCount
+    app.add_middleware(errortrack.ServerErrors)   # task #672: every answer of 500 or more counted by route and fingerprint ("errors today", errortrack.py)
     app.add_middleware(CrawlerCount)   # task #678: AI and search crawler visits per bot per day (crawlers.py); outside the host check and limits, so refused requests count too
     from .looplag import RequestTag
     app.add_middleware(RequestTag)   # outermost: names the route a held event loop was answering (looplag.py); reads nothing else
@@ -1276,11 +1281,14 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(markets_api.router)
     app.include_router(clienterrors_api.router)
     app.include_router(visits_api.router)   # POST /api/visits (cookie-free page counter) and GET /api/admin/visitors (Console > Visitors)
+    app.include_router(vitals_api.router)   # task #672: POST /api/vitals (real-visitor page speed, daily counts only) and GET /api/admin/vitals (Console > Visitors)
     app.include_router(flows_api.router)
     app.include_router(flows_sectors.router)
     app.include_router(flows_api.admin)
     app.include_router(fundjobs.router)
     app.include_router(sysctl.router)   # /api/admin/system: loads switch, restart, status
+    from . import webmem_api
+    app.include_router(webmem_api.router)   # /api/admin/memory: where the website's memory lives, on-demand trace (21 Dec 2026)
     app.include_router(__import__("finlit.lab.access", fromlist=["router"]).router)
     app.include_router(__import__("finlit.lab.flow", fromlist=["router"]).router)
     app.include_router(__import__("finlit.lab.global_cues", fromlist=["router"]).router)  # /api/lab/global: Trading Lab > Global cues (docs/GLOBAL-MARKETS.md)
@@ -1319,6 +1327,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(mcp_server.router)   # POST /mcp (MCP for AI assistants) and /.well-known/mcp.json: before the site-backend catch-all and the website
     app.include_router(mcp_server.admin)   # /api/admin/mcp-stats
     from . import crawlers
+    app.include_router(errortrack.admin)   # /api/admin/errors (task #672): errors today, server and browser, by fingerprint (Console > Monitoring)
     app.include_router(crawlers.admin)     # /api/admin/crawlers (task #678): crawler visits per bot per day
     app.include_router(__import__("finlit.prism_technical", fromlist=["router"]).router)   # GET /api/technicals/status: public, read-only (when the technical views were last refreshed, and the bar dates held)
     app.include_router(__import__("finlit.breadth", fromlist=["router"]).router)   # GET /api/sectors/breadth (Phase 2 pack 01, flag p2_breadth): before sector_api, whose /api/sectors/{slug} would otherwise claim it
@@ -1351,6 +1360,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ask.history", fromlist=["router"]).router)   # /api/ask/history: the member's FinLit AI history (task #349 PR 2)
     app.include_router(__import__("finlit.mailer", fromlist=["router"]).router)   # /api/admin/mail and /api/mail/unsubscribe: mail from contact@ through SES (task #387), before the site-backend catch-all
     app.include_router(__import__("finlit.scores_export_api", fromlist=["router"]).router)   # /internal/export/scores: the nightly scores export for the owner's archive (task #326), before the website
+    __import__("finlit.indexnow", fromlist=["mount"]).mount(app, settings)   # /<key>.txt: the IndexNow key file (task #664), before both catch-alls
     if settings.site_api_url:
         register_catch_all(app, settings.site_api_url)  # last: everything the research API does not own
     if settings.frontend_dist:  # one container serves the website and the API (see finlit/web.py)
