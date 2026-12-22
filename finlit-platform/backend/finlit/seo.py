@@ -370,6 +370,29 @@ class Rendered:
     title: str
     location: Optional[str] = None   # task #542 (item 14): set on a 301; web.py answers with a redirect to it, the query string kept
 
+    def __post_init__(self) -> None:
+        """Task #921 (PR D): the page's breadcrumb, visible. It is read from the page's own BreadcrumbList data, here for every page, so what a reader
+        sees and what a search engine is told are one list. The home page and a page without that data have none."""
+        found = _TRAIL.search(self.head)
+        if found and self.body.startswith("<main") and TRAIL_NAV not in self.body:
+            trail = [(x["name"], x["item"]) for x in json.loads(found.group(1))["itemListElement"]]
+            at, shared = self.body.index(">") + 1, self.body.find('<nav aria-label="Main pages">')
+            nav, rest = trail_html(trail), self.body[shared:] if shared > 0 else ""
+            for href, _ in _links_in(nav):          # task #665's rule: the shared block repeats no address the page already links
+                rest = re.sub(rf'<li><a href="{re.escape(_e(href))}">[^<]*</a></li>', "", rest)
+            self.body = self.body[:at] + nav + (self.body[at:shared] + rest if shared > 0 else self.body[at:])
+
+
+_TRAIL = re.compile(r'<script type="application/ld\+json">(\{"@context": "https://schema\.org", "@type": "BreadcrumbList".*?)</script>')
+TRAIL_NAV = '<nav aria-label="Breadcrumb">'
+
+
+def trail_html(trail: List[Tuple[str, str]]) -> str:
+    """Home / Mutual funds / <the page itself, not a link>; the addresses as the site's own paths."""
+    path = lambda u: re.sub(r"^https?://[^/]+", "", u) or "/"   # noqa: E731
+    return (TRAIL_NAV + "".join(f'<a href="{_e(path(u))}">{_e(n)}</a> / ' for n, u in trail[:-1])
+            + f'<span aria-current="page">{_e(trail[-1][0])}</span></nav>')
+
 
 def moved(location: str) -> Rendered:
     """Task #542 (item 14): this address moved for good to `location` (a 301; the query string is kept by web.py)."""
@@ -802,7 +825,8 @@ def render_fund(base: str, code: int, row: Dict[str, Any]) -> Rendered:
     if len(desc) > 160:
         desc = desc[:157].rsplit(" ", 1)[0] + "..."
     facts, own, used = fund_facts(code, row)
-    ld = [_crumbs(base, [("Mutual funds", "/funds"), (name, f"/funds/{code}")]),
+    house = row.get("house")            # task #921 (PR D): {slug, name} of its fund house's page, when the house has one
+    ld = [_crumbs(base, [("Mutual funds", "/funds")] + ([(house["name"], f"/funds/house/{house['slug']}")] if house else []) + [(name, f"/funds/{code}")]),
           {"@context": "https://schema.org", "@type": "InvestmentFund", "name": name, "url": f"{base}/funds/{code}", "description": desc, "provider": {"@type": "Organization", "name": amc}}]
     ok = bool(row.get("active"))
     return Rendered(200, _head(base, f"funds/{code}", title, desc, ok, ld, "article"),
@@ -1897,7 +1921,8 @@ def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
         said.append(more.pop(0))
     paras = [" ".join(said)] + more + [Heading("What the page shows"),
         "The page shows the timetable, the subscription of each investor category, the reservation, the listing and the offer documents, each with its source."]
-    ld = [_crumbs(base, [("IPOs", "/ipo"), (f"{name} IPO", "/" + path)])]
+    year = str(r.get("openDate") or r.get("listingDate") or "")[:4]        # task #921 (PR D): its year's page, by the rule of ipoyears.years_of
+    ld = [_crumbs(base, [("IPO", "/ipo")] + ([(f"IPO list {year}", f"/ipo/year/{year}")] if IPO_YEAR.match(year) else []) + [(f"{name} IPO", "/" + path)])]
     return Rendered(200, _head(base, path, title, desc, True, ld, "article"),
                     _body(f"{name} IPO", paras, NAV, path, lead=own + f"<p>{_e(IPO_NOTE)}</p>", lead_links=used), "index", title)
 

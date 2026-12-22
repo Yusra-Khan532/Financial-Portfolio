@@ -260,7 +260,11 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             if not hit:
                 row = await fund_row(request.app.state.store.pool, code)
                 seo.remember(f"mf:{code}", row, 3600.0)  # type: ignore[arg-type]
-            return seo.render_fund(base, code, row) if row else seo.not_found(base)  # type: ignore[arg-type]
+            if not row:
+                return seo.not_found(base)
+            from . import fundhouses        # task #921 (PR D): the link up to its fund house
+            house = None if row.get("etf") else await fundhouses.house_of(request.app, row["amc"])  # type: ignore[attr-defined]
+            return seo.render_fund(base, code, {**row, "house": house})  # type: ignore[dict-item]
         if p.startswith("companies/"):
             return seo.render_directory(base, p.split("/", 1)[1], await directory(request))
         if p.startswith("stocks/"):

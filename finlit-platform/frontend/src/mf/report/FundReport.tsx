@@ -20,6 +20,7 @@ import { AumAlert, AumWatchPanel } from "../AumWatch";
 import { SwotStrip } from "../../swot/SwotBits";
 import { AiSwotCard } from "./AiSwot751";
 import { AmcMark } from "../SimilarFunds";
+import { HouseLink } from "../FundHouses";
 import { planLabel } from "../Bits";
 import { ScoreAlertButton } from "../ScoreAlertButton";
 import { AreaChart } from "./charts";
@@ -140,7 +141,7 @@ function Report({ r }: { r: Report }) {
   };
   return (
     <div className="msr" ref={root} data-report="mf">
-      <p className="msr-back"><Link to="/funds">← All mutual fund schemes</Link></p>
+      <p className="msr-back"><Link to="/funds">← All mutual fund schemes</Link><HouseLink amc={r.d.amc} /></p>
       <Header r={r} go={go} />
       <Notes r={r} />
       <Glance r={r} go={go} />

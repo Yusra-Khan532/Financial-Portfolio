@@ -77,6 +77,16 @@ async def held(app: Any) -> Dict[str, Dict[str, Any]]:
         return houses
 
 
+async def house_of(app: Any, amc: str) -> Optional[Dict[str, Any]]:
+    """The page of a fund's house ({slug, name}), for the link up from the fund; None when it has none or the list is not at hand (never raises)."""
+    try:
+        h = (await held(app)).get(slug_of(amc or ""))
+    except Exception:
+        log.warning("fund houses not at hand; the fund page is served without its house", exc_info=True)
+        return None
+    return {"slug": h["slug"], "name": h["name"]} if h and h["name"] == amc else None
+
+
 def brief(houses: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
     return [{k: h[k] for k in ("slug", "name", "count")} for h in houses.values()]
 
