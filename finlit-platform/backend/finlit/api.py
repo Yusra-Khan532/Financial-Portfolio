@@ -61,6 +61,7 @@ from . import ext_api
 from . import macro as macro_api
 from . import clienterrors as clienterrors_api
 from . import visits as visits_api
+from . import vitals as vitals_api
 from . import markets as markets_api
 from . import flows as flows_api
 from . import flows_sectors   # task #562: NSDL's fortnightly FPI flows by sector
@@ -1276,6 +1277,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(markets_api.router)
     app.include_router(clienterrors_api.router)
     app.include_router(visits_api.router)   # POST /api/visits (cookie-free page counter) and GET /api/admin/visitors (Console > Visitors)
+    app.include_router(vitals_api.router)   # task #672: POST /api/vitals (real-visitor page speed, daily counts only) and GET /api/admin/vitals (Console > Visitors)
     app.include_router(flows_api.router)
     app.include_router(flows_sectors.router)
     app.include_router(flows_api.admin)
@@ -1353,6 +1355,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ask.history", fromlist=["router"]).router)   # /api/ask/history: the member's FinLit AI history (task #349 PR 2)
     app.include_router(__import__("finlit.mailer", fromlist=["router"]).router)   # /api/admin/mail and /api/mail/unsubscribe: mail from contact@ through SES (task #387), before the site-backend catch-all
     app.include_router(__import__("finlit.scores_export_api", fromlist=["router"]).router)   # /internal/export/scores: the nightly scores export for the owner's archive (task #326), before the website
+    __import__("finlit.indexnow", fromlist=["mount"]).mount(app, settings)   # /<key>.txt: the IndexNow key file (task #664), before both catch-alls
     if settings.site_api_url:
         register_catch_all(app, settings.site_api_url)  # last: everything the research API does not own
     if settings.frontend_dist:  # one container serves the website and the API (see finlit/web.py)

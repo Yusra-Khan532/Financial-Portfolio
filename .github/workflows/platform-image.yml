@@ -4,6 +4,8 @@ name: platform-image
 # The server's deploy (finlit-platform/deploy/aws/deploy.sh, pull_prebuilt) downloads it instead of building on its own 2 GB of memory, and builds
 # itself only when this image does not come. The repository is public, so the image is public too: it holds only what the repository holds
 # (.dockerignore keeps any env file out), and the server needs no login to pull it.
+# 22 Dec 2026: published under a second name too, finlit-server, which holds only images from this change on. deploy.sh asks for that name first and for
+# finlit-app after it, so the old name can be retired without a deploy ever waiting for an image.
 on:
   push:
     branches: [main]
@@ -45,5 +47,7 @@ jobs:
           tags: |
             ghcr.io/yusra-khan532/finlit-app:${{ github.sha }}
             ghcr.io/yusra-khan532/finlit-app:main
+            ghcr.io/yusra-khan532/finlit-server:${{ github.sha }}
+            ghcr.io/yusra-khan532/finlit-server:main
           cache-from: type=gha
           cache-to: type=gha,mode=max
