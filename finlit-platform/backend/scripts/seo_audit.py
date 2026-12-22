@@ -57,6 +57,13 @@ ADVICE_OK = re.compile(r"not a recommendation to buy, sell or hold[^.]*\.|buy, s
                        r"shareholding|holdings?\b|holders?\b|household|threshold|stakeholders?", re.I)
 OLD_LOGO_HINTS = ("og-finlit-1200x630", "finlit-ventures-logo", "finlit-ventures-pdf-logo")   # the 28 Nov 2026 walking-figure artwork
 NEW_LOGO_HINTS = ("finlit-lockup", "finlit-mark", "icon-512", "favicon", "apple-touch-icon")    # the 6 Dec 2026 pack (task #553)
+# Sentences a person has read (task #915, 22 Dec 2026) that say what a company, a bank or a fund does, never what a reader should do. Exact words, removed
+# before the scan, so any other sentence with one of the verbs is still listed for a person to read.
+READ_OK = re.compile("|".join(re.escape(x) for x in (
+    "Can I still sell my gold fund of funds units?", "sells bonds to the RBI and agrees to buy them back", "which buy vehicles from makers and sell and service them",
+    "covers the companies that design, build and sell finished vehicles in India", "Makers of the packs that hold food, medicines, cosmetics and goods")), re.I)
+# Moved addresses whose new page is kept out of search on purpose, with the reason (the same list as tests/test_seo_pipeline.py).
+MOVED_NOINDEX_OK = {"/sector-rotation": "Sector Rotation is for Gold members (decided 12 Dec 2026)"}
 
 
 class Page(HTMLParser):
@@ -267,7 +274,7 @@ class Audit:
                     "seo_links": len(g.hrefs), "ld_types": sorted({str(i.get("@type")) for i in items}), "ld_images": sorted(set(logos_in(items))),
                     "og_image": g.meta.get("og:image", ""), "twitter_card": g.meta.get("twitter:card", ""), "icons": icons,
                     "internal_links": sorted({h for h in g.all_hrefs if h.startswith("/") and not h.startswith("//")})})
-        clean = ADVICE_OK.sub(" ", text)
+        clean = READ_OK.sub(" ", ADVICE_OK.sub(" ", text))
         out["advice_words"] = sorted({m.group(0).lower() for m in ADVICE.finditer(clean)})
         out["verbs"] = [clean[max(0, m.start() - 70):m.end() + 40].strip() for m in VERBS.finditer(clean)][:3]
         out["sentences"] = [x.strip() for x in re.split(r"(?<=[.!?:])\s+|\s{2,}", text) if x.strip()]
@@ -347,7 +354,7 @@ class Audit:
                     r = await self.get(c, tgt)
                     g = Page()
                     g.feed(r.text)
-                    if r.status_code != 200 or "noindex" in g.meta.get("robots", ""):
+                    if r.status_code != 200 or ("noindex" in g.meta.get("robots", "") and p["path"] not in MOVED_NOINDEX_OK):
                         self.flag("medium", "moved", f"{p['path']} redirects to {p['location']}, which answers {r.status_code} {g.meta.get('robots', '')}".strip())
             # Made-up addresses must answer 404.
             for fake in FAKE:
