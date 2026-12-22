@@ -262,8 +262,8 @@ export function IpoDashboardPage() {
           {body}
         </section>
 
-        <IpoYears rows={hist.data?.items} />
         <HelpSection updatedLabel={updatedLabel} fromProvider={fromProvider} />
+        <IpoYears rows={hist.data?.items} />
       </div>
 
       {!compareOpen && <CompareTray items={compareItems} onRemove={toggleCompare} onOpen={() => setCompareOpen(true)} onClear={() => { setCompare([]); setCompareOpen(false); }} />}

@@ -45,7 +45,7 @@ export function IpoYearPage() {
         description={all ? `${all.length} ${all.length === 1 ? "issue" : "issues"} opened for bids in ${year}: ${kinds}. Each name opens the issue's report.`
           : missing ? undefined : `The issues that opened for bids in ${year}, mainboard and SME. Each name opens the issue's report.` /* while the list loads: the header keeps its height */}
         meta={missing ? undefined : NOTE} />
-      <div className="wrap fh-page">
+      <div className={"wrap fh-page" + (q.isPending ? " fh-wait" : "")}>
         {q.isPending && <RowSkeleton label="Loading the year's issues…" rows={8} rowHeight={36} />}
         {q.isError && !q.data && <p className="formerr" role="alert">The IPO list could not be loaded. <RetryButton retry={() => q.refetch()} /></p>}
         {all && <>
