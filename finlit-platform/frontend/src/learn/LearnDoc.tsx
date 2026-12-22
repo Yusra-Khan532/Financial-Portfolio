@@ -15,6 +15,7 @@ import { ReportCharts } from "./ReportCharts";
 import { SinceLine } from "./TellMe";
 import { HighlightsBox } from "./Highlights";
 import { WhatChanged } from "./WhatChanged";
+import { OfficialData } from "./OfficialData";
 import { HUB, PLAN_NAME, askAi, cleanHtml, follow, isGone, runs, sortTable, useLearnDoc, type DocPayload, type DocSection } from "./learnApi";
 import "../styles/learn640.css";
 import { LevelSwitch, SectionWords, useReaderLevel } from "../components/ReaderWords";
@@ -182,6 +183,7 @@ export function DocView({ doc }: { doc: DocPayload }) {
           fold={folded(p.s) ? reader.toLowerCase() : undefined} unfold={() => setUnf((u) => ({ ...u, [p.s.key]: true }))} terms={terms} />))}
       </div>
       {!skim && <SelfCheck doc={doc} terms={terms} />}
+      <OfficialData docId={doc.doc_id} />
       <aside className="lk-askbox" aria-label="Ask FinLit AI">
         <h2>Ask FinLit AI about {doc.title}</h2>
         {doc.ai_on ? <ul>{doc.questions.map((q) => <li key={q}><button type="button" className="lk-chip" onClick={() => askAi(q)}>{q}</button></li>)}</ul>
