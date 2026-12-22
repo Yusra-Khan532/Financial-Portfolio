@@ -150,7 +150,8 @@ def asks_page(question: str) -> Optional[str]:
         return "call" if not NOT_CALL.search(q) and not ELSEWHERE.search(q) and not MANY_CALLS.search(q) else None
     if not q or NOT.search(q) or ELSEWHERE.search(q):
         return None
-    if CASH.search(q):
+    # the company's cash, pointed at ("its", "the company"); "my profits" are the member's own (B3's check layer, 22 Dec 2026)
+    if CASH.search(q) and re.search(r"\bits\b|\b(?:the|this) (?:company|business|stock|bank|firm)'?s?\b", q) and not re.search(r"\bi\b|\bmy\b|\bme\b", q):
         return "cash"
     for kind, rx in KINDS:
         if rx.search(q):
