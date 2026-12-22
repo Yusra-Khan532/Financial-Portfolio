@@ -55,6 +55,7 @@ VERBS = re.compile(r"\b(buy|sell|hold|accumulate|reduce your|avoid)\b", re.I)   
 # Advice words are fine inside the disclaimer and a few fixed phrases; the scan removes those first.
 ADVICE_OK = re.compile(r"not a recommendation to buy, sell or hold[^.]*\.|buy, sell or hold any security|buy-back|buyback|sell-off|"
                        r"shareholding|holdings?\b|holders?\b|household|threshold|stakeholders?", re.I)
+WHY_THIN = re.compile(r"No figures are shown for .{1,120}? yet: ([^<]{1,200}?\.)(?:<|\s|$)")   # the reason a company page without figures gives (seofacts.why_none)
 OLD_LOGO_HINTS = ("og-finlit-1200x630", "finlit-ventures-logo", "finlit-ventures-pdf-logo")   # the 28 Nov 2026 walking-figure artwork
 NEW_LOGO_HINTS = ("finlit-lockup", "finlit-mark", "icon-512", "favicon", "apple-touch-icon")    # the 6 Dec 2026 pack (task #553)
 
@@ -368,7 +369,14 @@ class Audit:
             stocks = self.rnd.sample(by_type.get("stocks", []), min(40, len(by_type.get("stocks", []))))
             got = await asyncio.gather(*(self.get(c, self.base + p) for p in stocks))
             thin = [p for p, r in zip(stocks, got) if r.status_code == 200 and "How healthy is" not in r.text]
-            self.findings["company_facts"] = {"sampled": len(stocks), "with_facts": len(stocks) - len(thin), "thin": thin}
+            text = {p: r.text for p, r in zip(stocks, got)}
+            why = {p: (m.group(1) if (m := WHY_THIN.search(html.unescape(text[p]))) else "no reason given") for p in thin}
+            other = {p: r.status_code for p, r in zip(stocks, got) if r.status_code != 200}
+            self.findings["company_facts"] = {"sampled": len(stocks), "with_facts": len(stocks) - len(thin) - len(other), "thin": thin, "why": why, "not_200": other,
+                                              "symbols": [p.rsplit("/", 1)[-1] for p in stocks]}
+            silent = [p for p, w in why.items() if w == "no reason given"]
+            if silent:
+                self.flag("medium", "content", f"{len(silent)} of the thin company pages do not say why they have no figures: {', '.join(p.rsplit('/', 1)[-1] for p in silent)}")
             if stocks and len(thin) > len(stocks) // 20:
                 self.flag("high", "content", f"{len(stocks) - len(thin)} of {len(stocks)} random company pages carry the facts block; the rest are thin "
                           f"(for example {', '.join(t.rsplit('/', 1)[-1] for t in thin[:5])})")
@@ -405,7 +413,8 @@ class Audit:
                  f"- llms.txt {files['llms']['status']} ({files['llms']['chars']} characters); files: {files.get('files')}",
                  f"- hosts: {files.get('hosts', {})}",
                  f"- pages audited: {len(f['pages'])}; links and sitemap addresses checked: {f['links_checked']}",
-                 f"- company pages with the facts block: {f.get('company_facts', {}).get('with_facts')} of {f.get('company_facts', {}).get('sampled')} sampled", "",
+                 f"- company pages with the facts block: {f.get('company_facts', {}).get('with_facts')} of {f.get('company_facts', {}).get('sampled')} sampled",
+                 *(f"  - {p.rsplit('/', 1)[-1]}: {w}" for p, w in f.get("company_facts", {}).get("why", {}).items()), "",
                  "## Problems found (most serious first)", ""]
         order = {"high": 0, "medium": 1, "low": 2}
         seen = set()
