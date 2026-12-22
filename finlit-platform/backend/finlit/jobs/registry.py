@@ -889,10 +889,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "the statement rows; resumable"),
         Job("kpi-registry", ("kpi-registry", "--max-minutes", "10", "--limit", "200"), cls="light", priority=63, max_runtime_min=15, weight_mb=180,
             stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="kpi-registry", min_gap_min=30,
-            what="The Industry KPI registry's rule readers (task #887, docs/finlit-ai/UPGRADE-PLAN.md L1a): each kept results filing of a bank "
-                 "read by rules, no model, for the analytical ratios SEBI's format makes every bank print (capital adequacy, CET1, gross and net "
-                 "NPA %, return on assets), three quarters a filing, each value kept with its page and line; newest first; database only; the "
-                 "per-company tables at /api/kpi-registry; resumable"),
+            what="The Industry KPI registry's rule readers (task #887, docs/finlit-ai/UPGRADE-PLAN.md L1a), no model, database only: each kept results "
+                 "filing of a bank, insurer and NBFC read for the ratios its regulator's format makes it print (capital adequacy, CET1, NPA, RoA; "
+                 "solvency, persistency; Stage 3, CRAR, provision coverage), and each kept results filing, presentation, investor day and call of "
+                 "the other 15 registry industries for their operating KPIs (IT, Pharma, Cement: A14's readers; Autos, Power, Telecom, metals, "
+                 "FMCG, Chemicals, Realty, Capital goods, Airlines, Hotels, Retail: A13's), each value kept with its page and line; newest first; "
+                 "the per-company tables at /api/kpi-registry; resumable"),
         Job("company-mix", ("company-mix", "--max-minutes", "10", "--limit", "300"), cls="light", priority=65, max_runtime_min=15, weight_mb=180,
             stall_min=10, interval_min=60, sla=Sla("hours", 24), resumable=True, catchup=True, max_attempts=5, probe="company-mix", min_gap_min=30,
             what="A company's revenue mix by segment and by geography (task #889, docs/finlit-ai/UPGRADE-PLAN.md section 3 point 5): each kept "
