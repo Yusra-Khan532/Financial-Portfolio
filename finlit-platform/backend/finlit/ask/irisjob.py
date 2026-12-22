@@ -125,6 +125,14 @@ def private_app(settings, store, ctx):
         return ctx
     app.dependency_overrides[auth_routes.secure_ctx] = as_admin
     app.dependency_overrides[auth_routes.user_ctx] = as_admin
+
+    # OWN-AI (NO-KEY-READINESS.md): routes that read the caller with auth.service.current (FinLit Learn's pieces, the company pages) read
+    # `ctx` too, as they would a signed-in member's session: before this, the drill's and the head-to-head's reads of FinLit Learn were a
+    # visitor's (the free sections only), so they measured less than a Gold member gets.
+    @app.middleware("http")
+    async def as_ctx(request: Any, call_next: Any) -> Any:
+        request.state.ctx = ctx
+        return await call_next(request)
     return app
 
 

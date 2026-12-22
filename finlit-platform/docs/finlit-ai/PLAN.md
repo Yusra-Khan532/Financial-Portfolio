@@ -480,6 +480,7 @@ asked for again on the task when a measurement shows it is needed.
 - [ ] C4 "Since you last read" and "tell me when": built (task #845, migration 306, docs/finlit-ai/TELL-ME.md): every Learn doc tells a signed-in member which sections were rewritten or added since they last read it (by section version, `doc_read`) and how many What changed lines came since, each section a jump; "tell me when" a doc they follow changes, or a company or a topic is named in a Learn update (`learn_watch`, the hub's For you card), told once a night in one bell item by the `learn-tell-me` job after each learn-docs run. Measured: 1,000 members against 2,000 lines in 3.4 s, 113 MB
 - [ ] No-key readiness (OWN-AI, 22 Dec 2026; the owner: Gold 500 and Platinum 1,000 questions a month on our own AI only;
   `docs/finlit-ai/NO-KEY-READINESS.md`): the whole bank (596) asked with every outside key off, as the drill and as Gold and Platinum
-  members: 0 dead ends; 92% of answers are piece lists, and 365 of the 549 lists have no piece on the question's own words (weak, target 0);
-  p50 0.07 s, peak 184 MB a process, a 50-question burst 5.2 s and 214 MB (local store, one company). PR1: the drill gets the cards a member
-  gets with no key, and keeps latency and weak lists on the scorecard. Next: F5 quoted answers, the relevance gate, pacing per worker
+  members: 0 dead ends; 92% of answers are piece lists, and 330 of the 549 lists have no piece on the question's own words (weak, target 0);
+  p50 0.09 s, peak 182 MB a process, a 50-question burst 5.2 s and 214 MB (local store, one company). PR1: the drill gets the cards a member
+  gets with no key, its reads are the asker's (FinLit Learn's paid sections were read as a visitor's), and it keeps latency and weak lists
+  on the scorecard. Next: F5 quoted answers, the relevance gate, pacing per worker

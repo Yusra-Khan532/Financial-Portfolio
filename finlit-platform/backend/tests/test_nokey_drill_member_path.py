@@ -12,12 +12,20 @@ from __future__ import annotations
 
 import dataclasses
 
+from fastapi import Request
+
 from finlit.ask import drill
+from finlit.auth.service import current
 from finlit.ask import api as ask_api
 from finlit.ask import scorecard as SC
 from test_ask import FakeClient, pg
 from test_auth import app  # noqa: F401
 from test_integration import ingested, store  # noqa: F401
+
+async def _who(request: Request):
+    c = await current(request)
+    return {"id": c.user_id, "role": c.role}
+
 
 RECESSION = "Is the world heading into a recession?"
 OFF = ("Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):\n\n"
@@ -92,3 +100,19 @@ async def test_with_a_key_the_answer_check_still_tests_the_written_answer(app, m
         async with http.stream("POST", "/api/ask", json={"question": "What is ROE?", "check": True}) as resp:
             got = await read_stream(resp)
     assert got["done"]["engine"] != "card" and len(client.calls) == 1, "outside mode: the Answer check tests the written answer"
+
+
+@pg
+async def test_the_private_apps_reads_are_the_askers_not_a_visitors(app):  # noqa: F811
+    # FinLit Learn's pieces route reads its caller with auth.service.current, which the dependency overrides did not reach: the drill's
+    # reads were a visitor's (free sections only). Now every route in the private app reads the asker.
+    import httpx
+    from finlit.ask import irisjob
+    from test_auth import make_admin
+    await make_admin(app, "reads-own@example.com")
+    ctx = await irisjob.admin_ctx(app.state.store.pool)
+    priv = irisjob.private_app(app.state.settings, app.state.store, ctx)
+    priv.add_api_route("/api/test-who", _who, methods=["GET"])
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=priv), base_url=f"http://{irisjob._host(app.state.settings)}") as http:
+        got = (await http.get("/api/test-who")).json()
+    assert got == {"id": ctx.user_id, "role": "admin"}

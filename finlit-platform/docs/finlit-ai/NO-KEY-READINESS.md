@@ -20,7 +20,10 @@ with `NO-API.md` (steps F0-F8). Every number here is measured unless it says oth
 - **The frozen retrieval set** (`mf_meta` `doc-search-testset`) lives only in the live database. It is not measured here; the weekly
   `doc-search-test` job already runs it with no key (F2).
 
-## 2. Results (main at 359b6d5, 22 Dec 2026)
+## 2. Results (main at 359b6d5 with PR1, 22 Dec 2026)
+PR1 also fixed how the drill reads. The private app now serves every route as the asker. Before, FinLit Learn's pieces route read a
+visitor, so it searched only the free sections, never the paid ones a Gold member opens. The numbers below are with that fix. The first
+report to the coordinator, made before it, had 365 weak lists and 24 slow company reads of about 9 s.
 **Dead ends: 0 of 596 on every path.** No 503, no blank, no error, no timeout, no answer that is only a working note, and no outside call.
 
 | Path that answered (Gold member) | Questions | Share |
@@ -36,12 +39,12 @@ Platinum answers on the same paths. The drill's administrator (Answer check flag
 
 | Measure | Gold | Drill (admin), after PR1 |
 |---|---|---|
-| p50 / p95 / slowest | 0.07 s / 0.13 s / 15.1 s | 0.07 s / 9.09 s / 15.2 s |
-| Answers taking 10 s or more | 1 | 3 |
-| Peak memory of the web process | 184 MB (baseline 154 MB) | 186 MB (baseline 151 MB) |
-| Mean bank code-check score | 87.4 | 87.7 |
+| p50 / p95 / slowest | 0.09 s / 0.19 s / 9.1 s | 0.09 s / 0.19 s / 0.56 s |
+| Answers taking 10 s or more | 0 | 0 |
+| Peak memory of the web process | 182 MB (baseline 151 MB) | 188 MB (baseline 151 MB) |
+| Mean bank code-check score | 87.6 | 88.0 |
 
-**Peak memory by path:** about 184 MB on every path (data, card, refusal, clarify). A single answer adds about 30 MB to the process.
+**Peak memory by path:** about 182 to 188 MB on every path (data, card, refusal, clarify). A single answer adds about 30 MB to the process.
 
 **Bursts in one web process (Gold, random bank questions, all answered):**
 
@@ -59,10 +62,10 @@ of the question's own words (the ladder's word rule: `ladder._WORD` less `ladder
 
 | Class | Count (Gold) | Samples | Fix | Owner |
 |---|---|---|---|---|
-| W1. Piece list with no piece on the question | **365 of 549** piece lists (66%) | "Is the world heading into a recession?" gets Carbon Black method notes. "When are the next results, and the dividend record date?" gets Iron & Steel sources. "How does a DCF work, step by step?" gets FMCG "not covered here" notes | PR3 drops the off-topic pieces, and an empty list becomes the honest "what FinLit has on this". PR2 writes a quoted answer from the on-topic ones | OWN-AI; the hook in `ask/ladder.py` is agreed with B7 |
+| W1. Piece list with no piece on the question | **330 of 549** piece lists (60%) | "Is the world heading into a recession?" gets Carbon Black method notes. "When are the next results, and the dividend record date?" gets Iron & Steel sources. "How does a DCF work, step by step?" gets FMCG "not covered here" notes | PR3 drops the off-topic pieces, and an empty list becomes the honest "what FinLit has on this". PR2 writes a quoted answer from the on-topic ones | OWN-AI; the hook in `ask/ladder.py` is agreed with B7 |
 | W2. Explain / why / how answered by a raw list, with no answer sentence | about 190 (EXP 166, HOW 22) | "How do currency futures on NSE work?" gets BSE's share of options turnover | F5 quoted-sentence answers (PR2): the best sentences of the on-topic pieces, each with its source and date, figures traced (B4), advice-checked | OWN-AI (F5) |
 | W3. Company figures for a named company not answered by a card | 206 FACT and 43 CMP questions on the data rung (on the local store: one company) | "What is Bajaj Finance's ROE?" or "Compare TCS, Infosys and HCL Tech" get pieces | wider cards (B3, E1); re-measure on the live store (from PR1's drill record) | B3 (cards) |
-| W4. Slow company reads | 24 answers of about 9.1 s and 1 of 15.1 s (COM-34, three companies) on the drill's path | the reads of companies not in the local store wait out their limit (`ladder.FALLBACK_SECONDS` 12 s) | measure live first (PR1's latency in the drill record); if it is above 10 s live: each company read gets its own short limit, run in parallel | OWN-AI with B7 |
+| W4. Slow company reads | before PR1's read fix: 24 answers of about 9.1 s and 1 of 15.1 s; after it: 1 of 9.1 s (Gold), slowest 0.56 s (drill) | a visitor's reads of companies not in the local store waited out their limit (`ladder.FALLBACK_SECONDS` 12 s) | measure live (PR1's latency in the drill record); if anything is above 10 s live, each company read gets its own short limit, run in parallel | OWN-AI with B7 |
 | W5. A follow-up never gets a card with no key | not in the bank (single questions); `test_ask_cards_767` shows it | "What is ROE?" asked after an earlier question gets the data rung | a follow-up that stands on its own words gets its card | B3 |
 | W6. The drill did not see the cards | 26 of 596 | the Answer check flag skipped cards, so the daily drill never measured what a member gets | **fixed in PR1**: with no key or in local mode, a test question gets the card | OWN-AI |
 
@@ -105,9 +108,10 @@ NO-API.md says local must be at least equal on the same checks. Measured daily b
 | Latency | p95 under 10 s on the drill (`latency.over10` = 0 for figure questions) |
 
 ## 6. The pull requests, in the order that removes the most weak answers first
-1. **PR1, the drill measures what a member gets** (this file, `ask/drill.py`, `ask/scorecard.py`, one line in `ask/api.py`). With no key or in
-   local mode, a test question gets the answer card. The drill record adds `latency` (p50, p95, slowest, over 10 s) and `weakLists` of
-   `judgedLists`, and the scorecard shows both. Tests: `backend/tests/test_nokey_drill_member_path.py`.
+1. **PR1, the drill measures what a member gets** (this file, `ask/drill.py`, `ask/scorecard.py`, one line in `ask/api.py`, the private
+   app in `ask/irisjob.py`). With no key or in local mode, a test question gets the answer card. The private app's reads are now the
+   asker's, so FinLit Learn's paid sections are searched as for a Gold member. The drill record adds `latency` (p50, p95, slowest, over
+   10 s) and `weakLists` of `judgedLists`, and the scorecard shows both. Tests: `backend/tests/test_nokey_drill_member_path.py`.
 2. **PR2, F5 quoted-sentence answers** for explain / why / how / what changed (W2, W1).
 3. **PR3, the relevance gate on the data rung** (W1): off-topic pieces dropped; an empty list becomes "what FinLit has on this".
 4. **PR4, pacing per worker** (section 4).
