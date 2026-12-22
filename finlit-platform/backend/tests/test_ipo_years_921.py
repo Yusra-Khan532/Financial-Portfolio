@@ -48,17 +48,18 @@ async def test_a_year_page_links_each_issue_once_with_its_date_and_no_figure_tha
     r = seo.render_ipo_year(BASE, "2025", y)
     text = html.unescape(re.sub(r"<[^>]+>", " ", r.body))
     assert f'<link rel="canonical" href="{BASE}/ipo/year/2025">' in r.head and r.robots == "index" and len(r.title) <= 70
-    assert "FinLit's record has 3 IPOs that opened for bids in 2025: 1 mainboard and 2 SME." in text
+    assert "FinLit's IPO record has 3 issues that opened for bids in 2025: 1 mainboard and 2 SME." in text
     assert [int(x) for x in re.findall(r'href="/ipo/(\d+)"', r.body)] == [10, 15, 11] and "Alpha &lt;b&gt; Tools" in r.body
     assert re.findall(r"<h2>(\w+ 2025 \(\d+\))</h2>", r.body) == ["December 2025 (1)", "March 2025 (2)"]
     assert "SME, listed 5 Jan 2026" in text and "Mainboard, listed 10 Mar 2025" in text and "SME, withdrawn" in text
     assert re.findall(r'href="/ipo/year/(\d+)"', r.body) == ["2026", "2024"] and "The record begins" not in text
+    assert "IPOs" not in r.head + text.split("What you can do on FinLit")[0]                                   # task #544: IPO, never IPOs
     own = text.split("What you can do on FinLit")[0]
     assert "%" not in own and "₹" not in own and "premium" not in own.lower() and not ADVICE.search(own.split("not a recommendation")[0])
     assert len(re.search(r'<meta name="description" content="([^"]*)"', r.head).group(1)) <= 155
     assert "bidding 17 Dec 2026 to 21 Dec 2026" in seo.render_ipo_year(BASE, "2026", y).body
     first = html.unescape(seo.render_ipo_year(BASE, "2024", y).body)
-    assert "The record begins in October 2024, so earlier issues are not in it." in first and "has 1 IPO that opened" in first
+    assert "The record begins in October 2024, so earlier issues are not in it." in first and "has 1 issue that opened" in first
 
 
 def test_the_largest_year_stays_one_small_page():
@@ -84,7 +85,7 @@ async def test_the_hub_never_waits_for_the_copy_and_lists_the_years_once_it_is_t
     assert len(store.calls) == 2 and years
     text = await seo_lists.of(app, "ipo")
     assert re.findall(r'href="([^"]+)"', text) == ["/ipo/year/2026", "/ipo/year/2025", "/ipo/year/2024", "/ipo/14"] and "Dates not announced yet" in text
-    assert "IPOs of 2025</a> (3)" in text
+    assert "IPO list 2025</a> (3)" in text
 
 
 async def test_no_copy_is_never_a_wrong_404():
@@ -99,7 +100,7 @@ async def test_the_addresses(tmp_path):
     assert mount_frontend(app, tmp_path)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
         r = await c.get("/ipo/year/2025")
-        assert r.status_code == 200 and "<h1>IPOs of 2025</h1>" in r.text and 'href="/ipo/11"' in r.text
+        assert r.status_code == 200 and "<h1>IPO list 2025</h1>" in r.text and 'href="/ipo/11"' in r.text
         for gone in ("/ipo/year", "/ipo/year/1999", "/ipo/year/2031", "/ipo/year/20255", "/ipo/year/2025/3", "/ipo/year/abc"):
             assert (await c.get(gone)).status_code == 404, gone
         assert f"<h2>{seo_lists.YEARS_HEADING}</h2>" in (await c.get("/ipo")).text

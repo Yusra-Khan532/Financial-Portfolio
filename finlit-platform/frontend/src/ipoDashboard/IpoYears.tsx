@@ -8,8 +8,8 @@ export function IpoYears({ rows }: { rows?: IpoRow[] }) {
   if (!years.length) return null;
   return (
     <section className="ipd-card ipd-pad24 ipd-yearbox" aria-labelledby="ipd-years">
-      <h2 id="ipd-years" className="ipd-h2 ipd-mb8">IPOs by year</h2>
-      <ul className="ipd-years">{years.map(([y, r]) => <li key={y}><Link className="ipd-lnk ipd-lnk--body" to={`/ipo/year/${y}`}>IPOs of {y}</Link> <span className="ipd-num">({r.length})</span></li>)}</ul>
+      <h2 id="ipd-years" className="ipd-h2 ipd-mb8">IPO by year</h2>
+      <ul className="ipd-years">{years.map(([y, r]) => <li key={y}><Link className="ipd-lnk ipd-lnk--body" to={`/ipo/year/${y}`}>IPO list {y}</Link> <span className="ipd-num">({r.length})</span></li>)}</ul>
     </section>
   );
 }

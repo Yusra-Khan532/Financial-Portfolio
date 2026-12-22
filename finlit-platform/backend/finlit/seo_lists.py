@@ -61,14 +61,14 @@ def houses_html(houses: List[Dict[str, Any]]) -> str:
         f'<li><a href="/funds/house/{_e(h["slug"])}">{_e(h["name"])}</a> ({h["count"]})</li>' for h in houses) + "</ul>" if houses else ""
 
 
-YEARS_HEADING = "IPOs by year"                                        # the same words as ipoDashboard/IpoYears.tsx
+YEARS_HEADING = "IPO by year"                                         # the same words as ipoDashboard/IpoYears.tsx
 
 
 def years_html(years: Dict[str, List[Dict[str, Any]]]) -> str:
     """The years with how many issues each has; an issue with no date yet has no year, so it is listed here itself."""
     from . import ipoyears, seo
     dated, undated = [y for y in years if y != ipoyears.NO_DAY], years.get(ipoyears.NO_DAY) or []
-    out = f"<h2>{_e(YEARS_HEADING)}</h2><ul>" + "".join(f'<li><a href="/ipo/year/{y}">IPOs of {y}</a> ({len(years[y])})</li>' for y in dated) + "</ul>" if dated else ""
+    out = f"<h2>{_e(YEARS_HEADING)}</h2><ul>" + "".join(f'<li><a href="/ipo/year/{y}">IPO list {y}</a> ({len(years[y])})</li>' for y in dated) + "</ul>" if dated else ""
     return out + ("<h3>Dates not announced yet</h3><ul>" + "".join(seo.ipo_item(r) for r in undated) + "</ul>" if undated else "")
 
 

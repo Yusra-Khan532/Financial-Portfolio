@@ -36,16 +36,16 @@ export function IpoYearPage() {
   const sme = all?.filter((r) => r.board === "sme").length ?? 0;
   const kinds = all ? [[all.length - sme, "mainboard"], [sme, "SME"]].filter(([n]) => n).map(([n, w]) => `${n} ${w}`).join(" and ") : "";
   const first = !!all && years[years.length - 1][0] === year;
-  useDocTitle(missing ? "No IPOs for this year" : `IPOs of ${year}`,
-    all ? `FinLit's record has ${all.length} ${all.length === 1 ? "IPO" : "IPOs"} that opened for bids in ${year}: ${kinds}. Open any for its dates, price band, subscription and listing. Information only.` : undefined);
+  useDocTitle(missing ? "No IPO on record for this year" : `IPO list ${year}`,
+    all ? `FinLit's IPO record has ${all.length} ${all.length === 1 ? "issue" : "issues"} that opened for bids in ${year}: ${kinds}. Open any for its dates, price band, subscription and listing. Information only.` : undefined);
   return (
     <>
       <PageHeader wrap plan="free" art="calendar" back={<Link to="/ipo">← IPO</Link>} links={["/ipo", "/markets/block-bulk-deals", "/results"]}
-        title={missing ? "No IPOs on record for this year" : `IPOs of ${year}`}
+        title={missing ? "No IPO on record for this year" : `IPO list ${year}`}
         description={all ? `${all.length} ${all.length === 1 ? "issue" : "issues"} opened for bids in ${year}: ${kinds}. Each name opens the issue's report.` : undefined}
         meta={all ? NOTE : undefined} />
       <div className="wrap fh-page">
-        {q.isPending && <RowSkeleton label="Loading the year's IPOs…" rows={8} rowHeight={36} />}
+        {q.isPending && <RowSkeleton label="Loading the year's issues…" rows={8} rowHeight={36} />}
         {q.isError && !q.data && <p className="formerr" role="alert">The IPO list could not be loaded. <RetryButton retry={() => q.refetch()} /></p>}
         {all && <>
           {all.length > 12 && <div className="fh-find">
@@ -61,7 +61,7 @@ export function IpoYearPage() {
         </>}
         {years.length > 0 && <section aria-labelledby="iy-h">
           <h2 id="iy-h">{missing ? "The years on record" : "Other years"}</h2>
-          <ul className="fh-list">{years.filter(([y]) => y !== year).map(([y, v]) => <li key={y}><Link to={`/ipo/year/${y}`}>IPOs of {y}</Link> <span className="faint">({v.length})</span></li>)}</ul>
+          <ul className="fh-list">{years.filter(([y]) => y !== year).map(([y, v]) => <li key={y}><Link to={`/ipo/year/${y}`}>IPO list {y}</Link> <span className="faint">({v.length})</span></li>)}</ul>
         </section>}
       </div>
     </>

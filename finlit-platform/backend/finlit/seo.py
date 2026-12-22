@@ -1921,8 +1921,8 @@ def render_ipo_year(base: str, year: str, years: Dict[str, List[Dict[str, Any]]]
     rows, path = years[year], f"ipo/year/{year}"
     n, sme = len(rows), sum(1 for r in rows if r["sme"])
     kinds = _and([f"{k} {w}" for k, w in ((n - sme, "mainboard"), (sme, "SME")) if k])
-    title = _title(f"IPOs of {year}: All {n} Mainboard and SME Issues | {BRAND}", f"IPOs of {year} | {BRAND}")
-    first = f"FinLit's record has {n} {'IPO' if n == 1 else 'IPOs'} that opened for bids in {year}: {kinds}."
+    title = _title(f"IPO List {year}: All {n} Mainboard and SME Issues | {BRAND}", f"IPO List {year} | {BRAND}")
+    first = f"FinLit's IPO record has {n} {'issue' if n == 1 else 'issues'} that opened for bids in {year}: {kinds}."
     desc = _fit(first, "Open any for its dates, price band, subscription and listing.", "Information only.")
     months: Dict[str, List[Dict[str, Any]]] = {}
     for r in rows:
@@ -1930,14 +1930,14 @@ def render_ipo_year(base: str, year: str, years: Dict[str, List[Dict[str, Any]]]
     lead = "".join(f"<h2>{MONTH_NAMES[int(m[5:7]) - 1]} {year} ({len(v)})</h2><ul>" + "".join(ipo_item(r) for r in v) + "</ul>" for m, v in months.items())
     known = [y for y in years if y]
     others = [y for y in known if y != year]
-    lead += ("<h2>Other years</h2><ul>" + "".join(f'<li><a href="/ipo/year/{y}">IPOs of {y}</a> ({len(years[y])})</li>' for y in others) + "</ul>") if others else ""
+    lead += ("<h2>Other years</h2><ul>" + "".join(f'<li><a href="/ipo/year/{y}">IPO list {y}</a> ({len(years[y])})</li>' for y in others) + "</ul>") if others else ""
     paras = [first, "Each name opens the issue's page: its timetable, price band, subscription by investor category, listing and offer documents, each with its source.",
              "The months go by the day bidding opened, newest first. The list is not a ranking."]
     if year == min(known):
         paras.append(f"The record begins in {MONTH_NAMES[int(rows[-1]['day'][5:7]) - 1]} {year}, so earlier issues are not in it.")
-    ld = [_crumbs(base, [("IPOs", "/ipo"), (f"IPOs of {year}", "/" + path)]),
+    ld = [_crumbs(base, [("IPO", "/ipo"), (f"IPO list {year}", "/" + path)]),
           {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": f"{base}/{path}", "description": desc}]
-    return Rendered(200, _head(base, path, title, desc, True, ld), _body(f"IPOs of {year}", paras, NAV, path, lead=lead + f"<p>{_e(IPO_NOTE)}</p>"), "index", title)
+    return Rendered(200, _head(base, path, title, desc, True, ld), _body(f"IPO list {year}", paras, NAV, path, lead=lead + f"<p>{_e(IPO_NOTE)}</p>"), "index", title)
 
 
 def render_sector(base: str, slug: str, row: Dict[str, Any], kind: str) -> Rendered:

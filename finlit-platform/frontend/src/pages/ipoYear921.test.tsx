@@ -29,7 +29,7 @@ describe("a year of IPOs", () => {
   it("lists the year's issues by month, each linked, with dates and no figure that ranks them", async () => {
     open("/ipo/year/2025");
     const dec = await screen.findByRole("region", { name: "December 2025" });
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("IPOs of 2025");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("IPO list 2025");
     expect(within(dec).getByRole("link", { name: "Alpha Tools" }).getAttribute("href")).toBe("/ipo/1");
     expect(dec.textContent).toMatch(/SME, listed 5 Jan 2026/);
     expect(screen.getAllByRole("region").map((x) => x.getAttribute("aria-label")).filter(Boolean)).toEqual(["December 2025", "June 2025", "March 2025"]);
@@ -52,7 +52,7 @@ describe("a year of IPOs", () => {
     expect(document.body.textContent).toMatch(/The record begins in October 2024/);
     cleanup();
     open("/ipo/year/1999");
-    expect(await screen.findByRole("heading", { level: 1, name: "No IPOs on record for this year" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: "No IPO on record for this year" })).toBeTruthy();
     expect(within(screen.getByRole("region", { name: "The years on record" })).getAllByRole("link")).toHaveLength(3);
   });
   it("offers a retry when the list does not load", async () => {
@@ -63,8 +63,8 @@ describe("a year of IPOs", () => {
   });
   it("lists the years on the IPO page under the same heading as the server", () => {
     open("/ipo");
-    const box = screen.getByRole("region", { name: "IPOs by year" });
-    expect(within(box).getAllByRole("listitem").map((x) => x.textContent)).toEqual(["IPOs of 2026 (1)", "IPOs of 2025 (14)", "IPOs of 2024 (1)"]);
-    expect(readFileSync(join(__dirname, "../../../backend/finlit/seo_lists.py"), "utf8")).toContain('YEARS_HEADING = "IPOs by year"');
+    const box = screen.getByRole("region", { name: "IPO by year" });
+    expect(within(box).getAllByRole("listitem").map((x) => x.textContent)).toEqual(["IPO list 2026 (1)", "IPO list 2025 (14)", "IPO list 2024 (1)"]);
+    expect(readFileSync(join(__dirname, "../../../backend/finlit/seo_lists.py"), "utf8")).toContain('YEARS_HEADING = "IPO by year"');
   });
 });
