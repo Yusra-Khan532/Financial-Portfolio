@@ -200,6 +200,8 @@ async def test_memory_routes_are_admin_only_and_the_trace_runs_in_the_background
     await boss.post("/api/me/mfa/enable", json={"code": crypto.totp_code(secret, int(time.time()) // 30)})
     body = (await boss.get("/api/admin/memory")).json()
     assert set(body) == {"process", "smaps", "pymalloc", "trace"} and body["trace"]["state"] == "idle"
+    deep = (await boss.get("/api/admin/memory?deep=1")).json()["deep"]
+    assert isinstance(deep["holders"], list) and deep["objects"] >= 0
     assert (await boss.post("/api/admin/memory/trace?seconds=5")).status_code == 422          # below the minimum
     assert (await boss.post("/api/admin/memory/trace?seconds=301")).status_code == 422        # above the maximum
     r = await boss.post("/api/admin/memory/trace?seconds=10")
@@ -213,3 +215,52 @@ async def test_memory_routes_are_admin_only_and_the_trace_runs_in_the_background
     assert done["state"] == "done" and isinstance(done["top"], list) and not tracemalloc.is_tracing()
     ev = (await boss.get("/api/admin/audit")).json()["events"]
     assert any(e["action"] == "admin_memory_trace" and e["target"] == "seconds:10" for e in ev)
+
+
+# ------------------------------------------------------------------ exact sizes of the biggest holders
+def test_deep_size_counts_what_sampling_misses():
+    # a cache like sector_data's: parsed JSON nested 5 levels deep. approx_size stops 3 levels down and counts the rest shallow.
+    doc = {"industries": [{"name": f"i{i}", "rows": [{"sym": f"S{i}{j}", "vals": [float(k) for k in range(50)]} for j in range(40)]}
+                          for i in range(20)]}
+    cache = {("a.json", 1, 1): doc}
+    exact = webmem.deep_size(cache, set(), [10_000_000])
+    assert not exact["capped"] and exact["objects"] > 20 * 40 * 50
+    assert exact["bytes"] > 5 * webmem.approx_size(cache)          # the estimate undercounts this many times over
+
+
+def test_deep_size_never_walks_into_program_objects_and_respects_the_budget():
+    import json as _json
+    holder = {"fn": test_deep_size_counts_what_sampling_misses, "mod": _json, "cls": dict, "data": list(range(1000))}
+    r = webmem.deep_size(holder, set(), [10_000_000])
+    assert r["objects"] < 1100                                       # the dict, the list and its ints; not the module, the function or the class
+    capped = webmem.deep_size({"data": [[i] for i in range(1000)]}, set(), [100])
+    assert capped["capped"] and capped["objects"] == 100
+
+
+def test_deep_holders_measures_each_object_once_biggest_first():
+    import types
+    shared = [str(i) * 20 for i in range(2000)]
+    mod = types.ModuleType("finlit._memtest")
+    mod.big = {"rows": [list(range(30)) for _ in range(500)], "shared": shared}
+    mod.small = {"shared": shared}                                   # the same list: counted under the first holder only
+    res = webmem.deep_holders(modules={"finlit._memtest": mod}, roots={})
+    by = {h["name"]: h for h in res["holders"]}
+    assert set(by) == {"finlit._memtest.big", "finlit._memtest.small"}
+    assert by["finlit._memtest.big"]["mb"] > by["finlit._memtest.small"]["mb"]
+    assert by["finlit._memtest.small"]["objects"] <= 2                # its dict (and key), the shared list already counted
+    assert res["holders"][0]["name"] == "finlit._memtest.big" and res["objects"] > 0 and res["ms"] >= 0
+    assert all({"name", "estMb", "mb", "objects", "capped"} == set(h) for h in res["holders"])
+
+
+def test_heavy_loaded_names_real_modules_only():
+    import types
+    real = types.ModuleType("numpy")
+    lazy = type("_LazyModule", (types.ModuleType,), {})("pandas")       # a lazymod placeholder never used: not loaded
+    mods = {"numpy": real, "pandas": lazy, "scipy": None, "json": types.ModuleType("json")}
+    assert webmem.heavy_loaded(mods) == ["numpy"]
+
+
+def test_the_hourly_snapshot_names_the_heavy_modules_and_counts_modules():
+    snap = webmem.snapshot(with_census=False)
+    assert isinstance(snap["heavy"], list) and all(n in webmem.HEAVY for n in snap["heavy"])
+    assert 100 < snap["modules"] <= len(sys.modules)                     # this test process has hundreds of modules

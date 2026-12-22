@@ -109,6 +109,19 @@ def _learn_clean_once():
 
 
 @pytest.fixture(autouse=True)
+def _ai_outside_on_as_the_tests_were_written():
+    """Outside AI is off by default since 22 Dec 2026 (the owner; finlit/ai_modes.py, migration 334). The tests script the outside engines and
+    readers with fakes and were written with it on, so each test starts with this process's switch on, not yet read (a read follows the test
+    database, which tests/test_integration.py also keeps on). The default itself is tested where it matters (test_privacy_ai_713,
+    test_ai_modes_794), which call ai_modes.reset() first; local mode is tested by switching it off."""
+    from finlit import ai_modes
+    ai_modes.reset()
+    ai_modes._state.update(outside=True)
+    yield
+    ai_modes.reset()
+
+
+@pytest.fixture(autouse=True)
 def _fresh_hot_cache():
     """The website's short-lived answer cache (finlit/hotcache.py) lives in the process: each test starts with it empty, so a list one test read is never
     the answer another test (another database) gets."""
