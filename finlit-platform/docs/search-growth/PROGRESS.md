@@ -458,6 +458,7 @@
 - Analytics: a one-line reply, Option A or B (`FOUNDER-STEPS.md` step 3).
 - Later (step 4): company identity facts, a lawyer's read of the per-company DCF wording, whether `app.` is still used, the Mumbai move, outreach people.
 ## Session log
+- **22 Dec 2026, task #922 (stacked on #2123):** fund, ETF, IPO, Learn, company-list, investor and Discover pages keep the server's own text and h1 while /api is slow, busy (429) or failing (`frontend/src/components/KeptText.tsx`, `lib/retryRules.ts`); before, each showed one short line, and Google merged unrelated pages (211 in Search Console). Open: the live check, then "Validate fix". Not covered by this: /sectors/<slug> shows visitors the plan lock in place of the server's text even when all is well, and every /discover/themes/<slug> is sent the same server text and title.
 - **27 Nov 2026, session 1:**
   - Kept the brief in the repository, so no session forgets it: MASTER-PROMPT.md, PLAN.md, this file, FOUNDER-STEPS.md, and a pointer at the top of `finlit-platform/CLAUDE.md`.
   - Wrote the founder's steps for Search Console, Bing and the analytics choice.
