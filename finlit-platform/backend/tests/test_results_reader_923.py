@@ -639,3 +639,12 @@ def test_ocr_dates_and_brackets_of_the_blocks():
     assert pl._block_dates("30111 Seo'26 3011 Jun'26") == [date(2026, 9, 30), date(2026, 6, 30)]
     assert pl._block_dates("30th Sep'25 3()111 Seo'26") == [date(2025, 9, 30), date(2026, 9, 30)]
     assert pl._block_dates("Revenue 30th Sep'26 100") == []
+
+
+def test_block_cells_a_scan_split_are_never_read_as_two_figures_and_spaces_inside_figures_are_joined():
+    base = ("Particulars 30.09.2026 30.06. 2026\nRevenue from operations 61 ,41 9.2 57, 411.3\nOther income 810.1 1,401 .7\n"
+            "Total income 62,229.3 58,813. 0\nF\nG\nH\nI\n30.09.2025 30.09.2026\n")
+    st, cols = pl.stitch_blocks(base + "45,112.7 116,979.0\n368.4 1,851 .5\n45,481. 1 118, 830.5\n")
+    assert "Revenue from operations 61,419.2 57,411.3 45,112.7 116,979.0" in st
+    assert "Total income 62,229.3 58,813.0 45,481.1 118,830.5" in st and cols[1] == date(2026, 6, 30)
+    assert pl.stitch_blocks(base + "45,112.7 116,979.0\n(79 3)\n45,481. 1 118, 830.5\n") is None

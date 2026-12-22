@@ -276,6 +276,7 @@ def _norm(text: str) -> str:
 
 _OCR_MON = {"seo": "sep", "sec": "sep", "scp": "sep", "jim": "jun", "jnn": "jun", "mai": "mar", "dcc": "dec"}
 _BLOCK_DATE = re.compile(r"(?<![\d])([0-3]\d?)[^\sA-Za-z']{0,5}(?:st|nd|rd|th|lh|1h|h)?\s*([A-Za-z]{3})[a-z]*\s*'\s*(\d{2})(?!\d)", re.I)
+_FULL_DATE = re.compile(r"(?<![\d.])([0-3]?\d)\s?\.\s?([01]?\d)\s?\.\s?(20\d{2})(?!\d)")
 _FIGTOK = re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?\)?|[-–—.]|nil")
 
 
@@ -283,6 +284,14 @@ def _block_dates(line: str) -> List[date]:
     """The column dates of one line printed short ("30th Sep'26", OCR'd "30111 Seo'26", "301h Jun'26"): the month's last day, since a results
     column ends a month. [] unless the line is dates and nothing else but headings. Pure."""
     out: List[date] = []
+    full = list(_FULL_DATE.finditer(line))
+    if full:
+        for m in full:
+            d = BR._valid(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            if not d:
+                return []
+            out.append(d)
+        return [] if re.search(r"\d", _FULL_DATE.sub("", line)) else out
     for m in _BLOCK_DATE.finditer(line):
         mon = m.group(2).lower()
         mon = _OCR_MON.get(mon, mon)
@@ -322,6 +331,10 @@ def stitch_blocks(text: str, want: Optional[Sequence[date]] = None) -> Optional[
     text = re.sub(r"(?<=\d)\}", ")", re.sub(r"\{(?=\d)", "(", text))       # OCR'd brackets: "{8,421)", "(5,554}"
     text = re.sub(r"(\(?\d{1,3},\d{1,2}) (\d{1,2}\)?)(?=\s)", lambda m: m.group(1) + m.group(2)
                   if len(re.sub(r"\D", "", m.group(1).split(",")[-1] + m.group(2))) == 3 else m.group(0), text)
+    # spaces a scan put inside a figure ("61 ,41 9.2", "1,401 .7", "58,813. 0", "50,1 99.4"): joined, no digit changed
+    for _ in range(2):
+        text = re.sub(r"(?<=\d) (?=[,.]\d)|(?<=\d[,.]) (?=\d)", "", text)
+        text = re.sub(r"(?<=,\d) (?=\d{2}(?:\.\d+)?\)?(?:\s|$))|(?<=,\d\d) (?=\d(?:\.\d+)?\)?(?:\s|$))", "", text)
     lines = text.splitlines()
     head = next((k for k, ln in enumerate(lines[:30]) if len(_block_dates(ln)) >= 1), None)
     if head is None:
@@ -337,7 +350,8 @@ def stitch_blocks(text: str, want: Optional[Sequence[date]] = None) -> Optional[
             j = k + 1
             while j < len(lines):
                 toks = lines[j].split()
-                if len(toks) == len(ds) and all(_FIGTOK.fullmatch(x) for x in toks):
+                if len(toks) == len(ds) and all(_FIGTOK.fullmatch(x) and x.startswith("(") == x.endswith(")") for x in toks):
+                    # a cell with one bracket ("(79 3)" split by a scan) ends the block: it is never read as two figures
                     figs.append(toks)
                     j += 1
                 else:
