@@ -294,13 +294,34 @@ def blanked_periods(f: Dict[str, Any]) -> List[Dict[str, Any]]:
 STATEMENT_YEARS = 5
 
 
+# capex far above the year's NET investing outflow AND a large share of revenue is not this company's capex (MPHASIS: 8,801.3 against an outflow
+# of 210.7, over 60% of its revenue). Net investing outflow is capex less asset sales and investment redemptions, so capex above it alone is
+# common and real (UltraTech FY22: 5,613.4 against 2,257.0): measured on 21 Dec 2026, a 1.5x rule withheld most cement companies' FY22.
+CAPEX_OVER_INVESTING = 5.0
+CAPEX_SHARE_OF_REVENUE = 0.25
+ZERO_CAPEX_INVESTING_CR = 100.0   # capex stored as 0 beside an investing outflow of ₹100 Cr or more: not stated, never zero
+
+
+def _month(d: Any) -> Optional[str]:
+    return str(d)[5:7] if d and len(str(d)) >= 7 else None
+
+
 def statements_of(f: Dict[str, Any], lender: bool) -> Optional[Dict[str, Any]]:
     """The coordinator, 21 Dec 2026 (the owner's depth rule): one company's stored yearly balance sheet and cash flow, the last five years, as
     FinLit's own financials serve them (/api/batch/stocks/financials, consolidated; the same tables the company page shows, ₹ crore, a period
     blank with its reason when task #907 found it copied), so a report can quote working capital, cash conversion, capex and debt from the fact
     file. Plus a few figures worked out here from those rows only, each named for what it is: capex as a share of revenue, and (not for a
-    lender, whose cash flow and balance sheet are its deposits and loans) cash conversion (cash from operations / net profit), net debt
-    (borrowings less cash) and receivable and inventory days. None when nothing is stored."""
+    lender, whose cash flow and balance sheet are its deposits and loans) cash conversion (cash from operations / net profit), net debt against
+    cash only (borrowings less cash) and receivable and inventory days. None when nothing is stored.
+
+    Guards (A3-odd's dry run, 21 Dec 2026), each withheld figure blank with its reason in `withheld`:
+      - capex above the year's revenue, or above CAPEX_OVER_INVESTING times the net investing outflow AND CAPEX_SHARE_OF_REVENUE of revenue,
+        is not the company's capex (HEROMOTOCO FY26 53,684.5 against revenue 47,411; MPHASIS 8,801.3 against an outflow of 210.7): capex, free
+        cash flow and capex/revenue withheld for that year;
+      - capex stored as 0 beside an investing outflow of ZERO_CAPEX_INVESTING_CR or more is not stated, never zero (OIL FY26);
+      - a year whose end month differs from the company's usual year end is a changed or partial period (SIEMENS: Sep then Mar): named in
+        `periods`, and its revenue-based ratios (capex/revenue, receivable and inventory days) withheld;
+      - a missing borrowings row is borrowings not stated, never zero: no net debt for that year, with the reason."""
     yr = f.get("yearly") or {}
     out: Dict[str, Any] = {}
     for key, name in (("bs", "balance_sheet"), ("cf", "cash_flow")):
@@ -324,20 +345,73 @@ def statements_of(f: Dict[str, Any], lender: bool) -> Optional[Dict[str, Any]]:
             at = dict(zip(t.get("years") or [], (t.get("rows") or {}).get(key) or []))
         return [at.get(y) for y in years]
 
-    years = (out.get("cash_flow") or out.get("balance_sheet"))["years"]
-    worked: Dict[str, Any] = {"years": years, "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated"}
+    main = out.get("cash_flow") or out.get("balance_sheet")
+    years = main["years"]
+    withheld: List[Dict[str, str]] = []
+
+    def withhold(table: str, row: str, y: str, why: str) -> None:
+        t = out.get(table) or {}
+        vals = (t.get("rows") or {}).get(row)
+        if vals and y in t.get("years", []):
+            vals[t["years"].index(y)] = None
+        withheld.append({"table": table, "row": row, "year": y, "reason": why})
+
+    # changed or partial periods: a year end in another month than the company's usual one
+    ends = main.get("year_ends") or []
+    months = [m for m in (_month(e) for e in ends) if m]
+    usual = max(set(months), key=months.count) if months else None
+    odd: Dict[str, str] = {}
+    for y, e in zip(years, ends):
+        if usual and _month(e) and _month(e) != usual:
+            odd[y] = (f"{y} ends on {e}, not in the company's usual year-end month ({usual}): a changed or partial period, never compared as a "
+                      f"full fiscal year")
+    periods = [{"year": y, "end": e, "changed": y in odd} for y, e in zip(years, ends)] if ends else []
+
+    # capex guards
     cfo, npf, rev = series("cash_flow", "operating", years), series("pl", "net_profit", years), series("pl", "revenue", years)
-    capex = series("cash_flow", "capex", years)
+    capex, inv_cf = series("cash_flow", "capex", years), series("cash_flow", "investing", years)
+    for k, (y, c, r, iv) in enumerate(zip(years, capex, rev, inv_cf)):
+        why = None
+        if c is not None and c != 0 and r and r > 0 and abs(c) > r:
+            why = f"capex {abs(c):,.1f} is above the year's revenue {r:,.1f}: not the company's capex as stored"
+        elif (c is not None and c != 0 and iv is not None and r and r > 0 and abs(c) > CAPEX_OVER_INVESTING * abs(iv)
+              and abs(c) > CAPEX_SHARE_OF_REVENUE * r):
+            why = (f"capex {abs(c):,.1f} is more than {CAPEX_OVER_INVESTING:g} times the year's net investing outflow {abs(iv):,.1f} and more than "
+                   f"{int(CAPEX_SHARE_OF_REVENUE * 100)}% of its revenue {r:,.1f}: not the company's capex as stored")
+        elif c == 0 and iv is not None and iv < 0 and abs(iv) >= ZERO_CAPEX_INVESTING_CR:
+            why = f"capex is stored as 0 beside an investing outflow of {abs(iv):,.1f}: not stated, never zero"
+        if why:
+            capex[k] = None
+            withhold("cash_flow", "capex", y, why)
+            withhold("cash_flow", "free_cash_flow", y, "free cash flow is worked from that capex: " + why)
+
+    worked: Dict[str, Any] = {"years": years, "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated"}
     if not lender:                  # a lender's cash from operations moves with its deposits and loans: no "cash conversion" for it
         worked["cash_conversion_pct"] = [round(100 * c / p_, 1) if (c is not None and p_ and p_ > 0) else None for c, p_ in zip(cfo, npf)]
-    worked["capex_to_revenue_pct"] = [round(100 * abs(x) / r, 1) if (x is not None and r and r > 0) else None for x, r in zip(capex, rev)]
+    worked["capex_to_revenue_pct"] = [round(100 * abs(x) / r, 1) if (x is not None and r and r > 0 and y not in odd) else None
+                                      for y, x, r in zip(years, capex, rev)]
     if not lender and "balance_sheet" in out:
         bor, cash = series("balance_sheet", "borrowings", years), series("balance_sheet", "cash", years)
         rec, inv = series("balance_sheet", "receivables", years), series("balance_sheet", "inventories", years)
-        worked["net_debt"] = [round(b - c, 1) if (b is not None and c is not None) else None for b, c in zip(bor, cash)]
-        worked["receivable_days"] = [round(365 * x / r) if (x is not None and r and r > 0) else None for x, r in zip(rec, rev)]
-        worked["inventory_days"] = [round(365 * x / r) if (x is not None and r and r > 0) else None for x, r in zip(inv, rev)]
+        nd = []
+        for y, b, c in zip(years, bor, cash):
+            if b is None:
+                nd.append(None)
+                withheld.append({"table": "worked_out", "row": "net_debt_cash_only", "year": y,
+                                 "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"})
+            else:
+                nd.append(round(b - c, 1) if c is not None else None)
+        # FinLit's stored balance sheet holds cash, not current investments, so this is net debt against cash only, and named so
+        worked["net_debt_cash_only"] = nd
+        worked["receivable_days"] = [round(365 * x / r) if (x is not None and r and r > 0 and y not in odd) else None for y, x, r in zip(years, rec, rev)]
+        worked["inventory_days"] = [round(365 * x / r) if (x is not None and r and r > 0 and y not in odd) else None for y, x, r in zip(years, inv, rev)]
+    for y, why in odd.items():
+        withheld.append({"table": "worked_out", "row": "revenue ratios", "year": y, "reason": why})
     out["worked_out"] = worked
+    if periods:
+        out["periods"] = periods
+    if withheld:
+        out["withheld"] = withheld
     out["source"] = "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
     return out
 
