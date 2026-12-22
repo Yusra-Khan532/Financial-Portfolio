@@ -1,5 +1,5 @@
 import { MEDIA_V } from "../landing/mediaVersion";
-import { useEffect, useInsertionEffect, useLayoutEffect, useMemo, useState } from "react";
+import { useEffect, useInsertionEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { Icon } from "../lib/icons";
@@ -67,6 +67,15 @@ export function leaveHome() {
   if (page) page.style.display = "none";
 }
 
+/** The address inside the site that a click on one of the landing page's plain links asks for; null for any other click (another button, a modifier key,
+ *  a link to a new tab, one already handled). The same rule as landing/golive.js, for the moments before that script runs: until then a quick tap on
+ *  "See a sample company report" or "Start free" loaded the whole site again (task #666). */
+export function siteLink(e: MouseEvent): string | null {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return null;
+  const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('.hh a[href^="/"]') : null;
+  return !a || a.target || a.dataset.notify != null ? null : a.getAttribute("href");
+}
+
 /** Task #407: the landing page from the team's go-live pack (finlit-landing-golive-26nov.zip, 26 Nov 2026): hero with a company check and the product
  *  tour, "Six areas. N tools." (counted from goliveData since task #550), FinLit Scores (Prism and Mutual Fund Score), "Where would you like to begin?", the plans and the closing line. The
  *  markup is in landing/GoLiveMarkup.tsx; its interactive parts are run by landing/golive.js on the site's own data. */
@@ -96,6 +105,15 @@ export function Home() {
     notify: notifyPlan,   // task #631 H11: a member's Notify me registers in place
     signedIn,
   }), [navigate, qc, signedIn]);
+  const live = useRef(false);   // golive.js is running and opens the page's links itself
+  useLayoutEffect(() => {
+    const open = (e: MouseEvent) => {
+      const to = live.current ? null : siteLink(e);
+      if (to) { e.preventDefault(); void navigate(to); }
+    };
+    document.addEventListener("click", open);
+    return () => document.removeEventListener("click", open);
+  }, [navigate]);
   // S6 (task #666): the interactive parts' script (landing/golive.js, about 15 KB compressed, and 0.15 to 0.4 s of work on a mid-range phone) is
   // fetched after the first view instead of in it, and runs once the page has loaded and drawn two more frames, so the tour's poster (the main
   // picture) is on screen before that work starts. It always ran after the first paint (an effect); its video already waited for the load event.
@@ -107,8 +125,8 @@ export function Home() {
       if (document.readyState === "complete") frames(); else window.addEventListener("load", frames, { once: true });
       cancelWait = () => window.removeEventListener("load", frames);
     });
-    void Promise.all([code, drawn]).then(([{ initGoLive }]) => { if (!gone) stop = initGoLive(goLiveOptions); });
-    return () => { gone = true; cancelWait(); cancelAnimationFrame(frame); stop?.(); };
+    void Promise.all([code, drawn]).then(([{ initGoLive }]) => { if (!gone) { stop = initGoLive(goLiveOptions); live.current = true; } });
+    return () => { gone = true; live.current = false; cancelWait(); cancelAnimationFrame(frame); stop?.(); };
   }, [goLiveOptions]);
   // task #553: the opening animation (once per session) and the Launching soon pop-up (once per visit, after it), on the landing page only
   return <><GoLiveMarkup doors={<PhoneDoors />} tour={tour} signedIn={signedIn} /><OpeningAnimation /><LaunchSoon signedIn={signedIn} /></>;
