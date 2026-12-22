@@ -11,6 +11,7 @@ given an answer none of whose lines is on the question's subject and topic (the 
 All pure, fast (no I/O, no model), and tested against hand-read answers (docs/finlit-ai/H2H-HANDREAD.md)."""
 from __future__ import annotations
 
+import html
 import re
 
 from .cards import content
@@ -54,6 +55,7 @@ def on_topic(question: str, answer: str, named: str = "") -> float:
     chance: measured on the hand-read, 22 Dec 2026), without the first line's rules about pronouns and fragments. `named`: the company or
     scheme the page is about, for a question that says "the company" or "this fund" (the serve path knows it; the head-to-head asks without a
     page). Pure: tested."""
+    question, answer, named = _plain(question), _plain(answer), _plain(named)
     best = 0.0
     for line in _body(answer):
         tail = ""
@@ -112,7 +114,7 @@ _FINANCE = {"equity", "equitie", "stock", "nifty", "sensex", "fund", "mutual", "
             "volatility", "derivative", "hedge", "treasury", "coupon", "maturity", "pension", "annuity", "nps", "ppf", "elss",
             "ltcg", "stcg", "capitalisation", "capitalization", "shareholder", "consolidated", "standalone", "subsidiary", "merger",
             "acquisition", "buyback", "qip", "fpo", "sme", "mainboard", "subscription", "allotment", "pledge",
-            "guidance", "utilisation", "realisation", "infrastructure", "msme", "fintech"}
+            "guidance", "utilisation", "realisation", "infrastructure", "msme", "fintech", "business"}
 # The off-topic probe (22 Dec 2026, 207 general questions against every Learn line FinLit's own path served): with no named subject, these words
 # matched finance lines by chance ("the world's largest ocean", "the capital of India", "the value of pi", "players in a football team"). Alone they
 # are no evidence that a line is on the question; a line needs one other shared word.
@@ -139,6 +141,8 @@ _TABLE_RUN = re.compile(r"(?:\d%?|lakh|crore|Cr|bn)\s+(?!(?:Jan|Feb|Mar|Apr|May|
 # "the company's", "this stock", "this fund": the question is about the page's company or scheme; a lead that names one the question never named
 # has assumed it (COM-10 answered as Hindustan Unilever).
 _DEICTIC = re.compile(r"\b(?:the|this|that)\s+(?:company|stock|bank|fund|scheme|merger|ipo|insurer|share)(?:'s)?\b", re.I)
+# "this label", "these companies", "here": a question about the page it is asked on; its own word in a line is enough (S0257, 22 Dec 2026)
+_PAGE = re.compile(r"\b(?:this|these|here)\b", re.I)
 _NAME = re.compile(r"\b[A-Z][A-Za-z&.'-]*")
 _NOT_NAME = {w.lower() for w in """Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec January February March April June July August September October
 November December FY Q1 Q2 Q3 Q4 Cr L Rs India Indian RBI SEBI GST GDP NSE BSE US IST TTM The A An It In On At From For Of By To And Or But""".split()}
@@ -169,12 +173,22 @@ _FRAME = {"compare", "affect", "expect", "expected", "reach", "changed", "help",
           "theme", "group", "chain", "leader", "council", "meeting", "band", "figure", "holding", "own", "fallen", "us", "mid-size", "textile",
           "home-loan", "sym", "w", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "affected", "impact",
           "guide", "read", "understand", "check", "doing", "happened", "future", "risk", "safe", "cheap", "expensive",
-          "worth", "behind", "ahead", "against", "versus", "since", "ago", "recent", "recently", "now", "still", "yet", "again", "back"}
+          "worth", "main", "behind", "ahead", "against", "versus", "since", "ago", "recent", "recently", "now", "still", "yet", "again", "back"}
 
 _SAME = [(re.compile(r"\bforeign (?:portfolio |institutional )?(?:investors?|institutions?)\b|\bforeign institutional\b"), " fii "),
          (re.compile(r"\bdomestic (?:institutional )?(?:investors?|institutions?)\b|\bdomestic institutional\b"), " dii "),
          (re.compile(r"\bforeign exchange\b"), " forex "), (re.compile(r"\bcrude oil\b"), " crude "),
          (re.compile(r"\bmoney plants?\b"), " moneyplant ")]      # a houseplant, not money
+
+
+def _plain(text: str) -> str:
+    """HTML entities undone, twice-escaped ones too: the Learn pieces are stored escaped, so a served answer can read "F&amp;amp;O" (OWN-AI,
+    22 Dec 2026: TRD-20 and REG-01 hidden because "f&amp;amp;o" never matched the question's F&O)."""
+    for _ in range(3):
+        if "&" not in text:
+            break
+        text = html.unescape(text)
+    return text
 
 
 def _words(text: str) -> set:
@@ -208,6 +222,7 @@ def direct_of(question: str, first: str) -> float:
     """0..1: how far the first line's first sentence answers the question. Never a source, header, table or FAQ line; it must name the question's subject (its
     distinctive capitalised words, any one of them) and enough of what is asked (at least a quarter of the other content words, and one at
     least); a figure then lifts it to 0.8. Never a flattened table, and never a company the question did not name when it asks about "the company". A line that names the subject but little of the topic gets half its share. Pure: tested."""
+    question, first = _plain(question), _plain(first)
     lead = _SENTENCE.split(first.strip(), maxsplit=1)[0]          # the lead is the first sentence: a paragraph matches words by chance
     if _NOT_LEAD.search(lead) or _NOT_LEAD.search(first.strip()) or len(_TABLE_RUN.findall(lead)) >= 2 or _assumes_a_name(question, lead):
         return 0.0
@@ -245,9 +260,10 @@ def _score(question: str, text: str, named: str = "", context: str = "") -> floa
         own = {w for w in topic - _GENERIC - _FRAME if not w.isdigit()}
         if own and not (own <= said or len(own & said) >= 2):
             return 0.0
-        if len(topic) == 1:
+        page = bool(_PAGE.search(question)) and bool(own) and own <= said
+        if len(topic) == 1 and not page:
             return 0.0        # one word asked and nothing of finance ("the capital of India", "how many states"): too little to tell
-        if own and len(topic) > 1 and hits < 2:
+        if own and len(topic) > 1 and hits < 2 and not page:
             return 0.0        # its own word alone in a line ("states" for "the largest state by area"), nothing else of it: chance
     elif not subject:
         # a finance question that names no company ("how does the repo rate reach banks?"): its rate, market, share and price ARE the topic,

@@ -111,8 +111,9 @@ with a genuine answer line; then held-out sets of 50 and 50 written after the ru
 | #2270 as first pushed (one shared word) | 62 of 207; held-out 22 of 50 | 22 of 200; held-out 7 of 50 |
 | finance-anchored rule, OWN-AI's real answers added | 0 of 207; held-out 0 of 50 | 3 of 200 (the same three); held-out 0 of 50 |
 
-The second fixture, tests/fixtures/ontopic_real_answers.json (OWN-AI's, 22 Dec 2026), guarded by tests/test_ontopic_real.py: 120 no-key Gold
-answers drilled with the guard off, Learn lines only, read by hand: 56 real answers ("show") and 64 off their question's subject ("hide").
+The second fixture, tests/fixtures/ontopic_real_answers.json (OWN-AI's, 22 Dec 2026), guarded by tests/test_ontopic_real.py: 125 no-key Gold
+answers drilled with the guard off, Learn lines only, read by hand: 60 real answers ("show") and 65 off their question's subject ("hide"),
+the texts as served (Learn pieces still HTML-escaped, "F&amp;amp;O"). OWN-AI's re-score on all 1,081 drilled answers added 5 of them.
 Real site questions are short and deictic ("How far has it fallen from a high?", "Who owns these companies?"), the opposite of the probe's, so a
 rule tuned on the probe alone hid 17 real answers; the two fixtures now hold the rule between them.
 
@@ -120,7 +121,8 @@ rule tuned on the probe alone hid 17 real answers; the two fixtures now hold the
 |---|---|---|
 | main before #2270 | 6 of 56 | 58 of 64 |
 | #2270 as first pushed (probe 0 of 207) | 17 newly hidden | 24 of 64 |
-| now | 0 of 56 (FIS-03 shown) | 31 of 64 |
+| 7fa9b21 | 0 of 56 (FIS-03 shown) | 31 of 64; on all 1,081: TRD-20, REG-01, COM-41, S0257 newly hidden |
+| now (125 rows) | 0 of 60 | 32 of 65 (S0078 of the 5 added) |
 
 What the rule does when the question names no subject:
 
@@ -133,6 +135,8 @@ What the rule does when the question names no subject:
 * A measure asked (P/E, GDP, FII) must be in the line: an unrelated line sharing "ratio" is about something else.
 * A question that is only names needs every word, or all but one of three or more ("Sector Rotation and Sector Pulse" answered on Sector
   Rotation).
+* HTML entities are undone before reading, twice-escaped ones too: "F&amp;amp;O" never matched F&O (TRD-20, REG-01).
+* A question about its page ("this label", "these companies", "here") passes on its own word in a line (S0257).
 * Also: "money plant" is one word (a houseplant); "flowing" is "flow" and "monthly" is "month"; an amount's unit ("₹61,084.83 Cr") is no longer
   read as a table cell, which had hidden the FII/DII flows answer (S0213).
 
