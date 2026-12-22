@@ -374,6 +374,14 @@ async def run_night(store, settings, max_minutes: float = 45.0, clock=time.monot
     client = client or dp.platform_client(settings)
     status = "done"
     try:
+        if "statements" in shadow and priority_list():   # the priority periods first, once a night (their verdicts: priority_checks)
+            async with store.pool.acquire() as conn:
+                seen = (await get_meta(conn, META_PRIORITY) or {}).get(night.isoformat())
+            rows = seen if seen is not None else await priority_checks(store, client, night)
+            stats["priority"] = priority_counts(rows)
+        async with store.pool.acquire() as conn:   # where each dataset's platform answer comes from, once a night (source_probe)
+            known = (await get_meta(conn, META_SOURCES) or {}).get(night.isoformat())
+        stats["sources"] = source_counts(known if known is not None else await source_probe(store, client, night))
         for ds in shadow:
             async with store.pool.acquire() as conn:
                 done = await conn.fetchval("SELECT done FROM data_source_night WHERE night = $1 AND dataset = $2 AND source = 'night'", night, ds)
@@ -437,6 +445,139 @@ async def run_night(store, settings, max_minutes: float = 45.0, clock=time.monot
         if own:
             await client.aclose()
     return {**stats, "status": status}
+
+
+# ------------------------------------------------------------------------------------------------ the priority periods (22 Dec 2026, for #899)
+# A period the provider copied from an earlier one is served blank (task #907). Its real figures may be on the FinLit Data platform: each night,
+# before its slice, the shadow job asks the platform for the periods listed in data/shadow_priority.json and records, per period, one of
+#   "platform = copy"    the platform's row for the period has the copy's figures (every shared figure within 0.5% of FinEdge's copied row)
+#   "platform differs"   it has other figures (perhaps the real ones); "ties" says whether its own profit-and-loss lines add up
+#                        (statements.reconcile_row; None for a balance sheet or cash flow, which it does not check)
+#   "not on platform"    the platform holds no row for that period (or did not answer)
+# Nothing is refilled from here: a refill from the platform is its own change, after these verdicts.
+PRIORITY_FILE = os.path.join(os.path.dirname(__file__), "data", "shadow_priority.json")
+META_PRIORITY = "data-source:priority"
+PRIORITY_SAME_SHARE = 0.9          # shared figures within 0.5% for "platform = copy"
+PART_CODES = {"pl_quarterly": ("pl", "quarterly"), "pl_annual": ("pl", "annual"), "bs_annual": ("bs", "annual"), "cf_annual": ("cf", "annual")}
+
+
+def priority_list() -> List[Dict[str, Any]]:
+    try:
+        with open(PRIORITY_FILE, encoding="utf-8") as fh:
+            return list(json.load(fh).get("periods") or [])
+    except FileNotFoundError:
+        return []
+
+
+def _rows_of(payload: Any) -> List[Dict[str, Any]]:
+    if isinstance(payload, dict):
+        for k in ("financials", "data", "results"):
+            if isinstance(payload.get(k), list):
+                return [r for r in payload[k] if isinstance(r, dict)]
+    return [r for r in payload if isinstance(r, dict)] if isinstance(payload, list) else []
+
+
+def _row_at(payload: Any, end: str) -> Optional[Dict[str, Any]]:
+    want = end.replace("-", "")
+    for r in _rows_of(payload):
+        if str(r.get("period_end") or "").replace("-", "")[:8] == want:
+            return r
+    return None
+
+
+def _numbers(r: Dict[str, Any]) -> Dict[str, float]:
+    skip = {"period_end", "period_start", "result_date", "year"}
+    return {k: float(v) for k, v in r.items() if k not in skip and isinstance(v, (int, float)) and not isinstance(v, bool)}
+
+
+def priority_verdict(part: str, copy_row: Optional[Dict[str, Any]], platform_row: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """One period's verdict from FinEdge's copied row and the platform's row for the same period. Pure: tested."""
+    if platform_row is None:
+        return {"verdict": "not on platform", "same": None, "shared": 0, "ties": None}
+    a, b = _numbers(copy_row or {}), _numbers(platform_row)
+    shared = [k for k in a if k in b and (a[k] or b[k])]
+    same = sum(1 for k in shared if abs(a[k] - b[k]) <= 0.005 * max(abs(a[k]), abs(b[k])))
+    if shared and same >= PRIORITY_SAME_SHARE * len(shared):
+        return {"verdict": "platform = copy", "same": same, "shared": len(shared), "ties": None}
+    ties = None
+    if part.startswith("pl_"):
+        from .normalize.statements import reconcile_row
+        checks = reconcile_row(platform_row)
+        ties = all(c["ok"] for c in checks.values()) if checks else None
+    return {"verdict": "platform differs", "same": same, "shared": len(shared), "ties": ties}
+
+
+async def priority_checks(store, client, night: Optional[date] = None) -> List[Dict[str, Any]]:
+    """The listed periods, each asked of the platform and judged against the stored FinEdge copy; kept per night (META_PRIORITY, the latest
+    three nights) for the Console and returned. One platform request per period; no FinEdge call."""
+    from .finedge_capture import _p, req_key
+    from .flows import get_meta, set_meta
+    night = night or night_of()
+    out: List[Dict[str, Any]] = []
+    for e in priority_list():
+        code, period = PART_CODES.get(e.get("part"), (None, None))
+        if code is None:
+            continue
+        sym = str(e["symbol"]).strip().upper()
+        basis = "s" if e.get("statement") == "standalone" else "c"
+        path, params = f"/financials/{_p(sym)}", {"statement_type": basis, "statement_code": code, "period": period}
+        async with store.pool.acquire() as conn:
+            body = await conn.fetchval("SELECT body_gz FROM finedge_raw WHERE req_key = $1 AND http_status = 200 ORDER BY fetched_at DESC LIMIT 1",
+                                       req_key(path, params))
+        copy_row = _row_at(json.loads(gzip.decompress(body)), e["period"]) if body else None
+        _, pf = await dp.ask_platform(client, path, params)
+        v = priority_verdict(e["part"], copy_row, _row_at(pf, e["period"]) if pf is not None else None)
+        out.append({"symbol": sym, "statement": e.get("statement") or "consolidated", "part": e["part"], "period": e["period"], "copies": e.get("copies"),
+                    "storedCopy": copy_row is not None, **v})
+    if out:
+        async with store.pool.acquire() as conn:
+            meta = await get_meta(conn, META_PRIORITY) or {}
+            meta[night.isoformat()] = out
+            await set_meta(conn, META_PRIORITY, {k: meta[k] for k in sorted(meta)[-3:]})
+    return out
+
+
+# 22 Dec 2026 (for #899, the coordinator): where the platform's answer for each dataset comes from (its X-FDP-Source header: "platform", "finedge-copy",
+# "mixed"), so the team knows which datasets keep moving after FinEdge ends (26 Dec) and which freeze at the copy. Once a night: one stored request
+# per dataset (the newest answer FinLit holds for it) asked again of the platform, read only; the header (or "not sent", or no answer) is kept.
+META_SOURCES = "data-source:sources"
+
+
+async def source_probe(store, client, night: Optional[date] = None) -> Dict[str, Dict[str, Any]]:
+    """{dataset: {"source", "status", "path"}} for every dataset FinLit routes, kept per night (META_SOURCES, the latest three nights)."""
+    from .flows import get_meta, set_meta
+    night = night or night_of()
+    out: Dict[str, Dict[str, Any]] = {}
+    for ds, _label in dp.DATASETS:
+        async with store.pool.acquire() as conn:
+            r = await conn.fetchrow("SELECT path, params FROM finedge_raw WHERE http_status = 200 AND path LIKE ANY($1::text[]) ORDER BY fetched_at DESC LIMIT 1",
+                                    _prefixes(ds))
+        if r is None:
+            out[ds] = {"source": None, "status": None, "path": None, "note": "no stored request to ask"}
+            continue
+        params = json.loads(r["params"]) if isinstance(r["params"], str) else dict(r["params"] or {})
+        status, _payload, src = await dp.ask_platform_full(client, r["path"], params)
+        out[ds] = {"source": src or ("not sent" if status else None), "status": status, "path": dp.log_path(r["path"])}
+    async with store.pool.acquire() as conn:
+        meta = await get_meta(conn, META_SOURCES) or {}
+        meta[night.isoformat()] = out
+        await set_meta(conn, META_SOURCES, {k: meta[k] for k in sorted(meta)[-3:]})
+    return out
+
+
+def source_counts(sources: Dict[str, Dict[str, Any]]) -> Dict[str, int]:
+    out: Dict[str, int] = {}
+    for v in sources.values():
+        k = v.get("source") or "no answer"
+        out[k] = out.get(k, 0) + 1
+    return out
+
+
+def priority_counts(rows: List[Dict[str, Any]]) -> Dict[str, int]:
+    out = {"platform = copy": 0, "platform differs": 0, "not on platform": 0}
+    for r in rows:
+        out[r["verdict"]] = out.get(r["verdict"], 0) + 1
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ the Console compare view

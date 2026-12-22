@@ -2935,8 +2935,13 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 await record_run(store, args.cmd, {"status": "failed", "error": redact_secrets(f"{type(e).__name__}: {str(e)[:300]}",
                                                                                                settings.finedge_api_key, getattr(settings, "data_platform_api_key", ""))})
                 raise
+            pr = res.get("priority")   # for #899: the copied periods asked of the platform first (data_source.priority_checks)
+            extra = (f"; priority periods: {sum(pr.values())} checked, {pr['platform = copy']} the same copy, {pr['platform differs']} different on "
+                     f"the platform, {pr['not on platform']} not on the platform") if pr else ""
+            src = res.get("sources")   # the platform's X-FDP-Source per dataset (data_source.source_probe)
+            extra += ("; sources per dataset: " + ", ".join(f"{n} {k}" for k, n in sorted(src.items()))) if src else ""
             await record_run(store, args.cmd, {"status": "ok", "summary": f"night {res['night']}: {res['compared']} compared, {res['mismatched']} differ, "
-                                                                          f"{res['missing']} not on the platform ({res['status']})"})
+                                                                          f"{res['missing']} not on the platform ({res['status']}){extra}"})
             print(json.dumps(res, default=str)[:2000])
             return 0
         if args.cmd == "report-pdfs":   # Part 13R: its own FinEdge client (never routed) and the platform's own; the Console's queue or --symbols
