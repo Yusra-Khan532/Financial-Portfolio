@@ -108,7 +108,7 @@ def test_stage_timing_guard_the_peer_share_lookup_costs_one_lookup_per_market_va
         return real(s)
     monkeypatch.setattr(A, "norm_symbol", counting)
     monkeypatch.setattr(PR, "norm_symbol", counting)
-    t = time.perf_counter()
+    t = time.thread_time()              # (was time.perf_counter(): another clock than the end's, so `took` was negative and never failed)
     for _stock in range(2):                                                                     # score() and peer_label() each do it once
         for s in caps:
             A.canonical(s, db)

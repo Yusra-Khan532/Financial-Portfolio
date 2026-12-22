@@ -155,9 +155,9 @@ def site(tmp_path, monkeypatch):
             if q is ipoapi.MORE_ALL_SQL:
                 return [{"ig_id": 1913, "people": None, "objects": None, "company": None, "documents": None}]
             if "ipo_gmp" in q:
-                return [{"ig_id": 1913, "day": date(2026, 12, 24)}]
-            if "FROM companies c WHERE EXISTS" in q:
-                return [{"symbol": "EXMPL", "updated_at": None}]
+                return [{"ig_id": 1913, "day": date(2026, 11, 24)}]
+            if "seo_facts" in q:                      # the sitemap's company days (task #664 part 2)
+                return [{"symbol": "EXMPL", "changed": None, "results": None}]
             if "FROM companies" in q:
                 return [{"symbol": "EXMPL", "name": "Example Company Ltd", "sector": "Industrials"}]
             return []
@@ -266,7 +266,7 @@ async def test_the_sitemap_lists_the_indexed_kinds_and_none_of_the_kept_out_ones
     # FinLit Learn document (/learn/sectors/..., task #640) is indexed and listed, and once a test has loaded Learn (test_research_804 does)
     # an unanchored "/sectors/" misread those as kept-out pages
     assert not [x for x in locs if re.match(re.escape(BASE) + r"/(sectors|prism|timeline|superinvestors/name)/", x)]
-    assert f"<loc>{BASE}/ipo/1913</loc><lastmod>2026-12-24</lastmod>" in xml and f"<loc>{BASE}/etfs/EXAMPLEBEES</loc><lastmod>2026-12-11</lastmod>" in xml
+    assert f"<loc>{BASE}/ipo/1913</loc><lastmod>2026-11-24</lastmod>" in xml and f"<loc>{BASE}/etfs/EXAMPLEBEES</loc><lastmod>2026-12-11</lastmod>" in xml
     assert len(locs) == xml.count("<loc>")      # each address once
 
 

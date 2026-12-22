@@ -152,7 +152,7 @@ Every worker PR is merged by the coordinator in the 21:30 to 23:00 IST window, a
 |---|---|---|
 | Home 4.5 s, company page 9.4 s and 184 requests (S6, #666) | Building | Worker 3, one PR per page |
 | Real-visitor Core Web Vitals and error counts (L6, #672) | Building | Worker 1 (given 18 Dec, 14:00 IST); two PRs |
-| Edge caching of public HTML (L7, #673) | Queued | Launch pipeline |
+| Edge caching of public HTML (L7, #673) | Site's side built 22 Dec; the owner's Cloudflare step is open | `docs/launch-readiness/EDGE-CACHE.md` |
 | Server memory pressure and the deploy cut-off (#720) | Open (deploy work is held by another session) | Reported 18 Dec; window checks health first |
 | Server in Mumbai (L4, #670) | Founder decision | |
 
@@ -197,7 +197,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 | Incident plan and Mumbai plan (L4, #670) | Incident plan in PR #1812 (green but the gate job; 9 gaps listed); Mumbai: founder decision | The gaps become their own tasks after the plan merges |
 | Accessibility audit (L5, #671) | Building | See F |
 | Real-visitor speed and error counts (L6, #672) | Building | See G |
-| Edge caching at Cloudflare (L7, #673) | Queued | After #720 (memory) is settled; Cloudflare setting needs a founder browser step |
+| Edge caching at Cloudflare (L7, #673) | Site's side built 22 Dec | The Cloudflare setting is the founder's browser step (`docs/launch-readiness/EDGE-CACHE.md`) |
 | A 1:1 bonus read as factor 1 in `normalize/events.py` (found by L9, #836) | In PR #1843 (CI running) | In the window: run the read-only `scripts/bonus_factor_836.py`; affected reports correct themselves at their next nightly reload |
 | The canary compares FinEdge with FinEdge (found by L9, #837) | In PR #1847 (CI running) | Merge after #1780 |
 | Server alerts that reach a person (L8, #674) | Held | Server work belongs to the deploy session (#720) |

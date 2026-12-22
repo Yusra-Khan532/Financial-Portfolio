@@ -8,6 +8,7 @@ import { UpdateBanner } from "./components/UpdateBanner";
 import { AppShell } from "./components/AppShell";
 import { SearchPalette } from "./components/SearchPalette";
 import { Home } from "./pages/Home";
+import { primeGlossary } from "./lib/glossaryStore";
 const MarketsToday = lazy(() => import("./pages/MarketsToday").then((m) => ({ default: m.MarketsToday })));
 const SeasonalityPage = lazy(() => import("./p1/season/Seasonality").then((m) => ({ default: m.SeasonalityPage })));   // task #621, pack 03 (p1_season)
 const AllToolsPage = lazy(() => import("./pages/AllTools").then((m) => ({ default: m.AllToolsPage })));
@@ -54,7 +55,7 @@ const TradingLabPage = lazy(() => import("./pages/TradingLab").then((m) => ({ de
 const OrderFlowPage = lazy(() => import("./pages/OrderFlow").then((m) => ({ default: m.OrderFlowPage })));
 const BrowserExtensionPage = lazy(() => import("./pages/BrowserExtension").then((m) => ({ default: m.BrowserExtensionPage })));
 const CompaniesPage = lazy(() => import("./pages/Companies").then((m) => ({ default: m.CompaniesPage })));
-const GlossaryPage = lazy(() => import("./pages/Glossary").then((m) => ({ default: m.GlossaryPage })));
+const GlossaryPage = lazy(() => Promise.all([import("./pages/Glossary"), primeGlossary(window.location.pathname)]).then(([m]) => ({ default: m.GlossaryPage })));   // S6: with its term (or the whole Glossary), side by side
 const FilingPage = lazy(() => import("./pages/FilingPage").then((m) => ({ default: m.FilingPage })));   // task #840 (D7): a filing page from an answer's figure
 const ResearchReports = lazy(() => import("./pages/ResearchReports").then((m) => ({ default: m.ResearchReports })));   // task #804 (D5): research on demand
 const WatchlistPage = lazy(() => import("./pages/Watchlist").then((m) => ({ default: m.WatchlistPage })));
