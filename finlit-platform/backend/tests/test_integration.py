@@ -61,6 +61,11 @@ async def store():
     async with s.pool.acquire() as conn:   # tables the drop list above does not cover but tests here write to
         await conn.execute("DELETE FROM index_members")
         await conn.execute("DELETE FROM feedback")        # test_feedback counts every row: a second run on the same database saw the first run's too
+        # Outside AI is off by default since 22 Dec 2026 (the owner; migration 334). The tests script the outside engines (FakeClient) and were
+        # written with it on, so the shared test database runs with it on, marked as set by the tests (migration 334 never switches such a row
+        # back). The default itself is tested in test_privacy_ai_713; tests of local mode switch it off themselves (test_ai_modes_794).
+        await conn.execute("INSERT INTO feature_flags (name, enabled, updated_by) VALUES ('ai_outside', true, 'tests') "
+                           "ON CONFLICT (name) DO UPDATE SET enabled = true, updated_by = 'tests', updated_at = now()")
     yield s
     await s.close()
 
@@ -313,8 +318,16 @@ async def test_rejected_data_is_never_published(ingested, monkeypatch):
     assert after == before  # last good snapshot still served
 
 
-async def test_ingest_all_works_through_the_universe_in_chunks_and_skips_fresh(store):
+async def test_ingest_all_works_through_the_universe_in_chunks_and_skips_fresh(store, monkeypatch):
     # The recorded fixtures only cover RELIANCE, so the other companies fail upstream; the run must carry on past them.
+    # 22 Dec 2026 (for #899): the top set alone here; the unbuilt companies up to prune's kept rank and those a live deep report cites are added
+    # after it (tests/test_ingest_unbuilt_day_899.py covers both)
+    monkeypatch.setenv("PRUNE_KEEP", "5")
+    monkeypatch.delenv("INGEST_LIMIT", raising=False)
+
+    async def no_cited(_store):
+        return []
+    monkeypatch.setattr(worker, "_cited", no_cited)
     async with FinEdgeClient(make_settings()) as client:
         await worker.refresh_universe(client, store)
         await worker.ingest_one(client, store, "RELIANCE")

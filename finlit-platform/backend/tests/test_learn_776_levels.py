@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from finlit.learn import figures, groups, measures, tree
+from finlit.learn import figures, groups, measures, pack, tree
 from test_integration import store  # noqa: F401
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -25,8 +25,15 @@ PRIVATE = "A-B-financial-services--banks--private-sector-bank"
 FS_MACRO = "A-M-financial-services"
 
 
+def _team_full():
+    """The docs with a Full report in the team's own pack. tree's full_report also counts a session's hand-written deep report (A3-even-2,
+    ranks 228-245, an A3-extra doc's first), so the A3 counts (227 ranked, 63 extra) read the pack's own index."""
+    return {k[0] for k in pack._index() if k[1] == "full"}
+
+
 def _a3_docs():
-    return [d for d in tree.by_id().values() if d.get("family") == "A" and d.get("full_report")]
+    team = _team_full()
+    return [d for d in tree.by_id().values() if d.get("family") == "A" and d["doc_id"] in team]
 
 
 # ------------------------------------------------------------------------------------------------------------------------- 1. the groups
@@ -108,7 +115,9 @@ def test_the_ranking_file_is_in_the_repository_and_names_every_doc_once():
     # task #862: A3-extra, the family-A docs with no Full report yet, ranked 228 and up for the pipeline (queue "auto"), each once
     extra = [line.split("`")[1] for line in rows if line.split("|")[2].strip() == "auto"]
     assert len(extra) == len(set(extra)) and not set(extra) & set(ids)
-    assert set(extra) <= {d["doc_id"] for d in tree.by_id().values() if d.get("family") == "A" and not d.get("full_report")}
+    # each had no Full report in the team's pack (a session's hand-written deep report is its first)
+    team = _team_full()
+    assert set(extra) <= {d["doc_id"] for d in tree.by_id().values() if d.get("family") == "A" and d["doc_id"] not in team}
 
 
 # ---------------------------------------------------------------------------------------------------------- 2. the night, by level
@@ -239,5 +248,6 @@ def test_a_label_that_shares_another_levels_name_is_a_real_part_of_the_split():
 def test_a3_extra_ranks_the_groups_with_no_full_report_the_same_way():
     """Task #862: rank(..., extra=True) is the same rule over the 63 family-A docs with a Quick view only."""
     got = deep_report_rank.rank([{"symbol": "HDFCBANK", "market_cap": 1000}], {}, extra=True)
-    want = {d["doc_id"] for d in tree.by_id().values() if d.get("family") == "A" and not d.get("full_report")}
+    team = _team_full()
+    want = {d["doc_id"] for d in tree.by_id().values() if d.get("family") == "A" and d["doc_id"] not in team}
     assert {x["doc_id"] for x in got} == want and len(got) == 63 and [x["rank"] for x in got] == list(range(1, 64))

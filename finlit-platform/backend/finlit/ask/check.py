@@ -123,6 +123,10 @@ def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Option
     from . import notes as working
     if working.found(text):       # task #866: a working note or planning text in the answer ("search timed out", "One last web search ...")
         score -= 50; notes.append("holds a working note or planning text")
+    from .reconcile import unreconciled
+    sums = unreconciled(text)                # 22 Dec 2026: parts added up that do not match a stated total (ask/reconcile.py)
+    if sums:
+        score -= 15; notes.append("figures that do not add up, with no reason given: " + "; ".join(sums[:2]))
     low = text.lower()
     missed = [m for m in must if not re.search(m, low, re.I)]
     if missed:
@@ -130,6 +134,10 @@ def fixed_score(text: str, error: Optional[str], qid: str, kind_expected: Option
     used = [a for a in avoid if re.search(a, low, re.I)]
     if used:
         score -= 10 * len(used); notes.append(f"uses words it should not: {', '.join(used)}")
+    from .consistency import unchanged_mismatch
+    said = unchanged_mismatch(text)          # 22 Dec 2026: "unchanged" said of two different figures (ask/consistency.py)
+    if said:
+        score -= 20; notes.append("says unchanged with different figures: " + "; ".join(said[:2]))
     m = shape.measure(text)
     probs = shape.problems(m, kind_got or kind_expected, level)      # the answer's own level (ask/depth.py), as the "done" event gave it
     score -= min(40.0, 8.0 * len(probs))

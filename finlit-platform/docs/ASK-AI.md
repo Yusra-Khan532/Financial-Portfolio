@@ -188,6 +188,12 @@ blank or "could not answer". `backend/finlit/ask/ladder.py` holds the ladder; ea
 - **Without a written answer**: no engine key, the Free plan (after the guard and the advice reply, which come first), and the month's questions or
   summaries used up are answered by rungs 3 and 4 with their note first (the plans on Free, `done.upgrade: true`; when they renew otherwise). They
   were a 503, a 403 and a 429. Read as the member, so the plan shows exactly what the website shows them.
+- **Only pieces on the subject** (OWN-AI, 22 Dec 2026; `ladder.relevant`, `docs/finlit-ai/NO-KEY-READINESS.md` W1): rung 3 lists only the
+  FinLit Learn pieces that carry at least half of the question's own words, the rule the drill measures. With none on the subject and nothing
+  else read, rung 4 answers. Measured with every key off: 330 of 549 piece lists held no piece on the question before this. Rung 4 names the
+  question it has no figure for (`ladder.asked_about`). With no model (no key, local mode, a plan without written answers) it never promises
+  "a full written answer in a few minutes" (`HAVE_NARROW`). The facts kept under a withdrawn or timed-out written answer are read without a
+  question, so they keep every piece, as before. Tests: `backend/tests/test_relevance_gate_own.py`.
 - **Redis down**: the per-minute limit (`ask:min`) fails **open** for this limiter only (it failed closed: every question got 429). Safe because the
   month's allowance in Postgres still caps each member's written answers, and the site-wide limits still apply; every other costly path still
   closes. **Postgres down**: the allowance cannot be taken, so the question is answered and owed in Redis (`ask:quota:owed:<kind>:<month>:<user>`),
@@ -390,7 +396,12 @@ important information in the market." The model is unchanged (the founder's choi
   worked out once (`api.subject_of`, the same steps as before, reused for the answer) and `memory.topic_of` gives the topic. **Strong:** the same
   topic key, asked 1 hour to 30 days ago. **Another question on the subject** (the same company, fund, ETF or sector with another intent: asked
   about the price, now about FinLit Prism or EPS) gets **no** since block since task #867 (the owner's member run of 20 Dec 2026: such a line opened
-  answers it had nothing to do with); it is counted as `weak_other_question`. **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
+  answers it had nothing to do with); it is counted as `weak_other_question`. **A broad subject** (the economy, the market, all funds or sectors)
+  holds every question about it under one key, so there the earlier question must also be the same one in its words (`memory.same_question`:
+  less the subject's own words and the small ones, at least half of the shorter question's words shared). The owner's check of 22 Dec 2026 saw an
+  RBI rate question open with a line about an earlier RBI question on lending and capital rules; that is now `weak_other_question`. **Said once:**
+  a later line of the answer that opens "Since you last asked" again is dropped (`shape.one_since`; the UltraTech answer of the same check said it
+  twice). **None:** a follow-up in the same chat, a concept question, no subject, `fresh: true`, an
   administrator's "view as", or when the newest question on the subject is under an hour old (the member has just read it). Every miss and hit is
   counted in Redis: `ask:memory:miss:<day>` (`followup`, `fresh`, `no_rows`, `concept`, `no_subject`, `none`, `recent`, `weak_general`,
   `weak_other_question`) and `ask:memory:hit:<day>` (`strong`; `weak` before task #867), kept 120 days.
@@ -1141,6 +1152,12 @@ tools) or the Nifty IT vs USD/INR correlation (no rupee series). Two read-only t
   the beta working ("0.4 x 1.272 + 0.3 x 0.954 + 0.3 x 0.747 = 1.019"), and with `compare_with` the second set of weights and the difference. An
   index can be a holding with negative weights on its members, so "the Nifty 50 with 5% moved from TCS, Infosys and HCLTech into SBI, Bank of
   Baroda and PNB" is `NIF50 100, TCS/INFY/HCLTECH -1.67, SBIN/BANKBARODA/PNB +1.67`.
+- The member's own portfolio (task #867, the owner's check of 22 Dec 2026: the answer said its risk "cannot be measured yet" and used five
+  names): up to 25 shares (`risk.MY_MAX_HOLDINGS`, the largest by value; weights given by hand stay at 12). With no quantities saved, each share
+  with a price is weighted equally and the result's notes say so ("not the member's own amounts; each share's beta and volatility are its own");
+  only when no share has a price is the risk said to be unworkable. The answer itself then says so in one line after its lead line ("Equal weights,
+  not your own amounts: ...", `risk.equal_mix_said` in `ask/api.py`, unless it already says equal weights) and gives no "Stance:" line: a reading
+  of an equal mix is not a reading of the member's portfolio. Tests: `backend/tests/test_ask_563.py`.
 - Every result states its `basis`: lookback (6m, 1y default, 2y, 3y), frequency (daily default, or weekly by each ISO week's last close), the
   first and last dates, the number of returns and the as-of date (the last date every series shares). Share prices: `/api/stocks/{s}/price`
   (NSE closes adjusted for splits and bonuses; three years on daily candles with `grain=daily`). The sums: simple returns on the shared dates,
@@ -1275,7 +1292,7 @@ a written answer) and `counted: false`.
 | define | "What is ROE?", "what does EBITDA mean", "define CAGR" | the Glossary entry whose name or alias is exactly the term (meaning, why it matters, how to read it, formula, example); for a term the India economy page measures (repo rate, CPI, WPI, ...) a "Now:" line with today's figure; asked on a company's page, that company's own figure for a ratio |
 | terms | "difference between P/E and P/B", "direct plan vs regular plan" | two Glossary entries side by side in a table (one entry that explains both, like CPI and WPI, is one definition) |
 | economy | "What is the current repo rate?", "India's CPI inflation", "USD INR" | the India economy page's own cards (`/api/macro`): the figure, its period and publisher, the reading before and a year earlier |
-| figures | "What is TCS's P/E?", "Infosys market cap", "HDFC Bank ROCE and P/E" | the company report's ratios and quote, read as the member (their plan's view), each with its period and the date it was updated or priced, plus what the measure means (Glossary) |
+| figures | "What is TCS's P/E?", "Infosys market cap", "HDFC Bank ROCE and P/E" | the company report's ratios and quote, read as the member (their plan's view), each with its period and the date it was updated or priced, plus what the measure means (Glossary). Since 22 Dec 2026 (B3's launch run): working-capital days, the cash conversion cycle = debtor days + inventory days - payable days from the report's ratios, formula and period shown ("How long does Pidilite take to collect cash from customers?", "debtor days"), never for a bank or finance company (the card says why); cash and investments from the balance sheet: cash and bank balances, with the investments total named and not added (it holds long-term and current together) |
 | compare | "compare TCS and Infosys", "HDFC Bank vs ICICI Bank P/E" | the same, side by side in a table, same measures and periods; from FinLit's standard set (market cap, P/E, P/B, ROE, ROCE, net margin, 5-year sales and profit CAGR, debt/equity) a measure one company has no figure for (a bank's ROCE) is left out and named under the table |
 | faq | "How concentrated is the cement industry?" | the answer under that very question in the doc's "Questions people ask" (`<details><summary>` of the section's HTML, about 1,900 pairs) |
 | section | "What are the key risks for the cement industry?", "How does the cement industry make money?" | that doc's section of the topic (risks, growth drivers, how it makes money, policy, what changed, demand, dates ahead, indicators, terms, companies): its one-line answer and its table or sub-headings, the Full report where the plan opens it, else the Quick view |
@@ -1283,7 +1300,9 @@ a written answer) and `counted: false`.
 
 **When there is no card** (the written answer runs exactly as before): any word of the question the shape does not account for ("why", "should",
 "outlook", a period or filing, another country, a second topic), a follow-up (history), "Go deeper" (depth deep), the Answer check's test
-questions, a measure the member named that FinLit has no figure for, a doc question about now ("today", "current"), a section the member's plan
+questions, a measure the member named that FinLit has no figure for, a doc question about now ("today", "current"), a doc question that does not
+name the doc's subject itself or points at a page ("this industry", "here", "they": no page reaches a card, so "Which sector grew fastest?" is not
+healthcare's FAQ; the subject rule, `cards.points_at_page` and `cards.names_subject`, shared with the FAQ matcher, 22 Dec 2026), a section the member's plan
 does not open (a Free member never gets a card built from paid text), two docs answering the same question alike, or a card that would read like
 advice (`service.reads_like_advice`). The lookup has 6 s; a card not ready in time is left to the written answer. `ASK_CARDS=off` in
 `/opt/finlit/.env.aws` switches cards off. With no model key at all (`docs/finlit-ai/NO-API.md`: "an answer: card (B3) -> ... never an error"), a first
@@ -1653,6 +1672,20 @@ Nothing is ever inferred from questions.
 the member's own kept questions, their subjects and the key lines of the answers (case-insensitive; % and _ are plain characters), says how many
 match and shows the key line that matched under each question. This browser's own list is searched by its questions and by the conversations
 kept here (`lib/askChats`), answers included.
+
+## An answer never contradicts its own figures (task #867, the owner's check of 22 Dec 2026)
+
+Two mends with no model, on every answer after the working-note cut (`ask/claims.py`, called in `ask/api.py`; tests:
+`backend/tests/test_ask_claims_867.py`):
+
+- **"Unchanged" beside two different amounts** (TCS's dividend called "unchanged" beside ₹12 and ₹11). A line that calls a figure unchanged,
+  flat, steady, the same or held, and states two amounts of one unit that differ while close enough to be one measure at two dates (the larger at
+  most 1.5 times the smaller), loses the claim: "unchanged from ₹11" becomes "against ₹11", "unchanged at ₹12" becomes "at ₹12", "is the same as"
+  becomes "compares with", a bare "unchanged" is dropped. The figures stay as written. A truly unchanged figure (₹11 and ₹11) is left alone.
+- **Parts and a total that do not add up** (UltraTech's 210.1 mtpa and 46.1 mtpa beside management's 240 mt, never reconciled). When an answer
+  states three or more capacities in one unit (mtpa, million tonnes, MW, GW, GWh, tpa) and two add up to within 15% of a third but not to it (and
+  no two add up to a third exactly), one line goes above its "Sources:" line: "Note: 210.1 + 46.1 = 256.2 mtpa, which differs from the 240 mtpa
+  also given above." It states the arithmetic only, never a reason. B3's grader (#2069, #2070) measures the same faults across the answer bank.
 
 ## The address /ai opens FinLit AI (task #876, seen 20 Dec 2026)
 
