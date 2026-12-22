@@ -83,7 +83,8 @@ def test_the_pieces_inside_an_answers_reads():
     assert quoted.pieces_of([("search_documents", {"query": "x"}, env), ("get_company_card", {}, "{}")]) == [BOND, CEMENT]
 
 
-async def test_the_ladder_answers_from_quoted_sentences_before_the_piece_list():
+async def test_the_ladder_answers_from_quoted_sentences_before_the_piece_list(monkeypatch):
+    monkeypatch.setenv(ladder.QUOTED_ENV, "on")       # served only once switched on (the shadow test below covers the default)
     env = json.dumps({"tool": "search_documents", "data": {"learn": [CEMENT, BOND]}})
     got = await ladder.no_model(None, "Why do bond prices fall when yields rise?", reads=[("search_documents", {"query": "q"}, env)], read_more=False)
     assert got["rung"] == "data" and got["text"].startswith(quoted.INTRO) and got["quoted"] == 1
@@ -91,7 +92,8 @@ async def test_the_ladder_answers_from_quoted_sentences_before_the_piece_list():
     assert "quoted" not in off and not off["text"].startswith(quoted.INTRO), "nothing on the subject: the ladder goes on as before"
 
 
-async def test_the_quick_reads_ask_for_a_pool_of_pieces():
+async def test_the_quick_reads_ask_for_a_pool_of_pieces(monkeypatch):
+    monkeypatch.setenv(ladder.QUOTED_ENV, "on")
     asked = {}
 
     class Gw:
@@ -100,3 +102,51 @@ async def test_the_quick_reads_ask_for_a_pool_of_pieces():
             return {"pieces": [CEMENT, BOND]}
     got = await ladder.no_model(Gw(), "Why do bond prices fall when yields rise?", seconds=2.0)
     assert asked["limit"] == ladder.QUOTE_POOL and got["text"].startswith(quoted.INTRO)
+
+
+async def test_by_default_quoted_answers_are_shadow_only_and_members_get_todays_answer(monkeypatch):
+    """The coordinator's bar (22 Dec 2026): served only after a hand-read of at least 60 is at least 95% on-subject and correct; until then the
+    quoted answer is computed beside the answer served, and only an administrator's done event carries it."""
+    monkeypatch.delenv(ladder.QUOTED_ENV, raising=False)
+    assert ladder.quoted_serves() is False
+    env = json.dumps({"tool": "search_documents", "data": {"learn": [CEMENT, BOND]}})
+    q = "Why do bond prices fall when yields rise?"
+    got = await ladder.no_model(None, q, reads=[("search_documents", {"query": "q"}, env)], read_more=False)
+    monkeypatch.setenv(ladder.QUOTED_ENV, "on")
+    served = await ladder.no_model(None, q, reads=[("search_documents", {"query": "q"}, env)], read_more=False)
+    assert not got["text"].startswith(quoted.INTRO) and "quoted" not in got, "a member gets today's answer"
+    assert got["shadow"] == {"text": served["text"], "quoted": served["quoted"]}, "the same quoted answer, kept beside it"
+    assert ladder.shadow_field(got, admin=False) == {} and ladder.shadow_field(got, admin=True) == {"shadow": got["shadow"]}
+    assert "shadow" not in served
+
+
+async def test_the_shadow_counts_keep_no_question_text(monkeypatch):
+    monkeypatch.delenv(ladder.QUOTED_ENV, raising=False)
+    calls = []
+
+    class P:
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *a):
+            return False
+
+        def hincrby(self, k, f, n):
+            calls.append((k, f, n))
+
+        def expire(self, k, s):
+            calls.append((k, "expire", s))
+
+        async def execute(self):
+            return []
+
+    class R:
+        def pipeline(self, transaction=False):
+            return P()
+    await ladder.count_shadow(R(), {"rung": "data", "shadow": {"text": "secret question words", "quoted": 2}})
+    fields = [f for _, f, _ in calls]
+    assert fields[:4] == ["asked", "made", "pieces", "served:data"] and all(k.startswith("ask:quoted:") for k, _, _ in calls)
+    assert not any("secret" in str(c) for c in calls)
+    calls.clear()
+    await ladder.count_shadow(R(), {"rung": "have"}, checking=True)
+    assert calls == [], "test questions and the drill are not counted"

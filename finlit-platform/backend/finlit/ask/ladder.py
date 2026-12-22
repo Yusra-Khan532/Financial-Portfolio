@@ -25,6 +25,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import re
 import time
 from datetime import datetime
@@ -64,6 +65,8 @@ RETRY_PAUSE = 1.5                # the pause before the same engine is asked onc
 ALERT_EVERY = 6 * 3600           # a refused key raises the alert at most this often per engine (the Notifier also de-duplicates)
 CARD_READS = 2                   # companies read for a no-model answer when nothing was read yet
 PIECES = 3                       # FinLit Learn pieces in a no-model answer
+QUOTED_ENV = "ASK_QUOTED"        # OWN-AI (F5): "on" serves the quoted answer; anything else (the default) computes it in SHADOW only
+QUOTED_KEY = "ask:quoted:{day}"  # shadow counts a day (India time): asked, made, pieces; no question text is kept
 QUOTE_POOL = 8                   # OWN-AI (F5): pieces read now for a no-model answer, so the quoted answer (ask/quoted.py) has sentences to pick
 TEXT_WORDS = 70                  # words of one Learn piece shown
 DATA_INTRO = "FinLit AI could not write a full answer just now, so here is what FinLit's own data shows on this, each with its source:"
@@ -434,6 +437,39 @@ def _quoted(question: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]], lin
         return None
 
 
+def quoted_serves() -> bool:
+    """OWN-AI (F5): quoted answers are served only with ASK_QUOTED=on, once a hand-read of at least 60 is at least 95% on-subject and correct with no
+    altered quote (the coordinator's bar, 22 Dec 2026). Until then they are computed in shadow beside the answer served. Pure: tested."""
+    return os.environ.get(QUOTED_ENV, "").strip().lower() == "on"
+
+
+def shadow_field(fb: Dict[str, Any], admin: bool) -> Dict[str, Any]:
+    """The shadow quoted answer for the done event: only for an administrator (the drill and the Console's checks), never for a member. Pure: tested."""
+    sh = fb.get("shadow") if isinstance(fb, dict) else None
+    return {"shadow": sh} if admin and isinstance(sh, dict) else {}
+
+
+async def count_shadow(redis: Any, fb: Dict[str, Any], tz: Any = None, checking: bool = False) -> None:
+    """Today's shadow counts in ask:quoted:<day>: no-model answers asked, those with a quoted answer made beside them, and its pieces. Counts only
+    (no question text). Test questions and the drill are not counted. Never breaks an answer."""
+    if checking or redis is None or not isinstance(fb, dict) or quoted_serves():
+        return
+    try:
+        from .service import IST
+        k = QUOTED_KEY.format(day=_today(tz or IST))
+        sh = fb.get("shadow")
+        async with redis.pipeline(transaction=False) as p:
+            p.hincrby(k, "asked", 1)
+            if isinstance(sh, dict):
+                p.hincrby(k, "made", 1)
+                p.hincrby(k, "pieces", int(sh.get("quoted") or 0))
+                p.hincrby(k, f"served:{fb.get('rung') if fb.get('rung') in RUNGS else 'none'}", 1)
+            p.expire(k, KEEP_DAYS * 86400)
+            await p.execute()
+    except Exception:   # nosec B110 - a counter must never break an answer
+        pass
+
+
 def engine_of(rung: str) -> str:
     """The engine named on a no-model answer: our own writer's kept answer, or FinLit's data. Pure: tested."""
     return "finlit-own" if rung == "own" else "finlit-data"
@@ -460,6 +496,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
     """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty."""
     until = time.monotonic() + seconds
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
+    shadow: Optional[Dict[str, Any]] = None     # OWN-AI (F5): the quoted answer computed in shadow, when it is not served
     try:
         if card_hook is not None:                  # B3: the answer cards, when they are in
             try:
@@ -481,7 +518,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             quick, src = True, list(more)
         quoted_answer = _quoted(question, src, lines, used, quick)     # OWN-AI (NO-API.md F5): FinLit's own sentences on the subject
         if quoted_answer is not None:
-            return quoted_answer
+            if quoted_serves():
+                return quoted_answer
+            shadow = {"text": quoted_answer["text"], "quoted": quoted_answer["quoted"]}   # shadow: computed and kept beside what is served
         lines = describe_only(lines)
         if any(x.strip() and not x.startswith(("Source:", "From FinLit Learn:")) for x in lines):
             from . import pages as P
@@ -490,8 +529,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                 links = [x for x in links if x.get("to") != "/documents"]
             gap = unheld(question, lines)
             head = [intro, "", gap, ""] if gap else [intro, ""]
-            return {"rung": "data", "text": "\n".join(head + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
+            return {"rung": "data", "text": "\n".join(head + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links,
+                    **({"shadow": shadow} if shadow else {})}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     text, links = have_text(question, who)
-    return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}
+    return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links, **({"shadow": shadow} if shadow else {})}
