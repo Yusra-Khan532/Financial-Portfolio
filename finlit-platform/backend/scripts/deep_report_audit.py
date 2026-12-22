@@ -620,6 +620,7 @@ def faults(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], List[str]]:
                     marks.setdefault(m.group(1), set()).add(m.group(2).strip())
     # task #834: a warning until every deep report (both A3 queues) passes, then an error
     warns += ["warn: " + w for w in bare_counts(doc, facts)]
+    warns += ["warn: " + w for w in stored_faults(doc, facts)]   # the coordinator, 22 Dec 2026: a warning until every live report is fixed
     for k, texts in marks.items():
         if len(texts) > 1:
             errs.append(f"one figure written two ways: {k} reads {sorted(texts)}")
@@ -661,6 +662,121 @@ def faults(doc: Dict[str, Any], facts: Any) -> Tuple[List[str], List[str]]:
 
 _COUNT_OFFICIAL = re.compile(r'\b(?:RBI|IRDAI|NHB|TRAI|SEBI|DGCA|AMFI|PFRDA)\b[^.;]{0,60}\bcount|\bcount(?:s|ed)?\b[^.;]{0,30}\b(?:RBI|IRDAI|NHB|TRAI|SEBI|DGCA|AMFI|PFRDA)\b', re.I)   # a regulator's own count (the RBI's 12 public sector banks) is not FinLit's
 _COUNT_DATED = re.compile(r"\b(?:data|prices|figures) of\b|\bon \d{1,2} " + MONTH + r"\b|\b\d{1,2} " + MONTH + r" \d{4}\b", re.I)
+
+
+FAULT_LISTS = Path(__file__).resolve().parents[2] / "docs" / "data-faults" / "2026-12-22-lists.json"
+
+
+def fault_lists() -> Dict[str, Any]:
+    """C2's stored-data fault lists (one read of every stored report, 22 Dec 2026). Until C2's data-correctness module is on main this reads
+    the lists file C2 published; switching to the module is this one function."""
+    try:
+        return json.loads(FAULT_LISTS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+_SF_NOTE = re.compile(r"provider's figure|latest balance sheet (?:it|the provider) holds", re.I)
+_SF_NOT_MEANINGFUL = re.compile(r"not meaningful for an insurer|not compared for (?:an )?insurer", re.I)
+_SF_NEG = re.compile(r"negative equity|equity is negative|equity (?:was|turned) negative", re.I)
+_SF_COPY = re.compile(r"identical|repeats?\b|repeated|same figures|read the same|reads the same|a copy|copies|copied|figure in question", re.I)
+_SF_UNIT = re.compile(r"unit fault|unit error|wrong unit", re.I)
+_SF_GAP = re.compile(r"skips|does not hold its FY|without FY|missing FY|no FY\d\d|gap in", re.I)
+_SF_DE = re.compile(r"debt\b.{0,40}?(?:×|times).{0,30}?equity|debt[- ]to[- ]equity|debt to equity|debt / equity|d/e", re.I)
+_SF_DAYS = re.compile(r"\b(?:receivable|debtor|inventory|inventories)\b[^.;]{0,30}\bdays\b|\bdays of (?:receivables|inventory|sales)", re.I)
+_SF_GROWTH = re.compile(r"a year over|five years|5 years|five-year|CAGR|% a year", re.I)
+_SF_Q = {"Mar": "Jan–Mar", "Jun": "Apr–Jun", "Sep": "Jul–Sep", "Dec": "Oct–Dec"}
+
+
+def _sf_values(v: float) -> List[str]:
+    a = abs(v)
+    out = {f"{a:.2f}", f"{a:.1f}", f"{a:g}"}
+    return [x for x in out if x not in ("0", "0.0", "0.00")]
+
+
+def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[str]:
+    """The coordinator's data-quality sweep (22 Dec 2026): a sentence that quotes a company's figure which C2's fault lists mark as wrong must
+    carry the handling agreed for its class (tests/test_deep_report_stored_faults.py lists them). A table row is covered when its section
+    states the handling for that company in a sentence."""
+    lists = fault_lists() if lists is None else lists
+    if not lists:
+        return []
+    comps = {c["symbol"]: c for c in (facts or {}).get("companies") or [] if c.get("symbol")}
+    rules: Dict[str, List[Tuple[str, Any]]] = {}
+    for sym, ttm, _own, _yr, _nc in lists.get("ttm_de_vs_year") or []:
+        rules.setdefault(sym, []).append(("ttm_de", float(ttm)))
+    for sym, de in lists.get("neg_equity_de") or []:
+        rules.setdefault(sym, []).append(("neg_de", float(de)))
+    for sym, table, per, _same, *rest in (lists.get("exact_copies") or []) + (lists.get("near_copies") or []):
+        if table in ("yearly pl", "quarterly pl"):
+            label = per if table == "yearly pl" else f"{_SF_Q.get(per.split()[0], per.split()[0])} {per.split()[-1]}"
+            rules.setdefault(sym, []).append(("copy", label))
+    for sym, years in (lists.get("unit_years") or {}).items():
+        for y in years:
+            rules.setdefault(sym, []).append(("unit", y))
+    for sym, before, after in lists.get("one_missing_year") or []:
+        y0, y1 = int(before[:4]), int(after[:4])
+        if y1 - y0 == 2 and y0 + 1 >= 2022:              # a gap inside the reports' five-year window
+            rules.setdefault(sym, []).append(("gap", f"FY{str(y0 + 1)[2:]}"))
+    for key in ("days_over_3650", "days_rev_under_1cr"):
+        for sym in (lists.get(key) or {}):
+            rules.setdefault(sym, []).append(("days", None))
+    present = {s: r for s, r in rules.items() if s in comps}
+    if not present:
+        return []
+    out: List[str] = []
+    for s in doc.get("sections") or []:
+        for part in ("lead", "body_html"):
+            h = s.get(part) or ""
+            prose = text_of(re.sub(r"<table[\s\S]*?</table>", " ", h))
+            rows = [text_of(r) for t in re.findall(r"<table[\s\S]*?</table>", h) for r in re.findall(r"<tr[\s\S]*?</tr>", t)]
+            sents = [x for x in re.split(r"(?<=[.;!?])\s", prose) if x.strip()]
+            for sym, rl in present.items():
+                c = comps[sym]
+                key = " ".join(_short(c.get("name") or sym).split()[:2])
+                kre = re.compile(r"(?<![\w])" + re.escape(key) + r"(?![\w])", re.I)
+                longer = [_short(o.get("name") or "") for o2, o in comps.items() if o2 != sym and kre.search(_short(o.get("name") or ""))]
+
+                def names_it(x: str) -> bool:
+                    for ln in longer:                    # "NMDC" inside "NMDC Steel" is the other company
+                        x = re.sub(re.escape(" ".join(ln.split()[:2])) + r"\S*", " ", x, flags=re.I)
+                    return bool(kre.search(x) or re.search(r"\b" + re.escape(sym) + r"\b", x))
+                named = [x for x in sents if names_it(x)]
+                named_rows = [x for x in rows if names_it(x)]
+                if not named and not named_rows:
+                    continue
+                insurer = "insurance" in (c.get("basic_industry") or "").lower()
+                for kind, val in rl:
+                    for where, items in (("sentence", named), ("table row", named_rows)):
+                        for x in items:
+                            hit, handled, what = False, False, ""
+                            if kind in ("ttm_de", "neg_de"):
+                                vals = _sf_values(val)
+                                hit = bool(_SF_DE.search(x) or where == "table row") and any(re.search(r"(?<![\d.])" + re.escape(v) + r"(?![\d])", x) for v in vals)
+                                if kind == "ttm_de" and insurer:
+                                    handled, what = bool(_SF_NOT_MEANINGFUL.search(x)), "an insurer's D/E is not quoted (not meaningful for an insurer)"
+                                elif kind == "ttm_de":
+                                    handled, what = bool(_SF_NOTE.search(x)), "the provider's D/E needs the two-period note"
+                                else:
+                                    handled, what = bool(_SF_NEG.search(x)), "a negative-equity D/E must say negative equity"
+                            elif kind == "copy":
+                                hit = val in x
+                                handled, what = bool(_SF_COPY.search(x)), f"{val} copies an earlier period: name the copy"
+                            elif kind == "unit":                 # the faulted year next to the company's name, not another company's year
+                                hit = bool(re.search(re.escape(key) + r"[^.;]{0,60}?\b" + val + r"\b|\b" + val + r"\b[^.;]{0,30}?" + re.escape(key), x, re.I))
+                                handled, what = bool(_SF_UNIT.search(x)), f"{val} carries a unit fault: name it"
+                            elif kind == "gap":
+                                hit = bool(_SF_GROWTH.search(x))
+                                handled, what = bool(_SF_GAP.search(x)), f"the stored years skip {val}: name the gap"
+                            elif kind == "days":
+                                hit = bool(_SF_DAYS.search(x))
+                                handled, what = False, "receivable or inventory days of a listed company are not quoted"
+                            if hit and not handled and where == "table row":
+                                handled = any(_SF_NOTE.search(y) or _SF_NEG.search(y) or _SF_COPY.search(y) or _SF_UNIT.search(y) or _SF_GAP.search(y)
+                                              or _SF_NOT_MEANINGFUL.search(y) for y in named)
+                            if hit and not handled:
+                                out.append(f"{s['key']} {part}: {key} ({sym}): {what} (C2's fault lists, 22 Dec 2026): {x[:140]}")
+    return out
 
 
 def bare_counts(doc: Dict[str, Any], facts: Any) -> List[str]:
