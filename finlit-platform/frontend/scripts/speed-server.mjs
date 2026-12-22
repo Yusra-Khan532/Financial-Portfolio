@@ -63,7 +63,8 @@ const gzCache = new Map();
 const gz = (key, buf) => { if (!gzCache.has(key)) gzCache.set(key, zlib.gzipSync(buf, { level: 6 })); return gzCache.get(key); };
 
 function send(stream, headers, status, type, body, key, extra = {}) {
-  const h = { ":status": status, "content-type": type, ...extra };
+  // the site's font rule (backend/finlit/web.py): a font inside a style sheet is refused live, so it is refused here too
+  const h = { ":status": status, "content-type": type, ...(type.startsWith("text/html") ? { "content-security-policy": "font-src 'self'" } : {}), ...extra };
   if (squeezable(type) && /\bgzip\b/.test(headers["accept-encoding"] || "") && body.length > 256) { body = gz(key, body); h["content-encoding"] = "gzip"; }
   h["content-length"] = body.length;
   if (status === 204) { stream.respond({ ":status": 204 }); stream.end(); return; }
