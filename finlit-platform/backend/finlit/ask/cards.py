@@ -532,8 +532,10 @@ LENDER_LINES = {**{k: NOT_FOR_LENDERS for k in ("wc_days",) + WC_PARTS},
                 **{k: LENDER_RATIO_WHY for k in ("debt_to_equity", "current_ratio", "interest_coverage", "ebitda_margin", "operating_margin", "ev_ebitda")}}
 LABELS = {"price": "Share price", "market_cap": "Market cap", "high52": "52-week high", "low52": "52-week low",
           "wc_days": "Working-capital days (cash conversion cycle)", "debtor_days": "Debtor days", "inventory_days": "Inventory days",
-          "payable_days": "Payable days", "cash_investments": "Cash and investments", "debt_to_equity": "Debt to equity", "current_ratio": "Current ratio",
-          "interest_coverage": "Interest coverage", "ebitda_margin": "EBITDA margin", "operating_margin": "Operating margin", "ev_ebitda": "EV / EBITDA"}
+          "payable_days": "Payable days", "cash_investments": "Cash and investments"}
+# The labels of the lender lines (apart from LABELS, so the comparison card's "Not shown" wording stays as it was)
+LENDER_LABELS = {"debt_to_equity": "Debt to equity", "current_ratio": "Current ratio", "interest_coverage": "Interest coverage",
+                 "ebitda_margin": "EBITDA margin", "operating_margin": "Operating margin", "ev_ebitda": "EV / EBITDA"}
 _RATIO_LABELS = {"pe": "P/E", "pb": "P/B", "roe": "ROE", "roce": "ROCE", "net_margin": "Net margin", "revenue_cagr_5y": "5Y sales CAGR",
                  "profit_cagr_5y": "5Y profit CAGR", "debt_to_equity": "Debt / equity"}
 
@@ -717,7 +719,7 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
                         out[k] = (str(opm.get("label") or "Operating margin (after interest)"), fmt_unit(float(opm["value"]), opm.get("unit")),
                                   str(opm.get("period") or ""), src)
                         continue
-                    out[k] = (LABELS[k], LENDER_LINES[k], "", "FinLit company report")
+                    out[k] = (LABELS.get(k) or LENDER_LABELS[k], LENDER_LINES[k], "", "FinLit company report")
                     continue
             missing.append(k)
     if benv:
@@ -809,8 +811,8 @@ def figures_card(rows: List[Dict[str, Any]], ask: Ask) -> Dict[str, Any]:
         for s, c in zip(syms, cells):
             if c[1] in reasons:
                 shown.append("not shown for a lender")
-                if LABELS.get(k, c[0]) not in why_lender.setdefault(c[1], []):
-                    why_lender[c[1]].append(LABELS.get(k, c[0]))
+                if c[0] not in why_lender.setdefault(c[1], []):
+                    why_lender[c[1]].append(c[0])
             else:
                 shown.append(c[1])
         lines.append(f"| {cells[0][0]} | " + " | ".join(shown) + f" | {period} |")
