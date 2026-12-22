@@ -3,9 +3,10 @@
 // Sector Pulse dot on every plan), Indices and tools (task #723: the 7 index docs and the 45 tool guides by area, each opening its doc), and one Ask row. Filters run in the browser over what this plan already received and last for
 // the visit only. Styles: styles/learn640.css (lk-, kh-).
 import { TellMeWhen } from "./TellMe";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { useDocTitle } from "../lib/title";
+import { useUntilFound } from "../lib/untilFound";
 import { Icon } from "../lib/icons";
 import { CalendarItem, EconTiles, StateDot } from "./LiveBlock";
 import { ECON_FILTERS, STATE_CHIPS, askAi, cleanHtml, day, useLearnHub, useLearnSearch, type ChangeRow, type Hub, type HubIndustry, type SearchResult } from "./learnApi";
@@ -220,11 +221,9 @@ function Industries({ h }: { h: Hub }) {
           const secs = m.sectors.map((s) => ({ s, inds: s.industries.filter((i) => pass(i, s.name, m.name)) })).filter((x) => x.inds.length);
           if (!secs.length) return null;          // a macro card with no match hides
           return (
-            <details key={m.doc_id} className="kh-mc" open={filtering || !narrow()}>
-              <summary><span className="kh-mt"><Name to={m.to} name={m.name} coming={m.coming} /></span><small>{m.companies} companies</small>
-                <span className="kh-dots" aria-hidden="true">{secs.flatMap((x) => x.inds).map((i) => <i key={i.doc_id} className={"lk-st-" + (i.state?.code || "none")} />)}</span></summary>
-              {secs.map(({ s, inds }) => <div key={s.doc_id} className="kh-sx"><h4><Name to={s.to} name={s.name} coming={s.coming} /></h4><ul>{inds.map(ind)}</ul></div>)}
-            </details>);
+            <MacroCard key={m.doc_id} m={m} start={filtering || !narrow()} dots={secs.flatMap((x) => x.inds).map((i) => i.state?.code || "none")}>
+              {secs.map(({ s, inds }) => <div key={s.doc_id} className="kh-sx"><h4 aria-level={3}><Name to={s.to} name={s.name} coming={s.coming} /></h4><ul>{inds.map(ind)}</ul></div>)}
+            </MacroCard>);
         })}</div>)}
       {view === "Moving now" && (h.moving_now.locked ? (
         <div className="kh-card kh-lock"><Icon name="lock" size={20} /><b>Moving now opens on Platinum</b><p>{h.moving_now.line}</p><p><Link className="lk-btn" to="/plans">See plans</Link></p></div>
@@ -241,6 +240,26 @@ function Industries({ h }: { h: Hub }) {
         </>;
       })()}
     </section>
+  );
+}
+
+/** One macro-sector of the industry map: its line (name, companies, a dot for each industry) opens and shuts the list under it; open at the start on a
+ *  wide screen and while a filter is on. Task #671: the name is a link, so the line is that link and a button side by side, not a <summary>; the button
+ *  covers the whole line (styles/learn640.css .kh-mtog), so a click anywhere but the name still opens it, as before. */
+function MacroCard({ m, start, dots, children }: { m: Hub["macros"][number]; start: boolean; dots: string[]; children: ReactNode }) {
+  const [open, setOpen] = useState(start);
+  const [was, setWas] = useState(start);
+  if (was !== start) { setWas(start); setOpen(start); }   // a filter set or cleared opens or shuts every card, as the <details open> did
+  const id = useId();
+  const box = useRef<HTMLDivElement>(null);
+  useUntilFound(box, open, setOpen);
+  return (
+    <div className="kh-mc" data-open={open || undefined}>
+      <div className="kh-ml"><span className="kh-mt"><Name to={m.to} name={m.name} coming={m.coming} /></span>
+        <button type="button" className="kh-mtog" aria-expanded={open} aria-controls={id} aria-label={`${m.companies} companies in ${m.name}`} onClick={() => setOpen(!open)}>{m.companies} companies</button>
+        <span className="kh-dots" aria-hidden="true">{dots.map((c, i) => <i key={i} className={"lk-st-" + c} />)}</span></div>
+      <div id={id} ref={box}>{children}</div>
+    </div>
   );
 }
 
