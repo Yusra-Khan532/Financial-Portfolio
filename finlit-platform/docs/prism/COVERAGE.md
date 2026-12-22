@@ -196,8 +196,8 @@ For the user to decide. None of these is needed by FinLit Prism.
 
 | Upstream path | Status | FinLit location | Note |
 | --- | --- | --- | --- |
-| `backend/portfolio_data/sources/realizedPnL_EQ_2026-04-01_To_2026-09-10_BR2287.pdf` | `not-merged` | - | Personal brokerage statement (realised P&L, client code BR2287). Deliberately not added; FinLit keeps `site-api/backend/portfolio_data/sources/.gitkeep` and serves the already-generated `portfolio_data/current.json` (identical to upstream) plus admin uploads stored in MongoDB. |
-| `backend/portfolio_data/sources/realizedPnL_EQ_2026-04-01_To_2026-09-26_BR2287.pdf` | `not-merged` | - | Personal brokerage statement (realised P&L, client code BR2287). Deliberately not added; FinLit keeps `site-api/backend/portfolio_data/sources/.gitkeep` and serves the already-generated `portfolio_data/current.json` (identical to upstream) plus admin uploads stored in MongoDB. |
+| `backend/portfolio_data/sources/realizedPnL_EQ_2026-04-01_To_2026-09-10_<code>.pdf` | `not-merged` | - | Personal brokerage statement (realised P&L, client code <code>). Deliberately not added; FinLit keeps `site-api/backend/portfolio_data/sources/.gitkeep` and serves the already-generated `portfolio_data/current.json` (identical to upstream) plus admin uploads stored in MongoDB. |
+| `backend/portfolio_data/sources/realizedPnL_EQ_2026-04-01_To_2026-09-26_<code>.pdf` | `not-merged` | - | Personal brokerage statement (realised P&L, client code <code>). Deliberately not added; FinLit keeps `site-api/backend/portfolio_data/sources/.gitkeep` and serves the already-generated `portfolio_data/current.json` (identical to upstream) plus admin uploads stored in MongoDB. |
 
 ### `backend/tests`
 
@@ -285,8 +285,8 @@ For the user to decide. None of these is needed by FinLit Prism.
 
 | Upstream path | Status | FinLit location | Note |
 | --- | --- | --- | --- |
-| `frontend/public/reports/realizedPnL_EQ_2026-04-01_To_2026-09-10_BR2287.pdf` | `not-merged` | - | Personal brokerage statement published as a download upstream. Deliberately not added. |
-| `frontend/public/reports/realizedPnL_EQ_2026-04-01_To_2026-09-26_BR2287.pdf` | `not-merged` | - | Personal brokerage statement published as a download upstream. Deliberately not added. |
+| `frontend/public/reports/realizedPnL_EQ_2026-04-01_To_2026-09-10_<code>.pdf` | `not-merged` | - | Personal brokerage statement published as a download upstream. Deliberately not added. |
+| `frontend/public/reports/realizedPnL_EQ_2026-04-01_To_2026-09-26_<code>.pdf` | `not-merged` | - | Personal brokerage statement published as a download upstream. Deliberately not added. |
 
 ### `frontend/src`
 
