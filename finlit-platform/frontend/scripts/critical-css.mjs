@@ -27,8 +27,9 @@ import { join } from "node:path";
 
 /** The pages that get their own first sheet: the address pattern the website matches, and the modules the page loads besides the entry. */
 export const ROUTES = [
-  // the landing page; golive.js (its interactive parts) and the questions box load just after the first view
-  { name: "home", path: "^/$", modules: ["src/pages/Home.tsx", "src/landing/golive.js", "src/components/PageFaqs.tsx"] },
+  // the landing page; golive.js (its interactive parts) and the questions box load just after the first view, and the search window and FinLit AI are
+  // made ready at the visitor's first touch (lib/idle.ts): with them in this sheet (2 KB more), neither needs the whole one (LATER)
+  { name: "home", path: "^/$", modules: ["src/pages/Home.tsx", "src/landing/golive.js", "src/components/PageFaqs.tsx", "src/components/search/SearchOverlay.tsx", "src/components/Assistant.tsx"] },
 ];
 // Measured and left out (18 Dec 2026): the company page (/stocks/<symbol>). Its own sheet (4,167 of 8,829 rules) drew it pixel for pixel, but gave
 // no gain (its main content is the cookie notice, 2.39 s against 2.44 s) and made the web fonts arrive while the server's text still shows, so that
@@ -81,24 +82,48 @@ export function critical(css, index) {
   return { text: root.toString(), kept, dropped };
 }
 
-/** css-later.js: fetches the whole sheet once the page has loaded, or at the visitor's first touch, click, key or wheel, or after 8 s if something keeps
- *  the page loading; then turns it on. Until 22 Dec 2026 it was fetched beside the main script, on the same line: the script came 0.8 s later on a
- *  phone and the page with it. An outside file, so the site's CSP needs no inline script. */
-export const LATER = `(function () {
-  var done = false, signs = ["pointerdown", "touchstart", "keydown", "wheel"];
-  function go() {
-    if (done) return;
-    done = true;
-    signs.forEach(function (e) { removeEventListener(e, go, true); });
-    document.querySelectorAll("link[data-css-later]").forEach(function (l) {
-      l.onload = function () { l.media = "all"; };
+/** css-later.js: brings the whole sheet in without holding the page or freezing it.
+ *  1. Once the page has been loaded for 2.5 s and the browser is idle (or 10 s have passed), the whole sheet is fetched, still switched off
+ *     (media="print"); at the load itself it held up the tour's picture. Until 22 Dec 2026 it was fetched
+ *     beside the main script, on the same line: the script came 0.8 s later on a phone, and the page with it.
+ *  2. It is switched on when something the page's own sheet does not cover is about to show: the app asks for a file outside this page's own (`known`:
+ *     another page, the search window, FinLit AI...), or the address changes. Switching it on styles the whole page again, which freezes a slow phone
+ *     for a moment; right after the load that moment was the visitor's first tap. The page itself needs none of it: its own sheet draws it pixel for
+ *     pixel. Cutting the sheet into pieces was tried and is worse: every piece styles the whole page again.
+ *  An outside file, so the site's CSP needs no inline script. */
+export const LATER = (known) => `(function () {
+  var known = ${JSON.stringify(known)}, here = location.pathname, asked = false, on = false;
+  var links = [].slice.call(document.querySelectorAll("link[data-css-later]"));
+  function ask() {
+    if (asked) return;
+    asked = true;
+    links.forEach(function (l) {
+      l.onload = function () { l.ready = true; if (on) l.media = "all"; };
       l.href = l.getAttribute("data-href");
     });
   }
-  if (document.readyState === "complete") return go();
-  addEventListener("load", go);
-  signs.forEach(function (e) { addEventListener(e, go, { capture: true, passive: true }); });
-  setTimeout(go, 8000);
+  function need() {
+    if (on) return;
+    on = true;
+    ask();
+    links.forEach(function (l) { if (l.ready) l.media = "all"; });
+    if (seen) seen.disconnect();
+    if (files) files.disconnect();
+  }
+  function other(url) { var m = /\\/assets\\/[^?#]+\\.(js|css)/.exec(url || ""); return !!m && known.indexOf(m[0]) < 0; }
+  var seen = window.MutationObserver && new MutationObserver(function (list) {
+    list.forEach(function (r) { r.addedNodes.forEach(function (n) { if (n.tagName === "LINK" && links.indexOf(n) < 0 && other(n.href)) need(); }); });
+  });
+  if (seen) seen.observe(document.head, { childList: true });
+  var files = window.PerformanceObserver && new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { if (other(e.name)) need(); }); });
+  if (files) files.observe({ entryTypes: ["resource"] });
+  ["pushState", "replaceState"].forEach(function (k) {
+    var was = history[k];
+    history[k] = function () { var r = was.apply(this, arguments); if (location.pathname !== here) need(); return r; };
+  });
+  function soon() { setTimeout(function () { window.requestIdleCallback ? requestIdleCallback(ask, { timeout: 2000 }) : ask(); }, 2500); }
+  if (document.readyState === "complete") soon();
+  else { addEventListener("load", soon); setTimeout(ask, 10000); }
 })();
 `;
 
@@ -126,6 +151,7 @@ function main(dist) {
   const css = readFileSync(join(dist, sheet), "utf8");
   // a module of ROUTES without a chunk of its own must be one the entry imports statically (ENTRY_MODULES; its code is in the entry's chunks)
   const entryCode = new Set(ENTRY_MODULES);
+  const own = new Set();
   const out = { full: `/${sheet}`, later: "", routes: [] };
   for (const r of ROUTES) {
     const keys = new Set(entryChunks);
@@ -137,6 +163,7 @@ function main(dist) {
       if (key) files(key, keys);
       else if (!entryCode.has(mod)) throw new Error(`critical-css: ${mod} is neither a chunk of this build nor in the entry (${byName.length} chunks named ${base})`);
     }
+    for (const k of keys) for (const f of [manifest[k].file, ...(manifest[k].css ?? [])]) own.add(`/${f}`);
     const code = html + "\n" + [...keys].map((k) => readFileSync(join(dist, manifest[k].file), "utf8")).join("\n");
     const { text, kept, dropped } = critical(css, codeIndex(code));
     const file = `assets/critical-${r.name}-${hash(text)}.css`;
@@ -144,7 +171,8 @@ function main(dist) {
     out.routes.push({ name: r.name, path: r.path, sheet: `/${file}` });
     console.log(`critical-css: ${r.name}: ${kept} of ${kept + dropped} rules, ${Math.round(text.length / 1024)} KB of ${Math.round(css.length / 1024)} KB`);
   }
-  const later = LATER;
+  // the files the pages with their own sheet load, and the sheets themselves: asking for any other one means something new is about to show
+  const later = LATER([...own, `/${sheet}`, ...out.routes.map((r) => r.sheet)]);
   const laterFile = `assets/css-later-${hash(later)}.js`;
   writeFileSync(join(dist, laterFile), later);
   out.later = `/${laterFile}`;

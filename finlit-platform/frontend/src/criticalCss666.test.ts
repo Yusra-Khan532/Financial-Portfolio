@@ -67,25 +67,42 @@ describe("the pages that have their own sheet", () => {
   });
 });
 
-describe("css-later.js: the whole sheet waits for the page", () => {
-  const run = (readyState: string) => {
-    const on: Record<string, () => void> = {}, link = { href: "", media: "print", onload: () => undefined as void, getAttribute: () => "/assets/frontend-a1.css" };
-    const timers: number[] = [];
-    new Function("document", "addEventListener", "removeEventListener", "setTimeout", LATER)(
-      { readyState, querySelectorAll: () => [link] }, (e: string, f: () => void) => { on[e] = f; }, () => undefined, (_f: () => void, ms: number) => { timers.push(ms); });
-    return { on, link, timers };
+describe("css-later.js: the whole sheet waits for the page, and for something that needs it", () => {
+  const FULL = "/assets/frontend-a1.css";
+  const run = (readyState = "loading") => {
+    const on: Record<string, () => void> = {}, link = { tagName: "LINK", href: "", media: "print", onload: () => undefined as void, getAttribute: () => FULL };
+    const timers: [() => void, number][] = [], loc = { pathname: "/" };
+    let added: (l: { addedNodes: object[] }[]) => void = () => undefined, fetched: (l: { getEntries: () => { name: string }[] }) => void = () => undefined;
+    const history: Record<string, (...a: unknown[]) => unknown> = { pushState: (_s, _t, url) => { loc.pathname = String(url); }, replaceState: () => undefined };
+    const window = { MutationObserver: class { constructor(f: typeof added) { added = f; } observe() {} disconnect() {} }, PerformanceObserver: class { constructor(f: typeof fetched) { fetched = f; } observe() {} disconnect() {} } };
+    new Function("window", "MutationObserver", "PerformanceObserver", "document", "location", "history", "addEventListener", "setTimeout", LATER(["/assets/index-1.js", "/assets/PageFaqs-2.js", FULL]))(
+      window, window.MutationObserver, window.PerformanceObserver, { readyState, head: {}, querySelectorAll: () => [link] }, loc, history, (e: string, f: () => void) => { on[e] = f; }, (f: () => void, ms: number) => { timers.push([f, ms]); });
+    const later = (ms: number) => timers.filter((t) => t[1] === ms).forEach((t) => t[0]());
+    return { on, link, timers, later, history, add: (href: string) => added([{ addedNodes: [{ tagName: "LINK", href }] }]), file: (name: string) => fetched({ getEntries: () => [{ name }] }) };
   };
-  it("asks for it after the load, not beside the main script (that made the home page 0.3 s later than with one sheet, 22 Dec 2026), and turns it on when it is in", () => {
-    const { on, link, timers } = run("loading");
-    expect(link.href).toBe("");
-    expect(timers).toEqual([8000]);
-    on.load();
-    expect([link.href, link.media]).toEqual(["/assets/frontend-a1.css", "print"]);
-    link.onload();
-    expect(link.media).toBe("all");
+  const loaded = () => { const r = run(); r.on.load(); r.later(2500); r.link.onload(); return r; };
+  it("is fetched a while after the load, switched off, and stays off while nothing needs it (switching it on froze a phone for the first tap, 22 Dec 2026)", () => {
+    const r = run();
+    expect([r.link.href, r.timers.map((t) => t[1])]).toEqual(["", [10000]]);   // not beside the main script: that made the home page 0.3 s later than with one sheet
+    r.on.load();
+    expect(r.link.href).toBe("");   // nor at the load itself: that held up the tour's picture
+    r.later(2500); r.link.onload();
+    expect([r.link.href, r.link.media]).toEqual([FULL, "print"]);
+    expect(Object.keys(r.on)).toEqual(["load"]);   // a tap, a key or a scroll alone does not switch it on
+    r.add("https://x.example/assets/PageFaqs-2.js"); r.file("https://x.example/assets/index-1.js"); r.file("https://x.example/landing/tour.mp4"); r.history.replaceState(null, "", "/");
+    expect(r.link.media).toBe("print");
+    const c = run("complete"); c.later(2500); expect(c.link.href).toBe(FULL);
+    const slow = run(); slow.later(10000); expect(slow.link.href).toBe(FULL);   // something keeps the page loading
   });
-  it("asks at once at the visitor's first touch, or when the page had loaded already", () => {
-    for (const e of ["pointerdown", "touchstart", "keydown", "wheel"]) { const r = run("interactive"); r.on[e](); expect(r.link.href, e).toBe("/assets/frontend-a1.css"); }
-    expect(run("complete").link.href).toBe("/assets/frontend-a1.css");
+  it("is switched on when the app asks for a file outside the page's own, or the address changes", () => {
+    const a = loaded(); a.add("https://x.example/assets/SearchOverlay-9.css"); expect(a.link.media).toBe("all");
+    const b = loaded(); b.file("https://x.example/assets/Assistant-9.js"); expect(b.link.media).toBe("all");
+    const c = loaded(); c.history.pushState(null, "", "/plans"); expect(c.link.media).toBe("all");
+  });
+  it("needed before it is in: fetched at once, switched on when it arrives", () => {
+    const r = run(); r.history.pushState(null, "", "/plans");
+    expect([r.link.href, r.link.media]).toEqual([FULL, "print"]);
+    r.link.onload();
+    expect(r.link.media).toBe("all");
   });
 });

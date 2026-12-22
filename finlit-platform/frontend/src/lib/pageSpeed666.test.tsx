@@ -115,6 +115,22 @@ describe("the early answer is the page's own request", () => {
       expect([e.status, e.body.retryAfter]).toEqual([429, 60]);
       expect(f).toHaveBeenCalledTimes(1);
     });
+    it.each([
+      ["a refusal for 60 s is still the page's after 32 s", 60, 32, 1],
+      ["and until just before its wait is over", 60, 59, 1],
+      ["then the page asks again", 60, 61, 2],
+      ["a failure that names no wait is held 30 s", 0, 29, 1],
+      ["and no longer", 0, 31, 2],
+    ])("%s", async (_name, retryAfter, after, asks) => {
+      const f = vi.fn(async () => new Response("{}", { status: 429, headers: retryAfter ? { "Retry-After": String(retryAfter) } : {} })); vi.stubGlobal("fetch", f);
+      const t0 = Date.now(), clock = vi.spyOn(Date, "now").mockReturnValue(t0);
+      startEarly("/api/mf/11", apiGet("/api/mf/11"));
+      await new Promise((r) => setTimeout(r, 0));
+      clock.mockReturnValue(t0 + after * 1000);
+      await apiGet("/api/mf/11").catch(() => undefined);
+      clock.mockRestore();
+      expect(f).toHaveBeenCalledTimes(asks);
+    });
     it("another address, or a request with its own options, is asked as always", async () => {
       const f = vi.fn(async () => new Response("{}", { status: 200 })); vi.stubGlobal("fetch", f);
       startEarly("/api/mf/9", apiGet("/api/mf/9"));
