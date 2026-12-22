@@ -61,6 +61,11 @@ async def store():
     async with s.pool.acquire() as conn:   # tables the drop list above does not cover but tests here write to
         await conn.execute("DELETE FROM index_members")
         await conn.execute("DELETE FROM feedback")        # test_feedback counts every row: a second run on the same database saw the first run's too
+        # Outside AI is off by default since 22 Dec 2026 (the owner; migration 334). The tests script the outside engines (FakeClient) and were
+        # written with it on, so the shared test database runs with it on, marked as set by the tests (migration 334 never switches such a row
+        # back). The default itself is tested in test_privacy_ai_713; tests of local mode switch it off themselves (test_ai_modes_794).
+        await conn.execute("INSERT INTO feature_flags (name, enabled, updated_by) VALUES ('ai_outside', true, 'tests') "
+                           "ON CONFLICT (name) DO UPDATE SET enabled = true, updated_by = 'tests', updated_at = now()")
     yield s
     await s.close()
 
@@ -275,12 +280,12 @@ async def test_health_shows_no_internals_outside_development(ingested):
         assert (await c.get("/api/health")).json() == {"ok": True, "version": "unknown"}
 
 
-async def test_queue_limit_per_client(ingested):
-    app, transport = await _client(ingested, queue_limit_per_hour=1)
+async def test_no_hourly_limit_per_client(ingested):
+    """Task #916 (the owner, 22 Dec 2026): no hourly limit of any kind on new reports; one visitor's new companies are all queued."""
+    app, transport = await _client(ingested)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=transport, base_url="http://test") as c:
-        assert (await c.get("/api/stocks/TCS")).status_code == 202
-        r = await c.get("/api/stocks/INFY")
-        assert r.status_code == 429 and r.json()["status"] == "busy"
+        for sym in ("TCS", "INFY", "WIPRO", "HDFCBANK"):
+            assert (await c.get(f"/api/stocks/{sym}")).status_code == 202
 
 
 async def test_untrusted_host_rejected(ingested):
