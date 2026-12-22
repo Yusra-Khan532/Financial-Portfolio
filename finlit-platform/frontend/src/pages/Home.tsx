@@ -1,3 +1,4 @@
+import { MEDIA_V } from "../landing/mediaVersion";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
@@ -38,8 +39,8 @@ function PhoneDoors() {
  *  (the same frames as landing/golive/tour-*-poster.jpg, half the bytes; S6, task #666). public/theme-init.js asks for the same poster in the page
  *  head on the landing page, so it is already there when the tour is drawn (Home.speed666.test.ts keeps the two in step). */
 export const TOURS = {
-  light: { src: "/landing/finlit-tour-dark-720p.mp4", poster: "/landing/finlit-tour-dark-poster.webp" },
-  dark: { src: "/landing/finlit-tour-light-720p.mp4", poster: "/landing/finlit-tour-light-poster.webp" },
+  light: { src: `/landing/finlit-tour-dark-720p.mp4${MEDIA_V}`, poster: "/landing/finlit-tour-dark-poster.webp" },
+  dark: { src: `/landing/finlit-tour-light-720p.mp4${MEDIA_V}`, poster: "/landing/finlit-tour-light-poster.webp" },
 } as const;
 export const tourFor = (theme: string | undefined) => (theme === "dark" ? TOURS.dark : TOURS.light);
 

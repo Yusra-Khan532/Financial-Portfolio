@@ -1,6 +1,9 @@
 import gzip
+import hashlib
 import os
 import json
+import random
+import sys
 from pathlib import Path
 
 import pytest
@@ -80,32 +83,134 @@ def _no_instant_fill(monkeypatch):
     monkeypatch.setattr(mf_fill, "BACKGROUND", False)
 
 
+# Kept clean answers carried between CI shards and runs (22 Dec 2026): LEARN_CLEAN_CACHE names a gzip JSON file {"key": ..., "entries": {sha256 of
+# the text: answer}} that the shards restore before the tests and save after (actions/cache in platform-ci.yml). Its "key" is the sha256 of the code
+# that makes the answer (learn/sanitize.py and learn/content.py, the only inputs besides the text: sanitize imports only the standard library and
+# reads no setting), the Python version (html.parser) and the published-address map; a file whose key differs from the one computed now is never
+# read. Every CLEAN_CHECK_EVERY-th answer taken from the file is also made afresh and compared: one difference throws the whole file away for the
+# session (and is printed), and the fresh answer is the one used. With LEARN_CLEAN_VERIFY=all (CI's shard 0, every run) EVERY answer taken from the
+# file is made afresh and compared, and a difference fails the test that met it: each run proves the file against content.clean, and shard 0 costs
+# what it cost before the file. Without LEARN_CLEAN_CACHE (a run on a computer) nothing is read or written.
+CLEAN_CHECK_EVERY = 25
+
+
+def _clean_key(content, sanitize, addresses) -> str:
+    h = hashlib.sha256()
+    for mod in (sanitize, content):
+        h.update(Path(mod.__file__).read_bytes())
+    h.update(sys.version.encode())
+    h.update(json.dumps(sorted(addresses.items())).encode())
+    return h.hexdigest()
+
+
+def _text_key(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
+
+
+def _read_clean_file(path):
+    try:
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data["key"], dict(data["entries"])
+    except Exception:
+        return None, {}
+
+
+def _write_clean_file(path, key, entries) -> None:
+    tmp = f"{path}.tmp"
+    with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=6) as fh:
+        json.dump({"key": key, "entries": entries}, fh)
+    os.replace(tmp, path)
+
+
+class CleanKeeper:
+    """content.clean with its answers kept (see _learn_clean_once and the notes above): in the session's memory always, in LEARN_CLEAN_CACHE's file
+    when one is named. tests/test_learn_clean_cache.py drives it with stand-ins."""
+
+    def __init__(self, original, content, sanitize, path=None, verify_all=False):
+        self.original, self.content, self.sanitize, self.path, self.verify_all = original, content, sanitize, path, verify_all
+        self.kept, self.made_with = {}, None
+        self.file_key, self.file_entries = _read_clean_file(path) if path and os.path.exists(path) else (None, {})
+        self.key, self.entries, self.made, self.made_by_key = None, {}, {}, {}
+        self.used = self.checked = 0
+        self.dropped = False
+
+    def __call__(self, h: str) -> str:
+        addresses = self.content.published_slugs()
+        if addresses is not self.made_with:        # the address map was made again: nothing kept from the old one is used
+            self.kept.clear()
+            self.made_with = addresses
+            if self.path:
+                key = _clean_key(self.content, self.sanitize, addresses)
+                if key != self.key:
+                    self.key, self.made = key, self.made_by_key.setdefault(key, {})
+                    self.entries = self.file_entries if key == self.file_key and not self.dropped else {}
+        if h not in self.kept:
+            tk = _text_key(h) if self.path else None
+            got = self.entries.get(tk) if tk else None
+            if got is not None:
+                self.used += 1
+                if self.verify_all or self.used % CLEAN_CHECK_EVERY == 1 or random.random() < 1 / CLEAN_CHECK_EVERY:
+                    self.checked += 1
+                    fresh = self.original(h)
+                    if fresh != got and self.verify_all:
+                        raise AssertionError(f"LEARN_CLEAN_CACHE: a kept answer differs from content.clean (text {tk[:12]}): the file is wrong")
+                    if fresh != got:                # the file disagrees with content.clean: none of it is used again this session
+                        print(f"\nLEARN_CLEAN_CACHE: a kept answer differs from content.clean (text {tk[:12]}); the file is not used", file=sys.stderr)
+                        self.entries, self.dropped = {}, True
+                        got = fresh
+                self.kept[h] = got
+            else:
+                self.kept[h] = self.original(h)
+                if tk:
+                    self.made[tk] = self.kept[h]
+        return self.kept[h]
+
+    def save(self) -> None:
+        if not self.path or not self.made_by_key or self.dropped:
+            return
+        size = lambda k: len(self.made_by_key[k]) + (len(self.file_entries) if k == self.file_key else 0)
+        key = max(self.made_by_key, key=size)      # the map most of the session used, not whichever a test left last
+        if self.made_by_key[key] or key != self.file_key:
+            try:
+                _write_clean_file(self.path, key, {**(self.file_entries if key == self.file_key else {}), **self.made_by_key[key]})
+            except Exception as exc:   # nosec B110 - the next run simply makes the answers again
+                print(f"\nLEARN_CLEAN_CACHE: not saved ({exc})", file=sys.stderr)
+
+
 @pytest.fixture(autouse=True, scope="session")
 def _learn_clean_once():
     """CI speed (21 Dec 2026): every Learn loader run (learn/loader.py sync) cleans the same ~19,600 pack HTML strings through content.clean (HTML
     sanitizing and the preview-sentence regexes); about 27 s of CPU each time, repeated in dozens of tests. content.clean's answer depends only on the
     text and on the published addresses, which content._published_slugs keeps for the whole process (lru_cache), so the suite keeps each answer for
     the session, keyed by the text, and forgets them all whenever that address map is made again: changed text or a new map is cleaned afresh.
-    The live site is unchanged (this is the test suite only), and the tests of sanitize.clean itself call it directly."""
+    The live site is unchanged (this is the test suite only), and the tests of sanitize.clean itself call it directly.
+    22 Dec 2026: with LEARN_CLEAN_CACHE set, the answers also come from and go to that file (see the notes above CLEAN_CHECK_EVERY), so a CI shard
+    no longer makes all of them again at its first load (measured: the first migrate of a fresh database 60.9 s, 35.1 s with every answer at hand)."""
     try:
-        from finlit.learn import content
+        from finlit.learn import content, sanitize
     except Exception:
         yield
         return
-    original, kept, made_with = content.clean, {}, [None]
-
-    def clean(h: str) -> str:
-        addresses = content.published_slugs()
-        if addresses is not made_with[0]:          # the address map was made again: nothing kept from the old one is used
-            kept.clear()
-            made_with[0] = addresses
-        if h not in kept:
-            kept[h] = original(h)
-        return kept[h]
-
-    content.clean = clean
+    original = content.clean
+    keeper = CleanKeeper(original, content, sanitize, os.environ.get("LEARN_CLEAN_CACHE") or None, os.environ.get("LEARN_CLEAN_VERIFY") == "all")
+    content.clean = keeper
     yield
     content.clean = original
+    keeper.save()
+
+
+@pytest.fixture(autouse=True)
+def _ai_outside_on_as_the_tests_were_written():
+    """Outside AI is off by default since 22 Dec 2026 (the owner; finlit/ai_modes.py, migration 334). The tests script the outside engines and
+    readers with fakes and were written with it on, so each test starts with this process's switch on, not yet read (a read follows the test
+    database, which tests/test_integration.py also keeps on). The default itself is tested where it matters (test_privacy_ai_713,
+    test_ai_modes_794), which call ai_modes.reset() first; local mode is tested by switching it off."""
+    from finlit import ai_modes
+    ai_modes.reset()
+    ai_modes._state.update(outside=True)
+    yield
+    ai_modes.reset()
 
 
 @pytest.fixture(autouse=True)
@@ -175,3 +280,18 @@ def pytest_sessionfinish(session, exitstatus):
     out = os.environ.get("PYTEST_FILE_TIMINGS")
     if out:
         Path(out).write_text(json.dumps({k: round(v, 2) for k, v in sorted(_FILE_SECONDS.items())}, indent=0) + "\n")
+
+
+def _forget_route_functions():
+    """FastAPI remembers up to 4,096 route functions in each of these caches, and a remembered route function keeps the whole app it belongs to."""
+    from fastapi.dependencies import models
+    for cached in (models._is_gen_callable_cached, models._is_async_gen_callable_cached, models._is_coroutine_callable_cached):
+        cached.cache_clear()
+
+
+@pytest.fixture(autouse=True)
+def _let_old_apps_go():
+    """The site builds one app and keeps it; the tests build a new one each time. Without this every finished test's app stayed in memory, millions of
+    objects by the end of a long run, and Python's own clean-up then froze the run for seconds in the middle of tests that measure time."""
+    yield
+    _forget_route_functions()

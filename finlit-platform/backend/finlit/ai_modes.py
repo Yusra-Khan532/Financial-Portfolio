@@ -5,7 +5,9 @@ switch, so FinLit can run with no outside AI at all and prove it every day.
              local    it never calls an outside model: its no-model way (rules, templates, FinLit's data, our own small models) or its no-key
                       behaviour until F3 builds one
              off      it does nothing new (stored results are still served)
-  ai_outside the global switch (feature_flags): off forces every feature to local (a feature set to off stays off)
+  ai_outside the global switch (feature_flags): off forces every feature to local (a feature set to off stays off). Off by default since
+             22 Dec 2026 (the owner: FinLit AI's answers come only from FinLit's own data and readers; migration 334): a missing row, and the
+             state before the first read, are off
 
 Kept in table ai_feature_modes (migration 286), read at most once a minute (`load`; the web process and every job refresh it), shown and set in
 Console > Data health > FinLit AI modes (GET/PUT /api/admin/ai-modes).
@@ -64,7 +66,7 @@ AI_HOSTS: Tuple[Tuple[str, str], ...] = (
 )
 
 _feature: contextvars.ContextVar[Optional[str]] = contextvars.ContextVar("finlit_ai_feature", default=None)
-_state: Dict[str, Any] = {"outside": True, "modes": {}, "at": 0.0, "loaded": False}
+_state: Dict[str, Any] = {"outside": False, "modes": {}, "at": 0.0, "loaded": False}   # off until read (the owner, 22 Dec 2026)
 blocked: Dict[str, int] = {}          # feature -> refused requests in this process (the drill and the tests read it)
 _installed = {"done": False}
 
@@ -194,7 +196,7 @@ async def load(pool: Any, force: bool = False) -> Dict[str, Any]:
         async with pool.acquire() as conn:
             rows = await conn.fetch("SELECT feature, mode FROM ai_feature_modes")
             on = await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", GLOBAL_FLAG)
-        _state.update(modes={r["feature"]: r["mode"] for r in rows if r["mode"] in MODES}, outside=True if on is None else bool(on),
+        _state.update(modes={r["feature"]: r["mode"] for r in rows if r["mode"] in MODES}, outside=bool(on),   # a missing row: off (22 Dec 2026)
                       at=time.monotonic(), loaded=True)
     except Exception:
         log.warning("ai_modes: the modes could not be read; the last known are kept", exc_info=True)
@@ -214,7 +216,7 @@ def snapshot() -> Dict[str, Any]:
 
 
 def reset() -> None:
-    _state.update(outside=True, modes={}, at=0.0, loaded=False)
+    _state.update(outside=False, modes={}, at=0.0, loaded=False)
     blocked.clear()
 
 

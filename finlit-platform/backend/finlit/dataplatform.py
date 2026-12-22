@@ -293,12 +293,48 @@ async def frozen(path: str, params: Optional[Dict[str, Any]]) -> Optional[Tuple[
                 row = await conn.fetchrow("SELECT body_gz, fetched_at FROM finedge_raw WHERE path = $1 AND http_status = 200 AND (rows IS NULL OR rows > 0) "
                                           "AND (params - $3::text[]) = $2::jsonb ORDER BY last_period DESC NULLS LAST, fetched_at DESC LIMIT 1",
                                           path, json.dumps(rest), list(DATE_KEYS))
+            if row is None and path == ANNOUNCEMENTS_PATH and p.get("symbol"):
+                return await _announcements_from_weeks(conn, p)
         if row is None:
             return None
         return json.loads(gzip.decompress(row["body_gz"])), row["fetched_at"].isoformat(timespec="seconds")
     except Exception as exc:
         log.warning("stored copy not read for %s: %s", log_path(path), redact_secrets(type(exc).__name__))
         return None
+
+
+ANNOUNCEMENTS_PATH = "/corp-announcements"
+ANNOUNCEMENT_SYMBOL_KEYS = ("nse_code", "stock_symbol", "symbol", "nse_symbol")   # the provider's names for the company (dochistory.from_provider)
+
+
+async def _announcements_from_weeks(conn: Any, p: Dict[str, str]) -> Optional[Tuple[Any, str]]:
+    """22 Dec 2026 (for #899: a report rebuilt from the capture alone after FinEdge ends): one company's announcements over a window, from the
+    capture's market-wide weekly copies (finedge_capture copies announcements market-wide, week by week, not company by company), keeping only that
+    company's rows. Shaped as the first weekly answer is (its longest list replaced); None when no stored week overlaps the window."""
+    from .finedge_capture import _longest_list
+    sym = str(p.get("symbol") or "").strip().upper()
+    lo, hi = str(p.get("from_date") or "0000-00-00"), str(p.get("to_date") or "9999-99-99")
+    rows = await conn.fetch("SELECT DISTINCT ON (params) body_gz, fetched_at FROM finedge_raw WHERE path = $1 AND http_status = 200 "
+                            "AND NOT (params ? 'symbol') AND params->>'to_date' >= $2 AND params->>'from_date' <= $3 "
+                            "ORDER BY params, fetched_at DESC", ANNOUNCEMENTS_PATH, lo, hi)
+    if not rows:
+        return None
+    shape: Any = None
+    picked: List[Any] = []
+    newest = max(r["fetched_at"] for r in rows)
+    for r in rows:
+        payload = json.loads(gzip.decompress(r["body_gz"]))
+        if shape is None:
+            shape = payload
+        for a in _longest_list(payload) or []:
+            if isinstance(a, dict) and any(str(a.get(k) or "").strip().upper() == sym for k in ANNOUNCEMENT_SYMBOL_KEYS):
+                picked.append(a)
+    if isinstance(shape, dict):
+        key = max((k for k, v in shape.items() if isinstance(v, list)), key=lambda k: len(shape[k]), default="data")
+        out: Any = {**shape, key: picked}
+    else:
+        out = picked
+    return out, newest.isoformat(timespec="seconds")
 
 
 # ------------------------------------------------------------------------------------------------ FinEdge refused the key
