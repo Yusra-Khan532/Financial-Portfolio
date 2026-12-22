@@ -427,6 +427,20 @@ async def _own_answer(gw: Any, question: str, until: float) -> Optional[Dict[str
         return None
 
 
+async def _faq_answer(gw: Any, question: str, until: float) -> Optional[Dict[str, Any]]:
+    """OWN-AI F5b (ask/faq.py): a Learn "Questions people ask" answer whose question asks this one, quoted with its cite. Free content, the
+    same for every member. None otherwise; never raises, never waits past the rung's time."""
+    try:
+        store = getattr(getattr(getattr(gw, "app", None), "state", None), "store", None)
+        if store is None:
+            return None
+        from . import faq
+        return await asyncio.wait_for(faq.answer_for(store.pool, question), timeout=max(0.5, min(2.0, until - time.monotonic())))
+    except Exception:
+        log.warning("ask ladder: the Learn FAQ answer could not be read", exc_info=True)
+        return None
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
@@ -446,6 +460,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
         own = await _own_answer(gw, question, until)    # task #814 part 2 (F6): our own writer's kept answer to this very question
         if own is not None:
             return {"rung": "own", "text": own["text"], "calls": [], "tools": [], "pages": [], "asOf": own.get("asOf")}
+        faq_got = await _faq_answer(gw, question, until)    # OWN-AI F5b: the member's question matched to a Learn FAQ question, quoted
+        if faq_got is not None:
+            return {"rung": "data", "via": "faq", "text": faq_got["text"], "calls": [], "tools": [], "pages": faq_got["pages"]}
         lines, used = facts_of(reads, question)
         quick = False
         if not lines and read_more and gw is not None:

@@ -213,6 +213,15 @@ data may go to one, never a member's data, exactly as for the offload runners.
 - **F5. Answers from quoted sentences**: for explain / why / what changed questions that answer cards do not cover, an answer built from the best
   pieces' own sentences, each with its source and date, figures checked (B4), describe-never-advise checks as today; measured on the question
   bank against outside mode.
+- **F5b. Learn FAQ answers (OWN-AI, 22 Dec 2026; `ask/faq.py`, built)**: with no model, a member's question is matched to a question in
+  Learn's "Questions people ask" (B7's finding: matching to answer text picked off-subject lines; matching question to question does not), and
+  that FAQ's answer is quoted word for word with its cite and page. The rung sits after the answer cards and our own writer, before the list
+  of figures. Strict rules (same kind of question, names and acronyms on both sides, same direction, at most one word missing on one side, the
+  page's subject named when the FAQ leans on its page, no "should I", a figure for a value question, a two-part question answered for its
+  first part with a note saying so; one or two of the member's extra words may be in the FAQ's own answer, as in XIM-03 "as a share of GDP"). Measured 22 Dec 2026: 9 matches on the 596-question bank, 9 on subject (one, MKT-20, only points to the
+  money-flows table); 3 on 470 unseen questions from the site's own text, 3 on subject; none on the 27 launch smoke questions. B3's card FAQ
+  match (`cards.faq_match`) matched none of the bank questions and differs on every unseen one, so the two add up. Coverage grows with Learn's
+  FAQ sections (AI-CONTENT writes them in the matching form). Switch: `ASK_FAQ=off` stops it.
 - **F6. Our own writer**: a small open model run on free machines through the existing offload contract (GitHub Actions first, Kaggle and an
   Always Free VM as the other routes; see "Zero budget"), for batch writing first (summaries, "What changed" prose, filing articles,
   results-season rewrites (C3)) and the nightly precomputed answers, audited like every document; then a rung in the answer ladder (B7) before
