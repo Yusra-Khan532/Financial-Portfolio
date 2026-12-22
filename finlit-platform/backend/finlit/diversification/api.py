@@ -218,9 +218,9 @@ async def diversification(request: Request, body: DiversificationIn) -> Response
     # The style tilt depends on the caller's plan and on the live Prism ratings, so it is added after the cache.
     if "score" in result:
         if sees_all(ctx) or has(ctx.plan, STYLE_TILT_TIER):
-            from . import calc
-            tilt = calc.style_tilt(await _prism_universe(app), symbols)
-            tilt["sentence"] = calc.tilt_sentence(tilt["parts"])
+            from . import tilt as tilt_mod      # pandas-free (diversification/tilt.py): this runs on every view, a cache hit included
+            tilt = tilt_mod.style_tilt(await _prism_universe(app), symbols)
+            tilt["sentence"] = tilt_mod.tilt_sentence(tilt["parts"])
             result = {**result, "styleTilt": tilt}
         else:
             result = {**result, "styleTilt": TILT_LOCKED}

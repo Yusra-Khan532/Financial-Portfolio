@@ -135,6 +135,6 @@ smaller base beat it, and what is being missed? Measured answer:
 - [x] L3 one handle per aspect (#862 step c/f): every writer slot is one aspect's, recorded covered or owed with its reason when assembled; aspect-check errors 3,107 to 0 on 205 fact files (21 Dec)
 - [ ] L4 charts, highlights, filing links, what-changed (#890): step a charts merged (PR #1908, 20 Dec); b (#1909), c filing links (#1913) in CI; d, e next
 - [x] L5 audit checks (#872): every fault of the 20 Dec member run is a check (PR #1945, 21 Dec), plus the bare-count warning (#1980). Measured 21 Dec: the audit passes on all 397 report views (test_learn_777)
-- [ ] AI: #866, #867, #868; MF scheme holdings, market shares, geography mix (#889). #868 own reports first merged (PR #1898); #867 point 1 merged (PR #1893)
+- [ ] AI: #866, #867, #868; MF scheme holdings, market shares, geography mix (#889). #868 own reports first merged (PR #1898); #867 point 1 merged (PR #1893). #868 done and live-checked 22 Dec (B3): KPI-row cards from the registry, filed values only (PR #1955), the card's filing link and the industry doc first for 26 industries (PR #1989), NIM/PCR/credit cost never ranked across companies (PR #2000); the owner's signed-in readings passed
 - [ ] Every "after the bigger server" item has a current-server route, measured (#898)
 - [ ] Targets table re-measured on 4 Jan 2027

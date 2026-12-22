@@ -228,6 +228,19 @@ def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any], runs: Seque
         lines.append(f"The 20 Dec industry prompts (task #873), {m6['n']} asked: {mn.get('pass', 0)} pass, {mn.get('partial', 0)} partial, "
                      f"{mn.get('fail', 0)} fail{m6_gaps} (FinLit on 20 Dec: {mb.get('pass', 0)}, "
                      f"{mb.get('partial', 0)}, {mb.get('fail', 0)}).")
+    cardn = (pub.get("totals") or {}).get("cards") or {}         # the own path tries the card first, as a member's question does (22 Dec 2026)
+    if sum(int(cardn.get(k) or 0) for k in ("now", "bank", "m6")):
+        lines.append(f"{sum(int(cardn.get(k) or 0) for k in ('now', 'bank', 'm6'))} of the answers were given by an answer card (FinLit's documents "
+                     "and data, no model), as a member gets them.")
+    hand = (pub.get("totals") or {}).get("handRead") or {}       # the hand-read check (22 Dec 2026): how far a person agrees with the grader
+    if hand.get("sample"):
+        if not hand.get("read"):
+            lines.append(f"Hand-read check: none of the {len(hand['sample'])} sampled answers read yet, so the grader's agreement is not measured "
+                         "for this run.")
+        else:
+            lines.append(f"Hand-read check: the grader agrees with a person on {hand.get('agree', 0)} of {hand['read']} sampled answers "
+                         f"({hand.get('rate')}%)" + (f"; {hand['local']} of the reads are local (a test database before the live run)." if hand.get("local")
+                                                     else "."))
     lines += member_run_lines(runs)
     passes = int(now.get("pass") or 0)
     if in_set >= total and asked >= total:

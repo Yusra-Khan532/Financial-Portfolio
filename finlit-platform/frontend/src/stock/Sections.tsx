@@ -28,6 +28,7 @@ import { CfCharts, PlCharts, PriceStats } from "./MoreCharts";
 import { Defer } from "./Defer";
 import { TIP_52W } from "./reportTips";
 import { flaggedNotes, staleNote, withheldNotes } from "./sanityNotes789";   // task #789
+import { yearEndNote, yearEnds } from "../lib/yearEnd";                       // #899: "year to Sep 2026" beside a non-March year
 import { HEADING, sectionNo } from "../lib/sectionNav";
 
 /** Section header (task #216, compact): the number large (40 px; 32 on phones), a thin rule, the eyebrow with the plan badge, the title (24 px), and under it
@@ -305,6 +306,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
       {shownBasis && shownBasis !== basis && chosen && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>This section now shows {shownBasis} accounts; the rest of this page uses {basis} accounts.</p>}
       {f.yearly.pl.periods.length > 0 && f.yearly.pl.periods.length < 5 && (chosen || !wasAutomatic(sym)) && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Only {f.yearly.pl.periods.length} year{f.yearly.pl.periods.length === 1 ? "" : "s"} of {shownBasis} statements are available for this company (it may be newly listed, or have started publishing these accounts recently).</p>}
       {blankedNotes(tbl).map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>{t}</p>)}
+      {kind !== "q" && yearEndNote(tbl.periods, tbl.periodEnds) && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>{yearEndNote(tbl.periods, tbl.periodEnds)}</p>}
       {kind !== "q" && yearGaps(tbl.periods).map((g) => <p key={g} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>No {shownBasis} figures for {g} in our data sources: the columns on either side are not consecutive years.</p>)}
       {(kind === "bs" || kind === "cf") && tbl.periods.length > 0 && tbl.periods.length < f.yearly.pl.periods.length && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>Our data sources hold {tbl.periods.length} year{tbl.periods.length === 1 ? "" : "s"} of this statement for this company, against {f.yearly.pl.periods.length} years of profit and loss.</p>}
       {kind !== "bs" && kind !== "cf" && [...(kind === "q" ? [staleNote(tbl)] : []), ...withheldNotes(tbl), ...flaggedNotes(tbl)].filter(Boolean).map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 0 10px" }}>{t}</p>)}
@@ -317,7 +319,7 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
         <div className="tools">
           <div className="tools-r">
             {basisSeg}
-            <div className="seg seg-period" role="group" aria-label="Period: quarterly or yearly"><button aria-pressed={kind === "q"} onClick={() => setKind("q")} title="Profit and loss for each quarter">Quarterly</button><button aria-pressed={kind !== "q"} onClick={() => setPeriod("a")} title="Each financial year (April to March)">Yearly</button></div>
+            <div className="seg seg-period" role="group" aria-label="Period: quarterly or yearly"><button aria-pressed={kind === "q"} onClick={() => setKind("q")} title="Profit and loss for each quarter">Quarterly</button><button aria-pressed={kind !== "q"} onClick={() => setPeriod("a")} title={yearEndNote(f.yearly.pl.periods, f.yearly.pl.periodEnds) ? "Each financial year, named by the year it ends in" : "Each financial year (April to March)"}>Yearly</button></div>
             <span className="chip ghost">{tbl.periods[0]} – {tbl.periods[last]}</span>
           </div>
         </div>
@@ -327,7 +329,8 @@ export function FinancialsSection({ f: page }: { f?: Financials }) {
             : <><span><i style={{ background: "var(--c3)" }} />Operating</span><span><i style={{ background: "var(--c2)" }} />Investing</span><span><i style={{ background: "var(--c4)" }} />Financing</span><span><i className="ln" style={{ background: "var(--c1)" }} />Free cash flow</span></>}</div>
         </ChartZoom>
         <div className="fin-tbl" style={{ marginTop: 24 }}><PeriodCut periods={tbl.periods.length} tail={kind === "q" ? 3 : kind === "cf" ? 1 : 2}><HScroll className="" label="table"><table>
-          <thead><tr><th className="fp-l">₹ Cr</th>{tbl.periods.map((p, i) => <th key={p} className={i === last ? "latest" : ""}>{p}</th>)}{kind === "q" ? <><th>vs last qtr</th><th>vs year ago</th></> : kind !== "cf" && <th>vs last year</th>}<th>Trend</th></tr></thead>
+          <thead><tr><th className="fp-l">₹ Cr</th>{tbl.periods.map((p, i) => <th key={p} className={i === last ? "latest" : ""}>{p}</th>)}{kind === "q" ? <><th>vs last qtr</th><th>vs year ago</th></> : kind !== "cf" && <th>vs last year</th>}<th>Trend</th></tr>
+            {kind !== "q" && yearEnds(tbl.periodEnds) && <tr className="ye-row"><td className="fp-l faint">Year ends</td>{(yearEnds(tbl.periodEnds) || []).map((t, i) => <td key={i} className={"faint" + (i === last ? " latest" : "")} style={{ fontSize: "var(--fs-12)" }}>{t}</td>)}{kind !== "cf" && <td />}<td /></tr>}</thead>
           <tbody>{rows.map(([k, label, tot]) => { const v = tbl.rows[k], y = yoy(v), y4 = kind === "q" ? yoy(v, 4) : null; const cell = (g: number | null) => <td className={g == null ? "" : g >= 0 ? "pos" : "neg"}>{g == null ? "—" : signed(g, 1)}</td>; return (
             <tr key={k} className={tot ? "tot" : ""} data-row-key={k}><td className="fp-l">{kind === "bs" || kind === "cf" ? label : <InfoTerm g={PL_INFO[k]}>{PL_LABEL[k] ?? label}</InfoTerm>}</td>{v.map((x, i) => <td key={i} className={i === last ? "latest" : ""}>{plCell(k, x)}</td>)}{kind === "q" ? <>{cell(y)}{cell(y4)}</> : kind !== "cf" && cell(y)}<td><Spark values={v} color="var(--muted)" w={76} h={24} /></td></tr>); })}</tbody>
         </table></HScroll></PeriodCut></div>
