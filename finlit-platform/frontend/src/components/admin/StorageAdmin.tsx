@@ -33,7 +33,7 @@ export function Growth({ g, alertPct }: { g: StorageReport["growth"]; alertPct: 
   );
 }
 
-/** Task #667: is the newest backup good (the monthly restore test), and is one in another region? Both run on the server; this only shows their results. */
+/** Task #667: is the newest backup good (the monthly restore test), and is one in another region or with another provider? Both run on the server; this only shows their results. */
 export function BackupSafety({ s }: { s: NonNullable<StorageReport["backupSafety"]> }) {
   const last = s.tests.find((t) => t.ok !== null), n = (v?: number) => (v ?? 0).toLocaleString("en-IN");
   const problems = [...(last?.errors ?? []), ...(last?.differs ?? []).map((d) => `${d.table}: ${n(d.restored)} rows in the backup, about ${n(d.live)} in the live database`)];
@@ -52,7 +52,7 @@ export function BackupSafety({ s }: { s: NonNullable<StorageReport["backupSafety
       </>}
       {s.tests.length > 0 && <div className="tw"><table className="qtt stg-t"><thead><tr><th>When</th><th className="stg-res">Result</th><th>Backup</th></tr></thead>
         <tbody>{s.tests.map((t) => <tr key={t.at}><td>{when(t.at)}</td><td className="stg-res">{t.ok ? "Passed" : t.ok === false ? `Failed: ${t.why}` : capFirst(t.why)}</td><td className="mono">{t.dump ?? "—"}</td></tr>)}</tbody></table></div>}
-      <h3>A copy in another region</h3>
+      <h3>A copy in another place</h3>
       {!s.region ? <p className="muted stg-note">None yet: the upload is off until the bucket's settings are on the server.</p>
         : s.region.ok ? <p className="stg-note"><b>{s.region.dump}</b> ({bytes(s.region.bytes)}) reached {s.region.region} on {when(s.region.at)}; its checksum was confirmed there. {n(s.region.sent)} sent so far.</p>
           : <p className="stg-note stg-warn" role="alert"><b>{s.region.dump}</b> did not reach {s.region.region} on {when(s.region.at)}: {s.region.why}. It is tried again every hour.</p>}

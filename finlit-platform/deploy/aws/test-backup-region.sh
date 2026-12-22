@@ -24,6 +24,12 @@ class H(http.server.BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers["Content-Length"]))
         if how == "denied": return self.say(403, b"<Error><Code>AccessDenied</Code></Error>")
         if how == "cut": self.close_connection = True; return self.connection.close()
+        if how.startswith("other"):      # another provider: it knows only what S3-compatible services have in common, and refuses AWS's newer headers
+            extra = [h for h in self.headers if h.lower().startswith("x-amz-") and h.lower() not in ("x-amz-date", "x-amz-content-sha256")] + [h for h in self.headers if h.lower() == "if-none-match"]
+            if extra: return self.say(501, b"<Error><Code>NotImplemented</Code></Error>")
+            if base64.b64encode(hashlib.md5(body).digest()).decode() != self.headers["Content-MD5"]: return self.say(400, b"<Error><Code>BadDigest</Code></Error>")
+            open(root + "/bucket/" + self.path.split("/", 2)[2].replace("/", "__"), "wb").write(body)
+            return self.say(200, b"", ETag='"%s"' % ("0" * 32 if how == "other-differs" else hashlib.md5(body).hexdigest()))
         got = base64.b64encode(hashlib.sha256(body).digest()).decode()
         a = self.headers["Authorization"]
         if "host;if-none-match;x-amz-checksum-sha256;x-amz-content-sha256;x-amz-date" not in a or "/ap-south-1/s3/aws4_request" not in a: return self.say(403, b"<Error><Code>SignatureDoesNotMatch</Code></Error>")
@@ -36,7 +42,7 @@ s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); open(root + "/port", "
 PY
 python3 "$T/s3.py" "$T" & SRV=$!; trap 'kill $SRV 2>/dev/null; rm -rf "$T"' EXIT
 for _ in $(seq 50); do [ -s "$T/port" ] && break; sleep 0.1; done
-run() { env REGION_TEST=1 FINLIT_HOME="$T" ENV_FILE="$T/env" REGION_LOCAL_DIR="$T/local" BACKUP_S3_ENDPOINT="http://127.0.0.1:$(cat "$T/port")" REGION_NOW="2026-12-22 21:00:00 UTC" "$@" bash "$HERE/backup-region.sh" copy >> "$T/log" 2>&1; }
+run() { env REGION_TEST=1 FINLIT_HOME="$T" ENV_FILE="$T/env" REGION_LOCAL_DIR="$T/local" S3_PUT_TEST_URL="http://127.0.0.1:$(cat "$T/port")" REGION_NOW="2026-12-22 21:00:00 UTC" "$@" bash "$HERE/backup-region.sh" copy >> "$T/log" 2>&1; }
 there() { ls -1 "$T/bucket" | tr '\n' ' ' | sed 's/ $//'; }
 for n in 2026-12-21_203001 2026-12-22_111500 2026-12-22_203002; do head -c 700000 /dev/urandom > "$T/local/finlit-$n.dump"; done
 : > "$T/local/.tmp-2026-12-22_210000.dump"                                 # a dump still being written
@@ -65,9 +71,19 @@ n="$(grep -c sending "$T/log")"; run; ok "the next hour sends nothing again" "$?
 # 6. no nightly dump for 30 hours: the newest of any hour goes
 rm -f "$T/local"/finlit-*_2030*; run REGION_NOW="2026-12-24 09:00:00 UTC"; ok "without a fresh nightly dump the newest one goes" "$? $(there)" "0 db__finlit-2026-12-22_111500.dump db__finlit-2026-12-22_203002.dump"
 # 7. a damaged read: the checksum here and the bytes sent differ
-printf 'x%.0s' $(seq 1000) > "$T/x"; BACKUP_S3_KEY_ID=k BACKUP_S3_SECRET=s BACKUP_S3_ENDPOINT="http://127.0.0.1:$(cat "$T/port")" python3 "$HERE/s3_put.py" --bucket example-bucket --region ap-south-1 --key db/bad --size 1000 --sha256 "$(printf y | sha256sum | cut -d' ' -f1)" < "$T/x" > "$T/bad"; rc=$?
+printf 'x%.0s' $(seq 1000) > "$T/x"; BACKUP_S3_KEY_ID=k BACKUP_S3_SECRET=s S3_PUT_TEST_URL="http://127.0.0.1:$(cat "$T/port")" python3 "$HERE/s3_put.py" --bucket example-bucket --region ap-south-1 --key db/bad --size 1000 --sha256 "$(printf y | sha256sum | cut -d' ' -f1)" < "$T/x" > "$T/bad"; rc=$?
 ok "bytes that differ from the checksum are refused by S3" "$rc $(cat "$T/bad") $(there | grep -c bad)" "1 S3 answered 400 BadDigest 0"
-# 8. never
+# 8. another provider (BACKUP_S3_ENDPOINT): only the headers such services share, its checksum compared, its address never whole in the log or the console
+rm -f "$T/bucket"/* "$T/state/region-sent"; OTHER="BACKUP_S3_ENDPOINT=http://127.0.0.1:$(cat "$T/port")"
+echo other-differs > "$T/mode"; run S3_PUT_TEST_URL= "$OTHER" BACKUP_S3_REGION=auto; ok "another provider's checksum differs: an error, not noted as sent" "$? $(wc -l < "$T/state/region-sent" | tr -d ' ') $(tail -n 1 "$T/log" | grep -c "the provider's checksum differs")" "1 0 1"
+echo other > "$T/mode"; run S3_PUT_TEST_URL= "$OTHER" BACKUP_S3_REGION=auto; ok "another provider: the dump is there, byte for byte" "$? $(sha256sum < "$T/bucket/db__finlit-2026-12-22_111500.dump")" "0 $(sha256sum < "$T/local/finlit-2026-12-22_111500.dump")"
+ok "...its checksum confirmed" "$(grep -c 'checksum (MD5) confirmed by the provider' "$T/state/region-sent")" "1"
+run BACKUP_S3_ENDPOINT='http://s3.example.com'; ok "an address without https is refused" "$?" "1"
+run BACKUP_S3_ENDPOINT='https://x.com/$(id)'; ok "an address with anything more is refused" "$?" "1"
+st="$(env REGION_TEST=1 FINLIT_HOME="$T" ENV_FILE="$T/env" REGION_LOCAL_DIR="$T/local" BACKUP_S3_ENDPOINT=https://account123.storage.example.com BACKUP_S3_REGION=auto bash "$HERE/backup-region.sh" status)"
+ok "the place is the provider's domain, without the account" "$(grep '^place' <<< "$st") $(grep -c account123 <<< "$st") $(grep -c problem <<< "$st")" "place: example.com 0 0"
+rm -f "$T/mode"
+# 9. never
 ok "it never asks S3 to list, read or delete" "$([ -e "$T/refused" ] && cat "$T/refused")" ""
 ok "it never changes or removes a dump here" "$(cd "$T/local" && sha256sum finlit-2026-12-22_111500.dump)" "$(printf '%s\n' "$before" | grep 111500)"
 ok "the secret is never printed or kept" "$(grep -rlF "$SECRET_TEXT" "$T/log" "$T/state" "$T/local" 2>/dev/null | wc -l | tr -d ' ')" "0"

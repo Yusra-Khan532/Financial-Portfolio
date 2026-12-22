@@ -422,13 +422,13 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 
 Off the server (11 Dec 2026): once `BACKUP_REMOTE` is set in `.env.aws`, `auto-deploy.sh` copies each dump to the other server within the hour, checks its SHA-256 there, and only then removes it here, always keeping the newest 2 here (`BACKUP_LOCAL_KEEP`). The other server keeps 14 days (the newest day up to 3 dumps, every earlier day its newest), about 14 GB. `deploy.sh offsite status` shows both sides; `deploy.sh offsite fetch FILE` brings one back for `deploy.sh restore`. Checked by `deploy/aws/test-backup-offsite.sh` (CI).
 
-**In another region, and is it good? (22 Dec 2026, task #667; both off until the owner's settings are on the server, nothing removed or moved.)** `deploy/aws/backup-region.sh` sends one dump a night to an S3 bucket in another region, and `deploy/aws/restore-test.sh` loads the newest dump into a scratch database once a month (`deploy/aws/README.md`, the two sections of those names).
+**In another region, and is it good? (22 Dec 2026, task #667; both off until the owner's settings are on the server, nothing removed or moved.)** `deploy/aws/backup-region.sh` sends one dump a night to an S3 bucket in another region or with another provider (`BACKUP_S3_ENDPOINT`), and `deploy/aws/restore-test.sh` loads the newest dump into a scratch database once a month (`deploy/aws/README.md`, the two sections of those names).
 
 | What | Where | Undo |
 |---|---|---|
 | `restore-tests.jsonl` (the newest 24 results) and `region-copy.json` (the last upload), a few KB | the `backups` volume, beside the dumps; Console > Storage reads them | remove the setting; the files can stay |
 | `region-sent` (one line per dump sent, with its SHA-256), `last_region_copy`, `restore_test_ok` and the like | `/opt/finlit/state` | as above |
-| The dumps in the other region | the owner's bucket; only its own lifecycle rule removes them | the owner's decision |
+| The dumps in the other place | the owner's bucket; only its own lifecycle rule removes them | the owner's decision |
 | The scratch database | a throwaway volume, only while the test runs | goes with the container |
 
 Measured before it was built, on a test database made with the site's own migrations and filled to about the live size (not on the server, 22 Dec 2026):

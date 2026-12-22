@@ -75,7 +75,7 @@ The person who first sees it opens a task on the team workspace: title "Incident
 1. `D backups` lists the dumps with their time (UTC in the name). Choose the newest one made **before** the damage.
 2. Every dump was already read back once when it was made: `backup.sh` keeps a dump only after `pg_restore --list` reads it. `D restore` reads it again before it erases anything.
 3. A dump on the other server: `D offsite status` shows what is there. `D offsite fetch FILE` brings one back; its SHA-256 was compared when it was copied.
-   - A dump in another region, once that is switched on: `D region-copy status` lists what was sent. The server cannot read it back; it is downloaded from the AWS console (`deploy/aws/README.md`, "A backup in another region").
+   - A dump in another region or with another provider, once that is switched on: `D region-copy status` lists what was sent. The server does not read it back; it is downloaded from the provider's console (`deploy/aws/README.md`, "A backup in another region").
    - Whether the newest dumps really restore: `D restore-test status`, or Console → Storage, "Are the backups good?" (monthly, once that is switched on).
 4. Write down in the workspace task the chosen file, its time and what will be lost (everything written after that time).
 

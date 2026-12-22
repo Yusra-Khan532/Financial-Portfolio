@@ -107,12 +107,47 @@ def test_the_upload_counts_only_with_s3s_own_checksum_and_says_why_it_was_refuse
     srv = HTTPServer(("127.0.0.1", 0), S3)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     try:
-        got = m.put(io.BytesIO(data), "example-bucket", "ap-south-1", "db/x.dump", len(data), hashlib.sha256(data).hexdigest(), "k", "topsecret", mbps=900, endpoint=f"http://127.0.0.1:{srv.server_port}")
+        got = m.put(io.BytesIO(data), "example-bucket", "ap-south-1", "db/x.dump", len(data), hashlib.sha256(data).hexdigest(), "k", "topsecret", mbps=900, endpoint=f"http://127.0.0.1:{srv.server_port}", compat=False)
     finally:
         srv.shutdown()
         srv.server_close()
     assert got[0] == rc and says in got[1] and "topsecret" not in got[1]
     assert seen["if-none-match"] == "*" and seen["x-amz-storage-class"] == "STANDARD_IA" and "topsecret" not in str(seen)
+
+
+def test_another_provider_gets_only_the_headers_such_services_share(monkeypatch):
+    """Task #667: BACKUP_S3_ENDPOINT. AWS's newer headers are refused or not documented elsewhere; "only if it is not there" goes to R2, which documents it."""
+    m, sent = _s3_put(), {}
+
+    class Conn:
+        def __init__(self, host, timeout):
+            sent["host"] = host
+
+        def request(self, method, path, body, headers):
+            sent.update({"path": path, "body": b"".join(body), "h": {k.lower() for k in headers}})
+
+        def getresponse(self):
+            return type("R", (), {"status": sent["status"], "read": lambda s, n: sent["answer"], "getheader": lambda s, n: sent["etag"] if n == "ETag" else None})()
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(m.http.client, "HTTPSConnection", Conn)
+    data, sent["status"], sent["answer"] = b"a dump", 200, b""
+    md5, sent["etag"] = hashlib.md5(data).hexdigest(), f'"{hashlib.md5(data).hexdigest()}"'
+
+    def go(host, **k):
+        return m.put(io.BytesIO(data), "b", "auto", "db/x.dump", len(data), hashlib.sha256(data).hexdigest(), "k", "s", storage="", mbps=900, endpoint=f"https://{host}", **k)
+    common = {"authorization", "content-length", "content-md5", "x-amz-content-sha256", "x-amz-date"}
+    assert go("s3.example.com", md5_hex=md5)[0] == 0 and sent["h"] == common and sent["path"] == "/b/db/x.dump" and sent["body"] == data
+    assert go("abc.r2.cloudflarestorage.com", md5_hex=md5)[0] == 0 and sent["h"] == common | {"if-none-match"}
+    assert go("s3.example.com")[0] == 1                                    # never without the checksum
+    sent["etag"] = "0" * 32
+    assert go("s3.example.com", md5_hex=md5) == (1, "the provider's checksum differs")
+    sent["etag"] = '"not-an-md5"'
+    assert go("s3.example.com", md5_hex=md5)[0] == 0 and "none to compare" in go("s3.example.com", md5_hex=md5)[1]
+    sent["status"], sent["answer"] = 409, b"<Error><Code>ObjectLockedByBucketPolicy</Code></Error>"
+    assert go("abc.r2.cloudflarestorage.com", md5_hex=md5)[0] == 3
 
 
 def test_folder_bytes_counts_files_and_a_missing_folder_is_none(tmp_path):
