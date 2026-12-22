@@ -1,0 +1,807 @@
+{
+ "doc_id": "A-S-telecommunication",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "reliance_jio",
+   "name": "Reliance Jio Infocomm Limited",
+   "cin": null,
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Jio Platforms Limited (listed on 28 Oct 2026; Reliance Industries group)",
+   "what": "The Jio mobile, home broadband and fixed wireless operator; its results are inside Jio Platforms' consolidated results, a listed company of this sector.",
+   "aliases": [
+    "Reliance Jio",
+    "Reliance Jio Infocomm Ltd"
+   ],
+   "site": null
+  },
+  {
+   "key": "bsnl",
+   "name": "Bharat Sanchar Nigam Limited",
+   "cin": null,
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (Department of Telecommunications), 100%",
+   "what": "The state-owned operator of mobile, fixed-line and broadband services across India outside Delhi and Mumbai.",
+   "aliases": [
+    "BSNL",
+    "Bharat Sanchar Nigam Ltd"
+   ],
+   "site": null
+  },
+  {
+   "key": "act",
+   "name": "Atria Convergence Technologies Limited",
+   "cin": null,
+   "basic_industry": "Telecom - Cellular & Fixed line services",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A wired home and business broadband provider (ACT Fibernet), the largest one that does not also run a mobile network.",
+   "aliases": [
+    "ACT Fibernet",
+    "Atria Convergence Technologies Ltd"
+   ],
+   "site": null
+  },
+  {
+   "key": "sdil",
+   "name": "Summit Digitel Infrastructure Limited",
+   "cin": null,
+   "basic_industry": "Telecom - Infrastructure",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Altius Telecom Infrastructure Trust (an infrastructure investment trust sponsored by the Brookfield group)",
+   "what": "Owns and rents out the mobile towers built for Jio, which is its anchor tenant under a 30-year agreement.",
+   "aliases": [
+    "Summit Digitel",
+    "SDIL"
+   ],
+   "site": null
+  },
+  {
+   "key": "edipl",
+   "name": "Elevar Digitel Infrastructure Private Limited",
+   "cin": null,
+   "basic_industry": "Telecom - Infrastructure",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Altius Telecom Infrastructure Trust (bought from American Tower Corporation in September 2024)",
+   "what": "A mobile tower company, formerly American Tower's Indian business, renting tower space to several operators.",
+   "aliases": [
+    "Elevar Digitel",
+    "EDIPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "reliance_jio",
+   "measure": "wireless_subscribers",
+   "label": "Wireless (mobile and fixed wireless) subscribers, end of Sep 2026 (TRAI quarterly report, Table 1.11), read 20 Dec 2026 11:27 IST",
+   "period": "Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 526.25,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 34,
+   "quote": "Infocom Ltd. 517.63 526.25 8.61 1.66% 39.81% 39.89%"
+  },
+  {
+   "company": "reliance_jio",
+   "measure": "wireless_subscriber_share",
+   "label": "Share of wireless subscribers, end of Sep 2026 (TRAI), read 20 Dec 2026 11:27 IST",
+   "period": "Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 39.89,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 34,
+   "quote": "Infocom Ltd. 517.63 526.25 8.61 1.66% 39.81% 39.89%"
+  },
+  {
+   "company": "reliance_jio",
+   "measure": "broadband_subscribers",
+   "label": "Broadband subscribers (wired and wireless), end of Oct 2026 (TRAI press release 166/2026), read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 544.15,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 2,
+   "quote": "1. Reliance Jio Infocomm Ltd. 544.15"
+  },
+  {
+   "company": "reliance_jio",
+   "measure": "wired_broadband_subscribers",
+   "label": "Fixed wired broadband subscribers, end of Oct 2026 (TRAI), read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 15.02,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 3,
+   "quote": "1. Reliance Jio Infocomm Ltd. 15.02"
+  },
+  {
+   "company": "reliance_jio",
+   "measure": "access_agr",
+   "label": "Access services adjusted gross revenue, Jul–Sep 2026 (TRAI, Table 3.3), read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 33879.15,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 98,
+   "quote": "Reliance Jio Infocomm Ltd. ₹ 30,573.37 ₹ 33,226.12 ₹ 33,879.15 1.97 10.81"
+  },
+  {
+   "company": "bsnl",
+   "measure": "wireless_subscribers",
+   "label": "Wireless subscribers, end of Sep 2026 (TRAI quarterly report, Table 1.11), read 20 Dec 2026 11:27 IST",
+   "period": "Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 94.3,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 34,
+   "quote": "BSNL 93.01 94.30 1.29 1.38% 7.15% 7.15%"
+  },
+  {
+   "company": "bsnl",
+   "measure": "wireless_subscriber_share",
+   "label": "Share of wireless subscribers, end of Sep 2026 (TRAI), read 20 Dec 2026 11:27 IST",
+   "period": "Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 7.15,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 34,
+   "quote": "BSNL 93.01 94.30 1.29 1.38% 7.15% 7.15%"
+  },
+  {
+   "company": "bsnl",
+   "measure": "broadband_subscribers",
+   "label": "Broadband subscribers (wired and wireless), end of Oct 2026 (TRAI), read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 28.56,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 2,
+   "quote": "4. Bharat Sanchar Nigam Ltd. 28.56"
+  },
+  {
+   "company": "bsnl",
+   "measure": "wired_broadband_subscribers",
+   "label": "Fixed wired broadband subscribers, end of Oct 2026 (TRAI), read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 4.62,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 3,
+   "quote": "3. Bharat Sanchar Nigam Ltd 4.62"
+  },
+  {
+   "company": "bsnl",
+   "measure": "access_agr",
+   "label": "Access services adjusted gross revenue, Jul–Sep 2026 (TRAI, Table 3.3), read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "period_end": "2026-09-30",
+   "value": 2058.16,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 98,
+   "quote": "BSNL ₹ 2,020.55 ₹ 2,117.44 ₹ 2,058.16 (-)2.80 1.86"
+  },
+  {
+   "company": "bsnl",
+   "measure": "operating_income",
+   "label": "Total operating income, FY25 (CareEdge Ratings' rationale of September 2025), read 20 Dec 2026 11:28 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 20912,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120905_Bharat_Sanchar_Nigam_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 19,348 20,912 5,026"
+  },
+  {
+   "company": "bsnl",
+   "measure": "operating_profit",
+   "label": "PBILDT (operating profit before interest, lease rentals, depreciation and tax), FY25 (CareEdge Ratings), read 20 Dec 2026 11:28 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2872,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120905_Bharat_Sanchar_Nigam_Limited.pdf",
+   "page": 5,
+   "quote": "PBILDT 204 2,872 741"
+  },
+  {
+   "company": "bsnl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (CareEdge Ratings), read 20 Dec 2026 11:28 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -2241,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120905_Bharat_Sanchar_Nigam_Limited.pdf",
+   "page": 5,
+   "quote": "PAT -5,368 -2,241 -1,050"
+  },
+  {
+   "company": "act",
+   "measure": "broadband_subscribers",
+   "label": "Broadband subscribers (wired and wireless), end of Oct 2026 (TRAI), read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "period_end": "2026-10-31",
+   "value": 2.51,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 2,
+   "quote": "5. Atria Convergence Technologies Ltd. 2.51"
+  },
+  {
+   "company": "act",
+   "measure": "operating_income",
+   "label": "Operating income, FY25 (CareEdge Ratings' rationale of March 2026), read 20 Dec 2026 11:28 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2204,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140312_Atria_Convergence_Technologies_Limited.pdf",
+   "page": 2,
+   "quote": "Operating income grew by 4%, reaching ₹2,204 crore in FY25, compared to ₹2,120 crore in the previous fiscal year."
+  },
+  {
+   "company": "act",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (CareEdge Ratings), read 20 Dec 2026 11:28 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 257,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140312_Atria_Convergence_Technologies_Limited.pdf",
+   "page": 3,
+   "quote": "Profit after tax (PAT) 276 257 NA"
+  },
+  {
+   "company": "act",
+   "measure": "operating_income_9m",
+   "label": "Total operating income, Apr–Dec 2025, unaudited (CareEdge Ratings), read 20 Dec 2026 11:28 IST",
+   "period": "Apr–Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 1734,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202603140312_Atria_Convergence_Technologies_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,120 2,204 1,734"
+  },
+  {
+   "company": "sdil",
+   "measure": "towers",
+   "label": "Towers, 30 Sep 2025 (ICRA's rationale), read 20 Dec 2026 12:45 IST",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 174451,
+   "unit": "towers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 1,
+   "quote": "As on September 30, 2025, SDIL had 1,74,451 towers, wherein RJIL is the anchor tenant."
+  },
+  {
+   "company": "sdil",
+   "measure": "tenancy_ratio",
+   "label": "Tenancy ratio (ICRA's rationale), read 20 Dec 2026 12:45 IST",
+   "period": "2025",
+   "period_end": "2025-09-30",
+   "value": 1.06,
+   "unit": "times",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 2,
+   "quote": "174,451 towers, which along with the presence of some other non-RJIL tenants translates into a tenancy ratio of 1.06x"
+  },
+  {
+   "company": "sdil",
+   "measure": "operating_income",
+   "label": "Operating income, standalone, FY25 (ICRA), read 20 Dec 2026 12:45 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 8603,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 3,
+   "quote": "Operating income* 7,966 8,603"
+  },
+  {
+   "company": "sdil",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone, FY25 (ICRA), read 20 Dec 2026 12:45 IST",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -2995,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/140337",
+   "page": 3,
+   "quote": "PAT -3,038 -2,995"
+  },
+  {
+   "company": "edipl",
+   "measure": "towers",
+   "label": "Towers, 30 Sep 2025 (CareEdge Ratings' rationale on Altius Telecom Infrastructure Trust, December 2025), read 20 Dec 2026 12:44 IST",
+   "period": "30 Sep 2025",
+   "period_end": "2025-09-30",
+   "value": 76130,
+   "unit": "towers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 2,
+   "quote": "With the acquisition of EDIPL’s business, having 76,130 towers as on September 30, 2025"
+  },
+  {
+   "company": "edipl",
+   "measure": "tenancy_ratio",
+   "label": "Tenancy ratio (CareEdge Ratings), read 20 Dec 2026 12:44 IST",
+   "period": "30 Jun 2025",
+   "period_end": "2025-06-30",
+   "value": 1.59,
+   "unit": "times",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202512151239_Altius_Telecom_Infrastructure_Trust.pdf",
+   "page": 2,
+   "quote": "healthy tenancy of EDIPL’s towers marked by tenancy ratio of 1.59x"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "telephone_subscribers",
+   "label": "All-India telephone subscribers (wireless and wireline), end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 1374.69,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 1,
+   "quote": "Total Telephone Subscribers (Million) 1325.52 49.18 1374.69"
+  },
+  {
+   "measure": "wireless_subscribers",
+   "label": "All-India wireless (mobile and fixed wireless) subscribers, end of Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Sep 2026",
+   "value": 1319.19,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 34,
+   "quote": "Total 1,300.25 1,319.19 18.94 1.46% 100% 100%"
+  },
+  {
+   "measure": "wireless_subscribers_oct",
+   "label": "All-India wireless subscribers, end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 1325.52,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 6,
+   "quote": "from 1319.19 million at the end of September 2026 to 1325.52 million at the end of October 2026"
+  },
+  {
+   "measure": "wireless_subscribers_airtel",
+   "label": "Bharti Airtel's wireless subscribers, end of Sep 2026 (a listed operator, for the market shares), read 20 Dec 2026 11:27 IST",
+   "period": "Sep 2026",
+   "value": 498.38,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 34,
+   "quote": "Bharti Airtel 490.62 498.38 7.76 1.58% 37.73% 37.78%"
+  },
+  {
+   "measure": "wireless_share_airtel",
+   "label": "Bharti Airtel's share of wireless subscribers, end of Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Sep 2026",
+   "value": 37.78,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 34,
+   "quote": "Bharti Airtel 490.62 498.38 7.76 1.58% 37.73% 37.78%"
+  },
+  {
+   "measure": "wireless_subscribers_vi",
+   "label": "Vodafone Idea's wireless subscribers, end of Sep 2026 (a listed operator), read 20 Dec 2026 11:27 IST",
+   "period": "Sep 2026",
+   "value": 200.12,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 34,
+   "quote": "Idea Ltd. 198.82 200.12 1.30 0.65% 15.29% 15.17%"
+  },
+  {
+   "measure": "wireless_share_vi",
+   "label": "Vodafone Idea's share of wireless subscribers, end of Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Sep 2026",
+   "value": 15.17,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 34,
+   "quote": "Idea Ltd. 198.82 200.12 1.30 0.65% 15.29% 15.17%"
+  },
+  {
+   "measure": "private_mobile_share",
+   "label": "Private operators' share of wireless (mobile) subscribers, end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 92.73,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 8,
+   "quote": "At the end of October 2026, the private access service providers held 92.73% of the market share in terms of wireless (mobile) subscribers"
+  },
+  {
+   "measure": "psu_mobile_share",
+   "label": "BSNL and MTNL's share of wireless (mobile) subscribers, end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 7.27,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 8,
+   "quote": "PSU access service providers viz. BSNL and MTNL together held a market share of 7.27%."
+  },
+  {
+   "measure": "broadband_subscribers",
+   "label": "All-India broadband subscribers, end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 1114.01,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 2,
+   "quote": "the total number of broadband subscribers increased from 1107.68 million at the end of September 2026 to 1114.01 million at the end of October 2026"
+  },
+  {
+   "measure": "broadband_operators",
+   "label": "Broadband operators reporting to TRAI, Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 1591,
+   "unit": "operators",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 2,
+   "quote": "As per the information received from 1591 operators for the month of October 2026"
+  },
+  {
+   "measure": "top5_broadband_share",
+   "label": "Share of the five largest broadband providers, end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 98.6,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 2,
+   "quote": "Market Share of Top Five Broadband (Wired & Wireless) Service Providers 98.60%"
+  },
+  {
+   "measure": "wired_broadband_subscribers",
+   "label": "All-India fixed wired broadband subscribers, end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 49.28,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 2,
+   "quote": "Fixed Wired Access (DSL, FTTx, Ethernet/LAN, Cable Modem, ILL) 48.89 49.28 0.79%"
+  },
+  {
+   "measure": "top5_wired_share",
+   "label": "Share of the five largest fixed wired broadband providers, end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 71.93,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 3,
+   "quote": "Market Share of Top Five Fixed (Wired) Access Broadband Service Providers 71.93%"
+  },
+  {
+   "measure": "fwa_5g_subscribers",
+   "label": "5G fixed wireless access subscribers, end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 13.72,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 10,
+   "quote": "The number of wireless (5G FWA) subscribers increased from 13.61 million at the end of September 2026 to 13.72 million at the end of October 2026"
+  },
+  {
+   "measure": "wireline_subscribers",
+   "label": "All-India wireline subscribers, end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 49.18,
+   "unit": "million subscribers",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 4,
+   "quote": "The number of wireline subscribers increased from 48.74 million at the end of September 2026 to 49.18 million at the end of October 2026."
+  },
+  {
+   "measure": "teledensity",
+   "label": "Overall tele-density, end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 95.93,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 1,
+   "quote": "Overall Tele-density@ with M2M cellular mobile connections 92.50% 3.43% 95.93%"
+  },
+  {
+   "measure": "rural_wireless_share",
+   "label": "Rural share of wireless subscribers, end of Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 41.9,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 1,
+   "quote": "Share of Rural Subscribers 41.90% 10.97% 40.79%"
+  },
+  {
+   "measure": "gross_revenue",
+   "label": "Gross revenue of the telecom service sector, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 112504,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 5,
+   "quote": "Gross Revenue (GR) during the quarter ₹1,12,504 crore"
+  },
+  {
+   "measure": "agr",
+   "label": "Adjusted gross revenue of the telecom service sector, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 89694,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 5,
+   "quote": "Adjusted Gross Revenue (AGR) during the quarter ₹89,694 crore"
+  },
+  {
+   "measure": "gross_revenue_yoy",
+   "label": "Growth in gross revenue on a year earlier, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 12.7,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 9,
+   "quote": "The Y-O-Y rate of growth in GR, ApGR and AGR in the quarter ending September 2026 over the same quarter in last year have been 12.70%, 8.96% and 8.92% respectively."
+  },
+  {
+   "measure": "agr_yoy",
+   "label": "Growth in adjusted gross revenue on a year earlier, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 8.92,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 9,
+   "quote": "The Y-O-Y rate of growth in GR, ApGR and AGR in the quarter ending September 2026 over the same quarter in last year have been 12.70%, 8.96% and 8.92% respectively."
+  },
+  {
+   "measure": "licence_fee",
+   "label": "Licence fee, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 7177,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 10,
+   "quote": "The License Fee6 increased from ₹7,103 Crore in the quarter ending June 2026 to ₹7,177 Crore in the quarter ending September 2026."
+  },
+  {
+   "measure": "access_agr_total",
+   "label": "Access services adjusted gross revenue, all operators, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 76126.12,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 98,
+   "quote": "Total ₹ 69,229.89 ₹ 74,456.60 ₹ 76,126.12"
+  },
+  {
+   "measure": "access_share_of_agr",
+   "label": "Access services' share of the sector's adjusted gross revenue, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 84.87,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 10,
+   "quote": "Access services contributed 84.87% of the total Adjusted Gross Revenue of telecom services."
+  },
+  {
+   "measure": "access_agr_bharti",
+   "label": "Bharti group's access adjusted gross revenue, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 30811.36,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 98,
+   "quote": "Bharti Group ₹ 27,720.14 ₹ 29,803.04 ₹ 30,811.36 3.38 11.15"
+  },
+  {
+   "measure": "access_agr_vi",
+   "label": "Vodafone Idea's access adjusted gross revenue, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 8488.05,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 98,
+   "quote": "Vodafone Idea Ltd ₹ 8,062.17 ₹ 8,448.09 ₹ 8,488.05 0.47 5.28"
+  },
+  {
+   "measure": "psu_access_agr_share",
+   "label": "Public sector undertakings' share of access adjusted gross revenue, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 2.7,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 5,
+   "quote": "Share of Public sector undertakings in Access AGR 2.70%"
+  },
+  {
+   "measure": "arpu_wireless",
+   "label": "Blended monthly ARPU of wireless service, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 190.34,
+   "unit": "rupees a month",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 8,
+   "quote": "Overall blended monthly Average Revenue Per User (ARPU)3 for wireless service increased by 1.72%, from ₹187.12 in quarter ending June 2026 to ₹190.34 in quarter ending September 2026."
+  },
+  {
+   "measure": "arpu_wireless_yoy",
+   "label": "Growth in monthly wireless ARPU on a year earlier, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 3.94,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 8,
+   "quote": "On Y-O-Y basis, monthly ARPU for wireless service increased by 3.94% in this quarter."
+  },
+  {
+   "measure": "data_per_sub",
+   "label": "Monthly mobile data use per data subscriber, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 29.38,
+   "unit": "GB a month",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 9,
+   "quote": "Average Wireless (Mobile) Data Usage per wireless data subscriber per month increased from 28.39 GB during quarter ending June 2026 to 29.38 GB during quarter ending September 2026"
+  },
+  {
+   "measure": "data_volume",
+   "label": "Mobile data used, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 88785,
+   "unit": "petabytes",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 9,
+   "quote": "total volume of wireless (mobile) data usage also increased from 84,424 PB during quarter ending June 2026 to 88,785 PB during quarter ending September 2026 with growth of 5.17%."
+  },
+  {
+   "measure": "revenue_per_gb",
+   "label": "Revenue per GB of mobile data, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 6.95,
+   "unit": "rupees per GB",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 8,
+   "quote": "Average revenue realization per GB for wireless data usage decreased from ₹7.13 in quarter ending June 2026 to ₹6.95 in quarter ending September 2026"
+  },
+  {
+   "measure": "mnp_requests",
+   "label": "Mobile number portability requests, Oct 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Oct 2026",
+   "value": 16.43,
+   "unit": "million requests",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf",
+   "page": 1,
+   "quote": "In the month of October 2026, 16.43 million subscribers submitted their requests for Mobile Number Portability (MNP)."
+  },
+  {
+   "measure": "arpu_prepaid",
+   "label": "Monthly ARPU, prepaid segment, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 205.46,
+   "unit": "rupees a month",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 8,
+   "quote": "The ARPU per month for the pre-paid segment is ₹205.46 and the ARPU per month for the post-paid segment is ₹113.09 for Q.E. September 2026."
+  },
+  {
+   "measure": "arpu_postpaid",
+   "label": "Monthly ARPU, postpaid segment, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 113.09,
+   "unit": "rupees a month",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 8,
+   "quote": "The ARPU per month for the pre-paid segment is ₹205.46 and the ARPU per month for the post-paid segment is ₹113.09 for Q.E. September 2026."
+  },
+  {
+   "measure": "arpu_private",
+   "label": "Monthly ARPU, private operators, Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 197.63,
+   "unit": "rupees a month",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 88,
+   "quote": "The ARPU for private service providers increased by 1.40% from ₹194.90 in Q.E. June 2026 to ₹197.63 in Q.E. September 2026 and ARPU for PSU also increased by 10.03% from ₹87.99 in Q.E. June 2026 to ₹96.81 in Q.E. September 2026."
+  },
+  {
+   "measure": "arpu_psu",
+   "label": "Monthly ARPU, public sector operators (BSNL and MTNL), Jul–Sep 2026, read 20 Dec 2026 11:27 IST",
+   "period": "Jul–Sep 2026",
+   "value": 96.81,
+   "unit": "rupees a month",
+   "source_kind": "regulator_table",
+   "link": "https://www.trai.gov.in/sites/default/files/2026-12/QPIR_01122026.pdf",
+   "page": 88,
+   "quote": "The ARPU for private service providers increased by 1.40% from ₹194.90 in Q.E. June 2026 to ₹197.63 in Q.E. September 2026 and ARPU for PSU also increased by 10.03% from ₹87.99 in Q.E. June 2026 to ₹96.81 in Q.E. September 2026."
+  }
+ ]
+}

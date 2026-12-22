@@ -1,0 +1,1754 @@
+{
+ "doc_id": "A-B-consumer-services--retailing--internet-catalogue-retail",
+ "industry": "Retailing",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T14:03:48+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Internet & Catalogue Retail",
+  "column": "basic_industry",
+  "value": "Internet & Catalogue Retail",
+  "industry": "Retailing",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Internet%20%26%20Catalogue%20Retail answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-services--retailing--internet-catalogue-retail",
+  "checked_on": "2026-12-21",
+  "note": "No unlisted online classifieds, directory, matchmaking or business-marketplace company had figures in a source FinLit may use on 21 Dec 2026: Infomerics Ratings' company search (matrimony, shaadi, classified, quikr, magicbricks, times internet, housing, locon, nobroker, sulekha, square yards, olx, internet, online, portal, digital, tradeindia and others) and Brickwork Ratings' list of press releases held none; REA Group's own site gave no annual report file for REA India (Housing.com). CareEdge, ICRA and CRISIL were not searched in this pass.",
+  "companies": [],
+  "figures": [],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 10,
+  "companies_100cr_plus": 7,
+  "total_value_cr": 99748,
+  "total_value_text": "99,748",
+  "top5_share_pct": 98.9,
+  "top10_share_pct": 100.0,
+  "median_pe": 14.1,
+  "median_pb": 2.1,
+  "median_roe": 10.4,
+  "median_roce": 14.1,
+  "median_operating_margin": 26.4,
+  "median_sales_cagr": 24.0,
+  "median_profit_cagr": 14.7,
+  "median_return_1y": -20.0,
+  "median_dividend_yield": 0.7,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 14.9,
+  "with_pe_ttm": 6,
+  "rose_1y": 0,
+  "fell_1y": 6,
+  "with_return_1y": 6,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 7,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 8,
+   "revenue": [
+    1901.5,
+    2035.1,
+    2245.5,
+    2182.1,
+    2130.1
+   ],
+   "net_profit": [
+    585.2,
+    650.3,
+    829.6,
+    863.0,
+    757.2
+   ],
+   "revenue_text": [
+    "1,902",
+    "2,035",
+    "2,246",
+    "2,182",
+    "2,130"
+   ],
+   "net_profit_text": [
+    "585",
+    "650",
+    "830",
+    "863",
+    "757"
+   ],
+   "revenue_yoy_pct": 12.0,
+   "revenue_qoq_pct": -2.4,
+   "net_profit_yoy_pct": 29.4,
+   "net_profit_qoq_pct": -12.3,
+   "op_margin_pct": [
+    31.3,
+    31.1,
+    30.9,
+    32.5,
+    34.0
+   ]
+  },
+  "quarter_profit_grew": 5,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "NAUKRI",
+   "isin": "INE663F01032",
+   "name": "Info Edge (India) Ltd",
+   "market_cap": 80430.09,
+   "pe": 45.61,
+   "pb": 1.74,
+   "roe": 3.82,
+   "roce": 4.79,
+   "dividend_yield": 0.73,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 24.01,
+   "profit_cagr": 0.6,
+   "operating_margin": 52.31,
+   "return_1y": -7.0,
+   "ret_3m": -0.86,
+   "ret_6m": 23.2,
+   "pct_from_high": 11.0,
+   "sector": "Internet & Catalogue Retail",
+   "market_cap_text": "80,430",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Internet & Catalogue Retail",
+   "ttm_net_profit": 1762.95,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 45.62,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 80.6
+  },
+  {
+   "symbol": "INDIAMART",
+   "isin": "INE933S01016",
+   "name": "Indiamart Intermesh Ltd",
+   "market_cap": 8924.94,
+   "pe": 17.8,
+   "pb": 3.93,
+   "roe": 21.65,
+   "roce": 23.17,
+   "dividend_yield": 2.02,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 18.57,
+   "profit_cagr": 11.15,
+   "operating_margin": 40.34,
+   "return_1y": -33.05,
+   "ret_3m": -9.04,
+   "ret_6m": -28.98,
+   "pct_from_high": 35.79,
+   "sector": "Internet & Catalogue Retail",
+   "market_cap_text": "8,925",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Internet & Catalogue Retail",
+   "ttm_net_profit": 501.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.8,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 8.9
+  },
+  {
+   "symbol": "JUSTDIAL",
+   "isin": "INE599M01018",
+   "name": "Just Dial Ltd",
+   "market_cap": 5780.36,
+   "pe": 11.79,
+   "pb": 1.08,
+   "roe": 9.15,
+   "roce": 10.94,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 12.45,
+   "profit_cagr": 18.34,
+   "operating_margin": 39.93,
+   "return_1y": -3.34,
+   "ret_3m": 1.99,
+   "ret_6m": 24.21,
+   "pct_from_high": 18.9,
+   "sector": "Internet & Catalogue Retail",
+   "market_cap_text": "5,780",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Internet & Catalogue Retail",
+   "ttm_net_profit": 491.96,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.75,
+   "pe_stored_vs_ttm_pct": 0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 5.8
+  },
+  {
+   "symbol": "CRIZAC",
+   "isin": "INE0S4R01014",
+   "name": "Crizac Ltd",
+   "market_cap": 2497.0,
+   "pe": 12.16,
+   "pb": 3.79,
+   "roe": 31.17,
+   "roce": 38.66,
+   "dividend_yield": 8.4,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 57.49,
+   "profit_cagr": 47.88,
+   "operating_margin": 26.44,
+   "return_1y": -49.68,
+   "ret_3m": -17.29,
+   "ret_6m": -34.25,
+   "pct_from_high": 51.88,
+   "sector": "Consumer Services",
+   "market_cap_text": "2,497",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Internet & Catalogue Retail",
+   "ttm_net_profit": 208.34,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.99,
+   "pe_stored_vs_ttm_pct": 1.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.5
+  },
+  {
+   "symbol": "MATRIMONY",
+   "isin": "INE866R01028",
+   "name": "Matrimonycom Ltd",
+   "market_cap": 1058.48,
+   "pe": 18.31,
+   "pb": 4.54,
+   "roe": 24.48,
+   "roce": 28.64,
+   "dividend_yield": 0.98,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.01,
+   "profit_cagr": -3.47,
+   "operating_margin": 15.42,
+   "return_1y": -0.98,
+   "ret_3m": -6.88,
+   "ret_6m": 31.57,
+   "pct_from_high": 22.25,
+   "sector": "Internet & Catalogue Retail",
+   "market_cap_text": "1,058",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Internet & Catalogue Retail",
+   "ttm_net_profit": 57.82,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.31,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "TCC",
+   "isin": "INE887D01024",
+   "name": "TCC Concept Ltd",
+   "market_cap": 891.15,
+   "pe": 11.3,
+   "pb": 0.53,
+   "roe": 4.69,
+   "roce": 5.0,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 56.07,
+   "profit_cagr": 76.24,
+   "operating_margin": 23.47,
+   "return_1y": null,
+   "ret_3m": -16.01,
+   "ret_6m": -49.37,
+   "pct_from_high": 65.84,
+   "sector": "Consumer Services",
+   "market_cap_text": "891",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Internet & Catalogue Retail",
+   "ttm_net_profit": 78.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.29,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9
+  },
+  {
+   "symbol": "524622",
+   "isin": "INE532B01020",
+   "name": "Istreet Network Ltd",
+   "market_cap": 103.42,
+   "pe": 14.13,
+   "pb": 2.14,
+   "roe": 10.42,
+   "roce": 14.06,
+   "dividend_yield": 0.34,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 863.93,
+   "profit_cagr": null,
+   "operating_margin": 4.64,
+   "return_1y": -66.83,
+   "ret_3m": -66.2,
+   "ret_6m": -66.82,
+   "pct_from_high": 75.34,
+   "sector": "Consumer Services",
+   "market_cap_text": "103",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Internet & Catalogue Retail",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "534623",
+   "isin": "INE524N01014",
+   "name": "Jupiter Infomedia Ltd",
+   "market_cap": 41.07,
+   "pe": null,
+   "pb": 1.67,
+   "roe": -13.25,
+   "roce": -9.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 30.04,
+   "profit_cagr": -34.43,
+   "operating_margin": -161.09,
+   "return_1y": 11.97,
+   "ret_3m": -3.24,
+   "ret_6m": -29.21,
+   "pct_from_high": 49.74,
+   "sector": "Consumer Services",
+   "market_cap_text": "41",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Internet & Catalogue Retail",
+   "ttm_net_profit": -3.15,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "521105",
+   "isin": "INE482O01021",
+   "name": "Olympia Industries Ltd",
+   "market_cap": 19.88,
+   "pe": 8.2,
+   "pb": 0.31,
+   "roe": 3.73,
+   "roce": 11.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.8,
+   "sales_cagr": 17.68,
+   "profit_cagr": 54.83,
+   "operating_margin": 2.16,
+   "return_1y": -15.06,
+   "ret_3m": 17.2,
+   "ret_6m": -7.55,
+   "pct_from_high": 9.56,
+   "sector": "Consumer Services",
+   "market_cap_text": "20",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Internet & Catalogue Retail",
+   "ttm_net_profit": 2.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.47,
+   "pe_stored_vs_ttm_pct": -13.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "538765",
+   "isin": "INE401Q01018",
+   "name": "Jla Infraville Shoppers Ltd",
+   "market_cap": 1.4,
+   "pe": null,
+   "pb": 0.18,
+   "roe": -5.73,
+   "roce": -5.03,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 105.98,
+   "profit_cagr": null,
+   "operating_margin": -61.55,
+   "return_1y": null,
+   "ret_3m": -16.67,
+   "ret_6m": -65.21,
+   "pct_from_high": 73.91,
+   "sector": "Consumer Services",
+   "market_cap_text": "1",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Services",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Retailing",
+   "nse_industry": "Retailing",
+   "basic_industry": "Internet & Catalogue Retail",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "NAUKRI",
+   "name": "Info Edge (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    805.5,
+    819.4,
+    869.0,
+    880.8,
+    903.9
+   ],
+   "operating_profit": [
+    279.9,
+    294.4,
+    333.5,
+    340.9,
+    354.0
+   ],
+   "net_profit": [
+    316.4,
+    271.7,
+    565.8,
+    445.7,
+    479.7
+   ],
+   "other_income": [
+    161.8,
+    187.5,
+    496.0,
+    192.3,
+    428.4
+   ],
+   "total_income": [
+    967.2,
+    1007.0,
+    1365.0,
+    1073.0,
+    1332.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 12.2,
+   "revenue_qoq_pct": 2.6,
+   "net_profit_yoy_pct": 51.6,
+   "op_margin_pct": [
+    34.7,
+    35.9,
+    38.4,
+    38.7,
+    39.2
+   ],
+   "revenue_text": [
+    "805",
+    "819",
+    "869",
+    "881",
+    "904"
+   ],
+   "net_profit_text": [
+    "316",
+    "272",
+    "566",
+    "446",
+    "480"
+   ],
+   "other_income_text": [
+    "162",
+    "188",
+    "496",
+    "192",
+    "428"
+   ],
+   "total_income_text": [
+    "967",
+    "1,007",
+    "1,365",
+    "1,073",
+    "1,332"
+   ],
+   "total_income_yoy_pct": 37.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1589,
+    2346,
+    2536,
+    2850,
+    3285
+   ],
+   "net_profit_yearly": [
+    12760,
+    -107,
+    575,
+    962,
+    1450
+   ],
+   "operating_profit_yearly": [
+    439,
+    568,
+    829,
+    985,
+    1172
+   ],
+   "op_margin_yearly_pct": [
+    27.6,
+    24.2,
+    32.7,
+    34.6,
+    35.7
+   ],
+   "revenue_cagr_4y_pct": 19.9,
+   "ttm_net_profit": 1762.95,
+   "pe_ttm": 45.62
+  },
+  {
+   "symbol": "INDIAMART",
+   "name": "Indiamart Intermesh Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    391.0,
+    401.6,
+    404.3,
+    414.4,
+    428.6
+   ],
+   "operating_profit": [
+    129.7,
+    134.2,
+    132.6,
+    146.5,
+    159.2
+   ],
+   "net_profit": [
+    82.7,
+    188.3,
+    50.2,
+    172.2,
+    90.8
+   ],
+   "other_income": [
+    10.2,
+    135.4,
+    -33.9,
+    106.7,
+    -7.6
+   ],
+   "total_income": [
+    401.2,
+    537.0,
+    370.4,
+    521.1,
+    421.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.6,
+   "revenue_qoq_pct": 3.4,
+   "net_profit_yoy_pct": 9.8,
+   "op_margin_pct": [
+    33.2,
+    33.4,
+    32.8,
+    35.4,
+    37.1
+   ],
+   "revenue_text": [
+    "391",
+    "402",
+    "404",
+    "414",
+    "429"
+   ],
+   "net_profit_text": [
+    "83",
+    "188",
+    "50",
+    "172",
+    "91"
+   ],
+   "other_income_text": [
+    "10",
+    "135",
+    "−34",
+    "107",
+    "−8"
+   ],
+   "total_income_text": [
+    "401",
+    "537",
+    "370",
+    "521",
+    "421"
+   ],
+   "total_income_yoy_pct": 4.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    754,
+    985,
+    1197,
+    1388,
+    1569
+   ],
+   "net_profit_yearly": [
+    298,
+    284,
+    334,
+    551,
+    475
+   ],
+   "operating_profit_yearly": [
+    308,
+    268,
+    331,
+    523,
+    530
+   ],
+   "op_margin_yearly_pct": [
+    40.8,
+    27.2,
+    27.7,
+    37.7,
+    33.8
+   ],
+   "revenue_cagr_4y_pct": 20.1,
+   "ttm_net_profit": 501.5,
+   "pe_ttm": 17.8
+  },
+  {
+   "symbol": "JUSTDIAL",
+   "name": "Just Dial Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    303.1,
+    305.7,
+    307.2,
+    327.5,
+    342.8
+   ],
+   "operating_profit": [
+    87.1,
+    95.2,
+    88.8,
+    87.4,
+    90.7
+   ],
+   "net_profit": [
+    119.4,
+    117.9,
+    100.0,
+    166.2,
+    107.8
+   ],
+   "other_income": [
+    73.3,
+    84.6,
+    48.6,
+    131.5,
+    54.6
+   ],
+   "total_income": [
+    376.4,
+    390.3,
+    355.9,
+    458.9,
+    397.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 13.1,
+   "revenue_qoq_pct": 4.7,
+   "net_profit_yoy_pct": -9.7,
+   "op_margin_pct": [
+    28.7,
+    31.2,
+    28.9,
+    26.7,
+    26.4
+   ],
+   "revenue_text": [
+    "303",
+    "306",
+    "307",
+    "327",
+    "343"
+   ],
+   "net_profit_text": [
+    "119",
+    "118",
+    "100",
+    "166",
+    "108"
+   ],
+   "other_income_text": [
+    "73",
+    "85",
+    "49",
+    "131",
+    "55"
+   ],
+   "total_income_text": [
+    "376",
+    "390",
+    "356",
+    "459",
+    "397"
+   ],
+   "total_income_yoy_pct": 5.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    647,
+    845,
+    1043,
+    1142,
+    1214
+   ],
+   "net_profit_yearly": [
+    71,
+    163,
+    363,
+    584,
+    497
+   ],
+   "operating_profit_yearly": [
+    -2,
+    86,
+    216,
+    335,
+    358
+   ],
+   "op_margin_yearly_pct": [
+    -0.3,
+    10.2,
+    20.8,
+    29.4,
+    29.5
+   ],
+   "revenue_cagr_4y_pct": 17.0,
+   "ttm_net_profit": 491.96,
+   "pe_ttm": 11.75
+  },
+  {
+   "symbol": "CRIZAC",
+   "name": "Crizac Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    162.2,
+    278.6,
+    391.7,
+    201.2,
+    102.7
+   ],
+   "operating_profit": [
+    63.3,
+    66.0,
+    95.2,
+    61.2,
+    35.4
+   ],
+   "net_profit": [
+    48.3,
+    49.9,
+    75.0,
+    47.1,
+    36.2
+   ],
+   "other_income": [
+    7.6,
+    6.8,
+    6.8,
+    7.2,
+    8.5
+   ],
+   "total_income": [
+    169.9,
+    285.5,
+    398.6,
+    208.4,
+    111.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -36.7,
+   "revenue_qoq_pct": -49.0,
+   "net_profit_yoy_pct": -25.1,
+   "op_margin_pct": [
+    39.0,
+    23.7,
+    24.3,
+    30.4,
+    34.5
+   ],
+   "revenue_text": [
+    "162",
+    "279",
+    "392",
+    "201",
+    "103"
+   ],
+   "net_profit_text": [
+    "48",
+    "50",
+    "75",
+    "47",
+    "36"
+   ],
+   "other_income_text": [
+    "8",
+    "7",
+    "7",
+    "7",
+    "9"
+   ],
+   "total_income_text": [
+    "170",
+    "285",
+    "399",
+    "208",
+    "111"
+   ],
+   "total_income_yoy_pct": -34.5,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    885,
+    1042
+   ],
+   "net_profit_yearly": [
+    155,
+    219
+   ],
+   "operating_profit_yearly": [
+    null,
+    286
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    27.4
+   ],
+   "ttm_net_profit": 208.34,
+   "pe_ttm": 11.99
+  },
+  {
+   "symbol": "MATRIMONY",
+   "name": "Matrimonycom Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    114.6,
+    113.2,
+    116.8,
+    130.5,
+    134.8
+   ],
+   "operating_profit": [
+    12.1,
+    12.4,
+    14.4,
+    26.3,
+    30.1
+   ],
+   "net_profit": [
+    7.8,
+    8.3,
+    9.7,
+    19.1,
+    20.7
+   ],
+   "other_income": [
+    6.1,
+    6.1,
+    5.1,
+    6.6,
+    5.9
+   ],
+   "total_income": [
+    120.7,
+    119.4,
+    121.9,
+    137.1,
+    140.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 17.6,
+   "revenue_qoq_pct": 3.3,
+   "net_profit_yoy_pct": 167.1,
+   "op_margin_pct": [
+    10.6,
+    11.0,
+    12.4,
+    20.1,
+    22.4
+   ],
+   "revenue_text": [
+    "115",
+    "113",
+    "117",
+    "131",
+    "135"
+   ],
+   "net_profit_text": [
+    "8",
+    "8",
+    "10",
+    "19",
+    "21"
+   ],
+   "other_income_text": [
+    "6",
+    "6",
+    "5",
+    "7",
+    "6"
+   ],
+   "total_income_text": [
+    "121",
+    "119",
+    "122",
+    "137",
+    "141"
+   ],
+   "total_income_yoy_pct": 16.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    434,
+    456,
+    481,
+    456,
+    460
+   ],
+   "net_profit_yearly": [
+    54,
+    47,
+    50,
+    45,
+    34
+   ],
+   "operating_profit_yearly": [
+    87,
+    67,
+    72,
+    58,
+    52
+   ],
+   "op_margin_yearly_pct": [
+    20.0,
+    14.8,
+    15.0,
+    12.8,
+    11.2
+   ],
+   "revenue_cagr_4y_pct": 1.4,
+   "ttm_net_profit": 57.82,
+   "pe_ttm": 18.31
+  },
+  {
+   "symbol": "TCC",
+   "name": "TCC Concept Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    26.9,
+    46.5,
+    83.9,
+    128.3,
+    133.7
+   ],
+   "operating_profit": [
+    21.2,
+    30.4,
+    27.9,
+    46.3,
+    55.0
+   ],
+   "net_profit": [
+    10.4,
+    13.9,
+    29.2,
+    12.3,
+    23.5
+   ],
+   "other_income": [
+    1.9,
+    1.6,
+    22.1,
+    3.0,
+    2.9
+   ],
+   "total_income": [
+    28.8,
+    48.1,
+    106.0,
+    131.3,
+    136.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 396.4,
+   "revenue_qoq_pct": 4.2,
+   "net_profit_yoy_pct": 125.0,
+   "op_margin_pct": [
+    78.6,
+    65.3,
+    33.3,
+    36.1,
+    41.1
+   ],
+   "revenue_text": [
+    "27",
+    "46",
+    "84",
+    "128",
+    "134"
+   ],
+   "net_profit_text": [
+    "10",
+    "14",
+    "29",
+    "12",
+    "24"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "22",
+    "3",
+    "3"
+   ],
+   "total_income_text": [
+    "29",
+    "48",
+    "106",
+    "131",
+    "137"
+   ],
+   "total_income_yoy_pct": 374.2,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    74,
+    83,
+    179
+   ],
+   "net_profit_yearly": [
+    20,
+    42,
+    63
+   ],
+   "operating_profit_yearly": [
+    30,
+    60,
+    97
+   ],
+   "op_margin_yearly_pct": [
+    40.8,
+    72.4,
+    54.3
+   ],
+   "ttm_net_profit": 78.91,
+   "pe_ttm": 11.29
+  },
+  {
+   "symbol": "524622",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "534623",
+   "name": "Jupiter Infomedia Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.9,
+    -0.1,
+    -0.1,
+    0.4,
+    0.1
+   ],
+   "operating_profit": [
+    -0.7,
+    -0.6,
+    -1.3,
+    -0.7,
+    -3.1
+   ],
+   "net_profit": [
+    -0.4,
+    -0.1,
+    -0.7,
+    -0.2,
+    -2.1
+   ],
+   "other_income": [
+    0.3,
+    0.3,
+    0.4,
+    0.7,
+    0.6
+   ],
+   "total_income": [
+    1.2,
+    0.2,
+    0.4,
+    1.1,
+    0.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -85.2,
+   "revenue_qoq_pct": -67.5,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -80.7,
+    1280.0,
+    1600.0,
+    -162.5,
+    -2423.1
+   ],
+   "revenue_text": [
+    "1",
+    "−0",
+    "−0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−1",
+    "−0",
+    "−2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "1",
+    "0",
+    "0",
+    "1",
+    "1"
+   ],
+   "total_income_yoy_pct": -36.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4,
+    5,
+    5,
+    2,
+    2
+   ],
+   "net_profit_yearly": [
+    0,
+    3,
+    5,
+    3,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    1,
+    0,
+    -2,
+    -3
+   ],
+   "op_margin_yearly_pct": [
+    -10.1,
+    18.7,
+    -4.8,
+    -116.9,
+    -113.4
+   ],
+   "revenue_cagr_4y_pct": -13.9,
+   "ttm_net_profit": -3.15,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "521105",
+   "name": "Olympia Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    97.3,
+    70.2,
+    72.7,
+    99.0,
+    83.5
+   ],
+   "operating_profit": [
+    1.9,
+    1.6,
+    1.7,
+    2.0,
+    1.9
+   ],
+   "net_profit": [
+    0.6,
+    0.4,
+    0.4,
+    0.6,
+    0.6
+   ],
+   "other_income": [
+    0.2,
+    0.2,
+    0.3,
+    0.2,
+    0.2
+   ],
+   "total_income": [
+    97.4,
+    70.4,
+    73.0,
+    99.2,
+    83.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -14.1,
+   "revenue_qoq_pct": -15.7,
+   "net_profit_yoy_pct": 12.5,
+   "op_margin_pct": [
+    1.9,
+    2.3,
+    2.3,
+    2.0,
+    2.2
+   ],
+   "revenue_text": [
+    "97",
+    "70",
+    "73",
+    "99",
+    "84"
+   ],
+   "net_profit_text": [
+    "1",
+    "0",
+    "0",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "97",
+    "70",
+    "73",
+    "99",
+    "84"
+   ],
+   "total_income_yoy_pct": -14.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    326,
+    378,
+    189,
+    282,
+    315
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "operating_profit_yearly": [
+    4,
+    5,
+    6,
+    7,
+    7
+   ],
+   "op_margin_yearly_pct": [
+    1.2,
+    1.4,
+    3.4,
+    2.6,
+    2.2
+   ],
+   "revenue_cagr_4y_pct": -0.9,
+   "ttm_net_profit": 2.1,
+   "pe_ttm": 9.47
+  },
+  {
+   "symbol": "538765",
+   "name": "Jla Infraville Shoppers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY21",
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25"
+   ],
+   "revenue_yearly": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "net_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    0,
+    0,
+    0,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -650.0,
+    -43.5,
+    -900.0,
+    null,
+    -112.5
+   ],
+   "revenue_cagr_4y_pct": 106.0,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "9 listed companies; FinLit covers 1, worth ₹0.83 lakh Cr. Info Edge's revenue rose 12% in Jul–Sep 2026; Naukri billings grew 12.6% and 99acres 21.2%. The median stock trades at 47.8× earnings and is down 6% in a year.",
+     "text": "Companies 9 1 with full data Total market value ₹82,745 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +51.6% 1 companies, on a year earlier Sector Pulse i Bouncing back after a deep fall Industry, latest reading Median P/E i 47.8× Companies with a profit Median 1-year move −5.5% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 12.2%: Naukri grew 12.6% and 99acres sped up to 21.2%, while Shiksha's billings fell 27%.",
+     "text": "Oct Info Edge billings i : ₹822 Cr (+12.8%); recruitment ₹614 Cr (+12.6%); 99acres ₹148 Cr (+21.2%); Jeevansathi +18.4%; Shiksha −27.2%. 28 Oct Info Edge : revenue ₹904 Cr (+12.2%); consolidated profit ₹650 Cr (+87%), lifted by higher other income. Nov Unemployment fell to 4.9% in October from 5.0% in September (5.2% a year earlier). MoSPI"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Online platforms that earn from listings, subscriptions and leads: jobs, property, matchmaking, business directories.",
+     "text": "Info Edge runs Naukri (jobs), 99acres (property), Jeevansathi (matchmaking) and Shiksha (education), and holds stakes in Eternal and PB Fintech. Employers and brokers pay upfront, so billings i lead revenue. IndiaMART connects business buyers and suppliers; Just Dial runs local search; Matrimony.com runs Bharat Matrimony. FinLit keeps those three without a sub-industry. Who does what Company What it does Info Edge (India) Naukri, 99acres, Jeevansathi, Shiksha"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Info Edge is the only company here with FinLit data, so the table below sets out its businesses, with three similar platforms FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Online classifieds Info Edge (India) ₹0.83 lakh Cr +12.2% ₹480 Cr +51.6% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Info Edge by business, and similar platforms Business Billings, Jul–Sep 2026 Change What it shows Reported Recruitment (Naukri) ₹614 Cr +12.6% Hiring demand; about 14–15% underlying, the company says Oct 99acres (property) ₹148 Cr +21.2% Property listings; faster than 16.5% in Apr–Jun Oct Jeevansathi (matchmaking) ₹40 Cr +18.4% Subscriptions Oct Shiksha (education) ₹20.5 Cr −27.2% Search traffic changes Oct IndiaMART InterMESH Revenue +9.6% (FinLit) ₹91 Cr, +9.8% (FinLit) Online business-to-business marketplace; no sub-industry in FinLit FinLit Just Dial Revenue +13.1% (FinLit) ₹108 Cr, −9.7% (FinLit) Local search and listings; no sub-industry in FinLit FinLit Matrimony.com Revenue +17.6% (FinLit) ₹21 Cr, +167.1% (FinLit) Online matchmaking; no sub-industry in FinLit FinLit Sources: Info Edge billings update and results, Oct 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Unemployment fell to 4.9% in October 2026, and Naukri's billings rose 12.6% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Unemployment rate (15+) 4.9% Oct 2026 5.2% a year earlier Services exports $37.5 billion (+6.7%) Oct 2026 IT and services hiring Naukri billings ₹614 Cr (+12.6%) Jul–Sep 2026 Employer spending 99acres billings ₹148 Cr (+21.2%) Jul–Sep 2026 Property market Info Edge billings ₹822 Cr (+12.8%) Jul–Sep 2026 All businesses Sources: MoSPI PLFS , October 2026; RBI , 30 Nov 2026; Info Edge."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Platforms earn subscriptions and listing fees; costs are mostly people and marketing, so growth falls through to profit. Operating margin was 39.2% against 34.7%.",
+     "text": "Billings i . Customers pay upfront; revenue follows over the contract. Operating leverage. Naukri's recruitment business earns an operating margin of about 59%. Investments. Info Edge's stakes in Eternal and PB Fintech add other income and value. Cash. Upfront payments mean these businesses hold cash rather than debt."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an internet platform",
+     "lead": "Read billings growth, operating margin and cash first; reported profit can swing with investment gains.",
+     "text": "Check What it tells you Billings growth i Future revenue Operating margin Leverage Paying customers Reach Other income Investment gains Cash from operations Quality Median P/E here is 47.8×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 8.4% below its high and moved +2.6% in three months.",
+     "text": "Sector Pulse i Bouncing back after a deep fall Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 1 of 1 11 Dec 2026 Median from 52-week high −8.4% Latest price Median 3-month move +2.6% Weekly closes Value-weighted 3 months +2.6% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Does AI help or hurt job platforms? Naukri billings rose 12.6%; Shiksha, which relies on search traffic, fell 27%.",
+     "text": "Supporting Pressuring Unemployment down to 4.9% Shiksha billings −27% 99acres +21.2% AI changing search traffic Services exports +6.7% IT hiring slower than non-IT What would answer it: Naukri billings in Oct–Dec, due in early January."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 12.2% and net profit rose 51.6%. Profit grew at 1 of 1; the median company's sales grew 12.2%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +12.2% ₹904 Cr combined Operating profit +26.5% Margin 39.2% (was 34.7%) Net profit +51.6% ₹480 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Info Edge (India) ₹904 Cr +12.2% +26.5% 39.2% ₹480 Cr +51.6% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit shows Info Edge's Jul–Sep 2026 profit as ₹480 Cr (+52%); the company reported consolidated profit of ₹650 Cr (+87%), lifted by higher other income. This page quotes the company's figures."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Info Edge (India) is the largest at ₹82,745 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Info Edge (India) Naukri, 99acres, Jeevansathi, Shiksha 82,745 47.8× 3.8% +12.2% −5.5% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 25.5% (−4.87 pts in a year) and domestic institutions 26.8% (+5.14 pts); promoters hold 37.2%.",
+     "text": "Foreign institutions 25.5% −4.87 pts in a year Domestic institutions 26.8% +5.14 pts in a year Promoters 37.2% −0.40 pts in a year Company Promoter Change Foreign Change Domestic Change Info Edge (India) 37.19% −0.40 pts 25.46% −4.87 pts 26.81% +5.14 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Labour data, digital rules and the property regulator touch these platforms.",
+     "text": "Rule What it does Source Jobs data Monthly labour force survey. MoSPI Digital rules IT and data protection rules. MeitY Services trade Monthly services exports. RBI Consumer protection Rules for online platforms. Ministry of Commerce"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Weak hiring, search-traffic changes and competition would show first.",
+     "text": "Risk The number that would show it early IT hiring Naukri billings Search and AI changes Traffic Property cycle 99acres Competition Pricing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 9 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Info Edge do in Jul–Sep 2026? Revenue +12.2%; billings +12.8%; Naukri +12.6%, 99acres +21.2%. Why does FinLit show different profit? FinLit shows ₹480 Cr (+52%); Info Edge reported consolidated profit of ₹650 Cr (+87%). This page quotes the company. What are billings? Money customers commit in the quarter; revenue follows over the contract."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "MoSPI : PLFS, October 2026 RBI : services trade, October 2026 Info Edge, billings update and results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "4 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Info Edge. Billings +12.8%. Source: Info Edge. 99acres. Billings +21.2%. Source: Info Edge. Jobs. Unemployment 4.9% in October. Source: MoSPI. Valuation. Median P/E 47.8×; median one-year return −5.5%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +12.2%, operating profit +26.5%, net profit +51.6% on a year earlier, across 1 companies; operating margin 39.2% against 34.7%.",
+     "text": "Revenue ₹904 Cr +12.2% YoY Operating profit ₹354 Cr +26.5% YoY Operating margin 39.2% was 34.7% Net profit ₹480 Cr +51.6% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +2.6% and operating profit +3.8%. FinLit quarterly results data. Figures cover 1 company of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 47.8×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Info Edge (India) 82,745 47.8× 1.83× 29.6× 3.8% 4.8% 0.00 35.7% 24.0% −5.5% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹3,285 Cr of annual revenue. Info Edge (India) sells the most (100%).",
+     "text": "Naukri competes with LinkedIn, Indeed and Foundit; 99acres with MagicBricks and Housing.com; Jeevansathi with Shaadi.com and Bharat Matrimony. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Info Edge (India) 3,285 100.0% 1,450 44.1% 4.8% 24.0% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 12.2%: hiring, property, matchmaking and AI drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Hiring Non-IT and IT Naukri +12.6% Property Listings 99acres +21.2% Matchmaking Subscriptions Jeevansathi +18.4% AI Products and traffic Shiksha −27%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Info Edge puts underlying recruitment growth at about 14–15% in Jul–Sep 2026, after renewal timing.",
+     "text": "Company What management said When Info Edge Recruitment growth of about 14–15% underlying in Jul–Sep, after renewal timing; billings +15% in Apr–Sep. Results call, Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 47.8×, median P/B 1.83×, median EV/EBITDA 29.6×. Lowest P/B: Info Edge (India) (1.83×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Info Edge (India) 47.8× 1.83× 29.6× 0.70% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 25.5% (−4.87 pts in a year) and domestic institutions 26.8% (+5.14 pts); promoters hold 37.2%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Info Edge (India) 37.19% −0.40 pts 25.46% −4.87 pts 26.81% +5.14 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Info Edge (India) holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Info Edge (India) 82,745 100.0% ₹3,285 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +2.6%; over a year −5.5%, against −5.5% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Info Edge (India) +8.3% +2.6% −5.5% −8.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Info Edge (India) ₹82,745 Cr Naukri, 99acres, Jeevansathi, Shiksha Jul–Sep 2026: revenue ₹904 Cr ( +12.2% ), operating profit ₹354 Cr ( +26.5% ), net profit ₹480 Cr ( +51.6% ). P/E 47.8×, ROE 3.8%, debt/equity 0.00, 1 year −5.5% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Weak hiring, search-traffic changes and competition would show first.",
+     "text": "Risk Most exposed Why IT hiring Companies here Naukri billings Search and AI changes Companies here Traffic Property cycle Companies here 99acres Competition Companies here Pricing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Hiring is recovering slowly; property and matchmaking are growing faster.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Recruitment Non-IT hiring IT hiring Naukri billings Property Housing demand Rates 99acres billings Education New formats AI search Shiksha billings Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: November jobs data in mid-December; Oct–Dec billings in early January.",
+     "text": "Mid-Dec 2026 PLFS for November · MoSPI Jobs. Early Jan 2027 Oct–Dec billings · Info Edge Hiring. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Info Edge do in Jul–Sep 2026? Revenue +12.2%; billings +12.8%; Naukri +12.6%, 99acres +21.2%. Why does FinLit show different profit? FinLit shows ₹480 Cr (+52%); Info Edge reported consolidated profit of ₹650 Cr (+87%). This page quotes the company. What are billings? Money customers commit in the quarter; revenue follows over the contract."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Billings Money customers commit in the quarter, including advance payments that are counted as revenue later; Info Edge's leading measure."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 9 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources MoSPI : PLFS, October 2026 RBI : services trade, October 2026 Info Edge, billings update and results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

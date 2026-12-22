@@ -300,6 +300,39 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
     return lines, used
 
 
+# The launch smoke set (25 Dec 2026, ask/smoke.py): with no model, the data rung showed the nearest facts even when none of them is about the
+# measure asked (promoter pledging, a portfolio's beta, valuations against their history), so the reply read as an answer on another subject.
+# The measures members ask for by name; when the question names one and no line shown carries it, the reply says so first, plainly.
+SUBJECTS: Tuple[Tuple[str, re.Pattern], ...] = tuple((label, re.compile(p, re.I)) for label, p in (
+    ("promoter pledging", r"\bpledg\w*"),
+    ("beta", r"\bbetas?\b"),
+    ("correlation", r"\bcorrelat\w*"),
+    ("valuations against their own history", r"\bvaluations?\b[^.?]*\bhistor\w*|\bhistor\w*\b[^.?]*\bvaluations?\b"),
+    ("guidance against results", r"\bguidance\b"),
+    ("expected credit loss stages", r"\bstage [123]\b|\becl\b|\bexpected credit loss\w*"),
+    ("EPS growth", r"\beps\b|\bearnings per share\b"),
+    ("net interest margin", r"\bnims?\b|\bnet interest margins?\b"),
+    ("CASA ratio", r"\bcasa\b"),
+    ("market share", r"\bmarket shares?\b"),
+    ("value of new business margin", r"\bvnb\b|\bvalue of new business\b"),
+    ("solvency ratio", r"\bsolvency\b"),
+    ("realisation per tonne", r"\breali[sz]ations?\b|\bper tonne\b"),
+    ("electric vehicle share", r"\belectric vehicles?\b|\bev share\b|\bev penetration\b"),
+))
+UNHELD = "FinLit's data read for this holds nothing on {what}; the nearest facts it has follow."
+
+
+def unheld(question: str, lines: Sequence[str]) -> Optional[str]:
+    """The line said first when the question names a measure (SUBJECTS) that no line shown carries; None when every measure named is there.
+    Pure: tested."""
+    body = "\n".join(lines)
+    missing = [label for label, rx in SUBJECTS if rx.search(question or "") and not rx.search(body)]
+    if not missing:
+        return None
+    what = missing[0] if len(missing) == 1 else ", ".join(missing[:-1]) + " or " + missing[-1]
+    return UNHELD.format(what=what)
+
+
 def describe_only(lines: List[str]) -> List[str]:
     """Every line passes the same advice check as a written answer (service.reads_like_advice); a line that does not is left out."""
     from .service import reads_like_advice
@@ -326,6 +359,20 @@ def have_text(question: str, named: Sequence[str]) -> Tuple[str, List[Dict[str, 
     return "\n".join(lines), links
 
 
+def industry_doc(question: str) -> Optional[str]:
+    """The address of the one industry's FinLit Learn doc the question names (ownreports' industry words, deep report or not), or None (no
+    industry, or two, or no doc published). Pure: tested."""
+    from . import ownreports
+    from ..learn import tree
+    hit = ownreports.any_industry_of(question)
+    if not hit:
+        return None
+    d = tree.by_id().get(hit[0])
+    if not d or d.get("phase") != 1 or not d.get("slug"):
+        return None
+    return str(d["slug"])
+
+
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
     """Reads made now, without a model, when nothing usable was read yet: the companies named (their cards) and FinLit Learn's pieces on the
     question's words (keywords and FinLit's own vectors; no outside API). Within the time left; a read not done in time is left out."""
@@ -334,8 +381,14 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
     for s in list(dict.fromkeys(x.upper() for x in named if x))[:CARD_READS]:
         jobs.append(("get_company_card", {"symbol": s}, T.run(gw, "get_company_card", {"symbol": s})))
 
+    doc = None if named else industry_doc(question)
+
     async def pieces() -> Dict[str, Any]:
-        got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": PIECES})
+        got = None
+        if doc:      # task #866: a question naming one industry reads that industry's own doc first (the open search ranked other docs first)
+            got = await gw.json("/api/learn/pieces", {"q": question[:200], "id": doc, "limit": PIECES})
+        if not (got or {}).get("pieces"):
+            got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": PIECES})
         return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:PIECES]}}), "error": False}
     if len(question.strip()) >= 2 and hasattr(gw, "json"):
         jobs.append(("search_documents", {"query": question[:200]}, pieces()))
@@ -405,7 +458,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             links = P.page_links(used) if used else []
             if quick:              # only Learn was searched here, never the filings: no "documents" link
                 links = [x for x in links if x.get("to") != "/documents"]
-            return {"rung": "data", "text": "\n".join([intro, ""] + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
+            gap = unheld(question, lines)
+            head = [intro, "", gap, ""] if gap else [intro, ""]
+            return {"rung": "data", "text": "\n".join(head + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     text, links = have_text(question, who)

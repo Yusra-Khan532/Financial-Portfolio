@@ -46,6 +46,16 @@ def house_dates(body: bytes, etag: str) -> Tuple[bytes, str]:
     return fixed, (etag[:-1] + '-d"') if etag.endswith('"') else etag + "-d"
 
 
+def _guarded(section: str, hit: Tuple[bytes, str]) -> Tuple[bytes, str]:
+    """Task #907: a stored financials section with every period that copies an earlier one's figures shown blank, with its reason
+    (normalize/duplicates.py), so a report built before the check is served guarded too; its etag gains "-p" only when something changed. The
+    stored row and its Redis copy are left exactly as they are (the nightly rebuild stores the guarded section itself)."""
+    if section != "financials":
+        return hit
+    from .normalize.duplicates import guard_body
+    return guard_body(bytes(hit[0]), hit[1])
+
+
 log = logging.getLogger("finlit.store")
 MIGRATIONS = Path(__file__).parent / "migrations"
 SEARCH_KEY = "search-index:v4"   # v4 (17 Dec 2026, task #750): NSE's 12 macro sectors and industries from the stored classification; v3 (23 Nov 2026, task #336): the list carries each company's NSE industry (`industries`, `ind`); v2 added `bseId`. A new key makes every server build it at once
@@ -1242,8 +1252,50 @@ class Store:
     PRUNE_STMT_S = 120               # time limit of one prune statement (the pool's default is 10 s, made for page requests)
     PRUNE_BUDGET_S = 20 * 60         # no new batch after this long: the job's limit is 30 minutes; what is left goes the next night
 
+    # for #899 (21 Dec 2026, the coordinator's decision, launch 25 Dec): the run of 20 Dec dropped the reports of 240 companies outside the top set,
+    # among them 206 of ₹100 Cr or more (Bikaji, Dodla, Mrs Bectors, JBM Auto, Protean), whose pages then had scores but no financials. Prune never
+    # drops a company (i) of PRUNE_KEEP_MCAP_CR (₹1,000 Cr) or more, (ii) with results in its feed in the last PRUNE_KEEP_RESULTS_DAYS (30) days, or
+    # (iii) inside the group of a Learn doc with a Full report (a deep report's latest results are read from the stored reports). Kept companies are
+    # counted by reason in the run's status (kept_by_guard).
+    PRUNE_KEEP_MCAP_CR = float(os.getenv("PRUNE_KEEP_MCAP_CR", "1000"))
+    PRUNE_KEEP_RESULTS_DAYS = 30
+
+    async def prune_guard(self, conn: Any, symbols: List[str], timeout: Optional[float] = None, keep_mcap_cr: Optional[float] = None) -> Dict[str, str]:
+        """For #899: of `symbols` (the companies prune would drop), the ones it keeps, with the first reason that holds: "mcap", "results" or
+        "report". Never raises for the report part (logged; the other two still hold)."""
+        if not symbols:
+            return {}
+        mcap = self.PRUNE_KEEP_MCAP_CR if keep_mcap_cr is None else keep_mcap_cr
+        kept: Dict[str, str] = {}
+        rows = await conn.fetch(
+            "SELECT c.symbol FROM unnest($1::text[]) AS c(symbol) "
+            "LEFT JOIN LATERAL (SELECT market_cap FROM scores WHERE symbol = c.symbol AND market_cap IS NOT NULL ORDER BY updated_at DESC LIMIT 1) m ON true "
+            "LEFT JOIN listing_quotes l ON l.symbol = c.symbol "
+            "WHERE greatest(coalesce(m.market_cap, 0), coalesce(l.market_cap, 0)) >= $2", symbols, mcap, timeout=timeout)
+        for r in rows:
+            kept[r["symbol"]] = "mcap"
+        rest = [s for s in symbols if s not in kept]
+        if rest:
+            for r in await conn.fetch("SELECT DISTINCT symbol FROM feed_items WHERE symbol = ANY($1::text[]) AND kind = 'result' "
+                                      "AND item_date >= current_date - $2::int", rest, self.PRUNE_KEEP_RESULTS_DAYS, timeout=timeout):
+                kept.setdefault(r["symbol"], "results")
+        rest = [s for s in symbols if s not in kept]
+        if rest:
+            try:
+                from .learn import groups, nightfacts
+                docs = [groups.of(d) for d in nightfacts.full_report_docs()]
+                cls = {r["symbol"]: dict(r) for r in await conn.fetch(
+                    "SELECT symbol, macro_sector, sector, industry, basic_industry FROM company_classification WHERE symbol = ANY($1::text[])", rest,
+                    timeout=timeout)}
+                for sym in rest:
+                    if any(groups.member(g, cls.get(sym)) for g in docs):
+                        kept.setdefault(sym, "report")
+            except Exception:
+                log.exception("prune guard: the deep reports' companies could not be read; the other reasons still hold")
+        return kept
+
     async def prune(self, keep_top: int, keep_viewed_days: int = 21, price_days: int = 0, feed_days: int = 400,
-                    budget_s: Optional[float] = None) -> Dict[str, Any]:
+                    budget_s: Optional[float] = None, keep_mcap_cr: Optional[float] = None, guard: bool = True) -> Dict[str, Any]:
         """Keep the free database inside its storage limit: drop the stored reports and daily prices of companies outside the top `keep_top` that
         nobody opened in `keep_viewed_days` (they are rebuilt in seconds if someone asks again), daily prices older than `price_days`, old feed rows
         and the ingest log. A company's small score row stays (the screeners list and score every company); only scores of companies that left the
@@ -1286,6 +1338,12 @@ class Store:
                     f"WITH ranked AS ({self.RANKED}) "  # nosec B608 - fixed SQL
                     "SELECT DISTINCT s.symbol FROM snapshots s LEFT JOIN ranked r ON r.symbol = s.symbol "
                     "WHERE (r.rn IS NULL OR r.rn > $1) AND NOT (s.symbol = ANY($2::text[]))", keep_top, recent, timeout=T)]
+                kept = await self.prune_guard(conn, drop, timeout=T, keep_mcap_cr=keep_mcap_cr) if guard else {}     # for #899: never these
+                by: Dict[str, int] = {}
+                for why in kept.values():
+                    by[why] = by.get(why, 0) + 1
+                out["kept_by_guard"] = by
+                drop = [sym for sym in drop if sym not in kept]
                 gone: List[str] = []
                 try:
                     for i in range(0, len(drop), self.PRUNE_CHUNK):
@@ -1363,6 +1421,16 @@ class Store:
     # ------------------------------------------------------------ reads (API)
 
     async def get_section(self, symbol: str, statement: str, section: str) -> Optional[Tuple[bytes, str]]:
+        """A stored section as served. Task #789 (data faults): a financials section passes normalize/sanity.py's guard (a likely unit slip or a
+        revenue below zero shown blank with its reason; a stale newest quarter flagged with its date); the stored row and its Redis copy stay as
+        they are, and the etag changes only when something did."""
+        hit = await self._section_stored(symbol, statement, section)
+        if hit is None or section != "financials":
+            return hit
+        from .normalize.sanity import guard_body
+        return guard_body(bytes(hit[0]), hit[1])
+
+    async def _section_stored(self, symbol: str, statement: str, section: str) -> Optional[Tuple[bytes, str]]:
         key = stock_key(symbol, statement)
         try:
             body, etag = await self.redis.hmget(key, [section, f"{section}:etag"])
@@ -1370,7 +1438,7 @@ class Store:
             log.warning("redis read failed (%s): reading %s from Postgres", type(exc).__name__, _loggable(key))
             body = etag = None
         if body is not None and etag is not None:
-            return house_dates(body, etag.decode())
+            return _guarded(section, house_dates(body, etag.decode()))
         async with self.pool.acquire() as conn:
             row = await conn.fetchrow(
                 "SELECT body, etag FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = $3",
@@ -1388,7 +1456,7 @@ class Store:
                 pass             # the cache is busy or down: the page is served from Postgres all the same
             except Exception:    # never fail a read over the cache, but a fault that is not Redis's must be seen, not swallowed
                 log.exception("cache write-back of %s failed", _loggable(key))
-        return house_dates(body, row["etag"])
+        return _guarded(section, house_dates(body, row["etag"]))
 
     async def get_etag(self, symbol: str, statement: str, section: str) -> Optional[str]:
         try:

@@ -1,0 +1,89 @@
+{
+ "doc_id": "A-I-media-entertainment-publication--printing-publication",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "orientblackswan",
+   "name": "Orient Blackswan Private Limited",
+   "cin": "U22110TG1948PTC003663",
+   "basic_industry": "Printing & Publication",
+   "ownership": [
+    "private"
+   ],
+   "parent": "ADCCII Private Limited (holding company, 85.48% of shares, per its Form MGT-7 for FY26)",
+   "what": "A private book publisher registered in Telangana whose Form MGT-7 filing for FY26 puts 100% of its turnover in publishing activities; its website offers school education and higher education books, and that filing names The Book Point (India) Private Limited as a 77.32% subsidiary.",
+   "aliases": [
+    "Orient Blackswan",
+    "Orient BlackSwan"
+   ],
+   "site": "orientblackswan.com"
+  }
+ ],
+ "figures": [
+  {
+   "company": "orientblackswan",
+   "measure": "turnover",
+   "label": "Turnover as defined in the Companies Act, 2013, standalone: ₹201.77 Cr (Form MGT-7 filing for FY26, page 9; read 21 Dec 2026 20:56 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2017677000,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.orientblackswan.com/assets/shareholderinfo/FormMGT_7-2025-26.pdf",
+   "page": 9,
+   "quote": "i *Turnover 2017677000"
+  },
+  {
+   "company": "orientblackswan",
+   "measure": "net_worth",
+   "label": "Net worth as defined in the Companies Act, 2013, standalone: ₹321.57 Cr (Form MGT-7 filing for FY26, page 9; read 21 Dec 2026 20:56 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3215743000,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.orientblackswan.com/assets/shareholderinfo/FormMGT_7-2025-26.pdf",
+   "page": 9,
+   "quote": "ii * Net worth of the Company 3215743000"
+  },
+  {
+   "company": "orientblackswan",
+   "measure": "turnover",
+   "label": "Turnover as defined in the Companies Act, 2013, standalone: ₹209.25 Cr (Form MGT-7 filing for FY25, page 9; read 21 Dec 2026 20:58 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2092515000,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.orientblackswan.com/assets/shareholderinfo/FormMGT_7-2024-25.pdf",
+   "page": 9,
+   "quote": "i *Turnover 2092515000"
+  },
+  {
+   "company": "orientblackswan",
+   "measure": "net_worth",
+   "label": "Net worth as defined in the Companies Act, 2013, standalone: ₹279.73 Cr (Form MGT-7 filing for FY25, page 9; read 21 Dec 2026 20:58 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2797321000,
+   "unit": "rupees",
+   "source_kind": "mca_master",
+   "link": "https://www.orientblackswan.com/assets/shareholderinfo/FormMGT_7-2024-25.pdf",
+   "page": 9,
+   "quote": "ii * Net worth of the Company 2797321000"
+  },
+  {
+   "company": "orientblackswan",
+   "measure": "publishing_share_of_turnover",
+   "label": "Share of turnover from publishing activities (business activity code 58), per cent (Form MGT-7 filing for FY26, page 3; read 21 Dec 2026 20:56 IST)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 100,
+   "unit": "per cent",
+   "source_kind": "mca_master",
+   "link": "https://www.orientblackswan.com/assets/shareholderinfo/FormMGT_7-2025-26.pdf",
+   "page": 3,
+   "quote": "1 J 58 Publishing activities 100"
+  }
+ ]
+}
