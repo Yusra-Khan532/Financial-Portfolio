@@ -14,3 +14,5 @@
 .stg-warn { color: var(--loss); font-weight: 600; }
 .stg-hist { max-width: 560px; }
 .stg-grow { margin-bottom: 10px; }
+.stg-list { margin: 0 0 10px; padding-left: 18px; font-size: var(--fs-13); }
+.stg-t .stg-res { white-space: normal; min-width: 170px; }

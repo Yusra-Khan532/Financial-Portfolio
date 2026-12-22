@@ -75,6 +75,8 @@ The person who first sees it opens a task on the team workspace: title "Incident
 1. `D backups` lists the dumps with their time (UTC in the name). Choose the newest one made **before** the damage.
 2. Every dump was already read back once when it was made: `backup.sh` keeps a dump only after `pg_restore --list` reads it. `D restore` reads it again before it erases anything.
 3. A dump on the other server: `D offsite status` shows what is there. `D offsite fetch FILE` brings one back; its SHA-256 was compared when it was copied.
+   - A dump in another region, once that is switched on: `D region-copy status` lists what was sent. The server cannot read it back; it is downloaded from the AWS console (`deploy/aws/README.md`, "A backup in another region").
+   - Whether the newest dumps really restore: `D restore-test status`, or Console → Storage, "Are the backups good?" (monthly, once that is switched on).
 4. Write down in the workspace task the chosen file, its time and what will be lost (everything written after that time).
 
 **Restore:** `D restore FILE.dump`. It asks you to type `restore`, takes a safety backup of the current database first, stops the app and jobs, loads the file and starts them again. Then check `/api/health`, `/status` and a few pages. Delete nothing until the site is confirmed right.
@@ -115,8 +117,8 @@ Status: resolved | monitoring.  Seen: <time IST, by what>.  Resolved: <time IST>
 - **No written status message or site banner.** `/status` is automatic (up or down only), and nothing lets the team post "we know, we are fixing it" to members. A small admin-set note on `/status` and a site-wide banner are to build.
 - **No on-call rota, phone alert or second contact.** Alerts go by email to `ALERT_EMAIL_TO` only. Uptime Kuma (optional, its own alert channels) is off by default (docs/MONITORING.md).
 - **Logs are kept only a few days** (3 × 10 MB per container) and on a server in Sydney. CERT-In asks for 180 days within India (CHECKLIST.md section 3, "Logs kept 180 days, in India").
-- **No restore test.** No script restores the newest dump into a scratch database and compares row counts. It is part of launch step L1.
-- **The backups are in one region:** the off-server copy is in the same AWS region (PROGRESS.md, L1).
+- **The restore test is built but not switched on** (`deploy/aws/restore-test.sh`, task #667): it needs `RESTORE_TEST=on` on the server. Until it has passed there once, no live dump has been proved by a full restore.
+- **The backups are in one region:** the off-server copy is in the same AWS region. The upload to another region is built (`deploy/aws/backup-region.sh`, task #667) and waits for the owner's bucket and key (PROGRESS.md, L1).
 - **No "end every member's session" command.** Sessions end per account (password change, `revoke_all`), not for everyone at once.
 - **No grievance officer or DPDP contact page** (CHECKLIST.md section 1), so members have no named place to report a data issue.
 - **CERT-In reporting details** (who files, the form, the contact) are not written down in the repository.

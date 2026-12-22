@@ -125,6 +125,21 @@ offsite() {
   timeout 3000 bash "$DEPLOY_SH" offsite >> "$LOG" 2>&1 || log "the backup copy to the other server did not finish (see above); tried again in an hour"
 }
 offsite
+# One backup a day in another region (deploy/aws/backup-region.sh, launch step L1, task #667): looked at once an hour, and only once BACKUP_S3_BUCKET is set.
+region_copy() {
+  grep -qE '^[[:space:]]*BACKUP_S3_BUCKET=[^[:space:]]' "$FINLIT_HOME/.env.aws" 2>/dev/null || return 0
+  local now last; now="$(date +%s)"; last="$(cat "$STATE/last_region_copy" 2>/dev/null || echo 0)"
+  [ $((now - last)) -ge "$(conf REGION_EVERY_SECONDS 3600)" ] || return 0
+  echo "$now" > "$STATE/last_region_copy"
+  timeout 3000 bash "$DEPLOY_SH" region-copy >> "$LOG" 2>&1 || log "the backup did not reach the other region (see above); tried again in an hour"
+}
+region_copy
+# The monthly restore test (deploy/aws/restore-test.sh, the same task): only while RESTORE_TEST=on, once a month, in the quiet gap; it checks the server first.
+restore_test() {
+  grep -qE '^[[:space:]]*RESTORE_TEST=["'\'']?on["'\'']?[[:space:]]*$' "$FINLIT_HOME/.env.aws" 2>/dev/null || return 0
+  timeout 3600 bash "$DEPLOY_SH" restore-test due >> "$LOG" 2>&1 || log "the restore test did not pass (see above and Console > Storage)"
+}
+restore_test
 [ ! -e "$STATE/auto_paused" ] || exit 0
 GIT_TOKEN_FILE="$FINLIT_HOME/git-token"
 if [ -r "$GIT_TOKEN_FILE" ]; then

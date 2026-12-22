@@ -13,6 +13,7 @@ the same line as the jobs status) and before the disk is full. Reading the page 
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import os
 import re
@@ -81,6 +82,30 @@ def backups(path: str = BACKUPS_DIR) -> Dict[str, Any]:
                 continue
             files.append({"name": n, "bytes": st.st_size, "at": datetime.fromtimestamp(st.st_mtime, timezone.utc).isoformat()})
     return {"available": True, "count": len(files), "bytes": sum(f["bytes"] for f in files), "files": files[::-1]}
+
+
+def _json_lines(path: str) -> List[Dict[str, Any]]:
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = f.read(400_000).splitlines()
+    except (OSError, ValueError):
+        return []
+    out = []
+    for x in lines:
+        try:
+            d = json.loads(x)
+        except ValueError:      # a line cut off by a full disk: the others still count
+            continue
+        if isinstance(d, dict):
+            out.append(d)
+    return out
+
+
+def safety(path: str = BACKUPS_DIR) -> Dict[str, Any]:
+    """Task #667: are the backups any good, and is one far away? `tests`: the restore tests' results, newest first (deploy/aws/restore-test.sh);
+    `region`: the last upload to another region (deploy/aws/backup-region.sh), None before the first one. Both files are written on the server."""
+    region = _json_lines(os.path.join(path, "region-copy.json"))
+    return {"tests": _json_lines(os.path.join(path, "restore-tests.jsonl"))[::-1][:12], "region": region[-1] if region else None}
 
 
 def folder_bytes(path: str, budget_s: float = 3.0) -> Optional[int]:
@@ -246,7 +271,7 @@ async def report(pool) -> Dict[str, Any]:
     return {
         "at": datetime.now(timezone.utc).isoformat(),
         "disk": d, "alertPct": DISK_ALERT_PCT,
-        "parts": parts, "database": db, "backups": b, "folders": folders,
+        "parts": parts, "database": db, "backups": b, "backupSafety": safety(), "folders": folders,
         "history": [{"day": r["day"].isoformat(), "diskUsed": r["disk_used"], "diskTotal": r["disk_total"], "dbBytes": r["db_bytes"], "backupsBytes": r["backups_bytes"]} for r in hist],
         "growth": growth(hist, used, d["total"] if d else None),
     }

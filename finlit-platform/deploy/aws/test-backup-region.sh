@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# The copy of a backup in another region (deploy/aws/backup-region.sh and s3_put.py), checked against a small stand-in for S3 on this machine that works
+# out the checksum of what it receives, keeps versions and refuses everything but adding an object. No docker, no AWS.
+# Run: bash deploy/aws/test-backup-region.sh
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+T="$(mktemp -d)"; fail=0
+ok() { if [ "$2" = "$3" ]; then echo "PASS $1"; else echo "FAIL $1: expected [$3], got [$2]"; fail=1; fi; }
+mkdir -p "$T/local" "$T/state" "$T/bucket"
+cat > "$T/s3.py" <<'PY'
+import base64, hashlib, http.server, os, sys
+root, mode = sys.argv[1], sys.argv[1] + "/mode"
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def say(self, code, body=b"", **h):
+        self.send_response(code)
+        for k, v in h.items(): self.send_header(k.replace("_", "-"), v)
+        self.send_header("Content-Length", str(len(body))); self.end_headers(); self.wfile.write(body)
+    def refuse(self):
+        open(root + "/refused", "a").write(self.command + "\n"); self.say(403, b"<Error><Code>AccessDenied</Code></Error>")
+    do_GET = do_HEAD = do_DELETE = do_POST = refuse
+    def do_PUT(self):
+        how = open(mode).read().strip() if os.path.exists(mode) else ""
+        body = self.rfile.read(int(self.headers["Content-Length"]))
+        if how == "denied": return self.say(403, b"<Error><Code>AccessDenied</Code></Error>")
+        if how == "cut": self.close_connection = True; return self.connection.close()
+        got = base64.b64encode(hashlib.sha256(body).digest()).decode()
+        a = self.headers["Authorization"]
+        if "host;if-none-match;x-amz-checksum-sha256;x-amz-content-sha256;x-amz-date" not in a or "/ap-south-1/s3/aws4_request" not in a: return self.say(403, b"<Error><Code>SignatureDoesNotMatch</Code></Error>")
+        if got != self.headers["x-amz-checksum-sha256"]: return self.say(400, b"<Error><Code>BadDigest</Code></Error>")
+        f = root + "/bucket/" + self.path.split("/", 2)[2].replace("/", "__")
+        if self.headers["If-None-Match"] == "*" and os.path.exists(f): return self.say(412, b"<Error><Code>PreconditionFailed</Code></Error>")
+        open(f, "wb").write(body); open(root + "/class", "w").write(self.headers["x-amz-storage-class"] + " " + self.headers["x-amz-server-side-encryption"])
+        self.say(200, b"", x_amz_checksum_sha256="AAAA" if how == "wrong-answer" else got, x_amz_version_id="v1")
+s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H); open(root + "/port", "w").write(str(s.server_port)); s.serve_forever()
+PY
+python3 "$T/s3.py" "$T" & SRV=$!; trap 'kill $SRV 2>/dev/null; rm -rf "$T"' EXIT
+for _ in $(seq 50); do [ -s "$T/port" ] && break; sleep 0.1; done
+run() { env REGION_TEST=1 FINLIT_HOME="$T" ENV_FILE="$T/env" REGION_LOCAL_DIR="$T/local" BACKUP_S3_ENDPOINT="http://127.0.0.1:$(cat "$T/port")" REGION_NOW="2026-12-22 21:00:00 UTC" "$@" bash "$HERE/backup-region.sh" copy >> "$T/log" 2>&1; }
+there() { ls -1 "$T/bucket" | tr '\n' ' ' | sed 's/ $//'; }
+for n in 2026-12-21_203001 2026-12-22_111500 2026-12-22_203002; do head -c 700000 /dev/urandom > "$T/local/finlit-$n.dump"; done
+: > "$T/local/.tmp-2026-12-22_210000.dump"                                 # a dump still being written
+before="$(cd "$T/local" && sha256sum finlit-*)"
+
+# 1. not set up, or only half: nothing happens
+: > "$T/env"; run; ok "without settings nothing happens" "$? $(there)" "0 "
+printf 'BACKUP_S3_BUCKET=example-bucket\nBACKUP_S3_REGION=ap-south-1\n' > "$T/env"; run; ok "without the key nothing happens" "$? $(there)" "0 "
+SECRET_TEXT="example-secret-never-printed"
+printf 'BACKUP_S3_KEY_ID="EXAMPLEKEYID"\nBACKUP_S3_SECRET=%s\n' "$SECRET_TEXT" >> "$T/env"
+# 2. wrong settings are refused before anything is sent
+run BACKUP_S3_REGION=ap-southeast-2; ok "the server's own region is refused" "$? $(there)" "1 "
+run BACKUP_S3_BUCKET='x;rm -rf /'; ok "a bucket name with shell characters is refused" "$? $(there)" "1 "
+# 3. S3 cannot take it: nothing is noted, so it is tried again
+for how in denied cut wrong-answer; do echo $how > "$T/mode"; run; ok "S3 $how: an error, and nothing is noted as sent" "$? $(cat "$T/state/region-sent" 2>/dev/null | wc -l | tr -d ' ')" "1 0"; done
+ok "the console is told that it did not arrive" "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["ok"])' "$T/local/region-copy.json")" "False"
+rm -f "$T/mode" "$T/bucket"/*
+# 4. the nightly dump goes, once, whole
+run; ok "the newest nightly dump is sent, not a deploy's and not one still being written" "$? $(there)" "0 db__finlit-2026-12-22_203002.dump"
+ok "byte for byte" "$(sha256sum < "$T/bucket/db__finlit-2026-12-22_203002.dump")" "$(sha256sum < "$T/local/finlit-2026-12-22_203002.dump")"
+ok "in the cheaper class, encrypted at rest" "$(cat "$T/class")" "STANDARD_IA AES256"
+ok "the console is told that it arrived" "$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d["ok"], d["dump"], d["region"])' "$T/local/region-copy.json")" "True finlit-2026-12-22_203002.dump ap-south-1"
+n="$(grep -c sending "$T/log")"; run; ok "the next hour sends nothing again" "$? $(grep -c sending "$T/log")" "0 $n"
+# 5. the answer of an upload was lost: S3 refuses a second object of that name, and it counts as there
+: > "$T/state/region-sent"; run; ok "an object that is there already is never overwritten and counts as sent" "$? $(wc -l < "$T/state/region-sent" | tr -d ' ')" "0 1"
+# 6. no nightly dump for 30 hours: the newest of any hour goes
+rm -f "$T/local"/finlit-*_2030*; run REGION_NOW="2026-12-24 09:00:00 UTC"; ok "without a fresh nightly dump the newest one goes" "$? $(there)" "0 db__finlit-2026-12-22_111500.dump db__finlit-2026-12-22_203002.dump"
+# 7. a damaged read: the checksum here and the bytes sent differ
+printf 'x%.0s' $(seq 1000) > "$T/x"; BACKUP_S3_KEY_ID=k BACKUP_S3_SECRET=s BACKUP_S3_ENDPOINT="http://127.0.0.1:$(cat "$T/port")" python3 "$HERE/s3_put.py" --bucket example-bucket --region ap-south-1 --key db/bad --size 1000 --sha256 "$(printf y | sha256sum | cut -d' ' -f1)" < "$T/x" > "$T/bad"; rc=$?
+ok "bytes that differ from the checksum are refused by S3" "$rc $(cat "$T/bad") $(there | grep -c bad)" "1 S3 answered 400 BadDigest 0"
+# 8. never
+ok "it never asks S3 to list, read or delete" "$([ -e "$T/refused" ] && cat "$T/refused")" ""
+ok "it never changes or removes a dump here" "$(cd "$T/local" && sha256sum finlit-2026-12-22_111500.dump)" "$(printf '%s\n' "$before" | grep 111500)"
+ok "the secret is never printed or kept" "$(grep -rlF "$SECRET_TEXT" "$T/log" "$T/state" "$T/local" 2>/dev/null | wc -l | tr -d ' ')" "0"
+ok "no command in either file can delete there" "$(grep -cE 'DELETE|delete-object|"POST"' "$HERE/s3_put.py" "$HERE/backup-region.sh" | cut -d: -f2 | paste -sd+ | bc)" "0"
+[ "$fail" = 0 ] || { echo "--- log"; cat "$T/log"; }
+exit $fail

@@ -4,6 +4,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { adminStorage, type StorageReport } from "../../lib/account";
 import { ApiError } from "../../lib/api";
+import { capFirst } from "../../lib/dots";
 import { dateFormat } from "../../lib/format";
 import "../../styles/storage-admin.css";
 
@@ -29,6 +30,33 @@ export function Growth({ g, alertPct }: { g: StorageReport["growth"]; alertPct: 
       <div><b>{g.daysToAlert == null ? (g.steady ? "Not growing" : "—") : g.daysToAlert === 0 ? "Reached" : `${g.daysToAlert.toLocaleString("en-IN")} days`}</b><span>until the {alertPct}% alert line, at this rate</span></div>
       <div><b>{g.daysToFull == null ? (g.steady ? "Not growing" : "—") : `${g.daysToFull.toLocaleString("en-IN")} days`}</b><span>until the disk is full, at this rate</span></div>
     </div>
+  );
+}
+
+/** Task #667: is the newest backup good (the monthly restore test), and is one in another region? Both run on the server; this only shows their results. */
+export function BackupSafety({ s }: { s: NonNullable<StorageReport["backupSafety"]> }) {
+  const last = s.tests.find((t) => t.ok !== null), n = (v?: number) => (v ?? 0).toLocaleString("en-IN");
+  const problems = [...(last?.errors ?? []), ...(last?.differs ?? []).map((d) => `${d.table}: ${n(d.restored)} rows in the backup, about ${n(d.live)} in the live database`)];
+  return (
+    <section className="card acct-c stg">
+      <h2>Are the backups good?</h2>
+      <p className="muted">Once a month the newest backup is loaded into a scratch database of its own on the server, one table at a time, and every row is counted. The live database is not touched.</p>
+      <h3>Restore test</h3>
+      {!last ? <p className="muted stg-note">No test has run yet. It is switched on by the server's owner (RESTORE_TEST).</p> : <>
+        <p className={"stg-note" + (last.ok ? "" : " stg-warn")} role={last.ok ? undefined : "alert"}><b>{last.ok ? "Passed" : "Failed"}</b> on {when(last.at)}: {last.why}.</p>
+        {last.tables != null && <div className="hstat">
+          <div><b>{n(last.tables)}</b><span>tables loaded</span></div><div><b>{n(last.rows)}</b><span>rows counted</span></div>
+          <div><b>{Math.max(1, Math.round((last.seconds ?? 0) / 60))} min</b><span>it took</span></div>
+          <div><b>{n(last.peakDiskMb)} MB</b><span>disk it used at most (memory {n(last.peakMemoryMb)} MB)</span></div></div>}
+        {problems.length > 0 && <><p className="muted">{last.ok ? "Smaller than in the live database; look whether that is expected:" : "What was found:"}</p><ul className="stg-list">{problems.map((p) => <li key={p}>{p}</li>)}</ul></>}
+      </>}
+      {s.tests.length > 0 && <div className="tw"><table className="qtt stg-t"><thead><tr><th>When</th><th className="stg-res">Result</th><th>Backup</th></tr></thead>
+        <tbody>{s.tests.map((t) => <tr key={t.at}><td>{when(t.at)}</td><td className="stg-res">{t.ok ? "Passed" : t.ok === false ? `Failed: ${t.why}` : capFirst(t.why)}</td><td className="mono">{t.dump ?? "—"}</td></tr>)}</tbody></table></div>}
+      <h3>A copy in another region</h3>
+      {!s.region ? <p className="muted stg-note">None yet: the upload is off until the bucket's settings are on the server.</p>
+        : s.region.ok ? <p className="stg-note"><b>{s.region.dump}</b> ({bytes(s.region.bytes)}) reached {s.region.region} on {when(s.region.at)}; its checksum was confirmed there. {n(s.region.sent)} sent so far.</p>
+          : <p className="stg-note stg-warn" role="alert"><b>{s.region.dump}</b> did not reach {s.region.region} on {when(s.region.at)}: {s.region.why}. It is tried again every hour.</p>}
+    </section>
   );
 }
 
@@ -98,6 +126,7 @@ export function StorageAdmin() {
         <div className="tw"><table className="qtt stg-t"><thead><tr><th>File</th><th>Taken</th><th className="n">Size</th></tr></thead>
           <tbody>{r.backups.files.map((f) => <tr key={f.name}><td className="mono">{f.name}</td><td>{when(f.at)}</td><td className="n">{bytes(f.bytes)}</td></tr>)}</tbody></table></div>
       </section>}
+      {r.backups.available && r.backupSafety && <BackupSafety s={r.backupSafety} />}
     </>
   );
 }

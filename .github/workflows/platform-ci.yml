@@ -149,6 +149,12 @@ jobs:
       - name: Off-server backup checks (backup-offsite.sh)
         if: matrix.shard == 0
         run: bash ../deploy/aws/test-backup-offsite.sh
+      - name: Backup in another region checks (backup-region.sh, task #667)
+        if: matrix.shard == 0
+        run: bash ../deploy/aws/test-backup-region.sh
+      - name: Restore test checks (restore-test.sh, task #667)
+        if: matrix.shard == 0
+        run: bash ../deploy/aws/test-restore-test.sh
       - name: Zero-downtime handover decisions (deploy.sh handoff_app)
         if: matrix.shard == 0
         run: bash ../deploy/aws/test-handoff.sh
@@ -173,6 +179,8 @@ jobs:
       # Task #706: the app host's pages go to finlitventures.com with a 301; /api, /mcp, /.well-known and an open tab's files stay. Real Caddy, seconds.
       - name: app.finlitventures.com redirect rule through a real Caddy
         run: REQUIRE_CADDY=1 bash finlit-platform/deploy/aws/test-app-host.sh
+      - name: The restore test for real, a good dump, a cut-off one and one without a table's rows (task #667)
+        run: REAL=1 RT_REAL_IMAGE=mirror.gcr.io/timescale/timescaledb:2.17.2-pg16 bash finlit-platform/deploy/aws/test-restore-test.sh
 
   backend:
     needs: backend-shard

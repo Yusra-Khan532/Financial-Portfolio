@@ -1,7 +1,15 @@
 """Console > Storage (finlit/storage.py): the disk, the database by table, the backups, the daily readings and the growth worked out from them."""
+import base64
+import hashlib
+import importlib.util
+import io
+import json
 import os
+import threading
 import time
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 
 import pytest
 
@@ -40,6 +48,71 @@ def test_backups_are_listed_newest_first_and_a_missing_folder_says_why(tmp_path)
         (tmp_path / name).write_bytes(b"x" * size)
     b = st.backups(str(tmp_path))
     assert b["available"] and b["count"] == 2 and b["bytes"] == 800 and [f["name"] for f in b["files"]] == ["finlit-2026-11-25_203000.dump", "finlit-2026-11-24_203000.dump"]
+
+
+def test_backup_safety_reads_the_restore_tests_newest_first_and_the_last_upload(tmp_path):
+    """Task #667: the two result files the server's scripts keep beside the dumps; none yet, or a damaged line, never breaks the page."""
+    assert st.safety(str(tmp_path)) == {"tests": [], "region": None}
+    tests = [{"at": f"2026-{m:02d}-22T16:20:00Z", "ok": m != 3, "why": "x"} for m in range(1, 13)] + [{"at": "2027-01-22T16:25:00Z", "ok": None, "why": "not run"}]
+    (tmp_path / "restore-tests.jsonl").write_text("\n".join(json.dumps(t) for t in tests) + '\n{"at": "cut o')
+    (tmp_path / "region-copy.json").write_text(json.dumps({"ok": True, "at": "2026-12-22T21:10:00Z", "dump": "finlit-2026-12-22_203002.dump", "bytes": 5, "region": "ap-south-1", "sent": 1}))
+    s = st.safety(str(tmp_path))
+    assert len(s["tests"]) == 12 and s["tests"][0]["ok"] is None and s["tests"][1]["at"].startswith("2026-12") and s["region"]["region"] == "ap-south-1"
+    assert [f["name"] for f in st.backups(str(tmp_path))["files"]] == []      # the result files are not listed as backups
+
+
+def _s3_put():
+    p = Path(__file__).resolve().parents[2] / "deploy/aws/s3_put.py"
+    if not p.exists():
+        pytest.skip("deploy/ is not beside the backend here")
+    spec = importlib.util.spec_from_file_location("s3_put", p)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_the_upload_signs_as_aws_does():
+    """The PUT example AWS publishes for Signature Version 4 on S3, with AWS's own example key (not a real one)."""
+    m = _s3_put()
+    got = m.sign("PUT", "examplebucket.s3.amazonaws.com", "/test%24file.text", "us-east-1",
+                 {"date": "Fri, 24 May 2013 00:00:00 GMT", "x-amz-date": "20130524T000000Z", "x-amz-storage-class": "REDUCED_REDUNDANCY",
+                  "x-amz-content-sha256": hashlib.sha256(b"Welcome to Amazon S3.").hexdigest()},
+                 hashlib.sha256(b"Welcome to Amazon S3.").hexdigest(), "AKIA" + "IOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG" + "/bPxRfiCYEXAMPLEKEY", datetime(2013, 5, 24))
+    assert got.endswith("Signature=98ad721746da40c64f1a55b78f14c238d841ea1380cd77a1b5971af0ece108bd")
+
+
+@pytest.mark.parametrize("status,echo,rc,says", [(200, True, 0, "SHA-256 confirmed"), (200, False, 1, "did not confirm"), (412, False, 3, "already"), (403, False, 1, "403 AccessDenied")])
+def test_the_upload_counts_only_with_s3s_own_checksum_and_says_why_it_was_refused(status, echo, rc, says):
+    m, data = _s3_put(), os.urandom(3_000_000)
+    seen = {}
+
+    class S3(BaseHTTPRequestHandler):
+        def do_PUT(self):
+            seen.update({k.lower(): v for k, v in self.headers.items()})
+            body = b"<Error><Code>AccessDenied</Code></Error>" if status == 403 else b""
+            if status == 200:
+                want = base64.b64encode(hashlib.sha256(self.rfile.read(int(self.headers["Content-Length"]))).digest()).decode()
+            else:
+                self.rfile.read(int(self.headers["Content-Length"]))
+            self.send_response(status)
+            if echo:
+                self.send_header("x-amz-checksum-sha256", want)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), S3)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        got = m.put(io.BytesIO(data), "example-bucket", "ap-south-1", "db/x.dump", len(data), hashlib.sha256(data).hexdigest(), "k", "topsecret", mbps=900, endpoint=f"http://127.0.0.1:{srv.server_port}")
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    assert got[0] == rc and says in got[1] and "topsecret" not in got[1]
+    assert seen["if-none-match"] == "*" and seen["x-amz-storage-class"] == "STANDARD_IA" and "topsecret" not in str(seen)
 
 
 def test_folder_bytes_counts_files_and_a_missing_folder_is_none(tmp_path):

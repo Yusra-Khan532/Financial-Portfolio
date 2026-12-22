@@ -10,6 +10,8 @@
 #   bash .../deploy.sh restore FILE.dump                                   replace the database with a backup (asks first; file name as listed by "backups")
 #   bash .../deploy.sh backups                                             list the backups
 #   bash .../deploy.sh backup-newest                                       the name of the newest backup (auto-deploy.sh reads it)
+#   bash .../deploy.sh region-copy [status]                                send the newest nightly backup to the bucket in another region (backup-region.sh)
+#   bash .../deploy.sh restore-test [status|now]                           is the newest backup good? it is loaded into a scratch database (restore-test.sh)
 #   bash .../deploy.sh offsite [status|fetch FILE]                         copy the backups to the other server and keep only the newest 2 here (backup-offsite.sh)
 #   bash .../deploy.sh compose ARGS...                                     any docker compose command for this stack, e.g. compose ps
 #
@@ -717,11 +719,13 @@ main() {
     backups)  cmd_backups ;;
     backup-newest) cmd_backup_newest ;;
     offsite)  shift; need_stack; bash "$PROJ/deploy/aws/backup-offsite.sh" "$@" ;;
+    region-copy)  shift; need_stack; bash "$PROJ/deploy/aws/backup-region.sh" "$@" ;;
+    restore-test) shift; need_stack; bash "$PROJ/deploy/aws/restore-test.sh" "${1:-status}" ;;   # takes the deploy lock itself, for a test only
     clean)    cmd_clean ;;
     restore)  shift; cmd_restore "$@" ;;
     compose)  shift; need_stack; dc "$@" ;;
-    -h|--help|help) sed -n '2,21p' "$0" ;;
-    *) die "unknown command '$1'. Use: deploy | jobs [force] | rollback | status | logs [service] | restart [service] | backup | backups | backup-newest | clean | offsite [status|fetch FILE] | restore FILE | compose ARGS" ;;
+    -h|--help|help) sed -n '2,23p' "$0" ;;
+    *) die "unknown command '$1'. Use: deploy | jobs [force] | rollback | status | logs [service] | restart [service] | backup | backups | backup-newest | clean | offsite [status|fetch FILE] | region-copy [status] | restore-test [status|now] | restore FILE | compose ARGS" ;;
   esac
 }
 { main "$@"; exit $?; }

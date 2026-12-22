@@ -74,6 +74,30 @@ describe("Console > Storage", () => {
     REPORT = { ...base(), backups: { available: false, why: "The backups folder is not visible to the app (/backups); it is mounted read-only from the next deploy on." } }; open();
     expect(await screen.findByText(/Database backups: The backups folder is not visible/)).toBeTruthy();
   });
+  it("says whether the newest backup is good and whether one is in another region (task #667)", async () => {
+    REPORT = { ...base(), backupSafety: { tests: [], region: null } }; open();
+    await screen.findByRole("heading", { name: "Are the backups good?" });
+    expect(document.body.textContent).toMatch(/No test has run yet/); expect(document.body.textContent).toMatch(/the upload is off until/);
+    cleanup();
+    const good = { at: "2026-12-26T16:21:00Z", ok: true, why: "every table of the dump was loaded and counted", dump: "finlit-2026-12-25_203002.dump", tables: 798, rows: 8_423_614, seconds: 847,
+      peakDiskMb: 5384, peakMemoryMb: 69, errors: [], differs: [{ table: "public.feed_items", restored: 1200, live: 2400 }] };
+    REPORT = { ...base(), backupSafety: { tests: [{ at: "2027-01-26T16:25:00Z", ok: null, why: "not run this evening: too little free memory" }, good],
+      region: { ok: true, at: "2026-12-25T21:10:00Z", dump: "finlit-2026-12-25_203002.dump", bytes: 2.5 * GB, region: "ap-south-1", sent: 3 } } }; open();
+    await screen.findByRole("heading", { name: "Restore test" });
+    expect(document.body.textContent).toMatch(/Passed on .*: every table of the dump was loaded and counted\./);
+    expect(document.body.textContent).toMatch(/84,23,614rows counted/); expect(document.body.textContent).toMatch(/14 minit took/);
+    expect(document.body.textContent).toMatch(/public\.feed_items: 1,200 rows in the backup, about 2,400 in the live database/);
+    expect(document.body.textContent).toMatch(/Not run this evening: too little free memory/);
+    expect(document.body.textContent).toMatch(/reached ap-south-1 on .*checksum was confirmed there\. 3 sent so far/);
+    expect(screen.queryByRole("alert")).toBeNull();
+    cleanup();
+    REPORT = { ...base(), backupSafety: { tests: [{ ...good, ok: false, why: "2 problems", differs: [], errors: ["public.things: no rows came back"] }],
+      region: { ok: false, at: "2026-12-25T21:10:00Z", dump: "finlit-2026-12-25_203002.dump", bytes: GB, region: "ap-south-1", why: "S3 answered 403 AccessDenied" } } }; open();
+    await screen.findByRole("heading", { name: "Restore test" });
+    const alerts = screen.getAllByRole("alert").map((e) => e.textContent);
+    expect(alerts[0]).toMatch(/^Failed on .*: 2 problems\./); expect(alerts[1]).toMatch(/did not reach ap-south-1 .*403 AccessDenied\. It is tried again every hour/);
+    expect(document.body.textContent).toMatch(/public\.things: no rows came back/);
+  });
   it("formats sizes", () => {
     expect(bytes(40 * GB)).toBe("40.0 GB"); expect(bytes(2.5 * GB)).toBe("2.50 GB"); expect(bytes(600 * MB)).toBe("600 MB"); expect(bytes(5 * MB)).toBe("5.0 MB"); expect(bytes(null)).toBe("—");
   });

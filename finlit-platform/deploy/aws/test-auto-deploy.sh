@@ -93,6 +93,15 @@ reset; rm -f "$FINLIT_HOME/state/last_offsite"; bash "$A" pause >/dev/null 2>&1;
 ok "...also while deploys are paused" "offsite" "$(calls)"
 rm -f "$FINLIT_HOME/.env.aws" "$FINLIT_HOME/state/last_offsite"
 reset; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1;   ok "without BACKUP_REMOTE nothing is copied" "" "$(calls)"
+# the copy in another region (backup-region.sh) and the monthly restore test (restore-test.sh), task #667: each off until its setting is there
+reset; printf 'BACKUP_S3_BUCKET=\nRESTORE_TEST=off\n' > "$FINLIT_HOME/.env.aws"
+DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1;          ok "no bucket and RESTORE_TEST=off: neither runs" "" "$(calls)"
+reset; echo 'BACKUP_S3_BUCKET=example-bucket' > "$FINLIT_HOME/.env.aws"
+DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1;          ok "a bucket is set: the backup goes to the other region" "region-copy" "$(calls)"
+reset; DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1;   ok "...looked at once an hour" "" "$(calls)"
+reset; echo 'RESTORE_TEST=on' > "$FINLIT_HOME/.env.aws"
+DISK_PCT_CMD="echo 40" bash "$A" >/dev/null 2>&1;          ok "RESTORE_TEST=on: the restore test is asked whether it is due" "restore-test" "$(calls)"
+rm -f "$FINLIT_HOME/.env.aws" "$FINLIT_HOME/state/last_region_copy"
 # 8. a website deploy never waits for a job (founder, 14 Nov 2026): the jobs container moves separately (deploy.sh jobs), and a move that has to wait for a
 #    long job is asked again at every check, also when nothing new was committed or GitHub cannot be reached; force moves it at once
 printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
