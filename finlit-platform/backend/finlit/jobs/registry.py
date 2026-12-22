@@ -667,7 +667,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         Job("ingest", ("ingest-all", "--hours", "20", *limit, "--parallel", parallel, "--max-minutes", f"{max(10.0, ingest_cap - 15):g}"), cls="bulk", priority=20, max_runtime_min=ingest_cap, weight_mb=200,
             windows=night_morning, sla=Sla("hours", 26), resumable=True, boot=True, owns=("daily_prices",), prerequisites=("ingest-flagship",),
             what="load or reload every company's statements (resumable; one run is capped so other bulk jobs get their turn)"),
-        Job("score", ("score-all", "--max-minutes", "70"), cls="bulk", priority=30, max_runtime_min=90, weight_mb=300, windows=night_morning, sla=Sla("hours", 26), resumable=True,
+        # weight_mb 260 (was 300): measured weight with margin (for #899, 22 Dec 2026, the coordinator: declared weights over 1.5x the measured p95
+        # starved jobs behind the memory gate): p95 198 MB over 13 runs x 1.3; a heavier run raises it again by itself
+        Job("score", ("score-all", "--max-minutes", "70"), cls="bulk", priority=30, max_runtime_min=90, weight_mb=260, windows=night_morning, sla=Sla("hours", 26), resumable=True,
             boot=True, prerequisites=("ingest",), owns=("scores",), what="The retired overall score of every listed company (kept running, not shown, task #283)"),
         Job("prism", ("precompute-prism", "--max-minutes", "55", "--limit", "800"), cls="bulk", priority=40, max_runtime_min=60, weight_mb=250 * prism_workers,
             # 1 Dec 2026 (owner): at most one start every 2 hours, day and night (was every 10-30 minutes while the probe said work was waiting): each start
@@ -860,15 +862,17 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "every hour 16:00 to 02:00 IST and at 08:00 (/api/jobs/filing-feed)"),
         # FinLit AI plan F3 (local modes): each kept document's article from its own sentences by rules, no outside model, compared with the
         # model's article of the same document; database and regular expressions only; at most 40 documents a run in market hours
+        # weight_mb 150 (was 200): measured weight with margin (for #899, 22 Dec 2026): p95 109 MB over 4 runs x 1.3; a heavier run raises it again by itself
         Job("doc-articles-local", ("write-local-articles", "--max-minutes", "15", "--limit", "400"), cls="light", priority=63, max_runtime_min=25,
-            weight_mb=200, stall_min=15, interval_min=60, sla=Sla("none"), resumable=True, catchup=True, max_attempts=5, probe="doc-articles-local",
+            weight_mb=150, stall_min=15, interval_min=60, sla=Sla("none"), resumable=True, catchup=True, max_attempts=5, probe="doc-articles-local",
             min_gap_min=30,
             what="Filing articles without an outside model (docs/finlit-ai/PLAN.md F3): each kept document's article written from its own "
                  "sentences by section cues and checked like the model's (quote on its page, figures printed there), compared with the model's "
                  "article of the same document; FinLit AI reads it only where no model article exists"),
         # task #793 (FinLit AI plan C5): a line for every filing, by rules alone (no model); database and regular expressions only, every 15
         # minutes so a new filing has its line within the hour; in market hours at most filing_lines.MARKET_LIMIT lines a run
-        Job("filing-lines", ("filing-lines", "--max-minutes", "6"), cls="light", priority=56, max_runtime_min=12, weight_mb=150, stall_min=10,
+        # weight_mb 120 (was 150): measured weight with margin (for #899, 22 Dec 2026): p95 85 MB over 3 runs x 1.3; a heavier run raises it again by itself
+        Job("filing-lines", ("filing-lines", "--max-minutes", "6"), cls="light", priority=56, max_runtime_min=12, weight_mb=120, stall_min=10,
             interval_min=15, sla=Sla("hours", 2), resumable=True, catchup=True, max_attempts=5, probe="filing-lines", min_gap_min=10,
             what="A line for every filing (task #793, docs/finlit-ai/PLAN.md C5): each exchange announcement FinLit stores gets its kind and a "
                  "one-line summary made by rules from its own category, subject and opening text (no model; every figure in a line printed in the "
