@@ -5,6 +5,10 @@ on:
     paths: ["finlit-platform/frontend/**", ".github/workflows/platform-frontend.yml"]
   pull_request:
     paths: ["finlit-platform/frontend/**"]
+  # merge_group (prepared 22 Dec 2026, not in use until the owner turns on a merge queue for main): the queue tests each group on main plus the
+  # groups ahead of it. Every job runs in full for a group (no pull request in the event: the draft guard is true, path filters do not apply to
+  # merge_group, and the CodeQL scope script analyses every non-pull-request event), so each required check always reports.
+  merge_group:
 
 permissions:
   contents: read

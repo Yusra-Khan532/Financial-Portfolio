@@ -6,6 +6,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # merge_group (prepared 22 Dec 2026, not in use until the owner turns on a merge queue for main): the queue tests each group on main plus the
+  # groups ahead of it. Every job runs in full for a group (no pull request in the event: the draft guard is true, path filters do not apply to
+  # merge_group, and the CodeQL scope script analyses every non-pull-request event), so each required check always reports.
+  merge_group:
 
 
 # A PR's older run is cancelled when a newer commit is pushed to it, so the shared runners are not kept busy on outdated work.
