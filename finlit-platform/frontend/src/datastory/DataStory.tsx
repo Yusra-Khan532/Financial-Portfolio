@@ -3,7 +3,7 @@
 // crawler page (backend seo.render_data_story), all from GET /api/data-stories/<slug>. Styles: styles/data-story.css (every class starts dst-).
 import { Link, useParams } from "react-router";
 import { useDocTitle } from "../lib/title";
-import { NOT_CLASSIFIED, STORIES_LINE, num, pct, storyDay, useStories, useStory, type SectorRow } from "./api";
+import { NOT_CLASSIFIED, STORIES_HOW, STORIES_LINE, STORIES_OPENING, num, pct, storyDay, useStories, useStory, type SectorRow } from "./api";
 import "../styles/data-story.css";
 
 function Bar({ share }: { share: number | null }) {
@@ -107,7 +107,7 @@ export function DataStoriesPage() {
       <div className="card dst-art">
         <span className="dst-kicker">Research</span>
         <h1 className="ui-title dst-h1">FinLit data stories</h1>
-        <p className="dst-lede">{STORIES_LINE} They describe; they never advise.</p>
+        <p className="dst-lede">{STORIES_OPENING}</p>
         {q.isLoading ? <div className="skeleton" style={{ height: 120 }} />
           : q.isError ? <p className="dst-note">The list could not be loaded. Please try again shortly.</p>
           : !rows.length ? <p className="dst-note">No data story is published yet.</p>
@@ -116,6 +116,10 @@ export function DataStoriesPage() {
               <span className="dst-kicker">{r.monthText}</span><b>{r.title}</b><span>{r.dek}</span>
               {r.readOn && <small>Figures read on {storyDay(r.readOn)}</small>}
             </Link></li>))}</ul>}
+        <section aria-labelledby="dst-how-h">
+          <h2 id="dst-how-h">How a story is made</h2>
+          {STORIES_HOW.map((x) => <p key={x}>{x}</p>)}
+        </section>
         <p className="dst-disc">Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.</p>
       </div>
     </div>

@@ -15,6 +15,7 @@ import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Dict, Optional
+from urllib.parse import quote
 
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
@@ -179,6 +180,10 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         """Task #662 (search pipeline S2): one value of a page type, looked up the way its page looks it up. A value its page does not know is a 404; None when
         the data is not at hand in this process (the plain app is served, as before)."""
         app = request.app
+        if head == "funds/house":               # task #921: a fund house and its funds, from the list held for an hour
+            from . import fundhouses
+            house = (await fundhouses.held(app)).get(value)
+            return seo.render_fund_house(base, house) if house else seo.not_found(base)
         if head == "etfs":
             from . import etf
             cache = await etf._load(app)
@@ -194,6 +199,12 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             t = (await etf._ters(app, cache.get("rows") or list(by.values()))).get(row.get("isin")) or {}
             return seo.render_etf(base, {**row, "category_label": etf.CATEGORIES.get(row.get("category") or "", {}).get("label"), "ter": t.get("value"),
                                          "ter_date": t.get("asOf"), "ter_why": None if t.get("value") is not None else t.get("unavailable")})
+        if head == "ipo/year":                  # task #921: a year of IPOs, from the copy of the records the IPO pages read
+            from . import ipoyears
+            years = await ipoyears.held(app)
+            if years is None:
+                return None
+            return seo.render_ipo_year(base, value, years) if value in years else seo.not_found(base)
         if head == "ipo":
             from . import ipoapi
             hit, rec = seo.recall(f"ipo:{value}")        # a number with no IPO, kept ten minutes, so a made-up address is not looked up again and again
@@ -256,13 +267,17 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         """An address whose page depends on stored data (seo.is_known is None, or the company directory), looked up the way its page looks it up."""
         if p == "companies":
             return seo.render_directory(base, None, await directory(request))
-        if p.startswith("funds/"):
+        if p.startswith("funds/") and p.count("/") == 1:
             code = int(p.split("/", 1)[1])
             hit, row = seo.recall(f"mf:{code}")
             if not hit:
                 row = await fund_row(request.app.state.store.pool, code)
                 seo.remember(f"mf:{code}", row, 3600.0)  # type: ignore[arg-type]
-            return seo.render_fund(base, code, row) if row else seo.not_found(base)  # type: ignore[arg-type]
+            if not row:
+                return seo.not_found(base)
+            from . import fundhouses        # task #921 (PR D): the link up to its fund house
+            house = None if row.get("etf") else await fundhouses.house_of(request.app, row["amc"])  # type: ignore[attr-defined]
+            return seo.render_fund(base, code, {**row, "house": house})  # type: ignore[dict-item]
         if p.startswith("companies/"):
             return seo.render_directory(base, p.split("/", 1)[1], await directory(request))
         if p.startswith("stocks/"):
@@ -304,7 +319,10 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             tries = 2 if bot else 1
             for attempt in range(1, tries + 1):
                 try:
-                    return await lookup(request, base, p)
+                    found = await lookup(request, base, p)
+                    if found is None and bot:       # task #917: the data is not at hand just now: a crawler comes back, it is never given an empty page
+                        request.state.seo_busy = True
+                    return found
                 except TRANSIENT_DB_ERRORS:
                     if attempt < tries:
                         log.info("seo lookup busy for %s; trying once more", p)
@@ -316,9 +334,12 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                     return None
                 except Exception:
                     log.warning("seo lookup failed for %s", p, exc_info=True)
+                    if bot:                         # task #917: a failed lookup says "come back", whatever failed
+                        request.state.seo_busy = True
                     return None
         if p in seo.PUBLIC:
-            return seo.render_static(base, p)
+            from . import seo_lists
+            return seo.render_static(base, p, await seo_lists.of(request.app, p))     # task #921: a hub's own list, linked
         if seo.is_private(p):
             return seo.render_private(base, p)
         return seo.render_generic(base, p)
@@ -364,12 +385,24 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 stories = await datastory.read_days(request.app.state.store)
             except Exception:   # nosec B110 - no data story table yet: the sitemap just leaves them out
                 stories = None
+            try:                # task #921: the fund houses' pages and the years of IPOs, from the lists those pages read
+                from . import fundhouses
+                houses = tuple(await fundhouses.held(request.app))
+            except Exception:
+                log.warning("sitemap: the fund houses are not at hand and left out", exc_info=True)
+                houses = ()
+            try:
+                from . import ipoyears
+                years = tuple(y for y in await ipoyears.held(request.app) or {} if y)
+            except Exception:
+                log.warning("sitemap: the years of IPOs are not at hand and left out", exc_info=True)
+                years = ()
             from .learn.site import sitemap_paths
             from . import content_dates
             base = base_of(request)
             files = seo.sitemap_set(base, seo.sitemap_rows(base, [(r["symbol"], r["changed"] or r["results"]) for r in rows], datetime.now(timezone.utc).date(),
                                     tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos, stories,
-                                    content_dates.dated(content_dates.build_day(str(root)))))
+                                    content_dates.dated(content_dates.build_day(str(root))), houses, years))
             try:
                 await redis.set(seo.SITEMAP_KEY, json.dumps(files), ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time
@@ -391,7 +424,11 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
     async def page(request: Request, path: str) -> Response:
         """A page of the app: the shell with this address's head and crawler text in it (the plain shell when a lookup failed; for a crawler whose
         lookup found the database busy twice, a 503 that asks it to come back, task #708)."""
-        r = await rendered(request, path)
+        one = seo.one_address(path)         # task #917: this page's one address, when it was asked for another way (/stocks/tcs/, //stocks//TCS)
+        r = await rendered(request, path if one is None else one)
+        if one is not None and r is not None and r.status == 200:       # one 301, with the query; a page that does not exist is a 404 here, not after a move
+            q = request.url.query
+            return RedirectResponse("/" + quote(one, safe="/&") + (f"?{q}" if q else ""), status_code=301, headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
         if r is not None and r.location:   # task #542 (item 14): an ETF's fund address opens its one page, /etfs/<symbol>, the query string kept
             q = request.url.query
             return RedirectResponse(r.location + ((("&" if "?" in r.location else "?") + q) if q else ""), status_code=301, headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
@@ -430,7 +467,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return JSONResponse({"status": "not_found"}, status_code=404, headers={"Cache-Control": "no-store"})
         if path.endswith(".map"):           # source maps are never served, even if a build leaves one behind: they carry the unminified code (task #79)
             return Response("not found", status_code=404, media_type="text/plain", headers={"Cache-Control": "no-store"})
-        moved = seo.redirect_for(path, request.url.query)
+        moved = seo.redirect_for(seo.one_address(path) or path, request.url.query)      # task #917: /IPO/All/ too goes to its last address at once
         if moved is not None:               # an address that moved for good (seo.REDIRECTS, task #283): a 301, the query string dropped (kept for seo.KEEP_QUERY, task #329)
             return RedirectResponse(moved, status_code=301, headers={"Cache-Control": "public, max-age=86400", **SITE_HEADERS})
         target = (root / path).resolve()

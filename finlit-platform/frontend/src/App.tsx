@@ -61,6 +61,7 @@ const WatchlistPage = lazy(() => import("./pages/Watchlist").then((m) => ({ defa
 const SectorPagesRoute = lazy(() => import("./sectorPages/SectorPages").then((m) => ({ default: m.SectorPagesRoute })));   // task #753: Sector Pulse and Sector Rotation, one frame
 const LearnSectorRotationPage = lazy(() => import("./pages/LearnSectorRotation").then((m) => ({ default: m.LearnSectorRotationPage })));
 const SectorIndustryPage = lazy(() => import("./pages/SectorIndustry").then((m) => ({ default: m.SectorIndustryPage })));
+const LearningPathsPage = lazy(() => import("./learnpaths/LearningPaths").then((m) => ({ default: m.LearningPathsPage })));   // task #786: learning paths
 const FnoAcademyPage = lazy(() => import("./pages/FnoAcademy").then((m) => ({ default: m.FnoAcademyPage })));   // Learn > F&O Academy
 const LearnHubPage = lazy(() => import("./learn/LearnHub").then((m) => ({ default: m.LearnHubPage })));   // task #640: FinLit Learn hub
 const LearnDocPage = lazy(() => import("./learn/LearnDoc").then((m) => ({ default: m.LearnDocPage })));   // task #640: sector, industry and economy docs
@@ -129,6 +130,8 @@ const FundListPage = lazy(() => import("./pages/Funds").then((m) => ({ default: 
 const FundDetailPage = lazy(() => import("./mf/report/FundReport").then((m) => ({ default: m.FundReportPage })));   // task #546: the MF report pack
 const FundSimilarPage = lazy(() => import("./pages/FundSimilar").then((m) => ({ default: m.FundSimilarPage })));   // task #473
 const FundComparePage = lazy(() => import("./pages/Funds").then((m) => ({ default: m.FundComparePage })));
+const IpoYearPage = lazy(() => import("./pages/IpoYear").then((m) => ({ default: m.IpoYearPage })));   // task #921 part C
+const FundHousePage = lazy(() => import("./pages/FundHouse").then((m) => ({ default: m.FundHousePage })));   // task #921
 const FundInsightsPage = lazy(() => import("./pages/FundInsights").then((m) => ({ default: m.FundInsightsPage })));
 const SipPulsePage = lazy(() => import("./sippulse/SipPulse").then((m) => ({ default: m.SipPulsePage })));   // task #550
 const Admin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.Admin })));
@@ -195,6 +198,7 @@ export default function App() {
             <Route path="funds/insights" element={<FundInsightsPage />} />
             <Route path="sip-pulse" element={<SipPulsePage />} />
             <Route path="funds/:id" element={<FundDetailPage />} />
+            <Route path="funds/house/:slug" element={<FundHousePage />} />{/* task #921: a fund house and its funds */}
             <Route path="funds/:id/similar" element={<FundSimilarPage />} />
             <Route path="watchlist" element={<WatchlistPage />} />
             <Route path="dcf-calculator" element={<DcfPage />} />
@@ -226,6 +230,7 @@ export default function App() {
             <Route path="ipo" element={<IpoPage />} />
             <Route path="ipo/all" element={<IpoAllRedirect />} />
             <Route path="deals" element={<DealsRedirect />} />
+            <Route path="ipo/year/:year" element={<IpoYearPage />} />{/* task #921: a year of IPOs */}
             <Route path="ipo/:id" element={<IpoReportPage />} />
             <Route path="status" element={<StatusPage />} />
             <Route path="concalls" element={<ConcallMonitorPage />} />
@@ -238,6 +243,8 @@ export default function App() {
             <Route path="learn/sector-signals" element={<LearnSectorSignalsPage />} />
             <Route path="learn/fno-academy" element={<FnoAcademyPage />} />   {/* Learn > F&O Academy (docs/TRADING-LAB.md "F&O Academy") */}
             <Route path="learn/fno-academy/:slug" element={<FnoAcademyPage />} />
+            <Route path="learn/paths" element={<LearningPathsPage />} />   {/* task #786: five ordered paths through the glossary (seo.render_paths_hub) */}
+            <Route path="learn/paths/:slug" element={<LearningPathsPage />} />
             <Route path="learn" element={<LearnHubPage />} />   {/* task #640: FinLit Learn docs (learn/) */}
             <Route path="learn/sectors" element={<Navigate to="/learn" replace />} />{/* task #640: a family has no page of its own (seo.REDIRECTS) */}
             <Route path="learn/economy" element={<Navigate to="/learn" replace />} />

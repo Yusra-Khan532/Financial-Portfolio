@@ -7,7 +7,7 @@ import { PageHeader } from "../components/PageHeader";
 import { DealsSinceListing } from "../components/ipo/DealsSinceListing";
 import { BookBars, DemandBars, Financials, GmpLine, Reservation } from "../components/ipo/ReportCharts";
 import { MINUS, nf } from "../lib/format";
-import { STATUS_LABEL, useIpoRecord, type IpoRecord } from "../lib/ipoHistory";
+import { STATUS_LABEL, useIpoRecord, yearOf, type IpoRecord } from "../lib/ipoHistory";
 import { useDocTitle } from "../lib/title";
 import { crore, dateIn, pct, rupees, times, tone, windowOf } from "./IpoHistory";
 import "../styles/ipo-report.css";
@@ -75,6 +75,8 @@ const STEPS: [keyof NonNullable<IpoRecord["detail"]>["timetable"], string][] = [
  *  else the list of every IPO, which is where this link always went. */
 export function backTo(state: unknown): { to: string; label: string } {
   const f = (state as { from?: unknown } | null)?.from;
+  const year = typeof f === "string" ? /^\/ipo\/year\/(\d{4})$/.exec(f)?.[1] : undefined;
+  if (year) return { to: `/ipo/year/${year}`, label: `IPO list ${year}` };       // task #921: opened from a year's list
   const to = typeof f === "string" && /^\/ipo(\?|$)/.test(f) ? f : "/ipo?view=all";
   return { to, label: new URLSearchParams(to.split("?")[1] ?? "").get("view") === "all" ? "IPO: Every IPO since 2020" : "IPO: Open and upcoming" };
 }
@@ -88,12 +90,13 @@ export function IpoReportPage() {
   if (isError || !r) return <div className="wrap ir"><div className="card ir-none"><b>This IPO is not in our records.</b><p><Link to="/ipo?view=all">See every IPO since 2020</Link></p></div></div>;
   const d = r.detail, i = d?.issue, today = new Date().toISOString().slice(0, 10);
   const docs = d ? ([["Draft red herring prospectus (DRHP)", d.documents.drhp], ["Red herring prospectus (RHP)", d.documents.rhp], ["Prospectus", d.documents.prospectus], ["Anchor investor list", d.documents.anchorList]] as const).filter(([, u]) => !!u) : [];
+  const year = yearOf(r);        // task #921 (PR D): the list of its year, as in the server's breadcrumb
   const steps = d ? STEPS.filter(([k]) => d.timetable[k]).map(([k, l]) => ({ k, l, at: d.timetable[k] as string })) : [];
   const words = inWords(r);
   const meta = [r.board === "sme" ? "SME" : "Mainboard", ...(r.exchanges.length ? [r.exchanges.join(", ")] : []), r.sector, r.symbol].filter(Boolean).map(afterDot).join(" · ");
   return (
     <div className="wrap ir">
-      <PageHeader plan="free" title={`${r.name} IPO`} back={<Link to={back.to}>← {back.label}</Link>}
+      <PageHeader plan="free" title={`${r.name} IPO`} back={<><Link to={back.to}>← {back.label}</Link>{year && back.to !== `/ipo/year/${year}` && <> · <Link to={`/ipo/year/${year}`}>IPO list {year}</Link></>}</>}
         description={<><span className={"ir-st " + r.status}>{STATUS_LABEL[r.status]}</span> {meta}</>}
         actions={r.companyPage && r.nse ? <Link className="ir-cta" to={`/stocks/${encodeURIComponent(r.nse)}`}>Company page →</Link> : undefined} />
 

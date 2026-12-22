@@ -491,3 +491,8 @@
 .ipd button.ipd-lnk.ipd-mt4 { display: inline-flex; align-items: center; min-height: 40px; margin-block: -6px -10px; }
 .ipd .ipd-foot__k:has(.ipd-fi) { display: flex; align-items: center; }
 .ipd .ipd-fi { display: inline-flex; text-transform: none; letter-spacing: 0; }
+
+/* Task #921 (PR C): the years of IPOs, below the questions: the list comes in last, so it moves nothing above it */
+.ipd .ipd-yearbox { margin-top: 20px; }
+.ipd .ipd-years { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.ipd .ipd-years > li { padding: 6px 0; font-size: var(--fs-14); color: var(--ipd-tx2); }
