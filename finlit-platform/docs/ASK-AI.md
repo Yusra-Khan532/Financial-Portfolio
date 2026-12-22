@@ -336,6 +336,11 @@ An answer gave HDFC Bank's profit without saying it was standalone, and without 
   - `figcheck.profit_basis`: a profit figure on a line naming no basis is followed by the basis of the results read it is found in
     ("₹195.1 billion (standalone)"), `otherBasis`'s when found only there. A figure found in no read with a basis (a call's words alone) is left as
     written: its basis is not known, never guessed.
+  - `figcheck.both_bases` (point 5 c: both bases when the company files both): when an answer gives a profit figure on one basis, the results
+    read it is found in holds the other basis's figure for the same period (`otherBasis`), and the answer names that basis nowhere, one line under
+    the figure gives it from the read: "- Consolidated net profit, Sep 2026: ₹20,403 Cr (FinLit's results)". Once an answer; nothing worked out.
+    One place decides the basis line (`figcheck.basis_line`): with both bases read, this line, always on; with one basis read and the switch on,
+    the one-basis line (`say_basis`, #2088) for what the inline label could not close.
   - Tests: `backend/tests/test_ask_scale_slip_867.py`.
 
 ## Question memory (task #349, PR 2, 23 Nov 2026)
