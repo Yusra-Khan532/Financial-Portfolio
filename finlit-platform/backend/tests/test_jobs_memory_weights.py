@@ -156,8 +156,9 @@ async def test_a_job_bigger_than_the_container_ever_has_free_runs_alone_and_is_n
     # quick is due again every minute and has the better priority, but the job waiting to run alone is looked at first: it is never starved.
     sup.runner.of("quick").finish(0)
     sup.resources.free_mb = 450                                               # something outside our jobs still holds 150 MB
-    for _ in range(int(ALONE_SETTLE_S // 61)):
+    for i in range(int(ALONE_SETTLE_S // 61)):
         clock.advance(seconds=61)
+        sup.resources.free_mb = 450 + (40 if i % 2 else 0)                    # and the free memory still moves, so it is not steady (task #881)
         await sup.step()
         assert sup.runner.started == ["quick", "other"], sup.runner.started
     states = await sup.state.load_all()
@@ -192,6 +193,31 @@ async def test_a_job_that_always_runs_alone_starts_at_once_when_the_container_is
 
 
 @pytest.mark.asyncio
+async def test_a_light_job_that_runs_alone_starts_at_once_when_the_free_memory_is_back_at_its_idle_most():
+    """18 Dec 2026: the gate counts the server's free memory, so the jobs container had about 120 MB free with nothing running and even quotes
+    (190 MB) ran alone, each after ten idle minutes, restarted by every move of the jobs container. With nothing running and the free memory already
+    near the most it has been, waiting cannot free more: it starts at once."""
+    sup, clock = make([light("quotes", 4, weight_mb=190, interval_min=1)], free=115)
+    sup.resources.capacity_mb = lambda: 800
+    sup._idle_free.append((NOON.timestamp() - 600, 120))
+    await sup.step()
+    assert sup.runner.started == ["quotes"]                                   # 115 free, within ALONE_NEAR_MB of 120: no ten idle minutes
+
+
+@pytest.mark.asyncio
+async def test_a_job_that_runs_alone_still_waits_while_memory_may_come_back():
+    """Far below the most it has had free with nothing running, the job that runs alone still gives the memory ALONE_SETTLE_S to come back."""
+    sup, clock = make([light("quotes", 4, weight_mb=190, interval_min=1)], free=40)
+    sup.resources.capacity_mb = lambda: 800
+    sup._idle_free.append((NOON.timestamp() - 600, 150))
+    await sup.step()
+    assert sup.runner.started == [] and "starts in" in (await sup.state.load_all())["quotes"].state_reason
+    clock.advance(seconds=ALONE_SETTLE_S + 61)
+    await sup.step()
+    assert sup.runner.started == ["quotes"]                                   # never skipped: it starts after the settle
+
+
+@pytest.mark.asyncio
 async def test_a_job_that_fits_when_the_container_is_idle_still_just_waits_for_memory():
     """Only a job bigger than the idle container runs alone; one that fits once the others finish waits for memory as before."""
     sup, clock = make([bulk("big", 10, weight_mb=450)], free=300)
@@ -210,7 +236,9 @@ def test_no_registry_job_is_disabled_by_its_declared_weight_in_the_800_mb_jobs_c
 def test_the_declared_weights_carry_the_measured_peaks():
     jobs = {j.name: j for j in build_jobs({})}
     assert jobs["lab-rsi"].weight_mb >= 287 * 1.1                            # measured 287 MB on 11 Dec 2026 (was 90)
-    assert jobs["world-cluster"].weight_mb >= 438                             # 308 MB + the 130 MB headline model (was 250)
+    # was >= 438 (308 MB + the 130 MB headline model, the 11 Dec estimate); for #881 (21 Dec 2026) the gate's own measurement over its last 20 runs
+    # is a p95 peak of 297 MB for the whole process, the model included (cluster.run loads it at the start of every run: embed.model())
+    assert jobs["world-cluster"].weight_mb >= 297 * 1.1
 
 
 # ------------------------------------------------------------------------------------------------ the status shows the weights (real Postgres and Redis)
@@ -235,7 +263,7 @@ async def test_status_rows_show_the_effective_weight_and_its_source(store):  # n
     job = {j["name"]: j for j in body["jobs"]}
     wc = job["world-cluster"]
     assert (wc["weightSource"], wc["measuredPeakMb"], wc["measuredRuns"], wc["weightMb"]) == ("measured", 520, 2, 580)   # the failed run's 9999 is not counted
-    assert wc["declaredWeightMb"] == 450
+    assert wc["declaredWeightMb"] == 330                                          # registry.py (450 until 21 Dec, for #881)
     assert job["results"]["weightSource"] == "declared" and job["results"]["weightMb"] == job["results"]["declaredWeightMb"]
     assert body["memoryGate"]["by"] == "status" and body["memoryGate"]["percentile"] == 0.95
     # once the supervisor publishes, the status shows exactly what its gate uses
@@ -247,3 +275,43 @@ async def test_status_rows_show_the_effective_weight_and_its_source(store):  # n
     assert wc["weightMb"] == 800 and wc["weightCapped"] is True and body["memoryGate"]["by"] == "supervisor" and body["memoryGate"]["capMb"] == 800
     await store.redis.delete(WEIGHTS_KEY)
     await clean(store)
+
+
+async def test_a_run_alone_job_starts_once_nothing_runs_and_the_free_memory_is_steady():
+    # task #881 (20 Dec 2026): on the 2 GB server the free memory swings with the website's own use, far below the most ever seen free, so every
+    # run-alone job waited the whole ten minutes with nothing running: 58 jobs waiting, 19 late, 17 overdue. With nothing of ours running for
+    # ALONE_STEADY_S and the readings within ALONE_STEADY_MB, waiting cannot free more: it starts then.
+    from finlit.jobs.supervisor import ALONE_STEADY_MB, ALONE_STEADY_S
+    big = light("big", 10, weight_mb=300)
+    sup, clock = make([big], free=120)
+    sup._idle_free = [(clock.now().timestamp() - 3600, 192)]                    # the most seen free in the window: 192 MB
+    sup._last_busy = clock.now().timestamp()                                    # a job of ours has just finished
+    await sup.step()
+    assert sup.runner.started == [] and "starts in" in (await sup.state.load_all())["big"].state_reason
+    for _ in range(2):
+        clock.advance(seconds=61)
+        sup.resources.free_mb = 120 + ALONE_STEADY_MB // 2                      # moves, but by less than ALONE_STEADY_MB
+        await sup.step()
+    assert sup.runner.started == []                                             # not yet ALONE_STEADY_S since the last job of ours ran
+    clock.advance(seconds=61)                                                   # the next tick: 183 s since the last job of ours ran
+    assert clock.now().timestamp() - sup._last_busy >= ALONE_STEADY_S
+    await sup.step()
+    assert sup.runner.started == ["big"]                                        # steady for ALONE_STEADY_S: it starts, minutes before ALONE_SETTLE_S
+
+
+async def test_the_run_alone_wait_goes_on_while_the_free_memory_still_moves_or_a_job_of_ours_ran():
+    from finlit.jobs.supervisor import ALONE_STEADY_MB, ALONE_STEADY_S
+    big = light("big", 10, weight_mb=300)
+    sup, clock = make([big], free=100)
+    sup._idle_free = [(clock.now().timestamp() - 3600, 192)]
+    sup._last_busy = clock.now().timestamp()
+    for i in range(5):                                                          # 5 minutes, the memory coming back by more than ALONE_STEADY_MB
+        clock.advance(seconds=61)
+        sup.resources.free_mb = 100 + (ALONE_STEADY_MB + 10) * (i % 2)
+        await sup.step()
+    assert sup.runner.started == []
+    assert not sup._memory_steady(clock.now())
+    sup.resources.free_mb = 100
+    sup._last_busy = clock.now().timestamp()                                    # a job of ours ran just now: the steady time starts again
+    clock.advance(seconds=int(ALONE_STEADY_S) - 1)
+    assert not sup._memory_steady(clock.now())

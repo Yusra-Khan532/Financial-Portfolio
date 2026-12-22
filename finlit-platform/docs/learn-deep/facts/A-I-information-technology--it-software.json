@@ -3,9 +3,18 @@
  "industry": "IT - Software",
  "path": null,
  "as_of": "2026-12-17",
- "fetched_at": "2026-12-17T22:27:36+00:00",
+ "fetched_at": "2026-12-18T05:14:16+00:00",
  "source": "https://finlitventures.com",
- "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises.",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this industry: use its words.",
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
  "aggregate": {
   "companies": 162,
   "companies_100cr_plus": 92,
@@ -23,8 +32,325 @@
   "median_return_1y": -24.8,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 22.0,
+  "with_pe_ttm": 34,
   "rose_1y": 24,
   "fell_1y": 57,
+  "with_return_1y": 81,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 84,
+  "pe_stored_differs": [
+   {
+    "symbol": "TCS",
+    "pe_stored": 17.99,
+    "pe_ttm": 17.49,
+    "differs_pct": 2.9
+   },
+   {
+    "symbol": "INFY",
+    "pe_stored": 14.86,
+    "pe_ttm": 14.46,
+    "differs_pct": 2.8
+   },
+   {
+    "symbol": "WIPRO",
+    "pe_stored": 14.51,
+    "pe_ttm": 14.11,
+    "differs_pct": 2.8
+   },
+   {
+    "symbol": "LTM",
+    "pe_stored": 24.51,
+    "pe_ttm": 23.81,
+    "differs_pct": 2.9
+   },
+   {
+    "symbol": "COFORGE",
+    "pe_stored": 44.51,
+    "pe_ttm": 50.76,
+    "differs_pct": -12.3
+   },
+   {
+    "symbol": "OFSS",
+    "pe_stored": 23.21,
+    "pe_ttm": 22.62,
+    "differs_pct": 2.6
+   },
+   {
+    "symbol": "MPHASIS",
+    "pe_stored": 24.0,
+    "pe_ttm": 23.03,
+    "differs_pct": 4.2
+   },
+   {
+    "symbol": "526433",
+    "pe_stored": 142.13,
+    "pe_ttm": 110.84,
+    "differs_pct": 28.2
+   },
+   {
+    "symbol": "TANLA",
+    "pe_stored": 15.39,
+    "pe_ttm": 14.07,
+    "differs_pct": 9.4
+   },
+   {
+    "symbol": "BSOFT",
+    "pe_stored": 13.12,
+    "pe_ttm": 12.27,
+    "differs_pct": 6.9
+   },
+   {
+    "symbol": "INTELLECT",
+    "pe_stored": 20.9,
+    "pe_ttm": 20.06,
+    "differs_pct": 4.2
+   },
+   {
+    "symbol": "SONATSOFTW",
+    "pe_stored": 13.77,
+    "pe_ttm": 13.12,
+    "differs_pct": 5.0
+   },
+   {
+    "symbol": "NEWGEN",
+    "pe_stored": 18.54,
+    "pe_ttm": 17.6,
+    "differs_pct": 5.3
+   },
+   {
+    "symbol": "MAPMYINDIA",
+    "pe_stored": 25.53,
+    "pe_ttm": 28.54,
+    "differs_pct": -10.5
+   },
+   {
+    "symbol": "CAPILLARY",
+    "pe_stored": 61.29,
+    "pe_ttm": 59.75,
+    "differs_pct": 2.6
+   },
+   {
+    "symbol": "AURIONPRO",
+    "pe_stored": 16.9,
+    "pe_ttm": 16.38,
+    "differs_pct": 3.2
+   },
+   {
+    "symbol": "NUCLEUS",
+    "pe_stored": 16.42,
+    "pe_ttm": 16.05,
+    "differs_pct": 2.3
+   },
+   {
+    "symbol": "SUBEXLTD",
+    "pe_stored": 26.51,
+    "pe_ttm": 29.44,
+    "differs_pct": -10.0
+   }
+  ],
+  "split": {
+   "by": "NSE's basic industry (company_classification, as /api/taxonomy/companies gives it)",
+   "total": 162,
+   "rows": [
+    {
+     "label": "Computers - Software & Consulting",
+     "companies": 105,
+     "value_cr": 2662942,
+     "value_text": "26,62,942",
+     "share_of_value_pct": 95.9,
+     "median_pe_ttm": 20.9,
+     "with_pe_ttm": 26,
+     "symbols": [
+      "TCS",
+      "INFY",
+      "HCLTECH",
+      "WIPRO",
+      "TECHM",
+      "LTM",
+      "COFORGE",
+      "PERSISTENT",
+      "MPHASIS",
+      "HEXT",
+      "TATAELXSI",
+      "KPITTECH",
+      "FRACTAL",
+      "ZENSARTECH",
+      "526433",
+      "BSOFT",
+      "INTELLECT",
+      "RATEGAIN",
+      "SONATSOFTW",
+      "NEWGEN",
+      "MASTEK",
+      "HAPPSTMNDS",
+      "63MOONS",
+      "LATENTVIEW",
+      "AURIONPRO",
+      "KODYTECH",
+      "NINSYS",
+      "511144",
+      "SAKSOFT",
+      "SILVERTUC",
+      "INFOBEAN",
+      "ACCELYA",
+      "MCLOUD",
+      "517286",
+      "539724",
+      "XCHANGING",
+      "SOFTTECH",
+      "TAC",
+      "INNOVANA",
+      "KSOLVES",
+      "544610",
+      "MINDTECK",
+      "CSM",
+      "XTGLOBAL",
+      "CYBERTECH",
+      "3IINFOLTD",
+      "544361",
+      "544431",
+      "SYSTANGO",
+      "EQUIPPP",
+      "FIDEL",
+      "543312",
+      "TRIGYN",
+      "ALLETEC",
+      "542770",
+      "544811",
+      "544876",
+      "SECMARK",
+      "544343",
+      "CALSOFT",
+      "TECHLABS",
+      "543351",
+      "530457",
+      "543976",
+      "CANARYS",
+      "544637",
+      "EMPOWER",
+      "DELAPLEX",
+      "517429",
+      "517170",
+      "RSSOFTWARE",
+      "CTE",
+      "CGVAK",
+      "PARAMATRIX",
+      "CURAA",
+      "ORCHASP",
+      "517494",
+      "531677",
+      "538923",
+      "544388",
+      "540143",
+      "543938",
+      "SATECH",
+      "544505",
+      "531616",
+      "QUICKTOUCH",
+      "540063",
+      "538743",
+      "531533",
+      "MICROPRO",
+      "531980",
+      "YUDIZ",
+      "QUINTEGRA",
+      "543282",
+      "544625",
+      "540174",
+      "531825",
+      "531370",
+      "535657",
+      "541890",
+      "534659",
+      "543269",
+      "542923",
+      "543436",
+      "539383"
+     ]
+    },
+    {
+     "label": "Software Products",
+     "companies": 53,
+     "value_cr": 112333,
+     "value_text": "1,12,333",
+     "share_of_value_pct": 4.0,
+     "median_pe_ttm": 29.0,
+     "with_pe_ttm": 8,
+     "symbols": [
+      "OFSS",
+      "TANLA",
+      "MAPMYINDIA",
+      "CAPILLARY",
+      "TECHNVISN",
+      "RAMCOSYS",
+      "539682",
+      "QUICKHEAL",
+      "NUCLEUS",
+      "SUBEXLTD",
+      "BLUECLOUDS",
+      "IRIS",
+      "544832",
+      "531525",
+      "ABMKNO",
+      "VGINFOTECH",
+      "GOLDTECH",
+      "508867",
+      "VIRINCHI",
+      "AVANCE",
+      "XELPMOC",
+      "538713",
+      "MOBILISE",
+      "512093",
+      "526709",
+      "526443",
+      "530175",
+      "TRUST",
+      "509040",
+      "531268",
+      "531840",
+      "530595",
+      "537985",
+      "538922",
+      "506935",
+      "532100",
+      "538273",
+      "523722",
+      "530839",
+      "532315",
+      "532359",
+      "532379",
+      "532041",
+      "531083",
+      "532340",
+      "531794",
+      "532444",
+      "531396",
+      "532303",
+      "532354",
+      "532403",
+      "532336",
+      "531738"
+     ]
+    },
+    {
+     "label": "Not classified",
+     "companies": 4,
+     "value_cr": 699,
+     "value_text": "699",
+     "share_of_value_pct": 0.0,
+     "median_pe_ttm": null,
+     "with_pe_ttm": 0,
+     "symbols": [
+      "DCI",
+      "500389",
+      "543578",
+      "530713"
+     ]
+    }
+   ],
+   "rule": "The rows add up to the total. A table or sentence splitting the industry uses these rows, the 'Not classified' one included."
+  },
   "quarter_sums": {
    "quarters": [
     "Sep 2025",
@@ -33,53 +359,50 @@
     "Jun 2026",
     "Sep 2026"
    ],
-   "companies": 14,
+   "companies": 23,
    "revenue": [
-    209985.3,
-    216582.7,
-    224267.5,
-    232253.3,
-    236379.7
+    217593.8,
+    225390.5,
+    233032.1,
+    241878.5,
+    245403.0
    ],
    "net_profit": [
-    32254.6,
-    29073.9,
-    36393.4,
-    35733.5,
-    36138.2
+    33020.5,
+    29714.6,
+    37348.7,
+    36627.9,
+    37029.4
    ],
    "revenue_text": [
-    "2,09,985",
-    "2,16,583",
-    "2,24,268",
-    "2,32,253",
-    "2,36,380"
+    "2,17,594",
+    "2,25,390",
+    "2,33,032",
+    "2,41,878",
+    "2,45,403"
    ],
    "net_profit_text": [
-    "32,255",
-    "29,074",
-    "36,393",
-    "35,734",
-    "36,138"
+    "33,020",
+    "29,715",
+    "37,349",
+    "36,628",
+    "37,029"
    ],
-   "revenue_yoy_pct": 12.6,
-   "revenue_qoq_pct": 1.8,
-   "net_profit_yoy_pct": 12.0,
+   "revenue_yoy_pct": 12.8,
+   "revenue_qoq_pct": 1.5,
+   "net_profit_yoy_pct": 12.1,
    "net_profit_qoq_pct": 1.1,
    "op_margin_pct": [
-    22.7,
-    22.7,
-    23.0,
+    22.5,
     22.4,
-    22.3
+    22.7,
+    22.0,
+    22.0
    ]
   },
-  "quarter_profit_grew": 10,
-  "quarter_profit_fell": 4,
-  "quarter_in_loss": 0,
-  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit).",
-  "with_return_1y": 81,
-  "with_pe": 84
+  "quarter_profit_grew": 18,
+  "quarter_profit_fell": 5,
+  "quarter_in_loss": 0
  },
  "companies": [
   {
@@ -101,7 +424,23 @@
    "pct_from_high": 25.23,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "9,02,713",
-   "share_of_value_pct": 32.5
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 51608.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.49,
+   "pe_stored_vs_ttm_pct": 2.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 32.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "INFY",
@@ -122,7 +461,23 @@
    "pct_from_high": 36.61,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "4,44,462",
-   "share_of_value_pct": 16.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 30747.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.46,
+   "pe_stored_vs_ttm_pct": 2.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 16.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "HCLTECH",
@@ -143,7 +498,23 @@
    "pct_from_high": 18.93,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "3,89,411",
-   "share_of_value_pct": 14.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 18320.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.26,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 14.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "WIPRO",
@@ -164,7 +535,23 @@
    "pct_from_high": 31.32,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "1,85,822",
-   "share_of_value_pct": 6.7
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 13173.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.11,
+   "pe_stored_vs_ttm_pct": 2.8,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 6.7,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TECHM",
@@ -185,7 +572,23 @@
    "pct_from_high": 4.64,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "1,83,059",
-   "share_of_value_pct": 6.6
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 5526.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 33.12,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 6.6,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "LTM",
@@ -206,7 +609,23 @@
    "pct_from_high": 13.59,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "1,24,433",
-   "share_of_value_pct": 4.5
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 5227.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.81,
+   "pe_stored_vs_ttm_pct": 2.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 4.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "COFORGE",
@@ -227,7 +646,23 @@
    "pct_from_high": 2.66,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "99,954",
-   "share_of_value_pct": 3.6
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 1969.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 50.76,
+   "pe_stored_vs_ttm_pct": -12.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 3.6,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "PERSISTENT",
@@ -248,7 +683,23 @@
    "pct_from_high": 6.02,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "97,805",
-   "share_of_value_pct": 3.5
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 1803.26,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 54.24,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "OFSS",
@@ -269,7 +720,23 @@
    "pct_from_high": 25.32,
    "sector": "Software Products",
    "market_cap_text": "80,744",
-   "share_of_value_pct": 2.9
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 3569.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.62,
+   "pe_stored_vs_ttm_pct": 2.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 2.9,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "MPHASIS",
@@ -290,7 +757,23 @@
    "pct_from_high": 18.66,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "46,114",
-   "share_of_value_pct": 1.7
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 2002.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.03,
+   "pe_stored_vs_ttm_pct": 4.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.7,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "HEXT",
@@ -311,7 +794,23 @@
    "pct_from_high": 39.01,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "30,001",
-   "share_of_value_pct": 1.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 1404.3,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.36,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TATAELXSI",
@@ -332,7 +831,23 @@
    "pct_from_high": 36.1,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "23,689",
-   "share_of_value_pct": 0.9
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 670.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 35.35,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.9,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "KPITTECH",
@@ -353,7 +868,23 @@
    "pct_from_high": 55.44,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "15,188",
-   "share_of_value_pct": 0.5
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 534.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.43,
+   "pe_stored_vs_ttm_pct": -2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "FRACTAL",
@@ -374,7 +905,23 @@
    "pct_from_high": 24.89,
    "sector": "Information Technology",
    "market_cap_text": "14,601",
-   "share_of_value_pct": 0.5
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 375.8,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.85,
+   "pe_stored_vs_ttm_pct": 0.8,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "ZENSARTECH",
@@ -395,7 +942,23 @@
    "pct_from_high": 25.43,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "12,765",
-   "share_of_value_pct": 0.5
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 784.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.27,
+   "pe_stored_vs_ttm_pct": 2.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "526433",
@@ -416,7 +979,23 @@
    "pct_from_high": 7.34,
    "sector": "Information Technology",
    "market_cap_text": "11,249",
-   "share_of_value_pct": 0.4
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 101.49,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 110.84,
+   "pe_stored_vs_ttm_pct": 28.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.4,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TANLA",
@@ -437,7 +1016,23 @@
    "pct_from_high": 20.42,
    "sector": "Software Products",
    "market_cap_text": "7,799",
-   "share_of_value_pct": 0.3
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 554.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.07,
+   "pe_stored_vs_ttm_pct": 9.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "BSOFT",
@@ -458,7 +1053,23 @@
    "pct_from_high": 42.92,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "7,562",
-   "share_of_value_pct": 0.3
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 616.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.27,
+   "pe_stored_vs_ttm_pct": 6.9,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "INTELLECT",
@@ -479,7 +1090,23 @@
    "pct_from_high": 53.3,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "7,117",
-   "share_of_value_pct": 0.3
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 354.87,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.06,
+   "pe_stored_vs_ttm_pct": 4.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "RATEGAIN",
@@ -500,7 +1127,23 @@
    "pct_from_high": 43.35,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "7,069",
-   "share_of_value_pct": 0.3
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 266.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.57,
+   "pe_stored_vs_ttm_pct": -0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SONATSOFTW",
@@ -521,7 +1164,23 @@
    "pct_from_high": 42.6,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "6,028",
-   "share_of_value_pct": 0.2
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 459.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.12,
+   "pe_stored_vs_ttm_pct": 5.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "NEWGEN",
@@ -542,7 +1201,23 @@
    "pct_from_high": 55.01,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "5,611",
-   "share_of_value_pct": 0.2
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 318.82,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.6,
+   "pe_stored_vs_ttm_pct": 5.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "MASTEK",
@@ -563,7 +1238,23 @@
    "pct_from_high": 29.86,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "4,878",
-   "share_of_value_pct": 0.2
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 426.05,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.45,
+   "pe_stored_vs_ttm_pct": 1.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "MAPMYINDIA",
@@ -584,7 +1275,23 @@
    "pct_from_high": 54.14,
    "sector": "Software Products",
    "market_cap_text": "4,407",
-   "share_of_value_pct": 0.2
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 154.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.54,
+   "pe_stored_vs_ttm_pct": -10.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "HAPPSTMNDS",
@@ -605,7 +1312,23 @@
    "pct_from_high": 41.94,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "4,405",
-   "share_of_value_pct": 0.2
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 231.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.05,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "63MOONS",
@@ -626,7 +1349,23 @@
    "pct_from_high": 12.6,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "4,179",
-   "share_of_value_pct": 0.2
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": -65.66,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "LATENTVIEW",
@@ -647,7 +1386,23 @@
    "pct_from_high": 61.28,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "4,113",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 199.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.59,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CAPILLARY",
@@ -668,7 +1423,23 @@
    "pct_from_high": 35.53,
    "sector": "Information Technology",
    "market_cap_text": "3,807",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 63.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 59.75,
+   "pe_stored_vs_ttm_pct": 2.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "AURIONPRO",
@@ -689,7 +1460,23 @@
    "pct_from_high": 50.74,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "3,251",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 198.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.38,
+   "pe_stored_vs_ttm_pct": 3.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "KODYTECH",
@@ -710,7 +1497,18 @@
    "pct_from_high": 8.21,
    "sector": "Information Technology",
    "market_cap_text": "2,739",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "NINSYS",
@@ -731,7 +1529,23 @@
    "pct_from_high": 6.24,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "2,639",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 36.26,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 72.77,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TECHNVISN",
@@ -752,7 +1566,18 @@
    "pct_from_high": 52.77,
    "sector": "Information Technology",
    "market_cap_text": "2,408",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "RAMCOSYS",
@@ -773,7 +1598,23 @@
    "pct_from_high": 38.16,
    "sector": "Software Products",
    "market_cap_text": "2,253",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 29.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 77.27,
+   "pe_stored_vs_ttm_pct": 1.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "511144",
@@ -794,7 +1635,18 @@
    "pct_from_high": 31.83,
    "sector": "Information Technology",
    "market_cap_text": "2,188",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SAKSOFT",
@@ -815,7 +1667,18 @@
    "pct_from_high": 31.06,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "1,986",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "539682",
@@ -836,7 +1699,18 @@
    "pct_from_high": 28.74,
    "sector": "Information Technology",
    "market_cap_text": "1,894",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "QUICKHEAL",
@@ -857,7 +1731,23 @@
    "pct_from_high": 0.0,
    "sector": "Software Products",
    "market_cap_text": "1,723",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": -12.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "SILVERTUC",
@@ -878,7 +1768,18 @@
    "pct_from_high": 41.73,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "1,662",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "NUCLEUS",
@@ -899,7 +1800,23 @@
    "pct_from_high": 37.13,
    "sector": "Software Products",
    "market_cap_text": "1,611",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 100.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.05,
+   "pe_stored_vs_ttm_pct": 2.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "INFOBEAN",
@@ -920,7 +1837,23 @@
    "pct_from_high": 42.29,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "1,441",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 88.61,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.26,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "ACCELYA",
@@ -941,7 +1874,18 @@
    "pct_from_high": 31.88,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "1,422",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "MCLOUD",
@@ -962,7 +1906,18 @@
    "pct_from_high": 31.48,
    "sector": "Information Technology",
    "market_cap_text": "1,393",
-   "share_of_value_pct": 0.1
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SUBEXLTD",
@@ -983,7 +1938,23 @@
    "pct_from_high": 5.12,
    "sector": "Software Products",
    "market_cap_text": "1,218",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 41.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.44,
+   "pe_stored_vs_ttm_pct": -10.0,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "BLUECLOUDS",
@@ -1004,7 +1975,18 @@
    "pct_from_high": 49.0,
    "sector": "Information Technology",
    "market_cap_text": "1,075",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "517286",
@@ -1025,7 +2007,18 @@
    "pct_from_high": 13.06,
    "sector": "Information Technology",
    "market_cap_text": "841",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "539724",
@@ -1046,7 +2039,18 @@
    "pct_from_high": 64.68,
    "sector": "Information Technology",
    "market_cap_text": "686",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "XCHANGING",
@@ -1067,7 +2071,18 @@
    "pct_from_high": 31.72,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "662",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SOFTTECH",
@@ -1088,7 +2103,18 @@
    "pct_from_high": 18.69,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "591",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TAC",
@@ -1109,7 +2135,18 @@
    "pct_from_high": 67.07,
    "sector": "Information Technology",
    "market_cap_text": "578",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "DCI",
@@ -1130,7 +2167,18 @@
    "pct_from_high": 26.03,
    "sector": "Computers Hardware & Equipments",
    "market_cap_text": "559",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Hardware",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "INNOVANA",
@@ -1151,7 +2199,18 @@
    "pct_from_high": 49.48,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "504",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "KSOLVES",
@@ -1172,7 +2231,18 @@
    "pct_from_high": 42.19,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "486",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544610",
@@ -1193,7 +2263,18 @@
    "pct_from_high": 29.96,
    "sector": "Information Technology",
    "market_cap_text": "465",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "IRIS",
@@ -1214,7 +2295,23 @@
    "pct_from_high": 40.22,
    "sector": "Software Products",
    "market_cap_text": "417",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": 12.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 34.53,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "MINDTECK",
@@ -1235,7 +2332,18 @@
    "pct_from_high": 50.1,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "410",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CSM",
@@ -1256,7 +2364,18 @@
    "pct_from_high": 34.79,
    "sector": "Information Technology",
    "market_cap_text": "385",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544832",
@@ -1277,7 +2396,18 @@
    "pct_from_high": 34.32,
    "sector": "Information Technology",
    "market_cap_text": "375",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "XTGLOBAL",
@@ -1298,7 +2428,18 @@
    "pct_from_high": 32.92,
    "sector": "Information Technology",
    "market_cap_text": "373",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CYBERTECH",
@@ -1319,7 +2460,18 @@
    "pct_from_high": 23.3,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "369",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "3IINFOLTD",
@@ -1340,7 +2492,18 @@
    "pct_from_high": 41.47,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "337",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531525",
@@ -1361,7 +2524,18 @@
    "pct_from_high": 25.14,
    "sector": "Information Technology",
    "market_cap_text": "336",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "ABMKNO",
@@ -1382,7 +2556,18 @@
    "pct_from_high": 44.84,
    "sector": "Information Technology",
    "market_cap_text": "333",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "544361",
@@ -1403,7 +2588,18 @@
    "pct_from_high": 50.31,
    "sector": "Information Technology",
    "market_cap_text": "297",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "VGINFOTECH",
@@ -1424,7 +2620,18 @@
    "pct_from_high": 33.27,
    "sector": "Information Technology",
    "market_cap_text": "284",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "544431",
@@ -1445,7 +2652,18 @@
    "pct_from_high": 22.91,
    "sector": "Information Technology",
    "market_cap_text": "251",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SYSTANGO",
@@ -1466,7 +2684,18 @@
    "pct_from_high": 51.93,
    "sector": "Information Technology",
    "market_cap_text": "248",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "EQUIPPP",
@@ -1487,7 +2716,18 @@
    "pct_from_high": 5.54,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "246",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "GOLDTECH",
@@ -1508,7 +2748,23 @@
    "pct_from_high": 31.79,
    "sector": "Software Products",
    "market_cap_text": "245",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": -2.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "FIDEL",
@@ -1529,7 +2785,18 @@
    "pct_from_high": 14.97,
    "sector": "Information Technology",
    "market_cap_text": "234",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "543312",
@@ -1550,7 +2817,18 @@
    "pct_from_high": 0.0,
    "sector": "Information Technology",
    "market_cap_text": "230",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TRIGYN",
@@ -1571,7 +2849,18 @@
    "pct_from_high": 5.01,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "228",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "ALLETEC",
@@ -1592,7 +2881,18 @@
    "pct_from_high": 50.87,
    "sector": "Information Technology",
    "market_cap_text": "225",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "542770",
@@ -1613,7 +2913,18 @@
    "pct_from_high": 51.28,
    "sector": "Information Technology",
    "market_cap_text": "221",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "508867",
@@ -1634,7 +2945,18 @@
    "pct_from_high": 0.0,
    "sector": "Information Technology",
    "market_cap_text": "192",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "544811",
@@ -1655,7 +2977,18 @@
    "pct_from_high": 20.6,
    "sector": "Information Technology",
    "market_cap_text": "175",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544876",
@@ -1676,7 +3009,18 @@
    "pct_from_high": 12.4,
    "sector": "Information Technology",
    "market_cap_text": "170",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SECMARK",
@@ -1697,7 +3041,18 @@
    "pct_from_high": 14.5,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "161",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544343",
@@ -1718,7 +3073,18 @@
    "pct_from_high": 47.51,
    "sector": "Information Technology",
    "market_cap_text": "149",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CALSOFT",
@@ -1739,7 +3105,18 @@
    "pct_from_high": 46.72,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "148",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TECHLABS",
@@ -1760,7 +3137,18 @@
    "pct_from_high": 78.09,
    "sector": "Information Technology",
    "market_cap_text": "145",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "VIRINCHI",
@@ -1781,7 +3169,23 @@
    "pct_from_high": 50.97,
    "sector": "Software Products",
    "market_cap_text": "137",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": -23.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "543351",
@@ -1802,7 +3206,18 @@
    "pct_from_high": 32.55,
    "sector": "Information Technology",
    "market_cap_text": "133",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "530457",
@@ -1823,7 +3238,18 @@
    "pct_from_high": 63.23,
    "sector": "Information Technology",
    "market_cap_text": "132",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "AVANCE",
@@ -1844,7 +3270,18 @@
    "pct_from_high": 70.97,
    "sector": "Information Technology",
    "market_cap_text": "125",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "543976",
@@ -1865,7 +3302,18 @@
    "pct_from_high": 48.63,
    "sector": "Information Technology",
    "market_cap_text": "120",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CANARYS",
@@ -1886,7 +3334,18 @@
    "pct_from_high": 40.42,
    "sector": "Information Technology",
    "market_cap_text": "117",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544637",
@@ -1907,7 +3366,18 @@
    "pct_from_high": 65.02,
    "sector": "Information Technology",
    "market_cap_text": "113",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "EMPOWER",
@@ -1928,7 +3398,18 @@
    "pct_from_high": 65.72,
    "sector": "Information Technology",
    "market_cap_text": "113",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "XELPMOC",
@@ -1949,7 +3430,23 @@
    "pct_from_high": 49.55,
    "sector": "Software Products",
    "market_cap_text": "111",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": -8.19,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "500389",
@@ -1970,7 +3467,18 @@
    "pct_from_high": 69.4,
    "sector": "Information Technology",
    "market_cap_text": "108",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "538713",
@@ -1991,7 +3499,18 @@
    "pct_from_high": 58.51,
    "sector": "Information Technology",
    "market_cap_text": "108",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "MOBILISE",
@@ -2012,7 +3531,18 @@
    "pct_from_high": 15.77,
    "sector": "Information Technology",
    "market_cap_text": "101",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "DELAPLEX",
@@ -2033,7 +3563,18 @@
    "pct_from_high": 41.32,
    "sector": "Information Technology",
    "market_cap_text": "97",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "512093",
@@ -2054,7 +3595,18 @@
    "pct_from_high": 32.91,
    "sector": "Information Technology",
    "market_cap_text": "91",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "517429",
@@ -2075,7 +3627,18 @@
    "pct_from_high": 38.15,
    "sector": "Information Technology",
    "market_cap_text": "84",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "517170",
@@ -2096,7 +3659,18 @@
    "pct_from_high": 27.64,
    "sector": "Information Technology",
    "market_cap_text": "80",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "RSSOFTWARE",
@@ -2117,7 +3691,18 @@
    "pct_from_high": 50.98,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "77",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CTE",
@@ -2138,7 +3723,18 @@
    "pct_from_high": 30.13,
    "sector": "Computers - Software & Consulting",
    "market_cap_text": "74",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "526709",
@@ -2159,7 +3755,18 @@
    "pct_from_high": 52.11,
    "sector": "Information Technology",
    "market_cap_text": "73",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "CGVAK",
@@ -2180,7 +3787,18 @@
    "pct_from_high": 45.73,
    "sector": "Information Technology",
    "market_cap_text": "71",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "526443",
@@ -2201,7 +3819,18 @@
    "pct_from_high": 82.76,
    "sector": "Information Technology",
    "market_cap_text": "70",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "PARAMATRIX",
@@ -2222,7 +3851,18 @@
    "pct_from_high": 34.07,
    "sector": "Information Technology",
    "market_cap_text": "66",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "CURAA",
@@ -2243,7 +3883,18 @@
    "pct_from_high": 50.68,
    "sector": "Information Technology",
    "market_cap_text": "64",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "ORCHASP",
@@ -2264,7 +3915,18 @@
    "pct_from_high": 44.58,
    "sector": "Information Technology",
    "market_cap_text": "62",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "517494",
@@ -2285,7 +3947,18 @@
    "pct_from_high": 34.15,
    "sector": "Information Technology",
    "market_cap_text": "62",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "530175",
@@ -2306,7 +3979,18 @@
    "pct_from_high": 53.17,
    "sector": "Information Technology",
    "market_cap_text": "61",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531677",
@@ -2327,7 +4011,18 @@
    "pct_from_high": 24.31,
    "sector": "Information Technology",
    "market_cap_text": "60",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "538923",
@@ -2348,7 +4043,18 @@
    "pct_from_high": 58.18,
    "sector": "Information Technology",
    "market_cap_text": "59",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544388",
@@ -2369,7 +4075,18 @@
    "pct_from_high": 46.63,
    "sector": "Information Technology",
    "market_cap_text": "56",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "540143",
@@ -2390,7 +4107,18 @@
    "pct_from_high": 31.7,
    "sector": "Information Technology",
    "market_cap_text": "55",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "543938",
@@ -2411,7 +4139,18 @@
    "pct_from_high": 28.63,
    "sector": "Information Technology",
    "market_cap_text": "49",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "SATECH",
@@ -2432,7 +4171,18 @@
    "pct_from_high": 40.74,
    "sector": "Information Technology",
    "market_cap_text": "47",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544505",
@@ -2453,7 +4203,18 @@
    "pct_from_high": 29.94,
    "sector": "Information Technology",
    "market_cap_text": "43",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "TRUST",
@@ -2474,7 +4235,18 @@
    "pct_from_high": 65.21,
    "sector": "Information Technology",
    "market_cap_text": "43",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531616",
@@ -2495,7 +4267,18 @@
    "pct_from_high": 14.26,
    "sector": "Information Technology",
    "market_cap_text": "42",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "509040",
@@ -2516,7 +4299,18 @@
    "pct_from_high": 30.71,
    "sector": "Information Technology",
    "market_cap_text": "40",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531268",
@@ -2537,7 +4331,18 @@
    "pct_from_high": 50.55,
    "sector": "Information Technology",
    "market_cap_text": "33",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "QUICKTOUCH",
@@ -2558,7 +4363,18 @@
    "pct_from_high": 44.26,
    "sector": "Information Technology",
    "market_cap_text": "32",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531840",
@@ -2579,7 +4395,18 @@
    "pct_from_high": 48.24,
    "sector": "Information Technology",
    "market_cap_text": "31",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "540063",
@@ -2600,7 +4427,18 @@
    "pct_from_high": 0.0,
    "sector": "Information Technology",
    "market_cap_text": "30",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "538743",
@@ -2621,7 +4459,18 @@
    "pct_from_high": 59.22,
    "sector": "Information Technology",
    "market_cap_text": "28",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531533",
@@ -2642,7 +4491,18 @@
    "pct_from_high": 33.93,
    "sector": "Information Technology",
    "market_cap_text": "28",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "MICROPRO",
@@ -2663,7 +4523,18 @@
    "pct_from_high": 21.29,
    "sector": "Information Technology",
    "market_cap_text": "25",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "543578",
@@ -2684,7 +4555,18 @@
    "pct_from_high": 80.76,
    "sector": "Information Technology",
    "market_cap_text": "25",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "531980",
@@ -2705,7 +4587,18 @@
    "pct_from_high": 7.04,
    "sector": "Information Technology",
    "market_cap_text": "25",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "YUDIZ",
@@ -2726,7 +4619,18 @@
    "pct_from_high": 43.64,
    "sector": "Information Technology",
    "market_cap_text": "23",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "530595",
@@ -2747,7 +4651,18 @@
    "pct_from_high": 76.58,
    "sector": "Information Technology",
    "market_cap_text": "19",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "537985",
@@ -2768,7 +4683,18 @@
    "pct_from_high": 31.96,
    "sector": "Information Technology",
    "market_cap_text": "16",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "QUINTEGRA",
@@ -2789,7 +4715,18 @@
    "pct_from_high": 2.5,
    "sector": "Information Technology",
    "market_cap_text": "16",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "538922",
@@ -2810,7 +4747,18 @@
    "pct_from_high": 25.82,
    "sector": "Information Technology",
    "market_cap_text": "15",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "506935",
@@ -2831,7 +4779,18 @@
    "pct_from_high": 22.49,
    "sector": "Information Technology",
    "market_cap_text": "15",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "543282",
@@ -2852,7 +4811,18 @@
    "pct_from_high": 35.97,
    "sector": "Information Technology",
    "market_cap_text": "15",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "544625",
@@ -2873,7 +4843,18 @@
    "pct_from_high": 87.66,
    "sector": "Information Technology",
    "market_cap_text": "14",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "532100",
@@ -2894,7 +4875,18 @@
    "pct_from_high": 28.69,
    "sector": "Information Technology",
    "market_cap_text": "13",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "538273",
@@ -2915,7 +4907,18 @@
    "pct_from_high": 63.2,
    "sector": "Information Technology",
    "market_cap_text": "12",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "523722",
@@ -2936,7 +4939,18 @@
    "pct_from_high": 29.29,
    "sector": "Information Technology",
    "market_cap_text": "12",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "530839",
@@ -2957,7 +4971,18 @@
    "pct_from_high": 33.87,
    "sector": "Information Technology",
    "market_cap_text": "12",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532315",
@@ -2978,7 +5003,18 @@
    "pct_from_high": 35.59,
    "sector": "Information Technology",
    "market_cap_text": "12",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532359",
@@ -2999,7 +5035,18 @@
    "pct_from_high": 65.81,
    "sector": "Information Technology",
    "market_cap_text": "11",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532379",
@@ -3020,7 +5067,18 @@
    "pct_from_high": 33.81,
    "sector": "Information Technology",
    "market_cap_text": "11",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "540174",
@@ -3041,7 +5099,18 @@
    "pct_from_high": 19.09,
    "sector": "Information Technology",
    "market_cap_text": "11",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531825",
@@ -3062,7 +5131,18 @@
    "pct_from_high": 0.0,
    "sector": "Information Technology",
    "market_cap_text": "8",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531370",
@@ -3083,7 +5163,18 @@
    "pct_from_high": 47.49,
    "sector": "Information Technology",
    "market_cap_text": "8",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "530713",
@@ -3104,7 +5195,18 @@
    "pct_from_high": 9.52,
    "sector": "Information Technology",
    "market_cap_text": "7",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": null
   },
   {
    "symbol": "532041",
@@ -3125,7 +5227,18 @@
    "pct_from_high": 31.85,
    "sector": "Information Technology",
    "market_cap_text": "7",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531083",
@@ -3146,7 +5259,18 @@
    "pct_from_high": 24.05,
    "sector": "Information Technology",
    "market_cap_text": "7",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "535657",
@@ -3167,7 +5291,18 @@
    "pct_from_high": 29.05,
    "sector": "Information Technology",
    "market_cap_text": "7",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "541890",
@@ -3188,7 +5323,18 @@
    "pct_from_high": 57.14,
    "sector": "Information Technology",
    "market_cap_text": "6",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "532340",
@@ -3209,7 +5355,18 @@
    "pct_from_high": 38.28,
    "sector": "Information Technology",
    "market_cap_text": "6",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "534659",
@@ -3230,7 +5387,18 @@
    "pct_from_high": 0.0,
    "sector": "Information Technology",
    "market_cap_text": "6",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "543269",
@@ -3251,7 +5419,18 @@
    "pct_from_high": 0.0,
    "sector": "Information Technology",
    "market_cap_text": "6",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "542923",
@@ -3272,7 +5451,18 @@
    "pct_from_high": 18.59,
    "sector": "Information Technology",
    "market_cap_text": "5",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "543436",
@@ -3293,7 +5483,18 @@
    "pct_from_high": 43.22,
    "sector": "Information Technology",
    "market_cap_text": "5",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "539383",
@@ -3314,7 +5515,18 @@
    "pct_from_high": 47.08,
    "sector": "Information Technology",
    "market_cap_text": "5",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Computers - Software & Consulting"
   },
   {
    "symbol": "531794",
@@ -3335,7 +5547,18 @@
    "pct_from_high": 34.2,
    "sector": "Information Technology",
    "market_cap_text": "5",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532444",
@@ -3356,7 +5579,18 @@
    "pct_from_high": 20.52,
    "sector": "Information Technology",
    "market_cap_text": "4",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531396",
@@ -3377,7 +5611,18 @@
    "pct_from_high": 29.63,
    "sector": "Information Technology",
    "market_cap_text": "3",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532303",
@@ -3398,7 +5643,18 @@
    "pct_from_high": 52.11,
    "sector": "Information Technology",
    "market_cap_text": "3",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532354",
@@ -3419,7 +5675,18 @@
    "pct_from_high": 66.53,
    "sector": "Information Technology",
    "market_cap_text": "3",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532403",
@@ -3440,7 +5707,18 @@
    "pct_from_high": 36.53,
    "sector": "Information Technology",
    "market_cap_text": "2",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "532336",
@@ -3461,7 +5739,18 @@
    "pct_from_high": 0.0,
    "sector": "Information Technology",
    "market_cap_text": "2",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   },
   {
    "symbol": "531738",
@@ -3482,7 +5771,18 @@
    "pct_from_high": 0.0,
    "sector": "Information Technology",
    "market_cap_text": "0",
-   "share_of_value_pct": 0.0
+   "cls_macro": "Information Technology",
+   "cls_sector": "Information Technology",
+   "nse_sector": "Information Technology",
+   "cls_industry": "IT - Software",
+   "nse_industry": "IT - Software",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0,
+   "basic_industry": "Software Products"
   }
  ],
  "results_top": [
@@ -3518,6 +5818,20 @@
     13349.0,
     13884.0
    ],
+   "other_income": [
+    867.0,
+    1118.0,
+    757.0,
+    1568.0,
+    1337.0
+   ],
+   "total_income": [
+    66666.0,
+    68205.0,
+    71455.0,
+    73843.0,
+    74525.0
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 11.2,
    "revenue_qoq_pct": 1.3,
@@ -3543,6 +5857,21 @@
     "13,349",
     "13,884"
    ],
+   "other_income_text": [
+    "867",
+    "1,118",
+    "757",
+    "1,568",
+    "1,337"
+   ],
+   "total_income_text": [
+    "66,666",
+    "68,205",
+    "71,455",
+    "73,843",
+    "74,525"
+   ],
+   "total_income_yoy_pct": 11.8,
    "years": [
     "FY22",
     "FY23",
@@ -3564,7 +5893,9 @@
     48553,
     49210
    ],
-   "revenue_cagr_4y_pct": 8.6
+   "revenue_cagr_4y_pct": 8.6,
+   "ttm_net_profit": 51608.0,
+   "pe_ttm": 17.49
   },
   {
    "symbol": "INFY",
@@ -3598,6 +5929,20 @@
     7769.0,
     7823.0
    ],
+   "other_income": [
+    982.0,
+    1139.0,
+    1159.0,
+    984.0,
+    848.0
+   ],
+   "total_income": [
+    45472.0,
+    46618.0,
+    47561.0,
+    49195.0,
+    50092.0
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 10.7,
    "revenue_qoq_pct": 2.1,
@@ -3623,6 +5968,21 @@
     "7,769",
     "7,823"
    ],
+   "other_income_text": [
+    "982",
+    "1,139",
+    "1,159",
+    "984",
+    "848"
+   ],
+   "total_income_text": [
+    "45,472",
+    "46,618",
+    "47,561",
+    "49,195",
+    "50,092"
+   ],
+   "total_income_yoy_pct": 10.2,
    "years": [
     "FY22",
     "FY23",
@@ -3644,7 +6004,9 @@
     26713,
     29440
    ],
-   "revenue_cagr_4y_pct": 10.1
+   "revenue_cagr_4y_pct": 10.1,
+   "ttm_net_profit": 30747.0,
+   "pe_ttm": 14.46
   },
   {
    "symbol": "HCLTECH",
@@ -3678,6 +6040,20 @@
     4624.0,
     5132.0
    ],
+   "other_income": [
+    415.0,
+    385.0,
+    322.0,
+    361.0,
+    234.0
+   ],
+   "total_income": [
+    32357.0,
+    34257.0,
+    34303.0,
+    34940.0,
+    35854.0
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 11.5,
    "revenue_qoq_pct": 3.0,
@@ -3703,6 +6079,21 @@
     "4,624",
     "5,132"
    ],
+   "other_income_text": [
+    "415",
+    "385",
+    "322",
+    "361",
+    "234"
+   ],
+   "total_income_text": [
+    "32,357",
+    "34,257",
+    "34,303",
+    "34,940",
+    "35,854"
+   ],
+   "total_income_yoy_pct": 10.8,
    "years": [
     "FY22",
     "FY23",
@@ -3724,7 +6115,9 @@
     17390,
     16642
    ],
-   "revenue_cagr_4y_pct": 11.0
+   "revenue_cagr_4y_pct": 11.0,
+   "ttm_net_profit": 18320.0,
+   "pe_ttm": 21.26
   },
   {
    "symbol": "WIPRO",
@@ -3758,6 +6151,20 @@
     3352.0,
     3200.6
    ],
+   "other_income": [
+    947.7,
+    1005.3,
+    854.2,
+    979.0,
+    755.5
+   ],
+   "total_income": [
+    23645.0,
+    24561.1,
+    25090.5,
+    25457.6,
+    25508.2
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 9.1,
    "revenue_qoq_pct": 1.1,
@@ -3783,6 +6190,21 @@
     "3,352",
     "3,201"
    ],
+   "other_income_text": [
+    "948",
+    "1,005",
+    "854",
+    "979",
+    "756"
+   ],
+   "total_income_text": [
+    "23,645",
+    "24,561",
+    "25,090",
+    "25,458",
+    "25,508"
+   ],
+   "total_income_yoy_pct": 7.9,
    "years": [
     "FY22",
     "FY23",
@@ -3804,7 +6226,9 @@
     13135,
     13197
    ],
-   "revenue_cagr_4y_pct": 4.0
+   "revenue_cagr_4y_pct": 4.0,
+   "ttm_net_profit": 13173.4,
+   "pe_ttm": 14.11
   },
   {
    "symbol": "TECHM",
@@ -3838,6 +6262,20 @@
     1465.1,
     1585.6
    ],
+   "other_income": [
+    40.0,
+    -21.7,
+    -204.7,
+    -106.4,
+    -7.4
+   ],
+   "total_income": [
+    14034.9,
+    14371.5,
+    14871.4,
+    15605.5,
+    16172.8
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 15.6,
    "revenue_qoq_pct": 3.0,
@@ -3863,6 +6301,21 @@
     "1,465",
     "1,586"
    ],
+   "other_income_text": [
+    "40",
+    "−22",
+    "−205",
+    "−106",
+    "−7"
+   ],
+   "total_income_text": [
+    "14,035",
+    "14,372",
+    "14,871",
+    "15,606",
+    "16,173"
+   ],
+   "total_income_yoy_pct": 15.2,
    "years": [
     "FY22",
     "FY23",
@@ -3884,7 +6337,9 @@
     4252,
     4811
    ],
-   "revenue_cagr_4y_pct": 6.2
+   "revenue_cagr_4y_pct": 6.2,
+   "ttm_net_profit": 5526.5,
+   "pe_ttm": 33.12
   },
   {
    "symbol": "LTM",
@@ -3918,6 +6373,20 @@
     1466.3,
     1397.9
    ],
+   "other_income": [
+    300.4,
+    227.2,
+    174.7,
+    255.4,
+    91.5
+   ],
+   "total_income": [
+    10694.7,
+    11008.2,
+    11466.4,
+    11863.4,
+    11899.1
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 13.6,
    "revenue_qoq_pct": 1.7,
@@ -3943,6 +6412,21 @@
     "1,466",
     "1,398"
    ],
+   "other_income_text": [
+    "300",
+    "227",
+    "175",
+    "255",
+    "92"
+   ],
+   "total_income_text": [
+    "10,695",
+    "11,008",
+    "11,466",
+    "11,863",
+    "11,899"
+   ],
+   "total_income_yoy_pct": 11.3,
    "years": [
     "FY22",
     "FY23",
@@ -3964,7 +6448,9 @@
     4599,
     5018
    ],
-   "revenue_cagr_4y_pct": 12.8
+   "revenue_cagr_4y_pct": 12.8,
+   "ttm_net_profit": 5227.1,
+   "pe_ttm": 23.81
   },
   {
    "symbol": "COFORGE",
@@ -3998,6 +6484,20 @@
     518.6,
     588.1
    ],
+   "other_income": [
+    38.5,
+    13.9,
+    22.1,
+    26.8,
+    24.4
+   ],
+   "total_income": [
+    4024.2,
+    4202.0,
+    4472.5,
+    5554.5,
+    6195.2
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 54.8,
    "revenue_qoq_pct": 11.6,
@@ -4023,6 +6523,21 @@
     "519",
     "588"
    ],
+   "other_income_text": [
+    "38",
+    "14",
+    "22",
+    "27",
+    "24"
+   ],
+   "total_income_text": [
+    "4,024",
+    "4,202",
+    "4,472",
+    "5,554",
+    "6,195"
+   ],
+   "total_income_yoy_pct": 53.9,
    "years": [
     "FY22",
     "FY23",
@@ -4044,7 +6559,9 @@
     812,
     1556
    ],
-   "revenue_cagr_4y_pct": 26.4
+   "revenue_cagr_4y_pct": 26.4,
+   "ttm_net_profit": 1969.2,
+   "pe_ttm": 50.76
   },
   {
    "symbol": "PERSISTENT",
@@ -4078,6 +6595,20 @@
     483.0,
     351.5
    ],
+   "other_income": [
+    51.8,
+    40.5,
+    33.5,
+    70.6,
+    24.4
+   ],
+   "total_income": [
+    3632.5,
+    3818.7,
+    4089.4,
+    4373.9,
+    4688.4
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 30.3,
    "revenue_qoq_pct": 8.4,
@@ -4103,6 +6634,21 @@
     "483",
     "352"
    ],
+   "other_income_text": [
+    "52",
+    "40",
+    "33",
+    "71",
+    "24"
+   ],
+   "total_income_text": [
+    "3,632",
+    "3,819",
+    "4,089",
+    "4,374",
+    "4,688"
+   ],
+   "total_income_yoy_pct": 29.1,
    "years": [
     "FY22",
     "FY23",
@@ -4124,7 +6670,9 @@
     1400,
     1865
    ],
-   "revenue_cagr_4y_pct": 26.8
+   "revenue_cagr_4y_pct": 26.8,
+   "ttm_net_profit": 1803.26,
+   "pe_ttm": 54.24
   },
   {
    "symbol": "OFSS",
@@ -4158,6 +6706,20 @@
     1415.5,
     702.4
    ],
+   "other_income": [
+    66.3,
+    60.5,
+    71.3,
+    77.6,
+    65.5
+   ],
+   "total_income": [
+    1855.1,
+    2026.4,
+    2136.5,
+    3202.8,
+    1972.1
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 6.6,
    "revenue_qoq_pct": -39.0,
@@ -4183,6 +6745,21 @@
     "1,416",
     "702"
    ],
+   "other_income_text": [
+    "66",
+    "60",
+    "71",
+    "78",
+    "66"
+   ],
+   "total_income_text": [
+    "1,855",
+    "2,026",
+    "2,136",
+    "3,203",
+    "1,972"
+   ],
+   "total_income_yoy_pct": 6.3,
    "years": [
     "FY22",
     "FY23",
@@ -4204,7 +6781,9 @@
     2380,
     2639
    ],
-   "revenue_cagr_4y_pct": 10.1
+   "revenue_cagr_4y_pct": 10.1,
+   "ttm_net_profit": 3569.2,
+   "pe_ttm": 22.62
   },
   {
    "symbol": "MPHASIS",
@@ -4238,6 +6817,20 @@
     489.5,
     561.1
    ],
+   "other_income": [
+    74.6,
+    62.4,
+    107.9,
+    82.9,
+    147.2
+   ],
+   "total_income": [
+    3976.6,
+    4065.0,
+    4350.6,
+    4466.9,
+    4728.1
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 17.4,
    "revenue_qoq_pct": 4.5,
@@ -4263,6 +6856,21 @@
     "490",
     "561"
    ],
+   "other_income_text": [
+    "75",
+    "62",
+    "108",
+    "83",
+    "147"
+   ],
+   "total_income_text": [
+    "3,977",
+    "4,065",
+    "4,351",
+    "4,467",
+    "4,728"
+   ],
+   "total_income_yoy_pct": 18.9,
    "years": [
     "FY22",
     "FY23",
@@ -4284,7 +6892,9 @@
     1702,
     1863
    ],
-   "revenue_cagr_4y_pct": 7.3
+   "revenue_cagr_4y_pct": 7.3,
+   "ttm_net_profit": 2002.47,
+   "pe_ttm": 23.03
   },
   {
    "symbol": "HEXT",
@@ -4318,6 +6928,20 @@
     329.9,
     430.9
    ],
+   "other_income": [
+    10.3,
+    213.6,
+    21.7,
+    -50.1,
+    149.4
+   ],
+   "total_income": [
+    3493.9,
+    3691.8,
+    3634.7,
+    3795.1,
+    4082.5
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 12.9,
    "revenue_qoq_pct": 2.3,
@@ -4343,6 +6967,21 @@
     "330",
     "431"
    ],
+   "other_income_text": [
+    "10",
+    "214",
+    "22",
+    "−50",
+    "149"
+   ],
+   "total_income_text": [
+    "3,494",
+    "3,692",
+    "3,635",
+    "3,795",
+    "4,082"
+   ],
+   "total_income_yoy_pct": 16.8,
    "years": [
     "FY23",
     "FY24",
@@ -4360,7 +6999,9 @@
     998,
     1176,
     1369
-   ]
+   ],
+   "ttm_net_profit": 1404.3,
+   "pe_ttm": 21.36
   },
   {
    "symbol": "TATAELXSI",
@@ -4394,6 +7035,20 @@
     170.6,
     170.3
    ],
+   "other_income": [
+    48.9,
+    46.0,
+    50.6,
+    41.5,
+    34.9
+   ],
+   "total_income": [
+    967.0,
+    999.5,
+    1044.3,
+    1062.6,
+    1090.6
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 15.0,
    "revenue_qoq_pct": 3.4,
@@ -4419,6 +7074,21 @@
     "171",
     "170"
    ],
+   "other_income_text": [
+    "49",
+    "46",
+    "51",
+    "41",
+    "35"
+   ],
+   "total_income_text": [
+    "967",
+    "1,000",
+    "1,044",
+    "1,063",
+    "1,091"
+   ],
+   "total_income_yoy_pct": 12.8,
    "years": [
     "FY22",
     "FY23",
@@ -4440,7 +7110,9 @@
     785,
     628
    ],
-   "revenue_cagr_4y_pct": 11.0
+   "revenue_cagr_4y_pct": 11.0,
+   "ttm_net_profit": 670.14,
+   "pe_ttm": 35.35
   },
   {
    "symbol": "KPITTECH",
@@ -4474,6 +7146,20 @@
     117.2,
     120.6
    ],
+   "other_income": [
+    23.6,
+    34.1,
+    12.1,
+    8.3,
+    8.1
+   ],
+   "total_income": [
+    1611.3,
+    1651.6,
+    1723.1,
+    1683.3,
+    1699.1
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 6.5,
    "revenue_qoq_pct": 1.0,
@@ -4499,6 +7185,21 @@
     "117",
     "121"
    ],
+   "other_income_text": [
+    "24",
+    "34",
+    "12",
+    "8",
+    "8"
+   ],
+   "total_income_text": [
+    "1,611",
+    "1,652",
+    "1,723",
+    "1,683",
+    "1,699"
+   ],
+   "total_income_yoy_pct": 5.4,
    "years": [
     "FY22",
     "FY23",
@@ -4520,7 +7221,9 @@
     840,
     637
    ],
-   "revenue_cagr_4y_pct": 27.6
+   "revenue_cagr_4y_pct": 27.6,
+   "ttm_net_profit": 534.14,
+   "pe_ttm": 28.43
   },
   {
    "symbol": "FRACTAL",
@@ -4550,6 +7253,18 @@
     74.2,
     81.2
    ],
+   "other_income": [
+    1.7,
+    25.9,
+    19.6,
+    28.8
+   ],
+   "total_income": [
+    856.1,
+    912.2,
+    932.1,
+    985.3
+   ],
    "years": [
     "FY23",
     "FY24",
@@ -4567,7 +7282,9 @@
     -55,
     221,
     292
-   ]
+   ],
+   "ttm_net_profit": 375.8,
+   "pe_ttm": 38.85
   },
   {
    "symbol": "ZENSARTECH",
@@ -4601,6 +7318,20 @@
     183.8,
     190.2
    ],
+   "other_income": [
+    49.1,
+    63.1,
+    65.0,
+    57.3,
+    42.3
+   ],
+   "total_income": [
+    1470.4,
+    1493.8,
+    1515.4,
+    1565.6,
+    1627.5
+   ],
    "latest_quarter": "Sep 2026",
    "revenue_yoy_pct": 11.5,
    "revenue_qoq_pct": 5.1,
@@ -4626,6 +7357,21 @@
     "184",
     "190"
    ],
+   "other_income_text": [
+    "49",
+    "63",
+    "65",
+    "57",
+    "42"
+   ],
+   "total_income_text": [
+    "1,470",
+    "1,494",
+    "1,515",
+    "1,566",
+    "1,628"
+   ],
+   "total_income_yoy_pct": 10.7,
    "years": [
     "FY22",
     "FY23",
@@ -4647,127 +7393,1119 @@
     650,
     775
    ],
-   "revenue_cagr_4y_pct": 7.6
+   "revenue_cagr_4y_pct": 7.6,
+   "ttm_net_profit": 784.4,
+   "pe_ttm": 16.27
   },
   {
    "symbol": "526433",
    "name": "Asm Technologies Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    122.9,
+    277.4,
+    116.0,
+    198.8,
+    268.4
+   ],
+   "operating_profit": [
+    25.7,
+    56.2,
+    19.6,
+    46.2,
+    59.0
+   ],
+   "net_profit": [
+    15.6,
+    34.7,
+    9.3,
+    26.8,
+    30.7
+   ],
+   "other_income": [
+    1.1,
+    2.4,
+    1.7,
+    1.8,
+    0.6
+   ],
+   "total_income": [
+    124.0,
+    279.8,
+    117.7,
+    200.6,
+    269.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 118.3,
+   "revenue_qoq_pct": 35.0,
+   "net_profit_yoy_pct": 97.0,
+   "op_margin_pct": [
+    20.9,
+    20.3,
+    16.9,
+    23.2,
+    22.0
+   ],
+   "revenue_text": [
+    "123",
+    "277",
+    "116",
+    "199",
+    "268"
+   ],
+   "net_profit_text": [
+    "16",
+    "35",
+    "9",
+    "27",
+    "31"
+   ],
+   "other_income_text": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "124",
+    "280",
+    "118",
+    "201",
+    "269"
+   ],
+   "total_income_yoy_pct": 116.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    192,
+    220,
+    202,
+    289,
+    529
+   ],
+   "net_profit_yearly": [
+    14,
+    7,
+    -7,
+    26,
+    61
+   ],
+   "revenue_cagr_4y_pct": 28.9,
+   "ttm_net_profit": 101.49,
+   "pe_ttm": 110.84
   },
   {
    "symbol": "TANLA",
    "name": "Tanla Platforms Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1078.5,
+    1121.0,
+    1177.5,
+    1226.4,
+    1351.8
+   ],
+   "operating_profit": [
+    177.5,
+    190.5,
+    191.8,
+    201.2,
+    214.3
+   ],
+   "net_profit": [
+    125.0,
+    131.4,
+    134.3,
+    142.2,
+    146.4
+   ],
+   "other_income": [
+    8.9,
+    8.0,
+    8.3,
+    14.1,
+    12.1
+   ],
+   "total_income": [
+    1087.4,
+    1129.0,
+    1185.9,
+    1240.5,
+    1363.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 25.3,
+   "revenue_qoq_pct": 10.2,
+   "net_profit_yoy_pct": 17.1,
+   "op_margin_pct": [
+    16.5,
+    17.0,
+    16.3,
+    16.4,
+    15.9
+   ],
+   "revenue_text": [
+    "1,078",
+    "1,121",
+    "1,178",
+    "1,226",
+    "1,352"
+   ],
+   "net_profit_text": [
+    "125",
+    "131",
+    "134",
+    "142",
+    "146"
+   ],
+   "other_income_text": [
+    "9",
+    "8",
+    "8",
+    "14",
+    "12"
+   ],
+   "total_income_text": [
+    "1,087",
+    "1,129",
+    "1,186",
+    "1,240",
+    "1,364"
+   ],
+   "total_income_yoy_pct": 25.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    3206,
+    3355,
+    3928,
+    4028,
+    4418
+   ],
+   "net_profit_yearly": [
+    539,
+    448,
+    548,
+    117,
+    509
+   ],
+   "revenue_cagr_4y_pct": 8.3,
+   "ttm_net_profit": 554.28,
+   "pe_ttm": 14.07
   },
   {
    "symbol": "BSOFT",
    "name": "Birlasoft Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1328.9,
+    1347.5,
+    1348.6,
+    1379.4,
+    1416.2
+   ],
+   "operating_profit": [
+    213.3,
+    244.8,
+    249.2,
+    222.8,
+    215.3
+   ],
+   "net_profit": [
+    116.1,
+    119.9,
+    175.9,
+    161.0,
+    159.7
+   ],
+   "other_income": [
+    22.0,
+    13.4,
+    -3.7,
+    29.0,
+    42.5
+   ],
+   "total_income": [
+    1350.9,
+    1360.9,
+    1344.9,
+    1408.4,
+    1458.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.6,
+   "revenue_qoq_pct": 2.7,
+   "net_profit_yoy_pct": 37.5,
+   "op_margin_pct": [
+    16.0,
+    18.2,
+    18.5,
+    16.1,
+    15.2
+   ],
+   "revenue_text": [
+    "1,329",
+    "1,348",
+    "1,349",
+    "1,379",
+    "1,416"
+   ],
+   "net_profit_text": [
+    "116",
+    "120",
+    "176",
+    "161",
+    "160"
+   ],
+   "other_income_text": [
+    "22",
+    "13",
+    "−4",
+    "29",
+    "42"
+   ],
+   "total_income_text": [
+    "1,351",
+    "1,361",
+    "1,345",
+    "1,408",
+    "1,459"
+   ],
+   "total_income_yoy_pct": 8.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4130,
+    4795,
+    5278,
+    5375,
+    5310
+   ],
+   "net_profit_yearly": [
+    464,
+    332,
+    624,
+    517,
+    518
+   ],
+   "revenue_cagr_4y_pct": 6.5,
+   "ttm_net_profit": 616.47,
+   "pe_ttm": 12.27
   },
   {
    "symbol": "INTELLECT",
    "name": "Intellect Design Arena Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    758.1,
+    731.4,
+    847.0,
+    845.2,
+    846.7
+   ],
+   "operating_profit": [
+    153.5,
+    100.3,
+    183.4,
+    166.2,
+    167.7
+   ],
+   "net_profit": [
+    101.9,
+    28.4,
+    120.2,
+    102.1,
+    104.1
+   ],
+   "other_income": [
+    30.8,
+    21.6,
+    37.5,
+    28.1,
+    31.2
+   ],
+   "total_income": [
+    788.9,
+    753.0,
+    884.5,
+    873.2,
+    878.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11.7,
+   "revenue_qoq_pct": 0.2,
+   "net_profit_yoy_pct": 2.2,
+   "op_margin_pct": [
+    20.2,
+    13.7,
+    21.6,
+    19.7,
+    19.8
+   ],
+   "revenue_text": [
+    "758",
+    "731",
+    "847",
+    "845",
+    "847"
+   ],
+   "net_profit_text": [
+    "102",
+    "28",
+    "120",
+    "102",
+    "104"
+   ],
+   "other_income_text": [
+    "31",
+    "22",
+    "37",
+    "28",
+    "31"
+   ],
+   "total_income_text": [
+    "789",
+    "753",
+    "884",
+    "873",
+    "878"
+   ],
+   "total_income_yoy_pct": 11.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1878,
+    2231,
+    2506,
+    2500,
+    3038
+   ],
+   "net_profit_yearly": [
+    349,
+    267,
+    323,
+    334,
+    345
+   ],
+   "revenue_cagr_4y_pct": 12.8,
+   "ttm_net_profit": 354.87,
+   "pe_ttm": 20.06
   },
   {
    "symbol": "RATEGAIN",
    "name": "Rategain Travel Technologies Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    295.1,
+    540.0,
+    715.5,
+    785.0,
+    745.4
+   ],
+   "operating_profit": [
+    53.6,
+    87.1,
+    147.0,
+    171.5,
+    153.1
+   ],
+   "net_profit": [
+    51.0,
+    26.4,
+    70.0,
+    94.9,
+    74.7
+   ],
+   "other_income": [
+    21.5,
+    16.6,
+    2.6,
+    3.1,
+    -0.3
+   ],
+   "total_income": [
+    316.6,
+    556.6,
+    718.1,
+    788.1,
+    745.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 152.6,
+   "revenue_qoq_pct": -5.0,
+   "net_profit_yoy_pct": 46.5,
+   "op_margin_pct": [
+    18.2,
+    16.1,
+    20.5,
+    21.9,
+    20.5
+   ],
+   "revenue_text": [
+    "295",
+    "540",
+    "716",
+    "785",
+    "745"
+   ],
+   "net_profit_text": [
+    "51",
+    "26",
+    "70",
+    "95",
+    "75"
+   ],
+   "other_income_text": [
+    "22",
+    "17",
+    "3",
+    "3",
+    "−0"
+   ],
+   "total_income_text": [
+    "317",
+    "557",
+    "718",
+    "788",
+    "745"
+   ],
+   "total_income_yoy_pct": 135.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    367,
+    565,
+    957,
+    1077,
+    1824
+   ],
+   "net_profit_yearly": [
+    8,
+    68,
+    145,
+    209,
+    194
+   ],
+   "revenue_cagr_4y_pct": 49.3,
+   "ttm_net_profit": 266.07,
+   "pe_ttm": 26.57
   },
   {
    "symbol": "SONATSOFTW",
    "name": "Sonata Software Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2119.3,
+    3080.6,
+    2536.2,
+    3279.1,
+    2445.2
+   ],
+   "operating_profit": [
+    172.7,
+    200.2,
+    208.7,
+    170.8,
+    179.5
+   ],
+   "net_profit": [
+    120.2,
+    104.4,
+    130.5,
+    108.1,
+    116.4
+   ],
+   "other_income": [
+    31.4,
+    11.4,
+    37.6,
+    6.8,
+    22.3
+   ],
+   "total_income": [
+    2150.7,
+    3092.0,
+    2573.8,
+    3285.9,
+    2467.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.4,
+   "revenue_qoq_pct": -25.4,
+   "net_profit_yoy_pct": -3.2,
+   "op_margin_pct": [
+    8.1,
+    6.5,
+    8.2,
+    5.2,
+    7.3
+   ],
+   "revenue_text": [
+    "2,119",
+    "3,081",
+    "2,536",
+    "3,279",
+    "2,445"
+   ],
+   "net_profit_text": [
+    "120",
+    "104",
+    "130",
+    "108",
+    "116"
+   ],
+   "other_income_text": [
+    "31",
+    "11",
+    "38",
+    "7",
+    "22"
+   ],
+   "total_income_text": [
+    "2,151",
+    "3,092",
+    "2,574",
+    "3,286",
+    "2,468"
+   ],
+   "total_income_yoy_pct": 14.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    5553,
+    7449,
+    8613,
+    10157,
+    10701
+   ],
+   "net_profit_yearly": [
+    376,
+    452,
+    308,
+    425,
+    464
+   ],
+   "revenue_cagr_4y_pct": 17.8,
+   "ttm_net_profit": 459.37,
+   "pe_ttm": 13.12
   },
   {
    "symbol": "NEWGEN",
    "name": "Newgen Software Technologies Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    400.8,
+    400.3,
+    452.7,
+    356.7,
+    422.2
+   ],
+   "operating_profit": [
+    102.4,
+    106.2,
+    152.1,
+    55.9,
+    109.0
+   ],
+   "net_profit": [
+    81.7,
+    62.8,
+    106.3,
+    62.8,
+    86.9
+   ],
+   "other_income": [
+    13.2,
+    20.1,
+    4.3,
+    36.3,
+    11.4
+   ],
+   "total_income": [
+    414.0,
+    420.3,
+    457.0,
+    393.0,
+    433.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 5.4,
+   "revenue_qoq_pct": 18.4,
+   "net_profit_yoy_pct": 6.3,
+   "op_margin_pct": [
+    25.5,
+    26.5,
+    33.6,
+    15.7,
+    25.8
+   ],
+   "revenue_text": [
+    "401",
+    "400",
+    "453",
+    "357",
+    "422"
+   ],
+   "net_profit_text": [
+    "82",
+    "63",
+    "106",
+    "63",
+    "87"
+   ],
+   "other_income_text": [
+    "13",
+    "20",
+    "4",
+    "36",
+    "11"
+   ],
+   "total_income_text": [
+    "414",
+    "420",
+    "457",
+    "393",
+    "434"
+   ],
+   "total_income_yoy_pct": 4.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    779,
+    974,
+    1244,
+    1487,
+    1574
+   ],
+   "net_profit_yearly": [
+    164,
+    176,
+    252,
+    315,
+    301
+   ],
+   "revenue_cagr_4y_pct": 19.2,
+   "ttm_net_profit": 318.82,
+   "pe_ttm": 17.6
   },
   {
    "symbol": "MASTEK",
    "name": "Mastek Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    940.4,
+    905.7,
+    938.0,
+    985.2,
+    1018.7
+   ],
+   "operating_profit": [
+    145.5,
+    145.6,
+    150.8,
+    151.4,
+    146.2
+   ],
+   "net_profit": [
+    97.5,
+    108.3,
+    106.2,
+    105.9,
+    105.7
+   ],
+   "other_income": [
+    15.1,
+    20.9,
+    23.9,
+    12.0,
+    11.7
+   ],
+   "total_income": [
+    955.5,
+    926.6,
+    961.9,
+    997.3,
+    1030.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.3,
+   "revenue_qoq_pct": 3.4,
+   "net_profit_yoy_pct": 8.4,
+   "op_margin_pct": [
+    15.5,
+    16.1,
+    16.1,
+    15.4,
+    14.3
+   ],
+   "revenue_text": [
+    "940",
+    "906",
+    "938",
+    "985",
+    "1,019"
+   ],
+   "net_profit_text": [
+    "97",
+    "108",
+    "106",
+    "106",
+    "106"
+   ],
+   "other_income_text": [
+    "15",
+    "21",
+    "24",
+    "12",
+    "12"
+   ],
+   "total_income_text": [
+    "955",
+    "927",
+    "962",
+    "997",
+    "1,030"
+   ],
+   "total_income_yoy_pct": 7.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2184,
+    2563,
+    3055,
+    3455,
+    3699
+   ],
+   "net_profit_yearly": [
+    295,
+    293,
+    300,
+    376,
+    404
+   ],
+   "revenue_cagr_4y_pct": 14.1,
+   "ttm_net_profit": 426.05,
+   "pe_ttm": 11.45
   },
   {
    "symbol": "MAPMYINDIA",
    "name": "CE Info Systems Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    113.8,
+    93.7,
+    145.0,
+    139.7,
+    131.7
+   ],
+   "operating_profit": [
+    28.1,
+    26.8,
+    64.8,
+    56.1,
+    45.0
+   ],
+   "net_profit": [
+    18.5,
+    18.8,
+    50.8,
+    49.8,
+    35.1
+   ],
+   "other_income": [
+    10.4,
+    10.5,
+    17.8,
+    19.6,
+    16.1
+   ],
+   "total_income": [
+    124.2,
+    104.2,
+    162.8,
+    159.4,
+    147.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 15.8,
+   "revenue_qoq_pct": -5.7,
+   "net_profit_yoy_pct": 89.7,
+   "op_margin_pct": [
+    24.7,
+    28.6,
+    44.6,
+    40.2,
+    34.1
+   ],
+   "revenue_text": [
+    "114",
+    "94",
+    "145",
+    "140",
+    "132"
+   ],
+   "net_profit_text": [
+    "19",
+    "19",
+    "51",
+    "50",
+    "35"
+   ],
+   "other_income_text": [
+    "10",
+    "11",
+    "18",
+    "20",
+    "16"
+   ],
+   "total_income_text": [
+    "124",
+    "104",
+    "163",
+    "159",
+    "148"
+   ],
+   "total_income_yoy_pct": 19.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    200,
+    281,
+    379,
+    463,
+    474
+   ],
+   "net_profit_yearly": [
+    87,
+    107,
+    134,
+    147,
+    134
+   ],
+   "revenue_cagr_4y_pct": 24.0,
+   "ttm_net_profit": 154.42,
+   "pe_ttm": 28.54
   },
   {
    "symbol": "HAPPSTMNDS",
    "name": "Happiest Minds Technologies Ltd",
    "unit": "₹ Cr",
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": []
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    573.6,
+    587.6,
+    604.1,
+    628.5,
+    645.4
+   ],
+   "operating_profit": [
+    98.7,
+    107.1,
+    103.6,
+    117.6,
+    121.5
+   ],
+   "net_profit": [
+    54.0,
+    40.3,
+    61.1,
+    67.6,
+    62.2
+   ],
+   "other_income": [
+    21.6,
+    15.7,
+    17.6,
+    23.7,
+    20.6
+   ],
+   "total_income": [
+    595.2,
+    603.3,
+    621.7,
+    652.2,
+    666.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 12.5,
+   "revenue_qoq_pct": 2.7,
+   "net_profit_yoy_pct": 15.1,
+   "op_margin_pct": [
+    17.2,
+    18.2,
+    17.2,
+    18.7,
+    18.8
+   ],
+   "revenue_text": [
+    "574",
+    "588",
+    "604",
+    "629",
+    "645"
+   ],
+   "net_profit_text": [
+    "54",
+    "40",
+    "61",
+    "68",
+    "62"
+   ],
+   "other_income_text": [
+    "22",
+    "16",
+    "18",
+    "24",
+    "21"
+   ],
+   "total_income_text": [
+    "595",
+    "603",
+    "622",
+    "652",
+    "666"
+   ],
+   "total_income_yoy_pct": 11.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1094,
+    1429,
+    1625,
+    2061,
+    2315
+   ],
+   "net_profit_yearly": [
+    181,
+    231,
+    248,
+    185,
+    213
+   ],
+   "revenue_cagr_4y_pct": 20.6,
+   "ttm_net_profit": 231.24,
+   "pe_ttm": 19.05
   }
  ],
  "pack": {
@@ -4997,5 +8735,322 @@
     }
    ]
   }
+ },
+ "pack_source": "the team's pack (finlit/learn/pack.team_doc), never the deep report (task #777)",
+ "unlisted": {
+  "doc_id": "A-I-information-technology--it-software",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "ust",
+    "name": "US Technology International Private Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "UST Holdings Limited (Bermuda), the UST Global group",
+    "what": "UST group's main Indian company: offshore software development and support for UST Global's clients, rated together with four group companies as UST-India.",
+    "aliases": [
+     "UST-India",
+     "UST India",
+     "US Technology International"
+    ],
+    "site": null
+   },
+   {
+    "key": "sds",
+    "name": "Samsung Data Systems India Private Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Samsung SDS (Samsung Group, South Korea)",
+    "what": "Provides IT consultancy and services and logistics services, mainly to Samsung Group companies in India.",
+    "aliases": [
+     "Samsung Data Systems India",
+     "SDS India"
+    ],
+    "site": null
+   },
+   {
+    "key": "ascendion",
+    "name": "Ascendion Digital Solutions Private Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Collabera group",
+    "what": "Moving from IT staffing to IT managed and digital engineering services for enterprise clients.",
+    "aliases": [
+     "Ascendion Digital Solutions",
+     "Ascendion"
+    ],
+    "site": null
+   },
+   {
+    "key": "indium",
+    "name": "Indium Software (India) Private Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Digital engineering, data and AI, quality engineering and gaming services, mostly for clients in the US.",
+    "aliases": [
+     "Indium Software"
+    ],
+    "site": null
+   },
+   {
+    "key": "sify",
+    "name": "Sify Digital Services Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Sify Technologies Limited (its shares trade on Nasdaq, US)",
+    "what": "Sify group's digital services arm: cloud and IT managed services, enterprise cloud infrastructure and related services.",
+    "aliases": [
+     "Sify Digital Services"
+    ],
+    "site": null
+   },
+   {
+    "key": "htl",
+    "name": "Hinduja Tech Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Ashok Leyland Limited and Hinduja Automotive Limited (Hinduja Group)",
+    "what": "Automotive engineering and product development services: vehicle engineering, simulation, testing, propulsion and electronics.",
+    "aliases": [
+     "Hinduja Tech"
+    ],
+    "site": null
+   },
+   {
+    "key": "perfios",
+    "name": "Perfios Software Solutions Private Limited",
+    "cin": null,
+    "basic_industry": "Software Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Software for financial data analysis, used mainly by banks and other lenders.",
+    "aliases": [
+     "Perfios Software Solutions",
+     "Perfios"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "ust",
+    "measure": "total_income",
+    "label": "Total income, UST-India (five group companies combined)",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 3866.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504130459_US_Technology_International_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The total income for UST-India remains stable at ₹3,866.3 crore in FY24 (refers to April 1 to March 31) compared to ₹3,875.60 crore in FY23."
+   },
+   {
+    "company": "sds",
+    "measure": "revenue",
+    "label": "Revenue (standalone, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 2437.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
+    "page": 1,
+    "quote": "SDS India has a moderate scale (revenues of Rs. 2,437.9 crore in FY2026, as per provisional figures)"
+   },
+   {
+    "company": "sds",
+    "measure": "it_services_share",
+    "label": "IT consultancy and services as a share of revenue",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 49,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
+    "page": 1,
+    "quote": "with revenues derived from both logistics services (~51%) and IT consultancy/services (~49%)"
+   },
+   {
+    "company": "ascendion",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1320,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "Key Financial Indicators Particulars Unit 2025 2024 Operating income Rs crore 1320"
+   },
+   {
+    "company": "ascendion",
+    "measure": "pat",
+    "label": "Reported profit after tax",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 32.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "Reported Profit after tax (PAT) Rs crore 32.7"
+   },
+   {
+    "company": "ascendion",
+    "measure": "revenue_half_year",
+    "label": "Revenue, half year",
+    "period": "H1 FY2026 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 775,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "In the first half of fiscal 2026, the company achieved revenue of Rs 775 crore"
+   },
+   {
+    "company": "ascendion",
+    "measure": "operating_margin_half_year",
+    "label": "Operating margin, half year",
+    "period": "H1 FY2026 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 8.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "Operating margin improved to 8.9% in the first half of fiscal 2026 from less than 1% in the corresponding period of fiscal 2025"
+   },
+   {
+    "company": "indium",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1176.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+    "page": 1,
+    "quote": "consolidated operating income increased by around 70% to Rs. 1,176.5 crore in FY2026 from Rs. 692.4 crore in FY2025"
+   },
+   {
+    "company": "indium",
+    "measure": "operating_margin",
+    "label": "Operating profit margin",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 16.4,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+    "page": 1,
+    "quote": "operating profit margin to 16.4% in FY2026 from 13.2% in FY2025"
+   },
+   {
+    "company": "indium",
+    "measure": "us_revenue_share",
+    "label": "Share of revenue from the US (around)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 83,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+    "page": 1,
+    "quote": "The US market accounted for around 83% of revenues in FY2026"
+   },
+   {
+    "company": "sify",
+    "measure": "revenue",
+    "label": "Revenue",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 977,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601120118_Sify_Digital_Services_Limited.pdf",
+    "page": 2,
+    "quote": "Revenue remained flat at ₹977 crore in FY25 (FY24: ₹977 crore), and the segment reported operating losses in FY25 and H1FY26."
+   },
+   {
+    "company": "htl",
+    "measure": "total_operating_income",
+    "label": "Total operating income (consolidated)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 858.38,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
+    "page": 2,
+    "quote": "HTL’s consolidated TOI increased by ~25% to ₹858.38 crore in FY26 from ₹688.78 crore in FY25"
+   },
+   {
+    "company": "htl",
+    "measure": "promoter_holding",
+    "label": "Share of equity held by Ashok Leyland and Hinduja Automotive together (about)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 80,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
+    "page": 2,
+    "quote": "As on March 31, 2026, Ashok Leyland and HAL collectively held ~80% of HTL’s equity"
+   },
+   {
+    "company": "perfios",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 669.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 2,
+    "quote": "With an operating income of Rs. 669.5 crore in FY2025, Perfios’ scale of operations remains moderate."
+   },
+   {
+    "company": "perfios",
+    "measure": "operating_margin",
+    "label": "Operating profit margin",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 23.3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 1,
+    "quote": "In FY2025, Perfios achieved a healthy year-over-growth (YoY) growth of 20% and operating profit margins (OPM) of 23.3% (as against 19% in FY2024)"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  }
 }

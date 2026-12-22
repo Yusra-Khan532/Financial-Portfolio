@@ -334,3 +334,26 @@ a.lk-etile:hover { border-color: var(--text); }
   .kh-tchips { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-bottom: 6px; }
   .kh-tchips .lk-chip { flex: none; white-space: nowrap; }
 }
+
+/* Task #766 (the team's comparison of the deep reports, 18 Dec 2026): "at desktop width 2 of the 13 Banks tables sit in side-scroll boxes and
+   body text is 12 px". The two tables (8 and 7 columns) were 18 and 38 px wider than the 660 px column only because their numeric headers
+   ("Profit growth, yearly avg") stayed on one line: a numeric column's header may wrap now (its figures still do not). The 12 px text was the
+   source notes under the tables, set at 12 px on the paragraph's 26 px line spacing: now 13 px on their own line spacing. A wide table's
+   caption reads from the left, so its start stays in view on a phone (it was centred across the scrolled width and cut off). */
+.lk .kd-t th.kd-r { white-space: normal; }
+.lk .kd-t caption { text-align: left; padding: 8px 10px 4px; }
+.lk p > small:only-child { display: inline-block; font-size: var(--fs-13); line-height: 1.5; }
+
+/* Task #845 (FinLit AI C4): "Since you last read" under a doc's title, and "Tell me when" in the hub's For you card (learn/TellMe.tsx) */
+.lk-since { margin: 10px 0 0; padding: 10px 14px; border: 1px solid var(--gold); border-radius: var(--r-ctl); background: var(--s2); color: var(--text); font-size: var(--fs-14); line-height: 1.5; }
+.lk-since .lk-clear { font: inherit; padding: 0; display: inline; text-align: left; }
+.lk-tell { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.lk-tell h4 { margin: 0 0 4px; font: 600 var(--fs-14) var(--sans); color: var(--text); }
+.lk-tell-f { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.lk-tell-f select, .lk-tell-f input { min-height: 36px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--text); font: var(--fs-13) var(--sans); min-width: 0; }
+.lk-tell-f input { flex: 1 1 140px; }
+.lk-tell-f select:focus-visible, .lk-tell-f input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.lk-tell-l { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.lk-tell-l li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--fs-13); }
+.lk-tell-l li span { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.lk-tell-l small { color: var(--muted); font-size: var(--fs-12); }

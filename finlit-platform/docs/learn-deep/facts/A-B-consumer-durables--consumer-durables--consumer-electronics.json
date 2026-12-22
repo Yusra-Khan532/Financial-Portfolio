@@ -1,0 +1,3088 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--consumer-electronics",
+ "industry": "Consumer Durables",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T13:59:46+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Consumer Electronics",
+  "column": "basic_industry",
+  "value": "Consumer Electronics",
+  "industry": "Consumer Durables",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Consumer%20Electronics answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-consumer-durables--consumer-durables--consumer-electronics",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "iljin",
+    "name": "IL JIN Electronics (India) Limited",
+    "cin": "U31909PN2001PLC224946",
+    "basic_industry": "Consumer Electronics",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "ipo_candidate"
+    ],
+    "parent": "Amber Enterprises India Limited (listed), 60.34% of pre-issue equity",
+    "what": "An electronics design and manufacturing company that fabricates printed circuit boards, assembles them and builds finished products for makers of consumer electronics and appliances, cars, telecom, defence, energy and industrial equipment; it filed its draft offer document with SEBI in Nov 2026.",
+    "aliases": [
+     "IL JIN",
+     "ILJIN Electronics"
+    ],
+    "site": "iljin.co.in"
+   },
+   {
+    "key": "boat",
+    "name": "Imagine Marketing Limited",
+    "cin": "U52300MH2013PLC249758",
+    "basic_industry": "Consumer Electronics",
+    "ownership": [
+     "private",
+     "ipo_candidate"
+    ],
+    "parent": null,
+    "what": "The company behind the boAt brand, which trades digital-first consumer technology products (headphones, earphones, speakers, smart watches and accessories) that it buys as finished stock rather than makes; its investor page carries an updated draft red herring prospectus.",
+    "aliases": [
+     "boAt",
+     "Imagine Marketing"
+    ],
+    "site": "boat-lifestyle.com"
+   }
+  ],
+  "figures": [
+   {
+    "company": "iljin",
+    "measure": "revenue",
+    "label": "Revenue from operations (restated consolidated) (read 21 Dec 2026 14:45 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 326846.83,
+    "unit": "rupees lakh",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 7,
+    "quote": "Revenue from operations (in ₹ 98,484.76 3,26,846.83 2,19,373.34 1,24,040.71"
+   },
+   {
+    "company": "iljin",
+    "measure": "revenue",
+    "label": "Revenue from operations (restated consolidated) (read 21 Dec 2026 14:45 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 219373.34,
+    "unit": "rupees lakh",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 7,
+    "quote": "Revenue from operations (in ₹ 98,484.76 3,26,846.83 2,19,373.34 1,24,040.71"
+   },
+   {
+    "company": "iljin",
+    "measure": "revenue",
+    "label": "Revenue from operations (restated consolidated) (read 21 Dec 2026 14:45 IST)",
+    "period": "Apr-Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 98484.76,
+    "unit": "rupees lakh",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 7,
+    "quote": "Revenue from operations (in ₹ 98,484.76 3,26,846.83 2,19,373.34 1,24,040.71"
+   },
+   {
+    "company": "iljin",
+    "measure": "net_profit",
+    "label": "Restated profit for the year (PAT, before minority interests) (read 21 Dec 2026 14:45 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 12816.49,
+    "unit": "rupees lakh",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 8,
+    "quote": "PAT(6) (in ₹ lakh) 5,569.07 12,816.49 6,627.13 2,151.85"
+   },
+   {
+    "company": "iljin",
+    "measure": "net_profit",
+    "label": "Restated profit for the year (PAT, before minority interests) (read 21 Dec 2026 14:45 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 6627.13,
+    "unit": "rupees lakh",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 8,
+    "quote": "PAT(6) (in ₹ lakh) 5,569.07 12,816.49 6,627.13 2,151.85"
+   },
+   {
+    "company": "iljin",
+    "measure": "op_margin",
+    "label": "EBITDA margin (EBITDA as defined by the company over revenue from operations) (read 21 Dec 2026 14:45 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 9.82,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 8,
+    "quote": "EBITDA margin(3) (in %) 13.40 9.82 7.42 5.76"
+   },
+   {
+    "company": "iljin",
+    "measure": "working_capital_days",
+    "label": "Net working capital days (receivable plus inventory less payable days) (read 21 Dec 2026 14:45 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 79,
+    "unit": "days",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 8,
+    "quote": "Net Working Capital (in days) 75 79 37 46"
+   },
+   {
+    "company": "iljin",
+    "measure": "ems_share",
+    "label": "Share of revenue from the EMS vertical (PCB assembly and box build) (read 21 Dec 2026 14:45 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 69.25,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 3,
+    "quote": "Our revenues from our EMS vertical accounted for 53.99%, 69.25%, 84.85% and 96.03% of our revenue from operations"
+   },
+   {
+    "company": "iljin",
+    "measure": "raw_material_share",
+    "label": "Cost of raw materials consumed as a share of total expenses (read 21 Dec 2026 14:45 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 79.94,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 10,
+    "quote": "Our cost of raw materials consumed accounted for 75.51%, 79.94%, 85.29%, and 83.57% of our total expenses"
+   },
+   {
+    "company": "iljin",
+    "measure": "top10_customer_share",
+    "label": "Share of revenue from the top 10 customers (read 21 Dec 2026 14:45 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 60.78,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 4,
+    "quote": "Our top 10 customers contributed to 49.31%, 60.78%, 75.44% and 88.25% of our revenue from operations"
+   },
+   {
+    "company": "iljin",
+    "measure": "facilities",
+    "label": "Manufacturing facilities (10 in India, one in Israel) as described on the draft offer document (read 21 Dec 2026 14:45 IST)",
+    "period": "17 Nov 2026",
+    "period_end": "2026-11-17",
+    "value": 11,
+    "unit": "facilities",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 4,
+    "quote": "We have 11 strategically located manufacturing facilities, of which 10 are in India and one in Israel."
+   },
+   {
+    "company": "iljin",
+    "measure": "promoter_holding",
+    "label": "Amber Enterprises India Limited's share of pre-issue equity, fully diluted (read 21 Dec 2026 14:45 IST)",
+    "period": "17 Nov 2026",
+    "period_end": "2026-11-17",
+    "value": 60.34,
+    "unit": "%",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 6,
+    "quote": "Amber Enterprises 31,71,08,480 60.34"
+   },
+   {
+    "company": "boat",
+    "measure": "revenue",
+    "label": "Revenue from operations (standalone, audited) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 29280.81,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 15,
+    "quote": "Revenue from operations 24 29,280.81 30,628.30"
+   },
+   {
+    "company": "boat",
+    "measure": "revenue",
+    "label": "Revenue from operations (standalone, audited) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 30628.3,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 15,
+    "quote": "Revenue from operations 24 29,280.81 30,628.30"
+   },
+   {
+    "company": "boat",
+    "measure": "net_profit",
+    "label": "Profit for the year (standalone, audited) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 921.46,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 15,
+    "quote": "PROFIT FOR THE YEAR (A) 921.46 642.21"
+   },
+   {
+    "company": "boat",
+    "measure": "net_profit",
+    "label": "Profit for the year (standalone, audited) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 642.21,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 15,
+    "quote": "PROFIT FOR THE YEAR (A) 921.46 642.21"
+   },
+   {
+    "company": "boat",
+    "measure": "audio_revenue",
+    "label": "Revenue from audio products (earphones, headphones, speakers, soundbars) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 23244.1,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 45,
+    "quote": "Based on business segments Audio 23,244.10 25,860.40 Wearables 3,562.18 3,199.67 Others 2,464.07 1,539.33"
+   },
+   {
+    "company": "boat",
+    "measure": "wearables_revenue",
+    "label": "Revenue from wearables (smart watches) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 3562.18,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 45,
+    "quote": "Based on business segments Audio 23,244.10 25,860.40 Wearables 3,562.18 3,199.67 Others 2,464.07 1,539.33"
+   },
+   {
+    "company": "boat",
+    "measure": "other_revenue",
+    "label": "Revenue from other products (charging, cables, grooming kits, gaming) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2464.07,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 45,
+    "quote": "Based on business segments Audio 23,244.10 25,860.40 Wearables 3,562.18 3,199.67 Others 2,464.07 1,539.33"
+   },
+   {
+    "company": "boat",
+    "measure": "sales_outside_india",
+    "label": "Sale of products outside India (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 418.97,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 45,
+    "quote": "Within India 28,851.37 30,482.42 Outside India 418.97 116.98"
+   },
+   {
+    "company": "boat",
+    "measure": "sales_within_india",
+    "label": "Sale of products within India (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 28851.37,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 45,
+    "quote": "Within India 28,851.37 30,482.42 Outside India 418.97 116.98"
+   },
+   {
+    "company": "iljin",
+    "measure": "operating_cash_flow",
+    "label": "Net cash flow from operating activities (restated consolidated) (read 21 Dec 2026 14:45 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 2478.55,
+    "unit": "rupees lakh",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 8,
+    "quote": "Net cash flows (used in)/from (1,087.91) 2,478.55 5,346.40 3,204.19"
+   },
+   {
+    "company": "iljin",
+    "measure": "investing_cash_flow",
+    "label": "Net cash used in investing activities (restated consolidated) (read 21 Dec 2026 14:45 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -212105.16,
+    "unit": "rupees lakh",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 8,
+    "quote": "Net cash flows (used in) (57,144.13) (2,12,105.16) (12,209.54) (36,877.03)"
+   },
+   {
+    "company": "iljin",
+    "measure": "borrowings",
+    "label": "Total borrowings (restated consolidated) (read 21 Dec 2026 14:45 IST)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 60247.43,
+    "unit": "rupees lakh",
+    "source_kind": "offer_document",
+    "link": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/IL%20JIN%20ELECTRONICS%20(INDIA)%20LIMITED_p.pdf",
+    "page": 8,
+    "quote": "Total borrowings (in ₹ lakhs) 110,709.18 60,247.43 23,466.01 45,767.11"
+   },
+   {
+    "company": "boat",
+    "measure": "purchases_stock_in_trade",
+    "label": "Purchases of stock-in-trade (finished goods bought for resale) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 20475.41,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 15,
+    "quote": "Purchases of stock-in-trade 26 20,475.41 20,572.32"
+   },
+   {
+    "company": "boat",
+    "measure": "employee_cost",
+    "label": "Employee benefits expense (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1300.41,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 15,
+    "quote": "Employee benefits expense 28 1,300.41 1,115.67"
+   },
+   {
+    "company": "boat",
+    "measure": "total_expenses",
+    "label": "Total expenses (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 28443.91,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 15,
+    "quote": "TOTAL EXPENSES 28,443.91 30,062.73"
+   },
+   {
+    "company": "boat",
+    "measure": "discounts",
+    "label": "Discounts deducted from the contracted amount of sales (shown in brackets as a deduction) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -4124.68,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 45,
+    "quote": "Less: Discounts (4,124.68) (4,480.26)"
+   },
+   {
+    "company": "boat",
+    "measure": "goods_taken_back",
+    "label": "Goods taken back from buyers, deducted from the contracted amount of sales (shown in brackets as a deduction) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": -1150.03,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 45,
+    "quote": "Less: Returns (1,150.03) (2,042.04)"
+   },
+   {
+    "company": "boat",
+    "measure": "contracted_amount",
+    "label": "Contracted amount of products sold, before goods taken back and discounts (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 34545.05,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 45,
+    "quote": "Contracted Price 34,545.05 37,121.70"
+   },
+   {
+    "company": "boat",
+    "measure": "segment_result",
+    "label": "Audio segment result (segment revenue less direct and allocable costs) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1099.39,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 59,
+    "quote": "Segment Results Audio 1,099.39 1,714.60 Wearables 29.23 (466.53) Others 461.16 144.03"
+   },
+   {
+    "company": "boat",
+    "measure": "segment_result",
+    "label": "Audio segment result (segment revenue less direct and allocable costs) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1714.6,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 59,
+    "quote": "Segment Results Audio 1,099.39 1,714.60 Wearables 29.23 (466.53) Others 461.16 144.03"
+   },
+   {
+    "company": "boat",
+    "measure": "segment_result",
+    "label": "Wearables segment result (segment revenue less direct and allocable costs) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 29.23,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 59,
+    "quote": "Segment Results Audio 1,099.39 1,714.60 Wearables 29.23 (466.53) Others 461.16 144.03"
+   },
+   {
+    "company": "boat",
+    "measure": "segment_result",
+    "label": "Wearables segment result (segment revenue less direct and allocable costs) (read 21 Dec 2026 14:46 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": -466.53,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.boat-lifestyle.com/pages/imagine-marketing-ltd-financials",
+    "page": 59,
+    "quote": "Segment Results Audio 1,099.39 1,714.60 Wearables 29.23 (466.53) Others 461.16 144.03"
+   }
+  ],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 24,
+  "companies_100cr_plus": 17,
+  "total_value_cr": 167371,
+  "total_value_text": "1,67,371",
+  "top5_share_pct": 97.6,
+  "top10_share_pct": 99.2,
+  "median_pe": 34.5,
+  "median_pb": 3.0,
+  "median_roe": 12.5,
+  "median_roce": 13.4,
+  "median_operating_margin": 6.3,
+  "median_sales_cagr": 18.4,
+  "median_profit_cagr": 18.1,
+  "median_return_1y": -2.3,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.2,
+  "median_pe_ttm": 54.7,
+  "with_pe_ttm": 6,
+  "rose_1y": 6,
+  "fell_1y": 10,
+  "with_return_1y": 16,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 14,
+  "pe_stored_differs": [
+   {
+    "symbol": "517236",
+    "pe_stored": 76.68,
+    "pe_ttm": 84.96,
+    "differs_pct": -9.7
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 8,
+   "revenue": [
+    20597.2,
+    18036.7,
+    19287.7,
+    24437.3,
+    29551.1
+   ],
+   "net_profit": [
+    972.0,
+    618.7,
+    992.4,
+    1067.0,
+    680.9
+   ],
+   "revenue_text": [
+    "20,597",
+    "18,037",
+    "19,288",
+    "24,437",
+    "29,551"
+   ],
+   "net_profit_text": [
+    "972",
+    "619",
+    "992",
+    "1,067",
+    "681"
+   ],
+   "revenue_yoy_pct": 43.5,
+   "revenue_qoq_pct": 20.9,
+   "net_profit_yoy_pct": -29.9,
+   "net_profit_qoq_pct": -36.2,
+   "op_margin_pct": [
+    5.0,
+    5.8,
+    6.5,
+    4.4,
+    4.1
+   ]
+  },
+  "quarter_profit_grew": 4,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "DIXON",
+   "isin": "INE935N01020",
+   "name": "Dixon Technologies (India) Ltd",
+   "market_cap": 77613.25,
+   "pe": 50.73,
+   "pb": 13.34,
+   "roe": 26.38,
+   "roce": 28.81,
+   "dividend_yield": 0.08,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 49.94,
+   "profit_cagr": 55.19,
+   "operating_margin": 3.83,
+   "return_1y": -3.0,
+   "ret_3m": -0.81,
+   "ret_6m": 1.85,
+   "pct_from_high": 15.96,
+   "sector": "Consumer Electronics",
+   "market_cap_text": "77,613",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": 1550.75,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 50.05,
+   "pe_stored_vs_ttm_pct": 1.4,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 46.4
+  },
+  {
+   "symbol": "HAVELLS",
+   "isin": "INE176B01034",
+   "name": "Havells India Ltd",
+   "market_cap": 67337.37,
+   "pe": 40.47,
+   "pb": 6.89,
+   "roe": 17.02,
+   "roce": 20.98,
+   "dividend_yield": 0.93,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 16.59,
+   "profit_cagr": 10.11,
+   "operating_margin": 8.73,
+   "return_1y": -23.42,
+   "ret_3m": -5.25,
+   "ret_6m": -10.16,
+   "pct_from_high": 29.16,
+   "sector": "Consumer Electronics",
+   "market_cap_text": "67,337",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": 1663.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.47,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 40.2
+  },
+  {
+   "symbol": "PGEL",
+   "isin": "INE457L01029",
+   "name": "PG Electroplast Ltd",
+   "market_cap": 16230.46,
+   "pe": 74.23,
+   "pb": 5.11,
+   "roe": 6.88,
+   "roce": 10.82,
+   "dividend_yield": 0.04,
+   "debt_to_equity": 0.23,
+   "sales_cagr": 49.71,
+   "profit_cagr": 76.08,
+   "operating_margin": 6.24,
+   "return_1y": -0.06,
+   "ret_3m": 6.96,
+   "ret_6m": 0.31,
+   "pct_from_high": 12.23,
+   "sector": "Consumer Electronics",
+   "market_cap_text": "16,230",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": 216.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 74.89,
+   "pe_stored_vs_ttm_pct": -0.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.7
+  },
+  {
+   "symbol": "IKIO",
+   "isin": "INE0LOJ01019",
+   "name": "IKIO Technologies Ltd",
+   "market_cap": 1368.25,
+   "pe": 28.51,
+   "pb": 2.21,
+   "roe": 7.74,
+   "roce": 12.06,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.1,
+   "sales_cagr": 18.39,
+   "profit_cagr": -8.9,
+   "operating_margin": 11.3,
+   "return_1y": -1.53,
+   "ret_3m": -15.43,
+   "ret_6m": 9.93,
+   "pct_from_high": 25.86,
+   "sector": "Consumer Electronics",
+   "market_cap_text": "1,368",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "CELLECOR",
+   "isin": "INE0OMO01025",
+   "name": "Cellecor Gadgets Ltd",
+   "market_cap": 779.0,
+   "pe": 16.27,
+   "pb": 3.81,
+   "roe": 19.35,
+   "roce": 28.48,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.69,
+   "sales_cagr": 25.91,
+   "profit_cagr": 28.19,
+   "operating_margin": 5.47,
+   "return_1y": 11.11,
+   "ret_3m": 10.0,
+   "ret_6m": -10.57,
+   "pct_from_high": 25.09,
+   "sector": "Consumer Durables",
+   "market_cap_text": "779",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "ONIDA",
+   "isin": "INE831A01028",
+   "name": "Onida Electronics Ltd",
+   "market_cap": 766.4,
+   "pe": null,
+   "pb": 3.89,
+   "roe": -58.24,
+   "roce": -43.46,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.34,
+   "sales_cagr": -2.93,
+   "profit_cagr": null,
+   "operating_margin": -7.75,
+   "return_1y": -16.28,
+   "ret_3m": -37.15,
+   "ret_6m": -45.92,
+   "pct_from_high": 54.89,
+   "sector": "Consumer Electronics",
+   "market_cap_text": "766",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": -114.5,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "UNIVPHOTO",
+   "isin": "INE03V001013",
+   "name": "Universus Photo Imagings Ltd",
+   "market_cap": 689.64,
+   "pe": 58.53,
+   "pb": 0.79,
+   "roe": 1.35,
+   "roce": 1.77,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -16.75,
+   "profit_cagr": null,
+   "operating_margin": 51.05,
+   "return_1y": 172.33,
+   "ret_3m": 6.44,
+   "ret_6m": 72.31,
+   "pct_from_high": 1.61,
+   "sector": "Consumer Electronics",
+   "market_cap_text": "690",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": 11.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 59.3,
+   "pe_stored_vs_ttm_pct": -1.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "543378",
+   "isin": "INE0H8H01019",
+   "name": "Cwd Ltd",
+   "market_cap": 484.07,
+   "pe": 56.94,
+   "pb": 10.33,
+   "roe": 18.47,
+   "roce": 29.63,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.2,
+   "sales_cagr": 75.3,
+   "profit_cagr": 37.62,
+   "operating_margin": 11.22,
+   "return_1y": -44.38,
+   "ret_3m": -28.63,
+   "ret_6m": -30.56,
+   "pct_from_high": 53.76,
+   "sector": "Consumer Durables",
+   "market_cap_text": "484",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "FOCUS",
+   "isin": "INE593W01028",
+   "name": "Focus Lighting & Fixtures Ltd",
+   "market_cap": 384.46,
+   "pe": 62.74,
+   "pb": 2.83,
+   "roe": 4.51,
+   "roce": 6.81,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.14,
+   "sales_cagr": 15.53,
+   "profit_cagr": 1.75,
+   "operating_margin": 5.83,
+   "return_1y": -16.23,
+   "ret_3m": 6.42,
+   "ret_6m": -29.55,
+   "pct_from_high": 41.24,
+   "sector": "Consumer Durables",
+   "market_cap_text": "384",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "523449",
+   "isin": "INE207B01011",
+   "name": "Smaart Tech Services Ltd",
+   "market_cap": 346.35,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 1.07,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -18.32,
+   "profit_cagr": 5.52,
+   "operating_margin": -14.73,
+   "return_1y": 217.93,
+   "ret_3m": 6.59,
+   "ret_6m": 16.85,
+   "pct_from_high": 2.41,
+   "sector": "Consumer Durables",
+   "market_cap_text": "346",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "SONAMLTD",
+   "isin": "INE00LM01029",
+   "name": "Sonam Ltd",
+   "market_cap": 264.21,
+   "pe": 22.04,
+   "pb": 3.34,
+   "roe": 15.15,
+   "roce": 20.87,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.39,
+   "sales_cagr": 18.38,
+   "profit_cagr": 21.13,
+   "operating_margin": 6.29,
+   "return_1y": 48.24,
+   "ret_3m": -11.02,
+   "ret_6m": 20.15,
+   "pct_from_high": 17.83,
+   "sector": "Consumer Durables",
+   "market_cap_text": "264",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "VETO",
+   "isin": "INE918N01018",
+   "name": "Veto Switchgears & Cables Ltd",
+   "market_cap": 223.57,
+   "pe": 7.54,
+   "pb": 0.74,
+   "roe": 9.78,
+   "roce": 13.44,
+   "dividend_yield": 0.85,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 16.37,
+   "profit_cagr": 10.69,
+   "operating_margin": 9.51,
+   "return_1y": 5.77,
+   "ret_3m": -15.77,
+   "ret_6m": -15.48,
+   "pct_from_high": 26.07,
+   "sector": "Consumer Electronics",
+   "market_cap_text": "224",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": 29.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.53,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "BPL",
+   "isin": "INE110A01019",
+   "name": "BPL Ltd",
+   "market_cap": 181.26,
+   "pe": null,
+   "pb": 0.79,
+   "roe": -8.46,
+   "roce": -3.44,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.45,
+   "sales_cagr": 19.58,
+   "profit_cagr": null,
+   "operating_margin": 1.73,
+   "return_1y": -33.1,
+   "ret_3m": -20.33,
+   "ret_6m": -30.97,
+   "pct_from_high": 49.58,
+   "sector": "Consumer Electronics",
+   "market_cap_text": "181",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544668",
+   "isin": "INE0YJA01011",
+   "name": "Nanta Tech Ltd",
+   "market_cap": 153.38,
+   "pe": 15.05,
+   "pb": 3.07,
+   "roe": 16.35,
+   "roce": 21.01,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 94.07,
+   "profit_cagr": 256.71,
+   "operating_margin": 16.91,
+   "return_1y": null,
+   "ret_3m": -5.02,
+   "ret_6m": -18.13,
+   "pct_from_high": 54.1,
+   "sector": "Consumer Durables",
+   "market_cap_text": "153",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "VISDEM",
+   "isin": "INE0OWX01025",
+   "name": "Visdem Technosys Ltd",
+   "market_cap": 122.49,
+   "pe": 14.2,
+   "pb": 2.59,
+   "roe": 18.23,
+   "roce": 29.59,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.72,
+   "sales_cagr": 20.26,
+   "profit_cagr": 15.14,
+   "operating_margin": 13.18,
+   "return_1y": 13.95,
+   "ret_3m": 39.56,
+   "ret_6m": 53.08,
+   "pct_from_high": 6.32,
+   "sector": "Consumer Durables",
+   "market_cap_text": "122",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "PROFX",
+   "isin": "INE0VJT01017",
+   "name": "Pro FX Tech Ltd",
+   "market_cap": 110.27,
+   "pe": 6.94,
+   "pb": 1.36,
+   "roe": 19.64,
+   "roce": 26.66,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 22.45,
+   "profit_cagr": 33.68,
+   "operating_margin": 11.61,
+   "return_1y": -5.59,
+   "ret_3m": -6.26,
+   "ret_6m": -12.24,
+   "pct_from_high": 27.59,
+   "sector": "Consumer Durables",
+   "market_cap_text": "110",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "517236",
+   "isin": "INE216C01010",
+   "name": "Calcom Vision Ltd",
+   "market_cap": 108.75,
+   "pe": 76.68,
+   "pb": 1.13,
+   "roe": 1.48,
+   "roce": 8.74,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.64,
+   "sales_cagr": 16.74,
+   "profit_cagr": 11.1,
+   "operating_margin": 3.66,
+   "return_1y": -49.29,
+   "ret_3m": 4.58,
+   "ret_6m": -9.87,
+   "pct_from_high": 47.28,
+   "sector": "Consumer Durables",
+   "market_cap_text": "109",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": 1.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 84.96,
+   "pe_stored_vs_ttm_pct": -9.7,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "PULZ",
+   "isin": "INE335X01014",
+   "name": "Pulz Electronics Ltd",
+   "market_cap": 71.97,
+   "pe": 9.03,
+   "pb": 1.97,
+   "roe": 21.8,
+   "roce": 29.13,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": -24.66,
+   "profit_cagr": -31.16,
+   "operating_margin": 25.05,
+   "return_1y": 4.13,
+   "ret_3m": 48.42,
+   "ret_6m": 36.38,
+   "pct_from_high": 4.35,
+   "sector": "Consumer Durables",
+   "market_cap_text": "72",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "KHAITANLTD",
+   "isin": "INE731C01018",
+   "name": "Khaitan (India) Ltd",
+   "market_cap": 63.29,
+   "pe": 7.07,
+   "pb": 1.65,
+   "roe": 23.37,
+   "roce": 25.43,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 43.81,
+   "profit_cagr": null,
+   "operating_margin": 7.25,
+   "return_1y": 33.5,
+   "ret_3m": -12.28,
+   "ret_6m": 5.91,
+   "pct_from_high": 22.98,
+   "sector": "Consumer Electronics",
+   "market_cap_text": "63",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": 8.96,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.06,
+   "pe_stored_vs_ttm_pct": 0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "543921",
+   "isin": "INE0NXA01015",
+   "name": "Comrade Appliances Ltd",
+   "market_cap": 36.18,
+   "pe": null,
+   "pb": 1.54,
+   "roe": -40.5,
+   "roce": -19.92,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 1.19,
+   "sales_cagr": 3.71,
+   "profit_cagr": null,
+   "operating_margin": -28.31,
+   "return_1y": -42.32,
+   "ret_3m": 7.06,
+   "ret_6m": 35.74,
+   "pct_from_high": 41.04,
+   "sector": "Consumer Durables",
+   "market_cap_text": "36",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "500371",
+   "isin": "INE538C01017",
+   "name": "Samtel (India) Ltd",
+   "market_cap": 30.65,
+   "pe": 51.81,
+   "pb": 15.93,
+   "roe": 30.88,
+   "roce": 6.45,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -23.23,
+   "profit_cagr": null,
+   "operating_margin": 31.51,
+   "return_1y": null,
+   "ret_3m": 8.15,
+   "ret_6m": -23.95,
+   "pct_from_high": 40.71,
+   "sector": "Consumer Durables",
+   "market_cap_text": "31",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": 0.59,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 51.95,
+   "pe_stored_vs_ttm_pct": -0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "517399",
+   "isin": "INE756A01019",
+   "name": "Vxl Instruments Ltd",
+   "market_cap": 5.93,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": 11.29,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -59.85,
+   "profit_cagr": -26.62,
+   "operating_margin": -158.01,
+   "return_1y": 69.85,
+   "ret_3m": 2.77,
+   "ret_6m": 44.01,
+   "pct_from_high": 27.05,
+   "sector": "Consumer Durables",
+   "market_cap_text": "6",
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": -0.31,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "545010",
+   "isin": "INE0NZ501012",
+   "name": "Wiscon Industries Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 11.89,
+   "sector": "Consumer Durables",
+   "market_cap_text": null,
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  },
+  {
+   "symbol": "ARHAM",
+   "isin": "INE0L2Y01011",
+   "name": "Arham Technologies Ltd",
+   "market_cap": null,
+   "pe": null,
+   "pb": null,
+   "roe": 14.25,
+   "roce": 18.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.51,
+   "sales_cagr": 46.47,
+   "profit_cagr": 58.11,
+   "operating_margin": 14.68,
+   "return_1y": 47.02,
+   "ret_3m": -1.17,
+   "ret_6m": 51.16,
+   "pct_from_high": 11.12,
+   "sector": "Consumer Durables",
+   "market_cap_text": null,
+   "cls_macro": "Consumer Discretionary",
+   "cls_sector": "Consumer Durables",
+   "nse_sector": "Consumer Discretionary",
+   "cls_industry": "Consumer Durables",
+   "nse_industry": "Consumer Durables",
+   "basic_industry": "Consumer Electronics",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": null
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "DIXON",
+   "name": "Dixon Technologies (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    14855.0,
+    10671.6,
+    10510.5,
+    15547.7,
+    21793.6
+   ],
+   "operating_profit": [
+    561.3,
+    414.4,
+    408.4,
+    463.1,
+    596.8
+   ],
+   "net_profit": [
+    670.0,
+    287.3,
+    256.4,
+    663.4,
+    343.7
+   ],
+   "other_income": [
+    495.7,
+    131.3,
+    84.3,
+    528.3,
+    68.7
+   ],
+   "total_income": [
+    15350.8,
+    10802.9,
+    10594.8,
+    16076.0,
+    21862.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 46.7,
+   "revenue_qoq_pct": 40.2,
+   "net_profit_yoy_pct": -48.7,
+   "op_margin_pct": [
+    3.8,
+    3.9,
+    3.9,
+    3.0,
+    2.7
+   ],
+   "revenue_text": [
+    "14,855",
+    "10,672",
+    "10,511",
+    "15,548",
+    "21,794"
+   ],
+   "net_profit_text": [
+    "670",
+    "287",
+    "256",
+    "663",
+    "344"
+   ],
+   "other_income_text": [
+    "496",
+    "131",
+    "84",
+    "528",
+    "69"
+   ],
+   "total_income_text": [
+    "15,351",
+    "10,803",
+    "10,595",
+    "16,076",
+    "21,862"
+   ],
+   "total_income_yoy_pct": 42.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    10697,
+    12192,
+    17691,
+    38860,
+    48873
+   ],
+   "net_profit_yearly": [
+    190,
+    256,
+    368,
+    1096,
+    1439
+   ],
+   "operating_profit_yearly": [
+    379,
+    513,
+    698,
+    1508,
+    1867
+   ],
+   "op_margin_yearly_pct": [
+    3.5,
+    4.2,
+    3.9,
+    3.9,
+    3.8
+   ],
+   "revenue_cagr_4y_pct": 46.2,
+   "ttm_net_profit": 1550.75,
+   "pe_ttm": 50.05
+  },
+  {
+   "symbol": "HAVELLS",
+   "name": "Havells India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    4779.3,
+    5587.9,
+    6705.2,
+    6518.2,
+    6432.0
+   ],
+   "operating_profit": [
+    438.4,
+    516.1,
+    729.4,
+    466.2,
+    573.3
+   ],
+   "net_profit": [
+    319.0,
+    300.8,
+    723.1,
+    290.4,
+    349.5
+   ],
+   "other_income": [
+    86.3,
+    42.7,
+    296.2,
+    54.2,
+    32.6
+   ],
+   "total_income": [
+    4865.6,
+    5630.6,
+    7001.4,
+    6572.4,
+    6464.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.6,
+   "revenue_qoq_pct": -1.3,
+   "net_profit_yoy_pct": 9.6,
+   "op_margin_pct": [
+    9.2,
+    9.2,
+    10.9,
+    7.2,
+    8.9
+   ],
+   "revenue_text": [
+    "4,779",
+    "5,588",
+    "6,705",
+    "6,518",
+    "6,432"
+   ],
+   "net_profit_text": [
+    "319",
+    "301",
+    "723",
+    "290",
+    "350"
+   ],
+   "other_income_text": [
+    "86",
+    "43",
+    "296",
+    "54",
+    "33"
+   ],
+   "total_income_text": [
+    "4,866",
+    "5,631",
+    "7,001",
+    "6,572",
+    "6,465"
+   ],
+   "total_income_yoy_pct": 32.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13938,
+    16911,
+    18590,
+    21778,
+    22528
+   ],
+   "net_profit_yearly": [
+    1196,
+    1072,
+    1271,
+    1472,
+    1691
+   ],
+   "operating_profit_yearly": [
+    1760,
+    1599,
+    1843,
+    2131,
+    2200
+   ],
+   "op_margin_yearly_pct": [
+    12.6,
+    9.5,
+    9.9,
+    9.8,
+    9.8
+   ],
+   "revenue_cagr_4y_pct": 12.8,
+   "ttm_net_profit": 1663.74,
+   "pe_ttm": 40.47
+  },
+  {
+   "symbol": "PGEL",
+   "name": "PG Electroplast Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    655.4,
+    1412.1,
+    1716.7,
+    2034.0,
+    933.9
+   ],
+   "operating_profit": [
+    30.1,
+    116.9,
+    118.8,
+    148.2,
+    59.8
+   ],
+   "net_profit": [
+    2.8,
+    62.0,
+    64.9,
+    76.2,
+    13.7
+   ],
+   "other_income": [
+    14.6,
+    9.2,
+    12.8,
+    8.0,
+    9.4
+   ],
+   "total_income": [
+    670.0,
+    1421.4,
+    1729.5,
+    2042.0,
+    943.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 42.5,
+   "revenue_qoq_pct": -54.1,
+   "net_profit_yoy_pct": 395.3,
+   "op_margin_pct": [
+    4.6,
+    8.3,
+    6.9,
+    7.3,
+    6.4
+   ],
+   "revenue_text": [
+    "655",
+    "1,412",
+    "1,717",
+    "2,034",
+    "934"
+   ],
+   "net_profit_text": [
+    "3",
+    "62",
+    "65",
+    "76",
+    "14"
+   ],
+   "other_income_text": [
+    "15",
+    "9",
+    "13",
+    "8",
+    "9"
+   ],
+   "total_income_text": [
+    "670",
+    "1,421",
+    "1,729",
+    "2,042",
+    "943"
+   ],
+   "total_income_yoy_pct": 40.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1098,
+    2160,
+    2746,
+    4870,
+    5288
+   ],
+   "net_profit_yearly": [
+    37,
+    77,
+    135,
+    288,
+    197
+   ],
+   "operating_profit_yearly": [
+    74,
+    176,
+    262,
+    484,
+    387
+   ],
+   "op_margin_yearly_pct": [
+    6.8,
+    8.2,
+    9.5,
+    9.9,
+    7.3
+   ],
+   "revenue_cagr_4y_pct": 48.1,
+   "ttm_net_profit": 216.71,
+   "pe_ttm": 74.89
+  },
+  {
+   "symbol": "IKIO",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "CELLECOR",
+   "name": "Cellecor Gadgets Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1026,
+    1292
+   ],
+   "net_profit_yearly": [
+    31,
+    40
+   ],
+   "operating_profit_yearly": [
+    null,
+    71
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    5.5
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ONIDA",
+   "name": "Onida Electronics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    163.3,
+    212.0,
+    143.8,
+    182.4,
+    198.6
+   ],
+   "operating_profit": [
+    -17.3,
+    -8.3,
+    -15.3,
+    -11.4,
+    -27.9
+   ],
+   "net_profit": [
+    -1.8,
+    -13.1,
+    -47.4,
+    -14.2,
+    -39.9
+   ],
+   "other_income": [
+    1.8,
+    3.5,
+    4.9,
+    2.4,
+    0.9
+   ],
+   "total_income": [
+    165.1,
+    215.5,
+    148.7,
+    184.8,
+    199.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 21.6,
+   "revenue_qoq_pct": 8.9,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -10.6,
+    -3.9,
+    -10.6,
+    -6.3,
+    -14.1
+   ],
+   "revenue_text": [
+    "163",
+    "212",
+    "144",
+    "182",
+    "199"
+   ],
+   "net_profit_text": [
+    "−2",
+    "−13",
+    "−47",
+    "−14",
+    "−40"
+   ],
+   "other_income_text": [
+    "2",
+    "3",
+    "5",
+    "2",
+    "1"
+   ],
+   "total_income_text": [
+    "165",
+    "215",
+    "149",
+    "185",
+    "200"
+   ],
+   "total_income_yoy_pct": 20.8,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    766,
+    1110,
+    968,
+    747,
+    660
+   ],
+   "net_profit_yearly": [
+    2,
+    -12,
+    -62,
+    -2,
+    -75
+   ],
+   "operating_profit_yearly": [
+    13,
+    5,
+    -46,
+    8,
+    -49
+   ],
+   "op_margin_yearly_pct": [
+    1.8,
+    0.5,
+    -4.7,
+    1.1,
+    -7.4
+   ],
+   "revenue_cagr_4y_pct": -3.6,
+   "ttm_net_profit": -114.5,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "UNIVPHOTO",
+   "name": "Universus Photo Imagings Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5.3,
+    3.8,
+    4.6,
+    5.5,
+    2.2
+   ],
+   "operating_profit": [
+    -0.0,
+    0.1,
+    0.2,
+    0.8,
+    0.3
+   ],
+   "net_profit": [
+    -26.0,
+    -23.9,
+    -13.1,
+    45.3,
+    3.3
+   ],
+   "other_income": [
+    4.4,
+    4.2,
+    1.2,
+    7.4,
+    1.3
+   ],
+   "total_income": [
+    9.8,
+    8.1,
+    5.9,
+    12.9,
+    3.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -58.0,
+   "revenue_qoq_pct": -59.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -0.8,
+    2.9,
+    3.9,
+    14.6,
+    14.7
+   ],
+   "revenue_text": [
+    "5",
+    "4",
+    "5",
+    "5",
+    "2"
+   ],
+   "net_profit_text": [
+    "−26",
+    "−24",
+    "−13",
+    "45",
+    "3"
+   ],
+   "other_income_text": [
+    "4",
+    "4",
+    "1",
+    "7",
+    "1"
+   ],
+   "total_income_text": [
+    "10",
+    "8",
+    "6",
+    "13",
+    "4"
+   ],
+   "total_income_yoy_pct": -63.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    56,
+    43,
+    32,
+    25,
+    19
+   ],
+   "net_profit_yearly": [
+    514,
+    -44,
+    -196,
+    87,
+    -80
+   ],
+   "operating_profit_yearly": [
+    11,
+    7,
+    3,
+    -2,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    19.0,
+    15.3,
+    8.0,
+    -7.1,
+    -1.5
+   ],
+   "revenue_cagr_4y_pct": -24.0,
+   "ttm_net_profit": 11.63,
+   "pe_ttm": 59.3
+  },
+  {
+   "symbol": "543378",
+   "name": "Cwd Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2021"
+   ],
+   "revenue": [
+    2.9
+   ],
+   "operating_profit": [
+    1.7
+   ],
+   "net_profit": [
+    1.0
+   ],
+   "other_income": [
+    0.1
+   ],
+   "total_income": [
+    3.1
+   ],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15,
+    23,
+    21,
+    33,
+    142
+   ],
+   "net_profit_yearly": [
+    3,
+    2,
+    1,
+    3,
+    11
+   ],
+   "operating_profit_yearly": [
+    5,
+    6,
+    5,
+    7,
+    22
+   ],
+   "op_margin_yearly_pct": [
+    33.8,
+    26.1,
+    25.4,
+    21.7,
+    15.4
+   ],
+   "revenue_cagr_4y_pct": 75.3,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "FOCUS",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "523449",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "SONAMLTD",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "VETO",
+   "name": "Veto Switchgears & Cables Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    88.8,
+    94.2,
+    138.9,
+    89.4,
+    118.2
+   ],
+   "operating_profit": [
+    8.4,
+    9.8,
+    13.3,
+    9.4,
+    12.2
+   ],
+   "net_profit": [
+    6.1,
+    6.6,
+    8.8,
+    5.9,
+    8.4
+   ],
+   "other_income": [
+    0.8,
+    0.6,
+    0.2,
+    0.5,
+    0.6
+   ],
+   "total_income": [
+    89.6,
+    94.8,
+    139.1,
+    89.9,
+    118.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 33.1,
+   "revenue_qoq_pct": 32.2,
+   "net_profit_yoy_pct": 38.4,
+   "op_margin_pct": [
+    9.4,
+    10.4,
+    9.5,
+    10.6,
+    10.3
+   ],
+   "revenue_text": [
+    "89",
+    "94",
+    "139",
+    "89",
+    "118"
+   ],
+   "net_profit_text": [
+    "6",
+    "7",
+    "9",
+    "6",
+    "8"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "0",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "90",
+    "95",
+    "139",
+    "90",
+    "119"
+   ],
+   "total_income_yoy_pct": 32.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    268,
+    291,
+    300,
+    300,
+    387
+   ],
+   "net_profit_yearly": [
+    20,
+    20,
+    18,
+    22,
+    25
+   ],
+   "operating_profit_yearly": [
+    34,
+    34,
+    31,
+    32,
+    38
+   ],
+   "op_margin_yearly_pct": [
+    12.7,
+    11.5,
+    10.3,
+    10.5,
+    9.8
+   ],
+   "revenue_cagr_4y_pct": 9.6,
+   "ttm_net_profit": 29.71,
+   "pe_ttm": 7.53
+  },
+  {
+   "symbol": "BPL",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "544668",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "VISDEM",
+   "name": "Visdem Technosys Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    60,
+    84,
+    98,
+    105
+   ],
+   "net_profit_yearly": [
+    5,
+    3,
+    8,
+    8
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    15,
+    16
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    15.6,
+    15.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PROFX",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "517236",
+   "name": "Calcom Vision Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    50.1,
+    55.1,
+    68.0,
+    60.1,
+    72.5
+   ],
+   "operating_profit": [
+    3.9,
+    1.9,
+    3.1,
+    3.6,
+    6.0
+   ],
+   "net_profit": [
+    2.0,
+    -0.9,
+    -0.1,
+    0.1,
+    2.2
+   ],
+   "other_income": [
+    2.0,
+    0.1,
+    0.2,
+    0.1,
+    0.2
+   ],
+   "total_income": [
+    52.0,
+    55.3,
+    68.3,
+    60.2,
+    72.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 44.7,
+   "revenue_qoq_pct": 20.6,
+   "net_profit_yoy_pct": 10.1,
+   "op_margin_pct": [
+    7.8,
+    3.5,
+    4.6,
+    6.0,
+    8.3
+   ],
+   "revenue_text": [
+    "50",
+    "55",
+    "68",
+    "60",
+    "72"
+   ],
+   "net_profit_text": [
+    "2",
+    "−1",
+    "−0",
+    "0",
+    "2"
+   ],
+   "other_income_text": [
+    "2",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "52",
+    "55",
+    "68",
+    "60",
+    "73"
+   ],
+   "total_income_yoy_pct": 39.6,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    160,
+    157,
+    218
+   ],
+   "net_profit_yearly": [
+    1,
+    1,
+    2
+   ],
+   "operating_profit_yearly": [
+    9,
+    12,
+    13
+   ],
+   "op_margin_yearly_pct": [
+    5.4,
+    7.4,
+    5.8
+   ],
+   "ttm_net_profit": 1.28,
+   "pe_ttm": 84.96
+  },
+  {
+   "symbol": "PULZ",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "KHAITANLTD",
+   "name": "Khaitan (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2022",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    13.8,
+    26.8,
+    36.2,
+    41.5,
+    35.9
+   ],
+   "operating_profit": [
+    0.4,
+    1.7,
+    3.0,
+    2.7,
+    2.6
+   ],
+   "net_profit": [
+    -0.7,
+    1.2,
+    2.9,
+    2.4,
+    2.4
+   ],
+   "other_income": [
+    0.1,
+    0.1,
+    0.3,
+    0.1,
+    0.1
+   ],
+   "total_income": [
+    13.9,
+    27.0,
+    36.5,
+    41.6,
+    36.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "quarters_gap": "the stored quarters are not consecutive: Sep 2022, Dec 2025, Mar 2026, Jun 2026, Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": -13.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    2.8,
+    6.3,
+    8.2,
+    6.4,
+    7.1
+   ],
+   "revenue_text": [
+    "14",
+    "27",
+    "36",
+    "41",
+    "36"
+   ],
+   "net_profit_text": [
+    "−1",
+    "1",
+    "3",
+    "2",
+    "2"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "14",
+    "27",
+    "36",
+    "42",
+    "36"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY22",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    54,
+    80,
+    112
+   ],
+   "net_profit_yearly": [
+    -3,
+    7,
+    6
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    7
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    6.6
+   ],
+   "ttm_net_profit": 8.96,
+   "pe_ttm": 7.06
+  },
+  {
+   "symbol": "543921",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "500371",
+   "name": "Samtel (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "revenue": [
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    null
+   ],
+   "operating_profit": [
+    -0.6,
+    -0.0,
+    -0.1,
+    -0.1,
+    -0.0
+   ],
+   "net_profit": [
+    -0.6,
+    -0.0,
+    0.1,
+    0.6,
+    -0.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    0.0,
+    0.0,
+    0.1,
+    0.2,
+    0.0
+   ],
+   "latest_quarter": "Jun 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": null,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -2000.0,
+    -100.0,
+    -40.0,
+    -75.0,
+    null
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    null
+   ],
+   "net_profit_text": [
+    "−1",
+    "−0",
+    "0",
+    "1",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": -100.0,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    0,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    -1
+   ],
+   "op_margin_yearly_pct": [
+    -2000.0,
+    -837.5
+   ],
+   "ttm_net_profit": 0.59,
+   "pe_ttm": 51.95
+  },
+  {
+   "symbol": "517399",
+   "name": "Vxl Instruments Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "operating_profit": [
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1,
+    -0.1
+   ],
+   "net_profit": [
+    -0.1,
+    -0.1,
+    -0.2,
+    -0.1,
+    -0.0
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "total_income": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 400.0,
+   "revenue_qoq_pct": 150.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -1200.0,
+    -450.0,
+    -200.0,
+    -450.0,
+    -120.0
+   ],
+   "revenue_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "net_profit_text": [
+    "−0",
+    "−0",
+    "−0",
+    "−0",
+    "−0"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_yoy_pct": 400.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    13,
+    9,
+    8,
+    1,
+    0
+   ],
+   "net_profit_yearly": [
+    0,
+    -2,
+    -3,
+    -7,
+    0
+   ],
+   "operating_profit_yearly": [
+    0,
+    -2,
+    -2,
+    -1,
+    0
+   ],
+   "op_margin_yearly_pct": [
+    0.9,
+    -24.3,
+    -26.5,
+    -84.8,
+    -512.5
+   ],
+   "revenue_cagr_4y_pct": -72.2,
+   "ttm_net_profit": -0.31,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "545010",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  },
+  {
+   "symbol": "ARHAM",
+   "error": "NotInBatch (single-company call not made: coordinator's rule of 21 Dec 2026)"
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "24 listed companies; FinLit covers 3, worth ₹1.61 lakh Cr. Revenue rose 44% but profit fell 28.7% in Jul–Sep 2026, mainly because Dixon's year-ago profit had a larger investment gain. The median stock trades at 49.4× earnings and is down 0% in a year.",
+     "text": "Companies 24 3 with full data Total market value ₹1.61 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −28.7% 3 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 49.4× Companies with a profit Median 1-year move −0.4% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 43.7% but profit fell 28.7%: Dixon's profit halved on a smaller investment gain, while Havells and PG Electroplast grew.",
+     "text": "22 Oct Havells : revenue ₹6,432 Cr (+34.6%); profit ₹349 Cr (+9.7%); cables +47.9%; Lloyd revenue +28.5% but a ₹105.5 Cr loss. 27 Oct PG Electroplast : revenue +42.5%, profit +395.3% (FinLit); record first-half room AC and washing machine sales. 30 Oct Dixon : revenue ₹21,794 Cr (+46.7%); profit ₹344 Cr (−48.7%), mainly a smaller fair-value gain on its Aditya Infotech stake; mobile and other contract manufacturing i revenue ₹20,093 Cr. 17 Nov Electronics exports were $31.97 billion in Apr–Sep (+44%); smartphones $18.17 billion (+35.8%). Ministry of Commerce"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers and brands of electronics: contract manufacturers such as Dixon and PG Electroplast, and brands such as Havells.",
+     "text": "Dixon makes smartphones, televisions, lighting and appliances for other brands; PG Electroplast makes air conditioners, washing machines and plastic parts for brands. Havells sells cables, switchgear, fans, lights and appliances, and Lloyd air conditioners and televisions. Contract manufacturers i earn thin margins on large revenue; brands earn more per rupee of sales. Who does what Company What it does Dixon Technologies (India) Contract maker of phones, TVs, appliances Havells India Cables, switchgear, fans, Lloyd appliances PG Electroplast Contract maker of ACs and washing machines"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Contract manufacturers Dixon Technologies (India) , PG Electroplast ₹0.92 lakh Cr +46.5% ₹357 Cr −46.9% Brands Havells India ₹0.69 lakh Cr +34.6% ₹350 Cr +9.6% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported Dixon ₹21,794 Cr, +46.7% ₹344 Cr, −48.7% Smaller investment gain; 9.7 million phones made 30 Oct Havells ₹6,432 Cr, +34.6% ₹349 Cr, +9.7% Cables +47.9%; Lloyd loss ₹105.5 Cr 22 Oct PG Electroplast +42.5% (FinLit) ₹14 Cr, +395.3% (FinLit) Room AC and washing machine volumes and prices up 27 Oct Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Electronics exports rose 44% to $31.97 billion in Apr–Sep 2026; smartphones were $18.17 billion of that.",
+     "text": "Measure Latest Period What it tells you Electronics exports $31.97 billion (+44%) Apr–Sep 2026 Factories in India selling abroad Smartphone exports $18.17 billion (+35.8%) Apr–Sep 2026 The largest item Other electronics exports $13.79 billion (+56.5%) Apr–Sep 2026 Growing faster Dixon phones made 9.7 million Jul–Sep 2026 Contract volumes Havells cables revenue ₹2,999 Cr (+47.9%) Jul–Sep 2026 Its largest segment Sources: Ministry of Commerce (PIB) , 17–19 Nov 2026; Dixon; Havells."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Contract manufacturers earn a thin margin on large volumes; brands earn more but spend on advertising and distribution. Operating margin was 4.2% against 5.1%.",
+     "text": "Contract manufacturing i . Dixon's mobile and EMS business earned ₹509 Cr of operating profit on ₹20,093 Cr of revenue, about 2.5%. Incentives. PLI i payments helped margins; some have ended. Components. Making displays and parts in India adds margin; Dixon's display venture with HKC is moving to trial production. Brands. Havells earns more per rupee of sales, but Lloyd is still loss-making."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read an electronics company",
+     "lead": "Separate contract makers from brands; read volumes, margins and one-offs.",
+     "text": "Check What it tells you Units made Volume Operating margin Contract against brand economics Customer concentration Dependence on a few brands Incentives i PLI and component schemes Other income and one-offs Investment gains Median P/E here is 49.4×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 3 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 17.6% below its high and moved −7.0% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 1 of 3 11 Dec 2026 Within 10% of 52-week high 0 of 3 11 Dec 2026 Median from 52-week high −17.6% Latest price Median 3-month move −7.0% Weekly closes Value-weighted 3 months −6.7% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can contract makers lift margins as incentives fade? Revenue rose 43.7% but the operating margin fell to 4.2% from 5.1%.",
+     "text": "Supporting Pressuring Electronics exports +44% Some PLI benefits ending Component plants (displays) Thin margins Havells cables +47.9% Lloyd still loss-making What would answer it: margins and volumes in the Oct–Dec results."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 3 companies that reported, revenue rose 43.7% and net profit fell 28.7%. Profit grew at 2 of 3; the median company's sales grew 42.5%.",
+     "text": "Companies reported 3 of 3 Jul–Sep 2026 Revenue +43.7% ₹29,160 Cr combined Operating profit +19.4% Margin 4.2% (was 5.1%) Net profit −28.7% ₹707 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Dixon Technologies (India) ₹21,794 Cr +46.7% +6.3% 2.7% ₹344 Cr −48.7% Havells India ₹6,432 Cr +34.6% +30.8% 8.9% ₹350 Cr +9.6% PG Electroplast ₹934 Cr +42.5% +98.6% 6.4% ₹14 Cr +395.3% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 3 companies of the 24 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Dixon Technologies (India) is the largest at ₹76,108 Cr, 47% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Dixon Technologies (India) Contract maker of phones, TVs, appliances 76,108 49.4× 26.4% +46.7% +1.6% Havells India Cables, switchgear, fans, Lloyd appliances 68,787 43.2× 17.0% +34.6% −20.4% PG Electroplast Contract maker of ACs and washing machines 15,823 72.3× 6.9% +42.5% −0.4% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 3 companies of the 24 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 16.0% (−3.15 pts in a year) and domestic institutions 24.7% (+2.51 pts); promoters hold 43.2%.",
+     "text": "Foreign institutions 16.0% −3.15 pts in a year Domestic institutions 24.7% +2.51 pts in a year Promoters 43.2% −0.25 pts in a year Over the year, cut most at Havells India (−4.81 pts); domestic institutions added most at PG Electroplast (+7.76 pts). Company Promoter Change Foreign Change Domestic Change Dixon Technologies (India) 28.50% −0.42 pts 18.96% −1.73 pts 28.71% −0.23 pts Havells India 59.35% −0.03 pts 14.47% −4.81 pts 19.86% +4.34 pts PG Electroplast 43.20% −0.40 pts 8.72% −2.74 pts 26.59% +7.76 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 3 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Incentive schemes, quality rules and GST shape this sub-industry.",
+     "text": "Rule What it does Source PLI for phones and electronics i Payments tied to extra output. MeitY Component scheme Support for making components in India. MeitY GST on air conditioners and TVs Cut to 18% from 28% on 22 Sep 2025. GST Council (PIB) Quality certification BIS registration for electronics. BIS"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Customer concentration, thin margins and component prices would show first.",
+     "text": "Risk The number that would show it early Customer concentration Revenue from top clients Margins Operating margin Component prices Costs Incentive timing PLI receipts"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 24 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Why did Dixon's profit halve? Mainly a smaller fair-value gain on its Aditya Infotech stake than a year earlier; revenue rose 46.7%. How fast are electronics exports growing? 44% in Apr–Sep 2026, to $31.97 billion (Ministry of Commerce). Why is Havells in this group? NSE classes it under consumer electronics, though cables are its largest segment."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Commerce (PIB) : electronics exports, Apr–Sep 2026 MeitY GST Council rate changes (PIB) Company results for Jul–Sep 2026: Dixon, Havells, PG Electroplast FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +43.7%, profit −28.7%. Source: FinLit. Dixon. Revenue +46.7%; profit −48.7%. Source: Dixon. Havells. Cables +47.9%. Source: Havells. Exports. Electronics +44% in Apr–Sep. Source: Ministry of Commerce. Valuation. Median P/E 49.4×; median one-year return −0.4%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +43.7%, operating profit +19.4%, net profit −28.7% on a year earlier, across 3 companies; operating margin 4.2% against 5.1%.",
+     "text": "Revenue ₹29,160 Cr +43.7% YoY Operating profit ₹1,230 Cr +19.4% YoY Operating margin 4.2% was 5.1% Net profit ₹707 Cr −28.7% YoY Profit grew at 2 of 3 Year on year In a loss 0 of 3 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +21.0% and operating profit +14.1%. FinLit quarterly results data. Figures cover 3 companies of the 24 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 3 companies side by side. ROE runs from 6.9% to 26.4%, median 17.0%; median P/E 49.4×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Dixon Technologies (India) 76,108 49.4× 12.99× 28.1× 26.4% 28.8% 0.11 3.8% 49.9% +1.6% Havells India 68,787 43.2× 7.35× 25.5× 17.0% 21.0% 0.00 9.8% 16.6% −20.4% PG Electroplast 15,823 72.3× 4.98× 33.9× 6.9% 10.8% 0.23 7.3% 49.7% −0.4% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 3 companies of the 24 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹76,689 Cr of annual revenue. Dixon Technologies (India) sells the most (64%).",
+     "text": "Dixon is the largest listed contract electronics maker; PG Electroplast, Amber and others compete in appliances; Havells competes with Polycab and Crompton in electricals and with Voltas and Blue Star in air conditioners. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Dixon Technologies (India) 48,873 63.7% 1,439 2.9% 28.8% 49.9% Havells India 22,528 29.4% 1,691 7.5% 21.0% 16.6% PG Electroplast 5,288 6.9% 197 3.7% 10.8% 49.7% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 3 companies of the 24 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "2 of 3 companies with a figure hold more cash than debt; median debt is 0.11× equity. Most stretched: PG Electroplast, with net debt 1.5× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Dixon Technologies (India) 0.11× Net cash 28.8% 26.4% Havells India 0.00× Net cash 21.0% 17.0% PG Electroplast 0.23× 1.5× 10.8% 6.9% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 3 companies of the 24 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 43.7%: phones, exports, air conditioners and cables drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Phones Contract manufacturing Dixon 9.7 million Exports Factories in India +44% in Apr–Sep Air conditioners Room AC PG Electroplast volumes up Cables Havells +47.9%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "PG Electroplast expects about 20% room AC volume growth in FY27; Dixon's display venture moves to trial production.",
+     "text": "Company What management said When Dixon Mobile and EMS revenue ₹20,093 Cr; 9.7 million phones; display venture with HKC moving to trial production in Oct–Dec. Results, 30 Oct 2026 PG Electroplast Expects about 20% room AC volume growth in FY27. Results, 27 Oct 2026 Havells Cables +47.9%; Lloyd revenue +28.5% with a ₹105.5 Cr loss. Results, 22 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 49.4×, median P/B 7.35×, median EV/EBITDA 28.1×. Lowest P/B: PG Electroplast (4.98×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Dixon Technologies (India) 49.4× 12.99× 28.1× 0.08% Havells India 43.2× 7.35× 25.5× 0.91% PG Electroplast 72.3× 4.98× 33.9× 0.05% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 16.0% (−3.15 pts in a year) and domestic institutions 24.7% (+2.51 pts); promoters hold 43.2%.",
+     "text": "Over the year, cut most at Havells India (−4.81 pts); domestic institutions added most at PG Electroplast (+7.76 pts). Company Promoter Change Foreign Change Domestic Change Dixon Technologies (India) 28.50% −0.42 pts 18.96% −1.73 pts 28.71% −0.23 pts Havells India 59.35% −0.03 pts 14.47% −4.81 pts 19.86% +4.34 pts PG Electroplast 43.20% −0.40 pts 8.72% −2.74 pts 26.59% +7.76 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "3 companies; Dixon Technologies (India) holds 47% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Dixon Technologies (India) 76,108 47.4% ₹48,873 Cr Havells India 68,787 42.8% ₹22,528 Cr PG Electroplast 15,823 9.8% ₹5,288 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 3 companies of the 24 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −7.0%; over a year −0.4%, against −8.0% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Dixon Technologies (India) −0.4% −7.0% +1.6% −17.6% Havells India +13.3% −8.0% −20.4% −27.6% PG Electroplast −3.3% +0.2% −0.4% −14.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 3 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Dixon Technologies (India) ₹76,108 Cr Contract maker of phones, TVs, appliances Jul–Sep 2026: revenue ₹21,794 Cr ( +46.7% ), operating profit ₹597 Cr ( +6.3% ), net profit ₹344 Cr ( −48.7% ). P/E 49.4×, ROE 26.4%, debt/equity 0.11, 1 year +1.6% . Open the company report Havells India ₹68,787 Cr Cables, switchgear, fans, Lloyd appliances Jul–Sep 2026: revenue ₹6,432 Cr ( +34.6% ), operating profit ₹573 Cr ( +30.8% ), net profit ₹350 Cr ( +9.6% ). P/E 43.2×, ROE 17.0%, debt/equity 0.00, 1 year −20.4% . Open the company report PG Electroplast ₹15,823 Cr Contract maker of ACs and washing machines Jul–Sep 2026: revenue ₹934 Cr ( +42.5% ), operating profit ₹60 Cr ( +98.6% ), net profit ₹14 Cr ( +395.3% ). P/E 72.3×, ROE 6.9%, debt/equity 0.23, 1 year −0.4% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Customer concentration, thin margins and component prices would show first.",
+     "text": "Risk Most exposed Why Customer concentration Companies here Revenue from top clients Margins Companies here Operating margin Component prices Companies here Costs Incentive timing Companies here PLI receipts"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Volumes and exports are growing; margins depend on components and incentives.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Phones Exports Ending incentives Margins Appliances Room AC demand Weather Volumes Brands Cables, electricals Lloyd losses Segment profit Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; trade data monthly.",
+     "text": "Mid-Dec 2026 Trade data for November · Ministry of Commerce Exports. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Why did Dixon's profit halve? Mainly a smaller fair-value gain on its Aditya Infotech stake than a year earlier; revenue rose 46.7%. How fast are electronics exports growing? 44% in Apr–Sep 2026, to $31.97 billion (Ministry of Commerce). Why is Havells in this group? NSE classes it under consumer electronics, though cables are its largest segment."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Contract manufacturing Making products for other brands. Revenue is large and margins are thin. PLI Production-linked incentive: government payments tied to extra sales from factories in India, for a set number of years."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 3 companies of the 24 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Ministry of Commerce (PIB) : electronics exports, Apr–Sep 2026 MeitY GST Council rate changes (PIB) Company results for Jul–Sep 2026: Dixon, Havells, PG Electroplast FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

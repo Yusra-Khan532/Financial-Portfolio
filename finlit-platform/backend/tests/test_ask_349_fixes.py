@@ -165,3 +165,18 @@ def test_economy_cards_give_each_figure_its_own_period_not_a_release_date():
     d = macro_digest({"cards": [card]})
     assert d["headline"] == [{k: v for k, v in card.items() if k not in ("spark", "date")}]
     assert "not release dates" in d["headlineNote"] and "MoSPI, Sep 2026" in d["headlineNote"]
+
+
+# The owner's signed-in check (21 Dec 2026): "Which bank has the highest NIM?", asked on HUL's page, read HUL's filings. A question asking which of a
+# group leads on a measure is about the whole group, never the page's company; a question about the page's own parts keeps it.
+@pytest.mark.parametrize("q", ["Which bank has the highest NIM?", "which banks have the best net interest margin", "Which bank grew loans fastest?",
+                               "Which cement company has the most capacity?", "Top 5 banks by deposits", "Compare the private banks on NIM"])
+def test_which_of_a_group_leads_is_not_about_the_pinned_company(q):
+    assert routing.off_company(q)
+
+
+@pytest.mark.parametrize("q", ["Which segment grew fastest?", "Which of its businesses grew fastest?", "What share of revenue comes from exports?",
+                               "What shares did promoters pledge?", "What stocks does this fund hold?", "Which companies are its biggest customers?",
+                               "What is the best thing about the company?", "Which business makes the most money?"])
+def test_questions_about_the_pages_own_parts_keep_it(q):
+    assert not routing.off_company(q)

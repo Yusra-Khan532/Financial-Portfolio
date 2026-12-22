@@ -7,10 +7,18 @@ import { SECOND } from "../lib/questionBank";
 import { answerCompany, generalAnswer, matchQuestion, searchListed, type Match } from "../lib/askAnswers";
 import { apiGet, type SearchIndex } from "../lib/api";
 import type { Quotes } from "../lib/globalSearch";
-import { AskRefused, DEPTHS, INTERRUPTED, TIMED_OUT, aboutPinned, askAi, disclaimerFor, isDepth, type AnswerDepth, pagesFor, safeFigures, safePages, safeRelation, safeSince, safeSubject, useAskQuota, type AskRelationTag, type AskSinceData, type AskSubject, type AskTurn } from "../lib/askAi";
+import { askCard, cardsLeftLine, useCardsOpen } from "../lib/askAi";   // task #827 (FinLit AI E1): answer cards for visitors and the Free plan
+import { AnswerWords } from "./ReaderWords";
+import { AskRefused, DEPTHS, EMPTY_ANSWER, aboutPinned, askAi, canRetry, fallbackLabel, disclaimerFor, isDepth, type AnswerDepth, pagesFor, safeFigures, safePages, safeRelation, safeSince, safeSubject, useAskQuota, type AskRelationTag, type AskSinceData, type AskSubject, type AskTurn } from "../lib/askAi";
 import { AskSince } from "./AskSince";   // task #349 PR 3: "since you last asked"
 import { AskRelation } from "./AskRelation";   // task #349 PR 4: holdings-aware answers
 import { AskFigureCheck, safeFigureCheck, type FigureCheck } from "./AskFigureCheck";   // task #762: every figure checked
+import { AskChart } from "./AskChart";   // task #779 (D17): charts from the figures the answer read
+import { safeCharts, type AskChart as AnswerChart } from "../lib/askCharts";
+import { AskActionCard, AskClarifyChips } from "./AskActionCard";   // task #775 (D16): actions from chat and asking back
+import { isChatCommand, safeAction, safeClarify, type AskAction, type AskClarify } from "../lib/askActions";
+import { limitsFor } from "../lib/auth";
+import { RANK } from "../lib/ui";
 import { useAuth } from "../lib/auth";
 import { AskHistoryButton, AskHistoryView, AskMemoryNotice } from "./AskHistory";   // task #349 PR 2: question memory
 import { memoryApplies } from "../lib/askMemory";
@@ -63,7 +71,7 @@ import { dateFormat } from "../lib/format";
 export { OPEN_AI };
 /** `ai`: a written answer from FinLit AI (task #211): what it is reading while the words have not come yet, the disclaimer once done, a refusal, or the note
  *  that written answers are part of Silver and Gold (Basic and visitors keep the listed questions: founder, 17 Nov 2026). */
-type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
+type Msg = { role: "user" | "assistant"; content: string; /** task #827: the plain "cards left" line under an answer card (not an answer itself) */ cardsLeft?: boolean; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
     /** task #628: the answer was withdrawn as advice (no "Go deeper") */ refusal?: boolean;
     /** task #621 (pack 07): the fixed reply to an advice question, its note and "not counted" line */ fixedNote?: string; fixed?: string };
   /** task #349 PR 3: "since you last asked" for this answer, and the question it answers (re-sent with `fresh` by "Full answer") */
@@ -77,7 +85,11 @@ type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "no
   /** task #349 fix C: what a written answer is about (meta.subject); the pinned company's tag, links and related questions only for a company answer */
   subject?: AskSubject;
   /** Global Desk Part 20: a pre-answered story question's label (the impact card's, where it quotes one) */
-  tag?: string };
+  tag?: string;
+  /** task #779 (D17): charts drawn from the figures this answer's own tools returned, with their source and date */
+  charts?: AnswerChart[];
+  /** task #775 (D16): an action FinLit AI proposes, done only when the member presses its button; a clarifying question's one-tap choices */
+  action?: AskAction; clarify?: AskClarify };
 type View = "home" | "segments" | "topic" | "company" | "chat" | "history" | "saved" | "funds" | "discovery";
 
 let indexPromise: Promise<SearchIndex> | null = null;
@@ -266,6 +278,9 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const aiPaid = !!user && writtenAnswersInPlan(planKey, seesAll) && qd?.enabled !== false;
   const aiReady = (aiOn && !!user && (quota.data?.left ?? 0) > 0) || (aiPaid && !(qd && qd.left !== undefined && qd.left <= 0));   // questions left (or not yet known)
   const aiSend = aiReady || aiPaid;                                     // a typed question not listed goes to the server
+  // task #827 (FinLit AI E1): with the Console switch on, a visitor's or Free member's own question gets an answer card (no model) before the listed
+  // questions are offered; written answers stay on the paid plans
+  const openCards = useCardsOpen(open && !aiSend) && !aiSend;
   const remembered = memoryApplies(!!user, plan);                       // task #349 PR 2: the server keeps a Silver or Gold member's questions
   // task #268: the company card of the side panel (the reference's): its price and day change, and its name from the site's search index
   const [coRow, setCoRow] = useState<[number, number | null] | null>(null);    // price and day change, read again each minute while the window is open
@@ -320,7 +335,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   /** Task #138 (founder, 14 Nov 2026): no language model. A listed question answers at once: a general one from its written answer, a company one from
    *  that company's own FinLit figures. Anything else typed is matched against the listed questions and the closest ones are offered. */
   /** A question the listed answers do not cover: FinLit AI reads FinLit's own data as this member and the answer streams into the last bubble. */
-  const written = async (q: string, before: Msg[], fresh = false, level?: AnswerDepth) => {
+  const written = async (q: string, before: Msg[], fresh = false, level?: AnswerDepth, clarified = false) => {
     // task #349 PR 5: an answer's "figures read" goes back with it, so a follow-up keeps the figures (and their dates) without reading them again
     const history: AskTurn[] = before.filter((m) => m.content && !m.ai?.error && !m.ai?.plans && !m.suggest)
       .map((m) => ({ role: m.role, content: m.content, ...(m.role === "assistant" && m.figures ? { figures: m.figures } : {}) }));
@@ -333,10 +348,10 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     setBusy(true);
     const ctl = new AbortController();
     run.current = ctl; setStreaming(true);
-    let words = "", about: AskSubject | null = null, done = false;   // task #628: what was written, about what, to follow a refusal with key figures
+    let words = "", about: AskSubject | null = null, done = false, facts = false;   // task #628: what was written, about what, to follow a refusal with key figures
     try {
       await askAi(q, pairs, company, (e) => {
-        if (e.type === "text") words += e.text; else if (e.type === "replace") words = e.text; else if (e.type === "done") done = true;
+        if (e.type === "text") words += e.text; else if (e.type === "replace") words = e.text; else if (e.type === "done") { done = true; facts = e.facts === true; }
         if (e.type === "meta") { const s = safeSubject(e.subject); about = s; if (s) patch((m) => ({ ...m, subject: s })); }   // task #349 fix C
         else if (e.type === "status") patch((m) => ({ ...m, ai: { ...m.ai, status: e.text } }));
         // task #349 PR 3: what changed since the member last asked, shown above the words (it arrives before them)
@@ -347,20 +362,28 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
         // "" clears the words written before FinLit AI read more data (task #349): the bubble goes back to "Reading…"
         else if (e.type === "replace") patch((m) => ({ ...m, content: e.text, ai: { ...m.ai, status: e.text ? undefined : m.ai?.status || "Reading FinLit's data" } }));
         else if (e.type === "done") patch((m) => {
+          // task #771: a "done" with no words is never a blank bubble: it says so, and can be asked again
+          if (!m.content.trim()) return { ...m, content: EMPTY_ANSWER, ai: { error: true, retry: q } };
+          const fbLabel = fallbackLabel(e.fallback), upgrade = e.upgrade === true;
           const pages = pagesFor(m.subject, safePages(e.pages)), figures = safeFigures(e.figures), figureCheck = safeFigureCheck(e.figureCheck), refusal = m.content.startsWith(WITHDRAWN_START) || e.refusal === true;
           const fixed = e.refusal === true ? { fixedNote: typeof e.note === "string" ? e.note.slice(0, 200) : undefined, fixed: typeof e.fixed === "string" ? e.fixed.slice(0, 200) : undefined } : {};
-          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
+          return { ...m, ai: { disclaimer: disclaimerFor(m.subject, e.disclaimer), engine: engineOf(e.engine), ...(typeof e.label === "string" && e.label ? { label: e.label.slice(0, 60) } : fbLabel ? { label: fbLabel } : {}), ...(upgrade ? { plans: true } : {}), ...(e.level ? { level: e.level } : {}), ...(refusal ? { refusal } : {}), ...fixed }, ...(pages.length ? { actions: pages } : {}), ...(figures ? { figures } : {}), ...(figureCheck ? { figureCheck } : {}) };
         });   // task #218: the FinLit pages the answer read; task #349 fix C: by subject
-        else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text}` : e.text,
-          ai: { error: true, ...(e.code === INTERRUPTED || e.code === TIMED_OUT ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again
-      }, ctl.signal, undefined, { fresh, depth: level ?? depthPref, page: pageForAsk(worldCtx, loc.pathname) });   // task #614: the page asked from (Part 20: the world subject's page)
+        else if (e.type === "charts") { const c = safeCharts(e); if (c.length) patch((m) => ({ ...m, charts: c })); }   // task #779
+        else if (e.type === "action") { const a = safeAction(e); if (a) patch((m) => ({ ...m, action: a })); }      // task #775: a button, never done here
+        else if (e.type === "clarify") { const c = safeClarify(e); if (c) patch((m) => ({ ...m, clarify: c })); }
+        else if (e.type === "error") patch((m) => ({ ...m, content: m.content ? `${m.content}\n\n${e.text || EMPTY_ANSWER}` : e.text || EMPTY_ANSWER,
+          ai: { error: true, ...(canRetry(e.code) ? { retry: q } : {}) } }));   // task #349: an interrupted answer can be asked again; task #771: every error
+      }, ctl.signal, undefined, { fresh, depth: level ?? depthPref, page: pageForAsk(worldCtx, loc.pathname), clarified });   // task #614: the page asked from (Part 20: the world subject's page)
       const subj = about as AskSubject | null, sym = subj?.kind === "company" && subj.id ? subj.id : !subj ? company : null;
-      if (done && words.startsWith(WITHDRAWN_START) && sym) void keyFigures(sym, mine);
+      if (done && words.startsWith(WITHDRAWN_START) && sym && !facts) void keyFigures(sym, mine);   // task #771: not when the server added the facts
     } catch (err) {
       if (ctl.signal.aborted) patch((m) => ({ ...m, content: m.content ? `${m.content}\n\nYou stopped this answer.` : "You stopped this answer.", ai: { error: true, retry: q } }));
       else {
         const text = err instanceof AskRefused ? err.message : "FinLit AI could not be reached just now. Please try again.";
-        patch((m) => ({ ...m, content: text, ai: { error: true, plans: err instanceof AskRefused && err.code === "plan_required" } }));
+        const plans = err instanceof AskRefused && err.code === "plan_required";
+        // task #771 (gap 8): a refusal or a failed request can be asked again, except a plan the member does not have (that one links the plans)
+        patch((m) => ({ ...m, content: text || EMPTY_ANSWER, ai: { error: true, plans, ...(!plans && canRetry(err instanceof AskRefused ? err.code : undefined) ? { retry: q } : {}) } }));
       }
     } finally {
       if (run.current === ctl) { run.current = null; setStreaming(false); }
@@ -385,6 +408,32 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     void written(q, before);
   };
   /** Task #613: "Go deeper" under an answer: the same question again as a new exchange, at the Detailed level, with the answer so far as context. */
+  /** Task #827 (FinLit AI E1): a visitor's or Free member's question answered by an answer card (POST /api/ask/card). True when the reply is shown
+   *  (a card, or the server's own note with the closest Learn sections and the listed questions closest to it); false when the cards are not open
+   *  or could not be reached, so the listed questions answer as before. */
+  async function cardAnswer(q: string): Promise<boolean> {
+    setBusy(true);
+    try {
+      const a = await askCard(q, company);
+      const left = cardsLeftLine(a);
+      if (a.card) {
+        const c = a.card;
+        setMsgs((m) => [...m, { role: "assistant", content: c.text, ai: { disclaimer: c.disclaimer, label: c.label.slice(0, 60) }, ...(safePages(c.pages).length ? { actions: safePages(c.pages) } : {}) },
+          ...(left ? [{ role: "assistant" as const, content: left, cardsLeft: true }] : [])]);
+        return true;
+      }
+      const close = searchListed(q, company, 6, true);
+      const pages = safePages(a.pages);
+      setMsgs((m) => [...m, { role: "assistant", content: [a.note || "", left].filter(Boolean).join(" ") + (close.length ? " These listed questions are closest to yours:" : ""),
+        suggest: close, ...(pages.length ? { actions: pages } : {}), ai: { plans: true } }]);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const goDeeper = (q: string) => {
     if (busy || !q) return;
     const before = msgs;
@@ -392,6 +441,15 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     void written(q, before, true, "deep");
   };
   /** Task #349 PR 3: "Full answer" under "Since you last asked": the same question again, as a new exchange, without the comparison. */
+  /** Task #775 (D16): a clarifying question's choice, asked as a new exchange without the asking-back pair (the choice names what was unclear);
+   *  "Answer without choosing" asks the question as it was, and the server does not ask back again. */
+  const pickClarify = (q: string, skip: boolean) => {
+    if (busy) return;
+    const last = msgs[msgs.length - 1];
+    const before = last?.clarify ? msgs.slice(0, -2) : msgs;
+    setMsgs((m) => [...m, { role: "user", content: q }]);
+    void written(q, before, false, undefined, skip);
+  };
   const fullAnswer = (q: string) => {
     if (busy) return;
     setMsgs((m) => [...m, { role: "user", content: q }]);
@@ -404,8 +462,12 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     setMsgs((m) => [...m, { role: "user", content: q }]);
     const listedAnswer = generalAnswer(q);
     if (listedAnswer) { setMsgs((m) => [...m, { role: "assistant", content: listedAnswer }]); return; }
+    // task #775 (D16): "add TCS to my watchlist", "alert me when ...": the server proposes it with a button, on every plan (the site's own route
+    // decides when the member presses it); written answers stay on the paid plans
+    if (user && !meta?.id && isChatCommand(q)) { await written(q, before); return; }
     const found = meta?.id && meta.sym ? (meta as Match) : matchQuestion(q, company);
     if (!found && aiSend) { await written(q, before); return; }
+    if (!found && openCards && await cardAnswer(q)) return;
     if (!found && aiPlan) {
       const close = searchListed(q, company, 6, true);
       setMsgs((m) => [...m, { role: "assistant", content: "Written answers to your own questions are part of the combined plan (60 a month), Gold (100 a month) and Platinum (300 a month). The listed questions answer at once on every plan." + (close.length ? " These are the closest to yours:" : ""), suggest: close, ai: { plans: true } }]);
@@ -467,7 +529,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     setView("home");
   };
   // task #628: the footer's disclaimer is the latest answer's own (a written answer's from the server, a listed answer's from its text), once
-  const lastBot = view === "chat" ? [...msgs].reverse().find((m) => m.role === "assistant" && !m.ai?.status && m.content) : undefined;
+  const lastBot = view === "chat" ? [...msgs].reverse().find((m) => m.role === "assistant" && !m.ai?.status && m.content && !m.cardsLeft) : undefined;
   // (issue 12: a refusal describes no company, so it keeps the general line, not the company one)
   const footDisc = [...new Set((lastBot && !lastBot.ai?.refusal ? lastBot.ai?.disclaimer || disclaimerOf(lastBot.content) : "").split(/(?<=\.)\s+/).filter(Boolean))].join(" ")
     || "General information, not investment advice.";
@@ -479,7 +541,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const row = (q: Q) => <li key={q.id}><button type="button" className="aif-q" onClick={() => tapQ(q)} title={q.needsSecondCompany ? `Replace ${SECOND} with the second company, then send` : undefined}><Icon name="chat" /><span>{q.text}</span><Icon name="arrow" /></button></li>;
   // the box: a few search words ask their best listed question; a sentence that matches none exactly is offered the closest listed ones
   // with written answers on, a sentence that is not a listed question goes to FinLit AI as typed; without them, its closest listed question is asked
-  const sendNow = () => { const t = text.trim(); if (!t) return; setSgOpen(false); const top = searchListed(t, company, 1)[0]; void ask(generalAnswer(t) || matchQuestion(t, company) || aiSend || aiPlan || !top ? t : top.text, view === "chat" ? back : view); };
+  const sendNow = () => { const t = text.trim(); if (!t) return; setSgOpen(false); const top = searchListed(t, company, 1)[0]; void ask(generalAnswer(t) || matchQuestion(t, company) || aiSend || aiPlan || (!!user && isChatCommand(t)) || !top ? t : top.text, view === "chat" ? back : view); };
   const send = (e: React.FormEvent) => { e.preventDefault(); sendNow(); };
   // task #268: the suggestions show beside the box being typed in (above the bottom box, under the start screen's): the listed questions, then the words as typed
   pickRef.current = (i: number) => { setSgOpen(false); if (i < typed.length) tapQ(typed[i]); else sendNow(); };
@@ -716,6 +778,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {m.role === "assistant" && m.ai && !m.ai.status && !m.ai.error && m.content && !(streaming && i === msgs.length - 1) && (() => {
                   const q = msgs.slice(0, i).reverse().find((x) => x.role === "user")?.content ?? "";   // task #366: copy and rate this answer
                   return <>{m.figureCheck && !m.ai.refusal && <AskFigureCheck check={m.figureCheck} onLeave={() => { if (!big) setOpen(false); }} />}
+                    {!m.ai.refusal && <AnswerWords text={m.content} />}{/* task #819 (D8): the words this answer uses, from FinLit's Glossary */}
                     {m.ai.level && m.ai.level !== "deep" && !m.ai.refusal && !busy && <p className="aif-deeper"><button type="button" onClick={() => goDeeper(q)}
                     title="Ask the same question again for a full analysis (uses one written answer)">Go deeper <Icon name="arrow" /></button></p>}
                     <AiFeedback surface="ask" refKey={askRef(company, q)} text={m.content} question={q} engine={m.ai.engine} reasons /></>; })()}
@@ -724,6 +787,9 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
                 {m.ai?.retry && i === msgs.length - 1 && !busy && <p className="aif-retry"><Button size="sm" onClick={() => retry(i, m.ai!.retry!)}>Ask again</Button></p>}
                 {m.ai?.plans && <Link className="aif-ans-link" to="/plans" onClick={() => { if (!big) setOpen(false); }}>See the plans <Icon name="arrow" /></Link>}{m.role === "user" && <button type="button" className={"aif-save" + (saved.includes(m.content) ? " on" : "")} aria-pressed={saved.includes(m.content)} aria-label={saved.includes(m.content) ? "Remove this question from saved" : "Save this question"} title={saved.includes(m.content) ? "Saved" : "Save this question"} onClick={() => setSaved((l) => toggleSaved(l, m.content))}><Icon name="star" /></button>}
                 {m.link && <Link className="aif-ans-link" to={m.link.to} onClick={() => { if (!big) setOpen(false); }}>{m.link.label} <Icon name="arrow" /></Link>}
+                {m.charts?.map((c) => <AskChart key={c.id} chart={c} onLeave={() => { if (!big) setOpen(false); }} />)}
+                {m.action && <AskActionCard action={m.action} synced={!!user && RANK[plan] >= RANK.silver} screensMax={limitsFor(plan)?.screens ?? 3} onLeave={() => { if (!big) setOpen(false); }} />}
+                {m.clarify && <AskClarifyChips clarify={m.clarify} busy={busy} onPick={pickClarify} />}
                 {m.actions && <p className="aif-acts">{m.ai && <span className="aif-acts-l">Read on FinLit</span>}{m.actions.map((a) => <Link key={a.to} to={a.to} onClick={() => { if (!big) setOpen(false); }}>{a.label} <Icon name="arrow" /></Link>)}</p>}
                 {m.suggest && m.suggest.length > 0 && <ul className="aif-qs aif-sugq" aria-label="Closest listed questions">{m.suggest.map((q) => row(q))}</ul>}</div>)}
               {streaming && <p className="aif-stopw"><Button size="sm" onClick={() => run.current?.abort()} aria-label="Stop this answer">Stop</Button></p>}
@@ -747,7 +813,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           </div>}
           <form onSubmit={send}>
             <textarea ref={field} className="aif-in" value={text} onChange={(e) => { setText(e.target.value); setSgOpen(true); }} autoComplete="off" {...comboProps("aif-sg-bottom")}
-              placeholder={aiReady ? (company && view !== "home" ? `Ask anything, not just ${company}` : "Ask about a company, a fund or the market") : company && view !== "home" ? `Search ${company}'s questions (e.g. debt, dividend, P/E)` : "Search the questions (e.g. P/E, cash flow, debt)"}
+              placeholder={aiReady ? (company && view !== "home" ? `Ask anything, not just ${company}` : "Ask about a company, a fund or the market") : openCards ? "Ask a definition, a figure or a comparison, or search the questions" : company && view !== "home" ? `Search ${company}'s questions (e.g. debt, dividend, P/E)` : "Search the questions (e.g. P/E, cash flow, debt)"}
               aria-label={aiReady ? "Your question for FinLit AI" : "Search the listed questions"} />
             {counter}
             <kbd className="aif-enter" aria-hidden="true">Enter</kbd>

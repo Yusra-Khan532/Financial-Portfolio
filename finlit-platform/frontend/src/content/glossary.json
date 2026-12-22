@@ -25,6 +25,30 @@
  ],
  "terms": [
   {
+   "term": "50/30/20 budgeting rule",
+   "topic": "Loans, tax and planning",
+   "meaning": "A simple way to split take-home pay: about 50% for needs, 30% for wants and 20% for saving and paying down debt.",
+   "why": "It gives a quick check on whether monthly spending leaves room for saving.",
+   "how": "The shares are a rough guide, not a rule for everyone: high rent or loan EMIs can make the needs share larger, and the saving share can be raised.",
+   "formula": "Needs ≈ 50% of take-home pay; wants ≈ 30%; saving and debt repayment ≈ 20%",
+   "id": "50-30-20-budgeting-rule",
+   "letter": "0–9",
+   "finlit": "",
+   "aliases": [
+    "50/30/20 rule",
+    "50-30-20 rule",
+    "50 30 20 rule",
+    "50/30/20 budget"
+   ],
+   "change": "new",
+   "example": [
+    "Take-home pay: ₹80,000 a month.",
+    "Needs (rent, groceries, EMIs, insurance): 50% = ₹40,000.",
+    "Wants (eating out, travel, shopping): 30% = ₹24,000.",
+    "Saving and paying down debt: 20% = **₹16,000** a month."
+   ]
+  },
+  {
    "term": "52-week high and low",
    "topic": "Price and technicals",
    "meaning": "The highest and lowest prices of the past year. Position in the range shows where today's price sits between the two.",
@@ -1099,6 +1123,22 @@
    "aliases": [
     "Order book execution",
     "Execution rate"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Backwardation",
+   "topic": "Mutual funds, ETFs, bonds and derivatives",
+   "meaning": "A futures market in which contracts for later delivery are priced below the spot price, or below nearer contracts, often when the commodity is scarce now and holding it has a benefit of its own (a convenience yield).",
+   "why": "Rolling a long futures position in backwardation means buying later contracts below the price of the expiring ones, which can add to a commodity fund's return; it often signals tight current supply.",
+   "how": "Read the gap between near and far contracts with inventories and the spot price; a futures curve can switch between backwardation and contango as supply changes.",
+   "formula": "",
+   "id": "backwardation",
+   "letter": "B",
+   "finlit": "",
+   "aliases": [
+    "Backwardated market",
+    "Normal backwardation"
    ],
    "change": "new"
   },
@@ -3512,6 +3552,21 @@
    "aliases": [
     "Group consolidation",
     "Consolidated accounts"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Contango",
+   "topic": "Mutual funds, ETFs, bonds and derivatives",
+   "meaning": "A futures market in which contracts for later delivery are priced above the spot price, or above nearer contracts, usually reflecting the cost of storing, financing and insuring the commodity until delivery.",
+   "why": "Rolling a long futures position in contango means selling the expiring contract and buying a dearer later one, so a fund that holds futures can trail the spot price over time.",
+   "how": "The gap between near and far contracts is the market's carrying cost and expectations, not a forecast that the spot price will rise.",
+   "formula": "",
+   "id": "contango",
+   "letter": "C",
+   "finlit": "",
+   "aliases": [
+    "Contango market"
    ],
    "change": "new"
   },
@@ -7452,6 +7507,24 @@
    "change": "updated"
   },
   {
+   "term": "Fiscal deficit",
+   "topic": "Economy and business",
+   "meaning": "The amount by which the government's total spending in a year exceeds its total receipts other than borrowing; it equals what the government must borrow that year.",
+   "why": "A wider fiscal deficit means more government borrowing, which can push up bond yields; rating agencies and bond investors watch it closely.",
+   "how": "It is usually read as a percentage of GDP and compared with the target in the year's Union Budget.",
+   "formula": "Fiscal deficit = Total expenditure − (Revenue receipts + Non-debt capital receipts)",
+   "id": "fiscal-deficit",
+   "letter": "F",
+   "finlit": "",
+   "aliases": [
+    "Gross fiscal deficit",
+    "GFD",
+    "Fiscal deficit target",
+    "Fiscal gap"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Fiscal year (FY)",
    "topic": "Company statements",
    "meaning": "The 12-month period used for accounts and tax. In India it runs from 1 April to 31 March, so FY26 means April 2025 to March 2026.",
@@ -9405,6 +9478,24 @@
    "finlit": "",
    "aliases": [
     "Investor information rights"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Infrastructure investment trust (InvIT)",
+   "topic": "Mutual funds, ETFs, bonds and derivatives",
+   "meaning": "A trust that owns infrastructure assets earning steady income, such as toll roads, power transmission lines or gas pipelines, and issues units to investors; listed InvITs trade on the exchange like shares.",
+   "why": "Under SEBI's rules an InvIT must pass at least 90% of its net distributable cash flows to unitholders, so units are held mainly for their regular distributions.",
+   "how": "A distribution can be part interest, part dividend and part repayment of capital, each taxed differently; distributions can fall as a toll or transmission concession nears its end, so read the remaining life of the assets with the yield.",
+   "formula": "",
+   "id": "infrastructure-investment-trust-invit",
+   "letter": "I",
+   "finlit": "",
+   "aliases": [
+    "InvIT",
+    "InvITs",
+    "Infrastructure investment trusts",
+    "Infrastructure trust"
    ],
    "change": "new"
   },
@@ -12682,6 +12773,42 @@
    "change": "new"
   },
   {
+   "term": "NRE account",
+   "topic": "Loans, tax and planning",
+   "meaning": "A Non-Resident External rupee account, which a non-resident Indian (NRI) opens in India to hold money earned outside India; the balance is kept in rupees.",
+   "why": "The principal and the interest can be taken back abroad freely, and the interest is not taxed in India while the holder qualifies as a non-resident.",
+   "how": "Only money earned abroad can be paid in; income earned in India, such as rent, dividends or a pension, goes into an NRO account instead.",
+   "formula": "",
+   "id": "nre-account",
+   "letter": "N",
+   "finlit": "",
+   "aliases": [
+    "Non-Resident External account",
+    "NRE",
+    "NRE savings account",
+    "NRE accounts"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "NRO account",
+   "topic": "Loans, tax and planning",
+   "meaning": "A Non-Resident Ordinary rupee account, in which a non-resident Indian (NRI) holds income earned in India, such as rent, dividends or a pension.",
+   "why": "The interest is taxable in India and tax is deducted at source, and money can be sent abroad from it only within a yearly limit (US$1 million a financial year, with the required forms).",
+   "how": "It keeps income earned in India apart from money earned abroad, which an NRE account holds.",
+   "formula": "",
+   "id": "nro-account",
+   "letter": "N",
+   "finlit": "",
+   "aliases": [
+    "Non-Resident Ordinary account",
+    "NRO",
+    "NRO savings account",
+    "NRO accounts"
+   ],
+   "change": "new"
+  },
+  {
    "term": "OCF margin (operating cash flow margin)",
    "topic": "Efficiency and cash flow",
    "meaning": "Operating cash flow as a percentage of revenue: how many rupees of cash the business brings in from each ₹100 of sales.",
@@ -14262,6 +14389,21 @@
    "change": "new"
   },
   {
+   "term": "Primary deficit",
+   "topic": "Economy and business",
+   "meaning": "The fiscal deficit minus the interest the government pays on its past borrowing.",
+   "why": "It shows whether the government's current spending and receipts, leaving out the cost of old debt, add to its borrowing.",
+   "how": "A primary deficit near zero means the year's borrowing mostly goes to pay interest on existing debt.",
+   "formula": "Primary deficit = Fiscal deficit − Interest payments",
+   "id": "primary-deficit",
+   "letter": "P",
+   "finlit": "",
+   "aliases": [
+    "Primary balance"
+   ],
+   "change": "new"
+  },
+  {
    "term": "Primary market and secondary market",
    "topic": "IPO and new share issues",
    "meaning": "The primary market is where new shares are first sold, as in an IPO. The secondary market is the stock exchange, where investors trade existing shares with each other.",
@@ -15033,6 +15175,24 @@
    "finlit": "",
    "aliases": [
     "Multiple expansion"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Real estate investment trust (REIT)",
+   "topic": "Mutual funds, ETFs, bonds and derivatives",
+   "meaning": "A trust that owns income-producing property, such as office parks and malls, and is listed on the exchange, so investors can own units of a property portfolio.",
+   "why": "Under SEBI's rules a REIT must pass at least 90% of its net distributable cash flows to unitholders, so units are held mainly for their regular distributions.",
+   "how": "A distribution can be part interest, part dividend and part repayment of capital, each taxed differently; read the distribution yield with occupancy, lease length and the debt the trust carries.",
+   "formula": "",
+   "id": "real-estate-investment-trust-reit",
+   "letter": "R",
+   "finlit": "",
+   "aliases": [
+    "REIT",
+    "REITs",
+    "Real estate investment trusts",
+    "Listed REIT"
    ],
    "change": "new"
   },
@@ -16013,6 +16173,21 @@
    "letter": "R",
    "finlit": "",
    "aliases": [],
+   "change": "new"
+  },
+  {
+   "term": "Revenue deficit",
+   "topic": "Economy and business",
+   "meaning": "The amount by which the government's revenue (day-to-day) spending exceeds its revenue receipts from taxes and non-tax income.",
+   "why": "It shows how much borrowing pays for running costs such as salaries, interest and subsidies rather than for building assets.",
+   "how": "A falling revenue deficit with a steady fiscal deficit means a larger share of borrowing goes into capital spending.",
+   "formula": "Revenue deficit = Revenue expenditure − Revenue receipts",
+   "id": "revenue-deficit",
+   "letter": "R",
+   "finlit": "",
+   "aliases": [
+    "Effective revenue deficit"
+   ],
    "change": "new"
   },
   {
@@ -18853,6 +19028,28 @@
    ]
   },
   {
+   "term": "Time value of money",
+   "topic": "Returns and risk",
+   "meaning": "The idea that a sum of money today is worth more than the same sum later, because money held today can earn a return in the meantime, and inflation reduces what a later sum buys.",
+   "why": "It is the basis of present value, discounting, loan EMIs and every comparison of amounts that arrive at different times.",
+   "how": "Bring amounts to the same date before comparing them: grow today's money forward at a rate of return, or discount a later amount back at the return given up.",
+   "formula": "Present value = Future value ÷ (1 + r)^n",
+   "id": "time-value-of-money",
+   "letter": "T",
+   "finlit": "",
+   "aliases": [
+    "TVM",
+    "Time value of money (TVM)"
+   ],
+   "change": "new",
+   "example": [
+    "Rate of return available: 8% a year.",
+    "Amount promised one year from now: ₹1,08,000.",
+    "Present value = ₹1,08,000 ÷ 1.08 = **₹1,00,000** today.",
+    "So ₹1,00,000 today and ₹1,08,000 in a year are worth the same at 8%."
+   ]
+  },
+  {
    "term": "Total addressable market (TAM)",
    "topic": "Startups and venture capital",
    "meaning": "The total annual revenue opportunity available if a product captured 100% of its relevant market.",
@@ -19625,6 +19822,23 @@
    "aliases": [
     "Multiple",
     "Valuation ratio"
+   ],
+   "change": "new"
+  },
+  {
+   "term": "Value at risk (VaR)",
+   "topic": "Returns and risk",
+   "meaning": "An estimate of the loss a portfolio should not exceed over a set period at a chosen confidence level, for example a 1-day 95% VaR of ₹1 lakh: on 95 days in 100 the loss is expected to be smaller than ₹1 lakh.",
+   "why": "Banks, funds and exchanges use it to put a portfolio's risk, and the margins they ask for, into one number.",
+   "how": "It says nothing about how large the loss can be on the days beyond the confidence level, and it relies on past price behaviour, which can understate risk in a crisis; expected shortfall and stress tests are read beside it.",
+   "formula": "",
+   "id": "value-at-risk-var",
+   "letter": "V",
+   "finlit": "",
+   "aliases": [
+    "VaR",
+    "Value at risk",
+    "Value-at-risk"
    ],
    "change": "new"
   },

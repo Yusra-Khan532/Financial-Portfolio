@@ -73,9 +73,10 @@ def fields_for(s: Dict[str, list], as_of: date) -> Dict[str, Any]:
         return out
     out.update({k: val for k, val in price_fields(h, l, c, v).items() if k in SETUP_FIELDS})
     closes = [float(x) for x in c if x is not None and x > 0]
-    tech = technical_snapshot(closes) if closes else {}
-    out["rsi14"], out["vs_ema50"], out["vs_ema200"] = tech.get("rsi14"), tech.get("vsEma50Pct"), tech.get("vsEma200Pct")
     pairs = [(tt, float(cc)) for tt, cc in zip(t[:cut], c) if cc is not None and cc > 0]
+    # task #812 follow-up: with the dates, no average or RSI across a one-day break (candles carry no corporate actions: every break counts)
+    tech = technical_snapshot([p[1] for p in pairs], [p[0] for p in pairs]) if pairs else {}
+    out["rsi14"], out["vs_ema50"], out["vs_ema200"] = tech.get("rsi14"), tech.get("vsEma50Pct"), tech.get("vsEma200Pct")
     rets = {r["period"]: r.get("price") for r in trailing_returns({"t": [p[0] for p in pairs], "c": [p[1] for p in pairs]}, [])}
     for key, per in RETURNS:
         out[key] = rets.get(per)

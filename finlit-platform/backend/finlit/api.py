@@ -32,6 +32,7 @@ from . import alertapi, commodities, feedback, indices, intraday, leadership_api
 from .aliases import SYMBOL_ALIASES
 from . import results as results_api
 from . import prism_screen
+from . import section_batch   # S6 (task #666): several stored sections of one company in one call
 from . import peer_scores   # task #502: the peers section carries its figures and Prism scores
 from . import isin as isin_mod
 from . import company_names   # task #657: the full names of companies the provider cut at 35 characters
@@ -229,16 +230,22 @@ def accepts_gzip(header: Optional[str]) -> bool:
     return False
 
 
-def _universe_head(rows: list, light: list) -> tuple:
+def _universe_head(rows: list, light: list, isins: Optional[dict] = None) -> tuple:
     """The screener list's scored set, score date, all rows and the screener's own count (runs in a worker thread: build_universe)."""
     from .looplag import off_loop
     off_loop("screener universe head")
     scored = {r["symbol"] for r in rows if r.get("overall") is not None}
     stamps = [r["updated_at"] for r in rows if r.get("overall") is not None and hasattr(r.get("updated_at"), "date")]
     as_of = max(stamps).date().isoformat() if stamps else None     # when the newest score in this list was computed
+    from .screener.data import twins
+    # task #542 (M70): the screener's own count (a BSE code row of a company also listed on NSE is one company), for every page; the twin row stays
+    # in the list for pages that look a code up. Task #789: a share ISIN under two symbols is one company too, and each twin row now says which
+    # row stands for its company (`twin_of`), so a page that adds the list up counts each company once
     rows = rows + light
-    from .screener.data import dedupe
-    listed = len(dedupe(rows))   # task #542 (M70): the screener's own count (a BSE code row of a company also listed on NSE is one company), for every page
+    tw = twins(rows, isins)
+    if tw:
+        rows = [dict(r, twin_of=tw[id(r)]) if id(r) in tw else r for r in rows]
+    listed = len(rows) - len(tw)
     return scored, as_of, rows, listed
 
 
@@ -310,7 +317,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         light = await app.state.store.light_rows()      # every listed company, so the screener counts all of them (unscored ones carry no figures but their price)
         # 11 Dec 2026 (website-wide stalls): the list's Python work (about 5,800 rows shaped, the 5 MB of JSON written and compressed) runs in a
         # worker thread; only the database and Redis reads stay on the event loop. The bytes are the same as before.
-        scored, as_of, rows, listed = await asyncio.to_thread(_universe_head, rows, light)
+        isins = await isin_mod.symbol_isins(app)       # task #183: every row carries the company's share ISIN; task #789: one row per ISIN
+        scored, as_of, rows, listed = await asyncio.to_thread(_universe_head, rows, light, isins)
+        # task #789: a listing that no longer trades stays for code look-ups, marked `not_trading` (since when) and off the company count; a
+        # rights entitlement is not a company
+        from .screener import trading
+        rows, off = trading.mark(rows, await trading.not_trading(app.state.store.pool))
+        listed -= off
         showcase = set(settings.showcase_symbols)
         prism_read = True
         try:    # FinLit Prism: one small query (rating columns and the card, never the report); a plan below Gold only reads the showcase companies
@@ -343,7 +356,6 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 cls = {x["symbol"]: (x["macro_sector"], x["sector"], x["industry"]) for x in await conn.fetch("SELECT symbol, macro_sector, sector, industry FROM company_classification")}
         except Exception:
             logging.getLogger("finlit.api").exception("screener universe: NSE classification not read")
-        isins = await isin_mod.symbol_isins(app)       # task #183: every row carries the company's share ISIN (null when the exchanges' lists do not have it)
         body, etag, gz = await asyncio.to_thread(_universe_body, rows, isins, nse, cls, stored, prism_read, lead, scored, level, showcase, as_of, cover, listed)
         try:
             # task #621 (rework): a copy built while the Prism ratings could not be read counts as stale at once, so the next request rebuilds it
@@ -435,17 +447,30 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         if store is None:   # task #542 rework (18 Dec 2026): the server's memory, swap, CPU and disk waits once a minute, for /api/admin/monitoring ("host")
             from . import hostwatch
             if hostwatch.enabled():
+                hostwatch.webmem.watch_root("app.state", app.state)   # what the website holds outside its modules (finlit/webmem.py)
                 host_watch = asyncio.create_task(hostwatch.run(app.state.store.redis))
         db_warm = asyncio.create_task(keep_warm(app.state.store.pool)) if store is None and warm_db else None   # sign-in never waits for a new connection
+        from . import ai_modes   # task #794 (F2): the AI modes read once a minute; local mode never reaches an outside AI host
+        ai_modes.install()
+        ai_modes_keep = asyncio.create_task(ai_modes.keep_fresh(app.state.store.pool)) if store is None else None
         pages_keep = None
         if store is None and os.environ.get("SECTOR_PAGES_KEEP", "1") == "1":   # task #753 send-back (18 Dec 2026): Sector Pulse / Rotation's model kept ready
             from .sector_api import pages_keeper
             pages_keep = asyncio.create_task(pages_keeper(app))
         yield
+        try:      # task #780 (plan F0): the outside calls of the last seconds, written before the website stops
+            from .ai import ledger as _ledger
+            await _ledger.flush()
+            from .ai import pairs as _pairs
+            await _pairs.flush()
+        except Exception:   # nosec B110 - never blocks a shutdown
+            pass
         if pages_keep:
             pages_keep.cancel()
         if db_warm:
             db_warm.cancel()
+        if ai_modes_keep:
+            ai_modes_keep.cancel()
         if host_watch:
             host_watch.cancel()
         if loop_watch:
@@ -622,18 +647,36 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.ipogmp", fromlist=["router"]).router)   # /api/ipos/gmp-record: GMP against the actual listing (IPO calendar)
     app.include_router(__import__("finlit.ipoapi", fromlist=["router"]).router)   # /api/ipos/history and /api/ipos/record/{id}: all IPOs and the IPO report
     app.include_router(__import__("finlit.dealsapi", fromlist=["router"]).router)   # /api/deals*: bulk, block and short-selling deals (IPO page, Deals view)
+    app.include_router(__import__("finlit.brief.api", fromlist=["router"]).router)   # /api/me/brief: the member's own morning briefs (task #831, D10)
+    app.include_router(__import__("finlit.altdata.api", fromlist=["router"]).router)   # /api/alt-data*: official alternate data by month (task #826, A9)
+    app.include_router(__import__("finlit.insider.api", fromlist=["router"]).router)   # /api/insider*: insider (Form C) and SAST trades as filed (task #820, A10)
+    app.include_router(__import__("finlit.filings_desk", fromlist=["router"]).router)   # /api/filings/desk and /items: the News & filings page's one list of facets (task #752)
     app.include_router(intraday.router)   # /api/stocks/{symbol}/intraday: also before the /api/stocks/{symbol}/{section} route
     app.include_router(__import__("finlit.learn.api", fromlist=["router"]).router)   # /api/learn/*: FinLit Learn docs, Phase 1 (task #640; switch learn_docs)
+    app.include_router(__import__("finlit.screener.trading_api", fromlist=["admin"]).admin)   # /api/admin/screener/not-trading (task #789)
     app.include_router(__import__("finlit.learn.api", fromlist=["admin"]).admin)   # /api/admin/learn/versions: section versions and deep-report figures (task #764)
+    app.include_router(__import__("finlit.unlisted.api", fromlist=["router"]).router)   # /api/unlisted/*: unlisted companies and their reported figures (task #806, FinLit AI A12b)
+    app.include_router(__import__("finlit.learn.timemachine", fromlist=["router"]).router)   # /api/learn/versions, /as-of, /changes: the time machine (task #813, D6)
+    app.include_router(__import__("finlit.learn.autowrite.api", fromlist=["admin"]).admin)   # /api/admin/learn/deep-auto: the pipeline's deep reports (task #862)
+    app.include_router(__import__("finlit.brokerlink", fromlist=["router"]).router)   # /api/me/broker/*: broker import, read-only (task #816, FinLit AI D14; switch broker_link)
+    app.include_router(__import__("finlit.ask.learning", fromlist=["admin"]).admin)   # /api/admin/ai/learning: the learning loop's counts (task #821, FinLit AI D9)
     _kpis = __import__("finlit.ask.kpis", fromlist=["router"])
     app.include_router(_kpis.router)   # /api/kpis/company/{symbol}, /api/kpis/industry/{key}: industry KPIs from filings (task #763, FinLit AI A2)
     app.include_router(_kpis.admin)    # /api/admin/kpis/coverage: what the doc-kpis job has read (Console)
+    _kpireg = __import__("finlit.kpireg.service", fromlist=["router"])
+    app.include_router(_kpireg.router)  # /api/kpi-registry: the Industry KPI registry and its per-company tables (task #887, public)
+    _kpimix = __import__("finlit.kpireg.mix", fromlist=["router"])
+    app.include_router(_kpimix.router)  # /api/company-mix: a company's revenue by segment and geography from its results filings (task #889, public)
+    app.include_router(__import__("finlit.glossary_examples", fromlist=["router"]).router)   # /api/glossary/{term}/examples: task #786, the term page's company examples
     app.include_router(__import__("finlit.p1_flags", fromlist=["router"]).router)   # /api/features: the phase 1 packs' switches (task #621)
     app.include_router(__import__("finlit.seasonality", fromlist=["router"]).router)   # /api/markets/seasonality, /cycles (task #621, pack 03)
     app.include_router(leadership_api.router)   # /api/stocks/{symbol}/leadership and /leadership-history: likewise
+    app.include_router(__import__("finlit.ask.promises", fromlist=["router"]).router)   # task #839 (D3): /api/stocks/{symbol}/promises, before the catch-all
     app.include_router(ownership_insights.router)   # /api/stocks/{symbol}/ownership-insights: likewise
+    app.include_router(section_batch.router)   # S6 (task #666): /api/batch/stocks/{symbol}/sections, the company page's sections in one call
     app.include_router(__import__("finlit.acc_checks_api", fromlist=["router"]).router)   # /api/stocks/{symbol}/checks: Phase 2 pack 05 (switch p2_checks); likewise
     app.include_router(__import__("finlit.holdings_screen", fromlist=["router"]).router)   # /api/ownership/screen: an index screened by shareholding change (task #561)
+    app.include_router(__import__("finlit.industry_facts", fromlist=["router"]).router)   # /api/industry-facts/ownership: an industry's ownership and pledges (task #888)
     app.include_router(__import__("finlit.p2_traits", fromlist=["router"]).router)   # /api/superinvestors/{slug}/traits: Phase 2 pack 03, before the /api/superinvestors/{key} route
     app.include_router(__import__("finlit.superinvestors", fromlist=["router"]).router)   # /api/superinvestors: named investors of 1% or more, by investor (task #212)
     app.include_router(__import__("finlit.superinvestors_follow", fromlist=["router"]).router)   # /api/me/superinvestors: follows, alert choices, your stocks they hold (task #289)
@@ -646,9 +689,14 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     from . import milestones as _ms
     app.include_router(_ms.router)   # /api/stocks/{symbol}/milestones: the company history timeline (task #496), before the generic section route too
     app.include_router(_ms.admin)   # /api/admin/milestones/*
+    from . import whatsapp as _wa
+    app.include_router(_wa.router)   # /api/whatsapp/hook (WAHA's webhook) and /api/me/whatsapp*: WhatsApp alerts for paid members (docs/WHATSAPP.md)
+    app.include_router(_wa.admin)    # /api/admin/whatsapp*: Console > WhatsApp
     from . import newsjournal as _nj
     app.include_router(_nj.router)   # /api/news-journal: the FinLit News Journal, world and market news written by the team (task #535)
     app.include_router(_nj.admin)   # /api/admin/news-journal*
+    from . import datastory as _ds
+    app.include_router(_ds.router)   # /api/data-stories: FinLit's monthly data stories from its own stored figures (task #787)
     from .world import api as _world
     app.include_router(_world.router)   # /api/world/*: the Global Desk (docs/WORLD.md); Part 0: the source register and the desk switch
     from .world import gauges_api as _world_gauges
@@ -948,7 +996,12 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             body = None
         if body is None:
             from .dhan import instrument_rows, trading_facts
-            body = jsonx.dumps({"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))})
+            from .screener import trading as listing_trading
+            facts = {"symbol": symbol, **trading_facts((await instrument_rows(app.state.store, [symbol])).get(symbol))}
+            gone = await listing_trading.status(app.state.store.pool, symbol)
+            if gone:    # task #789: a listing that no longer trades says so on its page, with since when and why (absent for one that trades)
+                facts["notTrading"] = gone
+            body = jsonx.dumps(facts)
             try:
                 await redis.set(key, body, ex=1800)
             except Exception:
@@ -998,7 +1051,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         return cached(request, body, etag, "public, max-age=300, stale-while-revalidate=1800", started)
 
     @app.get("/api/stocks/{symbol}/{name}")
-    async def section(request: Request, symbol: str, name: str, statement: str = Query("consolidated")):
+    async def section(request: Request, symbol: str, name: str, statement: str = Query("consolidated"), stored: str = Query("")):
         started = time.perf_counter()
         symbol = symbol.strip().upper()
         if not SYMBOL.match(symbol):
@@ -1010,10 +1063,18 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             return JSONResponse({"status": "unknown_section", "sections": sorted(allowed)}, status_code=404)
         hit = await app.state.store.get_section(symbol, statement, name)
         if hit is None:
+            if stored == "only":   # task #867: FinLit AI reads the other basis only when it is stored; asking must not queue a build (~21 upstream calls)
+                return JSONResponse({"status": "not_stored", "symbol": symbol, "statement": statement}, status_code=404, headers={"Cache-Control": "no-store"})
             return await missing(request, symbol, statement, name)
         if name.startswith("price-"):
             await rebuild_if_old(symbol, statement, hit[0])
         return await serve_hit(request, symbol, statement, name, hit, started)
+
+    async def section_if_stored(request: Request, symbol: str, statement: str, name: str) -> Optional[Response]:
+        """S6 (task #666): one stored section answered as its own address answers it, or None when it is not stored (finlit/section_batch.py)."""
+        hit = await app.state.store.get_section(symbol, statement, name)
+        return None if hit is None else await serve_hit(request, symbol, statement, name, hit, time.perf_counter())
+    app.state.section_if_stored = section_if_stored
 
     async def rebuild_if_old(symbol: str, statement: str, body) -> None:
         """A chart opened from a screener reads only the price section, so a report built by older code (for example before weekly candles and the 9 and 20-day lines)
@@ -1225,6 +1286,9 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.finedge_capture_api", fromlist=["router"]).router)   # /api/admin/finedge-capture and /api/jobs/finedge-capture: the FinEdge capture's progress
     app.include_router(__import__("finlit.data_source_api", fromlist=["router"]).router)   # /api/admin/data-source: Console > Data source (Part 13)
     app.include_router(__import__("finlit.dochistory", fromlist=["router"]).router)   # GET /api/jobs/doc-history: FinLit AI's filing history, counts (task #560)
+    app.include_router(__import__("finlit.schemes", fromlist=["router"]).router)   # GET /api/schemes: government schemes from official releases (task #825, plan A6)
+    app.include_router(__import__("finlit.filingday", fromlist=["router"]).router)   # GET /api/jobs/filing-day: filing-day updates, measured minutes (task #768)
+    app.include_router(__import__("finlit.filingfeed", fromlist=["router"]).router)   # GET /api/jobs/filing-feed: the filing feed after FinEdge (task #773)
     app.include_router(__import__("finlit.ask.irisjob", fromlist=["router"]).router)   # GET /api/jobs/ai-h2h-check: the head-to-head set's verdicts (task #566)
     app.include_router(__import__("finlit.jobs.status", fromlist=["router"]).router)   # GET /api/jobs/status: public, read-only (every job, every dataset's freshness, the pause)
     app.include_router(__import__("finlit.dbusage", fromlist=["admin"]).admin)   # /api/admin/db-usage: top statements by rows returned
@@ -1257,12 +1321,21 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.swot.api", fromlist=["router"]).router)   # /api/me/portfolio-summary: the AI portfolio summary (SWOT), task #551
     app.include_router(__import__("finlit.etfportfolio.api", fromlist=["router"]).router)   # /api/me/etf-portfolio: ETF portfolio, task #136 (before the site-backend catch-all)
     app.include_router(__import__("finlit.calendar_feed", fromlist=["router"]).router)   # /api/me/calendar and /api/calendar/<token>.ics: task #297, Google Calendar
+    app.include_router(__import__("finlit.push.api", fromlist=["router"]).router)   # /api/push/*: web push on the installable app (task #854, FinLit AI plan D15)
     app.include_router(__import__("finlit.portfolio_overview", fromlist=["router"]).router)   # POST /api/portfolio/overview: Equity portfolio page, before the site-backend catch-all
     app.include_router(__import__("finlit.portfolio_page.api", fromlist=["router"]).router)
     app.include_router(__import__("finlit.ask.check", fromlist=["admin"]).admin)   # /api/admin/ask-check: the Answer check (Console > FinLit AI)
     app.include_router(__import__("finlit.ask.engine", fromlist=["admin"]).admin)   # /api/admin/ask-engine: Claude, ChatGPT or both (Console > FinLit AI)
     app.include_router(__import__("finlit.ask.scorecard", fromlist=["admin"]).admin)   # /api/admin/ai-scorecard: the FinLit AI plan's eight measures (task #761)
+    app.include_router(__import__("finlit.research", fromlist=["router"]).router)
+    app.include_router(__import__("finlit.company_docs", fromlist=["router"]).router)   # /api/company-docs: one document per listed company (task #807, A4)   # /api/research: research on demand, no outside model (task #804, D5)
+    app.include_router(__import__("finlit.research", fromlist=["router"]).router)   # /api/research: research on demand, no outside model (task #804, D5)
+    app.include_router(__import__("finlit.world.local_lines", fromlist=["admin"]).admin)   # /api/admin/world-local: plan F3's world one-liners measure (task #852)
+    app.include_router(__import__("finlit.connections", fromlist=["router"]).router)   # /api/connections: the connection map (task #811, D4)
+    app.include_router(__import__("finlit.ai_modes", fromlist=["admin"]).admin)   # /api/admin/ai-modes: outside / local / off per AI feature (task #794, F2)
     app.include_router(__import__("finlit.ai.costlog", fromlist=["router"]).router)   # /api/admin/ai-costs: what the background AI features cost (12 Dec 2026)
+    app.include_router(__import__("finlit.ask.filingpage", fromlist=["router"]).router)   # task #840 (D7): GET /api/filings/{id}/{page}, a filing page from an answer's figure
+    app.include_router(__import__("finlit.ask.opencards", fromlist=["router"]).router)   # task #827 (FinLit AI E1): POST /api/ask/card, answer cards for visitors and the Free plan
     app.include_router(__import__("finlit.ask.api", fromlist=["router"]).router)   # /api/ask: Ask FinLit AI, answered from FinLit's data (before the site-backend catch-all)   # POST /api/portfolio/page: the new Equity portfolio page figures (names only)
     app.include_router(__import__("finlit.ask.history", fromlist=["router"]).router)   # /api/ask/history: the member's FinLit AI history (task #349 PR 2)
     app.include_router(__import__("finlit.mailer", fromlist=["router"]).router)   # /api/admin/mail and /api/mail/unsubscribe: mail from contact@ through SES (task #387), before the site-backend catch-all

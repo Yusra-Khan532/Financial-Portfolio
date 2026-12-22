@@ -12,67 +12,29 @@ Three ways of reading, each scored on the same questions:
   sections  a search of whole sections (ai_chunk, both views, the same keyword method as the pieces), the best 3, read whole;
   pieces    learn/search.search: the best 6 pieces (keywords + companies, and with --meaning our own vectors, ask/ownvec.py).
 A question is answered when a gold piece's own words (ten words from its text) are inside what was read. Also counted: the words FinLit AI had to
-read, which is the cost and the noise of each way.
+read, which is the cost and the noise of each way, and (pieces) whether the answer is in the FIRST piece returned.
+
+Task #844 (B2, each risk and each driver its own piece) adds the "item" questions: one for each of ITEM_SAMPLE rows of the risk and driver tables
+(chosen by a fixed hash), asked in plain words ("What is the risk from imports for Metals & Mining, and who is most exposed?"). Its answer is the
+row itself: answered when every cell of the row is inside what was read, so it scores the same whether the row is a piece of its own or a row of
+a whole-table piece (before #844).
 """
 from __future__ import annotations
 
 import argparse
 import asyncio
-import hashlib
 import json
 import os
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Dict, List
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-HERE = Path(__file__).resolve().parent
-COMPANY_SAMPLE = 60
 
 
-def norm(text: str) -> str:
-    return " ".join(re.sub(r"[^a-z0-9%.₹]+", " ", (text or "").lower()).split())
-
-
-def key_phrase(text: str) -> str:
-    """Ten words from inside a piece's text (after its first five, which may be a shared lead), normalised."""
-    w = norm(text).split()
-    return " ".join(w[5:15] if len(w) >= 20 else w[:10])
-
-
-async def questions(conn) -> List[Dict[str, Any]]:
-    spec = json.loads((HERE / "learn_piece_questions.json").read_text())["questions"]
-    out = []
-    for s in spec:
-        gold = []
-        for sec, head in s["gold"]:
-            r = await conn.fetchrow("SELECT piece_id, text FROM ai_piece WHERE doc_id = $1 AND view = 'full' AND section_key = $2 AND heading = $3",
-                                    s["doc"], sec, head)
-            if r is None:
-                raise SystemExit(f"no piece {s['doc']} {sec} {head!r}: the question set needs updating")
-            gold.append((r["piece_id"], key_phrase(r["text"])))
-        out.append({"q": s["q"], "doc": s["doc"], "kind": "topic", "gold": gold})
-    rows = await conn.fetch("SELECT piece_id, doc_id, section_key, heading, text, symbols FROM ai_piece WHERE view = 'full' AND section_key IN ('cos', 'prof') "
-                            "AND cardinality(symbols) = 1 ORDER BY piece_id")
-    deep = {s["doc"] for s in spec}
-    others = sorted((r for r in rows if r["doc_id"] not in deep), key=lambda r: hashlib.md5(r["piece_id"].encode()).hexdigest())
-    picked, seen = [], set()
-    for r in [r for r in rows if r["doc_id"] in deep] + others:
-        sym = r["symbols"][0]
-        if sym in seen:
-            continue
-        if r["doc_id"] not in deep and len([p for p in picked if p["doc_id"] not in deep]) >= COMPANY_SAMPLE:
-            continue
-        seen.add(sym)
-        picked.append(r)
-    for r in picked:
-        name = r["heading"].split(" ₹")[0].strip()
-        same = [g for g in rows if g["symbols"] == r["symbols"]]
-        out.append({"q": f"How did {name} do in its latest quarter?", "doc": r["doc_id"], "kind": "company-deep" if r["doc_id"] in deep else "company",
-                    "gold": [(g["piece_id"], key_phrase(g["text"])) for g in same]})
-    return out
+from finlit.learn.evaluate import answered, questions  # noqa: E402  (shared with the weekly retrieval test, task #844)
 
 
 def today_read(doc_id: str, q: str) -> str:
@@ -125,7 +87,7 @@ async def main() -> None:
         if enc is None:
             raise SystemExit("--meaning: no model (EMBED_MODEL_DIR)")
     ways = ["today", "sections", "pieces"] + (["pieces+meaning"] if enc else [])
-    score = {w: {"answered": 0, "words": 0, "by_kind": {}} for w in ways}
+    score = {w: {"answered": 0, "words": 0, "first": 0, "by_kind": {}} for w in ways}
     misses: Dict[str, List[str]] = {w: [] for w in ways}
     for item in qs:
         for w in ways:
@@ -137,7 +99,9 @@ async def main() -> None:
                 qv = enc.query(item["q"]) if w == "pieces+meaning" else None
                 got = await search.search(conn, item["q"], "plat", limit=6, qv=qv, model=enc.version if qv is not None else None)
                 read = " ".join(g["heading"] + " " + g["text"] + " " + " ".join(g["rows"]) for g in got)
-            hit = any(ph and ph in norm(read) for _, ph in item["gold"])
+                if got:
+                    score[w]["first"] += answered(item, got[0]["heading"] + " " + got[0]["text"] + " " + " ".join(got[0]["rows"]))
+            hit = answered(item, read)
             s = score[w]
             s["answered"] += hit
             s["words"] += len(read.split())
@@ -147,8 +111,9 @@ async def main() -> None:
             if not hit:
                 misses[w].append(item["q"])
     n = len(qs)
-    report = {"questions": n, "kinds": {k: sum(1 for q in qs if q["kind"] == k) for k in ("topic", "company-deep", "company")},
+    report = {"questions": n, "kinds": {k: sum(1 for q in qs if q["kind"] == k) for k in ("topic", "company-deep", "company", "item")},
               "ways": {w: {"answered": s["answered"], "share": round(s["answered"] / n, 3), "words_read_avg": round(s["words"] / n),
+                           **({"first": s["first"]} if w.startswith("pieces") else {}),
                            "by_kind": {k: f"{v[0]}/{v[1]}" for k, v in s["by_kind"].items()}} for w, s in score.items()},
               "missed_topics": {w: [q for q in m if q in {x["q"] for x in qs if x["kind"] == "topic"}] for w, m in misses.items()}}
     print(json.dumps(report, indent=1, ensure_ascii=False))

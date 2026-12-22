@@ -54,6 +54,7 @@ BANNED = (
     (re.compile(r"\bset -x\b|\bset -o xtrace\b"), "traces shell commands"),
 )
 CLIENT_FILES = ("client.py",)
+QUIET_FILES = ("writer.py",)        # task #814 (F6): the writer's own module prints nothing at all (no prompt, fact or answer can reach a log)
 
 
 def _run_commands(text: str) -> List[tuple]:
@@ -123,6 +124,14 @@ def check_client(path: Path) -> List[str]:
     return out
 
 
+def check_quiet(path: Path) -> List[str]:
+    """A module the client runs that must print nothing of its own: no print(), no write to stdout or stderr, no logging."""
+    text = path.read_text()
+    if re.search(r"(?<![\w.])print\(|sys\.std(out|err)|\bimport logging\b|\blogging\.", text):
+        return [f"{path.name}: prints or logs on its own (only the client's counts may reach a log)"]
+    return []
+
+
 def repo_root(start: Optional[Path] = None) -> Optional[Path]:
     p = (start or Path(__file__)).resolve()
     for d in [p, *p.parents]:
@@ -142,6 +151,8 @@ def check_all(root: Optional[Path] = None) -> List[str]:
     here = Path(__file__).parent
     for c in CLIENT_FILES:
         problems += check_client(here / c)
+    for c in QUIET_FILES:
+        problems += check_quiet(here / c)
     for r in sorted((here / "runners").glob("*")):     # the Kaggle and Oracle runners print nothing of their own: only the client's counts
         text = r.read_text()
         if re.search(r"(?<![\w.])print\(|\becho\b|\bcat\b|\bset -x\b", text):
