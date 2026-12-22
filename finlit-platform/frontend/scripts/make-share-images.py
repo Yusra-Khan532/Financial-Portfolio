@@ -11,20 +11,24 @@ stretched, recoloured or put on a box, on a plain deep green like the blog's sha
   brand/social/facebook-cover-1640x624.png      the Facebook cover: the logo inside the middle 1110 pixels that phones show
 The banner addresses are the ones browser prompt P5 uses (docs/search-growth/BROWSER-PROMPTS-2026-12.md).
 
+Task #900 (21 Dec 2026): the team's new logo PNGs. finlit-lockup-dark@1x.png is now made from them (scripts/make-logo-900.py: the PNG itself,
+cropped to the lockup's frame, background made clear), so every picture here carries the new logo:
+  brand/finlit-share-900-1200x630.png           the share picture under a new name again (seo.py OG_IMAGE, index.html), so share previews fetch
+                                                it afresh; brand/finlit-share-1200x630.png, no longer named anywhere, is written with it (the same
+                                                picture), so a page head cached before #900 shows the new logo too
+  brand/finlit-lockup-pdf.jpg                   the AI-summary PDF's header logo (lib/summaryPdf.ts): finlit-lockup-light@1x.png on white, 200 px
+                                                high; a new name (the 28 Nov brand/finlit-ventures-pdf-logo.jpg is no longer named anywhere)
 The 28 Nov share image (og-finlit-1200x630.png) is no longer made or named anywhere; the file stays in public/ for now, so a page head cached before
-the change never points at a missing picture.
-The AI-summary PDF's header logo (brand/finlit-ventures-pdf-logo.jpg) was not in the pack's list nor in S1, so it is still made from the 28 Nov logo
-(scripts/make-logo-versions.py), exactly as before, and only when asked: `pdf-logo`.
+S1 never points at a missing picture.
 
 Run from finlit-platform/frontend:
-    python3 scripts/make-share-images.py              the share image and the four banners
-    python3 scripts/make-share-images.py pdf-logo     the PDF header logo (28 Nov artwork)
+    python3 scripts/make-share-images.py              the share image, the four banners and the PDF header logo
 The text uses Inter from /usr/share/fonts/opentype/inter (Debian/Ubuntu: apt-get install fonts-inter), as the blog's share pictures do."""
 import os
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-LOCKUP = "public/brand/finlit-lockup-dark@1x.png"   # the pack's lockup for dark backgrounds: cream "FinLit", mint "Ventures"
+LOCKUP = "public/brand/finlit-lockup-dark@1x.png"   # the lockup for dark backgrounds (task #900's dark PNG): cream "FinLit", mint "Ventures"
 FOREST, FOREST_DEEP = (14, 51, 36), (7, 26, 18)     # the blog's share pictures: --forest #0e3324 down to #071a12
 FONTS = "/usr/share/fonts/opentype/inter/"
 
@@ -52,7 +56,8 @@ def share_image() -> None:
     d.text((72, H - 66), "finlitventures.com", font=fu, fill="#b9d9c6")
     note = "Information only, not advice"
     d.text((W - 72 - d.textlength(note, font=fu), H - 66), note, font=fu, fill="#d4b26a")
-    im.convert("RGB").save("public/brand/finlit-share-1200x630.png", optimize=True)
+    for name in ("finlit-share-900-1200x630.png", "finlit-share-1200x630.png"):
+        im.convert("RGB").save(f"public/brand/{name}", optimize=True)
 
 
 # name, size, the lockup's height; the lockup sits in the middle, which every platform shows (their own profile picture covers a lower corner).
@@ -74,15 +79,14 @@ def banners() -> None:
 
 
 def pdf_logo() -> None:
-    light = Image.open("../scripts/assets/finlit-ventures-logo-light.png").convert("RGBA")
+    """The light lockup (task #900's light PNG, as finlit-lockup-light@1x.png) on white, 200 px high: the PDF draws it 36 pt high."""
+    light = Image.open("public/brand/finlit-lockup-light@1x.png").convert("RGBA")
     pdf = Image.new("RGBA", (light.width, light.height), (255, 255, 255, 255))
     pdf.alpha_composite(light)
-    pdf.convert("RGB").resize((round(200 * light.width / light.height), 200), Image.LANCZOS).save("public/brand/finlit-ventures-pdf-logo.jpg", quality=90)
+    pdf.convert("RGB").resize((round(200 * light.width / light.height), 200), Image.LANCZOS).save("public/brand/finlit-lockup-pdf.jpg", quality=90)
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["pdf-logo"]:
-        pdf_logo()
-    else:
-        share_image()
-        banners()
+    share_image()
+    banners()
+    pdf_logo()

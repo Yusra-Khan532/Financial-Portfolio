@@ -42,8 +42,10 @@ def read(sid, name):
 def test_every_official_source_of_the_brief_is_in_use_with_an_adapter():
     wired = {sid: s for sid, s in SEED.items() if register.is_wire(s)}
     active = {sid for sid, s in wired.items() if s["status"] == "active"}
-    # the RBI, SEBI, PIB, NSE/BSE, the Fed, US trade and sanctions, the SEC, EIA, the ECB/EU, the BoE/UK, the BoJ, the WTO (and PR Newswire)
-    assert active == {"rbi-press", "sebi-rss", "pib-rss", "nse-announcements", "nse-circulars", "bse-notices", "fed-press", "fedreg-public-inspection",
+    # the RBI, SEBI, NSE/BSE, the Fed, US trade and sanctions, the SEC, EIA, the ECB/EU, the BoE/UK, the BoJ, the WTO (and PR Newswire);
+    # PIB is retired since 21 Dec 2026 because it refuses FinLit's reader (HTTP 403), and a refusal is not asked again
+    assert SEED["pib-rss"]["status"] == "retired" and "403" in SEED["pib-rss"]["note"]
+    assert active == {"rbi-press", "sebi-rss", "nse-announcements", "nse-circulars", "bse-notices", "fed-press", "fedreg-public-inspection",
                       "fedreg-documents", "ustr-press", "ofac-recent", "sec-8k", "eia-today-in-energy", "ecb-press", "eu-presscorner", "boe-news",
                       "govuk-news", "boj-whatsnew", "wto-news", "prnewswire"}
     assert all(adapter_for(wired[s]) is not None for s in active)
@@ -299,6 +301,10 @@ def all_hosts():
 async def test_the_job_reads_every_official_source_at_its_own_pace(app):  # noqa: F811
     store = app.state.store
     await _reset(store)
+    # PIB is retired since 21 Dec 2026 (it refuses FinLit's reader: tests/test_world_refused_source.py proves it is not asked); here it is set
+    # back to active in the test database only, as on the day PIB lets the reader in again, so its reading path stays proven end to end
+    async with store.pool.acquire() as conn:
+        await conn.execute("UPDATE world_sources SET status = 'active' WHERE id = 'pib-rss'")
     seen = []
     async with mock_http(all_hosts(), seen) as http:
         out = await wire.run(store, http=http, now=NOW, summaries=False)

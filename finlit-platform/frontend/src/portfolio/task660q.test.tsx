@@ -303,6 +303,10 @@ describe("My investments, Query builder and Discover", () => {
     expect(css("styles/discover715.css")).toMatch(/\.d715 \.d7-howl::after, \.d715 \.d7-nb-s a::after/);
     // 11-2: the stage key's i was pushed past the end of its one-line row and clipped off screen; the key may wrap, so the i stays on screen
     expect(css("styles/discover715.css")).toMatch(/\.d715 \.d7-skey\.d7-skph \{ flex-wrap: wrap; gap: 2px 5px; overflow: visible; \}/);
+    // 11-2 (live check, 18 Dec): the i's 44 px tap area reaches 22 px below its middle; the theme card under the key took its bottom 5 px (44 x 39),
+    // so on a phone the key keeps at least 14 px below it
+    const gap = css("styles/discover715.css").match(/\.d715 \.d7-skey\.d7-skph \{ margin-bottom: (\d+)px; \}/);
+    expect(gap && +gap[1]).toBeGreaterThanOrEqual(14);
   });
   it("11-3: theme names read in sentence case, acronyms kept", () => {
     expect(themeCase("Financial Services & Trading")).toBe("Financial services & trading");

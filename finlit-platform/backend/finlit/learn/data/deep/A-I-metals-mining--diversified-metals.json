@@ -1,0 +1,549 @@
+{
+ "doc_id": "A-I-metals-mining--diversified-metals",
+ "path": "/learn/sectors/metals-mining/diversified-metals",
+ "title": "Diversified Metals",
+ "level": "industry",
+ "view": "full",
+ "eb": "Industry · Deep report",
+ "sub": "How India's 5 listed diversified metal miners and recyclers earn, what Vedanta's first post-demerger quarters and the recyclers' thinner margins showed in Jul–Sep 2026, the largest unlisted recycler beside them, and all five side by side.",
+ "as_of": "2026-12-20",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-I-metals-mining--diversified-metals.json",
+ "type": "full",
+ "questions": [
+  "Why did Vedanta's revenue fall in Jul–Sep 2026 while its profit doubled?",
+  "How do the margins of metal recyclers such as Jain Resource Recycling compare with Vedanta's?",
+  "How large is the unlisted recycler CMR Green Technologies beside the listed companies?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "5 listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,03,998</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>; Vedanta is <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>% of it, and the 3 with five quarters of results earned net profit attributable to shareholders of ₹3,761 Cr in Jul–Sep 2026, up 94.7%.",
+   "body_html": "<ul><li><b>A small industry with one giant.</b> FinLit counts 5 listed companies in the Diversified Metals industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,03,998</span> Cr together on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/VEDL\">Vedanta</a> alone is worth ₹<span class=\"lv\" data-lv=\"c:VEDL:market_cap:0g\">90,115</span> Cr, <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>% of that value; the other four together are worth less than a seventh of Vedanta (prices of 20 Dec 2026).</li><li><b>Revenue down, profit up.</b> The 3 companies with five quarters of results in FinLit's data earned revenue of ₹30,402 Cr in Jul–Sep 2026, 28.7% less than a year earlier but 9.1% more than in Apr–Jun 2026. Their net profit attributable to shareholders was ₹3,761 Cr, up 94.7% on a year earlier and down 32.6% on the quarter before.</li><li><b>The demerger explains the fall in revenue.</b> Vedanta's demerger took effect on 1 May 2026; its aluminium, power, oil and gas, and iron and steel businesses became separate companies, so its Jul–Sep 2025 figures include businesses it no longer owns. Its Jul–Sep 2026 revenue was ₹26,356 Cr (−33.9%) and its operating margin 37.6%, against 28.6% a year earlier.</li><li><b>Zinc and silver.</b> Hindustan Zinc, Vedanta's main subsidiary, reported Jul–Sep 2026 revenue of ₹15,093 Cr (+77%) and a record profit of ₹6,412 Cr (+142%), with silver sales up 141% (results, 19 Oct 2026).</li><li><b>Recyclers grew, margins thinned.</b> Jain Resource Recycling's revenue rose 57.9% to ₹3,337 Cr in Jul–Sep 2026, but its operating margin was 4.2% against 7.6% a year earlier; Pondy Oxides &amp; Chemicals' net profit fell 41.8% to ₹20 Cr.</li><li><b>Prices over the year.</b> Of the 4 companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−11.8</span>%. The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">16.7</span>× across the 4 with four quarters of results and a profit (<span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>).</li><li><b>The largest unlisted recycler.</b> CMR Green Technologies, a private recycler of aluminium and other metals, reported group revenue of ₹5,869 Cr and profit after tax of ₹105 Cr in FY23, from a Crisil Ratings rationale of 7 Aug 2024.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 322
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "5 listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,03,998</span> Cr on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>: Vedanta, which now earns mostly through Hindustan Zinc's zinc, lead and silver, is <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>%, and four recyclers and smaller metal makers share the rest.",
+   "body_html": "<p><b>What the businesses do.</b> The Diversified Metals industry holds companies that mine, smelt or recycle more than one metal. It has two kinds of member. The first is a miner and smelter: <a class=\"kd-lk2\" href=\"/stocks/VEDL\">Vedanta</a>, which after its demerger of 1 May 2026 mainly holds Hindustan Zinc and the businesses that stayed with it. Its earnings now come largely from zinc, lead and silver through Hindustan Zinc, so they follow world zinc and silver prices; the team's pack describes Vedanta, through Hindustan Zinc, as India's only large zinc producer. The second kind is the recycler: <a class=\"kd-lk2\" href=\"/stocks/JAINREC\">Jain Resource Recycling</a> recycles metal, and <a class=\"kd-lk2\" href=\"/stocks/POCL\">Pondy Oxides &amp; Chemicals</a> recycles lead and copper. Recyclers buy lead, copper and aluminium scrap and sell refined metal, so they earn on the spread between what scrap costs and what metal fetches. FinLit's file does not say what <a class=\"kd-lk2\" href=\"/stocks/ARDEE\">Ardee Industries</a> or <a class=\"kd-lk2\" href=\"/stocks/INNOMET\">Innomet Advanced Materials</a> make, so this report describes them only by their figures.</p><p><b>Value chain.</b> The value chain runs from ore in the ground and scrap in the market to metal sold to factories. A miner such as Hindustan Zinc digs ore under leases that pay royalties set by the Ministry of Mines, smelts it into zinc and lead, and recovers silver along the way. A recycler collects used batteries, cables and other scrap, from India and from imports governed by the DGFT's scrap import rules, and refines it into lead, copper or aluminium. Customers are the makers of batteries, galvanised steel, wires, cables, castings and car parts. The largest unlisted recycler in this report, CMR Green Technologies, shows the last link: a Crisil Ratings rationale of 7 Aug 2024 says it supplies molten aluminium and die-casting alloys to car makers from plants placed near their factories.</p><p><b>The parts and their weights.</b> FinLit's classification table (NSE Indices, July 2023) places all 5 companies in FinLit's data of 20 Dec 2026 in a single basic industry, also called Diversified Metals, so there is no split by sub-industry and no \"Not classified\" row: the 5 companies in FinLit's data of 20 Dec 2026 and ₹1,03,998 Cr are the whole industry. By the kind of business, Vedanta is the one miner and smelter, Jain Resource Recycling and Pondy Oxides &amp; Chemicals are the recyclers the pack names, and Ardee Industries and Innomet Advanced Materials are the two smallest members.</p><p><b>How concentrated it is.</b> The five largest companies hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the industry's value, because there are only five. Vedanta holds 86.7%, Jain Resource Recycling 9.2%, Pondy Oxides &amp; Chemicals 2.5%, Ardee Industries 1.1% and Innomet Advanced Materials 0.5% (prices of 20 Dec 2026). All 5 are worth ₹100 Cr or more, so every median and count in this report covers all of them that have the figure. Any industry-wide total in this report is mostly a statement about Vedanta, and the recyclers are best read company by company.</p><p><b>Listed and unlisted.</b> No regulator or industry body in FinLit's sources publishes a count of all diversified metal producers and recyclers, so the listed share of the market cannot be given. The largest unlisted player FinLit found with published figures, CMR Green Technologies, reported revenue of ₹5,869 Cr in FY23, more than Jain Resource Recycling's ₹3,108 Cr in the same year.</p><p><b>The operating environment.</b> Three things set the industry's year. Prices: Hindustan Zinc's record Jul–Sep 2026 profit of ₹6,412 Cr came with silver sales up 141%. Structure: Vedanta's year-ago quarters include businesses it no longer owns, so its revenue changes are not like-for-like. Costs: wholesale prices rose 12.29% in October 2026, a measure that includes the metals these companies buy and sell.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry at a glance, FinLit data and official figures</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td>5</td><td>20 Dec 2026</td><td>All five sit in one NSE basic industry, Diversified Metals</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,03,998</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">20 Dec 2026</span></td><td>Vedanta is <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>% of it</td></tr><tr><td>Five largest companies' share of value</td><td>100.0%</td><td>20 Dec 2026</td><td>With 5 companies, the top five are the whole industry</td></tr><tr><td>Revenue, 3 companies with five quarters</td><td>₹30,402 Cr</td><td>Jul–Sep 2026</td><td>28.7% less than Jul–Sep 2025, after Vedanta's demerger</td></tr><tr><td>Hindustan Zinc's profit</td><td>₹6,412 Cr</td><td>Jul–Sep 2026</td><td>Up 142%: the main source of Vedanta's profit</td></tr><tr><td>Wholesale price inflation (WPI)</td><td>12.29%</td><td>Oct 2026</td><td>Metal and other prices at the factory gate, Office of the Economic Adviser</td></tr><tr><td>Unlisted recycler CMR Green Technologies, revenue</td><td>₹5,869 Cr</td><td>FY23</td><td>Larger than any listed recycler here, from a rating rationale</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 600
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Hindustan Zinc's silver sales rose 141% and its revenue 77% to ₹15,093 Cr in Jul–Sep 2026, while capital goods output rose 22.5% in October 2026; recyclers' revenue grew 57.9% at Jain Resource Recycling.",
+   "body_html": "<p><b>Where demand comes from.</b> Demand for this industry's metals comes from two places. Zinc goes mainly into galvanising steel against rust, lead mainly into batteries, and silver into industry and jewellery; Vedanta sells all three through Hindustan Zinc. Recycled lead, copper and aluminium go back to the makers of batteries, cables, castings and car parts. FinLit's file holds no official series of India's consumption of zinc, lead, silver or recycled metal, so demand is read here from company volumes and from official activity data.</p><p><b>Zinc and silver.</b> The clearest signal in the file is Hindustan Zinc's quarter. Its Jul–Sep 2026 revenue was ₹15,093 Cr, up 77% on a year earlier, and its silver sales rose 141%, the company's results of 19 Oct 2026 say. Its profit rose 142% to a record ₹6,412 Cr. The company's statement gives growth in sales and revenue, not tonnes of zinc or ounces of silver, so the split between more metal sold and higher prices cannot be measured from FinLit's file.</p><p><b>Factories and building.</b> MoSPI's index of industrial production shows capital goods output up 22.5% in October 2026, a sign of strong activity in the machinery and equipment that use galvanised steel, castings and cable. Wholesale prices were 12.29% higher than a year earlier in October 2026, and consumer prices 6.09%; both measures include metals, but neither isolates zinc, lead, copper or silver.</p><p><b>Recycled metal.</b> The recyclers' revenue is a direct reading of their own demand. Jain Resource Recycling's revenue rose 57.9% to ₹3,337 Cr in Jul–Sep 2026 and 22.5% on Apr–Jun 2026; over four years it grew from ₹3,108 Cr in FY23 to ₹9,543 Cr in FY26. Pondy Oxides &amp; Chemicals' revenue rose 10.6% to ₹708 Cr, though it fell 24.2% on the quarter before; its yearly revenue rose from ₹1,476 Cr in FY23 to ₹2,958 Cr in FY26. Ardee Industries' yearly revenue rose from ₹412 Cr in FY23 to ₹1,169 Cr in FY26.</p><p><b>End markets beyond the listed companies.</b> The unlisted CMR Green Technologies shows where much recycled aluminium goes: its Crisil Ratings rationale of 7 Aug 2024 says aluminium is 80 to 85% of its revenue and that it supplies molten aluminium and alloys to car makers, with stainless steel and copper recycling the rest. Its group revenue grew from ₹5,010 Cr in FY22 to ₹5,869 Cr in FY23 and about ₹5,960 Cr in FY24, the rationale says.</p><p><b>Market size, trade and capacity.</b> FinLit's file holds no official figure for the size of India's market in these metals, no official export and import figures for zinc, lead, silver or scrap, and no installed capacity or utilisation for the listed companies. The one capacity figure in the file is an unlisted company's: CMR Green Technologies runs 12 plants with capacity of over 4,50,000 tonnes a year of alloys, its rationale of 7 Aug 2024 says. The method lists what is missing and why.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand signals for the industry, latest official and company figures</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Hindustan Zinc revenue</td><td>₹15,093 Cr (+77%)</td><td>Jul–Sep 2026</td><td>Hindustan Zinc results, 19 Oct 2026</td></tr><tr><td>Hindustan Zinc silver sales</td><td>+141%</td><td>Jul–Sep 2026</td><td>Hindustan Zinc results, 19 Oct 2026</td></tr><tr><td>Hindustan Zinc profit</td><td>₹6,412 Cr (+142%)</td><td>Jul–Sep 2026</td><td>Hindustan Zinc results, 19 Oct 2026</td></tr><tr><td>Index of industrial production, capital goods</td><td>+22.5%</td><td>Oct 2026</td><td>MoSPI</td></tr><tr><td>Wholesale price inflation</td><td>12.29%</td><td>Oct 2026</td><td>Office of the Economic Adviser</td></tr><tr><td>Consumer price inflation</td><td>6.09%</td><td>Oct 2026</td><td>MoSPI</td></tr><tr><td>Jain Resource Recycling revenue</td><td>₹3,337 Cr (+57.9%)</td><td>Jul–Sep 2026</td><td>FinLit results data</td></tr><tr><td>Pondy Oxides &amp; Chemicals revenue</td><td>₹708 Cr (+10.6%)</td><td>Jul–Sep 2026</td><td>FinLit results data</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 480
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Vedanta turned ₹26,356 Cr of Jul–Sep 2026 revenue into ₹9,915 Cr of operating profit, a 37.6% margin; Jain Resource Recycling turned ₹3,337 Cr into ₹138.8 Cr, a 4.2% margin: a miner keeps far more of each rupee than a recycler.",
+   "body_html": "<p><b>Two business models.</b> A miner and smelter owns the ore. Its main costs, mining, smelting, power and royalties, do not move much with the metal price, so when zinc or silver prices rise most of the rise falls to operating profit. A recycler owns no ore. It buys scrap whose price follows the metal price and sells refined metal, so it keeps only the spread between the two, after its processing costs. That is why the two kinds of company in this industry have such different margins: Vedanta's operating margin was 37.6% in Jul–Sep 2026, Jain Resource Recycling's 4.2% and Pondy Oxides &amp; Chemicals' 4.5%.</p><p><b>A worked example: Vedanta, Jul–Sep 2026.</b> Vedanta earned revenue from operations of ₹26,356 Cr. Its other income, mostly interest and similar income outside the main business, added ₹510 Cr, for total income of ₹26,866 Cr. After operating costs it kept ₹9,915 Cr of operating profit (EBITDA: earnings before interest, depreciation, other income and tax), an operating margin of 37.6%. After depreciation, interest, tax and the share of profit that belongs to Hindustan Zinc's other shareholders, its net profit attributable to shareholders was ₹3,650 Cr. Against Jul–Sep 2025, revenue was 33.9% lower and operating profit 13.0% lower, yet net profit was 103.0% higher. The revenue and operating profit changes are not like-for-like: the year-ago quarter includes the aluminium, power, oil and gas, and iron and steel businesses demerged from 1 May 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Worked example: Vedanta, Jul–Sep 2026 against Jul–Sep 2025 (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">26,356</td><td class=\"kd-r\">39,868</td><td class=\"kd-r\"><span class=\"kd-dn\">−33.9%</span></td></tr><tr><td>Other income</td><td class=\"kd-r\">510</td><td class=\"kd-r\">596</td><td class=\"kd-r\">–</td></tr><tr><td>Total income</td><td class=\"kd-r\">26,866</td><td class=\"kd-r\">40,464</td><td class=\"kd-r\"><span class=\"kd-dn\">−33.6%</span></td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">9,915</td><td class=\"kd-r\">11,397</td><td class=\"kd-r\"><span class=\"kd-dn\">−13.0%</span></td></tr><tr><td>Operating margin</td><td class=\"kd-r\">37.6%</td><td class=\"kd-r\">28.6%</td><td class=\"kd-r\">–</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">3,650</td><td class=\"kd-r\">1,798</td><td class=\"kd-r\"><span class=\"kd-up\">+103.0%</span></td></tr></tbody></table></div><p><b>Where Vedanta's profit comes from.</b> The team's pack says Vedanta now earns mostly through Hindustan Zinc, and that dividends from its subsidiaries fund Vedanta's debt. Hindustan Zinc's own Jul–Sep 2026 profit was ₹6,412 Cr. Because Vedanta owns only part of Hindustan Zinc, only its share of that profit reaches the ₹3,650 Cr attributable to Vedanta's shareholders; FinLit's file does not give Vedanta's holding in Hindustan Zinc, so the share is not worked out here.</p><p><b>A recycler's quarter.</b> Jain Resource Recycling earned revenue of ₹3,337 Cr in Jul–Sep 2026, 57.9% more than a year earlier. Its operating profit was ₹138.8 Cr against ₹160.0 Cr, so its margin fell from 7.6% to 4.2%: it sold much more metal but kept less on each rupee. Other income of ₹12.9 Cr helped, and net profit attributable to shareholders was ₹91.1 Cr, 8.2% lower. For a recycler, revenue growth mostly tracks volumes and metal prices; profit depends on the spread.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>A recycler's quarter: Jain Resource Recycling, Jul–Sep 2026 against Jul–Sep 2025 (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">3,337</td><td class=\"kd-r\">2,114</td><td class=\"kd-r\"><span class=\"kd-up\">+57.9%</span></td></tr><tr><td>Other income</td><td class=\"kd-r\">12.9</td><td class=\"kd-r\">6.1</td><td class=\"kd-r\">–</td></tr><tr><td>Total income</td><td class=\"kd-r\">3,350</td><td class=\"kd-r\">2,120</td><td class=\"kd-r\"><span class=\"kd-up\">+58.0%</span></td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">138.8</td><td class=\"kd-r\">160.0</td><td class=\"kd-r\">–</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">4.2%</td><td class=\"kd-r\">7.6%</td><td class=\"kd-r\">–</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">91.1</td><td class=\"kd-r\">99.2</td><td class=\"kd-r\"><span class=\"kd-dn\">−8.2%</span></td></tr></tbody></table></div><p><b>Unit economics.</b> FinLit's file holds no tonnes sold, realisation per tonne or EBITDA per tonne for the listed companies, so revenue and profit per unit cannot be shown. The method says why. What the figures do show is scale: Vedanta's Jul–Sep 2026 revenue was about eight times Jain Resource Recycling's, and its operating profit more than seventy times larger.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 450
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the 3 companies with five quarters of results earned ₹30,402 Cr of revenue, 28.7% less than a year earlier, and ₹3,761 Cr of net profit attributable to shareholders, 94.7% more; profit grew at 1 and fell at 2.",
+   "body_html": "<p><b>The sums.</b> FinLit holds five quarters of results for 3 of the <span class=\"lv\" data-lv=\"a:companies:0\">5</span> companies: Vedanta, Jain Resource Recycling and Pondy Oxides &amp; Chemicals. In Jul–Sep 2026 they earned revenue of ₹30,402 Cr, 28.7% less than in Jul–Sep 2025 and 9.1% more than in Apr–Jun 2026. Their combined net profit attributable to shareholders was ₹3,761 Cr, 94.7% more than a year earlier and 32.6% less than the quarter before. Their combined operating margin was 33.2%, against 27.2% a year earlier. Ardee Industries is left out of the sums because FinLit holds no Oct–Dec 2025 quarter for it, and Innomet Advanced Materials because FinLit holds no quarterly results for it.</p><p><b>Why revenue fell while profit rose.</b> Vedanta is nearly all of the sums, and its year-ago quarter includes the businesses demerged from 1 May 2026, the pack says. Its revenue fell 33.9% and its operating profit 13.0%, while its net profit rose 103.0% to ₹3,650 Cr. FinLit's data does not break the year-ago quarter into the businesses kept and the businesses demerged, so the like-for-like change cannot be given here. On the quarter before, which is after the demerger on both sides, Vedanta's revenue rose 8.9%.</p><p><b>Who grew and who fell.</b> Of the 3 companies, net profit grew at 1 (Vedanta) and fell at 2; none made a loss. Revenue rose at the two recyclers: Jain Resource Recycling by 57.9% and Pondy Oxides &amp; Chemicals by 10.6%. Yet both earned less: Jain Resource Recycling's net profit fell 8.2% to ₹91 Cr and Pondy Oxides &amp; Chemicals' fell 41.8% to ₹20 Cr, as their operating margins narrowed to 4.2% and 4.5%. Ardee Industries, outside the sums, earned net profit of ₹18.1 Cr in Jul–Sep 2026 against ₹29.0 Cr a year earlier, on revenue of ₹325.8 Cr against ₹243.6 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The latest quarter: the 3 companies with five quarters of results, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Revenue QoQ</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Net profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEDL\">Vedanta</a></td><td class=\"kd-r\">26,356</td><td class=\"kd-r\"><span class=\"kd-dn\">−33.9%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+8.9%</span></td><td class=\"kd-r\">37.6%</td><td class=\"kd-r\">3,650</td><td class=\"kd-r\"><span class=\"kd-up\">+103.0%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JAINREC\">Jain Resource Recycling</a></td><td class=\"kd-r\">3,337</td><td class=\"kd-r\"><span class=\"kd-up\">+57.9%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+22.5%</span></td><td class=\"kd-r\">4.2%</td><td class=\"kd-r\">91</td><td class=\"kd-r\"><span class=\"kd-dn\">−8.2%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/POCL\">Pondy Oxides &amp; Chemicals</a></td><td class=\"kd-r\">708</td><td class=\"kd-r\"><span class=\"kd-up\">+10.6%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−24.2%</span></td><td class=\"kd-r\">4.5%</td><td class=\"kd-r\">20</td><td class=\"kd-r\"><span class=\"kd-dn\">−41.8%</span></td></tr><tr><td><b>Total, 3 companies</b></td><td class=\"kd-r\"><b>30,402</b></td><td class=\"kd-r\"><span class=\"kd-dn\">−28.7%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+9.1%</span></td><td class=\"kd-r\">33.2%</td><td class=\"kd-r\"><b>3,761</b></td><td class=\"kd-r\"><span class=\"kd-up\">+94.7%</span></td></tr></tbody></table></div><p><b>What explains the spread.</b> The companies at the two ends of the profit table are on different sides of the same metal prices. Higher zinc and silver prices raise a miner's profit almost one for one, and Hindustan Zinc's record quarter shows it. A recycler pays for scrap at prices that follow the metal, so rising prices lift its revenue more than its profit. The companies did not say in FinLit's file why their margins narrowed, so no cause is offered beyond what the figures show.</p><p><b>Seasonality.</b> Five quarters are too few to show a seasonal pattern, and Vedanta's demerger breaks the series. For the recyclers, the figures show no repeating pattern yet: Jain Resource Recycling's revenue was lowest in Jul–Sep 2025 (₹2,114 Cr) and highest in Jul–Sep 2026 (₹3,337 Cr), while Pondy Oxides &amp; Chemicals' was highest in Jan–Mar 2026 (₹935 Cr) and fell to ₹708 Cr in Jul–Sep 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters of the 3 companies' sums (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">42,622</td><td class=\"kd-r\">1,931</td><td class=\"kd-r\">27.2%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">26,924</td><td class=\"kd-r\">5,873</td><td class=\"kd-r\">26.5%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">28,649</td><td class=\"kd-r\">6,802</td><td class=\"kd-r\">27.0%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">27,864</td><td class=\"kd-r\">5,578</td><td class=\"kd-r\">31.1%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">30,402</td><td class=\"kd-r\">3,761</td><td class=\"kd-r\">33.2%</td></tr></tbody></table></div><p><b>What management said.</b> Hindustan Zinc, Vedanta's main subsidiary, said in its results of 19 Oct 2026 that its Jul–Sep 2026 profit rose 142% to a record ₹6,412 Cr on revenue of ₹15,093 Cr, up 77%, with silver sales up 141%. FinLit's file holds no statements from the recyclers for the quarter.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 498
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Vedanta, worth ₹<span class=\"lv\" data-lv=\"c:VEDL:market_cap:0g\">90,115</span> Cr and <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>% of the industry, trades at <span class=\"lv\" data-lv=\"c:VEDL:pe_ttm:1\">9.3</span>× its last four quarters' profit; the median P/E across the 4 companies with a profit over four quarters is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">16.7</span>× (<span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>).",
+   "body_html": "<p><b>The peer table.</b> The table shows all 5 listed companies in FinLit's data of 20 Dec 2026 side by side: market value, P/E on the last four quarters' profit attributable to shareholders, price to book, return on equity (ROE) and on capital employed (ROCE), operating margin, five-year sales growth and the one-year price move. Ratios are FinLit's, as of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>All 5 listed companies, FinLit data, 20 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales growth 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEDL\">Vedanta</a></td><td class=\"kd-r\">90,115</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEDL:pe_ttm:1\">9.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEDL:pb:2\">7.06</span>×</td><td class=\"kd-r\">9.6%</td><td class=\"kd-r\">51.7%</td><td class=\"kd-r\">29.4%</td><td class=\"kd-r\">−2.0%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:VEDL:return_1y:1s\">+6.5</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JAINREC\">Jain Resource Recycling</a></td><td class=\"kd-r\">9,614</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JAINREC:share_of_value_pct:1\">9.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JAINREC:pe_ttm:1\">27.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JAINREC:pb:2\">5.58</span>×</td><td class=\"kd-r\">20.6%</td><td class=\"kd-r\">32.4%</td><td class=\"kd-r\">4.8%</td><td class=\"kd-r\">45.4%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:JAINREC:return_1y:1s\">−30.1</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/POCL\">Pondy Oxides &amp; Chemicals</a></td><td class=\"kd-r\">2,601</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POCL:share_of_value_pct:1\">2.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POCL:pe_ttm:1\">20.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POCL:pb:2\">3.26</span>×</td><td class=\"kd-r\">16.1%</td><td class=\"kd-r\">22.6%</td><td class=\"kd-r\">5.4%</td><td class=\"kd-r\">26.1%</td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:POCL:return_1y:1s\">−33.6</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARDEE\">Ardee Industries</a></td><td class=\"kd-r\">1,188</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARDEE:share_of_value_pct:1\">1.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARDEE:pe_ttm:1\">13.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARDEE:pb:2\">8.06</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">41.6%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INNOMET\">Innomet Advanced Materials</a></td><td class=\"kd-r\">480</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOMET:share_of_value_pct:1\">0.5</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOMET:pb:2\">11.18</span>×</td><td class=\"kd-r\">9.8%</td><td class=\"kd-r\">14.2%</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">32.2%</td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:INNOMET:return_1y:1s\">+258.5</span>%</span></td></tr><tr><td><b>Total, 5 companies</b></td><td class=\"kd-r\"><b>1,03,998</b></td><td class=\"kd-r\"><b>100%</b></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">16.7</span>× median</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">7.1</span>× median</td><td class=\"kd-r\">13.0% median</td><td class=\"kd-r\">27.5% median</td><td class=\"kd-r\">6.8% median</td><td class=\"kd-r\">32.2% median</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−11.8</span>% median</td></tr></tbody></table></div><p><b>What it shows.</b> The miner and the recyclers sit far apart. Vedanta has the highest return on capital employed, 51.7%, and the highest operating margin, 29.4%, but its five-year sales growth is −2.0%, its debt is 2.37 times its equity and its ROE is 9.6%. The recyclers grew much faster: Jain Resource Recycling's sales grew 45.4% a year on average over five years and Pondy Oxides &amp; Chemicals' 26.1%, with ROEs of 20.6% and 16.1%, on operating margins of 4.8% and 5.4% (prices of 20 Dec 2026). Jain Resource Recycling trades at <span class=\"lv\" data-lv=\"c:JAINREC:pe_ttm:1\">27.1</span>× its last four quarters' profit and Vedanta at <span class=\"lv\" data-lv=\"c:VEDL:pe_ttm:1\">9.3</span>×; Pondy Oxides &amp; Chemicals at <span class=\"lv\" data-lv=\"c:POCL:pe_ttm:1\">20.3</span>× and Ardee Industries at <span class=\"lv\" data-lv=\"c:ARDEE:pe_ttm:1\">13.1</span>×. Innomet Advanced Materials has no P/E on this basis, because FinLit holds no quarterly results for it.</p><p><b>Market-share moves.</b> Among the 3 companies with five quarters of results, Vedanta's revenue fell 33.9% in Jul–Sep 2026 while Jain Resource Recycling's rose 57.9% and Pondy Oxides &amp; Chemicals' 10.6%, so the recyclers gained share of the three companies' combined revenue, though Vedanta still earned most of it: ₹26,356 Cr of ₹30,402 Cr. Over four years, Jain Resource Recycling's yearly revenue rose from ₹3,108 Cr to ₹9,543 Cr. The pack notes that recyclers compete with each other for scrap.</p><p><b>Unlisted players.</b> The industry's largest unlisted player FinLit found with published figures is CMR Green Technologies, a private recycler. A Crisil Ratings rationale of 7 Aug 2024 gives its group revenue as ₹5,869 Cr in FY23 and ₹5,010 Cr in FY22, with profit after tax of ₹105 Cr and ₹357 Cr, and about ₹5,960 Cr of revenue in FY24. It runs 12 plants with capacity of over 4,50,000 tonnes a year, and aluminium is 80 to 85% of its revenue. It has no share price, so no market value, P/E or return is given for it, and its figures are those of its own period, not today's. Hindustan Zinc is a listed company inside Vedanta's results and is not one of the five companies here. FinLit's sources give no official count of all producers and recyclers, so no market share on an industry total is given.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted player FinLit found, with its reported figures</caption><thead><tr><th>Company</th><th>Ownership</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Profit after tax ₹ Cr</th><th class=\"kd-r\">Period</th><th class=\"kd-r\">Size</th><th class=\"kd-r\">Source</th></tr></thead><tbody><tr><td>CMR Green Technologies</td><td>Private</td><td class=\"kd-r\">5,869</td><td class=\"kd-r\">105</td><td class=\"kd-r\">FY23</td><td class=\"kd-r\">12 plants; over 4,50,000 tonnes a year of alloys</td><td class=\"kd-r\"><a class=\"kd-lk2\" href=\"https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html\">Crisil Ratings rationale, 7 Aug 2024</a></td></tr><tr><td>CMR Green Technologies</td><td>Private</td><td class=\"kd-r\">5,010</td><td class=\"kd-r\">357</td><td class=\"kd-r\">FY22</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><a class=\"kd-lk2\" href=\"https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html\">Crisil Ratings rationale, 7 Aug 2024</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 422
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Vedanta's operating margin widened every quarter, from 28.6% in Jul–Sep 2025 to 37.6% in Jul–Sep 2026, while Pondy Oxides & Chemicals' narrowed every quarter from 8.4% to 4.5% and Jain Resource Recycling's fell from 7.6% to 4.2%.",
+   "body_html": "<p><b>Five quarters.</b> The three companies with five quarters of results moved in opposite directions. Vedanta's operating margin rose in every quarter: 28.6% in Jul–Sep 2025, 29.4%, 30.7%, 35.1% and 37.6% in Jul–Sep 2026. Pondy Oxides &amp; Chemicals' fell in every quarter, from 8.4% to 7.3%, 6.3%, 6.0% and 4.5%. Jain Resource Recycling's fell from 7.6% to 3.5% in Jan–Mar 2026 and recovered a little, to 4.2%. The combined margin of the three rose from 27.2% to 33.2%, because Vedanta is most of the total.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin, five quarters (FinLit results data)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEDL\">Vedanta</a></td><td class=\"kd-r\">28.6%</td><td class=\"kd-r\">29.4%</td><td class=\"kd-r\">30.7%</td><td class=\"kd-r\">35.1%</td><td class=\"kd-r\">37.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JAINREC\">Jain Resource Recycling</a></td><td class=\"kd-r\">7.6%</td><td class=\"kd-r\">7.2%</td><td class=\"kd-r\">3.5%</td><td class=\"kd-r\">4.0%</td><td class=\"kd-r\">4.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/POCL\">Pondy Oxides &amp; Chemicals</a></td><td class=\"kd-r\">8.4%</td><td class=\"kd-r\">7.3%</td><td class=\"kd-r\">6.3%</td><td class=\"kd-r\">6.0%</td><td class=\"kd-r\">4.5%</td></tr><tr><td><b>All 3 companies</b></td><td class=\"kd-r\">27.2%</td><td class=\"kd-r\">26.5%</td><td class=\"kd-r\">27.0%</td><td class=\"kd-r\">31.1%</td><td class=\"kd-r\">33.2%</td></tr></tbody></table></div><p><b>Profit.</b> Vedanta's net profit attributable to shareholders was ₹1,798 Cr in Jul–Sep 2025, rose to ₹6,698 Cr in Jan–Mar 2026 and was ₹3,650 Cr in Jul–Sep 2026; over the last four quarters it adds to ₹9,670 Cr. Pondy Oxides &amp; Chemicals earned between ₹33.9 Cr and ₹37.5 Cr in each of the first four quarters, then ₹19.7 Cr. Jain Resource Recycling's profit peaked at ₹127.6 Cr in Oct–Dec 2025. Ardee Industries' profit fell in each quarter FinLit holds, from ₹29.0 Cr in Jul–Sep 2025 to ₹18.1 Cr in Jul–Sep 2026. The companies' statements in FinLit's file do not say why the recyclers' margins narrowed, so no reason is given.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Net profit attributable to shareholders, five quarters (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEDL\">Vedanta</a></td><td class=\"kd-r\">1,798</td><td class=\"kd-r\">5,710</td><td class=\"kd-r\">6,698</td><td class=\"kd-r\">5,473</td><td class=\"kd-r\">3,650</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JAINREC\">Jain Resource Recycling</a></td><td class=\"kd-r\">99.2</td><td class=\"kd-r\">127.6</td><td class=\"kd-r\">66.0</td><td class=\"kd-r\">69.5</td><td class=\"kd-r\">91.1</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/POCL\">Pondy Oxides &amp; Chemicals</a></td><td class=\"kd-r\">33.9</td><td class=\"kd-r\">35.3</td><td class=\"kd-r\">37.5</td><td class=\"kd-r\">35.9</td><td class=\"kd-r\">19.7</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARDEE\">Ardee Industries</a></td><td class=\"kd-r\">29.0</td><td class=\"kd-r\">–</td><td class=\"kd-r\">23.7</td><td class=\"kd-r\">19.9</td><td class=\"kd-r\">18.1</td></tr></tbody></table></div><p><b>Five years.</b> Vedanta's yearly operating margin was 33.8% in FY22, fell to 23.4% in FY23, and recovered to 24.5% in FY24, 27.7% in FY25 and 29.6% in FY26. Pondy Oxides &amp; Chemicals' margin stayed between 4.6% and 5.2% from FY23 to FY25 and rose to 7.1% in FY26; its Jul–Sep 2026 quarter, at 4.5%, was back below that range. Jain Resource Recycling's FY26 margin was 5.9%. Innomet Advanced Materials' was 15.6% in FY25 and 10.4% in FY26, on revenue of ₹33 Cr and ₹54 Cr. FinLit's file holds only the FY26 net profit and margin for most recyclers, so net margins over five years are given for Vedanta only through the yearly figures in \"Growth drivers\".</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Yearly operating margin (FinLit results data)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEDL\">Vedanta</a></td><td class=\"kd-r\">33.8%</td><td class=\"kd-r\">23.4%</td><td class=\"kd-r\">24.5%</td><td class=\"kd-r\">27.7%</td><td class=\"kd-r\">29.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/POCL\">Pondy Oxides &amp; Chemicals</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">5.2%</td><td class=\"kd-r\">4.6%</td><td class=\"kd-r\">5.1%</td><td class=\"kd-r\">7.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JAINREC\">Jain Resource Recycling</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">5.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INNOMET\">Innomet Advanced Materials</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">15.6%</td><td class=\"kd-r\">10.4%</td></tr></tbody></table></div><p><b>Pricing power and inputs.</b> The history suggests who sets prices. Vedanta sells metal at world prices; when they rose its margin widened, and in FY23, when its revenue was ₹1,47,308 Cr, its margin fell to 23.4% from 33.8% the year before: it takes the world price, it does not set it. The recyclers take the price twice, buying scrap and selling metal at prices that both follow the metal; Pondy Oxides &amp; Chemicals' quarterly margin moved within 4.5% to 8.4% over five quarters. Wholesale prices rose 12.29% in October 2026, the latest official reading in the file; FinLit holds no official price series for zinc, lead, copper or scrap alone. The Crisil Ratings rationale on the unlisted CMR Green Technologies of 7 Aug 2024 describes the same limit for aluminium recyclers: limited pricing power and margins exposed to scrap prices; its operating margin fell to about 3.5% in fiscal 2024, it says.</p><p><b>Entry barriers.</b> The two kinds of company face very different barriers. Mining needs a lease from the state and pays royalties set under the Ministry of Mines' rules, and the industry's one large miner, Vedanta, carries assets on which it earns a 51.7% return on capital employed. Recycling needs less capital but scale and approvals: lead recycling falls under the Ministry of Environment's battery waste rules and scrap imports under the DGFT's rules. Scale shows in the unlisted CMR Green Technologies' 12 plants and over 4,50,000 tonnes a year of capacity, and in Jain Resource Recycling's ₹9,543 Cr of FY26 revenue.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 562
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Vedanta's debt is 2.37 times its equity and its net debt 1.1 times a year's operating profit; Jain Resource Recycling's net debt is 2.1 times, the most stretched, and Pondy Oxides & Chemicals has almost no debt (0.00×).",
+   "body_html": "<p><b>Debt.</b> Vedanta carries the industry's debt. Its borrowings are 2.37 times its shareholders' equity, the highest of the companies with a figure, though its net debt (borrowings less cash) was 1.1 times a year's operating profit in the team's pack, as of 10 Dec 2026. The pack names Vedanta's debt, with holding-company debt funded by dividends from its subsidiaries, as one of the industry's two main risks. Jain Resource Recycling's debt is 0.63 times its equity, but its net debt is 2.1 times a year's operating profit, the highest multiple in the pack, because its profit is small against the working capital a recycler carries. Pondy Oxides &amp; Chemicals' debt is 0.00 times equity and its net debt 0.7 times operating profit. Innomet Advanced Materials' debt is 0.27 times equity. The median debt to equity across the companies with a figure is 0.5. None of the 3 companies with a figure in the pack held more cash than debt.</p><p><b>Returns.</b> Return on capital employed is high across the group: 51.7% at Vedanta, 32.4% at Jain Resource Recycling, 22.6% at Pondy Oxides &amp; Chemicals and 14.2% at Innomet Advanced Materials, with a median of 27.5%. Return on equity is lower at Vedanta, 9.6%, than at the recyclers, 20.6% and 16.1%; the median is 13.0%. Vedanta's gap between ROCE and ROE shows how much of its capital is debt and how much of its profit goes to Hindustan Zinc's other shareholders before it reaches Vedanta's own.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheets, FinLit data and the team's pack</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">Net debt / EBITDA</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEDL\">Vedanta</a></td><td class=\"kd-r\">2.37×</td><td class=\"kd-r\">1.1×</td><td class=\"kd-r\">51.7%</td><td class=\"kd-r\">9.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JAINREC\">Jain Resource Recycling</a></td><td class=\"kd-r\">0.63×</td><td class=\"kd-r\">2.1×</td><td class=\"kd-r\">32.4%</td><td class=\"kd-r\">20.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/POCL\">Pondy Oxides &amp; Chemicals</a></td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\">0.7×</td><td class=\"kd-r\">22.6%</td><td class=\"kd-r\">16.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARDEE\">Ardee Industries</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INNOMET\">Innomet Advanced Materials</a></td><td class=\"kd-r\">0.27×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">14.2%</td><td class=\"kd-r\">9.8%</td></tr><tr><td><b>Median, companies with the figure</b></td><td class=\"kd-r\">0.5×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">27.5%</td><td class=\"kd-r\">13.0%</td></tr></tbody></table></div><p><b>Cash conversion and capital spending.</b> FinLit's fact file holds no cash-flow lines for these companies, so how much of their profit turns into cash, how long their receivables and stocks are held, and what they spend on new capacity cannot be shown. For a recycler this matters: it holds scrap and metal in stock for weeks, so a rise in metal prices ties up more cash. The Crisil Ratings rationale on the unlisted CMR Green Technologies says its lead time from buying scrap to selling metal is around 4-5 months. The method lists these gaps.</p><p><b>Operating figures.</b> The metals family's own measures, production, sales volume, EBITDA per tonne and realisation, are not yet in FinLit's file for these companies; Hindustan Zinc's silver sales growth of 141% in Jul–Sep 2026 is the only volume figure the file holds. A per-company table of these measures waits for the Industry KPI registry.</p>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 393
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Zinc and silver prices lifted Hindustan Zinc's profit 142% in Jul–Sep 2026; the demerger of 1 May 2026 reshaped Vedanta; scrap supply drives the recyclers, whose revenue grew 57.9% at Jain Resource Recycling: the forces behind the year.",
+   "body_html": "<h3>Zinc and silver prices</h3><p>The industry's profit follows metal prices, because Vedanta is most of it and earns mostly through Hindustan Zinc. In Jul–Sep 2026 Hindustan Zinc's revenue rose 77% to ₹15,093 Cr and its profit 142% to a record ₹6,412 Cr, with silver sales up 141% (results, 19 Oct 2026). The pack names zinc and silver as the industry's main driver and its main risk. The industry is cyclical, and the history in FinLit's data shows it: Vedanta's net profit attributable to shareholders was ₹18,802 Cr in FY22, fell to ₹10,574 Cr in FY23 and ₹4,239 Cr in FY24, then rose to ₹14,988 Cr in FY25; its operating margin went from 33.8% to 23.4% and back to 27.7% over the same years.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Vedanta, five years (₹ Cr; FinLit yearly results)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit attributable to shareholders</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">1,32,732</td><td class=\"kd-r\">44,824</td><td class=\"kd-r\">33.8%</td><td class=\"kd-r\">18,802</td></tr><tr><td>FY23</td><td class=\"kd-r\">1,47,308</td><td class=\"kd-r\">34,422</td><td class=\"kd-r\">23.4%</td><td class=\"kd-r\">10,574</td></tr><tr><td>FY24</td><td class=\"kd-r\">1,43,727</td><td class=\"kd-r\">35,198</td><td class=\"kd-r\">24.5%</td><td class=\"kd-r\">4,239</td></tr><tr><td>FY25</td><td class=\"kd-r\">1,52,968</td><td class=\"kd-r\">42,343</td><td class=\"kd-r\">27.7%</td><td class=\"kd-r\">14,988</td></tr><tr><td>FY26</td><td class=\"kd-r\">78,437</td><td class=\"kd-r\">23,184</td><td class=\"kd-r\">29.6%</td><td class=\"kd-r\">17,391</td></tr></tbody></table></div><h3>The demerger</h3><p>Vedanta's demerger took effect on 1 May 2026. Its aluminium, power, oil and gas, and iron and steel businesses became separate companies, and Vedanta kept Hindustan Zinc and the businesses that stayed with it, the pack says. The result is a smaller company with a higher margin: Vedanta's Jul–Sep 2026 revenue was ₹26,356 Cr against ₹39,868 Cr a year earlier, and its operating margin 37.6% against 28.6%. FinLit's yearly figures show FY26 revenue of ₹78,437 Cr against ₹1,52,968 Cr in FY25; FinLit's yearly and quarterly figures for Vedanta do not sit on one basis across the demerger, and the data does not say which businesses each year holds, so year-on-year comparisons need that caution. The new companies are not part of this industry's five.</p><h3>Scrap and recycling</h3><p>The recyclers grow with the scrap they can collect and the metal they can sell. Jain Resource Recycling's yearly revenue rose from ₹3,108 Cr in FY23 to ₹4,485 Cr, ₹6,465 Cr and ₹9,543 Cr in FY26, and its net profit from ₹92 Cr to ₹347 Cr. Pondy Oxides &amp; Chemicals' revenue doubled from ₹1,476 Cr in FY23 to ₹2,958 Cr in FY26, and its profit rose from ₹76 Cr to ₹132 Cr. The pack names scrap supply as the recyclers' main driver and risk, and notes that recyclers compete with each other for it. Scrap imports are governed by the DGFT's rules and lead recycling by the Ministry of Environment's battery waste rules.</p><h3>How the businesses are changing</h3><p>Two changes show in the file. First, the industry's largest member has become more of a zinc, lead and silver company, with its profit tied to Hindustan Zinc and its cash to Hindustan Zinc's dividends. Second, recycling is a larger part of how metal is made. The unlisted CMR Green Technologies, with group revenue of ₹5,869 Cr in FY23, supplies molten aluminium by road to car makers' plants placed near its own, under technology ties with the Japanese companies Nikkei MC Aluminium and Toyota Tsusho, its Crisil Ratings rationale of 7 Aug 2024 says; aluminium is 80 to 85% of its revenue. The smaller listed members, Ardee Industries and Innomet Advanced Materials, grew yearly revenue from ₹412 Cr to ₹1,169 Cr and from ₹23 Cr to ₹54 Cr between FY23 and FY26.</p><p><b>Deals.</b> The demerger of 1 May 2026 is the dated corporate action in FinLit's file that changed the industry. FinLit's file records no listing dates, so it names no recent listing.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 533
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Three rules set this industry's costs and supply: mineral royalties for Vedanta's 1 miner subsidiary, the DGFT's scrap import rules and the battery waste rules for the recyclers; the next Union Budget is on 1 Feb 2027.",
+   "body_html": "<p><b>Royalties.</b> A miner pays the state a royalty on the ore it digs, under rules set by the Ministry of Mines. For this industry the royalty falls on Hindustan Zinc's mines, and so on Vedanta, whose Jul–Sep 2026 operating profit was ₹9,915 Cr. Royalties are a cost per tonne that does not fall when metal prices fall, so they weigh more on margins in a downturn. FinLit's file names the royalty rules but holds no rate, so no royalty figure is quoted.</p><p><b>Scrap imports.</b> Recyclers buy part of their scrap abroad, and the DGFT's scrap import rules decide what may come in and how. They touch Jain Resource Recycling, whose revenue was ₹3,337 Cr in Jul–Sep 2026, and Pondy Oxides &amp; Chemicals, whose revenue was ₹708 Cr, as well as unlisted recyclers such as CMR Green Technologies. FinLit's file holds no date or volume for these rules, so it cannot show what share of the recyclers' scrap is imported.</p><p><b>Battery waste.</b> Used lead-acid batteries are the main source of recycled lead, and the Ministry of Environment's battery waste rules govern how they are collected and recycled. They matter most to Pondy Oxides &amp; Chemicals, a lead and copper recycler whose net profit was ₹20 Cr in Jul–Sep 2026. The rules' dates and targets are not in FinLit's file, so their effect on the recyclers' supply cannot be measured here.</p><p><b>Corporate structure.</b> Vedanta's demerger, effective from 1 May 2026, moved four businesses into separate companies. It changed what the industry's largest company is, and it makes Vedanta's year-ago figures not like-for-like for the quarters after it.</p><p><b>Schemes and taxes.</b> FinLit's file holds no central scheme for these metals from PIB, a ministry or the Budget, and no GST rate or customs duty on zinc, lead, silver, copper or scrap from the GST Council or CBIC, so none is quoted. The method lists them as not covered.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules that matter, from the team's pack and official sources</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Vedanta's demerger takes effect: aluminium, power, oil and gas, and iron and steel become separate companies</td><td>1 May 2026</td><td>Vedanta and its shareholders</td></tr><tr><td>Mineral royalties, set under the Ministry of Mines' rules</td><td>Date not held in FinLit's file</td><td>Vedanta, through Hindustan Zinc's mines</td></tr><tr><td>Scrap import rules, DGFT</td><td>Date not held in FinLit's file</td><td>Jain Resource Recycling, Pondy Oxides &amp; Chemicals and unlisted recyclers</td></tr><tr><td>Battery waste rules, Ministry of Environment</td><td>Date not held in FinLit's file</td><td>Lead recyclers, among them Pondy Oxides &amp; Chemicals</td></tr><tr><td>Union Budget: taxes and spending</td><td>1 Feb 2027</td><td>All five companies</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 315
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">16.7</span>× across the 4 companies worth ₹100 Cr or more with a profit over the last four quarters, and the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">7.1</span>×; 2 of 4 such companies rose over the year (<span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>).",
+   "body_html": "<p><b>Medians and ranges.</b> Across the 4 companies worth ₹100 Cr or more with four quarters of results and a profit, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">16.7</span>×, on the market value over the last four quarters' profit attributable to shareholders. Across all 5, the median price to book is <span class=\"lv\" data-lv=\"a:median_pb:1\">7.1</span>× and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:2\">0.00</span>% (<span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>). P/E runs from 9.3× at Vedanta to 27.1× at Jain Resource Recycling, and price to book from 3.26× at Pondy Oxides &amp; Chemicals to 11.18× at Innomet Advanced Materials (prices of 20 Dec 2026).</p><p><b>The leaders against their own growth and returns.</b> Vedanta trades at 9.3× earnings, below the median of 16.7×, with a dividend yield of 6.94%, the highest here; its five-year sales growth is −2.0% and its ROE 9.6% (prices of 20 Dec 2026). Jain Resource Recycling trades at <span class=\"lv\" data-lv=\"c:JAINREC:pe_ttm:1\">27.1</span>× earnings, above the median, with five-year sales growth of 45.4% and an ROE of 20.6%. Pondy Oxides &amp; Chemicals trades at <span class=\"lv\" data-lv=\"c:POCL:pe_ttm:1\">20.3</span>× earnings with sales growth of 26.1%, an ROE of 16.1% and a dividend yield of <span class=\"lv\" data-lv=\"c:POCL:dividend_yield:2\">2.05</span>% (prices of 20 Dec 2026). Every company trades above its book value: the price to book of 7.06× at Vedanta sits beside an ROE of 9.6% (prices of 20 Dec 2026).</p><p><b>Index and breadth.</b> Of the 4 companies worth ₹100 Cr or more with a one-year price record, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell over the year; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−11.8</span>%. Vedanta rose 6.5% and Innomet Advanced Materials 258.5%; Jain Resource Recycling fell 30.1% and Pondy Oxides &amp; Chemicals 33.6%. Over six months Vedanta <span class=\"lv\" data-lv=\"w:c:VEDL:ret_6m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:VEDL:ret_6m:1\">24.6</span>%, and it is <span class=\"lv\" data-lv=\"c:VEDL:pct_from_high:1\">36.1</span>% below its 52-week high (prices of 20 Dec 2026). On 11 Dec 2026, the team's pack found 0 of 4 stocks above their 50-day average.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns, FinLit data, 20 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">Below 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEDL\">Vedanta</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEDL:pe_ttm:1\">9.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEDL:pb:2\">7.06</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEDL:dividend_yield:2\">6.94</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEDL:return_1y:1s\">+6.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEDL:ret_6m:1s\">−24.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEDL:ret_3m:1s\">−13.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VEDL:pct_from_high:1\">36.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JAINREC\">Jain Resource Recycling</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JAINREC:pe_ttm:1\">27.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JAINREC:pb:2\">5.58</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JAINREC:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JAINREC:return_1y:1s\">−30.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JAINREC:ret_6m:1s\">−24.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JAINREC:ret_3m:1s\">+1.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:JAINREC:pct_from_high:1\">53.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/POCL\">Pondy Oxides &amp; Chemicals</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POCL:pe_ttm:1\">20.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POCL:pb:2\">3.26</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POCL:dividend_yield:2\">2.05</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POCL:return_1y:1s\">−33.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POCL:ret_6m:1s\">−35.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POCL:ret_3m:1s\">−27.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:POCL:pct_from_high:1\">47.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARDEE\">Ardee Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARDEE:pe_ttm:1\">13.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARDEE:pb:2\">8.06</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARDEE:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARDEE:ret_3m:1s\">−23.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARDEE:pct_from_high:1\">48.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INNOMET\">Innomet Advanced Materials</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOMET:pb:2\">11.18</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOMET:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOMET:return_1y:1s\">+258.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOMET:ret_6m:1s\">+204.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOMET:ret_3m:1s\">+27.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOMET:pct_from_high:1\">16.3</span>%</td></tr><tr><td><b>Median, companies worth ₹100 Cr or more with the figure</b></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">16.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">7.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−11.8</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div><p><b>Ownership and flows.</b> Weighted by market value across 3 companies, promoters held 56.0% on 30 Sep 2026, 1.54 points less than a year earlier; foreign institutions held 14.1%, 3.65 points more; and domestic institutions 10.6%, 4.53 points less. Foreign investors added most at Vedanta (+4.70 points, to 15.78%) and cut most at Jain Resource Recycling (−5.64 points, to 0.78%); domestic institutions added most at Jain Resource Recycling (+3.17 points). Jain Resource Recycling's promoters hold 73.59%, the most, and Pondy Oxides &amp; Chemicals' 36.39%, the least. FinLit's file holds no NSDL or AMFI flow figures for the industry beyond these holdings.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Ownership at 30 Sep 2026, and the change since 30 Sep 2025 (FinLit shareholding data)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Change</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Change</th><th class=\"kd-r\">Domestic institutions</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/VEDL\">Vedanta</a></td><td class=\"kd-r\">54.72%</td><td class=\"kd-r\">−1.66 pts</td><td class=\"kd-r\">15.78%</td><td class=\"kd-r\">+4.70 pts</td><td class=\"kd-r\">10.69%</td><td class=\"kd-r\">−5.55 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/JAINREC\">Jain Resource Recycling</a></td><td class=\"kd-r\">73.59%</td><td class=\"kd-r\">0.00 pts</td><td class=\"kd-r\">0.78%</td><td class=\"kd-r\">−5.64 pts</td><td class=\"kd-r\">9.60%</td><td class=\"kd-r\">+3.17 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/POCL\">Pondy Oxides &amp; Chemicals</a></td><td class=\"kd-r\">36.39%</td><td class=\"kd-r\">−2.95 pts</td><td class=\"kd-r\">3.18%</td><td class=\"kd-r\">+1.43 pts</td><td class=\"kd-r\">9.61%</td><td class=\"kd-r\">+2.59 pts</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARDEE\">Ardee Industries</a></td><td class=\"kd-r\">67.62%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">0.67%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">5.24%</td><td class=\"kd-r\">–</td></tr><tr><td><b>Weighted by value, 3 companies</b></td><td class=\"kd-r\">56.0%</td><td class=\"kd-r\">−1.54 pts</td><td class=\"kd-r\">14.1%</td><td class=\"kd-r\">+3.65 pts</td><td class=\"kd-r\">10.6%</td><td class=\"kd-r\">−4.53 pts</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 381
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "A fall in zinc and silver prices (they lifted Hindustan Zinc's profit 142%), Vedanta's debt of 2.37 times equity, scrap supply and thin recycling spreads, comparability after the demerger and one company's weight of <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>% are the risks in the data.",
+   "body_html": "<h3>Zinc and silver prices</h3><p>Hindustan Zinc's profit rose 142% to ₹6,412 Cr in Jul–Sep 2026 on prices, the pack says, and the same prices can fall. The history shows how far: Vedanta's operating margin fell from 33.8% in FY22 to 23.4% in FY23, and its net profit attributable to shareholders from ₹18,802 Cr to ₹10,574 Cr. Vedanta is the most exposed, because its profit now comes mainly through Hindustan Zinc's zinc, lead and silver, and its Jul–Sep 2026 margin of 37.6% is the highest in its five quarters.</p><h3>Debt at the top</h3><p>Vedanta's debt is 2.37 times its equity, the highest here, and its net debt was 1.1 times a year's operating profit in the pack. The pack names holding-company debt, serviced by dividends from Hindustan Zinc and other subsidiaries, as the industry's second main risk. A fall in metal prices would cut both the dividends and the operating profit that cover the debt. Jain Resource Recycling, at 2.1 times net debt to operating profit, is the most stretched by that measure.</p><h3>Scrap supply and thin spreads</h3><p>The recyclers earn a spread of a few percent: operating margins of 4.2% at Jain Resource Recycling and 4.5% at Pondy Oxides &amp; Chemicals in Jul–Sep 2026, against 7.6% and 8.4% a year earlier. They compete with each other for scrap, the pack says, and depend on scrap import and battery waste rules. A small squeeze on the spread is a large cut in profit: Pondy Oxides &amp; Chemicals' net profit fell 41.8% on revenue that rose 10.6%. The unlisted CMR Green Technologies' rationale of 7 Aug 2024 describes the same exposure for aluminium recyclers.</p><h3>Figures that do not compare</h3><p>Vedanta's year-ago figures include businesses demerged from 1 May 2026, so its revenue fall of 33.9% and profit rise of 103.0% in Jul–Sep 2026 are not like-for-like, and its yearly and quarterly figures in FinLit's data do not sit on one basis. A reader comparing years can be misled. Every holder of the industry's totals is exposed, since Vedanta is <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>% of the value (prices of 20 Dec 2026). FinLit also holds no Oct–Dec 2025 quarter for Ardee Industries and no quarterly results for Innomet Advanced Materials.</p><h3>One company's weight, and environmental rules</h3><p>With Vedanta's share of the industry's value at <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>% (prices of 20 Dec 2026), any event at Vedanta moves the whole industry; the four other companies together are worth less than a seventh of it. Mining and smelting also carry environmental duties, and listed companies file business responsibility and sustainability reports (BRSR) under SEBI's rules; FinLit does not yet hold the companies' BRSR measures, so their emissions, water and safety figures cannot be compared. Lead recyclers such as Pondy Oxides &amp; Chemicals, with ₹708 Cr of Jul–Sep 2026 revenue, work under the battery waste rules.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 465
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: the Union Budget on 1 Feb 2027, Oct–Dec 2026 results by 14 Feb 2027 with Vedanta's net debt and dividends, and the monthly price and output data that read 12.29% and 22.5% in October 2026.",
+   "body_html": "<p><b>The results.</b> The Oct–Dec 2026 results are due by 14 Feb 2027. For Vedanta they are the second quarter after the demerger on both sides of the quarter-on-quarter comparison, but the year-on-year comparison still includes the demerged businesses. The pack names Vedanta's net debt and dividends in Oct–Dec as the figures that will show whether its debt is falling. Hindustan Zinc's results will show whether its record Jul–Sep 2026 profit of ₹6,412 Cr held.</p><p><b>The recyclers' spreads.</b> Jain Resource Recycling's and Pondy Oxides &amp; Chemicals' operating margins, 4.2% and 4.5% in Jul–Sep 2026, are the numbers to watch for whether the squeeze of the past year continues; their volumes show in revenue.</p><p><b>Official data.</b> The wholesale price index and MoSPI's index of industrial production come out monthly; their October 2026 readings were 12.29% and 22.5% for capital goods. The Union Budget on 1 Feb 2027 sets taxes and spending. None of these is a forecast; they are the dates when the figures will be known.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Union Budget</td><td>Taxes, duties and spending that touch metals</td><td>1 Feb 2027</td></tr><tr><td>Oct–Dec 2026 results</td><td>Vedanta's second full post-demerger quarter; recyclers' margins</td><td>By 14 Feb 2027</td></tr><tr><td>Hindustan Zinc's Oct–Dec 2026 results</td><td>Zinc and silver sales, profit, and the dividends that reach Vedanta</td><td>With the results season, by 14 Feb 2027</td></tr><tr><td>Vedanta's net debt and dividends</td><td>Whether holding-company debt falls</td><td>With Oct–Dec 2026 results</td></tr><tr><td>Wholesale price index, November 2026</td><td>Metal prices at home (12.29% in October 2026)</td><td>Office of the Economic Adviser, mid-December 2026</td></tr><tr><td>Index of industrial production</td><td>Factory demand for metals (capital goods +22.5% in October 2026)</td><td>MoSPI, monthly</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 165
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Vedanta (₹90,115 Cr) is <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>% of the industry; Jul–Sep 2026 revenue growth ran from −33.9% at Vedanta to 57.9% at Jain Resource Recycling, and the largest unlisted recycler, CMR Green Technologies, earned ₹5,869 Cr in FY23.",
+   "body_html": "<p>All 5 listed companies, in order of market value on 20 Dec 2026 (prices of 20 Dec 2026), then the largest unlisted player FinLit found with published figures. Quarter figures are Jul–Sep 2026 against Jul–Sep 2025 where FinLit holds them; ratios are FinLit data as of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>. FinLit's file records no listing dates, so it names no new listing; after Vedanta, the four other companies, worth between ₹480 Cr and ₹9,614 Cr, are the industry's mid-size and small members.</p><h3>1. Vedanta</h3><p>Holds Hindustan Zinc and the businesses left after its demerger of 1 May 2026; it earns mostly through Hindustan Zinc's zinc, lead and silver. Worth ₹<span class=\"lv\" data-lv=\"c:VEDL:market_cap:0g\">90,115</span> Cr, <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>% of the industry. In Jul–Sep 2026 revenue was ₹26,356 Cr (−33.9%, against a year-ago quarter that included the demerged businesses), operating profit ₹9,915 Cr at a 37.6% margin, the highest of its five quarters, and net profit attributable to shareholders ₹3,650 Cr (+103.0%). Over the last four quarters its profit was ₹9,670 Cr. It trades at <span class=\"lv\" data-lv=\"c:VEDL:pe_ttm:1\">9.3</span>× earnings and <span class=\"lv\" data-lv=\"c:VEDL:pb:2\">7.06</span>× book, with a dividend yield of <span class=\"lv\" data-lv=\"c:VEDL:dividend_yield:2\">6.94</span>%, an ROE of 9.6%, ROCE of 51.7% and debt of 2.37× equity. Foreign institutions raised their holding by 4.70 points to 15.78% in the year to 30 Sep 2026. The stock <span class=\"lv\" data-lv=\"w:c:VEDL:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:VEDL:return_1y:1\">6.5</span>% over the year and is <span class=\"lv\" data-lv=\"c:VEDL:pct_from_high:1\">36.1</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/VEDL\">Open the Vedanta company report</a>.</p><h3>2. Jain Resource Recycling</h3><p>A metal recycler, worth ₹<span class=\"lv\" data-lv=\"c:JAINREC:market_cap:0g\">9,614</span> Cr, <span class=\"lv\" data-lv=\"c:JAINREC:share_of_value_pct:1\">9.2</span>% of the industry. In Jul–Sep 2026 revenue was ₹3,337 Cr (+57.9%, and +22.5% on the quarter before), operating profit ₹138.8 Cr at a 4.2% margin against 7.6% a year earlier, and net profit ₹91.1 Cr (−8.2%). Its yearly revenue tripled from ₹3,108 Cr in FY23 to ₹9,543 Cr in FY26, and profit rose from ₹92 Cr to ₹347 Cr. It trades at <span class=\"lv\" data-lv=\"c:JAINREC:pe_ttm:1\">27.1</span>× earnings and <span class=\"lv\" data-lv=\"c:JAINREC:pb:2\">5.58</span>× book, with an ROE of 20.6%, ROCE of 32.4% and debt of 0.63× equity; its net debt was 2.1 times a year's operating profit in the pack. Promoters hold 73.59%. The stock <span class=\"lv\" data-lv=\"w:c:JAINREC:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:JAINREC:return_1y:1\">30.1</span>% over the year and is <span class=\"lv\" data-lv=\"c:JAINREC:pct_from_high:1\">53.1</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/JAINREC\">Open the Jain Resource Recycling company report</a>.</p><h3>3. Pondy Oxides &amp; Chemicals</h3><p>A lead and copper recycler, worth ₹<span class=\"lv\" data-lv=\"c:POCL:market_cap:0g\">2,601</span> Cr, <span class=\"lv\" data-lv=\"c:POCL:share_of_value_pct:1\">2.5</span>% of the industry. In Jul–Sep 2026 revenue was ₹708 Cr (+10.6%, but −24.2% on the quarter before), operating profit ₹31.9 Cr at a 4.5% margin, the lowest of its five quarters, and net profit ₹19.7 Cr (−41.8%). Its yearly revenue doubled from ₹1,476 Cr in FY23 to ₹2,958 Cr in FY26, with FY26 profit of ₹132 Cr and a margin of 7.1%. It trades at <span class=\"lv\" data-lv=\"c:POCL:pe_ttm:1\">20.3</span>× earnings and <span class=\"lv\" data-lv=\"c:POCL:pb:2\">3.26</span>× book, with an ROE of 16.1%, ROCE of 22.6%, debt of 0.00× equity and a dividend yield of <span class=\"lv\" data-lv=\"c:POCL:dividend_yield:2\">2.05</span>%. Promoters hold 36.39%. The stock <span class=\"lv\" data-lv=\"w:c:POCL:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:POCL:return_1y:1\">33.6</span>% over the year and is <span class=\"lv\" data-lv=\"c:POCL:pct_from_high:1\">47.3</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/POCL\">Open the Pondy Oxides &amp; Chemicals company report</a>.</p><h3>4. Ardee Industries</h3><p>FinLit's file does not say what Ardee Industries makes; FinLit's classification table places it in Diversified Metals. Worth ₹<span class=\"lv\" data-lv=\"c:ARDEE:market_cap:0g\">1,188</span> Cr, <span class=\"lv\" data-lv=\"c:ARDEE:share_of_value_pct:1\">1.1</span>% of the industry. In Jul–Sep 2026 it earned revenue of ₹325.8 Cr against ₹243.6 Cr a year earlier and net profit of ₹18.1 Cr against ₹29.0 Cr; FinLit holds no Oct–Dec 2025 quarter for it. Its yearly revenue rose from ₹412 Cr in FY23 to ₹1,169 Cr in FY26 and its profit from ₹9 Cr to ₹85 Cr; over five years sales grew 41.6% a year on average. It trades at <span class=\"lv\" data-lv=\"c:ARDEE:pe_ttm:1\">13.1</span>× earnings and <span class=\"lv\" data-lv=\"c:ARDEE:pb:2\">8.06</span>× book. Promoters hold 67.62%. FinLit holds no ROE, ROCE or one-year return for it; over three months the stock <span class=\"lv\" data-lv=\"w:c:ARDEE:ret_3m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:ARDEE:ret_3m:1\">23.2</span>%, and it is <span class=\"lv\" data-lv=\"c:ARDEE:pct_from_high:1\">48.8</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/ARDEE\">Open the Ardee Industries company report</a>.</p><h3>5. Innomet Advanced Materials</h3><p>FinLit's file does not say what Innomet Advanced Materials makes; FinLit's classification table places it in Diversified Metals. Worth ₹<span class=\"lv\" data-lv=\"c:INNOMET:market_cap:0\">480</span> Cr, <span class=\"lv\" data-lv=\"c:INNOMET:share_of_value_pct:1\">0.5</span>% of the industry, the smallest (prices of 20 Dec 2026). FinLit holds no quarterly results for it, so it has no P/E on the report's basis. Its yearly revenue rose from ₹23 Cr in FY23 to ₹54 Cr in FY26, while its profit was ₹2 Cr in FY26 against ₹3 Cr in FY23; its operating margin was 10.4% in FY26. It trades at 11.18× book, the highest here, with an ROE of 9.8%, ROCE of 14.2% and debt of 0.27× equity (prices of 20 Dec 2026). The stock <span class=\"lv\" data-lv=\"w:c:INNOMET:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:INNOMET:return_1y:1\">258.5</span>% over the year and <span class=\"lv\" data-lv=\"w:c:INNOMET:ret_6m:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:INNOMET:ret_6m:1\">204.8</span>% over six months, and is <span class=\"lv\" data-lv=\"c:INNOMET:pct_from_high:1\">16.3</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/INNOMET\">Open the Innomet Advanced Materials company report</a>.</p><h3>Unlisted: CMR Green Technologies</h3><p>A privately held recycler, India's largest maker of aluminium and zinc die-casting alloys by its own account, that supplies molten aluminium to car makers and also segregates and sells stainless steel, brass, copper and zinc scrap. A Crisil Ratings rationale of 7 Aug 2024 gives its group revenue as ₹5,869 Cr in FY23, against ₹5,010 Cr in FY22, and profit after tax of ₹105 Cr against ₹357 Cr; revenue was about ₹5,960 Cr in FY24. It runs 12 plants, four of them in joint ventures with Toyota Tsusho Corporation and Nikkei MC Aluminium, with capacity of over 4,50,000 tonnes a year; aluminium is 80 to 85% of its revenue. It has no share price, so no market value, P/E or return. <a class=\"kd-lk2\" href=\"https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html\">Read the Crisil Ratings rationale of 7 Aug 2024</a>.</p><p><b>How the five compare.</b> The snapshots show two kinds of company under one label. Vedanta earns a margin of 37.6% on revenue that fell 33.9% after the demerger, while the two recyclers with full results earned margins of 4.2% and 4.5% on revenue that rose 57.9% and 10.6%. The smaller pair grew yearly revenue fastest over four years, Ardee Industries from ₹412 Cr to ₹1,169 Cr and Innomet Advanced Materials from ₹23 Cr to ₹54 Cr, but FinLit holds the fewest results for them. The unlisted CMR Green Technologies, with ₹5,869 Cr of FY23 revenue, is larger than every listed recycler in that year.</p><p><b>Beyond the largest.</b> The industry has <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies, all profiled above, so there are no further mid-size companies beyond the fifteen largest to name.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1055
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "5 listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,03,998</span> Cr; Vedanta is <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>%, and the 3 with full results grew Jul–Sep 2026 net profit 94.7% while revenue fell 28.7%.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Which companies are in Diversified Metals?</summary><div><p>FinLit places 5 listed companies here, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,03,998</span> Cr together on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>: Vedanta, Jain Resource Recycling, Pondy Oxides &amp; Chemicals, Ardee Industries and Innomet Advanced Materials. Vedanta's share of the value is <span class=\"lv\" data-lv=\"c:VEDL:share_of_value_pct:1\">86.7</span>%, and with only five companies the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% (prices of 20 Dec 2026).</p></div></details><details class=\"kd-dd\"><summary>Why did Vedanta's revenue fall while its profit rose?</summary><div><p>The demerger moved its aluminium, power, oil and gas, and iron and steel businesses out from 1 May 2026, so its Jul–Sep 2025 figures include businesses it no longer owns. Its Jul–Sep 2026 revenue was ₹26,356 Cr (−33.9%) and its net profit attributable to shareholders ₹3,650 Cr (+103.0%), helped by Hindustan Zinc's record profit of ₹6,412 Cr.</p></div></details><details class=\"kd-dd\"><summary>Where does Vedanta earn now, and how do zinc and silver prices affect it?</summary><div><p>Mostly through Hindustan Zinc: zinc, lead and silver, sold at world prices. Hindustan Zinc's profit rose 142% in Jul–Sep 2026 with silver sales up 141%, and Vedanta's operating margin reached 37.6%; in FY23, when prices were weaker, Vedanta's yearly margin fell to 23.4% from 33.8%.</p></div></details><details class=\"kd-dd\"><summary>How do the recyclers make money, and why are their margins so thin?</summary><div><p>They buy lead, copper and aluminium scrap and sell refined metal, keeping the spread between the two. Jain Resource Recycling's operating margin was 4.2% and Pondy Oxides &amp; Chemicals' 4.5% in Jul–Sep 2026, against 37.6% at Vedanta.</p></div></details><details class=\"kd-dd\"><summary>What is the industry's P/E, and how did the stocks do this year?</summary><div><p>Across the 4 companies worth ₹100 Cr or more with four quarters of results and a profit, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">16.7</span>× (<span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>). Of the 4 with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−11.8</span>%.</p></div></details><details class=\"kd-dd\"><summary>How much debt does the industry carry?</summary><div><p>Vedanta's debt is 2.37 times its equity and its net debt 1.1 times a year's operating profit; Jain Resource Recycling's net debt is 2.1 times; Pondy Oxides &amp; Chemicals has almost none (0.00× equity). The median debt to equity is 0.5.</p></div></details><details class=\"kd-dd\"><summary>Are foreign investors buying these companies?</summary><div><p>Weighted by value across 3 companies, foreign institutions held 14.1% on 30 Sep 2026, 3.65 points more than a year earlier, and added most at Vedanta (+4.70 points). Domestic institutions held 10.6%, 4.53 points less.</p></div></details><details class=\"kd-dd\"><summary>Which big companies here are not listed?</summary><div><p>The largest FinLit found with published figures is CMR Green Technologies, a private recycler of aluminium and other metals: group revenue ₹5,869 Cr and profit after tax ₹105 Cr in FY23, from a Crisil Ratings rationale of 7 Aug 2024. It has no share price, so no market value or P/E.</p></div></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 433
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "12 terms, from demerger and recycling spread to ROCE and net debt over EBITDA, explained in plain English.",
+   "body_html": "<dl class=\"kd-gl2\"><dt>Diversified metals</dt><dd>Companies that mine, smelt or recycle more than one metal, such as zinc, lead, silver, copper and aluminium.</dd><dt>Demerger</dt><dd>Splitting a company into several listed companies; Vedanta's aluminium, power, oil and gas, and iron and steel businesses became separate companies from 1 May 2026.</dd><dt>Recycler</dt><dd>A company that buys scrap metal, such as used batteries and cables, and refines it into metal to sell again.</dd><dt>Spread</dt><dd>What a recycler keeps between the price of the scrap it buys and the price of the metal it sells, before its own costs.</dd><dt>Royalty</dt><dd>A payment to the state for each tonne of ore a miner digs.</dd><dt>Operating profit (EBITDA)</dt><dd>Revenue less operating costs, before interest, depreciation, other income and tax.</dd><dt>Operating margin</dt><dd>Operating profit as a share of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after minority interests: the share that belongs to the company's own shareholders.</dd><dt>Return on capital employed (ROCE)</dt><dd>Operating profit as a share of the debt and equity a company uses.</dd><dt>Net debt to EBITDA</dt><dd>Borrowings less cash, divided by a year's operating profit.</dd><dt>P/E</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>Rating rationale</dt><dd>A credit rating agency's published reasons for a rating, with the company's reported figures; the source for the unlisted company here.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 215
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data read on <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span> with results to Jul–Sep 2026; official figures from MoSPI and the Office of the Economic Adviser; the unlisted player's figures from a Crisil Ratings rationale.",
+   "body_html": "<ul><li>Company figures are FinLit data for the 5 listed companies FinLit's classification table (NSE Indices, July 2023) places in the Diversified Metals industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. All 5 are worth ₹100 Cr or more, so medians and rose/fell counts cover all of them, each median over those with the figure (the one-year return over 4, P/E over 4).</li><li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company in this industry is a bank.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. A company's own release or the team's pack may give another figure: the pack's table of FY26 sellers gives Vedanta a net profit of ₹4,775 Cr, against ₹17,391 Cr in FinLit's yearly results; the two disagree and FinLit's data does not say why, so this report uses the results data.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, for every company and for the median (across the 4 companies worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). For Ardee Industries the four quarters are the latest FinLit holds. The screener's own stored P/E is not used; a dash means FinLit holds no quarterly results.</li><li><b>Quarter sums</b> cover the 3 companies with five consecutive quarters of results in FinLit's data: Vedanta, Jain Resource Recycling and Pondy Oxides &amp; Chemicals. Ardee Industries is left out because FinLit holds no Oct–Dec 2025 quarter for it, and Innomet Advanced Materials because FinLit holds no quarterly results for it. Vedanta's year-ago figures include the businesses demerged from 1 May 2026.</li><li><b>Nothing counted twice.</b> Hindustan Zinc is a listed company whose results are inside Vedanta's (FinLit's shared list leaves it out of any group that also holds Vedanta), but it is not one of the 5 companies in FinLit's data of 20 Dec 2026 here, so nothing is left out of this industry's sums. No other company here is inside another's results.</li><li>The industry has one NSE basic industry, Diversified Metals, holding all 5 companies in FinLit's data of 20 Dec 2026, so there is no split table.</li><li>The ownership figures, net debt to EBITDA, the 50-day average count, Hindustan Zinc's results and the rules named in \"Policy and regulation\" are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, official data and the companies' filings.</li><li><b>Unlisted companies</b> have no share price, so no market value, P/E, P/B or return; their figures are reported figures with their period, quoted exactly from the published rationale of a SEBI-registered rating agency (Crisil Ratings), linked below and in \"Company snapshots\". They change only when the agency publishes again. Listed-only sums, shares and medians stay listed-only.</li><li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li>Hindustan Zinc results for Jul–Sep 2026, 19 Oct 2026, and company results filings for Jul–Sep 2026 on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a></li><li>Office of the Economic Adviser, <a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">wholesale price index</a>, October 2026</li><li>MoSPI, <a class=\"kd-lk2\" href=\"https://www.mospi.gov.in\">consumer price index and index of industrial production</a>, October 2026</li><li>Ministry of Mines, <a class=\"kd-lk2\" href=\"https://mines.gov.in\">mineral royalty rules</a>, page read 11 Dec 2026 by the team's pack</li><li>Unlisted player: <a class=\"kd-lk2\" href=\"https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/CMRGreenTechnologiesLimited_August%2007_%202024_RR_350098.html\">Crisil Ratings on CMR Green Technologies, 7 Aug 2024</a></li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No regulator or industry body in FinLit's sources publishes the organised and unorganised shares of India's diversified metals and recycling markets, or an official count of all producers and recyclers, listed and unlisted.</li><li><b>Market size and growth</b>: FinLit's file holds no official figure for the size or growth of India's market in zinc, lead, silver or recycled metals; demand is read from company figures and official activity and price data until an official series is added.</li><li><b>Exports and imports</b>: FinLit's file holds no official export and import figures (Ministry of Commerce, by HS code) for zinc, lead, silver, copper or metal scrap yet; they wait for the trade data to be added to the fact builder.</li><li><b>Energy, labour and logistics</b>: FinLit's file does not split the companies' costs into materials, power, staff and freight, and holds no official power or freight price series for metals; it waits for the expense lines from filings (task #763).</li><li><b>Unit economics</b>: FinLit's file holds no tonnes sold, realisation per tonne or EBITDA per tonne from the companies' filings; they wait for the metals KPIs of task #763.</li><li><b>Working capital and cash conversion</b>: FinLit's fact file holds no cash-flow lines, receivable days or inventory days for these companies, so cash conversion cannot be shown; it waits for cash-flow data from filings.</li><li><b>Capital spending</b>: FinLit's fact file holds no cash-flow lines for these companies, so their spending on mines, smelters and recycling plants cannot be shown; it waits for cash-flow data from filings.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Government schemes</b>: FinLit's file holds no central scheme for zinc, lead, silver, copper or recycling from PIB, a ministry or the Budget, so no scheme is quoted.</li><li><b>Taxes and duties</b>: FinLit's file holds no official GST rate or customs duty on these metals or on scrap from the GST Council or CBIC yet, so no tax figure is quoted.</li><li><b>Currency and interest rates</b>: FinLit's file for this industry holds no RBI or FBIL rupee or interest-rate series and no company-wise export or foreign-debt share, so the companies' exposure to the rupee and to rates cannot be measured yet.</li><li><b>Sustainability and ESG disclosures</b>: FinLit's file holds none of the listed companies' business responsibility and sustainability reports (BRSR) yet; they come with the SEBI BRSR filings feed.</li><li><b>The industry's own measures</b>: FinLit's file holds no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos first), so production, sales volume, EBITDA per tonne and realisation per company wait for it.</li><li><b>Product split within the industry</b>: FinLit's file and the filings read for this report give no split of the industry's revenue or volume by metal (zinc, lead, silver, copper, aluminium) for the listed companies; it waits for segment figures from filings (task #763).</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet, so no per-company table of production, sales volume, EBITDA per tonne and realisation for five quarters can be shown; the fact file's kpis hold no rows for this industry.</li><li><b>Named mid-size companies</b>: The industry has only <span class=\"lv\" data-lv=\"a:companies:0\">5</span> listed companies, all of them profiled in Company snapshots, so there are no companies beyond the 15 largest to name.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1227
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The Diversified Metals industry holds companies that mine, smelt or recycle more than one metal"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from ore in the ground and scrap in the market"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "places all 5 companies in FinLit's data of 20 Dec 2026 in a single basic industry"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest companies hold"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "aluminium is 80 to 85% of its revenue and that it supplies molten aluminium and alloys to car makers"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jain Resource Recycling's revenue was lowest in Jul–Sep 2025"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "fell to ₹10,574 Cr in FY23 and ₹4,239 Cr in FY24"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "CMR Green Technologies runs 12 plants with capacity of over"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Wholesale prices rose 12.29% in October 2026, the latest official reading in the file"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "it takes the world price, it does not set it"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "A worked example: Vedanta, Jul–Sep 2026."
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Vedanta's yearly operating margin was 33.8% in FY22"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Its borrowings are 2.37 times its shareholders' equity"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "In Jul–Sep 2026 they earned revenue of ₹30,402 Cr"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Vedanta's operating margin rose in every quarter"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "net profit grew at 1 (Vedanta) and fell at 2"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "said in its results of 19 Oct 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "The table shows all 5 listed companies in FinLit's data of 20 Dec 2026 side by side"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "the four other companies, worth between"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so the recyclers gained share of the three companies' combined revenue"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The demerger of 1 May 2026 is the dated corporate action"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 56.0% on 30 Sep 2026"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "gives its group revenue as ₹5,869 Cr in FY23"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Vedanta's demerger, effective from 1 May 2026"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "In Jul–Sep 2026 Hindustan Zinc's revenue rose 77% to ₹15,093 Cr"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "P/E runs from"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "with a one-year price record, 2 rose and 2 fell over the year"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions held 14.1%, 3.65 points more"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "recycling is a larger part of how metal is made"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Jain Resource Recycling, at 2.1 times net debt to operating profit"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results are due by 14 Feb 2027"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "FinLit counts 5 listed companies in the Diversified Metals industry"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Scale shows in the unlisted CMR Green Technologies' 12 plants"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No regulator or industry body in FinLit's sources publishes the organised and unorganised shares of India's diversified metals and recycling markets, or an official count of all producers and recyclers, listed and unlisted."
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official figure for the size or growth of India's market in zinc, lead, silver or recycled metals; demand is read from company figures and official activity and price data until an official series is added."
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official export and import figures (Ministry of Commerce, by HS code) for zinc, lead, silver, copper or metal scrap yet; they wait for the trade data to be added to the fact builder."
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's file does not split the companies' costs into materials, power, staff and freight, and holds no official power or freight price series for metals; it waits for the expense lines from filings (task #763)."
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no tonnes sold, realisation per tonne or EBITDA per tonne from the companies' filings; they wait for the metals KPIs of task #763."
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow lines, receivable days or inventory days for these companies, so cash conversion cannot be shown; it waits for cash-flow data from filings."
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit's fact file holds no cash-flow lines for these companies, so their spending on mines, smelters and recycling plants cannot be shown; it waits for cash-flow data from filings."
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no central scheme for zinc, lead, silver, copper or recycling from PIB, a ministry or the Budget, so no scheme is quoted."
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official GST rate or customs duty on these metals or on scrap from the GST Council or CBIC yet, so no tax figure is quoted."
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit's file for this industry holds no RBI or FBIL rupee or interest-rate series and no company-wise export or foreign-debt share, so the companies' exposure to the rupee and to rates cannot be measured yet."
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit's file holds none of the listed companies' business responsibility and sustainability reports (BRSR) yet; they come with the SEBI BRSR filings feed."
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos first), so production, sales volume, EBITDA per tonne and realisation per company wait for it."
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "FinLit's file and the filings read for this report give no split of the industry's revenue or volume by metal (zinc, lead, silver, copper, aluminium) for the listed companies; it waits for segment figures from filings (task #763)."
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet, so no per-company table of production, sales volume, EBITDA per tonne and realisation for five quarters can be shown; the fact file's kpis hold no rows for this industry."
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The industry has only 5 listed companies, all of them profiled in Company snapshots, so there are no companies beyond the 15 largest to name."
+  }
+ }
+}
