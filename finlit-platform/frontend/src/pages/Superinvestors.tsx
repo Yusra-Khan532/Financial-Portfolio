@@ -204,10 +204,10 @@ function OneInvestor({ byName }: { byName: boolean }) {
   const notFound = q.error?.status === 404 || (!gold && !!list.data && !known);
   const names = useMemo(() => Object.fromEntries((tracked.data?.investors ?? []).map((i) => [i.key, i.name])), [tracked.data]);
   const f = useFollows();
+  if (kept.view) return kept.view;
   const desc = d && d.kind_of_page === "tracked"
     ? <>Named with 1% or more in <b>{d.companies}</b> listed {d.companies === 1 ? "company" : "companies"} under {d.groupedNames === 1 ? "one name" : `${d.groupedNames} names`}, worth <b>{crore(d.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</>
     : (d ?? brief) ? <>Named with 1% or more in <b>{(d ?? brief)!.companies}</b> listed {(d ?? brief)!.companies === 1 ? "company" : "companies"}, worth <b>{crore((d ?? brief)!.valueCr)}</b> at today's prices. From the companies' own filings; information only, not investment advice.</> : undefined;
-  if (kept.view) return kept.view;
   return (
     <>
       <PageHeader wrap eyebrow={<span className="sx-eye"><Link to={BASE}>Superinvestor portfolios</Link>{gold && d?.kind_of_page === "tracked" && <FollowButton k={d.key} name={d.name} f={f} />}</span>} plan="gold" title={name} links={[BASE, "/research"]} description={desc} />
