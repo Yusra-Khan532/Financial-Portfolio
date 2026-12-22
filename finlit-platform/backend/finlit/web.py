@@ -12,6 +12,8 @@ import json
 import logging
 import mimetypes
 import time
+import zlib
+from collections import OrderedDict
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Dict, Optional
@@ -42,6 +44,13 @@ log = logging.getLogger("finlit.web")
 # it was; the crawler visit counter (crawlers.py, Console > Monitoring) counts these answers in its 5xx column.
 BUSY_PAUSE_S = 1.0
 BUSY_RETRY_AFTER_S = 120
+GOOD_COPIES = 400           # task #917: public pages kept packed (about 5 KB each, so some 2 MB a process) for the moments a lookup fails
+GOOD_COPY_S = 86400.0       # a copy older than a day is not served: every figure in it carries its own date, but it should not grow old
+
+
+def _one_line(p: str) -> str:
+    return p.replace("\r", " ").replace("\n", " ")[:200]
+
 
 SITE_HEADERS = {
     "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
@@ -202,8 +211,8 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         if head == "ipo/year":                  # task #921: a year of IPOs, from the copy of the records the IPO pages read
             from . import ipoyears
             years = await ipoyears.held(app)
-            if years is None:
-                return None
+            if years is None:                   # the records could not be read (ipoapi has logged why): a failed lookup, not an empty year
+                raise LookupError("the IPO records are not at hand")
             return seo.render_ipo_year(base, value, years) if value in years else seo.not_found(base)
         if head == "ipo":
             from . import ipoapi
@@ -257,7 +266,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 resp = await siteproxy._client(app, site).get("/api/content", timeout=8.0)
                 posts = resp.json() if resp.status_code == 200 else None
                 if not isinstance(posts, list):
-                    return None                 # the site backend is unwell: the plain app, never a wrong 404
+                    raise LookupError("the site backend did not answer with its posts")      # a failed lookup, never a wrong 404
                 seo.remember("cms:list", posts)  # type: ignore[arg-type]
             post = next((x for x in posts if isinstance(x, dict) and x.get("slug") == value), None)  # type: ignore[union-attr]
             return seo.render_cms_post(base, value, post) if post else seo.not_found(base)
@@ -294,7 +303,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             got = await datastory.figures(request.app.state.store, story) if story else None
             if story is None:
                 return seo.not_found(base)
-            return seo.render_data_story(base, story, *got) if got else None    # no stored figures yet: the plain app, which says so
+            return seo.render_data_story(base, story, *got) if got else seo.render_story_waiting(base, story)    # no stored figures yet: its name, and that
         if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
             from .learn.site import seo_page
             return await seo_page(request, base, p)
@@ -305,11 +314,33 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         from . import glossary_examples   # task #786: a ratio term's worked example on two listed companies' stored figures (None: no example)
         return seo.render_term(base, tid, await glossary_examples.for_term(request.app, tid) if tid in seo.TERMS else None) or seo.not_found(base)
 
+    good: "OrderedDict[str, tuple]" = OrderedDict()        # task #917: address -> (when, the public page's head and body, packed), newest last
+
+    def keep(key: str, r: seo.Rendered) -> None:
+        good[key] = (time.monotonic(), r.title, zlib.compress(json.dumps([r.head, r.body]).encode(), 1))
+        good.move_to_end(key)
+        while len(good) > GOOD_COPIES:
+            good.popitem(last=False)
+
+    def failed(request: Request, base: str, p: str, bot: Optional[str], why: str) -> Optional[seo.Rendered]:
+        """What a lookup that failed is answered with: the last good copy, else (for a crawler) "come back later". One log line either way."""
+        at, title, packed = good.get(f"{base}/{p}", (float("-inf"), "", b""))
+        if time.monotonic() - at < GOOD_COPY_S:
+            log.warning("seo lookup failed (%s) for %s; the last good copy is served, %d minutes old", why, _one_line(p), (time.monotonic() - at) // 60, exc_info=True)
+            head, body = json.loads(zlib.decompress(packed))
+            return seo.Rendered(200, head, body, "index", title)
+        log.warning("seo lookup failed (%s) for %s; no copy is kept, %s", why, _one_line(p), "the crawler is asked to come back (503)" if bot else "the app draws the page", exc_info=True)
+        if bot:
+            request.state.seo_busy = True
+        return None
+
     async def rendered(request: Request, path: str) -> Optional[seo.Rendered]:
         """This address's head and content; the 404 version for an address that does not exist; None when a lookup failed (the plain shell is served).
         Task #708: a crawler's lookup that ends with the database or Redis busy (store.TRANSIENT_DB_ERRORS: the pool's 5 s wait for a connection, a
         dropped connection) is tried once more after BUSY_PAUSE_S; when that fails too, request.state.seo_busy is set and page() asks the crawler to
-        come back (503). A visitor is never kept waiting for a second try: the plain shell draws the page itself."""
+        come back (503). A visitor is never kept waiting for a second try: the plain shell draws the page itself.
+        Task #917: any lookup that truly fails (an error, a time-out, a busy database) is answered from the last good copy when one is kept, and only
+        then with that 503. Data that is simply not there yet is no failure: the page answers 200 with its name and what is known."""
         base, p = base_of(request), seo.clean(path)
         known = seo.is_known(p)
         if known is False:
@@ -320,23 +351,19 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             for attempt in range(1, tries + 1):
                 try:
                     found = await lookup(request, base, p)
-                    if found is None and bot:       # task #917: the data is not at hand just now: a crawler comes back, it is never given an empty page
-                        request.state.seo_busy = True
+                    if found is None:               # task #917: nothing is loaded that could say whether it exists: no failure, no 404, and not for search
+                        return seo._held(base, p)
+                    if found.status == 200 and found.robots == "index":
+                        keep(f"{base}/{p}", found)
                     return found
                 except TRANSIENT_DB_ERRORS:
                     if attempt < tries:
                         log.info("seo lookup busy for %s; trying once more", p)
                         await asyncio.sleep(BUSY_PAUSE_S)
                         continue
-                    log.warning("seo lookup failed for %s (busy)", p, exc_info=True)
-                    if bot:
-                        request.state.seo_busy = True
-                    return None
+                    return failed(request, base, p, bot, "busy")
                 except Exception:
-                    log.warning("seo lookup failed for %s", p, exc_info=True)
-                    if bot:                         # task #917: a failed lookup says "come back", whatever failed
-                        request.state.seo_busy = True
-                    return None
+                    return failed(request, base, p, bot, "error")
         if p in seo.PUBLIC:
             from . import seo_lists
             return seo.render_static(base, p, await seo_lists.of(request.app, p))     # task #921: a hub's own list, linked

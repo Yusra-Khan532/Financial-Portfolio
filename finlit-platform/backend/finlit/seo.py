@@ -1518,6 +1518,14 @@ def _story_table(head: Tuple[str, ...], rows: List[Tuple[str, ...]]) -> str:
             + "".join("<tr>" + "".join(f"<td>{_e(c)}</td>" for c in r) + "</tr>" for r in rows) + "</tbody></table>")
 
 
+def render_story_waiting(base: str, story: Any) -> Rendered:
+    """A data story whose figures have not been read yet (task #917): the page exists, so it answers 200 with its name, its question and that."""
+    title = f"{story.seo_title} | {BRAND}"
+    ld = [_crumbs(base, [("Research", "/research"), ("Data stories", "/" + DATA_STORIES), (story.title, "/" + story.path)])]
+    paras = [story.dek, "The figures of this story have not been read yet. FinLit reads them once from its stored filings and dates them here."]
+    return Rendered(200, _head(base, story.path, title, story.description, True, ld, "article"), _body(story.title, paras, NAV[:5], story.path), "index", title)
+
+
 def render_data_story(base: str, story: Any, fig: Dict[str, Any], read_on: date) -> Rendered:
     """/research/data/<slug>: a monthly data story (finlit/datastory.py) with its own head, Article data (the author is the organisation), the
     answer-first figures, the sector and size tables, the method, the sources, the CSV and the disclaimer; the same words the page shows."""
