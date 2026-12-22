@@ -269,6 +269,13 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 | What the website loads at start | pandas, scipy (#1730), the AI libraries and numpy (#1733) on first use only: 278 MB to 134 MB at start, measured locally | the code | revert the PRs |
 | The website's own memory | every host sample now carries it (`webRssMb`, `webSwapMb`, `webCgMb`, `webCgSwapMb`, `webAnonMb`, `pyBlocksK`, `webUpMin`) and, hourly, its 12 biggest in-memory holders by code name (`/api/jobs/status` "webMemory", Redis `hostwatch:holders`, 48 snapshots, a few KB), to find what grows (finlit/webmem.py) | Redis (a cache) | revert the PR; `DEL hostwatch:holders` |
 
+**21 Dec 2026, where the website's memory lives** (the owner's readings at 22:12 UTC: the website 434.5 of its 500 MiB in RAM plus about 400 MB in swap, so about 800 MB in all; compressed swap `zram0` 874 MB of pages in 271 MB of RAM, 892 of 953 MB full; the swap file 516 MB used. The hourly holders name under 100 MB of it. Read-only figures, nothing removed or moved):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| The hourly snapshot of the website's memory (Redis `hostwatch:holders`, 48 kept, shown in `/api/jobs/status` "webMemory") | each snapshot also carries `smaps` (the process's memory by kind: heap, anonymous, mapped files, stack, swap; the biggest anonymous mappings' sizes) and `pymalloc` (Python's small-object pools: arenas and bytes in use), numbers only; a few hundred bytes more per snapshot | Redis (a cache) | revert the PR; `DEL hostwatch:holders` |
+| Console: `GET /api/admin/memory` and `POST /api/admin/memory/trace?seconds=` (administrators with their authenticator code only) | the same split plus the biggest mapped files by base name, and an on-demand tracemalloc window (10 to 300 s, one at a time, written to the audit log) naming the code lines that allocated in it; kept only in the website process until the next restart | the website process | revert the PR |
+
 **21 Dec 2026, memory headroom (PR #2028)** (MemAvailable 259 MB at 13:45 UTC, the owner's `free -m`; the jobs gate keeps 250 MB, so results (190 MB) could not start. `/api/jobs/status` at 13:38 UTC: MemAvailable 208 MB, swap 1224 MB used, swap-in 79.5 pages/s, the website 277 MB in RAM plus 247 MB in swap. Nothing removed or moved; no data touched):
 
 | What | Done | Where it is now | Undo |
