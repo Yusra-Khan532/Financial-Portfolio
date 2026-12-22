@@ -169,7 +169,7 @@ def test_supplement_merges_the_kept_quarters_into_a_bundle_and_never_raises():
     asyncio.run(RS.keep(c, "LT", "l1", None, [_r(date(2026, 9, 30), {"revenueFromOperations": 5.0})], []))
     bundle = {"statement": "consolidated", "pl_quarterly": {"financials": [{"period_end": 20260630, "revenueFromOperations": 4.0}]},
               "errors": {}}
-    asyncio.run(RS.supplement(_Store(c), "LT", bundle))
+    asyncio.run(RS.supplement(_Store(c), "LT", bundle, today=date(2026, 12, 22)))
     assert [r["period_end"] for r in bundle["pl_quarterly"]["financials"]] == [20260630, 20260930]
     assert bundle["_filing"] == {"filled": ["2026-09-30"], "changed": []}
     broken = {"statement": "consolidated", "pl_quarterly": {"financials": []}}
@@ -181,7 +181,7 @@ def test_a_bundle_whose_provider_sent_no_quarters_gets_the_filings():
     c = _Conn()
     asyncio.run(RS.keep(c, "LT", "l1", None, [_r(date(2026, 9, 30), {"revenueFromOperations": 5.0})], []))
     bundle = {"statement": "consolidated", "errors": {"pl_quarterly": "404"}}
-    asyncio.run(RS.supplement(_Store(c), "LT", bundle))
+    asyncio.run(RS.supplement(_Store(c), "LT", bundle, today=date(2026, 12, 22)))
     assert bundle["pl_quarterly"]["financials"][0]["period_end"] == 20260930 and "pl_quarterly" not in bundle["errors"]
 
 
@@ -270,3 +270,23 @@ def test_a_quarter_the_store_shows_blank_as_a_copy_is_replaced_whole_by_the_fili
     out, done = RS.merge([copy], [sep])
     assert out[0] == dict(sep["row"], period_end=20260930) and "costOfMaterialsConsumed" not in out[0]
     assert done["changed"] == ["2026-09-30: the whole quarter (the copy replaced)"]
+
+
+def test_after_the_provider_ends_its_quarters_are_marked_with_the_date_the_copy_stops():
+    provider = [{"period_end": 20260630}, {"period_end": 20260930}, {"period_end": 20260331}]
+    done = {"filled": ["2026-12-31"], "changed": ["2026-09-30: the whole quarter (the copy replaced)", "2026-06-30: revenueFromOperations"]}
+    assert RS.provider_mark(provider, done, date(2026, 12, 26)) == {}                       # the feed still runs that day
+    mark = RS.provider_mark(provider, done, date(2026, 12, 27))
+    assert mark == {"providerAsOf": "2026-12-26", "providerNote": "provider figures as of 26 Dec 2026",
+                    "providerQuarters": ["2026-03-31", "2026-06-30"]}                        # a partly overridden quarter is still the provider's
+
+
+def test_a_company_with_no_filing_quarter_is_still_marked_after_the_end():
+    c = _Conn()
+    bundle = {"statement": "consolidated", "pl_quarterly": {"financials": [{"period_end": 20260930, "revenueFromOperations": 4.0}]}}
+    asyncio.run(RS.supplement(_Store(c), "ITC", bundle, today=date(2027, 1, 5)))
+    assert bundle["_filing"]["providerQuarters"] == ["2026-09-30"] and bundle["_filing"]["providerNote"] == "provider figures as of 26 Dec 2026"
+    assert bundle["pl_quarterly"]["financials"] == [{"period_end": 20260930, "revenueFromOperations": 4.0}]
+    early = {"statement": "consolidated", "pl_quarterly": {"financials": [{"period_end": 20260930}]}}
+    asyncio.run(RS.supplement(_Store(c), "ITC", early, today=date(2026, 12, 22)))
+    assert "_filing" not in early

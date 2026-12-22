@@ -16,7 +16,7 @@ import json
 import logging
 import resource
 import time
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import pl as PL
@@ -117,23 +117,46 @@ async def rows_for(conn: Any, symbol: str, basis: str) -> List[Dict[str, Any]]:
              "overrides": list(r["overrides"] or [])} for r in got]
 
 
-async def supplement(store: Any, symbol: str, bundle: Dict[str, Any]) -> None:
-    """At a report build: the company's filing quarters merged into the bundle's quarterly profit and loss (never raises)."""
+IST = timezone(timedelta(hours=5, minutes=30))
+PROVIDER_ENDED = date(2026, 12, 26)        # FinEdge's last day (task #923): after it, a quarter not read from a filing is the provider's copy as of then
+PROVIDER_NOTE = "provider figures as of 26 Dec 2026"
+
+
+def provider_mark(provider_rows: Sequence[Dict[str, Any]], done: Dict[str, Any], today: date) -> Dict[str, Any]:
+    """The honest label for the quarters still from the provider once its feed has ended (the coordinator's floor, 22 Dec 2026): every quarter
+    of the provider's copy a filing did not fill or replace whole, named with the date the copy stops. Before the end: nothing. Pure."""
+    if today <= PROVIDER_ENDED:
+        return {}
+    from_filing = {e for e in done.get("filled") or []} | {c.split(":")[0] for c in done.get("changed") or [] if "whole quarter" in c}
+    ends = sorted({_iso(r.get("period_end")) for r in provider_rows if r.get("period_end") is not None} - from_filing - {""})
+    return {"providerAsOf": PROVIDER_ENDED.isoformat(), "providerNote": PROVIDER_NOTE, "providerQuarters": ends} if ends else {}
+
+
+def _iso(v: Any) -> str:
+    t = str(v or "").replace("-", "")[:8]
+    return f"{t[:4]}-{t[4:6]}-{t[6:8]}" if len(t) == 8 and t.isdigit() else ""
+
+
+async def supplement(store: Any, symbol: str, bundle: Dict[str, Any], today: Optional[date] = None) -> None:
+    """At a report build: the company's filing quarters merged into the bundle's quarterly profit and loss, and the quarters still from the
+    provider marked once its feed has ended (never raises)."""
     try:
+        today = today or datetime.now(IST).date()
         basis = bundle.get("statement") or "consolidated"
-        async with store.pool.acquire() as conn:
-            frows = await rows_for(conn, symbol, basis)
-        if not frows:
-            return
         part = bundle.get(STATEMENT)
         provider = list(part.get("financials") or []) if isinstance(part, dict) else []
-        merged, done = merge(provider, frows)
+        async with store.pool.acquire() as conn:
+            frows = await rows_for(conn, symbol, basis)
+        merged, done = merge(provider, frows) if frows else (provider, {"filled": [], "changed": []})
+        mark = provider_mark(provider, done, today)
+        if mark:
+            bundle["_filing"] = dict(done, **mark)
         if not done["filled"] and not done["changed"]:
             return
         bundle[STATEMENT] = dict(part or {}, financials=merged) if isinstance(part, dict) else {"financials": merged}
         if (bundle.get("errors") or {}).get(STATEMENT):
             bundle["errors"] = {k: v for k, v in bundle["errors"].items() if k != STATEMENT}
-        bundle["_filing"] = done
+        bundle["_filing"] = dict(done, **mark)
     except Exception:
         log.exception("filing quarters not merged for %s", symbol)
 
