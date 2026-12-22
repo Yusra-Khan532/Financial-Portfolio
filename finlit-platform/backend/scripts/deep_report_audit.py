@@ -805,7 +805,8 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
                                     handled, what = bool(_SF_NEG.search(x)), "a negative-equity D/E must say negative equity"
                             elif kind == "copy":
                                 hit = val in x
-                                handled, what = bool(_SF_COPY.search(x)), f"{val} copies an earlier period: name the copy"
+                                held_none = re.search(r"\b(?:holds?|has|have)\s+no\s+" + re.escape(val) + r"\s+(?:result|results|figures?)\b", x, re.I)
+                                handled, what = bool(_SF_COPY.search(x) or held_none), f"{val} copies an earlier period: name the copy"   # or say FinLit holds no result for it (the builder blanks a copy)
                             elif kind == "unit":                 # the faulted year next to the company's name, not another company's year
                                 hit = bool(re.search(re.escape(key) + r"[^.;]{0,60}?\b" + val + r"\b|\b" + val + r"\b[^.;]{0,30}?" + re.escape(key), x, re.I))
                                 handled, what = bool(_SF_UNIT.search(x)), f"{val} carries a unit fault: name it"

@@ -125,3 +125,14 @@ def test_the_house_pe_written_as_a_bare_multiple_passes_but_not_beside_book():
     assert a.live_mark_faults(_doc(f"<p>Tata Steel trades at {_lv('TATASTEEL', 'pe_ttm', '24.1')}× and JSW Steel at "
                                    f"{_lv('JSWSTEEL', 'pe_ttm', '31.0')}×.</p>"), FACTS) == []
     assert a.live_mark_faults(_doc(f"<p>Tata Steel trades at {_lv('TATASTEEL', 'pe_ttm', '2.0')}× book.</p>"), FACTS)
+
+
+def test_a_copied_quarter_said_to_be_not_held_is_handled():
+    """A12b, 22 Dec 2026: the fact builder blanks a copied quarter, so a report that says FinLit holds no result for it, and leaves the
+    company out of the sums, has named the copy; a sentence about another period still needs the note."""
+    lists = dict(LISTS, ttm_de_vs_year=[], exact_copies=[["TATASTEEL", "quarterly pl", "Jun 2026", "Jun 2024"]])
+    a = _audit()
+    ok = "Tata Steel is left out of the sums: FinLit holds no Apr–Jun 2026 result for it."
+    assert not a.stored_faults(_doc(f"<p>{ok}</p>"), FACTS, lists)
+    assert a.stored_faults(_doc("<p>Tata Steel's Apr–Jun 2026 revenue was its highest.</p>"), FACTS, lists)
+    assert a.stored_faults(_doc("<p>FinLit holds no Jan–Mar 2026 result for Tata Steel, and its Apr–Jun 2026 revenue rose.</p>"), FACTS, lists)
