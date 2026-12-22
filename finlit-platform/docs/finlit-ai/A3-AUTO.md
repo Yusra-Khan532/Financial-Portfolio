@@ -133,10 +133,13 @@ conversion, net debt, receivable and inventory days). The KPI registry's per-com
 already in `kpis`. The audit accepts any number in the fact file, so a figure from these fields passes as a results figure does and a figure
 in no field still fails (`tests/test_a3auto_862_statements.py`). Existing files take the block with `--refresh statements`, which keeps
 every other figure, price and date. Guards (A3-odd's dry run, 21 Dec 2026), each withheld figure blank with its reason in `withheld`:
-the capex plausibility rule (A3-odd's, adopted 22 Dec 2026 for the builder and every writer): capex larger than the year-end fixed assets
-plus capital work in progress or than revenue, or 0 (under 1% of the investing outflow) while that outflow is over 1% of revenue; measured
-on all 3,088 stored companies it withholds 1,589 of 12,957 capex rows (12.3%), every known fault (Hero, Mphasis, Berger FY26, SUMICHEM
-every year, ZF CV FY22/FY24, OIL FY26, Sona FY22) and keeps Reliance, IOC, Cummins and UltraTech FY22; a year ending in another month than the company's usual one is a changed period
+the capex plausibility rule (A3-odd's, adopted 22 Dec 2026 for the builder and every writer, refined the same day): with both fixed assets
+and capital work in progress stored, capex larger than their sum by ₹10 Cr or more; where either is not stored (557 of the first 995
+overshoots had no CWIP row: plants under construction), capex larger than revenue; and capex of 0 (under 1% of the investing outflow) while
+that outflow is over 1% of revenue. Capex above revenue is no general test (renewable builders). On all 3,046 stored companies it withholds
+964 of 12,957 capex rows (7.4%: 299 assets, 174 revenue fallback, 491 nil), every known fault (Hero, Mphasis, Berger FY26, SUMICHEM every
+year, ZF CV FY22/FY24, OIL FY26, Sona FY22, Star Health) and keeps Reliance, IOC, Cummins, UltraTech FY22, Adani Green, NTPC Green, Acme,
+SJVN, KPI Green and GIPCL; a year ending in another month than the company's usual one is a changed period
 (`periods`) whose revenue ratios are withheld (Siemens, Ambuja FY22); net debt is against cash only (`net_debt_cash_only`) and a missing
 borrowings row is not stated, never zero (Infosys). About 2 KB per company (measured on three); the builder runs on the writers' machines and the runner,
 never on the server.
