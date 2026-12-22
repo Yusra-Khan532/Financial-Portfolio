@@ -87,7 +87,7 @@ describe("the site's Docker build", () => {
   });
 });
 
-describe("the FinLit logo in the extension (the 6 Dec 2026 pack, task #677: never stretched, recoloured or put on a box)", () => {
+describe("the FinLit logo in the extension (the site's own logo files, task #677: never stretched, recoloured or put on a box)", () => {
   const file = async (f: string) => {
     const { readFileSync } = await import("node:fs"); const { fileURLToPath } = await import("node:url");
     return readFileSync(fileURLToPath(new URL(`../../extension/${f}`, import.meta.url)));
@@ -115,7 +115,10 @@ describe("the FinLit logo in the extension (the 6 Dec 2026 pack, task #677: neve
     expect(content).toContain(`light: "${b64(await brand("finlit-lockup-light.svg"))}"`);
     expect(content).toContain(`dark: "${b64(await brand("finlit-lockup-dark.svg"))}"`);
     expect(content).toContain(`mark: "${b64(await brand("finlit-mark-light.svg"))}"`);
-    expect(content).toContain("const RATIO = { lockup: 3.3025, mark: 1.1798 };");          // 1212 x 367 and 433 x 367: drawn at the pack's own proportions
+    // drawn at the proportions of the site's own logo files, read from each file's viewBox, so a new logo cannot leave a stale number here
+    const ratio = async (f: string) => { const [, , w, h] = /viewBox="([^"]+)"/.exec((await brand(f)).toString("utf8"))![1].trim().split(/\s+/).map(Number); return +(w / h).toFixed(4); };
+    expect(content).toContain(`const RATIO = { lockup: ${await ratio("finlit-lockup-light.svg")}, mark: ${await ratio("finlit-mark-light.svg")} };`);
+    expect(await ratio("finlit-lockup-dark.svg")).toBe(await ratio("finlit-lockup-light.svg"));
     expect(content).toMatch(/i\.style\.width = `\$\{\(height \* RATIO\[kind\]\)\.toFixed\(2\)\}px`/);
     expect(content).toContain('s.textContent = "FinLit Ventures"');   // a page that refuses the pictures gets the name in words
     expect(content).toMatch(/bubble\.appendChild\(logo\(20, "mark"\)\)/);
