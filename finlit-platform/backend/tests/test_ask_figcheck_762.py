@@ -94,9 +94,9 @@ def test_random_figures_are_not_found_by_chance_in_a_large_read():
              for i in range(8)]
     ans = "Lead 12.5% here.\n" + "\n".join(f"- Point {rnd.random() * 1000:.1f} Cr and {rnd.random() * 50:.1f}%" for _ in range(20))
     figcheck.check(ans, reads)
-    started = time.monotonic()
+    started = time.thread_time()        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
     r = figcheck.check(ans, reads)
-    assert r["figures"] == 41 and r["found"] <= 1 and time.monotonic() - started < 0.5
+    assert r["figures"] == 41 and r["found"] <= 1 and time.thread_time() - started < 0.5
 
 
 def test_no_reads_nothing_found_and_a_large_read_is_bounded():
@@ -180,9 +180,9 @@ def test_the_items_listed_are_bounded_but_all_are_counted():
 
 def test_the_check_is_quick_on_a_large_read():
     reads = [("get_financials", {"symbol": "TCS"}, json.dumps({"rows": [[i * 1.37, i * 2.11, i / 7] for i in range(8000)]}))]
-    started = time.monotonic()
+    started = time.thread_time()        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
     r = figcheck.check(ANSWER * 5, reads)
-    assert r["figures"] == 30 and time.monotonic() - started < 2.0
+    assert r["figures"] == 30 and time.thread_time() - started < 2.0
 
 
 # ------------------------------------------------------------------------------------------------------------------ whole answers
