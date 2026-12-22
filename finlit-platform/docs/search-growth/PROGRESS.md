@@ -45,6 +45,11 @@
     - The two left, `/superinvestors/zz-nobody` and `/superinvestors/name/zz-nobody`, answered 200 (the plain app): the process that answered had not opened Superinvestors since its start, so it held no list.
     - **Follow-up (task #662, second pull request):** such a page now reads the list's stored copy in Redis (`superinvestors.held`: once, then kept; never a build). Only with no copy at all is the plain app served.
     - The audit asked `/sectors/it`, which is not a sector's address (`/sectors/information-technology` is); it now asks the real one.
+  - **One address per page, 22 Dec 2026 (task #917, first pull request; from the read-only survey under #915):**
+    - The canonical address the server sends now stays on the first load. `frontend/src/lib/title.ts` used to rewrite it from the address bar, so `/stocks/tcs` was served with `/stocks/TCS` and read `/stocks/tcs` once drawn (confirmed in a browser on the live site, 22 Dec). After an in-app navigation it is the new page's one address.
+    - Every answer under `/api/` carries `X-Robots-Tag: noindex` (`security.py`, one place; a route's own header is kept; pictures are left out). robots.txt stays open: Google fetches `/api` to draw pages, and has to fetch an answer to read the header.
+    - The four blog PDFs name their article as canonical in a `Link` header; `/index.html` answers 301 to `/`.
+    - Later, after #2116 and #2117 are live: 301s for lowercase, trailing-slash and double-slash addresses, and a 503 with `Retry-After` to crawlers when a lookup fails. Fund plan pages wait for example addresses from Search Console.
 - [ ] **S3 (workspace task #663). Company pages for every company** (the biggest lever).
   - Today only 15–22% of company pages (6 and 9 of 40 in two random samples) carry the facts block, because the crawler text needs a stored report and most companies have none until someone opens them.
   - Build the facts for every company: either from the stored tables the report itself is made from, or with a light supervisor job that prepares the stored summary for every company (read `docs/JOBS.md` first; jobs never stop).

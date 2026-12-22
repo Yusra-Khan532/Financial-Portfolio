@@ -267,6 +267,7 @@ KEEP_QUERY: Dict[str, str] = {
     "discover/themes": "/discover",
     # task #665 part 5 (search plan Phase 2): the DCF calculator's address says what it is; /dcf, its links and its ?sym= copies open /dcf-calculator
     "dcf": "/dcf-calculator",
+    "index.html": "/",        # the app's shell by its file name: the home page without its head, so a copy with no canonical (task #915's survey)
 }
 
 
