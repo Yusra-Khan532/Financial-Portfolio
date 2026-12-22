@@ -16,9 +16,12 @@ from test_integration import ingested, store  # noqa: F401,F811
 async def test_with_no_key_quota_says_finlit_answers_in_local_mode(app, anon):  # noqa: F811
     app.state.settings = dataclasses.replace(app.state.settings, anthropic_api_key="", openai_api_key="", perplexity_api_key="")
     assert (await anon.get("/api/ask/quota")).json() == {"enabled": False, "signedIn": False}      # a visitor's reply is unchanged
-    m = await signed_in(app, "pr0-gold@example.com", plan="gold")
-    q = (await m.get("/api/ask/quota")).json()
-    assert q["answers"] is True and q["mode"] == "local" and q["enabled"] is False and q["limit"] > 0
+    for plan in ("gold", "platinum"):
+        m = await signed_in(app, f"pr0-{plan}@example.com", plan=plan)
+        q = (await m.get("/api/ask/quota")).json()
+        assert q["answers"] is True and q["mode"] == "local" and q["enabled"] is False and q["signedIn"] is True
+        # the plan's own monthly allowance (one source: quota.allowance; B3's #2121 sets 500 and 1,000), shown in local mode too
+        assert q["limit"] > 0 and q["left"] == q["limit"] - q["used"], (plan, q)
 
 
 @pg
