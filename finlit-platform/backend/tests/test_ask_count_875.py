@@ -263,7 +263,9 @@ async def test_a_used_up_month_still_gets_the_card_with_the_renew_note_uncounted
 @pg
 async def test_without_a_key_the_data_answer_is_counted_on_a_plan_with_questions_and_the_links_only_one_is_not(app, ingested):  # noqa: F811
     g = await signed_in(app, "data875-gold@example.com", plan="gold")
-    r, ev = await ask(g, "What are TCS's revenue and profit?")       # no engine key: FinLit's own data answers, with TCS's figures
+    # no engine key: FinLit's own data answers, with Reliance's figures (the one company the test data holds; OWN-AI's on-topic guard,
+    # 22 Dec 2026: asked about TCS, which it does not hold, the reply is the honest "not held" with TCS's page, rightly never counted)
+    r, ev = await ask(g, "What are Reliance's revenue and profit?")
     done = ev[-1][1]
     assert r.status_code == 200 and done["engine"] == "finlit-data" and done["fallback"] == "data" and done["reason"] == "no_key"
     assert done["counted"] is True and await _used(g) == (1, 499)

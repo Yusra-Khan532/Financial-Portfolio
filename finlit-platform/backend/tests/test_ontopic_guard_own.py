@@ -9,13 +9,18 @@ from finlit.ask import ladder
 from test_ask_771 import CARD
 
 
-def _learn(*items):
+def _learn(*items, heading="Key highlights"):
     return ("search_documents", {"query": "q"}, json.dumps({"tool": "search_documents", "data": {"learn": [
-        {"text": t, "cite": f"FinLit Learn: {doc} › Key highlights · 22 Dec 2026", "link": link} for t, doc, link in items]}}))
+        {"text": t, "doc": doc, "heading": heading, "cite": f"FinLit Learn: {doc} › {heading} · 22 Dec 2026", "link": link}
+        for t, doc, link in items]}}))
 
 
-AIRLINES = _learn(("Two further things make airline accounts unusual. Fuel is one of the largest costs and its price is set monthly by the oil "
-                   "companies.", "Airlines", "/learn/sectors/services/airlines"))
+# Off the question's subject, though its heading carries the question's words, so the relevance gate (#2164, the question's words anywhere in a
+# piece) keeps it: what is left for this guard after that gate (an airline note for a rupee question, measured on the bank).
+_FUEL = ("Two further things make airline accounts unusual. Fuel is one of the largest costs and its price is set monthly by the oil companies.",
+         "Airlines", "/learn/sectors/services/airlines")
+AIRLINES = _learn(_FUEL, heading="Rupee costs this month")
+AIRLINES_PLEDGE = _learn(_FUEL, heading="Nifty 500 companies: promoter holdings in the latest quarter")
 RUPEE = _learn(("The rupee weakened to ₹92.70 a dollar on 11 Dec 2026 as foreign investors sold Indian shares.", "Rupee and forex reserves",
                 "/learn/economy/rupee-and-forex-reserves"))
 OFF = "Why has the rupee weakened this month?"
@@ -51,7 +56,7 @@ async def test_cards_are_never_held_back(monkeypatch):
 
 
 async def test_what_finlit_holds_nothing_on_is_still_said():
-    got = await ladder.no_model(None, "Which Nifty 500 companies saw promoter pledging rise in the latest quarter?", reads=[AIRLINES],
+    got = await ladder.no_model(None, "Which Nifty 500 companies saw promoter pledging rise in the latest quarter?", reads=[AIRLINES_PLEDGE],
                                 read_more=False, intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "have" and "offTopic" in got
     first = got["text"].splitlines()[0]
@@ -101,3 +106,4 @@ async def test_today_counts_hold_no_question_text():
     (key, fields), = r.h.items()
     assert key.startswith("ask:ontopic:") and fields == {"tested": 2, "hidden": 1} and r.ttl[key] == ladder.KEEP_DAYS * 86400
     await ladder.count_topic(None, {"offTopic": 0.0})                               # no store: nothing, never raises
+
