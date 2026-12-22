@@ -63,7 +63,7 @@ async def test_a_process_with_an_older_pack_leaves_the_newer_docs_alone(store): 
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM flows_meta WHERE key = 'learn:pack'")
     again = await loader.sync(store.pool, force=True)          # the same pack (or no record) writes as before
-    assert again["docs"] == 394          # the pack's 383 pages and the 11 concept docs
+    assert again["docs"] == 395          # the pack's 383 pages and the 12 concept docs
     async with store.pool.acquire() as conn:
         assert await conn.fetchval("SELECT title FROM doc WHERE doc_id = 'C01'") == "Nifty 50"
         assert await conn.fetchval("SELECT body->>'pack' FROM flows_meta WHERE key = 'learn:pack'") == pack.version()
