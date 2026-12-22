@@ -31,3 +31,18 @@ async def test_bad_lists_are_refused(app):  # noqa: F811
     body = (await c.get("/api/batch/stocks/financials", params={"symbols": "RELIANCE"})).content
     assert json.loads(body)["items"]["RELIANCE"]["yearly"]
     await c.aclose()
+
+
+async def test_each_company_says_whether_the_site_counts_it_a_lender(app):  # noqa: F811
+    """22 Dec 2026 (for #899, the coordinator): A3-auto's fact builder fell back to NSE basic industries because the batch answer had no lender flag.
+    Beside the items, "lenders" gives the site's own test (the summary's iqInputs.lender) and whether the figures are restated on read after interest
+    (normalize/lender_basis); each item stays exactly what the single route serves."""
+    from finlit import jsonx
+    c = new_client(app)
+    store = app.state.store
+    summ = await store._section_stored("RELIANCE", "consolidated", "summary")
+    expected = bool((jsonx.loads(bytes(summ[0])).get("iqInputs") or {}).get("lender"))
+    r = (await c.get("/api/batch/stocks/financials", params={"symbols": "RELIANCE,NOSUCHCO1"})).json()
+    assert r["lenders"] == {"RELIANCE": {"lender": expected, "restated": False}}         # nothing stored: no entry, never a guess
+    assert r["items"]["RELIANCE"] == (await c.get("/api/stocks/RELIANCE/financials")).json()
+    await c.aclose()

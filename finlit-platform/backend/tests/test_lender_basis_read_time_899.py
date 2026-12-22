@@ -135,3 +135,22 @@ async def test_the_store_serves_a_stored_lender_restated_and_leaves_the_stored_r
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM snapshots WHERE symbol = $1", sym)
         await store.redis.delete(f"stock:{sym}:consolidated")
+
+
+def test_the_lender_flags_batch_readers_get_are_the_sites_own():
+    """22 Dec 2026: /api/batch/stocks/financials's "lenders" (Store.lender_flags): the summary's iqInputs.lender, and whether the figures are restated."""
+    import asyncio
+    from finlit import jsonx
+    from finlit.store import Store
+    summaries = {"OLD": _summary("SHRIRAMFIN"), "NEW": _summary("SHRIRAMFIN", op=1), "CO": _summary("SHRIRAMFIN", lender=False)}
+
+    class Fake:
+        async def _section_stored(self, symbol, statement, section):
+            s = summaries.get(symbol)
+            return (jsonx.dumps(s), f'"{symbol}"') if s and section == "summary" else None
+
+    f = Fake()
+    assert asyncio.run(Store.lender_flags(f, "OLD", "consolidated")) == (True, True)       # a lender built before #1845: restated on read
+    assert asyncio.run(Store.lender_flags(f, "NEW", "consolidated")) == (True, False)
+    assert asyncio.run(Store.lender_flags(f, "CO", "consolidated")) == (False, False)
+    assert asyncio.run(Store.lender_flags(f, "NONE", "consolidated")) == (None, False)     # no stored summary: no flag, never a guess
