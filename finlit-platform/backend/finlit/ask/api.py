@@ -1014,6 +1014,7 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             linked = shape.tool_names(linked, TOOL_TITLES)                     # task #867: a tool's title, never its internal name
             linked = shape.competitors(linked)                                 # task #867: never a competitor as a source
             linked = shape.one_sources(linked)                                 # task #867: one "Sources:" line, every source once
+            linked = shape.one_since(linked)                                   # task #867: one "Since you last asked" line
             linked = shape.one_date_note(linked)                               # task #867: a repeated "date not given" is said on none
             linked = shape.no_stance_unmeasured(linked)                        # task #867: no stance when the measure could not be made
             linked = shape.sources_line(linked, result["tools"], TOOL_TITLES)  # task #867: FinLit's reads named when no source is
@@ -1240,7 +1241,7 @@ async def since_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, quest
         out: Dict[str, Any] = {"named": named, "page": page, "topic": topic, "prev": None}
         why = memory.since_miss_reason("question", body.history, body.fresh, topic)
         if why is None:
-            out["prev"], why = await memory.match(store.pool, ctx.user_id, topic)
+            out["prev"], why = await memory.match(store.pool, ctx.user_id, topic, question)
         await memory.count_since(store.redis, why, hit=out["prev"] is not None)
         return out
     except Exception:
