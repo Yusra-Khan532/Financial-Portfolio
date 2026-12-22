@@ -55,10 +55,24 @@ TIES: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (
 )
 NBFC = Format("NBFC", LINES, re.compile(_N + r"(?:revenue\s+from\s+operations|interest\s+income)", re.I), "pat",
               ("total_income", "total_expenses", "pbt", "pat"), ("exceptional", "earlier_tax"),
-              ("current_tax", "deferred_tax", "earlier_tax"), TIES, sums=(("tax", ("current_tax", "deferred_tax", "earlier_tax")),))
+              (), TIES, sums=(("tax", ("current_tax", "deferred_tax", "earlier_tax")),))
 
 
 def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """An NBFC results filing's profit and loss (Division III): (rows, checks), rows as kpireg/bank_pl.read gives them. Pure: tested."""
     rows, checks = read_format(pages, filed, NBFC)
     return rows, checks
+
+
+# FinEdge's Division III fields (the provider's NBFC rows)
+FIELDS = {"revenue_ops": "revenueFromOperations", "interest_income": "interestEarned", "fee_income": "feesAndCommissionIncome",
+          "other_income": "otherIncome", "total_income": "income", "finance_cost": "financeCosts", "impairment": "impairmentOnFinancialInstruments",
+          "employee_cost": "employeeBenefitExpense", "depreciation": "depreciationAndAmortisation", "total_expenses": "expenses",
+          "exceptional": "exceptionalItemsBeforeTax", "pbt": "profitBeforeTax", "current_tax": "currentTax", "deferred_tax": "deferredTax",
+          "tax": "taxExpense", "pat": "profitLossForPeriod"}
+
+
+def nbfc_tables(pages: Sequence[Any], filed: Optional[date] = None) -> List[Dict[str, Any]]:
+    """An NBFC's results filing in RESULTS-READER's table shape (resultsread/pl.py), FinEdge's Division III fields in rupees. Pure: tested."""
+    from .bank_pl import tables
+    return tables(pages, filed, NBFC, READER, FIELDS, "profitLossForPeriod")

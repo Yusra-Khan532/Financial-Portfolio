@@ -52,7 +52,7 @@ def test_the_division_iii_lines_are_read_and_tax_is_worked_out_from_its_printed_
     assert g[("tax", "Q2 FY27")]["derived"] is True and g[("tax", "Q2 FY27")]["quote"] == "current tax + deferred tax"
     assert g[("pat", "Q2 FY27")]["ties"] == ["pat = pbt - tax"] and g[("pat", "Q2 FY27")]["basis"] == "consolidated"
     assert {r["period"] for r in rows} == {"Q2 FY27", "Q1 FY27", "Q2 FY26", "FY26"}
-    assert not any(r["line"] in ("current_tax", "deferred_tax") for r in rows)          # read for the tie, not kept as lines
+    assert g[("current_tax", "Q2 FY27")]["value"] == 850 and g[("deferred_tax", "Q2 FY27")]["value"] == -40   # FinEdge stores the parts too
 
 
 def test_a_break_in_any_division_iii_tie_drops_that_quarter():
@@ -70,3 +70,13 @@ def test_a_printed_tax_total_is_checked_against_its_parts():
     g = _by(rows)
     assert checks == {} and g[("tax", "Q2 FY27")]["derived"] is False
     assert "tax = current + deferred + earlier" in g[("tax", "Q2 FY27")]["ties"]
+
+
+def test_the_tables_are_in_results_readers_shape_with_finedges_division_iii_fields_in_rupees():
+    t = N.nbfc_tables([HEAD + ROWS], FILED)
+    assert len(t) == 1 and t[0]["reader"] == "nbfc-pl-1" and t[0]["basis"] == "consolidated" and t[0]["counts"]["labelInferred"] == 0
+    q = next(c for c in t[0]["columns"] if c["periodEnd"] == "2026-09-30" and c["kind"] == "Q")
+    assert q["row"]["profitLossForPeriod"] == 2390 * 10_000_000 and q["row"]["impairmentOnFinancialInstruments"] == 1100 * 10_000_000
+    assert q["row"]["taxExpense"] == 810 * 10_000_000 and q["row"]["deferredTax"] == -40 * 10_000_000
+    assert "profitOrLossAttributableToOwners" not in q["row"]                         # consolidated: owners' share not read yet, never copied
+    assert q["ties"]["pat = pbt - tax"] is True

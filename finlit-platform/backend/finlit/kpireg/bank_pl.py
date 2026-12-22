@@ -100,7 +100,7 @@ class Format:
 
 
 BANK = Format("bank", LINES, re.compile(_N + r"interest\s+earned", re.I), "net_profit", ("interest_earned", "total_income", "pbt", "pat"),
-              BLANK_IS_ZERO, tuple(x for x in PARTS if x != "employee_cost"), TIES, (("nii", "interest_earned", "interest_expended"),))
+              BLANK_IS_ZERO, (), TIES, (("nii", "interest_earned", "interest_expended"),))   # every line kept: FinEdge stores the parts too
 
 
 def unit_of(text: str) -> Tuple[Optional[str], Optional[float]]:
@@ -304,3 +304,68 @@ def read_format(pages: Sequence[Any], filed: Optional[date], fmt: Format) -> Tup
                                 "value": round((a_ - b_) * factor, 4), "unit_printed": unit, "basis": basis, "page": got[plus][3],
                                 "quote": f"{plus.replace('_', ' ')} - {minus.replace('_', ' ')}", "ties": [], "derived": True})
     return out, checks
+
+
+# ---------------------------------------------------------------------------------------------------- RESULTS-READER's table shape (#2156)
+# Each reader's lines as FinEdge names them (the provider's bank and Division III rows), so the tables go through normalize/statements and its
+# guards unchanged, as RESULTS-READER's resultsread/pl.py tables do. A line with no FinEdge field (operating expenses, operating profit, the
+# profit from ordinary activities) is checked in the ties and listed under "lines", never put in the FinEdge row.
+BANK_FIELDS = {"interest_earned": "interestEarned", "ie_advances": "interestOrDiscountOnAdvancesOrBills", "ie_investments": "revenueOnInvestments",
+               "ie_rbi": "interestOnBalancesWithRBIAndOthers", "ie_others": "otherInterest", "other_income": "otherIncome", "total_income": "income",
+               "interest_expended": "interestExpended", "employee_cost": "employeesCost", "other_opex": "otherOperatingExpenses",
+               "total_expenditure": "expenditureExcludingProvisions", "provisions": "provisionsForLoanLoss", "exceptional": "exceptionalItems",
+               "pbt": "profitLossBeforeTax", "tax": "taxExpense", "extraordinary": "extraordinaryItems", "net_profit": "profitLossForThePeriod"}
+CRORE = 10_000_000
+
+
+def _kind(cols_end: date, first: date, annual: bool) -> str:
+    return "FY" if annual else "Q"
+
+
+def tables(pages: Sequence[Any], filed: Optional[date], fmt: Format, reader: str, fields: Dict[str, str],
+           owners_from: str) -> List[Dict[str, Any]]:
+    """The filing's tables in RESULTS-READER's shape (resultsread/pl.py: read): one per basis, {reader, basis, unit, faceValue, columns:
+    [{periodEnd, kind, ties, row, lines}], dropped, counts {kept, dropped, labelInferred}, notRead, page}. A row holds FinEdge's fields in
+    rupees; a standalone table's owners' profit is its profit for the period, as RESULTS-READER does. This reader names no row by its place,
+    so labelInferred is always 0. Pure: tested."""
+    rows, checks = read_format(pages, filed, fmt)
+    out: Dict[str, Dict[str, Any]] = {}
+    for r in rows:
+        tab = out.setdefault(r["basis"], {"reader": reader, "basis": r["basis"], "unit": r["unit_printed"], "faceValue": None, "columns": [],
+                                          "dropped": [], "counts": {"kept": 0, "dropped": 0, "labelInferred": 0}, "notRead": [], "page": r["page"]})
+        tab["page"] = min(tab["page"], r["page"])
+        col = next((c for c in tab["columns"] if c["periodEnd"] == r["period_end"].isoformat() and c["kind"] == ("FY" if r["period_kind"] == "year" else "Q")), None)
+        if col is None:
+            col = {"periodEnd": r["period_end"].isoformat(), "kind": "FY" if r["period_kind"] == "year" else "Q", "ties": {}, "row": {}, "lines": {}}
+            tab["columns"].append(col)
+        for t in r["ties"]:
+            col["ties"][t] = True
+        if r["derived"]:
+            col["lines"][r["line"]] = {"value": r["value"], "derived": True, "from": r["quote"]}
+            if r["line"] in dict(fmt.sums) and fields.get(r["line"]):   # a total summed from its printed parts (tax = current + deferred), as
+                col["row"][fields[r["line"]]] = round(r["value"] * CRORE, 2)   # RESULTS-READER fills taxExpense; never a difference (NII)
+                tab["counts"]["kept"] += 1
+            continue
+        fe = fields.get(r["line"])
+        if fe:
+            col["row"][fe] = round(r["value"] * CRORE, 2)
+            tab["counts"]["kept"] += 1
+        else:
+            col["lines"][r["line"]] = {"value": r["value"], "derived": False}
+    for tab in out.values():
+        for col in tab["columns"]:
+            if tab["basis"] == "standalone" and owners_from in col["row"]:
+                col["row"].setdefault("profitOrLossAttributableToOwners", col["row"][owners_from])
+        tab["columns"].sort(key=lambda c: (c["kind"] != "Q", c["periodEnd"]), reverse=False)
+    for why, n in checks.items():
+        basis = "consolidated" if "consolidated" in why else "standalone"
+        tab = out.get(basis)
+        if tab is not None:
+            tab["dropped"].append({"column": None, "field": None, "reason": why, "count": n})
+            tab["counts"]["dropped"] += n
+    return list(out.values())
+
+
+def bank_tables(pages: Sequence[Any], filed: Optional[date] = None) -> List[Dict[str, Any]]:
+    """A bank's results filing in RESULTS-READER's table shape. Pure: tested."""
+    return tables(pages, filed, BANK, READER, BANK_FIELDS, "profitLossForThePeriod")

@@ -126,3 +126,18 @@ def test_label_variants_rbi_abbreviated_and_the_parts_tie_when_all_are_printed()
     broken = v.replace("(d) Others 200.00 200.00", "(d) Others 900.00 200.00")
     rows, checks = P.read([broken], FILED)
     assert not any(r["period"] == "Q2 FY27" for r in rows) and checks == {"Q2 FY27 standalone: interest_earned = (a)+(b)+(c)+(d) does not tie": 1}
+
+
+def test_the_tables_are_in_results_readers_shape_with_finedges_bank_fields_in_rupees():
+    t = P.bank_tables([HEAD + ROWS], FILED)
+    assert len(t) == 1 and t[0]["reader"] == "bank-pl-1" and t[0]["unit"] == "crore" and t[0]["counts"] == {"kept": 17 * 4, "dropped": 0, "labelInferred": 0}   # 17 FinEdge fields x 4 columns
+    q = next(c for c in t[0]["columns"] if c["periodEnd"] == "2026-09-30" and c["kind"] == "Q")
+    cr = 10_000_000
+    assert q["row"]["interestEarned"] == 10000 * cr and q["row"]["expenditureExcludingProvisions"] == 8500 * cr
+    assert q["row"]["provisionsForLoanLoss"] == 600 * cr and q["row"]["profitLossForThePeriod"] == 1800 * cr
+    assert q["row"]["revenueOnInvestments"] == 2000 * cr and q["row"]["profitOrLossAttributableToOwners"] == 1800 * cr   # standalone: owners = all
+    assert q["lines"]["nii"]["value"] == 4000.0 and q["lines"]["nii"]["derived"] is True and "operatingProfit" not in q["row"]   # derived, never in the FinEdge row
+    assert {c["kind"] for c in t[0]["columns"]} == {"Q", "FY"}
+    bad = (HEAD + ROWS).replace("11. Tax expense 600.00", "11. Tax expense 700.00")
+    t = P.bank_tables([bad], FILED)
+    assert t[0]["counts"]["dropped"] == 1 and "pat = pbt - tax" in t[0]["dropped"][0]["reason"]
