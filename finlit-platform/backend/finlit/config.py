@@ -164,6 +164,9 @@ class Settings:
     session_days: int = field(default_factory=lambda: int(os.getenv("SESSION_DAYS", "30")))
     session_idle_days: int = field(default_factory=lambda: int(os.getenv("SESSION_IDLE_DAYS", "7")))
     admin_session_hours: int = field(default_factory=lambda: int(os.getenv("ADMIN_SESSION_HOURS", "12")))
+    # Task #914 (the owner, 22 Dec 2026, the testing period): an administrator stays signed in until they sign out; no idle or 12-hour limit, so the
+    # authenticator is asked only at sign-in. Members keep SESSION_DAYS / SESSION_IDLE_DAYS. "0" brings back ADMIN_SESSION_HOURS and the 1-hour idle limit.
+    admin_stay_signed_in: bool = field(default_factory=lambda: os.getenv("ADMIN_STAY_SIGNED_IN", "1").strip().lower() not in ("0", "false", "no", "off"))
     # "0" lets administrators in with the password alone (an account that already has an authenticator is still asked for its code). Default: required.
     admin_require_mfa: bool = field(default_factory=lambda: os.getenv("ADMIN_REQUIRE_MFA", "1").strip().lower() not in ("0", "false", "no", "off"))
 

@@ -21,9 +21,9 @@ const css = readFileSync(resolve(__dirname, "../styles/pagefaqs.css"), "utf8").r
 describe("task #738: the questions box names itself once", () => {
   it("/funds: the folded line names the box; opened, no second 'Questions about this page' heading", () => {
     const { container } = at("/funds");
-    const box = container.querySelector("details.pfq-fold")!;
+    const box = container.querySelector(".pfq-fold")!;
     expect(box).not.toBeNull();
-    expect(box.querySelector("summary")!.textContent).toMatch(/^Questions about this page.*\d+ questions/);
+    expect(box.querySelector(".pfq-tog")!.textContent).toMatch(/^Questions about this page.*\d+ questions/);
     const words = (box.textContent ?? "").match(/Questions about this page/gi) ?? [];
     expect(words).toHaveLength(1);                                                  // was 2: the line and the heading inside
     expect(box.querySelector(".pfq-in .pfq-k")).toBeNull();

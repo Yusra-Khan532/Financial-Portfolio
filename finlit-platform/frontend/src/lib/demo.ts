@@ -77,6 +77,8 @@ async function demoFetch(input: RequestInfo | URL, init?: RequestInit): Promise<
   if (path === "/api/ipos") return json({ ipos: sampleIpos() });
   if (path === "/api/feed") return json({ items: sampleFeed(url.searchParams.get("kind") || "news", (url.searchParams.get("symbol") || "").split(",").filter(Boolean), (url.searchParams.get("q") || "").toLowerCase()) });
   if (path === "/api/portfolio/report") return file("portfolio.json");
+  if (path === "/api/data-stories") { const s = JSON.parse(await (await file("data-story.json")).text()); return json({ stories: [s] }); }   // task #787: the public December 2026 story, as the live site answers it
+  if (/^\/api\/data-stories\/[a-z0-9-]+$/.test(path)) return file("data-story.json");
   if (path === "/api/content") return file("content.json");
   const c = path.match(/^\/api\/content\/([a-z0-9-]+)$/);
   if (c) {

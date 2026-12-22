@@ -104,6 +104,7 @@ check_env() {
     die "a value in $ENV_FILE contains a dollar sign (\$), which Docker would read as a variable. Remove it or generate a new value."
   fi
   case "$(envval ADMIN_REQUIRE_MFA)" in 1|true|yes|on) ;; *) info "NOTE: ADMIN_REQUIRE_MFA is not 1: administrators can sign in without the authenticator app." ;; esac
+  case "$(envval ADMIN_STAY_SIGNED_IN)" in 0|false|no|off) ;; *) info "NOTE: administrators stay signed in until they sign out (task #914, testing period; ADMIN_STAY_SIGNED_IN=0 brings back 12 hours / 1 hour idle)." ;; esac
 }
 
 git_sync() {
