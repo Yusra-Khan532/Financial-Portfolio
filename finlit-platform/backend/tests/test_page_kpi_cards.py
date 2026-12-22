@@ -2,7 +2,7 @@
 on a company's page, about a KPI the registry holds for the page company's industry, gets the KPI card for the page's company (the filed values,
 each with its document, page and date). BNK-08 "What is the bank's CASA ratio, and why does it matter?" adds the registry's own words on how the
 KPI is read; BNK-09 "How much capital does the bank hold above the minimum (CRAR, CET1)?" gives the filed ratios and says plainly that the
-minimum is not held, so no margin above it is worked out. Never a verdict; nothing for a KPI with no filed value (the ladder goes on)."""
+minimum is quoted from the FinLit Glossary where it holds it (the margin a plain subtraction), else said plainly not held. Never a verdict; nothing for a KPI with no filed value (the ladder goes on)."""
 from __future__ import annotations
 
 import pytest
@@ -103,8 +103,16 @@ async def test_capital_above_the_minimum_gives_the_ratios_and_says_the_minimum_i
     c = await PG.page_card(gw(), "How much capital does the bank hold above the minimum (CRAR, CET1)?", "ZZABANK", Store(Conn(BANK)))
     text = c["text"]
     assert "- Capital adequacy ratio (CRAR), Q2 FY27: 18.2%" in text and "- CET1 ratio, Q2 FY27: 16.1%" in text
-    assert text.splitlines()[-1] == ("- The minimum: RBI sets it, and FinLit's KPI registry does not hold the figure, so how far the ratios are above "
-                                     "it is not worked out here [FinLit KPI registry]")
+    lines = text.splitlines()
+    # CRAR: the Glossary holds RBI's minimum; quoted with its source (its judging words left out) and the margin a plain subtraction
+    assert lines[-2] == ("- Capital adequacy ratio (CRAR), the minimum: “RBI requires most banks to hold at least about 11.5% including buffers” "
+                         "[FinLit Glossary: Capital adequacy ratio (CAR)]; Q2 FY27's 18.2% less that about 11.5% is about +6.7 percentage points, a plain "
+                         "subtraction "
+                         "[FinLit KPI registry; FinLit Glossary]")
+    assert "safer" not in text
+    # CET1: no minimum held: said plainly, nothing from memory
+    assert lines[-1] == ("- CET1 ratio, the minimum: not held in FinLit's Glossary or KPI registry, so how far the ratio is above it is not worked out "
+                         "here [FinLit KPI registry]")
 
 
 async def test_no_card_without_a_filed_value_another_industry_or_a_named_company(monkeypatch):

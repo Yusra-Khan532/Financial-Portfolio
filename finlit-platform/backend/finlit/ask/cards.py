@@ -1416,6 +1416,18 @@ async def results_card(gw: Any, store: Any, question: str, page_symbol: Optional
         return None
 
 
+async def value_card(gw: Any, question: str, page_symbol: Optional[str]) -> Optional[Dict[str, Any]]:
+    """A company's debt, one measure against its peers, or its P/E against its own past (ask/valuecards.py); never kept (the figures move)."""
+    from . import valuecards as V
+    if V.asks_value(question) is None:
+        return None
+    try:
+        return passes_guard(await V.value_card(gw, question, page_symbol))
+    except Exception as e:       # a route that does not answer: the ladder goes on
+        log.warning("ask cards: the value card was not read (%s)", type(e).__name__)
+        return None
+
+
 async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
     figures (India's economy, FII and DII flows, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
@@ -1439,6 +1451,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = await live_card(gw, question)
     if card is None:                          # B3 (22 Dec 2026): a company's latest quarterly results, figures and the filing's checked words
         card = await results_card(gw, store, question, page_symbol)
+    if card is None:                          # B3 (22 Dec 2026): debt, one measure against peers, P/E against its own past (ask/valuecards.py)
+        card = await value_card(gw, question, page_symbol)
     if card is None:
         async with store.pool.acquire() as conn:
             card = await kpi_card(gw, conn, question)
