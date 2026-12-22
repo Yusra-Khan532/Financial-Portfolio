@@ -107,3 +107,31 @@ async def test_the_standard_comparison_with_a_bank_names_what_a_lender_has_no_fi
     text = cards.figures_card(rows, cards.settle(a, rows))["text"]
     assert "| P/E | 25.00× | 19.00× | FY26 |" in text and "| Debt to equity | 0.10× | not shown for a lender | TCS: FY26 |" in text
     assert "Not shown for a lender (a bank or finance company): Debt to equity: borrowing is its raw material" in text
+
+
+# ---------------------------------------------------------------------------------------------------- an NBFC's own filed debt to equity (Reg 52)
+def _kpi_block(cells):
+    from finlit.kpireg import registry as R
+    return {"symbol": "BAJFINANCE", "industry": "Finance (NBFC and housing finance)", "kpis": R.public([i for i in R.INDUSTRIES if i.key == "nbfc"][0])["kpis"],
+            "company": {"symbol": "BAJFINANCE", "name": "Bajaj Finance Ltd", "kpis": {"debt_equity": cells}}}
+
+
+async def test_a_lender_debt_to_equity_comes_from_its_own_filing_when_the_registry_holds_it():
+    # the coordinator (22 Dec): the figures card hands a lender's D/E to the KPI registry's filed (Reg 52) value, with the filing as its source
+    cell = {"quarter": "Q2 FY27", "status": "filed", "value": 3.81, "valueText": "3.81x", "label": "Debt to equity",
+            "document": {"kind": "Results filing", "filed": "2026-10-28", "page": 9, "link": "https://x/r.pdf"}, "quote": None}
+    gw = _gw("BAJFINANCE", "Bajaj Finance Ltd", "Finance")
+    gw.answers["/api/kpi-registry/company/BAJFINANCE"] = _kpi_block([cell])
+    a = cards.figures_ask("What is Bajaj Finance's debt to equity?", NAMES, SYMBOLS)
+    rows = [await cards.company_figures(gw, s, a.metrics) for s in a.symbols]
+    line = cards.figures_card(rows, cards.settle(a, rows))["text"].splitlines()[1]
+    assert line == "- Debt to equity, as the company files it (SEBI Regulation 52): 3.81x (Q2 FY27) [Results filing, filed 28 Oct 2026, p.9]"
+    # no filed value in the registry (or no registry answer): the lender line as before
+    gw2 = _gw("BAJFINANCE", "Bajaj Finance Ltd", "Finance")
+    gw2.answers["/api/kpi-registry/company/BAJFINANCE"] = _kpi_block([{"quarter": "Q2 FY27", "status": "not_filed", "value": None}])
+    rows2 = [await cards.company_figures(gw2, s, a.metrics) for s in a.symbols]
+    assert cards.figures_card(rows2, cards.settle(a, rows2))["text"].splitlines()[1] == f"- Debt to equity: {WHY}"
+    gw3 = _gw("HDFCBANK", "HDFC Bank Ltd", "Banks")
+    a3 = cards.figures_ask("What is HDFC Bank's debt to equity?", NAMES, SYMBOLS)
+    rows3 = [await cards.company_figures(gw3, s, a3.metrics) for s in a3.symbols]
+    assert cards.figures_card(rows3, cards.settle(a3, rows3))["text"].splitlines()[1] == f"- Debt to equity: {WHY}"

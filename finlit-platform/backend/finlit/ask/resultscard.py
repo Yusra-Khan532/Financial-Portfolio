@@ -41,8 +41,9 @@ def norm(question: str) -> str:
 
 def asks_results(question: str) -> bool:
     """A question about a company's latest quarterly results as figures (not a view, a date, a comparison or the call). Pure: tested."""
+    from .pagecards import wrong_subject
     q = norm(question)
-    return bool(q) and len(q) <= 200 and bool(ASKS.search(q)) and bool(WHICH.search(q)) and not NOT.search(q)
+    return bool(q) and len(q) <= 200 and bool(ASKS.search(q)) and bool(WHICH.search(q)) and not NOT.search(q) and not wrong_subject(q)
 
 
 def _num(v: Any) -> Optional[float]:
