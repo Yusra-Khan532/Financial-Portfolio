@@ -1,0 +1,1608 @@
+{
+ "doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--commercial-vehicles",
+ "industry": "Agricultural, Commercial & Construction Vehicles",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T04:27:09+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Commercial Vehicles",
+  "column": "basic_industry",
+  "value": "Commercial Vehicles",
+  "industry": "Agricultural, Commercial & Construction Vehicles",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--commercial-vehicles",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "vecv",
+    "name": "VE Commercial Vehicles Ltd",
+    "cin": null,
+    "basic_industry": "Commercial Vehicles",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "foreign_owned"
+    ],
+    "parent": "Eicher Motors Ltd (54.4%) and AB Volvo, Sweden (45.6%)",
+    "what": "A joint venture of Eicher Motors and AB Volvo that makes Eicher trucks and buses from 3 to 55 tonnes and sells Volvo trucks and buses in India.",
+    "aliases": [
+     "VECV",
+     "Eicher Trucks and Buses"
+    ],
+    "site": null
+   },
+   {
+    "key": "dicv",
+    "name": "Daimler India Commercial Vehicles Private Limited",
+    "cin": null,
+    "basic_industry": "Commercial Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Daimler Truck AG (Germany)",
+    "what": "Makes and sells BharatBenz trucks and buses in India from its plant at Oragadam near Chennai, and exports under Daimler's Fuso brand.",
+    "aliases": [
+     "Daimler India Commercial Vehicles",
+     "DICV",
+     "BharatBenz"
+    ],
+    "site": null
+   },
+   {
+    "key": "piaggio",
+    "name": "Piaggio Vehicles Private Limited",
+    "cin": null,
+    "basic_industry": "Commercial Vehicles",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Piaggio & C. (Italy)",
+    "what": "Makes three-wheeler goods and passenger carriers, Vespa and Aprilia scooters and small four-wheel cargo vehicles at Baramati, Maharashtra.",
+    "aliases": [
+     "Piaggio Vehicles",
+     "Piaggio India"
+    ],
+    "site": null
+   },
+   {
+    "key": "mlmm",
+    "name": "Mahindra Last Mile Mobility Ltd",
+    "cin": null,
+    "basic_industry": "Commercial Vehicles",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Mahindra & Mahindra Ltd",
+    "what": "Mahindra's subsidiary for three-wheelers and small electric cargo vehicles used for last-mile delivery and passenger trips.",
+    "aliases": [
+     "Mahindra Last Mile Mobility"
+    ],
+    "site": null
+   },
+   {
+    "key": "switch",
+    "name": "Switch Mobility Automotive Ltd",
+    "cin": null,
+    "basic_industry": "Commercial Vehicles",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Ashok Leyland Ltd",
+    "what": "Ashok Leyland's electric bus and electric light commercial vehicle subsidiary; its results are inside Ashok Leyland's consolidated results.",
+    "aliases": [
+     "Switch Mobility"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "vecv",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 27076.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+    "page": 4,
+    "quote": "Operating income 23,548.2 27,076.6"
+   },
+   {
+    "company": "vecv",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 23548.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+    "page": 4,
+    "quote": "Operating income 23,548.2 27,076.6"
+   },
+   {
+    "company": "vecv",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1466.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+    "page": 4,
+    "quote": "PAT 1,286.4 1,466.6"
+   },
+   {
+    "company": "vecv",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1286.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+    "page": 4,
+    "quote": "PAT 1,286.4 1,466.6"
+   },
+   {
+    "company": "vecv",
+    "measure": "op_margin",
+    "label": "Operating profit (OPBDIT) as a share of operating income",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 9.2,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+    "page": 4,
+    "quote": "OPBDIT/OI 8.6% 9.2%"
+   },
+   {
+    "company": "vecv",
+    "measure": "market_share_domestic",
+    "label": "Share of the overall domestic commercial vehicle market",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 8.7,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+    "page": 1,
+    "quote": "with a market share of around 8.7%*1 in FY2026 in the overall domestic CV market"
+   },
+   {
+    "company": "vecv",
+    "measure": "market_share_hd",
+    "label": "Share of heavy-duty trucks (above 16 tonnes)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 13.8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+    "page": 2,
+    "quote": "In the heavy-duty (HD) truck segment (>16T), however, its market share remains relatively low (approx. 13.8% in FY2025)"
+   },
+   {
+    "company": "vecv",
+    "measure": "capacity",
+    "label": "Commercial vehicle production capacity a year (Pithampur and Bhopal)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 130000,
+    "unit": "units a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+    "page": 4,
+    "quote": "have a combined production capacity of around 1,30,000 units p.a."
+   },
+   {
+    "company": "vecv",
+    "measure": "cash",
+    "label": "Unencumbered cash and liquid investments",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 4239.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144789",
+    "page": 3,
+    "quote": "unencumbered cash balances of Rs. 4,239.8 crore as on March 31, 2026"
+   },
+   {
+    "company": "vecv",
+    "measure": "retail_registrations",
+    "label": "Commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 7880,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "VE COMMERCIAL VEHICLES LTD 7,880 7.90% 7,400 7.67%"
+   },
+   {
+    "company": "dicv",
+    "measure": "revenue",
+    "label": "Revenue (CRISIL adjusted)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 11931,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DaimlerIndiaCommercialVehiclesPrivateLimited_September%2018_%202025_RR_376008.html",
+    "page": null,
+    "quote": "Revenue Rs crore 11931 10673"
+   },
+   {
+    "company": "dicv",
+    "measure": "net_profit",
+    "label": "Profit after tax (CRISIL adjusted)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1787,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DaimlerIndiaCommercialVehiclesPrivateLimited_September%2018_%202025_RR_376008.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 1787 221"
+   },
+   {
+    "company": "dicv",
+    "measure": "capacity",
+    "label": "Initial annual capacity of the Oragadam plant (expandable to about 1,00,000 on three shifts)",
+    "period": "Jul 2012",
+    "period_end": "2012-07-31",
+    "value": 36000,
+    "unit": "units a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/DaimlerIndiaCommercialVehiclesPrivateLimited_September%2018_%202025_RR_376008.html",
+    "page": null,
+    "quote": "commenced commercial production from July 2012 with initial annual capacity of 36,000 units (expandable to around 100,000 units on a three-shift basis)"
+   },
+   {
+    "company": "dicv",
+    "measure": "retail_registrations",
+    "label": "Commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 1957,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "DAIMLER INDIA COMMERCIAL VEHICLES PVT. LTD 1,957 1.96% 1,670 1.73%"
+   },
+   {
+    "company": "piaggio",
+    "measure": "revenue",
+    "label": "Operating income",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3701,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PiaggioVehiclesPrivateLimited_August%2019_%202025_RR_376108.html",
+    "page": null,
+    "quote": "Operating income Rs crore 3701 3560"
+   },
+   {
+    "company": "piaggio",
+    "measure": "net_profit",
+    "label": "Adjusted profit after tax",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 256,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PiaggioVehiclesPrivateLimited_August%2019_%202025_RR_376108.html",
+    "page": null,
+    "quote": "Adjusted profit after tax (PAT) Rs crore 256 108"
+   },
+   {
+    "company": "piaggio",
+    "measure": "capacity",
+    "label": "Three-wheeler capacity a year at Baramati",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 339600,
+    "unit": "units a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PiaggioVehiclesPrivateLimited_August%2019_%202025_RR_376108.html",
+    "page": null,
+    "quote": "PVPL's plant in Baramati has capacity to manufacture 339600 units of three wheelers and 180,000 two wheelers per annum as on March 31,2025"
+   },
+   {
+    "company": "piaggio",
+    "measure": "retail_registrations",
+    "label": "Three-wheelers registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 8811,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 9,
+    "quote": "PIAGGIO VEHICLES PVT LTD 8,811 6.86% 9,536 6.93%"
+   },
+   {
+    "company": "mlmm",
+    "measure": "retail_registrations",
+    "label": "Three-wheelers registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 14714,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 9,
+    "quote": "MAHINDRA LAST MILE MOBILITY LTD 14,714 11.46% 11,454 8.32%"
+   },
+   {
+    "company": "mlmm",
+    "measure": "retail_registrations_cv",
+    "label": "Commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 2211,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "MAHINDRA LAST MILE MOBILITY LTD 2,211 2.22% 2,203 2.28%"
+   },
+   {
+    "company": "switch",
+    "measure": "retail_registrations",
+    "label": "Commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 218,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "SWITCH MOBILITY AUTOMOTIVE LTD 218 0.22% 125 0.13%"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "retail_cv",
+    "label": "Commercial vehicles registered (retail), all India, month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+    "period": "Nov 2026",
+    "value": 99769,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "CV 99,769 1,15,140 96,424 -13.35% 3.47%"
+   },
+   {
+    "measure": "retail_cv_prev_year",
+    "label": "Commercial vehicles registered (retail), all India, Nov 2025",
+    "period": "Nov 2025",
+    "value": 96424,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "CV 99,769 1,15,140 96,424 -13.35% 3.47%"
+   },
+   {
+    "measure": "retail_cv_prev_month",
+    "label": "Commercial vehicles registered (retail), all India, Oct 2026",
+    "period": "Oct 2026",
+    "value": 115140,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "CV 99,769 1,15,140 96,424 -13.35% 3.47%"
+   },
+   {
+    "measure": "retail_lcv",
+    "label": "Light commercial vehicles registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+    "period": "Nov 2026",
+    "value": 61071,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "LCV 61,071 69,148 59,264 -11.68% 3.05%"
+   },
+   {
+    "measure": "retail_mcv",
+    "label": "Medium commercial vehicles registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+    "period": "Nov 2026",
+    "value": 7627,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "MCV 7,627 9,042 7,440 -15.65% 2.51%"
+   },
+   {
+    "measure": "retail_hcv",
+    "label": "Heavy commercial vehicles registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+    "period": "Nov 2026",
+    "value": 31020,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "HCV 31,020 36,879 29,640 -15.89% 4.66%"
+   },
+   {
+    "measure": "retail_cv_ytd",
+    "label": "Commercial vehicles registered (retail), Apr-Nov, FY27 against FY26",
+    "period": "Apr-Nov 2026",
+    "value": 804222,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "CV 8,04,222 6,90,748 16.43%"
+   },
+   {
+    "measure": "retail_3w_ytd",
+    "label": "Three-wheelers registered (retail), Apr-Nov, FY27 against FY26",
+    "period": "Apr-Nov 2026",
+    "value": 1022989,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "3W 10,22,989 9,24,262 10.68%"
+   },
+   {
+    "measure": "retail_3w",
+    "label": "Three-wheelers registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+    "period": "Nov 2026",
+    "value": 128376,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "3W 1,28,376 1,41,420 1,37,669 -9.22% -6.75%"
+   },
+   {
+    "measure": "retail_3w_goods",
+    "label": "Goods three-wheelers registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+    "period": "Nov 2026",
+    "value": 18686,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "THREE-WHEELER (GOODS) 18,686 20,215 14,077 -7.56% 32.74%"
+   },
+   {
+    "measure": "retail_3w_passenger",
+    "label": "Passenger three-wheelers registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+    "period": "Nov 2026",
+    "value": 80380,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "(PASSENGER) 80,380 86,582 66,473 -7.16% 20.92%"
+   },
+   {
+    "measure": "retail_erickshaw",
+    "label": "Passenger e-rickshaws registered (retail), month (Nov 2026, Oct 2026, Nov 2025, MoM, YoY)",
+    "period": "Nov 2026",
+    "value": 23152,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "E-RICKSHAW(P) 23,152 27,532 48,826 -15.91% -52.58%"
+   },
+   {
+    "measure": "cv_ev_share",
+    "label": "Electric share of commercial vehicle registrations (Nov 2026, Oct 2026, Nov 2025), %",
+    "period": "Nov 2026",
+    "value": 4.08,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 5,
+    "quote": "EV 4.08% 4.29% 1.83%"
+   },
+   {
+    "measure": "cv_cng_share",
+    "label": "CNG/LPG share of commercial vehicle registrations (Nov 2026, Oct 2026, Nov 2025), %",
+    "period": "Nov 2026",
+    "value": 10.87,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 5,
+    "quote": "CNG/LPG 10.87% 11.31% 11.53%"
+   },
+   {
+    "measure": "cv_diesel_share",
+    "label": "Diesel share of commercial vehicle registrations (Nov 2026, Oct 2026, Nov 2025), %",
+    "period": "Nov 2026",
+    "value": 82.1,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 5,
+    "quote": "Diesel 82.10% 81.40% 82.59%"
+   },
+   {
+    "measure": "3w_ev_share",
+    "label": "Electric share of three-wheeler registrations (Nov 2026, Oct 2026, Nov 2025), %",
+    "period": "Nov 2026",
+    "value": 63.91,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 5,
+    "quote": "EV 63.91% 62.63% 61.14%"
+   },
+   {
+    "measure": "cv_rural_yoy",
+    "label": "Rural commercial vehicle registrations, change (MoM, YoY), %",
+    "period": "Nov 2026",
+    "value": 5.41,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 6,
+    "quote": "Rural -10.38% 5.41%"
+   },
+   {
+    "measure": "cv_urban_yoy",
+    "label": "Urban commercial vehicle registrations, change (MoM, YoY), %",
+    "period": "Nov 2026",
+    "value": 1.78,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 6,
+    "quote": "Urban -15.86% 1.78%"
+   },
+   {
+    "measure": "dealer_survey_growth",
+    "label": "Share of FADA dealers expecting growth in December 2026, %",
+    "period": "Nov 2026",
+    "value": 40.09,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 3,
+    "quote": "40.09% of dealers expect growth in December, 41.85% expect flat sales and"
+   },
+   {
+    "measure": "repo_rate_cited",
+    "label": "Repo rate, as cited by FADA in its November 2026 release, %",
+    "period": "early Dec 2026",
+    "value": 6.0,
+    "unit": "per cent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 3,
+    "quote": "The Reserve Bank has raised the repo rate by a further 50 basis points to 6.00% in early December"
+   },
+   {
+    "measure": "rto_coverage",
+    "label": "RTOs covered by the retail data",
+    "period": "Nov 2026",
+    "value": 1469,
+    "unit": "RTOs",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 7,
+    "quote": "has been gathered from 1,469 out of 1,470 RTOs"
+   },
+   {
+    "measure": "retail_cv_company",
+    "label": "Tata Motors commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "value": 33367,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "TATA MOTORS LTD 33,367 33.44% 33,392 34.63%",
+    "symbol": "TMCV"
+   },
+   {
+    "measure": "retail_cv_company",
+    "label": "Ashok Leyland group commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "value": 17768,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "ASHOK LEYLAND LTD 17,768 17.81% 16,440 17.05%",
+    "symbol": "ASHOKLEY"
+   },
+   {
+    "measure": "retail_cv_company",
+    "label": "Ashok Leyland's own brand commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "value": 17550,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "ASHOK LEYLAND LTD 17,550 17.59% 16,315 16.92%",
+    "symbol": "ASHOKLEY"
+   },
+   {
+    "measure": "retail_cv_company",
+    "label": "SML Mahindra commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "value": 934,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "SML MAHINDRA LTD 934 0.94% 949 0.98%",
+    "symbol": "SMLMAH"
+   },
+   {
+    "measure": "retail_cv_company",
+    "label": "Mahindra & Mahindra group commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share (listed under Automobiles)",
+    "period": "Nov 2026",
+    "value": 29901,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "MAHINDRA & MAHINDRA LIMITED 29,901 29.97% 29,086 30.16%",
+    "symbol": "M&M"
+   },
+   {
+    "measure": "retail_cv_company",
+    "label": "Maruti Suzuki commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share (listed under Automobiles)",
+    "period": "Nov 2026",
+    "value": 4013,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "MARUTI SUZUKI INDIA LTD 4,013 4.02% 4,640 4.81%",
+    "symbol": "MARUTI"
+   },
+   {
+    "measure": "retail_cv_company",
+    "label": "Force Motors commercial vehicles registered (retail), Nov 2026 with share, Nov 2025 with share (listed under Automobiles)",
+    "period": "Nov 2026",
+    "value": 1800,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "FORCE MOTORS LIMITED 1,800 1.80% 1,564 1.62%",
+    "symbol": "FORCEMOT"
+   },
+   {
+    "measure": "retail_cv_others",
+    "label": "Other commercial vehicle makers (each below 1% share) registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "value": 2149,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 10,
+    "quote": "Others 2,149 2.15% 1,283 1.33%"
+   },
+   {
+    "measure": "retail_3w_company",
+    "label": "Atul Auto three-wheelers registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "value": 3320,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 9,
+    "quote": "ATUL AUTO LTD 3,320 2.59% 3,522 2.56%",
+    "symbol": "ATULAUTO"
+   },
+   {
+    "measure": "retail_3w_company",
+    "label": "Bajaj Auto three-wheelers registered (retail), Nov 2026 with share, Nov 2025 with share (listed under Automobiles)",
+    "period": "Nov 2026",
+    "value": 45839,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 9,
+    "quote": "BAJAJ AUTO LTD 45,839 35.71% 47,198 34.28%",
+    "symbol": "BAJAJ-AUTO"
+   },
+   {
+    "measure": "retail_3w_company",
+    "label": "TVS Motor three-wheelers registered (retail), Nov 2026 with share, Nov 2025 with share (listed under Automobiles)",
+    "period": "Nov 2026",
+    "value": 8048,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 9,
+    "quote": "TVS MOTOR COMPANY LTD 8,048 6.27% 5,599 4.07%",
+    "symbol": "TVSMOTOR"
+   },
+   {
+    "measure": "retail_3w_others",
+    "label": "Other three-wheeler makers including EV (each below 1% share) registered (retail), Nov 2026 with share, Nov 2025 with share",
+    "period": "Nov 2026",
+    "value": 39140,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 9,
+    "quote": "Others including EV 39,140 30.49% 49,581 36.01%"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 4,
+  "companies_100cr_plus": 4,
+  "total_value_cr": 251643,
+  "total_value_text": "2,51,643",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 24.5,
+  "median_pb": 8.4,
+  "median_roe": 25.0,
+  "median_roce": 20.6,
+  "median_operating_margin": 7.8,
+  "median_sales_cagr": 30.3,
+  "median_profit_cagr": -5.2,
+  "median_return_1y": -4.2,
+  "median_dividend_yield": 0.9,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 24.1,
+  "with_pe_ttm": 3,
+  "rose_1y": 2,
+  "fell_1y": 2,
+  "with_return_1y": 4,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 4,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    31362.1,
+    36908.1,
+    43585.0,
+    33955.0,
+    42636.2
+   ],
+   "net_profit": [
+    -102.0,
+    1533.8,
+    3098.5,
+    3183.7,
+    2106.6
+   ],
+   "revenue_text": [
+    "31,362",
+    "36,908",
+    "43,585",
+    "33,955",
+    "42,636"
+   ],
+   "net_profit_text": [
+    "−102",
+    "1,534",
+    "3,098",
+    "3,184",
+    "2,107"
+   ],
+   "revenue_yoy_pct": 35.9,
+   "revenue_qoq_pct": 25.6,
+   "net_profit_yoy_pct": null,
+   "net_profit_qoq_pct": -33.8,
+   "op_margin_pct": [
+    7.9,
+    15.5,
+    13.7,
+    16.8,
+    11.1
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "TMCV",
+   "isin": "INE1TAE01010",
+   "name": "Tata Motors Ltd",
+   "market_cap": 156850.0,
+   "pe": 24.83,
+   "pb": 10.26,
+   "roe": 23.79,
+   "roce": 24.73,
+   "dividend_yield": 0.94,
+   "debt_to_equity": 0.38,
+   "sales_cagr": 41.9,
+   "profit_cagr": -5.16,
+   "operating_margin": 8.0,
+   "return_1y": 6.2,
+   "ret_3m": -3.84,
+   "ret_6m": 4.63,
+   "pct_from_high": 16.32,
+   "sector": "Capital Goods",
+   "market_cap_text": "1,56,850",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Commercial Vehicles",
+   "ttm_net_profit": 6315.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.84,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 62.3
+  },
+  {
+   "symbol": "ASHOKLEY",
+   "isin": "INE208A01029",
+   "name": "Ashok Leyland Ltd",
+   "market_cap": 85993.23,
+   "pe": 24.12,
+   "pb": 6.52,
+   "roe": 26.99,
+   "roce": 16.42,
+   "dividend_yield": 2.39,
+   "debt_to_equity": 4.83,
+   "sales_cagr": 23.71,
+   "profit_cagr": null,
+   "operating_margin": 17.14,
+   "return_1y": -14.67,
+   "ret_3m": -10.18,
+   "ret_6m": -7.6,
+   "pct_from_high": 32.02,
+   "sector": "Commercial Vehicles",
+   "market_cap_text": "85,993",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Commercial Vehicles",
+   "ttm_net_profit": 3562.92,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.14,
+   "pe_stored_vs_ttm_pct": -0.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 34.2
+  },
+  {
+   "symbol": "SMLMAH",
+   "isin": "INE294B01019",
+   "name": "SML Mahindra Ltd",
+   "market_cap": 7796.08,
+   "pe": 53.01,
+   "pb": 13.92,
+   "roe": 26.26,
+   "roce": 33.35,
+   "dividend_yield": 0.56,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 36.84,
+   "profit_cagr": null,
+   "operating_margin": 6.96,
+   "return_1y": 27.04,
+   "ret_3m": -27.23,
+   "ret_6m": 13.46,
+   "pct_from_high": 33.72,
+   "sector": "Commercial Vehicles",
+   "market_cap_text": "7,796",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Commercial Vehicles",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.1
+  },
+  {
+   "symbol": "ATULAUTO",
+   "isin": "INE951D01028",
+   "name": "Atul Auto Ltd",
+   "market_cap": 1003.21,
+   "pe": 22.41,
+   "pb": 2.05,
+   "roe": 9.14,
+   "roce": 13.12,
+   "dividend_yield": 0.83,
+   "debt_to_equity": 0.22,
+   "sales_cagr": 22.74,
+   "profit_cagr": null,
+   "operating_margin": 7.51,
+   "return_1y": -15.12,
+   "ret_3m": -19.06,
+   "ret_6m": -22.94,
+   "pct_from_high": 39.41,
+   "sector": "Commercial Vehicles",
+   "market_cap_text": "1,003",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Commercial Vehicles",
+   "ttm_net_profit": 44.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.41,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "TMCV",
+   "name": "Tata Motors Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    18585.0,
+    21847.0,
+    26098.0,
+    20667.0,
+    25338.0
+   ],
+   "operating_profit": [
+    17.0,
+    2883.0,
+    2640.0,
+    3272.0,
+    1940.0
+   ],
+   "net_profit": [
+    -867.0,
+    705.0,
+    1793.0,
+    2560.0,
+    1257.0
+   ],
+   "other_income": [
+    172.0,
+    332.0,
+    317.0,
+    396.0,
+    436.0
+   ],
+   "total_income": [
+    18757.0,
+    22179.0,
+    26415.0,
+    21063.0,
+    25774.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 36.3,
+   "revenue_qoq_pct": 22.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    0.1,
+    13.2,
+    10.1,
+    15.8,
+    7.7
+   ],
+   "revenue_text": [
+    "18,585",
+    "21,847",
+    "26,098",
+    "20,667",
+    "25,338"
+   ],
+   "net_profit_text": [
+    "−867",
+    "705",
+    "1,793",
+    "2,560",
+    "1,257"
+   ],
+   "other_income_text": [
+    "172",
+    "332",
+    "317",
+    "396",
+    "436"
+   ],
+   "total_income_text": [
+    "18,757",
+    "22,179",
+    "26,415",
+    "21,063",
+    "25,774"
+   ],
+   "total_income_yoy_pct": 37.4,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    59094,
+    83855
+   ],
+   "net_profit_yearly": [
+    3195,
+    3030
+   ],
+   "operating_profit_yearly": [
+    null,
+    7617
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    9.1
+   ],
+   "ttm_net_profit": 6315.0,
+   "pe_ttm": 24.84
+  },
+  {
+   "symbol": "ASHOKLEY",
+   "name": "Ashok Leyland Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12576.9,
+    14830.2,
+    17246.4,
+    13069.6,
+    17029.9
+   ],
+   "operating_profit": [
+    2441.2,
+    2822.4,
+    3308.2,
+    2410.1,
+    2776.3
+   ],
+   "net_profit": [
+    755.8,
+    813.5,
+    1290.7,
+    615.8,
+    842.9
+   ],
+   "other_income": [
+    134.9,
+    180.4,
+    170.9,
+    188.7,
+    143.8
+   ],
+   "total_income": [
+    12711.8,
+    15010.6,
+    17417.3,
+    13258.2,
+    17173.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 35.4,
+   "revenue_qoq_pct": 30.3,
+   "net_profit_yoy_pct": 11.5,
+   "op_margin_pct": [
+    19.4,
+    19.0,
+    19.2,
+    18.4,
+    16.3
+   ],
+   "revenue_text": [
+    "12,577",
+    "14,830",
+    "17,246",
+    "13,070",
+    "17,030"
+   ],
+   "net_profit_text": [
+    "756",
+    "813",
+    "1,291",
+    "616",
+    "843"
+   ],
+   "other_income_text": [
+    "135",
+    "180",
+    "171",
+    "189",
+    "144"
+   ],
+   "total_income_text": [
+    "12,712",
+    "15,011",
+    "17,417",
+    "13,258",
+    "17,174"
+   ],
+   "total_income_yoy_pct": 35.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    26237,
+    41673,
+    45791,
+    48535,
+    56362
+   ],
+   "net_profit_yearly": [
+    -359,
+    1241,
+    2484,
+    3107,
+    3471
+   ],
+   "operating_profit_yearly": [
+    2765,
+    5093,
+    7943,
+    9208,
+    10745
+   ],
+   "op_margin_yearly_pct": [
+    10.5,
+    12.2,
+    17.3,
+    19.0,
+    19.1
+   ],
+   "revenue_cagr_4y_pct": 21.1,
+   "ttm_net_profit": 3562.92,
+   "pe_ttm": 24.14
+  },
+  {
+   "symbol": "SMLMAH",
+   "name": "SML Mahindra Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "ATULAUTO",
+   "name": "Atul Auto Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    200.2,
+    230.9,
+    240.6,
+    218.4,
+    268.3
+   ],
+   "operating_profit": [
+    18.5,
+    28.3,
+    27.3,
+    16.9,
+    14.0
+   ],
+   "net_profit": [
+    9.2,
+    15.3,
+    14.8,
+    7.9,
+    6.7
+   ],
+   "other_income": [
+    0.4,
+    0.5,
+    0.9,
+    1.3,
+    1.9
+   ],
+   "total_income": [
+    200.6,
+    231.4,
+    241.5,
+    219.7,
+    270.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.0,
+   "revenue_qoq_pct": 22.8,
+   "net_profit_yoy_pct": -27.0,
+   "op_margin_pct": [
+    9.2,
+    12.2,
+    11.4,
+    7.7,
+    5.2
+   ],
+   "revenue_text": [
+    "200",
+    "231",
+    "241",
+    "218",
+    "268"
+   ],
+   "net_profit_text": [
+    "9",
+    "15",
+    "15",
+    "8",
+    "7"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "1",
+    "1",
+    "2"
+   ],
+   "total_income_text": [
+    "201",
+    "231",
+    "242",
+    "220",
+    "270"
+   ],
+   "total_income_yoy_pct": 34.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    315,
+    513,
+    527,
+    723,
+    824
+   ],
+   "net_profit_yearly": [
+    -25,
+    4,
+    9,
+    22,
+    42
+   ],
+   "operating_profit_yearly": [
+    -16,
+    36,
+    40,
+    52,
+    84
+   ],
+   "op_margin_yearly_pct": [
+    -5.2,
+    7.1,
+    7.6,
+    7.2,
+    10.2
+   ],
+   "revenue_cagr_4y_pct": 27.1,
+   "ttm_net_profit": 44.76,
+   "pe_ttm": 22.41
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "4 listed companies; FinLit covers 2, worth ₹2.46 lakh Cr. Revenue rose 36% in Jul–Sep 2026; Ashok Leyland's profit rose 11.5% and Tata Motors earned ₹1,257 Cr. The median stock trades at 24.6× earnings and is up 3% in a year.",
+     "text": "Companies 4 2 with full data Total market value ₹2.46 lakh Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +11.5% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 24.6× Companies with a profit Median 1-year move +2.8% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Truck and bus makers grew revenue 36% on volumes up more than 30%; Tata Motors completed its takeover of Iveco on 30 Oct.",
+     "text": "23 Oct Tata Motors : consolidated revenue ₹25,338 Cr (+36%); EBITDA margin 10.9% (−0.4 points); wholesales i 1,35,114 (+42.7%), exports +177%. 30 Oct Tata Motors bought 89.42% of Italy's Iveco at €14.40 a share; Iveco is now part of the group, so its Oct–Dec consolidated figures will include Iveco. 14 Nov Ashok Leyland : record quarter; revenue +35% to ₹17,030 Cr; profit +8.7% to ₹891 Cr; volumes +32% to 64,677. Dec Retail sales i of commercial vehicles were 99,769 in November (+3.5%). FADA"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of trucks, buses, pickups and small cargo vehicles for freight and passengers.",
+     "text": "Tata Motors, the former TML Commercial Vehicles, which took the Tata Motors name after the demerger, makes heavy, medium and light trucks, small cargo vehicles, pickups and buses, and now owns Iveco in Europe. Ashok Leyland, part of the Hinduja group, makes trucks and buses and light vehicles. Demand follows freight, construction, mining and bus orders, and GST on trucks and buses fell to 18% from 28% in September 2025. Who does what Company What it does Tata Motors Trucks and buses (Tata Motors, demerged) Ashok Leyland Trucks and buses (Hinduja group)"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By maker Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Trucks and buses Tata Motors , Ashok Leyland ₹2.46 lakh Cr +36.0% ₹2,100 Cr +11.5% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Maker by maker Company Revenue, Jul–Sep 2026 Profit Volumes and share Reported Tata Motors ₹25,338 Cr, +36% (consolidated) ₹1,257 Cr; profit before tax and one-offs ₹1,780 Cr against a ₹551 Cr loss 1,35,114, +42.7%; 55.7% of heavy trucks 23 Oct Ashok Leyland ₹17,030 Cr, +35% ₹891 Cr, +8.7% 64,677, +32% 14 Nov SML Mahindra +20.7% (FinLit) ₹12 Cr, −44.4% (FinLit) Light trucks and buses; no sub-industry in FinLit FinLit Sources: company results, Jul–Sep 2026, on NSE ; FinLit where marked. FinLit has no comparable year-ago quarter for Tata Motors after the demerger."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Tata Motors' domestic sales rose 30.9% in Jul–Sep 2026, but buyer registrations rose only 3.5% in November.",
+     "text": "Measure Latest Period What it tells you Tata Motors domestic 1,13,982 (+30.9%) Jul–Sep 2026 Largest maker Tata Motors exports 21,132 (+177%) Jul–Sep 2026 Overseas demand Ashok Leyland volumes 64,677 (+32%) Jul–Sep 2026 Domestic and export Retail sales, all CVs i 99,769 (+3.5%) Nov 2026 Buyer registrations Core industries output +10.9% Oct 2026 Freight from coal, cement, steel Sources: Tata Motors, Oct 2026; Ashok Leyland, 14 Nov 2026; FADA ; Office of the Economic Adviser ."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Truck makers earn on volumes and pricing; steel and other commodity costs set margins. Operating margin was 11.1% against 7.9%.",
+     "text": "Volumes. Freight, construction, mining and bus orders drive sales; fixed costs spread over more vehicles. Mix. Heavy trucks earn more per vehicle than small ones. Commodity costs. Tata Motors' standalone EBITDA margin fell 0.9 points to 11.7% as costs rose. Exports, spares and service. Steadier income; Tata Motors' exports nearly tripled."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a truck maker",
+     "lead": "Volumes and margins matter most; separate domestic, export and segment mix.",
+     "text": "Check What it tells you Wholesales i and retail Dispatches against buyer registrations Market share by segment Heavy, light, small, buses EBITDA margin Pricing against commodity costs Exports Spread beyond India Net cash Room for acquisitions Median P/E here is 24.6×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 2 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 22.8% below its high and moved −7.7% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 2 11 Dec 2026 Within 10% of 52-week high 0 of 2 11 Dec 2026 Median from 52-week high −22.8% Latest price Median 3-month move −7.7% Weekly closes Value-weighted 3 months −7.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can truck demand stay strong if registrations slow? Revenue rose 36% in Jul–Sep 2026, but November registrations rose only 3.5%.",
+     "text": "Supporting Pressuring Infrastructure, mining, e-commerce Registrations +3.5% in November Exports +177% at Tata Motors Commodity costs Bus orders and electric vehicles Integrating Iveco What would answer it: retail registrations and margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 36.0% and net profit rose 11.5%. Profit grew at 1 of 2; the median company's sales grew 35.9%.",
+     "text": "Companies reported 2 of 2 Jul–Sep 2026 Revenue +36.0% ₹42,368 Cr combined Operating profit +91.9% Margin 11.1% (was 7.9%) Net profit +11.5% ₹843 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Tata Motors ₹25,338 Cr +36.3% +11311.8% 7.7% ₹1,257 Cr From a loss Ashok Leyland ₹17,030 Cr +35.4% +13.7% 16.3% ₹843 Cr +11.5% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 2 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Tata Motors is the largest at ₹1.57 lakh Cr, 64% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Tata Motors Trucks and buses (Tata Motors, demerged) 1,56,519 24.3× 23.8% +36.3% +10.3% Ashok Leyland Trucks and buses (Hinduja group) 89,770 25.0× 27.0% +35.4% −4.7% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 2 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 19.3% (−0.84 pts in a year) and domestic institutions 17.9% (+2.62 pts); promoters hold 45.8%.",
+     "text": "Foreign institutions 19.3% −0.84 pts in a year Domestic institutions 17.9% +2.62 pts in a year Promoters 45.8% −0.03 pts in a year Over the year, foreign investors added most at Tata Motors (+1.21 pts); cut most at Ashok Leyland (−4.42 pts); domestic institutions added most at Ashok Leyland (+3.05 pts). Company Promoter Change Foreign Change Domestic Change Tata Motors 42.51% −0.05 pts 19.03% +1.21 pts 18.60% +2.38 pts Ashok Leyland 51.51% 0.00 pts 19.90% −4.42 pts 16.64% +3.05 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "GST, road-building budgets and support for electric buses shape demand.",
+     "text": "Rule What it does Source GST on trucks and buses Cut to 18% from 28% on 22 Sep 2025. GST Council (PIB) Road building Highway spending in the Union Budget. Ministry of Road Transport Vehicle scrappage Incentives to replace old trucks. MoRTH Electric buses and trucks Support under PM E-DRIVE. Ministry of Heavy Industries"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slower freight, higher commodity costs and the Iveco integration would show first.",
+     "text": "Risk The number that would show it early Freight demand Retail registrations Commodity costs EBITDA margin Iveco integration Consolidated margin Interest rates Fleet financing"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 4 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "Did Tata Motors buy Iveco? Yes. It bought 89.42% at €14.40 a share, completed on 30 Oct 2026; other shareholders could tender from 2 to 6 Nov. Which truck maker grew faster? Tata Motors: wholesales +42.7%; Ashok Leyland's volumes rose 32%. Why did Tata Motors' margin slip? Commodity costs: its standalone EBITDA margin was 11.7%, 0.9 points lower."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "FADA : retail sales, November 2026 Office of the Economic Adviser : core industries, October 2026 GST Council rate changes (PIB) Company results for Jul–Sep 2026: Tata Motors, Ashok Leyland FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +36.0%, profit +11.5%. Source: FinLit. Tata Motors. Wholesales +42.7%; exports +177%. Source: Tata Motors. Ashok Leyland. Record quarter; volumes +32%. Source: Ashok Leyland. Registrations. CV retail sales +3.5% in November. Source: FADA. Valuation. Median P/E 24.6×; median one-year return +2.8%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +36.0%, operating profit +91.9%, net profit +11.5% on a year earlier, across 2 companies; operating margin 11.1% against 7.9%.",
+     "text": "Revenue ₹42,368 Cr +36.0% YoY Operating profit ₹4,716 Cr +91.9% YoY Operating margin 11.1% was 7.9% Net profit ₹843 Cr +11.5% YoY Profit grew at 1 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +25.6% and operating profit −17.0%. FinLit quarterly results data. Figures cover 2 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 2 companies side by side. ROE runs from 23.8% to 27.0%, median 25.4%; median P/E 24.6×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Tata Motors 1,56,519 24.3× 10.03× 14.1× 23.8% 24.7% 0.38 9.1% – +10.3% Ashok Leyland 89,770 25.0× 6.74× 12.7× 27.0% 16.4% 4.83 19.1% 23.7% −4.7% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 2 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹1.40 lakh Cr of annual revenue. Tata Motors sells the most (60%).",
+     "text": "Tata Motors leads, with 55.7% of heavy trucks and 41.1% of passenger commercial vehicles in Jul–Sep by its own count; Ashok Leyland is its main listed rival in trucks and buses. Mahindra (light trucks and pickups), Eicher (VE Commercial Vehicles, inside Eicher Motors) and SML Mahindra compete in parts of the market. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Tata Motors 83,855 59.8% 3,030 3.6% 24.7% – Ashok Leyland 56,362 40.2% 3,471 6.2% 16.4% 23.7% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 2 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "1 of 2 companies with a figure hold more cash than debt; median debt is 2.60× equity. Most stretched: Ashok Leyland, with net debt 5.4× a year's operating profit.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Tata Motors 0.38× Net cash 24.7% 23.8% Ashok Leyland 4.83× 5.4× 16.4% 27.0% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 2 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue rose 36%: freight, infrastructure and exports drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Infrastructure and mining Heavy trucks Tata Motors share 55.7% E-commerce and consumer goods Light trucks Cited by Tata Motors Exports Overseas markets Tata Motors +177% Electric vehicles Buses and small trucks Tata Motors EV volumes 2.4×"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Tata Motors' wholesales rose 42.7%; Ashok Leyland had a record quarter.",
+     "text": "Company What management said When Tata Motors Standalone revenue ₹23,930 Cr (+42%); EBITDA margin 11.7% (−0.9 points); consolidated net cash ₹15,900 Cr. Results, 23 Oct 2026 Ashok Leyland Revenue +35% to ₹17,030 Cr; profit +8.7% to ₹891 Cr; volumes +32% to 64,677. Results, 14 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 24.6×, median P/B 8.38×, median EV/EBITDA 13.4×. Lowest P/B: Ashok Leyland (6.74×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Tata Motors 24.3× 10.03× 14.1× 0.94% Ashok Leyland 25.0× 6.74× 12.7× 2.29% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 19.3% (−0.84 pts in a year) and domestic institutions 17.9% (+2.62 pts); promoters hold 45.8%.",
+     "text": "Over the year, foreign investors added most at Tata Motors (+1.21 pts); cut most at Ashok Leyland (−4.42 pts); domestic institutions added most at Ashok Leyland (+3.05 pts). Company Promoter Change Foreign Change Domestic Change Tata Motors 42.51% −0.05 pts 19.03% +1.21 pts 18.60% +2.38 pts Ashok Leyland 51.51% 0.00 pts 19.90% −4.42 pts 16.64% +3.05 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "2 companies; Tata Motors holds 64% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Tata Motors 1,56,519 63.6% ₹83,855 Cr Ashok Leyland 89,770 36.4% ₹56,362 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 2 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −7.7%; over a year +2.8%, against +4.8% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Tata Motors −4.6% −5.2% +10.3% −16.5% Ashok Leyland −14.7% −10.2% −4.7% −29.0% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 2 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Tata Motors ₹1,56,519 Cr Trucks and buses (Tata Motors, demerged) Jul–Sep 2026: revenue ₹25,338 Cr ( +36.3% ), operating profit ₹1,940 Cr ( +11311.8% ), net profit ₹1,257 Cr. P/E 24.3×, ROE 23.8%, debt/equity 0.38, 1 year +10.3% . Open the company report Ashok Leyland ₹89,770 Cr Trucks and buses (Hinduja group) Jul–Sep 2026: revenue ₹17,030 Cr ( +35.4% ), operating profit ₹2,776 Cr ( +13.7% ), net profit ₹843 Cr ( +11.5% ). P/E 25.0×, ROE 27.0%, debt/equity 4.83, 1 year −4.7% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Slower freight, higher commodity costs and the Iveco integration would show first.",
+     "text": "Risk Most exposed Why Freight demand Companies here Retail registrations Commodity costs Companies here EBITDA margin Iveco integration Companies here Consolidated margin Interest rates Companies here Fleet financing"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Domestic sales and exports both grew; Iveco changes Tata Motors' consolidated figures from Oct–Dec.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Heavy trucks Infrastructure, mining Commodity costs Margins Light trucks E-commerce Registrations Volumes Buses State orders, electric buses Funding Order books Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: December sales on 1 Jan; FADA retail in early January; results by 14 Feb 2027.",
+     "text": "Fri 1 Jan 2027 December sales · Tata Motors, Ashok Leyland Monthly volumes. Early Jan 2027 December retail sales · FADA Registrations. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "Did Tata Motors buy Iveco? Yes. It bought 89.42% at €14.40 a share, completed on 30 Oct 2026; other shareholders could tender from 2 to 6 Nov. Which truck maker grew faster? Tata Motors: wholesales +42.7%; Ashok Leyland's volumes rose 32%. Why did Tata Motors' margin slip? Commodity costs: its standalone EBITDA margin was 11.7%, 0.9 points lower."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Wholesales Vehicles a maker sends from its factories to dealers and export customers. Retail sales Vehicles registered by buyers, as counted by FADA. Factory dispatches to dealers can differ."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 2 companies of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources FADA : retail sales, November 2026 Office of the Economic Adviser : core industries, October 2026 GST Council rate changes (PIB) Company results for Jul–Sep 2026: Tata Motors, Ashok Leyland FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

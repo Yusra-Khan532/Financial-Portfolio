@@ -1,0 +1,584 @@
+{
+ "doc_id": "A-I-oil-gas-consumable-fuels--consumable-fuels",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "mcl",
+   "name": "Mahanadi Coalfields Limited",
+   "cin": null,
+   "basic_industry": "Coal",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group",
+    "ipo_candidate"
+   ],
+   "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+   "what": "Coal India's subsidiary mining thermal coal in Odisha, Coal India's largest producer; the team's report of 11 Dec 2026 says it now lists separately, but FinLit's classification table does not hold it yet.",
+   "aliases": [
+    "Mahanadi Coalfields",
+    "MCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "secl",
+   "name": "South Eastern Coalfields Limited",
+   "cin": null,
+   "basic_industry": "Coal",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+   "what": "Coal India's subsidiary mining coal in Chhattisgarh and Madhya Pradesh.",
+   "aliases": [
+    "South Eastern Coalfields",
+    "SECL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ncl",
+   "name": "Northern Coalfields Limited",
+   "cin": null,
+   "basic_industry": "Coal",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+   "what": "Coal India's subsidiary mining coal in the Singrauli coalfield of Madhya Pradesh and Uttar Pradesh.",
+   "aliases": [
+    "Northern Coalfields",
+    "NCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ccl",
+   "name": "Central Coalfields Limited",
+   "cin": null,
+   "basic_industry": "Coal",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+   "what": "Coal India's subsidiary mining thermal and coking coal in Jharkhand.",
+   "aliases": [
+    "Central Coalfields",
+    "CCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "wcl",
+   "name": "Western Coalfields Limited",
+   "cin": null,
+   "basic_industry": "Coal",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+   "what": "Coal India's subsidiary mining coal in Maharashtra and Madhya Pradesh.",
+   "aliases": [
+    "Western Coalfields",
+    "WCL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ecl",
+   "name": "Eastern Coalfields Limited",
+   "cin": null,
+   "basic_industry": "Coal",
+   "ownership": [
+    "government",
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Coal India Limited (listed); its output and results are inside Coal India's consolidated figures",
+   "what": "Coal India's subsidiary mining coal in West Bengal and Jharkhand.",
+   "aliases": [
+    "Eastern Coalfields",
+    "ECL"
+   ],
+   "site": null
+  },
+  {
+   "key": "sccl",
+   "name": "The Singareni Collieries Company Limited",
+   "cin": "U10102TG1920SGC000571",
+   "basic_industry": "Coal",
+   "ownership": [
+    "government"
+   ],
+   "parent": null,
+   "what": "Mines coal in Telangana; owned by the Telangana government (51.096%) and the central government (48.902%).",
+   "aliases": [
+    "Singareni Collieries",
+    "SCCL"
+   ],
+   "site": "scclmines.com"
+  }
+ ],
+ "figures": [
+  {
+   "company": "mcl",
+   "measure": "coal_production",
+   "label": "Coal production, FY26 (7.49 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 7.49,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "7 MCL 24.51 20.49 83.59 22.15 ▼ 7.49 218.31 225.17 ▼ 3.05"
+  },
+  {
+   "company": "mcl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (218.31 million tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 218.31,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "7 MCL 24.51 20.49 83.59 22.15 ▼ 7.49 218.31 225.17 ▼ 3.05"
+  },
+  {
+   "company": "mcl",
+   "measure": "coal_offtake",
+   "label": "Coal offtake (dispatch), FY26 (7.34 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 7.34,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 3,
+   "quote": "7 MCL 22.79 19.48 85.46 18.14 ▲ 7.34 211.35 212.02 ▼ 0.32"
+  },
+  {
+   "company": "secl",
+   "measure": "coal_production",
+   "label": "Coal production, FY26 (7.04 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 7.04,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "6 SECL 25.87 19.44 75.15 20.92 ▼ 7.04 176.29 167.49 ▲ 5.25"
+  },
+  {
+   "company": "secl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (176.29 million tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 176.29,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "6 SECL 25.87 19.44 75.15 20.92 ▼ 7.04 176.29 167.49 ▲ 5.25"
+  },
+  {
+   "company": "secl",
+   "measure": "coal_offtake",
+   "label": "Coal offtake (dispatch), FY26 (7.53 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 7.53,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 3,
+   "quote": "6 SECL 19.38 16.73 86.35 15.56 ▲ 7.53 178.63 170.74 ▲ 4.62"
+  },
+  {
+   "company": "ncl",
+   "measure": "coal_production",
+   "label": "Coal production, FY26 (7.90 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 7.9,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "4 NCL 10.67 11.73 109.98 10.87 ▲ 7.90 140.50 139.00 ▲ 1.08"
+  },
+  {
+   "company": "ncl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (140.50 million tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 140.5,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "4 NCL 10.67 11.73 109.98 10.87 ▲ 7.90 140.50 139.00 ▲ 1.08"
+  },
+  {
+   "company": "ncl",
+   "measure": "coal_offtake",
+   "label": "Coal offtake (dispatch), FY26 (0.97 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 0.97,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 3,
+   "quote": "4 NCL 12.86 11.80 91.79 11.92 ▼ 0.97 137.08 137.70 ▼ 0.45"
+  },
+  {
+   "company": "ccl",
+   "measure": "coal_production",
+   "label": "Coal production, FY26 (1.81 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 1.81,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "3 CCL 12.31 11.90 96.70 11.69 ▲ 1.81 82.21 87.54 ▼ 6.09"
+  },
+  {
+   "company": "ccl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (82.21 million tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 82.21,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "3 CCL 12.31 11.90 96.70 11.69 ▲ 1.81 82.21 87.54 ▼ 6.09"
+  },
+  {
+   "company": "ccl",
+   "measure": "coal_offtake",
+   "label": "Coal offtake (dispatch), FY26 (2.18 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2.18,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 3,
+   "quote": "3 CCL 9.92 7.74 78.02 7.91 ▼ 2.18 76.25 85.69 ▼ 11.01"
+  },
+  {
+   "company": "wcl",
+   "measure": "coal_production",
+   "label": "Coal production, FY26 (3.78 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 3.78,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "5 WCL 8.50 9.09 106.96 8.76 ▲ 3.78 63.03 69.12 ▼ 8.81"
+  },
+  {
+   "company": "wcl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (63.03 million tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 63.03,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "5 WCL 8.50 9.09 106.96 8.76 ▲ 3.78 63.03 69.12 ▼ 8.81"
+  },
+  {
+   "company": "wcl",
+   "measure": "coal_offtake",
+   "label": "Coal offtake (dispatch), FY26 (17.76 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 17.76,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 3,
+   "quote": "5 WCL 7.13 5.42 75.95 6.58 ▼ 17.76 60.00 68.56 ▼ 12.48"
+  },
+  {
+   "company": "ecl",
+   "measure": "coal_production",
+   "label": "Coal production, FY26 (4.35 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 4.35,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "1 ECL 7.11 7.37 103.72 7.07 ▲ 4.35 52.09 52.03 ▲ 0.10"
+  },
+  {
+   "company": "ecl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (52.09 million tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 52.09,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "1 ECL 7.11 7.37 103.72 7.07 ▲ 4.35 52.09 52.03 ▲ 0.10"
+  },
+  {
+   "company": "ecl",
+   "measure": "coal_offtake",
+   "label": "Coal offtake (dispatch), FY26 (2.88 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2.88,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 3,
+   "quote": "1 ECL 5.89 5.54 94.09 5.39 ▲ 2.88 48.33 49.62 ▼ 2.60"
+  },
+  {
+   "company": "sccl",
+   "measure": "coal_production",
+   "label": "Coal production, FY26 (42.04 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 42.04,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "9 SCCL 7.05 5.17 73.26 8.91 ▼ 42.04 58.00 69.01 ▼ 15.94"
+  },
+  {
+   "company": "sccl",
+   "measure": "coal_production",
+   "label": "Coal production, FY25 (58.00 million tonnes)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 58.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "9 SCCL 7.05 5.17 73.26 8.91 ▼ 42.04 58.00 69.01 ▼ 15.94"
+  },
+  {
+   "company": "sccl",
+   "measure": "coal_offtake",
+   "label": "Coal offtake (dispatch), FY26 (9.59 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 9.59,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 3,
+   "quote": "9 SCCL 7.05 6.549 92.89 7.24 ▼ 9.59 62.07 65.26 ▼ 4.89"
+  },
+  {
+   "company": "sccl",
+   "measure": "coal_supply_power",
+   "label": "Coal supplied to the power sector, 2025-26 (56.947 million tonnes)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 56.947,
+   "unit": "million tonnes",
+   "source_kind": "annual_report",
+   "link": "https://scclmines.com/scclnew/arti.asp?rt=179.PDF",
+   "page": 4,
+   "quote": "Supply to Power Sector (MT) 5.950 5.790 97.3 6.592 -0.80 -12.2 63.000 56.947 90.4 59.482 -2.53 -4.3"
+  },
+  {
+   "company": "sccl",
+   "measure": "coal_mines",
+   "label": "Coal-producing mines (38: 17 opencast, 21 underground)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 38,
+   "unit": "mines",
+   "source_kind": "annual_report",
+   "link": "https://scclmines.com/scclnew/arti.asp?rt=179.PDF",
+   "page": 1,
+   "quote": "Total 38"
+  },
+  {
+   "company": "sccl",
+   "measure": "plan_expenditure",
+   "label": "Plan (capital) expenditure, 2025-26 (Rs 2,025.22 crore, against a target of Rs 1,700 crore)",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "value": 2025.22,
+   "unit": "₹ crore",
+   "source_kind": "annual_report",
+   "link": "https://scclmines.com/scclnew/arti.asp?rt=179.PDF",
+   "page": 4,
+   "quote": "Plan Expenditure(Rs Cr) 141.67 593.51 418.9 609.45-15.94 -2.6 1700.00 2025.22 119.1 2150.28 -125.06 -5.8"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "coal_production_all_india",
+   "label": "All-India coal production, FY26 (1,040.83 million tonnes)",
+   "period": "FY26",
+   "value": 1040.83,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "Grand Total 100.53 113.67 113.07 118.52 ▼ 4.09 1040.83 1047.52 ▼ 0.64"
+  },
+  {
+   "measure": "coal_production_all_india",
+   "label": "All-India coal production, FY25 (1,047.52 million tonnes)",
+   "period": "FY25",
+   "value": 1047.52,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "Grand Total 100.53 113.67 113.07 118.52 ▼ 4.09 1040.83 1047.52 ▼ 0.64"
+  },
+  {
+   "measure": "coal_production_cil",
+   "label": "Coal India's coal production, FY26 (768.14 million tonnes)",
+   "period": "FY26",
+   "value": 768.14,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "CIL 93.48 84.46 90.34 85.78 ▼ 1.55 768.14 781.06 ▼ 1.65"
+  },
+  {
+   "measure": "coal_production_cil",
+   "label": "Coal India's coal production, FY25 (781.06 million tonnes)",
+   "period": "FY25",
+   "value": 781.06,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "CIL 93.48 84.46 90.34 85.78 ▼ 1.55 768.14 781.06 ▼ 1.65"
+  },
+  {
+   "measure": "coal_production_bccl",
+   "label": "Bharat Coking Coal's coal production, FY26 (35.52 million tonnes)",
+   "period": "FY26",
+   "value": 35.52,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "2 BCCL 4.50 4.42 98.24 4.33 ▲ 1.98 35.52 40.50 ▼ 12.30"
+  },
+  {
+   "measure": "coal_production_captive",
+   "label": "Captive and other miners' coal production, FY26 (214.69 million tonnes)",
+   "period": "FY26",
+   "value": 214.69,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "10 Captives/Others 24.05 23.83 ▲ 0.96 214.69 197.46 ▲ 8.72"
+  },
+  {
+   "measure": "coal_production_captive",
+   "label": "Captive and other miners' coal production, FY25 (197.46 million tonnes)",
+   "period": "FY25",
+   "value": 197.46,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "10 Captives/Others 24.05 23.83 ▲ 0.96 214.69 197.46 ▲ 8.72"
+  },
+  {
+   "measure": "coal_offtake_all_india",
+   "label": "All-India coal offtake (dispatch), FY26 (1,019.50 million tonnes)",
+   "period": "FY26",
+   "value": 1019.5,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 3,
+   "quote": "Grand Total 88.93 96.78 108.83 95.38 ▲ 1.47 1019.50 1025.33 ▼ 0.57"
+  },
+  {
+   "measure": "coal_offtake_cil",
+   "label": "Coal India's coal offtake (dispatch), FY26 (744.88 million tonnes)",
+   "period": "FY26",
+   "value": 744.88,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 3,
+   "quote": "CIL 81.88 69.39 84.75 69.04 ▲ 0.51 744.88 762.83 ▼ 2.35"
+  },
+  {
+   "measure": "coal_production_all_india_month",
+   "label": "All-India coal production, March 2026 (113.67 million tonnes)",
+   "period": "Mar 2026",
+   "value": 113.67,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 1,
+   "quote": "Grand Total 100.53 113.67 113.07 118.52 ▼ 4.09 1040.83 1047.52 ▼ 0.64"
+  },
+  {
+   "measure": "lignite_production_all_india",
+   "label": "All-India lignite production, FY26 (41.44 million tonnes)",
+   "period": "FY26",
+   "value": 41.44,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 5,
+   "quote": "Grand Total 5.27 5.18 ▲ 1.87 41.44 45.29 ▼ 8.50"
+  },
+  {
+   "measure": "coal_offtake_bccl",
+   "label": "Bharat Coking Coal's coal offtake (dispatch), FY26 (33.06 million tonnes)",
+   "period": "FY26",
+   "value": 33.06,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 3,
+   "quote": "2 BCCL 3.88 2.66 68.48 3.52 ▼ 24.59 33.06 38.25 ▼ 13.57"
+  },
+  {
+   "measure": "coal_offtake_captive",
+   "label": "Captive miners' coal offtake (dispatch), FY26 (212.55 million tonnes)",
+   "period": "FY26",
+   "value": 212.55,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://coal.gov.in/sites/default/files/2026-04/msg-march26.pdf",
+   "page": 3,
+   "quote": "10 Captives 20.840 19.09 ▲ 9.16 212.55 197.24 ▲ 7.76"
+  }
+ ]
+}

@@ -309,7 +309,7 @@ TEXT: Dict[str, PageText] = {
             ("Questions", ("Answers cover whether it is free, why it asks to run on all websites, what it sends to FinLit, how to remove it and whether it is advice.",)),
             ("Privacy of the FinLit browser extension", ("It reads only the words you select and never sends them; for a recognised company it asks finlitventures.com for that one company by its stock symbol.", "It stores a few items on your device only and has no tracking, analytics or advertising.",)),
         ),
-        (("Glossary", "/glossary"), ("Connect AI assistants", "/mcp"),)),
+        (("Glossary", "/glossary"),)),   # 21 Dec 2026: Connect AI assistants (/mcp) is for administrators only
     "funds": PageText(
         "The Mutual funds page on FinLit is a table of mutual fund schemes from AMFI's NAV files. Each row shows the scheme's category, latest NAV, 1 year return, 3 and 5 year returns as yearly rates, fund size, expense ratio and a five-check checklist. Readers can search, filter, sort, choose columns and tick funds to compare.",
         (
@@ -377,7 +377,7 @@ TEXT: Dict[str, PageText] = {
             ("How the Global Desk reads the world", ("Three steps: Read (official sites, market data and news feeds), Check (a backup takes over if a source stops answering) and Show (on the Global Desk, with the source named).",)),
             ("Coverage map", ("A grid of areas against regions: how many sources the desk has in each, and how many FinLit reads today.", "Choosing a square lists its sources.",)),
             ("Explore the sources", ("Search, a State switch (All, Live now, Coming), Area and Region lists, and two views: By topic or Table.", "By topic shows each topic's first choice and backups; Table lists Source, Topic, Region, How often and State.",)),
-            ("What the states mean", ("A side column explains the states, from Serving now and Standing by to Not answering, Paused and Coming.", "Boxes follow on FinLit gauges, Methodology and corrections, How FinLit uses AI, and Report a problem, with a reply within two working days.",)),
+            ("What the states mean", ("A side column explains the states, from Serving now and Standing by to Not answering, Paused and Coming.", "Boxes follow on FinLit gauges, Methodology and corrections, How FinLit uses AI, and Report a problem, where a person reads every message and the team usually replies within one working day.",)),
         ),
         (("See the gauges", "/world/gauges"), ("Read the methodology", "/world/methodology"), ("Markets today", "/markets"),)),
     "world/gauges": PageText(
@@ -387,7 +387,7 @@ TEXT: Dict[str, PageText] = {
             ("Coming", ("Gauges not built yet, Policy path and India activity pulse, each with the reason.",)),
             ("How to read a gauge", ("\"As of\" is the day the inputs describe, not the day FinLit worked it out.", "\"A dash means an input is missing or too old; the reason is shown, and nothing is filled in.\"",)),
             ("Where the inputs come from", ("Every source a gauge reads is in the Global Desk's register, linked as Global Desk sources.",)),
-            ("Report a problem", ("Readers can write in with the gauge and the day; the team replies within two working days.",)),
+            ("Report a problem", ("Readers can write in with the gauge and the day; a person reads every message, and the team usually replies within one working day.",)),
         ),
         (("Global Desk sources", "/world/sources"), ("Markets today", "/markets"), ("India economy", "/macro"),)),
     "world/markets": PageText(
@@ -546,7 +546,7 @@ TEXT: Dict[str, PageText] = {
             ("Who we are", ("FinLit Ventures (FinLit) offers investment research information, portfolio reviews and planning conversations through this website.",)),
             ("Information, not advice", ("FinLit Ventures is a technology company not registered with SEBI or AMFI, its research is information only and not investment advice, and nothing on the site is an offer, or advice to trade or keep, any security.",)),
             ("Using the site", ("You may use the site for your own personal, lawful purposes, but not scrape it, try to break its security or resell its data.",)),
-            ("Accuracy", ("Figures come from company filings and a market data provider (FinEdge) and pass automated checks before a report is published, but data can still be late, incomplete or wrong and prices may lag the exchange, so the terms ask you to check the company's own filings before acting.",)),
+            ("Accuracy", ("Figures come from company filings and market data providers and pass automated checks before a report is published, but data can still be late, incomplete or wrong and prices may lag the exchange, so the terms ask you to check the company's own filings before acting.",)),
             ("Plans and payments", ("Paid website plans are not on sale yet, sessions and reviews from the Services page are arranged with the team directly, and changes to prices or features are announced before they apply.",)),
             ("Liability", ("As far as the law allows, FinLit is not liable for losses from decisions made using the site.",)),
             ("Contact", ("Questions go to contact@finlitventures.com.",)),

@@ -1,0 +1,557 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--gas--gas-transmission-marketing",
+ "path": "/learn/sectors/oil-gas-consumable-fuels/gas/gas-transmission-marketing",
+ "title": "Gas Transmission/Marketing",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's gas pipelines and gas marketers earn, from GAIL, the main listed company, to the unlisted pipeline owners: PNGRB tariffs, the unified tariff, volumes, marketing margins, the Jul–Sep 2026 results, debt and valuation.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-oil-gas-consumable-fuels--gas--gas-transmission-marketing.json",
+ "type": "full",
+ "questions": [
+  "How do gas pipeline companies earn money?",
+  "Why did GAIL's profit more than double in Jul–Sep 2026?",
+  "How big is India's gas pipeline network?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/GAIL\">GAIL (India)</a> is worth ₹<span class=\"lv\" data-lv=\"c:GAIL:market_cap:0g\">1,22,626</span> Cr of the sub-industry's ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,22,632</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); its Jul–Sep 2026 profit rose 139.3% to ₹4,720 Cr, and India had 27,598 km of common carrier gas pipelines in operation on 30 Jun 2026.",
+   "body_html": "<ul><li><b>Two listed companies.</b> FinLit's classification table places 2 listed companies in Gas Transmission/Marketing, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,22,632</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <a class=\"kd-lk2\" href=\"/stocks/GAIL\">GAIL (India)</a> holds 100.0% of the value. Gujarat State Petronet merged into Gujarat Energy on 1 May 2026 and no longer trades.</li><li><b>Results.</b> GAIL's revenue from operations rose 32.7% to ₹47,301 Cr in Jul–Sep 2026 on a year earlier and its net profit attributable to shareholders rose 139.3% to ₹4,720 Cr; its operating margin was 14.8% against 9.7%.</li><li><b>Volumes.</b> GAIL's pipelines carried 130.10 million standard cubic metres of gas a day (MMSCMD) in Jul–Sep 2026, against 122.36 in Apr–Jun, and it marketed 97.23 MMSCMD against 93.82 (its results of 30 Oct 2026).</li><li><b>The network.</b> India had 27,598 km of common carrier natural gas pipelines in operation and 5,991 km under construction on 30 Jun 2026; GAIL ran 18,717 km of the operating length (PNGRB, in PPAC's snapshot).</li><li><b>Demand.</b> Gas use fell 2% to 28,607 million standard cubic metres in Apr–Aug 2026; city gas networks used 25% more and power plants 19% less (PNGRB bulletin, August 2026).</li><li><b>Unlisted pipelines.</b> GSPL Transmission, which took over Gujarat's grid, earned ₹1,104 Cr in FY26 and carried 28.8 MMSCMD; the East West pipeline's owner, Pipeline Infrastructure, earned ₹3,892.93 Cr in FY25 and made a loss of ₹799.79 Cr (CARE).</li><li><b>Valuation.</b> GAIL trades at 9.7× its last four quarters' profit and 1.27× its book value, with a dividend yield of 2.95%; its share price moved +10.6% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 255
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Companies here carry gas through long-distance pipelines and buy and sell it in bulk; the 2 listed ones are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,22,632</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), <a class=\"kd-lk2\" href=\"/stocks/GAIL\">GAIL (India)</a> 100.0% of it.",
+   "body_html": "<p>A gas transmission company owns high-pressure pipelines that carry natural gas over long distances, from gas fields and LNG import terminals to the places that use it. A gas marketing company buys gas, from Indian fields or as liquefied natural gas (LNG) shipped from abroad, and sells it in bulk to fertiliser plants, power stations, refineries, factories and city gas companies. Some companies do both: GAIL runs India's largest pipeline network and is its largest gas marketer, and it also makes petrochemicals and LPG. Others do one: GSPL Transmission, CARE notes, is a pure transmission company that does not buy or sell gas.</p><p>The value chain runs from the well or the ship to the burner. Producers such as ONGC and Oil India sell domestic gas at prices the government sets, and LNG importers bring in gas through terminals such as Dahej and Hazira. A marketer buys that gas and contracts to sell it; a transmission company carries it for a tariff; at the end, a city gas company, covered in the <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/gas/lpg-cng-png-ln-g-supplier?view=full\">LPG/CNG/PNG/LNG Supplier</a> report, pipes it to homes and filling stations, or a large industrial user takes it straight from the trunk line. Each step earns differently: the pipeline a regulated tariff, the marketer the spread between what it pays and what it charges.</p><p><b>Where this report sits.</b> Gas Transmission/Marketing is one of the basic industries NSE uses inside the Gas industry. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/oil-gas-consumable-fuels/gas\">Gas deep report</a> covers the industry's production, imports, prices and city gas side, which this report does not repeat; here the weight goes on pipelines and gas marketing. The sub-industry's ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,22,632</span> Cr of listed value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> is almost all GAIL's.</p><p><b>Size and concentration.</b> FinLit counts 2 listed companies here in its data of 21 Dec 2026. <a class=\"kd-lk2\" href=\"/stocks/GAIL\">GAIL (India)</a>, worth ₹<span class=\"lv\" data-lv=\"c:GAIL:market_cap:0g\">1,22,626</span> Cr, holds 100.0% of the value; <a class=\"kd-lk2\" href=\"/stocks/INDIFRA\">Indifra</a>, worth ₹<span class=\"lv\" data-lv=\"c:INDIFRA:market_cap:2\">6.82</span> Cr, the rest. Gujarat State Petronet, once the second listed company, was amalgamated into Gujarat Gas (now Gujarat Energy) under a composite scheme effective 1 May 2026, and its shares stopped trading from 12 May 2026; FinLit leaves it out of every count and sum. Its pipeline business moved to GSPL Transmission, which the scheme set up as a separate listed company; it is not yet in FinLit's company data, so this report treats it with the unlisted owners and gives it no market value. Gujarat Energy itself, which now trades gas as well as running city gas networks, is classed in the city gas sub-industry.</p><p><b>Listed and unlisted owners of the network.</b> PNGRB's table of common carrier pipelines, those open to any shipper, counted 27,598 km in operation on 30 Jun 2026: GAIL 18,717 km, GSPL 2,916 km, Pipeline Infrastructure 1,497 km, Indian Oil 1,370 km, GSPL India Gasnet 1,440 km and smaller owners the rest. Pipeline Infrastructure, owner of the former East West pipeline, is held by an infrastructure trust sponsored by Canada's Brookfield. CARE puts GAIL's share of the gas transmission business at about 70%. Including tie-in, dedicated and sub-transmission lines, the authorised length was 34,803 km.</p><p><b>The operating environment.</b> Gas use fell 2% in Apr–Aug 2026, as city gas networks used 25% more and power plants 19% less (PNGRB bulletin). LNG imports rose 7% to 15,232 million standard cubic metres over the same months. CARE's rationales for GAIL's peers record that the West Asia war cut LNG supply in March 2026: GSPL Transmission's volumes fell about 6% in FY26, which CARE puts down mainly to that shortage.</p><p><b>How gas moves through the grid.</b> Gas enters the national grid at three kinds of points: Indian fields such as the KG-D6 basin off the east coast, which the East West pipeline was built to carry west; LNG terminals on the west and east coasts, where imported cargoes are turned back into gas; and the smaller fields of the north-east and Gujarat. From there trunk lines carry it to fertiliser and power plants, refineries and city gas networks. Under open access, a pipeline owner must carry any shipper's gas, so a marketer can sell gas to a buyer on another owner's pipeline and pay that owner's tariff. That is why a pure pipeline company like GSPL Transmission can serve many marketers without buying or selling gas itself.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry's main indicators</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">2</td><td>21 Dec 2026</td><td>GAIL and Indifra</td></tr><tr><td>Listed value</td><td class=\"kd-r\">₹1,22,632 Cr</td><td>21 Dec 2026</td><td>Market value of the two</td></tr><tr><td>Common carrier pipelines in operation</td><td class=\"kd-r\">27,598 km</td><td>30 Jun 2026</td><td>Every owner's (PNGRB)</td></tr><tr><td>Pipelines under construction</td><td class=\"kd-r\">5,991 km</td><td>30 Jun 2026</td><td>Every owner's (PNGRB)</td></tr><tr><td>GAIL's gas transmitted</td><td class=\"kd-r\">130.10 MMSCMD</td><td>Jul–Sep 2026</td><td>Its pipeline use (company)</td></tr><tr><td>GAIL's gas marketed</td><td class=\"kd-r\">97.23 MMSCMD</td><td>Jul–Sep 2026</td><td>Its gas sales (company)</td></tr><tr><td>Gas consumption</td><td class=\"kd-r\">28,607 MMSCM (−2%)</td><td>Apr–Aug 2026</td><td>Demand (PNGRB)</td></tr><tr><td>LNG terminal capacity</td><td class=\"kd-r\">58.5 million tonnes a year</td><td>1 Nov 2026</td><td>Import capacity (PPAC)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 710
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Gas use fell 2% to 28,607 MMSCM in Apr–Aug 2026: city gas rose 25% to 8,410 MMSCM, fertiliser plants used 8,191 MMSCM (+1%) and power plants 3,085 MMSCM (−19%); LNG imports rose 7%.",
+   "body_html": "<p>Demand for a pipeline is the gas shippers want carried; demand for a marketer is the gas buyers want delivered at a price they will pay. Both come from the same users, and the official figures show how each segment moved.</p><p><b>Segments.</b> In Apr–Aug 2026, total gas consumption was 28,607 million standard cubic metres (MMSCM), 2% less than a year earlier (PNGRB monthly bulletin, August 2026). City gas networks used 8,410 MMSCM, 25% more, making them the fastest-growing users. Fertiliser plants, the largest single user, used 8,191 MMSCM, 1% more. Power plants used 3,085 MMSCM, 19% less, as costly LNG made gas power dear. Refineries, petrochemical plants and industry make up the rest.</p><p><b>Supply.</b> India's own fields do not meet its demand, so LNG fills the gap. LNG imports were 15,232 MMSCM in Apr–Aug 2026, 7% more than a year earlier. LNG terminals had 58.5 million tonnes a year of capacity on 1 Nov 2026, PPAC's snapshot shows; Dahej, the largest at 22.5 million tonnes, ran at 70.1% of capacity in Apr–Oct 2026, while Chhara ran at 5.3%. Every LNG cargo has to be carried inland, so imports drive pipeline volumes as much as Indian production.</p><p><b>Gujarat.</b> One state matters more than any other. CARE notes that Gujarat uses about 40% of India's domestic natural gas consumption, which supports GSPL Transmission's network of about 2,878 km in the state.</p><p><b>Market size.</b> The network is the clearest measure of the transmission business's size: 27,598 km of common carrier pipelines in operation on 30 Jun 2026, and 33,589 km counting those under construction (PNGRB). GAIL's operating pipelines had an authorised capacity of 268.5 MMSCMD. Natural gas is about 6.70% of India's energy mix, CARE notes. The volumes the leading pipelines carry show how much of that capacity is used: GAIL transmitted 130.10 MMSCMD in Jul–Sep 2026, with a record 147.55 MMSCMD on 21 Sep, GSPL Transmission 28.8 MMSCMD in FY26 and Pipeline Infrastructure 35.45 MMSCMD in FY25, against a capacity of 85 MMSCMD (42% used on 30 Jun 2025). Each company counts volumes on its own pipelines, so the figures are not added.</p><p><b>Trade.</b> Gas is imported as LNG, not exported; India's pipelines carry gas within the country. The import figures above are the trade side of this business.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Gas consumption by segment, Apr–Aug 2026 (PNGRB)</caption><thead><tr><th>Segment</th><th class=\"kd-r\">MMSCM</th><th class=\"kd-r\">Change on a year earlier</th></tr></thead><tbody><tr><td>City gas distribution</td><td class=\"kd-r\">8,410</td><td class=\"kd-r\"><span class=\"kd-up\">+25%</span></td></tr><tr><td>Fertiliser plants</td><td class=\"kd-r\">8,191</td><td class=\"kd-r\"><span class=\"kd-up\">+1%</span></td></tr><tr><td>Power plants</td><td class=\"kd-r\">3,085</td><td class=\"kd-r\"><span class=\"kd-dn\">−19%</span></td></tr><tr><td>All users (total)</td><td class=\"kd-r\">28,607</td><td class=\"kd-r\"><span class=\"kd-dn\">−2%</span></td></tr><tr><td>LNG imports (supply)</td><td class=\"kd-r\">15,232</td><td class=\"kd-r\"><span class=\"kd-up\">+7%</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Common carrier gas pipelines by owner, 30 Jun 2026 (PNGRB, in PPAC's snapshot)</caption><thead><tr><th>Owner</th><th class=\"kd-r\">Operational km</th><th>Note</th></tr></thead><tbody><tr><td>GAIL</td><td class=\"kd-r\">18,717</td><td>Listed; 20,299 km including lines under construction</td></tr><tr><td>GSPL (now GSPL Transmission)</td><td class=\"kd-r\">2,916</td><td>Gujarat's grid</td></tr><tr><td>Pipeline Infrastructure</td><td class=\"kd-r\">1,497</td><td>Former East West pipeline</td></tr><tr><td>GSPL India Gasnet</td><td class=\"kd-r\">1,440</td><td>Mehsana–Bhatinda line</td></tr><tr><td>Indian Oil</td><td class=\"kd-r\">1,370</td><td>Listed oil company</td></tr><tr><td>GSPL India Transco</td><td class=\"kd-r\">365</td><td>Line to Ramagundam</td></tr><tr><td>Reliance Gas Pipelines</td><td class=\"kd-r\">304</td><td></td></tr><tr><td>Assam Gas Company</td><td class=\"kd-r\">107</td><td></td></tr><tr><td>Others</td><td class=\"kd-r\">713</td><td>Several small owners</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 377
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "GAIL turned ₹47,301 Cr of Jul–Sep 2026 revenue into ₹6,992 Cr of operating profit (14.8%) and ₹4,720 Cr of net profit; pipelines earn a regulated tariff, PNGRB's method allowing 12% post-tax on capital, while marketing earns a swinging spread.",
+   "body_html": "<p><b>Pipelines: a regulated tariff.</b> PNGRB, the Petroleum and Natural Gas Regulatory Board, authorises each pipeline and sets its tariff. Under its cost-plus method, as CARE's rationale for GSPL Transmission describes it, a transmission company earns an annual return of 12% after tax on the capital employed, with the tariff reviewed every five years. GSPL Transmission's tariff for its high-pressure pipeline is ₹18.10 per million British thermal units (MMBTU) from 1 May 2024. Since 1 Apr 2023 the pipelines of the national grid invoice at a single unified tariff, and each owner receives its own entitlement through a settlement commission. A pipeline's income rises with the volume it carries, so a half-empty pipeline earns less than its tariff allows for.</p><p><b>Bid pipelines: a fixed tariff.</b> Some newer pipelines were won through competitive bidding at a tariff fixed for the project's life: GSPL India Gasnet bid a tariff fixed for 25 years, which CARE notes can mean low earnings while volumes are small. A contract can also secure the income: Pipeline Infrastructure has a 20-year pipeline usage agreement with Reliance Industries for a set capacity at an assured yearly payment.</p><p><b>Marketing: the spread.</b> A gas marketer buys gas under long-term LNG contracts or at spot prices and sells it to users, earning the difference. When LNG on the world market is cheap against its contracted price, or the other way round, the spread can swing from quarter to quarter. GAIL guided gas-marketing profit before tax of ₹9,000–9,500 Cr for FY27 and ₹4,500–5,000 Cr for FY28 on its results call of 30 Oct 2026, as FinLit's report of 11 Dec 2026 records; these are the company's figures, not FinLit's forecast.</p><p><b>A worked example: GAIL's Jul–Sep 2026 quarter.</b> Its revenue from operations, mostly the gas it sold plus its pipeline tariffs and petrochemical and LPG sales, was ₹47,301 Cr. Operating costs, most of them the gas it bought, left an operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) of ₹6,992 Cr, an operating margin of 14.8% against 9.7% a year earlier. Other income added ₹173 Cr, making total income ₹47,474 Cr. After depreciation, interest and tax, net profit attributable to shareholders, the basis earnings per share are quoted on, was ₹4,720 Cr, up 139.3%. Its standalone figures were revenue of ₹45,924 Cr and profit of ₹4,650 Cr (its results of 30 Oct 2026).</p><p><b>Unit economics.</b> FinLit holds no profit per unit of gas for GAIL. The pure pipeline companies show the economics of transmission: GSPL Transmission earned ₹1,104 Cr in FY26 and kept ₹609 Cr as operating profit before interest, depreciation and tax on 28.8 MMSCMD carried; Pipeline Infrastructure earned ₹3,892.93 Cr in FY25 and kept ₹3,005.87 Cr, on 35.45 MMSCMD. High margins at the operating line and the weight of depreciation and interest below it are what pipelines share; Pipeline Infrastructure still made a loss after tax.</p><p><b>Who carries the risk.</b> The split between pipeline and marketing decides who bears a change in gas prices. A pure pipeline is paid for carriage and capacity whatever gas costs, so its risk is volume and tariff. A marketer holds the price risk: it may have contracted LNG for years ahead at a price linked to oil, and has to find buyers at whatever the market will pay. An integrated company such as GAIL holds both, which is why its quarterly profit moves far more than a pipeline owner's, and why its own guidance separates its gas-marketing profit from the rest.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>GAIL's Jul–Sep 2026 quarter, from revenue to profit</caption><thead><tr><th>Line</th><th class=\"kd-r\">₹ Cr</th><th>Note</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">47,301</td><td>+32.7% on Jul–Sep 2025</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">6,992</td><td>Margin 14.8% (9.7% a year earlier); +102.0%</td></tr><tr><td>Other income</td><td class=\"kd-r\">173</td><td>Interest, dividends and gains</td></tr><tr><td>Total income</td><td class=\"kd-r\">47,474</td><td>Revenue plus other income</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">4,720</td><td>+139.3% on Jul–Sep 2025</td></tr><tr><td>Standalone profit (company's own)</td><td class=\"kd-r\">4,650</td><td>Results, 30 Oct 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 581
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The one listed company with current results, GAIL, earned ₹47,301 Cr of revenue in Jul–Sep 2026, 32.7% more than a year earlier and 14.4% more than in Apr–Jun; net profit rose 139.3% to ₹4,720 Cr.",
+   "body_html": "<p>Of the 2 listed companies in FinLit's data of 21 Dec 2026, only GAIL has the five quarters of results the sums use; Indifra's last quarterly result in FinLit's data is for Apr–Jun 2023. So the sub-industry's quarter is GAIL's. Its revenue from operations was ₹47,301 Cr in Jul–Sep 2026, up 32.7% on Jul–Sep 2025 (₹35,657 Cr) and 14.4% on Apr–Jun 2026. Operating profit rose 102.0% to ₹6,992 Cr and the operating margin was 14.8% against 9.7%. Net profit attributable to shareholders rose 139.3% to ₹4,720 Cr on a year earlier and 1.2% on the quarter before.</p><p><b>What explains it, as reported.</b> GAIL's release of 30 Oct 2026 reported that its pipelines carried 130.10 MMSCMD against 122.36 in Apr–Jun and that it marketed 97.23 MMSCMD against 93.82; FinLit's report of 11 Dec 2026 says transmission and marketing volumes rose and gas marketing earned more. The fact file does not split the profit rise between pipelines, marketing and petrochemicals, so this report does not size each.</p><p><b>Seasonality and swings.</b> GAIL's quarters move more with gas prices than with the seasons. Its operating margin fell from 9.7% in Jul–Sep 2025 to 8.3% and then 4.1% in Jan–Mar 2026, when operating profit was ₹1,453 Cr, before rising to 17.2% in Apr–Jun 2026 and 14.8% in Jul–Sep. The Jan–Mar 2026 quarter coincided with the LNG supply disruption of March 2026 that CARE records for GAIL's peers; whether that explains GAIL's own margin, the fact file does not say.</p><p><b>Who grew and who fell.</b> Among listed companies only GAIL reported the quarter, and its profit grew. Among the unlisted pipelines, figures are yearly: GSPL Transmission's income rose from ₹754.71 Cr in FY25 to ₹1,104.36 Cr in FY26 and its profit after tax from ₹330.88 Cr to ₹405.63 Cr, while its volumes fell to 28.8 MMSCMD from 30.8. GSPL India Gasnet's income rose to ₹315 Cr from ₹240 Cr and its volumes to 4.8 MMSCMD from 3.7; GSPL India Transco's fell to 1.81 MMSCMD from 2.08 (CARE).</p><p><b>Other income.</b> GAIL's other income, mostly interest and dividends from its investments, ran from ₹132 Cr in Apr–Jun 2026 to ₹791 Cr in Jan–Mar 2026 over the five quarters. In Jan–Mar 2026 it was more than half of the quarter's ₹1,485 Cr net profit, so that quarter's profit leaned on income outside the main business; in Jul–Sep 2026 other income was ₹173 Cr against net profit of ₹4,720 Cr.</p><p><b>Management's own words.</b> GAIL's board approved plans on 30 Oct 2026 to list its city gas subsidiary GAIL Gas through an initial public offering. On its results call the company guided gas-marketing profit before tax of ₹9,000–9,500 Cr for FY27 and ₹4,500–5,000 Cr for FY28, and capital spending of ₹12,900 Cr for FY27.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>GAIL, five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">35,657</td><td class=\"kd-r\">3,460</td><td class=\"kd-r\">237</td><td class=\"kd-r\">1,972</td><td class=\"kd-r\">9.7%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">35,303</td><td class=\"kd-r\">2,927</td><td class=\"kd-r\">338</td><td class=\"kd-r\">1,756</td><td class=\"kd-r\">8.3%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">35,705</td><td class=\"kd-r\">1,453</td><td class=\"kd-r\">791</td><td class=\"kd-r\">1,485</td><td class=\"kd-r\">4.1%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">41,350</td><td class=\"kd-r\">7,098</td><td class=\"kd-r\">132</td><td class=\"kd-r\">4,665</td><td class=\"kd-r\">17.2%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">47,301</td><td class=\"kd-r\">6,992</td><td class=\"kd-r\">173</td><td class=\"kd-r\">4,720</td><td class=\"kd-r\">14.8%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 453
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/GAIL\">GAIL (India)</a> (₹1,22,626 Cr, prices of 21 Dec 2026) leads the listed companies; among unlisted pipeline owners Pipeline Infrastructure earned ₹3,892.93 Cr in FY25 and GSPL Transmission ₹1,104 Cr in FY26.",
+   "body_html": "<p><b>The listed companies.</b> <a class=\"kd-lk2\" href=\"/stocks/GAIL\">GAIL (India)</a> is worth ₹<span class=\"lv\" data-lv=\"c:GAIL:market_cap:0g\">1,22,626</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. It earned ₹1,42,094 Cr of revenue and ₹7,582 Cr of net profit in FY26. Its return on equity (ROE) is 13.1% and its return on capital employed (ROCE) 12.7%; it owes only 0.16× its equity. Over five years its sales grew 19.9% a year and its profit 4.3% a year on FinLit's trailing figures. <a class=\"kd-lk2\" href=\"/stocks/INDIFRA\">Indifra</a> is worth ₹<span class=\"lv\" data-lv=\"c:INDIFRA:market_cap:2\">6.82</span> Cr; its revenue was ₹17 Cr in FY26 and ₹12 Cr in FY25, and it has no profit over the last four quarters in FinLit's data, so it has no P/E.</p><p><b>The unlisted owners.</b> Pipeline Infrastructure, owner of the 1,480 km East West pipeline, earned ₹3,892.93 Cr in FY25, more than GSPL Transmission's ₹1,104.36 Cr in FY26, but made a loss after tax of ₹799.79 Cr against GSPL Transmission's profit of ₹405.63 Cr; CARE's tables show the two on different years and bases, so they are not added together or to GAIL's figures. Gujarat State Petroleum Corporation, the state's gas trader, earned ₹20,204 Cr in FY25 and made ₹749 Cr before it was amalgamated into Gujarat Energy. GSPL India Gasnet and GSPL India Transco are joint ventures 52% held by GSPL Transmission and are kept out of every sum.</p><p><b>Market-share moves.</b> Each pipeline owner counts the gas on its own network, so volumes are not ranked against one another (each company's figure is on its own basis). The network table shows the shares of length: GAIL ran 18,717 km of the 27,598 km of common carrier pipelines in operation on 30 Jun 2026, and CARE puts its share of the transmission business at about 70%. Over four years GAIL's revenue grew 11.2% a year, from ₹92,874 Cr in FY22 to ₹1,42,094 Cr in FY26, though FY26 was below FY25's ₹1,42,291 Cr.</p><p>No company worth ₹10,000 Cr or more in this sub-industry is left without a snapshot, so the report has no table of the next largest companies.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GAIL\">GAIL (India)</a></td><td class=\"kd-r\">1,22,626</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GAIL:pe_ttm:1\">9.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GAIL:pb:2\">1.27</span>×</td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\">12.7%</td><td class=\"kd-r\">0.16×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GAIL:dividend_yield:2\">2.95</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GAIL:return_1y:1s\">+10.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INDIFRA\">Indifra</a></td><td class=\"kd-r\">6.82</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDIFRA:pb:2\">0.45</span>×</td><td class=\"kd-r\">4.5%</td><td class=\"kd-r\">5.5%</td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDIFRA:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INDIFRA:return_1y:1s\">−41.4</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Unlisted pipeline and gas companies (reported figures; no market value or P/E)</caption><thead><tr><th>Company</th><th>Owner</th><th>Revenue (period)</th><th>Profit after tax (period)</th><th>Pipeline</th><th>Source</th></tr></thead><tbody><tr><td>Pipeline Infrastructure</td><td>Brookfield-sponsored infrastructure trust (100%)</td><td>₹3,892.93 Cr (FY25)</td><td>−₹799.79 Cr (FY25)</td><td>1,480 km; 85 MMSCMD</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202510121022_Pipeline_Infrastructure_Limited.pdf\">CARE, 29 Oct 2025</a></td></tr><tr><td>GSPL Transmission</td><td>Board appointed by the Government of Gujarat; listed, not yet in FinLit's data</td><td>₹1,104.36 Cr (FY26)</td><td>₹405.63 Cr (FY26)</td><td>About 2,878 km</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202610161011_GSPL_Transmission_Limited.pdf\">CARE, 27 Oct 2026</a></td></tr><tr><td>GSPL India Gasnet</td><td>GSPL Transmission 52%</td><td>₹315 Cr (FY26)</td><td>–</td><td>1,418 km at commissioning</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202610161011_GSPL_Transmission_Limited.pdf\">CARE, 27 Oct 2026</a></td></tr><tr><td>GSPL India Transco</td><td>GSPL Transmission 52%</td><td>About ₹106 Cr (FY26, transmission)</td><td>–</td><td>364.42 km</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202610161011_GSPL_Transmission_Limited.pdf\">CARE, 27 Oct 2026</a></td></tr><tr><td>Gujarat State Petroleum Corporation</td><td>Government of Gujarat; merged 1 May 2026</td><td>₹20,204 Cr (FY25)</td><td>₹749 Cr (FY25)</td><td>Gas trading</td><td><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202608130841_Gujarat_State_Petroleum_Corporation_Limited.pdf\">CARE, 19 Aug 2026</a></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 331
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "GAIL's operating margin was 14.8% in Jul–Sep 2026 against 9.7% a year earlier and 4.1% in Jan–Mar 2026; over five years it ran from 5.1% in FY23 to 16.3% in FY22, and was 8.1% in FY26.",
+   "body_html": "<p><b>Five quarters.</b> GAIL's operating margin was 9.7% in Jul–Sep 2025, 8.3% in Oct–Dec 2025, 4.1% in Jan–Mar 2026, 17.2% in Apr–Jun 2026 and 14.8% in Jul–Sep 2026. Net profit ran from ₹1,485 Cr in Jan–Mar 2026 to ₹4,720 Cr in Jul–Sep 2026. The swings are much larger than at a pure pipeline company, and they come with the marketing side: GAIL's own guidance expects gas-marketing profit to fall from FY27 to FY28.</p><p><b>Five years.</b> GAIL's revenue was ₹92,874 Cr in FY22, ₹1,45,875 Cr in FY23, ₹1,33,500 Cr in FY24, ₹1,42,291 Cr in FY25 and ₹1,42,094 Cr in FY26. Its operating margin was 16.3% in FY22, fell to 5.1% in FY23, recovered to 10.7% and 10.8% in FY24 and FY25 and was 8.1% in FY26. Net profit followed: ₹12,256 Cr in FY22, ₹5,616 Cr in FY23, ₹9,899 Cr in FY24, ₹12,450 Cr in FY25 and ₹7,582 Cr in FY26.</p><p><b>Pricing power, as history shows it.</b> On its pipelines GAIL charges the tariff PNGRB sets; on marketing it sets prices against the market, and the history shows how little that protected margins when gas costs moved. In FY23, when revenue rose to ₹1,45,875 Cr, the operating margin fell to 5.1%; in FY22 it had been 16.3%. A pure pipeline company's margin holds better: GSPL Transmission kept ₹609 Cr of operating profit before interest, depreciation and tax on ₹1,104 Cr of income in FY26, and Pipeline Infrastructure ₹3,005.87 Cr on ₹3,892.93 Cr in FY25.</p><p><b>Inputs.</b> For a marketer the main input is gas itself: domestic gas at government-set prices and LNG at contract or spot prices. Wholesale prices rose 12.29% in the year to October 2026 (FinLit's report of 11 Dec 2026). For a pipeline, the input that matters is the steel, land and construction in a new line, which enters its capital employed and so its tariff.</p><p><b>Entry barriers.</b> A new pipeline needs an exclusive authorisation from PNGRB for its route, which CARE notes ensures no duplication and low competition, and it takes capital before it earns: GSPL India Gasnet's debt was ₹4,289 Cr when its 1,418 km line was commissioned, and GSPL Transmission plans about ₹3,500 Cr of spending over two to three years. A marketer needs access to LNG supply and to pipeline capacity; the large ones hold long-term LNG contracts.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>GAIL, five years (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">92,874</td><td class=\"kd-r\">15,152</td><td class=\"kd-r\">16.3%</td><td class=\"kd-r\">12,256</td></tr><tr><td>FY23</td><td class=\"kd-r\">1,45,875</td><td class=\"kd-r\">7,488</td><td class=\"kd-r\">5.1%</td><td class=\"kd-r\">5,616</td></tr><tr><td>FY24</td><td class=\"kd-r\">1,33,500</td><td class=\"kd-r\">14,296</td><td class=\"kd-r\">10.7%</td><td class=\"kd-r\">9,899</td></tr><tr><td>FY25</td><td class=\"kd-r\">1,42,291</td><td class=\"kd-r\">15,432</td><td class=\"kd-r\">10.8%</td><td class=\"kd-r\">12,450</td></tr><tr><td>FY26</td><td class=\"kd-r\">1,42,094</td><td class=\"kd-r\">11,510</td><td class=\"kd-r\">8.1%</td><td class=\"kd-r\">7,582</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>GAIL, operating margin by quarter</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Net profit ₹ Cr</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">9.7%</td><td class=\"kd-r\">1,972</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">8.3%</td><td class=\"kd-r\">1,756</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">4.1%</td><td class=\"kd-r\">1,485</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">17.2%</td><td class=\"kd-r\">4,665</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">14.8%</td><td class=\"kd-r\">4,720</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 381
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "GAIL owes 0.16× its equity and plans ₹12,900 Cr of capital spending in FY27; GSPL Transmission had no funded debt and about ₹2,351 Cr of cash on 31 Mar 2026, while GSPL India Gasnet owed ₹4,289 Cr.",
+   "body_html": "<p><b>Debt.</b> GAIL owes 0.16× its shareholders' funds and Indifra 0.00× on FinLit's trailing figures. Among the unlisted owners, GSPL Transmission had no outstanding fund-based debt and cash and bank balances of about ₹2,351 Cr on 31 Mar 2026, CARE reports. GSPL India Gasnet's debt was ₹4,289 Cr when it began commercial operation, after some work was dropped and debt surrendered. Pipeline Infrastructure carries debt from the East West pipeline's purchase by Brookfield's trust in March 2019 for about ₹13,000 Cr; CARE marks its gearing as not meaningful.</p><p><b>Returns on the capital.</b> GAIL's ROCE is 12.7% and its ROE 13.1%. On a cost-plus pipeline PNGRB's method allows 12% after tax on the capital employed; a bid pipeline earns whatever its fixed tariff yields on the volumes it wins.</p><p><b>Capital spending.</b> GAIL planned capital spending of ₹12,900 Cr for FY27, it said on its results call of 30 Oct 2026. GSPL Transmission plans about ₹3,500 Cr over the next two to three years for spur lines and capacity, mostly from its own cash. Across India, 5,991 km of common carrier pipelines were under construction on 30 Jun 2026, 1,582 km of them GAIL's (PNGRB). FinLit's results data does not yet hold the companies' cash-flow statements.</p><p><b>Working capital.</b> A marketer carries gas bought before it is sold and money owed by its buyers; a pipeline is paid for capacity and carriage. Pipeline Infrastructure's income rests on Reliance Industries' quarterly capacity payments under a 20-year agreement. FinLit holds no receivable days for GAIL.</p><p><b>Joint-venture support.</b> A parent's balance sheet can carry its ventures' shortfalls. GSPL Transmission's investment in and loans to its two ventures came to 22% of its net worth on 31 Mar 2026, CARE reports, and GSPL India Gasnet's FY26 shortfall is to be funded by its promoters. GSPL Transmission's strong cash, about ₹2,351 Cr, is what CARE expects to cover that support.</p><p><b>The industry's KPIs.</b> The oil and gas family's measures in FinLit's aspect map are throughput, gross refining margin, marketing margin, production and volumes; for this sub-industry the ones that matter are gas transmitted, gas marketed, pipeline length and capacity, utilisation, the marketing margin and capital spending. FinLit's KPI registry does not read them from filings yet. Where a company's statement or a source this report may use gives a figure, the table gives it with its period, such as GAIL's 130.10 MMSCMD transmitted in Jul–Sep 2026; each company counts volumes on its own basis, so the figures are not ranked.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and liquidity</caption><thead><tr><th>Company</th><th>Debt / equity or debt</th><th>Date</th><th>Note</th><th>Source</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GAIL\">GAIL (India)</a></td><td>0.16× (debt / equity)</td><td>Trailing</td><td>ROCE 12.7%</td><td>FinLit</td></tr><tr><td>GSPL Transmission (unlisted in FinLit's data)</td><td>No funded debt</td><td>31 Mar 2026</td><td>Cash about ₹2,351 Cr</td><td>CARE</td></tr><tr><td>GSPL India Gasnet (unlisted)</td><td>₹4,289 Cr of debt</td><td>22 Aug 2024</td><td>At commercial operation</td><td>CARE</td></tr><tr><td>Pipeline Infrastructure (unlisted)</td><td>Gearing not meaningful</td><td>31 Mar 2025</td><td>Loss after tax ₹799.79 Cr in FY25</td><td>CARE</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Gas transmitted (throughput)</td><td>Gas carried on a company's own pipelines (its own basis)</td><td>GAIL: 130.10 MMSCMD, Jul–Sep 2026 (its results). Unlisted: GSPL Transmission 28.8 MMSCMD (FY26), Pipeline Infrastructure 35.45 MMSCMD (FY25), GSPL India Gasnet 4.8 MMSCMD (FY26) (CARE).</td></tr><tr><td>Gas marketed (volumes)</td><td>Gas a company sold</td><td>GAIL: 97.23 MMSCMD, Jul–Sep 2026 (its results). Indifra: Not read yet: FinLit's KPI registry does not cover Gas Transmission/Marketing yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Marketing margin</td><td>Profit on gas trading</td><td>GAIL guided gas-marketing profit before tax of ₹9,000–9,500 Cr for FY27 (its results call, 30 Oct 2026); a per-unit margin: Not read yet: FinLit's KPI registry does not cover Gas Transmission/Marketing yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Pipeline length and capacity</td><td>The network a company owns</td><td>GAIL 18,717 km operational, 268.5 MMSCMD authorised (30 Jun 2026, PNGRB); Pipeline Infrastructure 1,480 km, 85 MMSCMD; GSPL Transmission about 2,878 km (CARE).</td></tr><tr><td>Utilisation</td><td>Gas carried against capacity</td><td>Pipeline Infrastructure: 42% on 30 Jun 2025 (CARE). GAIL: Not read yet: FinLit's KPI registry does not cover Gas Transmission/Marketing yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Capital spending</td><td>Money spent on new pipelines and plants</td><td>GAIL: plan of ₹12,900 Cr for FY27 (its results call). GSPL Transmission: about ₹3,500 Cr over two to three years (CARE).</td></tr><tr><td>Gross refining margin and production</td><td>The family's refining and upstream measures</td><td>Not applicable: no company here refines oil or produces gas.</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 411
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive the sub-industry: city gas demand (+25% in Apr–Aug 2026), LNG supply and prices, a growing pipeline grid (5,991 km under construction on 30 Jun 2026) and regulated tariffs; marketing profits swing with all of them.",
+   "body_html": "<p>Each driver below is shown with the evidence FinLit holds: official figures with their dates and the companies' own statements. None is a forecast; the dates when each will next show are in What to watch next.</p><h3>City gas and industry</h3><p>City gas networks are the users growing fastest: they used 8,410 MMSCM in Apr–Aug 2026, 25% more than a year earlier, while total use fell 2% (PNGRB bulletin). City gas companies take their gas from the trunk pipelines, so their growth means more gas carried and more gas sold by marketers. GAIL plans to list its own city gas arm, GAIL Gas, its board decided on 30 Oct 2026. Fertiliser plants, the largest users at 8,191 MMSCM, held steady.</p><h3>LNG supply and prices</h3><p>LNG imports rose 7% to 15,232 MMSCM in Apr–Aug 2026, and terminals had 58.5 million tonnes a year of capacity on 1 Nov 2026 (PPAC). The cycle shows in GAIL's history: its operating margin fell to 5.1% in FY23, when its revenue peaked at ₹1,45,875 Cr, and was 16.3% in FY22 and 10.8% in FY25. The supply disruption of March 2026 that CARE records cut volumes for GSPL Transmission, whose FY26 volumes fell to 28.8 MMSCMD from 30.8. Power plants, the users most sensitive to price, used 19% less gas in Apr–Aug 2026.</p><h3>A growing grid</h3><p>The national grid is still being built: 5,991 km of common carrier pipelines were under construction on 30 Jun 2026, and 33,589 km will be in place once they are done, against 27,598 km in operation (PNGRB). GSPL India Gasnet's 1,418 km line to Punjab began commercial operation on 22 Aug 2024, and its volumes rose to 4.8 MMSCMD in FY26 from 3.7. New lines open new markets, but, as GSPL India Gasnet shows, volumes can take years to fill them.</p><h3>Regulated tariffs</h3><p>PNGRB's tariff method gives cost-plus pipelines 12% after tax on capital employed and reviews tariffs every five years; the unified tariff in force since 1 Apr 2023 lets shippers pay one rate across the grid. A tariff review changes the income of every pipeline at once, which is why CARE lists regulatory risk for GSPL Transmission and Pipeline Infrastructure. GSPL Transmission's own tariff is ₹18.10 per MMBTU from 1 May 2024.</p><h3>Technology and the restructuring</h3><p>The technology changes here are about what the pipelines carry: compressed biogas plants feeding city gas networks and pipelines built to new standards. The change that reshaped the group was corporate: under Gujarat's composite scheme effective 1 May 2026, GSPC, Gujarat State Petronet and GSPC Energy were amalgamated into Gujarat Gas, renamed Gujarat Energy, and the gas transmission business was demerged into GSPL Transmission. Gujarat State Petronet's shares stopped trading on 12 May 2026.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 452
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PNGRB authorises pipelines and sets their tariffs, allowing 12% post-tax on capital under its cost-plus method, with a unified tariff since 1 Apr 2023; the Ministry of Petroleum's gas allocation order has put priority users first since 9 Mar 2026.",
+   "body_html": "<p>Gas pipelines and gas allocation are both regulated; marketing is freer. The rules that matter most, each with its date and who it affects:</p><p><b>Pipeline authorisation and tariffs.</b> PNGRB grants each pipeline an exclusive authorisation for its route and sets its tariff by a cost-plus method allowing 12% after tax on capital employed, reviewed every five years. GSPL Transmission's high-pressure tariff is ₹18.10 per MMBTU from 1 May 2024. Bid pipelines, such as GSPL India Gasnet's, keep the tariff they bid for 25 years.</p><p><b>The unified tariff.</b> PNGRB notified the unified tariff structure on 27 Mar 2023, effective 1 Apr 2023: shippers pay one rate across the national grid, and each pipeline owner receives its entitlement through a settlement commission, as Pipeline Infrastructure's rationale records.</p><p><b>Gas allocation.</b> The Ministry of Petroleum and Natural Gas allocates domestic gas; its allocation order has put priority users first since 9 Mar 2026, FinLit's report of 11 Dec 2026 records. PPAC publishes the domestic gas price each month.</p><p><b>Corporate changes.</b> Gujarat's composite scheme, sanctioned by the Ministry of Corporate Affairs on 17 Apr 2026, took effect on 1 May 2026, amalgamating GSPC, Gujarat State Petronet and GSPC Energy into Gujarat Gas and demerging the transmission business into GSPL Transmission. FinLit's sources give no goods and services tax rate for gas transmission or sales, so taxes are not covered here.</p><p><b>Open access and the regulator's reach.</b> PNGRB's authorisation makes each common carrier pipeline open to other shippers on the same terms, which separates carrying gas from selling it: GSPL Transmission, CARE notes, does not buy or sell gas, and its customers negotiate their supply separately. Gas marketing itself has no tariff regulator, but the Ministry of Petroleum decides who gets domestic gas first and PPAC publishes its price, so a marketer's cheapest supply is set by policy. CARE also notes the regulatory risk that comes with this: a change in government policy or in the tariff can change a pipeline's revenue, a risk it lists for both GSPL Transmission and Pipeline Infrastructure.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules that shape gas transmission and marketing</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>PNGRB cost-plus tariff method (12% post-tax on capital, five-yearly review)</td><td>In force</td><td>GAIL, GSPL Transmission, Pipeline Infrastructure</td></tr><tr><td>Unified tariff structure for the national grid</td><td>Notified 27 Mar 2023, effective 1 Apr 2023</td><td>All grid pipelines and shippers</td></tr><tr><td>GSPL Transmission's high-pressure tariff (₹18.10 per MMBTU)</td><td>1 May 2024</td><td>GSPL Transmission and its users</td></tr><tr><td>Gas allocation order: priority users first</td><td>9 Mar 2026</td><td>Marketers, city gas, fertiliser plants</td></tr><tr><td>Gujarat composite scheme of amalgamation and demerger</td><td>Effective 1 May 2026</td><td>Gujarat Energy, GSPL Transmission, former GSPL shareholders</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 337
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "GAIL trades at 9.7× its last four quarters' profit and 1.27× its book value, with a dividend yield of 2.95%; its share price moved +10.6% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.",
+   "body_html": "<p><b>The valuations.</b> <a class=\"kd-lk2\" href=\"/stocks/GAIL\">GAIL (India)</a> is worth ₹<span class=\"lv\" data-lv=\"c:GAIL:market_cap:0g\">1,22,626</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Its P/E, the market value over the last four quarters' profit attributable to shareholders (₹12,625.91 Cr, Oct–Dec 2025 to Jul–Sep 2026), is 9.7×, its price to book value 1.27× and its dividend yield 2.95%. Across the 1 company worth ₹100 Cr or more with four quarters of profit, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">9.7</span>×. Indifra, worth ₹<span class=\"lv\" data-lv=\"c:INDIFRA:market_cap:2\">6.82</span> Cr, is outside the median; it trades at <span class=\"lv\" data-lv=\"c:INDIFRA:pb:2\">0.45</span>× its book value and has no P/E.</p><p><b>Against growth and returns.</b> GAIL's profit grew 4.3% a year over five years on FinLit's trailing figures, its sales 19.9% a year, and its ROE is 13.1%. Its yearly profit has swung between ₹5,616 Cr (FY23) and ₹12,450 Cr (FY25), and its own guidance has gas-marketing profit lower in FY28 than in FY27. FinLit describes these multiples and makes no judgement on them.</p><p><b>Price moves.</b> GAIL's share price moved +10.6% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, +6.8% over six months and +8.7% over three months, and is 8.8% below its 52-week high. Indifra moved <span class=\"lv\" data-lv=\"c:INDIFRA:return_1y:1s\">−41.4</span>% over the year. These are price changes without dividends. Of the 1 company worth ₹100 Cr or more with a price record, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose over the year.</p><p><b>Ownership and flows.</b> The Government of India, the promoter, held 51.85% of GAIL on 30 Sep 2026, 0.03 points less than a year earlier. Foreign institutions held 16.59%, 2.87 points more, and domestic institutions 17.98%, 2.00 points less (FinLit shareholding data, carried in FinLit's report of 11 Dec 2026). Among the unlisted owners, Pipeline Infrastructure belongs to a Brookfield-sponsored trust and GSPL Transmission's board is appointed by the Government of Gujarat with independent directors.</p><p><b>What the listed valuation covers.</b> The listed value is nearly all GAIL's, and GAIL is not a pure pipeline: its value reflects its marketing, petrochemical and LPG businesses and its stakes in city gas as well as its network. The pure pipelines in this report have no market value in FinLit's data, so the market's view of a regulated gas pipeline on its own cannot be read here; GSPL Transmission, listed after the demerger, may show it once FinLit's data includes it.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and price moves (21 Dec 2026)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">GAIL (India)</th><th class=\"kd-r\">Indifra</th></tr></thead><tbody><tr><td>Market value</td><td class=\"kd-r\">₹1,22,626 Cr</td><td class=\"kd-r\">₹6.82 Cr</td></tr><tr><td>P/E (last four quarters)</td><td class=\"kd-r\">9.7×</td><td class=\"kd-r\">–</td></tr><tr><td>Price to book</td><td class=\"kd-r\">1.27×</td><td class=\"kd-r\">0.45×</td></tr><tr><td>Dividend yield</td><td class=\"kd-r\">2.95%</td><td class=\"kd-r\">0.00%</td></tr><tr><td>1-year price move</td><td class=\"kd-r\">+10.6%</td><td class=\"kd-r\">−41.4%</td></tr><tr><td>6-month price move</td><td class=\"kd-r\">+6.8%</td><td class=\"kd-r\">−29.2%</td></tr><tr><td>3-month price move</td><td class=\"kd-r\">+8.7%</td><td class=\"kd-r\">−23.7%</td></tr><tr><td>Below 52-week high</td><td class=\"kd-r\">8.8%</td><td class=\"kd-r\">41.2%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns GAIL (30 Sep 2026)</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">Change in a year</th></tr></thead><tbody><tr><td>Promoter (Government of India)</td><td class=\"kd-r\">51.85%</td><td class=\"kd-r\"><span class=\"kd-dn\">−0.03 points</span></td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">16.59%</td><td class=\"kd-r\"><span class=\"kd-up\">+2.87 points</span></td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">17.98%</td><td class=\"kd-r\"><span class=\"kd-dn\">−2.00 points</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 377
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Marketing margins, LNG supply, tariff reviews, slow volume ramp-up on new pipelines and debt are the main risks; GAIL guides gas-marketing profit lower in FY28 (₹4,500–5,000 Cr) than in FY27.",
+   "body_html": "<p>Each risk below names who is most exposed on the figures FinLit holds. None is a forecast.</p><h3>Marketing margins</h3><p>Gas-marketing profit depends on the spread between contracted LNG and the prices buyers pay, and it swings. GAIL's operating margin fell to 4.1% in Jan–Mar 2026 and to 5.1% in FY23, and its own guidance has marketing profit before tax at ₹4,500–5,000 Cr in FY28 against ₹9,000–9,500 Cr in FY27. GAIL, the one listed marketer, is the most exposed; a pure pipeline company such as GSPL Transmission does not buy or sell gas.</p><h3>LNG supply</h3><p>India imports much of its gas, so a disruption abroad reaches every pipeline. CARE records LNG supply disruptions after the West Asia war in March 2026; GSPL Transmission's FY26 volumes fell about 6% to 28.8 MMSCMD. Power plants cut their gas use by 19% in Apr–Aug 2026 as LNG was costly. GAIL, as importer and carrier, and the Gujarat pipelines that serve LNG terminals are exposed.</p><h3>Tariff reviews</h3><p>PNGRB reviews pipeline tariffs every five years, and a lower tariff cuts income at once. CARE lists regulatory risk for GSPL Transmission, whose tariff of ₹18.10 per MMBTU dates from 1 May 2024, and for Pipeline Infrastructure, which invoices at the unified tariff since 1 Apr 2023. GAIL, with 18,717 km of operating common carrier pipelines, has the most income under PNGRB's tariffs.</p><h3>Slow volume ramp-up</h3><p>A new pipeline can stand half empty for years. Pipeline Infrastructure used 42% of its capacity on 30 Jun 2025 and made a loss after tax of ₹799.79 Cr in FY25. GSPL India Gasnet carried 4.8 MMSCMD in FY26 and needed shortfall funding from its promoters, and GSPL India Transco's volumes fell to 1.81 MMSCMD. GSPL Transmission, which holds 52% of both, is exposed through its support.</p><h3>Debt and spending</h3><p>GAIL owes 0.16× its equity and plans ₹12,900 Cr of spending in FY27; GSPL India Gasnet owed ₹4,289 Cr at commissioning, and Pipeline Infrastructure carries the debt of its ₹13,000 Cr purchase. A rise in rates or a delay in volumes weighs most on the project-financed pipelines. FinLit's sources give no figure for the rupee or these companies' foreign borrowing.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 358
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PPAC's and PNGRB's monthly gas figures, GAIL's Oct–Dec 2026 results (by 14 Feb 2027) and the Union Budget (1 Feb 2027) will show how volumes and marketing profit move against the FY27 guidance of ₹9,000–9,500 Cr.",
+   "body_html": "<p>These are the numbers and dates that will show where the sub-industry is heading. They are indicators to read, not forecasts. PPAC's and PNGRB's monthly reports give gas production, LNG imports and consumption by segment, the first signs of pipeline volumes. GAIL's Oct–Dec 2026 results, due by 14 Feb 2027, will show its transmission and marketing volumes and how its marketing profit tracks its FY27 guidance. The Union Budget on 1 Feb 2027 sets the government's spending, and PNGRB's next tariff orders set pipeline income. For the unlisted owners, the next CARE rationales bring GSPL Transmission's and Pipeline Infrastructure's new years; FinLit adds them as they publish.</p><p>CARE names what it will watch for each. For GSPL Transmission, the volumes its pipelines carry, the spending of about ₹3,500 Cr and any support its two joint ventures need; for GSPL India Gasnet and GSPL India Transco, whether volumes ramp up from 4.8 MMSCMD and 1.81 MMSCMD; and for Pipeline Infrastructure, the capacity payments from Reliance Industries and the rise in gas from the KG-D6 basin that fills its 85 MMSCMD line.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Gas production, imports and consumption (PPAC, PNGRB)</td><td>Volumes for pipelines and marketers</td><td>Monthly</td></tr><tr><td>GAIL's Oct–Dec 2026 results</td><td>Volumes, marketing profit, spending</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>Government spending and taxes</td><td>1 Feb 2027</td></tr><tr><td>PNGRB tariff orders</td><td>Pipeline income</td><td>As issued</td></tr><tr><td>LNG terminal use (PPAC snapshot)</td><td>Supply and import capacity</td><td>Monthly</td></tr><tr><td>GAIL Gas listing</td><td>Change to GAIL's group</td><td>As announced</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 180
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/GAIL\">GAIL (India)</a> (₹1,22,626 Cr, prices of 21 Dec 2026) and <a class=\"kd-lk2\" href=\"/stocks/INDIFRA\">Indifra</a> are the listed companies; five unlisted owners follow, from Gujarat State Petroleum Corporation (₹20,204 Cr of FY25 revenue) to GSPL India Transco.",
+   "body_html": "<p>The sub-industry has <span class=\"lv\" data-lv=\"a:companies:0\">2</span> listed companies, so every listed company has a snapshot; after them come the largest unlisted pipeline and gas companies for which a source this report may use gives figures. Each listed snapshot ends with a link to its company report; each unlisted one with a link to its source. Market values are of 21 Dec 2026; results are FinLit's for Jul–Sep 2026 and FY26 unless a source and period are named.</p><p>Gujarat State Petronet, which merged into Gujarat Energy on 1 May 2026, no longer trades and has no snapshot; its pipeline business is described under GSPL Transmission. Other pipeline owners in PNGRB's table, such as Indian Oil, Reliance Gas Pipelines and Assam Gas Company, are either listed companies classed in other sub-industries or owners for which no source this report may use gave figures on 21 Dec 2026.</p><p>The companies below fall into three kinds. GAIL does everything: it owns most of the trunk pipelines, buys and sells most of the gas, and makes petrochemicals and LPG, so its results mix a regulated business with a trading one. The pure pipeline owners, GSPL Transmission and Pipeline Infrastructure, earn tariffs and capacity payments and do not trade gas, so their margins are steadier but their income depends on volumes and PNGRB's tariff orders. The joint ventures, GSPL India Gasnet and GSPL India Transco, are newer lines still filling up. GSPC, the Gujarat government's gas trader, shows the marketing side without pipelines; it no longer exists as a separate company after 1 May 2026, but its last figures show the scale of a state trader. Gujarat Energy, which absorbed GSPC and now trades gas, is a listed company classed in the city gas sub-industry, where its figures appear. Each snapshot gives the source's own figures for its own period, so the companies are described side by side, not added up or ranked.</p><h3>GAIL (India)</h3><p>GAIL, controlled by the Government of India, runs India's largest gas pipeline network, 18,717 km of operating common carrier lines on 30 Jun 2026, and is its largest gas marketer; it also makes petrochemicals and LPG. It is worth ₹<span class=\"lv\" data-lv=\"c:GAIL:market_cap:0g\">1,22,626</span> Cr (100.0% of the sub-industry). In Jul–Sep 2026 its revenue rose 32.7% to ₹47,301 Cr and net profit 139.3% to ₹4,720 Cr; it transmitted 130.10 MMSCMD and marketed 97.23 MMSCMD. Its board approved listing GAIL Gas. P/E <span class=\"lv\" data-lv=\"c:GAIL:pe_ttm:1\">9.7</span>×, ROE 13.1%, debt/equity 0.16, 1 year +10.6%. <a class=\"kd-lk2\" href=\"/stocks/GAIL\">GAIL company report</a></p><h3>Indifra</h3><p>Indifra is a small company that FinLit's classification table places in this sub-industry, worth ₹<span class=\"lv\" data-lv=\"c:INDIFRA:market_cap:2\">6.82</span> Cr. Its revenue was ₹17 Cr in FY26 and ₹12 Cr in FY25, with no profit to speak of in either year, and FinLit's data holds no quarterly result after Apr–Jun 2023. FinLit's stored description of the company names information technology services, which does not match its classification, and this report could find no filing in its sources that settles which is current, so it gives only the figures. P/B <span class=\"lv\" data-lv=\"c:INDIFRA:pb:2\">0.45</span>×, ROE 4.5%, 1 year −41.4%. <a class=\"kd-lk2\" href=\"/stocks/INDIFRA\">Indifra company report</a></p><h3>Unlisted pipeline and gas companies</h3><p>These companies have no share price in FinLit's data, so they carry no market value, P/E or return; their figures are those their rating rationales report, with the period each covers.</p><h3>Gujarat State Petroleum Corporation</h3><p>Gujarat State Petroleum Corporation (GSPC), about 94% owned by the Government of Gujarat, was mainly a gas trader, with interests in oil and gas blocks and, through subsidiaries, in pipelines, city gas and LNG. Its total operating income was ₹18,530 Cr in FY24 and ₹20,204 Cr in FY25, and ₹12,221 Cr in Apr–Dec 2025, unaudited; its profit after tax was ₹1,242 Cr, ₹749 Cr and ₹1,168 Cr. It was amalgamated into Gujarat Gas, now Gujarat Energy, from 1 May 2026, and CARE withdrew its ratings. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202608130841_Gujarat_State_Petroleum_Corporation_Limited.pdf\">CARE rating rationale, 19 Aug 2026</a></p><h3>Pipeline Infrastructure</h3><p>Pipeline Infrastructure owns and runs the former East West pipeline, 1,480 km from Kakinada in Andhra Pradesh to Bharuch in Gujarat, the only pipeline linking India's east and west coasts, with a capacity of 85 MMSCMD. It is held entirely by an infrastructure trust sponsored by Brookfield, which bought the pipeline from Reliance in March 2019 for about ₹13,000 Cr. It carried 35.45 MMSCMD in FY25 (42% of capacity on 30 Jun 2025) and earned ₹3,892.93 Cr, with a loss after tax of ₹799.79 Cr. A 20-year agreement with Reliance Industries pays for a set capacity. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202510121022_Pipeline_Infrastructure_Limited.pdf\">CARE rating rationale, 29 Oct 2025</a></p><h3>GSPL Transmission</h3><p>GSPL Transmission was incorporated in July 2024 and, under the scheme effective 1 May 2026, took over the gas transmission business of Gujarat State Petronet and GSPC Energy; CARE describes it as a separate listed entity, not yet in FinLit's company data. It runs about 2,878 km of pipelines in Gujarat, the second largest network after GAIL's, on an open access basis, carrying 28.8 MMSCMD in FY26 with 44.30 MMSCMD contracted. It earned ₹1,104.36 Cr and made ₹405.63 Cr after tax in FY26, with no funded debt. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202610161011_GSPL_Transmission_Limited.pdf\">CARE rating rationale, 27 Oct 2026</a></p><h3>GSPL India Gasnet</h3><p>GSPL India Gasnet, 52% held by GSPL Transmission, built the pipeline from Mehsana in Gujarat towards Bhatinda and Gurdaspur in Punjab, bid at a tariff fixed for 25 years. It began commercial operation on 22 Aug 2024 for 1,418 km, with debt of ₹4,289 Cr. Its total operating income rose to ₹315 Cr in FY26 from ₹240 Cr, its operating profit before interest, depreciation and tax to ₹250 Cr, and its throughput to 4.8 MMSCMD from 3.7; its promoters fund its shortfall. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202610161011_GSPL_Transmission_Limited.pdf\">CARE rating rationale on GSPL Transmission, 27 Oct 2026</a></p><h3>GSPL India Transco</h3><p>GSPL India Transco, also 52% held by GSPL Transmission, runs a 364.42 km pipeline, including about 29 km of spur lines, from the East West pipeline to the fertiliser plant at Ramagundam. It carried 1.81 MMSCMD in FY26 against 2.08 in FY25, when the plant was shut for repairs and then ran below capacity, and its transmission revenue was about ₹106 Cr against about ₹111 Cr. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202610161011_GSPL_Transmission_Limited.pdf\">CARE rating rationale on GSPL Transmission, 27 Oct 2026</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/27092022071656_GSPL_India_Transco_Limited.pdf\">CARE on GSPL India Transco, 27 Sep 2022</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1020
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "India had 27,598 km of common carrier gas pipelines in operation on 30 Jun 2026; eight common questions on pipelines, tariffs, gas marketing and GAIL.",
+   "body_html": "<details><summary>How do gas pipeline companies earn money?</summary><p>They charge a tariff for carrying gas. PNGRB sets cost-plus tariffs that allow 12% after tax on capital employed, reviewed every five years; some new pipelines keep a tariff they bid for 25 years. Income rises with the volume carried.</p></details><details><summary>What is the unified tariff?</summary><p>A single rate shippers pay across the national gas grid, notified by PNGRB on 27 Mar 2023 and in force from 1 Apr 2023; each pipeline owner receives its own entitlement through a settlement commission.</p></details><details><summary>How does gas marketing make money, and why does it swing?</summary><p>A marketer buys gas, much of it LNG, and sells it at a spread. When LNG prices move against contracted prices the spread changes: GAIL's operating margin was 4.1% in Jan–Mar 2026 and 14.8% in Jul–Sep 2026, and it guides marketing profit before tax of ₹9,000–9,500 Cr for FY27 and ₹4,500–5,000 Cr for FY28.</p></details><details><summary>How big is India's gas pipeline network, and who owns it?</summary><p>27,598 km of common carrier pipelines were in operation on 30 Jun 2026 and 5,991 km under construction (PNGRB). GAIL ran 18,717 km, GSPL 2,916 km, Pipeline Infrastructure 1,497 km and Indian Oil 1,370 km.</p></details><details><summary>Why did GAIL's profit more than double in Jul–Sep 2026?</summary><p>Its revenue rose 32.7% to ₹47,301 Cr and net profit 139.3% to ₹4,720 Cr; it transmitted 130.10 MMSCMD and marketed 97.23 MMSCMD, both more than in Apr–Jun, and its report says gas marketing earned more.</p></details><details><summary>What happened to Gujarat State Petronet?</summary><p>It merged into Gujarat Gas, now Gujarat Energy, on 1 May 2026 and its shares stopped trading on 12 May 2026; its pipelines went to GSPL Transmission, which earned ₹1,104.36 Cr in FY26.</p></details><details><summary>Which big gas pipelines are not listed?</summary><p>The 1,480 km East West pipeline, owned by Brookfield's trust through Pipeline Infrastructure (₹3,892.93 Cr of income in FY25), and the GSPL joint ventures, GSPL India Gasnet and GSPL India Transco.</p></details><details><summary>What does GAIL pay in dividends, and how is it valued?</summary><p>Its dividend yield is 2.95% on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and it trades at 9.7× its last four quarters' profit and 1.27× its book value.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 359
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "11 terms, from MMSCMD and common carrier to the unified tariff and gas-marketing margin, explained in plain English.",
+   "body_html": "<dl><dt>MMSCMD</dt><dd>Million standard cubic metres of gas a day: the usual measure of pipeline volumes and capacity.</dd><dt>MMSCM</dt><dd>Million standard cubic metres: a quantity of gas over a period, used for monthly and yearly totals.</dd><dt>MMBTU</dt><dd>Million British thermal units: a measure of gas by its energy, used for prices and tariffs.</dd><dt>Common carrier pipeline</dt><dd>A pipeline open to any shipper on equal terms, as PNGRB requires.</dd><dt>PNGRB</dt><dd>The Petroleum and Natural Gas Regulatory Board, which authorises pipelines and sets their tariffs.</dd><dt>Cost-plus tariff</dt><dd>A tariff set to recover a pipeline's costs and a return on its capital, 12% after tax under PNGRB's method.</dd><dt>Unified tariff</dt><dd>One rate for carrying gas across the national grid, in force since 1 Apr 2023.</dd><dt>LNG</dt><dd>Liquefied natural gas: gas cooled to a liquid to be shipped, then turned back to gas at an import terminal.</dd><dt>Gas marketing</dt><dd>Buying gas and selling it in bulk to users; its profit is the spread between buying and selling prices.</dd><dt>Utilisation</dt><dd>The gas a pipeline carries as a share of its capacity.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 196
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the 2 listed companies, results to Jul–Sep 2026; unlisted owners' figures from CARE rating rationales and network figures from PNGRB's table in PPAC's snapshot of November 2026.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 2 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Gas Transmission/Marketing, in FinLit's data of 21 Dec 2026: GAIL (India) and Indifra. Gujarat State Petronet is still on FinLit's list but no longer trades: it was amalgamated into Gujarat Gas (now Gujarat Energy) effective 1 May 2026 and its shares were suspended from 12 May 2026 (its letter to shareholders of 30 Apr 2026 and Gujarat Gas' letter of 1 May 2026, filed with BSE), so it is left out of every count, median and sum. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, here GAIL alone; Indifra is outside them.</p><p><b>What each results line means.</b> Revenue is revenue from operations; other income is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. GAIL's standalone revenue (₹45,924 Cr) and profit (₹4,650 Cr) are quoted only as its own figures.</p><p><b>P/E.</b> The P/E is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results. Indifra has no four quarters of results in FinLit's data, so it has no P/E.</p><p><b>Results and statements.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026 and yearly figures FY22 to FY26; the quarter sums cover GAIL, the one company with those quarters. GAIL's statements and guidance, the shareholding at 30 Sep 2026, the gas consumption figures for Apr–Aug 2026 and the dates ahead are from FinLit's analyst-written report of 11 Dec 2026, which cites GAIL's results and call of 30 Oct 2026, PNGRB's monthly bulletin for August 2026 and the Ministry of Petroleum.</p><p><b>Unlisted owners.</b> GSPL Transmission's, GSPL India Gasnet's, GSPL India Transco's, Pipeline Infrastructure's and GSPC's figures are from CARE rating rationales of the dates named, read on 21 Dec 2026 between 17:34 and 17:35 IST; GSPL India Gasnet's and GSPL India Transco's FY26 figures are from the rationale on GSPL Transmission. The pipeline lengths by owner, the authorised length and the LNG terminals are PNGRB's and PPAC's figures in PPAC's Snapshot of India's Oil and Gas data (November 2026 edition, page 33), read on 21 Dec 2026 at 18:24 IST. GSPL Transmission is described as listed by CARE but is not in FinLit's company data, so it is treated with the unlisted owners and has no market value; GSPL India Gasnet and GSPL India Transco sit inside it. Other owners in PNGRB's table are left out because no source this report may use gave their figures on 21 Dec 2026. No unlisted company is in any sum, and none has a market value, P/E or return.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf\">PPAC</a>: Snapshot of India's Oil and Gas data, November 2026 edition (data for October 2026), page 33: PNGRB's common carrier pipelines at 30 Jun 2026 and LNG terminals at 1 Nov 2026</li><li><a class=\"kd-lk2\" href=\"https://pngrb.gov.in\">PNGRB</a>: monthly bulletin, August 2026, and pipeline tariff orders (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://mopng.gov.in\">Ministry of Petroleum and Natural Gas</a>: gas allocation order (9 Mar 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: consumer prices, October 2026; <a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: wholesale price index, October 2026</li><li>GAIL results and call for Jul–Sep 2026 on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (30 Oct 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.bseindia.com/xml-data/corpfiling/AttachHis/6e123e66-6b6a-4a97-bd27-ddcfa9b1cd7f.pdf\">BSE</a>: Gujarat State Petronet's letter to shareholders (30 Apr 2026); <a class=\"kd-lk2\" href=\"https://www.bseindia.com/xml-data/corpfiling/AttachHis/897e38a9-2666-498b-8ba7-cb70badbfea8.pdf\">Gujarat Gas' letter</a> (1 May 2026)</li><li>Rating rationales: <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202610161011_GSPL_Transmission_Limited.pdf\">CARE on GSPL Transmission, 27 Oct 2026</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202510121022_Pipeline_Infrastructure_Limited.pdf\">CARE on Pipeline Infrastructure, 29 Oct 2025</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202408130847_GSPL_India_Gasnet_Limited.pdf\">CARE on GSPL India Gasnet, 30 Aug 2024</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/27092022071656_GSPL_India_Transco_Limited.pdf\">CARE on GSPL India Transco, 27 Sep 2022</a>; <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202608130841_Gujarat_State_Petroleum_Corporation_Limited.pdf\">CARE on Gujarat State Petroleum Corporation, 19 Aug 2026</a></li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 2 listed companies in FinLit's data of 21 Dec 2026 are profiled one by one</li><li><b>Named mid-size companies</b>: The sub-industry has 2 listed companies in FinLit's data of 21 Dec 2026, both with full snapshots, so there are no companies beyond the top 15 to name; the unlisted owners have their own snapshots</li><li><b>Organised against unorganised</b>: Gas pipelines are built only by companies PNGRB authorises; FinLit holds no official split of gas marketed by seller, so the listed and unlisted shares of marketing are not worked out</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split gas bought, staff, power and other costs out of the companies' operating costs</li><li><b>Working capital and cash conversion</b>: FinLit's results data does not yet hold the companies' cash-flow statements or receivable days, so how much of their profit turns into cash is not measured</li><li><b>Product split within the industry</b>: FinLit's sources give no split of GAIL's revenue between transmission, marketing, petrochemicals and LPG for one period</li><li><b>Industry KPI table per company</b>: The Industry KPI registry does not cover Gas Transmission/Marketing yet, so a per-company table of five quarters of volumes and margins cannot be shown; the figures FinLit holds are in the KPI table in Balance sheet and quality</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures (emissions, methane, water, waste and safety), so none is given here</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Taxes and duties</b>: FinLit's sources for this report give no GST, VAT or customs rate for natural gas or LNG, and FinLit does not yet hold the GST Council's and CBIC's rate tables</li><li><b>The world</b>: FinLit's sources for this report give no global LNG price series, so world gas prices are described only through their effect as reported</li><li><b>Currency and interest rates</b>: FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>Government schemes</b>: FinLit's sources for this report name no central scheme that funds gas pipelines or gas marketing with a dated figure; the city gas and biogas schemes are in the Gas deep report</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1140
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A gas transmission company owns high-pressure pipelines"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from the well or the ship to the burner"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "of the value; "
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The sub-industry's"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The network."
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "City gas networks used 8,410 MMSCM"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "27,598 km of common carrier pipelines in operation on 30"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "GAIL's operating pipelines had an authorised capacity of 268.5 MMSCMD"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "LNG imports were 15,232 MMSCM in Apr–Aug 2026"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, mostly the gas it sold"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "kept ₹609 Cr as operating profit"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Its revenue from operations was ₹47,301 Cr in Jul–Sep 2026"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "GSPL Transmission's income rose from ₹754.71 Cr in FY25"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Its operating margin fell from 9.7% in Jul–Sep 2025"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "GAIL's board approved plans on 30 Oct 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "It earned ₹1,42,094 Cr of revenue and ₹7,582 Cr of net profit"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Over four years GAIL's revenue grew 11.2% a year"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "owner of the 1,480 km East West pipeline, earned ₹3,892.93 Cr in FY25"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "GAIL's operating margin was 9.7% in Jul–Sep 2025"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating margin was 16.3% in FY22"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "rose 12.29% in the year to October 2026"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "In FY23, when revenue rose to ₹1,45,875 Cr"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "GSPL India Gasnet's debt was ₹4,289 Cr"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "GSPL Transmission had no outstanding fund-based debt"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "GAIL planned capital spending of ₹12,900 Cr for FY27"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "such as GAIL's 130.10 MMSCMD transmitted in Jul–Sep 2026"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Its revenue was"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "in GAIL's history: its operating margin fell to 5.1% in FY23"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Gujarat State Petronet's shares stopped trading on 12 May 2026"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The technology changes here are about what the pipelines carry"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "PNGRB notified the unified tariff structure on 27 Mar 2023"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Its P/E, the market value"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "company worth ₹100 Cr or more with a price record"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "held 51.85% of GAIL on 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "institutions held 16.59%, 2.87 points more"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "GAIL's operating margin fell to 4.1% in"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Union Budget on 1 Feb 2027"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report name no central scheme that funds gas pipelines or gas marketing with a dated figure; the city gas and biogas schemes are in the Gas deep report"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 2 listed companies in FinLit's data of 21 Dec 2026 are profiled one by one"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 2 listed companies in FinLit's data of 21 Dec 2026, both with full snapshots, so there are no companies beyond the top 15 to name; the unlisted owners have their own snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "Gas pipelines are built only by companies PNGRB authorises; FinLit holds no official split of gas marketed by seller, so the listed and unlisted shares of marketing are not worked out"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split gas bought, staff, power and other costs out of the companies' operating costs"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements or receivable days, so how much of their profit turns into cash is not measured"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "FinLit's sources give no split of GAIL's revenue between transmission, marketing, petrochemicals and LPG for one period"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Gas Transmission/Marketing yet, so a per-company table of five quarters of volumes and margins cannot be shown; the figures FinLit holds are in the KPI table in Balance sheet and quality"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, methane, water, waste and safety), so none is given here"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no GST, VAT or customs rate for natural gas or LNG, and FinLit does not yet hold the GST Council's and CBIC's rate tables"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no global LNG price series, so world gas prices are described only through their effect as reported"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  }
+ },
+ "standard": 2
+}

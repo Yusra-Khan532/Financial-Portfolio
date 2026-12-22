@@ -156,12 +156,27 @@ _ECONOMY_WORDS = re.compile(r"\b(rbi|reserve bank|repo|inflation|mehngai|mahanga
 _POINTS_AT = re.compile(r"\b(its|iska|iski|iske|this company|the company|this stock|this share|this business|is company|here)\b", re.I)
 
 
+# The owner's signed-in check (21 Dec 2026): "Which bank has the highest NIM?", asked on HUL's page, read HUL's filings. A question that asks which
+# of a group (banks, companies, cement makers, funds...) leads on a measure is about the whole group, never the page's company.
+_GROUP = (r"(?:banks?|lenders?|nbfcs?|insurers?|compan(?:y|ies)|stocks?|firms?|makers?|manufacturers?|producers?|players?|names?"
+          r"|businesses|sectors?|industr(?:y|ies)|funds?|etfs?|psus?|psbs?|conglomerates?)")
+_ACROSS = re.compile(r"\b(?:which|what)\s+(?:[a-z&\-]+\s+){0,3}" + _GROUP + r"\b"
+                     r"|\b(?:top|best|worst|biggest|largest|smallest)\s+(?:\d+\s+|[a-z]+\s+){0,3}" + _GROUP + r"\b"
+                     r"|\b(?:rank|compare|list)\s+(?:all\s+|the\s+)?(?:[a-z&\-]+\s+){0,2}" + _GROUP + r"\b", re.I)
+
+
+_RANKS = re.compile(r"\b(?:highest|lowest|best|worst|most|least|top|largest|biggest|smallest|fastest|slowest|cheapest|costliest|leading|strongest|weakest|better|worse|more|less|rank(?:ed|s|ing)?|compare[sd]?|leads?|lags?)\b", re.I)
+_THIS = re.compile(r"\b(?:this|these|it|its|here)\b", re.I)
+
+
 def off_company(question: str) -> bool:
     """True when the question is about a field, not about a company it does not name (task #349 fix C). Classified as if asked from no company's
     page, so the page cannot make a field question look like the company's."""
     q = question or ""
     if _POINTS_AT.search(q):
         return False
+    if _ACROSS.search(q) and _RANKS.search(q) and not _THIS.search(q):   # which of a group leads on a measure: the whole group, not the page's
+        return True
     kinds = classify(q)
     # founder check 29 Nov: "How was the last quarter's CPI inflation?" is about the economy; "quarter" alone made it look like a company's results.
     # A question that names no company (the caller checks), does not point at one, and carries an economy word is a field question.
@@ -175,7 +190,7 @@ def off_company(question: str) -> bool:
 # ------------------------------------------------------------------------------------------------ 2. where each kind is answered from
 ROUTES: Dict[str, Dict[str, object]] = {
     "company": {"label": "a company",
-                "finlit": ["read_company_document", "search_company_filings", "get_company_card", "get_company_section", "get_finlit_prism"],
+                "finlit": ["read_company_document", "search_company_filings", "get_company_card", "get_company_brief", "get_company_section", "get_finlit_prism"],
                 "sites": COMPANY_SITES},
     "economy": {"label": "the economy",
                 "finlit": ["get_india_economy"],

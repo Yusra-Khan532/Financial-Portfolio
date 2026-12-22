@@ -1,0 +1,551 @@
+{
+ "doc_id": "A-B-telecommunication--telecom-services--other-telecom-services",
+ "path": "/learn/sectors/telecommunication/telecom-services/other-telecom-services",
+ "title": "Other Telecom Services",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "The nine listed companies NSE places outside telecom operators and infrastructure: their Jul–Sep 2026 results, margins, debt and valuations, RailTel's weight in the group, and TRAI's figures for the telecom market around them.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-telecommunication--telecom-services--other-telecom-services.json",
+ "type": "full",
+ "questions": [
+  "Which companies are in Other Telecom Services and which dominates it?",
+  "How did RailTel and Route Mobile do in Jul–Sep 2026?",
+  "How big is India's telecom market according to TRAI?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies make up Other Telecom Services, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,584</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); the five with five quarters of results grew Jul–Sep 2026 revenue 12.6% to ₹2,667 Cr and earned ₹330 Cr against a loss of ₹4 Cr.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,584</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a> alone holds <span class=\"lv\" data-lv=\"c:RAILTEL:share_of_value_pct:1\">60.4</span>% of that value, and the five largest <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.2</span>%.</span></li><li><b>Results.</b> <span>The five companies with five quarters of results (RailTel, Route Mobile, STL Networks, GTL and Uniinfo Telecom Services) earned revenue of ₹2,667 Cr in Jul–Sep 2026, up 12.6% on a year earlier, and net profit attributable to shareholders of ₹330 Cr, against a combined loss of ₹4 Cr in Jul–Sep 2025.</span></li><li><b>The leader.</b> <span>RailTel's revenue rose 20.5% to ₹1,146 Cr in Jul–Sep 2026, while its net profit fell 9.9% to ₹69 Cr; its yearly revenue grew from ₹1,522 Cr in FY22 to ₹4,277 Cr in FY26.</span></li><li><b>The market around them.</b> <span>India had 1,374.69 million telephone subscribers and 1,114.01 million broadband subscribers at the end of October 2026, and the telecom service sector's gross revenue was ₹1,12,504 Cr in Jul–Sep 2026, up 12.70% on a year earlier (TRAI).</span></li><li><b>Debt.</b> <span>RailTel and Route Mobile carry no debt in FinLit's figures; STL Networks owes 0.98 times its equity and Steelman Telecom 2.44 times.</span></li><li><b>Valuation.</b> <span>The median P/E of the 2 companies worth ₹100 Cr or more with four quarters of results and a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.0</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−27.5</span>%.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 245
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies sit in Other Telecom Services, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,584</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); RailTel holds <span class=\"lv\" data-lv=\"c:RAILTEL:share_of_value_pct:1\">60.4</span>% of that value and three companies worth ₹100 Cr or more hold nearly all the rest.",
+   "body_html": "<p>Other Telecom Services is NSE's catch-all for telecom service companies that are not mobile or fixed-line operators and not tower or infrastructure companies. FinLit's report of 11 Dec 2026 described the group as a mixed set of telecom-related service and equipment firms that are not mobile or broadband operators. FinLit's classification table places nine companies in it: RailTel Corporation of India, Route Mobile, STL Networks, GTL, Steelman Telecom, Accord Synergy, Vivo Collaboration Solutions, Nettlinx and Uniinfo Telecom Services. This report describes each company only by its figures: the sources it may use do not set out what each one sells, so no business description is given beyond its place in the classification.</p><p><b>Where it sits.</b> This report is one part of FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/telecommunication/telecom-services?view=full\">Telecom - Services deep report</a>, which covers India's telecom services industry as a whole. Its siblings have their own reports: the <a class=\"kd-lk2\" href=\"/learn/sectors/telecommunication/telecom-services/telecom-cellular-fixed-line-services\">Telecom - Cellular &amp; Fixed line services report</a>, which covers the mobile and fixed-line operators, and the <a class=\"kd-lk2\" href=\"/learn/sectors/telecommunication/telecom-services/telecom-infrastructure\">Telecom - Infrastructure report</a>, which covers the tower and network infrastructure companies. This report does not repeat them. Its ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,584</span> Cr of value is a small part of the telecom services industry, and this report goes deeper on its own companies: their results over five quarters and five years, balance sheets, valuations, and the official figures for the telecom market around them.</p><p><b>A change in the group.</b> FinLit's report of 11 Dec 2026 covered one company, Sigma Advanced Systems, formerly Megasoft, which makes aerospace and defence electronics; FinLit's classification table of 21 Dec 2026 no longer places it here, so it is in no figure of this report. The group's value fell accordingly, from ₹18,822 Cr for Sigma alone on 11 Dec 2026 to the nine companies' combined figure now.</p><p><b>Size and concentration.</b> The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,584</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a> is worth ₹<span class=\"lv\" data-lv=\"c:RAILTEL:market_cap:0g\">7,600</span> Cr (<span class=\"lv\" data-lv=\"c:RAILTEL:share_of_value_pct:1\">60.4</span>%); <a class=\"kd-lk2\" href=\"/stocks/ROUTE\">Route Mobile</a> ₹2,625 Cr and <a class=\"kd-lk2\" href=\"/stocks/STLNETWORK\">STL Networks</a> ₹2,102 Cr (prices of 21 Dec 2026). The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.2</span>% of the value; the other six are each worth under ₹100 Cr. By revenue the order is different: Route Mobile's FY26 revenue was ₹4,408 Cr, RailTel's ₹4,277 Cr and STL Networks' ₹959 Cr.</p><p><b>The chain around them.</b> In TRAI's figures the access services, the mobile and fixed-line operators that sell to subscribers, earned 84.87% of the telecom sector's adjusted gross revenue in Jul–Sep 2026, and the sector's pass-through charges, paid on between providers, were ₹13,057 Cr in the quarter. Where each of these nine companies sits in that chain is not in the sources this report may use, so it is not set out company by company.</p><p><b>Listed and unlisted.</b> No unlisted company placed in Other Telecom Services has published figures in the sources this report may use, so none is profiled. The official figures for the whole telecom market come from TRAI and count licensed operators only: 1,591 operators reported broadband data for October 2026, and the top five broadband providers, none of them in this group, held 98.60% of broadband subscribers (TRAI, 1 Dec 2026). No official count of the companies in this catch-all group exists, so the listed share is not measured.</p><p><b>The operating environment.</b> The telecom market kept growing: telephone subscribers reached 1,374.69 million at the end of October 2026, with 6.76 million added in the month, and the telecom service sector's gross revenue rose 12.70% in Jul–Sep 2026 on a year earlier to ₹1,12,504 Cr (TRAI). Capital goods output rose 22.5% in October 2026 (MoSPI). Costs are rising across the economy: wholesale prices were 12.29% higher in October 2026 and consumer prices 6.09%. Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">9</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>FinLit's classification table (NSE Indices)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,584</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>RailTel <span class=\"lv\" data-lv=\"c:RAILTEL:share_of_value_pct:1\">60.4</span>%</td></tr><tr><td>Revenue, 5 with five quarters of results</td><td>₹2,667 Cr (+12.6%)</td><td>Jul–Sep 2026</td><td>On Jul–Sep 2025</td></tr><tr><td>Net profit attributable to shareholders, the same 5</td><td>₹330 Cr</td><td>Jul–Sep 2026</td><td>Against a loss of ₹4 Cr a year earlier</td></tr><tr><td>Telecom service sector gross revenue</td><td>₹1,12,504 Cr (+12.70%)</td><td>Jul–Sep 2026</td><td>The whole market (TRAI)</td></tr><tr><td>Telephone subscribers</td><td>1,374.69 million</td><td>End of October 2026</td><td>Wireless and wireline (TRAI)</td></tr><tr><td>Broadband subscribers</td><td>1,114.01 million</td><td>End of October 2026</td><td>Wired and wireless (TRAI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 635
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The telecom market these companies serve had 1,114.01 million broadband subscribers and 148.88 million M2M connections at the end of October 2026, and its gross revenue rose 12.70% to ₹1,12,504 Cr in Jul–Sep 2026 (TRAI).",
+   "body_html": "<p>The companies' own customers are not described in the sources this report may use, so demand is set out from two sides: the official figures for the telecom market as a whole, and the companies' own revenue.</p><p><b>The telecom market.</b> TRAI's figures show a market still growing in users and money. Telephone subscribers reached 1,374.69 million at the end of October 2026, 1,325.52 million of them wireless and 49.18 million wireline, with tele-density of 95.93% counting machine-to-machine (M2M) connections. Broadband subscribers rose 0.57% in the month to 1,114.01 million, 49.28 million of them on fixed wired access (DSL, fibre, Ethernet, cable modem and leased lines). Internet subscribers were 1,133.54 million at the end of September 2026.</p><p><b>Products in the market.</b> TRAI splits the 1,114.01 million broadband subscribers at the end of October 2026 into 49.28 million on fixed wired access, 19.98 million on fixed wireless access (5G FWA, Wi-Fi, radio and satellite) and 1,044.76 million on mobile access. The split of this group's own revenue by service is not in FinLit's sources.</p><p><b>Machines and enterprises.</b> M2M cellular connections, SIMs in machines rather than phones, rose from 144.85 million at the end of September 2026 to 148.88 million at the end of October 2026. There were 1,76,365 very small aperture terminals (VSAT), satellite links used by businesses, and 65,918 public mobile radio trunk subscribers at the end of September 2026. TRAI gives these counts; it does not say which company serves them.</p><p><b>Money in the market.</b> The telecom service sector's gross revenue was ₹1,12,504 Cr in Jul–Sep 2026, its applicable gross revenue ₹1,02,751 Cr and its adjusted gross revenue ₹89,694 Cr; gross revenue rose 12.70% on a year earlier and adjusted gross revenue 8.92%. Access services, the mobile and fixed-line operators, contributed 84.87% of adjusted gross revenue; the rest comes from the other licensed services. The blended monthly ARPU for wireless service was ₹190.34.</p><p><b>The companies' revenue.</b> The five with five quarters of results grew revenue 12.6% to ₹2,667 Cr in Jul–Sep 2026, close to the telecom sector's 12.70% gross revenue growth. RailTel's revenue rose 20.5% to ₹1,146 Cr, Route Mobile's 5.4% to ₹1,180 Cr, STL Networks' 17.0% to ₹270 Cr and GTL's 9.0% to ₹60 Cr; Uniinfo Telecom Services' fell 8.7% to ₹11 Cr. Over four years RailTel's revenue grew 29.5% a year and Route Mobile's 21.8% a year.</p><p><b>Market size.</b> No official figure for the size of the market these particular companies serve is in FinLit's sources, because the group is defined by what its companies are not. The figures above are the whole telecom market's, given as context, and are not shares of it.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand indicators</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Telephone subscribers</td><td class=\"kd-r\">1,374.69 million</td><td>End of October 2026</td><td><a class=\"kd-lk2\" href=\"https://trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf\">TRAI, 1 Dec 2026</a></td></tr><tr><td>Broadband subscribers</td><td class=\"kd-r\">1,114.01 million (+0.57% in the month)</td><td>End of October 2026</td><td><a class=\"kd-lk2\" href=\"https://trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf\">TRAI, 1 Dec 2026</a></td></tr><tr><td>Fixed wired broadband subscribers</td><td class=\"kd-r\">49.28 million</td><td>End of October 2026</td><td><a class=\"kd-lk2\" href=\"https://trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf\">TRAI, 1 Dec 2026</a></td></tr><tr><td>M2M cellular connections</td><td class=\"kd-r\">148.88 million</td><td>End of October 2026</td><td><a class=\"kd-lk2\" href=\"https://trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf\">TRAI, 1 Dec 2026</a></td></tr><tr><td>Telecom service sector gross revenue</td><td class=\"kd-r\">₹1,12,504 Cr (+12.70% on a year)</td><td>Jul–Sep 2026</td><td><a class=\"kd-lk2\" href=\"https://www.trai.gov.in/sites/default/files/2026-12/PR_No168of2026.pdf\">TRAI, 1 Dec 2026</a></td></tr><tr><td>Access services' share of adjusted gross revenue</td><td class=\"kd-r\">84.87%</td><td>Jul–Sep 2026</td><td><a class=\"kd-lk2\" href=\"https://www.trai.gov.in/sites/default/files/2026-12/PR_No168of2026.pdf\">TRAI, 1 Dec 2026</a></td></tr><tr><td>VSAT terminals</td><td class=\"kd-r\">1,76,365</td><td>End of September 2026</td><td><a class=\"kd-lk2\" href=\"https://www.trai.gov.in/sites/default/files/2026-12/PR_No168of2026.pdf\">TRAI, 1 Dec 2026</a></td></tr><tr><td>Revenue of the 5 listed companies with results</td><td class=\"kd-r\">₹2,667 Cr (+12.6%)</td><td>Jul–Sep 2026</td><td>FinLit results data</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 436
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "RailTel turned ₹1,146 Cr of Jul–Sep 2026 revenue into ₹176 Cr of operating profit (15.4%) and ₹69 Cr of net profit; Route Mobile kept 9.8% of its ₹1,180 Cr as operating profit and earned ₹80 Cr.",
+   "body_html": "<p>The companies' business models are not set out in the sources this report may use, so how they make money is shown from their results: how much of each rupee of revenue is left after operating costs, after interest and depreciation, and after tax.</p><p><b>A worked example: RailTel, Jul–Sep 2026.</b> Its revenue from operations, the sales of its main business, was ₹1,146 Cr, 20.5% more than the ₹951 Cr of Jul–Sep 2025 and 28.3% more than the ₹893 Cr of Apr–Jun 2026. Other income added ₹3 Cr, against ₹14 Cr a year earlier. After its operating costs it kept operating profit of ₹176 Cr, an operating margin of 15.4%, against 16.2% a year earlier. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA). Its net profit attributable to shareholders was ₹69 Cr, 9.9% less than a year earlier: revenue grew, but the margin and other income fell.</p><p><b>Five years of the same pattern.</b> RailTel's yearly revenue grew from ₹1,522 Cr in FY22 to ₹4,277 Cr in FY26, while its operating margin fell every year, from 24.1% to 14.9%; its net profit still rose, from ₹208 Cr to ₹346 Cr. It earns more on a larger base at a thinner margin.</p><p><b>Route Mobile.</b> Its revenue was ₹1,180 Cr in Jul–Sep 2026, 5.4% more than a year earlier, and its operating margin 9.8%, against 12.1%. Its net profit was ₹80 Cr, against a loss of ₹21 Cr in Jul–Sep 2025. Its yearly margin has stayed between 10.9% and 12.7% for five years, on revenue that grew from ₹2,002 Cr in FY22 to ₹4,408 Cr in FY26.</p><p><b>The smaller companies.</b> STL Networks kept 4.4% of its ₹270 Cr revenue as operating profit and lost ₹16 Cr. GTL's operating profit was ₹12 Cr on revenue of ₹60 Cr, but its net profit was ₹199 Cr; FinLit's results data does not say what lies between the two. Uniinfo Telecom Services lost ₹1 Cr on revenue of ₹11 Cr.</p><p><b>Unit economics.</b> Revenue per customer, per message or per kilometre of network is not in FinLit's data for these companies. For the market as a whole, TRAI gives the wireless ARPU (₹190.34 a month in Jul–Sep 2026) and the revenue per GB of wireless data (₹6.95), but these are the mobile operators' figures, not this group's.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>RailTel, Jul–Sep 2026: from revenue to net profit</caption><thead><tr><th>Line</th><th class=\"kd-r\">₹ Cr</th><th>What it is</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">1,146</td><td>Sales of the main business</td></tr><tr><td>Other income</td><td class=\"kd-r\">3</td><td>Income outside the main business (₹14 Cr a year earlier)</td></tr><tr><td>Total income</td><td class=\"kd-r\">1,149</td><td>Revenue plus other income</td></tr><tr><td>Operating profit</td><td class=\"kd-r\">176</td><td>Revenue less operating costs, before interest, depreciation, other income and tax</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">15.4%</td><td>Operating profit over revenue (16.2% a year earlier)</td></tr><tr><td>Net profit</td><td class=\"kd-r\">69</td><td>Attributable to shareholders, after interest, depreciation and tax (−9.9%)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 385
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The five companies with five quarters of results earned ₹2,667 Cr of revenue in Jul–Sep 2026, up 12.6% on a year earlier and 16.5% on the quarter before; their net profit was ₹330 Cr, down 23.0% on Apr–Jun 2026.",
+   "body_html": "<p>Five of the nine companies have five quarters of results in FinLit's stored data: RailTel, Route Mobile, STL Networks, GTL and Uniinfo Telecom Services. Accord Synergy, Vivo Collaboration Solutions and Nettlinx were not stored when the fact file was built, and Steelman Telecom has no quarters in FinLit's data, so none of the four is in the sums.</p><p><b>The sums.</b> Together the five reported revenue of ₹2,667 Cr in Jul–Sep 2026, up 12.6% on Jul–Sep 2025 and 16.5% on Apr–Jun 2026. Their combined net profit attributable to shareholders was ₹330 Cr, against a combined loss of ₹4 Cr a year earlier and ₹429 Cr in Apr–Jun 2026, down 23.0% on the quarter. Because the year-earlier figure was a loss, no year-on-year profit growth is given. Their combined operating margin was 11.8%, against 11.6% a year earlier.</p><p><b>Who grew and who fell.</b> Revenue rose at four of the five on a year earlier: RailTel +20.5%, STL Networks +17.0%, GTL +9.0% and Route Mobile +5.4%; it fell at Uniinfo Telecom Services (−8.7%). Of the two profitable in both quarters, RailTel's profit fell 9.9% and Uniinfo's turned to a loss, so profit grew at none. Route Mobile moved from a loss of ₹21 Cr to a profit of ₹80 Cr and GTL from a loss of ₹40 Cr to a profit of ₹199 Cr. Two were in a loss in Jul–Sep 2026: STL Networks (₹16 Cr) and Uniinfo Telecom Services (₹1 Cr).</p><p><b>Quarter by quarter.</b> The combined revenue rose from ₹2,369 Cr in Jul–Sep 2025 to ₹3,073 Cr in Jan–Mar 2026, the highest of the five quarters, fell to ₹2,289 Cr in Apr–Jun 2026 and rose to ₹2,667 Cr. RailTel's quarters show the same shape: ₹1,669 Cr in Jan–Mar 2026 against ₹893 Cr in Apr–Jun. Five quarters hold one Jan–Mar, so this is history, not a seasonal rule. The combined profit went from a loss of ₹4 Cr to ₹146 Cr, ₹812 Cr, ₹429 Cr and ₹330 Cr; GTL's ₹609 Cr in Jan–Mar 2026 is most of that quarter's peak.</p><p><b>What the companies said.</b> FinLit holds no dated management statement from these nine companies for this report; their quarterly results are the only company figures it uses. GTL's profit, which far exceeds its revenue in three of the five quarters, is given as reported, without a reason, because FinLit's data does not give one.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 results, the five with five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">On a year</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Net profit, Jul–Sep 2025</th><th class=\"kd-r\">Profit growth</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a></td><td class=\"kd-r\">₹1,146 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+20.5%</span></td><td class=\"kd-r\">₹69 Cr</td><td class=\"kd-r\">₹76 Cr</td><td class=\"kd-r\"><span class=\"kd-dn\">−9.9%</span></td><td class=\"kd-r\">15.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ROUTE\">Route Mobile</a></td><td class=\"kd-r\">₹1,180 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+5.4%</span></td><td class=\"kd-r\">₹80 Cr</td><td class=\"kd-r\">₹−21 Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\">9.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STLNETWORK\">STL Networks</a></td><td class=\"kd-r\">₹270 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+17.0%</span></td><td class=\"kd-r\">₹−16 Cr</td><td class=\"kd-r\">₹−19 Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\">4.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GTL\">GTL</a></td><td class=\"kd-r\">₹60 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+9.0%</span></td><td class=\"kd-r\">₹199 Cr</td><td class=\"kd-r\">₹−39 Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\">19.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/UNIINFO\">Uniinfo Telecom Services</a></td><td class=\"kd-r\">₹11 Cr</td><td class=\"kd-r\"><span class=\"kd-dn\">−8.7%</span></td><td class=\"kd-r\">₹−1 Cr</td><td class=\"kd-r\">₹0 Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−4.0%</td></tr><tr><td><b>Total, 5 companies</b></td><td class=\"kd-r\">₹2,667 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+12.6%</span></td><td class=\"kd-r\">₹330 Cr</td><td class=\"kd-r\">₹−4 Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\">11.8%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters, the five combined</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">2,369</td><td class=\"kd-r\">−4</td><td class=\"kd-r\">11.6%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">2,422</td><td class=\"kd-r\">146</td><td class=\"kd-r\">12.8%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">3,073</td><td class=\"kd-r\">812</td><td class=\"kd-r\">11.3%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">2,289</td><td class=\"kd-r\">429</td><td class=\"kd-r\">10.7%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">2,667</td><td class=\"kd-r\">330</td><td class=\"kd-r\">11.8%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 391
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a> is worth ₹<span class=\"lv\" data-lv=\"c:RAILTEL:market_cap:0g\">7,600</span> Cr, nearly three times Route Mobile (prices of 21 Dec 2026); its ROE is 14.4% and Route Mobile's 12.0%, while STL Networks' is −12.1%.",
+   "body_html": "<p>The table sets all nine companies side by side: value, P/E on the last four quarters' profit attributable to shareholders (for the companies worth ₹100 Cr or more with four quarters of results and a profit), price to book, ROE (net profit over shareholders' funds), ROCE (operating profit before interest over all the capital used), debt to equity, dividend yield and the one-year price move. A dash means FinLit has no figure or the figure does not apply.</p><p><b>The leaders.</b> <a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a> combines the largest value with an ROE of 14.4%, an ROCE of 17.6%, no debt and a dividend yield of <span class=\"lv\" data-lv=\"c:RAILTEL:dividend_yield:2\">1.38</span>%. <a class=\"kd-lk2\" href=\"/stocks/ROUTE\">Route Mobile</a> earns an ROE of 12.0% and an ROCE of 15.5%, also with no debt, and pays a dividend yield of <span class=\"lv\" data-lv=\"c:ROUTE:dividend_yield:2\">3.12</span>%. <a class=\"kd-lk2\" href=\"/stocks/STLNETWORK\">STL Networks</a>'s ROE is −12.1% and its ROCE 2.1%, with debt of 0.98 times equity; it lost money in each of FinLit's five quarters.</p><p><b>Share moves.</b> RailTel's revenue grew 20.5% in Jul–Sep 2026, faster than the 12.6% of the five together, so its share of their combined revenue rose; Route Mobile's 5.4% was slower, so its share fell. Over five years RailTel caught up: its FY22 revenue of ₹1,522 Cr was three-quarters of Route Mobile's ₹2,002 Cr, and its FY26 revenue of ₹4,277 Cr was close to Route Mobile's ₹4,408 Cr.</p><p><b>Mid-size and small companies.</b> Below the three, the group is small: GTL is worth ₹<span class=\"lv\" data-lv=\"c:GTL:market_cap:0\">98</span> Cr, Steelman Telecom ₹<span class=\"lv\" data-lv=\"c:543622:market_cap:0\">58</span> Cr and the four others under ₹40 Cr each (prices of 21 Dec 2026). Steelman Telecom's ROCE is 15.8% but it owes 2.44 times its equity, the most in the group. GTL's P/E on FinLit's basis is <span class=\"lv\" data-lv=\"c:GTL:pe_ttm:1\">0.1</span>×, because its last four quarters' profit of ₹1,127.6 Cr is many times its value; it is worth under ₹100 Cr, so it is outside every median.</p><p><b>Unlisted.</b> No unlisted company of this sub-industry has published figures in the sources this report may use, so the table has no unlisted row. The method says which sources were looked at.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The nine listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:RAILTEL:market_cap:0g\">7,600</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RAILTEL:pe_ttm:1\">22.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RAILTEL:pb:2\">3.21</span>×</td><td class=\"kd-r\">14.3%</td><td class=\"kd-r\">17.6%</td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RAILTEL:dividend_yield:2\">1.38</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RAILTEL:return_1y:1s\">−27.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ROUTE\">Route Mobile</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:ROUTE:market_cap:0g\">2,625</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ROUTE:pe_ttm:1\">7.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ROUTE:pb:2\">0.91</span>×</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">15.5%</td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ROUTE:dividend_yield:2\">3.12</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ROUTE:return_1y:1s\">−42.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STLNETWORK\">STL Networks</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:STLNETWORK:market_cap:0g\">2,102</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STLNETWORK:pb:2\">2.62</span>×</td><td class=\"kd-r\">−12.1%</td><td class=\"kd-r\">2.1%</td><td class=\"kd-r\">0.98×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STLNETWORK:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STLNETWORK:return_1y:1s\">+89.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GTL\">GTL</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:GTL:market_cap:0\">98</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GTL:pe_ttm:1\">0.1</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−24.8%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GTL:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GTL:return_1y:1s\">−21.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543622\">Steelman Telecom</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:543622:market_cap:0\">58</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543622:pb:2\">1.66</span>×</td><td class=\"kd-r\">5.1%</td><td class=\"kd-r\">15.8%</td><td class=\"kd-r\">2.44×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543622:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:543622:return_1y:1s\">−43.4</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ACCORD\">Accord Synergy</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:ACCORD:market_cap:0\">36</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ACCORD:pb:2\">2.78</span>×</td><td class=\"kd-r\">2.7%</td><td class=\"kd-r\">3.0%</td><td class=\"kd-r\">0.05×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ACCORD:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ACCORD:return_1y:1s\">+248.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VIVO\">Vivo Collaboration Solutions</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:VIVO:market_cap:0\">29</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VIVO:pb:2\">2.83</span>×</td><td class=\"kd-r\">11.7%</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VIVO:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:VIVO:return_1y:1s\">+85.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/511658\">Nettlinx</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:511658:market_cap:0\">24</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:511658:pb:2\">0.41</span>×</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\">3.5%</td><td class=\"kd-r\">0.12×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:511658:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:511658:return_1y:1s\">−47.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/UNIINFO\">Uniinfo Telecom Services</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:UNIINFO:market_cap:0\">12</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UNIINFO:pb:2\">0.39</span>×</td><td class=\"kd-r\">−6.4%</td><td class=\"kd-r\">−5.0%</td><td class=\"kd-r\">0.13×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UNIINFO:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:UNIINFO:return_1y:1s\">−26.8</span>%</td></tr><tr><td><b>Median, 3 worth ₹100 Cr or more</b></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.0</span>× (2)</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">2.6</span>×</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">15.5%</td><td class=\"kd-r\">0.0×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:2\">1.40</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−27.5</span>%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 337
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The five companies' combined operating margin was 11.8% in Jul–Sep 2026 against 11.6% a year earlier; RailTel's narrowed from 16.2% to 15.4% and Route Mobile's from 12.1% to 9.8%, while GTL's swung from −41.4% to 19.4%.",
+   "body_html": "<p>Operating margin is operating profit, revenue less operating costs before interest, depreciation, other income and tax, as a share of revenue. Net profit is attributable to shareholders.</p><p><b>Five quarters.</b> The combined margin of the five moved within a narrow band, from 11.6% in Jul–Sep 2025 to 12.8%, 11.3%, 10.7% and 11.8%. Inside it the companies moved apart. RailTel's margin stayed between 13.9% and 16.2%; Route Mobile's fell from 12.1% and 13.2% to 9.2% in Apr–Jun 2026 and 9.8% in Jul–Sep 2026; STL Networks' moved between 2.5% and 6.8%; GTL's swung between −43.7% and 19.4%; Uniinfo's between −4.0% and 5.3%. FinLit's data does not give the reasons for these moves.</p><p><b>Five years.</b> RailTel's operating margin fell from 24.1% in FY22 to 19.4%, 18.1%, 15.3% and 14.9% in FY26, as its revenue nearly tripled. Route Mobile's was 10.9% in FY22, 12.4% and 12.7% in FY23 and FY24, 11.5% in FY25 and 12.2% in FY26. GTL's went from 2.4% in FY22 to −10.1% in FY23, 29.9% and 25.4% in FY24 and FY25, and −9.9% in FY26. STL Networks' was 4.0% in FY26, its only full year with a margin in FinLit's data.</p><p><b>Cycles.</b> Five years of figures show growth more than a cycle for the two large companies: RailTel's revenue rose every year and Route Mobile's every year until FY26, when it dipped from ₹4,576 Cr to ₹4,408 Cr and its profit fell from ₹319 Cr to ₹239 Cr. STL Networks' revenue fell from ₹1,187 Cr in FY25 to ₹959 Cr in FY26.</p><p><b>Pricing power.</b> A company with pricing power keeps its margin as it grows or as costs rise. Route Mobile held its yearly margin between 10.9% and 12.7% for five years while revenue more than doubled. RailTel's margin fell by more than nine points while revenue grew, so its growth came at lower margins. Wholesale prices rose 12.29% in October 2026.</p><p><b>Entry barriers.</b> Telecom services are licensed: the sector paid ₹7,177 Cr of licence fees in Jul–Sep 2026, TRAI's figures show, and 1,591 operators reported broadband data in October 2026. Which licences these nine companies hold is not in the sources this report may use, so the barrier is given for the market, not company by company.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin, five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a></td><td class=\"kd-r\">16.2%</td><td class=\"kd-r\">14.6%</td><td class=\"kd-r\">13.9%</td><td class=\"kd-r\">14.7%</td><td class=\"kd-r\">15.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ROUTE\">Route Mobile</a></td><td class=\"kd-r\">12.1%</td><td class=\"kd-r\">13.2%</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\">9.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STLNETWORK\">STL Networks</a></td><td class=\"kd-r\">2.8%</td><td class=\"kd-r\">6.8%</td><td class=\"kd-r\">2.5%</td><td class=\"kd-r\">4.7%</td><td class=\"kd-r\">4.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GTL\">GTL</a></td><td class=\"kd-r\">−41.4%</td><td class=\"kd-r\">14.9%</td><td class=\"kd-r\">−43.7%</td><td class=\"kd-r\">−3.2%</td><td class=\"kd-r\">19.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/UNIINFO\">Uniinfo Telecom Services</a></td><td class=\"kd-r\">4.2%</td><td class=\"kd-r\">−1.2%</td><td class=\"kd-r\">−3.4%</td><td class=\"kd-r\">5.3%</td><td class=\"kd-r\">−4.0%</td></tr><tr><td><b>Combined, 5 companies</b></td><td class=\"kd-r\">11.6%</td><td class=\"kd-r\">12.8%</td><td class=\"kd-r\">11.3%</td><td class=\"kd-r\">10.7%</td><td class=\"kd-r\">11.8%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Yearly revenue and net profit (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a></td><td class=\"kd-r\">1,522 / 208</td><td class=\"kd-r\">1,947 / 187</td><td class=\"kd-r\">2,568 / 246</td><td class=\"kd-r\">3,478 / 300</td><td class=\"kd-r\">4,277 / 346</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ROUTE\">Route Mobile</a></td><td class=\"kd-r\">2,002 / 166</td><td class=\"kd-r\">3,569 / 327</td><td class=\"kd-r\">4,023 / 375</td><td class=\"kd-r\">4,576 / 319</td><td class=\"kd-r\">4,408 / 239</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STLNETWORK\">STL Networks</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">1,187 / −32</td><td class=\"kd-r\">959 / −99</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GTL\">GTL</a></td><td class=\"kd-r\">194 / 432</td><td class=\"kd-r\">186 / 57</td><td class=\"kd-r\">202 / 211</td><td class=\"kd-r\">254 / −8</td><td class=\"kd-r\">224 / 583</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/UNIINFO\">Uniinfo Telecom Services</a></td><td class=\"kd-r\">42 / −3</td><td class=\"kd-r\">36 / 1</td><td class=\"kd-r\">50 / 1</td><td class=\"kd-r\">33 / −1</td><td class=\"kd-r\">44 / −1</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 366
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "RailTel and Route Mobile carry no debt in FinLit's figures and earn ROCEs of 17.6% and 15.5%; STL Networks owes 0.98 times its equity and Steelman Telecom 2.44 times.",
+   "body_html": "<p>The balance sheets split the group in two: the two large companies have no debt, and the smaller ones borrow.</p><p><b>Debt.</b> Debt to equity, what a company owes for each rupee of its shareholders' funds, is 0.00 at RailTel and Route Mobile in FinLit's figures, and 0.0 at the median of the three companies worth ₹100 Cr or more. STL Networks owes 0.98 times its equity, Steelman Telecom 2.44 times, Uniinfo Telecom Services 0.13 times, Nettlinx 0.12 times and Accord Synergy 0.05 times; Vivo Collaboration Solutions has none. FinLit holds no debt-to-equity figure for GTL.</p><p><b>Returns on the capital.</b> RailTel's ROCE is 17.6% and its ROE 14.4%; Route Mobile's 15.5% and 12.0%; Steelman Telecom's ROCE 15.8% with an ROE of 5.1%; Vivo Collaboration Solutions' 11.8% and 11.7%; STL Networks' 2.1% and −12.1%; GTL's ROCE −24.8%. The median ROCE of the three worth ₹100 Cr or more is 15.5% and the median ROE 12.0%.</p><p><b>Cash and working capital.</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured. RailTel's other income fell from ₹14 Cr in Jul–Sep 2025 to ₹3 Cr in Jul–Sep 2026 and Route Mobile's from ₹27 Cr to ₹12 Cr; FinLit's data does not say why, and other income is not a measure of cash.</p><p><b>Capital spending.</b> The companies' spending on networks and equipment is not in FinLit's data for this report.</p><p><b>The sub-industry's KPIs.</b> FinLit's aspect map judges telecom services by subscribers, ARPU, data use per user and tower tenancy. These are the operators' and tower companies' measures; whether and how each of these nine companies reports them is not in the sources this report may use, and FinLit's KPI registry does not cover the sub-industry yet. The table gives each KPI with what FinLit holds; the market-wide figures are TRAI's, not the companies'.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Op. margin (trailing)</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a></td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\">17.6%</td><td class=\"kd-r\">14.3%</td><td class=\"kd-r\">11.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ROUTE\">Route Mobile</a></td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\">15.5%</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">10.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STLNETWORK\">STL Networks</a></td><td class=\"kd-r\">0.98×</td><td class=\"kd-r\">2.1%</td><td class=\"kd-r\">−12.1%</td><td class=\"kd-r\">2.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/543622\">Steelman Telecom</a></td><td class=\"kd-r\">2.44×</td><td class=\"kd-r\">15.8%</td><td class=\"kd-r\">5.1%</td><td class=\"kd-r\">5.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ACCORD\">Accord Synergy</a></td><td class=\"kd-r\">0.05×</td><td class=\"kd-r\">3.0%</td><td class=\"kd-r\">2.7%</td><td class=\"kd-r\">1.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VIVO\">Vivo Collaboration Solutions</a></td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">11.7%</td><td class=\"kd-r\">14.8%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/511658\">Nettlinx</a></td><td class=\"kd-r\">0.12×</td><td class=\"kd-r\">3.5%</td><td class=\"kd-r\">1.9%</td><td class=\"kd-r\">10.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/UNIINFO\">Uniinfo Telecom Services</a></td><td class=\"kd-r\">0.13×</td><td class=\"kd-r\">−5.0%</td><td class=\"kd-r\">−6.4%</td><td class=\"kd-r\">−2.8%</td></tr><tr><td><b>Median, 3 worth ₹100 Cr or more</b></td><td class=\"kd-r\">0.0×</td><td class=\"kd-r\">15.5%</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">10.2%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Subscribers</td><td>Customers or connections served, as each company defines them</td><td>Market: 1,374.69 million telephone subscribers at the end of October 2026 (TRAI). Companies: Not read yet: FinLit's KPI registry does not cover Other Telecom Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>ARPU</td><td>Average revenue per user a month</td><td>Market: wireless ARPU ₹190.34 a month in Jul–Sep 2026 (TRAI). Companies: Not read yet: FinLit's KPI registry does not cover Other Telecom Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Data use per user</td><td>Data used per subscriber a month</td><td>Market: 29.38 GB a month per wireless data subscriber in Jul–Sep 2026 (TRAI). Companies: Not read yet: FinLit's KPI registry does not cover Other Telecom Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Tower tenancy</td><td>Operators per tower</td><td>Not applicable: a tower company's measure, covered in the Telecom - Infrastructure report</td></tr><tr><td>Order book</td><td>Orders won but not delivered, as each company defines it</td><td>Not read yet: FinLit's KPI registry does not cover Other Telecom Services yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 310
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things move this group: the telecom market's growth (gross revenue +12.70% in Jul–Sep 2026), machine connections (148.88 million M2M SIMs), RailTel's scale-up and the losses and gains of the smaller companies.",
+   "body_html": "<h3>A growing telecom market</h3><p>The market around these companies grew in users and money. Telephone subscribers rose by 6.76 million in October 2026 to 1,374.69 million, and broadband subscribers by 0.57% in the month to 1,114.01 million (TRAI, 1 Dec 2026). The telecom service sector's gross revenue rose 12.70% in Jul–Sep 2026 on a year earlier to ₹1,12,504 Cr, and its adjusted gross revenue 8.92%. The five companies with five quarters of results grew revenue 12.6% in the same quarter. FinLit's sources do not say how much of the companies' revenue comes from the telecom operators, so the link is the market's, not shown company by company.</p><h3>Machines, enterprises and data</h3><p>More of the network serves machines and businesses. M2M cellular connections rose from 144.85 million to 148.88 million in October 2026, and there were 1,76,365 VSAT terminals at the end of September 2026. Wireless data use rose 5.17% in Jul–Sep 2026 to 88,785 PB, and each data subscriber used 29.38 GB a month, TRAI's report shows. Capital goods output, which includes network equipment, rose 22.5% in October 2026 (MoSPI), and the revenue realised per GB of wireless data fell to ₹6.95 in Jul–Sep 2026 from ₹7.13. These are the market's figures; the technology each company uses is not in FinLit's sources.</p><h3>RailTel's scale-up</h3><p>RailTel's revenue grew from ₹1,522 Cr in FY22 to ₹4,277 Cr in FY26, 29.5% a year over four years, and it is the group's largest company by value, <span class=\"lv\" data-lv=\"c:RAILTEL:share_of_value_pct:1\">60.4</span>% on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Its growth came with a thinner margin, 14.9% in FY26 against 24.1% in FY22, and in Jul–Sep 2026 its revenue rose 20.5% while its profit fell 9.9%. Its quarterly revenue is uneven, ₹1,669 Cr in Jan–Mar 2026 against ₹893 Cr in Apr–Jun 2026, so one quarter says little on its own.</p><h3>Losses, gains and changes in the group</h3><p>The smaller companies swing the group's profit. GTL's net profit of ₹609 Cr in Jan–Mar 2026, ₹322 Cr in Apr–Jun and ₹199 Cr in Jul–Sep far exceeded its revenue of about ₹60 Cr a quarter; FinLit's data does not say why. STL Networks has lost money in each of the five quarters. The group itself changed: Sigma Advanced Systems, the one company FinLit's report of 11 Dec 2026 covered, worth ₹18,822 Cr then, is no longer placed here by FinLit's classification table, and three of the nine companies' statements were not stored when the fact file was built.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 405
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "TRAI regulates telecom services and published its subscription data on 1 Dec 2026 and its performance indicators for Jul–Sep 2026 the same day; the sector paid ₹7,177 Cr of licence fees in Jul–Sep 2026.",
+   "body_html": "<p>Telecom services in India are regulated by the Telecom Regulatory Authority of India (TRAI), whose pages cover tariffs, interconnection, quality of service, licensing and consumer protection, and which publishes the market's figures. Its information note of 1 Dec 2026 says its subscription figures are based on the data the telecom service providers give it.</p><p><b>Licence fees and revenue.</b> The sector paid licence fees of ₹7,177 Cr in Jul–Sep 2026, against ₹7,103 Cr in Apr–Jun 2026, TRAI's performance indicator report shows. Gross revenue, applicable gross revenue and adjusted gross revenue (₹1,12,504 Cr, ₹1,02,751 Cr and ₹89,694 Cr in the quarter) are reported beside them.</p><p><b>Levies.</b> Licence fees are the one levy on the sector that TRAI's figures give: ₹7,177 Cr in Jul–Sep 2026, 8.94% more than a year earlier. GST and other duties on these services are not in FinLit's sources for this report.</p><p><b>Number portability and consumers.</b> In October 2026, 16.43 million subscribers asked to move their mobile number to another operator (TRAI), one measure of how freely customers switch.</p><p><b>Quality of service.</b> TRAI's press releases of December 2026 include its drive tests of mobile network quality in Uttar Pradesh and Rajasthan (10 and 15 Dec 2026) and its first Digital Connectivity Rating certificates for two properties (14 Dec 2026), its press release list shows.</p><p><b>What applies to these companies.</b> Which licences or TRAI rules apply to each of the nine companies is not in the sources this report may use, so none is attributed to a company. Taxes on telecom services and any central scheme for these companies are not in FinLit's sources for this report either.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules and releases that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th><th>Source</th></tr></thead><tbody><tr><td>Telecom subscription data, October 2026</td><td>1 Dec 2026</td><td>The whole telecom market</td><td><a class=\"kd-lk2\" href=\"https://trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf\">TRAI, 1 Dec 2026</a></td></tr><tr><td>Performance indicator report, Jul–Sep 2026: revenue, licence fees, ARPU</td><td>1 Dec 2026</td><td>Licensed telecom service providers</td><td><a class=\"kd-lk2\" href=\"https://www.trai.gov.in/sites/default/files/2026-12/PR_No168of2026.pdf\">TRAI, 1 Dec 2026</a></td></tr><tr><td>Licence fee of ₹7,177 Cr paid in the quarter</td><td>Jul–Sep 2026</td><td>Licensed telecom service providers</td><td><a class=\"kd-lk2\" href=\"https://www.trai.gov.in/sites/default/files/2026-12/PR_No168of2026.pdf\">TRAI, 1 Dec 2026</a></td></tr><tr><td>Digital Connectivity Rating certificates</td><td>14 Dec 2026</td><td>Property owners and network providers</td><td><a class=\"kd-lk2\" href=\"https://www.trai.gov.in/notifications/press-release\">TRAI press releases</a></td></tr><tr><td>Union Budget 2027-28</td><td>1 Feb 2027</td><td>Taxes and spending</td><td>Ministry of Finance</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 268
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E of the 2 companies worth ₹100 Cr or more with four quarters of results and a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.0</span>× and their median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">2.6</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); RailTel trades at <span class=\"lv\" data-lv=\"c:RAILTEL:pe_ttm:1\">22.4</span>× and Route Mobile at <span class=\"lv\" data-lv=\"c:ROUTE:pe_ttm:1\">7.5</span>×.",
+   "body_html": "<p>P/E is the market value over the last four quarters' profit attributable to shareholders; P/B is the market value over the shareholders' funds in the books. Only three companies are worth ₹100 Cr or more, and two of them have four quarters of results and a profit, so the medians rest on very few companies.</p><p><b>Medians.</b> Across those 2, RailTel and Route Mobile, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.0</span>× on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Across the three worth ₹100 Cr or more the median P/B is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.6</span>× and the median dividend yield <span class=\"lv\" data-lv=\"a:median_dividend_yield:2\">1.40</span>%.</p><p><b>The leaders against their returns.</b> <a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a> trades at <span class=\"lv\" data-lv=\"c:RAILTEL:pe_ttm:1\">22.4</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:RAILTEL:pb:2\">3.21</span>× book, with an ROE of 14.4%, and its revenue grew 20.5% in Jul–Sep 2026 while its profit fell 9.9%. <a class=\"kd-lk2\" href=\"/stocks/ROUTE\">Route Mobile</a> trades at <span class=\"lv\" data-lv=\"c:ROUTE:pe_ttm:1\">7.5</span>× and <span class=\"lv\" data-lv=\"c:ROUTE:pb:2\">0.91</span>× book, with an ROE of 12.0% and a dividend yield of <span class=\"lv\" data-lv=\"c:ROUTE:dividend_yield:2\">3.12</span>%. <a class=\"kd-lk2\" href=\"/stocks/STLNETWORK\">STL Networks</a>, with a loss over the four quarters, has no P/E and trades at <span class=\"lv\" data-lv=\"c:STLNETWORK:pb:2\">2.62</span>× book.</p><p><b>Prices over the year.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−27.5</span>%. STL Networks rose <span class=\"lv\" data-lv=\"c:STLNETWORK:return_1y:1s\">+89.2</span>%; RailTel fell <span class=\"lv\" data-lv=\"c:RAILTEL:return_1y:1s\">−27.5</span>% and Route Mobile <span class=\"lv\" data-lv=\"c:ROUTE:return_1y:1s\">−42.3</span>%.</p><p><b>Ownership and flows.</b> FinLit's shareholding figures for this sub-industry did not answer when the fact file was built, and FinLit's report of 11 Dec 2026 gave holdings only for Sigma Advanced Systems, which is no longer in the group, so who owns these companies is not given here.</p><p><b>Against history.</b> FinLit holds no history of the group's P/E for this report, so the multiples are compared with each company's returns, not with past years. FinLit describes these multiples and makes no judgement on them.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">Below 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RAILTEL:pe_ttm:1\">22.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RAILTEL:pb:2\">3.21</span>×</td><td class=\"kd-r\">14.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RAILTEL:dividend_yield:2\">1.38</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RAILTEL:return_1y:1s\">−27.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RAILTEL:ret_3m:1s\">−10.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:RAILTEL:pct_from_high:1\">39.4</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ROUTE\">Route Mobile</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ROUTE:pe_ttm:1\">7.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ROUTE:pb:2\">0.91</span>×</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ROUTE:dividend_yield:2\">3.12</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ROUTE:return_1y:1s\">−42.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ROUTE:ret_3m:1s\">−9.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ROUTE:pct_from_high:1\">46.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/STLNETWORK\">STL Networks</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STLNETWORK:pb:2\">2.62</span>×</td><td class=\"kd-r\">−12.1%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STLNETWORK:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STLNETWORK:return_1y:1s\">+89.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STLNETWORK:ret_3m:1s\">−1.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:STLNETWORK:pct_from_high:1\">23.9</span>%</td></tr><tr><td><b>Median, 3 worth ₹100 Cr or more</b></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.0</span>× (2)</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pb:1\">2.6</span>×</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_dividend_yield:2\">1.40</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−27.5</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 306
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "One company's weight, thinning margins, continuing losses, uneven quarters and thin data are the main risks; RailTel is 60.4% of the value (prices of 21 Dec 2026) and STL Networks lost money in all five quarters.",
+   "body_html": "<h3>One company's weight</h3><p><a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a> is <span class=\"lv\" data-lv=\"c:RAILTEL:share_of_value_pct:1\">60.4</span>% of the sub-industry's value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, so any figure weighted by value is mostly its figure, and its results are ₹1,146 Cr of the five companies' ₹2,667 Cr of Jul–Sep 2026 revenue. A change at RailTel moves the group: its profit fell 9.9% in the quarter, and its uneven quarters, ₹1,669 Cr in Jan–Mar 2026 against ₹893 Cr in Apr–Jun, carry straight into the sums.</p><h3>Thinning margins</h3><p>Revenue is growing faster than profit at the two large companies. RailTel's yearly operating margin fell from 24.1% in FY22 to 14.9% in FY26, and Route Mobile's quarterly margin fell from 12.1% in Jul–Sep 2025 to 9.8% in Jul–Sep 2026. Wholesale prices rose 12.29% in October 2026. FinLit's data does not split their costs, so which cost is rising is not known.</p><h3>Continuing losses and debt</h3><p>STL Networks lost money in each of the five quarters and in FY25 and FY26 (₹32 Cr and ₹99 Cr), with an ROE of −12.1% and debt of 0.98 times its equity. Steelman Telecom owes 2.44 times its equity. Uniinfo Telecom Services lost money in three of the five quarters. The companies with debt and losses together are the most exposed if their business slows.</p><h3>Profit that is not explained</h3><p>GTL's net profit far exceeded its revenue in three of the five quarters (₹609 Cr on ₹58 Cr of revenue in Jan–Mar 2026), and its last four quarters' profit of ₹1,127.6 Cr puts its P/E at <span class=\"lv\" data-lv=\"c:GTL:pe_ttm:1\">0.1</span>×. FinLit's data does not say where that profit came from, so it is given as reported. It also lifts the five companies' combined profit: ₹199 Cr of their ₹330 Cr in Jul–Sep 2026 was GTL's.</p><h3>Thin and changing data</h3><p>Only five of the nine companies have five quarters of results in FinLit's data, three were not stored, and FinLit's classification moved Sigma Advanced Systems out of the group after 11 Dec 2026. The P/E median rests on two companies. ESG figures from the companies' BRSR reports are not in FinLit's data, so their energy use and emissions are not given.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 353
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Oct–Dec 2026 results, due by 14 Feb 2027, TRAI's subscription data for November 2026 and the Union Budget on 1 Feb 2027 are the next readings; RailTel's margin, 15.4% in Jul–Sep 2026, is the figure to compare.",
+   "body_html": "<p>Three sets of numbers will show where the group is heading. The first is the Oct–Dec 2026 results, due by 14 Feb 2027: RailTel's margin (15.4% in Jul–Sep 2026), Route Mobile's (9.8%) and whether STL Networks' losses narrow. The second is TRAI's monthly subscription data, the next for November 2026, and its quarterly performance indicators for Oct–Dec 2026, which give the market's revenue and subscribers. The third is the Union Budget on 1 Feb 2027. FinLit does not yet hold the exchanges' insider-trading disclosures, so promoter buying and selling is not tracked here. None of this is a forecast.</p><p>Two things inside the group need watching too. GTL's profit, ₹199 Cr in Jul–Sep 2026 on revenue of ₹60 Cr, is not explained in FinLit's data, so its next quarters show whether it repeats. And the group's membership can change: FinLit's classification moved Sigma Advanced Systems out after 11 Dec 2026, and three companies' statements wait to be stored.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>RailTel's and Route Mobile's margins; STL Networks' losses; GTL's profit</td><td>By 14 Feb 2027</td></tr><tr><td>TRAI subscription data, November 2026</td><td>Broadband (1,114.01 million in October) and M2M connections</td><td>Monthly, about a month after</td></tr><tr><td>TRAI performance indicators, Oct–Dec 2026</td><td>The sector's gross revenue (₹1,12,504 Cr in Jul–Sep 2026)</td><td>Quarterly</td></tr><tr><td>Union Budget 2027-28</td><td>Taxes and public spending</td><td>1 Feb 2027</td></tr><tr><td>Stored results for Accord Synergy, Vivo and Nettlinx</td><td>Brings the three into the sums</td><td>When FinLit's refill of stored statements is done</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 158
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">RailTel Corporation of India</a> (₹7,600 Cr) leads, followed by Route Mobile and STL Networks (prices of 21 Dec 2026); all nine listed companies have a snapshot, and no unlisted one has published figures.",
+   "body_html": "<p>All nine listed companies, by value. The sources this report may use do not describe what each company sells, so each snapshot gives its figures. Each ends with a link to its company report. Market values are of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results are FinLit's for Jul–Sep 2026 where it holds five quarters, and net profit is attributable to shareholders. No company of the sub-industry is worth ₹10,000 Cr or more, and every company has a snapshot, so there is no table of the next largest.</p><h3>RailTel Corporation of India</h3><p>FinLit's classification table places RailTel Corporation of India in Other Telecom Services. Worth ₹<span class=\"lv\" data-lv=\"c:RAILTEL:market_cap:0g\">7,600</span> Cr (<span class=\"lv\" data-lv=\"c:RAILTEL:share_of_value_pct:1\">60.4</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹1,146 Cr (+20.5%), operating margin 15.4%, net profit ₹69 Cr. P/E <span class=\"lv\" data-lv=\"c:RAILTEL:pe_ttm:1\">22.4</span>×, P/B <span class=\"lv\" data-lv=\"c:RAILTEL:pb:2\">3.21</span>×, ROE 14.3%, ROCE 17.6%, debt 0.00× equity, 1 year <span class=\"lv\" data-lv=\"c:RAILTEL:return_1y:1s\">−27.5</span>%. Its yearly revenue grew from ₹1,522 Cr in FY22 to ₹4,277 Cr in FY26 and its net profit from ₹208 Cr to ₹346 Cr, while its operating margin fell from 24.1% to 14.9%. It pays a dividend yield of <span class=\"lv\" data-lv=\"c:RAILTEL:dividend_yield:2\">1.38</span>% and carries no debt. <a class=\"kd-lk2\" href=\"/stocks/RAILTEL\">Open the company report</a></p><h3>Route Mobile</h3><p>FinLit's classification table places Route Mobile in Other Telecom Services. Worth ₹<span class=\"lv\" data-lv=\"c:ROUTE:market_cap:0g\">2,625</span> Cr (<span class=\"lv\" data-lv=\"c:ROUTE:share_of_value_pct:1\">20.9</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹1,180 Cr (+5.4%), operating margin 9.8%, net profit ₹80 Cr. P/E <span class=\"lv\" data-lv=\"c:ROUTE:pe_ttm:1\">7.5</span>×, P/B <span class=\"lv\" data-lv=\"c:ROUTE:pb:2\">0.91</span>×, ROE 12.0%, ROCE 15.5%, debt 0.00× equity, 1 year <span class=\"lv\" data-lv=\"c:ROUTE:return_1y:1s\">−42.3</span>%. Its net profit turned from a loss of ₹21 Cr in Jul–Sep 2025 to ₹80 Cr; its yearly revenue grew from ₹2,002 Cr in FY22 to ₹4,408 Cr in FY26, and its yearly operating margin stayed between 10.9% and 12.7%. It pays a dividend yield of <span class=\"lv\" data-lv=\"c:ROUTE:dividend_yield:2\">3.12</span>%. <a class=\"kd-lk2\" href=\"/stocks/ROUTE\">Open the company report</a></p><h3>STL Networks</h3><p>FinLit's classification table places STL Networks in Other Telecom Services. Worth ₹<span class=\"lv\" data-lv=\"c:STLNETWORK:market_cap:0g\">2,102</span> Cr (<span class=\"lv\" data-lv=\"c:STLNETWORK:share_of_value_pct:1\">16.7</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹270 Cr (+17.0%), operating margin 4.4%, net profit ₹−16 Cr. P/B <span class=\"lv\" data-lv=\"c:STLNETWORK:pb:2\">2.62</span>×, ROE −12.1%, ROCE 2.1%, debt 0.98× equity, 1 year <span class=\"lv\" data-lv=\"c:STLNETWORK:return_1y:1s\">+89.2</span>%. It lost money in each of FinLit's five quarters and in FY25 and FY26 (₹32 Cr and ₹99 Cr); its revenue was ₹959 Cr in FY26. Its price rose over the year, and it is <span class=\"lv\" data-lv=\"c:STLNETWORK:pct_from_high:1\">23.9</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/STLNETWORK\">Open the company report</a></p><h3>GTL</h3><p>FinLit's classification table places GTL in Other Telecom Services. Worth ₹<span class=\"lv\" data-lv=\"c:GTL:market_cap:0\">98</span> Cr (<span class=\"lv\" data-lv=\"c:GTL:share_of_value_pct:1\">0.8</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹60 Cr (+9.0%), operating margin 19.4%, net profit ₹199 Cr. ROCE −24.8%, 1 year <span class=\"lv\" data-lv=\"c:GTL:return_1y:1s\">−21.8</span>%. Its net profit, ₹199 Cr in the quarter and ₹583 Cr in FY26, far exceeds its revenue of ₹224 Cr in FY26; FinLit's data does not say why. Its P/E on FinLit's basis is <span class=\"lv\" data-lv=\"c:GTL:pe_ttm:1\">0.1</span>×, and it is worth under ₹100 Cr, so it is outside every median. <a class=\"kd-lk2\" href=\"/stocks/GTL\">Open the company report</a></p><h3>Steelman Telecom</h3><p>FinLit's classification table places Steelman Telecom in Other Telecom Services. Worth ₹<span class=\"lv\" data-lv=\"c:543622:market_cap:0\">58</span> Cr (<span class=\"lv\" data-lv=\"c:543622:share_of_value_pct:1\">0.5</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. P/B <span class=\"lv\" data-lv=\"c:543622:pb:2\">1.66</span>×, ROE 5.1%, ROCE 15.8%, debt 2.44× equity, 1 year <span class=\"lv\" data-lv=\"c:543622:return_1y:1s\">−43.4</span>%. FinLit holds no quarterly results for it for this report. Its debt of 2.44 times equity is the highest in the group, its trailing operating margin is 5.7% and its five-year sales growth 19.5% a year; it pays no dividend, and it is worth under ₹100 Cr, so it is outside every median. <a class=\"kd-lk2\" href=\"/stocks/543622\">Open the company report</a></p><h3>Accord Synergy</h3><p>FinLit's classification table places Accord Synergy in Other Telecom Services. Worth ₹<span class=\"lv\" data-lv=\"c:ACCORD:market_cap:0\">36</span> Cr (<span class=\"lv\" data-lv=\"c:ACCORD:share_of_value_pct:1\">0.3</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. P/B <span class=\"lv\" data-lv=\"c:ACCORD:pb:2\">2.78</span>×, ROE 2.7%, ROCE 3.0%, debt 0.05× equity, 1 year <span class=\"lv\" data-lv=\"c:ACCORD:return_1y:1s\">+248.2</span>%. Its results were not stored when this report was built, so it has no quarter here and is in no sum. Its trailing operating margin is 1.4% and its five-year sales growth 21.7% a year; its profit growth over five years is 64.3% a year in FinLit's trailing figures. <a class=\"kd-lk2\" href=\"/stocks/ACCORD\">Open the company report</a></p><h3>Vivo Collaboration Solutions</h3><p>FinLit's classification table places Vivo Collaboration Solutions in Other Telecom Services. Worth ₹<span class=\"lv\" data-lv=\"c:VIVO:market_cap:0\">29</span> Cr (<span class=\"lv\" data-lv=\"c:VIVO:share_of_value_pct:1\">0.2</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. P/B <span class=\"lv\" data-lv=\"c:VIVO:pb:2\">2.83</span>×, ROE 11.7%, ROCE 11.8%, debt 0.00× equity, 1 year <span class=\"lv\" data-lv=\"c:VIVO:return_1y:1s\">+85.0</span>%. Its results were not stored when this report was built, so it has no quarter here and is in no sum. Its trailing operating margin is 14.8% and its five-year sales growth 25.0% a year; it has no debt and pays no dividend. <a class=\"kd-lk2\" href=\"/stocks/VIVO\">Open the company report</a></p><h3>Nettlinx</h3><p>FinLit's classification table places Nettlinx in Other Telecom Services. Worth ₹<span class=\"lv\" data-lv=\"c:511658:market_cap:0\">24</span> Cr (<span class=\"lv\" data-lv=\"c:511658:share_of_value_pct:1\">0.2</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. P/B <span class=\"lv\" data-lv=\"c:511658:pb:2\">0.41</span>×, ROE 1.9%, ROCE 3.5%, debt 0.12× equity, 1 year <span class=\"lv\" data-lv=\"c:511658:return_1y:1s\">−47.5</span>%. Its results were not stored when this report was built, so it has no quarter here and is in no sum. Its trailing operating margin is 10.7%, and its five-year sales growth is −9.9% a year, while its profit growth over five years is 40.6% a year in FinLit's trailing figures. <a class=\"kd-lk2\" href=\"/stocks/511658\">Open the company report</a></p><h3>Uniinfo Telecom Services</h3><p>FinLit's classification table places Uniinfo Telecom Services in Other Telecom Services. Worth ₹<span class=\"lv\" data-lv=\"c:UNIINFO:market_cap:0\">12</span> Cr (<span class=\"lv\" data-lv=\"c:UNIINFO:share_of_value_pct:1\">0.1</span>% of the sub-industry) on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Jul–Sep 2026: revenue ₹11 Cr (−8.7%), operating margin −4.0%, net profit ₹−1 Cr. P/B <span class=\"lv\" data-lv=\"c:UNIINFO:pb:2\">0.39</span>×, ROE −6.4%, ROCE −5.0%, debt 0.13× equity, 1 year <span class=\"lv\" data-lv=\"c:UNIINFO:return_1y:1s\">−26.8</span>%. Its yearly revenue was ₹44 Cr in FY26 against ₹42 Cr in FY22, and it lost money in FY25 and FY26 (₹1 Cr each); its quarterly revenue moved between ₹8 Cr and ₹12 Cr over five quarters. <a class=\"kd-lk2\" href=\"/stocks/UNIINFO\">Open the company report</a></p><p><b>Unlisted companies.</b> No unlisted company placed in Other Telecom Services has published figures in the sources this report may use, so there is no unlisted snapshot; the method names the sources looked at.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1006
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "RailTel is the largest at ₹7,600 Cr (prices of 21 Dec 2026); eight common questions on what the group holds, its results, margins, debt, valuation and the telecom market around it.",
+   "body_html": "<details><summary>Which companies are in Other Telecom Services?</summary><p>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies here: RailTel Corporation of India, Route Mobile, STL Networks, GTL, Steelman Telecom, Accord Synergy, Vivo Collaboration Solutions, Nettlinx and Uniinfo Telecom Services, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,584</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). RailTel is <span class=\"lv\" data-lv=\"c:RAILTEL:share_of_value_pct:1\">60.4</span>% of that value.</p></details><details><summary>Why is Sigma Advanced Systems no longer here?</summary><p>FinLit's report of 11 Dec 2026 covered Sigma Advanced Systems, formerly Megasoft, which now makes aerospace and defence electronics. FinLit's classification table of 21 Dec 2026 no longer places it in Other Telecom Services, so it is in no figure of this report.</p></details><details><summary>How did the group do in Jul–Sep 2026?</summary><p>The five companies with five quarters of results grew revenue 12.6% to ₹2,667 Cr and earned ₹330 Cr of net profit, against a loss of ₹4 Cr a year earlier; RailTel's revenue rose 20.5% but its profit fell 9.9%.</p></details><details><summary>Which company dominates the group?</summary><p>RailTel, worth ₹<span class=\"lv\" data-lv=\"c:RAILTEL:market_cap:0g\">7,600</span> Cr (<span class=\"lv\" data-lv=\"c:RAILTEL:share_of_value_pct:1\">60.4</span>% of the value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). By FY26 revenue Route Mobile (₹4,408 Cr) and RailTel (₹4,277 Cr) are close.</p></details><details><summary>How much debt do these companies carry?</summary><p>RailTel and Route Mobile have none in FinLit's figures. STL Networks owes 0.98 times its equity and Steelman Telecom 2.44 times, the most.</p></details><details><summary>How big is India's telecom market?</summary><p>1,374.69 million telephone subscribers and 1,114.01 million broadband subscribers at the end of October 2026, and gross revenue of ₹1,12,504 Cr in Jul–Sep 2026, up 12.70% on a year earlier (TRAI).</p></details><details><summary>What P/E do these stocks trade at?</summary><p>The median P/E of the 2 companies worth ₹100 Cr or more with four quarters of results and a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">15.0</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); RailTel trades at <span class=\"lv\" data-lv=\"c:RAILTEL:pe_ttm:1\">22.4</span>× and Route Mobile at <span class=\"lv\" data-lv=\"c:ROUTE:pe_ttm:1\">7.5</span>×.</p></details><details><summary>Why does GTL show a P/E of <span class=\"lv\" data-lv=\"c:GTL:pe_ttm:1\">0.1</span>×?</summary><p>Its last four quarters' profit of ₹1,127.6 Cr is many times its value of under ₹100 Cr. FinLit's data does not say where that profit came from, so it is given as reported, and GTL is outside the medians.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 345
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "10 terms, from AGR and ARPU to M2M, VSAT, ROCE and price to book, explained in plain English.",
+   "body_html": "<dl><dt>Gross revenue (GR)</dt><dd>A telecom company's total revenue, as TRAI counts it.</dd><dt>Adjusted gross revenue (AGR)</dt><dd>A measure of telecom revenue TRAI reports below gross and applicable gross revenue.</dd><dt>Average revenue per user (ARPU)</dt><dd>Revenue per subscriber a month.</dd><dt>Machine-to-machine (M2M)</dt><dd>Mobile connections in machines, such as meters and vehicles, rather than phones.</dd><dt>Very small aperture terminal (VSAT)</dt><dd>A small satellite dish that links a business site to a network.</dd><dt>Tele-density</dt><dd>Telephone connections per 100 people.</dd><dt>Mobile number portability (MNP)</dt><dd>Moving a mobile number from one operator to another.</dd><dt>Operating margin</dt><dd>Operating profit (revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Return on capital employed (ROCE)</dt><dd>Operating profit before interest as a share of all the capital a company uses, debt included.</dd><dt>Price to book (P/B)</dt><dd>The market value over the shareholders' funds in the balance sheet.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 145
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">9</span> listed companies, results to Jul–Sep 2026; the telecom market's figures are TRAI's of 1 Dec 2026; inflation and output from MoSPI and the Office of the Economic Adviser.",
+   "body_html": "<p><b>What the figures cover.</b> This report covers the 9 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Other Telecom Services, in FinLit's data of 21 Dec 2026: RailTel Corporation of India, Route Mobile, STL Networks, GTL, Steelman Telecom, Accord Synergy, Vivo Collaboration Solutions, Nettlinx and Uniinfo Telecom Services. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 3 companies worth ₹100 Cr or more (RailTel, Route Mobile and STL Networks), each median over those with the figure (P/E: the 2 with four quarters of results and a profit). ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. No company sits inside another's results in FinLit's list and none has stopped trading, so nothing is counted twice or dropped.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. No company here is a bank, whose revenue would be its interest earned. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date. GTL's P/E of <span class=\"lv\" data-lv=\"c:GTL:pe_ttm:1\">0.1</span>× is on the same basis; it is worth under ₹100 Cr and outside the medians.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the combined sums add the own lines of the 5 companies with those quarters. Three companies' statements were not stored when the fact file was built: Accord Synergy, Vivo Collaboration Solutions and Nettlinx, none of them worth ₹100 Cr or more; their results are not stored, and they are kept out of every results sum and the P/E median until FinLit's refill of stored statements folds them back in. Steelman Telecom has no quarters in FinLit's data. Yearly figures are FY22 to FY26 where FinLit holds them. A quarter label names the quarter's last month. FinLit's report of 11 Dec 2026 covered Sigma Advanced Systems alone, a company FinLit's classification no longer places here, so its figures are not used except where this report says so. Inflation and output figures are from that analyst-written report, which cites MoSPI and the Office of the Economic Adviser.</p><p><b>Official and unlisted figures.</b> The telecom market's figures are TRAI's own: its Press Release No. 166/2026 on subscription data at the end of October 2026 (pages 1, 2 and 11) and No. 168/2026 on its performance indicators for Jul–Sep 2026 (pages 2 to 5 and 12), both dated 1 Dec 2026 and read on 22 Dec 2026 at 00:36 and 00:38 IST, and its press release list, read the same night. They describe the whole market, not this group's share of it. No unlisted company of this sub-industry has published figures in the sources this report may use, so none is profiled: ICRA's published rationales were searched on 21 Dec 2026 and gave none, and TRAI's tables name only the large operators of other sub-industries. No unlisted company is in any figure here.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://trai.gov.in/sites/default/files/2026-12/PR_No166of2026.pdf\">TRAI</a>: Press Release No. 166/2026, telecom subscription data at the end of October 2026 (1 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.trai.gov.in/sites/default/files/2026-12/PR_No168of2026.pdf\">TRAI</a>: Press Release No. 168/2026, Indian Telecom Services Performance Indicators, Jul–Sep 2026 (1 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.trai.gov.in/notifications/press-release\">TRAI</a>: press release list (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: index of industrial production and consumer prices, October 2026 (released Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: wholesale price index, October 2026 (released 14 Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: the companies' results for Jul–Sep 2026 (filed Oct–Nov 2026)</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 9 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Named mid-size companies</b>: The sub-industry has only 9 listed companies in FinLit's data of 21 Dec 2026, and every one has its own snapshot, so there are no companies beyond the top 15 to name</li><li><b>Exports and imports</b>: FinLit holds no official trade series for these services, and the companies' statements in its sources give no export figure</li><li><b>Capacity and its use</b>: FinLit holds no network capacity or utilisation figure for these companies from their filings or official data</li><li><b>Raw materials and input costs</b>: FinLit's results data does not split the companies' operating costs, and no official price series for their inputs is in its sources</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split power, staff and other costs out of the companies' operating costs</li><li><b>Working capital and cash conversion</b>: FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured</li><li><b>Capital spending</b>: FinLit does not yet hold the companies' cash-flow statements or their network spending from filings</li><li><b>Deals, mergers, demergers and IPOs</b>: FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it</li><li><b>Management's own words</b>: FinLit holds no dated statement from these nine companies for this report; their transcripts and presentations are not yet read (plan A2)</li><li><b>Ownership</b>: FinLit's shareholding figures for this sub-industry did not answer when the fact file was built (21 Dec 2026), and its report of 11 Dec 2026 gave holdings only for a company no longer in the group</li><li><b>Fund flows</b>: FinLit holds no foreign or domestic institutional flows into this sub-industry for this report; its shareholding figures did not answer when the fact file was built</li><li><b>Unlisted and foreign-owned players</b>: No unlisted company placed in Other Telecom Services has published figures in the sources this report may use: ICRA's published rationales were searched on 21 Dec 2026 and gave none for a company of this sub-industry, and TRAI's tables name only the large operators of other sub-industries</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Government schemes</b>: FinLit's sources for this report name no central government scheme for these companies</li><li><b>The world</b>: FinLit holds no figures for foreign peers of these companies, and the companies' statements in its sources give no figure for overseas business</li><li><b>Currency and interest rates</b>: FinLit does not yet hold RBI and FBIL series on the rupee and interest rates for this report, nor the companies' foreign-currency exposure from filings</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year</li><li><b>Industry KPI table per company</b>: The Industry KPI registry does not cover Other Telecom Services yet, so no per-company table of subscribers, ARPU or data use for five quarters can be shown; the fact file's kpis hold no list for this industry</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1323
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Other Telecom Services is NSE's catch-all for telecom service companies"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest hold"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "value is a small part of the telecom"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Access services, the mobile and fixed-line operators, contributed 84.87% of adjusted gross revenue"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹1,146 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together the five reported revenue of ₹2,667 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue rose at four of the five on a year earlier"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "the highest of the five"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "combines the largest value with an ROE of 14.4%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so its share of their combined revenue rose"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Steelman Telecom's ROCE is 15.8%"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "RailTel's margin stayed between 13.9% and 16.2%"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "RailTel's operating margin fell from 24.1% in FY22"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "when it dipped from ₹4,576 Cr to ₹4,408 Cr"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Route Mobile held its yearly margin between 10.9% and 12.7% for five years"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "the sector paid ₹7,177 Cr of licence fees in Jul–Sep 2026"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Steelman Telecom 2.44 times"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "1,374.69 million telephone subscribers at the end of October 2026"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "More of the network serves machines and businesses"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "The sector paid licence fees of ₹7,177 Cr in Jul–Sep 2026"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "the median P/E is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more rose"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "STL Networks lost money in each of the five quarters"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "earned 84.87% of the telecom sector's adjusted gross revenue"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "count licensed operators only"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "TRAI splits the 1,114.01 million broadband subscribers"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "The telecom service sector's gross revenue was ₹1,12,504 Cr in Jul–Sep 2026"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "TRAI gives the wireless ARPU"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Licence fees are the one levy on the sector"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 9 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 9 listed companies in FinLit's data of 21 Dec 2026, and every one has its own snapshot, so there are no companies beyond the top 15 to name"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit holds no official trade series for these services, and the companies' statements in its sources give no export figure"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "FinLit holds no network capacity or utilisation figure for these companies from their filings or official data"
+  },
+  "inputs": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split the companies' operating costs, and no official price series for their inputs is in its sources"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split power, staff and other costs out of the companies' operating costs"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' cash-flow statements or their network spending from filings"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it"
+  },
+  "mgmt_words": {
+   "status": "no_data",
+   "reason": "FinLit holds no dated statement from these nine companies for this report; their transcripts and presentations are not yet read (plan A2)"
+  },
+  "ownership": {
+   "status": "no_data",
+   "reason": "FinLit's shareholding figures for this sub-industry did not answer when the fact file was built (21 Dec 2026), and its report of 11 Dec 2026 gave holdings only for a company no longer in the group"
+  },
+  "flows": {
+   "status": "no_data",
+   "reason": "FinLit holds no foreign or domestic institutional flows into this sub-industry for this report; its shareholding figures did not answer when the fact file was built"
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "No unlisted company placed in Other Telecom Services has published figures in the sources this report may use: ICRA's published rationales were searched on 21 Dec 2026 and gave none for a company of this sub-industry, and TRAI's tables name only the large operators of other sub-industries"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report name no central government scheme for these companies"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit holds no figures for foreign peers of these companies, and the companies' statements in its sources give no figure for overseas business"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series on the rupee and interest rates for this report, nor the companies' foreign-currency exposure from filings"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Other Telecom Services yet, so no per-company table of subscribers, ARPU or data use for five quarters can be shown; the fact file's kpis hold no list for this industry"
+  }
+ },
+ "standard": 2
+}

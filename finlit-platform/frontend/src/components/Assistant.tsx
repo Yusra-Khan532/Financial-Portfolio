@@ -7,6 +7,7 @@ import { SECOND } from "../lib/questionBank";
 import { answerCompany, generalAnswer, matchQuestion, searchListed, type Match } from "../lib/askAnswers";
 import { apiGet, type SearchIndex } from "../lib/api";
 import type { Quotes } from "../lib/globalSearch";
+import { askCard, cardsLeftLine, useCardsOpen } from "../lib/askAi";   // task #827 (FinLit AI E1): answer cards for visitors and the Free plan
 import { AnswerWords } from "./ReaderWords";
 import { AskRefused, DEPTHS, EMPTY_ANSWER, aboutPinned, askAi, canRetry, fallbackLabel, disclaimerFor, isDepth, type AnswerDepth, pagesFor, safeFigures, safePages, safeRelation, safeSince, safeSubject, useAskQuota, type AskRelationTag, type AskSinceData, type AskSubject, type AskTurn } from "../lib/askAi";
 import { AskSince } from "./AskSince";   // task #349 PR 3: "since you last asked"
@@ -70,7 +71,7 @@ import { dateFormat } from "../lib/format";
 export { OPEN_AI };
 /** `ai`: a written answer from FinLit AI (task #211): what it is reading while the words have not come yet, the disclaimer once done, a refusal, or the note
  *  that written answers are part of Silver and Gold (Basic and visitors keep the listed questions: founder, 17 Nov 2026). */
-type Msg = { role: "user" | "assistant"; content: string; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
+type Msg = { role: "user" | "assistant"; content: string; /** task #827: the plain "cards left" line under an answer card (not an answer itself) */ cardsLeft?: boolean; /** task #565: the "not saved on this device" note of a History click, never kept as an answer */ notKept?: boolean; link?: { to: string; label: string }; actions?: { to: string; label: string }[]; suggest?: Q[]; ai?: { status?: string; disclaimer?: string; /** Global Desk Part 20: D5's fixed label on a written answer that read the desk */ label?: string; error?: boolean; plans?: boolean; retry?: string; engine?: AiEngine; /** task #613: the level it was written at */ level?: string;
     /** task #628: the answer was withdrawn as advice (no "Go deeper") */ refusal?: boolean;
     /** task #621 (pack 07): the fixed reply to an advice question, its note and "not counted" line */ fixedNote?: string; fixed?: string };
   /** task #349 PR 3: "since you last asked" for this answer, and the question it answers (re-sent with `fresh` by "Full answer") */
@@ -277,6 +278,9 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const aiPaid = !!user && writtenAnswersInPlan(planKey, seesAll) && qd?.enabled !== false;
   const aiReady = (aiOn && !!user && (quota.data?.left ?? 0) > 0) || (aiPaid && !(qd && qd.left !== undefined && qd.left <= 0));   // questions left (or not yet known)
   const aiSend = aiReady || aiPaid;                                     // a typed question not listed goes to the server
+  // task #827 (FinLit AI E1): with the Console switch on, a visitor's or Free member's own question gets an answer card (no model) before the listed
+  // questions are offered; written answers stay on the paid plans
+  const openCards = useCardsOpen(open && !aiSend) && !aiSend;
   const remembered = memoryApplies(!!user, plan);                       // task #349 PR 2: the server keeps a Silver or Gold member's questions
   // task #268: the company card of the side panel (the reference's): its price and day change, and its name from the site's search index
   const [coRow, setCoRow] = useState<[number, number | null] | null>(null);    // price and day change, read again each minute while the window is open
@@ -404,6 +408,32 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     void written(q, before);
   };
   /** Task #613: "Go deeper" under an answer: the same question again as a new exchange, at the Detailed level, with the answer so far as context. */
+  /** Task #827 (FinLit AI E1): a visitor's or Free member's question answered by an answer card (POST /api/ask/card). True when the reply is shown
+   *  (a card, or the server's own note with the closest Learn sections and the listed questions closest to it); false when the cards are not open
+   *  or could not be reached, so the listed questions answer as before. */
+  async function cardAnswer(q: string): Promise<boolean> {
+    setBusy(true);
+    try {
+      const a = await askCard(q, company);
+      const left = cardsLeftLine(a);
+      if (a.card) {
+        const c = a.card;
+        setMsgs((m) => [...m, { role: "assistant", content: c.text, ai: { disclaimer: c.disclaimer, label: c.label.slice(0, 60) }, ...(safePages(c.pages).length ? { actions: safePages(c.pages) } : {}) },
+          ...(left ? [{ role: "assistant" as const, content: left, cardsLeft: true }] : [])]);
+        return true;
+      }
+      const close = searchListed(q, company, 6, true);
+      const pages = safePages(a.pages);
+      setMsgs((m) => [...m, { role: "assistant", content: [a.note || "", left].filter(Boolean).join(" ") + (close.length ? " These listed questions are closest to yours:" : ""),
+        suggest: close, ...(pages.length ? { actions: pages } : {}), ai: { plans: true } }]);
+      return true;
+    } catch {
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const goDeeper = (q: string) => {
     if (busy || !q) return;
     const before = msgs;
@@ -437,6 +467,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     if (user && !meta?.id && isChatCommand(q)) { await written(q, before); return; }
     const found = meta?.id && meta.sym ? (meta as Match) : matchQuestion(q, company);
     if (!found && aiSend) { await written(q, before); return; }
+    if (!found && openCards && await cardAnswer(q)) return;
     if (!found && aiPlan) {
       const close = searchListed(q, company, 6, true);
       setMsgs((m) => [...m, { role: "assistant", content: "Written answers to your own questions are part of the combined plan (60 a month), Gold (100 a month) and Platinum (300 a month). The listed questions answer at once on every plan." + (close.length ? " These are the closest to yours:" : ""), suggest: close, ai: { plans: true } }]);
@@ -498,7 +529,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
     setView("home");
   };
   // task #628: the footer's disclaimer is the latest answer's own (a written answer's from the server, a listed answer's from its text), once
-  const lastBot = view === "chat" ? [...msgs].reverse().find((m) => m.role === "assistant" && !m.ai?.status && m.content) : undefined;
+  const lastBot = view === "chat" ? [...msgs].reverse().find((m) => m.role === "assistant" && !m.ai?.status && m.content && !m.cardsLeft) : undefined;
   // (issue 12: a refusal describes no company, so it keeps the general line, not the company one)
   const footDisc = [...new Set((lastBot && !lastBot.ai?.refusal ? lastBot.ai?.disclaimer || disclaimerOf(lastBot.content) : "").split(/(?<=\.)\s+/).filter(Boolean))].join(" ")
     || "General information, not investment advice.";
@@ -782,7 +813,7 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
           </div>}
           <form onSubmit={send}>
             <textarea ref={field} className="aif-in" value={text} onChange={(e) => { setText(e.target.value); setSgOpen(true); }} autoComplete="off" {...comboProps("aif-sg-bottom")}
-              placeholder={aiReady ? (company && view !== "home" ? `Ask anything, not just ${company}` : "Ask about a company, a fund or the market") : company && view !== "home" ? `Search ${company}'s questions (e.g. debt, dividend, P/E)` : "Search the questions (e.g. P/E, cash flow, debt)"}
+              placeholder={aiReady ? (company && view !== "home" ? `Ask anything, not just ${company}` : "Ask about a company, a fund or the market") : openCards ? "Ask a definition, a figure or a comparison, or search the questions" : company && view !== "home" ? `Search ${company}'s questions (e.g. debt, dividend, P/E)` : "Search the questions (e.g. P/E, cash flow, debt)"}
               aria-label={aiReady ? "Your question for FinLit AI" : "Search the listed questions"} />
             {counter}
             <kbd className="aif-enter" aria-hidden="true">Enter</kbd>

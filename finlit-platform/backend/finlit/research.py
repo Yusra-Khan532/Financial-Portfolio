@@ -19,6 +19,7 @@ plan is served from it. At most RESEARCH_PER_DAY a day per member (Redis; fails 
 from __future__ import annotations
 
 import asyncio
+import html
 import json
 import logging
 import re
@@ -75,12 +76,53 @@ def _num(x: Any) -> Optional[float]:
     return v if v == v else None
 
 
+def _indian(n: int) -> str:
+    """12345678 -> "1,23,45,678" (the Indian grouping a member reads). Pure."""
+    s = str(abs(n))
+    head, tail = s[:-3], s[-3:]
+    groups = []
+    while len(head) > 2:
+        groups.insert(0, head[-2:])
+        head = head[:-2]
+    if head:
+        groups.insert(0, head)
+    return ("-" if n < 0 else "") + ",".join(groups + [tail]) if groups else ("-" if n < 0 else "") + tail
+
+
 def fmt(v: Optional[float]) -> str:
+    """A figure as a member reads it: Indian grouping from 1,000 (₹1,92,113), two decimals at most below. Pure: tested."""
     if v is None:
         return "–"
     if abs(v) >= 1000:
-        return f"{v:,.0f}"
+        return _indian(int(round(v)))
     return f"{v:,.2f}".rstrip("0").rstrip(".")
+
+
+# the owner's signed-in check (21 Dec 2026): "192113 Rs crore" read raw; a value is written with its unit as a member reads it
+_UNIT_SHOWN = {"cr": ("₹", " Cr"), "₹ cr": ("₹", " Cr"), "rs": ("₹", ""), "rs_t": ("₹", " per tonne"), "usd_mn": ("US$", " million"), "%": ("", "%"),
+               "mt": ("", " million tonnes"), "mtpa": ("", " MTPA"), "x": ("", "x"), "units": ("", " units"), "count": ("", "")}
+
+
+def shown(v: Dict[str, Any]) -> str:
+    """One industry measure as the report shows it: "₹1,92,113 Cr (FY26) [Investor presentation, 2026-10-20, p.12]". Pure: tested."""
+    num = _num(v.get("value"))
+    pre, post = _UNIT_SHOWN.get(str(v.get("unit") or "").lower(), ("", f" {v.get('unit')}" if v.get("unit") else ""))
+    body = f"{pre}{fmt(num)}{post}" if num is not None else str(v.get("value"))
+    d = v.get("document") or {}
+    cite = (cited(f"{d.get('kind')}, {d.get('filed')}, p.{d.get('page')}", d.get("link"), d.get("page")) if v.get("source") == "filing"
+            else "[FinLit, the yearly statements]")
+    return f"{body} ({v.get('period')}) {cite}"
+
+
+def cited(label: str, link: Any, page: Any = None) -> str:
+    """A source as the report writes it: "[label](link#page=N)", a link the answer panel draws (components/AnswerText), opening the filing at
+    its page; "[label]" when FinLit holds no https address for it. Pure: tested."""
+    url = str(link or "").strip()
+    if not re.fullmatch(r"https://[^\s()\[\]<>\"']+", url):
+        return f"[{label}]"
+    if isinstance(page, int) and page > 0 and "#" not in url:
+        url += f"#page={page}"
+    return f"[{label}]({url})"
 
 
 def _env(text: Any) -> Dict[str, Any]:
@@ -147,12 +189,11 @@ def results_table(fin: Dict[str, Any], n: int) -> List[str]:
 
 def kpi_lines(kp: Dict[str, Any]) -> List[str]:
     """Each industry measure's newest value with its period and its document and page (kpis.said). Pure."""
-    from .ask.kpis import said
     out = []
     for m in kp.get("measures") or []:
         vals = m.get("values") or []
         if vals:
-            out.append(f"- {m['label']}: {said(vals[0])}" + (f"; before: {said(vals[1])}" if len(vals) > 1 else ""))
+            out.append(f"- {m['label']}: {shown(vals[0])}" + (f"; before: {shown(vals[1])}" if len(vals) > 1 else ""))
     return out[:12]
 
 
@@ -160,13 +201,14 @@ def article_lines(arts: Sequence[Dict[str, Any]], per: int = 3) -> List[str]:
     """The checked articles' points, each with its document and page. Pure."""
     out: List[str] = []
     for a in arts:
-        out.append(f"*{a.get('document')}, filed {a.get('filed')}:*")
+        out.append(f"From the {a.get('document')}, filed {a.get('filed')}:")
         n = 0
         for sec, pts in (a.get("sections") or {}).items():
             for p in pts:
                 if n >= per * 3:
                     break
-                out.append(f"- {sec}: {p['point']} [{a.get('document')}, {a.get('filed')}, p.{p['page']}]")
+                label = f"{a.get('document')}, {a.get('filed')}, p.{p['page']}"
+                out.append(f"- {sec}: {p['point']} {cited(label, a.get('link'), p.get('page'))}")
                 n += 1
     return out
 
@@ -188,35 +230,62 @@ def compare_table(cards: Sequence[Dict[str, Any]]) -> List[str]:
             m = next((m for m in c.get("keyMetrics") or [] if isinstance(m, dict) and m.get("key") == k), None)
             v = _num(m.get("value")) if m else None
             unit = str((m or {}).get("unit") or "")
-            cells.append("–" if v is None else (f"{fmt(v)}%" if unit == "%" else f"{fmt(v)}{'x' if unit == 'x' else ''}") + (f" ({m['period']})" if m.get("period") else ""))
+            val = (f"{fmt(v)}%" if unit == "%" else f"₹{fmt(v)} Cr" if unit in ("Cr", "₹ Cr", "cr") else f"{fmt(v)}{'x' if unit == 'x' else (' ' + unit if unit else '')}")
+            cells.append("–" if v is None else val + (f" ({m['period']})" if m.get("period") else ""))
         lines.append(f"| {label} | " + " | ".join(cells) + " |")
     return lines
 
 
 def industry_table(t: Dict[str, Any], limit: int = 25) -> List[str]:
     """An industry's measures across its companies: each company's newest value of each measure, with its period. Pure."""
-    from .ask.kpis import said
     out: List[str] = []
     for m in (t.get("measures") or [])[:8]:
         rows = [r for r in (m.get("companies") or m.get("values") or []) if isinstance(r, dict)][:limit]
-        if not rows:
-            continue
-        out.append(f"**{m.get('label')}**")
+        cells = []
         for r in rows[:10]:
             v = r.get("latest") if isinstance(r.get("latest"), dict) else r
             if isinstance(v, dict) and v.get("value") is not None:
-                out.append(f"- {r.get('symbol') or v.get('symbol')}: {said(v)}")
+                cells.append(f"| {r.get('symbol') or v.get('symbol')} | {shown(v)} |")
+        if cells:                        # one small table a measure: the company and its newest value, period and source
+            out += (["", f"| Company | {m.get('label')} |", "|---|---|"] + cells)
+    return out
+
+
+def learn_pieces(pieces: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The Learn pieces worth a line: a section's own intro ("Short answers to what investors ask most ...", heading = the section title) is left
+    out, so a question-and-answer piece keeps its question (the owner's signed-in check, 21 Dec 2026). Pure: tested."""
+    out = []
+    for p in pieces:
+        heading, section = str(p.get("heading") or "").strip(), str(p.get("section") or "").strip()
+        if heading and heading == section and re.search(r"\bquestions?\b", section, re.I):
+            continue
+        out.append(p)
+    return out
+
+
+def learn_lines(pieces: Sequence[Dict[str, Any]]) -> List[str]:
+    """Each piece as a point: its question or heading, then its text (80 words at most) and its page. Pure: tested."""
+    out = []
+    for p in pieces:
+        heading, section = str(p.get("heading") or "").strip(), str(p.get("section") or "").strip()
+        text = " ".join(html.unescape(str(p.get("text") or "")).split()[:80])
+        label = html.unescape(heading if heading and heading != section else section)
+        out.append(f"- **{label}:** {text}" + (f" [FinLit Learn, {p.get('cite')}]" if p.get("cite") else "") if label else f"- {text}")
     return out
 
 
 def assemble(sections: Sequence[Tuple[str, List[str]]]) -> str:
-    """The report's Markdown: each section with lines, empty sections left out. Pure."""
+    """The report's text: each section under a numbered heading, empty sections left out. Pure: tested."""
     parts = []
     for title, lines in sections:
         lines = [x for x in lines if x is not None]
         if any(x.strip() for x in lines):
-            parts.append(f"## {title}\n" + "\n".join(lines))
+            # a numbered heading ("1. Overview"): the answer panel draws it as a section (components/AnswerText), never as raw "## Overview"
+            parts.append(f"{len(parts) + 1}. {title}\n" + "\n".join(lines))
     return "\n\n".join(parts)
+
+
+HEADING = re.compile(r"^\d{1,2}\. [^|\n]{2,80}$")
 
 
 def audit(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Tuple[str, Dict[str, Any]]:
@@ -226,7 +295,7 @@ def audit(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Tuple[
     from .ask.service import reads_like_advice
     kept, advice = [], 0
     for line in text.split("\n"):
-        if line.strip() and not line.startswith(("##", "|---")) and reads_like_advice(line):
+        if line.strip() and not line.startswith(("##", "|---")) and not HEADING.match(line) and reads_like_advice(line):
             advice += 1
             continue
         kept.append(line)
@@ -324,15 +393,17 @@ async def build(gw: Any, pool: Any, body: ResearchIn) -> Dict[str, Any]:
             async with pool.acquire() as conn:
                 t = await kpis.for_industry(conn, body.industry or "")
             reads.append(("get_industry_kpis", {"industry": body.industry}, json.dumps({"tool": "kpis", "data": t}, default=str)))
-            sections.append((f"{name}: measures from the filings, by company", industry_table(t)))
+            table = industry_table(t)
+            sections.append((f"{name}: measures from the filings, by company", table or [
+                f"- FinLit holds no {name.lower()} measures read from the filings yet; the yearly statements of each company are on its page."]))
         except Exception:
             missing.append(f"{name}: the industry measures")
         try:
-            got = await asyncio.wait_for(gw.json("/api/learn/pieces", {"q": name, "limit": 4}), 10.0)
-            pieces = list((got or {}).get("pieces") or [])[:4]
+            got = await asyncio.wait_for(gw.json("/api/learn/pieces", {"q": name, "limit": 8}), 10.0)
+            pieces = learn_pieces(list((got or {}).get("pieces") or []))[:4]
             if pieces:
                 reads.append(("search_documents", {"query": name}, json.dumps({"tool": "learn", "data": {"learn": pieces}}, default=str)))
-            sections.append((f"{name} in FinLit Learn", [f"- {' '.join(str(p.get('text') or '').split()[:80])} ({p.get('cite')})" for p in pieces]))
+            sections.append((f"{name} in FinLit Learn", learn_lines(pieces)))
         except Exception:
             missing.append(f"{name}: FinLit Learn")
         title = f"{name}: industry research report"

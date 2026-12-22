@@ -1,6 +1,6 @@
 {
  "doc_id": "A-S-consumer-services",
- "checked_on": "2026-12-18",
+ "checked_on": "2026-12-20",
  "companies": [
   {
    "key": "rrvl",
@@ -65,6 +65,39 @@
    "aliases": [
     "Bharat Hotels",
     "The LaLiT"
+   ],
+   "site": null
+  },
+  {
+   "key": "apollo_pharmacies",
+   "name": "Apollo Pharmacies Limited",
+   "cin": null,
+   "basic_industry": "Pharmacy Retail",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Apollo Medical Private Limited (25.5% held by Apollo HealthCo, a subsidiary of the listed Apollo Hospitals Enterprise)",
+   "what": "Runs the Apollo Pharmacy chain, India's largest retail pharmacy network, and serves online orders placed through the Apollo 24/7 platform.",
+   "aliases": [
+    "Apollo Pharmacies",
+    "Apollo Pharmacy"
+   ],
+   "site": null
+  },
+  {
+   "key": "lifestyle",
+   "name": "Lifestyle International Private Limited",
+   "cin": null,
+   "basic_industry": "Speciality Retail",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "Landmark Group (UAE)",
+   "what": "Runs the Lifestyle department stores, Max and Easy Buy value-fashion stores, Home Centre furnishing stores and Babyshop children's stores; the Indian flagship of the UAE-based Landmark Group.",
+   "aliases": [
+    "Lifestyle International",
+    "Landmark Group India"
    ],
    "site": null
   }
@@ -212,6 +245,84 @@
    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202503120319_Bharat_Hotels_Limited.pdf",
    "page": 4,
    "quote": "BHL operates 12 5-star hotels under brand name, LaLit, with total inventory of 2,261 rooms as on December 31, 2024"
+  },
+  {
+   "company": "apollo_pharmacies",
+   "measure": "revenue",
+   "label": "Operating income, year (Crisil Ratings)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 11545,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloPharmaciesLimited_March%2025_%202026_RR_389469.html",
+   "page": null,
+   "quote": "Operating income | Rs crore | 11545 | 9929"
+  },
+  {
+   "company": "apollo_pharmacies",
+   "measure": "net_profit",
+   "label": "Reported profit after tax, year (Crisil Ratings; a loss, shown in brackets)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": -194,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloPharmaciesLimited_March%2025_%202026_RR_389469.html",
+   "page": null,
+   "quote": "Reported profit after tax | Rs crore | (194) | (177)"
+  },
+  {
+   "company": "apollo_pharmacies",
+   "measure": "stores",
+   "label": "Retail pharmacy stores (Crisil Ratings)",
+   "period": "31 Dec 2025",
+   "period_end": "2025-12-31",
+   "value": 7113,
+   "unit": "stores",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/ApolloPharmaciesLimited_March%2025_%202026_RR_389469.html",
+   "page": null,
+   "quote": "The company has been growing its network of stores over the years which grew from 3766 stores in fiscal 2020 to 7113 stores as on 31st Dec 2025."
+  },
+  {
+   "company": "lifestyle",
+   "measure": "revenue",
+   "label": "Revenue, year (Crisil Ratings-adjusted)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 11788,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
+   "page": null,
+   "quote": "Revenue | Rs crore | 11788 | 11,239"
+  },
+  {
+   "company": "lifestyle",
+   "measure": "net_profit",
+   "label": "Profit after tax, year (Crisil Ratings-adjusted)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 415,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) | Rs crore | 415 | 292"
+  },
+  {
+   "company": "lifestyle",
+   "measure": "stores",
+   "label": "Retail outlets in India (Crisil Ratings)",
+   "period": "January 2026",
+   "period_end": "2026-01-31",
+   "value": 874,
+   "unit": "outlets",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/LifestyleInternationalPrivateLimited_March%2012_%202026_RR_388482.html",
+   "page": null,
+   "quote": "LIPL has a pan India presence with 874 retail outlets across the country as of January 2026"
   }
  ]
 }

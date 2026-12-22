@@ -29,11 +29,12 @@ import html
 import logging
 import re
 import statistics
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from .. import jsonx
 from ..normalize.common import consecutive_quarters
+from ..normalize.duplicates import guard_quarterly_pl
 from . import groups, measures
 from ..screener import trading
 
@@ -138,13 +139,25 @@ WHERE {where}
 # operations when a quarter's discontinued profit is material, the site's rule for every ratio that judges the business, normalize/statements
 # with_continuing; Hindustan Unilever's Oct-Dec 2025 gain of Rs 4,485 Cr made its P/E 33.5 instead of 47.7) (the section
 # /api/stocks/<symbol>/financials serves, consolidated first: the one deep_report_facts.py reads)
+# task #907: the whole quarterly table is read, so a quarter copying an earlier one's figures is blanked first (normalize/duplicates.py) and no
+# four-quarter profit is added up across it
 TTM_SQL = """
 SELECT DISTINCT ON (symbol) symbol,
        COALESCE(body::jsonb #> '{quarterly,pl,rows,net_profit_continuing}', body::jsonb #> '{quarterly,pl,rows,net_profit}') AS net_profit,
-       (body::jsonb #> '{quarterly,pl,periodEnds}') AS ends
+       (body::jsonb #> '{quarterly,pl,periodEnds}') AS ends, (body::jsonb #> '{quarterly,pl}') AS q
 FROM snapshots WHERE section = 'financials' AND symbol = ANY($1::text[])
 ORDER BY symbol, (statement = 'consolidated') DESC
 """
+
+
+def ttm_stored(q: Any, net_profit: Any = None, ends: Any = None) -> Optional[float]:
+    """The last four quarters' profit of a stored quarterly table (TTM_SQL's q), with copied quarters blanked first (task #907); without the table,
+    from the profit row and the ends alone, as before."""
+    table = jsonx.loads(q) if isinstance(q, (str, bytes)) else q
+    if not isinstance(table, dict):
+        return ttm_of(net_profit, ends) if net_profit is not None else None
+    table = guard_quarterly_pl(table)
+    return ttm_rows(table.get("rows") or {}, table.get("periodEnds"))
 
 
 def ttm_rows(rows: Dict[str, Any], ends: Any = None) -> Optional[float]:
@@ -174,7 +187,7 @@ async def compute(conn, industry: str, group: Optional[Dict[str, Any]] = None) -
     try:
         async with conn.transaction():      # a savepoint: a failed read leaves the rest of the night's work untouched
             missing = [r["symbol"] for r in rows if r.get("ttm_scored") is None]       # only those the scores do not hold (task #770)
-            ttm = {r["symbol"]: ttm_of(r["net_profit"], r["ends"]) for r in await conn.fetch(TTM_SQL, missing)} if missing else {}
+            ttm = {r["symbol"]: ttm_stored(r["q"], r["net_profit"], r["ends"]) for r in await conn.fetch(TTM_SQL, missing)} if missing else {}
     except Exception:       # the P/E on its own basis is left out; every other figure stays
         log.exception("learn figures: %s last four quarters' profit not read", groups.key(g))
         ttm = {}
@@ -183,8 +196,38 @@ async def compute(conn, industry: str, group: Optional[Dict[str, Any]] = None) -
         scored = _num(r.pop("ttm_scored", None))
         r["ttm_net_profit"] = scored if scored is not None else ttm.get(r["symbol"])
     stamps = [r["updated_at"] for r in rows if r.get("updated_at")]
-    as_of = max(stamps).date().isoformat() if stamps else None
+    as_of = figures_day(max(stamps) if stamps else None, await _last_trade(conn, [r["symbol"] for r in rows]))
     return {"as_of": as_of, "source": SOURCE, "group": group_of(rows), "companies": companies_of(rows)}
+
+
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+async def _last_trade(conn, symbols: List[str]) -> Optional[datetime]:
+    """When the newest price of the group's own companies traded (listing_quotes.traded_at), or None when the list holds none of them. The
+    group's companies only: one stale row of another listing must not date every group's figures (it dated Banks 30 Oct in a test run)."""
+    if not symbols:
+        return None
+    try:
+        async with conn.transaction():          # a savepoint: a failed read leaves the rest of the night's work untouched
+            return await conn.fetchval("SELECT max(traded_at) FROM listing_quotes WHERE symbol = ANY($1::text[])", symbols)
+    except Exception:       # noqa: BLE001
+        log.warning("learn figures: the last trade time was not read; the figures' date is the scores' date", exc_info=True)
+        return None
+
+
+def figures_day(updated: Optional[datetime], traded: Optional[datetime]) -> Optional[str]:
+    """Task #869 (the owner's run of 20 Dec 2026: the Quick view said 18 Dec, the Full report 20 Dec, for the same prices): the date of the
+    figures is the day their prices traded (India time), not the day the scores were last worked out (a weekend run re-stamps Friday's prices
+    with Sunday). The scores' own date when no trade time is stored; never a later day than the scores were worked out. Pure: tested."""
+    def ist(t: datetime) -> date:
+        return (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).astimezone(IST).date()
+    if updated is None:
+        return None
+    day = ist(updated)
+    if traded is not None:
+        day = min(day, ist(traded))
+    return day.isoformat()
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ writing a figure

@@ -1,0 +1,561 @@
+{
+ "doc_id": "A-B-metals-mining--metals-minerals-trading--trading-minerals",
+ "path": "/learn/sectors/metals-mining/metals-minerals-trading/trading-minerals",
+ "title": "Trading - Minerals",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed mineral traders earn: Adani Enterprises' coal trading beside its airports, copper and solar, the Jul–Sep 2026 results, and the large unlisted coal traders.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-metals-mining--metals-minerals-trading--trading-minerals.json",
+ "type": "full",
+ "questions": [
+  "Why did Adani Enterprises' net profit fall 53.4% in Jul–Sep 2026 when its revenue rose 75.1%?",
+  "How much does a coal trader earn on each tonne, and how did that change when coal prices fell?",
+  "Which large coal and mineral traders are not listed, and how big are they?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies in Trading - Minerals are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,09,742</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a> alone is <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of that, and its Jul–Sep 2026 revenue rose 75.1% to ₹37,216 Cr.",
+   "body_html": "<ul><li><b>One company is the sub-industry.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies in Trading - Minerals, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,09,742</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a> is worth ₹<span class=\"lv\" data-lv=\"c:ADANIENT:market_cap:0g\">3,06,726</span> Cr, <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of the total; the other three together are worth about one per cent of it (prices of 21 Dec 2026).</li><li><b>Revenue up, profit down (Jul–Sep 2026).</b> The 3 companies with five quarters of results in FinLit's data earned revenue of ₹37,235 Cr, up 74.9% on a year earlier and 13.0% on Apr–Jun 2026; their net profit attributable to shareholders fell 53.3% to ₹1,493 Cr.</li><li><b>Coal trading shrank while new businesses grew.</b> Adani Enterprises' coal trading volume fell 34% to 7.4 million tonnes in Jul–Sep 2026, while its copper sales were 80.6 thousand tonnes, 5.8 times a year earlier (its results of 28 Oct 2026).</li><li><b>Domestic coal rose.</b> India's coal output rose 23.1% in October 2026 on a year earlier (the Office of the Economic Adviser's core industries index).</li><li><b>Margins over five years.</b> Adani Enterprises' operating margin rose from 5.3% in FY22 to 13.9% in FY26, and its net profit from ₹777 Cr to ₹9,339 Cr.</li><li><b>Prices over the year.</b> Of the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+7.0</span>%.</li><li><b>The largest unlisted coal trader found.</b> The Agarwal group, an importer of thermal coal, reported operating income of ₹9,962 Cr and profit after tax of ₹336 Cr in FY24 (Crisil Ratings, rationale of 6 Jan 2025).</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 256
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit places <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies in Trading - Minerals, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,09,742</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; Adani Enterprises is <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of that value and the five largest, which here means all of them, <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>%.",
+   "body_html": "<p><b>What the businesses do.</b> A mineral trader buys coal, ores and other minerals from mines in India or abroad and sells them on to the plants that use them, earning a margin on each tonne, the team's Quick view says, and fees for handling, washing or moving it, as the rating rationales below show. The customers are power plants, steel mills, cement and ceramic makers, textile mills and other factories. <a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a> began as such a coal trader, a business it calls integrated resource management, and it still runs mining services for coal and mineral mines, the team's Quick view of 11 Dec 2026 says. It also incubates new businesses inside the same company: airports, solar modules and wind turbines (Adani New Industries), copper, data centres and roads. NSE classes it under mineral trading because of its coal business, so its whole result, airports and all, sits in this sub-industry's totals.</p><p><b>Value chain.</b> The chain runs from the coal and ore miners (in India, mines such as South Eastern Coalfields'; abroad, the exporting mines) through importers and traders, who buy against letters of credit, ship, store and sometimes wash or crush the coal, to the end users. The unlisted players show each link. The Agarwal group imports thermal coal and sells it to small and medium companies in textiles, steel, captive power and ceramics, and also offers stevedoring and inland transport, Crisil Ratings says. Phil Coal Benefication buys coal from South Eastern Coalfields, pays it in advance and sells washed and crushed coal on 40–50 days' credit. Carbon Resources imports anthracite and PCI coal and also uses minerals in its own carbon and ferroalloy plants.</p><p><b>Where this sub-industry sits.</b> Trading - Minerals is one of the two basic industries NSE uses inside the Metals &amp; Minerals Trading industry; the other holds the steel and metal traders. The <a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/metals-minerals-trading\">Metals &amp; Minerals Trading industry report</a> covers the industry as a whole and its metal traders; this report goes deeper into the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> mineral traders and the large unlisted coal traders, and does not repeat that report. Here the sub-industry holds <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,09,742</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p><p><b>Shape and concentration.</b> <a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a> is worth ₹<span class=\"lv\" data-lv=\"c:ADANIENT:market_cap:0g\">3,06,726</span> Cr, <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of the total. <a class=\"kd-lk2\" href=\"/stocks/514446\">LS Industries</a> is worth ₹<span class=\"lv\" data-lv=\"c:514446:market_cap:0g\">2,743</span> Cr (<span class=\"lv\" data-lv=\"c:514446:share_of_value_pct:1\">0.9</span>%), <a class=\"kd-lk2\" href=\"/stocks/540492\">Starlineps Enterprises</a> ₹<span class=\"lv\" data-lv=\"c:540492:market_cap:0\">263</span> Cr (<span class=\"lv\" data-lv=\"c:540492:share_of_value_pct:1\">0.1</span>%) and <a class=\"kd-lk2\" href=\"/stocks/ARENTERP\">Rajdarshan Industries</a> ₹<span class=\"lv\" data-lv=\"c:ARENTERP:market_cap:0\">10</span> Cr (<span class=\"lv\" data-lv=\"c:ARENTERP:share_of_value_pct:1\">0.0</span>%). The five largest, which here means all four, hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value. Three of the four, all but Rajdarshan Industries, are worth ₹100 Cr or more, and every median and rise-or-fall count in this report is across those <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span>, each median over those with the figure. No company here is inside another's results on FinLit's overlap list and none is listed twice, so every sum counts each company once.</p><p><b>Parts and their weights.</b> NSE places all four companies in one basic industry, so there is no official split below this sub-industry. The useful split is by kind of business: one diversified group worth ₹3,06,726 Cr that trades and mines coal and runs airports, copper and new energy, and three small companies worth ₹2,743 Cr, ₹263 Cr and ₹10 Cr on FinLit's figures, whose revenue in their latest quarters was between nothing and ₹19.7 Cr (prices of 21 Dec 2026). The table below adds up to the sub-industry's total.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies by market value, FinLit data, 21 Dec 2026</caption><thead><tr><th>Company</th><th>Value ₹ Cr</th><th>Share of value</th><th>Latest quarter in FinLit's data</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:market_cap:0g\">3,06,726</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>%</td><td class=\"kd-r\">Jul–Sep 2026</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/514446\">LS Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:market_cap:0g\">2,743</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:share_of_value_pct:1\">0.9</span>%</td><td class=\"kd-r\">Apr–Jun 2026</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/540492\">Starlineps Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:market_cap:0\">263</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:share_of_value_pct:1\">0.1</span>%</td><td class=\"kd-r\">Jul–Sep 2026</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARENTERP\">Rajdarshan Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARENTERP:market_cap:0\">10</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARENTERP:share_of_value_pct:1\">0.0</span>%</td><td class=\"kd-r\">Jul–Sep 2026</td></tr><tr><td><b>Total</b></td><td class=\"kd-r\"><b><span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,09,742</span></b></td><td class=\"kd-r\"><b><span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>%</b></td><td class=\"kd-r\"><b>–</b></td></tr></tbody></table></div><p><b>Product split: Adani Enterprises business by business.</b> Because one company makes nearly all the revenue, the split between products is Adani Enterprises' own split. In Jul–Sep 2026 its airports earned income of ₹3,786 Cr, 20% more than a year earlier, and Adani New Industries (solar modules and wind turbines) ₹3,669 Cr, 15% more, the company reported on 28 Oct 2026. Its coal trading sold 7.4 million tonnes, 34% fewer, while coal handling rose 41% to 6.0 million tonnes; mining services dispatched 10.7 million tonnes for mine owners, 2% more; and copper sales were 80.6 thousand tonnes. The company did not give income for the coal and copper lines in the figures FinLit holds, so the table shows volumes for them.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Adani Enterprises by business, Jul–Sep 2026 (company results, 28 Oct 2026)</caption><thead><tr><th>Business</th><th>Jul–Sep 2026</th><th>Change on a year earlier</th><th>What it shows</th></tr></thead><tbody><tr><td>Airports</td><td class=\"kd-r\">Income ₹3,786 Cr; EBITDA ₹1,641 Cr</td><td class=\"kd-r\">+20%; +55%</td><td class=\"kd-r\">Passengers 21.2 million, −6%; cargo +11%</td></tr><tr><td>Solar and wind (Adani New Industries)</td><td class=\"kd-r\">Income ₹3,669 Cr; module sales 1,478 MW</td><td class=\"kd-r\">+15%; +35%</td><td class=\"kd-r\">EBITDA −7%; module lines now 10 GW</td></tr><tr><td>Copper</td><td class=\"kd-r\">Sales 80.6 thousand tonnes</td><td class=\"kd-r\">5.8 times</td><td class=\"kd-r\">New smelter ramping up</td></tr><tr><td>Coal trading (integrated resource management)</td><td class=\"kd-r\">Sales 7.4 million tonnes</td><td class=\"kd-r\">−34%</td><td class=\"kd-r\">Trading shrinking</td></tr><tr><td>Coal handling</td><td class=\"kd-r\">6.0 million tonnes</td><td class=\"kd-r\">+41%</td><td class=\"kd-r\">Handled, not bought and sold</td></tr><tr><td>Mining services</td><td class=\"kd-r\">Dispatch 10.7 million tonnes</td><td class=\"kd-r\">+2%</td><td class=\"kd-r\">Contract mining for mine owners</td></tr></tbody></table></div><p><b>Organised and unorganised.</b> No regulator or industry body in FinLit's sources counts all of India's coal and mineral traders, listed and unlisted, or the share of trade the organised players hold. Crisil Ratings puts the Agarwal group's share of India's imported non-coking coal trade at 6–8% since FY18, which shows that even a large private importer holds a small slice; the rest is spread across other importers and traders FinLit's file does not measure.</p><p><b>The operating environment.</b> The year to December 2026 brought more domestic coal and less imported coal to trade: coal output rose 23.1% in October 2026, and Adani Enterprises' coal trading volume fell 34% in Jul–Sep 2026. Its newer businesses grew instead, so the sub-industry's revenue rose while its trading shrank.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry in seven indicators</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">4</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td class=\"kd-r\">FinLit's classification table (NSE Indices, July 2023)</td></tr><tr><td><b>Combined market value</b></td><td class=\"kd-r\"><b>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,09,742</span> Cr</b></td><td class=\"kd-r\"><b><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></b></td><td class=\"kd-r\"><b>Almost all of it one company</b></td></tr><tr><td>Adani Enterprises' share of value</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td class=\"kd-r\">How far the totals are one group's</td></tr><tr><td>Revenue of the 3 with five quarters</td><td class=\"kd-r\">₹37,235 Cr (+74.9%)</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">Year on year</td></tr><tr><td>Net profit attributable to shareholders, same 3</td><td class=\"kd-r\">₹1,493 Cr (−53.3%)</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">Against a stronger year-ago quarter</td></tr><tr><td>Coal output, core industries index</td><td class=\"kd-r\">+23.1%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">Domestic coal supply</td></tr><tr><td>Adani Enterprises' coal trading volume</td><td class=\"kd-r\">7.4 million tonnes (−34%)</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">The trading business itself</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 807
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Coal output rose 23.1% in October 2026 while Adani Enterprises' coal trading volume fell 34% in Jul–Sep 2026; demand here is coal users plus the travellers, power producers and factories its new businesses serve.",
+   "body_html": "<p><b>Where demand comes from.</b> Two sets of buyers stand behind this sub-industry's revenue. The first buys coal and minerals: power plants, steel makers, cement, ceramic and textile mills and other factories. The Agarwal group sells imported thermal coal to small and medium companies in Gujarat, Karnataka, West Bengal, Maharashtra, Chhattisgarh, Odisha and Tamil Nadu, Crisil Ratings says; Carbon Resources trades anthracite, PCI coal, semicoke and manganese ore; and for Phil Coal Benefication's washed coal, demand comes mainly from steel, power and cement, Crisil Ratings says. The second set buys from Adani Enterprises' newer businesses: airlines and travellers at its airports, buyers of solar modules and wind turbines, and buyers of copper.</p><p><b>End markets in figures.</b> In Jul–Sep 2026 Adani Enterprises' airports handled 21.2 million passengers, 6% fewer than a year earlier, while airport income rose 20% to ₹3,786 Cr and cargo rose 11%. Its solar module sales were 1,478 MW, 35% more. Domestic airlines carried 132.96 lakh passengers in October 2026, 5.2% fewer than a year earlier (DGCA), and India added 28.78 GW of renewable capacity in Apr–Oct 2026 (Central Electricity Authority data as quoted in the team's notes), the demand that modules and turbines serve.</p><p><b>Market size and growth.</b> No ministry or industry body in FinLit's sources publishes the size of India's coal and mineral trade in rupees. The official growth figure FinLit holds is supply: coal output rose 23.1% in October 2026 on the core industries index. The nearest measures of size are the companies' own sales: Adani Enterprises' revenue was ₹1,00,469 Cr in FY26, the Agarwal group's operating income ₹9,962 Cr in FY24 and ₹13,153 Cr in FY23, and Carbon Resources' ₹3,544 Cr in FY25.</p><p><b>Exports and imports.</b> Imports are the main business of the coal importers here. Adani Enterprises' coal trading, coal it buys abroad and delivers in India, sold 7.4 million tonnes in Jul–Sep 2026, 34% fewer than a year earlier. The Agarwal group imports its entire thermal coal requirement against letters of credit, Crisil Ratings says, and Carbon Resources has become one of the largest anthracite coal importers, it adds. FinLit's file holds no official import series (Ministry of Commerce) for coal or ores, so the country's own import volumes are not shown; the companies' volumes stand in for them.</p><p><b>Capacity.</b> Few capacity figures exist for this sub-industry. Adani Enterprises' module lines reached 10 GW after 4.3 GW of TOPCon lines were added in September 2026, with a 6 GW cell line under construction, the company said on 28 Oct 2026. Carbon Resources started a ferroalloy plant of 36,000 tonnes a year near Durgapur in Jan–Mar 2025 (Crisil Ratings). FinLit's file holds no utilisation figure for either and no capacity figure for the coal traders' handling.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand indicators</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>What it tells you</th></tr></thead><tbody><tr><td>Coal output, core industries index</td><td class=\"kd-r\">+23.1%</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">More domestic coal, less need to import</td></tr><tr><td>Domestic air passengers (DGCA)</td><td class=\"kd-r\">132.96 lakh (−5.2%)</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">Airport traffic</td></tr><tr><td>Renewable capacity added (CEA)</td><td class=\"kd-r\">28.78 GW</td><td class=\"kd-r\">Apr–Oct 2026</td><td class=\"kd-r\">Demand for modules and turbines</td></tr><tr><td>Adani Enterprises' airport passengers</td><td class=\"kd-r\">21.2 million (−6%)</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">Its own airports</td></tr><tr><td>Adani Enterprises' copper sales</td><td class=\"kd-r\">80.6 thousand tonnes (5.8 times)</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">New smelter output</td></tr><tr><td>Adani Enterprises' coal trading volume</td><td class=\"kd-r\">7.4 million tonnes (−34%)</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">Imported coal it trades</td></tr><tr><td>Agarwal group operating income</td><td class=\"kd-r\">₹9,962 Cr</td><td class=\"kd-r\">FY24</td><td class=\"kd-r\">The largest unlisted coal importer found</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 452
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Adani Enterprises turned Jul–Sep 2026 revenue of ₹37,216 Cr into operating profit of ₹5,509 Cr (14.8%) and net profit of ₹1,492 Cr; a pure coal trader earned ₹213 a tonne in FY24.",
+   "body_html": "<p><b>The trading model.</b> A coal trader earns a margin on each tonne it buys abroad and delivers in India, the team's Quick view says; the Agarwal group sells to mid-sized companies on a high-sea basis and to small players from stock, Crisil Ratings says. Profit is therefore read per tonne. The Agarwal group earned EBITDA (earnings before interest, tax, depreciation and amortisation) of ₹213 a tonne in FY24 against ₹618 the year before, Crisil Ratings says, because imported coal prices fell. Its operating income of ₹9,962 Cr in FY24 carried profit after tax of ₹336 Cr; in FY23 ₹13,153 Cr carried ₹506 Cr. A second earner is service: handling, washing, crushing and transport. Phil Coal Benefication, which washes and crushes coal as well as trading it, reported operating income of ₹612 Cr and profit after tax of ₹106 Cr in FY26 (provisional), a far higher share of revenue kept than a plain importer's.</p><p><b>The incubator model.</b> <a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a> adds a second model on top of trading. It incubates new businesses (airports, copper, solar and wind manufacturing, data centres and roads), the manufacturing ones needing large spending before they earn, the team's notes say, and the team's notes record a plan of ₹35,000–40,000 Cr of capital spending a year for the next couple of years. These businesses now carry most of its value: in Jul–Sep 2026 its airports alone earned income of ₹3,786 Cr and EBITDA of ₹1,641 Cr.</p><p><b>The worked example: Adani Enterprises, Jul–Sep 2026.</b> Its revenue from operations (sales, without other income) was ₹37,216 Cr, up 75.1% on a year earlier. After operating costs its operating profit (EBITDA in FinLit's measure: before interest, depreciation, other income and tax) was ₹5,509 Cr, a margin of 14.8%, against 15.6% a year earlier. Other income, such as interest on cash, added ₹807 Cr, so total income was ₹38,023 Cr. The company's own EBITDA of ₹6,316 Cr is FinLit's operating profit of ₹5,509 Cr plus that other income of ₹807 Cr. After depreciation, interest, tax and the share of minority owners, which FinLit's file does not list line by line, net profit attributable to shareholders was ₹1,492 Cr, 53.4% less than the ₹3,199 Cr of Jul–Sep 2025. The company's release gave a fall of 55%, from ₹3,304 Cr, on its own basis.</p><p><b>A second example: Starlineps Enterprises, Jul–Sep 2026.</b> <a class=\"kd-lk2\" href=\"/stocks/540492\">Starlineps Enterprises</a> shows how small a listed mineral trader can be. Its revenue was ₹19.7 Cr, 46.6% less than a year earlier, and its operating profit a loss of ₹1.1 Cr, a margin of −5.4%. Other income of ₹3.2 Cr lifted total income to ₹22.9 Cr, and net profit was ₹1.2 Cr, 20.4% less than a year earlier. Without that other income it would have shown an operating loss for the quarter.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to net profit, Jul–Sep 2026 (₹ Cr; FinLit quarterly results)</caption><thead><tr><th>Line</th><th>Adani Enterprises</th><th>Starlineps Enterprises</th><th>Rajdarshan Industries</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">37,216</td><td class=\"kd-r\">19.7</td><td class=\"kd-r\">0.0</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">5,509</td><td class=\"kd-r\">−1.1</td><td class=\"kd-r\">−0.2</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">14.8%</td><td class=\"kd-r\">−5.4%</td><td class=\"kd-r\">–</td></tr><tr><td>Other income</td><td class=\"kd-r\">807</td><td class=\"kd-r\">3.2</td><td class=\"kd-r\">0.0</td></tr><tr><td><b>Total income</b></td><td class=\"kd-r\"><b>38,023</b></td><td class=\"kd-r\"><b>22.9</b></td><td class=\"kd-r\"><b>0.0</b></td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">1,492</td><td class=\"kd-r\">1.2</td><td class=\"kd-r\">−0.2</td></tr></tbody></table></div><p><b>Unit economics.</b> The metals family measures profit per tonne, and the only per-tonne figure FinLit holds for a trader here is the Agarwal group's: EBITDA of ₹213 a tonne in FY24 and ₹618 in FY23. Adani Enterprises does not give a per-tonne profit for coal trading in the figures FinLit holds; its volumes (7.4 million tonnes traded, 10.7 million tonnes of mining dispatch and 80.6 thousand tonnes of copper in Jul–Sep 2026) can be read beside its segment results when they are filed.</p><p><b>Where the money is tied up.</b> Traders fund stock and credit to customers. Carbon Resources' gross current assets (stock, receivables, advances and cash) were 200 days of revenue at 31 Mar 2025, and Phil Coal Benefication's 177 days at 31 Mar 2026, because it pays South Eastern Coalfields in advance. That is the capital a trader needs before it earns a rupee of margin.</p>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 605
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the 3 companies with five quarters of results earned revenue of ₹37,235 Cr, up 74.9%, while their net profit attributable to shareholders fell 53.3% to ₹1,493 Cr.",
+   "body_html": "<p><b>What the sums cover.</b> FinLit's data holds five quarters of results to Jul–Sep 2026 for 3 of the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> companies: Adani Enterprises, Starlineps Enterprises and Rajdarshan Industries. LS Industries' results in FinLit's data stop at Apr–Jun 2026, so it is left out of the quarter's sums and shown on its own below. The sums add the three companies and nothing else; Adani Enterprises makes nearly all of them.</p><p><b>The quarter's sums.</b> In Jul–Sep 2026 the three earned revenue of ₹37,235 Cr, up 74.9% on Jul–Sep 2025 and 13.0% on Apr–Jun 2026. Their combined net profit attributable to shareholders was ₹1,493 Cr, down 53.3% on a year earlier. There is no growth rate on the quarter before for profit, because the three made a combined loss of ₹1,159 Cr in Apr–Jun 2026. Their combined operating margin was 14.8%, against 15.5% a year earlier and 15.2% in Apr–Jun 2026.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 3 companies with five quarters of results, combined (₹ Cr)</caption><thead><tr><th>Quarter</th><th>Revenue</th><th>Net profit</th><th>Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">21,286</td><td class=\"kd-r\">3,200</td><td class=\"kd-r\">15.5%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">24,840</td><td class=\"kd-r\">5,628</td><td class=\"kd-r\">14.7%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">32,467</td><td class=\"kd-r\">−223</td><td class=\"kd-r\">11.5%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">32,944</td><td class=\"kd-r\">−1,159</td><td class=\"kd-r\">15.2%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">37,235</td><td class=\"kd-r\">1,493</td><td class=\"kd-r\">14.8%</td></tr></tbody></table></div><p><b>Who grew and who fell.</b> Profit grew at none of the three on a year earlier and fell at 2; one, Rajdarshan Industries, made a loss in the quarter. Adani Enterprises' revenue rose 75.1% to ₹37,216 Cr while its net profit fell 53.4% to ₹1,492 Cr. Starlineps Enterprises' revenue fell 46.6% to ₹19.7 Cr and its net profit 20.4% to ₹1.2 Cr. Rajdarshan Industries' revenue fell 66.7% and it lost ₹0.2 Cr. LS Industries, in its latest quarter in FinLit's data (Apr–Jun 2026), had revenue 149.0% higher than a year earlier, though only ₹1.3 Cr, and a net profit of ₹1.3 Cr after four quarters of losses.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Each company's latest quarter (FinLit quarterly results)</caption><thead><tr><th>Company</th><th>Quarter</th><th>Revenue ₹ Cr</th><th>Revenue YoY</th><th>Operating margin</th><th>Net profit ₹ Cr</th><th>Profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a></td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">37,216</td><td class=\"kd-r\"><span class=\"kd-up\">+75.1%</span></td><td class=\"kd-r\">14.8%</td><td class=\"kd-r\">1,492</td><td class=\"kd-r\"><span class=\"kd-dn\">−53.4%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/540492\">Starlineps Enterprises</a></td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">19.7</td><td class=\"kd-r\"><span class=\"kd-dn\">−46.6%</span></td><td class=\"kd-r\">−5.4%</td><td class=\"kd-r\">1.2</td><td class=\"kd-r\"><span class=\"kd-dn\">−20.4%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARENTERP\">Rajdarshan Industries</a></td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\"><span class=\"kd-dn\">−66.7%</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">−0.2</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/514446\">LS Industries</a></td><td class=\"kd-r\">Apr–Jun 2026</td><td class=\"kd-r\">1.3</td><td class=\"kd-r\"><span class=\"kd-up\">+149.0%</span></td><td class=\"kd-r\">−33.9%</td><td class=\"kd-r\">1.3</td><td class=\"kd-r\">–</td></tr></tbody></table></div><p><b>What explains the spread.</b> Adani Enterprises' revenue rose because its newer businesses grew: copper sales were 80.6 thousand tonnes, 5.8 times a year earlier, as its new smelter ramped up, airport income rose 20% and module sales 35%, the company reported on 28 Oct 2026. Its coal trading volume fell 34% at the same time. Its profit fell against a stronger year-ago quarter: FinLit's figure for Jul–Sep 2025 is ₹3,199 Cr, and the company's own EBITDA rose 62% to ₹6,316 Cr. FinLit's file does not hold the year-ago items that made Jul–Sep 2025 stronger, so this report does not name a cause. Starlineps Enterprises' revenue has fallen from ₹36.9 Cr in Jul–Sep 2025 to ₹19.7 Cr; its filings in FinLit's data do not say why.</p><p><b>Management's own words.</b> Adani Enterprises (results, 28 Oct 2026) reported revenue of ₹37,216 Cr (+75%), EBITDA of ₹6,316 Cr (+62%) and profit to shareholders of ₹1,492 Cr (−55%); it said its module lines reached 10 GW after 4.3 GW of TOPCon lines in September, with a 6 GW cell line under construction. The team's notes of 11 Dec 2026 record its plan of ₹35,000–40,000 Cr of capital spending a year for the next couple of years, led by airports, data centres and PVC. In Apr–Jun 2026 it booked a one-time ₹2,644 Cr OFAC settlement, which the company leaves out of its continuing profit. These are the company's statements; FinLit reports them and makes no forecast.</p><p><b>Seasonality.</b> Five quarters cannot show a reliable season, and the sums are Adani Enterprises' mix of businesses. In the five quarters FinLit holds, the combined revenue rose in every quarter, from ₹21,286 Cr to ₹37,235 Cr, and Jan–Mar 2026 had the lowest combined operating margin of the five, 11.5%. Airport traffic and coal demand each have their own seasons, but FinLit's file does not split the quarters by business.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 563
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Adani Enterprises (₹<span class=\"lv\" data-lv=\"c:ADANIENT:market_cap:0g\">3,06,726</span> Cr) is <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of the sub-industry's value and trades at <span class=\"lv\" data-lv=\"c:ADANIENT:pe_ttm:1\">53.5</span>× its last four quarters' earnings; the median P/E across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more with a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">938.9</span>×.",
+   "body_html": "<p>The peer table shows all <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies in order of market value (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a> is worth ₹3,06,726 Cr; <a class=\"kd-lk2\" href=\"/stocks/514446\">LS Industries</a> ₹2,743 Cr, <a class=\"kd-lk2\" href=\"/stocks/540492\">Starlineps Enterprises</a> ₹263 Cr and <a class=\"kd-lk2\" href=\"/stocks/ARENTERP\">Rajdarshan Industries</a> ₹10 Cr (prices of 21 Dec 2026). So the leaders' table is, in practice, one large company beside three small ones, and their ratios describe different kinds of business.</p><p><b>The leaders side by side.</b> Return on equity (ROE), the profit a company earns on its shareholders' money, is 5.9% at Adani Enterprises, 1.6% at LS Industries and 0.2% at Starlineps Enterprises; Rajdarshan Industries' is −0.8%. The median across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more is 1.6%. Return on capital employed (ROCE), which adds lenders' money, has a median of 2.2% across the same <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span>; Adani Enterprises' is 7.3%. The operating margin column is FinLit's trailing-year figure: 10.2% for Adani Enterprises, below its Jul–Sep 2026 quarter's 14.8%, and −4.8% for LS Industries; FinLit's file does not say why the trailing and quarterly margins differ, so the quarter sections use the results lines.</p><p><b>Market-share moves.</b> In Jul–Sep 2026 Adani Enterprises' revenue rose 75.1% while Starlineps Enterprises' fell 46.6% and Rajdarshan Industries' 66.7%, so Adani Enterprises' share of the three companies' combined revenue rose on a year earlier. Its share of the sub-industry's market value is <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>%.</p><p><b>Two measures to read with care.</b> The sales growth column is FinLit's screener figure, a yearly average over five years. For LS Industries it reads 77.1% on FY26 revenue of ₹4 Cr, after four years of revenue near zero in FinLit's yearly data, and for Starlineps Enterprises 79.5%, on revenue that rose from ₹30 Cr in FY24 to ₹98 Cr in FY26; neither compares with Adani Enterprises' 20.5%. The P/E of LS Industries and Starlineps Enterprises rests on four quarters' profit of ₹0.66 Cr and ₹0.28 Cr, so a small change in profit moves it a long way.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>All <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies, FinLit data, 21 Dec 2026</caption><thead><tr><th>Company</th><th>Value ₹ Cr</th><th>Share</th><th>P/E</th><th>P/B</th><th>ROE</th><th>ROCE</th><th>Op. margin</th><th>Sales growth, yearly avg</th><th>1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:market_cap:0g\">3,06,726</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:pe_ttm:1\">53.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:pb:2\">3.15</span>×</td><td class=\"kd-r\">5.9%</td><td class=\"kd-r\">7.3%</td><td class=\"kd-r\">10.2%</td><td class=\"kd-r\">20.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:return_1y:1s\">+7.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/514446\">LS Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:market_cap:0g\">2,743</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:share_of_value_pct:1\">0.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:pe_ttm:1\">4155.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:pb:2\">67.55</span>×</td><td class=\"kd-r\">1.6%</td><td class=\"kd-r\">2.25%</td><td class=\"kd-r\">−4.8%</td><td class=\"kd-r\">77.1%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:return_1y:1s\">−60.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/540492\">Starlineps Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:market_cap:0\">263</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:share_of_value_pct:1\">0.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:pe_ttm:1\">938.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:pb:2\">1.59</span>×</td><td class=\"kd-r\">0.2%</td><td class=\"kd-r\">0.7%</td><td class=\"kd-r\">7.05%</td><td class=\"kd-r\">79.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:return_1y:1s\">+93.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARENTERP\">Rajdarshan Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARENTERP:market_cap:0\">10</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARENTERP:share_of_value_pct:1\">0.0</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARENTERP:pb:2\">0.50</span>×</td><td class=\"kd-r\">−0.8%</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">−14.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARENTERP:return_1y:1s\">−36.5</span>%</td></tr></tbody></table></div><p><b>The unlisted players.</b> The sub-industry's largest unlisted players are private coal traders that publish figures only through their credit rating rationales. The Agarwal group, whose lead company is Agarwal Coal Corporation, reported operating income of ₹9,962 Cr and profit after tax of ₹336 Cr in FY24, on Crisil Ratings' combined view of its companies, and its Indian companies' operating income was about ₹5,800 Cr in Apr–Sep 2024. Crisil Ratings puts its share of India's imported non-coking coal trade at 6–8% since FY18. Carbon Resources, which makes carbon products and ferroalloys and runs a trading business in anthracite, PCI coal, semicoke and manganese ore, reported operating income of ₹3,544 Cr in FY25, about ₹2,900 Cr of it from trading. Phil Coal Benefication reported ₹612 Cr in FY26 (provisional). None has a share price, so none has a market value, P/E or return, and none is in any listed sum, share or median above.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted mineral traders found, from Crisil Ratings' rationales</caption><thead><tr><th>Company</th><th>Operating income ₹ Cr</th><th>Profit after tax ₹ Cr</th><th>Period</th><th>What stands out</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html\">Agarwal Coal Corporation (Agarwal group)</a></td><td class=\"kd-r\">9,962</td><td class=\"kd-r\">336</td><td class=\"kd-r\">FY24</td><td class=\"kd-r\">Imported thermal coal; EBITDA ₹213 a tonne</td></tr><tr><td><a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CarbonResourcesPrivateLimited_September%2015_%202025_RR_378131.html\">Carbon Resources</a></td><td class=\"kd-r\">3,544</td><td class=\"kd-r\">–</td><td class=\"kd-r\">FY25</td><td class=\"kd-r\">Trading segment about ₹2,900 Cr; EBITDA margin 6.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PhilCoalBeneficationPrivateLimited_July%2010_%202026_RR_393810.html\">Phil Coal Benefication</a></td><td class=\"kd-r\">612</td><td class=\"kd-r\">106</td><td class=\"kd-r\">FY26 (provisional)</td><td class=\"kd-r\">Coal washing, crushing and trading</td></tr></tbody></table></div><p>Their figures are for different years, FY24 to FY26, because each rationale reports the latest year its agency had, so they are not added together. Their profit is the rationale's reported profit after tax, not a figure attributable to shareholders.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 513
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Adani Enterprises' operating margin rose from 5.3% in FY22 to 13.9% in FY26 and was 14.8% in Jul–Sep 2026, while the Agarwal group's EBITDA fell from ₹618 to ₹213 a tonne between FY23 and FY24.",
+   "body_html": "<p><b>Five quarters.</b> <a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a>'s operating margin was 15.6% in Jul–Sep 2025, 14.7% in Oct–Dec 2025, dipped to 11.5% in Jan–Mar 2026 and was 15.2% and 14.8% in the two quarters since. Its operating profit rose in every quarter, from ₹3,307 Cr to ₹5,509 Cr. Its net profit attributable to shareholders swung far more: ₹3,199 Cr and ₹5,627 Cr in the first two quarters, losses of ₹221 Cr in Jan–Mar 2026 and ₹1,160 Cr in Apr–Jun 2026, and a profit of ₹1,492 Cr in Jul–Sep 2026. The losses sit below the operating line; the team's notes name a one-time ₹2,644 Cr OFAC settlement booked in Apr–Jun 2026, and FinLit's file does not explain the Jan–Mar loss.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Adani Enterprises, five quarters (₹ Cr; FinLit quarterly results)</caption><thead><tr><th>Quarter</th><th>Revenue</th><th>Operating profit</th><th>Operating margin</th><th>Other income</th><th>Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">21,249</td><td class=\"kd-r\">3,307</td><td class=\"kd-r\">15.6%</td><td class=\"kd-r\">596</td><td class=\"kd-r\">3,199</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">24,820</td><td class=\"kd-r\">3,642</td><td class=\"kd-r\">14.7%</td><td class=\"kd-r\">656</td><td class=\"kd-r\">5,627</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">32,439</td><td class=\"kd-r\">3,731</td><td class=\"kd-r\">11.5%</td><td class=\"kd-r\">748</td><td class=\"kd-r\">−221</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">32,924</td><td class=\"kd-r\">5,019</td><td class=\"kd-r\">15.2%</td><td class=\"kd-r\">622</td><td class=\"kd-r\">−1,160</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">37,216</td><td class=\"kd-r\">5,509</td><td class=\"kd-r\">14.8%</td><td class=\"kd-r\">807</td><td class=\"kd-r\">1,492</td></tr></tbody></table></div><p><a class=\"kd-lk2\" href=\"/stocks/540492\">Starlineps Enterprises</a>'s margin narrowed from 5.9% in Jul–Sep 2025 to 3.0% in Apr–Jun 2026 and to −5.4% in Jul–Sep 2026, and its net profit moved between a loss of ₹2.1 Cr (Jan–Mar 2026) and a profit of ₹1.6 Cr (Jul–Sep 2025). <a class=\"kd-lk2\" href=\"/stocks/514446\">LS Industries</a> made an operating loss in each of its five quarters, from ₹0.7 Cr to ₹0.4 Cr, while other income of about ₹0.5 Cr a quarter kept its net result near zero. <a class=\"kd-lk2\" href=\"/stocks/ARENTERP\">Rajdarshan Industries</a>'s revenue was ₹0.3 Cr or less in each quarter.</p><p><b>Five years.</b> Adani Enterprises' operating margin was 5.3% in FY22, 6.4% in FY23, 11.8% in FY24, 14.6% in FY25 and 13.9% in FY26, and its net profit rose every year, from ₹777 Cr to ₹2,473 Cr, ₹3,241 Cr, ₹7,099 Cr and ₹9,339 Cr. Its revenue moved from ₹69,420 Cr in FY22 to ₹1,36,978 Cr in FY23, back to ₹96,421 Cr in FY24 and to ₹1,00,469 Cr in FY26, a yearly average of 9.7% over four years. So in FY24 it earned more operating profit (₹11,377 Cr) on less revenue than in FY23 (₹8,828 Cr on ₹1,36,978 Cr). Starlineps Enterprises' margin was 10.0% in FY25 and 6.1% in FY26.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Yearly results (₹ Cr; FinLit yearly data)</caption><thead><tr><th>Year</th><th>Adani Ent. revenue</th><th>Adani Ent. operating profit</th><th>Adani Ent. margin</th><th>Adani Ent. net profit</th><th>Starlineps revenue</th><th>Starlineps net profit</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">69,420</td><td class=\"kd-r\">3,713</td><td class=\"kd-r\">5.3%</td><td class=\"kd-r\">777</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>FY23</td><td class=\"kd-r\">1,36,978</td><td class=\"kd-r\">8,828</td><td class=\"kd-r\">6.4%</td><td class=\"kd-r\">2,473</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>FY24</td><td class=\"kd-r\">96,421</td><td class=\"kd-r\">11,377</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">3,241</td><td class=\"kd-r\">30</td><td class=\"kd-r\">2</td></tr><tr><td>FY25</td><td class=\"kd-r\">97,895</td><td class=\"kd-r\">14,252</td><td class=\"kd-r\">14.6%</td><td class=\"kd-r\">7,099</td><td class=\"kd-r\">73</td><td class=\"kd-r\">7</td></tr><tr><td>FY26</td><td class=\"kd-r\">1,00,469</td><td class=\"kd-r\">13,989</td><td class=\"kd-r\">13.9%</td><td class=\"kd-r\">9,339</td><td class=\"kd-r\">98</td><td class=\"kd-r\">1</td></tr></tbody></table></div><p><b>Raw materials and input costs.</b> Imported coal prices fell during FY24, which cut the Agarwal group's EBITDA to ₹213 a tonne from ₹618 the year before, Crisil Ratings says. Carbon Resources' EBITDA margin fell about 200 basis points to 6.4% in FY25 as commodity prices and steel and ferroalloy realisations eased. Wholesale prices rose 12.29% in October 2026 on the official WPI, but FinLit's file holds no official coal price series, so the link to the traders' margins cannot be measured here.</p><p><b>Pricing power.</b> The Agarwal group's per-tonne profit fell by about two-thirds in a year of falling coal prices, from ₹618 to ₹213, even as its volumes held steady, Crisil Ratings says. Adani Enterprises' margin rose from 5.3% to 13.9% over FY22 to FY26; FinLit's file does not split its margin by business, so this report does not say which business lifted it.</p><p><b>Entry barriers.</b> The rationales show that coal trading ties up a lot of working capital and credit. Carbon Resources' gross current assets were 200 days of revenue at 31 Mar 2025, and the Agarwal group borrowed through letters of credit and buyer's credit, with total debt of about ₹1,600 Cr in FY24. Crisil Ratings says competition in coal trading has grown with the entry of many small and mid-sized players, while integrated players gain from scale. Phil Coal Benefication must pay South Eastern Coalfields in advance and hold 177 days of gross current assets, which a new entrant would also have to fund.</p><p><b>Energy, labour and logistics.</b> FinLit's file does not split any company's costs into materials, staff, power and freight, so they are listed in the method as not covered.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 586
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Adani Enterprises carries debt of 0.99× its equity; the median debt to equity across the 3 companies worth ₹100 Cr or more is 0.1×, and Carbon Resources' gearing was 1.5 times at 31 Mar 2025.",
+   "body_html": "<p><b>Debt.</b> The Agarwal group borrows mostly through working capital limits, including letters of credit, Crisil Ratings says. Adani Enterprises' debt is 0.99× its equity in FinLit's data, against 0.01× at LS Industries, 0.07× at Starlineps Enterprises and none at Rajdarshan Industries; the median across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more is 0.1×. The team's notes name heavy capital spending and net debt as the figures to read for Adani Enterprises, and its plan of ₹35,000–40,000 Cr of capital spending a year shows why.</p><p><b>Capital spending.</b> FinLit's file holds no cash-flow statements, so the companies' actual spending is not shown. The plan Adani Enterprises stated, ₹35,000–40,000 Cr a year for the next couple of years led by airports, data centres and PVC, is the only figure FinLit holds, and it is the company's statement, not a FinLit estimate. Among the unlisted players, Carbon Resources added a 36,000-tonne ferroalloy plant in Jan–Mar 2025.</p><p><b>Working capital and cash conversion.</b> Traders' cash is tied up in stock, receivables and advances. Carbon Resources' gross current assets were 200 days at 31 Mar 2025, Crisil Ratings says, as it imported more in bulk and gave suppliers advances; Phil Coal Benefication's were 177 days at 31 Mar 2026, from advances to South Eastern Coalfields and a large cash balance. The listed companies' receivable and inventory days are not in FinLit's file, so how much of their profit turns into cash is not shown.</p><p><b>Returns on capital.</b> ROCE, operating profit over all the money in a company, is 7.3% at Adani Enterprises, 2.25% at LS Industries, 0.7% at Starlineps Enterprises and 0.3% at Rajdarshan Industries; the median across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more is 2.2%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns (FinLit data, 21 Dec 2026; unlisted figures from Crisil Ratings)</caption><thead><tr><th>Company</th><th>Debt / equity</th><th>ROCE</th><th>ROE</th><th>Other balance-sheet measure</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a></td><td class=\"kd-r\">0.99×</td><td class=\"kd-r\">7.3%</td><td class=\"kd-r\">5.9%</td><td class=\"kd-r\">Capital spending plan ₹35,000–40,000 Cr a year (company)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/514446\">LS Industries</a></td><td class=\"kd-r\">0.01×</td><td class=\"kd-r\">2.25%</td><td class=\"kd-r\">1.6%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/540492\">Starlineps Enterprises</a></td><td class=\"kd-r\">0.07×</td><td class=\"kd-r\">0.7%</td><td class=\"kd-r\">0.2%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARENTERP\">Rajdarshan Industries</a></td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\">0.3%</td><td class=\"kd-r\">−0.8%</td><td class=\"kd-r\">–</td></tr><tr><td>Agarwal group (unlisted)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">Total debt about ₹1,600 Cr, FY24</td></tr><tr><td>Carbon Resources (unlisted)</td><td class=\"kd-r\">Gearing 1.5 times</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">Net worth ₹1,117 Cr, 31 Mar 2025</td></tr><tr><td>Phil Coal Benefication (unlisted)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">Net worth ₹713.6 Cr, 31 Mar 2026</td></tr></tbody></table></div><p><b>The sub-industry's own measures.</b> The metals family's measures are production, sales volume, EBITDA per tonne and realisation. The ones FinLit holds for this sub-industry are Adani Enterprises' volumes, 7.4 million tonnes of coal traded, 6.0 million tonnes handled, 10.7 million tonnes of mining dispatch and 80.6 thousand tonnes of copper sold in Jul–Sep 2026, and the Agarwal group's EBITDA of ₹213 a tonne in FY24. Realisation per tonne is not given by any company in FinLit's file, and a per-company table of these measures for five quarters waits for the Industry KPI registry, so it is not read yet.</p><p><b>Quality of earnings.</b> Other income matters at the small companies: Starlineps Enterprises' ₹3.2 Cr of other income in Jul–Sep 2026 turned an operating loss of ₹1.1 Cr into a net profit of ₹1.2 Cr, and LS Industries' other income of ₹0.6 Cr in Apr–Jun 2026 was larger than its operating loss of ₹0.4 Cr. At Adani Enterprises other income was ₹807 Cr, beside operating profit of ₹5,509 Cr.</p>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 449
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Revenue rose 74.9% in Jul–Sep 2026 for the 3 companies with five quarters: copper, airports and solar drove it while Adani Enterprises' coal trading volume fell 34%.",
+   "body_html": "<p>Four forces explain most of the movement in this sub-industry's latest figures. Each is described with the evidence FinLit holds; none is a forecast.</p><h3>1. Adani Enterprises' new businesses</h3><p>The sub-industry's revenue growth comes from businesses that are not mineral trading. Adani Enterprises' copper sales were 80.6 thousand tonnes in Jul–Sep 2026, 5.8 times a year earlier, as its new smelter ramped up; its solar module sales were 1,478 MW, 35% more, and Adani New Industries' income rose 15% to ₹3,669 Cr while its EBITDA fell 7%. Its airports earned EBITDA of ₹1,641 Cr, 55% more. The company's module lines reached 10 GW after 4.3 GW of TOPCon lines were added in September 2026, and a 6 GW cell line is under construction. These additions explain why revenue rose 75.1% in the quarter while coal trading shrank.</p><h3>2. Domestic coal against imported coal</h3><p>Coal output rose 23.1% in October 2026, the core industries index shows, and Adani Enterprises' coal trading volume fell 34% to 7.4 million tonnes in Jul–Sep 2026. The team's notes read more domestic coal as less need to import. Crisil Ratings expected the Agarwal group's volumes to be supported by more trading of Indian coal as imported volumes fell, and the government's guidelines for power plants to blend imported coal also supported traders. Phil Coal Benefication, which buys from South Eastern Coalfields rather than importing, grew revenue to ₹612 Cr in FY26 from ₹577 Cr in FY25.</p><h3>3. World coal prices and past cycles</h3><p>The last cycle in FinLit's figures shows how far revenue and margins can swing. Adani Enterprises' revenue nearly doubled from ₹69,420 Cr in FY22 to ₹1,36,978 Cr in FY23 and fell back to ₹96,421 Cr in FY24; the Agarwal group's operating income fell from ₹13,153 Cr in FY23 to ₹9,962 Cr in FY24, and its EBITDA from ₹618 to ₹213 a tonne, as imported coal prices fell, Crisil Ratings says. That is the last downturn in the figures FinLit holds: revenue fell by roughly a quarter or more for both, and the pure trader's per-tonne profit fell by about two-thirds, while Adani Enterprises' operating profit still rose to ₹11,377 Cr; FinLit's file does not split it by business.</p><h3>4. Services, washing and technology</h3><p>Some traders earn more by adding a service. Phil Coal Benefication washes and crushes the coal it sells and set up an advanced washery that began in February 2018; it reported profit after tax of ₹106 Cr on ₹612 Cr of operating income in FY26 (provisional). Carbon Resources combines trading with its own carbon and ferroalloy plants, and its trading segment of about ₹2,900 Cr sits beside a manufacturing business. Adani Enterprises' coal handling volume rose 41% to 6.0 million tonnes while its trading fell, and its mining services dispatched 10.7 million tonnes for mine owners. In manufacturing, its newer TOPCon solar module lines are the main technology change in the figures FinLit holds.</p><p><b>Deals.</b> FinLit's file records no merger, demerger, stake sale or new listing among the four listed companies with a date and a figure. The team's notes describe Adani Enterprises as an incubator that grows businesses until they can stand alone or be listed separately, but name no transaction in the period.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 535
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Coal output rose 23.1% in October 2026 on the core industries index; coal import policy, AERA's airport charges and MNRE's module lists shape Adani Enterprises' businesses.",
+   "body_html": "<p>The rules that matter here are coal policy, for every trader, and the rules over Adani Enterprises' newer businesses, because it is <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of the value. The team's notes name four; FinLit's file gives no date or figure for the rules themselves, so each is described by what it does and who it touches.</p><p><b>Coal: domestic output and imports.</b> The Ministry of Coal sets domestic output and import policy. Domestic output is tracked by the core industries index: coal output rose 23.1% in October 2026 (released on 20 Nov 2026). For a trader of imported coal, that is less to import: Adani Enterprises' coal trading volume fell 34% in Jul–Sep 2026. Government guidelines for power plants to blend imported coal, which Crisil Ratings names, worked the other way and supported traders' volumes.</p><p><b>Airport charges.</b> The Airports Economic Regulatory Authority of India (AERA) sets the charges at major airports. Adani Enterprises' airports earned income of ₹3,786 Cr in Jul–Sep 2026 on 21.2 million passengers.</p><p><b>Solar manufacturing.</b> The Ministry of New and Renewable Energy keeps the ALMM lists of approved solar modules and cells. Adani Enterprises' module sales were 1,478 MW in Jul–Sep 2026.</p><p><b>Mining and copper.</b> The Ministry of Mines sets mineral and metal policy, which covers the mining services Adani Enterprises runs (10.7 million tonnes dispatched in Jul–Sep 2026) and its copper business.</p><p><b>Disclosure.</b> The four listed companies file quarterly results and shareholding with the exchanges; LS Industries' results in FinLit's data stop at Apr–Jun 2026. The unlisted traders' figures here come from rating rationales. FinLit's file holds no official rate table for customs duty on imported coal or GST on coal sales, and no central scheme aimed at traders, so taxes and schemes are listed in the method as not covered.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules that affect the sub-industry</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Coal output and import policy (<a class=\"kd-lk2\" href=\"https://coal.gov.in\">Ministry of Coal</a>)</td><td class=\"kd-r\">In force; output +23.1% in Oct 2026 (released 20 Nov 2026)</td><td class=\"kd-r\">Adani Enterprises; unlisted importers such as the Agarwal group</td></tr><tr><td>Airport charges (<a class=\"kd-lk2\" href=\"https://aera.gov.in\">AERA</a>)</td><td class=\"kd-r\">Per tariff order; FinLit's file gives no date</td><td class=\"kd-r\">Adani Enterprises (airports)</td></tr><tr><td>ALMM lists for modules and cells (<a class=\"kd-lk2\" href=\"https://mnre.gov.in\">MNRE</a>)</td><td class=\"kd-r\">In force; FinLit's file gives no date</td><td class=\"kd-r\">Adani Enterprises (solar manufacturing)</td></tr><tr><td>Mineral and metal policy (<a class=\"kd-lk2\" href=\"https://mines.gov.in\">Ministry of Mines</a>)</td><td class=\"kd-r\">In force; FinLit's file gives no date</td><td class=\"kd-r\">Adani Enterprises (mining services, copper)</td></tr><tr><td>Quarterly results and shareholding filings (SEBI, exchanges)</td><td class=\"kd-r\">Each quarter; latest Jul–Sep 2026</td><td class=\"kd-r\">All four listed companies</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 293
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more with four quarters of results and a profit, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">938.9</span>× and the median P/B <span class=\"lv\" data-lv=\"a:median_pb:1\">3.1</span>×; Adani Enterprises trades at <span class=\"lv\" data-lv=\"c:ADANIENT:pe_ttm:1\">53.5</span>× earnings.",
+   "body_html": "<p><b>Earnings multiples.</b> P/E here is the market value divided by the last four quarters' profit attributable to shareholders. The <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more all have four quarters of results in FinLit's data and a profit over them, and their median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">938.9</span>× (as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a> trades at <span class=\"lv\" data-lv=\"c:ADANIENT:pe_ttm:1\">53.5</span>× its four quarters' profit of ₹5,738 Cr, <a class=\"kd-lk2\" href=\"/stocks/514446\">LS Industries</a> at <span class=\"lv\" data-lv=\"c:514446:pe_ttm:1\">4155.4</span>× its ₹0.66 Cr and <a class=\"kd-lk2\" href=\"/stocks/540492\">Starlineps Enterprises</a> at <span class=\"lv\" data-lv=\"c:540492:pe_ttm:1\">938.9</span>× its ₹0.28 Cr. Rajdarshan Industries lost ₹0.16 Cr over its four quarters, so it has no P/E. The median is the middle of three very different numbers, and the two small companies' multiples rest on profits of less than ₹1 Cr. LS Industries' four quarters end in Apr–Jun 2026 because its later results are not in FinLit's data.</p><p><b>The screener's own P/E.</b> FinLit's screener stores a P/E of its own date for each company; for LS Industries it differs from this report's basis by 23.6% and for Starlineps Enterprises by 33.4%. This report uses one basis throughout and never quotes the stored figure.</p><p><b>Against growth and returns.</b> Adani Enterprises' revenue grew 75.1% in Jul–Sep 2026 and its ROE is 5.9%; LS Industries' ROE is 1.6% and Starlineps Enterprises' 0.2%, against a median of 1.6% across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span>. Adani Enterprises' net profit rose from ₹777 Cr in FY22 to ₹9,339 Cr in FY26, while its four-quarter profit of ₹5,738 Cr includes the two loss quarters of Jan–Mar and Apr–Jun 2026.</p><p><b>Book value.</b> Price to book (P/B) compares market value with the shareholders' money in the company. The median across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">3.1</span>×. Adani Enterprises trades at <span class=\"lv\" data-lv=\"c:ADANIENT:pb:2\">3.15</span>× book, LS Industries at <span class=\"lv\" data-lv=\"c:514446:pb:2\">67.55</span>× on an ROE of 1.6%, Starlineps Enterprises at <span class=\"lv\" data-lv=\"c:540492:pb:2\">1.59</span>× and Rajdarshan Industries at <span class=\"lv\" data-lv=\"c:ARENTERP:pb:2\">0.50</span>×.</p><p><b>Dividends.</b> The median dividend yield across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%; Adani Enterprises' yield is <span class=\"lv\" data-lv=\"c:ADANIENT:dividend_yield:2\">0.05</span>%, and the other three pay none in FinLit's data.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and price moves, FinLit data, 21 Dec 2026</caption><thead><tr><th>Company</th><th>P/E</th><th>P/B</th><th>Dividend yield</th><th>1 year</th><th>3 months</th><th>Below 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Adani Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:pe_ttm:1\">53.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:pb:2\">3.15</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:dividend_yield:2\">0.05</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:return_1y:1s\">+7.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:ret_3m:1s\">−21.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ADANIENT:pct_from_high:1\">30.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/514446\">LS Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:pe_ttm:1\">4155.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:pb:2\">67.55</span>×</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:return_1y:1s\">−60.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:ret_3m:1s\">+3.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:514446:pct_from_high:1\">76.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/540492\">Starlineps Enterprises</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:pe_ttm:1\">938.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:pb:2\">1.59</span>×</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:return_1y:1s\">+93.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:ret_3m:1s\">−25.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:540492:pct_from_high:1\">57.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ARENTERP\">Rajdarshan Industries</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARENTERP:pb:2\">0.50</span>×</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARENTERP:return_1y:1s\">−36.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARENTERP:ret_3m:1s\">−11.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ARENTERP:pct_from_high:1\">38.3</span>%</td></tr></tbody></table></div><p><b>Breadth over the year.</b> Of the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">2</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+7.0</span>%. Starlineps Enterprises rose 93.1% and Adani Enterprises 7.0%, while LS Industries fell 60.3% (prices of 21 Dec 2026). Over three months Adani Enterprises moved <span class=\"lv\" data-lv=\"c:ADANIENT:ret_3m:1s\">−21.0</span>% and it is <span class=\"lv\" data-lv=\"c:ADANIENT:pct_from_high:1\">30.2</span>% below its 52-week high. The team's Sector Pulse read the industry as \"Losing steam\" on 11 Dec 2026.</p><p><b>Ownership and flows.</b> In Adani Enterprises, promoters held 71.97% at 30 Sep 2026, 2.00 points less than a year earlier; foreign institutions held 10.66% (1.14 points less) and domestic institutions 10.62% (4.09 points more), FinLit's shareholding data shows. So over the year to 30 Sep 2026 domestic institutions added to their holding while foreign institutions cut theirs. The three small companies' shareholding is not in the figures FinLit's file holds.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Adani Enterprises' shareholders (FinLit shareholding data)</caption><thead><tr><th>Holder</th><th>30 Sep 2026</th><th>Change on 30 Sep 2025</th></tr></thead><tbody><tr><td>Promoters</td><td class=\"kd-r\">71.97%</td><td class=\"kd-r\"><span class=\"kd-dn\">−2.00 pts</span></td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">10.66%</td><td class=\"kd-r\"><span class=\"kd-dn\">−1.14 pts</span></td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">10.62%</td><td class=\"kd-r\"><span class=\"kd-up\">+4.09 pts</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 485
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Adani Enterprises is <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of the sub-industry's value and carries debt of 0.99× its equity, so its build-out and its debt are the largest risks in the figures.",
+   "body_html": "<h3>1. One company is the sub-industry</h3><p>Adani Enterprises is <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of the value and made ₹37,216 Cr of the three companies' ₹37,235 Cr of revenue in Jul–Sep 2026. Every total, from market value to quarter sums, moves with it, and its airports, copper and solar results stand in for \"mineral trading\". The three small listed traders together are worth about one per cent. Most exposed: anyone reading the totals as a guide to coal traders; Adani Enterprises itself, whose own risks become the sub-industry's.</p><h3>2. Debt and the build-out</h3><p>Adani Enterprises' debt is 0.99× its equity, against a median of 0.1× across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more, and it plans ₹35,000–40,000 Cr of capital spending a year; the team's notes name net debt as the figure that shows how that spending is funded. Among the unlisted players, Carbon Resources' gearing rose to 1.5 times at 31 Mar 2025 from 1.2 times a year earlier. Most exposed: Adani Enterprises; Carbon Resources.</p><h3>3. Coal prices and volumes</h3><p>Falling coal prices cut the Agarwal group's margin, Crisil Ratings says: the Agarwal group's EBITDA fell from ₹618 to ₹213 a tonne between FY23 and FY24 as imported coal prices fell, and its operating income from ₹13,153 Cr to ₹9,962 Cr. Domestic output rose 23.1% in October 2026, and Adani Enterprises' coal trading volume fell 34% in Jul–Sep 2026. Most exposed: Adani Enterprises' coal trading, the Agarwal group and other importers.</p><h3>4. The rupee</h3><p>The Agarwal group imports its coal against letters of credit and buyer's credit, so its liability is in US dollars. The Agarwal group hedged 81% of its foreign-currency exposure in FY24 and still had a forex loss, including hedging cost, of ₹47 Cr, Crisil Ratings says; Carbon Resources' trading is also exposed to currency moves, it adds. FinLit's file holds no RBI or FBIL rupee series for this report, so the rupee's own move is not shown. Most exposed: the unlisted importers; Adani Enterprises' coal trading.</p><h3>5. Small companies with thin or missing data</h3><p>LS Industries' results stop at Apr–Jun 2026 in FinLit's data, and it trades at <span class=\"lv\" data-lv=\"c:514446:pb:2\">67.55</span>× book on an ROE of 1.6% with four quarters' profit of ₹0.66 Cr. Starlineps Enterprises' revenue fell 46.6% in Jul–Sep 2026 and it made an operating loss, and Rajdarshan Industries' revenue was near nothing. LS Industries' stock moved <span class=\"lv\" data-lv=\"c:514446:return_1y:1s\">−60.3</span>% over the year. Most exposed: LS Industries, Starlineps Enterprises and Rajdarshan Industries.</p><p><b>Sustainability disclosures.</b> FinLit's data does not yet hold the companies' business responsibility and sustainability reports (BRSR) or their operating measures, so emissions, energy and safety figures are listed in the method as not covered.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 439
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Adani Enterprises' Oct–Dec 2026 results, due by 14 Feb 2027, will give the next coal trading volume after 7.4 million tonnes and the next net profit after ₹1,492 Cr in Jul–Sep 2026.",
+   "body_html": "<p>These are the numbers and dates that will show where the sub-industry is heading. None is a forecast; each is a figure that will be published.</p><p><b>Adani Enterprises' segments.</b> Its Oct–Dec 2026 results, due by 14 Feb 2027, will give the next coal trading volume (7.4 million tonnes in Jul–Sep 2026), copper sales (80.6 thousand tonnes), airport passengers (21.2 million) and EBITDA by business, and its net debt will show how the capital spending is funded.</p><p><b>Coal output.</b> The Office of the Economic Adviser publishes the core industries index each month; coal output rose 23.1% in October 2026, and the November reading is next.</p><p><b>The small companies.</b> LS Industries' Jul–Sep 2026 results, not yet in FinLit's data, and the three small companies' Oct–Dec 2026 results will show whether their revenue and other income hold. Shareholding at 31 Dec 2026, filed in January, will show whether domestic institutions keep adding to Adani Enterprises (4.09 points in the year to 30 Sep 2026).</p><p><b>Policy dates.</b> The Union Budget on 1 Feb 2027 sets taxes and spending; DGCA's monthly traffic data shows airport demand.</p><p><b>The unlisted traders.</b> Newer rating rationales would carry newer figures for the Agarwal group (latest FY24) and Carbon Resources (latest FY25). Insider-trading and substantial-acquisition disclosures on the exchanges are not in FinLit's data yet.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Dates and indicators ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Adani Enterprises Oct–Dec 2026 results</td><td class=\"kd-r\">Coal volume, copper, airports, profit, net debt</td><td class=\"kd-r\">By 14 Feb 2027</td></tr><tr><td>Core industries index (coal)</td><td class=\"kd-r\">Domestic coal supply; +23.1% in Oct 2026</td><td class=\"kd-r\">Monthly; November reading next</td></tr><tr><td>DGCA domestic traffic</td><td class=\"kd-r\">Airport demand; −5.2% in Oct 2026</td><td class=\"kd-r\">Monthly</td></tr><tr><td>Union Budget</td><td class=\"kd-r\">Customs duty on coal; spending</td><td class=\"kd-r\">1 Feb 2027</td></tr><tr><td>Shareholding at 31 Dec 2026</td><td class=\"kd-r\">Institutional and promoter changes</td><td class=\"kd-r\">Jan 2027</td></tr><tr><td>LS Industries' Jul–Sep 2026 results</td><td class=\"kd-r\">Results missing from FinLit's data</td><td class=\"kd-r\">When filed</td></tr><tr><td>Rating rationales of the unlisted traders</td><td class=\"kd-r\">Newer revenue and profit</td><td class=\"kd-r\">On each annual review</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 215
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Adani Enterprises (₹3,06,726 Cr) leads the 4 listed companies in FinLit's data of 21 Dec 2026, ahead of LS Industries (prices of 21 Dec 2026); the largest unlisted coal trader found, the Agarwal group, reported ₹9,962 Cr of operating income in FY24.",
+   "body_html": "<p>All four listed companies, in order of market value (prices of 21 Dec 2026), then the three largest unlisted traders FinLit found with published figures. Quarter figures are Jul–Sep 2026 against Jul–Sep 2025 where FinLit holds them; ratios are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. FinLit's file records no listing dates, so it names no new listing; the three companies after Adani Enterprises are the sub-industry's mid-size and small members, and the sub-industry has no company beyond the top 15 to name.</p><h3>1. Adani Enterprises</h3><p>The Adani group's coal trader and incubator: coal trading (integrated resource management), mining services, airports, solar modules and wind turbines, copper, data centres and roads, the team's notes say. Worth ₹<span class=\"lv\" data-lv=\"c:ADANIENT:market_cap:0g\">3,06,726</span> Cr, <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹37,216 Cr (+75.1%), operating profit ₹5,509 Cr at a 14.8% margin and net profit attributable to shareholders ₹1,492 Cr (−53.4%). Coal trading volume fell 34% to 7.4 million tonnes while copper sales were 80.6 thousand tonnes. FY26 net profit was ₹9,339 Cr. It trades at <span class=\"lv\" data-lv=\"c:ADANIENT:pe_ttm:1\">53.5</span>× earnings and <span class=\"lv\" data-lv=\"c:ADANIENT:pb:2\">3.15</span>× book, with an ROE of 5.9%, ROCE of 7.3% and debt of 0.99× equity; the stock moved <span class=\"lv\" data-lv=\"c:ADANIENT:return_1y:1s\">+7.0</span>% over the year and is <span class=\"lv\" data-lv=\"c:ADANIENT:pct_from_high:1\">30.2</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/ADANIENT\">Open the Adani Enterprises company report</a>.</p><h3>2. LS Industries</h3><p>A company FinLit classifies under Trading - Minerals, worth ₹<span class=\"lv\" data-lv=\"c:514446:market_cap:0g\">2,743</span> Cr, <span class=\"lv\" data-lv=\"c:514446:share_of_value_pct:1\">0.9</span>% of the sub-industry; FinLit's file does not describe its business, so this snapshot gives only what the figures show. Its latest results in FinLit's data are for Apr–Jun 2026: revenue of ₹1.3 Cr, 149.0% more than a year earlier, an operating loss of ₹0.4 Cr and a net profit of ₹1.3 Cr. It made losses in each of FY22 to FY26, ₹21 Cr in FY25 and ₹1 Cr in FY26, on FY26 revenue of ₹4 Cr. It trades at <span class=\"lv\" data-lv=\"c:514446:pe_ttm:1\">4155.4</span>× its four quarters' profit of ₹0.66 Cr and <span class=\"lv\" data-lv=\"c:514446:pb:2\">67.55</span>× book, with an ROE of 1.6% and debt of 0.01× equity; the stock moved <span class=\"lv\" data-lv=\"c:514446:return_1y:1s\">−60.3</span>% over the year and is <span class=\"lv\" data-lv=\"c:514446:pct_from_high:1\">76.8</span>% below its 52-week high. Its Jul–Sep 2026 results are not yet in FinLit's data. <a class=\"kd-lk2\" href=\"/stocks/514446\">Open the LS Industries company report</a>.</p><h3>3. Starlineps Enterprises</h3><p>A small company FinLit classifies under Trading - Minerals, worth ₹<span class=\"lv\" data-lv=\"c:540492:market_cap:0\">263</span> Cr, <span class=\"lv\" data-lv=\"c:540492:share_of_value_pct:1\">0.1</span>% of the sub-industry; FinLit's file does not describe its business. Its revenue rose from ₹30 Cr in FY24 to ₹73 Cr in FY25 and ₹98 Cr in FY26, with net profit of ₹2 Cr, ₹7 Cr and ₹1 Cr. In Jul–Sep 2026 revenue was ₹19.7 Cr (−46.6%), the operating result a loss of ₹1.1 Cr and net profit ₹1.2 Cr (−20.4%) after other income of ₹3.2 Cr. It trades at <span class=\"lv\" data-lv=\"c:540492:pe_ttm:1\">938.9</span>× earnings and <span class=\"lv\" data-lv=\"c:540492:pb:2\">1.59</span>× book, with an ROE of 0.2% and debt of 0.07× equity; the stock moved <span class=\"lv\" data-lv=\"c:540492:return_1y:1s\">+93.1</span>% over the year but <span class=\"lv\" data-lv=\"c:540492:ret_3m:1s\">−25.1</span>% over three months, and is <span class=\"lv\" data-lv=\"c:540492:pct_from_high:1\">57.9</span>% below its high. <a class=\"kd-lk2\" href=\"/stocks/540492\">Open the Starlineps Enterprises company report</a>.</p><h3>4. Rajdarshan Industries</h3><p>A company worth ₹<span class=\"lv\" data-lv=\"c:ARENTERP:market_cap:0\">10</span> Cr, <span class=\"lv\" data-lv=\"c:ARENTERP:share_of_value_pct:1\">0.0</span>% of the sub-industry and below the ₹100 Cr line used for medians; FinLit's file does not describe its business. Its revenue was ₹0.3 Cr or less in each of the last five quarters and ₹1 Cr in FY26; in Jul–Sep 2026 it lost ₹0.2 Cr, and over four quarters ₹0.16 Cr, so it has no P/E. It trades at <span class=\"lv\" data-lv=\"c:ARENTERP:pb:2\">0.50</span>× book, has no debt, and its ROE is −0.8%; the stock moved <span class=\"lv\" data-lv=\"c:ARENTERP:return_1y:1s\">−36.5</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/ARENTERP\">Open the Rajdarshan Industries company report</a>.</p><h3>Agarwal Coal Corporation (Agarwal group, unlisted)</h3><p>An importer of non-coking (thermal) coal, the lead company of the Agarwal group, which Crisil Ratings assesses, as companies with common promoters, together with Agarwal Fuel Corporation, a Singapore company and a coal washery. It sells mainly to small and medium users in textiles, steel, captive power and ceramics, and Crisil Ratings puts its share of India's imported non-coking coal trade at 6–8% since FY18. The group's operating income was ₹9,962 Cr in FY24, against ₹13,153 Cr in FY23, and its profit after tax ₹336 Cr against ₹506 Cr; EBITDA fell to ₹213 a tonne from ₹618. Its Indian companies reported operating income of about ₹5,800 Cr and profit after tax of ₹155 Cr in Apr–Sep 2024. It hedged 81% of its currency exposure in FY24 and cut total debt to about ₹1,600 Cr. It has no share price. <a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html\">Crisil Ratings' rationale, 6 Jan 2025</a>.</p><h3>Carbon Resources (unlisted)</h3><p>A private company that makes calcined petroleum coke, electrically calcined anthracite, carbon paste and ferroalloys in five states and, with its subsidiaries, runs a global trading business in anthracite coal, PCI coal, semicoke and manganese ore, Crisil Ratings says. Its operating income was ₹3,544 Cr in FY25, up from ₹2,915 Cr in FY24, and its trading segment contributed about ₹2,900 Cr of FY25 revenue. Its EBITDA margin fell to 6.4% in FY25; gearing was 1.5 times and net worth ₹1,117 Cr at 31 Mar 2025, and gross current assets were 200 days. It added a 36,000-tonne ferroalloy plant in Jan–Mar 2025. It has no share price. <a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CarbonResourcesPrivateLimited_September%2015_%202025_RR_378131.html\">Crisil Ratings' rationale, 15 Sep 2025</a>.</p><h3>Phil Coal Benefication (unlisted)</h3><p>A private company in Bilaspur, Chhattisgarh, that washes, crushes, trades and transports coal bought from South Eastern Coalfields, Crisil Ratings says. Its operating income was ₹612 Cr in FY26 (provisional) against ₹577 Cr in FY25, and its profit after tax ₹106 Cr against ₹85 Cr. Net worth rose to ₹713.6 Cr at 31 Mar 2026; gross current assets were 177 days, and it had invested ₹224 Cr in group companies. It has no share price. <a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PhilCoalBeneficationPrivateLimited_July%2010_%202026_RR_393810.html\">Crisil Ratings' rationale, 10 Jul 2026</a>.</p><p><b>Reading the snapshots together.</b> The listed snapshots and the unlisted ones describe different kinds of company. Adani Enterprises is a diversified group whose coal trading is one business among several; the three small listed companies report revenue of a few crore a quarter or less and give no description of their business in FinLit's file. The unlisted traders are the sub-industry's pure coal and mineral traders, and their figures, ₹9,962 Cr of operating income for the Agarwal group in FY24 and ₹3,544 Cr for Carbon Resources in FY25, are each far larger than any listed member's except Adani Enterprises'. Their years differ, so they are read side by side, never added.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1064
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Adani Enterprises is <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of the sub-industry's ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,09,742</span> Cr value, so most answers about mineral trading start with it.",
+   "body_html": "<details><summary>Which companies are in Trading - Minerals, and how big is it?</summary><p>FinLit places <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies here, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,09,742</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>: Adani Enterprises, LS Industries, Starlineps Enterprises and Rajdarshan Industries. Adani Enterprises is <span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of that value. For the wider industry, including the steel and metal traders, see the <a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/metals-minerals-trading\">Metals &amp; Minerals Trading industry report</a>.</p></details><details><summary>Why does NSE call Adani Enterprises a mineral trader?</summary><p>Because of its coal trading business, which it calls integrated resource management. Most of its value now sits in airports and new businesses, and its coal trading volume fell 34% to 7.4 million tonnes in Jul–Sep 2026.</p></details><details><summary>How did the sub-industry do in the latest quarter?</summary><p>The 3 companies with five quarters of results earned revenue of ₹37,235 Cr in Jul–Sep 2026, up 74.9%, and net profit attributable to shareholders of ₹1,493 Cr, down 53.3%. Profit grew at none of them and fell at 2; one made a loss.</p></details><details><summary>Why did Adani Enterprises' profit fall while revenue rose?</summary><p>Its net profit attributable to shareholders was ₹1,492 Cr in Jul–Sep 2026 against ₹3,199 Cr a year earlier, though its own EBITDA rose 62% to ₹6,316 Cr. FinLit's file does not hold the year-ago items behind the stronger comparison; in Apr–Jun 2026 it also booked a one-time ₹2,644 Cr OFAC settlement.</p></details><details><summary>How do coal traders make money, and how thin are their margins?</summary><p>They earn a spread on each tonne bought and sold, plus fees for handling and transport. The Agarwal group earned EBITDA of ₹213 a tonne in FY24, down from ₹618 in FY23, on operating income of ₹9,962 Cr and profit after tax of ₹336 Cr.</p></details><details><summary>What is the sub-industry's P/E?</summary><p>Across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more with four quarters of results and a profit, the median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">938.9</span>×. Adani Enterprises trades at <span class=\"lv\" data-lv=\"c:ADANIENT:pe_ttm:1\">53.5</span>×; the two small companies' multiples rest on profits of less than ₹1 Cr.</p></details><details><summary>Which large mineral traders are not listed?</summary><p>The Agarwal group (operating income ₹9,962 Cr in FY24), Carbon Resources (₹3,544 Cr in FY25, about ₹2,900 Cr of it from trading) and Phil Coal Benefication (₹612 Cr in FY26), from Crisil Ratings' rationales. They have no share price, so no market value or P/E.</p></details><details><summary>What are the main risks?</summary><p>The concentration in one company (<span class=\"lv\" data-lv=\"c:ADANIENT:share_of_value_pct:1\">99.0</span>% of value), Adani Enterprises' debt of 0.99× equity and its capital spending, falling coal imports as domestic output rose 23.1% in October 2026, coal prices, the rupee and thin data on the three small companies.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 426
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Plain meanings of the 12 terms this report uses, from integrated resource management to rating rationale.",
+   "body_html": "<dl><dt>Integrated resource management</dt><dd>Adani Enterprises' name for its coal trading: buying coal abroad and delivering it to Indian power plants and factories.</dd><dt>Incubation</dt><dd>Starting new businesses inside a parent company until they are large enough to stand alone or be listed separately.</dd><dt>Coal beneficiation (washing)</dt><dd>Washing and crushing coal before it is sold.</dd><dt>Mining services (mine developer-operator)</dt><dd>Running a mine for its owner for a fee.</dd><dt>Operating income</dt><dd>A rating agency's word for revenue from operations: sales, without other income.</dd><dt>EBITDA per tonne</dt><dd>Earnings before interest, tax, depreciation and amortisation divided by the tonnes sold: a trader's profit on each tonne.</dd><dt>Gross current assets (days)</dt><dd>Stock, receivables, advances and cash, counted in days of revenue: how long the money is tied up.</dd><dt>Operating profit (EBITDA)</dt><dd>Revenue less operating costs, before interest, depreciation, other income and tax.</dd><dt>Other income</dt><dd>Income outside the main business, such as interest on cash, dividends and gains.</dd><dt>P/E</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>P/B (price to book)</dt><dd>Market value divided by the shareholders' money in the company.</dd><dt>Rating rationale</dt><dd>A credit rating agency's published reasons for a rating, with the company's reported figures; the source for unlisted companies here.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 200
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data read on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; official figures from the bodies named; unlisted figures from three Crisil Ratings rationales.",
+   "body_html": "<ul><li>Company figures are FinLit data for the <span class=\"lv\" data-lv=\"a:companies:0\">4</span> listed companies FinLit's classification table (NSE Indices, July 2023) places in the Trading - Minerals sub-industry of the Metals &amp; Minerals Trading industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, quarterly results to Jul–Sep 2026 (to Apr–Jun 2026 for LS Industries) and yearly results to FY26. Medians and rose/fell counts cover the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more, each median over those with the figure.</li><li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. Adani Enterprises' own EBITDA includes other income, so it is higher than FinLit's operating profit. No company here is a bank.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. A company's own release may give another figure: Adani Enterprises' release gave profit to shareholders of ₹1,492 Cr for Jul–Sep 2026, down 55% from ₹3,304 Cr, where FinLit's year-ago figure is ₹3,199 Cr and its fall 53.4%.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, for every company and for the median (across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">3</span> companies worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). The screener's own stored P/E differs by 23.6% for LS Industries and 33.4% for Starlineps Enterprises; this report uses one basis throughout. A dash means FinLit holds no figure or the company lost money over the four quarters.</li><li><b>Quarter sums</b> cover the 3 companies with five quarters of results to Jul–Sep 2026: Adani Enterprises, Starlineps Enterprises and Rajdarshan Industries. LS Industries' results in FinLit's data stop at Apr–Jun 2026; it still trades (market value ₹<span class=\"lv\" data-lv=\"c:514446:market_cap:0g\">2,743</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>) and is shown on its own. No company here is inside another's results on FinLit's overlap list, so nothing is left out of the sums for being counted twice, and no company is listed twice.</li><li>NSE uses one basic industry for all four companies, so the sub-industry has no official split below it.</li><li>Adani Enterprises' business figures and statements, its shareholding changes, the OFAC settlement, the capital spending plan and the Sector Pulse reading are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, the company's filings and the official bodies named.</li><li><b>Unlisted players</b>: figures from their published credit rating rationales (Crisil Ratings, a SEBI-registered rating agency), each with its period and exact quote in FinLit's checked file. They are reported figures, never estimates; they have no share price, so no market value, P/E or return is given, and they are left out of every listed-only sum, share and median. The Agarwal group's figures are Crisil Ratings' combined view of its companies; Carbon Resources' are consolidated; Phil Coal Benefication's FY26 figures are provisional. Their profit is reported profit after tax.</li><li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li><li>For the Metals &amp; Minerals Trading industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/metals-mining/metals-minerals-trading\">Metals &amp; Minerals Trading industry report</a>.</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/AgarwalCoalCorporationPrivateLimited_January%2006_%202025_RR_359279.html\">Crisil Ratings' rating rationale on Agarwal Coal Corporation</a>, 6 Jan 2025 (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/CarbonResourcesPrivateLimited_September%2015_%202025_RR_378131.html\">Crisil Ratings' rating rationale on Carbon Resources</a>, 15 Sep 2025 (page read 21 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/PhilCoalBeneficationPrivateLimited_July%2010_%202026_RR_393810.html\">Crisil Ratings' rating rationale on Phil Coal Benefication</a>, 10 Jul 2026 (page read 21 Dec 2026)</li><li>Adani Enterprises' results for Jul–Sep 2026 (28 Oct 2026) and FinLit's quarterly results data, from filings on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (results to Jul–Sep 2026)</li><li><a class=\"kd-lk2\" href=\"https://eaindustry.nic.in\">Office of the Economic Adviser</a>: index of eight core industries, October 2026 (released 20 Nov 2026), and WPI, October 2026</li><li><a class=\"kd-lk2\" href=\"https://www.dgca.gov.in\">DGCA</a>: domestic air traffic, October 2026</li><li>MoSPI (CPI, IIP), October 2026, and the Central Electricity Authority's renewable capacity added in Apr–Oct 2026, through the team's notes of 11 Dec 2026</li><li>Ministry of Coal, AERA, MNRE and the Ministry of Mines: the rules named in \"Policy and regulation\", cited in the team's notes of 11 Dec 2026</li><li>FinLit company data: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; shareholding at 30 Sep 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No regulator or industry body in FinLit's sources counts all of India's coal and mineral traders, listed and unlisted, or the organised share of the trade; it waits for an official count.</li><li><b>Energy, labour and logistics</b>: FinLit's file does not split the traders' costs into materials, staff, power, freight and port charges; it waits for the expense lines from filings.</li><li><b>Deals, mergers, demergers and IPOs</b>: FinLit's file records no dated merger, demerger, stake sale or new listing with a figure among the four listed companies of this sub-industry; deals wait for dated filings in FinLit's data.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Government schemes</b>: FinLit's file holds no central scheme aimed at coal or mineral traders and no official page on one; it waits for scheme data from the ministries.</li><li><b>Taxes and duties</b>: FinLit's file holds no official rate table for customs duty on imported coal and ores or GST on their sale; it waits for CBIC, GST Council and Budget data.</li><li><b>Sustainability and ESG disclosures</b>: The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built yet for the metals family, so a per-company table of volumes, EBITDA per tonne and realisation for five quarters cannot be shown; the volumes FinLit holds are in the text.</li><li><b>Named mid-size companies</b>: The sub-industry has only 4 listed companies in FinLit's data of 21 Dec 2026, all with full snapshots; there are no companies beyond the top 15 to name.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1067
+  }
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A mineral trader buys coal, ores and other minerals"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The chain runs from the coal and ore miners"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "one diversified group worth ₹3,06,726 Cr"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No regulator or industry body in FinLit's sources counts all of India's coal and mineral traders, listed and unlisted, or the organised share of the trade; it waits for an official count."
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The five largest, which here means all four, hold"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "airports handled 21.2 million passengers, 6% fewer than a year earlier"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "coal output rose 23.1% in October 2026 on the core industries index"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "sold 7.4 million tonnes in Jul–Sep 2026, 34% fewer than a year earlier"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jan–Mar 2026 had the lowest combined operating margin of the five"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "That is the last downturn in the figures FinLit holds"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Carbon Resources started a ferroalloy plant of 36,000 tonnes a year"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Imported coal prices fell during FY24"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's file does not split the traders' costs into materials, staff, power, freight and port charges; it waits for the expense lines from filings."
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The Agarwal group's per-tonne profit fell by about two-thirds"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations (sales, without other income) was ₹37,216 Cr"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "EBITDA of ₹213 a tonne in FY24 and ₹618 in FY23"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Adani Enterprises' operating margin was 5.3% in FY22"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Carbon Resources' gross current assets were 200 days at 31 Mar 2025"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Carbon Resources added a 36,000-tonne ferroalloy plant"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "debt is 0.99× its equity in FinLit's data"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "In Jul–Sep 2026 the three earned revenue of ₹37,235 Cr"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its operating profit rose in every quarter, from ₹3,307 Cr to ₹5,509 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at none of the three on a year earlier and fell at 2"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Adani Enterprises (results, 28 Oct 2026) reported revenue of ₹37,216 Cr"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "is 5.9% at Adani Enterprises, 1.6% at LS Industries"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Its revenue rose from ₹30 Cr in FY24 to ₹73 Cr in FY25"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so Adani Enterprises' share of the three companies' combined revenue rose on a year earlier"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's file records no dated merger, demerger, stake sale or new listing with a figure among the four listed companies of this sub-industry; deals wait for dated filings in FinLit's data."
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 71.97% at 30 Sep 2026"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "reported operating income of ₹9,962 Cr and profit after tax of ₹336 Cr in FY24"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "coal output rose 23.1% in October 2026 (released on 20 Nov 2026)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no central scheme aimed at coal or mineral traders and no official page on one; it waits for scheme data from the ministries."
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official rate table for customs duty on imported coal and ores or GST on their sale; it waits for CBIC, GST Council and Budget data."
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "the Agarwal group's operating income fell from ₹13,153 Cr in FY23 to ₹9,962 Cr in FY24"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "The Agarwal group hedged 81% of its foreign-currency exposure in FY24"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "and their median P/E is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "worth ₹100 Cr or more with a one-year return"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "domestic institutions 10.62% (4.09 points more)"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "TOPCon solar module lines"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Most exposed: Adani Enterprises; Carbon Resources."
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "Its Oct–Dec 2026 results, due by 14 Feb 2027"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The ones FinLit holds for this sub-industry are Adani Enterprises' volumes"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Here the sub-industry holds"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "its airports earned income of ₹3,786 Cr"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Carbon Resources' gross current assets were 200 days of revenue at 31 Mar 2025"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built yet for the metals family, so a per-company table of volumes, EBITDA per tonne and realisation for five quarters cannot be shown; the volumes FinLit holds are in the text."
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Revenue up, profit down (Jul–Sep 2026)."
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 4 listed companies in FinLit's data of 21 Dec 2026, all with full snapshots; there are no companies beyond the top 15 to name."
+  }
+ }
+}

@@ -1,0 +1,1876 @@
+{
+ "doc_id": "A-B-healthcare--healthcare-services--healthcare-research-analytics-technology",
+ "industry": "Healthcare Services",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T18:12:34+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Healthcare Research, Analytics & Technology",
+  "column": "basic_industry",
+  "value": "Healthcare Research, Analytics & Technology",
+  "industry": "Healthcare Services",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Healthcare%20Research%2C%20Analytics%20%26%20Technology answered 404"
+ },
+ "results_not_stored": [
+  {
+   "symbol": "536565",
+   "name": "Novelix Pharmaceuticals Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "540729",
+   "name": "Vanta Bioscience Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  },
+  {
+   "symbol": "BI",
+   "name": "Bilcare Ltd",
+   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  }
+ ],
+ "unlisted": {
+  "doc_id": "A-B-healthcare--healthcare-services--healthcare-research-analytics-technology",
+  "checked_on": "2026-12-21",
+  "companies": [],
+  "figures": [],
+  "totals": [
+   {
+    "measure": "pharma_turnover",
+    "label": "Annual turnover of India's pharmaceutical industry (₹ crore) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 471898,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 10,
+    "quote": "The total annual turnover of pharmaceuticals was ₹4,71,898 crore for ﬁnancial year (FY) 2024-25 and has grown at a CAGR of 9.5% since FY21."
+   },
+   {
+    "measure": "pharma_turnover_cagr",
+    "label": "Growth of pharmaceutical turnover since FY21 (CAGR, per cent) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+    "period": "FY21 to FY25",
+    "value": 9.5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 10,
+    "quote": "The total annual turnover of pharmaceuticals was ₹4,71,898 crore for ﬁnancial year (FY) 2024-25 and has grown at a CAGR of 9.5% since FY21."
+   },
+   {
+    "measure": "pharma_exports",
+    "label": "India's pharmaceutical exports (₹ crore) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 245962,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 10,
+    "quote": "In FY2024-25, the total value of pharmaceuticals exports was ₹2,45,962 crore while that of pharmaceuticals imports was ₹63,573 crore (Chart 1.1)."
+   },
+   {
+    "measure": "pharma_imports",
+    "label": "India's pharmaceutical imports (₹ crore) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+    "period": "FY25",
+    "value": 63573,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 10,
+    "quote": "In FY2024-25, the total value of pharmaceuticals exports was ₹2,45,962 crore while that of pharmaceuticals imports was ₹63,573 crore (Chart 1.1)."
+   },
+   {
+    "measure": "prip_outlay",
+    "label": "Outlay of the Promotion of Research and Innovation in Pharma-MedTech Sector (PRIP) scheme, up to FY30 (₹ crore) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+    "period": "Up to FY30",
+    "value": 5000,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 40,
+    "quote": "has been launched by the Department of Pharmaceuticals with an approved outlay of ₹5,000 crore for the period up to the ﬁnancial year 2029–30."
+   },
+   {
+    "measure": "prip_coe_outlay",
+    "label": "Outlay of the Centres of Excellence at seven NIPERs under PRIP Component A (₹ crore) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+    "period": "Component A",
+    "value": 700,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 40,
+    "quote": "These centres set up with total outlay of ₹700 crore, are in the areas of anti-viral and anti- bacterial drug discovery and development, medical devices,"
+   },
+   {
+    "measure": "prip_coe_projects",
+    "label": "Research projects approved by the Centres of Excellence, as of December 2025 (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+    "period": "Dec 2025",
+    "value": 111,
+    "unit": "projects",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 40,
+    "quote": "As of December 2025, the CoEs have approved 111 research projects to be taken up under the scheme."
+   },
+   {
+    "measure": "prip_later_stage_cap",
+    "label": "Most PRIP support for a later-stage project, share of project cost (per cent; or ₹100 crore, whichever is lower) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+    "period": "Component B",
+    "value": 35,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 41,
+    "quote": "These approved projects will be eligible for milestone-based ﬁnancial assistance of up to 35% of the project cost or ₹100 crore, whichever is lower."
+   },
+   {
+    "measure": "prip_later_stage_cap_cr",
+    "label": "Most PRIP support for a later-stage project (₹ crore; or 35% of cost, whichever is lower) (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+    "period": "Component B",
+    "value": 100,
+    "unit": "rupees crore",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 41,
+    "quote": "These approved projects will be eligible for milestone-based ﬁnancial assistance of up to 35% of the project cost or ₹100 crore, whichever is lower."
+   },
+   {
+    "measure": "prip_applications",
+    "label": "Applications received under PRIP Component B by 19 Nov 2025 (Department of Pharmaceuticals, Annual Report 2025-26; read 21 Dec 2026 23:48 IST)",
+    "period": "19 Nov 2025",
+    "value": 710,
+    "unit": "applications",
+    "source_kind": "regulator_table",
+    "link": "https://pharma-dept.gov.in/sites/default/files/Annual%20Report%202025-26_0.pdf",
+    "page": 41,
+    "quote": "A total of 710 applications from start-ups, MSMEs and industry were received by the ﬁnal submission date of 19.11.2025."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 11,
+  "companies_100cr_plus": 8,
+  "total_value_cr": 45523,
+  "total_value_text": "45,523",
+  "top5_share_pct": 98.6,
+  "top10_share_pct": 100.0,
+  "median_pe": 26.7,
+  "median_pb": 3.9,
+  "median_roe": 10.9,
+  "median_roce": 14.5,
+  "median_operating_margin": 10.6,
+  "median_sales_cagr": 8.2,
+  "median_profit_cagr": 22.1,
+  "median_return_1y": 14.4,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 26.7,
+  "with_pe_ttm": 5,
+  "rose_1y": 4,
+  "fell_1y": 4,
+  "with_return_1y": 8,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 7,
+  "pe_stored_differs": [
+   {
+    "symbol": "SYNGENE",
+    "pe_stored": 96.01,
+    "pe_ttm": 92.98,
+    "differs_pct": 3.3
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 6,
+   "revenue": [
+    1839.9,
+    1996.3,
+    2187.9,
+    1944.7,
+    2103.8
+   ],
+   "net_profit": [
+    111.6,
+    35.4,
+    207.4,
+    1.8,
+    62.9
+   ],
+   "revenue_text": [
+    "1,840",
+    "1,996",
+    "2,188",
+    "1,945",
+    "2,104"
+   ],
+   "net_profit_text": [
+    "112",
+    "35",
+    "207",
+    "2",
+    "63"
+   ],
+   "revenue_yoy_pct": 14.3,
+   "revenue_qoq_pct": 8.2,
+   "net_profit_yoy_pct": -43.6,
+   "net_profit_qoq_pct": 3394.4,
+   "op_margin_pct": [
+    16.2,
+    15.3,
+    21.1,
+    9.1,
+    12.8
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 1
+ },
+ "companies": [
+  {
+   "symbol": "SYNGENE",
+   "isin": "INE398R01022",
+   "name": "Syngene International Ltd",
+   "market_cap": 17303.27,
+   "pe": 96.01,
+   "pb": 3.68,
+   "roe": 3.83,
+   "roce": 5.4,
+   "dividend_yield": 0.29,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 11.35,
+   "profit_cagr": -4.79,
+   "operating_margin": 10.87,
+   "return_1y": -32.49,
+   "ret_3m": 20.2,
+   "ret_6m": 0.75,
+   "pct_from_high": 36.78,
+   "sector": "Healthcare Research, Analytics & Technology",
+   "market_cap_text": "17,303",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Research, Analytics & Technology",
+   "ttm_net_profit": 186.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 92.98,
+   "pe_stored_vs_ttm_pct": 3.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 38.0
+  },
+  {
+   "symbol": "INDGN",
+   "isin": "INE065X01017",
+   "name": "Indegene Ltd",
+   "market_cap": 17237.57,
+   "pe": 41.12,
+   "pb": 5.04,
+   "roe": 12.24,
+   "roce": 15.8,
+   "dividend_yield": 0.31,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.09,
+   "profit_cagr": 14.66,
+   "operating_margin": 13.92,
+   "return_1y": 30.98,
+   "ret_3m": 16.91,
+   "ret_6m": 35.28,
+   "pct_from_high": 1.24,
+   "sector": "Healthcare Research, Analytics & Technology",
+   "market_cap_text": "17,238",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Research, Analytics & Technology",
+   "ttm_net_profit": 411.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 41.93,
+   "pe_stored_vs_ttm_pct": -1.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 37.9
+  },
+  {
+   "symbol": "SUVEN",
+   "isin": "INE495B01038",
+   "name": "Suven Life Sciences Ltd",
+   "market_cap": 8089.76,
+   "pe": null,
+   "pb": 16.59,
+   "roe": -84.23,
+   "roce": -81.6,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -12.01,
+   "profit_cagr": 30.81,
+   "operating_margin": -1157.87,
+   "return_1y": 68.6,
+   "ret_3m": -14.68,
+   "ret_6m": 7.49,
+   "pct_from_high": 28.94,
+   "sector": "Healthcare Research, Analytics & Technology",
+   "market_cap_text": "8,090",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Research, Analytics & Technology",
+   "ttm_net_profit": -382.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 17.8
+  },
+  {
+   "symbol": "VIMTALABS",
+   "isin": "INE579C01029",
+   "name": "Vimta Labs Ltd",
+   "market_cap": 1978.65,
+   "pe": 25.1,
+   "pb": 4.1,
+   "roe": 16.35,
+   "roce": 20.71,
+   "dividend_yield": 0.45,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 14.27,
+   "profit_cagr": 29.53,
+   "operating_margin": 25.21,
+   "return_1y": -23.91,
+   "ret_3m": -25.22,
+   "ret_6m": -20.47,
+   "pct_from_high": 34.42,
+   "sector": "Healthcare Research, Analytics & Technology",
+   "market_cap_text": "1,979",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Research, Analytics & Technology",
+   "ttm_net_profit": 80.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.63,
+   "pe_stored_vs_ttm_pct": 1.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.3
+  },
+  {
+   "symbol": "BI",
+   "isin": "INE986A01012",
+   "name": "Bilcare Ltd",
+   "market_cap": 265.83,
+   "pe": 12.71,
+   "pb": 1.72,
+   "roe": 13.55,
+   "roce": 15.83,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 3.58,
+   "sales_cagr": 3.33,
+   "profit_cagr": null,
+   "operating_margin": 10.27,
+   "return_1y": 67.08,
+   "ret_3m": 31.32,
+   "ret_6m": 117.63,
+   "pct_from_high": 17.87,
+   "sector": "Healthcare",
+   "market_cap_text": "266",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Research, Analytics & Technology",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.6
+  },
+  {
+   "symbol": "538837",
+   "isin": "INE237B01018",
+   "name": "Jeevan Scientific Technology Ltd",
+   "market_cap": 196.73,
+   "pe": 26.69,
+   "pb": 2.54,
+   "roe": 9.6,
+   "roce": 13.18,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.26,
+   "sales_cagr": 5.15,
+   "profit_cagr": -38.49,
+   "operating_margin": 15.13,
+   "return_1y": 61.48,
+   "ret_3m": 21.87,
+   "ret_6m": 22.4,
+   "pct_from_high": 11.74,
+   "sector": "Healthcare",
+   "market_cap_text": "197",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Research, Analytics & Technology",
+   "ttm_net_profit": 7.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.69,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "536565",
+   "isin": "INE314I01036",
+   "name": "Novelix Pharmaceuticals Ltd",
+   "market_cap": 170.71,
+   "pe": 29.13,
+   "pb": 1.94,
+   "roe": 7.13,
+   "roce": 7.99,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.1,
+   "sales_cagr": 105.73,
+   "profit_cagr": 59.21,
+   "operating_margin": 3.7,
+   "return_1y": -2.1,
+   "ret_3m": -24.54,
+   "ret_6m": -32.43,
+   "pct_from_high": 34.82,
+   "sector": "Healthcare",
+   "market_cap_text": "171",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Research, Analytics & Technology",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "TAKE",
+   "isin": "INE142I01023",
+   "name": "Take Ltd",
+   "market_cap": 165.1,
+   "pe": 18.89,
+   "pb": 5.04,
+   "roe": 13.74,
+   "roce": 25.52,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -41.25,
+   "profit_cagr": null,
+   "operating_margin": 7.15,
+   "return_1y": -67.8,
+   "ret_3m": -30.9,
+   "ret_6m": -62.1,
+   "pct_from_high": 77.64,
+   "sector": "Healthcare Research, Analytics & Technology",
+   "market_cap_text": "165",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Research, Analytics & Technology",
+   "ttm_net_profit": 8.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.89,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "540654",
+   "isin": "INE632W01016",
+   "name": "Globalspace Technologies Ltd",
+   "market_cap": 81.11,
+   "pe": 17.54,
+   "pb": 1.38,
+   "roe": 7.85,
+   "roce": 9.99,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.15,
+   "sales_cagr": 27.39,
+   "profit_cagr": -12.8,
+   "operating_margin": 10.27,
+   "return_1y": 54.43,
+   "ret_3m": -23.4,
+   "ret_6m": -9.28,
+   "pct_from_high": 41.22,
+   "sector": "Healthcare",
+   "market_cap_text": "81",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Research, Analytics & Technology",
+   "ttm_net_profit": 4.66,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.41,
+   "pe_stored_vs_ttm_pct": 0.7,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "543309",
+   "isin": "INE0H8J01015",
+   "name": "Adeshwar Meditex Ltd",
+   "market_cap": 23.09,
+   "pe": 21.92,
+   "pb": 0.66,
+   "roe": 3.02,
+   "roce": 5.48,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.4,
+   "sales_cagr": -3.19,
+   "profit_cagr": -5.49,
+   "operating_margin": 3.94,
+   "return_1y": -3.32,
+   "ret_3m": -2.14,
+   "ret_6m": 6.67,
+   "pct_from_high": 26.27,
+   "sector": "Healthcare",
+   "market_cap_text": "23",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Research, Analytics & Technology",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "540729",
+   "isin": "INE695X01011",
+   "name": "Vanta Bioscience Ltd",
+   "market_cap": 11.14,
+   "pe": 5.96,
+   "pb": 1.13,
+   "roe": 18.98,
+   "roce": 3.2,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 6.72,
+   "sales_cagr": -28.93,
+   "profit_cagr": -24.77,
+   "operating_margin": 68.51,
+   "return_1y": -26.63,
+   "ret_3m": null,
+   "ret_6m": -32.27,
+   "pct_from_high": 39.46,
+   "sector": "Healthcare",
+   "market_cap_text": "11",
+   "cls_macro": "Healthcare",
+   "cls_sector": "Healthcare",
+   "nse_sector": "Healthcare",
+   "cls_industry": "Healthcare Services",
+   "nse_industry": "Healthcare Services",
+   "basic_industry": "Healthcare Research, Analytics & Technology",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "SYNGENE",
+   "name": "Syngene International Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    910.6,
+    917.1,
+    1036.5,
+    736.0,
+    832.7
+   ],
+   "operating_profit": [
+    199.5,
+    209.2,
+    303.4,
+    90.8,
+    147.4
+   ],
+   "net_profit": [
+    67.1,
+    15.0,
+    147.9,
+    -9.0,
+    32.2
+   ],
+   "other_income": [
+    15.4,
+    15.4,
+    22.2,
+    25.3,
+    28.0
+   ],
+   "total_income": [
+    926.0,
+    932.5,
+    1058.7,
+    761.3,
+    860.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -8.6,
+   "revenue_qoq_pct": 13.1,
+   "net_profit_yoy_pct": -52.0,
+   "op_margin_pct": [
+    21.9,
+    22.8,
+    29.3,
+    12.3,
+    17.7
+   ],
+   "revenue_text": [
+    "911",
+    "917",
+    "1,036",
+    "736",
+    "833"
+   ],
+   "net_profit_text": [
+    "67",
+    "15",
+    "148",
+    "−9",
+    "32"
+   ],
+   "other_income_text": [
+    "15",
+    "15",
+    "22",
+    "25",
+    "28"
+   ],
+   "total_income_text": [
+    "926",
+    "932",
+    "1,059",
+    "761",
+    "861"
+   ],
+   "total_income_yoy_pct": -7.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2604,
+    3193,
+    3489,
+    3642,
+    3739
+   ],
+   "net_profit_yearly": [
+    396,
+    464,
+    510,
+    496,
+    317
+   ],
+   "operating_profit_yearly": [
+    796,
+    934,
+    1014,
+    1042,
+    918
+   ],
+   "op_margin_yearly_pct": [
+    30.6,
+    29.3,
+    29.1,
+    28.6,
+    24.6
+   ],
+   "revenue_cagr_4y_pct": 9.5,
+   "ttm_net_profit": 186.1,
+   "pe_ttm": 92.98
+  },
+  {
+   "symbol": "INDGN",
+   "name": "Indegene Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    804.2,
+    942.1,
+    1003.4,
+    1063.1,
+    1122.3
+   ],
+   "operating_profit": [
+    140.6,
+    159.5,
+    163.6,
+    174.2,
+    185.7
+   ],
+   "net_profit": [
+    102.1,
+    102.9,
+    79.7,
+    116.2,
+    112.3
+   ],
+   "other_income": [
+    19.7,
+    19.4,
+    10.8,
+    29.0,
+    15.0
+   ],
+   "total_income": [
+    823.9,
+    961.5,
+    1014.2,
+    1092.1,
+    1137.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 39.6,
+   "revenue_qoq_pct": 5.6,
+   "net_profit_yoy_pct": 10.0,
+   "op_margin_pct": [
+    17.5,
+    16.9,
+    16.3,
+    16.4,
+    16.5
+   ],
+   "revenue_text": [
+    "804",
+    "942",
+    "1,003",
+    "1,063",
+    "1,122"
+   ],
+   "net_profit_text": [
+    "102",
+    "103",
+    "80",
+    "116",
+    "112"
+   ],
+   "other_income_text": [
+    "20",
+    "19",
+    "11",
+    "29",
+    "15"
+   ],
+   "total_income_text": [
+    "824",
+    "962",
+    "1,014",
+    "1,092",
+    "1,137"
+   ],
+   "total_income_yoy_pct": 38.0,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2364,
+    2590,
+    2839,
+    3510
+   ],
+   "net_profit_yearly": [
+    266,
+    337,
+    407,
+    401
+   ],
+   "operating_profit_yearly": [
+    null,
+    505,
+    534,
+    619
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    19.5,
+    18.8,
+    17.6
+   ],
+   "ttm_net_profit": 411.1,
+   "pe_ttm": 41.93
+  },
+  {
+   "symbol": "SUVEN",
+   "name": "Suven Life Sciences Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    0.9,
+    2.8,
+    1.5,
+    3.6,
+    1.2
+   ],
+   "operating_profit": [
+    -79.8,
+    -103.3,
+    -50.6,
+    -132.5,
+    -110.9
+   ],
+   "net_profit": [
+    -77.3,
+    -101.9,
+    -45.6,
+    -127.6,
+    -106.9
+   ],
+   "other_income": [
+    3.8,
+    2.8,
+    6.8,
+    7.5,
+    6.7
+   ],
+   "total_income": [
+    4.7,
+    5.6,
+    8.3,
+    11.1,
+    7.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 30.4,
+   "revenue_qoq_pct": -66.4,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -8670.7,
+    -3677.9,
+    -3330.9,
+    -3711.5,
+    -9243.3
+   ],
+   "revenue_text": [
+    "1",
+    "3",
+    "2",
+    "4",
+    "1"
+   ],
+   "net_profit_text": [
+    "−77",
+    "−102",
+    "−46",
+    "−128",
+    "−107"
+   ],
+   "other_income_text": [
+    "4",
+    "3",
+    "7",
+    "8",
+    "7"
+   ],
+   "total_income_text": [
+    "5",
+    "6",
+    "8",
+    "11",
+    "8"
+   ],
+   "total_income_yoy_pct": 68.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    12,
+    14,
+    12,
+    7,
+    7
+   ],
+   "net_profit_yearly": [
+    -122,
+    -118,
+    -105,
+    -161,
+    -276
+   ],
+   "operating_profit_yearly": [
+    -122,
+    -126,
+    -128,
+    -166,
+    -284
+   ],
+   "op_margin_yearly_pct": [
+    -1033.7,
+    -929.7,
+    -1095.0,
+    -2489.0,
+    -4001.4
+   ],
+   "revenue_cagr_4y_pct": -12.0,
+   "ttm_net_profit": -382.07,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "VIMTALABS",
+   "name": "Vimta Labs Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    101.8,
+    98.6,
+    109.2,
+    109.1,
+    112.0
+   ],
+   "operating_profit": [
+    34.2,
+    34.2,
+    39.4,
+    37.3,
+    37.9
+   ],
+   "net_profit": [
+    19.9,
+    17.6,
+    21.1,
+    21.0,
+    20.6
+   ],
+   "other_income": [
+    2.7,
+    1.8,
+    2.8,
+    3.8,
+    2.9
+   ],
+   "total_income": [
+    104.5,
+    100.5,
+    112.0,
+    112.9,
+    114.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.9,
+   "revenue_qoq_pct": 2.7,
+   "net_profit_yoy_pct": 3.5,
+   "op_margin_pct": [
+    33.6,
+    34.7,
+    36.0,
+    34.2,
+    33.8
+   ],
+   "revenue_text": [
+    "102",
+    "99",
+    "109",
+    "109",
+    "112"
+   ],
+   "net_profit_text": [
+    "20",
+    "18",
+    "21",
+    "21",
+    "21"
+   ],
+   "other_income_text": [
+    "3",
+    "2",
+    "3",
+    "4",
+    "3"
+   ],
+   "total_income_text": [
+    "105",
+    "100",
+    "112",
+    "113",
+    "115"
+   ],
+   "total_income_yoy_pct": 9.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    276,
+    315,
+    313,
+    344,
+    407
+   ],
+   "net_profit_yearly": [
+    41,
+    47,
+    39,
+    67,
+    78
+   ],
+   "operating_profit_yearly": [
+    80,
+    94,
+    84,
+    122,
+    142
+   ],
+   "op_margin_yearly_pct": [
+    28.9,
+    29.7,
+    26.7,
+    35.5,
+    34.7
+   ],
+   "revenue_cagr_4y_pct": 10.2,
+   "ttm_net_profit": 80.35,
+   "pe_ttm": 24.63
+  },
+  {
+   "symbol": "BI",
+   "name": "Bilcare Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "538837",
+   "name": "Jeevan Scientific Technology Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    12.4,
+    19.1,
+    21.3,
+    18.3,
+    23.2
+   ],
+   "operating_profit": [
+    2.1,
+    5.2,
+    4.3,
+    3.0,
+    5.7
+   ],
+   "net_profit": [
+    -0.1,
+    1.4,
+    1.8,
+    0.5,
+    3.6
+   ],
+   "other_income": [
+    0.2,
+    0.1,
+    0.3,
+    0.2,
+    0.4
+   ],
+   "total_income": [
+    12.6,
+    19.2,
+    21.6,
+    18.4,
+    23.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 87.2,
+   "revenue_qoq_pct": 26.8,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    16.7,
+    27.4,
+    20.2,
+    16.1,
+    24.6
+   ],
+   "revenue_text": [
+    "12",
+    "19",
+    "21",
+    "18",
+    "23"
+   ],
+   "net_profit_text": [
+    "−0",
+    "1",
+    "2",
+    "1",
+    "4"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "13",
+    "19",
+    "22",
+    "18",
+    "24"
+   ],
+   "total_income_yoy_pct": 87.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    68,
+    36,
+    40,
+    47,
+    62
+   ],
+   "net_profit_yearly": [
+    12,
+    -3,
+    -1,
+    0,
+    1
+   ],
+   "operating_profit_yearly": [
+    17,
+    1,
+    5,
+    7,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    24.7,
+    3.6,
+    11.7,
+    15.8,
+    16.0
+   ],
+   "revenue_cagr_4y_pct": -2.4,
+   "ttm_net_profit": 7.37,
+   "pe_ttm": 26.69
+  },
+  {
+   "symbol": "536565",
+   "name": "Novelix Pharmaceuticals Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "TAKE",
+   "name": "Take Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    null,
+    1.5,
+    54.2,
+    30.4,
+    29.4
+   ],
+   "operating_profit": [
+    -0.3,
+    -0.3,
+    -0.8,
+    -0.3,
+    1.8
+   ],
+   "net_profit": [
+    6.3,
+    1.1,
+    4.4,
+    1.1,
+    2.2
+   ],
+   "other_income": [
+    0.0,
+    1.5,
+    5.2,
+    1.3,
+    0.4
+   ],
+   "total_income": [
+    0.0,
+    1.5,
+    59.4,
+    31.7,
+    29.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": null,
+   "revenue_qoq_pct": -3.1,
+   "net_profit_yoy_pct": -64.9,
+   "op_margin_pct": [
+    null,
+    -24.0,
+    -1.5,
+    -0.9,
+    6.1
+   ],
+   "revenue_text": [
+    null,
+    "1",
+    "54",
+    "30",
+    "29"
+   ],
+   "net_profit_text": [
+    "6",
+    "1",
+    "4",
+    "1",
+    "2"
+   ],
+   "other_income_text": [
+    "0",
+    "1",
+    "5",
+    "1",
+    "0"
+   ],
+   "total_income_text": [
+    "0",
+    "1",
+    "59",
+    "32",
+    "30"
+   ],
+   "total_income_yoy_pct": null,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    655,
+    189,
+    66,
+    10,
+    54
+   ],
+   "net_profit_yearly": [
+    -782,
+    -100,
+    -120,
+    37,
+    11
+   ],
+   "operating_profit_yearly": [
+    7,
+    -19,
+    -13,
+    -7,
+    -2
+   ],
+   "op_margin_yearly_pct": [
+    1.1,
+    -10.1,
+    -20.5,
+    -73.1,
+    -3.5
+   ],
+   "revenue_cagr_4y_pct": -46.4,
+   "ttm_net_profit": 8.74,
+   "pe_ttm": 18.89
+  },
+  {
+   "symbol": "540654",
+   "name": "Globalspace Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    10.0,
+    16.6,
+    16.0,
+    14.6,
+    12.4
+   ],
+   "operating_profit": [
+    1.1,
+    1.6,
+    0.8,
+    3.6,
+    2.8
+   ],
+   "net_profit": [
+    -0.1,
+    0.4,
+    2.5,
+    0.7,
+    1.1
+   ],
+   "other_income": [
+    0.0,
+    0.0,
+    0.4,
+    0.1,
+    0.0
+   ],
+   "total_income": [
+    10.0,
+    16.6,
+    16.4,
+    14.7,
+    12.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 24.4,
+   "revenue_qoq_pct": -15.0,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    11.5,
+    9.5,
+    4.8,
+    24.5,
+    22.8
+   ],
+   "revenue_text": [
+    "10",
+    "17",
+    "16",
+    "15",
+    "12"
+   ],
+   "net_profit_text": [
+    "−0",
+    "0",
+    "2",
+    "1",
+    "1"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "10",
+    "17",
+    "16",
+    "15",
+    "12"
+   ],
+   "total_income_yoy_pct": 24.3,
+   "years": [
+    "FY20",
+    "FY21",
+    "FY22",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    26,
+    27,
+    13,
+    43,
+    51
+   ],
+   "net_profit_yearly": [
+    3,
+    6,
+    1,
+    -2,
+    3
+   ],
+   "operating_profit_yearly": [
+    7,
+    10,
+    7,
+    4,
+    4
+   ],
+   "op_margin_yearly_pct": [
+    25.4,
+    37.6,
+    51.9,
+    8.6,
+    8.4
+   ],
+   "revenue_cagr_4y_pct": 18.7,
+   "ttm_net_profit": 4.66,
+   "pe_ttm": 17.41
+  },
+  {
+   "symbol": "543309",
+   "name": "Adeshwar Meditex Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Mar 2021"
+   ],
+   "revenue": [
+    14.2
+   ],
+   "operating_profit": [],
+   "net_profit": [
+    0.3
+   ],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    65,
+    82,
+    80,
+    84,
+    56
+   ],
+   "net_profit_yearly": [
+    1,
+    2,
+    2,
+    2,
+    1
+   ],
+   "operating_profit_yearly": [
+    3,
+    5,
+    5,
+    4,
+    3
+   ],
+   "op_margin_yearly_pct": [
+    5.2,
+    6.3,
+    6.5,
+    5.2,
+    4.9
+   ],
+   "revenue_cagr_4y_pct": -3.5,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "540729",
+   "name": "Vanta Bioscience Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [],
+   "revenue_yearly": [],
+   "net_profit_yearly": [],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "11 listed companies; FinLit covers 2, worth ₹0.32 lakh Cr. Revenue rose 14% in Jul–Sep 2026 but profit fell 15%: Indegene grew 40%; Syngene shrank after losing a client product. The median stock trades at 69.6× earnings and is up 1% in a year.",
+     "text": "Companies 11 2 with full data Total market value ₹32,453 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −14.6% 2 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 69.6× Companies with a profit Median 1-year move +1.2% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Revenue rose 14% but profit fell 15%: Syngene's revenue fell 9% without a large animal-health product, while Indegene's rose 40% with an acquisition.",
+     "text": "27 Oct Syngene International : revenue ₹833 Cr (−9%); profit ₹32 Cr against ₹67 Cr; operating margin 18% against 22%. 29 Oct Indegene : revenue ₹1,122 Cr (+39.5%; +27.5% in dollars); profit ₹112 Cr (+10%). Nov Pharmaceutical exports rose 10.6% to $2.75 billion in October 2026. Pharmexcil"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that do research, development, data and marketing work for drug and medical companies around the world.",
+     "text": "Syngene, a Biocon company, does contract research i and manufacturing for global drug makers. Indegene runs digital marketing, medical content and data work for pharmaceutical companies. FinLit lists 11 companies here; two are large enough for full data. Sagility and Inventurus, which serve US health insurers and hospitals, sit under IT Enabled Services. Who does what Company What it does Syngene International Contract research and manufacturing Indegene Digital services for drug companies"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "The largest companies, grouped by business; together the top five are 100% of the value.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Contract research and manufacturing Syngene International ₹0.18 lakh Cr −8.5% ₹32 Cr −52.0% Digital and commercial services Indegene ₹0.14 lakh Cr +39.6% ₹112 Cr +10.0% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Company by company Company Revenue, Jul–Sep 2026 Profit What drove it Reported Syngene International ₹833 Cr, −9% ₹32 Cr, −52% Almost no revenue from a large animal-health product; up 13% on Apr–Jun 27 Oct Indegene ₹1,122 Cr, +39.5% ₹112 Cr, +10% Acquired BioPharm a year ago; 59 clients paying over $1 million 29 Oct Sources: company results, Jul–Sep 2026, on NSE ."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Pharmaceutical exports rose 10.6% in October 2026 and services exports 9.7% in Apr–Oct.",
+     "text": "Measure Latest Period What it tells you Pharmaceutical exports $2.75 billion (+10.6%) Oct 2026 Global drug demand Pharmaceutical exports $18.89 billion (+5.7%) Apr–Oct 2026 Year so far Services exports $256.8 billion (+9.7%) Apr–Oct 2026 Research and digital services Syngene revenue ₹833 Cr (+13% on Apr–Jun) Jul–Sep 2026 Recovery from a weak quarter Indegene revenue in dollars $117.5 million (+27.5%) Jul–Sep 2026 Client demand Sources: Pharmexcil ; RBI ; company results."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "These companies bill drug makers for research projects, manufacturing and digital services; large clients and single products can move revenue a lot. Operating margin was 17.0% against 19.8%.",
+     "text": "Contract research i . Paid per project or per scientist team. Manufacturing. Larger orders once a client's product sells. Digital services. Marketing content and data for drug launches. Client concentration. Losing one product or client can cut revenue sharply."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a healthcare research or services company",
+     "lead": "Read revenue from top clients, dollar growth and margins first.",
+     "text": "Check What it tells you Top-client share Risk Dollar growth Real demand Operating margin Pricing Large deal wins Future revenue Acquisitions Bought growth Median P/E here is 69.6×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "2 of 2 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 18.3% below its high and moved +19.1% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 2 of 2 11 Dec 2026 Within 10% of 52-week high 1 of 2 11 Dec 2026 Median from 52-week high −18.3% Latest price Median 3-month move +19.1% Weekly closes Value-weighted 3 months +19.0% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can Syngene replace the lost product? Its revenue rose 13% on Apr–Jun but was still 9% below a year earlier.",
+     "text": "Supporting Pressuring Syngene up 13% on Apr–Jun Lost large product revenue Indegene +27.5% in dollars Growth partly from an acquisition Pharma exports +10.6% Client budgets What would answer it: Syngene's revenue and Indegene's margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 2 companies that reported, revenue rose 14.0% and net profit fell 14.6%. Profit grew at 1 of 2; the median company's sales grew 15.5%.",
+     "text": "Companies reported 2 of 2 Jul–Sep 2026 Revenue +14.0% ₹1,955 Cr combined Operating profit −2.1% Margin 17.0% (was 19.8%) Net profit −14.6% ₹144 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Syngene International ₹833 Cr −8.6% −26.1% 17.7% ₹32 Cr −52.0% Indegene ₹1,122 Cr +39.5% +32.1% 16.6% ₹112 Cr +10.0% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 2 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Syngene International is the largest at ₹18,137 Cr, 56% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Syngene International Contract research and manufacturing 18,137 98.8× 3.8% −8.6% −27.5% Indegene Digital services for drug companies 14,316 40.3× 12.2% +39.5% +29.9% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 2 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 11.1% (−2.96 pts in a year) and domestic institutions 23.4% (+6.52 pts); promoters hold 29.4%.",
+     "text": "Foreign institutions 11.1% −2.96 pts in a year Domestic institutions 23.4% +6.52 pts in a year Promoters 29.4% −0.05 pts in a year Over the year, foreign investors added most at Indegene (+1.10 pts); cut most at Syngene International (−6.17 pts); domestic institutions added most at Indegene (+8.86 pts). Company Promoter Change Foreign Change Domestic Change Syngene International 52.59% −0.09 pts 10.14% −6.17 pts 29.30% +4.68 pts Indegene – – 12.40% +1.10 pts 15.82% +8.86 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 2 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Drug regulators, trade rules and data rules shape this sub-industry.",
+     "text": "Rule What it does Source Drug regulation Clinical trial and plant rules. CDSCO Exports Pharma export data. Pharmexcil Services trade Monthly services exports. RBI Trade Export promotion. Ministry of Commerce"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Client losses, drug-budget cuts and currency would show first.",
+     "text": "Risk The number that would show it early Client concentration Revenue Drug-company budgets New projects Rupee strength Margins Integration of acquisitions Profit"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 11 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did these companies do in Jul–Sep 2026? Revenue +14%, profit −14.6% (FinLit); Syngene −9%, Indegene +39.5%. Why did Syngene's revenue fall? It had almost no revenue from a large animal-health product it made for a client last year. What are Indegene's goals? Faster organic growth in FY27 than FY26 and an operating margin of 19% or more by Jan–Mar 2027 (company)."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Pharmexcil : pharmaceutical exports RBI : services trade Company results for Jul–Sep 2026: Syngene International, Indegene FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +14.0%, profit −14.6%. Source: FinLit. Syngene. Revenue −9%, up 13% on Apr–Jun. Source: Syngene. Indegene. Revenue +39.5%. Source: Indegene. Exports. Pharma +10.6% in October. Source: Pharmexcil. Valuation. Median P/E 69.6×; median one-year return +1.2%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +14.0%, operating profit −2.1%, net profit −14.6% on a year earlier, across 2 companies; operating margin 17.0% against 19.8%.",
+     "text": "Revenue ₹1,955 Cr +14.0% YoY Operating profit ₹333 Cr −2.1% YoY Operating margin 17.0% was 19.8% Net profit ₹144 Cr −14.6% YoY Profit grew at 1 of 2 Year on year In a loss 0 of 2 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +8.7% and operating profit +25.7%. FinLit quarterly results data. Figures cover 2 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 2 companies side by side. ROE runs from 3.8% to 12.2%, median 8.0%; median P/E 69.6×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Syngene International 18,137 98.8× 3.78× 24.1× 3.8% 5.4% 0.01 24.6% 11.3% −27.5% Indegene 14,316 40.3× 4.94× 19.0× 12.2% 15.8% 0.00 17.6% – +29.9% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 2 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹7,249 Cr of annual revenue. Syngene International sells the most (52%).",
+     "text": "Syngene competes with Divi's, Sai Life Sciences, Anthem and global contract research i firms; Indegene competes with IQVIA and global agencies. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Syngene International 3,739 51.6% 317 8.5% 5.4% 11.3% Indegene 3,510 48.4% 401 11.4% 15.8% – FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 2 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "2 of 2 companies with a figure hold more cash than debt; median debt is 0.01× equity.",
+     "text": "Check net debt and working capital in each company's results; FinLit's balance-sheet table below covers the largest. Company Debt / equity Net debt / EBITDA ROCE ROE Syngene International 0.01× Net cash 5.4% 3.8% Indegene 0.00× Net cash 15.8% 12.2% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. Figures cover 2 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit fell 15%: client wins and losses, drug pipelines, digital spending and currency drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Clients Large projects Syngene loss Pipelines Drug development Steady Digital Launch marketing Indegene +27.5% in dollars Currency Rupee Helps"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Indegene aims for faster organic growth in FY27 and a 19%+ margin by Jan–Mar 2027; Syngene expects little revenue from the lost product.",
+     "text": "Company What management said When Indegene No formal guidance; FY27 organic growth above FY26 and quarterly EBITDA margin of 19%+ by Jan–Mar 2027. Results call, 30 Oct 2026 Syngene International Almost no revenue from the lost animal-health product in Apr–Sep, and only small volumes near year-end. Results call, 28 Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 69.6×, median P/B 4.36×, median EV/EBITDA 21.5×. Lowest P/B: Syngene International (3.78×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Syngene International 98.8× 3.78× 24.1× 0.27% Indegene 40.3× 4.94× 19.0× 0.33% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 11.1% (−2.96 pts in a year) and domestic institutions 23.4% (+6.52 pts); promoters hold 29.4%.",
+     "text": "Over the year, foreign investors added most at Indegene (+1.10 pts); cut most at Syngene International (−6.17 pts); domestic institutions added most at Indegene (+8.86 pts). Company Promoter Change Foreign Change Domestic Change Syngene International 52.59% −0.09 pts 10.14% −6.17 pts 29.30% +4.68 pts Indegene – – 12.40% +1.10 pts 15.82% +8.86 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "2 companies; Syngene International holds 56% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Syngene International 18,137 55.9% ₹3,739 Cr Indegene 14,316 44.1% ₹3,510 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 2 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +19.1%; over a year +1.2%, against −2.2% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Syngene International +4.4% +18.8% −27.5% −33.7% Indegene +12.1% +19.3% +29.9% −2.8% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 2 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Syngene International ₹18,137 Cr Contract research and manufacturing Jul–Sep 2026: revenue ₹833 Cr ( −8.6% ), operating profit ₹147 Cr ( −26.1% ), net profit ₹32 Cr ( −52.0% ). P/E 98.8×, ROE 3.8%, debt/equity 0.01, 1 year −27.5% . Open the company report Indegene ₹14,316 Cr Digital services for drug companies Jul–Sep 2026: revenue ₹1,122 Cr ( +39.5% ), operating profit ₹186 Cr ( +32.1% ), net profit ₹112 Cr ( +10.0% ). P/E 40.3×, ROE 12.2%, debt/equity 0.00, 1 year +29.9% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Client losses, drug-budget cuts and currency would show first.",
+     "text": "Risk Most exposed Why Client concentration Companies here Revenue Drug-company budgets Companies here New projects Rupee strength Companies here Margins Integration of acquisitions Companies here Profit"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Indegene expects a stronger Oct–Mar; Syngene's recovery depends on new contracts.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Contract research New projects Client losses Revenue Manufacturing Biologics Order timing Utilisation Digital services AI-led deals Pricing Margins Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; the Union Budget on 1 Feb 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did these companies do in Jul–Sep 2026? Revenue +14%, profit −14.6% (FinLit); Syngene −9%, Indegene +39.5%. Why did Syngene's revenue fall? It had almost no revenue from a large animal-health product it made for a client last year. What are Indegene's goals? Faster organic growth in FY27 than FY26 and an operating margin of 19% or more by Jan–Mar 2027 (company)."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Contract research Drug discovery and development work that pharmaceutical companies pay outside firms to do for them."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 2 companies of the 11 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Pharmexcil : pharmaceutical exports RBI : services trade Company results for Jul–Sep 2026: Syngene International, Indegene FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

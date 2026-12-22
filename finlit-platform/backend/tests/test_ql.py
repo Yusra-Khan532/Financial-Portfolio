@@ -312,6 +312,7 @@ def test_speed_on_a_full_sized_table():
     q = " AND ".join(["PE < 30 OR ROE > 5", "ROCE > 10", "Debt to equity < 1.5", "Net profit / Debt to equity > 20", "(ROE + ROCE) / 2 > 12"] * 4)
     a = ql.analyze(q)
     assert a.ok
-    t0 = time.perf_counter()
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    t0 = time.thread_time()
     run(t, a.root)
-    assert time.perf_counter() - t0 < 0.15
+    assert time.thread_time() - t0 < 0.15

@@ -133,3 +133,14 @@ def consecutive_quarters(ends: Any, n: int = 4) -> bool:
         return len(last) >= n and all(d is None for d in last)
     return all(80 <= (b - a).days <= 100 for a, b in zip(last, last[1:]))
 
+
+
+def months_apart(a: Any, b: Any, months: int) -> bool:
+    """Task #907 (with #810's rule): does period end `b` fall exactly `months` calendar months after period end `a` (a quarter: 3; the same quarter
+    a year earlier: 12)? A growth rate is only worked out between periods that far apart: Timken's stored quarters run Mar 2025, Dec 2025, Mar 2026,
+    Jun 2026, Sep 2026, so "four quarters back" from Sep 2026 is Mar 2025, not Sep 2025. Without both dates (older stored tables) the answer is
+    True, so nothing changes where FinLit cannot tell."""
+    da, db = parse_date(a) if a else None, parse_date(b) if b else None
+    if da is None or db is None:
+        return True
+    return (db.year * 12 + db.month) - (da.year * 12 + da.month) == months

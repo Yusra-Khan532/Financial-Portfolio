@@ -107,13 +107,16 @@ async def test_the_prune_drops_old_prices_and_old_candles(store):  # noqa: F811
         await conn.execute("INSERT INTO price_daily (symbol, day, open, high, low, close, volume) VALUES ('PXE', $1, 1, 1, 1, 1, 1)",
                            today - timedelta(days=store_mod.PRICE_DAYS + 200))
         await conn.execute("INSERT INTO price_daily (symbol, day, open, high, low, close, volume) VALUES ('PXE', $1, 1, 1, 1, 1, 1)", today - timedelta(days=3))
+        # the prune counts every old candle day in the table, and another test file in the same CI shard may have left some of its own
+        # (seen 21 Dec 2026 after the shards were rebalanced: 6 instead of 2), so the expected count is read just before the prune
+        old = await conn.fetchval("SELECT count(*) FROM daily_candles WHERE day < current_date - $1::int", store_mod.CANDLE_DAYS)
     out = await store.prune(keep_top=100000)
     async with store.pool.acquire() as conn:
         left = sorted((today - r["day"]).days for r in await conn.fetch("SELECT day FROM daily_candles WHERE symbol = 'PXE'"))
         assert left == [5, store_mod.CANDLE_DAYS - 5]
         p = sorted((today - r["day"]).days for r in await conn.fetch("SELECT day FROM price_daily WHERE symbol = 'PXE'"))
         assert p == [3]
-    assert out["candle_days"] == 2 and "price_days" in out
+    assert old >= 2 and out["candle_days"] == old and "price_days" in out      # PXE's two old days among them, every one dropped and counted
 
 
 @pytest.mark.integration

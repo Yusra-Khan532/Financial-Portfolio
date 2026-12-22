@@ -29,12 +29,14 @@ from __future__ import annotations
 
 import html
 import re
+from datetime import date
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import urlparse
 
 from .. import aspects as aspects_mod
 from .. import checks, figures, measures
+from ...kpireg import report as kpi_report
 from .handles import Registry, quarter_label, short_name
 
 # key, title (the group's word goes in {w}), short, access, least words of prose (STANDARD.md "Sections"; scripts/deep_report_audit.py)
@@ -69,6 +71,7 @@ LENSES = {
 EB = {"macro": "Macro map · Deep report", "sector": "Sector · Deep report", "industry": "Industry · Deep report", "sub": "Sub-industry · Deep report"}
 WORD = {"macro": "macro sector", "sector": "sector", "industry": "industry", "sub": "sub-industry"}
 PEERS, SNAPSHOTS, TABLE_ROWS = 18, 14, 15
+STANDARD = 2        # the report standard the pipeline writes to (docs/learn-deep/STANDARD.md; standard 2: task #871, the 20 Dec member run)
 DISCLAIMER = "Describes the companies' financial health from their filings and prices; not a recommendation. Information only, not investment advice."
 
 
@@ -112,6 +115,7 @@ class Report:
     sections: List[Section]
     aspects: Dict[str, Dict[str, str]]           # what code accounts for: covered with its evidence, or no data with the reason
     sub: str = ""
+    quarters: List[str] = field(default_factory=list)   # the fact file's five quarters (the data period's latest quarter is the last)
 
     def slots(self) -> List[Slot]:
         out = []
@@ -217,6 +221,8 @@ def _key(f, reg, c, w) -> Tuple[str, Dict[str, str]]:
     ev = {}
     if reg.has("q.revenue"):
         ev["quarter"] = "companies with five quarters of results"
+    if len(items) >= 5 and reg.has("g.total_value"):
+        ev["highlights"] = "listed companies worth"   # standard 2 (task #871): the box of the report's main facts, each with its figure
     return body, ev
 
 
@@ -432,7 +438,11 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
         blocks.append(Block(html=table(cap, head, rows, wide=True)))
         ev["debt"] = cap
     k = f.get("kpis") or {}
-    if k.get("status") == "ok" and k.get("companies"):
+    kb, kev = _kpi_blocks(f, w)
+    if kb:
+        blocks += kb
+        ev.update(kev)
+    elif k.get("status") == "ok" and k.get("companies"):
         names = {x["symbol"]: short_name(x.get("name") or x["symbol"]) for x in f.get("companies") or []}
         rows = []
         for co in k["companies"]:
@@ -451,6 +461,46 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
             blocks.append(Block(html=table(cap, ["Company", "Measure", "Figure", "Period", "Document"], rows[:40], wide=True)))
             ev["kpis"] = cap
     return blocks, ev
+
+
+TREND_KPIS = 5                   # the five-quarter tables: KPIs with a filed figure, those every company must print (a regulator's format) first
+
+
+def _kpi_blocks(f: Dict[str, Any], w: str) -> Tuple[List[Block], Dict[str, str]]:
+    """The Industry KPI registry's per-company tables (task #887, kpireg/report.py) when the fact file carries the registry's table: every
+    company of the group, one column a KPI for the newest quarter; then each KPI with at least one filed figure over five quarters (those the
+    companies must print by the regulator's format first). With nothing filed yet, the one table only (its dashes say why) and no writer slot. Each figure links to its filing's page; each blank is a dash that says why. Then the writer's
+    reading of the table (k. handles, each figure linked to its filing). Nothing when the fact file has no registry table (the older list is
+    used then)."""
+    k = f.get("kpis") or {}
+    if not k.get("table") or not k.get("quarters"):
+        return [], {}
+    names = {x["symbol"]: short_name(x.get("name") or x["symbol"]) for x in f.get("companies") or []}
+    order = [x["symbol"] for x in sorted(f.get("companies") or [], key=lambda x: -(x.get("market_cap") or 0))]
+    wide = kpi_report.wide_table(k, names, order=order)
+    if not wide:
+        return [], {}
+    blocks = [Block(html=table(*wide, wide=True))]
+    cov = k.get("coverage") or {}
+    if not cov.get("filled"):
+        # nothing filed yet: the one table says why for each company (its dashes carry the reasons); no five-quarter tables of dashes, no
+        # writer slot, and the aspect is recorded as no data with the reason (sections._owed), never as covered
+        return blocks, {}
+    reg = k.get("registry") or []
+    filed = {kid for t in k["table"] for kid, lst in (t.get("kpis") or {}).items() if any(x.get("value") is not None for x in lst)}
+    must = [x["id"] for x in reg if x.get("requiredByFormat") and x["id"] in filed]
+    rest = [x["id"] for x in reg if x["id"] in filed and x["id"] not in must]
+    for kid in (must + rest)[:TREND_KPIS]:          # a KPI with at least one filed figure, the regulator's format first
+        t = kpi_report.trend_table(k, kid, names, order=order)
+        if t:
+            blocks.append(Block(html=table(*t, wide=True)))
+    blocks.append(Block(slot=Slot("bs.kpis", f"Read the {w}'s own measures in the tables above: what each KPI shows (its definition from the "
+                                  "registry), where the companies stand on the newest quarter and how it moved over five quarters, naming the "
+                                  "company for each figure. Say how many cells are filed and why the blanks are blank (not due, not printed, not "
+                                  "read yet), never a blank as zero. A KPI each company prints on its own basis is read against that company's own past only, never "
+                                  "ranked or set against another company's.", (80, 200), ("k.", "c."), aspects=("kpis",), fallback="")))
+    # the audit finds the evidence in the section's text: the table's own caption; it is also standard 2's per-company KPI table (task #871)
+    return blocks, {"kpis": wide[0], "kpi_table": wide[0]}
 
 
 def _drivers(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
@@ -562,13 +612,13 @@ def _cos(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
                  c(f"c.{x['symbol']}.ret_1y", "signed")] for x in rest]
         cap = f"The next largest companies by market value, {reg.day}"
         blocks.append(Block(html=table(cap, ["Company", "Value ₹ Cr", "P/E", "Revenue YoY", "1 year"], rows, wide=True)))
-        ev["mid_new"] = cap
+        ev["mid_new"] = ev["named_midsize"] = cap      # standard 2 (task #871): the next companies by value beyond the snapshots, named
     elif len(L) > SNAPSHOTS:
         rows = [[link(x["symbol"], short_name(x["name"])), c.num(f"c.{x['symbol']}.value"), c(f"c.{x['symbol']}.pe"), c(f"c.{x['symbol']}.ret_1y", "signed")]
                 for x in L[SNAPSHOTS:SNAPSHOTS + 15]]
         cap = f"The next largest companies, {reg.day}"
         blocks.append(Block(html=table(cap, ["Company", "Value ₹ Cr", "P/E", "1 year"], rows, wide=True)))
-        ev["mid_new"] = cap
+        ev["mid_new"] = ev["named_midsize"] = cap
     return blocks, ev
 
 
@@ -663,7 +713,10 @@ def _meth(f, reg, c, w, owed: Dict[str, Tuple[str, str]]) -> Tuple[List[Block], 
     lt = a.get("listed_twice") or {}
     if isinstance(lt, dict) and lt:
         p.append("<p><b>Listed twice.</b> " + "; ".join(f"{esc(k)} is the same company as {esc(v)} and is counted once" for k, v in lt.items()) + ".</p>")
-    p.append("<p><b>Sources.</b></p><ul>" + "".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a></li>' for t, u in SOURCES) + "</ul>")
+    # every linked source carries a date (task #872's audit check, #1945): the day the fact builder read these pages, the fact file's own day
+    read = reg.day or "the fact file's day"
+    p.append("<p><b>Sources.</b></p><ul>" + "".join(f'<li><a href="{u}" rel="noopener">{esc(t)}</a> (page read {esc(read)})</li>'
+                                                    for t, u in SOURCES) + "</ul>")
     if owed:
         p.append("<h4>Not covered here, and why</h4><ul>" + "".join(f"<li><b>{esc(t)}</b> {esc(why)}</li>" for t, why in owed.values()) + "</ul>")
     p.append(f"<p>{esc(DISCLAIMER)}</p>")
@@ -672,7 +725,8 @@ def _meth(f, reg, c, w, owed: Dict[str, Tuple[str, str]]) -> Tuple[List[Block], 
 
 # ------------------------------------------------------------------------------------------------------------------------------ the report
 LEADS = {
-    "key": "Lead: the one finding a reader most needs, with its figure and period, in one sentence of at most 45 words.",
+    "key": "One sentence of at most 45 words: the one finding a reader of this report most needs, with its figure and period. Start with the "
+           "subject, never with 'This report'.",
 }
 LEAD_FALLBACK = {
     "key": "The {{g.word}} counts {{g.companies}} listed companies worth {{g.total_value}} on {{g.date}}.",
@@ -701,14 +755,16 @@ BUILD = {"key": None, "overview": None, "demand": None, "money": _money, "quarte
 def _owed(level: str, industry: Optional[str], covered: Dict[str, str], slotted: Sequence[str], facts: Dict[str, Any]) -> Dict[str, Tuple[str, str]]:
     """Every applicable aspect that neither a code-filled block covers nor a slot is the place for: no data, with the reason; plus the family's
     not-applicable aspects, with theirs. {aspect: (title, reason)}."""
-    want = aspects_mod.applicable(level, industry)
+    want = aspects_mod.applicable(level, industry, STANDARD)
     out: Dict[str, Tuple[str, str]] = {}
     k = facts.get("kpis") or {}
     for aid, spec in want.items():
         if aid in covered or aid in slotted:
             continue
-        if aid == "kpis":
+        if aid in ("kpis", "kpi_table"):
             why = f"the companies' own operating figures from their filings: {re.sub(r'[(][^)]*[)]', '', k.get('status') or 'not in the fact file yet').strip()}."
+            if k.get("table"):
+                why += " The table of each company's KPIs in the balance sheets section gives each blank's reason."
         else:
             why = f"{spec['what']}: from {spec['source']}, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
         out[aid] = (spec["title"], why)
@@ -758,8 +814,9 @@ def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Opti
     built["meth"], _ = _meth(facts, reg, c, w, owed)
     sections = []
     for no, (key, t, short, access, mw) in enumerate(SECTIONS, 1):
-        lead = Slot(f"{key}.lead", LEADS.get(key, f"Lead of '{t.format(w=w)}': the section's main finding with its figure, one sentence of at most "
-                                                  f"45 words."), (8, 45), ("g.", "q.", "c.", "r.", "p.", "s."), fallback=LEAD_FALLBACK.get(key, "").replace("REVWORD", "interest earned" if reg.lender else "revenue"))
+        lead = Slot(f"{key}.lead", LEADS.get(key, f"One sentence of at most 45 words for the top of the section '{t.format(w=w)}': its single "
+                                                  f"most important fact, with its figure and period. Start with the subject (a company, the "
+                                                  f"{w}, the quarter), never with 'This section'."), (8, 45), ("g.", "q.", "c.", "r.", "p.", "s."), fallback=LEAD_FALLBACK.get(key, "").replace("REVWORD", "interest earned" if reg.lender else "revenue"))
         sections.append(Section(key, no, t.format(w=w), short, access, mw, lead, built.get(key, [])))
     asp: Dict[str, Dict[str, str]] = {}
     for a_, sec in covered.items():
@@ -768,7 +825,8 @@ def skeleton(facts: Dict[str, Any], reg: Optional[Registry] = None, doc_id: Opti
         if a_ not in aspects_mod.not_applicable(level, industry):
             asp[a_] = {"status": "no_data", "reason": why}
     return Report(doc_id or facts.get("doc_id") or "", level, title or g.get("name") or facts.get("industry") or "", path or facts.get("path"),
-                  facts.get("as_of"), facts_path or f"docs/learn-deep/facts/{doc_id or facts.get('doc_id')}.json", sections, asp)
+                  facts.get("as_of"), facts_path or f"docs/learn-deep/facts/{doc_id or facts.get('doc_id')}.json", sections, asp,
+                  quarters=list(_q(facts)))
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ assembling
@@ -787,13 +845,13 @@ ROWS = {"demand.rows": (["Measure", "Latest", "Period", "What it tells you"], "D
         "watch.rows": (["Indicator", "Why it matters", "When"], "What to watch and when")}
 
 
-def render_slot(reg: Registry, slot: Slot, text: str) -> str:
+def render_slot(reg: Registry, slot: Slot, text: str, split: bool = True) -> str:
     if slot.id in ROWS:
         head, cap = ROWS[slot.id]
         return _rows_html(reg, text, head, cap)
     if slot.id.startswith(("drivers.", "risk.")) and slot.id.split(".")[1].isdigit():
         first, _, rest = (text or "").strip().partition("\n")
-        return f"<h3>{esc(first.strip().strip('#').strip())}</h3>{reg.render(rest)}" if rest.strip() else ""
+        return f"<h3>{esc(first.strip().strip('#').strip())}</h3>{reg.render(rest, split)}" if rest.strip() else ""
     if slot.id == "faq.more":
         out = []
         for chunk in re.split(r"\n\s*\n", (text or "").strip()):
@@ -801,32 +859,34 @@ def render_slot(reg: Registry, slot: Slot, text: str) -> str:
             if q.strip() and a.strip():
                 out.append(f"<details><summary>{reg.render_text(q.strip())}</summary><p>{reg.render_text(a.strip())}</p></details>")
         return "".join(out)
-    return reg.render(text)
+    return reg.render(text, split)
 
 
-def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None) -> Tuple[Dict[str, Any], Dict[str, List[str]]]:
+def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None,
+             check: Optional[Any] = None) -> Tuple[Dict[str, Any], Dict[str, List[str]]]:
     """The deep report in the pack's shape (pack.py; the files in data/deep/). `prose` maps slot ids to the writer's text; a slot whose text is
-    missing or fails the check keeps its facts-only text and is listed in `held` with the reasons."""
+    missing or fails the check keeps its facts-only text and is listed in `held` with the reasons. `check(slot id, text) -> [reasons]` adds the
+    brief's own checks (brief.server_check: only the slot's handles, each company's figure in a sentence about it, the direction words)."""
     prose = prose or {}
     held: Dict[str, List[str]] = {}
 
-    def one(slot: Slot) -> str:
+    def one(slot: Slot, split: bool = True) -> str:
         text = prose.get(slot.id)
         if text is None:
             held[slot.id] = ["not written yet"]
         else:
-            why = reg.check(text)
+            why = reg.check(text) + (check(slot.id, text) if check else [])
             if not why:
-                return render_slot(reg, slot, text)
+                return render_slot(reg, slot, text, split)
             held[slot.id] = why
         fb = slot.fallback
         if fb and not reg.check(fb) and all(reg.has(m.group(1)) for m in re.finditer(r"\{\{\s*([^}|\s]+)", fb)):
-            return reg.render(fb)
+            return reg.render(fb, split)
         return ""
 
     sections = []
     for s in rep.sections:
-        lead_html = one(s.lead)
+        lead_html = one(s.lead, split=False)          # the one-line answer stays one paragraph
         if lead_html.startswith("<p>") and lead_html.endswith("</p>"):
             lead_html = lead_html[3:-4]
         body = "".join(b.html if b.slot is None else one(b.slot) for b in s.blocks)
@@ -835,5 +895,8 @@ def assemble(rep: Report, reg: Registry, prose: Optional[Dict[str, str]] = None)
                          "words": len(re.sub(r"<[^>]+>", " ", re.sub(r"<table[\s\S]*?</table>", " ", body)).split())})
     doc = {"doc_id": rep.doc_id, "path": rep.path, "title": rep.title, "level": rep.level, "view": "full", "eb": EB.get(rep.level, EB["industry"]),
            "sub": rep.sub, "as_of": rep.as_of, "reviewed": None, "facts": rep.facts_path, "type": "full", "questions": [], "sections": sections,
-           "aspects": dict(rep.aspects), "writer": {"by": "a3-auto", "held": sorted(held)}}
+           "standard": STANDARD, "aspects": dict(rep.aspects), "writer": {"by": "a3-auto", "held": sorted(held)},
+           # task #862 (the 90-day guard): the period the figures are of and the day the report was written, both shown, never one for the other
+           "data_period": {"prices": rep.as_of, "quarter": quarter_label((rep.quarters or [None])[-1]) if rep.quarters else None},
+           "written": date.today().isoformat()}
     return doc, held
