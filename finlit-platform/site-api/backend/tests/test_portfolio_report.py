@@ -2,11 +2,11 @@ from pathlib import Path
 
 import pytest
 
-from backend.portfolio_report import parse_portfolio_pdf
+from backend.portfolio_report import FILE_KEYS, parse_portfolio_pdf, public_portfolio_view, read_current_portfolio_report
 
 
 def test_parse_upstox_portfolio_pdf_summary():
-    pdf = Path(__file__).parents[1] / "portfolio_data" / "sources" / "realizedPnL_EQ_2026-04-01_To_2026-09-10_BR2287.pdf"
+    pdf = Path(__file__).parents[1] / "portfolio_data" / "sources" / "report.pdf"
     if not pdf.is_file():  # the raw broker statement is kept out of the shared repository
         pytest.skip("source statement not present")
 
@@ -23,3 +23,11 @@ def test_parse_upstox_portfolio_pdf_summary():
     assert report["charts"]["monthlyRealizedPnl"] == [{"month": "Apr 2026", "realizedPnl": 99050.85}, {"month": "May 2026", "realizedPnl": 121853.9}, {"month": "Jun 2026", "realizedPnl": 126245.03}, {"month": "Jul 2026", "realizedPnl": 45654.43}, {"month": "Aug 2026", "realizedPnl": 131964.55}, {"month": "Sep 2026", "realizedPnl": 40413.68}]
     assert report["charts"]["grossPnl"] == 565182.44
     assert report["charts"]["cumulativeRealizedPnl"][-1]["realizedPnl"] == 565182.44
+
+
+def test_the_public_report_never_names_the_uploaded_file():
+    uploaded = {**read_current_portfolio_report(), "sourceFileName": "statement.pdf", "storedFileName": "a.pdf", "uploadId": "a", "fileSize": 1}
+    shown = public_portfolio_view(uploaded)
+    assert not set(FILE_KEYS) & set(shown)
+    assert shown == read_current_portfolio_report()   # nothing else is left out, and the file shipped with the code holds none either
+    assert shown["summary"]["tradeCount"] == len(shown["tradeLedger"]) > 0

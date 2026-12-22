@@ -66,6 +66,21 @@ def test_the_answer_says_where_it_comes_from_and_when():
     assert si.summary(si.build([], {}, {}, {}))["emptyWhy"].startswith("No company's named-holder details are stored yet")
 
 
+def test_one_page_reads_its_own_rows_of_the_open_list():
+    """S6 (task #666): `key` keeps the filed name with that key and the names a tracked investor with that key files under; counts and dates stay the
+    whole list's, and an unknown key is an empty list (the page then says there is no such investor), never "nothing is stored yet"."""
+    b = built()
+    kedia, kach = list(b["investors"])[:2] if list(b["investors"])[0] == "vijay-kedia" else list(b["investors"])[:2][::-1]
+    b["trackedNames"] = {kedia: {"key": "kedia-group", "name": "Kedia group"}}
+    whole = si.summary(b)
+    rows = {r["key"]: r for r in whole["investors"]}
+    head = {k: v for k, v in whole.items() if k != "investors"}
+    for key, want in ((kach, [kach]), (kedia, [kedia]), ("kedia-group", [kedia]), ("nobody", [])):
+        one = si.summary(b, key)
+        assert one["investors"] == [rows[k] for k in want], key
+        assert {k: v for k, v in one.items() if k != "investors"} == head, key
+
+
 def test_status_words():
     assert si.status_of(1.5, None) == "new" and si.status_of(None, 1.5) == "exited" and si.status_of(1.5, 1.5) == "unchanged"
     assert si.status_of(1.505, 1.5) == "unchanged" and si.status_of(1.52, 1.5) == "added" and si.status_of(1.2, 1.5) == "reduced"
@@ -90,6 +105,8 @@ async def test_the_list_is_open_to_everyone_and_a_portfolio_needs_gold(app, anon
     b = r.json()
     assert r.status_code == 200 and b["count"] == 2 and [i["key"] for i in b["investors"]] == ["vijay-kedia", "ashish-kacholia"] and b["companies"] >= 4
     assert "holdings" not in b["investors"][0] and b["disclaimer"]
+    one = await anon.get("/api/superinvestors?key=Ashish-Kacholia")   # S6 (task #666): one page's rows, shareable like the whole list
+    assert one.headers["cache-control"] == r.headers["cache-control"] and one.json() == {**b, "investors": [i for i in b["investors"] if i["key"] == "ashish-kacholia"]}
     no = await anon.get("/api/superinvestors/ashish-kacholia")
     assert no.status_code == 403 and no.json()["status"] == "plan_required" and no.json()["plan"] == "gold"
     for plan in ("basic", "silver"):

@@ -9,6 +9,13 @@ export type AiMode = "outside" | "local" | "off";
 export type AiFeatureRow = { key: string; label: string; provider: string; local: string; mode: AiMode; now: AiMode; updatedBy: string | null;
   updatedAt: string | null; blocked: number };
 export type AiModesBody = { outside: boolean; outsideBy: string | null; outsideAt: string | null; features: AiFeatureRow[] };
+/** The owner, 22 Dec 2026 (PR #2163): the Privacy notice and the research Disclosures say FinLit AI's answers are built from FinLit's own data and
+ *  handled on FinLit's own server, which holds only while outside AI is off. Shown while it is on, and asked before it is switched on, here and in
+ *  Console > Feature switches. */
+export const AI_OUTSIDE_WARNING = "The Privacy and Disclosures pages say FinLit AI's answers are built from FinLit's own data and handled on FinLit's own server. "
+  + "Switch outside AI off, or change those pages first.";
+/** Asks before outside AI is switched on (true: go ahead). */
+export const confirmOutsideOn = (): boolean => window.confirm(`Switch outside AI on? ${AI_OUTSIDE_WARNING}`);
 const MODES: { id: AiMode; label: string }[] = [{ id: "outside", label: "Outside" }, { id: "local", label: "Local" }, { id: "off", label: "Off" }];
 /** What a row says it runs as now. Pure: tested. */
 export const nowText = (r: AiFeatureRow, outside: boolean): string =>
@@ -33,8 +40,10 @@ export function AiModes() {
       {!d ? <div className="skeleton" style={{ height: 50 }} /> : <>
         <p className="aimd-all"><b>Outside AI: {d.outside ? "on" : "off (every feature local)"}</b>
           {d.outsideBy ? <span className="muted"> · changed by {d.outsideBy}</span> : null}
-          <button type="button" className={"btn" + (d.outside ? "" : " primary")} disabled={setAll.isPending} onClick={() => setAll.mutate(!d.outside)}>
+          <button type="button" className={"btn" + (d.outside ? "" : " primary")} disabled={setAll.isPending}
+            onClick={() => { if (d.outside || confirmOutsideOn()) setAll.mutate(!d.outside); }}>
             {d.outside ? "Switch outside AI off" : "Switch outside AI on"}</button></p>
+        {d.outside && <p className="aimd-warn" role="alert">{AI_OUTSIDE_WARNING}</p>}
         <ul className="aimd-list">
           {d.features.map((r) => (
             <li key={r.key} className="aimd-row" data-key={r.key}>
