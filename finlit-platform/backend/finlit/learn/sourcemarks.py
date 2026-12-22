@@ -26,7 +26,7 @@ exchange keeps it. No page is named (the figure's page in the filing is not know
   - one mark per company and period in a section.
 
 Fail-open (the coordinator, 22 Dec 2026): any error in reading the filings or adding the marks serves the report as it was, unmarked, and is
-counted in STATS (GET /api/admin/learn/source-marks). The switch learn_source_marks (Console > Feature switches, migration 333, on by
+counted in STATS (GET /api/admin/learn/source-marks). The switch learn_source_marks (Console > Feature switches, migration 335, on by
 default) turns every mark off within FLAG_TTL seconds with no deploy. The marking itself (`candidates`, `pick_filings`, `apply_marks`) is
 pure, so the tests run the same code as the page; `candidates` is cached by the sections' own text, so the filings (read on every view) are
 always the newest.
@@ -455,7 +455,7 @@ def pick_filings(pairs: Set[Tuple[str, str]], feed: Iterable[Dict[str, Any]], hi
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ serving
-FLAG = "learn_source_marks"         # the off switch (migration 333; Console > Feature switches), read at most every FLAG_TTL seconds
+FLAG = "learn_source_marks"         # the off switch (migration 335; Console > Feature switches), read at most every FLAG_TTL seconds
 FLAG_TTL = 20
 _flag: Dict[str, Any] = {"at": float("-inf"), "on": False}
 

@@ -354,7 +354,7 @@ async def test_the_page_serves_the_mark_from_the_stored_filing_and_the_admin_rou
     s = await a.get("/api/admin/learn/source-marks")
     assert s.status_code == 200 and "no-store" in s.headers["cache-control"]
     assert s.json()["marks"] >= 1 and s.json()["withMarks"] >= 1
-    # the off switch: on by default (migration 333), listed in Console > Feature switches, and off at once for the next view, with no deploy
+    # the off switch: on by default (migration 335), listed in Console > Feature switches, and off at once for the next view, with no deploy
     feats = {f["name"]: f["enabled"] for f in (await a.get("/api/admin/features")).json()["features"]}
     assert feats.get("learn_source_marks") is True
     assert (await a.put("/api/admin/features/learn_source_marks", json={"enabled": False})).status_code == 200
