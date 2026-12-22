@@ -63,6 +63,24 @@ def sitemap_paths(xml: str, base: str) -> List[str]:
     return list(out)
 
 
+async def listed_paths(client: httpx.AsyncClient, base: str) -> List[str]:
+    """Every address the live sitemap lists. Since task #664 part 3 /sitemap.xml is an index: each of its parts on the site's own host is read (a part
+    that does not answer 200 stops the job, so nothing is sent from half a list); a flat sitemap is read as it is."""
+    r = await client.get(f"{base}/sitemap.xml")
+    if r.status_code != 200:
+        return []
+    if "<sitemapindex" not in r.text:
+        return sitemap_paths(r.text, base)
+    out: Dict[str, None] = {}
+    for part in sitemap_paths(r.text, base):
+        rp = await client.get(base + part)
+        if rp.status_code != 200:
+            raise RuntimeError(f"the sitemap part {part} answered {rp.status_code}: nothing sent from half a list")
+        for p in sitemap_paths(rp.text, base):
+            out.setdefault(p, None)
+    return list(out)
+
+
 async def due(conn: Any, listed: List[str]) -> List[str]:
     """Of the listed paths: those never sent, and the company pages whose facts changed after they were sent."""
     sent = {r["path"]: r["sent_at"] for r in await conn.fetch("SELECT path, sent_at FROM indexnow_sent")}
@@ -95,10 +113,9 @@ async def run(store: Any, settings: Any, client: Optional[httpx.AsyncClient] = N
         r = await client.get(f"{base}/{k}.txt")
         if r.status_code != 200 or r.text.strip() != k:
             raise RuntimeError(f"the key file {base}/<key>.txt answered {r.status_code}, not the key: IndexNow would refuse the call")
-        r = await client.get(f"{base}/sitemap.xml")
-        listed = sitemap_paths(r.text, base) if r.status_code == 200 else []
+        listed = await listed_paths(client, base)
         if not listed:
-            raise RuntimeError(f"the sitemap answered {r.status_code} with no address on {base}")
+            raise RuntimeError(f"the sitemap lists no address on {base}")
         async with store.pool.acquire() as conn:
             started = await conn.fetchval("SELECT now()")   # a change after this moment is sent on the next run
             todo = await due(conn, listed)

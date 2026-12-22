@@ -26,6 +26,7 @@ from finlit.api import create_app
 from finlit.swot.words import advice_words
 from finlit.web import mount_frontend
 from test_integration import make_settings, store  # noqa: F401  (fixture)
+from test_seo import every_sitemap
 
 BASE = "https://finlitventures.com"
 INDEX = (Path(__file__).resolve().parents[2] / "frontend" / "index.html").read_text()
@@ -253,7 +254,7 @@ async def test_api_csv_crawler_page_markdown_and_sitemap(store):  # noqa: F811
                 assert (await c.get("/research/data/no-such-story")).status_code == 404
 
                 await store.redis.delete(seo.SITEMAP_KEY)
-                sm = (await c.get("/sitemap.xml")).text
+                sm = await every_sitemap(c)
                 assert f"/research/data/{SLUG}</loc><lastmod>{today.isoformat()}</lastmod>" in sm
     finally:
         await _wipe(store)
