@@ -88,7 +88,10 @@ These lines of CHECKLIST.md need re-checking first, because the repository or `d
 - [ ] L6 (workspace task #672). Error tracking with no personal data, plus a daily "errors today" mail; and real-user Core Web Vitals (first-party, CSP-safe) in the admin console. The latter also measures search stage S6 on real visitors.
 - [ ] L7 (workspace task #673). Edge caching of public HTML at Cloudflare for a few minutes. Only for answers marked `public`, and only for requests without the session cookie (the 11 Dec rule).
 - [ ] L8 (workspace task #674). Server alerts that reach a person: memory as well as disk, by e-mail; the chrony step for the founder; and an outside monitor that really runs every few minutes.
-- [ ] L9 (workspace task #675). Data checks: 20 random companies a day against a second source; an end-to-end splits and bonuses test; "last updated" consistent on every number block.
+- [x] L9 (workspace task #675). Data checks: 20 random companies a day against a second source; an end-to-end splits and bonuses test; "last updated" consistent on every number block.
+  - Built 18 Dec 2026: `finlit/datachecks.py`, job `data-checks` (once a night, read-only, 12-minute limit), with the result in Console > Data health (`docs/JOBS.md` section 6).
+  - The second sources are the exchange's own closes and share counts from the annual accounts. Upstox's quarterly results are used when a token is set; without one, the quarter lines say "not checked".
+  - Still to do: proven on made-up data only. The first live night's result is read after the deploy.
 
 ## The 6 that matter most (CHECKLIST section 0)
 - [ ] 1. SEBI check before charging for any paid plan (founder + lawyer)
