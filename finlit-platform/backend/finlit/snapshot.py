@@ -170,6 +170,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     ratio_view = ratios.build_ratios(family_payloads, computed, {k: v for k, v in derived_periods.items() if v}, fy_month=fy_month, year_labels=year_labels,
                                      provider={**provider_val, "market_cap": market_cap}, provider_periods=provider_periods, fallback_notes=notes_for)
     _fill_profitability(ratio_view, pl, bs, lender)
+    payout_history(ratio_view, events.dividends_by_fiscal_year(actions, years=PAYOUT_HISTORY_YEARS), pl)   # #899: one value a year, one definition
     _roe_sign(ratio_view, pl, bs)
     _adjust_for_discontinued(ratio_view, pl, pl_q, bs, market_cap)
     _pe_basis(ratio_view, pl_q, statement, pl)
@@ -894,6 +895,30 @@ def _valuation_blanks(ratio_view: dict, provider_val: dict, market_cap: Optional
 
 GLOSSARY_LABELS = {"market_cap": "Market cap", "pe": "P/E", "pb": "P/B", "ps": "P/S", "pfcf": "Price to free cash flow",
                    "ev_ebitda": "EV/EBITDA", "dividend_yield": "Dividend yield"}
+
+
+PAYOUT_HISTORY_YEARS = 12   # the declared dividends read for the history row (the row shows at most ten years)
+PAYOUT_NOTE = ("Dividend payout is the dividend declared for each year (including the final dividend recommended after the year end) divided "
+               "by that year's EPS, in the latest figure and in every year of the history; a year with no declared dividend on record is blank.")
+
+
+def payout_history(ratio_view: dict, dividends_fy: dict, pl: dict) -> None:
+    """22 Dec 2026 (for #899, B3): the history row of dividend payout by FinLit's own definition, the one the latest figure and the glossary
+    use (_payout: dividend declared for the year over the same year's EPS). FinEdge's row was the dividend paid IN the year, a year behind
+    (RELIANCE FY26: 16.98% beside the latest 18.52%), so it is replaced in full: a year with no declared dividend on record is blank, never the
+    provider's figure. No row is added when there is nothing to show. Pure: tested."""
+    hist = ratio_view.get("history") or {}
+    periods, rows = hist.get("periods") or [], hist.get("rows")
+    if rows is None:
+        return
+    values = [_payout(dividends_fy, pl, p) for p in periods]
+    if all(v is None for v in values):
+        if "dividend_payout" in rows:
+            rows["dividend_payout"] = values
+            ratio_view.setdefault("notes", []).append(PAYOUT_NOTE)
+        return
+    rows["dividend_payout"] = values
+    ratio_view.setdefault("notes", []).append(PAYOUT_NOTE)
 
 
 def _payout(dividends_fy: dict, pl: dict, fy: Optional[str]) -> Optional[float]:
