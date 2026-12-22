@@ -1,5 +1,7 @@
 // Glossary data (generated from backend/finlit/normalize/glossary_data.json by backend/scripts/sync_glossary.py) and search.
 import data from "../content/glossary.json";
+import { haveWhole } from "./glossaryStore";
+import { LETTERS } from "./glossaryPack";
 import { cycleIndex, istDayNumber, wordOrder } from "./wordOfDay";
 
 /** `change`: board 03 of the "FinLit final pages" pack marks the 7 new terms and the 35 renamed or rewritten ones of this update. */
@@ -8,7 +10,7 @@ export type Term = { id: string; term: string; letter: string; topic: string; me
   where?: { label: string; text: string; href: string; code?: string }[]; example?: string[] };
 export const TERMS = data.terms as Term[];
 export const TOPICS = data.topics as string[];
-export const LETTERS = ["0–9", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")];
+export { LETTERS };
 
 /** Lower-case letters and digits only, so "EV / CFO", "ev-cfo" and "EVCFO" are the same. */
 export const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
@@ -57,3 +59,5 @@ export const WORD_ORDER: Term[] = (() => {
 export const termForDay = (day: number): Term => WORD_ORDER[cycleIndex(day, WORD_ORDER.length)];
 /** Today's word, on the India calendar day (changes at midnight IST). The header's Word of the Day and the dashboard's Term of the day both read this. */
 export const termOfTheDay = (now: number = Date.now()): Term => termForDay(istDayNumber(now));
+
+haveWhole({ TERMS, search });   // S6 (task #666): the Glossary's pages draw from it once it is in (lib/glossaryStore)

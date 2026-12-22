@@ -73,6 +73,17 @@ jobs:
           cache: pip
           cache-dependency-path: finlit-platform/backend/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
+      # The Learn pack's cleaned HTML, kept between shards and runs (22 Dec 2026, tests/conftest.py CleanKeeper): a shard's first database load cleaned
+      # all ~16,600 pack texts again, about 26 s per shard (60.5 s -> 34.8 s measured with the file). An answer in the file is used only when its key
+      # (the code that cleans, the Python version and the published-address map) equals this run's; shard 0 makes EVERY answer it takes from the file
+      # afresh and fails on a difference (LEARN_CLEAN_VERIFY=all), so each run proves the file. The cache key below only decides when a new file is
+      # saved; it never makes a wrong answer usable.
+      - name: Kept Learn clean answers
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ${{ runner.temp }}/learn-clean.json.gz
+          key: learn-clean-v1-${{ hashFiles('finlit-platform/backend/finlit/learn/**', 'finlit-platform/backend/finlit/data/nse_classification.json') }}
+          restore-keys: learn-clean-v1-
       # The test database is a TimescaleDB container. Its background workers run the compression and retention policies that the migrations create;
       # on the live server they are needed, but in CI they kept compressing the tests' hypertables while the tests ran (thousands of
       # "compressing chunk ... failed" lines and lock waits in the job log), competing with the tests for the runner's 2 CPUs.
@@ -97,6 +108,8 @@ jobs:
       - name: Backend tests (this shard's files)
         env:
           PYTEST_FILE_TIMINGS: ${{ runner.temp }}/timings-${{ matrix.shard }}.json
+          LEARN_CLEAN_CACHE: ${{ runner.temp }}/learn-clean.json.gz
+          LEARN_CLEAN_VERIFY: ${{ matrix.shard == 0 && 'all' || '' }}
         run: |
           python scripts/ci_shards.py plan
           files=$(python scripts/ci_shards.py list --shard ${{ matrix.shard }})
@@ -157,6 +170,9 @@ jobs:
           persist-credentials: false
       - name: Deploy, broken release, rollback and restart with probes through Caddy
         run: REQUIRE_DOCKER=1 bash finlit-platform/deploy/aws/test-zero-downtime.sh
+      # Task #706: the app host's pages go to finlitventures.com with a 301; /api, /mcp, /.well-known and an open tab's files stay. Real Caddy, seconds.
+      - name: app.finlitventures.com redirect rule through a real Caddy
+        run: REQUIRE_CADDY=1 bash finlit-platform/deploy/aws/test-app-host.sh
 
   backend:
     needs: backend-shard
