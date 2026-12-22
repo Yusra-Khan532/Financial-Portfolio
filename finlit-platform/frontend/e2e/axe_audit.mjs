@@ -1,4 +1,4 @@
-// ACCESSIBILITY AUDIT (task #671, launch pipeline L5): axe-core on the 15 main pages, light and dark, 1280 px and 390 px.
+// ACCESSIBILITY AUDIT (task #671, launch pipeline L5): axe-core on the main public pages (PAGES below), light and dark, 1280 px and 390 px.
 //   node e2e/axe_audit.mjs                          builds the demo site (VITE_DEMO=1: no backend, saved sample answers), serves it, audits, and checks
 //                                                   the result against e2e/axe-baseline.json (exit 1 on a NEW serious or critical finding)
 //   node e2e/axe_audit.mjs http://127.0.0.1:5199 [http://127.0.0.1:5200]
@@ -27,7 +27,7 @@ const BASELINE_FILE = path.join(HERE, "axe-baseline.json");
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const GUARDED = new Set(["serious", "critical"]);
 
-// The 15 main pages (the coordinator's list for L5): name, path. Ids are ones the demo build holds (sample data, no member data).
+// The 15 main pages (the coordinator's list for L5) and the public pages added since (22 Dec 2026): name, path. Ids are ones the demo build holds (sample data, no member data).
 export const PAGES = [
   ["home", "/"],
   ["company", "/stocks/RELIANCE"],
@@ -43,6 +43,11 @@ export const PAGES = [
   ["plans", "/plans"],
   ["about", "/about"],
   ["contact", "/contact"],
+  ["editorial-policy", "/editorial-policy"],
+  ["corrections", "/corrections"],
+  ["data-sources", "/data-sources"],
+  ["data-stories", "/research/data"],
+  ["data-story", "/research/data/debt-free-listed-companies-india-december-2026"],
   ["login", "/login", { api: true }],   // the demo build has no accounts and sends /login to the dashboard: a normal build, /api mocked as a signed-out visitor
 ];
 const THEMES = ["light", "dark"];
