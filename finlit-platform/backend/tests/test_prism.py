@@ -21,6 +21,8 @@ import hmac
 import json
 import logging
 import secrets
+import time
+import types
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -185,6 +187,12 @@ async def test_the_full_report_needs_a_sign_in_and_the_stock_page_card_does_not(
 async def test_opening_reports_is_rate_limited(env, monkeypatch):
     app, fake = env
     monkeypatch.setattr(prism, "READ_LIMIT", 3)
+    # The limiter counts in fixed windows of READ_WINDOW seconds (security.RateLimiter.hit: time // window). Its clock is held in the middle of the
+    # current window, so the calculation and the three reads never straddle two windows on a slow runner (CI 21 Dec 2026 got [200, 200, 200];
+    # the same race as task #711's test_rate_limit_returns_429)
+    from finlit import security
+    held = (int(time.time()) // prism.READ_WINDOW) * prism.READ_WINDOW + prism.READ_WINDOW // 2
+    monkeypatch.setattr(security, "time", types.SimpleNamespace(time=lambda: held))
     gold = await member(app, "gold")
     await generate(gold, "RELIANCE")
     codes = [(await gold.get("/api/prism/reports/latest?symbol=RELIANCE")).status_code for _ in range(3)]
