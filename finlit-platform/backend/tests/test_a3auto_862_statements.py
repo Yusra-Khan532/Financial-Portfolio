@@ -123,7 +123,9 @@ def _ultra():
 CASES = json.loads((Path(__file__).parent / "fixtures" / "facts_statements" / "capex_cases.json").read_text(encoding="utf-8"))["items"]
 FAULTY = {("HEROMOTOCO", "FY26"), ("MPHASIS", "FY26"), ("BERGEPAINT", "FY26"), ("ZFCVINDIA", "FY22"), ("ZFCVINDIA", "FY24"), ("OIL", "FY26"),
           ("SONACOMS", "FY22")} | {("SUMICHEM", y) for y in ("FY22", "FY23", "FY24", "FY25", "FY26")}
-GOOD = {"RELIANCE": None, "IOC": None, "CUMMINSIND": None, "ULTRACEMCO": "FY22"}           # None: every year
+# renewable builders spend more than a year's revenue: kept (capex above revenue is only the fallback where fixed assets or CWIP is missing)
+GOOD_RENEWABLES = ("ADANIGREEN", "NTPCGREEN", "ACMESOLAR", "SJVN", "KPIGREEN", "GIPCL")
+GOOD = {"RELIANCE": None, "IOC": None, "CUMMINSIND": None, "ULTRACEMCO": "FY22", **{s_: None for s_ in GOOD_RENEWABLES}}   # None: every year
 
 
 def _withheld_capex(sym):
@@ -141,6 +143,8 @@ def test_the_capex_plausibility_rule_withholds_every_known_fault_with_its_reason
         assert st["worked_out"]["capex_to_revenue_pct"][i] is None
     assert "fixed assets plus capital work in progress" in _withheld_capex("BERGEPAINT")[0]["FY26"]
     assert "not stated, never zero" in _withheld_capex("SONACOMS")[0]["FY22"] and "not stated, never zero" in _withheld_capex("OIL")[0]["FY26"]
+    star = _withheld_capex("STARHEALTH")[0]                                                     # an insurer: no fixed assets row, the revenue fallback
+    assert star and all("revenue test applies" in w or "never zero" in w for w in star.values())
 
 
 def test_the_capex_plausibility_rule_keeps_the_known_good_companies():
@@ -158,7 +162,7 @@ def test_without_fixed_assets_only_the_revenue_and_zero_tests_apply_and_the_reas
     f["yearly"]["cf"]["rows"]["capex"][-1] = -(f["yearly"]["pl"]["rows"]["revenue"][-1] + 1)
     st = DRF.statements_of(f, lender=False)
     caps = {w["year"]: w["reason"] for w in st.get("withheld", []) if w["row"] == "capex"}
-    assert "larger than the year's revenue" in caps["FY26"] and "fixed assets not stored" in caps["FY26"]
+    assert "larger than the year's revenue" in caps["FY26"] and "not stored, so the revenue test applies" in caps["FY26"]
 
 
 def test_capex_stored_as_zero_beside_a_large_investing_outflow_is_not_stated_never_zero():
