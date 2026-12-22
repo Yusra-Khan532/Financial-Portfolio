@@ -247,7 +247,7 @@ deep report for one of them also gives the doc its Full report.
 | 229 | auto | `A-B-oil-gas-consumable-fuels--consumable-fuels--coal` | Coal | sub | 4 | 2,55,591 |  |
 | 230 | auto | `A-B-capital-goods--industrial-products--packaging` | Packaging | sub | 102 | 52,346 |  |
 | 231 | auto | `A-B-capital-goods--industrial-products--aluminium-copper-zinc-products` | Aluminium, Copper & Zinc Products | sub | 25 | 25,208 |  |
-| 232 | auto | `A-B-utilities--other-utilities--water-supply-management` | Water Supply & Management | sub | 9 | 22,128 |  |
+| 232 | auto | `A-B-utilities--other-utilities--water-supply-management` | Water Supply & Management | sub | 9 | 22,128 | deep |
 | 233 | auto | `A-B-metals-mining--metals-minerals-trading--trading-metals` | Trading - Metals | sub | 10 | 21,455 |  |
 | 234 | auto | `A-B-chemicals--chemicals-petrochemicals--dyes-and-pigments` | Dyes And Pigments | sub | 18 | 20,296 |  |
 | 235 | auto | `A-B-capital-goods--industrial-manufacturing--railway-wagons` | Railway Wagons | sub | 3 | 18,792 |  |
