@@ -1,5 +1,6 @@
 // Typed client for the FinLit API. Every stock section is a small precomputed JSON document,
 // served with an ETag; React Query caches them per stock and section.
+import { takeEarly } from "./earlyStore";
 import { viewAsHeader } from "./adminView";
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 
@@ -205,6 +206,8 @@ export async function apiSend<T = { status?: string }>(method: "POST" | "PUT" | 
 }
 
 export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
+  const early = init ? null : takeEarly(path);   // S6 (task #666): already asked for as the site started
+  if (early) return early as Promise<T>;
   const res = await fetch(apiUrl(path), { credentials: API_BASE ? "include" : "same-origin", ...init, headers: { Accept: "application/json", ...viewAsHeader(), ...(init?.headers as Record<string, string> | undefined) } });
   if (res.status === 202 || !res.ok) {
     let body: ApiError["body"] = {};

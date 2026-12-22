@@ -7,13 +7,9 @@ import { Link, useParams } from "react-router";
 import { TERMS } from "../lib/glossary";
 import { useDocTitle } from "../lib/title";
 import { NotFound } from "../pages/Legal";
-import data from "./learningPaths.json";
-import "./paths.css";
+import { HUB, PATHS, type Path } from "./paths";
 
-type Step = { term?: string; page?: string; title?: string; why: string };
-export type Path = { slug: string; title: string; short: string; intro: string; steps: Step[] };
-export const PATHS = data.paths as Path[];
-export const HUB = data.hub;
+export { HUB, PATHS, PathsStrip, pathOf, type Path } from "./paths";
 /** The same closing line as the crawler pages (seo.PATHS_NOTE). */
 export const PATHS_NOTE = "Explains investing words and methods in order; not a recommendation. Information only, not investment advice.";
 
@@ -101,25 +97,5 @@ function OnePath({ slug }: { slug: string }) {
       </nav>
       <p className="lpath-note">{PATHS_NOTE}</p>
     </div>
-  );
-}
-
-/** Task #786: the first path a glossary term is a step of, with its place ("step 3 of 14"), or null; the crawler term page says the same (seo._term_parts). */
-export function pathOf(termId: string): { path: Path; step: number; of: number } | null {
-  for (const p of PATHS) {
-    const steps = p.steps.filter((s) => !s.term || TERMS.some((t) => t.id === s.term));
-    const k = steps.findIndex((s) => s.term === termId);
-    if (k >= 0) return { path: p, step: k + 1, of: steps.length };
-  }
-  return null;
-}
-
-/** Task #786: the strip on /glossary that lists the five paths (the crawler /glossary page lists them under the same heading, seo_pages "glossary"). */
-export function PathsStrip() {
-  return (
-    <section className="lpath-strip card" aria-labelledby="lpath-strip-h">
-      <h2 id="lpath-strip-h">Learning paths</h2>
-      <ul>{PATHS.map((p) => <li key={p.slug}><Link to={`/learn/paths/${p.slug}`}>{p.title}</Link>: {p.short}</li>)}</ul>
-    </section>
   );
 }
