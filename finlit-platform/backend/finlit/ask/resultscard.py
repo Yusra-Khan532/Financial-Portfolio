@@ -25,7 +25,9 @@ WHICH = re.compile(r"\b(?:latest|last|recent|most recent|this quarter'?s?|the qu
 NOT = re.compile(r"\bwhy\b|\bshould\b|\bgood\b|\bbad\b|\bbeat\b|\bmiss\w*\b|\bestimat\w*\b|\bexpect\w*\b|\bconsensus\b|\bguid\w*\b|\bwhen\b|"
                  r"\bnext\b|\bdate\b|\brecord\b|\bwill\b|\bwould\b|\bforecast\w*\b|\bcompare\w*\b|\bvs\b|\bversus\b|\bpeers?\b|\bsector\b|"
                  r"\bindustry\b|\bcompanies\b|\bseason\b|\bnifty\b|\bsensex\b|\bwhich\b|\bcall\b|\bmanagement\b|\bsay\b|\bsaid\b|\bworth\b|\breact\w*\b|"
-                 r"\bstock (?:fall|fell|rise|rose|move\w*)\b|\bshare price\b")
+                 r"\bstock (?:fall|fell|rise|rose|move\w*)\b|\bshare price\b|"
+                 # not a company's quarter: the economy, a survey, a stress test, an election, an exam (B3's check layer, 22 Dec 2026)
+                 r"\bgdp\b|\bsurvey\w*\b|\bstress tests?\b|\belections?\b|\bexams?\b|\bpoll\w*\b|\brbi\b|\bgovernment\b|\beconomy\b")
 POINTS = re.compile(r"\bits\b|\b(?:the|this) (?:company|stock|bank|business)'?s?\b")
 MEASURES = (("revenue", "Revenue"), ("operating_profit", "Operating profit"), ("net_profit", "Net profit"), ("eps", "EPS"))
 LENDER_OP = "Operating profit (after interest, as FinLit's company report works it out for a lender)"
