@@ -1396,6 +1396,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_re.add_argument("--limit", type=int, default=120, help="documents read in this run")
     p_re.add_argument("--batch", type=int, default=20, help="documents fetched from the store at a time")
     p_re.add_argument("--max-minutes", type=float, default=8.0, help="start no new document after this many minutes; the next run continues")
+    p_rx = sub.add_parser("results-xbrl-probe", help="task #923: read-only proof that the existing exchange route reaches the companies' Reg 33 "
+                          "XBRL (finlit/resultsread/xbrl.py): NSE's results list once and the newest XBRL file once per company, stopping at the "
+                          "first refusal; nothing written")
+    p_rx.add_argument("symbols", nargs="+", help="companies to probe, e.g. ITC BHARTIARTL WIPRO")
+    p_rx.add_argument("--budget", type=int, default=15, help="the most requests in this run (robots.txt included)")
     p_dk = sub.add_parser("write-doc-kpis", help="industry KPIs from filings (task #763, FinLit AI A2; finlit/ask/kpis.py): the statement rows of every company once a day, then the newest documents of the five industries read and checked, within today's cap")
     p_dk.add_argument("--limit", type=int, default=60, help="documents read in this run")
     p_dk.add_argument("--max-minutes", type=float, default=20.0, help="start no new document after this many minutes; the next run continues")
@@ -1647,6 +1652,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     if args.cmd == "audit-data":   # read-only, own connection, no migration, nothing written to the database; never fails (exit 0)
         from .dataaudit import run_cli
         return await run_cli(settings, args.only, args.quick, args.json)
+    if args.cmd == "results-xbrl-probe":     # read-only (task #923): no database, nothing written; one JSON on stdout
+        from .resultsread import xbrl as rx
+        print(json.dumps(await rx.probe(args.symbols[:5], budget=min(args.budget, 30)), indent=1, default=str))
+        return 0
     if args.cmd == "deploy-gate":   # quick and quiet: one line on stdout; no migration
         from .jobs import deploy_gate
         store = await Store.connect(settings, migrate=False)
