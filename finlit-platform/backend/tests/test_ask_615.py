@@ -163,6 +163,10 @@ async def test_on_a_same_day_tie_the_document_read_last_is_the_latest(store):
     last wins the tie, as the one just kept is the one meant."""
     await _clean(store)
     async with store.pool.acquire() as conn:
+        # other tests' HDFCBANK documents (tests 618, 620, 622, 623 keep decks and call transcripts of their own) are the newest of their kind
+        # whenever one of those files ran first in the same database: this test is about its own same-day copies, so it starts without them
+        # (OWN-AI, 22 Dec 2026: it failed on main cc79c44 after test_ask_618, "test618/hdfc-q2-call" listed first)
+        await conn.execute("DELETE FROM document_pages WHERE symbol = 'HDFCBANK' AND link NOT LIKE 'https://test615/%'")
         for i in range(6):                     # older copies of the same day, read earlier, without passages (as _clean leaves other tests' ones)
             await conn.execute("INSERT INTO document_pages (link, symbol, kind, title, filed, pages, read_at, passages_at) VALUES ($1, 'HDFCBANK', "
                                "'Investor presentation', 'old', '2026-10-18', '[\"x\"]'::jsonb, now() - interval '1 day', now())",
