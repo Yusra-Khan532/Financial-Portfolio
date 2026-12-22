@@ -77,7 +77,9 @@ async def test_a_job_without_a_hard_end_keeps_the_old_order():
     """A bulk job of the same size inside its promise but with no time rule is no deadline job: the late world job keeps the turn (#881)."""
     other = Job("big", ("big",), cls="bulk", priority=13, max_runtime_min=90, weight_mb=450, resumable=True, sla=Sla("hours", 200), interval_min=60)
     sup, _ = await _setup(jobs=[other, world("world-cluster", 330, 26)])
+    # due (hourly) but not starved: last run 2 hours ago. (A job 3.6 days without a run would be starved since #2197, DAILY_TURN_H, and take
+    # the turn as every job does once a day, which is not what this test is about.)
     await sup.state.save(JobState(job="big", first_seen_at=TUE_0515 - timedelta(days=30), last_status="ok",
-                                  last_attempt_at=TUE_0515 - timedelta(days=3, hours=15), last_success_at=TUE_0515 - timedelta(days=3, hours=14)))
+                                  last_attempt_at=TUE_0515 - timedelta(hours=2, minutes=30), last_success_at=TUE_0515 - timedelta(hours=2)))
     plan = await sup.plan()
-    assert plan.deadline == [] and plan.alone == "world-cluster"
+    assert plan.deadline == [] and "big" not in plan.starved and plan.alone == "world-cluster"
