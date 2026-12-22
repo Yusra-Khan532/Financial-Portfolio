@@ -421,16 +421,18 @@ def test_e1_shows_the_first_sentence_of_the_latest_change_as_plain_text():
     assert f("A &amp; B rose.") == "A & B rose." and f("") == ""
 
 
-def _team_written_with_money():
-    """The first doc (sector, then industry, then sub-industry) whose Quick view the team wrote (no deep report in data/deep) and has a
-    "How it makes money" section: (doc_id, path)."""
+def team_written_doc(keys=("money",)):
+    """The first doc (sector, then industry, then sub-industry, in the tree's order) whose Quick view the team wrote (no deep report in
+    data/deep: a deep report's Quick view is composed from its Full report, #1923) and has every section in `keys`: (doc_id, path). Chosen by
+    this rule, not by name, because the A3 batches keep turning named docs into deep reports (21 Dec 2026: #1888 named Forest Materials, which
+    #2049 had made a deep report an hour before, and main went red). Fails plainly when no such doc is left. Also used by test_learn_640_rework."""
     deep = set(pack.deep_ids())
     for level in ("sector", "industry", "sub"):
         for d in tree.phase1():
             if d.get("level") == level and d["doc_id"] not in deep and not d.get("canonical"):
-                if any(s.get("key") == "money" for s in (pack.doc(d["doc_id"], "quick") or {}).get("sections") or []):
+                if set(keys) <= {s.get("key") for s in (pack.doc(d["doc_id"], "quick") or {}).get("sections") or []}:
                     return d["doc_id"], d["slug"]
-    raise AssertionError("no doc with a team-written Quick view and a 'How it makes money' section is left; this test needs a new subject")
+    raise AssertionError(f"no doc with a team-written Quick view holding {keys} is left; this test needs a new subject")
 
 
 @pg
@@ -440,8 +442,8 @@ async def test_the_ai_read_names_doc_section_and_date_and_reads_only_what_the_pl
     # a team-written Quick view: a deep report's Quick view is composed from its Full report (#1923). A doc named here kept becoming a deep report
     # (Aerospace & Defense in A3 batch 5, Metals & Mining in A3 even batch 4, then Forest Materials in A3 even batch 9 (#2049) while #1888 moved this
     # test onto it, which turned main red on 21 Dec 2026), so the doc is the first one that still has a team-written Quick view with "How it makes
-    # money" (a paid section), widest level first
-    mm, path = _team_written_with_money()
+    # money" (a paid section), by a rule (team_written_doc)
+    mm, path = team_written_doc(("money",))
     c = await signed_in(app, "ai640@example.com", plan="free")
     try:
         r = (await c.get("/api/learn/ai", params={"id": path, "q": q})).json()
