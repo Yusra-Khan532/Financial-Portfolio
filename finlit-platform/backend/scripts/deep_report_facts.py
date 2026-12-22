@@ -556,6 +556,21 @@ def registry_kpis(base: str, name: str, symbols: Optional[List[str]] = None) -> 
     return krep.fact_block(body, base + path, symbols)
 
 
+def ops_kpis(base: str, name: str, symbols: Optional[List[str]] = None) -> Optional[Dict[str, Any]]:
+    """Task #887 (A14): for an industry the KPI registry does not cover, each company's operating figures (installed capacity, production, sales
+    volume, capacity utilisation) read by rules from its own annual report or presentation (/api/kpi-registry/ops/industry/<slug>, public), in
+    the shape of the registry's `companies` rows. None when the route answers nothing (not live yet, or the group is unknown)."""
+    from finlit.kpireg import registry as kreg
+    path = f"/api/kpi-registry/ops/industry/{kreg.slug(name)}"
+    try:
+        body = get(base, path, tries=1)
+    except Exception:   # noqa: BLE001 - not live yet: the older status stands
+        return None
+    rows = [c for c in body.get("companies") or [] if symbols is None or c.get("symbol") in symbols]
+    return {"status": "ok" if rows else "no values read yet", "source": base + path, "reader": body.get("reader"),
+            "measures": body.get("measures") or [], "companies": rows, "rule": body.get("rule")}
+
+
 def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional[List[str]] = None, group: Optional[str] = None) -> Dict[str, Any]:
     """Task #766 (the comparison's items 1 and 6): each company's operating figures from its own filings, as task #763 keeps them (each value with
     its document, page and quote). Never worked out here; when FinLit cannot give them yet, the reason is recorded so the writer says so.
@@ -567,6 +582,9 @@ def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional
         return reg
     key = KPI_KEY.get(industry)
     if not key:
+        ops = ops_kpis(base, group if level == "sub" and group else industry, symbols)
+        if ops is not None:
+            return ops
         return {"status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"}
     try:
         got = get(base, f"/api/kpis/industry/{key}", tries=1)
