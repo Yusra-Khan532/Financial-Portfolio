@@ -160,7 +160,11 @@ def test_a_refusal_drops_the_docs_left_to_next_weeks_run():
     assert out["docs"] == [] and out["dropped"] == {"refused": 2}
 
 
-async def test_the_week_plans_rewrites_first_then_the_queue_and_results_are_kept_held_when_the_facts_disagree(store):  # noqa: F811
+async def test_the_week_plans_rewrites_first_then_the_queue_and_results_are_kept_held_when_the_facts_disagree(store, monkeypatch):  # noqa: F811
+    # since 21 Dec 2026, 22:08 UTC every A3-extra rank is a session's, so the live queue is empty: the week is planned in the state before those claims
+    from finlit.learn.autowrite import queue as Q
+    real = Q.queue
+    monkeypatch.setattr(Q, "queue", lambda *a, **k: real(*a, **{**k, "holds": Q.SESSION_HOLDS[:2]}))
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM deep_auto_doc")
         await conn.execute("DELETE FROM doc_facts WHERE doc_id = $1", AUTOS)

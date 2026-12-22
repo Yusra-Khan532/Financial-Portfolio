@@ -291,6 +291,155 @@ def blanked_periods(f: Dict[str, Any]) -> List[Dict[str, Any]]:
     return [{k: b.get(k) for k in ("table", "period", "sameAs", "reason")} for b in blanked_of(f)]
 
 
+STATEMENT_YEARS = 5
+
+
+# the capex plausibility rule (A3-odd's, adopted by the coordinator on 22 Dec 2026 so the builder and every writer use one rule; refined the same
+# day): a stored capex is not the company's when, with both the year-end fixed assets and capital work in progress stored, it is larger than
+# their sum by ASSET_MARGIN_CR or more; where either is not stored (a builder's plant under construction then sits outside fixed assets), the
+# fallback is capex larger than the year's revenue; and capex of 0, or under ZERO_SHARE of the investing outflow while that outflow is over
+# ZERO_SHARE of revenue, is not stated. "Capex above revenue" is no general test: renewable builders spend more than a year's revenue
+# (Adani Green, NTPC Green, Acme, SJVN, KPI Green, GIPCL). The net investing outflow is net of investment sales, so it is no test either.
+ZERO_SHARE = 0.01
+ASSET_MARGIN_CR = 10.0
+DAYS_MIN_REVENUE_CR = 1.0     # C2, 22 Dec 2026 (GLOBUSCON FY24: revenue 0.04 against receivables 9.53 gave 86,688 days): no days under ₹1 Cr revenue
+DAYS_MAX = 3650               # a balance above ten years of revenue is no trade working capital (NKIND: receivables 1,620 against revenue 12-20)
+
+
+def _month(d: Any) -> Optional[str]:
+    return str(d)[5:7] if d and len(str(d)) >= 7 else None
+
+
+def statements_of(f: Dict[str, Any], lender: bool) -> Optional[Dict[str, Any]]:
+    """The coordinator, 21 Dec 2026 (the owner's depth rule): one company's stored yearly balance sheet and cash flow, the last five years, as
+    FinLit's own financials serve them (/api/batch/stocks/financials, consolidated; the same tables the company page shows, ₹ crore, a period
+    blank with its reason when task #907 found it copied), so a report can quote working capital, cash conversion, capex and debt from the fact
+    file. Plus a few figures worked out here from those rows only, each named for what it is: capex as a share of revenue, and (not for a
+    lender, whose cash flow and balance sheet are its deposits and loans) cash conversion (cash from operations / net profit), net debt against
+    cash only (borrowings less cash) and receivable and inventory days. None when nothing is stored.
+
+    Guards (A3-odd's dry run, 21 Dec 2026), each withheld figure blank with its reason in `withheld`:
+      - the capex plausibility rule (above the function): capex larger than the year-end fixed assets plus CWIP (both stored), or, where
+        either is not stored, than revenue, is not the company's (HEROMOTOCO FY26, MPHASIS, SUMICHEM, BERGEPAINT FY26); capex of 0, or under
+        1% of an investing outflow over 1% of revenue, is not stated, never zero (OIL FY26, SONACOMS FY22): capex, free cash flow and
+        capex/revenue withheld for that year;
+      - a year whose end month differs from the company's usual year end is a changed or partial period (SIEMENS: Sep then Mar): named in
+        `periods`, and its revenue-based ratios (capex/revenue, receivable and inventory days) withheld;
+      - a missing borrowings row is borrowings not stated, never zero: no net debt for that year, with the reason."""
+    yr = f.get("yearly") or {}
+    out: Dict[str, Any] = {}
+    for key, name in (("bs", "balance_sheet"), ("cf", "cash_flow")):
+        t = yr.get(key) or {}
+        per, rows = (t.get("periods") or [])[-STATEMENT_YEARS:], t.get("rows") or {}
+        if not per:
+            continue
+        n = len(per)
+        out[name] = {"years": per, "year_ends": (t.get("periodEnds") or [])[-n:] or None,
+                     "rows": {k: [round(x, 1) if isinstance(x, (int, float)) else None for x in (v or [])[-n:]] for k, v in rows.items() if v}}
+    if not out:
+        return None
+    pl = yr.get("pl") or {}
+    pyears, prow = pl.get("periods") or [], pl.get("rows") or {}
+
+    def series(table: str, key: str, years: List[str]) -> List[Optional[float]]:
+        if table == "pl":
+            at = {y: v for y, v in zip(pyears, prow.get(key) or [])}
+        else:
+            t = out.get(table) or {}
+            at = dict(zip(t.get("years") or [], (t.get("rows") or {}).get(key) or []))
+        return [at.get(y) for y in years]
+
+    main = out.get("cash_flow") or out.get("balance_sheet")
+    years = main["years"]
+    withheld: List[Dict[str, str]] = []
+
+    def withhold(table: str, row: str, y: str, why: str) -> None:
+        t = out.get(table) or {}
+        vals = (t.get("rows") or {}).get(row)
+        if vals and y in t.get("years", []):
+            vals[t["years"].index(y)] = None
+        withheld.append({"table": table, "row": row, "year": y, "reason": why})
+
+    # changed or partial periods: a year end in another month than the company's usual one
+    ends = main.get("year_ends") or []
+    months = [m for m in (_month(e) for e in ends) if m]
+    usual = max(set(months), key=months.count) if months else None
+    odd: Dict[str, str] = {}
+    for y, e in zip(years, ends):
+        if usual and _month(e) and _month(e) != usual:
+            odd[y] = (f"{y} ends on {e}, not in the company's usual year-end month ({usual}): a changed or partial period, never compared as a "
+                      f"full fiscal year")
+    periods = [{"year": y, "end": e, "changed": y in odd} for y, e in zip(years, ends)] if ends else []
+
+    # capex guards: the plausibility rule above
+    cfo, npf, rev = series("cash_flow", "operating", years), series("pl", "net_profit", years), series("pl", "revenue", years)
+    capex, inv_cf = series("cash_flow", "capex", years), series("cash_flow", "investing", years)
+    fa, cw = series("balance_sheet", "fixed_assets", years), series("balance_sheet", "cwip", years)
+    for k, (y, c, r, iv, a_, w_) in enumerate(zip(years, capex, rev, inv_cf, fa, cw)):
+        if c is None:
+            continue
+        out_flow = abs(iv) if (iv is not None and iv < 0) else 0.0
+        why = None
+        if a_ is not None and w_ is not None:
+            if abs(c) > a_ + w_ and abs(c) - (a_ + w_) >= ASSET_MARGIN_CR:
+                why = f"capex {abs(c):,.1f} is larger than the year-end fixed assets plus capital work in progress {a_ + w_:,.1f}: not the company's capex as stored"
+        elif r and r > 0 and abs(c) > r:
+            why = (f"capex {abs(c):,.1f} is larger than the year's revenue {r:,.1f} (fixed assets or capital work in progress not stored, so the "
+                   f"revenue test applies): not the company's capex as stored")
+        if why is None and r and r > 0 and out_flow > ZERO_SHARE * r and abs(c) < ZERO_SHARE * out_flow:
+            why = f"capex is stored as {abs(c):,.1f} beside an investing outflow of {out_flow:,.1f}: not stated, never zero"
+        if why:
+            capex[k] = None
+            withhold("cash_flow", "capex", y, why)
+            withhold("cash_flow", "free_cash_flow", y, "free cash flow is worked from that capex: " + why)
+
+    worked: Dict[str, Any] = {"years": years, "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated"}
+    if not lender:                  # a lender's cash from operations moves with its deposits and loans: no "cash conversion" for it
+        worked["cash_conversion_pct"] = [round(100 * c / p_, 1) if (c is not None and p_ and p_ > 0) else None for c, p_ in zip(cfo, npf)]
+    worked["capex_to_revenue_pct"] = [round(100 * abs(x) / r, 1) if (x is not None and r and r > 0 and y not in odd) else None
+                                      for y, x, r in zip(years, capex, rev)]
+    if not lender and "balance_sheet" in out:
+        bor, cash = series("balance_sheet", "borrowings", years), series("balance_sheet", "cash", years)
+        rec, inv = series("balance_sheet", "receivables", years), series("balance_sheet", "inventories", years)
+        nd = []
+        for y, b, c in zip(years, bor, cash):
+            if b is None:
+                nd.append(None)
+                withheld.append({"table": "worked_out", "row": "net_debt_cash_only", "year": y,
+                                 "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"})
+            else:
+                nd.append(round(b - c, 1) if c is not None else None)
+        # FinLit's stored balance sheet holds cash, not current investments, so this is net debt against cash only, and named so
+        worked["net_debt_cash_only"] = nd
+        def days(bal: List[Optional[float]], row: str) -> List[Optional[int]]:
+            got: List[Optional[int]] = []
+            for y, x, r in zip(years, bal, rev):
+                if x is None or r is None or y in odd:
+                    got.append(None)
+                elif r < DAYS_MIN_REVENUE_CR:
+                    got.append(None)
+                    withheld.append({"table": "worked_out", "row": row, "year": y, "reason": "revenue under ₹1 Cr: days not meaningful"})
+                elif 365 * x / r > DAYS_MAX:
+                    got.append(None)
+                    withheld.append({"table": "worked_out", "row": row, "year": y,
+                                     "reason": f"the balance {x:,.1f} is more than ten years of the year's revenue {r:,.1f}: not trade working "
+                                               f"capital, days not meaningful"})
+                else:
+                    got.append(round(365 * x / r))
+            return got
+        worked["receivable_days"] = days(rec, "receivable_days")
+        worked["inventory_days"] = days(inv, "inventory_days")
+    for y, why in odd.items():
+        withheld.append({"table": "worked_out", "row": "revenue ratios", "year": y, "reason": why})
+    out["worked_out"] = worked
+    if periods:
+        out["periods"] = periods
+    if withheld:
+        out["withheld"] = withheld
+    out["source"] = "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+    return out
+
+
 def q_rows(f: Dict[str, Any]) -> Any:
     q = ((f.get("quarterly") or {}).get("pl") or {})
     return q.get("periods") or [], q.get("rows") or {}
@@ -628,6 +777,9 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
         if len(yrev) == 5 and yrev[0] and yrev[-1] and yrev[0] > 0:
             item["revenue_cagr_4y_pct"] = round(((yrev[-1] / yrev[0]) ** (1 / 4) - 1) * 100, 1)
         item["ttm_net_profit"], item["pe_ttm"] = c["ttm_net_profit"], c["pe_ttm"]
+        st = statements_of(f, bool(lender_of.get(c["symbol"])))
+        if st:
+            item["statements"] = st             # the coordinator, 21 Dec 2026: balance sheet and cash flow, five years, dated, with their source
         if blanked_periods(f):
             item["blanked"] = blanked_periods(f)
         results.append(item)
@@ -687,7 +839,7 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
-REFRESHABLE = ("kpis", "ownership", "fpi_flows", "insider")
+REFRESHABLE = ("kpis", "ownership", "fpi_flows", "insider", "statements")
 
 
 def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
@@ -706,6 +858,18 @@ def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
             facts["fpi_flows"] = fpi_flows_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"), facts.get("companies") or [])
         elif key == "insider":             # task #888 c: the group's insider and SAST trades
             facts["insider"] = insider_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"))
+        elif key == "statements":          # the coordinator, 21 Dec 2026: the stored balance sheet and cash flow of the companies with results
+            tops = facts.get("results_top") or []
+            fin, failed, _ns = fetch_financials_all(base, [r["symbol"] for r in tops if not r.get("error")], [])
+            if failed:                     # #789: never a half-refreshed file
+                raise FactBuildFailed("not refreshed: the statements of " + str(len(failed)) + " companies could not be fetched: "
+                                      + "; ".join(f"{s_} ({w})" for s_, w in sorted(failed.items())))
+            for r in tops:
+                st = statements_of(fin.get(r["symbol"]) or {}, bool(r.get("lender"))) if not r.get("error") else None
+                if st:
+                    r["statements"] = st
+                else:
+                    r.pop("statements", None)
         else:
             raise SystemExit(f"--refresh takes {', '.join(REFRESHABLE)}, not {key!r}")
     facts.setdefault("refreshed", {}).update({k: datetime.now(timezone.utc).isoformat(timespec="seconds") for k in keys})
