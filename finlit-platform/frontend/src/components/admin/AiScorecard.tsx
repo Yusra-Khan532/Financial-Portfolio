@@ -28,14 +28,42 @@ export function day(iso: string | null | undefined): string {
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 }
 
+export type CoverageFamily = { key: string; name: string; read: "yes" | "no"; inDoc: "yes" | "no" | "n/a"; fresh: "yes" | "no" | "n/a";
+  lastRun: string | null; freshWindow: string; docs: number | null; rows: number | null; gaps: string[]; note: string; covered: boolean };
+const CHECK_WORD = { yes: "Yes", no: "No", "n/a": "Not applicable" } as const;
+
+/** FinLit AI plan A8 (task #823): every data family FinLit holds, checked three ways, each gap said in words. */
+export function CoverageTable({ families }: { families: CoverageFamily[] }) {
+  return (
+    <div className="asc-cov-wrap">
+      <table className="asc-cov">
+        <caption className="muted">Every data family FinLit holds: can FinLit AI read it, does a Learn document carry it, did its jobs run recently</caption>
+        <thead><tr><th scope="col">Data</th><th scope="col">FinLit AI reads it</th><th scope="col">In a document</th><th scope="col">Fresh</th><th scope="col">Gaps</th></tr></thead>
+        <tbody>
+          {families.map((f) => (
+            <tr key={f.key} data-key={f.key} className={f.covered ? "asc-cov-ok" : "asc-cov-gap"}>
+              <th scope="row">{f.name}{f.rows != null && <span className="muted"> · about {f.rows.toLocaleString("en-IN")} rows</span>}</th>
+              <td className={`asc-cov-${f.read}`}>{CHECK_WORD[f.read]}</td>
+              <td className={`asc-cov-${f.inDoc}`}>{CHECK_WORD[f.inDoc]}{f.docs ? <span className="muted"> ({f.docs})</span> : null}</td>
+              <td className={`asc-cov-${f.fresh}`}>{CHECK_WORD[f.fresh]}{f.lastRun ? <span className="muted"> · {day(f.lastRun)}</span> : null}</td>
+              <td>{f.gaps.length ? f.gaps.join(" ") : "None"}{f.note ? <span className="muted"> {f.note}</span> : null}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function AiScorecard() {
   const q = useQuery({ queryKey: ["admin", "ai-scorecard"], queryFn: () => apiGet<Scorecard>("/api/admin/ai-scorecard"), staleTime: 60_000 });
   const c = q.data;
   return (
     <section className="card acct-c asc" aria-busy={q.isLoading} aria-labelledby="asc-h">
       <h2 id="asc-h">FinLit AI scorecard</h2>
-      <p className="muted">The eight measures of the FinLit AI plan: every claim that FinLit AI is better is one of these numbers. Each is read from what
-        FinLit records, with its date and where it comes from; a measure not recorded yet says so.</p>
+      <p className="muted">The eight measures of the FinLit AI plan: every claim that FinLit AI is better is one of these numbers; then the filing
+        feed's daily count (after FinEdge ends), and every data family FinLit holds, checked three ways. Each is read from what FinLit records, with its date and where it comes from; a measure not recorded
+        yet says so.</p>
       {q.isError && <p className="aeng-warn" role="alert">{msg(q.error)}</p>}
       {q.isLoading && <p className="muted" role="status">Loading…</p>}
       {c && <>
@@ -51,6 +79,7 @@ export function AiScorecard() {
               <p className="asc-value"><b>{r.value}</b></p>
               <p className="asc-target muted">Target: {r.target}</p>
               {r.lines.length > 0 && <ul className="asc-lines">{r.lines.map((l, i) => <li key={i}>{l}</li>)}</ul>}
+              {r.key === "families" && Array.isArray(r.numbers.table) && <CoverageTable families={r.numbers.table as CoverageFamily[]} />}
               <p className="asc-src muted">{r.source}{r.asOf ? ` · ${day(r.asOf)}` : ""}</p>
             </li>
           ))}

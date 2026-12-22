@@ -1,0 +1,404 @@
+{
+ "doc_id": "A-I-consumer-services--other-consumer-services",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "bvg",
+   "name": "BVG India",
+   "cin": null,
+   "basic_industry": "Other Consumer Services",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Pune company incorporated in 1997 by Hanmantrao Ramdas Gaikwad that provides mechanized housekeeping, healthcare, emergency services, landscaping and gardening, logistic and transportation, and civil and electrical services; its rating agency calls it India's largest integrated services company.",
+   "aliases": [
+    "BVG India Limited",
+    "BVGIL"
+   ],
+   "site": null
+  },
+  {
+   "key": "checkmate",
+   "name": "Checkmate group",
+   "cin": null,
+   "basic_industry": "Other Consumer Services",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Vadodara security services group founded by Vikram Mahurkar, made up of Checkmate Services Private Limited (manned guarding and cash management), its wholly owned subsidiary Checkmate Facility & Electronic Solutions Private Limited (housekeeping and guarding) and Checkmate Apparels; its rating agency rates the group on combined figures.",
+   "aliases": [
+    "Checkmate Services Private Limited",
+    "Checkmate Facility & Electronic Solutions Private Limited",
+    "CSPL",
+    "CFESPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "raxa",
+   "name": "Raxa Security Services",
+   "cin": null,
+   "basic_industry": "Other Consumer Services",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "GMR Airports Infrastructure Limited (holding company)",
+   "what": "A GMR group security company founded in 2005 for the group's own needs that has served outside clients since 2011, providing manned security, manpower services and security systems; GMR Airports Infrastructure is its holding company, so its results sit inside that listed company's.",
+   "aliases": [
+    "Raxa Security Services Limited",
+    "RSSL"
+   ],
+   "site": null
+  },
+  {
+   "key": "arka",
+   "name": "Arka group (Jain Group of Institutions)",
+   "cin": null,
+   "basic_industry": "Education",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Arka Educational & Cultural Trust and Arka Eduserve Private Limited, which leases assets to the trust, rated together by their agency; the group runs colleges under a deemed-to-be-university framework and 18 CBSE-affiliated schools under the Jain Group of Institutions brand in Karnataka and Jharkhand.",
+   "aliases": [
+    "Arka Eduserve Private Limited",
+    "Arka Educational & Cultural Trust",
+    "AEPL",
+    "AECT"
+   ],
+   "site": null
+  },
+  {
+   "key": "ipepl",
+   "name": "IIT-ians Pace Education",
+   "cin": null,
+   "basic_industry": "Education",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A coaching company, a private limited company since 2008 after starting in 1999 as a proprietary concern, that provides commercial training and coaching for IIT JEE, NEET, AIIMS, International Olympiads and study abroad programmes, sharing income with its franchisees.",
+   "aliases": [
+    "IIT-ians Pace Education Private Limited",
+    "IPEPL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "bvg",
+   "measure": "total_operating_income",
+   "label": "Total operating income, standalone (Infomerics, 30 Mar 2026) (read 21 Dec 2026 16:39 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 3262.07,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/PR_BVG_India30March26.pdf",
+   "page": 2,
+   "quote": "BVGIL’s total operating income has improved to Rs. 3262.07 crore in FY25"
+  },
+  {
+   "company": "bvg",
+   "measure": "total_operating_income",
+   "label": "Total operating income, standalone (Infomerics, 30 Mar 2026) (read 21 Dec 2026 16:39 IST)",
+   "period": "FY2024 (Apr 2023–Mar 2024)",
+   "period_end": "2024-03-31",
+   "value": 2832.85,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/PR_BVG_India30March26.pdf",
+   "page": 6,
+   "quote": "Total Operating Income 2832.85 3262.07"
+  },
+  {
+   "company": "bvg",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (Infomerics, 30 Mar 2026) (read 21 Dec 2026 16:39 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 204.87,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/PR_BVG_India30March26.pdf",
+   "page": 2,
+   "quote": "PAT stood comfortable at Rs. 204.87 crore in FY25"
+  },
+  {
+   "company": "bvg",
+   "measure": "ebitda",
+   "label": "EBITDA, standalone (Infomerics, 30 Mar 2026) (read 21 Dec 2026 16:39 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 360.82,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/PR_BVG_India30March26.pdf",
+   "page": 2,
+   "quote": "the EBITDA increased to Rs. 360.82 crore in FY25"
+  },
+  {
+   "company": "bvg",
+   "measure": "revenue",
+   "label": "Revenue, about (Infomerics, 30 Mar 2026) (read 21 Dec 2026 16:39 IST)",
+   "period": "Apr–Sep 2025 (H1 FY2026)",
+   "period_end": "2025-09-30",
+   "value": 1910,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/PR_BVG_India30March26.pdf",
+   "page": 2,
+   "quote": "BVGIL has reported revenue of ~Rs. 1,910 crore for six months ending September 2025"
+  },
+  {
+   "company": "bvg",
+   "measure": "government_revenue_share",
+   "label": "Share of revenue from government contracts (Infomerics, 30 Mar 2026) (read 21 Dec 2026 16:39 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 45,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/PR_BVG_India30March26.pdf",
+   "page": 2,
+   "quote": "Revenue share from government contracts have declined to 45% in FY25"
+  },
+  {
+   "company": "checkmate",
+   "measure": "total_operating_income",
+   "label": "Total operating income, combined (Infomerics, 31 Dec 2025) (read 21 Dec 2026 16:36 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 896.45,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-checkmate-31dec25.pdf",
+   "page": 5,
+   "quote": "Total Operating Income 886.57 896.45"
+  },
+  {
+   "company": "checkmate",
+   "measure": "net_profit",
+   "label": "Profit after tax, combined (Infomerics, 31 Dec 2025) (read 21 Dec 2026 16:36 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 9.13,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-checkmate-31dec25.pdf",
+   "page": 5,
+   "quote": "PAT 9.74 9.13"
+  },
+  {
+   "company": "checkmate",
+   "measure": "revenue",
+   "label": "Sales, combined (Infomerics, 31 Dec 2025) (read 21 Dec 2026 16:36 IST)",
+   "period": "Apr–Sep 2025 (H1 FY2026)",
+   "period_end": "2025-09-30",
+   "value": 437.37,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-checkmate-31dec25.pdf",
+   "page": 3,
+   "quote": "Sales in H1 FY2026 reached ₹437.37 crore"
+  },
+  {
+   "company": "checkmate",
+   "measure": "personnel",
+   "label": "Personnel (Infomerics, 31 Dec 2025) (read 21 Dec 2026 16:36 IST)",
+   "period": "as of 31 Dec 2025 (rationale date)",
+   "period_end": "2025-12-31",
+   "value": 25000,
+   "unit": "people",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-checkmate-31dec25.pdf",
+   "page": 3,
+   "quote": "With a presence in over 20 states, 70+ branches, 25,000 personnel"
+  },
+  {
+   "company": "checkmate",
+   "measure": "ebitda_margin",
+   "label": "EBITDA margin, combined (Infomerics, 31 Dec 2025) (read 21 Dec 2026 16:36 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 5.26,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-checkmate-31dec25.pdf",
+   "page": 3,
+   "quote": "margins rising from 3.93% in FY2023 to 5.26% in FY2025"
+  },
+  {
+   "company": "checkmate",
+   "measure": "employee_cost_share",
+   "label": "Employee costs as a share of total expenses, nearly (Infomerics, 31 Dec 2025) (read 21 Dec 2026 16:36 IST)",
+   "period": "as of 31 Dec 2025 (rationale date)",
+   "period_end": "2025-12-31",
+   "value": 90,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-checkmate-31dec25.pdf",
+   "page": 3,
+   "quote": "Employee costs account for nearly 90% of the group’s total expenses"
+  },
+  {
+   "company": "raxa",
+   "measure": "total_operating_income",
+   "label": "Total income from operations, standalone (Infomerics, 26 Apr 2023) (read 21 Dec 2026 16:41 IST)",
+   "period": "FY2022 (Apr 2021–Mar 2022)",
+   "period_end": "2022-03-31",
+   "value": 186.26,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/PR-RaxaSecurity-26apr23.pdf",
+   "page": 4,
+   "quote": "the company's total income from operations has been increasing from INR 162.20 Crore in FY19 to INR 186.26 Crore in FY22"
+  },
+  {
+   "company": "raxa",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone (Infomerics, 26 Apr 2023) (read 21 Dec 2026 16:41 IST)",
+   "period": "FY2022 (Apr 2021–Mar 2022)",
+   "period_end": "2022-03-31",
+   "value": 2.23,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/PR-RaxaSecurity-26apr23.pdf",
+   "page": 7,
+   "quote": "PAT 1.95 2.23"
+  },
+  {
+   "company": "raxa",
+   "measure": "personnel",
+   "label": "Personnel, plus (Infomerics, 26 Apr 2023) (read 21 Dec 2026 16:41 IST)",
+   "period": "as of 26 Apr 2023 (rationale date)",
+   "period_end": "2023-04-26",
+   "value": 5500,
+   "unit": "people",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/PR-RaxaSecurity-26apr23.pdf",
+   "page": 3,
+   "quote": "It has presence in around 18 states with 5,500 plus personnel"
+  },
+  {
+   "company": "arka",
+   "measure": "total_operating_income",
+   "label": "Total operating income, combined, provisional (Infomerics, 18 Dec 2026) (read 21 Dec 2026 16:42 IST)",
+   "period": "FY2026 (Apr 2025–Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 231.42,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-arka-eduserve-18dec26.pdf",
+   "page": 2,
+   "quote": "TOI improved from Rs 194.20 cr in FY25 to Rs 231.42 crores in FY26"
+  },
+  {
+   "company": "arka",
+   "measure": "total_operating_income",
+   "label": "Total operating income, combined (Infomerics, 18 Dec 2026) (read 21 Dec 2026 16:42 IST)",
+   "period": "FY2025 (Apr 2024–Mar 2025)",
+   "period_end": "2025-03-31",
+   "value": 194.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-arka-eduserve-18dec26.pdf",
+   "page": 2,
+   "quote": "TOI improved from Rs 194.20 cr in FY25 to Rs 231.42 crores in FY26"
+  },
+  {
+   "company": "arka",
+   "measure": "net_profit",
+   "label": "Profit after tax, combined, provisional (Infomerics, 18 Dec 2026) (read 21 Dec 2026 16:42 IST)",
+   "period": "FY2026 (Apr 2025–Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 15.35,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-arka-eduserve-18dec26.pdf",
+   "page": 5,
+   "quote": "PAT 6.72 15.35"
+  },
+  {
+   "company": "arka",
+   "measure": "students",
+   "label": "Students (Infomerics, 18 Dec 2026) (read 21 Dec 2026 16:42 IST)",
+   "period": "FY2026 (Apr 2025–Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 22826,
+   "unit": "students",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-arka-eduserve-18dec26.pdf",
+   "page": 2,
+   "quote": "Total student strength of the group has increased from 20,900 students in FY25 to 22,826 students in FY26"
+  },
+  {
+   "company": "arka",
+   "measure": "schools",
+   "label": "CBSE-affiliated schools (Infomerics, 18 Dec 2026) (read 21 Dec 2026 16:42 IST)",
+   "period": "as of 18 Dec 2026 (rationale date)",
+   "period_end": "2026-12-18",
+   "value": 18,
+   "unit": "schools",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-arka-eduserve-18dec26.pdf",
+   "page": 3,
+   "quote": "The group also operates 18 CBSE-affiliated schools"
+  },
+  {
+   "company": "arka",
+   "measure": "college_fee_share",
+   "label": "Colleges' share of fee collections, around (Infomerics, 18 Dec 2026) (read 21 Dec 2026 16:42 IST)",
+   "period": "FY2026 (Apr 2025–Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 65,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-arka-eduserve-18dec26.pdf",
+   "page": 3,
+   "quote": "The colleges contributed around 65% of the group's fee collections in FY26"
+  },
+  {
+   "company": "ipepl",
+   "measure": "total_operating_income",
+   "label": "Total operating income, standalone, provisional (Infomerics, 18 Dec 2025) (read 21 Dec 2026 16:36 IST)",
+   "period": "FY2023 (Apr 2022–Mar 2023)",
+   "period_end": "2023-03-31",
+   "value": 73.94,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-IPEPL-18dec25.pdf",
+   "page": 3,
+   "quote": "Total Operating Income 58.12 73.94"
+  },
+  {
+   "company": "ipepl",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone, provisional (Infomerics, 18 Dec 2025) (read 21 Dec 2026 16:36 IST)",
+   "period": "FY2023 (Apr 2022–Mar 2023)",
+   "period_end": "2023-03-31",
+   "value": 0.57,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-IPEPL-18dec25.pdf",
+   "page": 3,
+   "quote": "PAT 0.58 0.57"
+  },
+  {
+   "company": "ipepl",
+   "measure": "company_income_share",
+   "label": "The company's share of income shared with franchisees, average (Infomerics, 18 Dec 2025) (read 21 Dec 2026 16:36 IST)",
+   "period": "as of 18 Dec 2025 (rationale date)",
+   "period_end": "2025-12-18",
+   "value": 30,
+   "unit": "percent",
+   "source_kind": "rating_rationale",
+   "link": "https://www.infomerics.com/admin/uploads/pr-IPEPL-18dec25.pdf",
+   "page": 3,
+   "quote": "The company shares the income with its franchisees in an average ratio of 30:70 (30% for IPEPL and 70% for franchises)"
+  }
+ ]
+}

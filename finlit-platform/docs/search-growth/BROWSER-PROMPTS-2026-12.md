@@ -12,16 +12,17 @@
 | # | What | When | Time |
 |---|---|---|---|
 | P3 | Cloudflare: AI crawlers and bots not blocked at the edge | Done 13 Dec 2026 | 20 min |
-| P1 | Google Search Console: full baseline | Done 13 Dec 2026 (steps 13–14 and one "Request indexing" left to the founder) | 30 min |
-| P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | Done 13 Dec 2026 (its Site Scan step left for the 21:30–23:00 IST window) | 30 min |
-| P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | 21:30–23:00 IST only | 30 min + a day's wait |
-| P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 to 3 done 13 Dec 2026 (5 places in full; Perplexity to Q18; Copilot to Q20, both stopped by daily limits). **Resume: Perplexity Q19 (20:00 IST), Copilot Q21 (14 Dec, with personalization off)** | 2–3 h |
+| P1 | Google Search Console: full baseline | Done 13 Dec 2026 (steps 13–14 and one "Request indexing" left to the founder). P1-B baseline done 18 Dec 2026. | 30 min |
+| P2 | Bing Webmaster Tools: full baseline (sharpened 13 Dec 2026) | Done 13 Dec 2026; its Site Scan, robots.txt tester and IndexNow page moved into P4 part D. P2-B done 18 Dec 2026 (110 AI citations, all glossary). | 30 min |
+| P4 | Domain safety: auto-renew, 2-step logins, DNSSEC | Parts A and B done 14 Dec 2026 (auto-renew on, lock on; **the founder decided: no 2-step verification, do not raise again**). Parts C (DNSSEC) and D (Bing Site Scan, robots.txt tester, IndexNow page) scheduled 14 Dec 21:31 IST, report not in yet. 21:30–23:00 IST only | 30 min + a day's wait |
+| P9 | AI answers panel: the baseline (sharpened 13 Dec 2026) | Parts 1 to 3 done 13 Dec 2026 (5 places in full; Perplexity to Q18; Copilot to Q20, both stopped by daily limits). **Resume scheduled 14 Dec 2026: Perplexity Q19, Q20 and X1–X6 (09:00 IST); Copilot Q21–Q60 and X1–X6 with personalization off (09:05 IST); then the P9 final report** (not in yet). **18 Dec 2026: Perplexity finished (rows 370–377); final report in (AI-PANEL.md); Copilot stays at Q1–Q20 this month (signed-out chat no longer offered); P9 closed for December.** Summary tab after parts 1 to 3 (answers / named FinLit / cited finlitventures.com): ChatGPT 60/1/2, Claude 60/1/0, Gemini 60/1/1, AI Mode 60/1/1, AI Overview 60/1/1, Copilot 20/1/1, Perplexity 18/2/2 | 2–3 h |
 | P8 | Google Analytics 4 property, linked to Search Console | Done 13 Dec 2026 (`G-5LBVRHGNM0`; the site's banner is task #685) | 15 min |
 | P8 part 2 | Google Analytics: one setting off, then a live test of the cookie choice | Done 13 Dec 2026: the setting is off and the card works; page titles fixed in task #692 | 20 min |
-| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). Part A2 13 Dec: **submitted by the founder at 17:15 IST, in review** (icon default, self-test not confirmed; statement 5 ticked while the old tool descriptions were live: tasks #717 and #719). Part B 13 Dec: **upload refused**, no verified developer identity. **Next: part A3** (edit the listing in review) once #717 and #719 are live; part B again after the founder's OpenAI identity check | 30 min |
-| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel) | 10 min |
+| P6 | AI and agent directories (Claude, ChatGPT, MCP lists) | Part A done 13 Dec 2026 (nothing listed yet; task #695 and S10 followed). Part A2 13 Dec: **submitted by the founder at 17:15 IST, in review** (icon default, self-test not confirmed; statement 5 ticked while the old tool descriptions were live: tasks #717 and #719). Auto-approved 13 Dec 17:17 IST as a community connector. Part A3 **done 14 Dec 2026 (~06:00 IST)**: synced from the server (21 tools), icon `?v=717` accepted, saved; status Approved, **not published; the founder decided on 17 Dec: publish after part A4 shows FinLit answering the quarterly question**; email to the directory team sent. Self-test: "TCS latest quarter" still went to web search (no FinLit tool), so the server's text now names what it holds (PR #1677); **part A4** syncs again once that is live. Part B 13 Dec: **upload refused**, no verified developer identity; again after the founder's OpenAI identity check | 30 min |
+| P5 | Brand profiles on the new logo (sharpened 13 Dec 2026 with P9) | Done 13 Dec 2026: LinkedIn, Instagram, X, the new YouTube channel, Crunchbase, the Search Console X and Instagram properties, AlternativeTo's suggested edit and the checks (Facebook and Topmate skipped by the founder). Waits: the YouTube property (Search Console does not offer the brand channel). P5-B brand search done 18 Dec 2026 (tasks #755, #756). P5-C to P5-H done 18 Dec 2026: one description, the same links and numbers on YouTube, Crunchbase, LinkedIn and X; Wellfound live; Tracxn submitted (claim it once added); X birth date set to "Only you". | 10 min |
 | P10 | Outreach list from the panel's cited pages | Done 13 Dec 2026 from the rows to 369: 40 pages, 37 list or compare platforms, FinLit named on none; 10 worth a note. Add Perplexity Q19–20, X1 and Copilot X1 once P9 ends | 60 min |
-| P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments not searched yet | 30 min |
+| P11 | Community threads to answer (find only) | Quora part done 13 Dec 2026: 8 threads, 6 that fit a disclosed founder reply. Reddit cannot be opened by the browser assistant (search it by hand, or skip); YouTube comments (P11-B) done 18 Dec 2026: 18 rows. | 30 min |
+| P13 | Structured data: Rich Results Test and Schema.org validator on 7 pages (read only) | Done 18 Dec 2026: all valid, 0 errors; Wellfound added to sameAs (task #765, PR #1736) | 30 min |
 | P7 | Chrome Web Store listing on the new logo (full prompt: `P7-CHROME-STORE.md`) | After code stage S9 is live (task #677, PR open 18 Dec 2026) | 20 min |
 | P12 | Monthly check | First Monday of each month | 30 min |
 
@@ -223,14 +224,15 @@ FINAL REPORT (paste-ready, plain text):
 **Run this only between 21:30 and 23:00 IST** (the quiet gap in `finlit-platform/CLAUDE.md`). DNSSEC protects visitors from forged DNS answers. Done wrong, it can make the site unreachable for many visitors, so this prompt is strict about the order.
 
 ```
-You are working in my browser for FinLit (finlitventures.com). The domain is registered at Wix (registrar) and its DNS runs at Cloudflare (nameservers bella and guy .ns.cloudflare.com). I am signed in to Wix and Cloudflare.
+You are working in my browser for FinLit (finlitventures.com). The domain is registered at Wix (registrar) and its DNS runs at Cloudflare (nameservers bella and guy .ns.cloudflare.com). I am signed in to Wix, Cloudflare and Bing Webmaster Tools.
 
 RULES (follow all of them):
 1. Do the parts in order. Show me every change before saving and wait for my "yes".
-2. Never change nameservers, DNS records, contacts or the domain's lock. Never start a transfer. Never delete anything.
+2. Never change nameservers, DNS records, contacts or the domain's lock. Never start a transfer. Never delete anything. In Bing, change no setting.
 3. Never type or paste passwords, codes, card numbers or keys, and never put them in your report. If anything asks for payment, stop.
 4. If anything looks different from what this prompt expects, stop and report. Do not improvise.
 5. End with the FINAL REPORT.
+6. Run this only between 21:30 and 23:00 India time. If it is outside that window now, stop before Part C and say so.
 
 PART A: renewal and lock (Wix)
 1. In Wix, open Domains, then finlitventures.com. Record: expiry date (expected 15 Aug 2027), auto-renew (on/off), the payment method shown (type only, for example "Visa ending" with no numbers), and the transfer lock.
@@ -249,12 +251,37 @@ PART C: DNSSEC (both steps are needed; the order matters)
 
 HOW TO UNDO (write this into the report so it is kept): if the site ever fails to load because of DNSSEC, first remove the DS record at Wix, wait 24 hours, and only then disable DNSSEC in Cloudflare. Never disable it in Cloudflare while the DS record is still at Wix.
 
+PART D: Bing Webmaster Tools (finlitventures.com), the steps left from P2
+8. SITE SCAN: start a new scan of https://finlitventures.com limited to 500 pages, named "FinLit Dec 2026". Do not wait for it to finish. Record that it started and the time. If a finished scan already exists, record its top 15 issues with counts.
+9. ROBOTS.TXT TESTER (under Tools or Diagnostics): load the live https://finlitventures.com/robots.txt, then test each address as Bingbot and record Allowed or Blocked:
+   / (expected Allowed)
+   /stocks/TCS (expected Allowed)
+   /sip-calculator (expected Allowed)
+   /compare (expected Allowed)
+   /dcf-calculator (expected Allowed)
+   /compare?c=TCS,INFY (expected Blocked)
+   /version.json (expected Blocked)
+   /research/stress-lab/KRBL (expected Blocked)
+   /funds/compare?ids=1,2 (expected Blocked)
+   /account (expected Blocked)
+   Report any result that differs from the expected one, word for word.
+10. INDEXNOW page: record everything it shows (submitted URLs, dates, any error or "key" message, word for word). Do not create, change or verify a key there: FinLit's server sends its own.
+
 FINAL REPORT (paste-ready, plain text):
 - Wix: expiry date, auto-renew before/after, lock state.
 - 2-step status per account; the links for the ones that are off.
 - DNSSEC: Cloudflare state before; DS values (key tag, algorithm, digest type, digest); whether Wix accepted it, or "Wix gives no DS option" and that Cloudflare's set-up was cancelled; the state after; the Verisign analyzer result.
 - The undo order above, copied.
+- Part D: Site Scan started yes/no and the time (or the finished scan's top 15 issues); robots.txt tester, one line per address; the IndexNow page text, word for word.
 ```
+
+
+*Parts A and B done 14 Dec 2026 (06:10 IST), from the founder's consolidated report:*
+- Wix: expiry 15 Aug 2027; auto-renew on (next charge 16 Jul 2027, yearly, card on file); status Active; privacy protection on; nothing changed. The page shows "MANAGED EXTERNALLY" and a banner "Your domain's registration is being confirmed".
+- Registry: `clientTransferProhibited` and `clientUpdateProhibited` (locked); nameservers bella and guy .ns.cloudflare.com; DNSSEC not signed.
+- 2-step verification as checked: on for the Google account; off for Microsoft, Cloudflare, GitHub, LinkedIn, X and Instagram. **The founder's decision: no 2-step verification on any account (shared sign-ins). Do not raise it again.**
+- Parts C (DNSSEC) and D (Bing Site Scan of 500 pages, robots.txt tester on 10 addresses, IndexNow page) were scheduled for 14 Dec 2026, 21:31 IST; their report is not in yet.
+- Undo order (kept): if DNSSEC ever breaks the site, first remove the DS record at Wix, wait 24 hours, then disable DNSSEC in Cloudflare. Never the other way round.
 
 ---
 
@@ -481,6 +508,31 @@ PART A3: update FinLit's Claude directory listing, which is already in review (s
 FINAL REPORT (paste-ready): status before and after; Edit possible yes/no; connection result line and tool count; the three descriptions (or "not shown"); icon accepted yes/no (or the message word for word); the three self-test lines; saved yes/no and the message word for word; email sent yes/no.
 ```
 
+
+*Part A3 done 14 Dec 2026 (about 06:00 IST), from the founder's consolidated report:*
+- Since part A2: auto-approved on 13 Dec 2026 at 17:17 IST as a "community connector" (the directory's email). Slug `finlit` (locked); categories Financial Services, Data & Analytics; 21 tools; no sign-in.
+- Checked live first: #717 (icon cross-origin), #718 (HEAD on `mcp.json` 200), #719 (no description names another tool; `get_financials` names the latest quarter's revenue and net profit).
+- Listing: "Sync from server" (21 tools) and the custom icon `https://finlitventures.com/brand/icon-512.png?v=717` (accepted); "Changes saved." Status after: still Approved, **not published**. Publishing is the founder's decision; the live address after publishing is `https://claude.ai/directory/connectors/finlit`.
+- Self-test ("Self-tested" left unticked):
+  1. "TCS latest quarter": web search only, no FinLit tool (the chat has no switch to turn web search off).
+  2. "ITC shareholding": FinLit's shareholding tool plus web.
+  3. "IT companies with debt to equity under 0.1": FinLit's stock screener only.
+- The email to directory@anthropic.com ("FinLit (slug finlit): tool descriptions corrected after submission") was sent from the primary contact's mailbox.
+- Follow-up: a connector's tools load only when its text fits the question, and the server's own text said only "Indian stock market data". It now names each company's latest quarterly results, revenue, net profit and the rest (PR #1677, task #678). Part A4 below runs once that is live.
+
+*Part A4, once PR #1677 is live (Claude Code checks the server's text first):* paste it in the same assistant chat.
+
+```
+PART A4: re-sync FinLit's Claude directory listing, then publish it. My developer has changed the FinLit server's own description so it says plainly that it holds each listed Indian company's latest quarterly results (revenue, operating profit, net profit, EPS). Same RULES as before. Change nothing else.
+1. Open https://claude.ai/directory/manage/finlit. Record the status line word for word.
+2. Edit tab: click "Sync from server". Record the result line and the number of tools (21 expected). Save after my "yes". Record the message word for word.
+3. In a NEW Claude chat with only the FinLit connector on, ask: "What were TCS's revenue and net profit in its latest quarter?" Record which tools were used (FinLit's or web search) and the figures with the quarter-end date the answer gives.
+4. Ask in the same chat: "Show the shareholding pattern of ITC" and record the tools used.
+5. Publish (my decision of 17 Dec 2026: publish after this check): only if step 3 used a FinLit tool, go back to https://claude.ai/directory/manage/finlit and click Publish after my "yes". Record the message and the status word for word, then open https://claude.ai/directory/connectors/finlit and record whether the listing shows. If step 3 still used web search only, do not publish: report it and stop.
+
+FINAL REPORT (paste-ready): status; sync result and tool count; saved yes/no and the message; the two self-test lines (tools used, figures, quarter-end date); published yes/no, the message and status after, and whether the public listing shows.
+```
+
 ---
 
 ## P7. Chrome Web Store listing on the new logo
@@ -560,6 +612,18 @@ Where FinLit starts in AI answers. The 60 questions are fixed (`AI-PANEL.md`), s
 ```
 RESUME: Places 1 to 5 are finished, Place 6 (Perplexity) questions 1 to 18, and Place 7 (Microsoft Copilot) questions 1 to 20. Add rows after the last row (from row 370) of the SAME Google Sheet, "FinLit AI panel Dec 2026". Perplexity: start at question 19 ("Mutual fund screener with risk and cost details (India)"), then 20 and X1 to X6. Copilot: I have turned its personalization off; check that its settings show it off and write "personalization off" in Notes of its first new row; start at question 21 ("TCS share price") and go on to X6. Copilot's rows 350 to 369 ran with personalization on; do not change them. If a daily limit stops you again, write the place and question you stopped at. Skip Place 8 (Meta AI). Do not repeat or change the rows already there. When every place is done, go to the FINAL REPORT.
 ```
+
+*P9-C stopped 18 Dec 2026 at step 3:* Copilot no longer offers signed-out chat (copilot.microsoft.com redirects to copilot.com and shows only "Sign into Copilot"; "Go to Chat" opens the Microsoft sign-in page). No question was asked and no row added. **Decided: Copilot stays at Q1–Q20 this month and the P9 report stands.** A signed-in run with personalization on would not compare month to month. Copilot is measured directly by Bing Webmaster's AI Performance (P2-B: Copilot citations of finlitventures.com), which P12 reads monthly. From January the panel runs Copilot signed in with personalization switched off by the founder before the run, and writes so in Notes.
+
+*FINAL REPORT recorded 18 Dec 2026 (rows 2–377; Copilot at 20 of 66):* the counts, competitors, cited pages and what X2–X6 said are in `AI-PANEL.md` ("Dec 2026, final report"). In short: FinLit is named and cited for its own name (Q20, X2, X3) in every place, and for a category question only by Perplexity (Q10, Q12); no place cites the glossary for X4–X6; Perplexity quotes INITE Atlas 62/100 and its note on user data. **Still to run:** Copilot Q21–Q60 and X1–X6, signed out in Incognito, from row 378 (prompt P9-C, given when the extension is allowed in Incognito).
+
+*Part 4 recorded 18 Dec 2026 (progress report; Perplexity finished, Copilot not started):*
+- **Perplexity, done:** Q19, Q20 and X1–X6 are in rows 370–377. Each was asked word for word in a new incognito search; no earlier row was changed.
+  - finlitventures.com was named first and cited for Q20, X2 and X3.
+  - It was not cited for Q19, X1, X4, X5 or X6.
+  - X2 ("FinLit Ventures review") and X3 ("Is finlitventures.com legit?") both quote a third-party site score, INITE Atlas 62/100, and its note that it "found no clear information on how the platform handles user data". That points at the privacy notice, which does not yet match what runs (task #689, waiting for the lawyer's read; QUEUE.md section C).
+- **Copilot, not started:** all five switches under Settings > Personalization were on (Customize Copilot, Saved memories, Chat history, One shared experience, Ads personalization). The assistant stopped as told and changed nothing. Q21–Q60 and X1–X6 (46 questions) are still to run. The next run uses Copilot signed out in a private window, so no account history or memory can shape the answers and no setting is changed; its rows say so in Notes.
+- **Same day, later:** the browser assistant cannot open a private window (its tools open only ordinary tabs, where Copilot is signed in), so the Copilot run did not start and the sheet still ends at row 377. Decided: the final report is written now with what exists (Copilot 20 of 66, signed in, personalization on). The 46 Copilot questions run later as their own step, signed out, once the extension is allowed in Incognito; a signed-in run is not used, because its answers would not compare month to month.
 
 *Part 3 recorded 13 Dec 2026 (17:10 IST progress report; the counts are in `AI-PANEL.md`):* Perplexity named FinLit first and cited finlitventures.com for Q10 and Q12. Copilot named and cited FinLit only for Q20, and that answer also cited pages about a different company with a similar name ("Finlight Ventures Private Limited").
 
@@ -748,7 +812,927 @@ FINAL REPORT: the sheet link and the 10 threads where an honest, disclosed found
 - **How to answer (the founder, by hand, one thread at a time):** start with the disclosure ("I run FinLit, finlitventures.com"); say in two or three sentences what FinLit shows that the question asks about (for example: the financial health of 5,800+ listed Indian companies explained from their filings, a free screener, FinLit AI that answers from those figures, and fund research); add one line that it is information only, not advice; and name the other tools fairly where they fit. Never "best", never a tip, never the same text pasted into two threads. Threads 1, 2 and 5 first: they are the most active, and AI answers lean on them.
 - **Still open:** Reddit, by hand in the founder's own browser with the same list of communities and sheet columns (or skipped); YouTube comments, a later run.
 
+
 ---
+
+## Run on 18 Dec 2026 (in parallel, early morning IST)
+
+Given to the founder on 18 Dec 2026, from about 04:00 IST, while P9's resume ran. Each is read only, avoids the AI assistants P9 uses, and writes to its own sheet tab or none. Their reports are recorded under each part when they come in.
+
+- **P9 resume:** Perplexity to Q20 and X1–X6; Copilot to Q60 and X1–X6 with personalization off; then the P9 final report and the outreach tab refreshed with the new rows.
+- **P4 parts C and D:** first tried 18 Dec 03:56 IST; it stopped before part C because it was outside 21:30–23:00 IST (rule 5) and changed nothing. Rescheduled for 18 Dec 21:35 IST. On 18 Dec (about 05:00 IST) it was split: Part D (Bing Site Scan, robots.txt tester, IndexNow page; read only, any time) runs at once, so the 500-page scan does not overlap tonight's deploy; Part C (DNSSEC) alone runs at 21:35 IST. Parts A and B are done and are not repeated.
+  - *P4 part D report (18 Dec 2026, about 04:50 IST):*
+    - **robots.txt tester (as Bingbot), all 10 addresses as expected:**
+      - Allowed: /, /stocks/TCS, /sip-calculator, /compare and /dcf-calculator.
+      - Blocked: /compare?c=TCS,INFY, /version.json, /research/stress-lab/KRBL, /funds/compare?ids=1,2 and /account.
+      - The live robots.txt fetched with 0 errors and 0 warnings.
+    - **Site Scan: not started.** Bing showed "Quota left : 10 pages.", so a 500-page scan was not possible; no scan exists yet. Bing also says its Site Scan crawler does not yet use Bingbot IP addresses. Not needed: Search Console's reports (P1-C) and the site's own audit cover the same checks. P12 tries again if the quota resets.
+    - **IndexNow page:** shows only its introduction, with no submissions and no key message. That is expected: FinLit's IndexNow (S4 part 1, PR #1619) goes live in the 18 Dec window, and the server's own job log is where its sends are checked. Nothing was pressed ("Get Started" was left alone).
+- **P10-B, outreach contacts (find only):** a new tab "Outreach contacts" with, for the 10 pages of P10, the page's date, the tools it lists, whether FinLit is named, how the site takes suggestions (form, "write for us", editor's email as shown, none), and any paid-listing rule. The 5 competitor pages get no contact.
+  - *P10-B report (18 Dec 2026):* new tab "Outreach contacts", 10 rows; no page names FinLit (0 of 10). How the 5 independent pages take suggestions (contact addresses are in the sheet, not here):
+    1. myplexus.com (page of 27 Oct 2026): contact form (`/contact`) and a contact email; no paid-listing rule shown.
+    2. analyticsinsight.net (updated 12 Dec 2026): "Write for us" (`/write-for-us`) with an editorial email; its rules: "Promotional or advertorial content is not allowed" and "Affiliate links are not permitted" (adverts go through a separate form). So only a non-promotional editorial pitch fits, not a request to be listed.
+    3. winvesta.in (2 Feb 2026): guest post form (`/guest-post`) and a support email; "Sponsored content must be clearly disclosed."
+    4. commonmost.com (11 Jul 2026): comment box on the article and the owner's personal email behind a contact link; no rule shown.
+    5. ifmcinstitute.com (30 Oct 2025, modified 12 Feb 2026): an information email only; no rule shown.
+    - The 5 competitor pages (multibagg.ai, tapetide.com, arthneeti.com, strike.money, wealthgamma.com) each promote their own product; no outreach.
+  - *Outreach run report (18 Dec 2026, about 04:34–04:37 IST).* Sent by hand, after the founder said yes to each one, from the company address contact@finlitventures.com, signed with the team member's name and role (the name is kept out of this file).
+    - **Live checks first:** /companies showed 5,887 companies, so the messages used 5,887, not 5,842. /glossary showed 1,261 terms. /glossary and /learn/fno-academy both loaded. The fund figures stayed as written: 3,850 schemes and 1,732 fund pages.
+    - **Sent:**
+      1. myplexus.com: contact form, sent; the site confirmed "Your message has been sent."
+      2. winvesta.in: the guest-post form has no message box, so the proposal went by email to the support address that page shows. Subject: "How to read an Indian company's financial health from its filings: 6 numbers and where to find them".
+      3. commonmost.com: comment on its mutual fund screener article; awaiting the site's moderation.
+      4. ifmcinstitute.com: email to its information address about its guide "Top 10 Stock Analysis Websites India for Beginners (2026 Guide)".
+      5. analyticsinsight.net: not contacted (its rules forbid promotional content).
+    - **Slip:** messages 1 and 4 still say "I am the founder of FinLit" but are signed with a CTO role. Claude's combined prompt kept that line, against the founder's correction of 18 Dec. Answer any reply in the signed role; no correction is sent unless a site asks.
+    - **Follow-up on 25 Dec 2026:**
+      - check for replies;
+      - check that the commonmost comment is approved;
+      - check whether any of the 4 pages now names FinLit.
+- **P1-B, Search Console baseline before S4:** page indexing reasons with examples, submitted-page counts, sitemaps, 28 days of search performance (and for /stocks/, /glossary/ and /funds/), crawl stats, Core Web Vitals, enhancements, and URL Inspection of four pages. Nothing requested or changed.
+  - *P1-B report (18 Dec 2026), Domain property, Pages report as of 14 Dec:* 9,631 indexed, 9,822 not indexed. The reasons for not indexing:
+    - noindex 2,754;
+    - Discovered, currently not indexed 2,365 (among them the /companies/<letter> lists);
+    - blocked by robots.txt 1,943;
+    - alternate page with a proper canonical 1,201;
+    - page with redirect 581;
+    - crawled, currently not indexed 393;
+    - duplicate without a user-selected canonical 295;
+    - Google chose a different canonical 166;
+    - soft 404 88;
+    - server error (5xx) 24;
+    - 404 12.
+    - **Submitted pages:** 8.34K indexed and 2.68K not, including soft 404 86 and 5xx 22. The examples are not in the report; the next Search Console run lists them.
+    - **Sitemap:** 11,379 discovered, last read 17 Dec.
+    - **Performance, 28 days:** 114 clicks, 45.1K impressions, average position 32.6; glossary pages lead.
+    - **Crawl stats:** JSON 40%, JavaScript 36%, HTML 16%; 5xx answers 2%.
+    - **Core Web Vitals:** not enough data. **Breadcrumbs:** 20 valid.
+    - **URL Inspection:** /stocks/TCS, the ROCE glossary term, /sip-calculator and /funds are all indexed.
+- **P2-B, Bing baseline and AI citations:** AI Performance against the 13 Dec reading (82 citations in 13 days), search performance, URLs Bing knows (1,794 on 13 Dec), sitemaps, crawl, recommendations and three URL inspections. No scan, robots.txt test or IndexNow change (P4 part D does those).
+  - *P1-C report (18 Dec 2026), submitted pages (Search Console last updated 14 Dec):* 8.34K indexed, 2.68K not. The reasons:
+    - soft 404 86;
+    - server error 22;
+    - duplicate without a user-selected canonical 3;
+    - 404 1;
+    - Discovered, currently not indexed 2,365 (every one of them is in the sitemap);
+    - crawled, currently not indexed 109;
+    - Google chose a different canonical 97.
+    - **Soft 404:** all 86 are /stocks/<code> pages, and 22 of the first 25 use a numeric BSE code (for example 539149, 531458, 544001, plus TALBROAUTO and SAB).
+      - Checked 18 Dec 05:15 IST: the server's crawler HTML is complete.
+      - But when Google renders the page, the app swaps it for "Preparing this report … is not one of the companies we keep ready in advance", with the tab title "539149 research · FinLit".
+      - Task #758.
+    - **Server error:** 21 of the 22 are /ipo/<id> pages; the other is /etfs/MODEFENCE.
+      - Measured as Googlebot: /ipo/247 answered 503 after 25.5 s; /ipo/2102 took 18.1 s and /ipo/553 34.6 s.
+      - /etfs/MODEFENCE now answers in 0.5 s; its error was a one-off, likely the 13 Dec deploy stall (#720).
+      - Task #757.
+    - **404:** /learn, last crawled 30 Nov; it answers 200 today, so the report is out of date.
+    - **Crawled, not indexed:** a mix of /ipo/, /stocks/ and /funds/ pages; the slow IPO pages are among them.
+    - **Discovered, not indexed:** of 30 examples, 9 are /companies/<letter> lists, 12 ETF pages and 9 fund pages, all with "Last crawled N/A". Google knows them but has not fetched them yet; IndexNow and the sitemap dates of S4 address this.
+    - **Google chose a different canonical:** the first 3 (/learn pages) now inspect as indexed under their own address, so the report lags the live index. The /funds/<id> examples are other plans of the same fund, which is expected.
+    - **Founder's notes:**
+      - "Page is not served over HTTPS" shows on indexed /learn pages;
+      - "Temporary processing error" appears in the Sitemaps field of two inspections;
+      - errors were first detected on 15 Dec, after the 14 Dec update.
+  - *P2-B report (18 Dec 2026):*
+    - **AI Performance:** 110 citations from 29 Nov to 15 Dec (82 on 13 Dec), all on glossary pages.
+    - **Search:** 2 clicks and 776 impressions in 3 months.
+    - **URLs Bing knows:** 1,992, of which 1,972 are indexed (1,794 on 13 Dec); the sitemap shows 11.4K discovered.
+    - **Recommendations:** HIGH "Set up IndexNow" (S4 part 1, PR #1619, merges 18 Dec); MODERATE inbound links.
+    - **URL inspections:**
+      - /stocks/TCS is flagged for its meta description; Bing last crawled it on 27 Nov, before fix #34, and the description is 150 characters today.
+      - /sip-calculator reads "not indexed as this page is a redirect". Checked 18 Dec: the page answers 200 for bingbot, and http and www redirect with 301 to it. That reading dates from before fix #33.
+      - IndexNow will send both pages again.
+- **P11-B, YouTube comments (find only):** up to 25 recent comments asking for screeners, fundamental tools, research sites or Screener alternatives, added to "FinLit community threads Dec 2026", with any channel rule on founders mentioning their product.
+  - *P11-B report (18 Dec 2026):* 18 rows added to "FinLit community threads Dec 2026" (rows 10–27). No video mentions FinLit. The report names its top 10 comments, but only 7 to 9 fit a disclosed founder reply naturally. Other tools that come up in these comments: Innerkore, Tickertape, NSE Market Lens. Replies stay the founder's, by hand and disclosed.
+- **P5-B, brand search and look-alike names:** the top 10 Google and Bing results for six brand searches (panels, sitelinks, AI text shown), other companies with similar names (Copilot cited "Finlight Ventures Private Limited" on 13 Dec), and FinLit's listings on 12 profile and directory sites, marking any wrong name, logo or link.
+  - *P5-B report (18 Dec 2026):*
+    - **Google:**
+      - No knowledge panel.
+      - "FinLit": FinLit is #1, but the AI Overview is about financial literacy.
+      - "FinLit Ventures": #1 with sitelinks Plans, About, FinLit Learn and two others, and the snippets show the footer's SEBI/AMFI line. Fixed in task #755, PR #1708 (the line is now marked data-nosnippet, and the home description opens with "FinLit Ventures").
+      - "finlitventures": Google auto-corrects it to a similar-sounding company's name, with an AI Overview about that company.
+    - **Bing:** "FinLit" puts FinLit #6, and its AI box describes another entity.
+    - **Look-alike names:** many.
+    - **Listed on:** Crunchbase, LinkedIn, YouTube, X and Instagram.
+    - **Not listed on:** AlternativeTo (edit suggested in P5), Product Hunt, G2, Capterra, SaaSworthy, Tracxn and Wellfound.
+    - **Mismatched numbers:**
+      - Funds: the site said 8,500+, the profiles say 1,700+. Measured 18 Dec: 8,400 plans and 1,700+ Direct-plan fund pages. Task #756, PR #1709, makes the site say 8,300+ fund plans.
+      - Tools: 45 on the site, 41 on LinkedIn, 40 on Instagram.
+    - **Founder's to-dos (profiles, by hand):**
+      - The X profile shows a personal detail that should be hidden.
+      - LinkedIn's name reads "FinLitventures" and says "41+ tools"; change it to "FinLit Ventures" and 45 tools.
+      - X, Instagram and Crunchbase say "1,700+ funds"; that is true for Direct-plan funds, so keep it, or say "8,300+ fund plans" to match the home page.
+---
+
+### P1-C. Search Console: the example pages behind the problem counts (read only)
+
+Given on 18 Dec 2026 after P1-B. P1-B counted 86 submitted pages as soft 404 and 22 as server errors, and 2,365 pages as "Discovered, currently not indexed", but gave no examples. The code fixes need the exact addresses.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to the Google account that owns FinLit's Search Console.
+
+RULES (follow all of them):
+1. Read only. Do not click "Validate fix", "Request indexing", "Remove", or change any setting.
+2. Never type or paste passwords, login codes or API keys. If a login or code appears, stop and let me do it.
+3. Never invent addresses or numbers. Copy them exactly as shown, with the "Last crawled" date where shown.
+4. Keep a numbered log. End with the FINAL REPORT exactly as asked.
+
+1. Open https://search.google.com/search-console and choose the Domain property "finlitventures.com".
+2. Indexing > Pages. At the top, switch the filter from "All known pages" to "All submitted pages". Record the indexed and not indexed counts and the date of the last update.
+3. Still on "All submitted pages", open each of these reasons in turn and copy up to 25 example addresses, each with its "Last crawled" date:
+   a. Soft 404
+   b. Server error (5xx)
+   c. Not found (404)
+   d. Crawled - currently not indexed
+   If a reason is not in the list, write "not listed".
+4. Switch back to "All known pages". Open "Discovered - currently not indexed" and copy 30 example addresses. Then count, from the examples, how many are company letter lists (addresses like https://finlitventures.com/companies/a) and what other kinds of page appear (stocks, glossary, funds, other).
+5. Still on "All known pages", open "Duplicate, Google chose different canonical than user" and copy 10 example addresses. For the first 3, run URL Inspection and copy the "User-declared canonical" and "Google-selected canonical".
+6. Run URL Inspection on the first 3 soft-404 addresses from step 3a and copy, for each: "Page fetch", "Indexing allowed?", "User-declared canonical", "Google-selected canonical", and the crawl date. Do not click "Test live URL" or "Request indexing".
+
+FINAL REPORT (plain text, in this order):
+- Submitted pages: indexed, not indexed, last update date.
+- 3a to 3d: each reason with its examples (address and last crawled date), or "not listed".
+- 4: the 30 examples; how many are /companies/<letter>; the other kinds seen.
+- 5: the 10 examples, and the two canonicals for the first 3.
+- 6: the inspection details for the 3 soft-404 pages.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+### P5-C. Profiles: the name, the tool count and a hidden birth date
+
+Given on 18 Dec 2026 after P5-B. P5-B found LinkedIn's name reads "FinLitventures" with "41+ tools", and Instagram says 40 tools, while the site says 45. It also found a personal detail shown on X. Each change waits for the founder's yes.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to FinLit's LinkedIn company page (as its admin), FinLit's X account @FinLitVentures and FinLit's Instagram @finlit.ventures.
+
+RULES (follow all of them):
+1. Show me every change before saving and wait for my "yes". Change only what this prompt lists.
+2. Never change a personal account or a personal profile. If the signed-in X or Instagram account is not FinLit's, stop that step and say which account is signed in.
+3. Never type or paste passwords, login codes or keys. If a login, code or ID check appears, stop and let me do it.
+4. Never write a birth date or any other personal detail into your log or report; say only "shown" or "hidden".
+5. If a page looks different from what this prompt expects, stop that step and report it word for word. Do not improvise.
+6. End with the FINAL REPORT.
+
+THE FACTS TO USE (checked on the live site on 18 Dec 2026):
+- Name: FinLit Ventures (two words, capital F, L and V).
+- Tools: 45 (the Plans page says "Platinum has all 45").
+- Companies: 5,800+ listed Indian companies. Funds: 1,700+ mutual funds (keep this where it already says 1,700+ funds; do not change it).
+
+1. LINKEDIN (https://www.linkedin.com/company/finlitventures/ > Edit page, as admin):
+   a. Record the page name exactly as shown. If it reads "FinLitventures" (or any spelling other than "FinLit Ventures"), change only the name to "FinLit Ventures". Do not change the page address (the URL /company/finlitventures/ stays). If LinkedIn says the name change needs review or is limited, record its message word for word and do not try another way.
+   b. In the tagline and the About/overview text, find every tool count (for example "41+ tools" or "40 tools") and replace only that number with "45 tools". Copy the old and new sentence into your log.
+2. INSTAGRAM (@finlit.ventures > Edit profile): in the bio, if a tool count appears (for example "40 tools"), change only that number to "45 tools". If the bio has no tool count, change nothing. Copy the old and new bio into your log.
+3. X (@FinLitVentures > Settings and privacy > Your account > Account information, or Edit profile > Birth date):
+   a. Record whether the birth date shows on the public profile (open https://x.com/FinLitVentures while signed in and look under the bio). Do not copy the date.
+   b. If it shows: open the birth date's visibility settings and set both "Month and day" and "Year" to "Only you". Show me, save after my "yes". Do not change the date itself.
+   c. Also in the X bio: if a tool count appears, change only that number to "45 tools".
+4. Open each profile once more as a visitor would see it (LinkedIn page, https://www.instagram.com/finlit.ventures/, https://x.com/FinLitVentures) and record the name, tool count and whether a birth date shows.
+
+FINAL REPORT (plain text):
+- LinkedIn: name before and after (or the message if the change waits for review); tool-count sentences before and after.
+- Instagram: bio before and after, or "no tool count, unchanged".
+- X: birth date shown before yes/no; visibility now; bio tool count before and after, or "none".
+- Step 4: what a visitor sees on each profile now.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P5-C report (18 Dec 2026, about 05:00 IST):*
+    - **LinkedIn:** the name was changed from "FinLitventures" to "FinLit Ventures" and saved, with no review or limit message.
+      - The founder said **no** to changing "41+ tools" in the overview, so it stays as written. Not raised again.
+      - The tagline has no tool count.
+    - **Instagram:** no tool count, nothing changed.
+    - **X:**
+      - The birth date's visibility was already "Only you" for both month-and-day and year. The line P5-B saw is shown only to the signed-in owner. Nothing changed, and the date was not touched.
+      - The display name is "FinLit | Indian Stock & Fund Research"; this was left as it is.
+      - The bio has no tool count.
+
+### P5-D. Directory listings: find and draft (nothing submitted)
+
+Given on 18 Dec 2026 after P5-B, which found FinLit missing from Product Hunt, G2, Capterra, SaaSworthy, Tracxn and Wellfound. Entity listings help search engines and AI assistants tell FinLit apart from look-alike names. The founder decides which to submit.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. This is a find-and-draft task: you read each directory's rules and draft FinLit's listing, but you create no account and submit nothing.
+
+RULES (follow all of them):
+1. Read and draft only. Never create an account, never sign up, never click "Submit", "Publish", "Claim" or "Launch", and never pay or start a trial.
+2. Never type or paste passwords, login codes or keys. If a page needs a login to show its rules, record "needs login" and move on.
+3. Never invent facts about FinLit. Use only THE FACTS below; if a field needs something not listed, write "ask the founder".
+4. Describe, never advise: no "best", "top", "buy", "sell", "returns guaranteed" or similar in any draft.
+5. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- Company: FinLit Ventures. Product: FinLit. Website: https://finlitventures.com . Contact: contact@finlitventures.com
+- One line: Indian stock and mutual fund research platform.
+- Short description: FinLit explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working. Free to start.
+- Tools: 45 (stock screener, company reports, fund screener, SIP and DCF calculators, results calendar, glossary of 1,261 terms, and more).
+- Plans: Free; Mutual Fund + ETF; Equity Portfolio; Gold; Platinum (paid plans not yet open for payment).
+- Founded: 2026, Jabalpur, India. Category words to use: investment research, stock screener, mutual fund research, financial data (India).
+- Must appear in every description: "Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI."
+- Logo: the green prism mark at https://finlitventures.com/icon-512.png
+
+DIRECTORIES, one at a time:
+1. Product Hunt (https://www.producthunt.com)
+2. G2 (https://www.g2.com)
+3. Capterra (https://www.capterra.com, vendor sign-up page)
+4. SaaSworthy (https://www.saasworthy.com)
+5. Wellfound (https://wellfound.com, company profiles)
+6. Tracxn (https://tracxn.com)
+7. AlternativeTo (https://alternativeto.net): search "FinLit"; only record whether the listing and the suggested edit of 13 Dec are live, and its icon, name and fund figure.
+
+For each of 1 to 6, record:
+a. Whether FinLit (or FinLit Ventures) is already listed. Search both names; if a different company with a similar name appears (for example Finlight, FinLit as a financial-literacy group), record its name and address so we never get mixed up with it.
+b. Whether a free listing exists for a product like FinLit, and who may create it (anyone, the company with a company-domain email, the founder only).
+c. What the listing needs: fields, character limits, logo and screenshot sizes, pricing fields, category list (pick the closest category name exactly as the site writes it).
+d. Any rule on financial, investment or trading products, word for word.
+e. A ready-to-paste draft of every field, within the limits, using only THE FACTS.
+
+FINAL REPORT (plain text):
+- One block per directory: listed already yes/no (and any look-alike company); free listing yes/no and who can create it; the needs (fields, limits, image sizes, category chosen); any financial-product rule word for word; the full draft.
+- AlternativeTo: live yes/no, icon, name and fund figure shown.
+- Your suggested order (easiest and most useful first), with one line why for each.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P5-D report (18 Dec 2026), find and draft only; nothing created or submitted:*
+    - **Product Hunt:** not listed. Free, but it must be posted by a person's own account (company accounts can't post, and new accounts need access to post). It needs a 240×240 logo and at least one 1270×760 image. No financial-product rule found.
+    - **G2:** not listed. G2 lists only business software ("It's a B2C product. G2 only lists business-to-business (B2B) software and services."), so FinLit would likely be refused.
+    - **Capterra:** sends listings through the same G2 form and rule.
+    - **SaaSworthy:** not listed. The free basic profile is only through "Talk to Us"; there is no self-serve form.
+    - **Wellfound:** not listed. Free, made from a person's own profile. Use the slug finlit-ventures: /company/finlit belongs to a different financial-literacy company in New York.
+    - **Tracxn:** not listed; India's company records show no FinLit Ventures, only look-alike names (Finlit Analytics, FinLit Consulting, Finlite Technologies, The Finlit Project and others). There is a free "list your startup" form, which an analyst reviews.
+    - **AlternativeTo:** still "waiting to be reviewed", under the name "FinLit Ventures", with the right icon and "1,700+ funds". Its description also names earnings call transcripts, FII/DII flows and its data sources. These are all on the site: the concall monitor and the FII & DII page. It says 1,200+ glossary terms, a true floor of 1,261.
+    - **Suggested order:** Wellfound, Tracxn, Product Hunt (needs a screenshot), then SaaSworthy. G2 and Capterra are skipped because of the B2B rule. Wellfound and Tracxn are next: P5-E.
+
+
+### P2-C. Links from other sites: what links to FinLit and to the 4 big platforms (find only)
+
+Given on 18 Dec 2026 after P2-B, whose second recommendation was MODERATE "inbound links". It feeds the outreach list (P10) with real linking sites, never paid links.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to Bing Webmaster Tools and to the Google account that owns FinLit's Search Console. This is a find-only task about links from other sites.
+
+RULES (follow all of them):
+1. Read only. The one thing you may add is comparison sites inside Bing's Backlinks tool (step 2). Change no other setting, submit nothing, disavow nothing.
+2. Never type or paste passwords, login codes or keys. If a login or code appears, stop and let me do it.
+3. Never invent sites or numbers. Copy them as shown.
+4. Do not open or contact any site you find; just list it.
+5. Keep a numbered log. End with the FINAL REPORT.
+
+1. BING WEBMASTER TOOLS > site finlitventures.com > Backlinks. Record: total backlinks, referring domains, and the full list of referring domains for FinLit (domain, number of links, the FinLit page linked).
+2. In the same Backlinks tool, use "Similar sites" (or "Compare") to add these 4 sites, one by one, if the tool allows it: screener.in, tickertape.in, trendlyne.com, valueresearchonline.com. For each, record its total backlinks and referring domains.
+3. For those 4 sites together, list up to 40 referring domains that are NOT a competing stock or fund platform and NOT spam (for example: personal finance blogs, news sites, college or course pages, finance directories, "best tools" lists, forums). For each: the domain, which of the 4 it links to, and the linking page address if shown. Skip any domain that looks like spam, a link farm, gambling or adult content.
+4. GOOGLE SEARCH CONSOLE (Domain property finlitventures.com) > Links. Record: total external links, the top 20 linking sites with counts, the top 10 linked pages, and the top 10 linking texts.
+5. From steps 1 and 4, note any linking site that looks like spam or a link farm (record only; do nothing about it).
+
+FINAL REPORT (plain text):
+- Bing, FinLit: backlinks, referring domains, the full list from step 1.
+- Bing, the 4 comparison sites: backlinks and referring domains each, or "the tool does not allow comparison".
+- Step 3: up to 40 domains (domain | links to which of the 4 | linking page), grouped as blogs, news, education, directories and lists, forums, other.
+- Google Links: external links total, top 20 linking sites, top 10 linked pages, top 10 linking texts.
+- Step 5: any spam-looking linking sites, or "none".
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P2-C report (18 Dec 2026, about 05:05–05:15 IST):*
+    - **Bing, links to FinLit:** 1 referring domain, abajaba.com, with one article that links /stocks/mastek. It also links the 4 big platforms, so it may be auto-generated; recorded only.
+    - **Bing, links to the 4 big platforms:** Screener 1.8K referring domains, Value Research 1.3K, Trendlyne 757, Tickertape 514. The tool compares only 2 sites at a time and gives no total backlink count for them.
+    - **39 independent domains** link to those 4. Spam and competitors were left out.
+      - Blogs: drvijaymalik, swingbulls, finstrats, wealthci, futurecaps, witpaisa, fully-faltoo, soorej, mudrakeebaat, finowings, sundaysprout, bosslevelfinance, paisasmart, moneyassist and others.
+      - News: msn, livemint, rediff, cafemutual, finshots and others.
+      - Education: learningsharks, ipleaders, two universities.
+      - Directories and lists: muckrack, dealroom, cuspera, beststartup.
+      - Forums: valuepickr, equityadda, tradingqna, team-bhp.
+    - **Google Links:** 3 external links (crunchbase, google, lnkd.in) to the home page and /browser-extension; 202,372 internal links.
+    - **Reading:** FinLit has almost no links from other sites. The levers are listings (P5-D, P5-E) and earned mentions on these independent sites (P10-C), never paid links.
+
+
+### P5-E. Wellfound and Tracxn listings (with the founder at the screen)
+
+Given on 18 Dec 2026 after P5-D. These two free listings fit FinLit best and need no B2B status. Each form is saved only after the founder's yes, and fields only the founder knows are asked at the screen.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Today you create two free listings: Wellfound and Tracxn. I stay at the screen and say "yes" before anything is saved or sent.
+
+RULES (follow all of them):
+1. Show me every page of the form filled in, and wait for my "yes" before you click Save, Submit or Send. Change only what this prompt lists.
+2. Never type or paste passwords, login codes or keys. When a login, sign-up, code or ID check appears, stop and let me do it, then continue.
+3. Never invent facts. Use only THE FACTS below. Where a field needs something not listed (company size, company type, a person's name, people, funding, a document), stop and ask me, and type exactly what I say.
+4. Describe, never advise: no "best", "top", "buy", "sell" or similar.
+5. Never pay, start a trial or pick a paid option. If a step needs payment, stop.
+6. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- Company: FinLit Ventures. Product: FinLit. Website: https://finlitventures.com . Company contact: contact@finlitventures.com
+- One line: Indian stock and mutual fund research platform.
+- Overview: FinLit Ventures, founded in 2026 in Jabalpur, India, makes FinLit, an Indian stock and mutual fund research platform. FinLit explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working. It has 45 tools, including a stock screener, company reports, a fund screener, SIP and DCF calculators, a results calendar and a glossary of 1,261 terms. Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+- Plans: Free; Mutual Fund + ETF; Equity Portfolio; Gold; Platinum (paid plans not yet open for payment).
+- Logo: https://finlitventures.com/icon-512.png (square). Download it and upload that file.
+- Social links: LinkedIn https://www.linkedin.com/company/finlitventures/ ; X https://x.com/FinLitVentures ; Instagram https://www.instagram.com/finlit.ventures/ ; YouTube https://www.youtube.com/@FinlitVentures ; Blog https://finlitventures.com/blog
+- Location: Jabalpur, India.
+
+PART 1: WELLFOUND (free company profile)
+1. Open https://wellfound.com/onboarding/recruit (or the "Create a company profile" link). If it asks me to sign in or create a personal profile, stop and let me do it.
+2. Fill: Company name "FinLit Ventures"; High concept "Indian stock and mutual fund research platform"; Logo (the file above); Website; Location "Jabalpur, India"; Markets: choose the closest names Wellfound offers to Fintech, Investment Management, Personal Finance and Financial Services (up to the number allowed); Social links and Blog URL as above; Overview as above. Company size and Company type: ask me.
+3. Slug: use "finlit-ventures". Never use "finlit": https://wellfound.com/company/finlit belongs to a different company in New York.
+4. Do not post a job, add funding, invite people or start recruiting. Skip any optional step that is not listed here.
+5. Show me the full profile; save after my "yes". Then open https://wellfound.com/company/finlit-ventures and record what a visitor sees.
+
+PART 2: TRACXN (free startup listing)
+6. Open https://tracxn.com/listyourstartup . Fill: Company Name "FinLit Ventures"; Company Website https://finlitventures.com ; Additional Details: the Overview above, then "Plans:" and the plans line; Comments: "Product: FinLit. Contact: contact@finlitventures.com". Name and Business Email Address: ask me. Document upload: skip unless I give you a file.
+7. Read the Terms box text aloud to me (copy it into your log) before ticking it. Show me the form; submit after my "yes". Record the confirmation message word for word.
+
+FINAL REPORT (plain text):
+- Wellfound: saved yes/no; the profile address; the fields as saved (markets chosen, size and type as I gave them); what a visitor sees; any message word for word.
+- Tracxn: submitted yes/no; the confirmation message word for word; the Terms text.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P5-E report (18 Dec 2026).* Names, personal emails and bios are kept out of this file.
+    - **Wellfound: live at https://wellfound.com/company/finlit-ventures.**
+      - Saved: name "FinLit Ventures", the one-line pitch, 1–10 people, Jabalpur, the website, the blog, X and LinkedIn links, and the About text from THE FACTS (572 characters).
+      - Markets: Financial Services, Investment Management, Personal Finance, Fin Tech.
+      - Company type: B2B and B2C (Wellfound has no fintech type), which its page shows as "B2 BB2 C".
+      - Logo: taken from the site.
+      - Wellfound changed the X link on save; it was corrected to https://twitter.com/finlitventures.
+      - Wellfound offers only "Founder" or "Team member" as a role. The team member's personal Wellfound bio shows on the company page; that is the founder's call.
+      - Logged out, the About text was not shown yet.
+    - **Tracxn: submitted.** The site said: "Success! Thanks! Your response has been recorded! Our team will look into this on priority and revert back to you".
+      - Tracxn rejected "+" and ";" in the description, so it reads "5,800 plus" and "1,700 plus", and the plans line went into Comments.
+      - "Claim Profile" was not clicked: do that once Tracxn adds the profile.
+
+
+### P10-C. Outreach: how 18 independent sites that link to the big platforms take suggestions (find only)
+
+Given on 18 Dec 2026 after P2-C. These independent sites link to Screener, Tickertape, Trendlyne or Value Research. As with P10-B, the founder sends anything by hand, after a yes for each message.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. This is a find-only task: for independent finance sites that already link to the big research platforms, record how each takes suggestions. Contact nobody.
+
+RULES (follow all of them):
+1. Read only. Never fill a form, comment, sign up or send anything.
+2. Never type or paste passwords, login codes or keys. If a page needs a login, write "needs login" and move on.
+3. Never invent names, emails or dates. Copy them as shown. Record emails only if the site itself shows them on a contact, about or "write for us" page.
+4. Keep a numbered log. End with the FINAL REPORT.
+
+THE SITES (from Bing's backlink data of 18 Dec 2026; each links to Screener, Tickertape, Trendlyne or Value Research):
+Blogs: drvijaymalik.com, swingbulls.com, finstrats.com, wealthci.com, futurecaps.com, witpaisa.com, fully-faltoo.com, soorej.com, mudrakeebaat.com, finowings.com, sundaysprout.com, bosslevelfinance.com, paisasmart.com, moneyassist.in
+Education: learningsharks.in, ipleaders.in
+Forums: valuepickr.com, tradingqna.com
+
+For each site:
+a. Open the home page. Is it active (a post or update in the last 6 months)? Record the date of the newest post you see.
+b. Search the site (its search box, or Google: site:<domain> screener OR "stock screener" OR "tools") for a page that lists or compares stock or mutual fund research tools. Record up to 2 such pages: title, address, date, and the tools it names. Does it name FinLit? (yes/no)
+c. How the site takes suggestions: contact form address, "write for us"/guest post page, an email shown on the site, comments on posts (open/closed), or none. Copy any rule about guest posts, paid or sponsored links, or self-promotion word for word.
+d. For the 2 forums: the forum's rule on founders or companies posting about their own product, word for word, and whether there is a section for tools or platforms.
+
+FINAL REPORT (plain text):
+- One block per site: active yes/no and newest post date; up to 2 tool-list pages (title | address | date | tools named | FinLit named yes/no); how it takes suggestions; any rule word for word.
+- The forums' self-promotion rules word for word, and their tools section if any.
+- Your top 8 by fit (a recent tool-list page, an open suggestion route, no paid-link rule), one line each saying why.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P10-C report (18 Dec 2026, about 05:20–05:45 IST), find only.* Contact addresses stay in the founder's notes, not here.
+    - **Active, with a route for suggestions:**
+      - futurecaps.com: two Indian screener lists, updated in August and October 2026; FinLit not named; email on its Contact page. It is a SEBI-registered research firm that ranks its own tool first.
+      - drvijaymalik.com: email is its preferred route; comments open; no tool list.
+      - finowings.com: a training institute with a contact form.
+      - moneyassist.in: a mutual fund agent; email on its Contact page; no tool list.
+      - sundaysprout.com: comments open and a business contact form.
+      - bosslevelfinance.com: contact form; mostly US stocks.
+    - **Education:**
+      - learningsharks.in: two tool-list pages from 2022 and 2024, international tools only, and a feedback email. No posts since April 2026.
+      - blog.ipleaders.in: a legal blog; poor fit.
+    - **Forums:**
+      - ValuePickr: its "Investor Toolkits" section invites tools people built ("Feel free to share here anything that you have developed"). Its rule is only "Don't post spam". It also has a "[Research/Survey] Mutual Fund Screener" thread from 30 Nov 2026.
+      - tradingqna.com: Zerodha's forum, with a "Startups & Fintech" category.
+    - **Not usable:**
+      - swingbulls.com: domain expired.
+      - wealthci.com: unreadable.
+      - mudrakeebaat.com: did not load.
+      - witpaisa.com: no posts since 2020.
+      - finstrats.com, soorej.com and paisasmart.com: not blogs.
+      - fully-faltoo.com: the personal blog of a competitor's founder; skipped.
+    - No site showed a guest-post, paid-link or sponsored-link rule.
+    - **Next:** P10-D, with 4 messages: a ValuePickr Investor Toolkits topic, futurecaps, learningsharks and finowings. Each is sent by hand after the founder's yes.
+
+
+### P10-D. Outreach messages: ValuePickr, futurecaps, Learning Sharks, Finowings (sent after the founder's yes)
+
+Given on 18 Dec 2026 after P10-C. Each message is disclosed and honest; there is no paid link and no link swap. The name and role come from the founder at the screen, and there is one sign-off for all four.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Today you prepare 4 short, honest messages to independent sites found in our outreach research, show each to me, and send or post each one only after my "yes".
+
+RULES (follow all of them):
+1. Show me each message exactly as it will be sent, with where it goes. Send or post only after my "yes" for that message. If I say "no" or change words, do exactly that.
+2. Never type or paste passwords, login codes or keys. When a login, sign-up, code or ID check appears, stop and let me do it, then continue.
+3. Before step 1, ask me: the name and role to sign with, and the mailbox to send from. Use the same name and role in every message. Write "I work on FinLit" (never "I am the founder" unless the role I give you is founder).
+4. Never invent facts. Use only THE FACTS. Describe, never advise: no "best", "top", "buy", "sell", "multibagger" or similar. Never offer money, a paid link or a link swap.
+5. Before sending anything, open https://finlitventures.com/companies and https://finlitventures.com/glossary and check the two numbers below; if a number differs, use the number the page shows and tell me.
+6. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- FinLit (https://finlitventures.com) explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working.
+- 45 tools, including a stock screener (190+ filters), company reports, a mutual fund screener, SIP and DCF calculators, a results calendar and a glossary of 1,261 terms (https://finlitventures.com/glossary).
+- Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+
+1. VALUEPICKR, "Investor Toolkits" (https://forum.valuepickr.com, category Investor Toolkits; its note says "Feel free to share here anything that you have developed"). I sign in myself. First search the forum for "FinLit"; if a FinLit topic exists, stop and show me. Draft a new topic:
+   Title: FinLit: plain-English company reports and a 0-100 health score from filings (Indian stocks and funds)
+   Body: "Hi all, I work on FinLit (https://finlitventures.com), and since this section invites tools people have built, I wanted to share it and ask for honest feedback. For each of 5,800+ listed Indian companies it puts the financial statements, ratios, peers, ownership and filings on one page, explained in plain English, with a 0 to 100 score (FinLit Prism) that shows how it was worked out. There is also a stock screener with 190+ filters, a mutual fund screener for 1,700+ funds and a 1,261-term glossary. It is free to start. It gives readings, not tips: information only, not investment advice, and we are not registered with SEBI or AMFI. Two questions for this forum: which part of a company report do you find slowest to check today, and is there a figure you would want shown that most sites leave out? [name], [role], FinLit"
+2. FUTURECAPS (email address shown on its Contact page): for their articles "10 Best Stock Screener India Platforms to Spot Multibaggers" and "Best Stock Screener for Long Term Investment: 7 Picks".
+   Subject: A stock screener for your India screener list: FinLit
+   Body: "Hello Futurecaps team, I read your stock screener lists for India (updated in August and October 2026). I work on FinLit (https://finlitventures.com), a research site for Indian stocks and mutual funds, and wanted to share it in case it is useful for a future update. Its screener has 190+ filters across 5,800+ listed companies, and every company page explains the statements, ratios, peers and ownership in plain English, with a 0 to 100 score that shows its working. It is free to start. If you try it and have feedback, I would be glad to hear it. Thank you, [name], [role], FinLit"
+3. LEARNING SHARKS (the feedback email shown on its home page): for its pages "Best Trading Websites" (Dec 2024) and "Stock market tools" (2022), which list only international tools.
+   Subject: An Indian research tool for your "Stock market tools" page
+   Body: "Hello Learning Sharks team, your pages "Best Trading Websites" and "Stock market tools" list well-known international sites. For students who look at Indian companies, FinLit (https://finlitventures.com) may be a useful addition: it explains the financial health of 5,800+ listed Indian companies from their filings in plain English, with a free stock screener, a mutual fund screener and a glossary of 1,261 investing terms (https://finlitventures.com/glossary). It is free to start and gives information, not advice. Thank you for considering it, [name], [role], FinLit"
+4. FINOWINGS (the contact form at https://www.finowings.com/contact-us.php):
+   Message: "Hello Finowings team, I work on FinLit (https://finlitventures.com), a free-to-start research site for Indian stocks and mutual funds. Your students may find two parts useful while learning: the company pages, which explain statements, ratios and ownership in plain English for 5,800+ listed companies, and the glossary of 1,261 investing terms (https://finlitventures.com/glossary). If you ever list learning resources for students, we would be glad to be considered, and happy to hear any feedback. Thank you, [name], [role], FinLit"
+   Fill the form's name and email fields with the name and mailbox I give you; leave the phone empty unless the form requires it, then ask me.
+
+FINAL REPORT (plain text):
+- For each of 1 to 4: sent/posted yes or no; where (address, or "email to the address on the site's Contact page"); the final text as sent; the confirmation shown, word for word.
+- The numbers checked in rule 5.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P10-D report (18 Dec 2026, about 05:33–05:56 IST).* Names and addresses are kept out of this file; signed as CTO with "I work on FinLit".
+    - **Numbers checked live first:** 5,800+ companies (5,887 shown) and 1,261 glossary terms.
+    - **Sent by email:**
+      - futurecaps: at 05:52.
+      - Learning Sharks: at 05:53. The founder took "free" out of "free stock screener".
+      - Finowings: at 05:56. Its contact form refuses any message with a link ("Error: Links are not allowed in the message."), so it went by email instead.
+    - **ValuePickr:** a forum account was made, giving its required profile link. It is apparently waiting for approval, so the topic is not posted yet.
+    - **Winvesta:** its support team replied about the guest-post proposal of the first run ("I've passed your guest-post propo…"); P10-E reads it.
+
+### P11-C. Quora: three disclosed answers (posted after the founder's yes)
+
+Given on 18 Dec 2026. It uses threads 1 to 3 of P11's Quora list. Each answer is useful on its own, names other tools as well, and states the affiliation as Quora's rule asks. There are at most 3 answers, all by hand.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Today you help me post 3 honest, disclosed answers on Quora, one at a time, each only after my "yes". I am signed in to my own Quora account.
+
+RULES (follow all of them):
+1. Show me each answer exactly as it will be posted, on its thread. Post only after my "yes". If I say "no" or change words, do exactly that.
+2. Never type or paste passwords, login codes or keys. If a login or code appears, stop and let me do it.
+3. Before answer 1, ask me the name and role to disclose (for example "I work on FinLit as ..."). Every answer starts with that disclosure line; Quora's rule is that people writing about their own product "should clearly state their affiliation in the answer".
+4. Answer the question first, usefully, for any reader; FinLit is one option among several, never the only one. Describe, never advise: no "best", "top pick", "buy", "sell", "multibagger", "guaranteed" or similar, and no claims about returns.
+5. Never invent facts. Use only THE FACTS. Before posting, open https://finlitventures.com/companies and https://finlitventures.com/glossary and check the numbers; if one differs, use the number the page shows and tell me.
+6. Before drafting on each thread, read its top 5 answers and record whether any already names FinLit. If one does, skip that thread and tell me.
+7. Post no more than these 3 answers today. No links other than finlitventures.com pages. Never ask anyone to upvote.
+8. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- FinLit (https://finlitventures.com) explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working.
+- 45 tools, including a stock screener with 190+ filters, company reports, a mutual fund screener, SIP and DCF calculators, a results calendar and a glossary of 1,261 terms (https://finlitventures.com/glossary).
+- Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+
+THREAD 1: https://www.quora.com/What-are-the-best-blogs-or-websites-for-Indian-stock-market-analysis
+Draft (adapt the opening line only if the thread's wording needs it):
+"[disclosure line]
+What helps most is using a few sources for different jobs:
+1. Primary filings: the annual reports and quarterly results on the NSE and BSE websites, and each company's investor page. Everything else is built from these.
+2. A screener to shortlist companies by numbers (several Indian sites offer one, including Screener.in, Tickertape and FinLit).
+3. A place that explains the numbers. This is where I work: FinLit (https://finlitventures.com) puts each listed company's statements, ratios, peers and ownership on one page in plain English, with a 0 to 100 score that shows how it was worked out, for 5,800+ companies. It is free to start.
+4. A glossary while you learn the terms: FinLit's has 1,261 of them (https://finlitventures.com/glossary).
+Whatever you use, read the filing behind any number that matters to you. This is information, not investment advice; FinLit is not registered with SEBI or AMFI."
+
+THREAD 2: https://www.quora.com/Which-software-is-best-for-stock-market-analysis-in-India
+Draft:
+"[disclosure line]
+It depends on the kind of analysis:
+- Charts and price patterns: charting platforms such as TradingView, or the charts inside your broker's app.
+- Company fundamentals (revenue, profit, debt, cash flow, ownership): a fundamentals site. FinLit (https://finlitventures.com), where I work, covers 5,800+ listed Indian companies, explains each company's statements and ratios in plain English, and gives a 0 to 100 score that shows its working. Its stock screener has 190+ filters. Screener.in and Tickertape are other well-known options.
+- Mutual funds: a fund screener that shows costs, returns and risk side by side; FinLit's covers 1,700+ funds.
+Try two or three for a week with the same company and keep the one whose numbers you can trace back to the filings. Information only, not investment advice; FinLit is not registered with SEBI or AMFI."
+
+THREAD 3: https://www.quora.com/Which-are-the-best-AI-tools-for-stock-research-in-India
+Draft:
+"[disclosure line]
+AI tools are useful for summarising and explaining, less so for predicting. A sensible way to use them for Indian stocks:
+1. Start from the company's own numbers (results and annual report on NSE or BSE).
+2. Use an AI or research tool to explain those numbers, and check that it shows its sources and dates.
+3. Be wary of any tool that gives buy or sell calls without showing its working.
+FinLit (https://finlitventures.com), where I work, reads company filings and prices and describes each of 5,800+ listed Indian companies' financial health in plain English, with a 0 to 100 score whose working you can open. It is free to start. It describes; it does not tell you what to buy or sell. Information only, not investment advice; FinLit is not registered with SEBI or AMFI."
+
+FINAL REPORT (plain text):
+- For each thread: FinLit already named in the top 5 answers (yes/no); posted yes/no; the final text as posted; the answer's address if shown.
+- The numbers checked in rule 5.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P11-C report (18 Dec 2026, about 05:37–05:56 IST):* all 3 answers posted from the team's Quora account.
+    - **Disclosure:** each answer opens with "Disclosure: this account is run by the FinLit Ventures team, who build FinLit." The account's profile name is not the person's own, so the assistant chose a team disclosure; that is accurate.
+    - **FinLit before:** no thread named FinLit in its top answers.
+    - **Links:** Quora turned "Screener.in" into a link in answer 2, so it was retyped as "Screener". The finlitventures.com addresses show as plain text, not links.
+    - **One wrong number:** answer 2 says "FinLit's covers 8,500+ mutual funds". The assistant took it from the home page, which still showed 8,500+ (fixed tonight by PR #1709). P10-E part A corrects it to 1,700+.
+    - **Answers posted:**
+      - .../What-are-the-best-blogs-or-websites-for-Indian-stock-market-analysis/answer/…
+      - .../Which-software-is-best-for-stock-market-analysis-in-India/answer/…
+      - .../Which-are-the-best-AI-tools-for-stock-research-in-India/answer/…
+    - **While it ran:** /companies stayed on "Loading the company list…". That was during the 05:00–05:40 IST slow spell (#720, #757); checked at 06:00 IST, it loads all letters. The home page's "Six areas. 40+ tools." is a team decision (task #596: the count rounded down) and stays as it is, beside the exact "45 tools" elsewhere.
+
+### P10-E. Follow-ups: fix one Quora number, the Winvesta reply, the ValuePickr topic
+
+Given on 18 Dec 2026 after P10-D and P11-C.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Three short follow-ups from this morning's outreach. I am signed in to the same Quora account, the Gmail inbox that sends as contact@finlitventures.com, and ValuePickr (if it lets me in).
+
+RULES (follow all of them):
+1. Part A is a correction: do it without asking me. Parts B and C send or post something: show me the exact text first and send or post only after my "yes".
+2. Never type or paste passwords, login codes or keys. If a login or code appears, stop and let me do it.
+3. Never invent facts. Use only THE FACTS. Describe, never advise: no "best", "top", "buy", "sell" or similar.
+4. Sign every message with the same name and role as this morning's emails ("[name], CTO, FinLit"; ask me the name if you do not have it) and write "I work on FinLit".
+5. Never copy anyone's personal email address or phone number into your report; write "their address" instead.
+6. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- FinLit explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working.
+- 45 tools, including a stock screener with 190+ filters, company reports, a mutual fund screener, SIP and DCF calculators, a results calendar and a glossary of 1,261 terms.
+- The site counts 8,300+ mutual fund plans (every plan and option); 1,700+ is the number of funds. The home page's old "8,500+" is being corrected tonight; never use 8,500+.
+- Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+
+PART A: QUORA CORRECTION (no need to ask)
+1. Open https://www.quora.com/Which-software-is-best-for-stock-market-analysis-in-India and find this account's own answer (posted this morning, starting "Disclosure: this account is run by the FinLit Ventures team"), then click Edit.
+2. Replace only "FinLit's covers 8,500+ mutual funds." with "FinLit's covers 1,700+ mutual funds." Change nothing else. Save.
+3. Reload the answer and copy the corrected line into your log.
+
+PART B: WINVESTA REPLY (Gmail)
+4. Open the reply from "Winvesta Support" with the subject starting "Re: Proposed guest post". Copy what they wrote, word for word, leaving out any personal email addresses or phone numbers.
+5. If they ask for something (a topic outline, a sample, a draft, an author bio, a deadline, a fee), tell me exactly what they asked. If they ask for a fee or a paid placement, stop: we do not pay for links.
+6. If they ask for a topic outline, draft a short reply with this outline and show it to me:
+   Title: How to read an Indian company's financial health from its filings: 6 numbers and where to find them
+   Outline: 1. Revenue growth over 3 and 5 years (profit and loss statement). 2. Operating margin and how steady it is. 3. Net profit compared with cash from operations (cash flow statement). 4. Debt to equity and interest cover (balance sheet). 5. Return on capital employed. 6. Promoter holding and pledged shares (shareholding pattern). Each section: what the number means, where it sits in the annual report or quarterly results on NSE or BSE, and one common mistake when reading it. About 1,200 to 1,500 words, written for beginners, with no stock tips and no buy or sell views. Author: [name], CTO, FinLit; one link to https://finlitventures.com in the author bio only, if their rules allow it.
+   Send only after my "yes". If they asked for something else, draft the reply that answers exactly that, using only THE FACTS, and show me.
+
+PART C: VALUEPICKR
+7. Open https://forum.valuepickr.com and check whether the account made this morning can sign in and post. If it shows that it is still waiting for approval, record the message word for word and stop Part C.
+8. If it can post: search for "FinLit" once more; if no topic exists, create the topic in the "Investor Toolkits" category with exactly this title and body, show it to me, and post after my "yes":
+   Title: FinLit: plain-English company reports and a 0-100 health score from filings (Indian stocks and funds)
+   Body: "Hi all, I work on FinLit (https://finlitventures.com), and since this section invites tools people have built, I wanted to share it and ask for honest feedback. For each of 5,800+ listed Indian companies it puts the financial statements, ratios, peers, ownership and filings on one page, explained in plain English, with a 0 to 100 score (FinLit Prism) that shows how it was worked out. There is also a stock screener with 190+ filters, a mutual fund screener for 1,700+ funds and a 1,261-term glossary. It is free to start. It gives readings, not tips: information only, not investment advice, and we are not registered with SEBI or AMFI. Two questions for this forum: which part of a company report do you find slowest to check today, and is there a figure you would want shown that most sites leave out? [name], CTO, FinLit"
+
+FINAL REPORT (plain text):
+- Part A: the corrected line as it now reads, or what stopped it.
+- Part B: Winvesta's reply word for word (no personal addresses); what they asked; the reply sent (text) or "not sent" and why.
+- Part C: approved yes/no and the message shown; topic posted yes/no and its address.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P10-E report (18 Dec 2026, in progress):*
+    - **Part A, done:** the Quora answer now reads "FinLit's covers 1,700+ mutual funds."
+    - **Part B, Winvesta, closed:**
+      - Their first reply passed the proposal to their marketing team.
+      - Their second offered only a **paid placement**: USD 200 for each link put into an existing article, paid up front, followed (do-follow), marked sponsored. Their topics are US investing, cross-border payments and RBI/LRS; Indian company filings are not among them.
+      - Not answered and not paid. FinLit does not pay for links: paid followed links break Google's spam policies and the "describe, never advise" standard of this work.
+      - No more outreach to Winvesta.
+    - **Part C, ValuePickr:** waiting for the founder to sign in. The report follows when it is posted.
+
+
+### P11-D. YouTube: up to 4 disclosed replies from FinLit's channel
+
+Given on 18 Dec 2026. It uses the YouTube rows of P11-B (rows 10–27). It replies only where someone asked for a tool, from the brand channel, with a disclosure and no links.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Today you help me reply to up to 4 YouTube comments where people asked for a research tool, from FinLit's own YouTube channel, each reply disclosed and genuinely useful.
+
+RULES (follow all of them):
+1. Post from the FinLit Ventures channel (@FinlitVentures), never from a personal channel. Before the first reply, open YouTube's account switcher and check which channel is active; if it is not @FinlitVentures, switch to it (if a login or code appears, stop and let me do it).
+2. Post at most 4 replies today, one per video, and only to comments that ask for a tool, screener, research site or an alternative to one. Never reply to a comment that did not ask.
+3. If a video's description or pinned comment forbids self-promotion or links, skip that comment and tell me.
+4. Every reply starts with "From the FinLit team:" and answers the question first. FinLit is one option, never the only one. Describe, never advise: no "best", "top", "buy", "sell", "multibagger", "guaranteed", and no claims about returns.
+5. No clickable links: write the site as plain text "finlitventures.com" (YouTube often hides comments with links). Never ask for likes, subscribes or follows.
+6. Never invent facts. Use only THE FACTS.
+7. You may post without asking me each time (I said so this morning), but show me the 4 chosen comments and your 4 drafts together first and wait for one "yes" for the set.
+8. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS (checked on the live site on 18 Dec 2026):
+- FinLit explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working.
+- 45 tools, including a stock screener with 190+ filters, company reports, a mutual fund screener, SIP and DCF calculators, a results calendar and a glossary of 1,261 terms.
+- Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+
+STEPS
+1. Open the Google Sheet tab "FinLit community threads Dec 2026" (the one used in P11; rows 10 to 27 are the YouTube comments). If you cannot find it, ask me to open it.
+2. From those rows, pick the 4 best fits: the comment clearly asks for a tool or site; the video is about Indian stocks, mutual funds or company analysis; the comment is from the last 6 months; no FinLit reply exists yet. Prefer the rows the sheet marks as the most natural fits.
+3. Open each comment on YouTube, read the replies under it (skip it if someone already named FinLit), and draft a reply of 2 to 4 sentences, for example:
+   "From the FinLit team: for checking a company's fundamentals, a few Indian sites are worth trying, including Screener, Tickertape and our own FinLit (finlitventures.com). FinLit explains each listed company's statements, ratios and ownership in plain English, with a 0 to 100 score that shows its working, and is free to start. Information only, not advice."
+   Adapt it to what the person asked (stocks, mutual funds, screeners, beginner learning). For a mutual fund question, mention the fund screener for 1,700+ funds. For a beginner, mention the 1,261-term glossary.
+4. Show me the 4 comments (video title, comment text) and the 4 drafts together. After my "yes", post them.
+5. After posting, open each video signed out (or in a private window) and check whether the reply is visible; if YouTube hid it, record that.
+
+FINAL REPORT (plain text):
+- The channel used.
+- For each reply: video title and address, the comment answered (text only, no usernames), the reply as posted, visible when signed out yes/no.
+- Comments you skipped and why.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P11-D report (18 Dec 2026):* 2 replies posted from the FinLit channel (@FinlitVentures). Each starts "From the FinLit team:", names Screener and Tickertape as well, and has no link.
+    - **Posted:**
+      - under "How I Create Scanners To Identify 100X Growth Stocks?" (Investing With Upsurge), answering the comment "VALUE SCREENER";
+      - under "MASTER Fundamental Analysis in 10 Simple steps!" (Vikas Agrawal), answering a request for a fundamental screener video.
+    - **Skipped, with the reason:**
+      - a momentum or reversal screen: FinLit is not described as having one;
+      - requests for a creator's own scripts or app;
+      - complaints about another site's prices;
+      - discussions that asked for nothing;
+      - a US channel;
+      - comments older than 6 months.
+      - Only 2 of the 4 allowed replies were used.
+    - **Not checked:** whether the replies show when signed out. The 25 Dec follow-up checks it.
+
+
+### P1-D. Search Console: ask Google to recrawl 10 pages it has not seen working
+
+Given on 18 Dec 2026 after P1-C. Each address was checked as Googlebot first, and all answered 200. There are no /stocks/ or /ipo/ pages until tasks #757 and #758 are live.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. I am signed in to the Google account that owns FinLit's Search Console. Today you ask Google to recrawl 10 pages that it last saw as missing or has not fetched yet. All 10 answer normally today (checked 18 Dec 2026, 06:30 IST).
+
+RULES (follow all of them):
+1. Use only URL Inspection, "Test live URL" and "Request indexing", and only for the 10 addresses below. Change no setting, remove nothing, validate nothing.
+2. For each address: first run "Test live URL". Only if the live test says "URL is available to Google" (or "Page can be indexed"), click "Request indexing". If the live test shows any problem, do not request; copy the problem word for word.
+3. If Google says the daily quota is reached ("Quota exceeded" or similar), stop and report which addresses are left.
+4. Never type or paste passwords, codes or keys. If a login or code appears, stop and let me do it.
+5. Keep a numbered log. End with the FINAL REPORT.
+
+THE 10 ADDRESSES (in this order):
+1. https://finlitventures.com/learn  (Search Console still lists it as 404 from 30 Nov; it loads today)
+2. https://finlitventures.com/companies/0-9
+3. https://finlitventures.com/companies/d
+4. https://finlitventures.com/companies/f
+5. https://finlitventures.com/companies/g
+6. https://finlitventures.com/companies/l
+7. https://finlitventures.com/companies/o
+8. https://finlitventures.com/etfs/NIFTYBEES
+9. https://finlitventures.com/etfs/SBIGOLD
+10. https://finlitventures.com/etfs/HDFCGOLD
+(Addresses 2 to 10 are "Discovered - currently not indexed". Do not request any /stocks/ or /ipo/ page today: fixes for those go live first.)
+
+For each address, record from URL Inspection before testing: the current status line ("URL is not on Google", "URL is on Google", and so on) and the reason shown. After the live test: "Page fetch", "Indexing allowed?", "User-declared canonical", and the page's screenshot result if shown (blank or not). Then whether "Request indexing" was clicked and the message Google showed ("Indexing requested" or other), word for word.
+
+FINAL REPORT (plain text):
+- One line per address: status before | live test result | requested yes/no | Google's message.
+- Any address skipped and why; any quota message.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P1-D report (18 Dec 2026, 06:44–07:04 IST):* 9 of 10 recrawls requested; each got "Indexing requested — URL was added to a priority crawl queue". No quota message.
+    - **Requested:** /learn (it was a 404 from 30 Nov, and its live test now passes), /companies/0-9, d, f, g, l and o, /etfs/SBIGOLD and /etfs/HDFCGOLD.
+    - **Not requested:** /etfs/NIFTYBEES failed Google's live test with "Server error (5xx)".
+      - Checked at 08:10 IST: it answered 503 after 56 s, then 200 after 28 s, while other ETF pages took about 1 s.
+      - At that time the server had been short of memory for at least 60 minutes and reported "database unreadable; stale data". Recorded on #720.
+      - Request it again once the server is healthy.
+    - **Founder's notes:**
+      - /companies/0-9 and /companies/d showed "URL is unknown to Google" with no referring sitemap. The letter lists are reached by links from /companies, not from the sitemap.
+      - Google showed "Temporary processing error" for the sitemap on /learn's record.
+
+
+### P5-F. Profiles: the same description and links everywhere (YouTube, Crunchbase, LinkedIn, X)
+
+Given on 18 Dec 2026 while the server was short of memory, so it does not open finlitventures.com. It fills gaps only and never deletes anything. LinkedIn's tool count stays as the founder decided.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Today you check that FinLit's own profiles on YouTube, Crunchbase, LinkedIn and X describe it the same way and all link back to the website, and fill only the gaps. Search engines and AI assistants use these profiles to tell FinLit apart from companies with similar names.
+
+RULES (follow all of them):
+1. Read each profile first and list what is missing or different from THE FACTS. Then show me all the changes for that profile at once and save only after my "yes".
+2. Fill only empty fields or fix wrong ones. Never delete posts, videos, people or links, never change a handle or address, and never change LinkedIn's "41+ tools" sentence (I decided to keep it).
+3. Never type or paste passwords, codes or keys. If a login, code or ID check appears, stop and let me do it.
+4. Never invent facts. Use only THE FACTS. If a field needs something not listed, write "ask the founder" in your log and leave it empty.
+5. Do not open finlitventures.com itself today (the server is busy); everything you need is below.
+6. Keep a numbered log. End with the FINAL REPORT.
+
+THE FACTS:
+- Name: FinLit Ventures (the company); FinLit (the product). Website: https://finlitventures.com . Contact: contact@finlitventures.com
+- One line: Indian stock and mutual fund research platform.
+- Description (use as is, or cut at a sentence end to fit a limit): FinLit explains the financial health of 5,800+ listed Indian companies and 1,700+ mutual funds from their filings, in plain English, with a 0 to 100 FinLit Prism score that shows its working. Free to start. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI.
+- Founded: 2026, Jabalpur, Madhya Pradesh, India. Industry words: financial research, investment research, fintech.
+- The other profiles (for "links" fields): LinkedIn https://www.linkedin.com/company/finlitventures/ ; X https://x.com/FinLitVentures ; Instagram https://www.instagram.com/finlit.ventures/ ; YouTube https://www.youtube.com/@FinlitVentures ; Crunchbase https://www.crunchbase.com/organization/finlit-ventures ; Wellfound https://wellfound.com/company/finlit-ventures
+
+1. YOUTUBE (YouTube Studio > Customization > Basic info, for the channel @FinlitVentures; check the active channel first): record the channel name, description, links, contact email and country. Gaps to fill: description (THE FACTS' description), a link "Website" to https://finlitventures.com plus links to LinkedIn and X, contact email contact@finlitventures.com, country India (under Settings > Channel > Basic info). Do not change the channel name or handle.
+2. CRUNCHBASE (https://www.crunchbase.com/organization/finlit-ventures): record what the public page shows: name, short description, website, location, founded date, industries, social links, and any number of funds or companies it states. If anything is missing or wrong, use "Edit" / "Suggest an edit" (whichever Crunchbase offers) to fix only that, with THE FACTS. Record that the edit was submitted; Crunchbase may review it.
+3. LINKEDIN (company page, admin > Edit page): record the website, industry, company size, headquarters, founded year, specialties and the "Visit website" button. Fill only gaps: website https://finlitventures.com, founded 2026, headquarters Jabalpur, Madhya Pradesh, India, specialties "Stock research, Mutual fund research, Financial statements, Stock screener, Investor education". Industry and size: record only; ask me before changing.
+4. X (@FinLitVentures > Edit profile): record the website field and location. Fill only gaps: website https://finlitventures.com , location "Jabalpur, India". Do not change the name or bio.
+
+FINAL REPORT (plain text):
+- For each profile: what it showed before (each field), what you changed (before -> after), "saved" or "suggested, waiting for review", or "no change needed".
+- Anything you left for me ("ask the founder").
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P5-F report (18 Dec 2026).* Personal details are kept out of this file.
+    - **YouTube:** the description, the four links and the contact email were already in place. "Country of residence" was empty and is now India.
+      - The description still says "1,200+ glossary terms" and lacks the SEBI/AMFI line. P5-G fixes both and keeps the rest.
+    - **Crunchbase:** no change needed. It shows the right name, description (5,800+ companies, 1,700+ funds), founding in 2026, Jabalpur, the website and industries.
+      - The X link is already in its edit form, although the public page shows only LinkedIn.
+      - Its founder entry matches the owner's facts of 27 Nov.
+    - **LinkedIn:** the specialty "Investor education" was added. The website is the www form, which redirects, so that's fine.
+      - The custom button reads "Request services"; P5-G changes it to "Visit website".
+    - **X:** no change needed (website, location and bio are right).
+      - The signed-in view shows a birth date line. P5-G checks the signed-out view and keeps both visibility settings at "Only you".
+
+
+### P5-G. Three small profile fixes: X birth date (signed-out check), LinkedIn button, YouTube description
+
+Given on 18 Dec 2026 after P5-F.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform run by FinLit Ventures. Three small profile fixes left from P5-F. I have already said yes to these three changes; show me each one as saved.
+
+RULES (follow all of them):
+1. Change only what this prompt lists. Never delete anything. Do not open finlitventures.com itself.
+2. Never type or paste passwords, codes or keys. If a login, code or ID check appears, stop and let me do it.
+3. Never write a birth date or any other personal detail into your log or report; write only "shown" or "hidden".
+4. Keep a numbered log. End with the FINAL REPORT.
+
+1. X BIRTH DATE (@FinLitVentures): the signed-in view shows the birth date, which may be only because the owner is signed in.
+   a. Open a private (incognito) window, go to https://x.com/FinLitVentures signed out, and record whether a birth date line is shown under the bio ("shown" or "hidden"). If X asks to sign in before showing the profile, record that.
+   b. Back in the signed-in window: Edit profile > Birth date > check the two visibility settings. If either is not "Only you", set both "Month and day" and "Year" to "Only you" and save. Do not change the date itself, and if X warns that the date can only be changed a few times, close that dialog without saving any date.
+   c. Record the two visibility settings as they now read.
+2. LINKEDIN BUTTON (company page, admin > Edit page > Buttons): change the custom button from "Request services" to "Visit website" with the address https://finlitventures.com . Save. Leave the Message button on.
+3. YOUTUBE DESCRIPTION (YouTube Studio > Customization > Profile > Description, channel @FinlitVentures): keep the current text, change only two things:
+   a. Replace "1,200+ glossary terms" with "1,261 glossary terms".
+   b. At the very end, after "Information only, not investment advice.", add: " FinLit Ventures is not registered with SEBI or AMFI."
+   Publish. Copy the last two sentences as saved into your log.
+
+FINAL REPORT (plain text):
+- X: birth date shown or hidden when signed out; the two visibility settings now.
+- LinkedIn: the button now (label and address).
+- YouTube: the two changed sentences as saved.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P5-G report (18 Dec 2026), partly done.* Personal details are kept out of this file.
+    - **LinkedIn: saved.** The custom button reads "Visit website" with https://finlitventures.com, and the Message button is still on. LinkedIn's offer to share the edit as a post was declined.
+    - **YouTube: not published.** With both edits the description is 1,017 characters, over the limit of 1,000, so Publish stayed greyed out.
+      - Decided: cut the sentence " FinLit describes; it does not advise." (38 characters). The SEBI/AMFI line now says the same thing.
+      - Kept: " with formulas and examples" and ", with paid plans for more". P5-H publishes it.
+    - **X: nothing changed.**
+      - The browser assistant can't open a private window, and X blocks its page reader, so the signed-out check wasn't possible.
+      - The visibility settings sit behind the warning "Edit date of birth? This can only be changed a few times…". The prompt's rule made it Cancel there.
+      - Decided: press "Edit" only to reach the two visibility settings, set both to "Only you" and leave the date untouched. If the date fields look different, it cancels.
+      - With both settings at "Only you", the signed-out check is no longer needed. P5-H does this.
+
+
+### P1-E. Search Console: the HTTPS report, sitemap errors, and what Google renders for a soft-404 stock page (read only)
+
+Given on 18 Dec 2026 (about 09:00 IST), in parallel with P5-G. It follows up the founder's notes in P1-C. It also checks the cause of task #758 (soft 404s), as Google's renderer sees it, before the fix.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform. This is a READ-ONLY check in Google Search Console. It looks at three warnings from the last runs. It also shows what Google actually sees when it renders one of the 86 "soft 404" stock pages. We are fixing that page in code now.
+
+RULES (follow all of them):
+1. Read only. Never click "Request indexing", "Validate fix", "Remove", "Submit" or any setting. "Test live URL" is allowed: it only reads.
+2. Never type or paste passwords, codes or keys. If a login or code check appears, stop and let me do it.
+3. Use the Domain property (sc-domain:finlitventures.com). If it is not there, use https://finlitventures.com/ and say so.
+4. Copy messages word for word. Keep a numbered log. End with the FINAL REPORT.
+
+PART A: HTTPS REPORT (a past inspection said "Page is not served over HTTPS" on indexed /learn pages)
+1. Open Experience > HTTPS. Record the HTTPS and non-HTTPS counts, the "last updated" date, and each reason for non-HTTPS URLs with its count.
+2. For each reason, record up to 10 example URLs.
+3. Inspect the first 2 examples with URL Inspection (the indexed version, not live). For each, record: indexed yes/no; the HTTPS section text word for word; "Page fetch"; "User-declared canonical"; "Google-selected canonical"; "Last crawl"; and "Crawled as".
+
+PART B: SITEMAPS (two inspections showed "Temporary processing error" in the Sitemaps field)
+4. Open Indexing > Sitemaps. For every sitemap listed, record: its address, type, submitted date, last read, status, and discovered pages (and discovered videos if shown).
+5. Click into any sitemap whose status is not "Success" and record its error text word for word. Do not resubmit anything.
+
+PART C: WHAT GOOGLE RENDERS FOR A SOFT-404 STOCK PAGE
+6. In URL Inspection, enter https://finlitventures.com/stocks/539149 . First record the indexed result: coverage reason, last crawl, and Google-selected canonical.
+7. Click "Test live URL" and wait. Record: "Page availability", and the "Page fetch" and "Indexing allowed" values.
+8. Click "View tested page":
+   a. SCREENSHOT tab: write out the visible text from the top of the page down to the first chart or table. Include the page heading and any message such as "Preparing this report" or "not one of the companies we keep ready". Say whether company numbers (revenue, profit, price) are shown.
+   b. HTML tab: copy the <title> line, and say whether the text "Preparing" appears in the HTML (use the search box if there is one).
+   c. MORE INFO tab: record "Page resources", counted as loaded and "couldn't be loaded". For every resource that couldn't be loaded, record its address, type and the reason shown, word for word (for example "Blocked by robots.txt" or "Other error"). Also record any JavaScript console messages, word for word (up to 10).
+9. Repeat steps 7 and 8 for https://finlitventures.com/stocks/TCS as the comparison (a page Google indexes fine).
+10. Repeat steps 6 to 8 for https://finlitventures.com/stocks/TALBROAUTO (another soft-404 example). For this one, only the screenshot text, the <title> and the failed resources are needed.
+
+FINAL REPORT (plain text):
+- Part A: the HTTPS counts and date; each reason with its count and examples; the 2 inspections.
+- Part B: one line per sitemap (address, last read, status, discovered); any error text word for word.
+- Part C: for 539149, TCS and TALBROAUTO each: the indexed reason; the live test result; the screenshot text; the <title>; whether "Preparing" is in the HTML; resources loaded vs couldn't be loaded, each failed one with its type and reason; the console messages.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P1-E report (18 Dec 2026, 08:56–09:08 IST), read only; only "Test live URL" was used:*
+    - **HTTPS:** 0 non-HTTPS URLs ("Good job! No issues detected in the last 90 days"), 21 HTTPS examples, last updated 17 Dec. The P1-C note "Page is not served over HTTPS" on /learn pages could not be reproduced; it is closed.
+    - **Sitemaps:** one sitemap, https://finlitventures.com/sitemap.xml: Success, last read 17 Dec, 11,379 pages found.
+      - The "Temporary processing error" appears only in URL Inspection's Sitemaps field. It changed between lookups of the same page (sitemap.xml at 08:57, the error at 09:02), so it is Google's display, not a sitemap fault.
+    - **What Google renders for a soft-404 stock page:**
+      - /stocks/539149 and /stocks/TALBROAUTO render "This report is unavailable right now / Please try again in a moment." with no company numbers. The tab title shows only the code ("539149 research · FinLit"), although the meta description names the company.
+      - In both, the main data call /api/stocks/<code> fails in Google's renderer ("Other error", which usually means a time-out). On /stocks/TCS that call loads and the full report renders; only 16 side calls fail.
+      - No resource is blocked by robots.txt, and the page answers 200.
+      - In a normal browser /stocks/539149 waited 30+ s on "Contacting the data provider…".
+      - This confirms task #758's cause: uncached companies take too long to load, and the app then swaps the page for an error state. The fix keeps the page's server-built content when that call fails or is slow, and puts the company's name in the title.
+    - **Unexpected:** at 08:57–08:58 IST the live tests of /stocks/539149 and /stocks/TCS both returned "Server error (5xx)". They fetched fine from 09:00, during the server's memory-pressure spell (#720).
+  - *P1-E second run (18 Dec 2026, 09:15–09:22 IST), the same prompt, the same findings:*
+    - HTTPS: 0 non-HTTPS URLs. Sitemap: Success, 11,379 pages.
+    - /stocks/539149 again rendered "This report is unavailable right now", with "539149 research · FinLit" as the title; its /api/stocks/539149 and /financials calls failed ("Other error").
+    - /stocks/TALBROAUTO this time rendered the provider-failure card: "We could not build this report right now – The data provider did not answer for this company." Still no figures, and still the bare-code title.
+    - /stocks/TCS loaded in full.
+    - Both waiting states are covered by task #758 (PR #1735): the server's company text shows under the card, and the title names the company.
+    - The live version moved from 0abe85c to 774ec79 during the morning.
+
+
+### P5-H. YouTube description under 1,000 characters, and X birth date visibility
+
+Given on 18 Dec 2026 after P5-G.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com). These are the two decisions left from P5-G. I have said yes to both.
+
+RULES (follow all of them):
+1. Change only what this prompt lists. Never delete anything else. Do not open finlitventures.com itself.
+2. Never type or paste passwords, codes or keys. If a login, password or code check appears, stop and let me do it.
+3. Never write a birth date or any other personal detail into your log or report. For the visibility settings, write only the setting names (for example "Only you", "Public").
+4. Keep a numbered log. End with the FINAL REPORT.
+
+1. YOUTUBE DESCRIPTION (YouTube Studio > Customization > Profile > Description, channel @FinlitVentures). Your two typed edits from P5-G stay: "1,261 glossary terms", and the ending "Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI."
+   a. Make one more cut: delete the sentence " FinLit describes; it does not advise." (with its leading space). The SEBI/AMFI line now says the same thing. Keep " with formulas and examples" and ", with paid plans for more".
+   b. Check the counter reads 1,000 or less (about 979), then Publish.
+   c. If the typed edits were lost, type them again first. Then copy the full description as published into your log.
+2. X BIRTH DATE VISIBILITY (@FinLitVentures, Edit profile > Birth date):
+   a. Click Birth date. On the warning "Edit date of birth? This can only be changed a few times…", click "Edit": it only opens the editor.
+   b. Write down the two visibility settings exactly as they read before you change anything ("Month and day" and "Year").
+   c. If either is not "Only you", set both to "Only you". Do not touch the day, month or year fields.
+   d. If the date fields are blank, reset, or look different from before, or if saving asks for anything about age or the date, click Cancel and stop. Report it to me.
+   e. Otherwise click Save in the Edit profile dialog. Reopen Edit profile > Birth date and record the two settings as they now read (if the warning appears again, Cancel is fine once you have read them).
+   f. The signed-out check is not needed: with both settings at "Only you", only the account owner sees the date.
+
+FINAL REPORT (plain text):
+- YouTube: published yes/no; the character count; the full description as published.
+- X: the two visibility settings before and after; whether the date fields were left untouched; anything that stopped you.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+  - *P5-H report (18 Dec 2026): done.*
+    - **YouTube: published** ("Changes published"), 979 of 1,000 characters.
+      - It now says "1,261 glossary terms with formulas and examples".
+      - It ends "Free to start, with paid plans for more. Information only, not investment advice. FinLit Ventures is not registered with SEBI or AMFI."
+      - The rest is unchanged: 5,800+ companies, 1,700+ funds and ETFs, FinLit Prism, the data sources.
+    - **X: no change needed.** Both birth date settings ("Month and day" and "Year") were already "Only you". The date fields were left untouched and nothing was saved.
+      - The "Born" line on the signed-in profile is the owner-only view, so the P5-B finding is closed.
+    - **LinkedIn** (from P5-G): the button "Visit website" goes to https://finlitventures.com.
+
+
+## P13. Structured data: Google's Rich Results Test and the Schema.org validator on 7 pages (read only)
+
+Given on 18 Dec 2026 (about 09:40 IST), in parallel with P1-E. No sign-in. Each of the 7 pages answered 200 to a single check as Googlebot at 09:35 IST. They carry these types: Organization, WebSite, Corporation, DefinedTerm, InvestmentFund, WebApplication, Article, FAQPage and BreadcrumbList. The live build is 0abe85c, before PR #1708's alternateName change.
+
+```
+You are working in my browser for FinLit (https://finlitventures.com), an Indian stock and mutual fund research platform. This is a READ-ONLY check of the structured data (schema.org JSON-LD) on 7 FinLit pages. It uses two public testing tools, and no sign-in is needed. Search engines and AI answer engines read this data, so we want to know exactly what they accept, what they flag, and what they ignore.
+
+RULES (follow all of them):
+1. Read only. Do not sign in anywhere, do not submit or share anything, and do not change any setting. If a tool offers "Share test" or a sign-in, skip it.
+2. Test each page once in each tool. If a test fails to fetch the page (time-out or server error), wait 2 minutes and retry once, then move on. Record the message word for word.
+3. Copy every error and warning word for word, with the item type it belongs to. Keep a numbered log. End with the FINAL REPORT.
+
+THE PAGES:
+1. https://finlitventures.com/  (home: Organization, WebSite)
+2. https://finlitventures.com/stocks/TCS  (company report: Corporation, WebPage, BreadcrumbList)
+3. https://finlitventures.com/glossary/loan-spread  (glossary term: DefinedTerm, DefinedTermSet, BreadcrumbList)
+4. https://finlitventures.com/funds/119551  (fund page: InvestmentFund, BreadcrumbList)
+5. https://finlitventures.com/sip-calculator  (calculator: WebApplication, Offer, BreadcrumbList)
+6. https://finlitventures.com/blog/what-is-repo-rate  (blog post: Article, FAQPage, BreadcrumbList)
+7. https://finlitventures.com/learn/fno-academy  (course hub: BreadcrumbList)
+
+PART A: GOOGLE RICH RESULTS TEST (https://search.google.com/test/rich-results)
+For each page, choose "URL", paste the address, keep the crawler as "Googlebot smartphone", and click "Test URL". Then record:
+a. The headline result word for word (for example "Page is eligible for rich results" or "Not eligible for rich results").
+b. Each "Detected structured data" item: its name, the number of valid items, and the number of items with warnings or invalid.
+c. For each warning or error, open it and copy the message word for word, with the field name.
+d. Any crawl message ("Crawled successfully on …" or a failure reason).
+
+PART B: SCHEMA MARKUP VALIDATOR (https://validator.schema.org)
+For each page, choose "Fetch URL", paste the address and click "Run test". Then record:
+a. Every detected type (top-level and nested) with its count of errors and warnings.
+b. Each error or warning word for word, with the type and property it belongs to.
+c. On page 1 (home), open the Organization and WebSite items. Copy the values of "name", "alternateName", "url", "logo" and "sameAs" (the list of links) exactly as the validator shows them.
+
+FINAL REPORT (plain text):
+- One block per page:
+  - Google's result and its detected items (valid / warnings / invalid), with each message word for word.
+  - The validator's types with error and warning counts, with each message word for word.
+- The home page's Organization and WebSite values (name, alternateName, url, logo, sameAs).
+- Any page a tool could not fetch, with the message.
+- Anything that looked wrong or unexpected, word for word.
+```
+
+*P13 report (18 Dec 2026, 09:05–09:25 IST), read only: all 7 pages are valid in both tools, with no errors and no warnings.*
+- **Google's Rich Results Test:** every page crawled fine (page 4 on a second run).
+  - Breadcrumbs: valid on pages 2–7.
+  - Organization: valid on the home page.
+  - /sip-calculator: "Software Apps", valid, with one non-critical issue: Missing field "aggregateRating" (optional). We have no real ratings, and none will be made up, so it stays.
+  - The blog post: "Articles", plus "Paywalled Content: 1 valid item detected". That item comes from `isAccessibleForFree: true`, Google's way of reading "free to read", so it is correct.
+- **Items Google lists no result for:** FAQPage, WebSite, Corporation, DefinedTerm and InvestmentFund. Google offers no rich result for these types, and since 2023 FAQ results only for government and health sites. The Schema.org validator reads them all with 0 errors, and search engines and AI answer engines still read them.
+- **Schema.org validator:** 0 errors and 0 warnings on all 7 pages. Pages 3 and 6 timed out on the first try and worked on the second ("The URL timed out…"), during the server's slow spell (#720).
+- **The home page's values:**
+  - name "FinLit", alternateName "FinLit Ventures" (the live build predates PR #1708, which adds "finlitventures");
+  - logo icon-512.png;
+  - foundingDate "2026-12", the owner's fact of 27 Nov 2026 (founded December 2026);
+  - founder: the owner's fact.
+  - sameAs: five profiles, without Wellfound. Task #765, PR #1736 adds it; Tracxn is added once its profile is up.
+
 
 ## P12. Monthly check (first Monday of each month)
 

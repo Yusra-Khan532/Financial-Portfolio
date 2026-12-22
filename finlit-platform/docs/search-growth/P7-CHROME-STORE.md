@@ -2,13 +2,13 @@
 
 **What it does:** puts version 1.6.0 of the FinLit extension (task #677, search stage S9) and its new pictures on the Chrome Web Store item `kbhfebaigibcikomgkommpgfhgkmbkbo`, which on 12 Dec 2026 still showed the retired 28 Nov walking-figure logo (version 1.5.1) to every visitor. Only the founder can do this: the developer dashboard needs his signed-in Google account.
 
-**Run it only when:** S9's pull request is merged and live, that is when https://finlitventures.com/extension/finlit-extension.zip is the new package (about 146 KB; its `manifest.json` says `"version": "1.6.0"`). Before that the zip on the site is still 1.5.1.
+**Run it only when:** S9's pull request is merged and live, that is when https://finlitventures.com/extension/finlit-extension.zip is the new package (about 153 KB; its `manifest.json` says `"version": "1.6.0"`). Before that the zip on the site is still 1.5.1.
 
 **What you need on the computer first** (from the repository, folder `finlit-platform/extension/`, on GitHub: Code > Download ZIP, or the files one by one):
 
 | File | Where it goes in the dashboard | Size |
 |---|---|---|
-| `finlit-extension.zip` (download from https://finlitventures.com/extension/finlit-extension.zip) | Package > Upload new package | about 146 KB |
+| `finlit-extension.zip` (download from https://finlitventures.com/extension/finlit-extension.zip) | Package > Upload new package | about 153 KB |
 | `icons/icon128.png` | Store listing > Store icon | 128 x 128 |
 | `store/screenshots/1-select.png` | Store listing > Screenshots (1st) | 1280 x 800 |
 | `store/screenshots/2-company-card.png` | Screenshots (2nd) | 1280 x 800 |
@@ -17,7 +17,7 @@
 | `store/promo-tile-440x280.png` | Small promo tile | 440 x 280 |
 | `store/marquee-1400x560.png` | Marquee promo tile | 1400 x 560 |
 
-The pictures were taken from the real extension in Chromium on a plain sample article, signed out, so no member's data is in them (`store/make-store-pictures.mjs` makes them again). The logo in them is the 6 Dec 2026 pack's, as given.
+The pictures were taken from the real extension in Chromium on a plain sample article, signed out, so no member's data is in them (`store/make-store-pictures.mjs` makes them again). The logo in them is the site's logo of 21 Dec 2026 (task #900), as given.
 
 ---
 

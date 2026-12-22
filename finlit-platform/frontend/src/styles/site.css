@@ -215,6 +215,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { filter: drop-shadow(0 0 2p
 .skeleton { background: linear-gradient(90deg, var(--s2) 0, var(--s3) 40%, var(--s2) 80%); background-size: 200% 100%; animation: none; border-radius: var(--r-ctl); }
 @keyframes sk { to { background-position: -200% 0; } }
 .state { text-align: center; padding: 80px 20px; } .state h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); margin: 0 0 8px; } .state p { color: var(--muted); }
+.state.server-note { padding: 24px 20px 0; }   /* task #758: the short line above the server's text for a report that could not load */
 .legal { max-width: 760px; margin: 0 auto; line-height: 1.75; } .legal h2 { font: var(--ui-fw-medium) var(--ui-fs-h2)/var(--lh-24) var(--font-serif); margin: 2em 0 .4em; } .legal p, .legal li { color: var(--muted); }
 .admin-t { width: 100%; border-collapse: collapse; } .admin-t td, .admin-t th { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: var(--fs-14); }
 @media print { .tape, .ai-fab, .ai, footer { display: none !important; } }

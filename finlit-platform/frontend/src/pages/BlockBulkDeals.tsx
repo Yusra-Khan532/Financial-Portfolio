@@ -11,6 +11,7 @@ import { useDocTitle } from "../lib/title";
 import { DealsDesk } from "../newsFilings/DealsDesk";
 import { DealsSnap } from "../newsFilings/DealsSnap";
 import "../newsFilings/news-filings.css";
+import "../styles/news660ab.css";   // task #752: the deals pack's action-green buttons (task #660 AB), loaded before by the old News & filings page
 import "../styles/block-bulk-deals751.css";
 
 export const DEALS_DISCLAIMER = "Deals as NSE published them. Information only, not investment advice.";

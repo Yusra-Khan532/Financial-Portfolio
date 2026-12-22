@@ -1,8 +1,9 @@
 // Ask FinLit AI's written answers (backend finlit/ask, docs/ASK-AI.md): a question the listed answers do not cover is sent to POST /api/ask, which reads
 // FinLit's own data as the signed-in member and streams the answer back as Server-Sent Events. Each plan has a monthly allowance (Basic 5, Silver 50,
 // Gold 100); GET /api/ask/quota says what is left. Everything here is the transport and the event parsing; the panel decides what to show.
-import { useQuery } from "@tanstack/react-query";
-import { API_BASE, apiGet, apiUrl, csrfToken, errorBody, type ApiError } from "./api";
+import { useContext } from "react";
+import { QueryClient, QueryClientContext, useQuery } from "@tanstack/react-query";
+import { API_BASE, apiGet, apiSend, apiUrl, csrfToken, errorBody, type ApiError } from "./api";
 import { viewAsHeader } from "./adminView";
 import { useAuth } from "./auth";
 
@@ -22,8 +23,16 @@ export type AskEvent =
       /** task #613: the answering level it was written at (brief, standard, deep) */ level?: string;
       /** task #621 (pack 07): an advice question answered with the fixed reply, before the model; not counted in the member's answers */
       refusal?: boolean; note?: string; fixed?: string; counted?: boolean;
-      /** Global Desk Part 20 (task #649): "AI-assisted · not reviewed" on an answer that read the Global Desk */ label?: string }
-  | { type: "error"; code: string; text: string };
+      /** Global Desk Part 20 (task #649): "AI-assisted · not reviewed" on an answer that read the Global Desk */ label?: string;
+      /** task #771 (never a dead end): the rung that answered when the first engine did not ("standin", "retry", "data", "have"), why, the plans
+       *  note on a Free member's answer from FinLit's data, and whether the facts were added under a withdrawn answer */
+      fallback?: string; reason?: string; upgrade?: boolean; facts?: boolean }
+  | { type: "error"; code: string; text: string }
+  /** task #779 (D17): charts drawn from the figures the answer's own tools returned (lib/askCharts.ts safeCharts) */
+  | { type: "charts"; charts?: unknown }
+  /** task #775 (D16): an action the member confirms with a button (lib/askActions.ts safeAction), and a clarifying question (safeClarify) */
+  | ({ type: "action" } & Record<string, unknown>)
+  | ({ type: "clarify" } & Record<string, unknown>);
 
 /** A FinLit page an answer read (task #218): shown under the answer as "Read on FinLit" links. */
 export type AskPage = { to: string; label: string };
@@ -155,6 +164,17 @@ export const DEPTHS: { id: AnswerDepth; label: string; hint: string }[] = [
  *  Only a plain site path of at most 200 characters is sent. Pure: tested. */
 export const pageOf = (p?: string): string | undefined => (p && p.length <= 200 && /^\/[A-Za-z0-9/_&.%-]*$/.test(p) ? p : undefined);
 export const isDepth = (v: unknown): v is AnswerDepth => v === "auto" || v === "brief" || v === "standard" || v === "deep";
+/** Task #771 (FinLit AI B7, never a dead end): every error the panel shows can be asked again, except a plan the member does not have (that one
+ *  links the plans). Pure: tested. */
+export const canRetry = (code?: string): boolean => code !== "plan_required";
+/** Task #771: a "done" that brought no words is never a blank bubble. */
+export const EMPTY_ANSWER = "FinLit AI could not write this answer just now. Ask again, or ask about one company, one figure or one period.";
+/** Task #771: the line under an answer from FinLit's own data, without a model (ask/ladder.py rungs 3 and 4). Pure: tested. */
+export const fallbackLabel = (f: unknown): string | undefined =>
+  f === "data" ? "From FinLit's data · no written answer"
+    : f === "have" ? "What FinLit has on this · no written answer"
+    : f === "own" ? "Written by FinLit's own model from FinLit's data · every figure checked"   // task #814 part 2 (F6), served only after its gate
+    : undefined;
 /** The codes of the error events the browser makes itself (task #349): the stream ended with no "done" or "error", or the answer took too long. */
 export const INTERRUPTED = "interrupted", TIMED_OUT = "timeout";
 
@@ -172,7 +192,7 @@ export const safeFigures = (x: unknown): string | undefined => {
  *  reason when `signal` stops it (the Stop button). Task #349: the answer always ends with "done" or "error": a stream that ends without either is
  *  reported as an error event with code INTERRUPTED, and an answer still running after `timeoutMs` is stopped and reported with code TIMED_OUT. */
 export async function askAi(question: string, history: AskTurn[], symbol: string | null, on: (e: AskEvent) => void, signal?: AbortSignal,
-  timeoutMs = ASK_TIMEOUT_MS, opts: { fresh?: boolean; depth?: AnswerDepth; writingMs?: number; page?: string } = {}): Promise<void> {
+  timeoutMs = ASK_TIMEOUT_MS, opts: { fresh?: boolean; depth?: AnswerDepth; writingMs?: number; page?: string; clarified?: boolean } = {}): Promise<void> {
   const ctl = new AbortController();
   const stop = () => ctl.abort(signal?.reason);
   if (signal?.aborted) stop(); else signal?.addEventListener("abort", stop, { once: true });
@@ -190,7 +210,8 @@ export async function askAi(question: string, history: AskTurn[], symbol: string
   try {
     // task #349 PR 3: `fresh` asks for the full answer, without "since you last asked"; task #613: `depth`, the answer level the member chose
     await send({ question, history: history.slice(-6).map(trimTurn), ...(symbol ? { symbol } : {}), ...(opts.fresh ? { fresh: true } : {}),
-      ...(opts.depth && opts.depth !== "auto" ? { depth: opts.depth } : {}), ...(pageOf(opts.page) ? { page: pageOf(opts.page) } : {}) }, seen, ctl.signal);
+      ...(opts.depth && opts.depth !== "auto" ? { depth: opts.depth } : {}), ...(pageOf(opts.page) ? { page: pageOf(opts.page) } : {}),
+      ...(opts.clarified ? { clarified: true } : {}) }, seen, ctl.signal);
   } catch (err) {
     if (!late || signal?.aborted) throw err;              // a refusal, a network failure, or the member's Stop
   } finally {
@@ -239,4 +260,30 @@ async function send(body: Record<string, unknown>, on: (e: AskEvent) => void, si
   if (signal?.aborted) throw signal.reason ?? new DOMException("Aborted", "AbortError");
   const { events } = parseSse(buf + "\n\n");
   events.forEach(on);
+}
+
+
+/** Task #827 (FinLit AI E1): an answer card for a visitor or a Free member (POST /api/ask/card; backend finlit/ask/opencards.py), behind the
+ *  Console switch `ai_cards_open`. `card` is null when FinLit's documents and data do not answer the question outright, or the day's or month's
+ *  cards are used (`code` says which); `note` and `pages` then say what is open instead. Never a model: written answers stay on the paid plans. */
+export type OpenCard = { kind: string; text: string; pages: AskPage[]; label: string; disclaimer: string };
+export type OpenCardAnswer = { card: OpenCard | null; used: number; limit: number; left: number | null; per: "day" | "month" | "none";
+  resets?: string; note?: string; pages?: AskPage[]; code?: "no_card" | "limit_used" };
+/** Whether the panel offers answer cards to this visitor or Free member (GET /api/ask/card/open: the Console switch `ai_cards_open`). Off until
+ *  the answer comes, and off if it fails: the panel is then exactly as before. */
+let cardsAlone: QueryClient | null = null;      // drawn outside the app's QueryClientProvider (a test of the panel alone): a private client
+export function useCardsOpen(enabled: boolean): boolean {
+  const qc = useContext(QueryClientContext);
+  const q = useQuery({ queryKey: ["ask-cards-open"], queryFn: () => apiGet<{ open: boolean }>("/api/ask/card/open"), staleTime: 60_000, retry: 1, enabled },
+    qc ?? (cardsAlone ??= new QueryClient()));
+  return q.data?.open === true;
+}
+export async function askCard(question: string, symbol: string | null): Promise<OpenCardAnswer> {
+  return apiSend<OpenCardAnswer>("POST", "/api/ask/card", { question, ...(symbol ? { symbol } : {}) }, { timeoutMs: 20_000 });
+}
+
+/** The line under a card or a "no card" reply: how many of the day's or month's cards are left. Pure: tested. */
+export function cardsLeftLine(a: Pick<OpenCardAnswer, "left" | "limit" | "per">): string {
+  if (a.per === "none" || a.left === null || a.left === undefined) return "";
+  return `${a.left} of ${a.limit} answer cards left ${a.per === "day" ? "today" : "this month"}.`;
 }

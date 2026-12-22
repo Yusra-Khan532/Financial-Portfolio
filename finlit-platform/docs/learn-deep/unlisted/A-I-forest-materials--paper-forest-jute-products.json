@@ -1,0 +1,757 @@
+{
+ "doc_id": "A-I-forest-materials--paper-forest-jute-products",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "khanna",
+   "name": "Khanna Paper Mills Limited",
+   "cin": null,
+   "basic_industry": "Paper & Paper Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Makes writing and printing paper, newsprint and duplex-triplex board from recycled wastepaper at four units in Amritsar, Punjab.",
+   "aliases": [
+    "Khanna Paper Mills",
+    "KPML"
+   ],
+   "site": null
+  },
+  {
+   "key": "silverton",
+   "name": "Garg Duplex and Paper Mills Private Limited (Silverton group)",
+   "cin": null,
+   "basic_industry": "Paper & Paper Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Silverton group (Jain family)",
+   "what": "Part of the Silverton group of Muzaffarnagar and Roorkee, which makes kraft paper, writing and printing paper and cup stock for packaging.",
+   "aliases": [
+    "Silverton group",
+    "Garg Duplex and Paper Mills"
+   ],
+   "site": null
+  },
+  {
+   "key": "naini",
+   "name": "Naini Papers Limited",
+   "cin": null,
+   "basic_industry": "Paper & Paper Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Makes writing and printing paper in Kashipur, Uttarakhand, and is setting up a specialty paper unit.",
+   "aliases": [
+    "Naini Papers"
+   ],
+   "site": null
+  },
+  {
+   "key": "sripathi",
+   "name": "Sripathi Paper and Boards Private Limited",
+   "cin": null,
+   "basic_industry": "Paper & Paper Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Srinidhi Alternative Investment Fund (76%)",
+   "what": "Makes duplex board, kraft paper, writing and printing paper and newsprint from wastepaper at five plants in Sivakasi and Sathyamangalam, Tamil Nadu.",
+   "aliases": [
+    "Sripathi Paper and Boards",
+    "Sripathi Paper",
+    "SPBPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "ganges",
+   "name": "Ganges Jute Private Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Hooghly, West Bengal maker and trader of jute and polypropylene bags, about half of whose jute products are exported.",
+   "aliases": [
+    "Ganges Jute"
+   ],
+   "site": null
+  },
+  {
+   "key": "bowreah",
+   "name": "Bowreah Jute Mills Private Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Gupta family",
+   "what": "Runs the Bowreah jute mill in Howrah, West Bengal, making hessian and sacking cloth and bags and jute yarn.",
+   "aliases": [
+    "Bowreah Jute Mills",
+    "Bowreah Jute Mill",
+    "BJMPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "reliance",
+   "name": "Reliance Jute Mills International Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "Makes and sells jute products, including yarn, ropes, twines and hessian, at its mill in Bhatpara, West Bengal.",
+   "aliases": [
+    "Reliance Jute Mills",
+    "RJMIL"
+   ],
+   "site": null
+  },
+  {
+   "key": "naihati",
+   "name": "The Naihati Jute Mills Co Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Bhagat family",
+   "what": "Makes hessian, sacking and jute yarn at its mill in Naihati, West Bengal, selling most of its sacks to the government.",
+   "aliases": [
+    "Naihati Jute Mills",
+    "Naihati"
+   ],
+   "site": null
+  },
+  {
+   "key": "bally",
+   "name": "Bally Jute Company Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Kankaria group",
+   "what": "A Kankaria group mill in Bally, Howrah, that makes jute sacks.",
+   "aliases": [
+    "Bally Jute Company",
+    "Bally Jute",
+    "BJCL",
+    "Kankaria group"
+   ],
+   "site": null
+  },
+  {
+   "key": "ambica",
+   "name": "Ambica Jute Mills Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Kankaria group",
+   "what": "A Kankaria group mill in Belur, Howrah, that makes jute sacks.",
+   "aliases": [
+    "Ambica Jute Mills",
+    "AJML"
+   ],
+   "site": null
+  },
+  {
+   "key": "kelvin",
+   "name": "Kelvin Jute Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": "Kankaria group",
+   "what": "A Kankaria group mill in Titagarh, West Bengal, that makes jute products.",
+   "aliases": [
+    "Kelvin Jute",
+    "KJL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "khanna",
+   "measure": "revenue",
+   "label": "Operating income",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1915,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/KhannaPaperMillsLimited_April%2026_%202025_RR_367451.html",
+   "page": null,
+   "quote": "Operating income has decline to Rs 1915 crore in fiscal 2025 owing to decline in volume and realization."
+  },
+  {
+   "company": "khanna",
+   "measure": "revenue",
+   "label": "Operating income",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 2180,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/KhannaPaperMillsLimited_April%2026_%202025_RR_367451.html",
+   "page": null,
+   "quote": "operating income was around Rs 2180 crore in fiscal 2024."
+  },
+  {
+   "company": "khanna",
+   "measure": "net_profit",
+   "label": "Reported profit after tax",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 115,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/KhannaPaperMillsLimited_April%2026_%202025_RR_367451.html",
+   "page": null,
+   "quote": "Reported profit after tax (PAT) Rs crore 115 102"
+  },
+  {
+   "company": "silverton",
+   "measure": "revenue",
+   "label": "Revenue of the Silverton group (combined)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1350,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GargDuplexandPaperMillsPrivateLimited_June%2026_%202025_RR_368661.html",
+   "page": null,
+   "quote": "The revenue of the group increased to Rs 1,350 crore in fiscal 2025 along with operating margin improving to 13.4% from 11.9% in fiscal 2024"
+  },
+  {
+   "company": "naini",
+   "measure": "revenue",
+   "label": "Operating income",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 1077.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/NainiPapersLimited_April%2001_%202024_RR_340973.html",
+   "page": null,
+   "quote": "Operating income Rs crore 1077.8 638.3"
+  },
+  {
+   "company": "naini",
+   "measure": "net_profit",
+   "label": "Reported profit after tax",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 248.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/NainiPapersLimited_April%2001_%202024_RR_340973.html",
+   "page": null,
+   "quote": "Reported profit after tax Rs crore 248.2 37.4"
+  },
+  {
+   "company": "sripathi",
+   "measure": "revenue",
+   "label": "Operating income (standalone, audited)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 590.7,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142508",
+   "page": 3,
+   "quote": "Operating income (OI) 576.2 590.7"
+  },
+  {
+   "company": "sripathi",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone, audited)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -23.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142508",
+   "page": 3,
+   "quote": "PAT 1.3 -23.3"
+  },
+  {
+   "company": "sripathi",
+   "measure": "capacity",
+   "label": "Total production capacity",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 276500,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142508",
+   "page": 2,
+   "quote": "with a total production capacity of 2,76,500 MT"
+  },
+  {
+   "company": "sripathi",
+   "measure": "duplex_share_of_sales",
+   "label": "Duplex board's share of total sales",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 69,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142508",
+   "page": 2,
+   "quote": "around 69% of the total sales were derived from duplex board in FY2025"
+  },
+  {
+   "company": "ganges",
+   "measure": "revenue",
+   "label": "Operating income",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 919.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GangesJutePrivateLimited_December%2002_%202024_RR_357046.html",
+   "page": null,
+   "quote": "Operating income Rs crore 919.90 1027.90"
+  },
+  {
+   "company": "ganges",
+   "measure": "net_profit",
+   "label": "Reported profit after tax",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 40.88,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GangesJutePrivateLimited_December%2002_%202024_RR_357046.html",
+   "page": null,
+   "quote": "Reported profit after tax Rs crore 40.88 41.56"
+  },
+  {
+   "company": "bowreah",
+   "measure": "revenue",
+   "label": "Total operating income (standalone, audited)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 608.33,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412141259_Bowreah_Jute_Mills_Private_Limited.pdf",
+   "page": null,
+   "quote": "Total operating income 700.43 608.33 243.20"
+  },
+  {
+   "company": "bowreah",
+   "measure": "net_profit",
+   "label": "Profit after tax (standalone, audited)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 22.65,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412141259_Bowreah_Jute_Mills_Private_Limited.pdf",
+   "page": null,
+   "quote": "PAT 23.27 22.65 14.16"
+  },
+  {
+   "company": "bowreah",
+   "measure": "capacity",
+   "label": "Installed capacity",
+   "period": "FY25",
+   "period_end": "2024-12-17",
+   "value": 77926,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202412141259_Bowreah_Jute_Mills_Private_Limited.pdf",
+   "page": null,
+   "quote": "with present aggregate installed capacity of 77,926 MTPA"
+  },
+  {
+   "company": "bowreah",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 5.03,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 1,
+   "quote": "BOWREAH JUTE MILL 28000 23455 23455 5.03%"
+  },
+  {
+   "company": "reliance",
+   "measure": "revenue",
+   "label": "Revenue of the group",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 440,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceJuteMillsInternationalLimited_October%2030_%202025_RR_381053.html",
+   "page": null,
+   "quote": "This has enabled the group to achieve over Rs 440 crore of revenue in fiscal 2025"
+  },
+  {
+   "company": "reliance",
+   "measure": "capacity",
+   "label": "Installed capacity",
+   "period": "FY26",
+   "period_end": "2025-10-30",
+   "value": 60000,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/RelianceJuteMillsInternationalLimited_October%2030_%202025_RR_381053.html",
+   "page": null,
+   "quote": "having an installed capacity of 60,000 MTPA"
+  },
+  {
+   "company": "reliance",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 3.52,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 4,
+   "quote": "RELIANCE JUTE MILLS 18600 16448 16448 3.52%"
+  },
+  {
+   "company": "naihati",
+   "measure": "revenue",
+   "label": "Operating income (provisional)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 217.54,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TheNaihatiJuteMillsCoLimited_June%2017_%202025_RR_363072.html",
+   "page": null,
+   "quote": "Operating income Rs crore 217.54"
+  },
+  {
+   "company": "naihati",
+   "measure": "net_profit",
+   "label": "Reported profit after tax (provisional)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 2.28,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TheNaihatiJuteMillsCoLimited_June%2017_%202025_RR_363072.html",
+   "page": null,
+   "quote": "Reported profit after tax Rs crore 2.28 2.82"
+  },
+  {
+   "company": "naihati",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 2.46,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 4,
+   "quote": "THE NAIHATI JUTE MILLS 12000 11480 11480 2.46%"
+  },
+  {
+   "company": "bally",
+   "measure": "revenue",
+   "label": "Consolidated revenue of the Kankaria group (Bally Jute, Ambica Jute, Kelvin Jute, Bally Fabs, and listed Ludlow Jute from its second half)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 1090,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BallyJuteCompanyLimited_January%2008_%202026_RR_386192.html",
+   "page": null,
+   "quote": "Consolidated revenue was over Rs 1,090 crore in fiscal 2025 (consolidating second half performance of LJSL)"
+  },
+  {
+   "company": "bally",
+   "measure": "capacity",
+   "label": "Installed capacity",
+   "period": "FY26",
+   "period_end": "2026-01-08",
+   "value": 46914,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BallyJuteCompanyLimited_January%2008_%202026_RR_386192.html",
+   "page": null,
+   "quote": "facility of 46,914 MTPA capacity is located in Bally, Howrah"
+  },
+  {
+   "company": "bally",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 3.02,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 1,
+   "quote": "BALLY JUTE COMPANY 14300 14102 14102 3.02%"
+  },
+  {
+   "company": "ambica",
+   "measure": "capacity",
+   "label": "Installed capacity",
+   "period": "FY26",
+   "period_end": "2026-01-08",
+   "value": 46000,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BallyJuteCompanyLimited_January%2008_%202026_RR_386192.html",
+   "page": null,
+   "quote": "facility of 46,000 metric tonne per annum (MTPA) capacity is located in Belur, Howrah"
+  },
+  {
+   "company": "ambica",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 3.11,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 1,
+   "quote": "AMBICA JUTE MILLS LIMITED 20000 14531 14531 3.11%"
+  },
+  {
+   "company": "kelvin",
+   "measure": "capacity",
+   "label": "Installed capacity",
+   "period": "FY26",
+   "period_end": "2026-01-08",
+   "value": 25000,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BallyJuteCompanyLimited_January%2008_%202026_RR_386192.html",
+   "page": null,
+   "quote": "its facility of 25,000 MTPA capacity is located in Titagarh"
+  },
+  {
+   "company": "kelvin",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 2.28,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 3,
+   "quote": "KELVIN JUTE LIMITED 13000 10654 10654 2.28%"
+  },
+  {
+   "company": "ganges",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 0.91,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "GANGES JUTE PRIVATE 7000 4251 4251 0.91%"
+  },
+  {
+   "company": "naihati",
+   "measure": "govt_sack_share_of_revenue",
+   "label": "Share of revenue from jute sacks sold to the Directorate General of Supplies and Disposals (lower end of the 80-90% range)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 80,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TheNaihatiJuteMillsCoLimited_June%2017_%202025_RR_363072.html",
+   "page": null,
+   "quote": "Sale of jute sacks to the Directorate General of Supplies and Disposals constitutes 80-90% of the revenue"
+  },
+  {
+   "company": "sripathi",
+   "measure": "domestic_share_of_revenue",
+   "label": "Share of revenue from the domestic market",
+   "period": "FY26",
+   "period_end": "2026-04-21",
+   "value": 85,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142508",
+   "page": 2,
+   "quote": "Over 85% of its revenues are derived from the domestic market"
+  },
+  {
+   "company": "sripathi",
+   "measure": "imported_share_of_raw_material",
+   "label": "Share of raw material imported (lower end of the 50-55% range)",
+   "period": "FY26",
+   "period_end": "2026-04-21",
+   "value": 50,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142508",
+   "page": 2,
+   "quote": "it imports 50-55% of the raw material requirement"
+  },
+  {
+   "company": "sripathi",
+   "measure": "top5_customers_share",
+   "label": "Top five customers' share of sales",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 62,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/142508",
+   "page": 2,
+   "quote": "top five customers generating around 62% of its total sales in FY2025"
+  },
+  {
+   "company": "ganges",
+   "measure": "jute_share_of_revenue",
+   "label": "Jute and jute products' share of revenue",
+   "period": "FY25",
+   "period_end": "2024-12-02",
+   "value": 80,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GangesJutePrivateLimited_December%2002_%202024_RR_357046.html",
+   "page": null,
+   "quote": "Jute and jute products contribute around 80% to the revenue"
+  },
+  {
+   "company": "ganges",
+   "measure": "export_share_of_jute_output",
+   "label": "Share of its jute products that are exported",
+   "period": "FY25",
+   "period_end": "2024-12-02",
+   "value": 50,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/GangesJutePrivateLimited_December%2002_%202024_RR_357046.html",
+   "page": null,
+   "quote": "Around 50% of the jute products manufactured are exported"
+  },
+  {
+   "company": "khanna",
+   "measure": "dealers",
+   "label": "Dealers in its distribution network",
+   "period": "FY25",
+   "period_end": "2025-04-26",
+   "value": 150,
+   "unit": "dealers",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/KhannaPaperMillsLimited_April%2026_%202025_RR_367451.html",
+   "page": null,
+   "quote": "a distribution network of over 150 dealers across India"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "pcso_mills",
+   "label": "Jute mills in the Jute Commissioner's PCSO allocation list",
+   "period": "May 2026",
+   "value": 71,
+   "unit": "mills",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 5,
+   "quote": "71 Yucon Exports Private Limited 2480 2484 2480 0.53%"
+  },
+  {
+   "measure": "pcso_commitment",
+   "label": "Total commitment capacity of the mills in the PCSO list",
+   "period": "May 2026",
+   "value": 510698,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 5,
+   "quote": "Total Commitment 510698"
+  },
+  {
+   "measure": "pcso_installed",
+   "label": "Total installed capacity of the mills in the PCSO list",
+   "period": "May 2026",
+   "value": 487951,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 5,
+   "quote": "Total Installed 487951"
+  },
+  {
+   "measure": "pcso_largest_share",
+   "label": "Largest single mill's share of the PCSO allocation (Hukumchand Jute Mills)",
+   "period": "May 2026",
+   "value": 6.61,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 3,
+   "quote": "HUKUMCHAND JUTE MILLS 31000 30862 30862 6.61%"
+  },
+  {
+   "measure": "gst_paper_new",
+   "label": "GST on uncoated writing and printing paper, kraft paper and coated paperboard (headings 4802, 4804, 4810), from 22 Sep 2025",
+   "period": "22 Sep 2025",
+   "value": 18,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 18%)"
+  },
+  {
+   "measure": "gst_paper_old",
+   "label": "GST on those papers before 22 Sep 2025",
+   "period": "22 Sep 2025",
+   "value": 12,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 18%)"
+  },
+  {
+   "measure": "gst_pulp_cartons",
+   "label": "GST on wood pulp, cartons and boxes of paper and paper sacks, from 22 Sep 2025",
+   "period": "22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 5%)"
+  },
+  {
+   "measure": "gst_jute_bags",
+   "label": "GST on hand bags and shopping bags of jute (4202 22 30), from 22 Sep 2025",
+   "period": "22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(12% to 5%)"
+  }
+ ]
+}

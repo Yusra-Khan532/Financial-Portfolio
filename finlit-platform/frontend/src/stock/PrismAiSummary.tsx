@@ -160,6 +160,10 @@ export async function runSummary(symbol: string, set: (s: State) => void, outer:
       else if (e.type === "error") fail(`${e.text || "FinLit AI could not finish this summary."} It was not counted.`);
       else if (e.type === "done") {
         if (!text.trim()) fail("FinLit AI sent back no text, so this was not counted.");
+        // task #771 (never a dead end): no model could write it; the server answered from FinLit's data. Here that is the card's own summary
+        // below (never "Written by FinLit AI"), with why; "Summarise again" asks once more
+        else if (e.fallback === "data" || e.fallback === "have") fail(e.reason === "allowance_used" ? text.split("\n\n")[0].trim()
+          : "FinLit AI could not write this summary just now, so it was not counted. The card's own summary is below.");
         else { finished = true; set({ kind: "done", text, at: new Date(), cached }); }
       }
     }, ctl.signal);

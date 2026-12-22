@@ -82,8 +82,8 @@ def _png_size(path):
     return int.from_bytes(b[16:20], "big"), int.from_bytes(b[20:24], "big")
 
 
-def test_the_extension_shows_the_6_dec_pack_logo_and_never_the_retired_one():
-    """Task #677: icons and the in-page logo from the 6 Dec 2026 pack, as given (byte for byte where the pack has the file); the 28 Nov pictures are gone."""
+def test_the_extension_shows_the_site_logo_and_never_the_retired_one():
+    """Task #677: icons and the in-page logo from frontend/public/brand (since task #900, 21 Dec 2026), as given (byte for byte where the site has the file); the 28 Nov pictures are gone."""
     assert (EXT / "icons" / "icon32.png").read_bytes() == (BRAND / "favicon-32.png").read_bytes()
     for v in ("light", "dark"):
         assert (EXT / "icons" / f"finlit-lockup-{v}.svg").read_bytes() == (BRAND / f"finlit-lockup-{v}.svg").read_bytes()

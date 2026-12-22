@@ -201,18 +201,41 @@ async def test_the_watchlist_and_alert_tags_are_right(app):
                     prefs={"sectorAlerts": ["state:sectors:oil-gas-consumable-fuels", "box:sectors:information-technology"]})
     await alert(app, uid, value=3000)
     await alert(app, uid, value=2000, status="paused")                       # a paused alert is not said
-    async with app.state.store.pool.acquire() as c:
-        await c.execute("""INSERT INTO company_classification (symbol, isin, macro_sector, sector, industry, basic_industry, rule_version)
-                           VALUES ('RELIANCE', $1, 'Energy', 'Oil Gas & Consumable Fuels', 'Petroleum Products', 'Refineries & Marketing', 1)
-                           ON CONFLICT (symbol) DO UPDATE SET sector = EXCLUDED.sector, macro_sector = EXCLUDED.macro_sector""", RIL_ISIN)
-    f = (await rel_of(app, uid))["RELIANCE"]
-    assert f["watchlists"] == ["Energy"] and len(f["alerts"]) == 1 and f["sectorAlerts"] == [{"kind": "state", "view": "sectors", "name": "Oil Gas & Consumable Fuels"}]
-    assert mine.lines(f) == ["Watchlist 'Energy'. Alert: price above ₹3,000, active, not fired yet. Sector Pulse alert on Oil Gas & Consumable Fuels "
-                             "(when its state changes)."]
-    tags = mine.tags({"RELIANCE": f})
-    assert [t["kind"] for t in tags] == ["watch", "alert"] and tags[0] == {"kind": "watch", "text": "On your watchlist", "tip": "Energy"}
-    assert tags[1]["text"] == "Alert set" and tags[1]["tip"].startswith("price above ₹3,000, active, not fired yet")
-    assert "RELIANCE" not in await rel_of(app, uid, ["INFY"]) and (await rel_of(app, uid, ["TCS"]))["TCS"] == {"watchlists": ["IT"]}
+    # Task #891: company_classification is not among the tables test_integration's store drops, so a row another test left (TCS in Information
+    # Technology) reached this test. Both companies' NSE groups are set here and put back as they were afterwards, whatever the database holds.
+    pool = app.state.store.pool
+    async with pool.acquire() as c:
+        before = {r["symbol"]: dict(r) for r in await c.fetch("SELECT * FROM company_classification WHERE symbol IN ('RELIANCE', 'TCS')")}
+    try:
+        async with pool.acquire() as c:
+            await c.executemany("""INSERT INTO company_classification (symbol, isin, macro_sector, sector, industry, basic_industry, rule_version)
+                                   VALUES ($1, $2, $3, $4, $5, $6, 1)
+                                   ON CONFLICT (symbol) DO UPDATE SET isin = EXCLUDED.isin, macro_sector = EXCLUDED.macro_sector, sector = EXCLUDED.sector,
+                                       industry = EXCLUDED.industry, basic_industry = EXCLUDED.basic_industry""",
+                                [("RELIANCE", RIL_ISIN, "Energy", "Oil Gas & Consumable Fuels", "Petroleum Products", "Refineries & Marketing"),
+                                 ("TCS", "INE467B01029", "Information Technology", "Information Technology", "IT - Software", "Computers - Software & Consulting")])
+        f = (await rel_of(app, uid))["RELIANCE"]
+        assert f["watchlists"] == ["Energy"] and len(f["alerts"]) == 1 and f["sectorAlerts"] == [{"kind": "state", "view": "sectors", "name": "Oil Gas & Consumable Fuels"}]
+        assert mine.lines(f) == ["Watchlist 'Energy'. Alert: price above ₹3,000, active, not fired yet. Sector Pulse alert on Oil Gas & Consumable Fuels "
+                                 "(when its state changes)."]
+        tags = mine.tags({"RELIANCE": f})
+        assert [t["kind"] for t in tags] == ["watch", "alert"] and tags[0] == {"kind": "watch", "text": "On your watchlist", "tip": "Energy"}
+        assert tags[1]["text"] == "Alert set" and tags[1]["tip"].startswith("price above ₹3,000, active, not fired yet")
+        assert "RELIANCE" not in await rel_of(app, uid, ["INFY"])
+        # TCS is in Information Technology here, so the member's Sector Pulse alert on that sector (the box view) is its alert, besides the watchlist
+        assert (await rel_of(app, uid, ["TCS"]))["TCS"] == {"watchlists": ["IT"], "sectorAlerts": [{"kind": "box", "view": "sectors", "name": "Information Technology"}]}
+        # and with no NSE group for TCS, only the watchlist (its sector alert has no group to match); read past the short relation cache
+        async with pool.acquire() as c:
+            await c.execute("DELETE FROM company_classification WHERE symbol = 'TCS'")
+            await c.execute("UPDATE companies SET sector = NULL, industry = NULL WHERE symbol = 'TCS'")   # rebuilt for every test by the store fixture
+        assert (await mine.relation(pool, uid, ["TCS"]))["TCS"] == {"watchlists": ["IT"]}
+    finally:
+        async with pool.acquire() as c:
+            await c.execute("DELETE FROM company_classification WHERE symbol IN ('RELIANCE', 'TCS')")
+            for r in before.values():
+                cols = list(r)
+                await c.execute(f"INSERT INTO company_classification ({', '.join(cols)}) VALUES ({', '.join(f'${i + 1}' for i in range(len(cols)))})",  # nosec B608 - the table's own column names
+                                *[r[k] for k in cols])
 
 
 # ------------------------------------------------------------------------------------------------------------------ 5. the weight is the portfolio page's
@@ -299,9 +322,11 @@ async def test_golden_no_link_means_the_same_request_and_the_same_cache_key(app,
 async def test_basic_members_are_refused_as_before_and_get_no_relation(app):
     m, uid = await member(app, "hold-basic@example.com", plan="basic")
     await put_state(app, uid, [h("RELIANCE", 40, 2400, owned=True)])
-    enable(app, FakeClient([{"text": ["x"]}]))
+    client = FakeClient([{"text": ["x"]}])
+    enable(app, client)
     r, ev = await ask_q(m)
-    assert r.status_code == 403 and ev == []
+    # task #771: Free gets FinLit's own data without a model (it was a 403), still with no relation block and nothing from the model
+    assert r.status_code == 200 and "relation" not in [e for e, _ in ev] and ev[-1][1]["upgrade"] is True and client.calls == []
     assert await ask_api.relation_lookup(None, None, app.state.store, Ctx(user_id=uid, plan="basic"), ask_api.AskIn(question="reliance?"), "reliance?", None) is None
 
 
