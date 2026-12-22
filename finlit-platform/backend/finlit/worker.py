@@ -2949,7 +2949,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .kpireg import service as kpireg
             from .mf import record_run
             try:
+                started = time.monotonic()
                 res = await kpireg.run(store, max_minutes=args.max_minutes, limit=args.limit)
+                # task #887 (A14): then the generic operating figures of the companies no registry reader covers, in the minutes left
+                from .kpireg import ops_results as kpiops
+                left = max(0.5, args.max_minutes - (time.monotonic() - started) / 60)
+                try:
+                    res["ops"] = await kpiops.run(store, max_minutes=left, limit=args.limit)
+                except Exception as e:   # noqa: BLE001 - the registry readers' work stands; recorded
+                    res["ops"] = {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:200]}"}
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
