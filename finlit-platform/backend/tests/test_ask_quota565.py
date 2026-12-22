@@ -19,12 +19,12 @@ def ctx(key: str, **kw) -> Ctx:
 
 def test_each_plan_gets_the_questions_the_plans_page_states():
     got = {k: quota.allowance(ctx(k)) for k in ("free", "mfetf", "equity", "combined", "gold", "platinum")}
-    assert got == {"free": 0, "mfetf": 50, "equity": 50, "combined": 60, "gold": 100, "platinum": 300}
+    assert got == {"free": 0, "mfetf": 0, "equity": 0, "combined": 60, "gold": 100, "platinum": 300}   # task #875: one-area plans 0 (#621's decision)
 
 
 def test_summaries_and_administrators_are_unchanged():
     assert [quota.allowance(ctx(k), "summary") for k in ("free", "combined", "gold", "platinum")] == [0, 10, 10, 10]
-    assert quota.allowance(ctx("platinum", role="admin")) == 100                       # an administrator counts as Gold, as before
+    assert quota.allowance(ctx("platinum", role="admin")) == 300                       # task #875 (22 Dec 2026): an administrator counts as Platinum (was Gold's 100)
     assert quota.allowance(ctx("platinum", role="admin", extra={"view_as": "platinum"})) == 300   # previewing Platinum shows Platinum's
 
 
@@ -40,4 +40,4 @@ def test_the_figures_match_the_plans_page():
     v = json.loads(row.group(1))
     per = dict(zip(("free", "mfetf", "equity", "gold", "platinum", "combined"), v))
     for key, n in AI_QUESTIONS_BY_PLAN.items():
-        assert per[key] == f"{n} questions a month", key
+        assert per[key] == (f"{n} questions a month" if n else "N"), key       # task #875: 0 (the one-area plans) reads "N", not offered

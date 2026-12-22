@@ -43,10 +43,12 @@ def next_month(m: date) -> date:
 
 
 def allowance(ctx, kind: Kind = "question") -> int:
-    """Questions (or AI summaries) a month for this member's plan. An administrator counts as Gold (or as the plan being previewed with "view as").
+    """Questions (or AI summaries) a month for this member's plan. An administrator counts as the top plan, Platinum (task #875, 22 Dec 2026, the
+    coordinator: was Gold's 100), or as the plan being previewed with "view as".
     Task #565: questions follow the plan itself where the Plans page gives it its own figure (Combined 60, Platinum 300; AI_QUESTIONS_BY_PLAN)."""
     if sees_all(ctx):
-        return int(LIMITS["gold"][_LIMIT_KEY[kind]])
+        top = int(LIMITS["gold"][_LIMIT_KEY[kind]])
+        return int(AI_QUESTIONS_BY_PLAN.get("platinum", top)) if kind == "question" else top
     tier_cap = int(LIMITS.get(ctx.plan, LIMITS["basic"])[_LIMIT_KEY[kind]])
     if kind == "question" and tier_cap > 0:
         return int(AI_QUESTIONS_BY_PLAN.get(getattr(ctx, "plan_key", "") or "", tier_cap))

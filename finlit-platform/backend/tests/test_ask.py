@@ -181,7 +181,7 @@ def test_history_must_alternate_and_is_cut_to_the_last_three_exchanges():
 def test_allowance_per_plan_and_the_month_in_india():
     from datetime import date, datetime, timezone
     assert [quota.allowance(Ctx(plan=p)) for p in ("basic", "silver", "gold")] == [0, 50, 100]
-    assert quota.allowance(Ctx(plan="gold", role="admin")) == 100
+    assert quota.allowance(Ctx(plan="gold", role="admin")) == 300       # task #875 (22 Dec 2026): an administrator counts as the top plan, Platinum
     assert quota.month_of(datetime(2026, 11, 30, 19, 0, tzinfo=timezone.utc)) == date(2026, 12, 1)    # 00:30 on 1 Dec in India
     assert quota.next_month(date(2026, 12, 1)) == date(2027, 1, 1)
     assert quota.status(5, 7, date(2026, 11, 1)) == {"limit": 5, "used": 5, "left": 0, "resets": "2026-12-01"}
@@ -268,23 +268,25 @@ async def test_basic_has_no_written_answers_only_the_listed_questions(app):
 
 @pg
 async def test_silver_uses_its_fifty_then_gets_a_clear_message(app):
-    enable(app, FakeClient([{"text": ["Answer 49."]}, {"text": ["Answer 50."]}]))
-    m = await signed_in(app, "s49@example.com", plan="equity")   # task #565: a one-area plan keeps Silver's 50 (a stored "silver" reads as Combined: 60)
+    # Task #875 (22 Dec 2026): the one-area plans have no written answers now (task #621's decision, enforced as 0), so the Silver-tier plan
+    # that has them, Combined (60), uses up its month here: the same path and the same checks, at 60.
+    enable(app, FakeClient([{"text": ["Answer 59."]}, {"text": ["Answer 60."]}]))
+    m = await signed_in(app, "s49@example.com", plan="combined")
     uid = (await m.get("/api/auth/me")).json()["user"]["id"]
-    async with app.state.store.pool.acquire() as conn:          # 48 already asked this month
-        await conn.execute("INSERT INTO ai_usage (user_id, month, used) VALUES ($1, $2, 48)", uid, quota.month_of())
-    for n in (49, 50):
+    async with app.state.store.pool.acquire() as conn:          # 58 already asked this month
+        await conn.execute("INSERT INTO ai_usage (user_id, month, used) VALUES ($1, $2, 58)", uid, quota.month_of())
+    for n in (59, 60):
         r, ev = await ask(m, f"Question number {n}?")
         assert r.status_code == 200 and r.headers["content-type"].startswith("text/event-stream")
-        assert ev[0] == ("meta", {"limit": 50, "used": n, "left": 50 - n, "resets": ev[0][1]["resets"], "cached": False, "subject": {"kind": "general", "id": "all"}})
+        assert ev[0] == ("meta", {"limit": 60, "used": n, "left": 60 - n, "resets": ev[0][1]["resets"], "cached": False, "subject": {"kind": "general", "id": "all"}})
         assert ev[-1][0] == "done" and "not investment advice" in ev[-1][1]["disclaimer"]
     r, ev = await ask(m, "One more?")
     # task #771: the month's questions used up is not a dead end: FinLit's own data, no model, no question used, and when they renew
     text = "".join(d["text"] for e, d in ev if e == "text")
     assert r.status_code == 200 and ev[0][1]["left"] == 0 and ev[-1][0] == "done" and ev[-1][1]["reason"] == "allowance_used"
-    assert "all 50" in text and "Gold includes 100" in text and "renew on" in text and ev[-1][1]["counted"] is False
+    assert "all 60" in text and "Gold includes 100" in text and "renew on" in text and ev[-1][1]["counted"] is False
     q = (await m.get("/api/ask/quota")).json()
-    assert (q["limit"], q["used"], q["left"]) == (50, 50, 0)
+    assert (q["limit"], q["used"], q["left"]) == (60, 60, 0)
 
 
 @pg
@@ -292,7 +294,7 @@ async def test_silver_and_gold_allowances(app):
     enable(app, FakeClient([]))
     s = await signed_in(app, "s50@example.com", plan="equity")   # task #565: a stored "silver" reads as Combined, which has 60
     g = await signed_in(app, "g100@example.com", plan="gold")
-    assert (await s.get("/api/ask/quota")).json()["limit"] == 50
+    assert (await s.get("/api/ask/quota")).json()["limit"] == 0     # task #875: the one-area plans have no written answers (task #621's decision)
     assert (await g.get("/api/ask/quota")).json()["limit"] == 100
     # task #565: a Platinum member was shown (and given) Gold's 100; the Plans page states 300 for Platinum and 60 for Combined
     p = await signed_in(app, "p300@example.com", plan="platinum")

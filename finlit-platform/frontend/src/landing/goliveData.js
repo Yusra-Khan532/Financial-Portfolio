@@ -1043,7 +1043,7 @@ export const AREAS = [
      "See where your list is concentrated by industry",
      "Group and sort by industry, size or score"
     ],
-    "4 lists of 20 stocks on Gold · 8 lists of 40 on Platinum",
+    "3 lists and 30 stocks on Equity Portfolio and Combined · 50 lists and 1,000 stocks on Gold and Platinum",
     "/watchlist",
     null,
     false,
@@ -2503,9 +2503,9 @@ export const PLANS = {
      "v": [
       "N",
       "N",
-      "1 list",
-      "4 lists",
-      "8 lists",
+      "3 lists",
+      "50 lists",
+      "50 lists",
       "3 lists"
      ],
      "ao": "",
@@ -2516,23 +2516,23 @@ export const PLANS = {
        "v": [
         "N",
         "N",
-        "1",
-        "4",
-        "8",
+        "3",
+        "50",
+        "50",
         "3"
        ],
        "ao": ""
       },
       {
-       "n": "Stocks in each list",
+       "n": "Stocks across all lists",
        "line": "With notes and a target price on each",
        "v": [
         "N",
         "N",
-        "20",
-        "20",
-        "40",
-        "20"
+        "30",
+        "1,000",
+        "1,000",
+        "30"
        ],
        "ao": ""
       }
@@ -2928,7 +2928,7 @@ export const roundedCount = (n) => (n >= 10 ? Math.floor(n / 10) * 10 + "+" : St
 export const COMBINED = {head:[
  'Combined',
  '#8a5a1c'
-],y:4499,extras:[['All my investments','Shares, funds and ETFs in one view'],['Full dashboard','Shares, funds and alerts on one screen'],['Watchlists','3 lists of 20 stocks'],['Discussion forums','Moderated threads by company'],['FinLit AI','60 questions a month']]};
+],y:4499,extras:[['All my investments','Shares, funds and ETFs in one view'],['Full dashboard','Shares, funds and alerts on one screen'],['Watchlists','3 lists, 30 stocks in all'],['Discussion forums','Moderated threads by company'],['FinLit AI','60 questions a month']]};
 
 // Task #553 (pack of 6 Dec 2026, 06-tool-videos): the four clips that were missing (News sentiments, the Sharpe and Sortino ratio calculators and
 // News Journal) are added, so every one of the 44 tools has a video: a clip here, or a part of the product tour (golive.js REC).

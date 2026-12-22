@@ -95,7 +95,28 @@ LIMITS = {
 # "FinLit AI" row: Combined 60, Gold 100, Platinum 300). LIMITS is by access tier, and Platinum opens the Gold tier and Combined the Silver one,
 # so a Platinum member was given Gold's 100 and a Combined member Silver's 50. A plan listed here overrides its tier's figure; every other plan
 # keeps its tier's (the one-area plans keep Silver's 50: the Plans page lists no FinLit AI for them, which is the team's call, not changed here).
-AI_QUESTIONS_BY_PLAN = {"combined": 60, "gold": 100, "platinum": 300}
+# Task #875 (22 Dec 2026, the coordinator, keeping the team's task #621 decision): FinLit AI's written answers are for Gold, Platinum and the combined
+# plan, not Free or the one-area plans; the one-area plans (Mutual Fund + ETF, Equity Portfolio) were allowed Silver's 50 that the app never
+# offered, so they now enforce 0, like Free: they keep everything a Free member gets (answer cards without a model, the data answer).
+AI_QUESTIONS_BY_PLAN = {"mfetf": 0, "equity": 0, "combined": 60, "gold": 100, "platinum": 300}
+
+# Task #875 (22 Dec 2026, the coordinator's decisions): the figures members see on the plans table and the account page are the ones enforced
+# here, exported to the frontend (frontend/src/landing/planLimits.json, written by scripts/export_plan_limits.py; a test keeps the two equal).
+# Watchlists are enforced by access tier and need the equity area (auth/routes.put_watchlist: need_area "eq"); their stocks count across all lists.
+PLAN_LIMITS_SOURCE = "backend/finlit/auth/entitlements.py (LIMITS by tier, AREAS, AI_QUESTIONS_BY_PLAN); written by scripts/export_plan_limits.py"
+
+
+def plan_limits() -> dict:
+    """Per plan key: the watchlists, the stocks across them and the FinLit AI questions a month the backend enforces. Pure: tested."""
+    out = {}
+    for key in PLAN_KEYS:
+        lim = LIMITS[TIER_OF[key]]
+        lists = lim["watchlist_lists"] if "eq" in AREAS[key] else 0
+        tier_q = lim["ai_questions_per_month"]
+        out[key] = {"watchlists": lists, "watchlistStocks": lim["watchlist_symbols"] if lists else 0,
+                    "aiQuestions": AI_QUESTIONS_BY_PLAN.get(key, tier_q) if tier_q > 0 else 0}
+    return out
+
 
 # Task #648 (Global Desk Part 19, docs/WORLD.md D117): how many Global Desk feeds a member saves, by plan, as the plan placement table sets
 # them (D4). Every plan saves at least one; an administrator keeps Platinum's figure.
