@@ -313,7 +313,7 @@ def source_label(name: str, args: Dict[str, Any]) -> str:
 # profit, EPS and P/E figure name its basis; this checks the written answer does. A line with a profit or EPS figure needs "standalone" or
 # "consolidated", a line with a P/E figure needs its period (TTM, trailing, a year); the line itself, its table's header row or the heading above
 # it may say it, or one line of the answer may say it for all of them ("figures are consolidated").
-PROFIT = re.compile(r"\b(?:net profits?|profits? after tax|pat|net income|eps|earnings per share)\b", re.I)
+PROFIT_EPS = re.compile(r"\b(?:net profits?|profits? after tax|pat|net income|eps|earnings per share)\b", re.I)
 PE = re.compile(r"\bp/e\b|\bprice[- ]to[- ]earnings\b|\bpe (?:ratios?|multiples?|of|at)\b|\bpe\s*(?:\(|\d)", re.I)
 STATEMENT = re.compile(r"\b(?:standalone|consolidated)\b", re.I)
 PE_BASIS = re.compile(r"\b(?:ttm|trailing|fy ?\d{2,4}|forward|12[- ]months?|latest (?:year|quarter)|annuali[sz]ed|year[- ]end)\b", re.I)
@@ -341,7 +341,7 @@ def basis_gaps(text: str) -> Dict[str, List[int]]:
         if not raw or TABLE_RULE.match(raw) or not FIGURE.search(LINK.sub("", raw)):
             continue
         ctx = f"{head} {raw}"
-        if PROFIT.search(raw) and not every and not STATEMENT.search(ctx):
+        if PROFIT_EPS.search(raw) and not every and not STATEMENT.search(ctx):
             out["profit"].append(i)
         if PE.search(raw) and not PE_BASIS.search(ctx):
             out["pe"].append(i)
