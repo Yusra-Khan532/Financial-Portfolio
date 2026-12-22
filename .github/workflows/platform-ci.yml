@@ -178,6 +178,9 @@ jobs:
           persist-credentials: false
       - name: Deploy, broken release, rollback and restart with probes through Caddy
         run: REQUIRE_DOCKER=1 bash finlit-platform/deploy/aws/test-zero-downtime.sh
+      # Task #706: the app host's pages go to finlitventures.com with a 301; /api, /mcp, /.well-known and an open tab's files stay. Real Caddy, seconds.
+      - name: app.finlitventures.com redirect rule through a real Caddy
+        run: REQUIRE_CADDY=1 bash finlit-platform/deploy/aws/test-app-host.sh
 
   backend:
     needs: backend-shard

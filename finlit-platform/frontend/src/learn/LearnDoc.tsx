@@ -219,7 +219,7 @@ export function LearnDocPage() {
   }, [doc, loc.hash]);
   if (d && "redirect" in d) return <Navigate to={d.redirect + loc.search + loc.hash} replace />;
   if (kept.view) return kept.view;
-  if (q.isLoading) return <div className="wrap lk lk-doc" aria-busy="true"><div className="skeleton lk-skel" /></div>;
+  if (q.isLoading) return <div className="wrap lk lk-doc ll-route" aria-busy="true"><div className="skeleton lk-skel" /></div>;
   if (isGone(q.error)) return (
     <div className="wrap lk lk-doc"><h1 className="lk-title ui-title ui-title--read">There is no doc at this address yet</h1>
       <p>FinLit Learn is publishing its docs in phases. <Link to={HUB}>Open the Learn hub</Link> to see the docs that are out now.</p></div>);
