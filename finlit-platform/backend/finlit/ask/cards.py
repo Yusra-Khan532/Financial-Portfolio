@@ -1043,6 +1043,19 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: A
         return None
 
 
+async def results_card(gw: Any, store: Any, question: str, page_symbol: Optional[str]) -> Optional[Dict[str, Any]]:
+    """A company's latest quarterly results (ask/resultscard.py): the figures beside a year earlier and the quarter before, and the results
+    filing's own words checked on their pages; never kept (the figures move)."""
+    from . import resultscard as RC
+    if not RC.asks_results(question):
+        return None
+    try:
+        return passes_guard(await RC.results_card(gw, store, question, page_symbol))
+    except Exception as e:       # a route that does not answer: the ladder goes on
+        log.warning("ask cards: the results card was not read (%s)", type(e).__name__)
+        return None
+
+
 async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
     figures (India's economy, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
@@ -1064,6 +1077,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         card = await page_card(gw, question, page_symbol, store)
     if card is None:
         card = await live_card(gw, question)
+    if card is None:                          # B3 (22 Dec 2026): a company's latest quarterly results, figures and the filing's checked words
+        card = await results_card(gw, store, question, page_symbol)
     if card is None:
         async with store.pool.acquire() as conn:
             card = await kpi_card(gw, conn, question)
