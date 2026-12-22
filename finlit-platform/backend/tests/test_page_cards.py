@@ -271,6 +271,94 @@ async def test_card_for_gives_the_dates_card_on_a_company_page(monkeypatch):
     assert c["kind"] == "page" and "board meeting on 16 Jan 2027" in c["text"] and "30 Dec 2026" in c["text"]
 
 
+# ---------------------------------------------------------------------------------------------------- the last earnings call (COM-29)
+@pytest.mark.parametrize("q, topic", [("What did management say about demand on the last earnings call?", "demand"),
+                                      ("What did they say about margins in the concall?", "margins"),
+                                      ("What did management say about expected demand on the call?", "demand"),
+                                      ("What guidance did management talk about on its latest earnings call?", "guidance"),
+                                      ("What did management say about capex on the conference call?", "capex"),
+                                      ("What risks did management mention on the results call?", "risks")])
+def test_the_last_call_questions_are_read_with_their_topic(q, topic):
+    assert PG.asks_page(q) == "call" and PG.call_topic(q) == topic
+
+
+@pytest.mark.parametrize("q", ["Should I trust what management said about demand on the call?", "Why did management sound worried about demand on the call?",
+                               "What did management say on the last call?",                                  # no topic: not a section to quote
+                               "What did the Nifty companies say about demand on their calls?",
+                               "What did management of the top three FMCG companies say about rural demand in their latest earnings calls? "
+                               "Quote them with the date.",                                                  # M6-24: many companies
+                               "What do call options say about demand?", "Is demand good for the stock?"])
+def test_a_judgement_many_companies_or_no_topic_is_not_the_call_card(q):
+    assert PG.asks_page(q) is None
+
+
+ARTICLE = {"sections": {
+    "overview": [{"point": "A strong quarter", "page": 2, "quote": "we had a strong quarter across our businesses"}],
+    "demand": [{"point": "Rural demand is recovering", "page": 4, "quote": "rural demand has started to recover in the last two months"},
+               {"point": "Urban demand steady", "page": "5", "quote": "  urban demand remains   steady  "},
+               {"point": "Too short", "page": 5, "quote": "demand is fine"},                                 # under four words: never quoted
+               {"point": "Same again", "page": 6, "quote": "Rural demand has started to recover in the last two months"},   # the same words
+               {"point": "Not on its page", "page": 4, "quote": "export demand doubled in every market we serve"}],    # fails the page check
+    "guidance": [{"point": "Volume growth guided", "page": 7, "quote": "we expect volume growth of 6 to 8% in FY27"},
+                 {"point": "Margin band", "page": 8, "quote": "EBITDA margin should stay in the 20 to 22% band"}]}}
+PAGES = ["Cover page", "We had a strong quarter across our businesses.", "Safe harbour.",
+         "Sanjiv: Rural demand has started to recover in the last two months, and we see it broadening.",
+         "On cities, urban demand remains steady. Demand is fine.", "Rural demand has started to recover in the last two months",
+         "Guidance: we expect volume growth of 6 to 8% in FY27.", "EBITDA margin should stay in the 20 to 22% band."]
+CALL = {"link": "https://example.com/t.pdf", "filed": "2026-11-12", "article": ARTICLE, "pages": PAGES}
+
+
+def test_the_call_quotes_are_the_transcript_words_with_page_and_date():
+    call = CALL
+    assert PG.call_lines(call, "demand") == [
+        "- “rural demand has started to recover in the last two months” (page 4) [Call transcript filed 12 Nov 2026]",
+        "- “urban demand remains steady” (page 5) [Call transcript filed 12 Nov 2026]",
+        "- “we expect volume growth of 6 to 8% in FY27” (page 7) [Call transcript filed 12 Nov 2026]"]          # the tracker's guidance point on volumes
+    assert PG.call_lines(call, "margins") == ["- The last earnings call FinLit has read (transcript filed 12 Nov 2026) has no point on margins and costs "
+                                              "checked on its page [FinLit's checked article of the call transcript]"]
+    assert PG.call_lines(None, "demand") == ["- FinLit has not read an earnings call of this company yet, so there is nothing to quote on demand "
+                                             "[FinLit's checked article of the call transcripts]"]
+    # the article's own summary lines are never shown
+    assert not any("Rural demand is recovering" in x for x in PG.call_lines(call, "demand"))
+
+
+def test_a_quote_not_on_its_cited_page_is_never_shown():
+    shown = "\n".join(PG.call_lines(CALL, "demand"))
+    assert "export demand doubled" not in shown                     # on no page of the transcript
+    moved = {"sections": {"demand": [{"point": "x", "page": 2, "quote": "urban demand remains steady"}]}}    # on page 5, cited as page 2
+    assert PG.call_lines(dict(CALL, article=moved), "demand") == [
+        "- The last earnings call FinLit has read (transcript filed 12 Nov 2026) has no point on demand checked on its page "
+        "[FinLit's checked article of the call transcript]"]
+    assert PG.call_lines(dict(CALL, pages=[]), "demand")[0].startswith("- The last earnings call FinLit has read")   # no pages held: nothing shown
+
+
+class CallConn:
+    def __init__(self, row):
+        self.row, self.calls = row, []
+
+    async def fetchrow(self, sql, *a):
+        self.calls.append((sql, a))
+        return self.row
+
+
+async def test_the_call_card_for_the_page_company():
+    from datetime import date
+    conn = CallConn({"link": "https://example.com/t.pdf", "filed": date(2026, 11, 12), "article": ARTICLE, "pages": PAGES})
+    c = await PG.page_card(gw_for(), "What did management say about demand on the last earnings call?", "RELIANCE", DatesStore(conn))
+    lines = c["text"].splitlines()
+    assert lines[0] == ("Reliance Industries Ltd (RELIANCE), the company of this page: what management said about demand in its last earnings call FinLit "
+                        "has read (transcript filed 12 Nov 2026), in the transcript's own words, each found on its page:")
+    assert lines[1] == "- “rural demand has started to recover in the last two months” (page 4) [Call transcript filed 12 Nov 2026]"
+    assert conn.calls[0][1] == ("RELIANCE",) and "kind = 'Call transcript'" in conn.calls[0][0] and "status = 'ok'" in conn.calls[0][0]
+    assert c["sources"] == ["search_documents"] and c["shared"] is False
+    none = await PG.page_card(gw_for(), "What did management say about demand on the last earnings call?", "RELIANCE", DatesStore(CallConn(None)))
+    assert none["text"].splitlines() == ["Reliance Industries Ltd (RELIANCE), the company of this page: what management said about demand in its last "
+                                         "earnings call FinLit has read:",
+                                         "- FinLit has not read an earnings call of this company yet, so there is nothing to quote on demand "
+                                         "[FinLit's checked article of the call transcripts]"]
+    assert await PG.page_card(gw_for(), "What did management say about demand on the last earnings call?", "RELIANCE") is None    # no store
+
+
 # ---------------------------------------------------------------------------------------------------- the dates, on the real tables
 from test_auth import app  # noqa: E402,F401  (fixture)
 from test_integration import ingested, make_settings, store  # noqa: E402,F401  (fixtures)
@@ -306,6 +394,27 @@ async def test_the_dates_are_read_from_the_results_calendar_and_the_company_fili
     after = await PG.dates_lines(app.state.store, "PGDATES", "When are the next results?", date(2027, 5, 1))
     assert after == ["- Next results: no date announced yet; the last board meeting for results was on 20 Apr 2027 "
                      "[FinLit results calendar, board meetings for results as announced to the exchanges]"]
+
+
+async def test_the_last_call_is_the_newest_checked_call_article_of_the_company(app):  # noqa: F811
+    import json
+    from datetime import date
+    async with app.state.store.pool.acquire() as conn:
+        for link, sym, kind, filed, status in (("https://example.com/pgc-old.pdf", "PGCALL", "Call transcript", date(2026, 8, 10), "ok"),
+                                               ("https://example.com/pgc-new.pdf", "PGCALL", "Call transcript", date(2026, 11, 12), "ok"),
+                                               ("https://example.com/pgc-failed.pdf", "PGCALL", "Call transcript", date(2026, 12, 1), "failed"),
+                                               ("https://example.com/pgc-ppt.pdf", "PGCALL", "Investor presentation", date(2026, 12, 2), "ok"),
+                                               ("https://example.com/pgc-other.pdf", "PGOTHER", "Call transcript", date(2026, 12, 3), "ok")):
+            await conn.execute("INSERT INTO document_pages (link, symbol, kind, filed, pages) VALUES ($1, $2, $3, $4, $5::jsonb) "
+                               "ON CONFLICT (link) DO UPDATE SET pages = EXCLUDED.pages", link, sym, kind, filed, json.dumps(PAGES))
+            await conn.execute("INSERT INTO doc_articles (link, symbol, kind, filed, status, article) VALUES ($1, $2, $3, $4, $5, $6::jsonb) "
+                               "ON CONFLICT (link) DO UPDATE SET article = EXCLUDED.article, status = EXCLUDED.status", link, sym, kind, filed, status,
+                               json.dumps(ARTICLE))
+    got = await PG.last_call(app.state.store, "PGCALL")
+    assert got["link"] == "https://example.com/pgc-new.pdf" and got["filed"] == "2026-11-12" and got["article"]["sections"]["demand"]
+    assert got["pages"] == PAGES
+    assert PG.call_lines(got, "demand")[0] == "- “rural demand has started to recover in the last two months” (page 4) [Call transcript filed 12 Nov 2026]"
+    assert await PG.last_call(app.state.store, "PGNONE") is None
 @pytest.mark.parametrize("q", ["What is Adani's dividend yield and payout history?", "Have insiders bought or sold Tata's shares recently?",
                                "What is HDFC’s dividend yield?"])
 async def test_a_company_the_index_does_not_resolve_is_never_answered_for_the_page_company(q):

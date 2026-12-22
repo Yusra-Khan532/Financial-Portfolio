@@ -24,6 +24,41 @@ from typing import Any, Dict, List, Optional, Sequence
 from ..report_format import day_text, fmt_unit, time_ist
 from . import companies as C
 
+# What management said on its last earnings call (COM-29 "What did management say about demand on the last earnings call?"): the call is the
+# company's, so the question need not point at the stock; the topic picks the section of FinLit's checked article of the call.
+CALL = re.compile(r"\b(?:earnings|conference|analysts?'?|investors?'?|results?|quarterly|last|latest|recent|the|its) calls?\b|\bcon-?calls?\b")
+SAID = re.compile(r"\b(?:say|said|says|saying|comment\w*|tell|told|talk\w*|speak\w*|spoke|mention\w*|discuss\w*|highlight\w*|views? on|commentary)\b")
+TOPICS = (("demand", re.compile(r"\bdemand\b|\bofftake\b|\bconsumption\b|\bpricing\b|\bprices?\b|\bvolumes?\b|\border (?:inflows?|book)\b")),
+          ("guidance", re.compile(r"\bguidance\b|\boutlook\b|\bgrowth target\w*\b")),
+          ("margins", re.compile(r"\bmargins?\b|\bcosts?\b")),
+          ("capex", re.compile(r"\bcapex\b|\bcapacity\b|\bnew products?\b|\bexpansion\b")),
+          ("risks", re.compile(r"\brisks?\b|\bchallenges?\b|\bheadwinds?\b")))
+TOPIC_WORDS = {"demand": "demand", "guidance": "guidance and the outlook", "margins": "margins and costs", "capex": "capex and capacity",
+               "risks": "risks and challenges"}
+# A guidance point that speaks of demand (the promise tracker's own section) is part of what management said about demand.
+DEMAND_WORDS = re.compile(r"\bdemand\b|\bofftake\b|\bconsumption\b|\bvolumes?\b|\border (?:inflows?|book)\b", re.I)
+
+
+NOT_CALL = re.compile(r"\bwhy\b|\bshould\b|\bgood\b|\bbad\b|\bworth\b|\bsafe\b|\bbuy\b|\bsell\b|\bbelieve\b|\btrust\w*\b|\bcredib\w*\b|"
+                      r"\btrue\b|\bright\b|\bwrong\b|\bmislead\w*\b|\bbetter\b|\bworse\b")
+
+
+# Many companies' calls (M6-24 "the top three FMCG companies ... in their latest earnings calls"): not the page's company.
+MANY_CALLS = re.compile(r"\bcompanies\b|\bcalls\b|\bcon-?calls\b|\btop (?:two|three|four|five|ten|\d+)\b|\bpeers?\b|\bsectors?\b|\bindustry\b|"
+                        r"\bindustries\b|\bwhich\b")
+
+
+def call_topic(question: str) -> Optional[str]:
+    """The section a question about the last earnings call asks for ('demand', 'guidance', 'margins', 'capex', 'risks'), or None. Pure: tested."""
+    q = norm(question)
+    if not CALL.search(q) or not SAID.search(q) or re.search(r"\bcall options?\b|\bcall writ\w*\b|\bput\b", q):
+        return None
+    for topic, rx in TOPICS:
+        if rx.search(q):
+            return topic
+    return None
+
+
 KINDS = (
     ("insiders", re.compile(r"\binsiders?\b|\binsider (?:trades?|trading|buying|selling)\b|\b(?:promoters?|directors?|management) (?:have )?(?:bought|sold|"
                             r"buying|selling)\b")),
@@ -63,10 +98,12 @@ def norm(question: str) -> str:
 
 
 def asks_page(question: str) -> Optional[str]:
-    """The page card a question asks for: 'dates', 'dividends', 'range52', 'insiders' or 'holders', or None. Pure: tested."""
+    """The page card a question asks for: 'dates', 'call', 'dividends', 'range52', 'insiders' or 'holders', or None. Pure: tested."""
     q = norm(question)
     if q and DATES.search(q):
         return "dates" if not NOT_DATES.search(q) and not DATES_ELSEWHERE.search(q) else None
+    if q and call_topic(q):        # what was said, forward words and all; a judgement of it is not this card
+        return "call" if not NOT_CALL.search(q) and not ELSEWHERE.search(q) and not MANY_CALLS.search(q) else None
     if not q or NOT.search(q) or ELSEWHERE.search(q):
         return None
     for kind, rx in KINDS:
@@ -251,6 +288,61 @@ async def dates_lines(store: Any, sym: str, question: str, today: Any = None) ->
     return lines
 
 
+CALL_SRC = "FinLit's checked article of the call transcript"
+MOST_QUOTES = 5
+
+
+def call_lines(call: Optional[Dict[str, Any]], topic: str) -> List[str]:
+    """What management said on the topic in the last earnings call FinLit has read: the transcript's own words (each point's quote), never the
+    article's summary line; for demand, also the guidance points (the promise tracker's section) that speak of demand. Every quote is checked
+    again here on its cited page of the transcript (call["pages"], the same normalising as the article's check): a quote not on that page is
+    never shown. Plainly none when that call has no such point, or when no call has been read. Pure: tested."""
+    from .articles import _norm
+    words = TOPIC_WORDS[topic]
+    if not call:
+        return [f"- FinLit has not read an earnings call of this company yet, so there is nothing to quote on {words} [{CALL_SRC}s]"]
+    filed = _day(call.get("filed"))
+    art = call.get("article") or {}
+    secs = art.get("sections") or {}
+    pts = list(secs.get(topic) or [])
+    if topic == "demand":
+        pts += [p for p in secs.get("guidance") or [] if DEMAND_WORDS.search(str((p or {}).get("quote") or ""))]
+    normed = [_norm(str(t or "")) for t in call.get("pages") or []]
+    out, seen = [], set()
+    for p in pts:
+        quote = " ".join(str((p or {}).get("quote") or "").split()).strip(' "“”')
+        if len(quote.split()) < 4 or quote.lower() in seen:
+            continue
+        seen.add(quote.lower())
+        try:
+            page = int((p or {}).get("page") or 0)
+        except (TypeError, ValueError):
+            page = 0
+        if not (0 < page <= len(normed) and _norm(quote) in normed[page - 1]):
+            continue                                  # not on its cited page: never shown
+        out.append(f"- “{quote}” (page {page}) [Call transcript filed {filed}]")
+        if len(out) >= MOST_QUOTES:
+            break
+    if not out:
+        return [f"- The last earnings call FinLit has read (transcript filed {filed}) has no point on {words} checked on its page [{CALL_SRC}]"]
+    return out
+
+
+async def last_call(store: Any, sym: str) -> Optional[Dict[str, Any]]:
+    """The newest call transcript FinLit has a checked article of (the article the promise tracker reads), with its pages' text, or None."""
+    import json
+    async with store.pool.acquire() as conn:
+        r = await conn.fetchrow("SELECT a.link, a.filed, a.article, d.pages FROM doc_articles a JOIN document_pages d ON d.link = a.link "
+                                "WHERE a.symbol = $1 AND a.kind = 'Call transcript' AND a.status = 'ok' AND a.filed IS NOT NULL ORDER BY a.filed DESC LIMIT 1", sym)
+    if not r:
+        return None
+
+    def js(v: Any, empty: Any) -> Any:
+        return v if isinstance(v, (dict, list)) else json.loads(v or json.dumps(empty))
+    return {"link": r["link"], "filed": r["filed"].isoformat() if hasattr(r["filed"], "isoformat") else r["filed"], "article": js(r["article"], {}),
+            "pages": js(r["pages"], [])}
+
+
 TITLES = {"dates": "its dates, from FinLit's results calendar and its exchange filings", "dividends": "dividends, from its FinLit company report", "range52": "its 52-week range, from FinLit's quote",
           "insiders": "insider trades, as filed with the exchange", "holders": "what institutions hold, from its shareholding pattern"}
 
@@ -259,7 +351,7 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: A
     """The page card for the page's company, or None: no page, another company named, another ask, or nothing FinLit holds. `store` (the app's,
     for the dates: the results calendar and filings are read from feed_items, as the company report and the Week ahead read them)."""
     kind = asks_page(question)
-    if not page_symbol or kind is None or (kind == "dates" and store is None):
+    if not page_symbol or kind is None or (kind in ("dates", "call") and store is None):
         return None
     names, symbols = await C.load(gw)
     if C.find(question, names, symbols, limit=1) or OTHER_NAME.search(question or ""):
@@ -267,10 +359,16 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: A
     sym = page_symbol.upper()
     stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
     name = ((stock or {}).get("profile") or {}).get("name") or sym
-    pages = [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}]
+    pages, title = [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}], TITLES.get(kind, "")
     if kind == "dates":
         lines, sources = await dates_lines(store, sym, question), ["get_company_section"]
         pages.append({"to": "/results", "label": "Results calendar"})
+    elif kind == "call":
+        topic = call_topic(question) or "demand"
+        call = await last_call(store, sym)
+        lines, sources = call_lines(call, topic), ["search_documents"]
+        title = (f"what management said about {TOPIC_WORDS[topic]} in its last earnings call FinLit has read"
+                 + (f" (transcript filed {_day(call['filed'])})" if call else "") + (", in the transcript's own words, each found on its page" if call else ""))
     elif kind == "dividends":
         lines = dividends_lines(await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios"),
                                 await gw.json(f"/api/stocks/{sym}/events", subject="The dividends"))
@@ -284,6 +382,6 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: A
         sources = ["get_shareholding"]
     if not lines:
         return None
-    text = "\n".join([f"{name} ({sym}), the company of this page: {TITLES[kind]}:"] + lines)
+    text = "\n".join([f"{name} ({sym}), the company of this page: {title}:"] + lines)
     return {"kind": "page", "text": text, "pages": pages, "sources": sources, "shared": False,
             "subject": {"kind": "company", "id": sym}}
