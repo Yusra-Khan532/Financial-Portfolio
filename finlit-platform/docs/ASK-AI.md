@@ -114,6 +114,12 @@ missed, the most missed first, graded like the bank's test set. `GET /api/admin/
 documents most missed questions should have answered) and how many missed questions no document answers. The answer ladder (task #771) counts its
 unanswered questions with `learning.note_unanswered` once it lands.
 
+Task #842 (FinLit AI A9 and A10, part 2): two more tools, listed with the company tools after `get_unlisted_company`:
+- **`get_insider_trades`** (`finlit/ask/insider.py`) reads `/api/insider/{symbol}`: a company's insider trades (SEBI Form C) and large-holding changes (Regulation 29) as filed, each with its filing link, described and never read as a signal.
+- **`get_official_monthly_data`** (`finlit/ask/altdata.py`) reads `/api/alt-data` and `/api/alt-data/industry/{doc_id}`: GST collections, vehicle registrations and fund flows by month with their official links, by topic or by Learn doc. It says why UPI is not held.
+
+The pinned tool-list hashes (`TOOLS_SHA256`, `OPEN_SHA256`) were updated for this, with the reason beside each.
+
 ## Speed
 
 - Instant listed answers first; the model is used only for the rest.
@@ -350,6 +356,11 @@ An answer gave HDFC Bank's profit without saying it was standalone, and without 
   - `figcheck.profit_basis`: a profit figure on a line naming no basis is followed by the basis of the results read it is found in
     ("₹195.1 billion (standalone)"), `otherBasis`'s when found only there. A figure found in no read with a basis (a call's words alone) is left as
     written: its basis is not known, never guessed.
+  - `figcheck.both_bases` (point 5 c: both bases when the company files both): when an answer gives a profit figure on one basis, the results
+    read it is found in holds the other basis's figure for the same period (`otherBasis`), and the answer names that basis nowhere, one line under
+    the figure gives it from the read: "- Consolidated net profit, Sep 2026: ₹20,403 Cr (FinLit's results)". Once an answer; nothing worked out.
+    One place decides the basis line (`figcheck.basis_line`): with both bases read, this line, always on; with one basis read and the switch on,
+    the one-basis line (`say_basis`, #2088) for what the inline label could not close.
   - Tests: `backend/tests/test_ask_scale_slip_867.py`.
 
 ## Question memory (task #349, PR 2, 23 Nov 2026)
@@ -554,6 +565,10 @@ does not know is said to be a saved code FinLit could not match. What the member
   was answered for TMCV alone, without saying so). `companies.ALIASES` maps "tata motors" to both TMPV and TMCV, and `companies.demerger_note`
   adds to the question's note: cover both, each in its own part, or say which one; name the company beside every figure. A question that names
   one of them ("commercial vehicles", "passenger vehicles", JLR) reads that one with no note. Tests: `backend/tests/test_ask_demerged_867.py`.
+- The watchlist PAGE (the owner's signed-in check, 22 Dec 2026: "Reliable Ventures India Ltd (532124)" beside the name): the "Not in Discover
+  yet" note under What changed (`frontend/src/lib/whatChanged.ts footnote`) and a filing's summary (`newsSentiments/summary.ts`) printed the
+  symbol in brackets after the name, so a BSE-only company showed its bare code. They now print "BSE 532124" (`companyLabel.codeText`, the rule
+  every other list follows); an NSE symbol is unchanged. Tests: `frontend/src/lib/whatChanged867.test.ts`.
 
 ## What's new for me (task #349, PR 5, 23 Nov 2026)
 
@@ -1306,6 +1321,9 @@ a written answer) and `counted: false`.
 | faq | "How concentrated is the cement industry?" | the answer under that very question in the doc's "Questions people ask" (`<details><summary>` of the section's HTML, about 1,900 pairs) |
 | section | "What are the key risks for the cement industry?", "How does the cement industry make money?" | that doc's section of the topic (risks, growth drivers, how it makes money, policy, what changed, demand, dates ahead, indicators, terms, companies): its one-line answer and its table or sub-headings, the Full report where the plan opens it, else the Quick view |
 | calc (task #843) | "What is the EMI on a ₹50 lakh loan at 8.5% for 20 years?", "What is the CAGR if ₹1 lakh grew to ₹3 lakh in 8 years?" | the figures in the question alone, through the formula (`finlit/ask/calc.py`): SIP, lump sum, EMI, CAGR, present value, doubling time (rule of 72 and exact), gain needed after a loss, real return, a deal's IRR and multiple, a bond's yield to maturity, the duration estimate; the formula, the inputs and the assumptions are on the card, and it says it is not a forecast. No card when a figure the sum needs is missing (no rate: never an assumed return) or the question asks for advice |
+| profile (COM, 22 Dec 2026) | "What does Reliance do?", "What business is Infosys in?" | the company's published brief (the About section, written from its own filings, only when it passed its citation checks): up to four lines, each with its document, date and page, and its NSE classification (`ask/profilecards.py`); no published brief, no card |
+| mix (COM, 22 Dec 2026) | "What are TCS's business segments?", "Infosys revenue by geography" | the company's revenue by segment or geography in its newest quarter from its own results filing (`/api/company-mix`, task #889): each segment's share of the sum of the segments and its revenue as printed, with the filing, date and page; a company that prints only the other kind gets the reason, then that kind; no segment table read, no card |
+| kpi_table (M6, 22 Dec 2026) | "Which private banks have the highest CASA ratio, and how has it changed over the last four quarters?", "Compare gross and net NPA of the five largest public sector banks over the last five quarters.", "CASA of HDFC Bank and ICICI Bank" | a comparable KPI (one or two) for two to six named companies of one registry industry, or an NSE group (private or public sector banks, cement companies, IT companies ...) chosen by market value ("the five largest") or by the newest filed figure ("highest", "lowest"): only filed cells, each with its filing and page, a blank with its reason (`ask/kpitable.py`); a KPI each company prints on its own base (NIM, PCR, credit cost) gets the not-ranked card; any word the table does not answer (a measure the registry does not hold, such as cost per tonne) means no card |
 
 **When there is no card** (the written answer runs exactly as before): any word of the question the shape does not account for ("why", "should",
 "outlook", a period or filing, another country, a second topic), a follow-up (history), "Go deeper" (depth deep), the Answer check's test

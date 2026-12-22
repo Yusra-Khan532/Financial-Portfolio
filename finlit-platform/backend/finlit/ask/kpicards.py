@@ -91,8 +91,13 @@ OTHER = re.compile(r"\b(?:why|how come|reason|reasons|explain|because|cause[sd]?
 MOST = 3            # filed quarters listed, newest first
 
 
+# "gross and net NPA" asks both KPIs (B3's launch run, 22 Dec 2026: the bank's BNK-06 was read as net NPA only)
+_BOTH = re.compile(r"\bgross (?:and|&) net (npas?|non performing (?:assets?|loans?)|stage 3(?: loans?)?)\b")
+
+
 def norm(question: str) -> str:
-    return " ".join(re.sub(r"[^a-z0-9%&/ ]+", " ", (question or "").lower().replace("'s", " ").replace("’s", " ")).split())
+    q = " ".join(re.sub(r"[^a-z0-9%&/ ]+", " ", (question or "").lower().replace("'s", " ").replace("’s", " ")).split())
+    return _BOTH.sub(lambda m: f"gross {m.group(1)} and net {m.group(1)}", q)
 
 
 def asks_kpi(question: str) -> bool:
@@ -169,9 +174,33 @@ def doc_links(row: Dict[str, Any], kpis: Sequence[str]) -> List[Dict[str, str]]:
     return out[:3]
 
 
+# A blank KPI (UPGRADE-PLAN §2 "a missing value shows its reason, never 0.00"; §3.2 "never a dead end", #866): a settled reason is said on the
+# card in the registry's own words; a reason the written answer can still do better on (the document is kept but not read yet, or the required
+# line is in the filing but could not be read by rules) gives no card, so the answer reads the document itself.
+SETTLED = ("due", "no_document", "not_kept", "not_printed", "not_applicable")
+
+
+def blank_line(row: Dict[str, Any], kpi: str, label: str) -> Optional[str]:
+    """The line for a KPI with no filed value, from its newest blank quarter's reason, or None when the written answer should read the document.
+    Pure: tested."""
+    cells = (row.get("kpis") or {}).get(kpi) or []
+    if not cells:
+        return None
+    c = cells[0]
+    why = " ".join(str(c.get("why") or "").split())
+    if c.get("reason") not in SETTLED or not why or "the figure is in the filing" in why:
+        return None
+    if c.get("reason") in ("no_document", "due") and any(x.get("quarter") == c.get("quarter") and x.get("status") == "filed"
+                                                          for k2, lst in (row.get("kpis") or {}).items() if k2 != kpi for x in lst or []):
+        return None             # "no document for the quarter" beside a figure filed from that quarter's document: not trusted, never said
+    if c.get("reason") == "not_applicable":
+        return f"- {label}: {why} [FinLit KPI registry]"
+    return f"- {label}, {c.get('quarter')}: no filed value. {why} [FinLit KPI registry]"
+
+
 def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]:
-    """The card from a registry company block (service.company_table) and the KPIs asked, or None when any of them has no filed value. Pure:
-    tested."""
+    """The card from a registry company block (service.company_table) and the KPIs asked: the filed values, and for a KPI with none its settled
+    reason; None when a KPI has neither (the written answer reads the document). Pure: tested."""
     row = block.get("company") or {}
     sym = block.get("symbol") or row.get("symbol")
     if not row or not sym or not kpis:
@@ -179,10 +208,16 @@ def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]
     defs = {k["id"]: k for k in block.get("kpis") or []}
     name = row.get("name") or sym
     lines = [f"{name} ({sym}), {block.get('industry')}: the company's own figures, copied from its filings (FinLit KPI registry):"]
+    any_filed = False
     for k in kpis:
         cells = _filed(row, k)
         if not cells:
-            return None
+            gap = blank_line(row, k, (defs.get(k) or {}).get("name") or k)
+            if gap is None:
+                return None
+            lines.append(gap)
+            continue
+        any_filed = True
         label = (defs.get(k) or {}).get("name") or cells[0].get("label") or k
         newest = cells[0]
         # A13's #1975: quoteHasLabel is false for a bare row of numbers (which figure is which quarter is not in it): then the document and
@@ -194,6 +229,8 @@ def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]
         d = (defs.get(k) or {}).get("definition")
         if d and len(kpis) == 1:
             lines.append(f"- What it measures: {d} [FinLit KPI registry: {label}]")
+    if not any_filed:
+        lines[0] = f"{name} ({sym}), {block.get('industry')}: what the company's filings hold for what was asked (FinLit KPI registry):"
     return {"kind": "kpi", "text": "\n".join(lines), "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}] + doc_links(row, kpis),
             "sources": ["search_documents"], "shared": False, "subject": {"kind": "company", "id": sym}}
 
