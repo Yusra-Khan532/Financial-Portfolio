@@ -43,7 +43,7 @@ NEXT_RELEASE = {
     "B42": date(2027, 1, 27),    # FOMC decision (then ECB 4 Feb, RBI MPC 5 Feb 2027); the Fed's next projections 17 Mar 2027
     "B43": date(2027, 4, 30),    # RBI Monetary Policy Report, April 2027 (the SDL spread for Oct 2026-Mar 2027)
 }
-UNSCHEDULED: set = set()     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
