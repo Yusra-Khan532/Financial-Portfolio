@@ -48,6 +48,12 @@ ALONE_NEAR_MB = 50
 # at 14:46 UTC that day, with nothing running. With a 60 s tick this is three readings in a row.
 ALONE_STEADY_S = 180.0
 ALONE_STEADY_MB = 30
+# 22 Dec 2026 (for #899, the coordinator: 55 jobs waiting, each a run-alone turn): when the free memory reads ALONE_ZERO_MB or less on two ticks
+# in a row with nothing of ours running for ALONE_ZERO_STEADY_S, the turn starts then. The settle exists so memory our last job, the report lane
+# or the page cache still hold can come back before a job starts below its weight; at 0 MB there is nothing of ours left to give back (the
+# readings are the server's MemAvailable less HOST_RESERVE_MB, held by the website and the database), so two minutes more cannot change it.
+ALONE_ZERO_MB = 10
+ALONE_ZERO_STEADY_S = 60.0
 IDLE_WINDOW_S = 6 * 3600.0
 # 21 Dec 2026 (for #881, the coordinator): the idle readings above lived only in the supervisor's memory, so every restart of the jobs container
 # (23:00, 00:54 and 02:20 UTC that night) wiped them; for a while after each one the most seen free was a few minutes' worth, and 200 MB jobs
@@ -61,6 +67,11 @@ IDLE_KEY = "jobs:idle-free"
 STARVE_GRACE_H = 3.0
 # for #881 (21 Dec 2026): a starved job due this long that does not fit takes the run-alone turn itself (supervisor._blocker), so no job waits for ever
 STARVED_WAIT_S = 3600
+# 22 Dec 2026 (for #899, the coordinator: alt-data waited 30 hours inside its 50-hour promise, against the owner's rule that every job runs every
+# day): a job inside its promise counts as starved too once DAILY_TURN_H have passed since it last ran (and its own rhythm plus STARVE_GRACE_H
+# has), so it takes its fair turn, oldest first, within the day. The #881 exception (a job just run, inside its promise, is not starved) holds
+# for the first DAILY_TURN_H.
+DAILY_TURN_H = 24.0
 # 22 Dec 2026 (for #899, the coordinator): a running job with a progress key (Job.progress_key: finedge-capture) that has run this long and sent
 # no provider request for this long keeps no overdue standing: a run-alone job or a late job waiting for memory gets the memory (_alone_yields)
 IDLE_YIELD_S = 600
@@ -433,13 +444,13 @@ class Supervisor:
         # ai-h2h-check (probe every 30 minutes, a 192-hour promise) last ran 8 hours before its set changed, so it counted as starved the moment
         # its work appeared and took the run-alone turn at 02:40 ahead of twelve jobs past their promise. A job that never completed, or is past
         # its promise, or has none, is counted as before.
-        if st.last_success_at is not None and job.sla.kind != "none" and not sla_status(job, st, now).breached:
-            return None
         ran = [t for t in (st.last_attempt_at, st.last_success_at) if t is not None]
         since = max(ran) if ran else st.first_seen_at
         if since is None:
             return None
         waited = (now - since).total_seconds() / 3600
+        if st.last_success_at is not None and job.sla.kind != "none" and not sla_status(job, st, now).breached and waited < DAILY_TURN_H:
+            return None
         return waited if waited > cls.period_min(job) / 60 + STARVE_GRACE_H else None
 
     @staticmethod
@@ -729,6 +740,9 @@ class Supervisor:
         """True when no job of ours has run for ALONE_STEADY_S and the free memory read in that time (at least three readings) moved by no more than
         ALONE_STEADY_MB: nothing of ours is still giving memory back, so the rest of a run-alone job's wait cannot free more (task #881)."""
         t = now.timestamp()
+        zero = [f for ts, f in self._idle_free if ts >= self._last_busy]     # the readings since a job of ours last ran
+        if t - self._last_busy >= ALONE_ZERO_STEADY_S and len(zero) >= 2 and max(zero) <= ALONE_ZERO_MB:
+            return True       # 0 MB on two ticks with nothing of ours running: nothing left to give back (ALONE_ZERO_STEADY_S)
         if t - self._last_busy < ALONE_STEADY_S:
             return False
         recent = [f for ts, f in self._idle_free if ts >= t - ALONE_STEADY_S]

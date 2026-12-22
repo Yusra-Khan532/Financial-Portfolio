@@ -51,6 +51,11 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | Finance (NBFC and housing finance) | Finance; NBFC, Housing Finance Company, Microfinance Institutions | gnpa, nnpa, car, pcr, lcr, debt_equity (for lenders; holding and investment companies show `not_applicable`) | rules (Regulation 52(4) ratios with the results, `kpireg/nbfc_results.py`) |
 | Automobiles | the industry; Passenger Cars & Utility Vehicles, 2/3 Wheelers, Auto Dealer | vol_total, vol_pv, vol_cv, vol_2w, vol_3w, vol_tractor, vol_export, asp, ev_share | task #763 reader (quarterly; monthly sales reports are not in this table) |
 
+Not comparable across companies (each prints it on its own basis; read against the company's own past, never ranked or charted side by side):
+banks nim, pcr, credit_cost; IT cc_growth, deal_wins, attrition, utilisation, geo_north_america, geo_europe; pharma us_revenue, india_revenue,
+rnd_pct, anda_filed; cement volume, ebitda_per_tonne, realisation (task #887, A14, 22 Dec 2026). The deep report's KPI trend chart draws the
+first comparable one: IT headcount, pharma R&D spend, cement installed capacity.
+
 Next, one pull request each with its coverage measured: Power, Telecom, Metals, FMCG, Chemicals, Realty, Capital goods,
 Airlines, Hotels, Retail.
 
