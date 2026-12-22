@@ -14,6 +14,7 @@ import { SplashDone } from "./lib/splash";
 import "@fontsource-variable/inter/wght.css";
 import { aliasInter } from "./lib/interAlias";
 import { keepServerPage } from "./lib/serverPage";
+import "./lib/title";   // reads the canonical address the server sent before any navigation (one address per page)
 import "@fontsource-variable/source-serif-4/wght.css";
 import "./styles/typescale.css";
 import "./styles/finlit.css";

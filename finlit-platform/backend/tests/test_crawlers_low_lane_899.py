@@ -121,6 +121,23 @@ async def test_the_store_puts_a_crawlers_build_on_the_low_queue_and_counts_it_on
     assert await store.queue_length() == 1 and await store.redis.exists(store.READER_FLAG)
 
 
+async def test_a_crawlers_refresh_goes_to_the_low_queue_not_the_refresh_lane(store, leaves_no_flags):  # noqa: F811
+    """22 Dec 2026, after #2133 (#916) added the refresh lane (Store.enqueue_refresh): a refresh a crawler's request sets off goes to the low
+    pre-warm queue as its first builds do, so a crawler never takes a place members' refreshes use; outside a crawler's request, the refresh lane."""
+    await _clear(store)
+    token = botlane.BOT.set("GPTBot")
+    try:
+        assert await store.enqueue_refresh("TCS", "consolidated") is True
+        assert await store.enqueue_refresh("TCS", "consolidated") is False                # already waiting: not counted again
+    finally:
+        botlane.BOT.reset(token)
+    assert await store.queue_length() == 0 and await _low(store) == ["TCS|consolidated"]
+    assert not await store.redis.exists(store.READER_FLAG) and not await store.redis.exists(store.QUEUE_FLAG)
+    assert (await _counts(store)) == {"GPTBot|build": 1}
+    assert await store.enqueue_refresh("TCS", "consolidated") is True                     # a visitor's request: the refresh lane, as #916 built it
+    assert await store.queue_length() == 1 and not await store.redis.exists(store.READER_FLAG)
+
+
 async def test_the_lane_is_set_per_request_and_the_mcp_connector_stays_on_the_visitor_lane():
     seen = []
 

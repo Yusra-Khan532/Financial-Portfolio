@@ -1019,6 +1019,62 @@ class Store:
         except Exception:
             pass
 
+    # THE REFRESH LANE (task #916, 22 Dec 2026). A refresh of a report that is already stored and shown (a day old, behind a declared result, a chart
+    # from a screener) used to be queued exactly like a company a visitor is waiting for. Opened thousands of times a day (members, crawlers that run
+    # the page's script), those refreshes filled the queue: the cap below answered "busy" to every visitor whose company had no report yet (TALBROAUTO,
+    # SUPRAJIT, JAMNAAUTO on 22 Dec), and refreshes queued later went ahead of the visitor's company (the worker takes the newest first).
+    # Now a refresh is stored with its time set REFRESH_BACKDATE in the past: the worker's newest-first order serves every waiting visitor before any
+    # refresh, the visitors' cap counts only the rows of the last VISITOR_WINDOW, and refreshes are capped on their own (REFRESH_MAX). No new column,
+    # so no migration. A visitor who asks for a company already queued as a refresh moves it to the front (enqueue's ON CONFLICT ... requested_at = now()).
+    REFRESH_BACKDATE = timedelta(days=30)
+    VISITOR_WINDOW = timedelta(days=7)     # a visitor row is never this old (it is built within minutes); a refresh row is always older
+    REFRESH_MAX = 1500
+
+    async def enqueue_refresh(self, symbol: str, statement: str) -> bool:
+        """Queue a background refresh of a stored report (nobody waits on it). Never moves a visitor's row back, never raises the flag that makes the
+        bulk jobs step aside, and skipped when REFRESH_MAX refreshes already wait. Returns whether it was queued.
+
+        #899: inside a crawler's request (botlane.current()) the refresh goes to the low pre-warm queue, as a crawler's first build does
+        (Store.enqueue): a crawler never takes a place in the refresh lane members' refreshes use, and each build a bot class queued is counted."""
+        bot = botlane.current()
+        if bot is not None:
+            queued = bool(await self.enqueue_low(symbol, statement))
+            if queued:
+                try:
+                    await botlane.count_build(self.redis, bot)
+                except Exception:   # nosec B110 - a counter never changes the lane or the answer
+                    pass
+            return queued
+        async with self.pool.acquire() as conn:
+            waiting = await conn.fetchval("SELECT count(*) FROM ingest_queue WHERE requested_at <= now() - $1::interval", self.VISITOR_WINDOW)
+            if waiting >= self.REFRESH_MAX:
+                return False
+            done = await conn.execute(
+                "INSERT INTO ingest_queue(symbol, statement, requested_at) VALUES($1, $2, now() - $3::interval) ON CONFLICT DO NOTHING",
+                symbol.upper(), statement, self.REFRESH_BACKDATE)
+        try:
+            await self.redis.set(self.QUEUE_FLAG, 1, ex=3600)
+        except Exception:   # nosec B110 - the worker's 2-minute recheck finds it
+            pass
+        return str(done).endswith(" 1")
+
+    async def visitor_queue_length(self) -> int:
+        """Companies a visitor asked for that wait for their first build (or a repair a visitor waits on): what the "busy" cap counts."""
+        async with self.pool.acquire() as conn:
+            return await conn.fetchval("SELECT count(*) FROM ingest_queue WHERE requested_at > now() - $1::interval", self.VISITOR_WINDOW)
+
+    async def queue_counts(self) -> dict:
+        """The report queue as /api/jobs/status shows it: visitors waiting, refreshes waiting, and how long the oldest visitor has waited."""
+        async with self.pool.acquire() as conn:
+            row = await conn.fetchrow(
+                """SELECT count(*) FILTER (WHERE requested_at > now() - $1::interval) AS visitors,
+                          count(*) FILTER (WHERE requested_at <= now() - $1::interval) AS refreshes,
+                          extract(epoch FROM now() - min(requested_at) FILTER (WHERE requested_at > now() - $1::interval)) AS oldest
+                   FROM ingest_queue""", self.VISITOR_WINDOW)
+        oldest = row["oldest"]
+        return {"visitors": int(row["visitors"]), "refreshes": int(row["refreshes"]), "oldestVisitorSeconds": None if oldest is None else int(oldest),
+                "refreshMax": self.REFRESH_MAX}
+
     # The pre-warm queue (low priority): peers of a company that was just built. Redis only (the API role cannot change the Postgres queue), capped, and
     # taken by the drain loop only when no visitor is waiting.
     LOW_QUEUE = "ingest:lowq"
