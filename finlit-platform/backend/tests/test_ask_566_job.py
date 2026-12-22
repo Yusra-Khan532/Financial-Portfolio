@@ -45,7 +45,7 @@ def test_the_job_is_registered_daily_and_named_in_the_docs():
     assert job.probe == "ai-h2h-check" and job.min_gap_min == 30
     from finlit.jobs.probes import build
     assert "ai-h2h-check" in build(None)
-    assert job.args == ("run-h2h-check",) and job.module == "finlit.worker" and job.catchup and job.max_runtime_min >= 40
+    assert job.args == ("run-h2h-check", "--own-when-no-key") and job.module == "finlit.worker"   # the no-key launch (22 Dec 2026): asked on FinLit's own path without a key and job.catchup and job.max_runtime_min >= 40
     assert job.stall_min and job.stall_min * 60 > 180            # the progress line comes every 3 minutes, inside the stall limit
     assert "Iris" not in job.what and "Multibagg" not in job.what
     assert "ai-h2h-check" in (DOCS / "JOBS.md").read_text() and "ai-h2h-check" in (DOCS / "ASK-AI.md").read_text()
