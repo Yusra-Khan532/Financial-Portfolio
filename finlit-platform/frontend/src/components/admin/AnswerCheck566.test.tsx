@@ -61,6 +61,8 @@ describe("the head-to-head totals (pure)", () => {
     const h = { size: 20, sample: Array(20).fill("Q5"), read: 0, agree: 0, rate: null, disagree: [] };
     expect(irisLines({ ...IRIS, handRead: h }).at(-1)).toBe("Hand-read check: none of the 20 sampled answers read yet, so the grader's agreement is not measured for this run.");
     expect(irisLines({ ...IRIS, handRead: { ...h, read: 20, agree: 17, rate: 85 } }).at(-1)).toBe("Hand-read check: the grader agrees with a person on 17 of 20 sampled answers (85%).");
+    expect(irisLines({ ...IRIS, handRead: { ...h, read: 20, agree: 17, rate: 85, local: 20 } }).at(-1)).toBe(
+      "Hand-read check: the grader agrees with a person on 17 of 20 sampled answers (85%); 20 of the reads are local (a test database before the live run).");
   });
 });
 

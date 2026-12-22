@@ -271,7 +271,7 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                     kind_expected = row["intent"]
                     if qset == "iris":      # task #566: the verdict against the 6 Dec head-to-head
                         extra["iris"] = {k: row.get(k) for k in ("task", "wording", "group", "baseline", "pass_if")}
-                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"])
+                        extra["verdict"] = irischeck.verdict(score, fixed, bool(got["text"]) and not got["error"], got["text"], row["question"])
                 else:
                     fixed = fixed_score(got["text"], got["error"], qid, kind_expected, info.get("kind"), must, avoid, info.get("level"))
                     g = await grade(client, st.ask_model, question, got["text"]) if client and got["text"] else None
@@ -444,6 +444,8 @@ class HandIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     qid: str = Field(min_length=1, max_length=40)
     verdict: Literal["pass", "partial", "fail", "gap"]
+    # "local": read by a session on a test database before the first live run (the coordinator, 22 Dec 2026), shown apart from a person's Console read
+    source: Literal["console", "local"] = "console"
 
 
 @admin.post("/{run_id}/hand")
@@ -453,11 +455,11 @@ async def hand(request: Request, run_id: int, body: HandIn, ctx: Ctx = Depends(a
     async with request.app.state.store.pool.acquire() as conn:
         n = await conn.fetchval(
             "WITH u AS (UPDATE ask_check_answers SET checks = coalesce(checks, '{}'::jsonb) || jsonb_build_object('hand', "
-            "jsonb_build_object('verdict', $3::text, 'at', now())) WHERE run_id = $1 AND qid = $2 RETURNING 1) SELECT count(*) FROM u",
-            run_id, body.qid, body.verdict)
+            "jsonb_build_object('verdict', $3::text, 'source', $4::text, 'at', now())) WHERE run_id = $1 AND qid = $2 RETURNING 1) SELECT count(*) FROM u",
+            run_id, body.qid, body.verdict, body.source)
     if not n:
         return _reply({"status": "not_found", "detail": "No such answer in this run."}, 404)
-    return _reply({"id": run_id, "qid": body.qid, "hand": body.verdict})
+    return _reply({"id": run_id, "qid": body.qid, "hand": body.verdict, "source": body.source})
 
 
 @admin.post("/{run_id}/stop")

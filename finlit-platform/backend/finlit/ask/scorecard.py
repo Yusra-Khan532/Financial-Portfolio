@@ -239,7 +239,8 @@ def h2h_row(pub: Optional[Dict[str, Any]], baseline: Dict[str, Any], runs: Seque
                          "for this run.")
         else:
             lines.append(f"Hand-read check: the grader agrees with a person on {hand.get('agree', 0)} of {hand['read']} sampled answers "
-                         f"({hand.get('rate')}%).")
+                         f"({hand.get('rate')}%)" + (f"; {hand['local']} of the reads are local (a test database before the live run)." if hand.get("local")
+                                                     else "."))
     lines += member_run_lines(runs)
     passes = int(now.get("pass") or 0)
     if in_set >= total and asked >= total:

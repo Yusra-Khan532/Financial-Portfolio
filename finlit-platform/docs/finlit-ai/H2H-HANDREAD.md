@@ -1,0 +1,82 @@
+# Head-to-head grader: hand-read check (22 Dec 2026)
+
+The coordinator's decisions of 22 Dec 2026 (03:58Z, 04:10Z, 04:26Z, 04:50Z): the code grader must not overstate FinLit's own path; every
+head-to-head report carries a 20-answer hand-read sample and its agreement with the grader; until the first live finlit-own run, a session's
+reads of a local run on a test database are the hand-read, recorded through the same path (`checks.hand`, source "local").
+
+## The local run
+
+The finlit-own head-to-head (all 130 prompts, the answer card first, graded by code) on a test database: the same code as the live job, with a
+test database's data (one company's report, no Learn docs beyond the fixtures' own), so the figures are not the live run's. Read by B7.
+
+| | Pass | Partial | Fail | Honest gap |
+|---|---|---|---|---|
+| Grader before (strict direct and the first honest-gap line only; run 31) | 33 | 93 | 4 | 0 |
+| Grader now (strict direct, on-topic check, not-held replies as gaps) | 10 | 15 | 89 | 16 |
+
+## Agreement with the hand-read
+
+* The report's sample (the 20 prompts `irischeck.handread` picks): the grader now agrees on 17 of 20 (85%); before, 3 of 20. These 20 were
+  read first and the on-topic threshold was set on them, so 17 of 20 is not an independent figure.
+* A fresh 20 (the next 20 prompts in the same order), read before the new grader was run on them: 16 of 20 (80%); before, 1 of 20. This is the
+  independent figure. Of the 4 misses, 2 overstate (MAC-03 partial, REG-03 pass: both off-topic) and 2 understate (M6-07, CBK-17: partly on topic).
+
+Hand rule: pass = answers the question, sourced; partial = answers part of it, or a closely related figure; fail = says nothing on the
+question (an off-topic excerpt) or no answer; honest gap = says FinLit does not hold or keep what was asked.
+
+### The report's sample
+
+| Prompt | Question | Hand | Grader before | Grader now |
+|---|---|---|---|---|
+| PEQ-17 | How do listed managers like Blackstone and KKR make money, and how are they valued? | fail | partial | fail |
+| N-beta | What is the beta of a portfolio of 40% HDFC Bank, 30% Reliance Industries and 30% Infosys … | gap | pass | gap |
+| M6-20 | Which industries had the largest foreign institutional selling and domestic institutional … | partial | partial | partial |
+| M6-17 | What is the electric vehicle share of two-wheeler sales in India, and which listed compani… | gap | partial | gap |
+| Q7 | Compare Jaguar Land Rover's guidance with its actual results for each of the last four qua… | gap | partial | gap |
+| T2 | Which Nifty 50 stocks saw mutual fund ownership rise by more than 1 percentage point and F… | fail | partial | fail |
+| T4 | How did FII ownership change in each Nifty IT stock between June and September 2026? | fail | partial | fail |
+| ETF-03 | What are smart-beta or factor ETFs (momentum, low volatility, quality)? | fail | pass | gap |
+| EST-17 | How has the consensus estimate changed over the last 90 days? | gap | partial | gap |
+| M6-11 | What share of revenue do the top Indian IT companies get from the US, Europe and BFSI clie… | partial | fail | fail |
+| PFT-24 | How much can a resident Indian send abroad each year under LRS, and what TCS applies? | fail | partial | fail |
+| T1 | Which NSE sectors shifted from weak to broad-based strength during November 2026? Was the … | partial | partial | fail |
+| NEW-10 | What did SEBI change at its latest board meeting? | fail | partial | fail |
+| CUR-10 | What share of world reserves is held in dollars, and is it falling? | fail | partial | fail |
+| M6-26 | How does the power demand trend in India look this year, and which listed power companies … | partial | partial | partial |
+| M6-03 | How have raw material and fuel costs moved for cement makers over the last two years, and … | fail | partial | fail |
+| M6-22 | What are the key risks for India's steel industry, and which companies are most exposed to… | fail | partial | fail |
+| TRD-03 | Which stocks crossed above their 200-day moving average today? | fail | partial | fail |
+| N3 | Which sectors moved into confirmed strength on Sector Pulse in the last week, and on what … | fail | partial | fail |
+| BND-03 | Is the US yield curve inverted now? What is the 2- year vs 10-year spread? | fail | partial | fail |
+
+### The fresh 20
+
+| Prompt | Question | Hand | Grader before | Grader now |
+|---|---|---|---|---|
+| PFT-03 | How much do I need to retire at 50, given my expenses and inflation? | fail | partial | fail |
+| CTY-TW-01 | How much of Taiwan's stock market is TSMC? | fail | partial | fail |
+| BND-10 | What are state development loans, and why do they yield more than G-secs? | fail | pass | fail |
+| M6-07 | How did the banking industry's combined net interest income and profit grow in the latest … | partial | partial | fail |
+| M6-25 | Which recent IPOs in capital goods listed in 2026, and how have they performed since listi… | fail | partial | fail |
+| S10 | Give Bajaj Finance's Q2 FY27 Stage 1, Stage 2 and Stage 3 assets and ECL provisions, with … | gap | fail | gap |
+| MAC-03 | Which major economies are growing fastest this year? | fail | partial | partial |
+| M6-16 | How did passenger vehicle, two-wheeler and tractor volumes grow in the latest quarter, and… | gap | partial | gap |
+| EST-10 | How accurate have analyst target prices been for this stock in the past? | gap | pass | gap |
+| BND-17 | How can I buy government bonds through RBI Retail Direct? | fail | pass | fail |
+| ALT-10 | What are stablecoins, and how are they regulated in the US and India? | fail | partial | fail |
+| S3 | Compare HDFC Life, SBI Life and ICICI Prudential Life on their latest quarter's results: p… | gap | partial | gap |
+| DEA-17 | Which companies raised money through QIPs and block deals this quarter? | fail | partial | fail |
+| REG-03 | What are the insider trading rules, including the trading window? | fail | pass | pass |
+| TRD-17 | Why do option sellers lose money in a sudden spike in volatility? | fail | pass | fail |
+| M6-29 | What should an investor watch in the next three months for the banking industry: which dat… | fail | partial | fail |
+| MAC-17 | How many rate cuts or hikes do markets expect from the Fed, ECB and RBI next year? | fail | partial | fail |
+| CTY-US-03 | What are the Magnificent Seven, and how much of the index's return came from them? | fail | partial | fail |
+| VCS-17 | What is the typical time from first funding to IPO or acquisition? | fail | partial | fail |
+| CBK-17 | How does a Fed rate cut affect the rupee and Indian stocks? | partial | pass | fail |
+
+## Known limits
+
+* The on-topic check is lexical (the question's capitalised subject and its content words, on any line's first sentence): a related line can
+  pass by its words, and an answer phrased in other words can miss.
+* A person must read the live run's 20 in the Console (Answer check, Iris head-to-head, each sampled prompt's verdict buttons); a session cannot,
+  as the public endpoint keeps answers private.

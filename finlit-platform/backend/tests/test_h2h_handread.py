@@ -37,7 +37,10 @@ def test_nothing_read_is_not_measured_and_reads_give_the_agreement():
         by[q]["checks"]["hand"] = {"verdict": "partial"}
     by[s[4]]["checks"]["hand"] = {"verdict": "fail"}
     h = irischeck.handread(a)
-    assert (h["read"], h["agree"], h["rate"]) == (5, 4, 80.0) and h["disagree"] == [{"qid": s[4], "grader": "partial", "hand": "fail"}]
+    assert (h["read"], h["agree"], h["rate"], h["local"]) == (5, 4, 80.0, 0) and h["disagree"] == [{"qid": s[4], "grader": "partial", "hand": "fail"}]
+    by[s[0]]["checks"]["hand"]["source"] = "local"
+    assert irischeck.handread(a)["local"] == 1
+    h = irischeck.handread(a)
     assert irischeck.breakdown(a)["handRead"] == h
     out = next(x for x in a if x["qid"] not in s)
     out["checks"]["hand"] = {"verdict": "fail"}
@@ -53,6 +56,10 @@ def test_the_scorecard_says_how_far_the_grader_agrees_or_that_it_is_not_measured
     assert "Hand-read check: none of the 20 sampled answers read yet, so the grader's agreement is not measured for this run." in lines
     pub["totals"]["handRead"].update(read=20, agree=17, rate=85.0)
     assert "Hand-read check: the grader agrees with a person on 17 of 20 sampled answers (85.0%)." in SC.h2h_row(pub, base)["lines"]
+    pub["totals"]["handRead"]["local"] = 20
+    assert ("Hand-read check: the grader agrees with a person on 17 of 20 sampled answers (85.0%); 20 of the reads are local (a test database "
+            "before the live run)." in SC.h2h_row(pub, base)["lines"])
+    pub["totals"]["handRead"]["local"] = 0
     assert not any("answer card" in l for l in SC.h2h_row(pub, base)["lines"])                    # no card answers: no line
     pub["totals"]["cards"] = {"now": 1, "bank": 2, "m6": 0}
     assert ("3 of the answers were given by an answer card (FinLit's documents and data, no model), as a member gets them."
@@ -75,10 +82,12 @@ async def test_an_administrator_keeps_a_hand_verdict_on_the_answer(app, monkeypa
             break
         await asyncio.sleep(0.1)
     r = await a.post(f"/api/admin/ask-check/{run_id}/hand", json={"qid": "Q5", "verdict": "fail"})
-    assert r.status_code == 200 and r.json() == {"id": run_id, "qid": "Q5", "hand": "fail"}
+    assert r.status_code == 200 and r.json() == {"id": run_id, "qid": "Q5", "hand": "fail", "source": "console"}
+    r = await a.post(f"/api/admin/ask-check/{run_id}/hand", json={"qid": "S10", "verdict": "partial", "source": "local"})
+    assert r.json()["source"] == "local"
     assert (await a.post(f"/api/admin/ask-check/{run_id}/hand", json={"qid": "Q5", "verdict": "great"})).status_code == 422
     assert (await a.post(f"/api/admin/ask-check/{run_id}/hand", json={"qid": "NOPE", "verdict": "pass"})).status_code == 404
     got = (await a.get(f"/api/admin/ask-check/{run_id}")).json()
     by = {x["qid"]: x for x in got["answers"]}
     assert by["Q5"]["checks"]["hand"]["verdict"] == "fail" and by["Q5"]["checks"]["verdict"] == "pass"       # the grader's own verdict is kept
-    assert got["iris"]["handRead"]["read"] == 1 and got["iris"]["handRead"]["agree"] == 0
+    assert got["iris"]["handRead"]["read"] == 2 and got["iris"]["handRead"]["local"] == 1

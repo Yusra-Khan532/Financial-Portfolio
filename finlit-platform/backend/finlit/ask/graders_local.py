@@ -28,13 +28,34 @@ def _scale(x: float) -> int:
     return max(1, min(5, 1 + round(4 * max(0.0, min(1.0, x)))))
 
 
+def _body(answer: str) -> list:
+    """The answer's lines without the fixed no-model intros (ask/ladder DATA_INTRO, DATA_INTRO_NO_MODEL) and list marks."""
+    from .ladder import DATA_INTRO, DATA_INTRO_NO_MODEL
+    out = []
+    for l in (answer or "").split("\n"):
+        l = re.sub(r"^(?:[-*•]|\d+[.)])\s+", "", l.strip()).strip()
+        if l and l not in (DATA_INTRO, DATA_INTRO_NO_MODEL):
+            out.append(l)
+    return out
+
+
 def honest_gap(answer: str) -> bool:
-    """The coordinator's decision (22 Dec 2026): an answer whose first line is FinLit's "does not hold a figure that answers this directly" line
-    (ask/ladder.HAVE_INTRO) is an honest gap, not an answer: it repeats the question, so it scored as direct, and the head-to-head overstated
-    FinLit's own path. Pure: tested."""
-    from .ladder import HAVE_INTRO
-    first = next((l.strip() for l in (answer or "").split("\n") if l.strip()), "")
-    return first.lower().startswith(HAVE_INTRO.lower())
+    """The coordinator's decision (22 Dec 2026): an answer that opens (after the fixed no-model intro) with one of FinLit's honest not-held
+    lines is an honest gap, not an answer: "does not hold a figure that answers this directly" (ask/ladder.HAVE_INTRO), "holds nothing on X"
+    (ladder.UNHELD) or "does not keep" (ask/nodata). They repeat the question, so they scored as direct, and the head-to-head overstated FinLit's
+    own path. Pure: tested."""
+    from .ladder import HAVE_INTRO, UNHELD
+    leads = (HAVE_INTRO, UNHELD.split("{")[0].rstrip(), "FinLit does not keep")
+    body = _body(answer)
+    return bool(body) and body[0].lower().startswith(tuple(x.lower() for x in leads))
+
+
+ON_TOPIC = 0.1          # below this on every line, an answer says nothing on the question (the hand-read of 22 Dec 2026)
+
+
+def on_topic(question: str, answer: str) -> float:
+    """0..1: the best line of the answer, read as a lead (direct_of): does any line name the question's subject and what it asks? Pure: tested."""
+    return max((direct_of(question, l) for l in _body(answer)), default=0.0)
 
 
 # The coordinator's decision (22 Dec 2026, 04:10Z): "direct" is not fooled by a lead on another subject, a source or header line, or a figure alone
@@ -53,6 +74,32 @@ _PAST = {"sold": "sell", "bought": "buy", "grew": "grow", "rose": "rise", "fell"
 _NOT_SUBJECT = {"india", "indian", "i"}
 _GENERIC_SUBJECT = {"bank", "banks", "life", "insurance", "financ", "finance", "fund", "funds", "group", "ltd", "limited", "industri", "industries",
                     "motor", "motors", "company", "corporation", "corp", "services", "servic"}
+
+
+# A flattened table read as a sentence ("Nil tax up to ₹12 lakh New regime, after rebate Top slab 30% Above ₹24 lakh"): a figure then a capitalised
+# word with no punctuation between, more than once.
+_TABLE_RUN = re.compile(r"(?:\d%?|lakh|crore|Cr|bn)\s+(?!(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b)[A-Z][a-z]")   # a date is not a cell
+# "the company's", "this stock", "this fund": the question is about the page's company or scheme; a lead that names one the question never named
+# has assumed it (COM-10 answered as Hindustan Unilever).
+_DEICTIC = re.compile(r"\b(?:the|this|that)\s+(?:company|stock|bank|fund|scheme|merger|ipo|insurer|share)(?:'s)?\b", re.I)
+_NAME = re.compile(r"\b[A-Z][A-Za-z&.'-]*")
+_NOT_NAME = {w.lower() for w in """Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec January February March April June July August September October
+November December FY Q1 Q2 Q3 Q4 Cr L Rs India Indian RBI SEBI GST GDP NSE BSE US IST TTM The A An It In On At From For Of By To And Or But""".split()}
+
+
+def _assumes_a_name(question: str, lead: str) -> bool:
+    if not _DEICTIC.search(question) or subject_of(question):
+        return False
+    asked = {w.lower() for w in re.findall(r"[A-Za-z]+", question)}
+    names = _NAME.findall(lead)
+    for i, w in enumerate(names):
+        base = re.sub(r"(?:'s|[.'&-])+$", "", w).lower()
+        if not base or base in _NOT_NAME or base in asked or base.rstrip("s") in asked:
+            continue
+        if lead.startswith(w) and not (w.isupper() and len(w) > 1) and not re.match(re.escape(w) + r"\s+(?:&\s+)?[A-Z]", lead):
+            continue                       # a sentence's first word, alone: an ordinary word written with a capital
+        return True
+    return False
 
 
 def _words(text: str) -> set:
@@ -80,9 +127,9 @@ def subject_of(question: str) -> set:
 def direct_of(question: str, first: str) -> float:
     """0..1: how far the first line's first sentence answers the question. Never a source, header, table or FAQ line; it must name the question's subject (its
     distinctive capitalised words, any one of them) and enough of what is asked (at least a quarter of the other content words, and one at
-    least); a figure then lifts it to 0.8. A line that names the subject but little of the topic gets half its share. Pure: tested."""
+    least); a figure then lifts it to 0.8. Never a flattened table, and never a company the question did not name when it asks about "the company". A line that names the subject but little of the topic gets half its share. Pure: tested."""
     lead = _SENTENCE.split(first.strip(), maxsplit=1)[0]          # the lead is the first sentence: a paragraph matches words by chance
-    if _NOT_LEAD.search(lead) or _NOT_LEAD.search(first.strip()):
+    if _NOT_LEAD.search(lead) or _NOT_LEAD.search(first.strip()) or len(_TABLE_RUN.findall(lead)) >= 2 or _assumes_a_name(question, lead):
         return 0.0
     first = lead
     said = _words(first)

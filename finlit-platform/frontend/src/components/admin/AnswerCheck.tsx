@@ -39,7 +39,7 @@ export type Iris = { prompts: IrisPrompt[]; now: Tally; baselineSame: Tally; bas
   groups: Record<string, { n: number; now: Tally; baseline: Tally }>; asked: number; inFile: number; inHeadToHead: number; target: string; rule: { pass: number; partial: number; note: string }; better: number; worse: number; gaps?: Gaps;
   handRead?: HandRead; cards?: { now: number; bank: number; m6: number } };
 // The hand-read check (22 Dec 2026): 20 answers, the same prompts each run, read by a person; the grader's agreement with them.
-export type HandRead = { size: number; sample: string[]; read: number; agree: number; rate: number | null; disagree: { qid: string; grader: string; hand: string }[] };
+export type HandRead = { size: number; sample: string[]; read: number; agree: number; rate: number | null; local?: number; disagree: { qid: string; grader: string; hand: string }[] };
 const HANDS = ["pass", "partial", "fail", "gap"] as const;
 type Tally616 = { n: number; correctPct: number | null; partialPct: number | null; score: number | null };
 export type FactSummary = { overall: Tally616; byKind: Record<string, Tally616> };
@@ -90,7 +90,8 @@ export function irisLines(i: Iris | undefined): string[] {
   const c = i.cards;
   if (c && c.now + c.bank + c.m6 > 0) out.push(`${c.now + c.bank + c.m6} answered by an answer card first, as a member gets them (${c.now} head-to-head, ${c.bank} question bank, ${c.m6} industry).`);
   const h = i.handRead;
-  if (h && h.sample.length) out.push(h.read ? `Hand-read check: the grader agrees with a person on ${h.agree} of ${h.read} sampled answers (${h.rate}%).`
+  if (h && h.sample.length) out.push(h.read ? `Hand-read check: the grader agrees with a person on ${h.agree} of ${h.read} sampled answers (${h.rate}%)` +
+    (h.local ? `; ${h.local} of the reads are local (a test database before the live run).` : ".")
     : `Hand-read check: none of the ${h.sample.length} sampled answers read yet, so the grader's agreement is not measured for this run.`);
   return out;
 }

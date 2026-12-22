@@ -26,6 +26,11 @@ V1_OFF_TOPIC = [
      "Plain definitions of the lending terms used in this report: AUM, NIM, stage 3, credit cost, capital adequacy and the RBI's rules."),
     ("What share of world reserves is held in dollars, and is it falling?",
      "Most reserves are foreign currency assets ; the RBI sells dollars from them to slow a fall in the rupee, 2026."),
+    # v2's two overstatements (hand-read 22 Dec): a flattened table, and "the company" answered as one company the question never named
+    ("Old or new tax regime: which is better for my salary and deductions?",
+     "Nil tax up to ₹12 lakh New regime, after rebate Top slab 30% Above ₹24 lakh Standard deduction ₹75,000 Old regime ₹50,000"),
+    ("Is the company's growth coming from volume, price or acquisitions?",
+     "At Hindustan Unilever, from both: it said volumes rose 7% in Jul–Sep 2026 and underlying sales growth, which adds price and mix, was 15%."),
     ("How will the monsoon affect food inflation and rural demand?",
      "India relies on imports for much of its edible oil; duties were cut on 24 Sep 2026 as food inflation stayed high. Sources: CBIC notification 31/2026-Customs"),
 ]
@@ -58,6 +63,23 @@ def test_the_lead_is_the_first_sentence_or_clause_only():
     q = "What is the equity risk premium, and what does it say about valuations now?"
     half = "The equity risk premium is the extra return stocks pay over the risk-free rate; a low premium means stretched valuations."
     assert G.answer_grade(q, half + "\n- x")["direct"] == 3          # the first clause answers half the question: not fully direct
+
+
+def test_a_question_about_the_page_company_is_direct_only_without_assuming_one():
+    q = "What is the company's capex plan for the next three years, and how will it be funded?"
+    assert G.answer_grade(q, "Larsen & Toubro plans capex of ₹20,000 Cr over three years, funded from cash.\n- x")["direct"] == 1
+    assert G.answer_grade(q, "Capex of ₹20,000 Cr is planned over the next three years, funded from internal cash.\n- x")["direct"] >= 4
+
+
+def test_dates_in_a_sentence_are_not_table_cells():
+    q = "What is the repo rate?"
+    assert G.answer_grade(q, "The RBI repo rate is 6.00% (in force from 5 Dec 2026) [RBI · 18 Dec 2026]\n- x")["direct"] == 5
+
+
+def test_a_real_sentence_with_figures_is_not_a_table():
+    q = "What is India's current account deficit as a share of GDP?"
+    lead = "India's current account deficit was $19.2 bn, 2.0% of GDP, in Jul–Sep 2026; reserves rose $74.9 bn."
+    assert G.answer_grade(q, lead + "\n- x")["direct"] >= 4
 
 
 def test_the_subject_must_be_named_not_only_the_topic():

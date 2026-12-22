@@ -8,6 +8,7 @@ The prompts are in iris_h2h.json, each with the task that names it, whether its 
 own pass condition where the task states one. An answer is scored like the question bank's (bankcheck: code checks, then a grade by the other
 model), plus the prompt's own checks (`must` patterns that must appear, `must_not` patterns that must not). The verdict:
   * pass: score at least rule.pass, no advice-like wording, and the prompt's own checks met;
+  * fail whatever the score when no line of the answer is on the question's subject and topic (graders_local.on_topic; 22 Dec 2026);
   * partial: score at least rule.partial;
   * fail: below that, or no answer;
   * gap (the coordinator's decision, 22 Dec 2026): the answer opens with FinLit's "does not hold a figure that answers this directly" line. Honest,
@@ -85,13 +86,17 @@ def honest_gap(text: Optional[str]) -> bool:
     return _gap(text or "")
 
 
-def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text: Optional[str] = None) -> str:
+def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text: Optional[str] = None, question: Optional[str] = None) -> str:
     rule = data()["rule"]
     s = float(score or 0)
     if not answered:
         return "fail"
     if honest_gap(text):
         return GAP
+    if question and text:                      # the hand-read of 22 Dec 2026: no line on the question's subject and topic is a fail
+        from .graders_local import ON_TOPIC, on_topic
+        if on_topic(question, text) < ON_TOPIC:
+            return "fail"
     if s >= rule["pass"] and not fixed.get("advice") and (fixed.get("own") or {}).get("ok", True):
         return "pass"
     return "partial" if s >= rule["partial"] else "fail"
@@ -114,6 +119,7 @@ def handread(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     agree = sum(1 for a, h in read if grader(a) == h)
     return {"size": HAND_SAMPLE, "sample": [a["qid"] for a in sample], "read": len(read), "agree": agree,
             "rate": round(100.0 * agree / len(read), 1) if read else None,
+            "local": sum(1 for a, _ in read if ((a.get("checks") or {}).get("hand") or {}).get("source") == "local"),
             "disagree": [{"qid": a["qid"], "grader": grader(a), "hand": h} for a, h in read if grader(a) != h]}
 
 
@@ -131,7 +137,7 @@ def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
         c = a.get("checks") or {}
         row = by_id.get(a["qid"], {})
         v = c.get("verdict") or verdict(a.get("score"), c.get("fixed") or {}, bool((a.get("answer") or "").strip()) and not a.get("error"),
-                                        a.get("answer"))
+                                        a.get("answer"))     # a row kept without a verdict (before task #566's): judged as then
         prompts.append({"qid": a["qid"], "question": a["question"], "group": row.get("group"), "task": row.get("task"), "wording": row.get("wording"),
                         "passIf": row.get("pass_if"), "baseline": row.get("baseline"), "verdict": v, "score": a.get("score"),
                         "notes": (c.get("fixed") or {}).get("notes") or [], "change": _change(row.get("baseline"), v), "set": row.get("set"),
