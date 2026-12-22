@@ -93,7 +93,7 @@ _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])|\s*;\s+")
 _PAST = {"sold": "sell", "bought": "buy", "grew": "grow", "rose": "rise", "fell": "fall", "paid": "pay", "won": "win", "spent": "spend",
          "held": "hold", "cut": "cut", "raised": "rais", "lost": "los", "growth": "grow", "growing": "grow", "risen": "rise", "rising": "rise",
          "returned": "return", "returning": "return", "earned": "earn", "earning": "earn", "earnings": "earn", "taxed": "tax", "banking": "bank", "highest": "high", "lowest": "low",
-         "higher": "high", "lower": "low", "yielded": "yield", "yields": "yield", "closed": "close", "traded": "trade",
+         "higher": "high", "lower": "low", "yielded": "yield", "flowing": "flow", "monthly": "month", "yields": "yield", "closed": "close", "traded": "trade",
          "taxes": "tax"}
 # Measures written in capitals (P/E, GDP, FIIs) are what is asked, not who it is about: they count as topic words, never as the subject.
 _MEASURES = {"pe", "gdp", "cpi", "wpi", "eps", "roe", "roce", "nim", "npa", "casa", "ipo", "fii", "fpi", "dii", "sip", "nav", "aum", "ebitda",
@@ -116,17 +116,14 @@ _FINANCE = {"equity", "equitie", "stock", "nifty", "sensex", "fund", "mutual", "
 # The off-topic probe (22 Dec 2026, 207 general questions against every Learn line FinLit's own path served): with no named subject, these words
 # matched finance lines by chance ("the world's largest ocean", "the capital of India", "the value of pi", "players in a football team"). Alone they
 # are no evidence that a line is on the question; a line needs one other shared word.
-_GENERIC = {"world", "largest", "biggest", "smallest", "most", "best", "highest", "lowest", "longest", "tallest", "deepest", "oldest", "fastest",
-            "richest", "many", "much", "record", "value", "price", "rate", "grow", "share", "company", "market", "year", "change", "time", "today",
-            "current", "new", "high", "low", "first", "last", "number", "people", "country", "state", "city", "place", "way", "make", "made", "work",
-            "use", "good", "top", "big", "small", "long", "old", "total", "average", "level", "part", "capital", "interest", "bank", "money",
-            "plant", "team", "player", "score", "game", "point", "line", "table", "book", "order", "home", "house", "food", "water",
-            "light", "start", "end", "set", "run", "life", "family", "child", "school", "health", "data", "list",
-            "history", "story", "art", "music", "film", "cost", "pay", "buy", "sell", "rise", "fall", "win", "hold", "earn", "return", "doing",
-            "learn", "care", "plan", "free", "cooler", "summer", "winter", "day", "month", "week", "hour", "real", "true", "kind", "type",
-            "unit", "size", "weight", "trade", "area", "building", "develop", "has", "have", "had", "does", "did", "get", "got", "give",
-            "take", "show", "tell", "know", "need", "want", "go", "come", "see", "look", "find", "keep", "calculate", "calculation",
-            "compute", "mean", "define", "explain", "balance"}
+_GENERIC = {"world", "largest", "biggest", "smallest", "most", "best", "highest", "lowest", "longest", "tallest", "deepest", "oldest",
+            "fastest", "richest", "many", "much", "record", "value", "price", "rate", "grow", "share", "company", "market", "year", "change",
+            "time", "today", "current", "new", "high", "low", "first", "last", "number", "way", "make", "made", "work", "use", "good", "top",
+            "big", "small", "long", "old", "total", "average", "level", "part", "capital", "interest", "bank", "money", "point", "line",
+            "table", "order", "start", "end", "set", "run", "data", "list", "cost", "pay", "buy", "sell", "rise", "fall", "win", "hold",
+            "earn", "return", "doing", "learn", "plan", "free", "day", "month", "week", "hour", "real", "true", "type", "unit", "size",
+            "trade", "develop", "has", "have", "had", "does", "did", "get", "got", "give", "take", "show", "tell", "know", "need", "want",
+            "go", "come", "see", "look", "find", "keep", "calculate", "calculation", "compute", "mean", "define", "explain", "balance"}
 _NOT_SUBJECT = {"india", "indian", "i"}
 _GENERIC_SUBJECT = {"bank", "banks", "life", "insurance", "financ", "finance", "fund", "funds", "group", "ltd", "limited", "industri", "industries",
                     "motor", "motors", "company", "corporation", "corp", "services", "servic",
@@ -137,7 +134,8 @@ _GENERIC_SUBJECT = {"bank", "banks", "life", "insurance", "financ", "finance", "
 
 # A flattened table read as a sentence ("Nil tax up to ₹12 lakh New regime, after rebate Top slab 30% Above ₹24 lakh"): a figure then a capitalised
 # word with no punctuation between, more than once.
-_TABLE_RUN = re.compile(r"(?:\d%?|lakh|crore|Cr|bn)\s+(?!(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b)[A-Z][a-z]")   # a date is not a cell
+_TABLE_RUN = re.compile(r"(?:\d%?|lakh|crore|Cr|bn)\s+(?!(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b|(?:Cr|Crore|Lakh|Bn|Mn)\b)[A-Z][a-z]")
+# a date is not a cell, nor the unit of an amount ("sold ₹61,084.83 Cr": S0213, 22 Dec 2026)
 # "the company's", "this stock", "this fund": the question is about the page's company or scheme; a lead that names one the question never named
 # has assumed it (COM-10 answered as Hindustan Unilever).
 _DEICTIC = re.compile(r"\b(?:the|this|that)\s+(?:company|stock|bank|fund|scheme|merger|ipo|insurer|share)(?:'s)?\b", re.I)
@@ -161,9 +159,22 @@ def _assumes_a_name(question: str, lead: str) -> bool:
     return False
 
 
+# Words a finance question asks with that are neither common nor finance's own nouns: how it asks (compare, affect, expect, latest, quickly)
+# and the economy's plain words (government, spending, outlook, peer, trend). With _GENERIC and _FINANCE they leave a question's "own" words,
+# the ones only an off-topic question has ("football", "cactus", "mango"): measured on OWN-AI's real answers and the off-topic probe, 22 Dec 2026.
+_FRAME = {"compare", "affect", "expect", "expected", "reach", "changed", "help", "add", "apply", "say", "receive", "measure", "collect", "open",
+          "done", "jump", "cut", "buying", "selling", "linked", "placed", "rated", "quickly", "fast", "far", "actually", "not", "latest", "next",
+          "little", "lot", "global", "monthly", "weekly", "yearly", "annual", "active", "provisional", "due", "reliable", "government",
+          "spending", "spend", "expenditure", "outlook", "release", "trend", "management", "guiding", "guidance", "peer", "flow", "account",
+          "theme", "group", "chain", "leader", "council", "meeting", "band", "figure", "holding", "own", "fallen", "us", "mid-size", "textile",
+          "home-loan", "sym", "w", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "affected", "impact",
+          "guide", "read", "understand", "check", "doing", "happened", "future", "risk", "safe", "cheap", "expensive",
+          "worth", "behind", "ahead", "against", "versus", "since", "ago", "recent", "recently", "now", "still", "yet", "again", "back"}
+
 _SAME = [(re.compile(r"\bforeign (?:portfolio |institutional )?(?:investors?|institutions?)\b|\bforeign institutional\b"), " fii "),
          (re.compile(r"\bdomestic (?:institutional )?(?:investors?|institutions?)\b|\bdomestic institutional\b"), " dii "),
-         (re.compile(r"\bforeign exchange\b"), " forex "), (re.compile(r"\bcrude oil\b"), " crude ")]
+         (re.compile(r"\bforeign exchange\b"), " forex "), (re.compile(r"\bcrude oil\b"), " crude "),
+         (re.compile(r"\bmoney plants?\b"), " moneyplant ")]      # a houseplant, not money
 
 
 def _words(text: str) -> set:
@@ -220,23 +231,29 @@ def _score(question: str, text: str, named: str = "", context: str = "") -> floa
     # a short name matches its long form ("Fed" for "Federal"); a longer word must match whole ("states" is not "statements")
     if distinct and not soft and not any(w in around or (3 <= len(w) <= 4 and any(x.startswith(w) for x in said)) for w in distinct):
         return 0.0
-    if not topic:         # the question is a name and nothing else ("What was the Industrial Revolution?"): every word of it, never one
-        if not distinct <= around:
+    if not topic:         # the question is a name and nothing else ("What was the Industrial Revolution?"): every word of it, never one;
+        # of three or more, all but one ("Sector Rotation and Sector Pulse" answered on Sector Rotation: S0214, 22 Dec 2026)
+        if len(distinct - around) > (1 if len(distinct) >= 3 else 0):
             return 0.0
         return 0.8 if re.search(r"\d", text) else 0.6
-    if not subject and _words(question) & _FINANCE:
+    asked = topic & _MEASURES
+    if asked and not asked & around:
+        return 0.0            # a measure asked (P/E, GDP): a line without it is about something else, whatever words it shares ("ratio")
+    if not subject and not _words(question) & _FINANCE:
+        # nothing named and no word of finance: the question's own words, those neither common nor how a finance question asks ("football",
+        # "cactus", "state", "music"), decide: every one of them in the text, or two (the off-topic probe and OWN-AI's real answers, 22 Dec 2026)
+        own = {w for w in topic - _GENERIC - _FRAME if not w.isdigit()}
+        if own and not (own <= said or len(own & said) >= 2):
+            return 0.0
+        if len(topic) == 1:
+            return 0.0        # one word asked and nothing of finance ("the capital of India", "how many states"): too little to tell
+        if own and len(topic) > 1 and hits < 2:
+            return 0.0        # its own word alone in a line ("states" for "the largest state by area"), nothing else of it: chance
+    elif not subject:
         # a finance question that names no company ("how does the repo rate reach banks?"): its rate, market, share and price ARE the topic,
-        # so they count; one shared word alone is still chance (OWN-AI's measure of real answers, 22 Dec 2026: the strict rule below hid ~52)
-        if hits < max(1, -(-len(topic) // 4)) and hits < 2:      # #2270's first rule: below the needed words, one shared word is chance
-            return 0.0
-    elif not subject:     # nothing named and nothing of finance asked: chance must not pass (the off-topic probe, 22 Dec 2026)
-        shared = topic & said
-        specific = shared - _GENERIC
-        # every specific word asked, or two of them ("inflation" for "inflation rate"; never "rain" for "what causes rain")
-        enough = len(specific) >= 2 or (topic - _GENERIC) <= shared
-        wide = len(shared) >= 3 and len(shared) / len(topic) >= 0.6            # "the world's largest bank by market value", all of it
-        if not ((specific and enough) or wide):
-            return 0.0
+        # so they count; one shared word alone is still chance (OWN-AI's measure of real answers, 22 Dec 2026: a stricter rule hid ~52)
+        if hits < max(1, -(-len(topic) // 4)) and hits < 2 and not topic & said & (_FINANCE | _MEASURES):
+            return 0.0        # one shared word is chance unless it is the question's finance word ("margin" for "how have margins changed")
     if hits < max(1, -(-len(topic) // 4)):
         return 0.5 * share
     return max(share, 0.8 if re.search(r"\d", text) else 0.0)

@@ -109,12 +109,34 @@ with a genuine answer line; then held-out sets of 50 and 50 written after the ru
 | | off-topic shown | finance refused |
 |---|---|---|
 | #2270 as first pushed (one shared word) | 62 of 207; held-out 22 of 50 | 22 of 200; held-out 7 of 50 |
-| now | 0 of 207; held-out 0 of 50 | 3 of 200 (all refused before too); held-out 0 of 50 |
+| finance-anchored rule, OWN-AI's real answers added | 0 of 207; held-out 0 of 50 | 3 of 200 (the same three); held-out 0 of 50 |
 
-What changed in ontopic: with no named subject, a line must share at least one specific word (common words such as world, largest, market,
-price, value, capital, bank, share, interest, player, make, have are no evidence alone) and either every specific word asked or two of them,
-unless it carries three of the asked words and three fifths of them; a question that is only a name needs every word of it; a name made of
-common words ("the United States", "State Bank") needs all of them; a short name matches its long form only up to four letters ("Fed",
+The second fixture, tests/fixtures/ontopic_real_answers.json (OWN-AI's, 22 Dec 2026), guarded by tests/test_ontopic_real.py: 120 no-key Gold
+answers drilled with the guard off, Learn lines only, read by hand: 56 real answers ("show") and 64 off their question's subject ("hide").
+Real site questions are short and deictic ("How far has it fallen from a high?", "Who owns these companies?"), the opposite of the probe's, so a
+rule tuned on the probe alone hid 17 real answers; the two fixtures now hold the rule between them.
+
+| on the 120 real answers | real answers hidden | off-subject shown |
+|---|---|---|
+| main before #2270 | 6 of 56 | 58 of 64 |
+| #2270 as first pushed (probe 0 of 207) | 17 newly hidden | 24 of 64 |
+| now | 0 of 56 (FIS-03 shown) | 31 of 64 |
+
+What the rule does when the question names no subject:
+
+* A question with a word of finance (fund, sector, SIP, profit, inflation, FII, margin...) keeps its common words (rate, market, share, price)
+  as topic: a line must share a quarter of the asked words, or two, or the question's finance word itself ("margin" for "How have margins
+  changed over five years?").
+* A question with no word of finance is decided by its own words, those neither common (_GENERIC) nor how a finance question asks (_FRAME:
+  compare, affect, expect, latest, government, spending, outlook, peer, trend...): every one in the line, or two of them, and two of the asked words in all;
+  a one-word question with no word of finance ("the capital of India", "how many states") is never answered by a line.
+* A measure asked (P/E, GDP, FII) must be in the line: an unrelated line sharing "ratio" is about something else.
+* A question that is only names needs every word, or all but one of three or more ("Sector Rotation and Sector Pulse" answered on Sector
+  Rotation).
+* Also: "money plant" is one word (a houseplant); "flowing" is "flow" and "monthly" is "month"; an amount's unit ("₹61,084.83 Cr") is no longer
+  read as a table cell, which had hidden the FII/DII flows answer (S0213).
+
+Kept from the first rule: a name made of common words ("the United States", "State Bank") needs all of them; a short name matches its long form only up to four letters ("Fed",
 never "states" for "statements"); measures written in capitals (P/E, GDP, FIIs, IPO) are what is asked, not the subject; one thing's two names
 are one word ("foreign institutions" = FII, "foreign exchange" = forex, "crude oil" = crude); a few word forms are joined (grew/growth/grow,
 highest/high, yielded/yield, taxed/tax, Treasuries/Treasury).
@@ -122,8 +144,7 @@ highest/high, yielded/yield, taxed/tax, Treasuries/Treasury).
 The 3 finance answers still refused share no word with their question ("How is the stock market doing today?" answered "The Nifty 50 closed
 at ..."; "the value of the Indian stock market" answered "Listed Indian companies are worth ..."; "Maruti Suzuki's market share in cars"
 answered "sold 41.2% of India's passenger vehicles"): a word test cannot see them without a list of synonyms, and they are named in the test so
-any change shows. On the 41 hand reads the guard hides 1 of 7 good answers (T1) and shows 1 of 26 weak ones (M6-25, an IPO tool description for
-"recent capital goods IPOs": "IPO" and "listed" are both truly asked); the grader agrees on 17 and 18 of 20; the lead files are unchanged.
+any change shows. On the 41 hand reads the guard hides none of the 7 good answers and shows 2 of 26 weak ones (M6-25, M6-29: their words are truly asked).
 
 ## Known limits
 
