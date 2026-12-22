@@ -27,6 +27,7 @@ import httpx
 from . import jsonx
 from fastapi import APIRouter, Query, Request, Response
 
+from . import provider_end
 from .background import etag_matches, spawn
 from .premium import gateway_token
 from .store import Store
@@ -46,6 +47,9 @@ REASON_PENDING = "These details come from the data provider and are fetched over
 REASON_NOT_CONNECTED = "The data provider connection for these details is not set up on this server."
 REASON_NONE = "The data provider has no shareholder, pledge, share-count or lock-in figures for this company."
 REASON_FAILED = "The data provider did not answer the last time we asked; it is tried again automatically."
+# task #923: FinEdge's feed ended on 26 Dec 2026; after it the premium call is not made, the last figures fetched stay, labelled with their date
+REASON_ENDED = ("These details came from the data provider, whose feed ended on 26 Dec 2026, and were not fetched for this company before then; "
+                "they return once FinLit reads them from the exchange filings.")
 
 
 # ---------------------------------------------------------------------------------------------- the pure part
@@ -95,9 +99,19 @@ def build_view(symbol: str, ownership_body: dict, extra: Optional[dict]) -> dict
     return o.analyse(pack)
 
 
-def premium_block(state: str, reason: Optional[str], extra: Optional[dict]) -> Dict[str, Any]:
-    return {"state": state, "reason": None if state == "ok" else reason,
-            "has": {"structure": bool(extra and extra.get("structure")), "holders": bool(extra and extra.get("holders"))}}
+def premium_block(state: str, reason: Optional[str], extra: Optional[dict], fetched_at: Optional[datetime] = None,
+                  today: Optional[Any] = None) -> Dict[str, Any]:
+    """Where the premium part stands. After FinEdge's feed ended (26 Dec 2026), figures kept from before are still shown, labelled with the
+    date they were fetched ("provider figures as of ..."): never blanked, never an error."""
+    out = {"state": state, "reason": None if state == "ok" else reason,
+           "has": {"structure": bool(extra and extra.get("structure")), "holders": bool(extra and extra.get("holders"))}}
+    day = today or provider_end.today_ist()
+    if state == "ok" and provider_end.ended(day):
+        when = provider_end.today_ist(fetched_at) if fetched_at else provider_end.PROVIDER_ENDED
+        when = min(when, provider_end.PROVIDER_ENDED)
+        out["asOf"] = when.isoformat()
+        out["note"] = f"provider figures as of {when.day} {when.strftime('%b %Y')}"
+    return out
 
 
 def finish(view: dict, state: str, reason: Optional[str], extra: Optional[dict]) -> dict:
@@ -154,7 +168,7 @@ def _reply(request: Request, payload: Dict[str, Any], started: float, status: in
 
 def from_row(row: dict) -> Dict[str, Any]:
     """The stored body with its premium block read from the row's own columns (the job may have changed the reason since the body was written)."""
-    return {**row["body"], "premium": premium_block(row["premium_state"], row["premium_reason"], row["extra"])}
+    return {**row["body"], "premium": premium_block(row["premium_state"], row["premium_reason"], row["extra"], row.get("premium_at"))}
 
 
 def served(row_or_view: Dict[str, Any], built_at: Optional[datetime], stored: bool) -> Dict[str, Any]:
@@ -339,6 +353,16 @@ async def refresh(store: Store, settings, *, max_minutes: float = 20.0, limit: i
             break
     todo.sort(key=lambda t: (t[0], t[1], t[2]))
     pending = [sym for _, _, sym in todo]
+    if provider_end.ended(provider_end.today_ist()):
+        # task #923: the provider's feed has ended: no premium call is made (it could only fail); the figures kept stay as they are, shown with
+        # the date they were fetched, and a company that never had them says why
+        stats.update(premium="ended", left=len(pending))
+        async with store.pool.acquire() as conn:
+            await conn.execute("UPDATE ownership_insights SET premium_reason = $1 WHERE premium_state = 'missing' AND premium_reason IS DISTINCT FROM $1 AND statement = $2",
+                               REASON_ENDED, statement)
+        stats["status"] = "ok"
+        stats["seconds"] = round(time.monotonic() - started, 1)
+        return stats
     if not connected(settings):
         stats.update(premium="not_connected", left=len(pending))
         async with store.pool.acquire() as conn:

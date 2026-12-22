@@ -73,7 +73,8 @@ def test_the_standard_lists_every_aspect_with_its_questions():
 
 def test_the_kpi_table_speaks_the_registry_s_vocabulary():
     assert M.kpi_keys("Banks")[:9] == ["deposits", "advances", "casa", "gnpa", "nnpa", "nim", "pcr", "credit_cost", "car"]
-    assert "crar" not in M.kpi_keys("Banks") and M.kpi_keys("Realty") == ["cfo", "capex", "net_debt"]
+    assert "crar" not in M.kpi_keys("Banks") and M.kpi_keys("Textiles & Apparels") == ["cfo", "capex", "net_debt"]   # not in the registry: common only
+    assert M.kpi_keys("Realty") == ["presales", "collections", "area_sold", "cfo", "capex", "net_debt"]   # #887 group 5: its own set first
     assert "kpi_keys" in M.record("kpi_table") and "company_kpis" in M.record("kpi_table")["facts"][0]
 
 

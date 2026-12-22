@@ -6,6 +6,7 @@ import pytest
 
 from finlit.docscore import lexicon as L
 from finlit.docscore.scorer import Point, band, company_score, score_document, score_point
+from waits import until
 
 UNIT = [  # type, sentence, D, M, E, X, C, T, score, hard trigger
     ("R", "There was no revenue growth in the quarter.", -8, 0, 0, 0, 0, 2, 44, False),
@@ -190,11 +191,7 @@ async def test_the_endpoint_reads_section18_scores_the_three_and_the_company(app
     assert b["docs"]["P"]["status"] == "scored" and b["docs"]["R"]["status"] == "scored" and b["docs"]["C"]["status"] == "reading" and b["reading"] is True
     assert b["docs"]["P"]["doc"] == {"title": ANNS[2]["description"], "date": "2026-10-15", "link": DECK, "source": "section18"}
     assert b["docs"]["R"]["pages"] == 3 and b["docs"]["P"]["pages"] == 2 and b["docs"]["R"]["hardTriggers"] == 0     # the auditor's standard going-concern text
-    import asyncio
-    for _ in range(50):
-        await asyncio.sleep(0.05)
-        if not service._inflight:
-            break
+    await until(lambda: not service._inflight, what="the transcript read")    # (marked before the answer above was sent)
     b = (await c.get("/api/stocks/DSX/filing-scores")).json()
     assert got == [CALLT] and b["docs"]["C"]["status"] == "scored" and b["reading"] is False
     assert {p["speaker"] for p in b["docs"]["C"]["points"]} == {"Ravi Rao"}
