@@ -11,6 +11,7 @@ import { OwnInsightCards } from "./OwnInsightCards";
 import { OwnMoves } from "./OwnMoves";
 import { OwnersToday } from "./OwnersToday";
 import { OwnDeals } from "./OwnDeals";
+import { OwnInsider } from "./OwnInsider";
 
 const HEAD = { id: "ownership", no: "Ownership", icon: "pie", tier: "basic" as const };
 
@@ -56,6 +57,7 @@ export function OwnershipSection({ o, ins, insWhy, symbol }: { o?: Ownership; in
         { key: "pattern", label: "Pattern over time", content: <OwnCharts series={series} /> },
         { key: "facts", label: "Filing facts & top holders", content: <OwnFacts ins={stale ? undefined : ins} /> },
         ...(symbol ? [{ key: "deals", label: "Bulk & block deals", content: <OwnDeals symbol={symbol} /> }] : []),
+        ...(symbol ? [{ key: "insider", label: "Insider & SAST trades", content: <OwnInsider symbol={symbol} /> }] : []),   // task #842 (FinLit AI A10)
       ]} />
       <p className="ow-foot">pts = percentage points of the company. From quarterly shareholding filings. Information only, not advice.</p>
     </section>
