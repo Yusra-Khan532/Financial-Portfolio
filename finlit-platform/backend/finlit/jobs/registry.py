@@ -748,7 +748,10 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "verdict next to the 6 Dec grade at /api/jobs/ai-h2h-check (never an answer's text), the answers in Console > Answer check; starts only 21:30 to 08:30 IST"),
         # task #807 (FinLit AI A4): one document per listed company (finlit/company_docs.py), built by code from FinLit's public data, no model;
         # light, the night shift; resumable (the companies never built first, then the oldest)
-        Job("company-docs", ("company-docs", "--max-minutes", "25", "--limit", "400"), cls="light", priority=74, max_runtime_min=35, weight_mb=300,
+        # weight_mb 200 (was 300): measured weight with margin (for #899, 22 Dec 2026, the coordinator): peak 152 MB x 1.3, one measured run; declared
+        # 300 it fitted only an empty container (313 MB idle free) and waited from 21 Dec 10:21Z; a heavier run (an out-of-memory one included)
+        # raises it again by itself
+        Job("company-docs", ("company-docs", "--max-minutes", "25", "--limit", "400"), cls="light", priority=74, max_runtime_min=35, weight_mb=200,
             stall_min=12, windows=(W("NIGHT", 40),), sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=3, probe="company-docs",
             min_gap_min=30,
             what="One document per listed company (task #807, FinLit AI A4): the company report of D5 (overview, results, industry measures from "
@@ -1207,7 +1210,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "rewrites due before 90 days, the queue's next docs, a few shadow docs) to a free machine where our own open model writes the "
                  "prose around figures code fills from each fact file; every report is checked again and audited here when it comes back, and "
                  "published only while the switch deep_auto_publish is on (learn/autowrite, world/offload/deep_writer*.py)"),
-        Job("own-writer", ("own-writer", "--max-minutes", "15"), cls="light", priority=27, max_runtime_min=25, weight_mb=300, interval_min=30,
+        # weight_mb 120 (was 300): measured weight with margin (for #899, 22 Dec 2026, the coordinator): peak 85 MB x 1.4, one measured run; declared
+        # 300 it waited for an empty container like company-docs; a heavier run raises it again by itself
+        Job("own-writer", ("own-writer", "--max-minutes", "15"), cls="light", priority=27, max_runtime_min=25, weight_mb=120, interval_min=30,
             sla=Sla("hours", 30), catchup=False, max_attempts=3, stall_min=12,
             what="FinLit AI's own writer (task #814, plan F6): reads the night's data packs for the most-asked questions and the head-to-head set "
                  "(FinLit's own data as the Free plan sees it, no outside AI), sends them to GitHub Actions where a small open model writes short "
