@@ -1307,6 +1307,21 @@ async def _load(app) -> dict:
     return cache
 
 
+async def held_rows(app) -> Optional[List[dict]]:
+    """Every active ETF's row for a crawler's list (task #921): this process's copy while it is under an hour old, else the Redis copy the nightly job
+    writes, else this process's older one. Never a database read; None when there is no copy."""
+    cache = getattr(app.state, "etf_cache", None)
+    if cache and time.time() - cache["at"] < 3600:
+        return cache["rows"]
+    try:
+        raw = await app.state.store.redis.get(ALL_KEY)
+        if raw:
+            return _unpack_rows(raw)
+    except Exception:                                          # Redis down or an unreadable copy: what this process has
+        log.info("the ETF list's stored copy could not be read")
+    return cache["rows"] if cache else None
+
+
 async def _hot(app) -> Optional[dict]:
     """The ready-made hot list: this process (60 s), Redis, then the etf_hot table. None when there is nothing hot (before the first nightly run)."""
     c = getattr(app.state, "etf_hot", None)

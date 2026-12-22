@@ -671,6 +671,19 @@ async def serve_one(client: FinEdgeClient, store: Store, symbol: str, statement:
     return result
 
 
+async def _visitor_waits(store: Store, items: List[Tuple[str, str]]) -> List[Tuple[str, str]]:
+    """Task #916: of the claimed companies, those a visitor is waiting for right now (the API sets pending:<symbol>:<statement> for every build it waits
+    on; a background refresh from the refresh lane has none). Redis trouble counts as waiting, as before."""
+    out = []
+    for sym, st in items:
+        try:
+            if await store.redis.exists(f"pending:{sym.upper()}:{st}"):
+                out.append((sym, st))
+        except Exception:
+            out.append((sym, st))
+    return out
+
+
 async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, idle_seconds: float = 0.5, recheck_seconds: float = QUEUE_RECHECK_S,
                       lanes: int = ONDEMAND_LANES) -> int:
     """With loop=True the idle wait watches a Redis flag set by enqueue, and looks at Postgres only when the flag is up (or every
@@ -704,12 +717,12 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
     serving: set = set()      # the visitor lanes now running (not the pre-warm one): while any runs, the bulk jobs' flag is kept up
     flag_at = [0.0]
 
-    def start(items, low: bool = False):
+    def start(items, low: bool = False, refresh: bool = False):
         for sym, st in items:
             task = asyncio.create_task(lane_low(sym, st) if low else lane(sym, st))
             active.add(task)
             task.add_done_callback(active.discard)
-            if not low:
+            if not low and not refresh:   # task #916: a background refresh holds a lane but does not keep the bulk jobs waiting
                 serving.add(task)
                 task.add_done_callback(serving.discard)
                 flag_at[0] = time.monotonic()
@@ -746,12 +759,15 @@ async def drain_queue(client: FinEdgeClient, store: Store, loop: bool = False, i
                     more = len(items) >= free
                     if items:
                         log.info("claimed %s (lanes busy %d of %d)", ", ".join(f"{a}/{b[:4]}" for a, b in items), len(active) + len(items), lanes)
-                        try:
-                            await store.redis.set(store.READER_FLAG, 1, ex=120)   # tells the bulk jobs to wait while these are prepared
-                        except Exception:   # nosec B110
-                            pass
+                        waited = await _visitor_waits(store, items)
+                        if waited:
+                            try:
+                                await store.redis.set(store.READER_FLAG, 1, ex=120)   # tells the bulk jobs to wait while these are prepared
+                            except Exception:   # nosec B110
+                                pass
                         total += len(items)
-                        start(items)
+                        start([it for it in items if it in waited])
+                        start([it for it in items if it not in waited], refresh=True)
                         continue   # more may be waiting and a lane may still be free
                     if not active:
                         try:
@@ -1253,6 +1269,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("send-whatsapp", help="send members' fresh alerts on WhatsApp (opted-in paid members only; needs WAHA_URL)")
     sub.add_parser("check-screens", help="email members when a company newly matches one of their saved screens")
     sub.add_parser("send-digest", help="send the weekly week-ahead email to members who switched it on")
+    sub.add_parser("errors-mail", help="mail the team today's errors list (server 5xx and browser errors by fingerprint; task #672)")
     p_q = sub.add_parser("refresh-quotes")
     p_q.add_argument("--max-minutes", type=float, default=QUOTES_BUDGET_S / 60, help="no new slice of companies after this long (the rest waits for the next run)")
     p_aud = sub.add_parser("audit-coverage", help="compare what the provider sends with what the reports show, for a random sample (exit 1 on any mismatch)")
@@ -1280,6 +1297,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_prune = sub.add_parser("prune", help="keep the database inside its storage limit (reports outside the top INGEST_LIMIT nobody opened lately, old prices and logs)")
     p_prune.add_argument("--keep", type=int, default=None, help="companies always kept (default: PRUNE_KEEP, else 2500, never below INGEST_LIMIT)")
     sub.add_parser("refresh-calendars", help="IPO and results calendars from the data provider")
+    sub.add_parser("indexnow", help="tell Bing and the other IndexNow engines which public addresses are new or changed (task #664)")
     p_ip = sub.add_parser("refresh-ipo-prices", help="listed IPOs' listing-day prices and latest close from the NSE and BSE daily price files")
     p_ip.add_argument("--max-dates", type=int, default=60, help="listing dates read in this run")
     p_ip.add_argument("--max-minutes", type=float, default=10.0, help="start no new file after this many minutes")
@@ -1741,6 +1759,12 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "canary":
             from .jobs.cli import run_canary
             return await run_canary(settings, store)
+        if args.cmd == "errors-mail":
+            from .auth.mailer import ConsoleMailer, ResendMailer
+            from . import errortrack
+            mailer = ResendMailer(settings.resend_api_key, settings.mail_from) if settings.mail_mode == "resend" and settings.resend_api_key else ConsoleMailer(store.pool)
+            print(json.dumps(await errortrack.send_daily(store.redis, mailer, errortrack.mail_to(settings), settings.public_site_url)))
+            return 0
         if args.cmd in ("check-screens", "send-digest"):
             from .auth.mailer import ConsoleMailer, ResendMailer
             mailer = ResendMailer(settings.resend_api_key, settings.mail_from) if settings.mail_mode == "resend" and settings.resend_api_key else ConsoleMailer(store.pool)
@@ -2937,6 +2961,10 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
                 print(await jobs.rebuild_metrics(store, args.only_missing), "companies updated")
             else:
                 print(await jobs.refresh_indices(store))
+            return 0
+        if args.cmd == "indexnow":   # task #664: no FinEdge call; the site's own sitemap and the IndexNow endpoint
+            from . import indexnow
+            print(json.dumps(await indexnow.run(store, settings), default=str))
             return 0
         if args.cmd == "shadow-compare":   # Part 13: no FinEdge call at all (the stored answers against the platform)
             from . import data_source
