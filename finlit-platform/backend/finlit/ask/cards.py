@@ -168,11 +168,20 @@ _TERMS = [re.compile(p, re.I) for p in (
 _OF_TAIL = re.compile(r"^(?P<x>.+?)\s+(?:breakdown|analysis|decomposition|split|formula|model)\s+of\s+.+$", re.I)
 
 
+_BRACKETS = re.compile(r"\([^()]*\)")
+
+
+def _no_brackets(text: str) -> str:
+    """The text without its bracketed parts, spaces closed up. Linear: a bracket's inside holds no bracket, so nothing is scanned twice
+    (CodeQL: no polynomial pattern on a member's question)."""
+    return " ".join(_BRACKETS.sub(" ", text).split())
+
+
 def term_written_otherwise(t: str) -> Optional[Dict[str, Any]]:
     """The Glossary entry for a term written another way (AI-CONTENT's head-to-head classification, 22 Dec 2026): examples in brackets left
     out ("factor ETFs (momentum, low volatility, quality)"), two names for one entry ("smart-beta or factor ETFs": both, or the first with the
     second's last word, must name the same entry), or "the DuPont breakdown of ROE" read as DuPont. Pure: tested."""
-    t = re.sub(r"\s*\([^)]*\)", "", t or "").strip()
+    t = _no_brackets(t or "")
     hit = term_of(t)
     if hit:
         return hit
@@ -190,7 +199,7 @@ def term_written_otherwise(t: str) -> Optional[Dict[str, Any]]:
 
 def define_term(question: str) -> Optional[Dict[str, Any]]:
     q = " ".join((question or "").split())
-    bare = re.sub(r"\s*\([^)]*\)", "", q)            # examples in brackets ("factor ETFs (momentum, low volatility, quality)")
+    bare = _no_brackets(q)                         # examples in brackets ("factor ETFs (momentum, low volatility, quality)")
     for text in dict.fromkeys((q, bare)):
         for rx in _DEFINE:
             m = rx.match(text)

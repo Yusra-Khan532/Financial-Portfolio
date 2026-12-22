@@ -25,3 +25,13 @@ def test_a_term_written_another_way_finds_its_entry(q, term):
 ])
 def test_no_card_for_a_question_a_definition_does_not_answer_whole(q):
     assert cards.glossary_card(q) is None
+
+
+def test_bracket_removal_is_linear_on_hostile_text():
+    import time
+    hostile = "What is " + "(" * 20000 + "\t" * 20000
+    t0 = time.monotonic()
+    cards.define_term(hostile)
+    cards.term_written_otherwise("(" * 20000 + " x")
+    assert time.monotonic() - t0 < 1.0
+    assert cards._no_brackets("factor ETFs (momentum, low volatility)  and (x) more") == "factor ETFs and more"
