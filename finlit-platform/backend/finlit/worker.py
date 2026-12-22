@@ -1383,6 +1383,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_la.add_argument("--limit", type=int, default=400, help="documents written in this run")
     p_fl = sub.add_parser("filing-lines", help="a line for every filing (task #793, FinLit AI plan C5; finlit/filing_lines.py): kind and one-line summary by rules, newest first")
     p_fl.add_argument("--max-minutes", type=float, default=6.0, help="stop after this many minutes; the next run continues")
+    p_ow = sub.add_parser("order-wins", help="order wins from the stored filings (task #885, FinLit AI A8; finlit/orders/): value, counterparty, scope and execution period by rules, each with its quote, newest first")
+    p_ow.add_argument("--max-minutes", type=float, default=6.0, help="stop after this many minutes; the next run continues")
+    p_ow.add_argument("--limit", type=int, default=5000, help="filings read in this run")
     p_da = sub.add_parser("write-doc-articles", help="FinLit AI's document articles (task #620; finlit/ask/articles.py): a page-cited article for each kept document, newest first, within today's cap")
     p_da.add_argument("--limit", type=int, default=60, help="documents written in this run")
     p_da.add_argument("--max-minutes", type=float, default=25.0, help="start no new article after this many minutes; the next run continues")
@@ -2789,6 +2792,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await filing_lines.run(store, max_minutes=args.max_minutes)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "order-wins":
+            from .mf import record_run
+            from .orders import job as order_job
+            try:
+                res = await order_job.run(store, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise

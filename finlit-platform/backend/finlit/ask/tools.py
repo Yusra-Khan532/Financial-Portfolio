@@ -25,6 +25,7 @@ from . import unlisted as U      # task #806 (FinLit AI A12b): unlisted companie
 from . import briefs as BR       # task #883 (A8 gap): the company brief, the About section, with its sources
 from . import companies as C     # task #867: names for the codes a member saved
 from . import myexposure as MX   # task #769 (plan D1): the member's holdings joined with results, disclosed exposures and filings
+from . import orders as OW       # task #885 (plan A8): a company's or an industry's order wins, read from the stored filings
 
 # A tool result is kept under about 3,000 tokens (the MCP server allows 100 KB): smaller is faster and cheaper, and the biggest list is cut with a note.
 RESULT_CAP = 12_000
@@ -241,6 +242,7 @@ TOOLS.insert(TOOLS.index(S.TOOLS[-1]) + 1, F.TOOL)   # task #560: a company's fi
 TOOLS.insert(TOOLS.index(F.TOOL), DP.tool())          # task #615: search every kept document, before the filing history and the whole-document read
 TOOLS.insert(TOOLS.index(F.TOOL) + 1, U.TOOL)         # task #806: unlisted companies, with the company tools (after the filing history)
 TOOLS.insert(TOOLS.index(R.TOOLS[0]), __import__("finlit.schemes", fromlist=["tool"]).tool())   # task #825 (plan A6): central government schemes from official releases
+TOOLS.insert(TOOLS.index(U.TOOL) + 1, OW.TOOL)          # task #885: order wins from the filings, with the company tools
 BY_NAME: Dict[str, Tool] = {t.name: t for t in TOOLS}
 BY_NAME.update(W.BY_NAME)        # Part 20: callable by name (a closed desk answers with its closed line); listed only while the desk is open
 # What the panel says while a tool runs ("Reading RELIANCE's ratios…")
@@ -253,7 +255,7 @@ DOING = {"search_documents": "Searching the company documents", "search_stocks":
          "get_data_freshness": "Checking how fresh the data is", "get_my_portfolio": "Reading your portfolio", "get_my_funds": "Reading your mutual funds",
          "get_my_watchlists": "Reading your watchlists", "get_my_past_chats": "Searching your past chats", "get_my_exposure": "Joining your holdings with FinLit's data", "get_company_card": "Reading the company page", "get_finlit_prism": "Reading FinLit Prism",
          "get_company_section": "Reading the company page", "get_company_brief": "Reading the company brief", **P.DOING, **S.DOING, **H.DOING, **R.DOING,
-         "search_company_filings": "Reading the filing history", "get_government_schemes": "Reading the government schemes", **W.DOING, **U.DOING}   # task #560; Part 20: the Global Desk's tools
+         "search_company_filings": "Reading the filing history", "get_government_schemes": "Reading the government schemes", OW.NAME: OW.DOING, **W.DOING, **U.DOING}   # task #560; task #885; Part 20: the Global Desk's tools
 
 
 # The web, for what FinLit's data does not hold (founder, 18 Nov 2026: answer every question, as Claude does, in a few simple lines). Run by the provider;

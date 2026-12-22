@@ -947,6 +947,16 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "filings already in the feed, newest first, each PDF fetched once from the exchange's archive (one request at a time with a pause, "
                  "robots.txt obeyed) and read by rules; a row is kept only when the form's own sum agrees (held before +/- traded = held after); "
                  "150 a run, none started after 10 min; a file that fails is tried again after 3, 9 and 27 days (finlit/insider/)"),
+        # task #885 (FinLit AI A8, order books and order wins): the filings the line job kinded "Order win", read by rules from their stored subject
+        # and opening text (finlit/orders/); database and regular expressions only, no download and no model, so light and small; probe-driven
+        # every hour while there is work, outside market hours and the sector job's hours (FILING_HOURS) like filing-day; resumable
+        Job("order-wins", ("order-wins", "--max-minutes", "6", "--limit", "5000"), cls="light", priority=57, max_runtime_min=12, weight_mb=150,
+            stall_min=10, interval_min=60, time_rule=FILING_HOURS, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
+            probe="order-wins", min_gap_min=30,
+            what="Order wins (task #885, FinLit AI A8): each exchange filing the line job kinded \"Order win\" read by rules from its own subject "
+                 "and opening text (no model, nothing fetched): the order's value, currency and unit, counterparty, scope and execution period, "
+                 "and the order book, each only where the filing states it, with its quote; a blank keeps its reason; newest first, resumable, "
+                 "outside market hours (finlit/orders/; /api/orders and FinLit AI's get_order_wins)"),
         Job("feed-sort", ("feed-sort", "--max-minutes", "20"), priority=45, max_runtime_min=30, weight_mb=120, stall_min=20,
             windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True,
             what="News & filings sorting (task #309): when the feed's sorting rules change (feed.SORT_RULES), re-sorts every stored filing once into result / "

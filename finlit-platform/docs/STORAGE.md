@@ -369,6 +369,13 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 | `deep_auto_doc` (migration `322_deep_auto.sql`): one row per version of a deep report the pipeline wrote: its fact file, the writer's prose, the assembled report, the held slots with their reasons, the audit, the shadow scores, a SHA-256 of the report | new table, empty until the writer runs (steps b-d); about 250-400 KB a row; 227 docs with 5 versions each about 450 MB at most; nothing is removed (a newer published version marks the older one `superseded`) | the database | `DROP TABLE deep_auto_doc` (nothing reads it while nothing is published) |
 | feature flag `deep_auto_publish` (same migration) | new row, **off**: nothing the pipeline writes is published (laid over the repo seed by the `learn-docs` run) until it is switched on after the shadow numbers pass | `feature_flags` | switch it off in Console > Features: the next `learn-docs` run writes the repo seed again |
 
+**20 Dec 2026, task #885** (FinLit AI plan A8, order books and order wins: one new table and one partial index, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `order_win` (migration `325_order_wins.sql`): one row per exchange filing kinded "Order win" (`feed_id` unique), read by rules from its stored category, subject and opening text: the order's value, currency and unit, counterparty, scope, execution period and order book only where the filing states them, each with its quote, each blank with its reason; derived from `feed_items`, nothing fetched | new table; about 1 KB a row with its quotes and indexes; a few dozen order-win filings a day, about 10,000 rows a year, about 10 MB a year (estimate, not measured on the live feed); never pruned; a filing removed from the feed by hand leaves its row (`feed_id` set to NULL) | the database | `DROP TABLE order_win` and revert the PR; nothing else reads it but `/api/orders*` and FinLit AI's `get_order_wins` (the rows can be made again from `feed_items` by the `order-wins` job) |
+| `feed_items_order_win_idx` (same migration): a partial index of the order-win filings, newest first, for the job's queue | new index; a few dozen entries a day, well under 1 MB a year | the database | `DROP INDEX feed_items_order_win_idx` |
+
 ## Console > Storage (live, administrators only)
 
 `/console?tab=storage` reads `GET /api/admin/storage` (`finlit/storage.py`) each time it opens and every five minutes while it stays open. It never changes anything.
