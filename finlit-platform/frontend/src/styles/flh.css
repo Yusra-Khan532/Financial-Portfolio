@@ -112,7 +112,8 @@
 .flh .flh-search kbd { flex: 0 0 auto; padding: 2px 6px; border: 1px solid var(--line); border-radius: var(--ui-r-mark); background: transparent; box-shadow: none; font: 500 var(--fs-12)/1.4 Inter, sans-serif; color: var(--faint); }
 @container (max-width: 270px) { .flh .flh-long { display: none; } .flh .flh-short { display: inline; } }
 @container (max-width: 150px) { .flh .flh-search kbd { display: none; } }
-@container (max-width: 64px) { .flh .flh-short { display: none; } .flh .flh-search > svg { margin: 0 auto; } }
+/* Icon only: the word "Search" is hidden from sight but kept as the button's name (task #671: the button has no aria-label, so its name is its words) */
+@container (max-width: 64px) { .flh .flh-short { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; } .flh .flh-search > svg { margin: 0 auto; } }
 
 /* the right side */
 .flh .flh-right { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
