@@ -66,3 +66,15 @@ def test_merge_averages_with_the_kept_time_keeps_unmeasured_ones_and_drops_remov
     merged = ci_shards.merge([str(fresh)], ["tests/test_a.py", "tests/test_b.py", "tests/test_new.py"],
                              {"tests/test_a.py": 2.0, "tests/test_b.py": 2.0, "tests/test_gone.py": 3.0})
     assert merged == {"tests/test_a.py": 7.0, "tests/test_b.py": 2.0, "tests/test_new.py": 7.0}
+
+
+def test_a_failed_shard_fails_the_run_with_no_summary_job():
+    """The shards are the checks (22 Dec 2026): the summary job "backend" was removed because it queued behind the runner backlog. The workflow
+    run's conclusion, which the deploy gate reads, is failure when any shard fails, as long as no shard may fail quietly; fail-fast stays off so
+    every shard runs to the end and names its own failures."""
+    import yaml
+    wf = yaml.safe_load((BACKEND.parent.parent / ".github" / "workflows" / "platform-ci.yml").read_text())
+    shard = wf["jobs"]["backend-shard"]
+    assert "continue-on-error" not in shard and shard["strategy"].get("fail-fast") is False
+    assert "backend" not in wf["jobs"]
+    assert not any("backend-shard" in str(j.get("needs", "")) for j in wf["jobs"].values())
