@@ -93,3 +93,15 @@ async def test_a_lender_gets_the_honest_line_or_its_own_operating_margin():
     # a company that is not a lender with no figures: plainly none held, never the lender line
     c = await PG.page_card(gw_for(ratios={"latest": {}, "history": {}, "meta": {}}), "What is the company's interest coverage trend?", "ZZCO")
     assert c["text"].splitlines()[1] == "- Interest coverage: FinLit's company report holds no yearly figures of it for this company [FinLit company report, ratios]"
+
+
+@pytest.mark.parametrize("q", ["How do I turn my profits into cash on Zerodha?", "How can I convert my profit into cash?",
+                               "What is cash conversion in trading?"])
+def test_cash_questions_about_the_member_or_in_general_are_not_the_company_cash_card(q):
+    # B3's check layer (22 Dec): the cash card is the company's; "my profits" are the member's own
+    assert PG.asks_page(q) != "cash"
+
+
+def test_the_company_cash_questions_still_read():
+    for q in ("Does the company turn its profit into cash?", "What is its cash conversion?", "Does this business convert profit to cash?"):
+        assert PG.asks_page(q) == "cash", q
