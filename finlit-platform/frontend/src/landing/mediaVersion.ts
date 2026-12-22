@@ -1,0 +1,4 @@
+// Task #849: the landing page's clips, preview pictures and product tour carry the current logo since 22 Dec 2026 under their old file names. Browsers and
+// Cloudflare keep these files for 4 hours, so their addresses carry this mark and are fetched afresh at once, as the logo files' do (brandLogo.ts, task #900).
+// When a file is replaced again, change the number in the same pull request, and never ask the live site for the new address before its files are live.
+export const MEDIA_V = "?v=849";

@@ -27,12 +27,15 @@ export type Summ = { n: number; score?: number; dated?: number | null; cited?: n
   bucketAgree?: number | null; seconds?: number | null; tokens?: number | null };
 export type Breakdown = { overall: Summ; byBucket: Record<string, Summ>; byIntent: Record<string, Summ>;
   review: { qid: string; question: string; score: number | string | null; refusal: string | null; intent: string }[] };
-export type Verdict = "pass" | "partial" | "fail";
-export type Tally = Record<Verdict, number>;
+// The coordinator's decision (22 Dec 2026): a reply opening "FinLit does not hold a figure that answers this directly" is an honest gap, its own
+// verdict, never a pass; the run counts gaps apart from the pass / partial / fail tally.
+export type Verdict = "pass" | "partial" | "fail" | "gap";
+export type Tally = Record<"pass" | "partial" | "fail", number>;
+export type Gaps = { now: number; bank: number; m6: number; groups: Record<string, number> };
 export type IrisPrompt = { qid: string; question: string; group: string | null; task: string | null; wording: string | null; passIf: string | null;
   baseline: Verdict | null; verdict: Verdict; score: number | string | null; notes: string[]; change: "better" | "same" | "worse" | null };
 export type Iris = { prompts: IrisPrompt[]; now: Tally; baselineSame: Tally; baseline: { date: string; prompts: number; finlit: Tally; iris: Tally };
-  groups: Record<string, { n: number; now: Tally; baseline: Tally }>; asked: number; inFile: number; inHeadToHead: number; target: string; rule: { pass: number; partial: number; note: string }; better: number; worse: number };
+  groups: Record<string, { n: number; now: Tally; baseline: Tally }>; asked: number; inFile: number; inHeadToHead: number; target: string; rule: { pass: number; partial: number; note: string }; better: number; worse: number; gaps?: Gaps };
 type Tally616 = { n: number; correctPct: number | null; partialPct: number | null; score: number | null };
 export type FactSummary = { overall: Tally616; byKind: Record<string, Tally616> };
 type One = { run: CheckRun; answers: CheckAnswer[]; breakdown?: Breakdown; iris?: Iris; facts?: FactSummary };
@@ -68,12 +71,15 @@ export function bankLine(s: Summ | undefined): string {
     s.seconds != null ? `${s.seconds} s an answer` : null, s.tokens != null ? `${s.tokens} tokens an answer` : null].filter(Boolean).map(afterDot).join(" · ");
 }
 const tally = (t: Tally | undefined) => (t ? `${t.pass} pass, ${t.partial} partial, ${t.fail} fail` : "—");
-const VERDICT = { pass: "Pass", partial: "Partial", fail: "Fail" } as const;
+export const VERDICT = { pass: "Pass", partial: "Partial", fail: "Fail", gap: "Honest gap" } as const;
 /** Task #566: the head-to-head's totals in words: this run against FinLit's baseline on the same prompts, and Iris's totals (pure: tested on its own). */
 export function irisLines(i: Iris | undefined): string[] {
   if (!i || !i.asked) return [];
   const out = [`This run: ${tally(i.now)} over ${i.asked} prompt${i.asked === 1 ? "" : "s"}; on ${i.baseline.date} FinLit had ${tally(i.baselineSame)} on the same prompts ` +
     `(${i.better} better, ${i.worse} worse).`];
+  const g = i.gaps;
+  if (g && g.now + g.bank > 0) out.push(`${g.now} more said FinLit does not hold the figure${g.bank ? ` (${g.bank} more in the question bank)` : ""}: ` +
+    "an honest gap, counted apart and never a pass.");
   out.push(`Over all ${i.inHeadToHead} prompts on ${i.baseline.date}: FinLit ${tally(i.baseline.finlit)}; Iris ${tally(i.baseline.iris)}.`);
   if (i.inFile < i.inHeadToHead) out.push(`${i.inFile} of the ${i.inHeadToHead} prompts are in the set so far (the ones the fix tasks name); the rest are added when the team's file is in.`);
   return out;

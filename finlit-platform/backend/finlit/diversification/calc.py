@@ -60,13 +60,7 @@ def round_half_up(x: float) -> int:
     return int(np.floor(x + 0.5))
 
 
-def iso_week_key(d: date) -> str:
-    y, w, _ = d.isocalendar()
-    return f"{y}-W{w:02d}"
-
-
-def iso_week(dates: Iterable[str]) -> List[str]:
-    return [iso_week_key(datetime.strptime(str(d)[:10], "%Y-%m-%d").date()) for d in dates]
+from .weeks import iso_week, iso_week_key  # noqa: E402,F401  (pandas-free: the website's cache keys use them without loading this module)
 
 
 def week_monday(week: str) -> date:
