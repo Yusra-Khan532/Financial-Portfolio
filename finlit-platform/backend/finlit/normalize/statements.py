@@ -73,13 +73,26 @@ def unique_years(labels: List[Optional[str]], ends: List[Any]) -> List[Optional[
 
 def year_labels(rows: List[Row]) -> List[Optional[str]]:
     """#899 (22 Dec 2026): each yearly period named by the calendar year it ends in (year_end_label: Sep 2026 -> FY26), as the company names
-    it. When two periods of one table would share a name that way (a year end moved later within one calendar year: Mar 2025, then Sep 2025),
-    that table keeps the April-March names with the repeat resolved as before (fiscal_year_label + unique_years), so no label ever repeats."""
+    it. When two periods of one table would share a name that way, the FY name goes to the period on the company's current year end (the month
+    of the latest period) and the other, off-cycle one is named by its month (Siemens Energy India's period to 28 Feb 2025 beside its year to
+    30 Sep 2025: "Feb 2025", "FY25"; a year end moved from March to September in 2025: "Mar 2025", "FY25"), so no name repeats and every
+    statement of the company names the same period alike. Only if a name would still repeat does the table keep the April-March names (the
+    rule before, fiscal_year_label + unique_years)."""
     named = [year_end_label(r.get("period_end"), r.get("year")) for r in rows]
     present = [x for x in named if x]
     if len(set(present)) == len(present):
         return named
-    return unique_years([fiscal_year_label(r.get("period_end"), r.get("year")) for r in rows], [parse_date(r.get("period_end")) for r in rows])
+    ends = [parse_date(r.get("period_end")) for r in rows]
+    month = next((e.month for e in reversed(ends) if e), None)
+    counts: Dict[str, int] = {}
+    for x in present:
+        counts[x] = counts.get(x, 0) + 1
+    out = [quarter_label(r.get("period_end")) if (lab and counts[lab] > 1 and e and e.month != month) else lab
+           for lab, e, r in zip(named, ends, rows)]
+    present = [x for x in out if x]
+    if len(set(present)) == len(present):
+        return out
+    return unique_years([fiscal_year_label(r.get("period_end"), r.get("year")) for r in rows], ends)
 
 
 def year_label_map(table: dict) -> Dict[str, str]:

@@ -37,10 +37,19 @@ def test_siemens_moved_from_september_to_march_keeps_one_label_per_year():
     assert _years(["2023-09-30", "2024-09-30", "2025-09-30", "2026-03-31"]) == ["FY23", "FY24", "FY25", "FY26"]
 
 
-def test_a_year_end_moved_later_within_one_calendar_year_falls_back_to_the_old_names():
-    """Mar 2025 then Sep 2025 would both be FY25 by the year they end in: that table keeps the April-March names (FY25, FY26), never two alike."""
-    got = _years(["2024-03-31", "2025-03-31", "2025-09-30"])
-    assert got == ["FY24", "FY25", "FY26"] and len(set(got)) == 3
+def test_a_year_end_moved_later_within_one_calendar_year_names_the_off_cycle_period_by_its_month():
+    """Mar 2025 then Sep 2025 would both be FY25: the FY name goes to the current year end (Sep), the old one is named by its month."""
+    assert _years(["2024-03-31", "2025-03-31", "2025-09-30"]) == ["FY24", "Mar 2025", "FY25"]
+
+
+def test_siemens_energy_balance_sheet_stub_to_feb_2025_never_shares_a_name_and_matches_the_profit_and_loss():
+    """Siemens Energy India's stored balance sheet: a period to 28 Feb 2025, then years to Sep 2025 and Sep 2026 (stored names FY25, FY26, FY27).
+    Its profit and loss runs Sep 2024, Sep 2025, Sep 2026. The same period gets the same name in both."""
+    bs = _years(["2025-02-28", "2025-09-30", "2026-09-30"])
+    pl = _years(["2024-09-30", "2025-09-30", "2026-09-30"])
+    assert bs == ["Feb 2025", "FY25", "FY26"] and pl == ["FY24", "FY25", "FY26"]
+    cf = _years(["2024-09-30", "2025-02-28", "2025-09-30", "2026-09-30"])         # its cash flow held "FY25" twice before
+    assert cf == ["FY24", "Feb 2025", "FY25", "FY26"]
 
 
 def test_gillette_and_nestle_moved_to_march_still_one_label_per_year():
