@@ -43,12 +43,21 @@ describe("task #656: the fund page's Common questions move to the site FAQ", () 
     const box = document.getElementById(b.getAttribute("aria-controls")!)!;
     expect([b.getAttribute("aria-expanded"), box.hidden]).toEqual(["false", true]);
     expect(b.textContent).toContain("Questions about this page");
+    expect(box.getAttribute("hidden")).toBe("until-found");                  // task #671: find-in-page still reaches the shut questions ...
+    fireEvent(box, new Event("beforematch"));                                // ... and a match opens the line
+    expect([b.getAttribute("aria-expanded"), box.hidden]).toEqual(["true", false]);
+    fireEvent.click(b);
+    expect([b.getAttribute("aria-expanded"), box.hidden]).toEqual(["false", true]);
     fireEvent.click(b);
     expect([b.getAttribute("aria-expanded"), box.hidden]).toEqual(["true", false]);
     expect(b.querySelector("a")).toBeNull();                                 // task #671: the link is beside the button, never inside it
     const all = line.querySelector(":scope > a.pfq-all")!;                      // in the line itself, besides the one at the foot of the open box
     expect(all.textContent).toBe("All FAQs");
     expect(all.getAttribute("href")).toBe("/faq#mutual-funds");
+  });
+
+  it("the site's [hidden] rule leaves until-found to the browser (task #671), with no more weight than before", () => {
+    expect(src("styles/finlit.css")).toContain('[hidden]:where(:not([hidden="until-found"])) { display: none !important; }');
   });
 
   it("the fund page shows one folded line in their place, opening the same set", () => {
