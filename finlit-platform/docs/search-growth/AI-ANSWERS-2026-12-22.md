@@ -1,6 +1,6 @@
 # Ready for AI answers and agents: every public page type, 22 Dec 2026
 
-*Workspace task #913, asked by Pranjal Jain on 22 Dec 2026. One live page of each public page type (74 pages), fetched once each as GPTBot, 1.5 seconds apart, on 22 Dec 2026. `/prism` was not read: `robots.txt` asks AI crawlers to stay out. `BROWSER-PROMPTS-2026-12.md` P9 and P12 measure whether AI tools name FinLit; this file measures whether the pages are ready to be quoted.*
+*Workspace task #913, asked by the owner's team on 22 Dec 2026. One live page of each public page type (74 pages), fetched once each as GPTBot, 1.5 seconds apart, on 22 Dec 2026. `/prism` was not read: `robots.txt` asks AI crawlers to stay out. `BROWSER-PROMPTS-2026-12.md` P9 and P12 measure whether AI tools name FinLit; this file measures whether the pages are ready to be quoted.*
 
 **Result: 6.2 of 10 before, 8.0 of 10 after this pull request.** "After" is worked out from this branch, not measured live: the Learn, glossary, fund, ETF and IPO rows are rendered from the branch (funds, ETF and IPO with the tests' made-up figures, Learn from the repo's stored text), and the other rows add the two changes every page of their kind gets. Run the live check after the deploy.
 
