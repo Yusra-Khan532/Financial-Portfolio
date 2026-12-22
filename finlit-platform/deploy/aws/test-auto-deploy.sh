@@ -340,4 +340,34 @@ check;                                                       ok "...back to the 
 at HEAD green; check; ok "(set-up) the newest is deployed" "$(rev HEAD)" "$(cat "$D")"
 : > "$L"; commit u1; at HEAD running; commit u2; at HEAD~1 green; check
 ok "a short history above the deployed commit: as before, the green one is deployed, and no note" "$(rev HEAD~1):0" "$(cat "$D"):$(grep -c "more than AUTO_DEPLOY_LOOKBACK" "$L")"
+# 17. kept reds (21 Dec 2026, live: main green from about 19:15 UTC, live still on 905bcbe): 49 commits above the deployed one, the 24 oldest red with every
+#     run finished, the 25th green, the rest still running. Every check spent its 12 asks on the newest and the same 11 oldest reds, so the green one was
+#     never asked. Now a final red is kept and costs no ask, so each check walks 11 further up: the green one is deployed by the third check
+#     (1 + 11 + 11 + 2 asks), never with more than CI_ASK_MAX asks, never a red one, never backwards.
+printf 'REPO_URL=%s\nREPO_BRANCH=main\nREPO_SUBDIR=sub\nAUTO_DEPLOY_LOOKBACK_MAX=60\n' "$ORIGIN" > "$FINLIT_HOME/auto-deploy.conf"
+cp "$T/running.json" "$T/ci.json"; rm -f "$FINLIT_HOME/state/auto_failed_sha" "$FINLIT_HOME/state/auto_failed_list" "$FINLIT_HOME/state/ci_reds"
+commit k0; at HEAD green; check; K0="$(rev HEAD)"; ok "(set-up) a green commit is deployed" "$K0" "$(cat "$D")"
+K=(); for i in $(seq 1 49); do commit "k$i"; K[$i]="$(rev HEAD)"; done
+for i in $(seq 1 24); do at "${K[$i]}" red; done; at "${K[25]}" green
+deployed_at=""; most=0; wrong=no
+for n in 1 2 3; do
+  check; [ "$(asks)" -le "$most" ] || most="$(asks)"
+  d="$(cat "$D")"; for i in $(seq 1 24); do [ "$d" = "${K[$i]}" ] && wrong=yes; done
+  [ -z "$deployed_at" ] && [ "$d" = "${K[25]}" ] && deployed_at=$n
+done
+ok "24 old reds with every run finished below the only green commit (25th of 49): it is deployed by the third check" "3" "${deployed_at:-never}"
+ok "...never more than CI_ASK_MAX (12) asks in a check" "yes" "$([ "$most" -le 12 ] && echo yes || echo no)"
+ok "...and never a red commit" "no" "$wrong"
+ok "...the kept reds are the finished ones" "24" "$(grep -c "red: Platform CI failure" "$FINLIT_HOME/state/ci_reds")"
+# a kept red that a re-run turns green is found with the asks left over (it is newer than the deployed one, so it is deployed). Commits still running
+# are not known yet and take the budget first; here the 24 above the deployed one have all finished red, as they do once their runs end.
+for i in $(seq 26 49); do at "${K[$i]}" red; done; check; check; check
+ok "(set-up) the 23 finished reds below the newest are kept" "23" "$(for i in $(seq 26 48); do grep -c "^${K[$i]} " "$FINLIT_HOME/state/ci_reds"; done | paste -sd+ | bc)"
+at "${K[31]}" green; check
+ok "a kept red turned green by a re-run is asked again with the budget left over and deployed" "${K[31]}" "$(cat "$D")"
+ok "...its kept red is gone" "0" "$(grep -c "^${K[31]} " "$FINLIT_HOME/state/ci_reds")"
+# a red whose other run is still going is not final: it is never kept, so it is asked again at the next check
+runs "Platform CI|completed|failure" "Security|in_progress||1"; cp "$T/ci.json" "$T/redrunning.json"; cp "$T/running.json" "$T/ci.json"
+at "${K[40]}" redrunning; check
+ok "a red with a run still going is not kept" "0" "$(grep -c "^${K[40]} " "$FINLIT_HOME/state/ci_reds")"
 exit $fail
