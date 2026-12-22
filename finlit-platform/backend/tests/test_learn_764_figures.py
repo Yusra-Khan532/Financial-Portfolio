@@ -165,6 +165,9 @@ async def test_the_sync_keeps_the_marks_and_fills_finlit_ais_text_and_a_price_mo
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM doc_figures")
         await conn.execute("DELETE FROM company_classification WHERE industry = 'Banks'")
+        # the figures' date is the day these two companies' prices last traded (listing_quotes.traded_at, task #869): a quote another test left
+        # for them (traded 2026-10-30 in a CI shard) dated the figures 30 Oct; this test sets its own, none, so the date is the scores' date
+        await conn.execute("DELETE FROM listing_quotes WHERE symbol IN ('HDFCBANK', 'ICICIBANK')")
         await _scores(conn, [("HDFCBANK", "HDFC Bank Ltd", 1400000, 17.06, 12.3), ("ICICIBANK", "ICICI Bank Ltd", 900000, 18.4, -4.6)])
     got = await _seed(store)
     assert got["figures"] >= 1 and got["held"] == 0
@@ -312,3 +315,21 @@ async def test_the_admin_route_shows_the_counts_and_the_figures_and_no_one_else_
     assert any(f["docId"] == BANKS and f["companies"] >= 1 and f["asOf"] for f in body["figures"])
     async with app.state.store.pool.acquire() as conn:
         await conn.execute("DELETE FROM snapshots WHERE etag = 'e766'")
+
+
+@pg
+async def test_the_figures_date_follows_the_groups_own_trades_not_another_listings_stale_quote(store):  # noqa: F811
+    # task #869 follow-up: the figures are dated by the day their prices traded; a stale quote of a listing outside the group (a test's leftover
+    # dated 30 Oct 2026 dated Banks 30 Oct) must not move the group's date, while the group's own last trade does
+    async with store.pool.acquire() as conn:
+        await conn.execute("DELETE FROM company_classification WHERE industry = 'Banks'")
+        await _scores(conn, [("HDFCBANK", "HDFC Bank Ltd", 1400000, 17.06, 12.3), ("ICICIBANK", "ICICI Bank Ltd", 900000, 18.4, -4.6)])
+        await conn.execute("DELETE FROM listing_quotes WHERE symbol IN ('HDFCBANK', 'ICICIBANK', 'ZZSTALE869')")
+        try:
+            await conn.execute("INSERT INTO listing_quotes (symbol, price, traded_at) VALUES ('ZZSTALE869', 10, '2026-10-30T10:00:00Z')")
+            f = await figures.compute(conn, "Banks")
+            assert f["as_of"] == "2026-12-18"                                            # the scores' day: no trade of the group's own
+            await conn.execute("INSERT INTO listing_quotes (symbol, price, traded_at) VALUES ('HDFCBANK', 1500, '2026-12-17T10:00:00Z')")
+            assert (await figures.compute(conn, "Banks"))["as_of"] == "2026-12-17"   # the group's own last trade, earlier than the scores' day
+        finally:
+            await conn.execute("DELETE FROM listing_quotes WHERE symbol IN ('HDFCBANK', 'ZZSTALE869')")

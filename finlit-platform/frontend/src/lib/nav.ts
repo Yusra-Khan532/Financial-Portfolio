@@ -106,9 +106,7 @@ export const MENU: MenuGroup[] = [
     i("/concalls", "Concall monitor", "Earnings call investor presentations, AI summaries and upcoming result meets", "play", { added: "2026-11-21" }),   // task #278 (after the pack): joins the group whose line describes it
     i("/ipo", "IPO", "Issues open now and upcoming, and every IPO since 2020: listing, subscription, GMP and returns", "activity"),   // task #329: one page for the IPO calendar and All IPOs
     i("/news", "News & filings", "Exchange filings and headlines", "notes", { not: "/news/journal" }),   // task #535: the journal has its own item
-    // task #470: the filings, news and presentations with their filters and the tone of their wording; task #709 (Chinmay Jain, 13 Dec 2026: "remove it
-    // from analyse a company section and add it to the news section in the menu"): moved here from Analyse a company, right after News & filings
-    i("/timeline", "News sentiments", "Filings, news and presentations with filters, and their sentiment", "notes", { added: "2026-11-29" }),
+    // task #752: News sentiments (task #470, #709) is part of News & filings now (/timeline leads there); Bulk & block deals have their own page again
     // task #535: world and market news written by the FinLit team, beside the live exchange feed
     i("/news/journal", "News Journal", "World and market news written by the FinLit team, with sources", "pencil", { added: "2026-12-05" }),   // task #553: the pen of header-menus.json
   ] },
@@ -134,7 +132,7 @@ export const MENU: MenuGroup[] = [
   ] },
   { id: "apps", title: "Apps & add-ons", line: "FinLit in your browser and in your AI assistant", short: "Apps", icon: "spark", items: [
     i("/browser-extension", "Browser extension", "Look up terms and scores on any web page", "spark"),
-    i("/mcp", "Connect AI assistants", "Free, read-only data for Claude, ChatGPT and Cursor", "spark"),
+    // 21 Dec 2026 (the owner): Connect AI assistants (/mcp) is for administrators only until its plan is decided, so it is off the menu
   ] },
 ];
 const G = (id: string) => MENU.find((g) => g.id === id)!;
@@ -143,9 +141,8 @@ const titled = (id: string): NavGroup => ({ title: G(id).title, items: G(id).ite
 /** Find a page (task #282): a page matches on its name, its one line, its group's heading, and these short aliases (old names and plan words). */
 export const ALIASES: Record<string, string[]> = {
   "/documents": ["documents", "annual report", "presentation"],
-  "/timeline": ["company timeline", "timeline", "sentiment", "announcements", "exchange filings", "corporate announcements"],   // task #470; task #480: the old name finds it
+  "/news": ["news sentiments", "company timeline", "timeline", "sentiment", "tone", "announcements", "exchange filings", "corporate announcements"],   // task #752: News sentiments merged here (its words find it)
   "/advanced-score-screener": ["advanced", "prism screener", "advanced screener"],
-  "/mcp": ["mcp", "claude", "chatgpt"],
   "/query-builder": ["my baskets", "saved queries"],   // founder, 25 Nov 2026: My baskets is on the Query builder page ("baskets" is already in its line)
 };
 export function menuMatch(q: string, it: NavItem, g?: { title: string }): boolean {

@@ -1,0 +1,525 @@
+{
+ "doc_id": "A-B-fast-moving-consumer-goods--food-products--packaged-foods",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "haldiram",
+   "name": "Haldiram Snacks Food",
+   "cin": null,
+   "basic_industry": "Packaged Foods",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "The maker of Haldiram's namkeen, sweets and packaged foods, which started operations in FY2025; its promoters are third-generation entrepreneurs.",
+   "aliases": [
+    "Haldiram Snacks Food Private Limited",
+    "HSFPL"
+   ],
+   "site": null
+  },
+  {
+   "key": "saj",
+   "name": "Saj Food Products",
+   "cin": null,
+   "basic_industry": "Packaged Foods",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Kolkata-based maker of biscuits sold under the Bisk Farm brand, with cakes, rusks, snacks and Indian snacks (Indiaah), part of the Aparna Group.",
+   "aliases": [
+    "Saj Food Products Private Limited",
+    "Saj Food Products Pvt. Ltd.",
+    "SFPPL",
+    "Bisk Farm"
+   ],
+   "site": null
+  },
+  {
+   "key": "anmol",
+   "name": "Anmol Industries",
+   "cin": null,
+   "basic_industry": "Packaged Foods",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Kolkata-based maker of biscuits, cakes, cookies and rusk under the Anmol brand, sold mainly in eastern and northern India.",
+   "aliases": [
+    "Anmol Industries Limited",
+    "AIL",
+    "Anmol Biscuits"
+   ],
+   "site": null
+  },
+  {
+   "key": "bikanervala",
+   "name": "Bikanervala Foods",
+   "cin": null,
+   "basic_industry": "Packaged Foods",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A Delhi-based maker of namkeens, sweets and biscuits under the Bikano brand, sold mainly in northern India.",
+   "aliases": [
+    "Bikanervala Foods Private Limited",
+    "BFPL",
+    "Bikano"
+   ],
+   "site": null
+  },
+  {
+   "key": "unibic",
+   "name": "Unibic Foods India",
+   "cin": null,
+   "basic_industry": "Packaged Foods",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A maker of speciality cookies sold mostly in southern India, owned by Peepul Capital since 2013.",
+   "aliases": [
+    "Unibic Foods India Private Limited",
+    "Unibic"
+   ],
+   "site": null
+  },
+  {
+   "key": "kayem",
+   "name": "Kayem Food Industries",
+   "cin": null,
+   "basic_industry": "Packaged Foods",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A contract maker of breakfast cereals, extruded cereals, dehydrated fruit and vegetables, sauces and jams for FMCG brand owners, from plants in Haryana.",
+   "aliases": [
+    "Kayem Food Industries Private Limited",
+    "Kayem"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "haldiram",
+   "measure": "revenue",
+   "label": "Revenue (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 12977,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "The scale of operations has increased to ~ Rs 12977 crores in fiscal 2025"
+  },
+  {
+   "company": "haldiram",
+   "measure": "net_profit",
+   "label": "Profit after tax (Crisil)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1195,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "Profit after tax (PAT) Rs. Crore 1195 NA"
+  },
+  {
+   "company": "haldiram",
+   "measure": "revenue",
+   "label": "Revenue (Crisil)",
+   "period": "Apr–Sep 2025 (H1 FY2026)",
+   "period_end": "2025-09-30",
+   "value": 7762,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/HaldiramSnacksFoodPrivateLimited_January%2029_%202026_RR_387859.html",
+   "page": null,
+   "quote": "7,762 crores in H1-FY26 with operating margins of ~19%"
+  },
+  {
+   "company": "saj",
+   "measure": "revenue",
+   "label": "Operating income (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1671.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144106",
+   "page": 4,
+   "quote": "Operating income 1,587.2 1,671.4 1,854.3"
+  },
+  {
+   "company": "saj",
+   "measure": "revenue",
+   "label": "Operating income (ICRA, provisional)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 1854.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144106",
+   "page": 4,
+   "quote": "Operating income 1,587.2 1,671.4 1,854.3"
+  },
+  {
+   "company": "saj",
+   "measure": "revenue",
+   "label": "Operating income (ICRA)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 1587.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144106",
+   "page": 4,
+   "quote": "Operating income 1,587.2 1,671.4 1,854.3"
+  },
+  {
+   "company": "saj",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA, provisional)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 131.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144106",
+   "page": 4,
+   "quote": "PAT 176.7 119.1 131.0"
+  },
+  {
+   "company": "saj",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 119.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144106",
+   "page": 4,
+   "quote": "PAT 176.7 119.1 131.0"
+  },
+  {
+   "company": "saj",
+   "measure": "opbdit_margin",
+   "label": "Operating margin, OPBDIT/OI (ICRA, provisional)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 9.9,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144106",
+   "page": 4,
+   "quote": "OPBDIT/OI 16.4% 9.4% 9.9%"
+  },
+  {
+   "company": "saj",
+   "measure": "opbdit_margin",
+   "label": "Operating margin, OPBDIT/OI (ICRA)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 16.4,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144106",
+   "page": 4,
+   "quote": "OPBDIT/OI 16.4% 9.4% 9.9%"
+  },
+  {
+   "company": "saj",
+   "measure": "capacity",
+   "label": "Production capacity (ICRA)",
+   "period": "as of 7 Jul 2026",
+   "period_end": "2026-07-07",
+   "value": 242225,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144106",
+   "page": 4,
+   "quote": "The company has a combined production capacity of 2,42,225 tonnes per annum (TPA)."
+  },
+  {
+   "company": "saj",
+   "measure": "cash",
+   "label": "Cash and liquid investments (ICRA, provisional)",
+   "period": "March 2026",
+   "period_end": "2026-03-31",
+   "value": 450,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144106",
+   "page": 1,
+   "quote": "a large cash and liquid investment balance of around Rs. 450 crore as of March 2026 (provisional)"
+  },
+  {
+   "company": "anmol",
+   "measure": "revenue",
+   "label": "Operating income (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1768.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142280",
+   "page": 4,
+   "quote": "Operating income 1,524.9 1,768.8 1,687.8"
+  },
+  {
+   "company": "anmol",
+   "measure": "revenue",
+   "label": "Operating income (ICRA)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 1524.9,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142280",
+   "page": 4,
+   "quote": "Operating income 1,524.9 1,768.8 1,687.8"
+  },
+  {
+   "company": "anmol",
+   "measure": "revenue",
+   "label": "Operating income (ICRA, provisional)",
+   "period": "Apr–Dec 2025 (9M FY2026)",
+   "period_end": "2025-12-31",
+   "value": 1687.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142280",
+   "page": 4,
+   "quote": "Operating income 1,524.9 1,768.8 1,687.8"
+  },
+  {
+   "company": "anmol",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 38.2,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142280",
+   "page": 4,
+   "quote": "PAT 122.1 38.2 127.1"
+  },
+  {
+   "company": "anmol",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA, provisional)",
+   "period": "Apr–Dec 2025 (9M FY2026)",
+   "period_end": "2025-12-31",
+   "value": 127.1,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142280",
+   "page": 4,
+   "quote": "PAT 122.1 38.2 127.1"
+  },
+  {
+   "company": "anmol",
+   "measure": "opbdit_margin",
+   "label": "Operating margin, OPBDIT/OI (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 4.2,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142280",
+   "page": 4,
+   "quote": "OPBDIT/OI 11.2% 4.2% 11.5%"
+  },
+  {
+   "company": "anmol",
+   "measure": "capacity",
+   "label": "Production capacity (ICRA)",
+   "period": "as of 9 Apr 2026",
+   "period_end": "2026-04-09",
+   "value": 366092,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142280",
+   "page": 4,
+   "quote": "The company’s combined production capacity stands at 3,66,092 metric tonnes per annum (MTPA)"
+  },
+  {
+   "company": "bikanervala",
+   "measure": "revenue",
+   "label": "Operating income (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 1420,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139789",
+   "page": 3,
+   "quote": "Operating income 1,316 1,420 1,019"
+  },
+  {
+   "company": "bikanervala",
+   "measure": "revenue",
+   "label": "Operating income (ICRA)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 1316,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139789",
+   "page": 3,
+   "quote": "Operating income 1,316 1,420 1,019"
+  },
+  {
+   "company": "bikanervala",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 18,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139789",
+   "page": 3,
+   "quote": "PAT 46 18 119"
+  },
+  {
+   "company": "bikanervala",
+   "measure": "opbdit_margin",
+   "label": "Operating margin, OPBDIT/OI (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 8.1,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139789",
+   "page": 3,
+   "quote": "OPBDIT/OI 10.7% 8.1% 16.0%"
+  },
+  {
+   "company": "bikanervala",
+   "measure": "debt",
+   "label": "Long-term debt (ICRA)",
+   "period": "31 Oct 2025",
+   "period_end": "2025-10-31",
+   "value": 136,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139789",
+   "page": 1,
+   "quote": "the long-term debt has also significantly reduced to Rs. 136 crore as on October 31, 2025 from Rs. 202 crore as on March 31, 2025"
+  },
+  {
+   "company": "unibic",
+   "measure": "revenue",
+   "label": "Operating income (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 813.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139478",
+   "page": 3,
+   "quote": "Operating income 801.5 813.0"
+  },
+  {
+   "company": "unibic",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": -19.0,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139478",
+   "page": 3,
+   "quote": "PAT 13.8 -19.0"
+  },
+  {
+   "company": "unibic",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA)",
+   "period": "FY2024",
+   "period_end": "2024-03-31",
+   "value": 13.8,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139478",
+   "page": 3,
+   "quote": "PAT 13.8 -19.0"
+  },
+  {
+   "company": "kayem",
+   "measure": "revenue",
+   "label": "Operating income (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 403.4,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143520",
+   "page": 4,
+   "quote": "Operating income 348.3 403.4"
+  },
+  {
+   "company": "kayem",
+   "measure": "net_profit",
+   "label": "Profit after tax (ICRA)",
+   "period": "FY2025",
+   "period_end": "2025-03-31",
+   "value": 13.3,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143520",
+   "page": 4,
+   "quote": "PAT 5.6 13.3"
+  },
+  {
+   "company": "kayem",
+   "measure": "revenue",
+   "label": "Revenue, estimated (ICRA)",
+   "period": "FY2026",
+   "period_end": "2026-03-31",
+   "value": 444,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143520",
+   "page": 1,
+   "quote": "Kayem reported an estimated revenue of Rs. 444 crore in FY2026, as against Rs. 403 crore in FY2025"
+  },
+  {
+   "company": "saj",
+   "measure": "capacity_under_construction",
+   "label": "New plant under construction, Guwahati (ICRA)",
+   "period": "as of 7 Jul 2026",
+   "period_end": "2026-07-07",
+   "value": 72450,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=144106",
+   "page": 4,
+   "quote": "SFPPL is in the process of setting up a new manufacturing facility in Guwahati, Assam with an installed capacity of 72,450 TPA, expected to be commissioned in FY2027."
+  },
+  {
+   "company": "anmol",
+   "measure": "capacity_added",
+   "label": "Capacity added with the Thakurganj, Bihar plant (ICRA)",
+   "period": "March 2024",
+   "period_end": "2024-03-31",
+   "value": 60600,
+   "unit": "tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142280",
+   "page": 4,
+   "quote": "with addition of a 60,600 MTPA capacity post commissioning of its new plant in Bihar, Thakurganj in March 2024"
+  }
+ ],
+ "totals": []
+}

@@ -35,7 +35,7 @@ def test_every_route_in_the_app_is_classified_so_none_is_a_soft_404_by_accident(
     # task #662 (search S2): a value must look like one, so these routes are tried with a value of the right shape (a fund and an IPO are numbers;
     # a lesson and a legal document are fixed lists)
     sample = {"funds/:id": "funds/119551", "funds/:id/similar": "funds/119551/similar", "ipo/:id": "ipo/1913", "learn/fno-academy/:slug": "learn/fno-academy/delta",
-              "legal/:doc": "legal/terms"}
+              "legal/:doc": "legal/terms", "research/data/:slug": "research/data/debt-free-listed-companies-india-december-2026"}   # task #787: a real story
     for raw in paths:
         if raw == "*":
             continue
@@ -262,16 +262,14 @@ def test_the_organization_names_its_founder_and_linkedin_and_never_a_made_up_pho
     assert "telephone" not in json.dumps(org) and "0000000" not in json.dumps(org)
 
 
-def test_the_company_timeline_is_a_public_page_and_each_company_timeline_is_known():
-    """Task #470: the Company timeline (/timeline) holds the filings, news and presentations with their filters and the Sentiment analysis that left the
-    company report; /timeline/<SYMBOL> is one company's. Both must be known, or the server answers 404, and neither is private."""
-    assert seo.is_known("timeline") is True and seo.is_known("timeline/RELIANCE") is None    # task #662: looked up (web.py), so a made-up symbol is a 404
-    assert seo.is_known("timeline/RELIANCE/extra") is False
-    assert not seo.is_private("timeline") and not seo.is_private("timeline/TCS")
-    page = seo.inject(INDEX, seo.render_static(BASE, "timeline"))
-    assert f'<link rel="canonical" href="{BASE}/timeline">' in page and "<h1>News sentiments</h1>" in page
-    assert 'path="timeline"' in APP_TSX and 'path="timeline/:symbol"' in APP_TSX
-    assert seo.render_generic(BASE, "timeline/TCS").status == 200
+def test_the_company_timeline_is_part_of_news_and_filings():
+    """Task #470 made /timeline (News sentiments) and /timeline/<SYMBOL>; task #752 merged them into News & filings. /timeline moves to /news for good
+    (a 301, out of the sitemap); a company's address is looked up first (web.py), then moves to /news for that company, a made-up one is a 404."""
+    assert seo.redirect_for("timeline") == "/news" and "timeline" not in seo.PUBLIC
+    assert seo.is_known("timeline/RELIANCE") is None and seo.is_known("timeline/RELIANCE/extra") is False
+    r = seo.timeline_moved("m&m")
+    assert r.status == 301 and r.location == "/news?co=M%26M&range=90"
+    assert 'path="timeline"' in APP_TSX and 'path="timeline/:symbol"' in APP_TSX and "TimelineRedirect" in APP_TSX
 
 
 def test_a_long_fund_name_is_cut_at_a_whole_word_in_the_title():

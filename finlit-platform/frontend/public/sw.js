@@ -16,3 +16,23 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(fetch(req).then((r) => { if (r.ok) caches.open(VERSION).then((c) => c.put(SCOPE, r.clone())); return r; }).catch(() => caches.match(SCOPE).then((r) => r || new Response("You are offline.", { status: 503 }))));
   }
 });
+// Task #854 (FinLit AI plan D15): web push. The server sends {title, body, url, tag} encrypted for this browser (backend finlit/push/webpush.py);
+// the tag is the notice's own ("finlit-<id>"), the same an open page uses, so one alert is never shown twice. A click opens the notice's page on this
+// site only (a path; anything else opens the home page), reusing an open FinLit tab when there is one.
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : "" }; }
+  const url = typeof d.url === "string" && d.url.startsWith("/") && !d.url.startsWith("//") ? d.url : "/";
+  e.waitUntil(self.registration.showNotification(d.title || "FinLit", { body: d.body || "", tag: d.tag || undefined, icon: "/icon-192.png", badge: "/favicon-96.png", data: { url } }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const path = (e.notification.data && e.notification.data.url) || "/";
+  const target = new URL(path, self.location.origin);
+  if (target.origin !== self.location.origin) return;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((tabs) => {
+    const tab = tabs.find((t) => new URL(t.url).origin === self.location.origin);
+    if (tab) return tab.focus().then((t) => (t && "navigate" in t ? t.navigate(target.href) : undefined)).catch(() => self.clients.openWindow(target.href));
+    return self.clients.openWindow(target.href);
+  }));
+});

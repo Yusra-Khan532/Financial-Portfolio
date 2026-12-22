@@ -1,0 +1,488 @@
+{
+ "doc_id": "A-B-financial-services--finance--housing-finance-company",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "tchfl",
+   "name": "Tata Capital Housing Finance Limited",
+   "cin": null,
+   "basic_industry": "Housing Finance Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Tata Capital Limited (100%, per ICRA, 19 Jun 2026), a Tata group company",
+   "what": "Lends for homes and against property, and to developers; registered with the National Housing Bank as a housing finance company since lending began in July 2009.",
+   "aliases": [
+    "Tata Capital Housing Finance",
+    "TCHFL"
+   ],
+   "site": null
+  },
+  {
+   "key": "abhfl",
+   "name": "Aditya Birla Housing Finance Limited",
+   "cin": null,
+   "basic_industry": "Housing Finance Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Aditya Birla Capital Limited (85.51%; Advent International entity Indriya Limited 14.29%, fully diluted, 30 Jun 2026, per ICRA); a step-down subsidiary of Grasim Industries",
+   "what": "Lends affordable and prime home loans, loans against property and construction finance; a non-deposit-taking housing finance company registered with the National Housing Bank.",
+   "aliases": [
+    "Aditya Birla Housing Finance",
+    "ABHFL"
+   ],
+   "site": null
+  },
+  {
+   "key": "icici_hfc",
+   "name": "ICICI Home Finance Company Limited",
+   "cin": null,
+   "basic_industry": "Housing Finance Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "ICICI Bank Limited (wholly owned, per ICRA, 8 May 2026)",
+   "what": "Lends home loans, loans against property and construction finance; a housing finance company registered with the National Housing Bank.",
+   "aliases": [
+    "ICICI Home Finance",
+    "ICICI HFC"
+   ],
+   "site": null
+  },
+  {
+   "key": "iifl_home",
+   "name": "IIFL Home Finance Limited",
+   "cin": null,
+   "basic_industry": "Housing Finance Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": null,
+   "what": "A housing finance company of the IIFL group, registered with the National Housing Bank.",
+   "aliases": [
+    "IIFL Home Finance"
+   ],
+   "site": null
+  },
+  {
+   "key": "truhome",
+   "name": "Truhome Finance Limited",
+   "cin": null,
+   "basic_industry": "Housing Finance Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A housing finance company registered with the National Housing Bank, formerly Shriram Housing Finance.",
+   "aliases": [
+    "Truhome Finance"
+   ],
+   "site": null
+  },
+  {
+   "key": "sundaram_home",
+   "name": "Sundaram Home Finance Limited",
+   "cin": null,
+   "basic_industry": "Housing Finance Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": null,
+   "what": "A housing finance company of the Sundaram Finance group, registered with the National Housing Bank.",
+   "aliases": [
+    "Sundaram Home Finance"
+   ],
+   "site": null
+  },
+  {
+   "key": "hinduja_housing",
+   "name": "Hinduja Housing Finance Limited",
+   "cin": null,
+   "basic_industry": "Housing Finance Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": null,
+   "what": "A housing finance company of the Hinduja group, registered with the National Housing Bank.",
+   "aliases": [
+    "Hinduja Housing Finance"
+   ],
+   "site": null
+  },
+  {
+   "key": "smfg_home",
+   "name": "SMFG India Home Finance Company Limited",
+   "cin": null,
+   "basic_industry": "Housing Finance Company",
+   "ownership": [
+    "foreign_owned"
+   ],
+   "parent": null,
+   "what": "A housing finance company of Japan's Sumitomo Mitsui group, registered with the National Housing Bank.",
+   "aliases": [
+    "SMFG India Home Finance"
+   ],
+   "site": null
+  },
+  {
+   "key": "vastu",
+   "name": "Vastu Housing Finance Corporation Limited",
+   "cin": null,
+   "basic_industry": "Housing Finance Company",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A housing finance company registered with the National Housing Bank that lends affordable home loans.",
+   "aliases": [
+    "Vastu Housing Finance"
+   ],
+   "site": null
+  },
+  {
+   "key": "mahindra_rural",
+   "name": "Mahindra Rural Housing Finance Limited",
+   "cin": null,
+   "basic_industry": "Housing Finance Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": null,
+   "what": "A housing finance company of the Mahindra group, registered with the National Housing Bank, lending for homes in rural and semi-urban India.",
+   "aliases": [
+    "Mahindra Rural Housing Finance"
+   ],
+   "site": null
+  },
+  {
+   "key": "godrej_housing",
+   "name": "Godrej Housing Finance Limited",
+   "cin": null,
+   "basic_industry": "Housing Finance Company",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": null,
+   "what": "A housing finance company of the Godrej group, registered with the National Housing Bank.",
+   "aliases": [
+    "Godrej Housing Finance"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "tchfl",
+   "measure": "total_assets",
+   "label": "Asset size, 31 Mar 2026 (₹87,799.47 crore, provisional)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 87799.47,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 1,
+   "quote": "4 Tata Capital Housing Finance Limited 87,799.47"
+  },
+  {
+   "company": "abhfl",
+   "measure": "total_assets",
+   "label": "Asset size, 31 Mar 2026 (₹45,029.62 crore, provisional)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 45029.62,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 1,
+   "quote": "5 Aditya Birla Housing Finance Limited 45,029.62"
+  },
+  {
+   "company": "icici_hfc",
+   "measure": "total_assets",
+   "label": "Asset size, 31 Mar 2026 (₹34,401.20 crore, provisional)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 34401.2,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 1,
+   "quote": "7 ICICI Home Finance Company Limited 34,401.20"
+  },
+  {
+   "company": "iifl_home",
+   "measure": "total_assets",
+   "label": "Asset size, 31 Mar 2026 (₹31,444.04 crore, provisional)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 31444.04,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 1,
+   "quote": "8 IIFL Home Finance Limited 31,444.04"
+  },
+  {
+   "company": "truhome",
+   "measure": "total_assets",
+   "label": "Asset size, 31 Mar 2026 (₹19,557.03 crore, provisional)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 19557.03,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 1,
+   "quote": "11 Truhome Finance Limited 19,557.03"
+  },
+  {
+   "company": "sundaram_home",
+   "measure": "total_assets",
+   "label": "Asset size, 31 Mar 2026 (₹17,937.70 crore, provisional)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 17937.7,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 1,
+   "quote": "12 Sundaram Home Finance Limited 17,937.70"
+  },
+  {
+   "company": "hinduja_housing",
+   "measure": "total_assets",
+   "label": "Asset size, 31 Mar 2026 (₹13,063.38 crore, provisional)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 13063.38,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 1,
+   "quote": "15 Hinduja Housing Finance Limited 13,063.38"
+  },
+  {
+   "company": "smfg_home",
+   "measure": "total_assets",
+   "label": "Asset size, 31 Mar 2026 (₹12,048.66 crore, provisional)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 12048.66,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 1,
+   "quote": "16 SMFG India Home Finance Company Limited 12,048.66"
+  },
+  {
+   "company": "vastu",
+   "measure": "total_assets",
+   "label": "Asset size, 31 Mar 2026 (₹10,372.55 crore, provisional)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 10372.55,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 1,
+   "quote": "18 Vastu Housing Finance Corporation Limited 10,372.55"
+  },
+  {
+   "company": "mahindra_rural",
+   "measure": "total_assets",
+   "label": "Asset size, 31 Mar 2026 (₹9,584.78 crore, provisional)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 9584.78,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 1,
+   "quote": "21 Mahindra Rural Housing Finance Limited 9,584.78"
+  },
+  {
+   "company": "godrej_housing",
+   "measure": "total_assets",
+   "label": "Asset size, 31 Mar 2026 (₹8,840.92 crore, provisional)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 8840.92,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 1,
+   "quote": "22 Godrej Housing Finance Limited 8,840.92"
+  },
+  {
+   "company": "tchfl",
+   "measure": "total_income",
+   "label": "Total income, standalone, FY26 (₹8,639 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 8639,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143699",
+   "page": 4,
+   "quote": "Total income 5,189 6,975 8,639 18,198 28,370 31,583"
+  },
+  {
+   "company": "tchfl",
+   "measure": "net_profit",
+   "label": "Profit after tax (reported), standalone, FY26 (₹1,836 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 1836,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143699",
+   "page": 4,
+   "quote": "Profit after tax (reported) 1,148 1,499 1,836 3,327 3,655 4,891"
+  },
+  {
+   "company": "tchfl",
+   "measure": "aum",
+   "label": "Net assets under management, 31 Mar 2026 (₹86,653 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 86653,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143699",
+   "page": 4,
+   "quote": "had net AUM of Rs. 86,653 crore as on March 31, 2026"
+  },
+  {
+   "company": "tchfl",
+   "measure": "gross_stage3_pct",
+   "label": "Gross stage 3, FY26 (0.7%)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 0.7,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143699",
+   "page": 4,
+   "quote": "Gross stage 3 0.9% 0.8% 0.7% 1.5% 1.9% 2.0%"
+  },
+  {
+   "company": "abhfl",
+   "measure": "total_income",
+   "label": "Total income, FY26 (₹4,066 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 4066,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146203",
+   "page": 6,
+   "quote": "Total income 2,656 4,066 1,256"
+  },
+  {
+   "company": "abhfl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY26 (₹647 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 647,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146203",
+   "page": 6,
+   "quote": "PAT 323 647 233"
+  },
+  {
+   "company": "abhfl",
+   "measure": "aum",
+   "label": "Assets under management, 30 Jun 2026 (₹51,833 crore)",
+   "period": "30 Jun 2026",
+   "period_end": "2026-06-30",
+   "value": 51833,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146203",
+   "page": 3,
+   "quote": "ABHFL’s AUM increased sharply by 49.8% YoY to Rs. 51,833 crore as on June 30, 2026"
+  },
+  {
+   "company": "abhfl",
+   "measure": "gross_stage3_pct",
+   "label": "Gross stage 3, FY26 (0.4%)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 0.4,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146203",
+   "page": 6,
+   "quote": "Gross stage 3 0.7% 0.4% 0.4%"
+  },
+  {
+   "company": "icici_hfc",
+   "measure": "total_income",
+   "label": "Total income, standalone, FY26 (₹4,064 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 4064,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142927",
+   "page": 4,
+   "quote": "Total income 3,450 4,064"
+  },
+  {
+   "company": "icici_hfc",
+   "measure": "net_profit",
+   "label": "Profit after tax, standalone, FY26 (₹860 crore)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 860,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142927",
+   "page": 4,
+   "quote": "Profit after tax 744 860"
+  },
+  {
+   "company": "icici_hfc",
+   "measure": "aum",
+   "label": "Assets under management, 31 Mar 2026 (₹47,823 crore)",
+   "period": "31 Mar 2026",
+   "period_end": "2026-03-31",
+   "value": 47823,
+   "unit": "₹ crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142927",
+   "page": 4,
+   "quote": "ICICI HFC’s AUM stood at Rs. 47,823 crore as on March 31, 2026"
+  },
+  {
+   "company": "icici_hfc",
+   "measure": "gross_stage3_pct",
+   "label": "Gross stage 3, FY26 (1.39%)",
+   "period": "FY26 (Apr 2025-Mar 2026)",
+   "period_end": "2026-03-31",
+   "value": 1.39,
+   "unit": "%",
+   "source_kind": "rating_rationale",
+   "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142927",
+   "page": 4,
+   "quote": "Gross stage 3 1.52% 1.39%"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "hfc_count",
+   "label": "Housing finance companies on NHB's list, 31 Mar 2026 (91)",
+   "period": "31 Mar 2026",
+   "value": 91,
+   "unit": "companies",
+   "source_kind": "regulator_table",
+   "link": "https://www.nhb.org.in/wp-content/uploads/2026/06/Asset-size-of-HFCs-as-on-Mar-2026.pdf",
+   "page": 3,
+   "quote": "91 Swarna Pragati Housing Microfinance Private Limited 16.16"
+  }
+ ]
+}

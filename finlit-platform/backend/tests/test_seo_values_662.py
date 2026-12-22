@@ -12,7 +12,7 @@ import httpx
 import pytest
 from fastapi import FastAPI
 
-from finlit import etf, seo, siteproxy
+from finlit import etf, ipoapi, seo, siteproxy
 from finlit import superinvestors as si
 from finlit.web import mount_frontend
 
@@ -61,7 +61,6 @@ def test_an_ipo_has_its_own_head_from_its_record():
 def test_kept_out_pages_have_their_own_head_but_noindex_and_never_a_score():
     for r, h1 in ((seo.render_sector(BASE, "example-industry", {"name": "Example Industry", "stocks_counted": 12}, "industry"), "Example Industry"),
                   (seo.render_superinvestor(BASE, "example-holder-ltd", "Example Holder Ltd", False, by_name=True), "Example Holder Ltd: portfolio"),
-                  (seo.render_timeline(BASE, "EXMPL", "Example Company Ltd"), "Example Company: filings, news and sentiment"),
                   (seo.render_prism(BASE, "EXMPL", "Example Company Ltd"), "Example Company FinLit Prism")):
         assert r.status == 200 and r.robots == "noindex" and "noindex, nofollow" in r.head and "canonical" not in r.head and f"<h1>{h1}</h1>" in r.body
         assert not re.search(r"\b\d{1,3}(\.\d)?\s*/\s*100\b|score of", r.head + r.body, re.I), r.title    # no Prism figure leaks into a head
@@ -151,6 +150,10 @@ def site(tmp_path, monkeypatch):
             return None
 
         async def fetch(self, q, *a):
+            if q is ipoapi.ROWS_SQL:            # task #757: every IPO's record at once, for the crawler pages
+                return [dict(IPO_ROW)]
+            if q is ipoapi.MORE_ALL_SQL:
+                return [{"ig_id": 1913, "people": None, "objects": None, "company": None, "documents": None}]
             if "ipo_gmp" in q:
                 return [{"ig_id": 1913, "day": date(2026, 12, 24)}]
             if "FROM companies c WHERE EXISTS" in q:
@@ -185,6 +188,7 @@ def site(tmp_path, monkeypatch):
     app.state.settings, app.state.store = S(), type("St", (), {"pool": Pool(), "redis": Redis()})()
     assert mount_frontend(app, tmp_path)
     seo._cache.clear()
+    ipoapi._records.update(t=0.0, rows=None, more=None, task=None, lock=None)
     return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test")
 
 
@@ -209,7 +213,7 @@ async def test_each_real_value_has_its_own_head(site):
              "/blog/example-post": ("An example post from the content screen", True),
              "/sectors/example-industry": ("Example Industry: NSE industry", False), "/sectors/example-sector": ("Example Sector: NSE sector", False),
              "/superinvestors/example-holder-ltd": ("Example Holder Ltd: Portfolio", False), "/superinvestors/name/example-holder-ltd": ("Example Holder Ltd: Portfolio", False),
-             "/timeline/EXMPL": ("Example Company: Filings, News and Sentiment", False), "/prism/EXMPL": ("Example Company FinLit Prism", False)}
+             "/prism/EXMPL": ("Example Company FinLit Prism", False)}
     titles = set()
     for path, (words, indexed) in pages.items():
         r = await site.get(path)
@@ -220,6 +224,18 @@ async def test_each_real_value_has_its_own_head(site):
         if indexed:     # a filed name's two addresses are one page (both noindex): only indexed pages must differ
             assert title not in titles, path
             titles.add(title)
+
+
+async def test_a_company_news_sentiments_address_opens_news_and_filings_for_that_company(site):
+    """Task #752: News sentiments is part of News & filings: /timeline/<SYMBOL> of a real company opens /news for it over 90 days (a 301, a query
+    string kept after it), /timeline opens /news, and a made-up symbol is still a 404."""
+    r = await site.get("/timeline/exmpl", follow_redirects=False)
+    assert r.status_code == 301 and r.headers["location"] == "/news?co=EXMPL&range=90"
+    r = await site.get("/timeline/EXMPL?utm_source=x", follow_redirects=False)
+    assert r.status_code == 301 and r.headers["location"] == "/news?co=EXMPL&range=90&utm_source=x"
+    r = await site.get("/timeline", follow_redirects=False)
+    assert r.status_code == 301 and r.headers["location"] == "/news"
+    assert (await site.get("/timeline/ZZNOTREAL")).status_code == 404
 
 
 async def test_an_etf_isin_moves_to_its_symbol_and_a_lower_case_symbol_names_the_upper_case_page(site):
@@ -246,7 +262,10 @@ async def test_the_sitemap_lists_the_indexed_kinds_and_none_of_the_kept_out_ones
     locs = set(re.findall(r"<loc>(.*?)</loc>", xml))
     for p in ("/etfs/EXAMPLEBEES", "/etfs/EXAMPLEGOLD", "/ipo/1913", "/learn/fno-academy/delta", "/learn/fno-academy/payoff-diagram", f"/superinvestors/{seo.tracked_keys()[0]}"):
         assert BASE + p in locs, p
-    assert not [x for x in locs if re.search(r"/(sectors|prism|timeline|superinvestors/name)/", x)]
+    # the kept-out kinds are the site's own /sectors/, /prism/, /timeline/ and /superinvestors/name/ addresses, matched from the site's root: a
+    # FinLit Learn document (/learn/sectors/..., task #640) is indexed and listed, and once a test has loaded Learn (test_research_804 does)
+    # an unanchored "/sectors/" misread those as kept-out pages
+    assert not [x for x in locs if re.match(re.escape(BASE) + r"/(sectors|prism|timeline|superinvestors/name)/", x)]
     assert f"<loc>{BASE}/ipo/1913</loc><lastmod>2026-12-24</lastmod>" in xml and f"<loc>{BASE}/etfs/EXAMPLEBEES</loc><lastmod>2026-12-11</lastmod>" in xml
     assert len(locs) == xml.count("<loc>")      # each address once
 

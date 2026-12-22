@@ -5,6 +5,13 @@ set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "${APP_DIR:-/app}"
 PY="${PYTHON:-python}"
+# Memory headroom (21 Dec 2026): glibc's mmap threshold is fixed at 128 KB for every Python process started here (the website, the site backend,
+# migrations; jobs.sh sets the same for the jobs). By default glibc raises the threshold up to 32 MB after the first large free, so later large
+# blocks (query results, JSON, numpy arrays) come from the heap and stay in the process's memory after they are freed, wherever a small live
+# object sits above them. A fixed threshold hands every block of 128 KB or more back to the kernel as soon as it is freed. Measured on a
+# synthetic burst (300 blocks of 600 KB freed, a few small survivors between them): 185 MB still held after the free by default, 13 MB with this.
+# The env file can override it; MALLOC_MMAP_THRESHOLD_= (empty) is NOT a way to turn it off: remove this line by a revert instead.
+export MALLOC_MMAP_THRESHOLD_="${MALLOC_MMAP_THRESHOLD_:-131072}"
 export PUBLIC_SITE_URL="${PUBLIC_SITE_URL:-http://localhost:8000}"
 export CORS_ORIGINS="${CORS_ORIGINS:-$PUBLIC_SITE_URL}"
 # The site backend (blog/CMS, portfolio, forms, chat, FinLit Prism reports, Gold market data) runs inside this container, on

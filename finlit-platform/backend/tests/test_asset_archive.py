@@ -107,3 +107,10 @@ def test_a_copy_cut_off_by_a_crash_is_cleared_after_an_hour_and_never_served(tmp
     aa.archive_build(build(tmp_path / "v1", ["a-1.js"]) / "assets", archive, now=t0, disk_usage=PLENTY)
     assert not stale.exists() and (archive / aa.LIVE).is_file() and aa.find(archive, ".a-1.js.99.tmp") is None and aa.find(archive, aa.LIVE) is None
     assert aa.find(archive, "a-1.js") is not None and aa.find(archive, "../a-1.js") is None and aa.find(None, "a-1.js") is None
+
+
+def test_the_brotli_copies_are_not_archived(tmp_path):
+    """S6 (task #666): the build's .br copies (finlit/web.py precompressed) stay out of the archive; an old page's file is sent from its plain copy."""
+    dist = build(tmp_path / "v1", ["index-aaa111.js", "index-aaa111.js.br"])
+    aa.archive_build(dist / "assets", tmp_path / "archive", disk_usage=PLENTY)
+    assert (tmp_path / "archive" / "index-aaa111.js").is_file() and not (tmp_path / "archive" / "index-aaa111.js.br").exists()

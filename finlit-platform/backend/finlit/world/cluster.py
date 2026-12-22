@@ -30,6 +30,8 @@ it passes the router's checks, with its label. Describes; never advises.
 """
 from __future__ import annotations
 
+from ..ai_modes import feature as _ai_feature   # task #794 (F2)
+
 import math
 import re
 from array import array
@@ -448,6 +450,7 @@ SUMMARY_SYSTEM = ("You write FinLit's one-line summary of a news story, from the
                   "candidate list that the sentence names]}.")
 
 
+@_ai_feature("world_lines")   # task #794 (F2): its outside AI calls follow this feature's mode
 async def summarise(store, now: datetime, limit: int = SUMMARY_PER_RUN, router: Any = None) -> Dict[str, Any]:
     from ..ai.clients import Prompt
     from ..ai.router import Router, card
@@ -526,6 +529,10 @@ async def run(store, max_minutes: float = 4.0, now: Optional[datetime] = None, e
             summary = await summarise(store, now, router=router)
         except Exception as e:
             summary = {"asked": 0, "written": 0, "error": type(e).__name__}
+    local: Dict[str, Any] = {"made": 0, "lines": 0}
+    if summaries and time.monotonic() - started < max_minutes * 60:   # task #852 (plan F3): the same line with no model, kept beside the model's
+        from . import local_lines
+        local = await local_lines.run(store, "story", now)
     async def tidy():
         async with store.pool.acquire() as conn:
             gone = await conn.execute("DELETE FROM news_item_vectors WHERE at < $1", now - timedelta(days=VECTOR_DAYS))
@@ -534,7 +541,7 @@ async def run(store, max_minutes: float = 4.0, now: Optional[datetime] = None, e
     if placed["items"] or placed["closed"] or summary.get("written"):
         await new_generation(store)
     return {"status": "ok", "embedding": version if fn is not None else ("not in this image" if embedder == "model" else str(version)),
-            "vectors": vectors, "vectorsDropped": _n(dropped), **placed, "open": open_n, "summaries": summary,
+            "vectors": vectors, "vectorsDropped": _n(dropped), **placed, "open": open_n, "summaries": summary, "localLines": local,
             # task #646 stage 2 (D141): whether the market gate's learned check can read the vectors this run stores
             "learnedGate": gate_model.status(version if fn is not None else None),
             "seconds": round(time.monotonic() - started, 1)}

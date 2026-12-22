@@ -6,6 +6,7 @@ use quantities). They are now kept per member for 5 minutes; /page, /risk withou
 """
 import asyncio
 import json as _json
+import re
 import time as _time
 
 import pytest
@@ -65,8 +66,11 @@ async def test_score_is_kept_per_member_for_five_minutes_and_never_the_quantitie
     assert again.headers["cache-control"] == "private, no-store"
     kept = await _kept(app)
     assert len(kept) == 1 and 0 < kept[0][2] <= member_cache.TTL_SECONDS                          # 5 minutes at most
+    # the key is pfmem:<kind>:<member id>:<generation>:<sha1 of the request>; the member id and the hash are random hex, so a quantity's digits can
+    # appear inside them by chance (seen in CI 18 Dec 2026: member id 0c197331-...): they are taken out before the quantities are looked for
+    key = re.sub(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{40}", "<random>", kept[0][0])
     for q in QTY:
-        assert str(q) not in kept[0][0] and str(q) not in kept[0][1]                              # no quantity in the key or the answer kept
+        assert str(q) not in key and str(q) not in kept[0][1]                              # no quantity in the key or the answer kept
     # another quantity, another choice: worked out again
     await gold.post(SCORE, json={**body, "items": [{**body["items"][0], "qty": 1}] + body["items"][1:]})
     await gold.post(SCORE, json={**body, "goal": "grow"})
@@ -112,8 +116,11 @@ async def test_risk_by_value_is_kept_per_member_and_the_names_only_answer_is_unc
     assert "byValue" not in names
     kept = await _kept(app)
     assert len(kept) == 1 and kept[0][0].startswith("pfmem:risk:")
+    # the key is pfmem:<kind>:<member id>:<generation>:<sha1 of the request>; the member id and the hash are random hex, so a quantity's digits can
+    # appear inside them by chance (seen in CI 18 Dec 2026: member id 0c197331-...): they are taken out before the quantities are looked for
+    key = re.sub(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{40}", "<random>", kept[0][0])
     for q in QTY:
-        assert str(q) not in kept[0][0] and str(q) not in kept[0][1]
+        assert str(q) not in key and str(q) not in kept[0][1]
 
 
 async def test_a_plan_change_or_no_redis_never_serves_a_kept_answer(app, monkeypatch):  # noqa: F811

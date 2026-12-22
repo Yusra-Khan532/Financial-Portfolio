@@ -1,0 +1,5151 @@
+{
+ "doc_id": "A-I-capital-goods--aerospace-defense",
+ "industry": "Aerospace & Defense",
+ "path": null,
+ "as_of": "2026-12-20",
+ "fetched_at": "2026-12-20T14:49:46+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "industry",
+  "word": "industry",
+  "name": "Aerospace & Defense",
+  "column": "industry",
+  "value": "Aerospace & Defense",
+  "industry": null,
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "unlisted": {
+  "doc_id": "A-I-capital-goods--aerospace-defense",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "mil",
+    "name": "Munitions India Limited",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (100%), under the Department of Defence Production, Ministry of Defence",
+    "what": "Makes small, medium and large calibre ammunition, naval ammunition, mortar and aerial bombs, grenades, propellants, tank ammunition, rockets, explosives and pyrotechnics for the army, navy, air force and paramilitary forces, and exports them; it took over 12 production units of the erstwhile Ordnance Factory Board on 1 Oct 2021.",
+    "aliases": [
+     "Munitions India",
+     "MIL"
+    ],
+    "site": null
+   },
+   {
+    "key": "avnl",
+    "name": "Armoured Vehicles Nigam Limited",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (100%), under the Department of Defence Production, Ministry of Defence",
+    "what": "Designs, makes and maintains armoured, security and logistics vehicles for the defence forces, among them battle tanks, infantry combat vehicles, trawls and naval guns, at five units carved out of the erstwhile Ordnance Factory Board; headquartered at Avadi, Chennai.",
+    "aliases": [
+     "Armoured Vehicles Nigam",
+     "AVNL"
+    ],
+    "site": "avnl.co.in"
+   },
+   {
+    "key": "yil",
+    "name": "Yantra India Limited",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (100%), under the Department of Defence Production, Ministry of Defence",
+    "what": "Makes ammunition hardware such as shells for tank guns, mortars, rockets and air-dropped bombs, cartridge cases, assault bridges and air drop platforms at eight units carved out of the erstwhile Ordnance Factory Board; based in Nagpur.",
+    "aliases": [
+     "Yantra India",
+     "YIL"
+    ],
+    "site": null
+   },
+   {
+    "key": "iol",
+    "name": "India Optel Limited",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "government"
+    ],
+    "parent": "Government of India (100%), under the Department of Defence Production, Ministry of Defence",
+    "what": "Makes electro-optical sensors, weapon sights and communication equipment for the army and other defence companies at three units in Dehradun and Chandigarh carved out of the erstwhile Ordnance Factory Board.",
+    "aliases": [
+     "India Optel",
+     "IOL"
+    ],
+    "site": null
+   },
+   {
+    "key": "brahmos",
+    "name": "BrahMos Aerospace Private Limited",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "government",
+     "foreign_owned"
+    ],
+    "parent": "A joint venture of India's Defence Research and Development Organisation (DRDO, 50.5%) and NPO Mashinostroyeniya of Russia (NPOM, 49.5%)",
+    "what": "Designs, develops, makes and markets the BrahMos supersonic cruise missile systems and their ground-handling equipment, repair and training, for the Indian armed forces and for export.",
+    "aliases": [
+     "BrahMos Aerospace",
+     "BrahMos",
+     "BAPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "tasl",
+    "name": "Tata Advanced Systems Limited",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Tata Sons (wholly owned subsidiary; Tata Sons is not listed)",
+    "what": "The aerospace and defence arm of the Tata group, incorporated in 2007, working in aero-structures, missile and radar systems and sub-systems, command and control systems, unmanned aerial systems, optronic systems and homeland security.",
+    "aliases": [
+     "Tata Advanced Systems",
+     "TASL"
+    ],
+    "site": null
+   },
+   {
+    "key": "kssl",
+    "name": "Kalyani Strategic Systems Limited",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Bharat Forge Limited (listed), whose wholly owned subsidiary it is; its results are inside Bharat Forge's consolidated results",
+    "what": "The defence arm of the Kalyani group, incorporated in 2010, making artillery systems, protected vehicles, armoured vehicle upgrades, ammunition, air defence solutions, small arms and marine products.",
+    "aliases": [
+     "Kalyani Strategic Systems",
+     "KSSL"
+    ],
+    "site": null
+   },
+   {
+    "key": "sagar",
+    "name": "Sagar Defence Engineering Private Limited",
+    "cin": null,
+    "basic_industry": "Aerospace & Defense",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A defence technology company incorporated in May 2015 that designs, develops and makes unmanned and autonomous systems for maritime, aerial, underwater and land use, for customers such as the Indian Navy, the Coast Guard and DRDO.",
+    "aliases": [
+     "Sagar Defence Engineering",
+     "Sagar Defence",
+     "SDEPL"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "mil",
+    "measure": "revenue",
+    "label": "Total operating income (Brief Consolidated Financials, audited) (read 20 Dec 2026 20:14 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 8264.21,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 7,256.33 8,264.21"
+   },
+   {
+    "company": "mil",
+    "measure": "revenue_prev",
+    "label": "Total operating income, FY24 (Brief Consolidated Financials, audited) (read 20 Dec 2026 20:14 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 7256.33,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 7,256.33 8,264.21"
+   },
+   {
+    "company": "mil",
+    "measure": "net_profit",
+    "label": "Profit after tax (Brief Consolidated Financials, audited) (read 20 Dec 2026 20:14 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 839.87,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 558.81 839.87"
+   },
+   {
+    "company": "mil",
+    "measure": "order_book",
+    "label": "Unexecuted order book, about (read 20 Dec 2026 20:14 IST)",
+    "period": "August 2025",
+    "period_end": "2025-08-31",
+    "value": 30000,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+    "page": 2,
+    "quote": "The company's unexecuted order book as of August 2025, stood at ~₹30,000 crore, which includes export orders worth ₹6000"
+   },
+   {
+    "company": "mil",
+    "measure": "export_revenue",
+    "label": "Revenue from exports, about 38% of revenue (read 20 Dec 2026 20:14 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 3082,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509120956_Munitions_India_Limited.pdf",
+    "page": 2,
+    "quote": "In FY25, ₹3082 crore (~38%) of the revenue is contributed by the export market"
+   },
+   {
+    "company": "avnl",
+    "measure": "revenue",
+    "label": "Revenue from operations (Board's Report, Annual Report 2024-25) (read 20 Dec 2026 20:13 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 4984.29,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://www.avnl.co.in/files/inline-documents/avnl_annual_rpt_stat.pdf",
+    "page": 1,
+    "quote": "During the year, the Company achieved the Revenue from Operations of ₹4984.29 crore as compared to the previous year ₹ 4663.16 crore."
+   },
+   {
+    "company": "avnl",
+    "measure": "revenue_prev",
+    "label": "Revenue from operations, FY24 (Board's Report, Annual Report 2024-25) (read 20 Dec 2026 20:13 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 4663.16,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://www.avnl.co.in/files/inline-documents/avnl_annual_rpt_stat.pdf",
+    "page": 1,
+    "quote": "During the year, the Company achieved the Revenue from Operations of ₹4984.29 crore as compared to the previous year ₹ 4663.16 crore."
+   },
+   {
+    "company": "avnl",
+    "measure": "net_profit",
+    "label": "Profit after tax (Board's Report, Annual Report 2024-25) (read 20 Dec 2026 20:13 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 334.93,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://www.avnl.co.in/files/inline-documents/avnl_annual_rpt_stat.pdf",
+    "page": 1,
+    "quote": "Proﬁt/ (Loss) After Tax (PAT) 334.93 605.07"
+   },
+   {
+    "company": "avnl",
+    "measure": "net_profit_prev",
+    "label": "Profit after tax, FY24 (Board's Report, Annual Report 2024-25) (read 20 Dec 2026 20:13 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 605.07,
+    "unit": "₹ crore",
+    "source_kind": "annual_report",
+    "link": "https://www.avnl.co.in/files/inline-documents/avnl_annual_rpt_stat.pdf",
+    "page": 1,
+    "quote": "Proﬁt/ (Loss) After Tax (PAT) 334.93 605.07"
+   },
+   {
+    "company": "avnl",
+    "measure": "order_book",
+    "label": "Unexecuted order book (read 20 Dec 2026 20:17 IST)",
+    "period": "31 Jan 2026",
+    "period_end": "2026-01-31",
+    "value": 36662.4,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142236",
+    "page": 2,
+    "quote": "an unexecuted order book of Rs. 36,662.4 crore"
+   },
+   {
+    "company": "avnl",
+    "measure": "capacity",
+    "label": "Installed capacity (read 20 Dec 2026 20:17 IST)",
+    "period": "As on 8 Apr 2026",
+    "period_end": "2026-04-08",
+    "value": 140,
+    "unit": "vehicles a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142236",
+    "page": 4,
+    "quote": "with installed capacity to manufacture 140 vehicles per annum"
+   },
+   {
+    "company": "yil",
+    "measure": "revenue",
+    "label": "Total operating income (Brief Financials, audited) (read 20 Dec 2026 20:14 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 2822.14,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131030_Yantra_India_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 2,391.01 2,822.14"
+   },
+   {
+    "company": "yil",
+    "measure": "revenue_prev",
+    "label": "Total operating income, FY23 (Brief Financials, audited) (read 20 Dec 2026 20:14 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 2391.01,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131030_Yantra_India_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 2,391.01 2,822.14"
+   },
+   {
+    "company": "yil",
+    "measure": "net_profit",
+    "label": "Profit after tax (Brief Financials, audited) (read 20 Dec 2026 20:14 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 425.56,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131030_Yantra_India_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 42.40 425.56"
+   },
+   {
+    "company": "yil",
+    "measure": "order_book",
+    "label": "Unexecuted order book, about (read 20 Dec 2026 20:14 IST)",
+    "period": "September 2024",
+    "period_end": "2024-09-30",
+    "value": 2800,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410131030_Yantra_India_Limited.pdf",
+    "page": 2,
+    "quote": "The company's unexecuted order book in September 2024 stood at ~₹2800 crore, including export orders worth ₹1200 crore."
+   },
+   {
+    "company": "iol",
+    "measure": "revenue",
+    "label": "Total operating income (Brief Financials, unaudited) (read 20 Dec 2026 20:15 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1381.94,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202407130749_India_Optel_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 1,083.57 1,381.94"
+   },
+   {
+    "company": "iol",
+    "measure": "revenue_prev",
+    "label": "Total operating income, FY23 (Brief Financials, audited) (read 20 Dec 2026 20:15 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 1083.57,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202407130749_India_Optel_Limited.pdf",
+    "page": 4,
+    "quote": "Total operating income 1,083.57 1,381.94"
+   },
+   {
+    "company": "iol",
+    "measure": "net_profit",
+    "label": "Profit after tax (Brief Financials, unaudited) (read 20 Dec 2026 20:15 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 203.02,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202407130749_India_Optel_Limited.pdf",
+    "page": 4,
+    "quote": "PAT 236.39 203.02"
+   },
+   {
+    "company": "iol",
+    "measure": "order_book",
+    "label": "Unexecuted order book (read 20 Dec 2026 20:15 IST)",
+    "period": "1 Apr 2024",
+    "period_end": "2024-04-01",
+    "value": 6793,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202407130749_India_Optel_Limited.pdf",
+    "page": 2,
+    "quote": "As on April 01, 2024, the unexecuted order book stood at ₹6,793 crore"
+   },
+   {
+    "company": "brahmos",
+    "measure": "revenue",
+    "label": "Total operating income (Brief Financials, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 3498.96,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410141051_BrahMos_Aerospace_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 3,363.46 3,498.96"
+   },
+   {
+    "company": "brahmos",
+    "measure": "revenue_prev",
+    "label": "Total operating income, FY23 (Brief Financials, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+    "period": "FY23",
+    "period_end": "2023-03-31",
+    "value": 3363.46,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410141051_BrahMos_Aerospace_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 3,363.46 3,498.96"
+   },
+   {
+    "company": "brahmos",
+    "measure": "net_profit",
+    "label": "Profit after tax (Brief Financials, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 524.27,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410141051_BrahMos_Aerospace_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 386.00 524.27"
+   },
+   {
+    "company": "brahmos",
+    "measure": "order_book",
+    "label": "Order book, about (read 20 Dec 2026 20:16 IST)",
+    "period": "31 Jul 2024",
+    "period_end": "2024-07-31",
+    "value": 29625,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410141051_BrahMos_Aerospace_Private_Limited.pdf",
+    "page": 2,
+    "quote": "BAPL had a healthy order book of ~₹29,625 crore as on July 31, 2024"
+   },
+   {
+    "company": "tasl",
+    "measure": "revenue",
+    "label": "Revenue (Key Financial Indicators, TASL consolidated) (read 20 Dec 2026 20:15 IST)",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 2982,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataAdvancedSystemsLimited_July%2007,%202022_RR_291040.html",
+    "page": null,
+    "quote": "Revenue Rs crore 2982 1694"
+   },
+   {
+    "company": "tasl",
+    "measure": "revenue_prev",
+    "label": "Revenue, FY21 (Key Financial Indicators, TASL consolidated) (read 20 Dec 2026 20:15 IST)",
+    "period": "FY21",
+    "period_end": "2021-03-31",
+    "value": 1694,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataAdvancedSystemsLimited_July%2007,%202022_RR_291040.html",
+    "page": null,
+    "quote": "Revenue Rs crore 2982 1694"
+   },
+   {
+    "company": "tasl",
+    "measure": "net_profit",
+    "label": "Profit after tax (Key Financial Indicators, TASL consolidated) (read 20 Dec 2026 20:15 IST)",
+    "period": "FY22",
+    "period_end": "2022-03-31",
+    "value": 81,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/TataAdvancedSystemsLimited_July%2007,%202022_RR_291040.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 81 (82)"
+   },
+   {
+    "company": "kssl",
+    "measure": "revenue",
+    "label": "Operating income (Key financial indicators, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 1559.9,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147566",
+    "page": 4,
+    "quote": "Operating income (OI) 1722.6 1559.9"
+   },
+   {
+    "company": "kssl",
+    "measure": "revenue_prev",
+    "label": "Operating income, FY25 (Key financial indicators, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1722.6,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147566",
+    "page": 4,
+    "quote": "Operating income (OI) 1722.6 1559.9"
+   },
+   {
+    "company": "kssl",
+    "measure": "net_profit",
+    "label": "Profit after tax (Key financial indicators, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 91.4,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147566",
+    "page": 4,
+    "quote": "PAT 254.1 91.4"
+   },
+   {
+    "company": "kssl",
+    "measure": "net_profit_prev",
+    "label": "Profit after tax, FY25 (Key financial indicators, consolidated, audited) (read 20 Dec 2026 20:16 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 254.1,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147566",
+    "page": 4,
+    "quote": "PAT 254.1 91.4"
+   },
+   {
+    "company": "kssl",
+    "measure": "order_book",
+    "label": "Standalone order book, about (read 20 Dec 2026 20:16 IST)",
+    "period": "30 Jun 2026",
+    "period_end": "2026-06-30",
+    "value": 10771,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=147566",
+    "page": 1,
+    "quote": "The company’s standalone order book position stood at around Rs. 10,771 crore as on June 30, 2026"
+   },
+   {
+    "company": "sagar",
+    "measure": "revenue",
+    "label": "Total operating income (Brief Financials, audited) (read 20 Dec 2026 20:16 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 100.97,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121049_Sagar_Defence_Engineering_Private_Limited.pdf",
+    "page": 3,
+    "quote": "Total operating income 38.82 100.97"
+   },
+   {
+    "company": "sagar",
+    "measure": "net_profit",
+    "label": "Profit after tax (Brief Financials, audited) (read 20 Dec 2026 20:16 IST)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 33.34,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121049_Sagar_Defence_Engineering_Private_Limited.pdf",
+    "page": 3,
+    "quote": "PAT 3.46 33.34"
+   },
+   {
+    "company": "sagar",
+    "measure": "order_book",
+    "label": "Order book (read 20 Dec 2026 20:16 IST)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 2730,
+    "unit": "₹ crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510121049_Sagar_Defence_Engineering_Private_Limited.pdf",
+    "page": 2,
+    "quote": "As on September 30, 2025, SDEPL has an order book position of ₹2,730 crore"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "vop_total",
+    "label": "Value of defence production, all makers (Ministry of Defence Annual Report 2024-25) (read 20 Dec 2026 20:13 IST)",
+    "period": "FY24",
+    "value": 127434,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "2023-24 74434.00 19551.00 6774.00 26675.00 127434.00"
+   },
+   {
+    "measure": "vop_dpsu",
+    "label": "Value of defence production, defence PSUs (excluding the new DPSUs) (read 20 Dec 2026 20:13 IST)",
+    "period": "FY24",
+    "value": 74434,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "2023-24 74434.00 19551.00 6774.00 26675.00 127434.00"
+   },
+   {
+    "measure": "vop_new_dpsu",
+    "label": "Value of defence production, the seven new DPSUs (erstwhile OFB) (read 20 Dec 2026 20:13 IST)",
+    "period": "FY24",
+    "value": 19551,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "2023-24 74434.00 19551.00 6774.00 26675.00 127434.00"
+   },
+   {
+    "measure": "vop_non_dpsu",
+    "label": "Value of defence production, other public makers (non-DPSUs) (read 20 Dec 2026 20:13 IST)",
+    "period": "FY24",
+    "value": 6774,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "2023-24 74434.00 19551.00 6774.00 26675.00 127434.00"
+   },
+   {
+    "measure": "vop_private",
+    "label": "Value of defence production, private companies (read 20 Dec 2026 20:13 IST)",
+    "period": "FY24",
+    "value": 26675,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "2023-24 74434.00 19551.00 6774.00 26675.00 127434.00"
+   },
+   {
+    "measure": "vop_total_fy21",
+    "label": "Value of defence production, all makers (read 20 Dec 2026 20:13 IST)",
+    "period": "FY21",
+    "value": 84643,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "2020-21 46711.00 14635.00 6029.00 17268.00 84643.00"
+   },
+   {
+    "measure": "vop_new_dpsu_fy21",
+    "label": "Value of defence production, the new DPSUs (erstwhile OFB) (read 20 Dec 2026 20:13 IST)",
+    "period": "FY21",
+    "value": 14635,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "2020-21 46711.00 14635.00 6029.00 17268.00 84643.00"
+   },
+   {
+    "measure": "vop_private_fy21",
+    "label": "Value of defence production, private companies (read 20 Dec 2026 20:13 IST)",
+    "period": "FY21",
+    "value": 17268,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "2020-21 46711.00 14635.00 6029.00 17268.00 84643.00"
+   },
+   {
+    "measure": "vop_dpsu_fy21",
+    "label": "Value of defence production, defence PSUs (read 20 Dec 2026 20:13 IST)",
+    "period": "FY21",
+    "value": 46711,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "2020-21 46711.00 14635.00 6029.00 17268.00 84643.00"
+   },
+   {
+    "measure": "exports_fy25",
+    "label": "Defence exports (read 20 Dec 2026 20:13 IST)",
+    "period": "FY25",
+    "value": 23622,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 109,
+    "quote": "Export value 10746 9116 8435 12815 15920 21083 23622"
+   },
+   {
+    "measure": "exports_fy24",
+    "label": "Defence exports (read 20 Dec 2026 20:13 IST)",
+    "period": "FY24",
+    "value": 21083,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 109,
+    "quote": "Export value 10746 9116 8435 12815 15920 21083 23622"
+   },
+   {
+    "measure": "exports_fy19",
+    "label": "Defence exports (read 20 Dec 2026 20:13 IST)",
+    "period": "FY19",
+    "value": 10746,
+    "unit": "₹ crore",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 109,
+    "quote": "Export value 10746 9116 8435 12815 15920 21083 23622"
+   },
+   {
+    "measure": "pil_items",
+    "label": "Items on the five positive indigenisation lists of the DPSUs (read 20 Dec 2026 20:13 IST)",
+    "period": "Annual Report 2024-25",
+    "value": 5012,
+    "unit": "items",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "Five Positive lndigenisation Lists (PlLs) consisting of 5012 critical items of DPSUs have been notified by DDP, of which 3025 items have been indigenised."
+   },
+   {
+    "measure": "pil_indigenised",
+    "label": "Of those items, indigenised (read 20 Dec 2026 20:13 IST)",
+    "period": "Annual Report 2024-25",
+    "value": 3025,
+    "unit": "items",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "Five Positive lndigenisation Lists (PlLs) consisting of 5012 critical items of DPSUs have been notified by DDP, of which 3025 items have been indigenised."
+   },
+   {
+    "measure": "defence_licences",
+    "label": "Defence industrial licences (read 20 Dec 2026 20:13 IST)",
+    "period": "Dec 2024",
+    "value": 728,
+    "unit": "licences",
+    "source_kind": "regulator_table",
+    "link": "https://www.ddpmod.gov.in/sites/default/files/f8e94bda5b77b0d965c38149f88e92d60cd38ff431611165edca1c59b99653ff/4fd1090a4871149c4845f914894dca251728a192696dcf1d284a02fb51618c3d.pdf",
+    "page": 110,
+    "quote": "Defence Licenses increased from 215 licenses in 2014 to 728 licenses in Dec 2024."
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 33,
+  "companies_100cr_plus": 33,
+  "total_value_cr": 951752,
+  "total_value_text": "9,51,752",
+  "top5_share_pct": 81.4,
+  "top10_share_pct": 90.2,
+  "median_pe": 80.2,
+  "median_pb": 9.9,
+  "median_roe": 11.0,
+  "median_roce": 15.3,
+  "median_operating_margin": 17.8,
+  "median_sales_cagr": 19.0,
+  "median_profit_cagr": 34.3,
+  "median_return_1y": 44.2,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.1,
+  "median_pe_ttm": 83.7,
+  "with_pe_ttm": 21,
+  "rose_1y": 21,
+  "fell_1y": 6,
+  "with_return_1y": 27,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 30,
+  "pe_stored_differs": [
+   {
+    "symbol": "SIGMAADV",
+    "pe_stored": 92.69,
+    "pe_ttm": 96.74,
+    "differs_pct": -4.2
+   },
+   {
+    "symbol": "ASTRAMICRO",
+    "pe_stored": 75.32,
+    "pe_ttm": 77.75,
+    "differs_pct": -3.1
+   },
+   {
+    "symbol": "UNIMECH",
+    "pe_stored": 104.62,
+    "pe_ttm": 115.76,
+    "differs_pct": -9.6
+   },
+   {
+    "symbol": "ROSSTECH",
+    "pe_stored": 208.29,
+    "pe_ttm": 222.31,
+    "differs_pct": -6.3
+   },
+   {
+    "symbol": "IDEAFORGE",
+    "pe_stored": 127.99,
+    "pe_ttm": 142.89,
+    "differs_pct": -10.4
+   },
+   {
+    "symbol": "JAYKAY",
+    "pe_stored": 14.59,
+    "pe_ttm": 15.07,
+    "differs_pct": -3.2
+   },
+   {
+    "symbol": "NIBE",
+    "pe_stored": 1680.94,
+    "pe_ttm": 1307.63,
+    "differs_pct": 28.5
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 21,
+   "revenue": [
+    17856.9,
+    20100.3,
+    30890.8,
+    16219.2,
+    22020.3
+   ],
+   "net_profit": [
+    3598.9,
+    3872.8,
+    7749.0,
+    3240.3,
+    4316.9
+   ],
+   "revenue_text": [
+    "17,857",
+    "20,100",
+    "30,891",
+    "16,219",
+    "22,020"
+   ],
+   "net_profit_text": [
+    "3,599",
+    "3,873",
+    "7,749",
+    "3,240",
+    "4,317"
+   ],
+   "revenue_yoy_pct": 23.3,
+   "revenue_qoq_pct": 35.8,
+   "net_profit_yoy_pct": 20.0,
+   "net_profit_qoq_pct": 33.2,
+   "op_margin_pct": [
+    22.7,
+    23.4,
+    30.6,
+    22.2,
+    22.0
+   ]
+  },
+  "quarter_profit_grew": 15,
+  "quarter_profit_fell": 4,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "HAL",
+   "isin": "INE066F01020",
+   "name": "Hindustan Aeronautics Ltd",
+   "market_cap": 371838.9,
+   "pe": 38.78,
+   "pb": 8.45,
+   "roe": 21.79,
+   "roce": 12.81,
+   "dividend_yield": 0.81,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 7.78,
+   "profit_cagr": 22.99,
+   "operating_margin": 32.65,
+   "return_1y": 30.57,
+   "ret_3m": 15.86,
+   "ret_6m": 26.07,
+   "pct_from_high": 2.37,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "3,71,839",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 9588.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.78,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 39.1
+  },
+  {
+   "symbol": "BEL",
+   "isin": "INE263A01024",
+   "name": "Bharat Electronics Ltd",
+   "market_cap": 309203.64,
+   "pe": 48.34,
+   "pb": 11.78,
+   "roe": 24.37,
+   "roce": 30.79,
+   "dividend_yield": 0.59,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 14.37,
+   "profit_cagr": 23.63,
+   "operating_margin": 27.56,
+   "return_1y": 10.31,
+   "ret_3m": 7.55,
+   "ret_6m": -1.31,
+   "pct_from_high": 10.62,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "3,09,204",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 6398.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 48.32,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 32.5
+  },
+  {
+   "symbol": "BDL",
+   "isin": "INE171Z01026",
+   "name": "Bharat Dynamics Ltd",
+   "market_cap": 40893.73,
+   "pe": 85.29,
+   "pb": 9.2,
+   "roe": 10.79,
+   "roce": 6.63,
+   "dividend_yield": 0.44,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 4.99,
+   "profit_cagr": 10.27,
+   "operating_margin": 17.82,
+   "return_1y": -16.26,
+   "ret_3m": -0.07,
+   "ret_6m": -8.21,
+   "pct_from_high": 29.92,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "40,894",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 488.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 83.74,
+   "pe_stored_vs_ttm_pct": 1.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 4.3
+  },
+  {
+   "symbol": "DATAPATTNS",
+   "isin": "INE0IX101010",
+   "name": "Data Patterns (India) Ltd",
+   "market_cap": 28495.84,
+   "pe": 118.37,
+   "pb": 16.53,
+   "roe": 13.97,
+   "roce": 18.88,
+   "dividend_yield": 0.2,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 31.33,
+   "profit_cagr": 30.36,
+   "operating_margin": 42.61,
+   "return_1y": 102.78,
+   "ret_3m": 12.89,
+   "ret_6m": 6.1,
+   "pct_from_high": 1.16,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "28,496",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 240.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 118.38,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 3.0
+  },
+  {
+   "symbol": "GRSE",
+   "isin": "INE382Z01011",
+   "name": "Garden Reach Shipbuilders & Engineers Ltd",
+   "market_cap": 24758.12,
+   "pe": 30.24,
+   "pb": 8.55,
+   "roe": 28.27,
+   "roce": 36.41,
+   "dividend_yield": 0.64,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 43.75,
+   "profit_cagr": 37.27,
+   "operating_margin": 13.97,
+   "return_1y": -2.74,
+   "ret_3m": -10.39,
+   "ret_6m": -23.5,
+   "pct_from_high": 35.27,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "24,758",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 818.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 30.24,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 2.6
+  },
+  {
+   "symbol": "SIGMAADV",
+   "isin": "INE933B01012",
+   "name": "Sigma ADVANCED Systems Ltd",
+   "market_cap": 18745.99,
+   "pe": 92.69,
+   "pb": 17.53,
+   "roe": 19.36,
+   "roce": 22.76,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.44,
+   "sales_cagr": 1083.54,
+   "profit_cagr": null,
+   "operating_margin": 21.14,
+   "return_1y": 478.82,
+   "ret_3m": 13.96,
+   "ret_6m": 97.38,
+   "pct_from_high": 15.28,
+   "sector": "Other Telecom Services",
+   "market_cap_text": "18,746",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Telecom - Services",
+   "basic_industry": null,
+   "ttm_net_profit": 193.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 96.74,
+   "pe_stored_vs_ttm_pct": -4.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 2.0
+  },
+  {
+   "symbol": "ASTRAMICRO",
+   "isin": "INE386C01029",
+   "name": "Astra Microwave Products Ltd",
+   "market_cap": 16811.89,
+   "pe": 75.32,
+   "pb": 12.0,
+   "roe": 15.94,
+   "roce": 22.04,
+   "dividend_yield": 0.14,
+   "debt_to_equity": 0.36,
+   "sales_cagr": 12.65,
+   "profit_cagr": 46.24,
+   "operating_margin": 27.56,
+   "return_1y": 89.12,
+   "ret_3m": 7.52,
+   "ret_6m": 17.53,
+   "pct_from_high": 9.66,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "16,812",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 216.22,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 77.75,
+   "pe_stored_vs_ttm_pct": -3.1,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "ZENTEC",
+   "isin": "INE251B01027",
+   "name": "Zen Technologies Ltd",
+   "market_cap": 16762.86,
+   "pe": 79.65,
+   "pb": 8.43,
+   "roe": 10.58,
+   "roce": 15.74,
+   "dividend_yield": 0.05,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 65.95,
+   "profit_cagr": 133.72,
+   "operating_margin": 36.4,
+   "return_1y": 38.12,
+   "ret_3m": 10.02,
+   "ret_6m": -3.78,
+   "pct_from_high": 12.62,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "16,763",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 210.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 79.66,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "APOLLO",
+   "isin": "INE713T01028",
+   "name": "Apollo Micro Systems Ltd",
+   "market_cap": 15596.03,
+   "pe": 110.16,
+   "pb": 9.87,
+   "roe": 9.15,
+   "roce": 14.56,
+   "dividend_yield": 0.06,
+   "debt_to_equity": 0.43,
+   "sales_cagr": 34.81,
+   "profit_cagr": 61.58,
+   "operating_margin": 22.14,
+   "return_1y": 85.18,
+   "ret_3m": 13.22,
+   "ret_6m": -1.62,
+   "pct_from_high": 12.38,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "15,596",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 138.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 112.25,
+   "pe_stored_vs_ttm_pct": -1.9,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "AEQUS",
+   "isin": "INE947N01017",
+   "name": "Aequs Ltd",
+   "market_cap": 15378.36,
+   "pe": null,
+   "pb": 11.04,
+   "roe": -14.5,
+   "roce": -2.9,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.4,
+   "sales_cagr": null,
+   "profit_cagr": null,
+   "operating_margin": -3.62,
+   "return_1y": 51.63,
+   "ret_3m": -1.02,
+   "ret_6m": 12.92,
+   "pct_from_high": 22.24,
+   "sector": "Capital Goods",
+   "market_cap_text": "15,378",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": -202.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.6
+  },
+  {
+   "symbol": "PARAS",
+   "isin": "INE045601023",
+   "name": "Paras Defence & Space Technologies Ltd",
+   "market_cap": 11978.1,
+   "pe": 115.04,
+   "pb": 15.55,
+   "roe": 13.51,
+   "roce": 18.15,
+   "dividend_yield": 0.07,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 27.11,
+   "profit_cagr": 34.3,
+   "operating_margin": 24.89,
+   "return_1y": 140.53,
+   "ret_3m": 8.28,
+   "ret_6m": 13.44,
+   "pct_from_high": 9.23,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "11,978",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 104.11,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 115.05,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.3
+  },
+  {
+   "symbol": "UNIMECH",
+   "isin": "INE0U3I01011",
+   "name": "Unimech Aerospace & Manufacturing Ltd",
+   "market_cap": 10202.32,
+   "pe": 104.62,
+   "pb": 11.55,
+   "roe": 11.04,
+   "roce": 15.84,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.2,
+   "sales_cagr": -1.0,
+   "profit_cagr": -24.18,
+   "operating_margin": 34.7,
+   "return_1y": 94.91,
+   "ret_3m": 17.97,
+   "ret_6m": 58.26,
+   "pct_from_high": 2.42,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "10,202",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 88.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 115.76,
+   "pe_stored_vs_ttm_pct": -9.6,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 1.1
+  },
+  {
+   "symbol": "TONBO",
+   "isin": "INE0LDG01026",
+   "name": "Tonbo Imaging India Ltd",
+   "market_cap": 9268.24,
+   "pe": 182.16,
+   "pb": 16.76,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": -7.45,
+   "profit_cagr": -13.84,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 3.29,
+   "sector": "Capital Goods",
+   "market_cap_text": "9,268",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.0
+  },
+  {
+   "symbol": "CENTUM",
+   "isin": "INE320B01020",
+   "name": "Centum Electronics Ltd",
+   "market_cap": 7776.11,
+   "pe": 204.74,
+   "pb": 16.88,
+   "roe": 29.34,
+   "roce": 15.34,
+   "dividend_yield": 0.09,
+   "debt_to_equity": 0.29,
+   "sales_cagr": 3.11,
+   "profit_cagr": 44.87,
+   "operating_margin": 11.04,
+   "return_1y": 142.86,
+   "ret_3m": 21.56,
+   "ret_6m": 50.95,
+   "pct_from_high": 0.53,
+   "sector": "Industrial Products",
+   "market_cap_text": "7,776",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Industrial Manufacturing",
+   "basic_industry": null,
+   "ttm_net_profit": 37.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 204.74,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "AXISCADES",
+   "isin": "INE555B01013",
+   "name": "AXISCADES Technologies Ltd",
+   "market_cap": 7687.93,
+   "pe": 127.11,
+   "pb": 10.18,
+   "roe": 8.01,
+   "roce": 2.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.83,
+   "sales_cagr": 17.21,
+   "profit_cagr": null,
+   "operating_margin": 7.75,
+   "return_1y": 44.23,
+   "ret_3m": -0.34,
+   "ret_6m": -7.08,
+   "pct_from_high": 23.41,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "7,688",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": -27.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.8
+  },
+  {
+   "symbol": "MIDHANI",
+   "isin": "INE099Z01011",
+   "name": "Mishra Dhatu Nigam Ltd",
+   "market_cap": 7134.84,
+   "pe": 47.61,
+   "pb": 4.52,
+   "roe": 9.5,
+   "roce": 9.82,
+   "dividend_yield": 0.55,
+   "debt_to_equity": 0.11,
+   "sales_cagr": 8.25,
+   "profit_cagr": -4.61,
+   "operating_margin": 16.54,
+   "return_1y": 30.47,
+   "ret_3m": -8.73,
+   "ret_6m": -11.65,
+   "pct_from_high": 20.97,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "7,135",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 149.85,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 47.61,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "CYIENTDLM",
+   "isin": "INE055S01018",
+   "name": "Cyient DLM Ltd",
+   "market_cap": 6780.13,
+   "pe": 80.73,
+   "pb": 6.35,
+   "roe": 7.86,
+   "roce": 11.34,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.12,
+   "sales_cagr": 14.59,
+   "profit_cagr": 32.18,
+   "operating_margin": 8.97,
+   "return_1y": 102.11,
+   "ret_3m": -9.21,
+   "ret_6m": 82.07,
+   "pct_from_high": 19.43,
+   "sector": "Industrial Products",
+   "market_cap_text": "6,780",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Industrial Manufacturing",
+   "basic_industry": null,
+   "ttm_net_profit": 83.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 80.74,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "ROSSTECH",
+   "isin": "INE0OJW01016",
+   "name": "Rossell Techsys Ltd",
+   "market_cap": 6609.41,
+   "pe": 208.29,
+   "pb": 36.39,
+   "roe": 17.48,
+   "roce": 33.69,
+   "dividend_yield": 0.02,
+   "debt_to_equity": 2.65,
+   "sales_cagr": 48.53,
+   "profit_cagr": 39.74,
+   "operating_margin": 12.04,
+   "return_1y": 161.51,
+   "ret_3m": 19.38,
+   "ret_6m": 57.4,
+   "pct_from_high": 8.1,
+   "sector": "Capital Goods",
+   "market_cap_text": "6,609",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 29.73,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 222.31,
+   "pe_stored_vs_ttm_pct": -6.3,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.7
+  },
+  {
+   "symbol": "IDEAFORGE",
+   "isin": "INE349Y01013",
+   "name": "Ideaforge Technology Ltd",
+   "market_cap": 4288.1,
+   "pe": 127.99,
+   "pb": 3.41,
+   "roe": 2.74,
+   "roce": 2.35,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -15.14,
+   "profit_cagr": null,
+   "operating_margin": 7.32,
+   "return_1y": 108.71,
+   "ret_3m": 18.19,
+   "ret_6m": -6.25,
+   "pct_from_high": 13.48,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "4,288",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 30.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 142.89,
+   "pe_stored_vs_ttm_pct": -10.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.5
+  },
+  {
+   "symbol": "AVANTEL",
+   "isin": "INE005B01027",
+   "name": "Avantel Ltd",
+   "market_cap": 3953.42,
+   "pe": 201.01,
+   "pb": 11.35,
+   "roe": 5.67,
+   "roce": 10.4,
+   "dividend_yield": 0.13,
+   "debt_to_equity": 0.31,
+   "sales_cagr": 20.72,
+   "profit_cagr": -4.45,
+   "operating_margin": 15.08,
+   "return_1y": 1.64,
+   "ret_3m": 1.13,
+   "ret_6m": -17.18,
+   "pct_from_high": 24.8,
+   "sector": "Capital Goods",
+   "market_cap_text": "3,953",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 19.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 200.58,
+   "pe_stored_vs_ttm_pct": 0.2,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.4
+  },
+  {
+   "symbol": "JAYKAY",
+   "isin": "INE903A01025",
+   "name": "Jaykay Enterprises Ltd",
+   "market_cap": 3231.23,
+   "pe": 14.59,
+   "pb": 4.02,
+   "roe": 27.52,
+   "roce": 25.11,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.08,
+   "sales_cagr": 278.13,
+   "profit_cagr": 54.96,
+   "operating_margin": 10.3,
+   "return_1y": 16.56,
+   "ret_3m": 29.32,
+   "ret_6m": 32.96,
+   "pct_from_high": 21.41,
+   "sector": "Capital Goods",
+   "market_cap_text": "3,231",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 214.44,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.07,
+   "pe_stored_vs_ttm_pct": -3.2,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "543920",
+   "isin": "INE0NJ001013",
+   "name": "Cff Fluid Control Ltd",
+   "market_cap": 2789.56,
+   "pe": 60.34,
+   "pb": 9.63,
+   "roe": 15.96,
+   "roce": 21.33,
+   "dividend_yield": 0.06,
+   "debt_to_equity": 0.07,
+   "sales_cagr": 43.48,
+   "profit_cagr": 56.95,
+   "operating_margin": 27.51,
+   "return_1y": 144.49,
+   "ret_3m": 22.33,
+   "ret_6m": 72.28,
+   "pct_from_high": 7.96,
+   "sector": "Capital Goods",
+   "market_cap_text": "2,790",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.3
+  },
+  {
+   "symbol": "KRISHNADEF",
+   "isin": "INE0J5601015",
+   "name": "Krishna Defence & Allied Industries Ltd",
+   "market_cap": 2215.26,
+   "pe": 44.53,
+   "pb": 10.11,
+   "roe": 22.72,
+   "roce": 29.78,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.03,
+   "sales_cagr": 25.61,
+   "profit_cagr": 86.46,
+   "operating_margin": 24.7,
+   "return_1y": 117.41,
+   "ret_3m": 46.13,
+   "ret_6m": 13.05,
+   "pct_from_high": 9.02,
+   "sector": "Capital Goods",
+   "market_cap_text": "2,215",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 49.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 44.55,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "SIKA",
+   "isin": "INE438E01032",
+   "name": "Sika Interplant Systems Ltd",
+   "market_cap": 1838.12,
+   "pe": 53.55,
+   "pb": 11.13,
+   "roe": 20.78,
+   "roce": 26.68,
+   "dividend_yield": 0.4,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 21.52,
+   "profit_cagr": 25.2,
+   "operating_margin": 24.36,
+   "return_1y": null,
+   "ret_3m": -15.12,
+   "ret_6m": -12.25,
+   "pct_from_high": 36.12,
+   "sector": "Capital Goods",
+   "market_cap_text": "1,838",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 34.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 53.56,
+   "pe_stored_vs_ttm_pct": -0.0,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "NIBE",
+   "isin": "INE149O01018",
+   "name": "Nibe Ltd",
+   "market_cap": 1726.07,
+   "pe": 1680.94,
+   "pb": 4.39,
+   "roe": 0.34,
+   "roce": 5.26,
+   "dividend_yield": 0.11,
+   "debt_to_equity": 0.35,
+   "sales_cagr": 65.17,
+   "profit_cagr": 53.06,
+   "operating_margin": 5.83,
+   "return_1y": 15.14,
+   "ret_3m": -10.25,
+   "ret_6m": -19.8,
+   "pct_from_high": 39.8,
+   "sector": "Capital Goods",
+   "market_cap_text": "1,726",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": 1.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 1307.63,
+   "pe_stored_vs_ttm_pct": 28.5,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "DCXINDIA",
+   "isin": "INE0KL801015",
+   "name": "DCX Systems Ltd",
+   "market_cap": 1673.02,
+   "pe": null,
+   "pb": 1.1,
+   "roe": -0.76,
+   "roce": 0.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.0,
+   "sales_cagr": -15.99,
+   "profit_cagr": null,
+   "operating_margin": 0.49,
+   "return_1y": -4.96,
+   "ret_3m": -8.65,
+   "ret_6m": -22.93,
+   "pct_from_high": 33.51,
+   "sector": "Aerospace & Defense",
+   "market_cap_text": "1,673",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": -11.65,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.2
+  },
+  {
+   "symbol": "544826",
+   "isin": "INE1SRC01010",
+   "name": "Millworks Technologies Ltd",
+   "market_cap": 1345.24,
+   "pe": 36.98,
+   "pb": 16.27,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 342.54,
+   "profit_cagr": 384.44,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": -35.06,
+   "ret_6m": null,
+   "pct_from_high": 41.52,
+   "sector": "Capital Goods",
+   "market_cap_text": "1,345",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "TANAA",
+   "isin": "INE692C01020",
+   "name": "Taneja Aerospace & Aviation Ltd",
+   "market_cap": 690.32,
+   "pe": 32.72,
+   "pb": 4.31,
+   "roe": 13.17,
+   "roce": 16.15,
+   "dividend_yield": 0.93,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 3.07,
+   "profit_cagr": 22.0,
+   "operating_margin": 60.15,
+   "return_1y": null,
+   "ret_3m": 10.91,
+   "ret_6m": null,
+   "pct_from_high": 28.76,
+   "sector": "Capital Goods",
+   "market_cap_text": "690",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "APSISAERO",
+   "isin": "INE1OOJ01011",
+   "name": "Apsis Aerocom Ltd",
+   "market_cap": 622.3,
+   "pe": 82.86,
+   "pb": 12.73,
+   "roe": 15.36,
+   "roce": 20.56,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.09,
+   "sales_cagr": 43.33,
+   "profit_cagr": 93.91,
+   "operating_margin": 30.69,
+   "return_1y": null,
+   "ret_3m": -18.08,
+   "ret_6m": 70.83,
+   "pct_from_high": 19.95,
+   "sector": "Capital Goods",
+   "market_cap_text": "622",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "544684",
+   "isin": "INE1OOT01028",
+   "name": "Digilogic Systems Ltd",
+   "market_cap": 532.27,
+   "pe": 38.31,
+   "pb": 4.92,
+   "roe": 9.65,
+   "roce": 13.7,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.04,
+   "sales_cagr": 11.33,
+   "profit_cagr": 68.5,
+   "operating_margin": 20.43,
+   "return_1y": null,
+   "ret_3m": 0.14,
+   "ret_6m": 42.17,
+   "pct_from_high": 14.41,
+   "sector": "Capital Goods",
+   "market_cap_text": "532",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  },
+  {
+   "symbol": "KAVDEFENCE",
+   "isin": "INE641C01019",
+   "name": "Kavveri Defence & Wireless Technologies Ltd",
+   "market_cap": 404.64,
+   "pe": null,
+   "pb": 3.61,
+   "roe": -1.65,
+   "roce": -1.04,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.05,
+   "sales_cagr": 10.2,
+   "profit_cagr": null,
+   "operating_margin": -10.75,
+   "return_1y": -4.29,
+   "ret_3m": -7.44,
+   "ret_6m": 1.92,
+   "pct_from_high": 31.33,
+   "sector": "Telecom -  Equipment & Accessories",
+   "market_cap_text": "405",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Telecommunication",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Telecom - Equipment & Accessories",
+   "basic_industry": null,
+   "ttm_net_profit": -1.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "C2C",
+   "isin": "INE0U7V01015",
+   "name": "C2C Advanced Systems Ltd",
+   "market_cap": 346.33,
+   "pe": 18.89,
+   "pb": 1.01,
+   "roe": -2.58,
+   "roce": 4.61,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.17,
+   "sales_cagr": 26.52,
+   "profit_cagr": -36.44,
+   "operating_margin": 7.1,
+   "return_1y": -52.88,
+   "ret_3m": -0.17,
+   "ret_6m": -49.57,
+   "pct_from_high": 61.33,
+   "sector": "Capital Goods",
+   "market_cap_text": "346",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  },
+  {
+   "symbol": "TECHERA",
+   "isin": "INE0JQS01019",
+   "name": "Techera Engineering (India) Ltd",
+   "market_cap": 173.64,
+   "pe": 62.69,
+   "pb": 3.25,
+   "roe": -2.24,
+   "roce": 5.19,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.48,
+   "sales_cagr": 11.49,
+   "profit_cagr": -0.89,
+   "operating_margin": 5.24,
+   "return_1y": -49.82,
+   "ret_3m": -26.56,
+   "ret_6m": -19.79,
+   "pct_from_high": 57.61,
+   "sector": "Capital Goods",
+   "market_cap_text": "174",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Aerospace & Defense",
+   "nse_industry": "Aerospace & Defense",
+   "basic_industry": "Aerospace & Defense",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "HAL",
+   "name": "Hindustan Aeronautics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    6628.6,
+    7698.8,
+    13942.4,
+    5515.2,
+    7613.2
+   ],
+   "operating_profit": [
+    1557.9,
+    1871.0,
+    5058.6,
+    1526.8,
+    1739.5
+   ],
+   "net_profit": [
+    1669.1,
+    1866.7,
+    4196.0,
+    1589.7,
+    1935.7
+   ],
+   "other_income": [
+    887.7,
+    913.8,
+    1150.6,
+    900.2,
+    988.3
+   ],
+   "total_income": [
+    7516.3,
+    8612.6,
+    15093.0,
+    6415.4,
+    8601.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 14.9,
+   "revenue_qoq_pct": 38.0,
+   "net_profit_yoy_pct": 16.0,
+   "op_margin_pct": [
+    23.5,
+    24.3,
+    36.3,
+    27.7,
+    22.8
+   ],
+   "revenue_text": [
+    "6,629",
+    "7,699",
+    "13,942",
+    "5,515",
+    "7,613"
+   ],
+   "net_profit_text": [
+    "1,669",
+    "1,867",
+    "4,196",
+    "1,590",
+    "1,936"
+   ],
+   "other_income_text": [
+    "888",
+    "914",
+    "1,151",
+    "900",
+    "988"
+   ],
+   "total_income_text": [
+    "7,516",
+    "8,613",
+    "15,093",
+    "6,415",
+    "8,602"
+   ],
+   "total_income_yoy_pct": 14.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    24620,
+    26927,
+    30381,
+    30981,
+    33089
+   ],
+   "net_profit_yearly": [
+    5080,
+    5828,
+    7621,
+    8364,
+    9116
+   ],
+   "operating_profit_yearly": [
+    5409,
+    6679,
+    9741,
+    9608,
+    9770
+   ],
+   "op_margin_yearly_pct": [
+    22.0,
+    24.8,
+    32.1,
+    31.0,
+    29.5
+   ],
+   "revenue_cagr_4y_pct": 7.7,
+   "ttm_net_profit": 9588.07,
+   "pe_ttm": 38.78
+  },
+  {
+   "symbol": "BEL",
+   "name": "Bharat Electronics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5792.1,
+    7153.9,
+    10224.4,
+    5547.0,
+    7327.7
+   ],
+   "operating_profit": [
+    1702.2,
+    2127.2,
+    2981.7,
+    1388.4,
+    2040.9
+   ],
+   "net_profit": [
+    1287.8,
+    1579.1,
+    2225.2,
+    1054.3,
+    1540.2
+   ],
+   "other_income": [
+    153.9,
+    138.5,
+    110.2,
+    169.6,
+    187.1
+   ],
+   "total_income": [
+    5946.0,
+    7292.4,
+    10334.7,
+    5716.5,
+    7514.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.5,
+   "revenue_qoq_pct": 32.1,
+   "net_profit_yoy_pct": 19.6,
+   "op_margin_pct": [
+    29.4,
+    29.7,
+    29.2,
+    25.0,
+    27.9
+   ],
+   "revenue_text": [
+    "5,792",
+    "7,154",
+    "10,224",
+    "5,547",
+    "7,328"
+   ],
+   "net_profit_text": [
+    "1,288",
+    "1,579",
+    "2,225",
+    "1,054",
+    "1,540"
+   ],
+   "other_income_text": [
+    "154",
+    "139",
+    "110",
+    "170",
+    "187"
+   ],
+   "total_income_text": [
+    "5,946",
+    "7,292",
+    "10,335",
+    "5,717",
+    "7,515"
+   ],
+   "total_income_yoy_pct": 26.4,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    15368,
+    17734,
+    20268,
+    23769,
+    27610
+   ],
+   "net_profit_yearly": [
+    2399,
+    2984,
+    3985,
+    5321,
+    6062
+   ],
+   "operating_profit_yearly": [
+    3341,
+    4086,
+    5046,
+    6834,
+    8049
+   ],
+   "op_margin_yearly_pct": [
+    21.7,
+    23.0,
+    24.9,
+    28.8,
+    29.2
+   ],
+   "revenue_cagr_4y_pct": 15.8,
+   "ttm_net_profit": 6398.85,
+   "pe_ttm": 48.32
+  },
+  {
+   "symbol": "BDL",
+   "name": "Bharat Dynamics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1147.0,
+    566.6,
+    480.2,
+    572.2,
+    1664.1
+   ],
+   "operating_profit": [
+    187.5,
+    26.0,
+    55.2,
+    83.1,
+    101.1
+   ],
+   "net_profit": [
+    215.9,
+    72.9,
+    113.2,
+    118.8,
+    183.5
+   ],
+   "other_income": [
+    120.6,
+    97.2,
+    119.2,
+    103.4,
+    167.1
+   ],
+   "total_income": [
+    1267.6,
+    663.8,
+    599.4,
+    675.7,
+    1831.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 45.1,
+   "revenue_qoq_pct": 190.8,
+   "net_profit_yoy_pct": -15.0,
+   "op_margin_pct": [
+    16.3,
+    4.6,
+    11.5,
+    14.5,
+    6.1
+   ],
+   "revenue_text": [
+    "1,147",
+    "567",
+    "480",
+    "572",
+    "1,664"
+   ],
+   "net_profit_text": [
+    "216",
+    "73",
+    "113",
+    "119",
+    "183"
+   ],
+   "other_income_text": [
+    "121",
+    "97",
+    "119",
+    "103",
+    "167"
+   ],
+   "total_income_text": [
+    "1,268",
+    "664",
+    "599",
+    "676",
+    "1,831"
+   ],
+   "total_income_yoy_pct": 44.5,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    2817,
+    2489,
+    2369,
+    3345,
+    2442
+   ],
+   "net_profit_yearly": [
+    500,
+    352,
+    613,
+    550,
+    420
+   ],
+   "operating_profit_yearly": [
+    726,
+    408,
+    537,
+    472,
+    223
+   ],
+   "op_margin_yearly_pct": [
+    25.8,
+    16.4,
+    22.6,
+    14.1,
+    9.1
+   ],
+   "revenue_cagr_4y_pct": -3.5,
+   "ttm_net_profit": 488.37,
+   "pe_ttm": 83.74
+  },
+  {
+   "symbol": "DATAPATTNS",
+   "name": "Data Patterns (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    307.5,
+    173.1,
+    344.9,
+    116.0,
+    133.2
+   ],
+   "operating_profit": [
+    68.5,
+    80.6,
+    192.8,
+    31.4,
+    31.4
+   ],
+   "net_profit": [
+    49.2,
+    58.3,
+    138.4,
+    22.1,
+    22.0
+   ],
+   "other_income": [
+    5.9,
+    5.8,
+    5.7,
+    7.3,
+    8.2
+   ],
+   "total_income": [
+    313.4,
+    178.9,
+    350.5,
+    123.3,
+    141.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -56.7,
+   "revenue_qoq_pct": 14.8,
+   "net_profit_yoy_pct": -55.3,
+   "op_margin_pct": [
+    22.3,
+    46.5,
+    55.9,
+    27.0,
+    23.6
+   ],
+   "revenue_text": [
+    "307",
+    "173",
+    "345",
+    "116",
+    "133"
+   ],
+   "net_profit_text": [
+    "49",
+    "58",
+    "138",
+    "22",
+    "22"
+   ],
+   "other_income_text": [
+    "6",
+    "6",
+    "6",
+    "7",
+    "8"
+   ],
+   "total_income_text": [
+    "313",
+    "179",
+    "351",
+    "123",
+    "141"
+   ],
+   "total_income_yoy_pct": -54.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    311,
+    453,
+    520,
+    708,
+    925
+   ],
+   "net_profit_yearly": [
+    94,
+    124,
+    182,
+    222,
+    271
+   ],
+   "operating_profit_yearly": [
+    141,
+    172,
+    222,
+    275,
+    374
+   ],
+   "op_margin_yearly_pct": [
+    45.4,
+    37.9,
+    42.6,
+    38.8,
+    40.4
+   ],
+   "revenue_cagr_4y_pct": 31.3,
+   "ttm_net_profit": 240.72,
+   "pe_ttm": 118.38
+  },
+  {
+   "symbol": "GRSE",
+   "name": "Garden Reach Shipbuilders & Engineers Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    1677.4,
+    1895.7,
+    2119.2,
+    1814.6,
+    1826.7
+   ],
+   "operating_profit": [
+    156.2,
+    171.9,
+    355.3,
+    149.2,
+    195.5
+   ],
+   "net_profit": [
+    153.8,
+    170.8,
+    303.2,
+    172.8,
+    172.0
+   ],
+   "other_income": [
+    68.7,
+    62.0,
+    71.2,
+    99.6,
+    59.0
+   ],
+   "total_income": [
+    1746.1,
+    1957.7,
+    2190.4,
+    1914.2,
+    1885.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 8.9,
+   "revenue_qoq_pct": 0.7,
+   "net_profit_yoy_pct": 11.8,
+   "op_margin_pct": [
+    9.3,
+    9.1,
+    16.8,
+    8.2,
+    10.7
+   ],
+   "revenue_text": [
+    "1,677",
+    "1,896",
+    "2,119",
+    "1,815",
+    "1,827"
+   ],
+   "net_profit_text": [
+    "154",
+    "171",
+    "303",
+    "173",
+    "172"
+   ],
+   "other_income_text": [
+    "69",
+    "62",
+    "71",
+    "100",
+    "59"
+   ],
+   "total_income_text": [
+    "1,746",
+    "1,958",
+    "2,190",
+    "1,914",
+    "1,886"
+   ],
+   "total_income_yoy_pct": 8.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1758,
+    2561,
+    3593,
+    5076,
+    7002
+   ],
+   "net_profit_yearly": [
+    190,
+    228,
+    357,
+    527,
+    748
+   ],
+   "operating_profit_yearly": [
+    141,
+    149,
+    234,
+    421,
+    795
+   ],
+   "op_margin_yearly_pct": [
+    8.0,
+    5.8,
+    6.5,
+    8.3,
+    11.4
+   ],
+   "revenue_cagr_4y_pct": 41.3,
+   "ttm_net_profit": 818.78,
+   "pe_ttm": 30.24
+  },
+  {
+   "symbol": "SIGMAADV",
+   "name": "Sigma ADVANCED Systems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    3.6,
+    145.7,
+    322.8,
+    374.3,
+    417.1
+   ],
+   "operating_profit": [
+    -2.0,
+    6.7,
+    55.2,
+    60.9,
+    86.2
+   ],
+   "net_profit": [
+    0.6,
+    -1.0,
+    128.4,
+    23.9,
+    42.5
+   ],
+   "other_income": [
+    3.6,
+    13.7,
+    90.6,
+    5.0,
+    7.4
+   ],
+   "total_income": [
+    3.6,
+    159.4,
+    413.5,
+    379.2,
+    424.5
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 11453.2,
+   "revenue_qoq_pct": 11.4,
+   "net_profit_yoy_pct": 7482.1,
+   "op_margin_pct": [
+    -54.8,
+    4.6,
+    17.1,
+    16.3,
+    20.7
+   ],
+   "revenue_text": [
+    "4",
+    "146",
+    "323",
+    "374",
+    "417"
+   ],
+   "net_profit_text": [
+    "1",
+    "−1",
+    "128",
+    "24",
+    "42"
+   ],
+   "other_income_text": [
+    "4",
+    "14",
+    "91",
+    "5",
+    "7"
+   ],
+   "total_income_text": [
+    "4",
+    "159",
+    "413",
+    "379",
+    "424"
+   ],
+   "total_income_yoy_pct": 11658.2,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    42,
+    492
+   ],
+   "net_profit_yearly": [
+    -30,
+    268
+   ],
+   "operating_profit_yearly": [
+    -10,
+    48
+   ],
+   "op_margin_yearly_pct": [
+    -25.1,
+    9.7
+   ],
+   "ttm_net_profit": 193.78,
+   "pe_ttm": 96.74
+  },
+  {
+   "symbol": "ASTRAMICRO",
+   "name": "Astra Microwave Products Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    214.6,
+    260.2,
+    488.2,
+    176.7,
+    262.8
+   ],
+   "operating_profit": [
+    47.8,
+    82.5,
+    162.4,
+    33.1,
+    87.9
+   ],
+   "net_profit": [
+    24.2,
+    46.8,
+    106.0,
+    12.3,
+    51.1
+   ],
+   "other_income": [
+    5.7,
+    3.2,
+    7.0,
+    2.4,
+    1.9
+   ],
+   "total_income": [
+    220.3,
+    263.5,
+    495.2,
+    179.1,
+    264.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 22.5,
+   "revenue_qoq_pct": 48.8,
+   "net_profit_yoy_pct": 111.2,
+   "op_margin_pct": [
+    22.3,
+    31.7,
+    33.3,
+    18.7,
+    33.4
+   ],
+   "revenue_text": [
+    "215",
+    "260",
+    "488",
+    "177",
+    "263"
+   ],
+   "net_profit_text": [
+    "24",
+    "47",
+    "106",
+    "12",
+    "51"
+   ],
+   "other_income_text": [
+    "6",
+    "3",
+    "7",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "220",
+    "263",
+    "495",
+    "179",
+    "265"
+   ],
+   "total_income_yoy_pct": 20.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    750,
+    816,
+    909,
+    1051,
+    1163
+   ],
+   "net_profit_yearly": [
+    38,
+    70,
+    121,
+    154,
+    193
+   ],
+   "operating_profit_yearly": [
+    89,
+    148,
+    192,
+    269,
+    334
+   ],
+   "op_margin_yearly_pct": [
+    11.9,
+    18.1,
+    21.1,
+    25.6,
+    28.7
+   ],
+   "revenue_cagr_4y_pct": 11.6,
+   "ttm_net_profit": 216.22,
+   "pe_ttm": 77.75
+  },
+  {
+   "symbol": "ZENTEC",
+   "name": "Zen Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    173.6,
+    177.8,
+    178.1,
+    141.6,
+    345.1
+   ],
+   "operating_profit": [
+    64.8,
+    66.8,
+    51.0,
+    38.7,
+    132.0
+   ],
+   "net_profit": [
+    59.2,
+    54.9,
+    31.5,
+    34.5,
+    89.5
+   ],
+   "other_income": [
+    25.3,
+    15.6,
+    22.7,
+    19.2,
+    16.7
+   ],
+   "total_income": [
+    198.9,
+    193.4,
+    200.8,
+    160.8,
+    361.9
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 98.8,
+   "revenue_qoq_pct": 143.7,
+   "net_profit_yoy_pct": 51.2,
+   "op_margin_pct": [
+    37.3,
+    37.6,
+    28.6,
+    27.3,
+    38.2
+   ],
+   "revenue_text": [
+    "174",
+    "178",
+    "178",
+    "142",
+    "345"
+   ],
+   "net_profit_text": [
+    "59",
+    "55",
+    "32",
+    "34",
+    "90"
+   ],
+   "other_income_text": [
+    "25",
+    "16",
+    "23",
+    "19",
+    "17"
+   ],
+   "total_income_text": [
+    "199",
+    "193",
+    "201",
+    "161",
+    "362"
+   ],
+   "total_income_yoy_pct": 81.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    70,
+    219,
+    440,
+    974,
+    688
+   ],
+   "net_profit_yearly": [
+    2,
+    43,
+    128,
+    280,
+    193
+   ],
+   "operating_profit_yearly": [
+    5,
+    73,
+    181,
+    374,
+    247
+   ],
+   "op_margin_yearly_pct": [
+    6.6,
+    33.2,
+    41.1,
+    38.4,
+    36.0
+   ],
+   "revenue_cagr_4y_pct": 77.2,
+   "ttm_net_profit": 210.43,
+   "pe_ttm": 79.66
+  },
+  {
+   "symbol": "APOLLO",
+   "name": "Apollo Micro Systems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    225.3,
+    252.2,
+    293.3,
+    251.3,
+    388.1
+   ],
+   "operating_profit": [
+    59.2,
+    50.4,
+    67.6,
+    53.7,
+    111.2
+   ],
+   "net_profit": [
+    31.1,
+    25.7,
+    37.9,
+    26.9,
+    48.4
+   ],
+   "other_income": [
+    1.3,
+    0.9,
+    3.2,
+    2.2,
+    3.5
+   ],
+   "total_income": [
+    226.6,
+    253.1,
+    296.4,
+    253.5,
+    391.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 72.3,
+   "revenue_qoq_pct": 54.5,
+   "net_profit_yoy_pct": 55.7,
+   "op_margin_pct": [
+    26.3,
+    20.0,
+    23.1,
+    21.4,
+    28.6
+   ],
+   "revenue_text": [
+    "225",
+    "252",
+    "293",
+    "251",
+    "388"
+   ],
+   "net_profit_text": [
+    "31",
+    "26",
+    "38",
+    "27",
+    "48"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "total_income_text": [
+    "227",
+    "253",
+    "296",
+    "254",
+    "392"
+   ],
+   "total_income_yoy_pct": 72.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    243,
+    298,
+    372,
+    562,
+    904
+   ],
+   "net_profit_yearly": [
+    15,
+    19,
+    31,
+    56,
+    113
+   ],
+   "operating_profit_yearly": [
+    46,
+    64,
+    84,
+    129,
+    218
+   ],
+   "op_margin_yearly_pct": [
+    18.8,
+    21.6,
+    22.6,
+    23.0,
+    24.1
+   ],
+   "revenue_cagr_4y_pct": 38.9,
+   "ttm_net_profit": 138.94,
+   "pe_ttm": 112.25
+  },
+  {
+   "symbol": "AEQUS",
+   "name": "Aequs Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    326.2,
+    367.1,
+    395.6,
+    409.1
+   ],
+   "operating_profit": [
+    29.0,
+    4.2,
+    14.8,
+    13.9
+   ],
+   "net_profit": [
+    -42.7,
+    -53.7,
+    -53.2,
+    -52.4
+   ],
+   "other_income": [
+    9.1,
+    27.9,
+    6.7,
+    10.6
+   ],
+   "total_income": [
+    335.2,
+    395.0,
+    402.3,
+    419.7
+   ],
+   "years": [
+    "FY26"
+   ],
+   "revenue_yearly": [
+    1230
+   ],
+   "net_profit_yearly": [
+    -113
+   ],
+   "operating_profit_yearly": [
+    89
+   ],
+   "op_margin_yearly_pct": [
+    7.2
+   ],
+   "ttm_net_profit": -202.02,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "PARAS",
+   "name": "Paras Defence & Space Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    105.7,
+    106.3,
+    171.3,
+    127.9,
+    151.1
+   ],
+   "operating_profit": [
+    29.7,
+    26.2,
+    42.6,
+    31.9,
+    44.5
+   ],
+   "net_profit": [
+    20.6,
+    18.2,
+    34.4,
+    21.2,
+    30.3
+   ],
+   "other_income": [
+    2.3,
+    2.3,
+    9.1,
+    1.9,
+    2.2
+   ],
+   "total_income": [
+    108.0,
+    108.6,
+    180.4,
+    129.8,
+    153.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 42.9,
+   "revenue_qoq_pct": 18.1,
+   "net_profit_yoy_pct": 46.8,
+   "op_margin_pct": [
+    28.1,
+    24.7,
+    24.9,
+    24.9,
+    29.5
+   ],
+   "revenue_text": [
+    "106",
+    "106",
+    "171",
+    "128",
+    "151"
+   ],
+   "net_profit_text": [
+    "21",
+    "18",
+    "34",
+    "21",
+    "30"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "9",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "108",
+    "109",
+    "180",
+    "130",
+    "153"
+   ],
+   "total_income_yoy_pct": 42.0,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    183,
+    222,
+    254,
+    365,
+    477
+   ],
+   "net_profit_yearly": [
+    27,
+    36,
+    32,
+    63,
+    88
+   ],
+   "operating_profit_yearly": [
+    52,
+    57,
+    51,
+    97,
+    120
+   ],
+   "op_margin_yearly_pct": [
+    28.4,
+    25.5,
+    20.1,
+    26.7,
+    25.3
+   ],
+   "revenue_cagr_4y_pct": 27.1,
+   "ttm_net_profit": 104.11,
+   "pe_ttm": 115.05
+  },
+  {
+   "symbol": "UNIMECH",
+   "name": "Unimech Aerospace & Manufacturing Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    62.0,
+    33.7,
+    81.8,
+    107.6,
+    123.0
+   ],
+   "operating_profit": [
+    18.5,
+    1.5,
+    35.2,
+    39.2,
+    49.0
+   ],
+   "net_profit": [
+    15.7,
+    2.4,
+    26.1,
+    27.9,
+    31.8
+   ],
+   "other_income": [
+    9.9,
+    10.9,
+    14.8,
+    7.3,
+    7.0
+   ],
+   "total_income": [
+    71.8,
+    44.6,
+    96.6,
+    115.0,
+    130.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 98.5,
+   "revenue_qoq_pct": 14.3,
+   "net_profit_yoy_pct": 102.8,
+   "op_margin_pct": [
+    29.9,
+    4.6,
+    43.1,
+    36.5,
+    39.8
+   ],
+   "revenue_text": [
+    "62",
+    "34",
+    "82",
+    "108",
+    "123"
+   ],
+   "net_profit_text": [
+    "16",
+    "2",
+    "26",
+    "28",
+    "32"
+   ],
+   "other_income_text": [
+    "10",
+    "11",
+    "15",
+    "7",
+    "7"
+   ],
+   "total_income_text": [
+    "72",
+    "45",
+    "97",
+    "115",
+    "130"
+   ],
+   "total_income_yoy_pct": 80.9,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    243,
+    240
+   ],
+   "net_profit_yearly": [
+    83,
+    63
+   ],
+   "operating_profit_yearly": [
+    92,
+    75
+   ],
+   "op_margin_yearly_pct": [
+    37.9,
+    31.2
+   ],
+   "ttm_net_profit": 88.13,
+   "pe_ttm": 115.76
+  },
+  {
+   "symbol": "TONBO",
+   "name": "Tonbo Imaging India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    183.3
+   ],
+   "operating_profit": [
+    44.2
+   ],
+   "net_profit": [
+    23.5
+   ],
+   "other_income": [
+    1.9
+   ],
+   "total_income": [
+    185.2
+   ],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    432,
+    474,
+    370
+   ],
+   "net_profit_yearly": [
+    69,
+    73,
+    51
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "CENTUM",
+   "name": "Centum Electronics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    290.6,
+    331.4,
+    340.4,
+    204.2,
+    312.1
+   ],
+   "operating_profit": [
+    17.9,
+    31.5,
+    48.7,
+    23.6,
+    39.7
+   ],
+   "net_profit": [
+    4.2,
+    -61.8,
+    1.6,
+    106.2,
+    22.9
+   ],
+   "other_income": [
+    10.7,
+    2.9,
+    7.5,
+    2.3,
+    2.3
+   ],
+   "total_income": [
+    301.3,
+    334.3,
+    347.9,
+    206.5,
+    314.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 7.4,
+   "revenue_qoq_pct": 52.9,
+   "net_profit_yoy_pct": 442.1,
+   "op_margin_pct": [
+    6.2,
+    9.5,
+    14.3,
+    11.5,
+    12.7
+   ],
+   "revenue_text": [
+    "291",
+    "331",
+    "340",
+    "204",
+    "312"
+   ],
+   "net_profit_text": [
+    "4",
+    "−62",
+    "2",
+    "106",
+    "23"
+   ],
+   "other_income_text": [
+    "11",
+    "3",
+    "7",
+    "2",
+    "2"
+   ],
+   "total_income_text": [
+    "301",
+    "334",
+    "348",
+    "206",
+    "314"
+   ],
+   "total_income_yoy_pct": 4.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    780,
+    923,
+    1091,
+    1155,
+    953
+   ],
+   "net_profit_yearly": [
+    -53,
+    10,
+    2,
+    -2,
+    -52
+   ],
+   "operating_profit_yearly": [
+    74,
+    76,
+    86,
+    97,
+    135
+   ],
+   "op_margin_yearly_pct": [
+    9.5,
+    8.3,
+    7.9,
+    8.4,
+    14.2
+   ],
+   "revenue_cagr_4y_pct": 5.1,
+   "ttm_net_profit": 37.98,
+   "pe_ttm": 204.74
+  },
+  {
+   "symbol": "AXISCADES",
+   "name": "AXISCADES Technologies Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    299.1,
+    343.2,
+    273.0,
+    183.3,
+    195.6
+   ],
+   "operating_profit": [
+    47.1,
+    62.8,
+    33.6,
+    8.7,
+    6.3
+   ],
+   "net_profit": [
+    23.0,
+    27.7,
+    0.4,
+    -14.8,
+    47.1
+   ],
+   "other_income": [
+    5.9,
+    1.9,
+    4.3,
+    2.5,
+    3.7
+   ],
+   "total_income": [
+    305.0,
+    345.1,
+    277.3,
+    185.9,
+    199.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -34.6,
+   "revenue_qoq_pct": 6.7,
+   "net_profit_yoy_pct": 104.8,
+   "op_margin_pct": [
+    15.7,
+    18.3,
+    12.3,
+    4.7,
+    3.2
+   ],
+   "revenue_text": [
+    "299",
+    "343",
+    "273",
+    "183",
+    "196"
+   ],
+   "net_profit_text": [
+    "23",
+    "28",
+    "0",
+    "−15",
+    "47"
+   ],
+   "other_income_text": [
+    "6",
+    "2",
+    "4",
+    "2",
+    "4"
+   ],
+   "total_income_text": [
+    "305",
+    "345",
+    "277",
+    "186",
+    "199"
+   ],
+   "total_income_yoy_pct": -34.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    610,
+    822,
+    952,
+    1031,
+    1159
+   ],
+   "net_profit_yearly": [
+    22,
+    -5,
+    33,
+    75,
+    72
+   ],
+   "operating_profit_yearly": [
+    71,
+    146,
+    130,
+    142,
+    178
+   ],
+   "op_margin_yearly_pct": [
+    11.6,
+    17.7,
+    13.7,
+    13.8,
+    15.3
+   ],
+   "revenue_cagr_4y_pct": 17.4,
+   "ttm_net_profit": -27.27,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "MIDHANI",
+   "name": "Mishra Dhatu Nigam Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    209.7,
+    275.7,
+    552.8,
+    239.5,
+    295.9
+   ],
+   "operating_profit": [
+    32.8,
+    54.6,
+    116.0,
+    36.6,
+    49.6
+   ],
+   "net_profit": [
+    13.0,
+    27.6,
+    77.9,
+    16.5,
+    27.8
+   ],
+   "other_income": [
+    8.9,
+    7.6,
+    14.4,
+    10.0,
+    10.3
+   ],
+   "total_income": [
+    218.7,
+    283.2,
+    567.1,
+    249.5,
+    306.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 41.1,
+   "revenue_qoq_pct": 23.6,
+   "net_profit_yoy_pct": 114.8,
+   "op_margin_pct": [
+    15.6,
+    19.8,
+    21.0,
+    15.3,
+    16.8
+   ],
+   "revenue_text": [
+    "210",
+    "276",
+    "553",
+    "239",
+    "296"
+   ],
+   "net_profit_text": [
+    "13",
+    "28",
+    "78",
+    "16",
+    "28"
+   ],
+   "other_income_text": [
+    "9",
+    "8",
+    "14",
+    "10",
+    "10"
+   ],
+   "total_income_text": [
+    "219",
+    "283",
+    "567",
+    "249",
+    "306"
+   ],
+   "total_income_yoy_pct": 40.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    859,
+    872,
+    1073,
+    1074,
+    1209
+   ],
+   "net_profit_yearly": [
+    177,
+    156,
+    91,
+    111,
+    131
+   ],
+   "operating_profit_yearly": [
+    262,
+    258,
+    194,
+    218,
+    238
+   ],
+   "op_margin_yearly_pct": [
+    30.5,
+    29.5,
+    18.1,
+    20.3,
+    19.7
+   ],
+   "revenue_cagr_4y_pct": 8.9,
+   "ttm_net_profit": 149.85,
+   "pe_ttm": 47.61
+  },
+  {
+   "symbol": "CYIENTDLM",
+   "name": "Cyient DLM Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    310.6,
+    303.4,
+    369.1,
+    373.8,
+    393.1
+   ],
+   "operating_profit": [
+    31.2,
+    27.5,
+    43.1,
+    39.2,
+    34.2
+   ],
+   "net_profit": [
+    32.1,
+    11.2,
+    22.4,
+    16.3,
+    34.0
+   ],
+   "other_income": [
+    22.7,
+    4.3,
+    5.1,
+    0.3,
+    22.6
+   ],
+   "total_income": [
+    333.3,
+    307.6,
+    374.2,
+    374.1,
+    415.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 26.5,
+   "revenue_qoq_pct": 5.2,
+   "net_profit_yoy_pct": 5.8,
+   "op_margin_pct": [
+    10.0,
+    9.1,
+    11.7,
+    10.5,
+    8.7
+   ],
+   "revenue_text": [
+    "311",
+    "303",
+    "369",
+    "374",
+    "393"
+   ],
+   "net_profit_text": [
+    "32",
+    "11",
+    "22",
+    "16",
+    "34"
+   ],
+   "other_income_text": [
+    "23",
+    "4",
+    "5",
+    "0",
+    "23"
+   ],
+   "total_income_text": [
+    "333",
+    "308",
+    "374",
+    "374",
+    "416"
+   ],
+   "total_income_yoy_pct": 24.7,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    838,
+    1192,
+    1520,
+    1261
+   ],
+   "net_profit_yearly": [
+    32,
+    61,
+    68,
+    73
+   ],
+   "operating_profit_yearly": [
+    null,
+    111,
+    137,
+    127
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    9.3,
+    9.0,
+    10.1
+   ],
+   "ttm_net_profit": 83.97,
+   "pe_ttm": 80.74
+  },
+  {
+   "symbol": "ROSSTECH",
+   "name": "Rossell Techsys Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    125.2,
+    129.9,
+    142.1,
+    154.5,
+    185.7
+   ],
+   "operating_profit": [
+    15.0,
+    17.2,
+    16.1,
+    22.2,
+    25.6
+   ],
+   "net_profit": [
+    5.7,
+    5.4,
+    7.5,
+    7.1,
+    9.7
+   ],
+   "other_income": [
+    0.8,
+    0.0,
+    4.8,
+    1.2,
+    3.6
+   ],
+   "total_income": [
+    125.9,
+    130.0,
+    146.8,
+    155.7,
+    189.3
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 48.4,
+   "revenue_qoq_pct": 20.2,
+   "net_profit_yoy_pct": 70.4,
+   "op_margin_pct": [
+    12.0,
+    13.2,
+    11.3,
+    14.4,
+    13.8
+   ],
+   "revenue_text": [
+    "125",
+    "130",
+    "142",
+    "154",
+    "186"
+   ],
+   "net_profit_text": [
+    "6",
+    "5",
+    "8",
+    "7",
+    "10"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "5",
+    "1",
+    "4"
+   ],
+   "total_income_text": [
+    "126",
+    "130",
+    "147",
+    "156",
+    "189"
+   ],
+   "total_income_yoy_pct": 50.3,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    220,
+    260,
+    485
+   ],
+   "net_profit_yearly": [
+    11,
+    8,
+    22
+   ],
+   "operating_profit_yearly": [
+    null,
+    35,
+    63
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    13.5,
+    12.9
+   ],
+   "ttm_net_profit": 29.73,
+   "pe_ttm": 222.31
+  },
+  {
+   "symbol": "IDEAFORGE",
+   "name": "Ideaforge Technology Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    40.8,
+    31.6,
+    141.0,
+    68.6,
+    91.3
+   ],
+   "operating_profit": [
+    -11.3,
+    -26.5,
+    61.7,
+    2.3,
+    17.0
+   ],
+   "net_profit": [
+    -19.6,
+    -33.9,
+    60.0,
+    -2.6,
+    6.5
+   ],
+   "other_income": [
+    3.3,
+    2.6,
+    12.4,
+    1.9,
+    6.3
+   ],
+   "total_income": [
+    44.0,
+    34.2,
+    153.5,
+    70.5,
+    97.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 124.0,
+   "revenue_qoq_pct": 33.1,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -27.7,
+    -84.1,
+    43.8,
+    3.4,
+    18.6
+   ],
+   "revenue_text": [
+    "41",
+    "32",
+    "141",
+    "69",
+    "91"
+   ],
+   "net_profit_text": [
+    "−20",
+    "−34",
+    "60",
+    "−3",
+    "6"
+   ],
+   "other_income_text": [
+    "3",
+    "3",
+    "12",
+    "2",
+    "6"
+   ],
+   "total_income_text": [
+    "44",
+    "34",
+    "153",
+    "71",
+    "98"
+   ],
+   "total_income_yoy_pct": 121.5,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    314,
+    161,
+    226
+   ],
+   "net_profit_yearly": [
+    45,
+    -62,
+    -17
+   ],
+   "operating_profit_yearly": [
+    55,
+    -53,
+    5
+   ],
+   "op_margin_yearly_pct": [
+    17.7,
+    -32.7,
+    2.1
+   ],
+   "ttm_net_profit": 30.01,
+   "pe_ttm": 142.89
+  },
+  {
+   "symbol": "AVANTEL",
+   "name": "Avantel Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    55.4,
+    51.7,
+    63.8,
+    70.4,
+    74.4
+   ],
+   "operating_profit": [
+    11.3,
+    12.5,
+    13.6,
+    17.4,
+    20.9
+   ],
+   "net_profit": [
+    4.3,
+    2.7,
+    4.8,
+    5.4,
+    6.8
+   ],
+   "other_income": [
+    0.9,
+    0.4,
+    1.1,
+    0.1,
+    0.3
+   ],
+   "total_income": [
+    56.3,
+    52.1,
+    64.9,
+    70.5,
+    74.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 34.3,
+   "revenue_qoq_pct": 5.7,
+   "net_profit_yoy_pct": 59.5,
+   "op_margin_pct": [
+    20.4,
+    24.2,
+    21.3,
+    24.8,
+    28.0
+   ],
+   "revenue_text": [
+    "55",
+    "52",
+    "64",
+    "70",
+    "74"
+   ],
+   "net_profit_text": [
+    "4",
+    "3",
+    "5",
+    "5",
+    "7"
+   ],
+   "other_income_text": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0"
+   ],
+   "total_income_text": [
+    "56",
+    "52",
+    "65",
+    "71",
+    "75"
+   ],
+   "total_income_yoy_pct": 32.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    105,
+    154,
+    224,
+    249,
+    223
+   ],
+   "net_profit_yearly": [
+    18,
+    27,
+    53,
+    56,
+    15
+   ],
+   "operating_profit_yearly": [
+    27,
+    47,
+    82,
+    92,
+    48
+   ],
+   "op_margin_yearly_pct": [
+    25.4,
+    30.3,
+    36.5,
+    37.1,
+    21.5
+   ],
+   "revenue_cagr_4y_pct": 20.7,
+   "ttm_net_profit": 19.71,
+   "pe_ttm": 200.58
+  },
+  {
+   "symbol": "JAYKAY",
+   "name": "Jaykay Enterprises Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    63.1,
+    60.0,
+    61.2,
+    74.6,
+    93.3
+   ],
+   "operating_profit": [
+    11.0,
+    12.0,
+    -6.0,
+    10.6,
+    -4.8
+   ],
+   "net_profit": [
+    8.5,
+    6.7,
+    197.1,
+    4.4,
+    6.3
+   ],
+   "other_income": [
+    5.7,
+    6.3,
+    8.6,
+    2.2,
+    22.8
+   ],
+   "total_income": [
+    68.8,
+    66.3,
+    69.8,
+    76.8,
+    116.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 48.0,
+   "revenue_qoq_pct": 25.2,
+   "net_profit_yoy_pct": -26.0,
+   "op_margin_pct": [
+    17.5,
+    20.1,
+    -9.9,
+    14.2,
+    -5.2
+   ],
+   "revenue_text": [
+    "63",
+    "60",
+    "61",
+    "75",
+    "93"
+   ],
+   "net_profit_text": [
+    "8",
+    "7",
+    "197",
+    "4",
+    "6"
+   ],
+   "other_income_text": [
+    "6",
+    "6",
+    "9",
+    "2",
+    "23"
+   ],
+   "total_income_text": [
+    "69",
+    "66",
+    "70",
+    "77",
+    "116"
+   ],
+   "total_income_yoy_pct": 68.9,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    11,
+    47,
+    53,
+    81,
+    240
+   ],
+   "net_profit_yearly": [
+    17,
+    7,
+    9,
+    7,
+    233
+   ],
+   "operating_profit_yearly": [
+    -1,
+    2,
+    4,
+    0,
+    24
+   ],
+   "op_margin_yearly_pct": [
+    -11.8,
+    4.8,
+    7.4,
+    -0.6,
+    10.0
+   ],
+   "revenue_cagr_4y_pct": 117.5,
+   "ttm_net_profit": 214.44,
+   "pe_ttm": 15.07
+  },
+  {
+   "symbol": "543920",
+   "name": "Cff Fluid Control Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2026"
+   ],
+   "revenue": [
+    118.1
+   ],
+   "operating_profit": [
+    42.9
+   ],
+   "net_profit": [
+    30.3
+   ],
+   "other_income": [
+    0.2
+   ],
+   "total_income": [
+    118.2
+   ],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    71,
+    107,
+    146,
+    209
+   ],
+   "net_profit_yearly": [
+    10,
+    17,
+    24,
+    39
+   ],
+   "operating_profit_yearly": [
+    18,
+    31,
+    41,
+    59
+   ],
+   "op_margin_yearly_pct": [
+    26.0,
+    28.8,
+    28.0,
+    28.3
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  },
+  {
+   "symbol": "KRISHNADEF",
+   "name": "Krishna Defence & Allied Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    63.7,
+    64.8,
+    57.6,
+    75.3
+   ],
+   "operating_profit": [
+    14.2,
+    16.1,
+    15.2,
+    20.2
+   ],
+   "net_profit": [
+    10.1,
+    12.8,
+    11.4,
+    15.4
+   ],
+   "other_income": [
+    0.6,
+    1.8,
+    0.9,
+    1.7
+   ],
+   "total_income": [
+    64.2,
+    66.6,
+    58.5,
+    77.0
+   ],
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    195,
+    245
+   ],
+   "net_profit_yearly": [
+    22,
+    41
+   ],
+   "operating_profit_yearly": [
+    30,
+    52
+   ],
+   "op_margin_yearly_pct": [
+    15.6,
+    21.3
+   ],
+   "ttm_net_profit": 49.72,
+   "pe_ttm": 44.55
+  },
+  {
+   "symbol": "SIKA",
+   "name": "Sika Interplant Systems Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    51.6,
+    50.3,
+    41.3,
+    42.9,
+    46.4
+   ],
+   "operating_profit": [
+    10.6,
+    11.6,
+    10.4,
+    8.3,
+    10.4
+   ],
+   "net_profit": [
+    8.9,
+    9.5,
+    7.8,
+    8.4,
+    8.6
+   ],
+   "other_income": [
+    1.5,
+    1.4,
+    0.5,
+    2.5,
+    1.2
+   ],
+   "total_income": [
+    53.0,
+    51.8,
+    41.8,
+    45.4,
+    47.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -10.1,
+   "revenue_qoq_pct": 8.2,
+   "net_profit_yoy_pct": -3.7,
+   "op_margin_pct": [
+    20.6,
+    23.0,
+    25.2,
+    19.5,
+    22.5
+   ],
+   "revenue_text": [
+    "52",
+    "50",
+    "41",
+    "43",
+    "46"
+   ],
+   "net_profit_text": [
+    "9",
+    "9",
+    "8",
+    "8",
+    "9"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "0",
+    "3",
+    "1"
+   ],
+   "total_income_text": [
+    "53",
+    "52",
+    "42",
+    "45",
+    "48"
+   ],
+   "total_income_yoy_pct": -10.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    98,
+    60,
+    106,
+    148,
+    211
+   ],
+   "net_profit_yearly": [
+    17,
+    9,
+    19,
+    25,
+    36
+   ],
+   "operating_profit_yearly": [
+    20,
+    10,
+    20,
+    29,
+    45
+   ],
+   "op_margin_yearly_pct": [
+    20.2,
+    17.0,
+    18.8,
+    19.5,
+    21.4
+   ],
+   "revenue_cagr_4y_pct": 21.0,
+   "ttm_net_profit": 34.32,
+   "pe_ttm": 53.56
+  },
+  {
+   "symbol": "NIBE",
+   "name": "Nibe Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    73.4,
+    59.1,
+    259.5,
+    63.0,
+    80.4
+   ],
+   "operating_profit": [
+    -4.5,
+    -9.6,
+    51.3,
+    -9.5,
+    16.0
+   ],
+   "net_profit": [
+    -8.4,
+    -17.1,
+    29.2,
+    -11.0,
+    0.2
+   ],
+   "other_income": [
+    0.5,
+    0.5,
+    1.6,
+    2.0,
+    2.6
+   ],
+   "total_income": [
+    73.9,
+    59.6,
+    261.1,
+    65.1,
+    83.0
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 9.6,
+   "revenue_qoq_pct": 27.6,
+   "net_profit_yoy_pct": null,
+   "op_margin_pct": [
+    -6.1,
+    -16.2,
+    19.8,
+    -15.1,
+    19.9
+   ],
+   "revenue_text": [
+    "73",
+    "59",
+    "260",
+    "63",
+    "80"
+   ],
+   "net_profit_text": [
+    "−8",
+    "−17",
+    "29",
+    "−11",
+    "0"
+   ],
+   "other_income_text": [
+    "1",
+    "1",
+    "2",
+    "2",
+    "3"
+   ],
+   "total_income_text": [
+    "74",
+    "60",
+    "261",
+    "65",
+    "83"
+   ],
+   "total_income_yoy_pct": 12.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    105,
+    282,
+    507,
+    474
+   ],
+   "net_profit_yearly": [
+    2,
+    19,
+    27,
+    6
+   ],
+   "operating_profit_yearly": [
+    12,
+    36,
+    60,
+    45
+   ],
+   "op_margin_yearly_pct": [
+    11.3,
+    12.6,
+    11.8,
+    9.4
+   ],
+   "ttm_net_profit": 1.32,
+   "pe_ttm": 1307.63
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "33 listed companies, worth ₹9.43 lakh Cr; HAL and BEL are 82% with the next three. Revenue rose 20% and profit 18% in Jul–Sep 2026; the median stock trades at 97.9× earnings.",
+     "text": "Companies 33 27 with full data, 100% of value Total market value ₹9.43 lakh Cr Largest 5 hold 82% · 11 Dec 2026 Net profit, Jul–Sep 2026 +17.8% 19 companies, on a year earlier Sector Pulse i Rising together Industry, latest reading Median P/E i 97.9× Companies with a profit Median 1-year move +49.0% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "HAL and BEL grew revenue in double digits but margins slipped, and BEL's order book shrank as new orders lagged.",
+     "text": "30 Oct BEL : revenue +26.5%, profit +19.8%; order book i ₹68,717 Cr, down from ₹72,258 Cr in July. 12 Nov HAL : revenue +14.85%, profit +16%; margins slipped. 17 Jun Defence production reached a record ₹1.78 lakh Cr in FY26 (+15.6%); exports ₹38,424 Cr. Ministry of Defence"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that make aircraft, helicopters, missiles, radars, warships, electronics and parts for the armed forces and aerospace customers.",
+     "text": "Defence PSUs i (HAL, BEL, Bharat Dynamics, the shipyards) sell mostly to the Ministry of Defence on long contracts. Private firms make electronics, parts and drones, often as suppliers to the PSUs or to foreign aircraft makers. Procurement rules favour Indian-made content i . Who does what Company What it does Hindustan Aeronautics Fighter jets, helicopters, engines; state-owned Bharat Electronics Radars, missiles systems, defence electronics; state-owned Bharat Dynamics Missiles (Akash, Astra); state-owned Data Patterns (India) Defence electronics and radars Garden Reach Shipbuilders & Engineers Warships; state-owned shipyard Mtar Technologies Precision parts for space, nuclear and clean energy Zen Technologies Training simulators, anti-drone systems Astra Microwave Products Microwave and radar electronics Apollo Micro Systems Defence electronics (Apollo Micro Systems) Aequs Aircraft parts (recently listed) Paras Defence & Space Technologies Defence optics and electronics Unimech Aerospace & Manufacturing Aerospace tooling and parts Tonbo Imaging India Thermal imaging (recently listed) AXISCADES Technologies Engineering services and defence electronics Mishra Dhatu Nigam Special alloys; state-owned Cyient DLM Electronics manufacturing for aerospace Ideaforge Technology Drones"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this industry",
+     "lead": "HAL is 39% of the value and BEL 33%.",
+     "text": "By business Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Aircraft and helicopters Hindustan Aeronautics ₹3.67 lakh Cr +14.9% ₹1,936 Cr +16.0% Defence electronics (state) Bharat Electronics ₹3.08 lakh Cr +26.5% ₹1,540 Cr +19.6% Missiles and shipyards Bharat Dynamics , Garden Reach Shipbuilders & Engineers , Mishra Dhatu Nigam ₹0.74 lakh Cr +24.8% ₹383 Cr +0.2% Private electronics and parts Data Patterns (India) , Mtar Technologies , Zen Technologies , Astra Microwave Products , Apollo Micro Systems , Paras Defence & Space Technologies , Unimech Aerospace & Manufacturing , Cyient DLM ₹1.28 lakh Cr +28.4% ₹307 Cr +32.3% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Sub-industry Listed With figures Market value Revenue YoY (Jul–Sep) Profit YoY Median P/E Aerospace & Defense 29 27 ₹9.43 lakh Cr +20.5% +17.8% 97.9× Listed: companies FinLit classifies in each group. With figures: those worth ₹100 Cr or more whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. A dash means none is confirmed yet; the totals above still count every company."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Defence production reached a record ₹1.78 lakh Cr in FY26 and exports ₹38,424 Cr; BEL's order book is ₹68,717 Cr.",
+     "text": "Measure Latest Period What it tells you Defence production ₹1.78 lakh Cr +15.6% FY26 Record Defence exports ₹38,424 Cr +62.7% FY26 Record BEL order book i ₹68,717 Cr 1 Oct 2026 ₹72,258 Cr on 1 Jul BEL orders won ₹7,334 Cr FY27 to 1 Oct Slow first half Sources: Ministry of Defence via PIB ; BEL, 30 Oct 2026."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Makers earn on long contracts; operating margin was 22.7% against 23.8%.",
+     "text": "Order book i . Sets revenue for years. Contract pricing. Cost-plus or fixed price with the ministry. Advances. Customers pay ahead, so PSUs hold cash. Exports. Growing from a small base. Spares and services. Steady income on fleets in service."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Defence production rose 15.6% in FY26; the Budget sets next year's capital spending.",
+     "text": "Indicator Latest Period What it means here Doc Order books See doc Quarterly Revenue ahead Order books Union Budget See doc Annual Defence capital spending Union Budget Sources: Ministry of Defence; company filings."
+    },
+    {
+     "key": "read",
+     "title": "How to read a defence company",
+     "lead": "Read order inflow and backlog first; BEL's backlog fell this quarter as orders lagged.",
+     "text": "Check What it tells you Order inflow New business Order book i Years of revenue Operating margin Contract pricing Cash and advances Customer funding Export share Diversification Median P/E here is 97.9×, among the highest in the market; it assumes years of growth."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "20 of 26 stocks are above their 50-day average and 10 trade within 10% of their 52-week high; the median stock is 18.2% below its high and moved +1.5% in three months.",
+     "text": "Sector Pulse i Rising together Industry reading Above 50-day average i 20 of 26 11 Dec 2026 Within 10% of 52-week high 10 of 27 11 Dec 2026 Median from 52-week high −18.2% Latest price Median 3-month move +1.5% Weekly closes Value-weighted 3 months +5.9% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will new orders catch up? BEL's order book fell to ₹68,717 Cr from ₹72,258 Cr, with only ₹7,334 Cr won in FY27 to 1 October.",
+     "text": "Supporting Pressuring Record production ₹1.78 lakh Cr Slow first-half orders at BEL Exports +62.7% Margins slipped at HAL and BEL Indian-made content favoured Median P/E 97.9× What would answer it: order awards in Oct–Mar."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 23 companies that reported, revenue rose 20.5% and net profit rose 17.8%. Profit grew at 15 of 23; the median company's sales grew 26.6%.",
+     "text": "Companies reported 23 of 27 Jul–Sep 2026 Revenue +20.5% ₹21,758 Cr combined Operating profit +15.8% Margin 22.7% (was 23.8%) Net profit +17.8% ₹4,275 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Hindustan Aeronautics ₹7,613 Cr +14.8% +11.7% 22.9% ₹1,936 Cr +16.0% Bharat Electronics ₹7,328 Cr +26.5% +19.9% 27.9% ₹1,540 Cr +19.6% Bharat Dynamics ₹1,664 Cr +45.1% −46.1% 6.1% ₹183 Cr −15.0% Data Patterns (India) ₹133 Cr −56.7% −54.1% 23.6% ₹22 Cr −55.3% Garden Reach Shipbuilders & Engineers ₹1,827 Cr +8.9% +25.2% 10.7% ₹172 Cr +11.8% Zen Technologies ₹345 Cr +98.8% +103.8% 38.2% ₹90 Cr +51.2% Astra Microwave Products ₹263 Cr +22.5% +83.7% 33.4% ₹51 Cr +111.2% Apollo Micro Systems ₹388 Cr +72.3% +87.8% 28.6% ₹48 Cr +55.7% Paras Defence & Space Technologies ₹151 Cr +42.9% +49.9% 29.5% ₹30 Cr +46.8% Unimech Aerospace & Manufacturing ₹123 Cr +98.5% – 39.9% ₹32 Cr +102.8% AXISCADES Technologies ₹196 Cr −34.6% – 3.2% ₹47 Cr +104.8% Mishra Dhatu Nigam ₹296 Cr +41.1% – 16.8% ₹28 Cr +114.8% Cyient DLM ₹393 Cr +26.6% – 8.7% ₹34 Cr +5.8% Rossell Techsys ₹186 Cr +48.4% – 13.8% ₹10 Cr +70.4% Centum Electronics ₹312 Cr +7.4% – 12.7% ₹23 Cr +442.1% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 27 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. The largest 15 are shown."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Hindustan Aeronautics is the largest at ₹3.67 lakh Cr, 39% of the group's value; the top five hold 82%.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Hindustan Aeronautics Fighter jets, helicopters, engines 3,67,492 37.9× 21.8% +14.8% +28.3% Bharat Electronics Radars, missiles systems, defence electronics 3,07,632 47.1× 24.4% +26.5% +7.5% Bharat Dynamics Missiles (Akash, Astra) 41,583 84.4× 10.8% +45.1% −18.9% Data Patterns (India) Defence electronics and radars 26,396 111.8× 14.0% −56.7% +86.0% Garden Reach Shipbuilders & Engineers Warships 25,373 30.9× 28.3% +8.9% −6.5% Mtar Technologies Precision parts for space, nuclear and clean energy 21,478 232.1× 11.4% – +215.1% Zen Technologies Training simulators, anti-drone systems 18,157 87.6× 10.6% +98.8% +46.4% Astra Microwave Products Microwave and radar electronics 17,006 78.6× 15.9% +22.5% +95.6% Apollo Micro Systems Defence electronics (Apollo Micro Systems) 16,179 115.8× 9.2% +72.3% +77.3% Aequs Aircraft parts (recently listed) 15,097 – -14.5% – +51.5% Paras Defence & Space Technologies Defence optics and electronics 12,344 117.9× 13.5% +42.9% +127.3% Unimech Aerospace & Manufacturing Aerospace tooling and parts 9,524 108.2× 11.0% +98.5% +99.4% Tonbo Imaging India Thermal imaging (recently listed) 8,615 169.3× – – – AXISCADES Technologies Engineering services and defence electronics 8,005 132.6× 8.0% −34.6% +43.7% Mishra Dhatu Nigam Special alloys 7,353 48.9× 9.5% +41.1% +35.9% Cyient DLM Electronics manufacturing for aerospace 6,882 82.6× 7.9% +26.6% +108.7% Rossell Techsys None 6,602 214.9× 17.5% +48.4% +143.7% Centum Electronics None 6,274 165.2× 29.3% +7.4% +91.6% Ideaforge Technology Drones 4,594 133.8× 2.7% +124.0% +111.4% Avantel None 4,023 211.9× 5.7% +34.3% +5.7% Jaykay Enterprises None 3,215 14.6× 27.5% +48.0% +16.6% Krishna Defence & Allied Industries None 2,240 55.5× 21.4% – +100.5% Sika Interplant Systems None 1,889 56.9× 20.8% −10.1% – Nibe None 1,797 1706.6× 0.3% +9.6% +15.8% DCX Systems None 1,750 – -0.8% −27.3% +1.7% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 27 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. The largest 25 are shown; the Full report lists every one."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 11.2% (−1.08 pts in a year) and domestic institutions 15.3% (+2.26 pts); promoters hold 59.8%.",
+     "text": "Foreign institutions 11.2% −1.08 pts in a year Domestic institutions 15.3% +2.26 pts in a year Promoters 59.8% −0.22 pts in a year Over the year, foreign investors added most at Mtar Technologies (+11.67 pts); cut most at Apollo Micro Systems (−2.99 pts); domestic institutions added most at Ideaforge Technology (+12.09 pts). Company Promoter Change Foreign Change Domestic Change Hindustan Aeronautics 71.64% 0.00 pts 9.42% −2.58 pts 12.56% +3.85 pts Bharat Electronics 51.14% 0.00 pts 16.98% −1.17 pts 21.88% +1.00 pts Bharat Dynamics 74.93% 0.00 pts 1.76% −0.67 pts 10.80% −0.50 pts Data Patterns (India) 42.41% 0.00 pts 11.34% −0.06 pts 13.01% +3.22 pts Garden Reach Shipbuilders & Engineers 74.50% 0.00 pts 3.17% −0.09 pts 2.00% +0.01 pts Mtar Technologies 29.23% −2.18 pts 20.87% +11.67 pts 27.09% +2.28 pts Zen Technologies 48.51% 0.00 pts 6.60% +0.65 pts 10.76% +2.83 pts Astra Microwave Products 6.54% 0.00 pts 10.48% +4.01 pts 16.52% +1.97 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 23 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Procurement rules and the defence budget drive this industry.",
+     "text": "Rule What it does Source Defence Acquisition Procedure 2020 Favours Indian-designed and Indian-made equipment. Ministry of Defence Positive indigenisation lists Items the forces are to procure from Indian makers. Ministry of Defence Union Budget Sets defence capital spending. Ministry of Finance"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Order delays, margin pressure and high valuations would show first.",
+     "text": "Risk The number that would show it early Order delays Order inflows Margins HAL and BEL Valuations P/E Execution Deliveries"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 33 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How large is defence production? A record ₹1.78 lakh Cr in FY26, up 15.6%. Why did BEL's order book fall? It delivered more than it won: ₹7,334 Cr of orders in FY27 to 1 October. What did HAL report? Revenue +14.85% and profit +16% in Jul–Sep 2026, with lower margins."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Defence ( PIB ) Company results for Jul–Sep 2026 (BEL 30 Oct, HAL 12 Nov) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Growth. Revenue +20.5%, profit +17.8%. Source: FinLit. Record production. ₹1.78 lakh Cr in FY26. Source: Ministry of Defence. Orders lag. BEL backlog down. Source: BEL. Margins slip. Operating margin 22.7% against 23.8%. Source: FinLit. Expensive. Median P/E 97.9×. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +20.5%, operating profit +15.8%, net profit +17.8% on a year earlier, across 23 companies; operating margin 22.7% against 23.8%.",
+     "text": "Revenue ₹21,758 Cr +20.5% YoY Operating profit ₹4,484 Cr +15.8% YoY Operating margin 22.7% was 23.8% Net profit ₹4,275 Cr +17.8% YoY Profit grew at 15 of 23 Year on year In a loss 2 of 23 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +38.2% and operating profit +34.4%. FinLit quarterly results data. Figures cover 27 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 27 companies side by side. ROE runs from -14.5% to 29.3%, median 11.2%; median P/E 97.9×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Hindustan Aeronautics 3,67,492 37.9× 8.25× 25.7× 21.8% 12.8% 0.00 29.5% 7.8% +28.3% Bharat Electronics 3,07,632 47.1× 11.47× 33.4× 24.4% 30.8% 0.00 29.1% 14.4% +7.5% Bharat Dynamics 41,583 84.4× 9.10× 54.1× 10.8% 6.6% 0.00 9.2% 5.0% −18.9% Data Patterns (India) 26,396 111.8× 15.61× 73.1× 14.0% 18.9% 0.00 40.4% – +86.0% Garden Reach Shipbuilders & Engineers 25,373 30.9× 8.74× 21.8× 28.3% 36.4% 0.05 11.4% 43.8% −6.5% Mtar Technologies 21,478 232.1× 26.53× 114.7× 11.4% 15.3% 0.45 19.5% 28.9% +215.1% Zen Technologies 18,157 87.6× 9.27× 50.3× 10.6% 15.7% 0.00 36.0% 66.0% +46.4% Astra Microwave Products 17,006 78.6× 12.52× 45.0× 15.9% 22.0% 0.36 28.7% 12.7% +95.6% Apollo Micro Systems 16,179 115.8× 10.37× 56.8× 9.2% 14.6% 0.43 24.1% 34.8% +77.3% Aequs 15,097 – 11.25× 130.1× -14.5% -2.9% 0.40 7.2% – +51.5% Paras Defence & Space Technologies 12,344 117.9× 15.93× 75.5× 13.5% 18.1% 0.04 25.3% – +127.3% Unimech Aerospace & Manufacturing 9,524 108.2× 11.94× 58.2× 11.0% 15.8% 0.20 31.2% – +99.4% Tonbo Imaging India 8,615 169.3× 15.57× – – – – – – – AXISCADES Technologies 8,005 132.6× 10.62× 111.4× 8.0% 2.4% 0.83 15.3% 17.2% +43.7% Mishra Dhatu Nigam 7,353 48.9× 4.65× 24.9× 9.5% 9.8% 0.11 19.7% 8.2% +35.9% Cyient DLM 6,882 82.6× 6.49× 39.2× 7.9% 11.3% 0.12 10.1% – +108.7% Rossell Techsys 6,602 214.9× 37.55× 77.6× 17.5% 33.7% 2.65 12.9% – +143.7% Centum Electronics 6,274 165.2× 13.98× 62.9× 29.3% 15.3% 0.29 14.2% 3.1% +91.6% Ideaforge Technology 4,594 133.8× 3.56× 59.6× 2.7% 2.4% 0.00 2.1% – +111.4% Avantel 4,023 211.9× 11.97× 61.1× 5.7% 10.4% 0.31 21.5% – +5.7% Jaykay Enterprises 3,215 14.6× 4.02× 14.0× 27.5% 25.1% 0.08 10.0% 278.1% +16.6% Krishna Defence & Allied Industries 2,240 55.5× 11.85× 40.4× 21.4% 26.3% 0.01 21.3% – +100.5% Sika Interplant Systems 1,889 56.9× 11.82× 40.6× 20.8% 26.7% 0.01 21.4% 21.5% – Nibe 1,797 1706.6× 4.45× 34.2× 0.3% 5.3% 0.35 9.4% – +15.8% DCX Systems 1,750 – 1.18× 88.2× -0.8% 0.2% 0.00 -2.3% – +1.7% Taneja Aerospace & Aviation 682 32.7× 4.31× 20.6× 13.2% 16.1% 0.00 59.2% 3.1% – Kavveri Defence & Wireless Technologies 421 – 3.75× – -1.6% -1.0% 0.05 -16.5% 10.2% −10.3% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 27 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 85% of the group's ₹84,494 Cr of annual revenue, against 82% of its market value. Hindustan Aeronautics sells the most (39%).",
+     "text": "HAL leads aircraft; BEL electronics; Bharat Dynamics missiles; Mazagon Dock, GRSE and Cochin Shipyard ships; Data Patterns, Astra Microwave, Zen Technologies and others supply electronics and parts. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Hindustan Aeronautics 33,089 39.2% 9,116 27.5% 12.8% 7.8% Bharat Electronics 27,610 32.7% 6,062 22.0% 30.8% 14.4% Garden Reach Shipbuilders & Engineers 7,002 8.3% 748 10.7% 36.4% 43.8% Bharat Dynamics 2,442 2.9% 420 17.2% 6.6% 5.0% Cyient DLM 1,261 1.5% 73 5.8% 11.3% – Aequs 1,230 1.5% −113 -9.2% -2.9% – Mishra Dhatu Nigam 1,209 1.4% 131 10.9% 9.8% 8.2% Astra Microwave Products 1,163 1.4% 193 16.6% 22.0% 12.7% AXISCADES Technologies 1,159 1.4% 72 6.2% 2.4% 17.2% Centum Electronics 953 1.1% 101 10.6% 15.3% 3.1% Data Patterns (India) 925 1.1% 271 29.3% 18.9% – Apollo Micro Systems 904 1.1% 113 12.5% 14.6% 34.8% Mtar Technologies 876 1.0% 94 10.7% 15.3% 28.9% DCX Systems 743 0.9% −8 -1.0% 0.2% – Zen Technologies 688 0.8% 193 28.1% 15.7% 66.0% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 27 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "bs",
+     "title": "Balance sheets",
+     "lead": "10 of 24 companies with a figure hold more cash than debt; median debt is 0.07× equity. Most stretched: Mtar Technologies, with net debt 2.1× a year's operating profit.",
+     "text": "Defence PSUs hold large cash from customer advances; private suppliers borrow for working capital. Company Debt / equity Net debt / EBITDA ROCE ROE Hindustan Aeronautics 0.00× Net cash 12.8% 21.8% Bharat Electronics 0.00× Net cash 30.8% 24.4% Bharat Dynamics 0.00× Net cash 6.6% 10.8% Data Patterns (India) 0.00× Net cash 18.9% 14.0% Garden Reach Shipbuilders & Engineers 0.05× Net cash 36.4% 28.3% Mtar Technologies 0.45× 2.1× 15.3% 11.4% Zen Technologies 0.00× Net cash 15.7% 10.6% Astra Microwave Products 0.36× 0.3× 22.0% 15.9% Apollo Micro Systems 0.43× 2.0× 14.6% 9.2% Aequs 0.40× 1.1× -2.9% -14.5% Paras Defence & Space Technologies 0.04× 0.0× 18.1% 13.5% Unimech Aerospace & Manufacturing 0.20× 1.0× 15.8% 11.0% AXISCADES Technologies 0.83× 1.5× 2.4% 8.0% Mishra Dhatu Nigam 0.11× 0.4× 9.8% 9.5% Cyient DLM 0.12× 0.2× 11.3% 7.9% FinLit data as of 10 Dec 2026. Net debt / EBITDA is borrowings less cash, divided by a year's operating profit; \"Net cash\" means cash exceeds debt. The largest 15 by market value are shown. Figures cover 27 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Production reached ₹1.78 lakh Cr in FY26 and exports rose 62.7%: procurement, indigenisation and exports drive this industry.",
+     "text": "Driver What it means for companies here The evidence so far Procurement Orders Production ₹1.78 lakh Cr Indigenisation Indian suppliers Positive lists Exports New markets +62.7% in FY26"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "HAL grew profit 16% and BEL 19.8%; BEL's backlog fell.",
+     "text": "Company What management said When HAL Revenue +14.85% to ₹7,613 Cr; profit +16% to ₹1,936 Cr; operating costs grew faster than revenue, so margins slipped. Results, 12 Nov 2026 BEL Revenue +26.5% to ₹7,291 Cr; profit +19.8% to ₹1,541 Cr; order book ₹68,717 Cr on 1 Oct, down from ₹72,258 Cr on 1 Jul; ₹7,334 Cr of orders won in FY27 so far. Results, 30 Oct 2026 Solar Industries (in Chemicals) Defence sales 29% of revenue; defence order book ₹17,568 Cr. Results, 3 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 97.9×, median P/B 10.62×, median EV/EBITDA 54.1×. Lowest P/B: DCX Systems (1.18×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Hindustan Aeronautics 37.9× 8.25× 25.7× 0.82% Bharat Electronics 47.1× 11.47× 33.4× 0.59% Bharat Dynamics 84.4× 9.10× 54.1× 0.43% Data Patterns (India) 111.8× 15.61× 73.1× 0.21% Garden Reach Shipbuilders & Engineers 30.9× 8.74× 21.8× 0.63% Mtar Technologies 232.1× 26.53× 114.7× 0.00% Zen Technologies 87.6× 9.27× 50.3× 0.05% Astra Microwave Products 78.6× 12.52× 45.0× 0.14% Apollo Micro Systems 115.8× 10.37× 56.8× 0.06% Aequs – 11.25× 130.1× 0.00% Paras Defence & Space Technologies 117.9× 15.93× 75.5× 0.07% Unimech Aerospace & Manufacturing 108.2× 11.94× 58.2× 0.00% Tonbo Imaging India 169.3× 15.57× – 0.00% AXISCADES Technologies 132.6× 10.62× 111.4× 0.00% Mishra Dhatu Nigam 48.9× 4.65× 24.9× 0.54% Cyient DLM 82.6× 6.49× 39.2× 0.00% Rossell Techsys 214.9× 37.55× 77.6× 0.02% Centum Electronics 165.2× 13.98× 62.9× 0.11% Ideaforge Technology 133.8× 3.56× 59.6× 0.00% Avantel 211.9× 11.97× 61.1× 0.13% Jaykay Enterprises 14.6× 4.02× 14.0× 0.00% Krishna Defence & Allied Industries 55.5× 11.85× 40.4× 0.00% Sika Interplant Systems 56.9× 11.82× 40.6× 0.40% Nibe 1706.6× 4.45× 34.2× 0.11% DCX Systems – 1.18× 88.2× 0.00% FinLit data as of 10 Dec 2026, trailing year. The largest 25 are shown."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 11.2% (−1.08 pts in a year) and domestic institutions 15.3% (+2.26 pts); promoters hold 59.8%.",
+     "text": "Over the year, foreign investors added most at Mtar Technologies (+11.67 pts); cut most at Apollo Micro Systems (−2.99 pts); domestic institutions added most at Ideaforge Technology (+12.09 pts). Company Promoter Change Foreign Change Domestic Change Hindustan Aeronautics 71.64% 0.00 pts 9.42% −2.58 pts 12.56% +3.85 pts Bharat Electronics 51.14% 0.00 pts 16.98% −1.17 pts 21.88% +1.00 pts Bharat Dynamics 74.93% 0.00 pts 1.76% −0.67 pts 10.80% −0.50 pts Data Patterns (India) 42.41% 0.00 pts 11.34% −0.06 pts 13.01% +3.22 pts Garden Reach Shipbuilders & Engineers 74.50% 0.00 pts 3.17% −0.09 pts 2.00% +0.01 pts Mtar Technologies 29.23% −2.18 pts 20.87% +11.67 pts 27.09% +2.28 pts Zen Technologies 48.51% 0.00 pts 6.60% +0.65 pts 10.76% +2.83 pts Astra Microwave Products 6.54% 0.00 pts 10.48% +4.01 pts 16.52% +1.97 pts Apollo Micro Systems 49.98% −0.35 pts 5.95% −2.99 pts 1.49% +0.03 pts Aequs 59.09% – 5.93% – 9.27% – Paras Defence & Space Technologies 53.20% 0.00 pts 7.48% +1.79 pts 4.63% +3.16 pts Unimech Aerospace & Manufacturing 79.75% −0.07 pts 1.01% +0.80 pts 4.65% −1.87 pts Tonbo Imaging India 14.56% – 3.10% – 17.08% – AXISCADES Technologies 44.82% −13.26 pts 1.57% −0.61 pts 10.18% +9.02 pts Mishra Dhatu Nigam 74.00% 0.00 pts 2.09% +0.72 pts 7.30% −1.53 pts Cyient DLM 52.11% −0.01 pts 2.43% +0.24 pts 27.12% −1.61 pts Centum Electronics 46.81% −0.18 pts 3.73% +0.87 pts 19.97% +0.68 pts Ideaforge Technology 25.25% −8.11 pts 7.27% +7.02 pts 13.58% +12.09 pts Avantel 36.85% −0.30 pts 0.38% −0.29 pts 1.07% +0.91 pts Jaykay Enterprises 66.00% +0.81 pts 0.51% +0.36 pts 0.00% 0.00 pts Krishna Defence & Allied Industries 55.22% −4.80 pts 0.78% +0.54 pts 3.62% +2.94 pts Sika Interplant Systems 71.72% 0.00 pts 3.25% +0.14 pts 0.04% +0.03 pts DCX Systems 52.17% 0.00 pts 1.52% +0.04 pts 2.75% −0.47 pts Taneja Aerospace & Aviation 52.03% 0.00 pts 0.00% −0.02 pts 0.09% 0.00 pts Kavveri Defence & Wireless Technologies 24.56% +9.15 pts 2.03% −2.68 pts 0.01% 0.00 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "The top five hold 82% of the group's ₹9.43 lakh Cr; Hindustan Aeronautics alone holds 39%.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Hindustan Aeronautics 3,67,492 39.0% ₹33,089 Cr Bharat Electronics 3,07,632 32.6% ₹27,610 Cr Bharat Dynamics 41,583 4.4% ₹2,442 Cr Data Patterns (India) 26,396 2.8% ₹925 Cr Garden Reach Shipbuilders & Engineers 25,373 2.7% ₹7,002 Cr Mtar Technologies 21,478 2.3% ₹876 Cr Zen Technologies 18,157 1.9% ₹688 Cr Astra Microwave Products 17,006 1.8% ₹1,163 Cr Apollo Micro Systems 16,179 1.7% ₹904 Cr Aequs 15,097 1.6% ₹1,230 Cr Paras Defence & Space Technologies 12,344 1.3% ₹477 Cr Unimech Aerospace & Manufacturing 9,524 1.0% ₹240 Cr Tonbo Imaging India 8,615 0.9% ₹370 Cr AXISCADES Technologies 8,005 0.8% ₹1,159 Cr Mishra Dhatu Nigam 7,353 0.8% ₹1,209 Cr Cyient DLM 6,882 0.7% ₹1,261 Cr Rossell Techsys 6,602 0.7% ₹485 Cr Centum Electronics 6,274 0.7% ₹953 Cr Ideaforge Technology 4,594 0.5% ₹226 Cr Avantel 4,023 0.4% ₹223 Cr Jaykay Enterprises 3,215 0.3% ₹240 Cr Krishna Defence & Allied Industries 2,240 0.2% ₹245 Cr Sika Interplant Systems 1,889 0.2% ₹211 Cr Nibe 1,797 0.2% ₹474 Cr DCX Systems 1,750 0.2% ₹743 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 27 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +1.5%; over a year +49.0%, against +31.5% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Hindustan Aeronautics +10.2% +11.3% +28.3% −3.5% Bharat Electronics +5.5% +2.8% +7.5% −11.1% Bharat Dynamics +2.3% −5.0% −18.9% −28.7% Data Patterns (India) +29.9% −2.4% +86.0% −5.7% Garden Reach Shipbuilders & Engineers +2.4% −12.6% −6.5% −33.7% Mtar Technologies +30.2% −1.7% +215.1% −19.7% Zen Technologies +14.2% +16.7% +46.4% −5.3% Astra Microwave Products +2.4% +5.2% +95.6% −8.6% Apollo Micro Systems +4.4% +5.6% +77.3% −9.1% Aequs −3.0% −0.3% +51.5% −23.7% Paras Defence & Space Technologies +18.8% +5.6% +127.3% −6.5% Unimech Aerospace & Manufacturing +3.7% +19.5% +99.4% −7.6% Tonbo Imaging India +1.9% – – −10.1% AXISCADES Technologies +4.8% +0.1% +43.7% −20.2% Mishra Dhatu Nigam +2.5% −12.5% +35.9% −18.6% Cyient DLM +11.0% −5.6% +108.7% −18.2% Rossell Techsys +20.3% +37.7% +143.7% −8.2% Centum Electronics +4.9% +3.6% +91.6% −15.0% Ideaforge Technology +33.3% +20.1% +111.4% −7.3% Avantel +9.1% −3.9% +5.7% −23.5% Jaykay Enterprises +4.0% +29.3% +16.6% −21.8% Krishna Defence & Allied Industries +16.8% +37.4% +100.5% −8.0% Sika Interplant Systems +0.3% −11.5% – −34.4% Nibe −5.8% −10.8% +15.8% −37.3% DCX Systems +14.7% −3.7% +1.7% −30.4% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 16 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Hindustan Aeronautics ₹3,67,492 Cr Fighter jets, helicopters, engines; state-owned Jul–Sep 2026: revenue ₹7,613 Cr ( +14.8% ), operating profit ₹1,739 Cr ( +11.7% ), net profit ₹1,936 Cr ( +16.0% ). P/E 37.9×, ROE 21.8%, debt/equity 0.00, 1 year +28.3% . Open the company report Bharat Electronics ₹3,07,632 Cr Radars, missiles systems, defence electronics; state-owned Jul–Sep 2026: revenue ₹7,328 Cr ( +26.5% ), operating profit ₹2,041 Cr ( +19.9% ), net profit ₹1,540 Cr ( +19.6% ). P/E 47.1×, ROE 24.4%, debt/equity 0.00, 1 year +7.5% . Open the company report Bharat Dynamics ₹41,583 Cr Missiles (Akash, Astra); state-owned Jul–Sep 2026: revenue ₹1,664 Cr ( +45.1% ), operating profit ₹101 Cr ( −46.1% ), net profit ₹183 Cr ( −15.0% ). P/E 84.4×, ROE 10.8%, debt/equity 0.00, 1 year −18.9% . Open the company report Data Patterns (India) ₹26,396 Cr Defence electronics and radars Jul–Sep 2026: revenue ₹133 Cr ( −56.7% ), operating profit ₹31 Cr ( −54.1% ), net profit ₹22 Cr ( −55.3% ). P/E 111.8×, ROE 14.0%, debt/equity 0.00, 1 year +86.0% . Open the company report Garden Reach Shipbuilders & Engineers ₹25,373 Cr Warships; state-owned shipyard Jul–Sep 2026: revenue ₹1,827 Cr ( +8.9% ), operating profit ₹196 Cr ( +25.2% ), net profit ₹172 Cr ( +11.8% ). P/E 30.9×, ROE 28.3%, debt/equity 0.05, 1 year −6.5% . Open the company report Mtar Technologies ₹21,478 Cr Precision parts for space, nuclear and clean energy P/E 232.1×, ROE 11.4%, debt/equity 0.45, 1 year +215.1% . Open the company report Zen Technologies ₹18,157 Cr Training simulators, anti-drone systems Jul–Sep 2026: revenue ₹345 Cr ( +98.8% ), operating profit ₹132 Cr ( +103.8% ), net profit ₹90 Cr ( +51.2% ). P/E 87.6×, ROE 10.6%, debt/equity 0.00, 1 year +46.4% . Open the company report Astra Microwave Products ₹17,006 Cr Microwave and radar electronics Jul–Sep 2026: revenue ₹263 Cr ( +22.5% ), operating profit ₹88 Cr ( +83.7% ), net profit ₹51 Cr ( +111.2% ). P/E 78.6×, ROE 15.9%, debt/equity 0.36, 1 year +95.6% . Open the company report Apollo Micro Systems ₹16,179 Cr Defence electronics (Apollo Micro Systems) Jul–Sep 2026: revenue ₹388 Cr ( +72.3% ), operating profit ₹111 Cr ( +87.8% ), net profit ₹48 Cr ( +55.7% ). P/E 115.8×, ROE 9.2%, debt/equity 0.43, 1 year +77.3% . Open the company report Aequs ₹15,097 Cr Aircraft parts (recently listed) P/E –, ROE -14.5%, debt/equity 0.40, 1 year +51.5% . Open the company report Paras Defence & Space Technologies ₹12,344 Cr Defence optics and electronics Jul–Sep 2026: revenue ₹151 Cr ( +42.9% ), operating profit ₹45 Cr ( +49.9% ), net profit ₹30 Cr ( +46.8% ). P/E 117.9×, ROE 13.5%, debt/equity 0.04, 1 year +127.3% . Open the company report Unimech Aerospace & Manufacturing ₹9,524 Cr Aerospace tooling and parts Jul–Sep 2026: revenue ₹123 Cr ( +98.5% ), operating profit ₹49 Cr (–), net profit ₹32 Cr ( +102.8% ). P/E 108.2×, ROE 11.0%, debt/equity 0.20, 1 year +99.4% . Open the company report Tonbo Imaging India ₹8,615 Cr Thermal imaging (recently listed) P/E 169.3×, ROE –, debt/equity –, 1 year –. Open the company report AXISCADES Technologies ₹8,005 Cr Engineering services and defence electronics Jul–Sep 2026: revenue ₹196 Cr ( −34.6% ), operating profit ₹6 Cr (–), net profit ₹47 Cr ( +104.8% ). P/E 132.6×, ROE 8.0%, debt/equity 0.83, 1 year +43.7% . Open the company report Mishra Dhatu Nigam ₹7,353 Cr Special alloys; state-owned Jul–Sep 2026: revenue ₹296 Cr ( +41.1% ), operating profit ₹50 Cr (–), net profit ₹28 Cr ( +114.8% ). P/E 48.9×, ROE 9.5%, debt/equity 0.11, 1 year +35.9% . Open the company report Cyient DLM ₹6,882 Cr Electronics manufacturing for aerospace Jul–Sep 2026: revenue ₹393 Cr ( +26.6% ), operating profit ₹34 Cr (–), net profit ₹34 Cr ( +5.8% ). P/E 82.6×, ROE 7.9%, debt/equity 0.12, 1 year +108.7% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "PSUs face order timing; private suppliers execution and valuation.",
+     "text": "Risk Most exposed Why Order timing PSUs BEL backlog Margins HAL, BEL Operating margin Valuation All P/E"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "BEL's order book fell 5% in a quarter, so order inflow is the key test; margins slipped at HAL and BEL.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Aircraft Fleet orders Delivery delays Deliveries Electronics Radars, missiles Order timing Order inflow Shipyards Warship orders Execution Launches Private suppliers Indigenisation Valuation Orders Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: order awards, Budget, Oct–Dec results.",
+     "text": "Mon 1 Feb 2027 Union Budget · Ministry of Finance Defence capital spending. Feb 2027 Oct–Dec results · Companies Orders and margins."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How large is defence production? A record ₹1.78 lakh Cr in FY26, up 15.6%. Why did BEL's order book fall? It delivered more than it won: ₹7,334 Cr of orders in FY27 to 1 October. What did HAL report? Revenue +14.85% and profit +16% in Jul–Sep 2026, with lower margins."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Order book Orders won but not yet delivered. For defence makers it often covers three to five years of revenue. Defence PSU A government-owned defence company, such as HAL, BEL or Mazagon Dock. Indigenous content The share of a weapon system made in India; procurement rules favour higher shares."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 27 companies worth ₹100 Cr or more, 100% of the group's market value, from FinLit's screener on 11 Dec 2026. FinLit makes no forecast and no recommendation. Sources Ministry of Defence ( PIB ) Company results for Jul–Sep 2026 (BEL 30 Oct, HAL 12 Nov) on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}
