@@ -330,6 +330,27 @@ def statements_of(f: Dict[str, Any], lender: bool) -> Optional[Dict[str, Any]]:
     capex = series("cash_flow", "capex", years)
     if not lender:                  # a lender's cash from operations moves with its deposits and loans: no "cash conversion" for it
         worked["cash_conversion_pct"] = [round(100 * c / p_, 1) if (c is not None and p_ and p_ > 0) else None for c, p_ in zip(cfo, npf)]
+    # the coordinator, 21 Dec 2026: the company's finance costs (its stored P&L line) and its effective tax rate (tax over profit before tax),
+    # each year; no rate where profit before tax is nil or a loss, or the tax is a credit (negative): the reason is named instead
+    fin_c = series("pl", "finance_costs", years)
+    worked["finance_costs"] = [round(x, 1) if x is not None else None for x in fin_c]
+    tax, pbt = series("pl", "tax", years), series("pl", "profit_before_tax", years)
+    etr, why = [], []
+    for y, t, b_ in zip(years, tax, pbt):
+        if t is None or b_ is None:
+            etr.append(None)
+            why.append(f"{y}: tax or profit before tax not in the stored statements")
+        elif b_ <= 0:
+            etr.append(None)
+            why.append(f"{y}: no tax rate, profit before tax was nil or a loss")
+        elif t < 0:
+            etr.append(None)
+            why.append(f"{y}: no tax rate, the tax line is a credit")
+        else:
+            etr.append(round(100 * t / b_, 1))
+    worked["effective_tax_rate_pct"] = etr
+    if why:
+        worked["effective_tax_rate_blank"] = why
     worked["capex_to_revenue_pct"] = [round(100 * abs(x) / r, 1) if (x is not None and r and r > 0) else None for x, r in zip(capex, rev)]
     if not lender and "balance_sheet" in out:
         bor, cash = series("balance_sheet", "borrowings", years), series("balance_sheet", "cash", years)
@@ -388,6 +409,104 @@ def kpis_of(base: str, industry: str, level: str = "industry", symbols: Optional
     rows = [c for c in (got.get("companies") or []) if c.get("values") and (symbols is None or c.get("symbol") in symbols)]
     return {"status": "ok" if rows else "no values read yet", "source": f"{base}/api/kpis/industry/{key}", "measures": got.get("measures") or [],
             "companies": rows, "rule": "Each figure is the company's own, from the document and page given with it; quote it with its period and source."}
+
+
+# the coordinator, 21 Dec 2026: the industry's own input or output price series among those FinLit stores (/api/macro: Brent, natural gas,
+# copper, aluminium), one code table, each with why; an industry not here gets none (its main input is not a series FinLit stores: coal,
+# petcoke, steel, natural rubber), never a guess. Keyed by NSE industry or basic industry (a sub-industry report's group value).
+COMMODITIES: Dict[str, Tuple[Tuple[str, str], ...]] = {
+    "Oil": (("brent_d", "output: the crude these companies produce is priced off Brent"),),
+    "Petroleum Products": (("brent_d", "input: crude oil is the refiners' raw material"),),
+    "Refineries & Marketing": (("brent_d", "input: crude oil is the refiners' raw material"),),
+    "Gas": (("natgas_m", "the natural gas these companies transmit, distribute and sell"),),
+    "Fertilizers & Agrochemicals": (("natgas_m", "input: natural gas is the feedstock for ammonia and urea"),),
+    "Chemicals & Petrochemicals": (("brent_d", "input: petrochemical feedstocks come from crude oil"),),
+    "Non - Ferrous Metals": (("aluminium_m", "output: aluminium producers sell at its price"), ("copper_m", "output: copper producers sell at its price")),
+    "Diversified Metals": (("aluminium_m", "output: aluminium is among these companies' metals"), ("copper_m", "output: copper is among these companies' metals")),
+    "Aluminium": (("aluminium_m", "output: these companies sell aluminium at its price"),),
+    "Copper": (("copper_m", "output: these companies sell copper at its price"),),
+    "Aluminium, Copper & Zinc Products": (("aluminium_m", "input: aluminium is the metal these products are made from"),
+                                          ("copper_m", "input: copper is the metal these products are made from")),
+    "Paints": (("brent_d", "input: paint resins and solvents are crude derivatives"),),
+    "Airline": (("brent_d", "input: jet fuel is priced off crude oil"),),
+}
+RATE_SERIES = ("usdinr", "repo", "real_rate", "fx_reserves", "credit_yoy")
+
+
+def _year_ago(points: List[List[Any]], latest: str) -> Optional[List[Any]]:
+    """The point a year before `latest` (YYYY-MM-DD): the same month a year earlier for a monthly series, else the last point on or before that
+    day; None when the series does not reach back."""
+    want = f"{int(latest[:4]) - 1}{latest[4:]}"
+    same = [p for p in points if p[0][:7] == want[:7]]
+    if same:
+        return same[-1]
+    back = [p for p in points if p[0] <= want]
+    return back[-1] if back else None
+
+
+def macro_of(base: str, level: str, value: str, industry: Optional[str] = None) -> Dict[str, Any]:
+    """The coordinator, 21 Dec 2026 (currency and rates; energy and inputs): the rupee, the repo rate, the real rate, the reserves and credit
+    growth, and the group's own commodity series (COMMODITIES), each with its latest value, date, period, source and the value a year before,
+    as FinLit's macro page serves them (/api/macro). Worked out here only: the change over the year (points for a rate, % for a level)."""
+    path = "/api/macro"
+    try:
+        got = get(base, path, tries=1)
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}", "source": base + path}
+    series = got.get("series") or {}
+    want = [(k, "rates") for k in RATE_SERIES]
+    inputs = COMMODITIES.get(value) or (COMMODITIES.get(industry or "") if level == "sub" else None) or ()
+    want += [(k, why) for k, why in inputs]
+    out: Dict[str, Any] = {}
+    for key, why in want:
+        sr = series.get(key) or {}
+        pts = [p for p in sr.get("points") or [] if isinstance(p, list) and len(p) == 2 and isinstance(p[1], (int, float))]
+        if not pts:
+            continue
+        last, ago = pts[-1], _year_ago(pts, pts[-1][0])
+        e = {"label": sr.get("label"), "unit": sr.get("unit"), "source": sr.get("source"), "source_url": sr.get("sourceUrl"),
+             "latest": {"date": last[0], "value": last[1]}, "year_ago": {"date": ago[0], "value": ago[1]} if ago else None}
+        if ago:
+            if (sr.get("unit") or "") in ("%", "pp"):          # a rate or a spread: the change in points, never a percent of a percent
+                e["change_pp"] = round(last[1] - ago[1], 2)
+            elif ago[1]:
+                e["change_pct"] = round(100 * (last[1] - ago[1]) / abs(ago[1]), 1)
+        if why != "rates":
+            e["why"] = why
+        out[key] = e
+    if not out:
+        return {"status": "no series in FinLit's macro data yet", "source": base + path}
+    return {"status": "ok", "source": base + path, "as_of": got.get("updatedAt"), "series": out,
+            "inputs": [k for k, _ in inputs], "rule": "Each value is the series' own on its date; the change is worked out here from the two "
+            "dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."}
+
+
+def schemes_of(base: str, level: str, value: str, industry: Optional[str] = None) -> Dict[str, Any]:
+    """The coordinator, 21 Dec 2026: the central schemes that touch the group, from FinLit's scheme table (/api/schemes, the gov-schemes job:
+    official releases): each with its ministry, what it pays for, and its outlay and period only with the release that states them."""
+    path = "/api/schemes"
+    try:
+        got = get(base, path, tries=1)
+    except Exception as exc:   # noqa: BLE001
+        return {"status": f"not available: {type(exc).__name__}", "source": base + path}
+    names = {x.lower() for x in (value, industry) if x}
+    rows = [s_ for s_ in got.get("schemes") or [] if any(n in i.lower() or i.lower() in n for i in s_.get("industries") or [] for n in names)]
+    if not rows:
+        st = got.get("status") or {}
+        why = ("FinLit's scheme table is empty (the gov-schemes job has read no release yet)" if not st.get("schemes") else
+               "no central scheme in FinLit's scheme table names this group's industry")
+        return {"status": why, "source": base + path}
+    keep = []
+    for s_ in rows:
+        e = {k: s_.get(k) for k in ("key", "name", "ministry", "what", "industries")}
+        if s_.get("outlayCrore") is not None and s_.get("outlaySource"):
+            e["outlay_cr"], e["outlay_source"] = s_["outlayCrore"], s_["outlaySource"]
+        if s_.get("period") and s_.get("periodSource"):
+            e["period"], e["period_source"] = s_["period"], s_["periodSource"]
+        e["releases"] = s_.get("releases") or []
+        keep.append(e)
+    return {"status": "ok", "source": base + path, "schemes": keep,
+            "rule": "An outlay or a period is quoted only with the release that states it (outlay_source, period_source)."}
 
 
 def ownership_of(base: str, level: str, name: str, companies: List[Dict[str, Any]], as_of: Optional[str]) -> Dict[str, Any]:
@@ -722,12 +841,14 @@ def build(doc_id: str, base: str, top: int, prices_from: Optional[Path] = None) 
             "kpis": kpis_of(base, industry, g["level"], [c["symbol"] for c in companies], g.get("value")),
             "ownership": ownership_of(base, g["level"], g["value"], companies, as_of),
             "fpi_flows": fpi_flows_of(base, g["level"], g["value"], companies),
+            "macro": macro_of(base, g["level"], g["value"], g.get("industry")),
+            "schemes": schemes_of(base, g["level"], g["value"], g.get("industry")),
             "results_not_stored": [{"symbol": sym, "name": next((c.get("name") for c in companies if c["symbol"] == sym), sym), "why": why}
                                    for sym, why in sorted(not_stored.items())],
             "unlisted": unlisted_of(doc_id), "aggregate": agg, "companies": companies, "results_top": results, "pack": pack_text(doc_id)}
 
 
-REFRESHABLE = ("kpis", "ownership", "statements")
+REFRESHABLE = ("kpis", "ownership", "statements", "macro", "schemes")
 
 
 def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
@@ -742,6 +863,10 @@ def refresh(path: Path, base: str, keys: List[str]) -> Dict[str, Any]:
         elif key == "ownership":           # task #888: the group's ownership and pledges, weighted with this file's own prices
             facts["ownership"] = ownership_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"),
                                               facts.get("companies") or [], facts.get("as_of"))
+        elif key == "macro":               # the coordinator, 21 Dec 2026: the rupee, rates and the group's own commodity series
+            facts["macro"] = macro_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"), g.get("industry"))
+        elif key == "schemes":             # the central schemes that touch the group (FinLit's scheme table)
+            facts["schemes"] = schemes_of(base, g.get("level") or "industry", g.get("value") or facts.get("industry"), g.get("industry"))
         elif key == "statements":          # the coordinator, 21 Dec 2026: the stored balance sheet and cash flow of the companies with results
             tops = facts.get("results_top") or []
             fin, failed, _ns = fetch_financials_all(base, [r["symbol"] for r in tops if not r.get("error")], [])
