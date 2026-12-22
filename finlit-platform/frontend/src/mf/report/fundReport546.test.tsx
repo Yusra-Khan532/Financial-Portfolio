@@ -147,6 +147,20 @@ describe("task #546: the mutual fund report", () => {
     expect(container.textContent).not.toMatch(/XIRR|SIP|7\.42|13\.18/);
   });
 
+  it("task #913: every plan of the fund shows its own NAV with its day, or says that none is on file", () => {
+    set({ detail: { ...DETAIL, family: DETAIL.family.map((x, i) => (i === 0 ? x : { ...x, nav: null, navDate: null })) } });
+    const { container } = draw();
+    fireEvent.click(screen.getByRole("button", { name: "Open all" }));
+    const fold = [...container.querySelectorAll<HTMLDetailsElement>("#s-compare details")].find((x) => /payout \(IDCW\) plan/.test(x.querySelector("summary")!.textContent!))!;
+    fold.open = true; fireEvent(fold, new Event("toggle"));   // the payout plans sit in a fold of their own
+    const rows = [...container.querySelectorAll("#s-compare .msr-arow:not(.head) .msr-nm")].map((x) => x.textContent!);
+    const of = (name: string) => rows.find((x) => x.startsWith(name))!;
+    expect(of("Regular, Growth")).toMatch(/NAV ₹87\.66, 4 Dec 2026$/);
+    expect(of("Direct, Growth")).toMatch(/NAV ₹96\.3596, 4 Dec 2026$/);
+    expect(of("Regular, Monthly IDCW Payout")).toMatch(/NAV not on file$/);
+    expect(rows.filter((x) => x.includes("NAV")).length).toBe(DETAIL.family.length + 1);   // the other fund houses' rows carry none
+  });
+
   it("a payout (IDCW) option says so once and points to its Growth option", () => {
     set({ detail: { ...DETAIL, code: 153965, plan: "Regular", optionClass: "IDCW", option: "Monthly IDCW Payout", isin: null, isinReinvest: "INF879O01324", sip: null,
       growthReturns: { code: 122640, r1y: 0.87, r3y: 11.58, r5y: 11.65 }, family: [{ code: 122640, name: "Parag Parikh Flexi Cap Fund", plan: "Regular", optionClass: "Growth", option: "Growth", nav: 87.66, navDate: "2026-12-04", active: true }] } });
