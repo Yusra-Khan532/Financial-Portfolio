@@ -70,11 +70,11 @@ TEXT: Dict[str, PageText] = {
     "research": PageText(
         "Company report on FinLit is where a visitor starts reading about one listed Indian company. It offers a search for any company or ticker, short lists of companies to open, such as the largest companies and the day's biggest gainers and decliners, and links to the screener, Compare companies and FinLit Prism.",
         (
-            ("Company report", ("The header lists what a report covers: Prism score, statements, ratios, ownership and peers.", "A search button, Search any company or ticker (Ctrl K), opens the company search.", "Quick links lead to Stock screener, Compare companies and FinLit Prism.",)),
+            ("Company report", ("The header lists what a report covers: Prism score, statements, ratios, ownership and peers.", "A search button, Search any company or ticker (Ctrl K), opens the company search.", "Quick links lead to Stock screener, Compare companies, FinLit Prism and Data stories.",)),
             ("Start exploring", ("Twelve company cards under the tabs Largest companies (shown first), Top gainers today and Top decliners today.", "Each card shows the company's symbol and name, its last price in ₹ and the day's change, and opens its report; Open the screener sits below.", "The Highest FinLit Prism tab carries a lock: ranking by FinLit Prism comes with a plan that has FinLit Prism.",)),
             ("Questions about this page", ("Questions on the Company report, such as How do I open a company's report?, What is in a report? and What is the difference between Consolidated and Standalone?",)),
         ),
-        (("Reliance Industries", "/stocks/RELIANCE"), ("TCS", "/stocks/TCS"), ("HDFC Bank", "/stocks/HDFCBANK"),)),
+        (("Reliance Industries", "/stocks/RELIANCE"), ("HDFC Bank", "/stocks/HDFCBANK"), ("Data stories", "/research/data"),)),
     "discover": PageText(
         "Discover on FinLit places each listed Indian company in a theme, taken from what its latest investor presentation and earnings calls say it is building. A visitor browses theme cards, recent filings by kind, NSE sectors and industries, a table of every placed company and what management said on calls, then opens a theme or a single company.",
         (
@@ -89,7 +89,7 @@ TEXT: Dict[str, PageText] = {
         "Superinvestor portfolios on FinLit shows which named investors own 1% or more of listed Indian companies, as the companies' own filings report it. A signed-out visitor can search the open list of every name filed, with its companies, the value of its stakes in ₹ crore and the year's changes; the Tracked investors view needs the Gold plan.",
         (
             ("Superinvestor portfolios", ("The header line says the page shows what well-known investors own and changed, from company filings of stakes of 1% or more, with links to Company report, Stock screener and Plans.",)),
-            ("Tracked investors", ("This tab opens first; for a visitor it sits behind a Gold plan card with Unlock with Gold.", "The card lists what Gold shows: each tracked investor's stocks under every name they file with, moves in the latest filings, stocks several investors own, and an alert when they file a change.", "Behind it is an outline with no figures, such as Latest moves and Stocks they agree on.",)),
+            ("Tracked investors", ("This tab opens first; for a visitor it sits behind a Gold plan card with Unlock with Gold.", "The card lists what Gold shows: each tracked investor's stocks under every name they file with, moves in the latest filings, stocks several investors own, and an alert when they file a change.", "Behind it is an outline with no figures, such as Latest moves and Stocks they agree on.", "Under the card, every tracked investor is named, A to Z, with a link to their page.",)),
             ("All named holders", ("Open to everyone: every name filed with 1% or more in two or more companies, as the filings write it, so insiders and family members appear too.", "Find an investor or a company searches the list; the tabs People and Companies and funds split it.", "Each row gives the companies named, the year's changes (newly named, up, down, no longer named), the largest stakes and their value today.",)),
             ("Source.", ("A closing note gives the source, the companies covered, the latest quarter and the price date, and who is listed.",)),
         ),

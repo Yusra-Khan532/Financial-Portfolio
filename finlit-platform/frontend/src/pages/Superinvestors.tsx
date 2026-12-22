@@ -18,6 +18,7 @@ import { PLAN_FOR_SUPERINVESTORS } from "../lib/planGates";
 import type { Moved, TrackedPage, TrackedTab } from "../superinvestors/types";
 import { Cards, LatestMoves, TheyAgree, Tiles } from "../superinvestors/TrackedTab";
 import { InvestorBody } from "../superinvestors/InvestorBody";
+import { TrackedNames } from "../superinvestors/TrackedNames";
 import { Info } from "../components/Info";
 import { SI_TIPS } from "../superinvestors/heads";
 import { FollowButton, FollowingAlerts, YourStocks, useFollows } from "../superinvestors/Follow";
@@ -105,6 +106,7 @@ export function SuperinvestorsPage() {
               {traits && <TraitsFaq />}
             </div>}
         </Gate> : <AllNamed q={q} />}
+        {tab === "tracked" && !gold && <TrackedNames />}
       </div>
     </>
   );
