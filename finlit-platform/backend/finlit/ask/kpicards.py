@@ -27,8 +27,8 @@ WORDS: Dict[str, str] = {
     # banks
     "casa": r"casa(?: ratio)?|current (?:and|&) savings? accounts?(?: deposits?)?(?: ratio| share)?",
     "nim": r"nims?|net interest margins?",
-    "gnpa": r"gnpa|gross npas?|gross non[- ]performing (?:assets?|loans?)|gross bad loans?",
-    "nnpa": r"nnpa|net npas?|net non[- ]performing (?:assets?|loans?)",
+    "gnpa": r"gnpa|gross npas?|gross non[- ]performing (?:assets?|loans?)|gross bad loans?|gross stage ?(?:3|iii)(?: assets?)?|gs3",
+    "nnpa": r"nnpa|net npas?|net non[- ]performing (?:assets?|loans?)|net stage ?(?:3|iii)(?: assets?)?|ns3",
     "pcr": r"pcr|provision(?:ing)? coverage(?: ratio)?",
     "credit_cost": r"credit costs?",
     "car": r"car|crar|capital adequacy(?: ratio)?|capital to risk[- ]weighted assets(?: ratio)?",
@@ -76,6 +76,9 @@ WORDS: Dict[str, str] = {
     "net_retention": r"net retention(?: ratio)?",
     "net_commission": r"net commission(?: ratio)?",
     "ronw": r"ronw|return on net ?worth",
+    # NBFC and housing finance (B3's sector probe, 22 Dec 2026: the registry holds these, the card had no words for them)
+    "lcr": r"lcr|liquidity coverage(?: ratio)?",
+    "debt_equity": r"debt[- ]to[- ]equity(?: ratio)?|debt[- ]equity(?: ratio)?|d ?/? ?e ratio|gearing",
 }
 _RX = {k: re.compile(rf"(?<![a-z0-9])(?:{v})(?![a-z0-9])") for k, v in WORDS.items()}
 ANY = re.compile(r"(?<![a-z0-9])(?:" + "|".join(WORDS.values()) + r")(?![a-z0-9])")

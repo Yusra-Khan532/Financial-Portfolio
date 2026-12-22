@@ -1,0 +1,221 @@
+"""A company's debt, one measure against its peers, and its P/E against its own past (B3, 22 Dec 2026, items 5, 7 and 6 of B3's no-card list):
+
+  - debt (COM-15 "How much debt does Adani Enterprises have, and can it service it?"): borrowings (this year and the year before), cash and bank
+    balances, net debt worked out with its formula, debt to equity and interest coverage; "can it service it" gets the coverage figure and what
+    it measures (the FinLit Glossary), nothing more. For a bank or finance company, the honest line (borrowing is its raw material);
+  - against its peers (COM-12 "How does ITC's operating margin compare with its peers?"): the one measure for the company and the peers its
+    FinLit company report lists, each from its own report; a peer without the figure is named, a lender's cell says why;
+  - P/E against its own past (COM-21 "Is Nestle India expensive compared with its own 10-year average P/E?"): the P/E now, the P/E of each
+    financial year the report holds (its valuation history, up to ten), their average with the years named, and how far the P/E now is from it.
+    Whether that is "expensive" is never said: figures only.
+
+For one company: named in the question, or the page's company when none is named and the question points at it. The years or periods held are
+always said. Pure helpers tested in tests/test_value_cards.py.
+"""
+from __future__ import annotations
+
+import re
+from typing import Any, Dict, List, Optional, Sequence
+
+from ..report_format import fmt_unit
+from . import companies as C
+
+PE_HIST = re.compile(r"\b(?:(?:\d{1,2}|five|ten|fifteen)[- ]year |long[- ]term |historical |its own |own )?average p ?e\b|\bhistorical p ?e\b|"
+                     r"\bp ?e (?:band|bands|history)\b|\bpe history\b|\bp ?e (?:against|versus|vs|compared with) (?:its )?(?:own )?(?:past|history)\b")
+PEERS = re.compile(r"\b(?:compare\w*|versus|vs|against|relative to|stack up)\b.*\bpeers?\b|\bpeers?\b.*\bcompare\w*\b|\bthan (?:its )?peers\b")
+DEBT = re.compile(r"\bhow much (?:debt|borrowings?)\b|\btotal debt\b|\bnet debt\b|\bdebt (?:does|do|has) \w+(?: \w+){0,3} (?:have|got|carry)\b|"
+                  r"\bhow much (?:it|the company) owes\b|\bhow (?:indebted|leveraged)\b")
+SERVICE = re.compile(r"\bservice (?:it|its debt|the debt|that debt)\b|\brepay\w*\b|\bcan (?:it|they) (?:pay|afford)\b|\binterest (?:burden|cover\w*)\b")
+NOT = re.compile(r"\bwhy\b|\bshould\b|\bbuy\b|\bsell\b|\bworth\b|\bsafe\b|\bwill\b|\bforecast\w*\b|\btarget\b|\bgood\b|\bbad\b|\bunder ?valued\b|"
+                 r"\bover ?valued\b|\bfair value\b|\bcheap\b|\bnifty\b|\bsensex\b|\bindex\b|\bsector'?s?\b|\bindustry'?s?\b|\bmarket'?s?\b|\bwhich\b|"
+                 # a country's or a government's debt is not a company's (B3's check layer, 22 Dec 2026)
+                 # ("India" alone is part of many company names, so only India as the subject: "does India have", "India's debt")
+                 r"\bgovernment'?s?\b|\bcountry'?s?\b|\bnation'?s?\b|\beconomy'?s?\b|\bsovereign\b|\bfiscal\b|"
+                 r"\b(?:does|do|has|have) (?:india|the us|america|china)\b|\b(?:india|the us|america|china)'s (?:debt|borrowing\w*)\b")
+POINTS = re.compile(r"\bits?\b|\b(?:the|this) (?:company|stock|bank|business)'?s?\b")   # these asks are a company's: "does it have" is the page's
+NUMBERS = {"five": 5, "ten": 10, "fifteen": 15}
+MOST_PEERS = 5
+
+
+def norm(question: str) -> str:
+    q = (question or "").lower().replace("’", "'").replace("/", " ")
+    return " ".join(re.sub(r"[^a-z0-9%&'\- ]+", " ", q).split())
+
+
+def asks_value(question: str) -> Optional[str]:
+    """'pe_history', 'peers' or 'debt' for a question these cards answer, or None. Pure: tested."""
+    from .pagecards import wrong_subject
+    q = norm(question)
+    if not q or len(q) > 200 or NOT.search(q):
+        return None
+    if PE_HIST.search(q):
+        return "pe_history" if not wrong_subject(q, history=True) else None
+    if wrong_subject(q):
+        return None
+    if PEERS.search(q):
+        from .pagecards import trend_metric
+        return "peers" if trend_metric(q) else None
+    if DEBT.search(q):
+        return "debt"
+    return None
+
+
+def _src(env: Dict[str, Any], what: str) -> str:
+    from .pagecards import _updated
+    up = _updated(env)
+    return f"FinLit company report, {what}" + (f" · updated {up}" if up else "")
+
+
+def _years(per: Sequence[str]) -> str:
+    from .pagecards import _years_text
+    return _years_text(list(per))
+
+
+# ------------------------------------------------------------------------------------------------ debt
+def debt_lines(fin: Dict[str, Any], ratios: Dict[str, Any], service: bool) -> List[str]:
+    """Borrowings, cash, net debt (formula shown), debt to equity and interest coverage, with the years held; the coverage's meaning when
+    servicing is asked. Pure: tested."""
+    bs = (((fin or {}).get("yearly") or {}).get("bs")) or {}
+    per, rows = bs.get("periods") or [], bs.get("rows") or {}
+    basis = str(((fin or {}).get("meta") or {}).get("statement") or "")
+    src_b = "FinLit company report, balance sheet" + (f" · {basis}" if basis else "")
+    bor = [(p, v) for p, v in zip(per, rows.get("borrowings") or []) if isinstance(v, (int, float))]
+    out: List[str] = []
+    if bor:
+        p, v = bor[-1]
+        line = f"- Borrowings: {fmt_unit(float(v), 'Cr')} ({p} balance sheet)"
+        if len(bor) > 1:
+            line += f"; {fmt_unit(float(bor[-2][1]), 'Cr')} a year earlier ({bor[-2][0]})"
+        out.append(line + f" [{src_b}]")
+        cash = dict(zip(per, rows.get("cash") or [])).get(p)
+        if isinstance(cash, (int, float)):
+            net = float(v) - float(cash)
+            out.append(f"- Cash and bank balances: {fmt_unit(float(cash), 'Cr')} ({p}) [{src_b}]")
+            what = f"net debt {fmt_unit(net, 'Cr')}" if net >= 0 else f"net cash {fmt_unit(-net, 'Cr')}"
+            out.append(f"- {what[0].upper() + what[1:]} = borrowings {fmt_unit(float(v), 'Cr')} - cash and bank balances {fmt_unit(float(cash), 'Cr')} "
+                       f"({p}); investments are not taken off (the balance sheet gives them as one total, long-term and current together) [{src_b}]")
+        out.append(f"- Years held: borrowings for {_years([x for x, _ in bor])} [{src_b}]")
+    lat = (ratios or {}).get("latest") or {}
+    src_r = _src(ratios, "ratios")
+    for k, label in (("debt_to_equity", "Debt to equity"), ("interest_coverage", "Interest coverage")):
+        r = lat.get(k) or {}
+        if isinstance(r.get("value"), (int, float)):
+            out.append(f"- {label}: {fmt_unit(float(r['value']), r.get('unit'))} ({r.get('period') or 'latest'}) [{src_r}]")
+    if service and isinstance((lat.get("interest_coverage") or {}).get("value"), (int, float)):
+        from .cards import GLOSSARY_SOURCE, term_of
+        t = term_of("interest coverage")
+        if t and t.get("meaning"):
+            out.append(f"- What interest coverage measures: {t['meaning']} [{GLOSSARY_SOURCE}: {t.get('term')}]")
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ P/E against its own past
+def pe_lines(ratios: Dict[str, Any], asked_years: Optional[int]) -> List[str]:
+    """The P/E now, the P/E of each financial year held (valuation history), their average with the years named and how far the P/E now is from
+    it; plainly fewer years than asked. Never whether it is expensive. Pure: tested."""
+    vh = (ratios or {}).get("valuationHistory") or {}
+    pairs = [(p, v) for p, v in zip(vh.get("periods") or [], (vh.get("rows") or {}).get("pe") or []) if isinstance(v, (int, float)) and v > 0]
+    src_v, src_r = _src(ratios, "valuation history"), _src(ratios, "ratios")
+    now = ((ratios or {}).get("latest") or {}).get("pe") or {}
+    out = []
+    if isinstance(now.get("value"), (int, float)):
+        out.append(f"- P/E now: {fmt_unit(float(now['value']), 'x')} ({now.get('period') or 'latest'}) [{src_r}]")
+    if not pairs:
+        return out + [f"- P/E by financial year: FinLit's company report holds none for this company, so no average is worked out [{src_v}]"] if out else []
+    by_year = ", ".join(f"{p} {fmt_unit(float(v), 'x')}" for p, v in pairs)
+    out.append(f"- P/E by financial year: {by_year} [{src_v}]")
+    avg = sum(v for _, v in pairs) / len(pairs)
+    line = f"- Average of those {len(pairs)} years ({pairs[0][0]} to {pairs[-1][0]}): {fmt_unit(avg, 'x')}"
+    if isinstance(now.get("value"), (int, float)) and avg > 0:
+        d = (float(now["value"]) / avg - 1) * 100
+        line += f"; the P/E now is {abs(d):.1f}% {'above' if d >= 0 else 'below'} it"
+    out.append(line + f" [{src_v}]")
+    if asked_years and asked_years > len(pairs):
+        out.append(f"- {asked_years} years were asked; FinLit's company report holds {len(pairs)} for this company [{src_v}]")
+    return out
+
+
+def years_asked(question: str) -> Optional[int]:
+    m = re.search(r"\b(\d{1,2}|five|ten|fifteen)[- ]year\b", norm(question))
+    if not m:
+        return None
+    return int(m.group(1)) if m.group(1).isdigit() else NUMBERS[m.group(1)]
+
+
+# ------------------------------------------------------------------------------------------------ against its peers
+def peers_table(rows: List[Dict[str, Any]], key: str) -> List[str]:
+    """One measure for the company (first) and its peers: a row each; a peer without the figure named under the table; a lender's cell says
+    why once. Pure: tested."""
+    from .cards import LENDER_LINES
+    reasons = set(LENDER_LINES.values())
+    lines = ["| Company | " + (rows[0]["figures"].get(key, ("", "", "", ""))[0] or key) + " | Period |", "|---|---|---|"]
+    gone, why, srcs = [], {}, []
+    for r in rows:
+        f = r["figures"].get(key)
+        if not f:
+            gone.append(r["symbol"])
+            continue
+        label, shown, period, src = f
+        if shown in reasons:
+            why.setdefault(shown, []).append(r["symbol"])
+            shown = "not shown for a lender"
+        lines.append(f"| {r['name']} ({r['symbol']}) | {shown} | {period} |")
+        if src not in srcs:
+            srcs.append(src)
+    for reason, syms in why.items():
+        lines.append(f"Not shown for a lender (a bank or finance company): {', '.join(syms)}: {reason.split(': ', 1)[-1]}.")
+    if gone:
+        lines.append(f"Not shown: {', '.join(gone)} (FinLit's report has no figure for it).")
+    lines.append("Source: " + "; ".join(srcs))
+    return lines
+
+
+async def value_card(gw: Any, question: str, page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The card, or None: not these asks, not one company, or nothing FinLit holds."""
+    kind = asks_value(question)
+    if kind is None:
+        return None
+    names, symbols = await C.load(gw)
+    found = C.find(question, names, symbols, limit=2)
+    if len(found) > 1:
+        return None
+    if found:
+        sym = found[0]
+    elif page_symbol and POINTS.search(norm(question)):
+        sym = page_symbol.upper()
+    else:
+        return None
+    from . import cards
+    stock = await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}")
+    name = ((stock or {}).get("profile") or {}).get("name") or sym
+    pages = [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}]
+    q = norm(question)
+    if kind == "debt":
+        if await cards._is_lender(gw, sym):
+            lines = [f"- Borrowings, debt to equity and interest coverage: {cards.LENDER_RATIO_WHY.replace('this ratio', 'these')} [FinLit company report]"]
+        else:
+            lines = debt_lines(await gw.json(f"/api/stocks/{sym}/financials", subject="The financial statements"),
+                               await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios"), bool(SERVICE.search(q)))
+        head, sources = f"{name} ({sym}): its debt, from its FinLit company report:", ["get_financials", "get_ratios"]
+    elif kind == "pe_history":
+        lines = pe_lines(await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios"), years_asked(question))
+        head, sources = f"{name} ({sym}): its P/E now and in earlier years, from its FinLit company report:", ["get_ratios"]
+    else:
+        from .pagecards import trend_metric
+        key = trend_metric(q) or ""
+        peers = await gw.json(f"/api/stocks/{sym}/peers", subject="The peers")
+        syms = [s for s in ((peers or {}).get("symbols") or []) if isinstance(s, str) and s.upper() != sym][:MOST_PEERS]
+        if not syms:
+            return None
+        rows = [await cards.company_figures(gw, s, [key]) for s in [sym] + syms]
+        if rows[0] is None or key not in rows[0]["figures"]:
+            return None                                # the company's own figure is blank: the written answer says why
+        rows = [r for r in rows if r is not None]
+        lines = peers_table(rows, key)
+        head = f"{name} ({sym}) and the peers its FinLit company report lists, side by side from each one's report:"
+        sources = ["get_ratios", "get_company_section"]
+        pages += [{"to": f"/stocks/{s}", "label": f"{s} company report"} for s in syms[:3]]
+    if not lines:
+        return None
+    return {"kind": "value", "text": "\n".join([head] + lines), "pages": pages[:4], "sources": sources, "shared": False,
+            "subject": {"kind": "company", "id": sym}}
