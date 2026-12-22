@@ -112,17 +112,17 @@ describe("29 Nov pack: the scores", () => {
   it("7. a pillar box pins its highlight on click, Enter or Space; another box moves the pin; the pinned box again unpins it", () => {
     const { container, stop } = landing();
     const [a, b] = [...container.querySelectorAll("#mf-score .hpz-feats .hpz-feat")] as HTMLElement[];
-    expect(a.getAttribute("aria-pressed")).toBe("false");
+    expect(a.getAttribute("aria-current")).toBe("false");
     act(() => { fireEvent.click(a); });
-    expect(a.getAttribute("aria-pressed")).toBe("true");
+    expect(a.getAttribute("aria-current")).toBe("true");
     act(() => { fireEvent.mouseLeave(a); });
     expect(a.classList.contains("lit")).toBe(true);                                 // stays lit after the mouse leaves
     act(() => { fireEvent.keyDown(b, { key: "Enter" }); });
-    expect(a.getAttribute("aria-pressed")).toBe("false");
+    expect(a.getAttribute("aria-current")).toBe("false");
     expect(a.classList.contains("lit")).toBe(false);
-    expect(b.getAttribute("aria-pressed")).toBe("true");
+    expect(b.getAttribute("aria-current")).toBe("true");
     act(() => { fireEvent.keyDown(b, { key: " " }); });
-    expect(b.getAttribute("aria-pressed")).toBe("false");
+    expect(b.getAttribute("aria-current")).toBe("false");
     stop();
   });
   it("8. What it tells you: grey dots in place of green ticks (CSS)", () => {

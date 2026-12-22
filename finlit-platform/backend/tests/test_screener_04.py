@@ -6,9 +6,10 @@ import math
 
 import pytest
 
+from finlit import seo
 from finlit.screener import data
 from finlit.screener.api import STANDARD_COLUMNS
-from finlit.screener.catalog import BY_KEY
+from finlit.screener.catalog import BY_KEY, visitor_count
 from finlit.screener.data import Table, _hist30, dedupe
 from finlit.screener.ready import MODEL, READY
 from test_auth import app, new_client, signed_in  # noqa: F401  (fixtures + helpers)
@@ -74,6 +75,11 @@ async def test_catalog_lists_nse_sectors_and_the_standard_columns_each_plan_may_
     async with new_client(app) as anon:
         cat = (await anon.get("/api/screener/catalog")).json()
     assert [s["name"] for s in cat["sectors"]] == ["Energy", "Information Technology"]                # no stray one-company label
+    # task #913: the page's search description names the filters a visitor counts on the page (ScreenerPro.tsx: groups with a filter that is not hidden)
+    counts = [n for g in cat["groups"] if (n := sum(1 for m in g["metrics"] if not m["hidden"]))]
+    assert visitor_count() == (sum(counts), len(counts))
+    said = seo.PUBLIC["screener"].description
+    assert f"with {sum(counts)} filters in {len(counts)} groups" in said and len(said) <= 160
     assert cat["standardColumns"] == ["market_cap"]   # task #145: name and market cap only
     silver = await signed_in(app, "s04c@example.com", plan="silver")
     scat = (await silver.get("/api/screener/catalog")).json()
