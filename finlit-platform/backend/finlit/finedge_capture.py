@@ -665,10 +665,30 @@ def limit_message(body: Any, status: Optional[int] = 429) -> Optional[str]:
     return redact(text[:200]).strip() if LIMIT_DAY_RE.search(text) and LIMIT_WORD_RE.search(text) else None
 
 
+LIVE_BACKOFF_S = 60.0   # a throttle while a live FinEdge call is in flight: the capture waits a minute so the live calls go first (#899, 22 Dec 2026)
+
+
 async def site_first(client, deadline: float, clock, sleep) -> float:
-    """Owner, 1 Dec 2026: the capture never delays FinLit's own live FinEdge calls. While a visitor waits on a report (the client's yield_to), no new
-    capture request starts, with no time cap (the shared helper holds a bulk job back at most 12 s in 30); the run's own deadline still ends it.
-    Returns the seconds held."""
+    """Owner, 1 Dec 2026: the capture never delays FinLit's own live FinEdge calls.
+
+    22 Dec 2026 (for #899, the coordinator's option 3): the capture had made no call since 21 Dec 00:41 UTC. It held for a whole run while a visitor
+    waited on a report (the bulk loader's flag), and with a steady stream of on-demand builds that flag never dropped. With the client's live_check
+    (finedge.live_in_flight: the live FinEdge calls actually on the wire, marked by the visitor lane) the capture now gives way per request: no
+    capture request is sent while a live call is in flight; it waits for that call to finish (each mark ends at the call's own deadline at the
+    latest) and then sends one. A live call never queues behind the capture, and builds with no call on the wire no longer stop it. Without
+    live_check (older callers, tests) the former hold on yield_to applies. Returns the seconds held."""
+    check = getattr(client, "live_check", None)
+    if check is not None:
+        held0 = clock()
+        while clock() < deadline:
+            try:
+                n, _first = await check()
+            except Exception:   # the marks cannot be read (Redis down): fail safe, hold as if a live call were in flight
+                n = 1
+            if not n:
+                break
+            await sleep(0.25)
+        return clock() - held0
     if getattr(client, "yield_to", None) is None:
         return 0.0
     held, t0 = 0.0, clock()
@@ -682,6 +702,25 @@ async def site_first(client, deadline: float, clock, sleep) -> float:
         await sleep(0.25)
     held = clock() - t0
     return held
+
+
+def wire_live(client, redis) -> None:
+    """#899 (22 Dec 2026): the capture client as the worker sets it up: it no longer holds on the bulk loader's flag (yield_to) and gives way per
+    request to the live FinEdge calls actually in flight (finedge.live_in_flight over LIVE_SET, which the visitor lane marks)."""
+    from .finedge import live_in_flight
+    client.yield_to = None
+    client.live_check = lambda: live_in_flight(redis)
+
+
+async def _live_now(client) -> bool:
+    """True when the client's live_check says a live FinEdge call is in flight now (False without live_check, or when it cannot tell)."""
+    check = getattr(client, "live_check", None)
+    if check is None:
+        return False
+    try:
+        return bool((await check())[0])
+    except Exception:   # cannot tell (Redis down): fail safe, back off as if a live call were in flight
+        return True
 
 
 def limit_alert(meta: Optional[Dict[str, Any]], now: Optional[datetime] = None) -> Optional[Tuple[str, str, str]]:
@@ -1387,7 +1426,28 @@ def _disk_pct() -> Optional[float]:
     return disk_percent("/")
 
 
+# 22 Dec 2026 (for #899): the time of the latest request sent, for the supervisor (Job.progress_key): a capture pass that sends nothing for ten
+# minutes gives the memory up to a run-alone or late job waiting for it. Written at most every PROGRESS_EVERY_S; a failure here never stops a request.
+PROGRESS_KEY = "finedge:capture:last_request"
+PROGRESS_EVERY_S = 30.0
+
+
+async def note_request(client, now: Optional[float] = None) -> None:
+    redis = getattr(client, "progress_redis", None)
+    if redis is None:
+        return
+    now = time.time() if now is None else now
+    if now - getattr(client, "_progress_at", float("-inf")) < PROGRESS_EVERY_S:
+        return
+    client._progress_at = now
+    try:
+        await redis.set(PROGRESS_KEY, f"{now:.0f}", ex=86400)
+    except Exception:   # nosec B110 - the mark is advisory: the supervisor treats an unreadable mark as working
+        pass
+
+
 async def _fetch(client, row: Dict[str, Any]) -> Tuple[Dict[str, Any], Optional[int], bytes, Optional[Exception]]:
+    await note_request(client)
     try:
         status, body = await client.get_raw(row["path"], row["params"], timeout=60)
         return row, status, body, None
@@ -1516,6 +1576,9 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                 slow_until, slow_s, slow_started = next_slow(tnow, slow_until, slow_s, slow_started)
                 stats["slowMinutes"] = max(stats.get("slowMinutes", 0), round(slow_s / 60))
                 next_start = max(next_start, tnow + (INTERVAL_THROTTLED_S if interval is not None else pace(now_ist(), True, len(throttles) + (2 if stats["pauses"] else 0))))
+                if await _live_now(client):        # #899: a throttle while visitors are served: a minute's wait, the live calls go first
+                    next_start = max(next_start, tnow + LIVE_BACKOFF_S)
+                    stats["liveBackoffs"] = stats.get("liveBackoffs", 0) + 1
                 async with store.pool.acquire() as conn:
                     await _throttled(conn, row, status, stats)
                 if len(throttles) >= THROTTLE_BURST:
@@ -1546,6 +1609,8 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     install_redaction(client.settings.finedge_api_key or "")
     from .finedge import PACE_MAX_BOUNDED
     client.pace_max = min(getattr(client, "pace_max", PACE_MAX_BOUNDED), PACE_MAX_BOUNDED)   # a time-boxed run: a throttle never holds a request past 2 s here
+    if getattr(client, "progress_redis", None) is None:   # #899: the time of each request sent, for the supervisor (note_request, Job.progress_key)
+        client.progress_redis = getattr(store, "redis", None)
     client.routed = False                       # Part 13: FinEdge itself, never the data source modes
     host = finedge_host(client)
     now_ist = now_ist or (lambda: datetime.now(IST))

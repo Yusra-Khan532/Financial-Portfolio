@@ -275,12 +275,12 @@ async def test_health_shows_no_internals_outside_development(ingested):
         assert (await c.get("/api/health")).json() == {"ok": True, "version": "unknown"}
 
 
-async def test_queue_limit_per_client(ingested):
-    app, transport = await _client(ingested, queue_limit_per_hour=1)
+async def test_no_hourly_limit_per_client(ingested):
+    """Task #916 (the owner, 22 Dec 2026): no hourly limit of any kind on new reports; one visitor's new companies are all queued."""
+    app, transport = await _client(ingested)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=transport, base_url="http://test") as c:
-        assert (await c.get("/api/stocks/TCS")).status_code == 202
-        r = await c.get("/api/stocks/INFY")
-        assert r.status_code == 429 and r.json()["status"] == "busy"
+        for sym in ("TCS", "INFY", "WIPRO", "HDFCBANK"):
+            assert (await c.get(f"/api/stocks/{sym}")).status_code == 202
 
 
 async def test_untrusted_host_rejected(ingested):
