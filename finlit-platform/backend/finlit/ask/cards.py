@@ -719,6 +719,11 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
                         out[k] = (str(opm.get("label") or "Operating margin (after interest)"), fmt_unit(float(opm["value"]), opm.get("unit")),
                                   str(opm.get("period") or ""), src)
                         continue
+                    if k == "debt_to_equity":       # an NBFC files its own (SEBI Regulation 52): the KPI registry's filed value, with its filing
+                        filed = await _lender_filed_de(gw, sym)
+                        if filed:
+                            out[k] = filed
+                            continue
                     out[k] = (LABELS.get(k) or LENDER_LABELS[k], LENDER_LINES[k], "", "FinLit company report")
                     continue
             missing.append(k)
@@ -740,6 +745,21 @@ async def company_figures(gw: Any, sym: str, wanted: Sequence[str]) -> Optional[
                           f"to cash")
             out[k] = (LABELS[k], shown, "", "FinLit company report, balance sheet" + (f" · {basis}" if basis else ""))   # the period is in the line
     return {"symbol": sym, "name": name, "figures": out, "missing": missing}
+
+
+async def _lender_filed_de(gw: Any, sym: str) -> Optional[Tuple[str, str, str, str]]:
+    """A lender's debt to equity as it files it (SEBI Regulation 52, an NBFC's results), from the KPI registry: the newest filed value, its
+    quarter and its filing as the source; None when the registry holds none (the lender line stands). The coordinator, 22 Dec 2026."""
+    from . import kpicards as KC
+    try:
+        block = await gw.json(f"/api/kpi-registry/company/{sym}", subject="The KPI registry")
+    except Exception:
+        return None
+    cells = KC._filed((block or {}).get("company") or {}, "debt_equity")
+    if not cells:
+        return None
+    c = cells[0]
+    return ("Debt to equity, as the company files it (SEBI Regulation 52)", str(c["valueText"]), str(c.get("quarter") or ""), KC.cite(c))
 
 
 async def _is_lender(gw: Any, sym: str) -> bool:
