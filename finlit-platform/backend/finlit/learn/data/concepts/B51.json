@@ -6,7 +6,7 @@
  "view": "quick",
  "eb": "Economy · Trade and the rupee",
  "sub": "What a balance-of-payments crisis is, how India's 1991 crisis happened, in the RBI's own figures, and the measures that warn of one.",
- "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>India's reserves</b>, 4 Dec 2026</span><span>Next release <b>Weekly reserves, every Friday</b></span><span>Source: RBI</span>",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>India's current account, Jul–Sep 2026</b>, reserves 4 Dec 2026</span><span>Next release <b>Balance of payments for Oct–Dec 2026, end-March 2027</b></span><span>Source: RBI</span>",
  "bc": [
   {
    "name": "Learn",
@@ -54,7 +54,7 @@
    "access": "free",
    "layer": "live",
    "lead": "India's reserves were $5.8 billion at end-March 1991, three weeks of imports at end-1990; they were $698.59 billion on 4 Dec 2026.",
-   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Reserves, Mar 1991</small><b>$5.8 bn</b><span>End-March · RBI</span></div><div class=\"kd-tile\"><small>Import cover, Dec 1990</small><b>3 weeks</b><span>RBI</span></div><div class=\"kd-tile\"><small>Short-term debt to reserves</small><b>147%</b><span>End-March 1991 · RBI</span></div><div class=\"kd-tile\"><small>Debt service</small><b>35%</b><span>Of current receipts, 1991 · RBI</span></div><div class=\"kd-tile\"><small>Reserves now</small><b>$698.59 bn</b><span>4 Dec 2026 · RBI</span></div><div class=\"kd-tile\"><small>Current account now</small><b>−2.0% of GDP</b><span>Jul–Sep 2026 · RBI</span></div></div>",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Reserves, Mar 1991</small><b>$5.8 bn</b><span>End-March · RBI</span></div><div class=\"kd-tile\"><small>Import cover, Dec 1990</small><b>3 weeks</b><span>RBI</span></div><div class=\"kd-tile\"><small>Short-term debt to reserves</small><b>147%</b><span>End-March 1991 · RBI</span></div><div class=\"kd-tile\"><small>Debt service</small><b>35%</b><span>Of current receipts, 1991 · RBI</span></div><div class=\"kd-tile\"><small>Reserves, 4 Dec 2026</small><b>$698.59 bn</b><span>Weekly · RBI</span></div><div class=\"kd-tile\"><small>Current account now</small><b>−2.0% of GDP</b><span>Jul–Sep 2026 · RBI</span></div></div>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
