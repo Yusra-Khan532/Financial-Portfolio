@@ -89,7 +89,11 @@ describe("Console > Storage", () => {
     expect(document.body.textContent).toMatch(/public\.feed_items: 1,200 rows in the backup, about 2,400 in the live database/);
     expect(document.body.textContent).toMatch(/Not run this evening: too little free memory/);
     expect(document.body.textContent).toMatch(/reached ap-south-1 on .*checksum was confirmed there\. 3 sent so far/);
+    expect(document.body.textContent).not.toMatch(/encrypted/);
     expect(screen.queryByRole("alert")).toBeNull();
+    cleanup();
+    REPORT = { ...REPORT, backupSafety: { tests: [], region: { ...REPORT.backupSafety!.region!, encrypted: true } } }; open();
+    expect(await screen.findByText(/It was encrypted on the server before it was sent\. 3 sent so far/)).toBeTruthy();
     cleanup();
     REPORT = { ...base(), backupSafety: { tests: [{ ...good, ok: false, why: "2 problems", differs: [], errors: ["public.things: no rows came back"] }],
       region: { ok: false, at: "2026-12-25T21:10:00Z", dump: "finlit-2026-12-25_203002.dump", bytes: GB, region: "ap-south-1", why: "S3 answered 403 AccessDenied" } } }; open();

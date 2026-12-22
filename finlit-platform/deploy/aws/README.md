@@ -141,6 +141,7 @@ Off until these are in `/opt/finlit/.env.aws` (names only here, never the values
 | `BACKUP_S3_BUCKET`, `BACKUP_S3_REGION` | the bucket and its region; the server's own region is refused |
 | `BACKUP_S3_KEY_ID`, `BACKUP_S3_SECRET` | a key for that bucket alone, on AWS with `s3:PutObject` and nothing else. Cloudflare R2 has no write-only key: there a bucket lock keeps the copies from being deleted or overwritten |
 | `BACKUP_S3_ENDPOINT` | only for another provider: its address, `https://...` without the bucket; `BACKUP_S3_REGION` is then the region it names (Cloudflare R2: `auto`) |
+| `BACKUP_S3_PUBKEY` | to encrypt each dump first: the path of a public key file, or two with a comma between them (below). Without it the dump is sent as it is |
 | `BACKUP_S3_PREFIX` (`db`), `BACKUP_S3_CLASS` (`STANDARD_IA`), `BACKUP_S3_MBPS` (10) | the folder, the storage class and the fastest upload in MB a second; the values in brackets are used when the line is missing |
 
 `auto-deploy.sh` looks once an hour (also while deploys are paused) and sends the newest nightly dump that is not there yet, so one dump a day. S3 works out the SHA-256 of
@@ -153,6 +154,17 @@ copies go by the bucket's own lifecycle rule. One upload carries at most 5 GB; a
 - **Restore from the bucket:** the server never reads it, and on AWS its key cannot. Someone signed in to the provider's console downloads the dump there (the bucket > `db/` > the file), puts it into the
   `backups` volume of the server that is to be restored (`deploy.sh compose cp FILE backup:/backups/`), compares `sha256sum` with the line in
   `/opt/finlit/state/region-sent` (keep a copy of that file elsewhere too; the AWS console also shows the checksum, in base64), then `deploy.sh restore FILE`.
+
+**Encrypted before it leaves (optional, `BACKUP_S3_PUBKEY`).** The dump is encrypted here with `gpg` for one or two public keys and stored as `....dump.gpg`; either private half opens it. So neither the provider
+nor the server's own bucket key can read the copies.
+- **Encrypted or not at all:** a missing, expired or wrong key file, a failed encryption, a dump read only in part, or too little disk stops the upload. The console says why, and it is tried again in an hour.
+- The encrypted file needs the dump's size on the disk while it is sent. The disk must stay under 80% (`BACKUP_S3_DISK_PCT`) with 500 MB to spare. Afterwards only that file, `state/region-upload.tmp.gpg`, is removed.
+- **Making the keys:** each key holder makes a pair on a computer of their own (`gpg --quick-gen-key NAME future-default default never`), exports the public half (`gpg --armor --export NAME`) into a file
+  for the server, and keeps the private half (`gpg --armor --export-secret-keys NAME`) offline in two places. A private key found in a file here is refused.
+- `deploy.sh region-copy status` shows each key's fingerprint: compare it with the key holder's (`gpg --fingerprint NAME`).
+- **If every private half is lost, these copies cannot be opened by anyone.** Open one real copy with each key before relying on them, then once a year; the monthly restore test reads the dump here and does not prove this.
+- Restore: a key holder runs `gpg -d FILE.dump.gpg > FILE.dump`; its `sha256sum` must equal the third word of the dump's line in `state/region-sent`. Then as above.
+- Copies sent before it was switched on stay unencrypted until the bucket's own rule removes them.
 
 Before it is switched on, the privacy notice must name the new place (`backend/tests/test_privacy_hosting_700.py` keeps the notice and the hosting in step). Checked by `deploy/aws/test-backup-region.sh` and
 `backend/tests/test_storage.py` (CI).

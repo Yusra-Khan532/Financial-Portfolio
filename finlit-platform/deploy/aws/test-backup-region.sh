@@ -83,7 +83,48 @@ run BACKUP_S3_ENDPOINT='https://x.com/$(id)'; ok "an address with anything more 
 st="$(env REGION_TEST=1 FINLIT_HOME="$T" ENV_FILE="$T/env" REGION_LOCAL_DIR="$T/local" BACKUP_S3_ENDPOINT=https://account123.storage.example.com BACKUP_S3_REGION=auto bash "$HERE/backup-region.sh" status)"
 ok "the place is the provider's domain, without the account" "$(grep '^place' <<< "$st") $(grep -c account123 <<< "$st") $(grep -c problem <<< "$st")" "place: example.com 0 0"
 rm -f "$T/mode"
-# 9. never
+# 9. encrypted here before it is sent (BACKUP_S3_PUBKEY), with key pairs made for this test alone
+if ! command -v gpg >/dev/null; then echo "FAIL gpg is not installed here"; fail=1; else
+  KH="$T/kh"; mkdir -m 700 "$KH"; g() { gpg --homedir "$KH" --batch --quiet --no-tty "$@" 2>/dev/null; }
+  trap 'kill $SRV 2>/dev/null; gpgconf --homedir "$KH" --kill all 2>/dev/null; rm -rf "$T"' EXIT
+  for k in one two; do g --passphrase '' --quick-gen-key "test-$k" future-default default never; g --armor --export "test-$k" > "$T/$k.asc"; done
+  g --armor --passphrase '' --pinentry-mode loopback --export-secret-keys test-one > "$T/private.asc"; cat "$T/one.asc" "$T/two.asc" > "$T/both.asc"; echo nothing > "$T/none.asc"
+  D=finlit-2026-12-22_111500.dump; O="$T/bucket/db__$D.gpg"
+  fresh() { rm -f "$T/bucket"/*; : > "$T/state/region-sent"; }
+  opens() { g -d "$1" | sha256sum | cut -d' ' -f1; }   # with whatever private half is in the test's keyring
+  want="$(sha256sum < "$T/local/$D" | cut -d' ' -f1)"
+  fresh; run BACKUP_S3_PUBKEY="$T/one.asc,$T/two.asc"; ok "with two keys: only the encrypted file is there" "$? $(there)" "0 db__$D.gpg"
+  ok "it is not the dump, and it is kept for two keys" "$(cmp -s "$O" "$T/local/$D" && echo same || echo other) $(g --list-packets "$O" | grep -c '^:pubkey enc packet')" "other 2"
+  ok "it opens again with the private halves, byte for byte" "$(opens "$O")" "$want"
+  fp="$(g --with-colons --list-secret-keys test-one | awk -F: '$1 == "fpr" { print $10; exit }')"; g --yes --delete-secret-keys "$fp"
+  ok "...and with the second one alone" "$(opens "$O")" "$want"
+  fp="$(g --with-colons --list-secret-keys test-two | awk -F: '$1 == "fpr" { print $10; exit }')"; g --yes --delete-secret-keys "$fp"
+  ok "without a private half it does not open" "$(g -d "$O" | wc -c | tr -d ' ')" "0"
+  g --pinentry-mode loopback --passphrase '' --import "$T/private.asc"; ok "...and with the first one alone" "$(opens "$O")" "$want"
+  ok "the note holds the dump's own checksum and the encrypted file's" "$(cut -d' ' -f3 "$T/state/region-sent") $(grep -c "SHA-256 $(sha256sum < "$O" | cut -d' ' -f1)" "$T/state/region-sent")" "$want 1"
+  ok "the temporary file is gone" "$(ls "$T/state" | grep -c 'tmp.gpg')" "0"
+  ok "the console is told that it is encrypted" "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["encrypted"])' "$T/local/region-copy.json")" "True"
+  : > "$T/state/region-sent"; run BACKUP_S3_PUBKEY="$T/one.asc"; ok "a lost answer: counted as there, without a checksum that is not its own" "$? $(grep -c 'encrypted by an earlier run' "$T/state/region-sent") $(grep -c 'SHA-256 [0-9a-f]' "$T/state/region-sent")" "0 1 0"
+  # encrypted or not at all
+  no() { fresh; run "${@:3}"; ok "not sent: $1" "$? [$(there)] $(wc -l < "$T/state/region-sent" | tr -d ' ') $(tail -n 1 "$T/log" | grep -c "NOT sent: .*$2") $(ls "$T/state" | grep -c 'tmp.gpg')" "1 [] 0 1 0"; }
+  no "the key file is missing" "cannot be read" BACKUP_S3_PUBKEY="$T/gone.asc"
+  no "one of two is missing" "cannot be read" BACKUP_S3_PUBKEY="$T/one.asc,$T/gone.asc"
+  no "a file without a key" "holds no key" BACKUP_S3_PUBKEY="$T/none.asc"
+  no "a private key was put there" "PRIVATE" BACKUP_S3_PUBKEY="$T/private.asc"
+  no "two keys in one file" "exactly one" BACKUP_S3_PUBKEY="$T/both.asc"
+  no "a setting that names nothing" "key file" BACKUP_S3_PUBKEY=","
+  no "three keys" "one or two" BACKUP_S3_PUBKEY="$T/one.asc,$T/two.asc,$T/one.asc"
+  no "no room on the disk" "the disk would reach 91 percent" BACKUP_S3_PUBKEY="$T/one.asc" REGION_DF="10000 8600"
+  mkdir -p "$T/fake"; printf '#!/bin/sh\ncase "$*" in *--encrypt*) cat > /dev/null; exit 2 ;; esac\nexec %s "$@"\n' "$(command -v gpg)" > "$T/fake/gpg"; chmod +x "$T/fake/gpg"
+  no "the encryption itself fails" "could not be encrypted" BACKUP_S3_PUBKEY="$T/one.asc" PATH="$T/fake:$PATH"
+  mkdir -p "$T/cut"; printf '#!/bin/sh\n[ "$#" = 1 ] && case "$1" in *.dump) head -c 1000 "$1"; exit 0 ;; esac\nexec %s "$@"\n' "$(command -v cat)" > "$T/cut/cat"; chmod +x "$T/cut/cat"
+  no "the dump was read only in part" "could not be encrypted" BACKUP_S3_PUBKEY="$T/one.asc" PATH="$T/cut:$PATH"
+  g --passphrase '' --quick-gen-key test-old future-default default seconds=1; g --armor --export test-old > "$T/old.asc"; sleep 2
+  no "the key has expired" "expired" BACKUP_S3_PUBKEY="$T/old.asc"
+  : > "$T/state/region-upload.tmp.gpg"; : > "$T/state/other.gpg"; fresh; run BACKUP_S3_PUBKEY="$T/one.asc"; ok "only its own temporary file is removed" "$? $(ls "$T/state" | grep 'gpg$' | tr '\n' ' ')" "0 other.gpg region-gpg "
+  echo other > "$T/mode"; fresh; run S3_PUT_TEST_URL= "$OTHER" BACKUP_S3_REGION=auto BACKUP_S3_PUBKEY="$T/one.asc"; ok "another provider takes the encrypted file too" "$? $(there) $(opens "$O")" "0 db__$D.gpg $want"; rm -f "$T/mode"
+fi
+# 10. never
 ok "it never asks S3 to list, read or delete" "$([ -e "$T/refused" ] && cat "$T/refused")" ""
 ok "it never changes or removes a dump here" "$(cd "$T/local" && sha256sum finlit-2026-12-22_111500.dump)" "$(printf '%s\n' "$before" | grep 111500)"
 ok "the secret is never printed or kept" "$(grep -rlF "$SECRET_TEXT" "$T/log" "$T/state" "$T/local" 2>/dev/null | wc -l | tr -d ' ')" "0"

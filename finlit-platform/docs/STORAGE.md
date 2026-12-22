@@ -429,6 +429,7 @@ Off the server (11 Dec 2026): once `BACKUP_REMOTE` is set in `.env.aws`, `auto-d
 | `restore-tests.jsonl` (the newest 24 results) and `region-copy.json` (the last upload), a few KB | the `backups` volume, beside the dumps; Console > Storage reads them | remove the setting; the files can stay |
 | `region-sent` (one line per dump sent, with its SHA-256), `last_region_copy`, `restore_test_ok` and the like | `/opt/finlit/state` | as above |
 | The dumps in the other place | the owner's bucket; only its own lifecycle rule removes them | the owner's decision |
+| `region-upload.tmp.gpg`, only with `BACKUP_S3_PUBKEY`: the encrypted dump while it is sent, as large as the dump; `region-gpg/`, gpg's own small files, no private key | `/opt/finlit/state`; the first is removed after each upload | remove the setting |
 | The scratch database | a throwaway volume, only while the test runs | goes with the container |
 
 Measured before it was built, on a test database made with the site's own migrations and filled to about the live size (not on the server, 22 Dec 2026):
