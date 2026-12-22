@@ -83,7 +83,41 @@ How figures are kept or dropped:
 - an unreadable row;
 - an inconsistent column;
 - no unit;
-- a real filing: L&T's Sep 2026 quarter results from investors.larsentoubro.com, page text extracted with pypdf as production does (`tests/fixtures/results_reader_923/lt_sep2026_pages.json`). Both statements tie in all 6 columns: 198 figures kept, 0 dropped.
+- real filings: Cipla's Jun 2026 and M&M's Mar 2026 consolidated pages (`cipla_jun2026_cons_page.json`, `mm_mar2026_cons_page.json`, from the companies' own sites, with the PDF's sha256), and L&T's Sep 2026 quarter results from investors.larsentoubro.com, page text extracted with pypdf as production does (`tests/fixtures/results_reader_923/lt_sep2026_pages.json`). Both statements tie in all 6 columns: 198 figures kept, 0 dropped.
+
+### Layouts met in 20 real filings (22 Dec 2026) and what the reader does
+
+- The tax printed as negative figures that the profit adds (M&M: "Profit after tax (7 + 8)"): the pat tie is tried with the tax added, and the tax is then stored as the positive cost FinEdge stores.
+- A label wrapped onto the line of its figures (M&M): joined back into one row.
+- "Profit before tax" that includes the share of associates (M&M, Eicher, Hindalco, Tata Steel): stored as the profit before that share, because FinEdge's `profitBeforeTax` is (the site's own check: pat = pbt − tax + associates).
+- The profit after tax printed before the share of associates (Cipla, Tata Consumer): kept only as a tie member, never stored as the period's profit; the group total after the share is the period's profit. When no total after the share is read, no profit is stored.
+- "Non - controlling interest", a brace for a bracket in a scan, dashes for blank cells before a label, "*10.67" (not annualised), "Total exceptional items", "Current tax in relation to earlier years": all read.
+- A count's unit ("No. of two wheelers sold (In Lakhs)") is not taken for the amounts' unit.
+- A note's summary of a few items ("the specified items of the standalone results") is not a statement and is not read.
+- A layout printed column by column (Hero MotoCorp standalone) or a scan with broken words fails its ties, and its figures are dropped with the reason.
+
+### The proof: `backend/finlit/resultsread/proof.py` (pure)
+
+`compare(symbol, readings, section)` puts every line of a company's last 4 stored quarters (revenue to EPS, through the site's own `statements.profit_and_loss`) beside the reader's. A quarter is taken from its own filing first, else from a later filing's comparative column. Each difference gets a cause:
+
+- `restated`: read from a later filing's comparative column;
+- `eps_more_shares` / `eps_issued_shares`: the same profit divided by more shares in the store (issued shares with an employee trust's treasury shares); the filing's EPS is over the weighted shares net of them;
+- `eps_adjusted`: the store's EPS adjusted for a later bonus or split;
+- `zero_fill` / `zero_fill_figure`: 0 on one side, a figure on the other;
+- `basis`: stored expenses that include the exceptional items;
+- `derived`: operating profit, worked out from other lines;
+- `unexplained`.
+
+A dash in the filing against 0 in the store counts as the same.
+
+Measured on 22 Dec 2026 (17 NIFTY 50 companies, one filing each, from their own investor sites, against the stored figures fetched the same day through the batch route):
+
+- 159 lines compared, 152 the same (95.6%).
+- The 7 differences: 5 are EPS where the store divides the same profit by more shares (M&M, Hindalco, Eicher; the filing prints 41.77 for M&M's Mar 2026 quarter, the store 37.53). 1 is a restated comparative (Tata Consumer). 1 is operating profit derived from lines not read.
+- No difference is in a figure the reader keeps from its own quarter's column.
+- L&T 36/36, Cipla 24/24 and Tata Steel 16/16 are the same.
+- Companies whose filing has no table the reader finds yet (Airtel, ITC, Reliance's integrated filing, Sun Pharma, Titan, Wipro, Tech Mahindra consolidated, ONGC, UltraTech consolidated, Adani Enterprises) count as missing, not as compared.
+- The 99% target is measured on the server's own `document_pages` with the read-only check (next).
 
 ## Build order (approved 22 Dec 2026)
 

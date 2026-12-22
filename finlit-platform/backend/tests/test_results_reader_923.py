@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from finlit.normalize import statements
-from finlit.resultsread import pl
+from finlit.resultsread import pl, proof
 
 FIX = Path(__file__).parent / "fixtures" / "results_reader_923"
 CR, LAKH = 1e7, 1e5
@@ -30,6 +30,12 @@ def _by_basis(tables):
 ])
 def test_the_unit_is_read_from_the_head(head, unit):
     assert pl.unit_of(head)[1] == unit
+
+
+def test_a_count_in_lakhs_is_not_the_amounts_unit():
+    # Hero MotoCorp, Jun 2026: the head names no amount unit, only the vehicles sold "(In Lakhs)"
+    assert pl.unit_of("Un-audited Audited\n1 No. of Two wheelers sold (In Lakhs) 16.77 17.14") is None
+    assert pl.unit_of("(₹ in crore)\nSales volume (lakh units) 12.10") == (1e7, "crore")
 
 
 def test_no_unit_is_no_unit():
@@ -66,6 +72,12 @@ def test_printed_figures_become_values():
     ("10 Paid-up equity share capital (face value of share: 2 each)", "capital"), ("(a) Basic EPS ( )", "eps_basic"),
     ("(b) Diluted (₹)", "eps_diluted"), ("Basic and diluted (Rs.)", "eps_basic"),
     ("Items that will not be reclassified to profit or loss", None), ("Other comprehensive income", None), ("Other equity", None),
+    # from the real filings read on 22 Dec 2026
+    ("b) Non - controlling interest", "nci"), ("Total exceptional items [ 6(a) to 6(e)]", "exceptional"),
+    ("b) Current tax in relation to earlier years", "tax_earlier"), ("9 Net Profit/ {Loss) for the period [7-8]", "pat"),
+    ("9. Net profit after tax before share of profit/(loss) from associates (7-8)", "pat_pre"),
+    ("Group Consolidated Net Profit (A)", "pat"), ("- - 12. Paid-up equity share capital (face value of ₹ 2/- each)", "capital"),
+    ("- 3. Total income (1+2)", "total_income"),
 ])
 def test_labels_are_classified(label, key):
     assert pl.classify(label) == key
@@ -224,3 +236,128 @@ def test_quarter_rows_feed_the_sites_own_normalisation():
     assert table["rows"]["revenue"][i] == pytest.approx(78749.94)
     assert table["rows"]["net_profit"][i] == pytest.approx(5202.10)
     assert table["rows"]["eps"][i] == pytest.approx(37.81)
+
+
+# ------------------------------------------------------------------------------------------------ layouts met in the real filings of 22 Dec 2026
+def test_a_figure_marked_not_annualised_is_read():
+    rows = pl.rows_of("a) Basic (₹) *10.67 *4.76 *16.13 43.52\nb) Diluted (₹) *10.67 *4.76 *16.12 43.49", 4)
+    assert rows == [("a) Basic (₹)", ["10.67", "4.76", "16.13", "43.52"]), ("b) Diluted (₹)", ["10.67", "4.76", "16.12", "43.49"])]
+
+
+def test_a_label_wrapped_onto_the_line_of_its_figures_is_one_row():
+    rows = pl.rows_of("3. Profit/(loss) before exceptional items, share of profit/(loss) of associates,\n"
+                      "joint ventures and tax (1 - 2) 6,361.27 6,103.93 4,187.43", 3)
+    assert len(rows) == 1 and pl.classify(rows[0][0]) == "pre_exc" and rows[0][1] == ["6,361.27", "6,103.93", "4,187.43"]
+
+
+def _xyz_with_negative_tax():
+    # the tax printed as negative figures that the profit adds ("Profit after tax (5 + 6)"), as Mahindra & Mahindra prints it
+    text = _text("xyz_q2fy27_standalone_SYNTHETIC.txt")
+    for a, b in (("190.20       160.10       150.30        350.30       290.60       640.20", "(190.20)     (160.10)     (150.30)      (350.30)     (290.60)     (640.20)"),
+                 ("10.15         8.25         5.10         18.40        12.20        30.15", "(10.15)       (8.25)       (5.10)       (18.40)      (12.20)      (30.15)"),
+                 ("200.35       168.35       155.40        368.70       302.80       670.35", "(200.35)     (168.35)     (155.40)      (368.70)     (302.80)     (670.35)"),
+                 ("Net profit for the period (5-6)", "Net profit for the period (5+6)")):
+        assert a in text
+        text = text.replace(a, b)
+    return text
+
+
+def test_a_tax_printed_negative_ties_and_is_stored_as_a_cost():
+    (tab,) = pl.read([_xyz_with_negative_tax()])
+    assert tab["counts"]["dropped"] == 0
+    for col in tab["columns"]:
+        assert all(col["ties"].values()), col["ties"]
+    q = tab["columns"][0]["row"]
+    assert q["taxExpense"] == pytest.approx(200.35 * CR)             # positive, as FinEdge stores the tax
+    assert q["profitLossForPeriod"] == pytest.approx(595.35 * CR)
+
+
+def test_a_profit_before_tax_that_includes_the_associates_is_stored_before_them():
+    # FinEdge's profitBeforeTax is before the share of associates (the site's check: pat = pbt - tax + associates); M&M's "Profit before
+    # tax (5 + 6)" includes that share, so the reader stores 6,914.10 - 552.83 = 6,361.27, the figure the store holds
+    d = json.loads((FIX / "mm_mar2026_cons_page.json").read_text(encoding="utf-8"))
+    (tab,) = pl.read(d["pages"])
+    assert tab["basis"] == "consolidated" and tab["counts"]["dropped"] == 0
+    q = tab["columns"][0]["row"]
+    assert q["profitBeforeTax"] == pytest.approx(6361.27 * CR)
+    assert q["profitOrLossOfAssociates"] == pytest.approx(552.83 * CR)
+    assert q["taxExpense"] == pytest.approx(1654.19 * CR)             # current (1,804.11) and deferred 149.92, printed negative, as a cost
+    assert q["profitLossForPeriod"] == pytest.approx(5259.91 * CR)
+    assert q["profitOrLossAttributableToOwners"] == pytest.approx(4667.57 * CR)
+    assert q["nonControllingInterests"] == pytest.approx(592.34 * CR)
+    assert q["eps"] == 41.77 and q["dilutedEps"] == 41.48
+    assert [c["periodEnd"] + c["kind"] for c in tab["columns"]] == ["2026-03-31Q", "2025-12-31Q", "2025-03-31Q", "2026-03-31FY", "2025-03-31FY"]
+    for col in tab["columns"]:
+        assert all(col["ties"].values()), (col["periodEnd"], col["ties"])
+    # the site's own normalisation then reads the profit back: pbt - tax + associates = the profit for the period
+    assert (q["profitBeforeTax"] - q["taxExpense"] + q["profitOrLossOfAssociates"]) == pytest.approx(q["profitLossForPeriod"], abs=0.02 * CR)
+
+
+def test_cipla_jun_2026_reads_the_profit_before_the_associates_and_the_owners_share():
+    d = json.loads((FIX / "cipla_jun2026_cons_page.json").read_text(encoding="utf-8"))
+    (tab,) = pl.read(d["pages"])
+    assert tab["counts"] == {"kept": 80, "dropped": 0} or tab["counts"]["dropped"] == 0
+    q = tab["columns"][0]["row"]
+    assert q["revenueFromOperations"] == pytest.approx(7119.28 * CR)   # "Total revenue from operations", not its sale-of-products line
+    assert q["profitBeforeTax"] == pytest.approx(1081.93 * CR)
+    assert q["profitOrLossOfAssociates"] == pytest.approx(-1.55 * CR)
+    assert q["profitLossForPeriod"] == pytest.approx(785.55 * CR)       # after the associates (787.10 before them is not stored)
+    assert q["profitOrLossAttributableToOwners"] == pytest.approx(789.05 * CR)
+    assert q["nonControllingInterests"] == pytest.approx(-3.50 * CR)  # "Non - controlling interest"
+    assert q["eps"] == 9.77
+
+
+def test_a_profit_followed_by_the_associates_share_without_a_total_is_never_the_periods_profit():
+    text = _text("xyz_q2fy27_standalone_SYNTHETIC.txt").replace(
+        "8   Other comprehensive income",
+        "    Share of profit of associates      4.00         3.00         2.00          7.00         5.00        10.00\n8   Other comprehensive income")
+    (tab,) = pl.read([text])
+    q = tab["columns"][0]["row"]
+    assert "profitLossForPeriod" not in q and "profitOrLossAttributableToOwners" not in q
+    assert q["profitBeforeTax"] == pytest.approx(795.70 * CR)
+
+
+# ------------------------------------------------------------------------------------------------ the proof against the stored history
+def _stored_section_from(table, basis, edit=None):
+    ends = sorted(table)
+    rows = {k: [table[e].get(k) for e in ends] for k in proof.KEYS}
+    for (end, key), v in (edit or {}).items():
+        rows[key][ends.index(end)] = v
+    return {"meta": {"statement": basis}, "quarterly": {"pl": {"periodEnds": ends, "rows": rows, "blanked": []}}}
+
+
+def _lt_readings():
+    return [{"link": "lt-sep-2026", "filed": "2026-10-28", "tables": pl.read(_lt())}]
+
+
+def _lt_ours():
+    tabs = _by_basis(pl.read(_lt()))
+    return proof.our_table(pl.quarter_rows(list(tabs.values()))["consolidated"])
+
+
+def test_the_proof_finds_every_line_the_same_when_the_store_holds_the_filings_figures():
+    res = proof.compare("LT", _lt_readings(), _stored_section_from(_lt_ours(), "consolidated"), quarters=3)
+    assert res["counts"]["differs"] == 0 and res["counts"]["compared"] >= 30
+    assert proof.summary([res])["sharePct"] == 100.0
+
+
+def test_the_proof_names_the_cause_of_every_difference():
+    ours = _lt_ours()
+    sep, jun = "2026-09-30", "2026-06-30"
+    edit = {(sep, "eps"): round(ours[sep]["eps"] * 0.9, 2),                 # the same profit over more shares
+            (sep, "revenue"): ours[sep]["revenue"] + 50.0,                  # a figure nothing explains (beyond 0.05%)
+            (jun, "net_profit"): ours[jun]["net_profit"] + 3.0}             # a quarter read from a later filing's comparative column
+    res = proof.compare("LT", _lt_readings(), _stored_section_from(ours, "consolidated", edit), quarters=3)
+    causes = {(ln["periodEnd"], ln["key"]): ln["cause"].split(":")[0] for ln in res["lines"] if ln["status"] == "differs"}
+    assert causes == {(sep, "eps"): "eps_more_shares", (sep, "revenue"): "unexplained", (jun, "net_profit"): "restated"}
+    s = proof.summary([res])
+    assert s["differsByCause"] == {"eps_more_shares": 1, "unexplained": 1, "restated": 1}
+
+
+def test_a_dash_in_the_filing_and_zero_in_the_store_are_the_same():
+    ours = _lt_ours()
+    sep = "2026-09-30"
+    assert ours[sep]["exceptional_items"] is None                            # the Sep quarter prints no exceptional item
+    res = proof.compare("LT", _lt_readings(), _stored_section_from(ours, "consolidated", {(sep, "exceptional_items"): 0.0}), quarters=3)
+    line = [ln for ln in res["lines"] if ln["periodEnd"] == sep and ln["key"] == "exceptional_items"]
+    assert line and line[0]["status"] == "same"
