@@ -88,7 +88,7 @@ export function DataStoryPage() {
             </section>
             <section aria-labelledby="dst-dl-h" className="dst-dl">
               <h2 id="dst-dl-h">Download and reuse</h2>
-              <p className="dst-links"><a className="btn" href={s.csv} download>Download the table (CSV)</a><a href={s.markdown}>Read as Markdown</a><Link to="/research/data">All data stories</Link></p>
+              <p className="dst-links"><a className="btn" href={s.csv} download rel="nofollow">Download the table (CSV)</a><a href={s.markdown}>Read as Markdown</a><Link to="/research/data">All data stories</Link></p>
               <p>Free to quote with a link to this page, citing FinLit Ventures and the date the figures were read.</p>
               <p>Terms used: <Link to="/glossary/debt-to-equity-ratio-d-e">Debt-to-equity ratio (D/E)</Link>, <Link to="/glossary/borrowings-total-debt">Borrowings (total debt)</Link>, <Link to="/glossary/market-capitalisation-market-cap">Market capitalisation</Link>.</p>
             </section>
