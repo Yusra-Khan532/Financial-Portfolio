@@ -109,6 +109,12 @@ sudo install -d -o 1000 -g 1000 /opt/finlit/data/nse /opt/finlit/data/sectors
 ```
 Then upload the NSE folder and switch the job on (`SECTORS_ENABLED=1` in `/opt/finlit/.env.aws`): the exact steps are in `docs/SECTORS.md`, section "What the founder does, one step at a time". The sector job is off by default; the status shows it as `disabledByConfig`, never as overdue. Back up `/opt/finlit/data/nse` like any other data: it is the founder's copy, not rebuilt by anything.
 
+## Putting back reports a prune removed (`restore-lost-reports.sh`, 22 Dec 2026)
+
+From the newest nightly dump taken before the prune, run inside the backup container. `check` writes nothing; `run` (with `CONFIRM=yes`) restores the
+snapshots table into a scratch database, adds the rows of every company with no stored summary now (never replacing a row), checks each against
+its copy (etag and body md5), and drops the scratch database. See the script's header for the exact commands; tested by `test-restore-lost-reports.sh`.
+
 ## Backups on another server (`backup-offsite.sh`, 11 Dec 2026)
 
 The dumps are copies for recovery only, and they were the largest thing on the live disk that the site never reads (7 GB of 33 GB on 11 Dec 2026). Once

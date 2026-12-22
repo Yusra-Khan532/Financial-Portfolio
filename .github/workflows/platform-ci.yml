@@ -136,6 +136,14 @@ jobs:
       - name: Off-server backup checks (backup-offsite.sh)
         if: matrix.shard == 0
         run: bash ../deploy/aws/test-backup-offsite.sh
+      # 22 Dec 2026 (for #899): restore-lost-reports.sh end to end on a throwaway database of this job's Postgres service (pg_dump/pg_restore 16)
+      - name: Restore of pruned reports from a backup (restore-lost-reports.sh)
+        if: matrix.shard == 0
+        env:
+          PGHOST: localhost
+          PGUSER: finlit
+          PGPASSWORD: finlit
+        run: bash ../deploy/aws/test-restore-lost-reports.sh
       - name: Zero-downtime handover decisions (deploy.sh handoff_app)
         if: matrix.shard == 0
         run: bash ../deploy/aws/test-handoff.sh
