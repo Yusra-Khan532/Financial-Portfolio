@@ -1,0 +1,197 @@
+{
+ "doc_id": "B55",
+ "path": "/learn/economy/japan-prices-boj-and-market-reforms",
+ "title": "Japan: prices, the Bank of Japan and market reforms",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · World",
+ "sub": "Whether Japan has left deflation behind, the Bank of Japan's rate, the Tokyo Stock Exchange's reforms and what a yen carry-trade unwind does.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Bank of Japan decision</b>, 18 Dec 2026</span><span>Next release <b>Bank of Japan meeting, 21–22 Jan 2027</b></span><span>Source: BOJ, Tokyo Stock Exchange, BIS</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "World",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "Carry trade": "Borrowing in a low-interest currency, such as the yen, to invest in higher-yielding assets in another currency; it profits while exchange rates stay stable.",
+  "Prime Market": "The Tokyo Stock Exchange's top segment, for the largest and most liquid companies; the Standard and Growth markets sit below it.",
+  "Cost of capital": "The return a company's shareholders and lenders expect; a company earning less than it is said to destroy value.",
+  "Underlying inflation": "Inflation without temporary swings such as energy and food prices; the Bank of Japan watches it against its 2% target."
+ },
+ "questions": [
+  "Why did Japanese stocks rally, and what are the Tokyo Stock Exchange reforms?",
+  "Is Japan finally out of deflation?",
+  "What happens to global markets if the yen carry trade unwinds?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Why did Japanese stocks rally, and what are the Tokyo Stock Exchange reforms?",
+   "a": "Since 31 Mar 2023 the TSE asks listed companies to manage for their cost of capital and stock price; 94% of Prime companies had disclosed plans by Nov 2026.",
+   "src": "From Japan › The Tokyo Stock Exchange's reforms · TSE"
+  },
+  {
+   "q": "Is Japan finally out of deflation?",
+   "a": "Core prices are rising about 2.5% a year and the BOJ sees underlying inflation near its 2% target; it raised its rate to 1.5% on 18 Dec 2026.",
+   "src": "From Japan › Prices and the Bank of Japan · BOJ"
+  },
+  {
+   "q": "What happens to global markets if the yen carry trade unwinds?",
+   "a": "Investors sell the assets they bought and buy back yen; in Aug 2024 such an unwind amplified volatility before markets stabilised quickly.",
+   "src": "From Japan › The yen carry trade · BIS"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The Bank of Japan raised its policy rate to around 1.5% on 18 Dec 2026, with core consumer prices rising around 2.5% a year.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>BOJ policy rate</small><b>~1.5%</b><span>From 21 Dec 2026 · BOJ</span></div><div class=\"kd-tile\"><small>Change</small><b>+0.25</b><span>Vote 7–2, 18 Dec 2026</span></div><div class=\"kd-tile\"><small>Core CPI</small><b>~2.5%</b><span>Recent, on a year · BOJ</span></div><div class=\"kd-tile\"><small>BOJ target</small><b>2%</b><span>Price stability target</span></div><div class=\"kd-tile\"><small>Prime companies disclosed</small><b>94%</b><span>End-Nov 2026 · TSE</span></div><div class=\"kd-tile\"><small>Next BOJ meeting</small><b>21–22 Jan 2027</b><span>BOJ</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 47
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "On 18 Dec 2026 the BOJ raised its rate by a quarter point to around 1.5%; on 15 Dec 2026 the TSE reported 94% of Prime companies had disclosed plans.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>18 Dec 2026</time><span>Bank of Japan: policy rate raised to around 1.5% from around 1.25%, by 7 votes to 2, effective 21 Dec. <a class=\"kd-lk2\" href=\"https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf\" target=\"_blank\" rel=\"noopener\">BOJ</a></span></li><li><time>15 Dec 2026</time><span>TSE: 94% of Prime and 57% of Standard Market companies had disclosed cost-of-capital plans by end-November. <a class=\"kd-lk2\" href=\"https://www.jpx.co.jp/english/equities/follow-up/uorii50000004sse-att/dh3otn0000006l3i.pdf\" target=\"_blank\" rel=\"noopener\">TSE</a></span></li><li><time>28 Apr 2026</time><span>TSE updated its 2023 request, with key points on how companies allocate their resources. <a class=\"kd-lk2\" href=\"https://www.jpx.co.jp/english/equities/follow-up/02.html\" target=\"_blank\" rel=\"noopener\">TSE</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 62
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "Prices and the Bank of Japan",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The BOJ judges underlying inflation to be generally consistent with its 2% target, and it said it will keep raising its rate as the economy allows.",
+   "body_html": "<p>Consumer prices excluding fresh food have been rising at around 2.5% a year recently, pushed by import prices and firms passing on wage increases, the Bank of Japan said on 18 Dec 2026. It judges <span class=\"kd-term\">Underlying inflation</span><button type=\"button\" class=\"kd-i\" data-g=\"Underlying inflation\" aria-label=\"What is Underlying inflation?\">i</button> to be at a level generally consistent with its 2% target, with medium- to long-term inflation expectations at around 2%, and sees a risk that it rises above the target. Two board members voted against the December rise, wanting more time to examine the effects of past increases.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Rate (BOJ, from 21 Dec 2026)</th><th>Level</th></tr></thead><tbody><tr><td>Uncollateralised overnight call rate (policy rate)</td><td>Around 1.5% (before: around 1.25%)</td></tr><tr><td>Rate on the complementary deposit facility</td><td>1.5%</td></tr><tr><td>Basic loan rate</td><td>1.75%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 115
+  },
+  {
+   "no": 4,
+   "key": "tse",
+   "title": "The Tokyo Stock Exchange's reforms",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Since March 2023 the TSE has asked Prime and Standard market companies to manage with their cost of capital and share price in mind, and lists who has disclosed.",
+   "body_html": "<p>The request, published on 31 Mar 2023, asks companies to measure their <span class=\"kd-term\">Cost of capital</span><button type=\"button\" class=\"kd-i\" data-g=\"Cost of capital\" aria-label=\"What is Cost of capital?\">i</button> and returns, set plans to improve them and disclose those plans; since January 2024 the TSE has published a monthly list of companies that have disclosed. It updated the request on 28 Apr 2026, with a particular focus on how companies allocate their resources.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Market (end-Nov 2026)</th><th>Companies</th><th>Disclosed</th><th>Of which updated</th></tr></thead><tbody><tr><td><span class=\"kd-term\">Prime Market</span><button type=\"button\" class=\"kd-i\" data-g=\"Prime Market\" aria-label=\"What is Prime Market?\">i</button></td><td>1,544</td><td>94% (1,456)</td><td>1,270</td></tr><tr><td>Standard Market</td><td></td><td>57% (884)</td><td>549</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://www.jpx.co.jp/english/equities/follow-up/uorii50000004sse-att/dh3otn0000006l3i.pdf\" target=\"_blank\" rel=\"noopener\">Tokyo Stock Exchange</a>, Status of disclosure, 15 Dec 2026; the figures include companies whose status is under consideration.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 100
+  },
+  {
+   "no": 5,
+   "key": "carry",
+   "title": "The yen carry trade",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A yen carry trade borrows cheap yen to buy higher-yielding assets; when it unwinds, those assets are sold and the yen rises, as in August 2024.",
+   "body_html": "<p>A <span class=\"kd-term\">Carry trade</span><button type=\"button\" class=\"kd-i\" data-g=\"Carry trade\" aria-label=\"What is Carry trade?\">i</button> profits from the gap between interest rates while the exchange rate holds. When Japan's rates rise or the yen jumps, investors may close the trades together, selling what they bought and buying yen. In early August 2024 the unwinding of leveraged trades in equity and currency markets amplified the reaction to a weak US macro release; volatility surged and then receded as markets stabilised quickly. The BIS estimated foreign exchange carry trades at a rough middle ballpark of ¥40 trillion ($250 billion) going into the event, and said that figure was, if anything, biased down by gaps in the data.</p><p>Source: <a class=\"kd-lk2\" href=\"https://www.bis.org/publications/bulletin-90-market-turbulence-and-carry-trade-unwind-august-2024\" target=\"_blank\" rel=\"noopener\">BIS</a> Bulletin 90, The market turbulence and carry trade unwind of August 2024, 27 Aug 2024.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 121
+  },
+  {
+   "no": 6,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Watch the BOJ's rate path, core inflation against 2%, the yen, and how many listed companies keep publishing and updating their plans.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>BOJ decisions</td><td>How fast Japan's rates rise; a faster pace can strengthen the yen</td></tr><tr><td>Core CPI against 2%</td><td>Whether inflation is settling at the target</td></tr><tr><td>The yen</td><td>Large, sudden moves can force carry trades to close</td></tr><tr><td>TSE disclosure list</td><td>How many companies act on cost of capital</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 52
+  },
+  {
+   "no": 7,
+   "key": "sec",
+   "title": "What it means for India",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Japan's rates and the yen affect money flowing into emerging markets including India; a sharp carry-trade unwind can hit global shares at once.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Where</th><th>Why it matters</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/us-fed-and-global-markets\">US Fed and global markets</a></td><td>Rate gaps between the US, Japan and India move global money</td></tr><tr><td>Autos and electronics</td><td>Japanese partners and parts suppliers</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 28
+  },
+  {
+   "no": 8,
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "The Bank of Japan meets next on 21–22 Jan 2027, with a new Outlook Report; the TSE updates its disclosure list monthly.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>21–22 Jan 2027</time><span>Bank of Japan monetary policy meeting and Outlook Report <a class=\"kd-lk2\" href=\"https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm\" target=\"_blank\" rel=\"noopener\">BOJ</a></span></li><li><time>Mid-Jan 2027</time><span>TSE disclosure list as of end-December <a class=\"kd-lk2\" href=\"https://www.jpx.co.jp/english/equities/follow-up/02.html\" target=\"_blank\" rel=\"noopener\">TSE</a></span></li><li><time>17–18 Mar 2027</time><span>Bank of Japan meeting <a class=\"kd-lk2\" href=\"https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm\" target=\"_blank\" rel=\"noopener\">BOJ</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 30
+  },
+  {
+   "no": 9,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about Japan's economy and markets.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Why did Japanese stocks rally, and what are the Tokyo Stock Exchange reforms?</summary><div><p>The Tokyo Stock Exchange's reforms ask every company on its Prime and Standard markets, since 31 Mar 2023, to take action to implement management that is conscious of its cost of capital and stock price, and to disclose its plans; the request was updated on 28 Apr 2026. By the end of November 2026, 94% of Prime Market companies (1,456) and 57% of Standard Market companies (884) had disclosed (TSE, 15 Dec 2026). FinLit does not hold Japanese share prices, so it does not measure how much of any rally came from the reforms.</p></div></details><details class=\"kd-dd\"><summary>Is Japan finally out of deflation?</summary><div><p>Japan's consumer prices excluding fresh food have been rising at around 2.5% a year recently, and the Bank of Japan judges underlying inflation to be generally consistent with its 2% target, with wages and prices rising in interaction and medium- to long-term inflation expectations at around 2% (BOJ statement, 18 Dec 2026). On that day the BOJ raised its policy rate to around 1.5% from around 1.25%.</p></div></details><details class=\"kd-dd\"><summary>What happens to global markets if the yen carry trade unwinds?</summary><div><p>A yen carry trade borrows in low-interest yen to buy higher-yielding assets elsewhere; when it unwinds, investors sell those assets and buy back yen. In early August 2024 the unwinding of leveraged equity and currency trades amplified the reaction to weak US data, volatility jumped and the yen rose, and markets then stabilised quickly; the BIS put foreign exchange carry trades at a rough ¥40 trillion ($250 billion) going into the event (BIS Bulletin 90, 27 Aug 2024).</p></div></details><details class=\"kd-dd\"><summary>What is the Bank of Japan's policy rate now?</summary><div><p>The Bank of Japan's policy rate, the uncollateralised overnight call rate, is around 1.5% from 21 Dec 2026, raised from around 1.25% by a 7–2 vote on 18 Dec 2026; the BOJ said it will continue to raise the rate in response to economic activity, prices and financial conditions.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 327
+  },
+  {
+   "no": 10,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Prices and rates are the Bank of Japan's, the reforms the Tokyo Stock Exchange's, and the carry-trade episode the BIS's, each dated.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf\" target=\"_blank\" rel=\"noopener\">Bank of Japan</a>: Change in the Guideline for Money Market Operations, 18 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf\" target=\"_blank\" rel=\"noopener\">Bank of Japan</a>: (Reference) December 2026 MPM, 18 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm\" target=\"_blank\" rel=\"noopener\">Bank of Japan</a>: Monetary Policy Meetings, 2027 schedule, read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.jpx.co.jp/english/equities/follow-up/02.html\" target=\"_blank\" rel=\"noopener\">Tokyo Stock Exchange</a>: Action to Implement Management that is Conscious of Cost of Capital and Stock Price, updated 15 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.jpx.co.jp/english/equities/follow-up/uorii50000004sse-att/dh3otn0000006l3i.pdf\" target=\"_blank\" rel=\"noopener\">Tokyo Stock Exchange</a>: Status of Disclosure as of the end of November 2026, 15 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.bis.org/publications/bulletin-90-market-turbulence-and-carry-trade-unwind-august-2024\" target=\"_blank\" rel=\"noopener\">BIS</a>: Bulletin 90, The market turbulence and carry trade unwind of August 2024, 27 Aug 2024</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 95
+  }
+ ]
+}

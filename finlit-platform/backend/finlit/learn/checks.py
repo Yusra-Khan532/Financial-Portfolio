@@ -108,7 +108,7 @@ OFFICIAL = ("gov.in", "nic.in", "rbi.org.in", "sebi.gov.in", "nseindia.com", "bs
             "gicouncil.in", "acma.in", "nasscom.in", "uscis.gov", "pharmexcil.com", "cdslindia.com", "iexindia.com", "aepcindia.com", "pngrb.gov.in",
             "nhb.org.in", "commerce.gov", "ukmto.org", "stats.gov.cn",
             # the concept docs (data/concepts): the ECB's own pages and the RBI's Retail Direct portal
-            "ecb.europa.eu", "rbiretaildirect.org.in", "dicgc.org.in", "bea.gov", "bls.gov", "census.gov")
+            "ecb.europa.eu", "rbiretaildirect.org.in", "dicgc.org.in", "bea.gov", "bls.gov", "census.gov", "boj.or.jp", "jpx.co.jp", "bis.org")
 # Task #792 (plan A12a, the owner's 18 Dec rule: unlisted companies in the deep documents): the SEBI-registered credit rating agencies, whose
 # published rationales disclose an unlisted company's reported figures. Allowed as the source of an UNLISTED company's figures only (the audit's
 # unlisted check), never for a listed company's numbers or an industry figure.

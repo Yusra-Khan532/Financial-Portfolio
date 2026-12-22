@@ -41,6 +41,11 @@ ASKED = {
             "CTY-US-06": "How can someone in India invest in US stocks, and what are the costs and taxes?"},
     "B54": {"CTY-EU-01": "Is the euro area growing, and which countries are weakest?",
             "CTY-EU-03": "How is Germany's fiscal policy changing, and what does it mean for growth?"},
+    "B55": {"CTY-JP-01": "Why did Japanese stocks rally, and what are the Tokyo Stock Exchange reforms?",
+            "CTY-JP-02": "Is Japan finally out of deflation?",
+            "CTY-JP-03": "What happens to global markets if the yen carry trade unwinds?"},
+    "B56": {"CTY-CN-01": "Is China facing deflation, and why?",
+            "CTY-CN-02": "How deep is China's property crisis, and how exposed are banks and local governments?"},
 }
 KEYS = {"doc_id", "path", "title", "level", "view", "eb", "sub", "meta", "bc", "type", "as_of", "reviewed", "glossary", "questions", "ai_answers",
         "sections"}
@@ -56,6 +61,8 @@ NEXT_RELEASE = {
     "B50": date(2026, 12, 31),   # IMF COFER for Jul-Sep 2026, end-December
     "B53": date(2026, 12, 23),   # BEA third GDP estimate for Jul-Sep 2026; then US jobs 8 Jan 2027, CPI 13 Jan 2027
     "B54": date(2027, 1, 7),     # Eurostat unemployment for November; then inflation 19 Jan 2027, GDP 5 Mar 2027
+    "B55": date(2027, 1, 15),    # the TSE's disclosure list as of end-December (monthly); the BOJ meets 21-22 Jan 2027
+    "B56": date(2027, 1, 12),    # NBS China prices for December, January 2027 (November's came on 10 Dec 2026; refresh with the release)
     "B51": date(2027, 3, 31),    # RBI balance of payments for Oct-Dec 2026, end-March 2027 (the reserves figure is dated; the weekly one is in B14)
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49", "B52"}     # rules and history: no scheduled release; their sources carry the date they were read
@@ -65,7 +72,9 @@ GRACE = timedelta(days=14)
 # answer first and the doc's investing section second.
 # Germany's fiscal question shares "fiscal policy" and "growth" with India's budget and growth docs: its FAQ answer first, the Germany section second.
 FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the costs and taxes?": 2,
-                "How is Germany's fiscal policy changing, and what does it mean for growth?": 2}
+                "How is Germany's fiscal policy changing, and what does it mean for growth?": 2,
+                # "What happens ... if" matches company FAQs that ask "What happened to ...": the FAQ answer second, the carry section third
+                "What happens to global markets if the yen carry trade unwinds?": 3}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],
