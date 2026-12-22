@@ -39,6 +39,8 @@ ASKED = {
     "B53": {"CTY-US-01": "Is the US economy slowing, and which data show it?",
             "CTY-US-05": "What is the US housing market doing (prices, mortgage rates, sales)?",
             "CTY-US-06": "How can someone in India invest in US stocks, and what are the costs and taxes?"},
+    "B54": {"CTY-EU-01": "Is the euro area growing, and which countries are weakest?",
+            "CTY-EU-03": "How is Germany's fiscal policy changing, and what does it mean for growth?"},
 }
 KEYS = {"doc_id", "path", "title", "level", "view", "eb", "sub", "meta", "bc", "type", "as_of", "reviewed", "glossary", "questions", "ai_answers",
         "sections"}
@@ -53,6 +55,7 @@ NEXT_RELEASE = {
     "B48": date(2027, 2, 5),     # the RBI's next household and forecasters' survey rounds, with the MPC decision of 5 Feb 2027
     "B50": date(2026, 12, 31),   # IMF COFER for Jul-Sep 2026, end-December
     "B53": date(2026, 12, 23),   # BEA third GDP estimate for Jul-Sep 2026; then US jobs 8 Jan 2027, CPI 13 Jan 2027
+    "B54": date(2027, 1, 7),     # Eurostat unemployment for November; then inflation 19 Jan 2027, GDP 5 Mar 2027
     "B51": date(2027, 3, 31),    # RBI balance of payments for Oct-Dec 2026, end-March 2027 (the reserves figure is dated; the weekly one is in B14)
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49", "B52"}     # rules and history: no scheduled release; their sources carry the date they were read
@@ -60,7 +63,9 @@ GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ
 # answer first and the doc's investing section second.
-FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the costs and taxes?": 2}
+# Germany's fiscal question shares "fiscal policy" and "growth" with India's budget and growth docs: its FAQ answer first, the Germany section second.
+FEWER_PLACES = {"How can someone in India invest in US stocks, and what are the costs and taxes?": 2,
+                "How is Germany's fiscal policy changing, and what does it mean for growth?": 2}
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
     "B42": {"FOMC 2027": [(1, 27), (3, 17), (4, 28), (6, 9), (7, 28), (9, 15), (10, 27), (11, 17)],

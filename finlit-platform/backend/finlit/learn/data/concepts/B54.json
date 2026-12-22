@@ -1,0 +1,205 @@
+{
+ "doc_id": "B54",
+ "path": "/learn/economy/euro-area-economy-growth-inflation-and-jobs",
+ "title": "The euro area economy: growth, inflation and jobs",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · World",
+ "sub": "Eurostat's latest figures on euro area growth, inflation and unemployment by country, the European Commission's projections, and Germany's budget.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Euro area inflation, November 2026</b>, released 17 Dec 2026</span><span>Next release <b>Unemployment for November, 7 Jan 2027</b></span><span>Source: Eurostat, European Commission</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "World",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "Euro area": "The 21 EU countries that use the euro in 2026, with one monetary policy set by the European Central Bank.",
+  "HICP": "The Harmonised Index of Consumer Prices: the euro area's measure of consumer price inflation, compiled the same way in every member state.",
+  "Quarter-on-quarter growth": "Growth on the quarter before, not annualised; Eurostat reports euro area GDP this way, so 0.4% a quarter is roughly 1.6% at an annual pace.",
+  "Debt brake": "Germany's constitutional limit on the federal government's structural borrowing; its 2025 reform eased the limit for defence spending."
+ },
+ "questions": [
+  "Is the euro area growing, and which countries are weakest?",
+  "How is Germany's fiscal policy changing, and what does it mean for growth?"
+ ],
+ "ai_answers": [
+  {
+   "q": "Is the euro area growing, and which countries are weakest?",
+   "a": "Yes, slowly: GDP +0.4% in Jul–Sep 2026 (+1.3% on a year); France shrank 0.2%, Germany and Italy grew 0.1%, Spain 0.6%.",
+   "src": "From The euro area economy › Growth by country · Eurostat"
+  },
+  {
+   "q": "How is Germany's fiscal policy changing, and what does it mean for growth?",
+   "a": "Deficit rising to 4.1% of GDP in 2026 from 2.9% (Commission forecast), with defence spending; growth 1.3% in 2026, 1.0% in 2027.",
+   "src": "From The euro area economy › Germany's budget · European Commission"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Euro area GDP grew 0.4% in Jul–Sep 2026 on the quarter before; inflation was 3.7% in November and unemployment 6.6% in October.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>GDP growth</small><b>0.4%</b><span>Jul–Sep 2026, on the quarter · Eurostat</span></div><div class=\"kd-tile\"><small>GDP on a year</small><b>1.3%</b><span>Jul–Sep 2026 · Eurostat</span></div><div class=\"kd-tile\"><small>Inflation</small><b>3.7%</b><span>Nov 2026 · Eurostat</span></div><div class=\"kd-tile\"><small>Unemployment</small><b>6.6%</b><span>Oct 2026 · Eurostat</span></div><div class=\"kd-tile\"><small>Commission forecast</small><b>1.2%</b><span>Growth in 2026 and 2027 · Nov 2026</span></div><div class=\"kd-tile\"><small>Next ECB decision</small><b>4 Feb 2027</b><span>ECB</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 49
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "November inflation eased to 3.7% from 4.0% as energy prices rose less; October unemployment edged up to 6.6%.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>17 Dec 2026</time><span>Inflation for November: 3.7%, down from 4.0%; energy 17.9% on a year. <a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat</a></span></li><li><time>7 Dec 2026</time><span>GDP for Jul–Sep 2026: +0.4% on the quarter, +1.3% on a year; employment stable at 176.6 million. <a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat</a></span></li><li><time>2 Dec 2026</time><span>Unemployment for October: 6.6%, up from 6.5% and from 6.3% a year earlier. <a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat</a></span></li><li><time>Nov 2026</time><span>European Commission Autumn 2026 forecast: euro area growth 1.2% in 2026 and 2027. <a class=\"kd-lk2\" href=\"https://economy-finance.ec.europa.eu/document/download/e6bb4d2e-5c46-44e6-a716-6624a57494f3_en\" target=\"_blank\" rel=\"noopener\">European Commission</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 71
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "What it measures",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Eurostat, the EU's statistical office, publishes the euro area's GDP each quarter and its inflation and unemployment each month, country by country.",
+   "body_html": "<p>The <span class=\"kd-term\">Euro area</span><button type=\"button\" class=\"kd-i\" data-g=\"Euro area\" aria-label=\"What is Euro area?\">i</button> reports GDP as <span class=\"kd-term\">Quarter-on-quarter growth</span><button type=\"button\" class=\"kd-i\" data-g=\"Quarter-on-quarter growth\" aria-label=\"What is Quarter-on-quarter growth?\">i</button>, unlike the US annual rate and India's growth on a year earlier, so compare like with like. Inflation is the <span class=\"kd-term\">HICP</span><button type=\"button\" class=\"kd-i\" data-g=\"HICP\" aria-label=\"What is HICP?\">i</button>, which the European Central Bank aims to keep at 2% over the medium term. The European Commission publishes its own projections for every member state; they are its forecasts, quoted as such.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 66
+  },
+  {
+   "no": 4,
+   "key": "brk",
+   "title": "Growth, inflation and jobs by country",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "France shrank 0.2% in Jul–Sep 2026 while Spain grew 0.6%; Italy had the highest inflation of the four largest economies, at 5.6%.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Country</th><th>GDP, on the quarter (Jul–Sep 2026)</th><th>GDP, on a year</th><th>Inflation (Nov 2026)</th><th>Unemployment (Oct 2026)</th></tr></thead><tbody><tr><td>Euro area</td><td>0.4%</td><td>1.3%</td><td>3.7%</td><td>6.6%</td></tr><tr><td>Germany</td><td>0.1%</td><td>1.1%</td><td>2.7%</td><td>4.1%</td></tr><tr><td>France</td><td>−0.2%</td><td>−0.2%</td><td>3.1%</td><td>8.3%</td></tr><tr><td>Italy</td><td>0.1%</td><td>0.9%</td><td>5.6%</td><td>6.5%</td></tr><tr><td>Spain</td><td>0.6%</td><td>2.7%</td><td>4.1%</td><td>10.3%</td></tr><tr><td>Netherlands</td><td>0.6%</td><td>2.1%</td><td></td><td></td></tr></tbody></table></div><p>Sources: <a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat GDP</a>, 7 Dec 2026; <a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat inflation</a>, 17 Dec 2026; <a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat unemployment</a>, 2 Dec 2026. Across the EU, Ireland (+5.9%), Romania (+2.0%) and Malta (+1.6%) grew fastest in Jul–Sep 2026, and Lithuania (−0.8%) and France (−0.2%) shrank.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 87
+  },
+  {
+   "no": 5,
+   "key": "outlook",
+   "title": "The European Commission's projections",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The European Commission projects euro area growth of 1.2% in 2026 and 2027 and 1.3% in 2028, with inflation falling to 2.1% in 2028.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Autumn 2026 forecast</th><th>2026</th><th>2027</th><th>2028</th></tr></thead><tbody><tr><td>Euro area growth</td><td>1.2%</td><td>1.2%</td><td>1.3%</td></tr><tr><td>Euro area inflation</td><td>3.2%</td><td>3.1%</td><td>2.1%</td></tr><tr><td>Euro area unemployment</td><td>6.4%</td><td>6.5%</td><td>6.6%</td></tr><tr><td>Germany growth</td><td>1.3%</td><td>1.0%</td><td>0.7%</td></tr><tr><td>France growth</td><td>0.4%</td><td>0.6%</td><td>1.4%</td></tr><tr><td>Italy growth</td><td>1.0%</td><td>0.7%</td><td>0.8%</td></tr><tr><td>Spain growth</td><td>2.6%</td><td>2.1%</td><td>1.9%</td></tr></tbody></table></div><p>Source: <a class=\"kd-lk2\" href=\"https://economy-finance.ec.europa.eu/document/download/e6bb4d2e-5c46-44e6-a716-6624a57494f3_en\" target=\"_blank\" rel=\"noopener\">European Commission</a>, European Economic Forecast, Autumn 2026 (Institutional Paper 348, November 2026; data to 3 Nov 2026). These are the Commission's projections, not FinLit's.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 70
+  },
+  {
+   "no": 6,
+   "key": "germany",
+   "title": "Germany's budget",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Germany's deficit is projected to rise to 4.1% of GDP in 2026 from 2.9% in 2025, as defence and social spending grow.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Germany (Commission, Autumn 2026)</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th></tr></thead><tbody><tr><td>Budget deficit, % of GDP</td><td>2.9%</td><td>4.1%</td><td>4.4%</td><td>4.5%</td></tr><tr><td>Public debt, % of GDP</td><td>62.8%</td><td></td><td></td><td>68.9%</td></tr><tr><td>Real GDP growth</td><td></td><td>1.3%</td><td>1.0%</td><td>0.7%</td></tr></tbody></table></div><p>The Commission expects fiscal policy to be expansionary in 2026, driven by social benefits and pensions; defence spending grows steadily after the reform of the <span class=\"kd-term\">Debt brake</span><button type=\"button\" class=\"kd-i\" data-g=\"Debt brake\" aria-label=\"What is Debt brake?\">i</button>, while infrastructure investment from the infrastructure and climate fund created in 2025 runs below plan because of implementation delays. From 2027 consolidation, mainly in social security and health, slows the expansion; public spending supports growth in 2026 and 2027.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 98
+  },
+  {
+   "no": 7,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read euro area growth on the quarter, compare inflation with the ECB's 2% aim, and check the largest economies separately: they often diverge.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>GDP on the quarter</td><td>The pace now; multiply by about four for a rough annual pace</td></tr><tr><td>Inflation against 2%</td><td>The pressure on the ECB's rate decisions</td></tr><tr><td>Unemployment by country</td><td>Spain and France run far higher than Germany</td></tr><tr><td>Commission projections</td><td>An official view of the years ahead, revised each spring and autumn</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 56
+  },
+  {
+   "no": 8,
+   "key": "sec",
+   "title": "What it means for India",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The euro area buys Indian textiles, engineering goods, chemicals and IT services, and the ECB's rate affects the euro-rupee rate.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Where</th><th>Why it matters</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/central-bank-meetings-and-neutral-rate\">Central bank meetings</a></td><td>The ECB's next decision is on 4 Feb 2027</td></tr><tr><td>IT services</td><td>European demand for software and outsourcing</td></tr><tr><td>Textiles and chemicals</td><td>Exports to Europe depend on its demand</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 34
+  },
+  {
+   "no": 9,
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "Eurostat's November unemployment comes on 7 Jan 2027, December inflation details on 19 Jan 2027, and the ECB decides on 4 Feb 2027.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>7 Jan 2027</time><span>Unemployment for November <a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat</a></span></li><li><time>19 Jan 2027</time><span>Inflation <a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat</a></span></li><li><time>4 Feb 2027</time><span><a class=\"kd-lk2\" href=\"/learn/economy/central-bank-meetings-and-neutral-rate\">ECB monetary policy decision</a></span></li><li><time>5 Mar 2027</time><span>GDP and employment <a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 26
+  },
+  {
+   "no": 10,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about the euro area economy.",
+   "body_html": "<details class=\"kd-dd\" open><summary>Is the euro area growing, and which countries are weakest?</summary><div><p>The euro area economy grew 0.4% in Jul–Sep 2026 on the quarter before and 1.3% on a year earlier (Eurostat, 7 Dec 2026). Among the large economies France was weakest, shrinking 0.2% on the quarter and 0.2% on a year, while Germany and Italy grew 0.1% on the quarter and Spain 0.6%; Lithuania fell 0.8%. Unemployment was highest in Finland (10.6%) and Spain (10.3%) in October 2026 (Eurostat, 2 Dec 2026).</p></div></details><details class=\"kd-dd\"><summary>What is euro area inflation now?</summary><div><p>Euro area inflation was 3.7% in November 2026, down from 4.0% in October and up from 2.1% a year earlier; energy prices were 17.9% higher on a year, and inflation excluding energy was 2.2% (Eurostat, 17 Dec 2026).</p></div></details><details class=\"kd-dd\"><summary>How is Germany's fiscal policy changing, and what does it mean for growth?</summary><div><p>Germany's budget is expanding: the European Commission's Autumn 2026 forecast puts the general government deficit at 4.1% of GDP in 2026, up from 2.9% in 2025, widening to 4.4% in 2027 and 4.5% in 2028, with defence spending growing after the reform of the national debt brake and infrastructure investment from the 2025 infrastructure and climate fund delayed. The Commission projects German growth of 1.3% in 2026, 1.0% in 2027 and 0.7% in 2028, with public spending supporting growth in 2026 and 2027, and public debt rising from 62.8% to 68.9% of GDP by 2028.</p></div></details><details class=\"kd-dd\"><summary>What does the European Commission forecast for euro area growth?</summary><div><p>The European Commission's Autumn 2026 forecast (data to 3 Nov 2026) projects euro area growth of 1.2% in 2026, 1.2% in 2027 and 1.3% in 2028, inflation of 3.2%, 3.1% and 2.1%, and unemployment of 6.4% to 6.6%. These are the Commission's projections, not FinLit's.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 288
+  },
+  {
+   "no": 11,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Growth, inflation and unemployment are Eurostat's, each dated; the projections and Germany's budget are the European Commission's Autumn 2026 forecast.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-07122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat</a>: GDP and employment, third quarter 2026, 7 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-17122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat</a>: Euro area annual inflation, November 2026, 17 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-02122026-ap\" target=\"_blank\" rel=\"noopener\">Eurostat</a>: Euro area unemployment, October 2026, 2 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://economy-finance.ec.europa.eu/document/download/e6bb4d2e-5c46-44e6-a716-6624a57494f3_en\" target=\"_blank\" rel=\"noopener\">European Commission</a>: European Economic Forecast, Autumn 2026, Institutional Paper 348, November 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 45
+  }
+ ]
+}
