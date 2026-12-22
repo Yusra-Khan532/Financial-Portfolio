@@ -99,6 +99,20 @@ _PAST = {"sold": "sell", "bought": "buy", "grew": "grow", "rose": "rise", "fell"
 _MEASURES = {"pe", "gdp", "cpi", "wpi", "eps", "roe", "roce", "nim", "npa", "casa", "ipo", "fii", "fpi", "dii", "sip", "nav", "aum", "ebitda",
              "pat", "iip", "etf", "gst", "tds", "tcs-tax", "repo", "crr", "slr", "forex", "msci", "nps", "ppf", "elss", "reit", "invit", "f&o",
              "ltcg", "stcg", "xirr", "cagr", "pb", "ev"}
+# Words only a finance question uses (never "share", "interest", "bank", "market", "price", "value", "capital", "rate", "return" or "trade": the
+# probe's general questions use those too, "share a meal", "bank of the river", "the price of a mango"). A question with one of them is a finance
+# question, and its generic words count as its topic.
+_FINANCE = {"equity", "equitie", "stock", "nifty", "sensex", "fund", "mutual", "sip", "etf", "bond", "yield", "dividend", "profit", "revenue",
+            "earn", "sector", "industry", "ipo", "repo", "inflation", "gdp", "rbi", "sebi", "fii", "dii", "fpi", "portfolio", "investor", "invest",
+            "investment", "valuation", "margin", "debt", "loan", "deposit", "credit", "npa", "tax", "gst", "fiscal", "rupee", "currency",
+            "forex", "commodity", "crude", "insurer", "insurance", "premium", "promoter", "shareholding", "result", "quarter", "crore", "lakh",
+            "brokerage", "trading", "demat", "nse", "bse", "listed", "listing", "economy", "economic", "recession", "export", "import", "cagr",
+            "capex", "ebitda", "eps", "pe", "pb", "nav", "aum", "xirr", "reit", "invit", "lme", "steel", "cement", "banking", "lender", "nbfc",
+            "watchlist", "alert", "screener", "prism", "finlit", "dashboard", "smallcap", "midcap", "largecap", "cap", "turnover", "liquidity",
+            "volatility", "derivative", "hedge", "treasury", "coupon", "maturity", "pension", "annuity", "nps", "ppf", "elss",
+            "ltcg", "stcg", "capitalisation", "capitalization", "shareholder", "consolidated", "standalone", "subsidiary", "merger",
+            "acquisition", "buyback", "qip", "fpo", "sme", "mainboard", "subscription", "allotment", "pledge",
+            "guidance", "utilisation", "realisation", "infrastructure", "msme", "fintech"}
 # The off-topic probe (22 Dec 2026, 207 general questions against every Learn line FinLit's own path served): with no named subject, these words
 # matched finance lines by chance ("the world's largest ocean", "the capital of India", "the value of pi", "players in a football team"). Alone they
 # are no evidence that a line is on the question; a line needs one other shared word.
@@ -210,7 +224,12 @@ def _score(question: str, text: str, named: str = "", context: str = "") -> floa
         if not distinct <= around:
             return 0.0
         return 0.8 if re.search(r"\d", text) else 0.6
-    if not subject:       # nothing named to anchor it: chance must not pass (the off-topic probe, 22 Dec 2026)
+    if not subject and _words(question) & _FINANCE:
+        # a finance question that names no company ("how does the repo rate reach banks?"): its rate, market, share and price ARE the topic,
+        # so they count; one shared word alone is still chance (OWN-AI's measure of real answers, 22 Dec 2026: the strict rule below hid ~52)
+        if hits < max(1, -(-len(topic) // 4)) and hits < 2:      # #2270's first rule: below the needed words, one shared word is chance
+            return 0.0
+    elif not subject:     # nothing named and nothing of finance asked: chance must not pass (the off-topic probe, 22 Dec 2026)
         shared = topic & said
         specific = shared - _GENERIC
         # every specific word asked, or two of them ("inflation" for "inflation rate"; never "rain" for "what causes rain")
