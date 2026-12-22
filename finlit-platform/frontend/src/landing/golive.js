@@ -7,6 +7,7 @@
 //   - the pack's own theme button and its "preview" toast are gone (the site's header and theme switch are used); the tour follows the site's theme;
 //   - every listener, observer and element added outside the page is removed when the page unmounts (the returned function).
 // Every value written into the page goes through esc() first.
+import { MEDIA_V } from "./mediaVersion";
 import { AREAS, PLANS, CLIPS, COMBINED } from "./goliveData.js";
 // task #542 (line 32): a tool's or a plan row's New tag follows the site's one rule, 14 days from the day it was added (lib/nav newSince)
 import { newSince } from "../lib/nav";
@@ -30,7 +31,7 @@ export function initGoLive(opts) {
 var listeners=[],observers=[],added=[],ends=[],vmShut=-Infinity,dead=false;   /* dead: set by the cleanup, so a late answer (task #631 H11) draws nothing */   /* vmShut: when the video player last closed (task #553, see vmClose) */
 function on(t,ty,fn,o){t.addEventListener(ty,fn,o);listeners.push([t,ty,fn,o])}
 function track(o){observers.push(o);return o}
-var G='/landing/golive/',TOUR='/landing/finlit-tour-light-720p.mp4';   /* the pack's tour files are the site's existing recordings (byte for byte) */
+var G='/landing/golive/',TOUR='/landing/finlit-tour-light-720p.mp4'+MEDIA_V;   /* the pack's tour files are the site's existing recordings (byte for byte) */
 /* links to the site go through the app's router, so the page does not reload */
 on(document,'click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a||a.target||(a.dataset.notify!=null&&opts.notify)||!(a.closest('.hh')||a.closest('.lp-rec')||a.closest('.fl-vm')))return;e.preventDefault();opts.navigate(a.getAttribute('href'))});
 (function(){
@@ -48,7 +49,7 @@ var EX={a:1,t:0};
 /* parts of the product tour, in seconds; a tool with an entry here has a real recording */
 var REC={'Advanced stock screener':[0,6],'Company report':[6,9.7],'FinLit Prism':[9.8,17.7],'Sector Pulse':[17.8,24],'Sector Rotation':[24,28.9],'Mutual Fund Score':[29,36.7]};
 var CLIP=CLIPS;function recSlug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-function recOf(n){var p=G+'posters/'+recSlug(n)+'.jpg';return REC[n]?{src:TOUR,s:REC[n][0]+.9,e:REC[n][1],p:p}:CLIP[n]?{src:CLIP[n],s:0,e:null,p:p}:null}
+function recOf(n){var p=G+'posters/'+recSlug(n)+'.jpg'+MEDIA_V;return REC[n]?{src:TOUR,s:REC[n][0]+.9,e:REC[n][1],p:p}:CLIP[n]?{src:CLIP[n]+MEDIA_V,s:0,e:null,p:p}:null}
 /* warm the recordings of the area on screen, so a hover starts at once */
 var WARM={};function recWarm(names){names.forEach(function(n){var r=recOf(n);if(!r)return;if(!WARM[r.p]){var im=new Image();im.src=r.p;WARM[r.p]=im}if(r.src!==TOUR&&!WARM[r.src]){var v=document.createElement('video');v.muted=true;v.preload='auto';v.src=r.src;WARM[r.src]=v}})}
 function exSmall(){return innerWidth<760}
@@ -113,7 +114,7 @@ function cqTable(cols){var wd=innerWidth>=1100,gut=CMB&&cols.indexOf(1)===3,tpl=
  function cc(k,i){return ' k'+k+(i===0?' cs':'')+(i===cols.length-1?' ce':'')}
  function each(fn){return cols.map(function(k,i){return k==='gap'?'<span class="lq-gap" aria-hidden="true"></span>':fn(k,cc(k,i))}).join('')}
  var gi=cols.indexOf('gap'),nMain=cols.filter(function(k){return k===0||k>2}).length,nOne=cols.filter(function(k){return k===1||k===2}).length;
- var h='<div class="lq-t"'+(CS.hl!=null?' data-hl="'+CS.hl+'"':'')+' role="table" aria-label="What each plan gives you">'+(gut?'<i class="lq-gut" aria-hidden="true"></i>':'');
+ var h='<div class="lq-t"'+(CS.hl!=null?' data-hl="'+CS.hl+'"':'')+' role="region" aria-label="What each plan gives you">'+(gut?'<i class="lq-gut" aria-hidden="true"></i>':'');
  var bi=cols.indexOf(1);if(CMB&&bi>0){var c1=bi+2,c2=cols.length+(gut?3:2);h+='<div class="lq-r lq-band" aria-hidden="true"'+st+'><span class="lq-band-l">Compare plans<small>'+CQ.n+' tools in '+CQ.G.length+' areas</small></span><span class="lq-band-a" style="grid-column:2/'+c1+'">Standard plans<small>Everything grows with the plan</small></span><span class="lq-band-b" style="grid-column:'+(gut?c1+1:c1)+'/'+c2+'">Plans for one need<small>Pick by what you hold</small></span></div>'}
  var KEY='<span>'+TICK+'In the plan</span><span><b>20 a week</b>With a limit</span><span>'+NO+'Not in the plan</span><span><em class="lq-add">Add-on</em>Buy just that tool</span>';
  h+='<div class="lq-r lq-head"'+st+'>'+(CMB?'<div class="lq-lead lq-lead2"><p class="lq-lt">What each plan gives you</p><p class="lq-ls">'+(LIVE?'Yearly plans, shown per month. Prices before GST.':'Prices are announced when paid plans launch.')+'</p><p class="lq-key lq-key-in">'+KEY+'</p><span class="lq-lc">Tools by area <i aria-hidden="true">↓</i></span></div>':'<div class="lq-lead">'+CQ.n+' tools in '+CQ.G.length+' areas</div>')+each(function(k,c){var p=CQ.P[k];return '<div class="lq-p'+c+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<b><i style="background:'+p[2]+'"></i>'+esc(p[0])+'</b>'+cqPrice(k)+(k===5?'<span class="lq-sub" title="Equity portfolio + mutual funds + ETFs, plus five tools from Gold"><em>'+(LIVE?inr(CQ.P[1][4].y+CQ.P[2][4].y-COMBINED.y)+' less than both':'Both plans in one')+'</em></span>':'')+'<small>'+CQ.cnt[k]+' of '+CQ.n+' tools</small></div>'})+'</div>';
@@ -145,7 +146,7 @@ function cqBundle(){var a=CQ.P[2],b=CQ.P[1],g=CQ.P[3],names=CQ_BUN.extras.map(fu
  var save=a[4].y+b[4].y-CQ_BUN.y,ok='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
  return '<section class="lq-bun" aria-label="Combined plan">'
   +'<div class="lq-bun-a"><p class="lq-bun-k"><span class="lq-bun-tag">Combined plan</span><span class="lq-bun-save">'+(LIVE?inr(save)+' less than buying both':'Both plans in one')+'</span></p>'
-  +'<h3>Equity portfolio <span>+</span> mutual funds + ETFs</h3><p>For investors who hold both shares and funds: both one-area plans in one, plus five extras from Gold.</p></div>'
+  +'<h3 aria-level="2">Equity portfolio <span>+</span> mutual funds + ETFs</h3><p>For investors who hold both shares and funds: both one-area plans in one, plus five extras from Gold.</p></div>'
   +'<div class="lq-bun-in"><p class="lq-bun-l">Everything in both plans</p><p class="lq-bun-pl"><span style="--pc:'+a[2]+'"><i></i>'+esc(a[0])+'</span><span style="--pc:'+b[2]+'"><i></i>'+esc(b[0])+'</span></p>'
   +'<p class="lq-bun-l">Plus, from Gold</p><ul>'+CQ_BUN.extras.map(function(x){return '<li>'+ok+'<span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span></li>'}).join('')+'</ul></div>'
   +'<div class="lq-bun-p">'+(LIVE?'<div class="lq-pr lq-bun-pr"><span class="lq-pm"><strong>'+inr(CQ_BUN.y/12)+'</strong><i>/month</i></span><em class="lq-py"><span class="lq-y1">'+inr(CQ_BUN.y)+' + GST</span> <span class="lq-y2">billed yearly</span></em></div>':'<div class="lq-pr lq-pr-soon lq-bun-pr"><em>Launching soon</em></div>')
@@ -379,12 +380,13 @@ function lit(feat,on){var sec=feat.closest('.hpz');var cb=sec.querySelector('[da
  function wire(sec,map){if(!sec)return;var feats=[].slice.call(sec.querySelectorAll('.hpz-feats .hpz-feat'));
   feats.forEach(function(f,i){var tg=map(i);if(!tg)return;f.tabIndex=0;
    function on(x){f.classList.toggle('lit',x);[].concat(tg()).forEach(function(t){if(t)t.classList.toggle('lit',x)})}
-   /* 29 Nov pack, change 7: a click, tap, Enter or Space pins the highlight; another box moves the pin; the pinned box again unpins it */
-   f._on=on;f.setAttribute('aria-pressed','false');
+   /* 29 Nov pack, change 7: a click, tap, Enter or Space pins the highlight; another box moves the pin; the pinned box again unpins it.
+      Task #671: the pinned box is aria-current (allowed on a list item); aria-pressed is a button's state and not allowed on <li>. */
+   f._on=on;f.setAttribute('aria-current','false');
    f.addEventListener('mouseenter',function(){on(true)});f.addEventListener('mouseleave',function(){if(!f.classList.contains('pin'))on(false)});
    f.addEventListener('focus',function(){on(true)});f.addEventListener('blur',function(){if(!f.classList.contains('pin'))on(false)});
-   function pin(){var p=!f.classList.contains('pin');feats.forEach(function(o){if(o!==f&&o.classList.contains('pin')){o.classList.remove('pin');o.setAttribute('aria-pressed','false');o._on&&o._on(false)}});
-    f.classList.toggle('pin',p);f.setAttribute('aria-pressed',String(p));on(p)}
+   function pin(){var p=!f.classList.contains('pin');feats.forEach(function(o){if(o!==f&&o.classList.contains('pin')){o.classList.remove('pin');o.setAttribute('aria-current','false');o._on&&o._on(false)}});
+    f.classList.toggle('pin',p);f.setAttribute('aria-current',String(p));on(p)}
    f.addEventListener('click',pin);
    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pin()}})})}
  var pz=document.getElementById('prism');
