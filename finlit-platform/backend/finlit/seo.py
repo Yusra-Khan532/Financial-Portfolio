@@ -1392,7 +1392,7 @@ def render_data_story(base: str, story: Any, fig: Dict[str, Any], read_on: date)
     lead += "<h2>Method</h2>" + "".join(f"<p>{_e(x)}</p>" for x in t["method"])
     lead += "<h2>Sources</h2><ol>" + "".join(f'<li><a href="{_e(x["url"])}" rel="noopener" target="_blank">{_e(x["title"])}</a></li>' for x in t["sources"]) + "</ol>"
     lead += ("<h2>Download and reuse</h2>"
-             f'<p><a href="/api/data-stories/{_e(story.slug)}.csv">Download the table as CSV</a> · <a href="/{_e(path)}.md">Read this page as Markdown</a> · '
+             f'<p><a href="/api/data-stories/{_e(story.slug)}.csv" rel="nofollow">Download the table as CSV</a> · <a href="/{_e(path)}.md">Read this page as Markdown</a> · '
              f'<a href="/{DATA_STORIES}">All FinLit data stories</a></p>'
              "<p>Free to quote with a link to this page, citing FinLit Ventures and the date the figures were read.</p>"
              "<p>Terms used: " + ", ".join(f'<a href="/glossary/{tid}">{_e(name)}</a>' for tid, name in DATA_TERMS) + ".</p>"
@@ -1749,7 +1749,7 @@ def ipo_facts(r: Dict[str, Any]) -> Tuple[List[str], str, Tuple[str, ...]]:
         own += "<p>Offer documents: " + ", ".join(f'<a href="{_e(u)}" rel="nofollow noopener">{_e(lbl)}</a>' for lbl, u in docs) + ".</p>"
     sym = r.get("symbol")
     if r.get("companyPage") and sym:
-        u = f"/stocks/{quote(str(sym), safe='')}"
+        u = f"/stocks/{quote(str(sym), safe='&')}"      # M&M: the "&" as the company's own address, the sitemap and the other links write it
         own += f'<p>FinLit\'s company report on it: <a href="{_e(u)}">{_e(r.get("name") or sym)}</a>, from its filings.</p>'
         used.append(u)
     board = "sme-ipo" if str(r.get("board") or "").lower() == "sme" else "mainboard-ipo"
