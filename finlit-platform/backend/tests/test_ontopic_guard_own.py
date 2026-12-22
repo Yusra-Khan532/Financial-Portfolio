@@ -107,3 +107,34 @@ async def test_today_counts_hold_no_question_text():
     assert key.startswith("ask:ontopic:") and fields == {"tested": 2, "hidden": 1} and r.ttl[key] == ladder.KEEP_DAYS * 86400
     await ladder.count_topic(None, {"offTopic": 0.0})                               # no store: nothing, never raises
 
+
+
+class _Gw:
+    """The Learn pieces route: the industry's own doc answers when asked by id (task #866); the open search answers otherwise."""
+    def __init__(self, by_id, open_search):
+        self.by_id, self.open, self.asked = by_id, open_search, []
+
+    async def json(self, path, params):
+        self.asked.append(dict(params))
+        return {"pieces": self.by_id if params.get("id") else self.open}
+
+
+# its heading carries the question's words (so the relevance gate keeps it); its lead does not (so the guard alone would hide it)
+_FERT = [{"text": "Coromandel's revenue rose 21.4% in Jul–Sep 2026 and Chambal's fell 3.1%.", "doc": "Fertilizers & Agrochemicals",
+          "heading": "Fertilizer companies that grew fastest",
+          "cite": "FinLit Learn: Fertilizers & Agrochemicals › Fertilizer companies that grew fastest · 22 Dec 2026",
+          "link": "/learn/sectors/chemicals/fertilizers-agrochemicals#key"}]
+
+
+async def test_the_industry_doc_the_question_names_is_served_and_the_open_search_still_guarded():
+    # train 18 (22 Dec 2026): the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?". The one doc of the
+    # industry the question names is read for that question, like a named company's figures; the open search's lines are still guarded.
+    q = "Which fertilizer companies grew fastest?"
+    gw = _Gw(_FERT, [])
+    got = await ladder.no_model(gw, q, intro=ladder.DATA_INTRO_NO_MODEL)
+    assert gw.asked[0].get("id") == ladder.industry_doc(q) and got["rung"] == "data" and "offTopic" not in got and "onTopic" not in got
+    assert "(FinLit Learn: Fertilizers & Agrochemicals ›" in got["text"]
+    # the same thin line found by the open search (the industry doc had nothing): guarded as before, the honest reply
+    gw = _Gw([], _FERT)
+    got = await ladder.no_model(gw, q, intro=ladder.DATA_INTRO_NO_MODEL)
+    assert len(gw.asked) == 2 and "id" not in gw.asked[1] and got["rung"] == "have" and "offTopic" in got

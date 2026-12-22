@@ -480,16 +480,19 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         jobs.append(("get_company_card", {"symbol": s}, T.run(gw, "get_company_card", {"symbol": s})))
 
     doc = None if named else industry_doc(question)
+    search_args: Dict[str, Any] = {"query": question[:200]}
 
     async def pieces() -> Dict[str, Any]:
         got = None
         if doc:      # task #866: a question naming one industry reads that industry's own doc first (the open search ranked other docs first)
             got = await gw.json("/api/learn/pieces", {"q": question[:200], "id": doc, "limit": PIECES})
+            if (got or {}).get("pieces"):
+                search_args["industry_doc"] = doc       # read for the industry the question names (no_model: not for the on-topic guard)
         if not (got or {}).get("pieces"):
             got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": PIECES})
         return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:PIECES]}}), "error": False}
     if len(question.strip()) >= 2 and hasattr(gw, "json"):
-        jobs.append(("search_documents", {"query": question[:200]}, pieces()))
+        jobs.append(("search_documents", search_args, pieces()))
     if not jobs:
         return []
     tasks = [asyncio.ensure_future(j) for _, _, j in jobs]
@@ -612,7 +615,10 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             gap = unheld(question, lines)
             head = [intro, "", gap, ""] if gap else [intro, ""]
             text = "\n".join(head + lines).strip()
-            learn_only = all(n == "search_documents" for n, _ in used)     # a company's figures are read for a company the question named
+            # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for
+            # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
+            # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")
+            learn_only = all(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used)
             score = topic_score(question, text, " ".join(who)) if learn_only else None
             if score is None or score >= _on_topic_min():
                 return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
