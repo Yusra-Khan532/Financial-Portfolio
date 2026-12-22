@@ -127,8 +127,13 @@ def _copied_rows(every: List[Row], fields: Dict[str, Callable[[Row], Optional[fl
     if not kind:
         return {}
     lines = [k for k in duplicates.LINES[kind] if k in fields]
-    sigs = [duplicates.signature({k: fields[k](r) for k in lines}, kind) for r in every]
-    return {id(every[j]): every[i] for j, i in duplicates.copies(sigs).items()}
+    from .common import CRORE_DIGITS
+    token = CRORE_DIGITS.set(7)   # 22 Dec 2026: judged on the provider's full-rupee figures (one rupee = 1e-7 crore), not two-decimal crore
+    try:
+        sigs = [duplicates.signature({k: fields[k](r) for k in lines}, kind, digits=7) for r in every]
+    finally:
+        CRORE_DIGITS.reset(token)
+    return {id(every[j]): every[i] for j, i in duplicates.copies(sigs, min_equal=duplicates.COPY_MIN_EQUAL_RUPEES).items()}
 
 
 def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optional[float]]], limit: int, kind: Optional[str] = None) -> dict:
@@ -143,6 +148,7 @@ def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optio
         labels = unique_years(labels, [parse_date(r.get("period_end")) for r in ordered])
     table = {
         "unit": "Cr",
+        **({"copiesBy": "rupees"} if kind else {}),   # copies judged at full precision (_copied_rows); the read-time guard leaves them as judged
         "period": period,
         "periods": labels,
         "periodEnds": [str(parse_date(r.get("period_end")) or "") or None for r in ordered],
@@ -157,6 +163,11 @@ def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optio
                 found[i] = (shown.get(id(orig)) or label(orig), str(parse_date(orig.get("period_end")) or "") or None)
         table = duplicates.blank_columns(table, found)
         log.warning("%s %s: %s", period, kind, "; ".join(duplicates.describe(table["blanked"])))
+    if kind:   # 22 Dec 2026: a near copy (one line patched onto an earlier period's figures) is blanked too, within the periods shown
+        table, near = duplicates.guard_table(table, kind)
+        if near:
+            log.warning("%s %s: %s", period, kind, "; ".join(duplicates.describe(near)))
+    # the near-copy guard reads the periods FinEdge sent; the missing year is inserted blank after it
     if period != "quarterly":
         table = with_missing_years(table)   # 22 Dec 2026 (#899): one missing year shown blank in its place ("FY25 not in the data")
     # Drop rows that are entirely empty or zero (FinEdge sends many structural zeros).
