@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   schedule:
     - cron: "17 3 * * 1"   # weekly, catches newly published CVEs in unchanged code
 
@@ -21,7 +22,39 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Draft gate (22 Dec 2026, the coordinator and the owner): a DRAFT pull request runs no CI here; marking it ready for review starts the full run
+  # on the same head. GitHub refuses to merge a draft, so a skipped draft run never lets untested code merge. Pushes to main, and the weekly
+  # runs, always run everything (github.event.pull_request is empty there, so the guard is true). Guarded by tests/test_ci_draft_gate.py.
+  # Scope (CI speed, 22 Dec 2026): on a pull request, the dependency audits and bandit run only when one of their inputs changed
+  # (.github/scripts/pr_scope.py INPUTS: the requirements and package files, anything that installs packages, Python sources, their settings, this
+  # workflow). Skipped there, a check needs no runner; its result is the one main already has, since it reads nothing the pull request changed.
+  # Every push to main and the weekly run run all of them; gitleaks runs on every pull request; a scope that fails makes every check run.
+  scope:
+    if: ${{ github.event_name == 'pull_request' && !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read   # lists the pull request's changed files
+    outputs:
+      deps_python: ${{ steps.scope.outputs.deps_python }}
+      deps_website: ${{ steps.scope.outputs.deps_website }}
+      bandit: ${{ steps.scope.outputs.bandit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Which checks does this pull request need?
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: python3 .github/scripts/pr_scope.py
+
   dependencies:
+    needs: scope
+    if: ${{ !cancelled() && !github.event.pull_request.draft && (github.event_name != 'pull_request' || needs.scope.result != 'success' || needs.scope.outputs.deps_python == 'true') }}
     name: Dependency vulnerabilities (pip-audit)
     runs-on: ubuntu-latest
     steps:
@@ -46,6 +79,8 @@ jobs:
           pip-audit --strict -r finlit-platform/site-api/backend/requirements.txt $flags
 
   website-dependencies:
+    needs: scope
+    if: ${{ !cancelled() && !github.event.pull_request.draft && (github.event_name != 'pull_request' || needs.scope.result != 'success' || needs.scope.outputs.deps_website == 'true') }}
     name: Website dependency vulnerabilities (npm audit)
     runs-on: ubuntu-latest
     steps:
@@ -61,6 +96,8 @@ jobs:
         working-directory: finlit-platform/frontend
 
   code:
+    needs: scope
+    if: ${{ !cancelled() && !github.event.pull_request.draft && (github.event_name != 'pull_request' || needs.scope.result != 'success' || needs.scope.outputs.bandit == 'true') }}
     name: Static analysis (bandit)
     runs-on: ubuntu-latest
     steps:
@@ -75,6 +112,7 @@ jobs:
       - run: bandit -r finlit-platform/backend/finlit -ll
 
   secrets:
+    if: ${{ !github.event.pull_request.draft }}
     name: Leaked secrets (gitleaks)
     runs-on: ubuntu-latest
     steps:

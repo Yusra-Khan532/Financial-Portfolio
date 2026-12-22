@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { usePlanModel } from "../lib/planGate";
 import { Icon } from "../lib/icons";
 import { usePlanLocked } from "./Gate";
@@ -6,6 +6,7 @@ import { reportFaqFor } from "../content/reportFaqPlan";
 import { Link, useLocation } from "react-router";
 import type { PageFaq } from "../content/pageFaqs";
 import { faqForPath } from "../lib/pageFaqs";
+import { useUntilFound } from "../lib/untilFound";
 import { faqPoints } from "../lib/faqPoints";
 import { useFaqGroup } from "../lib/p2FaqGroups";
 import { useCompanyAnswers } from "../lib/companyAnswers";
@@ -84,16 +85,7 @@ export function FaqPlan({ plan }: { plan?: string }) {
 function LinkFold({ open, onOpen, to, title, children }: { open: boolean; onOpen: (open: boolean) => void; to: string; title: ReactNode; children: ReactNode }) {
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
-  // shut, the questions stay findable with the browser's find-in-page, as in a <details>: a match opens the line. Set here because React writes `hidden` as
-  // a plain boolean; a browser that does not know the value simply hides the box
-  useLayoutEffect(() => {
-    const el = box.current!;
-    if (open) { el.removeAttribute("hidden"); return; }
-    el.setAttribute("hidden", "until-found");
-    const found = () => onOpen(true);
-    el.addEventListener("beforematch", found);
-    return () => el.removeEventListener("beforematch", found);
-  }, [open, onOpen]);
+  useUntilFound(box, open, onOpen);   // shut, the questions stay findable with the browser's find-in-page
   return (
     <div className="pfq-fold pfq-card" data-open={open || undefined}>
       <div className="pfq-line">
@@ -136,7 +128,7 @@ export function PageFaqs({ inline = false, fold, faq: own, allLink = false }: { 
   const co = useCompanyAnswers(faq?.id === "company-report" ? /^\/stocks\/([^/]+)\/?$/.exec(pathname)?.[1] : null).data;
   const coItems = co?.questions ?? [];
   const count = (faq?.items.length ?? 0) + (group?.items.length ?? 0) + coItems.length;
-  useEffect(() => { if (faq && hash === "#faq") setTimeout(() => document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" }), 150); }, [faq, hash]);
+  useEffect(() => { if (faq && hash === "#faq") setTimeout(() => document.getElementById("faq")?.scrollIntoView?.({ behavior: "smooth" }), 150); }, [faq, hash]);
   if (!faq) return null;
   // first question open on a wide screen, all closed on a phone
   const wide = typeof matchMedia === "function" && matchMedia("(min-width: 721px)").matches;

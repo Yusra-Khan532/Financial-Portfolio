@@ -1,0 +1,1394 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--gas--trading-gas",
+ "industry": "Gas",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T13:08:25+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Trading - Gas",
+  "column": "basic_industry",
+  "value": "Trading - Gas",
+  "industry": "Gas",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Trading%20-%20Gas answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-oil-gas-consumable-fuels--gas--trading-gas",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "meena",
+    "name": "Meena LPG Industries",
+    "cin": null,
+    "basic_industry": "Trading - Gas",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "A Tamil Nadu partnership firm that sells LPG in cylinders under its own brand, Gas Plus, as a parallel marketer, and provides bottling assistance and operations and maintenance to oil marketing companies; it buys its LPG only from Indian Oil Petronas Private Limited.",
+    "aliases": [
+     "Meena LPG",
+     "Gas Plus"
+    ],
+    "site": null
+   },
+   {
+    "key": "hplng",
+    "name": "HPCL LNG Limited",
+    "cin": null,
+    "basic_industry": "Trading - Gas",
+    "ownership": [
+     "subsidiary_of_listed_group",
+     "government"
+    ],
+    "parent": "Hindustan Petroleum Corporation Ltd (listed; outside this sub-industry), 100%",
+    "what": "Runs a 5 MMTPA LNG import and regasification terminal at Chhara, Gujarat, which began operating in February 2025 and charges a toll for regasifying gas, mainly for its parent HPCL.",
+    "aliases": [
+     "HPLNG",
+     "HPCL LNG"
+    ],
+    "site": null
+   },
+   {
+    "key": "shell",
+    "name": "Shell Energy India Private Limited",
+    "cin": null,
+    "basic_industry": "Trading - Gas",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "Shell group",
+    "what": "Promoter of the LNG import terminal at Hazira, Gujarat, as listed in PPAC's table of India's existing LNG terminals.",
+    "aliases": [
+     "Shell Energy India"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "meena",
+    "measure": "operating_income",
+    "label": "Operating income (standalone, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 249.0,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142892",
+    "page": 3,
+    "quote": "Operating income 226.5 249.0"
+   },
+   {
+    "company": "meena",
+    "measure": "operating_income",
+    "label": "Operating income (standalone), the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 226.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142892",
+    "page": 3,
+    "quote": "Operating income 226.5 249.0"
+   },
+   {
+    "company": "meena",
+    "measure": "pat",
+    "label": "Profit after tax (standalone, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 5.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142892",
+    "page": 3,
+    "quote": "PAT 1.2 5.9"
+   },
+   {
+    "company": "meena",
+    "measure": "pat",
+    "label": "Profit after tax (standalone), the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142892",
+    "page": 3,
+    "quote": "PAT 1.2 5.9"
+   },
+   {
+    "company": "meena",
+    "measure": "operating_margin",
+    "label": "Operating profit margin (OPBDIT/OI)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 8.2,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142892",
+    "page": 3,
+    "quote": "OPBDIT/OI 7.1% 8.2%"
+   },
+   {
+    "company": "meena",
+    "measure": "operating_margin",
+    "label": "Operating profit margin (OPBDIT/OI), the year before",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 7.1,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142892",
+    "page": 3,
+    "quote": "OPBDIT/OI 7.1% 8.2%"
+   },
+   {
+    "company": "meena",
+    "measure": "net_worth",
+    "label": "Net worth",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 17.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142892",
+    "page": 2,
+    "quote": "The firm’s net worth position was modest at Rs. 17.4 crore as on March 31, 2026."
+   },
+   {
+    "company": "meena",
+    "measure": "debt_to_opbdit",
+    "label": "Total debt to OPBDIT",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1.3,
+    "unit": "times",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142892",
+    "page": 3,
+    "quote": "Total debt/OPBDIT (times) 2.1 1.3"
+   },
+   {
+    "company": "hplng",
+    "measure": "capacity",
+    "label": "LNG regasification terminal capacity, Chhara",
+    "period": "Apr 2026",
+    "period_end": "2026-04-29",
+    "value": 5,
+    "unit": "million tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+    "page": null,
+    "quote": "HPLNG operates a 5 MMTPA LNG regasification terminal at Chhara, Gujarat."
+   },
+   {
+    "company": "hplng",
+    "measure": "project_cost",
+    "label": "Terminal project cost, with the cost overrun",
+    "period": "Apr 2026",
+    "period_end": "2026-04-29",
+    "value": 4744,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+    "page": null,
+    "quote": "The project cost (with the cost overrun) is around Rs 4,744 crore, and is funded via 70% debt and the rest via equity."
+   },
+   {
+    "company": "hplng",
+    "measure": "debt",
+    "label": "Outstanding debt",
+    "period": "31 Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 3022,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+    "page": null,
+    "quote": "The financial risk profile factors in outstanding debt of around Rs 3,022 crore, along with preference shares worth nearly Rs 292 crore issued to HPCL as on December 31, 2025."
+   },
+   {
+    "company": "hplng",
+    "measure": "operating_income",
+    "label": "Operating income",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 6.17,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+    "page": null,
+    "quote": "Operating income Rs crore 6.17 NA"
+   },
+   {
+    "company": "hplng",
+    "measure": "pat",
+    "label": "Profit after tax",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": -109.25,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore -109.25 -10.34"
+   },
+   {
+    "company": "hplng",
+    "measure": "capacity_contracted",
+    "label": "Capacity secured with HPCL",
+    "period": "Apr 2026",
+    "period_end": "2026-04-29",
+    "value": 1,
+    "unit": "million tonnes a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+    "page": null,
+    "quote": "So far, capacity of only 1 million metric tonne per annum (mmtpa) has been secured with HPCL."
+   },
+   {
+    "company": "hplng",
+    "measure": "utilisation",
+    "label": "Capacity utilisation, Chhara terminal",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 5.3,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 30,
+    "quote": "Chhara HPCL LNG Limited 5 5.3"
+   },
+   {
+    "company": "shell",
+    "measure": "capacity",
+    "label": "LNG terminal capacity, Hazira",
+    "period": "1 Nov 2026",
+    "period_end": "2026-11-01",
+    "value": 6,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 30,
+    "quote": "Hazira Shell Energy India Pvt. Ltd. 6 43.8"
+   },
+   {
+    "company": "shell",
+    "measure": "utilisation",
+    "label": "Capacity utilisation, Hazira terminal",
+    "period": "Apr-Oct 2026",
+    "period_end": "2026-10-31",
+    "value": 43.8,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 30,
+    "quote": "Hazira Shell Energy India Pvt. Ltd. 6 43.8"
+   },
+   {
+    "company": "meena",
+    "measure": "cash",
+    "label": "Free cash and bank balance",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 6.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=142892",
+    "page": 2,
+    "quote": "free cash and bank balance of around Rs. 6.5 crore as on March 31, 2026"
+   },
+   {
+    "company": "hplng",
+    "measure": "parent_investment",
+    "label": "Parent's budgeted investment in the project",
+    "period": "Apr 2026",
+    "period_end": "2026-04-29",
+    "value": 1460,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/HPCLLNGLimited_April%2029_%202026_RR_391472.html",
+    "page": null,
+    "quote": "Apart from the budgeted investment of Rs 1,460 crore for the project, HPCL has also subscribed to preference shares issued by the company (worth nearly Rs 292 crore)."
+   }
+  ],
+  "totals": [
+   {
+    "measure": "lpg_consumption",
+    "label": "LPG consumption, all India, thousand tonnes",
+    "period": "FY2026",
+    "value": 33172.5,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Total (1+2) 31,328.3 33,172.5 2,871.1 2,517.7 -12.3% 19,089.8 16,212.1 -15.1%"
+   },
+   {
+    "measure": "lpg_consumption_prev",
+    "label": "LPG consumption, all India, thousand tonnes",
+    "period": "FY2025",
+    "value": 31328.3,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Total (1+2) 31,328.3 33,172.5 2,871.1 2,517.7 -12.3% 19,089.8 16,212.1 -15.1%"
+   },
+   {
+    "measure": "lpg_consumption_oct",
+    "label": "LPG consumption, all India, October 2026, thousand tonnes",
+    "period": "Oct 2026",
+    "value": 2517.7,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Total (1+2) 31,328.3 33,172.5 2,871.1 2,517.7 -12.3% 19,089.8 16,212.1 -15.1%"
+   },
+   {
+    "measure": "lpg_consumption_oct_prev",
+    "label": "LPG consumption, all India, October 2025, thousand tonnes",
+    "period": "Oct 2025",
+    "value": 2871.1,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Total (1+2) 31,328.3 33,172.5 2,871.1 2,517.7 -12.3% 19,089.8 16,212.1 -15.1%"
+   },
+   {
+    "measure": "lpg_consumption_ytd",
+    "label": "LPG consumption, all India, Apr-Oct 2026, thousand tonnes",
+    "period": "Apr-Oct 2026",
+    "value": 16212.1,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Total (1+2) 31,328.3 33,172.5 2,871.1 2,517.7 -12.3% 19,089.8 16,212.1 -15.1%"
+   },
+   {
+    "measure": "lpg_consumption_ytd_prev",
+    "label": "LPG consumption, all India, Apr-Oct 2025, thousand tonnes",
+    "period": "Apr-Oct 2025",
+    "value": 19089.8,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Total (1+2) 31,328.3 33,172.5 2,871.1 2,517.7 -12.3% 19,089.8 16,212.1 -15.1%"
+   },
+   {
+    "measure": "lpg_consumption_ytd_growth",
+    "label": "LPG consumption growth, Apr-Oct 2026 on Apr-Oct 2025, %",
+    "period": "Apr-Oct 2026",
+    "value": -15.1,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Total (1+2) 31,328.3 33,172.5 2,871.1 2,517.7 -12.3% 19,089.8 16,212.1 -15.1%"
+   },
+   {
+    "measure": "lpg_psu_sales",
+    "label": "LPG sales by public sector oil companies, thousand tonnes",
+    "period": "FY2026",
+    "value": 32955.7,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Sub-Total (PSU Sales) 31,190.5 32,955.7 2,853.3 2,514.8 -11.9% 18,878.8 16,206.3 -14.2%"
+   },
+   {
+    "measure": "lpg_psu_sales_prev",
+    "label": "LPG sales by public sector oil companies, thousand tonnes",
+    "period": "FY2025",
+    "value": 31190.5,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Sub-Total (PSU Sales) 31,190.5 32,955.7 2,853.3 2,514.8 -11.9% 18,878.8 16,206.3 -14.2%"
+   },
+   {
+    "measure": "lpg_private_imports",
+    "label": "LPG imported directly by private companies, thousand tonnes",
+    "period": "FY2026",
+    "value": 216.8,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "2. Direct Private Imports* 137.8 216.8 17.7 2.9 -83.8% 211.0 5.8 -97.3%"
+   },
+   {
+    "measure": "lpg_private_imports_prev",
+    "label": "LPG imported directly by private companies, thousand tonnes",
+    "period": "FY2025",
+    "value": 137.8,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "2. Direct Private Imports* 137.8 216.8 17.7 2.9 -83.8% 211.0 5.8 -97.3%"
+   },
+   {
+    "measure": "lpg_private_imports_ytd",
+    "label": "LPG imported directly by private companies, Apr-Oct 2026, thousand tonnes",
+    "period": "Apr-Oct 2026",
+    "value": 5.8,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "2. Direct Private Imports* 137.8 216.8 17.7 2.9 -83.8% 211.0 5.8 -97.3%"
+   },
+   {
+    "measure": "lpg_private_imports_ytd_prev",
+    "label": "LPG imported directly by private companies, Apr-Oct 2025, thousand tonnes",
+    "period": "Apr-Oct 2025",
+    "value": 211.0,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "2. Direct Private Imports* 137.8 216.8 17.7 2.9 -83.8% 211.0 5.8 -97.3%"
+   },
+   {
+    "measure": "lpg_private_imports_ytd_growth",
+    "label": "Change in private direct LPG imports, Apr-Oct 2026, %",
+    "period": "Apr-Oct 2026",
+    "value": -97.3,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "2. Direct Private Imports* 137.8 216.8 17.7 2.9 -83.8% 211.0 5.8 -97.3%"
+   },
+   {
+    "measure": "lpg_bulk",
+    "label": "LPG sold in bulk by public sector companies, thousand tonnes",
+    "period": "FY2026",
+    "value": 1149.6,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "LPG-Bulk 783.9 1,149.6 127.3 64.8 -49.1% 616.1 251.7 -59.1%"
+   },
+   {
+    "measure": "lpg_bulk_ytd_growth",
+    "label": "Change in bulk LPG sales, Apr-Oct 2026, %",
+    "period": "Apr-Oct 2026",
+    "value": -59.1,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "LPG-Bulk 783.9 1,149.6 127.3 64.8 -49.1% 616.1 251.7 -59.1%"
+   },
+   {
+    "measure": "lpg_auto",
+    "label": "Auto LPG sold by public sector companies, thousand tonnes",
+    "period": "FY2026",
+    "value": 69.1,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Auto LPG 73.2 69.1 5.5 6.8 23.9% 40.1 53.2 32.8%"
+   },
+   {
+    "measure": "lpg_auto_ytd_growth",
+    "label": "Change in auto LPG sales, Apr-Oct 2026, %",
+    "period": "Apr-Oct 2026",
+    "value": 32.8,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "Auto LPG 73.2 69.1 5.5 6.8 23.9% 40.1 53.2 32.8%"
+   },
+   {
+    "measure": "lpg_domestic",
+    "label": "Packed domestic LPG sold by public sector companies, thousand tonnes",
+    "period": "FY2026",
+    "value": 28747.4,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "LPG-Packed Domestic 27,653.5 28,747.4 2,454.0 2,165.7 -11.8% 16,541.0 14,353.1 -13.2%"
+   },
+   {
+    "measure": "lpg_domestic_ytd_growth",
+    "label": "Change in packed domestic LPG sales, Apr-Oct 2026, %",
+    "period": "Apr-Oct 2026",
+    "value": -13.2,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "LPG-Packed Domestic 27,653.5 28,747.4 2,454.0 2,165.7 -11.8% 16,541.0 14,353.1 -13.2%"
+   },
+   {
+    "measure": "lpg_nondomestic",
+    "label": "Packed non-domestic LPG sold by public sector companies, thousand tonnes",
+    "period": "FY2026",
+    "value": 2989.6,
+    "unit": "thousand tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "LPG-Packed Non-Domestic 2,679.8 2,989.6 266.5 277.5 4.1% 1,681.6 1,548.2 -7.9%"
+   },
+   {
+    "measure": "lpg_nondomestic_ytd_growth",
+    "label": "Change in packed non-domestic LPG sales, Apr-Oct 2026, %",
+    "period": "Apr-Oct 2026",
+    "value": -7.9,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 23,
+    "quote": "LPG-Packed Non-Domestic 2,679.8 2,989.6 266.5 277.5 4.1% 1,681.6 1,548.2 -7.9%"
+   },
+   {
+    "measure": "lpg_production",
+    "label": "LPG production, all India, million tonnes",
+    "period": "FY2026",
+    "value": 13.1,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 16,
+    "quote": "LPG 12.8 31.3 13.1 33.2 1.1 2.9 1.3 2.5 7.4 19.1 9.2 16.2"
+   },
+   {
+    "measure": "lpg_consumption_mmt",
+    "label": "LPG consumption, all India, million tonnes",
+    "period": "FY2026",
+    "value": 33.2,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 16,
+    "quote": "LPG 12.8 31.3 13.1 33.2 1.1 2.9 1.3 2.5 7.4 19.1 9.2 16.2"
+   },
+   {
+    "measure": "lpg_production_ytd",
+    "label": "LPG production, all India, Apr-Oct 2026, million tonnes",
+    "period": "Apr-Oct 2026",
+    "value": 9.2,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 16,
+    "quote": "LPG 12.8 31.3 13.1 33.2 1.1 2.9 1.3 2.5 7.4 19.1 9.2 16.2"
+   },
+   {
+    "measure": "lpg_production_ytd_prev",
+    "label": "LPG production, all India, Apr-Oct 2025, million tonnes",
+    "period": "Apr-Oct 2025",
+    "value": 7.4,
+    "unit": "million tonnes",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 16,
+    "quote": "LPG 12.8 31.3 13.1 33.2 1.1 2.9 1.3 2.5 7.4 19.1 9.2 16.2"
+   },
+   {
+    "measure": "lpg_price",
+    "label": "International LPG price, $ per tonne",
+    "period": "Oct 2026",
+    "value": 710.0,
+    "unit": "US dollars per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 35,
+    "quote": "LPG ($/MT) 605.15 532.47 710.00"
+   },
+   {
+    "measure": "lpg_price_fy26",
+    "label": "International LPG price, $ per tonne",
+    "period": "FY2026",
+    "value": 532.47,
+    "unit": "US dollars per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 35,
+    "quote": "LPG ($/MT) 605.15 532.47 710.00"
+   },
+   {
+    "measure": "lpg_price_fy25",
+    "label": "International LPG price, $ per tonne",
+    "period": "FY2025",
+    "value": 605.15,
+    "unit": "US dollars per tonne",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 35,
+    "quote": "LPG ($/MT) 605.15 532.47 710.00"
+   },
+   {
+    "measure": "rupee",
+    "label": "Exchange rate, rupees per dollar",
+    "period": "Oct 2026",
+    "value": 95.51,
+    "unit": "rupees per US dollar",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 35,
+    "quote": "Exchange (Rs./$) 84.57 88.31 95.51"
+   },
+   {
+    "measure": "rupee_fy26",
+    "label": "Exchange rate, rupees per dollar",
+    "period": "FY2026",
+    "value": 88.31,
+    "unit": "rupees per US dollar",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 35,
+    "quote": "Exchange (Rs./$) 84.57 88.31 95.51"
+   },
+   {
+    "measure": "gst_nondomestic_lpg",
+    "label": "GST on non-domestic LPG, %",
+    "period": "Nov 2026",
+    "value": 18.0,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 35,
+    "quote": "Non Domestic LPG 5.00% 18.00%"
+   },
+   {
+    "measure": "customs_nondomestic_lpg",
+    "label": "Basic customs duty on non-domestic LPG, %",
+    "period": "Nov 2026",
+    "value": 5.0,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 35,
+    "quote": "Non Domestic LPG 5.00% 18.00%"
+   },
+   {
+    "measure": "gst_domestic_lpg",
+    "label": "GST on domestic LPG, %",
+    "period": "Nov 2026",
+    "value": 5.0,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 35,
+    "quote": "Domestic LPG Nil*** 5.00%"
+   },
+   {
+    "measure": "domestic_customers",
+    "label": "Active domestic LPG customers of public sector companies, lakh",
+    "period": "1 Nov 2026",
+    "value": 3263.9,
+    "unit": "lakh",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 26,
+    "quote": "LPG Active Domestic Customers (in Lakh) 987.7 126.6 672.9 682.1 794.5 3263.9"
+   },
+   {
+    "measure": "pmuy",
+    "label": "PMUY beneficiaries, lakh",
+    "period": "1 Nov 2026",
+    "value": 1057.1,
+    "unit": "lakh",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 26,
+    "quote": "PMUY Beneficiaries (in Lakh) 313.3 63.8 340.9 227.0 112.2 1057.1"
+   },
+   {
+    "measure": "distributors",
+    "label": "LPG distributors of public sector companies",
+    "period": "1 Nov 2026",
+    "value": 25636,
+    "unit": "distributors",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 26,
+    "quote": "LPG Distributors (Numbers) 8198 1121 5222 5437 5658 25636"
+   },
+   {
+    "measure": "auto_lpg_stations",
+    "label": "Auto LPG dispensing stations",
+    "period": "1 Nov 2026",
+    "value": 316,
+    "unit": "stations",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 26,
+    "quote": "Auto LPG Dispensing Stations (Numbers) 38 0 27 41 210 316"
+   },
+   {
+    "measure": "bottling_plants",
+    "label": "LPG bottling plants",
+    "period": "1 Nov 2026",
+    "value": 218,
+    "unit": "plants",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 26,
+    "quote": "Bottling Plants* (Numbers) 66 12 34 52 54 218"
+   },
+   {
+    "measure": "bottling_capacity",
+    "label": "LPG bottling capacity of public sector companies, thousand tonnes a year",
+    "period": "1 Nov 2026",
+    "value": 23158,
+    "unit": "thousand tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 22,
+    "quote": "LPG Bottling capacity (TMTPA) (PSUs only)& 11,003 5,430 6,545 180 23,158"
+   },
+   {
+    "measure": "lng_capacity",
+    "label": "LNG import terminal capacity, all India",
+    "period": "1 Nov 2026",
+    "value": 58.5,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 30,
+    "quote": "Total Capacity 58.5"
+   },
+   {
+    "measure": "lng_dahej",
+    "label": "Dahej LNG terminal (Petronet LNG) capacity and utilisation",
+    "period": "1 Nov 2026",
+    "value": 22.5,
+    "unit": "million tonnes a year",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 30,
+    "quote": "Dahej Petronet LNG Ltd (PLL) 22.5 70.1"
+   },
+   {
+    "measure": "gas_import_dependency",
+    "label": "Natural gas import dependency, Apr-Oct 2026, %",
+    "period": "Apr-Oct 2026",
+    "value": 53.5,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 27,
+    "quote": "consumption (%), {c/d*100} 50.1 50.1 52.6 52.8 50.5 53.5"
+   },
+   {
+    "measure": "lng_imports",
+    "label": "LNG imports, Apr-Oct 2026, MMSCM",
+    "period": "Apr-Oct 2026",
+    "value": 22175,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 27,
+    "quote": "(c) LNG import 35,720 34,427 3,239 3,014 20,653 22,175"
+   },
+   {
+    "measure": "gas_consumption_oct",
+    "label": "Natural gas consumption, October 2026, MMSCM",
+    "period": "Oct 2026",
+    "value": 5707,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 2,
+    "quote": "Total natural gas consumption (including internal consumption) stood at 5,707 MMSCM during October 2026 (P), registering a decline of 7.27% compared to the corresponding month of the previous year."
+   },
+   {
+    "measure": "igx_price",
+    "label": "Indian gas exchange spot price (GIXI), October 2026, rupees per MMBtu",
+    "period": "Oct 2026",
+    "value": 2471,
+    "unit": "rupees per MMBtu",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 33,
+    "quote": "October 26 2471 25.9 379 As per IGX website:www.igxindia.com"
+   },
+   {
+    "measure": "igx_volume",
+    "label": "Gas traded on the Indian gas exchange (GIXI basis), October 2026, MMSCM",
+    "period": "Oct 2026",
+    "value": 379,
+    "unit": "MMSCM",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 33,
+    "quote": "October 26 2471 25.9 379 As per IGX website:www.igxindia.com"
+   },
+   {
+    "measure": "brent_oct",
+    "label": "Brent crude price, October 2026, $ per barrel",
+    "period": "Oct 2026",
+    "value": 124.77,
+    "unit": "US dollars per barrel",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 1,
+    "quote": "The average Brent crude oil price stood at USD 124.77/bbl during October 2026, compared to USD 116.77/bbl in September 2026 and USD 64.75/bbl in October 2025."
+   },
+   {
+    "measure": "pol_imports_ytd",
+    "label": "Fall in imports of petroleum products, Apr-Oct 2026, %",
+    "period": "Apr-Oct 2026",
+    "value": 49.3,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 1,
+    "quote": "Imports of POL products registered a de-growth of 41.2% during October 2026 and 49.3% during FY 2026-27, compared to the corresponding periods of the previous year."
+   },
+   {
+    "measure": "auto_lpg_stations_growth",
+    "label": "Change in auto LPG dispensing stations, 1 Nov 2026 on 1 Nov 2025, %",
+    "period": "1 Nov 2026",
+    "value": -21.2,
+    "unit": "per cent",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 24,
+    "quote": "Stations Growth 1.6% 0.4% -0.7% -0.1% -0.4% -1.6% -0.6% -0.9% -8.5% -12.5% -11.0% -5.3% -17.8% -21.2%"
+   },
+   {
+    "measure": "auto_lpg_stations_2014",
+    "label": "Auto LPG dispensing stations, 1 Apr 2014",
+    "period": "1 Apr 2014",
+    "value": 678,
+    "unit": "stations",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 24,
+    "quote": "Auto LPG Dispensing (No.) 678 681 676 675 672 661 657 651 601 526 468 443 364 316"
+   },
+   {
+    "measure": "iocl_distributors",
+    "label": "LPG distributors of Indian Oil",
+    "period": "1 Nov 2026",
+    "value": 12953,
+    "unit": "distributors",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 22,
+    "quote": "LPG Distributors (total) (Nos.) (PSUs only) 12,953 6,287 6,396 25,636"
+   },
+   {
+    "measure": "iocl_customers",
+    "label": "Active domestic LPG consumers of Indian Oil, crore",
+    "period": "1 Nov 2026",
+    "value": 15.4,
+    "unit": "crore",
+    "source_kind": "regulator_table",
+    "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+    "page": 22,
+    "quote": "(Nos. crore) (PSUs only) 15.4 8.5 8.8 32.6"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 1,
+  "companies_100cr_plus": 1,
+  "total_value_cr": 51144,
+  "total_value_text": "51,144",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 38.8,
+  "median_pb": 7.8,
+  "median_roe": 20.0,
+  "median_roce": 18.9,
+  "median_operating_margin": 24.1,
+  "median_sales_cagr": 16.7,
+  "median_profit_cagr": 32.1,
+  "median_return_1y": 101.8,
+  "median_dividend_yield": 0.5,
+  "median_debt_to_equity": 0.5,
+  "median_pe_ttm": 38.4,
+  "with_pe_ttm": 1,
+  "rose_1y": 1,
+  "fell_1y": 0,
+  "with_return_1y": 1,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 1,
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 1,
+   "revenue": [
+    2294.0,
+    1725.4,
+    2594.4,
+    2356.9,
+    2213.3
+   ],
+   "net_profit": [
+    179.6,
+    176.8,
+    410.4,
+    484.4,
+    260.6
+   ],
+   "revenue_text": [
+    "2,294",
+    "1,725",
+    "2,594",
+    "2,357",
+    "2,213"
+   ],
+   "net_profit_text": [
+    "180",
+    "177",
+    "410",
+    "484",
+    "261"
+   ],
+   "revenue_yoy_pct": -3.5,
+   "revenue_qoq_pct": -6.1,
+   "net_profit_yoy_pct": 45.1,
+   "net_profit_qoq_pct": -46.2,
+   "op_margin_pct": [
+    12.7,
+    17.2,
+    24.1,
+    30.3,
+    19.6
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "AEGISLOG",
+   "isin": "INE208C01025",
+   "name": "Aegis Logistics Ltd",
+   "market_cap": 51144.21,
+   "pe": 38.8,
+   "pb": 7.76,
+   "roe": 20.01,
+   "roce": 18.91,
+   "dividend_yield": 0.45,
+   "debt_to_equity": 0.46,
+   "sales_cagr": 16.74,
+   "profit_cagr": 32.09,
+   "operating_margin": 24.06,
+   "return_1y": 101.83,
+   "ret_3m": 4.05,
+   "ret_6m": 46.27,
+   "pct_from_high": 4.64,
+   "sector": "Trading - Gas",
+   "market_cap_text": "51,144",
+   "cls_macro": "Energy",
+   "cls_sector": "Oil, Gas & Consumable Fuels",
+   "nse_sector": "Energy",
+   "cls_industry": "Gas",
+   "nse_industry": "Gas",
+   "basic_industry": "Trading - Gas",
+   "ttm_net_profit": 1332.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.39,
+   "pe_stored_vs_ttm_pct": 1.1,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 100.0
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "AEGISLOG",
+   "name": "Aegis Logistics Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2294.0,
+    1725.4,
+    2594.4,
+    2356.9,
+    2213.3
+   ],
+   "operating_profit": [
+    290.7,
+    297.1,
+    624.2,
+    713.6,
+    434.3
+   ],
+   "net_profit": [
+    179.6,
+    176.8,
+    410.4,
+    484.4,
+    260.6
+   ],
+   "other_income": [
+    96.0,
+    80.7,
+    87.3,
+    106.3,
+    98.4
+   ],
+   "total_income": [
+    2390.0,
+    1806.1,
+    2681.7,
+    2463.2,
+    2311.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": -3.5,
+   "revenue_qoq_pct": -6.1,
+   "net_profit_yoy_pct": 45.1,
+   "op_margin_pct": [
+    12.7,
+    17.2,
+    24.1,
+    30.3,
+    19.6
+   ],
+   "revenue_text": [
+    "2,294",
+    "1,725",
+    "2,594",
+    "2,357",
+    "2,213"
+   ],
+   "net_profit_text": [
+    "180",
+    "177",
+    "410",
+    "484",
+    "261"
+   ],
+   "other_income_text": [
+    "96",
+    "81",
+    "87",
+    "106",
+    "98"
+   ],
+   "total_income_text": [
+    "2,390",
+    "1,806",
+    "2,682",
+    "2,463",
+    "2,312"
+   ],
+   "total_income_yoy_pct": -3.3,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    4631,
+    8627,
+    7046,
+    6764,
+    8333
+   ],
+   "net_profit_yearly": [
+    358,
+    463,
+    569,
+    663,
+    898
+   ],
+   "operating_profit_yearly": [
+    534,
+    672,
+    923,
+    1098,
+    1452
+   ],
+   "op_margin_yearly_pct": [
+    11.5,
+    7.8,
+    13.1,
+    16.2,
+    17.4
+   ],
+   "revenue_cagr_4y_pct": 15.8,
+   "ttm_net_profit": 1332.23,
+   "pe_ttm": 38.39
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "1 listed companies, worth ₹0.49 lakh Cr. Aegis Logistics' profit to shareholders rose 45% in Jul–Sep 2026 on revenue down 3.5%, even as India's LPG use fell. The median stock trades at 36.9× earnings and is up 92% in a year.",
+     "text": "Companies 1 1 with full data Total market value ₹49,052 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 +45.1% 1 companies, on a year earlier Sector Pulse i Losing steam Industry, latest reading Median P/E i 36.9× Companies with a profit Median 1-year move +92.4% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit to shareholders rose 45% while revenue fell 3.5%: Aegis earned more per tonne handled as LPG supply recovered.",
+     "text": "26 Oct Aegis Logistics : revenue ₹2,213 Cr (−3.5%); profit to shareholders ₹261 Cr (+45%), about ₹321 Cr including minority shareholders. 26 Oct Aegis said volumes through its logistics business rose 19% to 2.4 million tonnes in Jul–Sep. Nov India's LPG use fell 12.1% in October; supply has been disrupted since the West Asia crisis began in late February. PPAC"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that import, store and distribute gas, mainly LPG, through port terminals, pipelines and trucks.",
+     "text": "Aegis Logistics runs LPG and liquid-chemical import terminals i at Indian ports, mostly through its listed subsidiary Aegis Vopak Terminals, and distributes LPG to industry, autogas stations and cylinder customers. It is the only company in this group. Confidence Petroleum, which bottles and sells LPG, has no sub-industry in FinLit. Who does what Company What it does Aegis Logistics LPG and liquids terminals, LPG distribution"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Aegis Logistics is the only listed company here, so the table below sets out its figures, with Confidence Petroleum, which FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth LPG and liquids logistics Aegis Logistics ₹0.49 lakh Cr −3.5% ₹261 Cr +45.1% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Aegis Logistics, Jul–Sep 2026 Measure Jul–Sep 2026 Change Notes Reported Revenue ₹2,213 Cr −3.5% LPG prices and trading volumes 26 Oct Profit to shareholders ₹261 Cr +45% FinLit; about ₹321 Cr including minorities 26 Oct Logistics volumes 2.4 million t +19% Through its terminals 26 Oct Aegis Vopak Terminals profit ₹86.6 Cr — Listed subsidiary Oct Confidence Petroleum Revenue +127.4% (FinLit) ₹69 Cr, +237.4% (FinLit) LPG cylinders and autogas; no sub-industry in FinLit FinLit Sources: Aegis Logistics and Aegis Vopak Terminals results, Oct 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "India's LPG use fell 12.1% in October 2026 on tight supply, while Aegis's terminal volumes rose 19% in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you LPG consumption −12.1% Oct 2026 Supply-limited demand LPG consumption −15.9% Apr–Aug 2026 West Asia supply shock Aegis logistics volumes 2.4 million t (+19%) Jul–Sep 2026 Terminal use Aegis revenue ₹2,213 Cr (−3.5%) Jul–Sep 2026 Trading volumes and prices Aegis Vopak profit ₹86.6 Cr Jul–Sep 2026 Storage business Sources: PPAC consumption data; Aegis Logistics; Aegis Vopak Terminals."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Gas logistics companies earn fees per tonne through their terminals and a margin on the LPG they sell; revenue swings with LPG prices. Operating margin was 19.6% against 12.7%.",
+     "text": "Terminal fees. Charged per tonne through import terminals i ; steady. Distribution margin. Earned per tonne of LPG sold to industry and autogas. Prices. Revenue follows global LPG prices; profit follows volumes and margins. Storage. Liquid-chemical tanks are leased to customers."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a gas logistics company",
+     "lead": "Read volumes and profit per tonne first; revenue moves with LPG prices.",
+     "text": "Check What it tells you Terminal volumes Throughput Margin per tonne Pricing power Storage use Tank lease income New terminals Capacity Minority interest Profit left to shareholders Median P/E here is 36.9×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "1 of 1 stocks are above their 50-day average and 1 trade within 10% of their 52-week high; the median stock is 8.5% below its high and moved +10.8% in three months.",
+     "text": "Sector Pulse i Losing steam Industry reading Above 50-day average i 1 of 1 11 Dec 2026 Within 10% of 52-week high 1 of 1 11 Dec 2026 Median from 52-week high −8.5% Latest price Median 3-month move +10.8% Weekly closes Value-weighted 3 months +10.8% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can terminal volumes keep growing while LPG use falls? Aegis's volumes rose 19% in Jul–Sep as India's LPG use fell.",
+     "text": "Supporting Pressuring Aegis volumes +19% LPG use −12.1% in October Supply recovering West Asia risk New terminals Piped gas replacing LPG What would answer it: volumes and profit per tonne in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue fell 3.5% and net profit rose 45.1%. Profit grew at 1 of 1; the median company's sales grew -3.5%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue −3.5% ₹2,213 Cr combined Operating profit +49.4% Margin 19.6% (was 12.7%) Net profit +45.1% ₹261 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Aegis Logistics ₹2,213 Cr −3.5% +49.4% 19.6% ₹261 Cr +45.1% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Aegis Logistics is the largest at ₹49,052 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Aegis Logistics LPG and liquids terminals, LPG distribution 49,052 36.9× 20.0% −3.5% +92.4% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 19.1% (+2.25 pts in a year) and domestic institutions 4.0% (−2.25 pts); promoters hold 58.1%.",
+     "text": "Foreign institutions 19.1% +2.25 pts in a year Domestic institutions 4.0% −2.25 pts in a year Promoters 58.1% 0.00 pts in a year Company Promoter Change Foreign Change Domestic Change Aegis Logistics 58.10% 0.00 pts 19.13% +2.25 pts 4.01% −2.25 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "The petroleum ministry manages LPG supply; PNGRB regulates gas infrastructure.",
+     "text": "Rule What it does Source LPG supply Allocation and pricing of LPG. Ministry of Petroleum Gas infrastructure Pipelines and terminals. PNGRB Data Monthly LPG consumption and imports. PPAC Trade Import rules. Ministry of Commerce"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Supply disruptions, LPG prices and competition would show first.",
+     "text": "Risk The number that would show it early West Asia supply Volumes LPG prices Revenue and margins Competing terminals Fees Piped gas Long-term LPG demand"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 1 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Aegis Logistics do in Jul–Sep 2026? Revenue −3.5% to ₹2,213 Cr; profit to shareholders +45% to ₹261 Cr; volumes +19%. Why did India's LPG use fall? Imports, mostly from the Gulf, were disrupted by the West Asia crisis from February 2026; use fell 12.1% in October (PPAC). Is Aegis Vopak part of Aegis Logistics? Yes, it is Aegis Logistics' listed subsidiary for terminals; FinLit lists it under Oil Storage & Transportation."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "PPAC : LPG consumption Ministry of Petroleum PNGRB Aegis Logistics and Aegis Vopak Terminals, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue −3.5%, profit +45.1%. Source: FinLit. Aegis. Profit to shareholders +45%. Source: Aegis Logistics. Volumes. +19% to 2.4 million tonnes. Source: Aegis Logistics. LPG. Use −12.1% in October. Source: PPAC. Valuation. Median P/E 36.9×; median one-year return +92.4%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue −3.5%, operating profit +49.4%, net profit +45.1% on a year earlier, across 1 companies; operating margin 19.6% against 12.7%.",
+     "text": "Revenue ₹2,213 Cr −3.5% YoY Operating profit ₹434 Cr +49.4% YoY Operating margin 19.6% was 12.7% Net profit ₹261 Cr +45.1% YoY Profit grew at 1 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved −6.1% and operating profit −39.1%. FinLit quarterly results data. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 36.9×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Aegis Logistics 49,052 36.9× 7.39× 20.1× 20.0% 18.9% 0.46 17.4% 16.7% +92.4% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹8,333 Cr of annual revenue. Aegis Logistics sells the most (100%).",
+     "text": "Aegis competes with terminals run by oil marketing companies, port operators and private players; in LPG sales it competes with oil marketers and Confidence Petroleum. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Aegis Logistics 8,333 100.0% 898 10.8% 18.9% 16.7% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit rose 45%: supply recovery, terminal volumes, margins and new capacity drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Supply Gulf imports Recovering Volumes Terminals +19% Margins Per tonne Higher Storage Aegis Vopak Profit ₹86.6 Cr"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Aegis gave no numeric guidance; it reported logistics volumes up 19% to 2.4 million tonnes.",
+     "text": "Company What management said When Aegis Logistics Logistics volumes 2.4 million tonnes in Jul–Sep (+19%); no numeric guidance. Results call, Oct 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 36.9×, median P/B 7.39×, median EV/EBITDA 20.1×. Lowest P/B: Aegis Logistics (7.39×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Aegis Logistics 36.9× 7.39× 20.1× 0.48% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 19.1% (+2.25 pts in a year) and domestic institutions 4.0% (−2.25 pts); promoters hold 58.1%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Aegis Logistics 58.10% 0.00 pts 19.13% +2.25 pts 4.01% −2.25 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Aegis Logistics holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Aegis Logistics 49,052 100.0% ₹8,333 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved +10.8%; over a year +92.4%, against +92.4% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Aegis Logistics +19.7% +10.8% +92.4% −8.5% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Aegis Logistics ₹49,052 Cr LPG and liquids terminals, LPG distribution Jul–Sep 2026: revenue ₹2,213 Cr ( −3.5% ), operating profit ₹434 Cr ( +49.4% ), net profit ₹261 Cr ( +45.1% ). P/E 36.9×, ROE 20.0%, debt/equity 0.46, 1 year +92.4% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "Supply disruptions, LPG prices and competition would show first.",
+     "text": "Risk Most exposed Why West Asia supply Companies here Volumes LPG prices Companies here Revenue and margins Competing terminals Companies here Fees Piped gas Companies here Long-term LPG demand"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Volumes are recovering as LPG supply normalises; margins depend on prices.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Terminals Imports Supply shocks Volumes Distribution Industry, autogas Prices Margin per tonne Storage Chemicals Competition Tank use Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: PPAC's November data in mid-December; Oct–Dec results by 14 Feb 2027.",
+     "text": "Mid-Dec 2026 November fuel consumption · PPAC LPG demand. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Aegis Logistics do in Jul–Sep 2026? Revenue −3.5% to ₹2,213 Cr; profit to shareholders +45% to ₹261 Cr; volumes +19%. Why did India's LPG use fall? Imports, mostly from the Gulf, were disrupted by the West Asia crisis from February 2026; use fell 12.1% in October (PPAC). Is Aegis Vopak part of Aegis Logistics? Yes, it is Aegis Logistics' listed subsidiary for terminals; FinLit lists it under Oil Storage & Transportation."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Import terminal A port facility with storage tanks where ships unload LPG or liquid chemicals for onward delivery."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources PPAC : LPG consumption Ministry of Petroleum PNGRB Aegis Logistics and Aegis Vopak Terminals, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

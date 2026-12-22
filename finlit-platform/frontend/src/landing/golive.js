@@ -7,6 +7,7 @@
 //   - the pack's own theme button and its "preview" toast are gone (the site's header and theme switch are used); the tour follows the site's theme;
 //   - every listener, observer and element added outside the page is removed when the page unmounts (the returned function).
 // Every value written into the page goes through esc() first.
+import { MEDIA_V } from "./mediaVersion";
 import { AREAS, PLANS, CLIPS, COMBINED } from "./goliveData.js";
 // task #542 (line 32): a tool's or a plan row's New tag follows the site's one rule, 14 days from the day it was added (lib/nav newSince)
 import { newSince } from "../lib/nav";
@@ -30,7 +31,7 @@ export function initGoLive(opts) {
 var listeners=[],observers=[],added=[],ends=[],vmShut=-Infinity,dead=false;   /* dead: set by the cleanup, so a late answer (task #631 H11) draws nothing */   /* vmShut: when the video player last closed (task #553, see vmClose) */
 function on(t,ty,fn,o){t.addEventListener(ty,fn,o);listeners.push([t,ty,fn,o])}
 function track(o){observers.push(o);return o}
-var G='/landing/golive/',TOUR='/landing/finlit-tour-light-720p.mp4';   /* the pack's tour files are the site's existing recordings (byte for byte) */
+var G='/landing/golive/',TOUR='/landing/finlit-tour-light-720p.mp4'+MEDIA_V;   /* the pack's tour files are the site's existing recordings (byte for byte) */
 /* links to the site go through the app's router, so the page does not reload */
 on(document,'click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href^="/"]');if(!a||a.target||(a.dataset.notify!=null&&opts.notify)||!(a.closest('.hh')||a.closest('.lp-rec')||a.closest('.fl-vm')))return;e.preventDefault();opts.navigate(a.getAttribute('href'))});
 (function(){
@@ -53,7 +54,7 @@ var EX={a:1,t:0};
 /* parts of the product tour, in seconds; a tool with an entry here has a real recording */
 var REC={'Advanced stock screener':[0,6],'Company report':[6,9.7],'FinLit Prism':[9.8,17.7],'Sector Pulse':[17.8,24],'Sector Rotation':[24,28.9],'Mutual Fund Score':[29,36.7]};
 var CLIP=CLIPS;function recSlug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-function recOf(n){var p=G+'posters/'+recSlug(n)+'.jpg';return REC[n]?{src:TOUR,s:REC[n][0]+.9,e:REC[n][1],p:p}:CLIP[n]?{src:CLIP[n],s:0,e:null,p:p}:null}
+function recOf(n){var p=G+'posters/'+recSlug(n)+'.jpg'+MEDIA_V;return REC[n]?{src:TOUR,s:REC[n][0]+.9,e:REC[n][1],p:p}:CLIP[n]?{src:CLIP[n]+MEDIA_V,s:0,e:null,p:p}:null}
 /* warm the recordings of the area on screen, so a hover starts at once */
 var WARM={};function recWarm(names){names.forEach(function(n){var r=recOf(n);if(!r)return;if(!WARM[r.p]){var im=new Image();im.src=r.p;WARM[r.p]=im}if(r.src!==TOUR&&!WARM[r.src]){var v=document.createElement('video');v.muted=true;v.preload='auto';v.src=r.src;WARM[r.src]=v}})}
 function exSmall(){return innerWidth<760}
