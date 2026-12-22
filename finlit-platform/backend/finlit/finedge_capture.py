@@ -58,11 +58,11 @@ LIMIT_DAY_RE = re.compile(r"\b(daily|per[\s-]day|today|for\s+the\s+day|24[\s-]?h
 LIMIT_WORD_RE = re.compile(r"\b(limit|quota|exhausted|exceeded|reached|used\s+up)\b", re.I)
 LIMIT_STATUSES = (402, 403, 429)
 KEY_QUIET = timedelta(hours=6)
-# Task #899 (20 Dec 2026): FinEdge's plan ended at 18:29 UTC that day. From then on a run that meets the plan-ended refusal (dataplatform.PLAN_ENDED:
+# Task #899: FinEdge's plan ends on 26 Dec 2026 at 23:59 IST (the owner, 21 Dec 2026; first thought to be 20 Dec, corrected by task #923). From then on a run that meets the plan-ended refusal (dataplatform.PLAN_ENDED:
 # 401, 402, 403 or 410 on the market-wide company list, or 401/403 on a request) ends at once and is recorded as a completed run with this note:
 # nothing is captured, nothing is marked failed, and finedge_raw is left as it is. It does not read the whole store for the report (about 1 GB),
 # so the run takes seconds. Retiring the job is the owner's decision (in writing); until then it asks once after each KEY_QUIET and says so.
-PLAN_ENDED_NOTE = "FinEdge's plan ended on 20 Dec 2026; nothing to capture; the stored copy finedge_raw is unchanged"
+PLAN_ENDED_NOTE = "FinEdge refused the key (its plan has ended); nothing to capture; the stored copy finedge_raw is unchanged"
 MAX_SPLIT_DEPTH = 6                         # a refused window is halved at most this many times
 MAX_REFUSALS = 3                            # a chain whose windows are refused this many times in a row stops walking back
 EXPORTS_KEPT = 1                            # 11 Dec 2026 (the owner: clear what is waste): the newest complete, checksummed export per tier is the durable copy; an older one is superseded
@@ -114,7 +114,7 @@ from .jobs.resources import DISK_STOP_WRITES_PCT as DISK_STOP_PCT   # the disk l
 RECHECK_EVERY = timedelta(days=7)
 RECHECK_SHARE = 0.01
 PLAN_EVERY = timedelta(days=7)              # new listings join the plan once a week
-# 13 Dec 2026: FinEdge stops on 20 Dec 2026 23:59 IST. From 18 Dec 00:00 IST a tier still being captured (tier 5, the daily series) is exported as
+# 13 Dec 2026: FinEdge was then expected to stop on 20 Dec 2026 23:59 IST (since 21 Dec: 26 Dec, jobs/registry.py FINEDGE_ENDS). From 18 Dec 00:00 IST a tier still being captured (tier 5, the daily series) is exported as
 # it is, marked partial, so the FinLit Data platform can load what is held; the full export follows when the tier is finished.
 PARTIAL_FROM = datetime(2026, 12, 18, 0, 0, tzinfo=IST)
 PARTIAL_TIERS = (5,)
@@ -1635,7 +1635,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     async with store.pool.acquire() as conn:
         before = await get_meta(conn, META_KEY)
     if before:
-        # FinEdge refused before (the plan ended on 20 Dec 2026): one request for the market-wide list first, before any planning or the report
+        # FinEdge refused before (its plan ends on 26 Dec 2026): one request for the market-wide list first, before any planning or the report
         from .dataplatform import PLAN_ENDED
         stats["calls"] += 1
         try:
@@ -1761,7 +1761,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
 
 
 def plan_ended(summary: Dict[str, Any]) -> Optional[str]:
-    """The run's note when FinEdge refused it (its plan ended on 20 Dec 2026): the job records a completed run with it, else None. Pure: tested."""
+    """The run's note when FinEdge refused it (its plan ends on 26 Dec 2026): the job records a completed run with it, else None. Pure: tested."""
     if summary.get("status") == "plan-ended" or (summary.get("run") or {}).get("key_refused"):
         return f"finedge capture: {summary.get('stop') or PLAN_ENDED_NOTE}"
     return None
