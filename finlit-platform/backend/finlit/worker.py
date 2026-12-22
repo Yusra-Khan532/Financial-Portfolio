@@ -1522,6 +1522,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_ul.add_argument("--family", action="append", help="only this family (amfi, trai, gic, fada, sebi); may be given more than once")
     p_wg = sub.add_parser("refresh-world-gdelt", help="every 15 minutes: GDELT coverage and tone; GDELT's 15-minute GKG files (English and translingual) streamed, each article linked to the Global Desk's entities and drivers, articles, outlets and tone per entity, driver and IST day; the DOC API's 90-day context for two drivers a run (world/coverage.py; docs/WORLD.md Part 5)")
     p_wg.add_argument("--max-minutes", type=float, default=5.0, help="no new file and no DOC API call after this long; files not reached go first next run")
+    p_dc = sub.add_parser("audit-data-checks", help="nightly, read-only (launch pipeline L9, task #675): 20 date-seeded companies against a second source (the exchange's own close, the annual accounts' share count, Upstox's quarterly results when a token is set), splits and bonuses end to end, and last-updated dates on company pages, fund pages and the sitemap; stores the result for Console > Data health (finlit/datachecks.py)")
+    p_dc.add_argument("--max-minutes", type=float, default=6.0, help="no new company after this long; the result is stored with what was checked")
+    p_dc.add_argument("--date", default=None, help="repeat the draw of this day (YYYY-MM-DD); default today (IST)")
     p_ac = sub.add_parser("run-ai-canary", help="daily: the AI router's canary, a small fixed set through each enabled provider, one batched call each; a provider whose score drops is demoted (ai/canary.py; docs/WORLD.md Part 23)")
     p_ac.add_argument("--max-minutes", type=float, default=4.0, help="ask no new provider after this long; the run is recorded with what it has")
     p_od = sub.add_parser("offload-dispatch", help="every 30 minutes: Global Desk offloaded compute; sends each offloaded task to its free runner in the NIGHT window (GitHub workflow_dispatch), expires runs past their deadline, runs the reduced version on the server when a runner did not deliver (world/offload/dispatch.py; docs/WORLD.md Part 24)")
@@ -1914,6 +1917,19 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             await record_run(store, args.cmd, result)
             print(result)
             return 0 if result["status"] == "ok" else 1
+        if args.cmd == "audit-data-checks":
+            from . import datachecks
+            from .mf import record_run
+            from .upstox import UpstoxClient
+            from datetime import date as _date
+            up = UpstoxClient(settings, store.redis)
+            try:
+                res = await datachecks.run(store, up if up.enabled else None, _date.fromisoformat(args.date) if args.date else None, budget_s=args.max_minutes * 60)
+            finally:
+                await up.aclose()
+            await record_run(store, args.cmd, {"status": "ok", "level": res["level"], **{c["key"]: f"{c['bad']}/{c['checked']}" for c in res["checks"]}})
+            print(res["level"], {c["key"]: c["message"] for c in res["checks"]})
+            return 0
         if args.cmd == "run-ai-canary":
             from .ai import canary as ai_canary
             from .mf import record_run
