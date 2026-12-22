@@ -17,12 +17,12 @@ import asyncio
 import zlib
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Awaitable, Callable, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Awaitable, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import asyncpg
 import os
 
-from . import jsonx
+from . import botlane, jsonx
 import redis.asyncio as aioredis
 
 from .snapshot import LENDER_OP, SNAPSHOT_VERSION
@@ -992,7 +992,18 @@ class Store:
 
     async def enqueue(self, symbol: str, statement: str):
         """Adds a company to the on-demand queue. Asked again while it waits, it moves to the front (the worker takes the newest request first:
-        that is the one a visitor is looking at now)."""
+        that is the one a visitor is looking at now).
+
+        #899: inside a crawler's request (botlane.current(), set by crawlers.CrawlerCount) the build goes to the low pre-warm queue instead, the
+        reader flag is never raised (the bulk jobs and the FinEdge capture go on), and each build a bot class queued is counted ("<bot>|build")."""
+        bot = botlane.current()
+        if bot is not None:
+            if await self.enqueue_low(symbol, statement):
+                try:
+                    await botlane.count_build(self.redis, bot)
+                except Exception:   # nosec B110 - a counter never changes the lane or the answer
+                    pass
+            return
         async with self.pool.acquire() as conn:
             try:
                 await conn.execute(
@@ -1021,7 +1032,19 @@ class Store:
 
     async def enqueue_refresh(self, symbol: str, statement: str) -> bool:
         """Queue a background refresh of a stored report (nobody waits on it). Never moves a visitor's row back, never raises the flag that makes the
-        bulk jobs step aside, and skipped when REFRESH_MAX refreshes already wait. Returns whether it was queued."""
+        bulk jobs step aside, and skipped when REFRESH_MAX refreshes already wait. Returns whether it was queued.
+
+        #899: inside a crawler's request (botlane.current()) the refresh goes to the low pre-warm queue, as a crawler's first build does
+        (Store.enqueue): a crawler never takes a place in the refresh lane members' refreshes use, and each build a bot class queued is counted."""
+        bot = botlane.current()
+        if bot is not None:
+            queued = bool(await self.enqueue_low(symbol, statement))
+            if queued:
+                try:
+                    await botlane.count_build(self.redis, bot)
+                except Exception:   # nosec B110 - a counter never changes the lane or the answer
+                    pass
+            return queued
         async with self.pool.acquire() as conn:
             waiting = await conn.fetchval("SELECT count(*) FROM ingest_queue WHERE requested_at <= now() - $1::interval", self.VISITOR_WINDOW)
             if waiting >= self.REFRESH_MAX:
@@ -1139,11 +1162,17 @@ class Store:
                f"OR coalesce((s.body::jsonb -> 'meta' ->> 'version')::int, 0) < {SNAPSHOT_VERSION} "
                f"OR {LENDER_STALE})")
 
-    async def pending_symbols(self, statement: str = "consolidated", older_than_hours: int = 24, limit: Optional[int] = None) -> List[str]:
+    async def pending_symbols(self, statement: str = "consolidated", older_than_hours: int = 24, limit: Optional[int] = None,
+                              keep: Optional[int] = None, first: Optional[Sequence[str]] = None) -> List[str]:
         """The companies to load or refresh, most important first: members of the NIFTY index lists (NIFTY 50 ... NIFTY 500, midcap and
         smallcap lists), then by market cap. `limit` is the size of that whole set (INGEST_LIMIT): only its companies are ever loaded by
         the bulk jobs. Order (21 Dec 2026): the code-driven rebuilds (REBUILD), then the rest oldest first by the later of its build and its last
-        attempt (never built nor attempted first), then rank. Companies outside it are loaded only when someone opens their report."""
+        attempt (never built nor attempted first), then rank. Companies outside it are loaded only when someone opens their report, except (22 Dec
+        2026, for #899, the coordinator: 896 of the top 2,500 had no stored report, 882 of them ranked above the top set of 500) a company up to
+        rank `keep` (prune's kept rank, worker.prune_keep) with no stored report (no summary, or no financials section): after the whole top set,
+        by the same order (never built nor attempted first, then rank). `first` (22 Dec 2026, for #899, the coordinator: 152 of the 483 companies
+        A3's even batches count read null): the companies a live deep report cites (learn/cited.py); one of them with no stored report, not
+        attempted within the refresh window, goes before everything else, by rank, at any rank (prune's guard keeps a deep report's companies)."""
         pinned = [*await self.pinned_symbols(), *await self.viewed_symbols()] if limit is not None else []   # what members use, and what anyone opened lately, outside the top set is refreshed too
         async with self.pool.acquire() as conn:
             rows = await conn.fetch(
@@ -1155,7 +1184,9 @@ class Store:
                 "ORDER BY x.started_at DESC LIMIT 1) la ON true "   # the last attempt (ingest_runs_symbol_idx)
                 # task #789 (21 Dec 2026, the coordinator's option b): a lender's report built before #1845 is rebuilt even outside the top set (about
                 # 406 of the 571 Finance companies are outside the top 2,500), once each, after the whole top set (ordered first below)
-                f"WHERE (r.rn <= $3 OR r.symbol = ANY($4::text[]) OR (s.symbol IS NOT NULL AND {self.LENDER_STALE})) AND (s.symbol IS NULL OR s.generated_at < now() - make_interval(hours => $2) "
+                f"WHERE (r.rn <= $3 OR r.symbol = ANY($4::text[]) OR (s.symbol IS NOT NULL AND {self.LENDER_STALE}) "
+                "OR ((r.rn <= $5 OR r.symbol = ANY($6::text[])) AND (s.symbol IS NULL OR f.held IS NULL))) "   # 22 Dec 2026: unbuilt up to prune's kept rank, or cited by a live deep report
+                "AND (s.symbol IS NULL OR s.generated_at < now() - make_interval(hours => $2) "
                 "OR (jsonb_array_length(coalesce(s.body::jsonb -> 'dataQuality' -> 'missing', '[]'::jsonb)) > 0 AND s.generated_at < now() - interval '3 hours') "   # a part the provider failed to send: ask again
                 "OR f.held IS NULL "   # 21 Dec 2026 (Bikaji, Dodla, EIFFL answered "busy"): a summary but no financials section is built again, whatever its age
                 f"OR {self.REBUILD}) "
@@ -1166,11 +1197,14 @@ class Store:
                 # first by the later of its build and its last attempt, a company never built nor attempted first of all ('-infinity'); then rank. So
                 # the night's budget no longer re-reads the top-ranked companies while a low-ranked lender waits for days, and a company that keeps
                 # failing (about 20% of the top set has no page) waits its turn instead of going first every night.
-                f"ORDER BY (r.rn <= $3 OR r.symbol = ANY($4::text[])) DESC, (s.symbol IS NOT NULL AND {self.REBUILD} AND (la.started_at IS NULL OR la.started_at <= s.generated_at)) DESC, "
+                # 22 Dec 2026 (for #899): an unbuilt company a live deep report cites, not attempted within the refresh window, first of all, by rank
+                "ORDER BY CASE WHEN r.symbol = ANY($6::text[]) AND (s.symbol IS NULL OR f.held IS NULL) "
+                "AND (la.started_at IS NULL OR la.started_at < now() - make_interval(hours => $2)) THEN r.rn END NULLS LAST, "
+                f"(r.rn <= $3 OR r.symbol = ANY($4::text[])) DESC, (s.symbol IS NOT NULL AND {self.REBUILD} AND (la.started_at IS NULL OR la.started_at <= s.generated_at)) DESC, "
                 # a summary without a financials section, not yet attempted since that summary was built, goes with the never-built ones ('-infinity')
                 "coalesce(CASE WHEN s.symbol IS NOT NULL AND f.held IS NULL AND (la.started_at IS NULL OR la.started_at <= s.generated_at) THEN NULL "
                 "ELSE greatest(s.generated_at, la.started_at) END, '-infinity'::timestamptz), r.rn",
-                statement, older_than_hours, limit or 100000, pinned)
+                statement, older_than_hours, limit or 100000, pinned, keep or 0, list(first or ()))
         return [r["symbol"] for r in rows]
 
     async def lender_rebuilds_pending(self, statement: str = "consolidated", limit: Optional[int] = None) -> Dict[str, int]:
@@ -1303,6 +1337,8 @@ class Store:
     # counted by reason in the run's status (kept_by_guard).
     PRUNE_KEEP_MCAP_CR = float(os.getenv("PRUNE_KEEP_MCAP_CR", "1000"))
     PRUNE_KEEP_RESULTS_DAYS = 30
+    PRUNE_COPY_ENDPOINT = "financials:pl:annual"   # the capture's statement answer a dropped company must have (prune_guard, "no-copy")
+    PRUNE_DROPS_SHOWN = 200                         # the dropped companies named in the run result (the count is always whole)
 
     async def prune_guard(self, conn: Any, symbols: List[str], timeout: Optional[float] = None, keep_mcap_cr: Optional[float] = None) -> Dict[str, str]:
         """For #899: of `symbols` (the companies prune would drop), the ones it keeps, with the first reason that holds: "mcap", "results" or
@@ -1336,6 +1372,17 @@ class Store:
                         kept.setdefault(sym, "report")
             except Exception:
                 log.exception("prune guard: the deep reports' companies could not be read; the other reasons still hold")
+        rest = [s for s in symbols if s not in kept]
+        if rest:
+            # 22 Dec 2026 (for #899, the owner's rule "no delete without a verified copy", the coordinator after the 21 Dec prune): a company's stored
+            # report goes only when FinLit holds its statements elsewhere, the FinEdge capture's stored answer (finedge_plan state 'ok' for its
+            # annual P&L, either basis), from which it can be rebuilt with no FinEdge call (dataplatform "frozen"). Without one it stays.
+            held = {r["symbol"] for r in await conn.fetch(
+                "SELECT DISTINCT symbol FROM finedge_plan WHERE tier = ANY($2::smallint[]) AND endpoint = $3 AND state = 'ok' AND symbol = ANY($1::text[])",
+                rest, list(range(0, 10)), self.PRUNE_COPY_ENDPOINT, timeout=timeout)}
+            for sym in rest:
+                if sym not in held:
+                    kept.setdefault(sym, "no-copy")
         return kept
 
     async def prune(self, keep_top: int, keep_viewed_days: int = 21, price_days: int = 0, feed_days: int = 400,
@@ -1403,6 +1450,11 @@ class Store:
                             out["snapshots"] += int((await conn.execute("DELETE FROM snapshots WHERE symbol = ANY($1::text[])", chunk, timeout=T)).split()[-1])
                             await conn.execute("DELETE FROM price_daily WHERE symbol = ANY($1::text[])", chunk, timeout=T)
                         gone += chunk
+                        why = (f"outside the kept rank {keep_top}, not opened in {keep_viewed_days} days, under the kept size, no recent results, in no "
+                               "deep report; its statements are held in the FinEdge capture")
+                        for sym in chunk:
+                            if len(out.setdefault("dropped", [])) < self.PRUNE_DROPS_SHOWN:
+                                out["dropped"].append({"symbol": sym, "reason": why})
                 finally:
                     done.extend(gone)   # what went before a failure stays gone, and its cached copies are cleared below
                     if len(gone) < len(drop):
@@ -1414,6 +1466,7 @@ class Store:
                 recent = list({*recent, *pinned})
                 await step("companies", companies, [])
             out["companies"] = len(done)
+            out["droppedCount"] = len(done)
 
             async def batched(table: str, where: str, *args: Any) -> int:
                 """Rows of `table` matching `where`, deleted PRUNE_ROWS at a time (each its own statement and commit) until none is left or time is up."""
