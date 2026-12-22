@@ -17,8 +17,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-REPORT, EXTRA = "report", "extra"
+REPORT, EXTRA, NAMED = "report", "extra", "named"
 MAP = Path(__file__).resolve().parent / "data" / "gap_groups.json"
+# 22 Dec 2026 (the coordinator: refills are C2's): companies a deep-report session named as having no stored report, by NSE symbol or BSE code,
+# whatever their rank or doc group (data/gap_named.json, with each one's report). They go first while they have no stored summary.
+NAMED_FILE = Path(__file__).resolve().parent / "data" / "gap_named.json"
 SOURCE = ("learn/gapset.py build_map(): each family-A sub-industry doc (key 'industry|basic industry') and industry doc (key 'industry') with its "
           "own kind: 'report' (a Full report), 'extra' (an A3-extra doc) or null (neither); a redirected sub-industry page takes its industry doc's kind")
 
@@ -54,6 +57,12 @@ def build_map() -> Dict[str, Any]:
         else:
             ind[g["value"]] = k
     return {"source": SOURCE, "sub": dict(sorted(sub.items())), "industry": dict(sorted(ind.items()))}
+
+
+@lru_cache(maxsize=1)
+def named() -> List[str]:
+    """The named companies, in the file's order (by report)."""
+    return list(json.loads(NAMED_FILE.read_text(encoding="utf-8"))["symbols"])
 
 
 @lru_cache(maxsize=1)

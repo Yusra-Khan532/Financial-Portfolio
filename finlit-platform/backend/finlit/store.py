@@ -1270,8 +1270,9 @@ class Store:
     LEARN_GAP_RETRY_H = 72
 
     async def learn_gap_symbols(self, statement: str = "consolidated", limit: Optional[int] = None, cap: Optional[int] = None) -> List[Tuple[str, str]]:
-        """[(symbol, kind)] of the Learn gap set, in load order: kind "report" (its own doc has a Full report) before "extra" (its own doc is an
-        A3-extra doc), each by rank; only companies outside the top `limit` with no stored summary; at most `cap` (LEARN_GAP_LIMIT)."""
+        """[(symbol, kind)] of the Learn gap set, in load order: kind "named" (a deep report named it, gapset.named(); any rank) first, then
+        "report" (its own doc has a Full report) before "extra" (its own doc is an A3-extra doc), each by rank, those only outside the top `limit`;
+        every one with no stored summary and not refused within LEARN_GAP_RETRY_H; at most `cap` (LEARN_GAP_LIMIT)."""
         cap = self.LEARN_GAP_LIMIT if cap is None else cap
         if cap <= 0:
             return []
@@ -1287,8 +1288,19 @@ class Store:
                 "WHERE r.rn > $2 AND s.symbol IS NULL "
                 "AND NOT coalesce(la.status IN ('failed', 'rejected') AND la.started_at > now() - make_interval(hours => $3), false) "
                 "ORDER BY r.rn", statement, limit or 0, self.LEARN_GAP_RETRY_H)
-        picked = [(r["symbol"], gapset.kind_of(dict(r))) for r in rows]
-        return ([(s, k) for s, k in picked if k == gapset.REPORT] + [(s, k) for s, k in picked if k == gapset.EXTRA])[:cap]
+            # the named companies (gapset.named(): refills a deep report asked for), at any rank, while they have no stored summary
+            named = await conn.fetch(
+                "SELECT n.symbol FROM unnest($2::text[]) WITH ORDINALITY AS n(symbol, i) "
+                "LEFT JOIN snapshots s ON s.symbol = n.symbol AND s.statement = $1 AND s.section = 'summary' "
+                "LEFT JOIN LATERAL (SELECT status, started_at FROM ingest_runs x WHERE x.symbol = n.symbol AND x.statement = $1 "
+                "ORDER BY x.started_at DESC LIMIT 1) la ON true "
+                "WHERE s.symbol IS NULL "
+                "AND NOT coalesce(la.status IN ('failed', 'rejected') AND la.started_at > now() - make_interval(hours => $3), false) "
+                "ORDER BY n.i", statement, gapset.named(), self.LEARN_GAP_RETRY_H)
+        first = [(r["symbol"], gapset.NAMED) for r in named]
+        seen = {s for s, _ in first}
+        picked = [(r["symbol"], gapset.kind_of(dict(r))) for r in rows if r["symbol"] not in seen]
+        return (first + [(s, k) for s, k in picked if k == gapset.REPORT] + [(s, k) for s, k in picked if k == gapset.EXTRA])[:cap]
 
     async def prune_guard(self, conn: Any, symbols: List[str], timeout: Optional[float] = None, keep_mcap_cr: Optional[float] = None) -> Dict[str, str]:
         """For #899: of `symbols` (the companies prune would drop), the ones it keeps, with the first reason that holds: "mcap", "results" or

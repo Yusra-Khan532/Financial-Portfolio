@@ -804,8 +804,9 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     gap = [s for s, _ in gap_rows]
     if gap:
         pending = gap[:LEARN_GAP_PER_RUN] + pending + gap[LEARN_GAP_PER_RUN:]
-        log.info("ingest-all: Learn gap set: %d companies with no stored report (%d of Full-report groups, %d of A3-extra groups); the first %d go "
-                 "first this run", len(gap), sum(1 for _, k in gap_rows if k == "report"), sum(1 for _, k in gap_rows if k == "extra"),
+        log.info("ingest-all: Learn gap set: %d companies with no stored report (%d named by a deep report, %d of Full-report groups, %d of A3-extra "
+                 "groups); the first %d go first this run", len(gap), sum(1 for _, k in gap_rows if k == "named"),
+                 sum(1 for _, k in gap_rows if k == "report"), sum(1 for _, k in gap_rows if k == "extra"),
                  min(len(gap), LEARN_GAP_PER_RUN))
     gap_set = set(gap)
     gap_out: Dict[str, List[str]] = {"ok": [], "notHeld": [], "failed": []}

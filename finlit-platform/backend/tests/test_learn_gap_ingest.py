@@ -86,7 +86,8 @@ def test_each_result_goes_to_its_list_for_the_gap_notes():
     assert worker.learn_gap_outcome({"symbol": "ATLASCYCLE", "status": "failed"}) == "failed"   # an NSE symbol that failed: asked again later
 
 
-async def test_the_gap_set_is_the_unstored_members_outside_the_top_set_report_groups_first_and_capped(store):  # noqa: F811
+async def test_the_gap_set_is_the_unstored_members_outside_the_top_set_report_groups_first_and_capped(store, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(gapset, "named", lambda: [])       # the doc-group order alone (the named companies: their own test below)
     in_report, in_jute = _cls_in(_report_group()), _cls_in(_jute_group())
     async with store.pool.acquire() as conn:
         await _clean(conn)
@@ -168,3 +169,32 @@ async def test_ingest_all_gives_the_gap_set_the_first_places_and_the_rest_after_
     order.clear()
     out = await worker.ingest_all(_Client(), _Store(["TOP1"], gap), limit=None)       # no top-set limit (a one-off load): no gap set
     assert order == ["TOP1"] and "learnGap" not in out
+
+
+def test_the_named_list_holds_every_company_a3_odd_2_named_and_icicipruli():
+    names = gapset.named()
+    assert len(names) == len(set(names)) == 31
+    for s in ("CHEVIOT", "GLOSTERLTD", "526179", "532806", "544291", "539673", "544932", "ICICIPRULI"):   # first, last and the coordinator's
+        assert s in names
+    assert all(s == s.upper().strip() for s in names)
+
+
+async def test_named_companies_go_first_at_any_rank_while_unstored(store, monkeypatch):  # noqa: F811
+    in_report = _cls_in(_report_group())
+    gapset.named.cache_clear()
+    monkeypatch.setattr(gapset, "named", lambda: ["ZZLG_NAMEDTOP", "99999X", "ZZLG_NAMEDHELD", "ZZLG_NAMEDREF"])
+    async with store.pool.acquire() as conn:
+        await _clean(conn)
+        await _company(conn, "ZZLG_NAMEDTOP", 9.9e9, in_report)                  # rank 1, inside the top set: named, so in the set all the same
+        await _company(conn, "ZZLG_REP", 9.7e9, in_report)                       # an ordinary Full-report member: after the named ones
+        await _company(conn, "ZZLG_NAMEDHELD", 9.6e9, in_report, stored=True)   # named but stored: not in the set
+        await _company(conn, "ZZLG_NAMEDREF", 9.5e9, in_report)                  # named, refused an hour ago: waits LEARN_GAP_RETRY_H
+        await conn.execute("INSERT INTO ingest_runs (symbol, statement, status, started_at) VALUES ('ZZLG_NAMEDREF', 'consolidated', 'failed', now() - interval '1 hour')")
+    try:
+        got = [(s, k) for s, k in await store.learn_gap_symbols("consolidated", limit=1) if s.startswith(("ZZLG", "99999"))]
+        # "99999X" is in no table at all (a BSE code the companies list does not hold): still asked, and the run lists it as not held
+        assert got == [("ZZLG_NAMEDTOP", "named"), ("99999X", "named"), ("ZZLG_REP", "report")]
+        assert await store.learn_gap_symbols("consolidated", limit=1, cap=1) == [("ZZLG_NAMEDTOP", "named")]
+    finally:
+        async with store.pool.acquire() as conn:
+            await _clean(conn)
