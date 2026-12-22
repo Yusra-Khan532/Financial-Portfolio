@@ -40,7 +40,12 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function tag(p){return '<em class="lp-pl lp-tp-'+(TP[p]||'f')+'">'+esc(p)+'</em>'}
 /* task #553 (06-tool-videos): every one of the 44 tools has a video now (a clip, or its part of the product tour), so the badge always reads Video;
    the (i) fallback for a tool without a recording is gone */
-function iBtn(n){return '<span class="lp-i has lp-vb" role="button" tabindex="0" data-rec="'+esc(n)+'" aria-label="Watch '+esc(n)+' in a short video" title="Watch a short video">'+PLAY+'<span class="lp-vb-t">Video</span></span>'}
+/* task #671: a control inside a button cannot be reached reliably by a screen reader, so the badge in the row is what a mouse or a finger uses, and the
+   button right after the row (vBtn, not drawn) is the same action for a keyboard, a screen reader or an AI agent; its focus shows on the badge */
+function iBtn(n){return '<span class="lp-i has lp-vb" aria-hidden="true" data-rec="'+esc(n)+'" title="Watch a short video">'+PLAY+'<span class="lp-vb-t">Video</span></span>'}
+function vBtn(n){return '<button type="button" class="lp-vk" data-rec="'+esc(n)+'">Watch '+esc(n)+' in a short video</button>'}
+function vKey(i){return i.classList.contains('lp-vb')?i.closest('button').nextElementSibling:i}
+function vBadge(i){return i.classList.contains('lp-vk')?i.previousElementSibling.querySelector('.lp-vb'):i}
 function cqRow(n){for(var i=0;i<CQ.G.length;i++)for(var k=0;k<CQ.G[i].rows.length;k++)if(CQ.G[i].rows[k].n===n)return CQ.G[i].rows[k];return null}
 function tags(t){if(t[2]==='Free')return tag('Free');var r=cqRow(t[1]),one=[];if(r){if(r.v[1]&&r.v[1]!=='N'&&t[2]!=='MF + ETF')one.push('MF + ETF');if(r.v[2]&&r.v[2]!=='N')one.push('Equity Portfolio')}return tag(t[2])+(one.length?'<small class="lp-also">or '+one.join(' or ')+'</small>':'')}
 var CROWN=namedIcon('crown','lp-crown flic-inline',16,'FinLit\u2019s own model');
@@ -59,7 +64,7 @@ function tileH(x){var hl=x[0].charAt(0)==='*',n=hl?x[0].slice(1):x[0];return '<l
 function exDetail(t){var free=t[2]==='Free';return '<header><h3>'+esc(t[1])+(t[8]?CROWN:'')+'</h3>'+tag(t[2])+'</header><p class="lp-ex-l">'+esc(t[3])+'</p>'+(t[9]?'<ul class="lp-tls">'+t[9].map(tileH).join('')+'</ul>':'<ul>'+t[4].map(function(p){var hl=p.charAt(0)==='*';if(hl)p=p.slice(1);var c=p.indexOf(': ');return '<li>'+CHK+'<span>'+(hl&&c>0?'<b>'+esc(p.slice(0,c))+'</b>'+esc(p.slice(c+1)):esc(p))+'</span></li>'}).join('')+'</ul>')+(t[5]?'<p class="lp-ex-s">'+esc(t[5])+'</p>':'')+'<a class="lp-ex-go" href="'+(free?t[6]:'/plans')+'">'+(free?'Open '+esc(t[1]):'See what '+esc(t[2])+' includes')+' →</a>'}
 function ex(){var h=document.getElementById('lp-ex');if(!h)return;var sm=exSmall(),b=B[EX.a],t=b.tools[EX.t];h.classList.toggle('lp-ex-sm',sm);
  h.querySelector('.lp-ex-a').innerHTML=B.map(function(x,i){return '<button type="button" role="tab" data-area="'+i+'" aria-selected="'+(i===EX.a)+'"><span><b>'+esc(x.name)+'</b>'+''+'</span><i>'+x.tools.length+'</i></button>'}).join('');
- h.querySelector('.lp-ex-t').innerHTML='<p class="lp-ex-k"><span>'+(sm?esc(b.line):esc(b.name)+' · '+b.tools.length+' tools')+'</span>'+'<span class="lp-ex-st">'+'<span>'+CROWN+'FinLit\u2019s own model</span></span>'+'</p>'+(sm?'':'<p class="lp-ex-line">'+esc(b.line)+'</p>')+b.tools.map(function(x,i){var on=i===EX.t&&(!sm||EX.open);return '<button type="button" data-tool="'+i+'" aria-pressed="'+on+'"'+(sm?' aria-expanded="'+on+'"':'')+'>'+'<span>'+esc(x[1])+(newSince(x[7])?' <u class="lp-new">New</u>':'')+(x[8]?CROWN:'')+'</span>'+iBtn(x[1])+'</button>'+(sm&&on?'<div class="lp-ex-di">'+exDetail(x)+'</div>':'')}).join('');
+ h.querySelector('.lp-ex-t').innerHTML='<p class="lp-ex-k"><span>'+(sm?esc(b.line):esc(b.name)+' · '+b.tools.length+' tools')+'</span>'+'<span class="lp-ex-st">'+'<span>'+CROWN+'FinLit\u2019s own model</span></span>'+'</p>'+(sm?'':'<p class="lp-ex-line">'+esc(b.line)+'</p>')+b.tools.map(function(x,i){var on=i===EX.t&&(!sm||EX.open);return '<button type="button" data-tool="'+i+'" aria-pressed="'+on+'"'+(sm?' aria-expanded="'+on+'"':'')+'>'+'<span>'+esc(x[1])+(newSince(x[7])?' <u class="lp-new">New</u>':'')+(x[8]?CROWN:'')+'</span>'+iBtn(x[1])+'</button>'+vBtn(x[1])+(sm&&on?'<div class="lp-ex-di">'+exDetail(x)+'</div>':'')}).join('');
  h.querySelector('.lp-ex-d').innerHTML=sm?'':exDetail(t);if(window.recWarmOK)recWarm(b.tools.map(function(x){return x[1]}))}
 ex();
 /* plans: areas down the side, plans across the top; an area opens into its tools, a tool into its parts; add-ons are the last group */
@@ -113,7 +118,7 @@ function cqTable(cols){var wd=innerWidth>=1100,gut=CMB&&cols.indexOf(1)===3,tpl=
  function cc(k,i){return ' k'+k+(i===0?' cs':'')+(i===cols.length-1?' ce':'')}
  function each(fn){return cols.map(function(k,i){return k==='gap'?'<span class="lq-gap" aria-hidden="true"></span>':fn(k,cc(k,i))}).join('')}
  var gi=cols.indexOf('gap'),nMain=cols.filter(function(k){return k===0||k>2}).length,nOne=cols.filter(function(k){return k===1||k===2}).length;
- var h='<div class="lq-t"'+(CS.hl!=null?' data-hl="'+CS.hl+'"':'')+' role="table" aria-label="What each plan gives you">'+(gut?'<i class="lq-gut" aria-hidden="true"></i>':'');
+ var h='<div class="lq-t"'+(CS.hl!=null?' data-hl="'+CS.hl+'"':'')+' role="region" aria-label="What each plan gives you">'+(gut?'<i class="lq-gut" aria-hidden="true"></i>':'');
  var bi=cols.indexOf(1);if(CMB&&bi>0){var c1=bi+2,c2=cols.length+(gut?3:2);h+='<div class="lq-r lq-band" aria-hidden="true"'+st+'><span class="lq-band-l">Compare plans<small>'+CQ.n+' tools in '+CQ.G.length+' areas</small></span><span class="lq-band-a" style="grid-column:2/'+c1+'">Standard plans<small>Everything grows with the plan</small></span><span class="lq-band-b" style="grid-column:'+(gut?c1+1:c1)+'/'+c2+'">Plans for one need<small>Pick by what you hold</small></span></div>'}
  var KEY='<span>'+TICK+'In the plan</span><span><b>20 a week</b>With a limit</span><span>'+NO+'Not in the plan</span><span><em class="lq-add">Add-on</em>Buy just that tool</span>';
  h+='<div class="lq-r lq-head"'+st+'>'+(CMB?'<div class="lq-lead lq-lead2"><p class="lq-lt">What each plan gives you</p><p class="lq-ls">'+(LIVE?'Yearly plans, shown per month. Prices before GST.':'Prices are announced when paid plans launch.')+'</p><p class="lq-key lq-key-in">'+KEY+'</p><span class="lq-lc">Tools by area <i aria-hidden="true">↓</i></span></div>':'<div class="lq-lead">'+CQ.n+' tools in '+CQ.G.length+' areas</div>')+each(function(k,c){var p=CQ.P[k];return '<div class="lq-p'+c+'">'+(CS.hl===k?'<em class="lq-fit">Fits you</em>':'')+'<b><i style="background:'+p[2]+'"></i>'+esc(p[0])+'</b>'+cqPrice(k)+(k===5?'<span class="lq-sub" title="Equity portfolio + mutual funds + ETFs, plus five tools from Gold"><em>'+(LIVE?inr(CQ.P[1][4].y+CQ.P[2][4].y-COMBINED.y)+' less than both':'Both plans in one')+'</em></span>':'')+'<small>'+CQ.cnt[k]+' of '+CQ.n+' tools</small></div>'})+'</div>';
@@ -145,7 +150,7 @@ function cqBundle(){var a=CQ.P[2],b=CQ.P[1],g=CQ.P[3],names=CQ_BUN.extras.map(fu
  var save=a[4].y+b[4].y-CQ_BUN.y,ok='<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
  return '<section class="lq-bun" aria-label="Combined plan">'
   +'<div class="lq-bun-a"><p class="lq-bun-k"><span class="lq-bun-tag">Combined plan</span><span class="lq-bun-save">'+(LIVE?inr(save)+' less than buying both':'Both plans in one')+'</span></p>'
-  +'<h3>Equity portfolio <span>+</span> mutual funds + ETFs</h3><p>For investors who hold both shares and funds: both one-area plans in one, plus five extras from Gold.</p></div>'
+  +'<h3 aria-level="2">Equity portfolio <span>+</span> mutual funds + ETFs</h3><p>For investors who hold both shares and funds: both one-area plans in one, plus five extras from Gold.</p></div>'
   +'<div class="lq-bun-in"><p class="lq-bun-l">Everything in both plans</p><p class="lq-bun-pl"><span style="--pc:'+a[2]+'"><i></i>'+esc(a[0])+'</span><span style="--pc:'+b[2]+'"><i></i>'+esc(b[0])+'</span></p>'
   +'<p class="lq-bun-l">Plus, from Gold</p><ul>'+CQ_BUN.extras.map(function(x){return '<li>'+ok+'<span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></span></li>'}).join('')+'</ul></div>'
   +'<div class="lq-bun-p">'+(LIVE?'<div class="lq-pr lq-bun-pr"><span class="lq-pm"><strong>'+inr(CQ_BUN.y/12)+'</strong><i>/month</i></span><em class="lq-py"><span class="lq-y1">'+inr(CQ_BUN.y)+' + GST</span> <span class="lq-y2">billed yearly</span></em></div>':'<div class="lq-pr lq-pr-soon lq-bun-pr"><em>Launching soon</em></div>')
@@ -296,7 +301,7 @@ var pop=document.createElement('div');pop.className='lp-pop';pop.hidden=true;pop
 function popShow(i){var n=i.dataset.rec,t=tool(n),r=recOf(n);if(!t||!r||popFor===i)return;popFor=i;var bx=pop.querySelector('.lp-pop-v');
  player(bx,r,n);
  pop.querySelector('b').textContent=n;pop.querySelector('span').textContent='Click Video for a bigger view';pop.hidden=false;
- var a=i.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,x=a.right+12,y=a.top+a.height/2-h/2;if(x+w>innerWidth-8)x=a.left-w-12;if(x<8)x=8;y=Math.max(8,Math.min(innerHeight-h-8,y));pop.style.left=x+'px';pop.style.top=y+'px'}
+ var a=vBadge(i).getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,x=a.right+12,y=a.top+a.height/2-h/2;if(x+w>innerWidth-8)x=a.left-w-12;if(x<8)x=8;y=Math.max(8,Math.min(innerHeight-h-8,y));pop.style.left=x+'px';pop.style.top=y+'px'}
 function popHide(){clearTimeout(popT);popFor=null;if(!pop.hidden){pop.hidden=true;pop.querySelector('.lp-pop-v').innerHTML=''}}
 var canHover=window.matchMedia&&matchMedia('(hover:hover)').matches;
 if(canHover){on(document,'mouseover',function(e){var i=e.target.closest&&e.target.closest('[data-rec]');if(i){clearTimeout(popT);popT=setTimeout(function(){popShow(i)},120)}else if(popFor)popHide()});
@@ -328,7 +333,7 @@ function vmOpen(n,from){var t=tool(n),r=recOf(n);if(!t||!r)return;vmClose(true);
 function vmClose(quiet){if(!vm)return;if(vmV)vmV.pause();if(vm.parentNode)vm.parentNode.removeChild(vm);vm=null;vmV=null;document.documentElement.removeAttribute('data-fl-player');vmShut=Date.now();
  var f=vmFrom;vmFrom=null;if(quiet)return;
  /* the explorer may have redrawn its list while the player was open: then the same tool's badge takes the focus */
- if(f&&!f.isConnected)f=[].filter.call(document.querySelectorAll('#lp-ex [data-rec]'),function(b){return b.dataset.rec===vmName})[0];
+ if(f&&!f.isConnected)f=[].filter.call(document.querySelectorAll('#lp-ex .lp-vk'),function(b){return b.dataset.rec===vmName})[0];
  if(f&&f.focus)f.focus()}
 var dlg=document.createElement('div');dlg.className='lp-rec';dlg.hidden=true;dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label','Recording from the live site');
 dlg.innerHTML='<div class="lp-rec-b"><header><div><p class="lp-rec-k">On the live site</p><h3>Short video</h3><p class="lp-rec-l"></p></div><button type="button" class="lp-rec-x" aria-label="Close">×</button></header><div class="lp-rec-v"></div><button type="button" class="lp-rec-fs" hidden>See it full screen</button><footer><a class="btn hh-go" href="'+START.to+'">'+START.label+' →</a><span></span></footer></div>';
@@ -339,7 +344,9 @@ function openTour(){popHide();last=document.activeElement;dlg.querySelector('h3'
  dlg.querySelector('footer span').textContent='Screen recording from the live site.';var a=dlg.querySelector('footer a');a.href=START.to;a.textContent=START.label+' →';fsBtn();dlg.hidden=false;document.documentElement.classList.add('lp-rec-on');dlg.querySelector('.lp-rec-x').focus()}
 function fsBtn(){var f=dlg.querySelector('.lp-rec-fs');if(f)f.hidden=!(rv&&(rv.requestFullscreen||rv.webkitEnterFullscreen))}
 function close(){if(dlg.hidden)return;dlg.hidden=true;if(rv)rv.pause();dlg.querySelector('.lp-rec-v').innerHTML='';document.documentElement.classList.remove('lp-rec-on');if(last&&last.focus)last.focus()}
-on(document,'click',function(e){if(e.target.closest&&e.target.closest('[data-tour]')){e.preventDefault();openTour();return}if(e.target.closest&&e.target.closest('.lp-rec-fs')&&rv){try{var q=rv.requestFullscreen?rv.requestFullscreen():rv.webkitEnterFullscreen();if(q&&q.catch)q.catch(function(){})}catch(err){}return}var i=e.target.closest&&e.target.closest('[data-rec]');if(i){e.preventDefault();e.stopPropagation();vmOpen(i.dataset.rec,i);return}   /* stopped here, so the row is not picked or opened too */if(!dlg.hidden&&(e.target===dlg||e.target.closest('.lp-rec-x'))){e.stopPropagation();close()}},true);
+on(document,'click',function(e){if(e.target.closest&&e.target.closest('[data-tour]')){e.preventDefault();openTour();return}if(e.target.closest&&e.target.closest('.lp-rec-fs')&&rv){try{var q=rv.requestFullscreen?rv.requestFullscreen():rv.webkitEnterFullscreen();if(q&&q.catch)q.catch(function(){})}catch(err){}return}var i=e.target.closest&&e.target.closest('[data-rec]');if(i){e.preventDefault();e.stopPropagation();vmOpen(i.dataset.rec,vKey(i));return}   /* stopped here, so the row is not picked or opened too */if(!dlg.hidden&&(e.target===dlg||e.target.closest('.lp-rec-x'))){e.stopPropagation();close()}},true);
+/* task #671: pressing the badge does not focus its row, which would pick the tool */
+on(document,'mousedown',function(e){if(e.target.closest&&e.target.closest('.lp-vb'))e.preventDefault()},true);
 on(document,'keydown',function(e){if(e.key==='Escape'){if(vm){e.preventDefault();vmClose()}close();popHide()}var i=e.target.closest&&e.target.closest('[data-rec]');if(i&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();vmOpen(i.dataset.rec,i)}},true);
 ends.push(function(){vmClose(true)});
 })();
@@ -379,12 +386,13 @@ function lit(feat,on){var sec=feat.closest('.hpz');var cb=sec.querySelector('[da
  function wire(sec,map){if(!sec)return;var feats=[].slice.call(sec.querySelectorAll('.hpz-feats .hpz-feat'));
   feats.forEach(function(f,i){var tg=map(i);if(!tg)return;f.tabIndex=0;
    function on(x){f.classList.toggle('lit',x);[].concat(tg()).forEach(function(t){if(t)t.classList.toggle('lit',x)})}
-   /* 29 Nov pack, change 7: a click, tap, Enter or Space pins the highlight; another box moves the pin; the pinned box again unpins it */
-   f._on=on;f.setAttribute('aria-pressed','false');
+   /* 29 Nov pack, change 7: a click, tap, Enter or Space pins the highlight; another box moves the pin; the pinned box again unpins it.
+      Task #671: the pinned box is aria-current (allowed on a list item); aria-pressed is a button's state and not allowed on <li>. */
+   f._on=on;f.setAttribute('aria-current','false');
    f.addEventListener('mouseenter',function(){on(true)});f.addEventListener('mouseleave',function(){if(!f.classList.contains('pin'))on(false)});
    f.addEventListener('focus',function(){on(true)});f.addEventListener('blur',function(){if(!f.classList.contains('pin'))on(false)});
-   function pin(){var p=!f.classList.contains('pin');feats.forEach(function(o){if(o!==f&&o.classList.contains('pin')){o.classList.remove('pin');o.setAttribute('aria-pressed','false');o._on&&o._on(false)}});
-    f.classList.toggle('pin',p);f.setAttribute('aria-pressed',String(p));on(p)}
+   function pin(){var p=!f.classList.contains('pin');feats.forEach(function(o){if(o!==f&&o.classList.contains('pin')){o.classList.remove('pin');o.setAttribute('aria-current','false');o._on&&o._on(false)}});
+    f.classList.toggle('pin',p);f.setAttribute('aria-current',String(p));on(p)}
    f.addEventListener('click',pin);
    f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pin()}})})}
  var pz=document.getElementById('prism');

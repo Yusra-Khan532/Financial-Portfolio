@@ -6,7 +6,7 @@
 // landing's own copy), 63 (Copy the link). The look at 1440, 1280, 1100 and 390 px, light and dark, is checked in the browser (PR).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { act, cleanup, render } from "@testing-library/react";
+import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
 // the site's one price switch, turned per test (lib/config's own value is checked from the file itself)
@@ -298,7 +298,7 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
     const row = rows().find((r) => r.textContent!.startsWith("Sharpe ratio calculator"))!;
     const before = rows().map((r) => r.getAttribute("aria-pressed"));
     const badge = row.querySelector<HTMLElement>("[data-rec]")!;
-    badge.focus();
+    expect(fireEvent.mouseDown(badge)).toBe(false);   // task #671: pressing it does not focus the row, which would pick the tool
     act(() => { badge.click(); });
     expect(rows().map((r) => r.getAttribute("aria-pressed"))).toEqual(before);   // the click stopped at the badge
     const vm = document.querySelector(".fl-vm")!;
@@ -335,8 +335,8 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
   });
   it("closes with x, Esc and a click outside the card; each time focus returns to the badge and data-fl-player clears", () => {
     const { container, stop } = landing(390);
-    const badge = () => container.querySelector<HTMLElement>('[data-rec="Company report"]')!;
-    const open = () => { badge().focus(); act(() => { badge().click(); }); expect(document.documentElement.getAttribute("data-fl-player")).toBe("open"); };
+    const badge = () => container.querySelector<HTMLElement>('.lp-vk[data-rec="Company report"]')!;   // task #671: the badge's own button, after the row
+    const open = () => { act(() => { container.querySelector<HTMLElement>('.lp-vb[data-rec="Company report"]')!.click(); }); expect(document.documentElement.getAttribute("data-fl-player")).toBe("open"); };
     const shut = () => { expect(document.querySelector(".fl-vm")).toBeNull(); expect(document.documentElement.hasAttribute("data-fl-player")).toBe(false); expect(document.activeElement).toBe(badge()); };
     const rowExpanded = () => [...container.querySelectorAll(".lp-ex-t > button[data-tool]")].map((r) => r.getAttribute("aria-expanded"));
     const was = rowExpanded();
@@ -363,7 +363,7 @@ describe("task #553 points 39-40, 74: the hero fills the first screen; Scroll to
     const wrap = container.querySelector(".hh-top > .wrap")!;
     const cue = wrap.lastElementChild as HTMLButtonElement;
     // task #626 (icons v2): the arrow is the shared set's chevronDown at 16 px (lib/icons), hidden from screen readers
-    expect(cue.outerHTML).toBe('<button type="button" class="fl-cue" aria-label="Scroll down to the platform"><span>Scroll to explore</span><svg class="ico flic flic-16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS.chevronDown.replace(/\/>/g, "></path>") + '</svg></button>');
+    expect(cue.outerHTML).toBe('<button type="button" class="fl-cue"><span>Scroll to explore</span><svg class="ico flic flic-16" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ICONS.chevronDown.replace(/\/>/g, "></path>") + '</svg></button>');
     act(() => { cue.click(); });
     expect(scrolled).toEqual([["platform", { behavior: "smooth", block: "start" }]]);
     stop();
@@ -434,7 +434,7 @@ describe("task #553 point 42: the explorer's hover timings", () => {
     vi.useFakeTimers();
     const { container, stop } = landing(390);
     const sel = () => container.querySelector(".lp-ex-a [aria-selected=true]")!.getAttribute("data-area");
-    const badge = container.querySelector<HTMLElement>("[data-rec]")!;
+    const badge = container.querySelector<HTMLElement>(".lp-vk")!;   // task #671: the badge's own button takes the focus
     badge.focus(); act(() => { badge.click(); });
     act(() => { (document.querySelector(".fl-vm-x") as HTMLElement).click(); });
     expect(document.activeElement).toBe(badge);

@@ -12,8 +12,9 @@ function Bar({ share }: { share: number | null }) {
 }
 
 function SectorTable({ rows, counted, debtFree, share, small }: { rows: SectorRow[]; counted: number; debtFree: number; share: number | null; small: number }) {
+  // task #671: on a phone the table scrolls sideways inside its box, so the box can take focus and be scrolled from a keyboard (the site's pattern)
   return (
-    <div className="dst-scroll">
+    <div className="dst-scroll" role="region" aria-label="Table: debt-free companies by sector" tabIndex={0}>
       <table className="dst-table">
         <caption className="dst-cap">Debt-free companies by NSE macro sector, largest share first</caption>
         <thead><tr><th scope="col">Sector</th><th scope="col" className="dst-n">Companies counted</th><th scope="col" className="dst-n">Debt-free</th><th scope="col">Share debt-free</th></tr></thead>
@@ -68,7 +69,7 @@ export function DataStoryPage() {
             </section>
             <section aria-labelledby="dst-size-h">
               <h2 id="dst-size-h">By company size</h2>
-              <div className="dst-scroll">
+              <div className="dst-scroll" role="region" aria-label="Table: debt-free companies by size" tabIndex={0}>
                 <table className="dst-table">
                   <thead><tr><th scope="col">Size</th><th scope="col">Market value</th><th scope="col" className="dst-n">Companies counted</th><th scope="col" className="dst-n">Debt-free</th><th scope="col">Share debt-free</th></tr></thead>
                   <tbody>{s.figures.sizes.map((r) => (
