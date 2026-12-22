@@ -104,6 +104,7 @@ check_env() {
     die "a value in $ENV_FILE contains a dollar sign (\$), which Docker would read as a variable. Remove it or generate a new value."
   fi
   case "$(envval ADMIN_REQUIRE_MFA)" in 1|true|yes|on) ;; *) info "NOTE: ADMIN_REQUIRE_MFA is not 1: administrators can sign in without the authenticator app." ;; esac
+  case "$(envval ADMIN_STAY_SIGNED_IN)" in 0|false|no|off) ;; *) info "NOTE: administrators stay signed in until they sign out (task #914, testing period; ADMIN_STAY_SIGNED_IN=0 brings back 12 hours / 1 hour idle)." ;; esac
 }
 
 git_sync() {
@@ -418,23 +419,25 @@ disk_guard() {  # before a deploy: from 75% clean what is safe to clean and say 
 # Building on this 2 GB server took up to 2 GB for the website bundle alone, next to the live site and the jobs: every deploy pushed the server into
 # swap and slowed the site for many minutes (17 Nov 2026). Waits while GitHub is still building this commit; when the image does not come (the build
 # failed, GitHub cannot be reached, FINLIT_PULL_IMAGE=0 in the env file), the server builds it itself exactly as before.
-PREBUILT_REPO_DEFAULT="ghcr.io/yusra-khan532/finlit-app"
+PREBUILT_REPO_DEFAULT="ghcr.io/yusra-khan532/finlit-server ghcr.io/yusra-khan532/finlit-app"   # asked in this order; both hold the same image (22 Dec 2026)
 pull_prebuilt() {
-  local full="$1" repo want wait_s waited=0
+  local full="$1" repo repos want wait_s waited=0
   want="${FINLIT_PULL_IMAGE:-$(envval FINLIT_PULL_IMAGE)}"
   [ "$want" != "0" ] || return 1
-  repo="${FINLIT_IMAGE_REPO:-$(envval FINLIT_IMAGE_REPO)}"; repo="${repo:-$PREBUILT_REPO_DEFAULT}"
+  repos="${FINLIT_IMAGE_REPO:-$(envval FINLIT_IMAGE_REPO)}"; repos="${repos:-$PREBUILT_REPO_DEFAULT}"
   wait_s="${PREBUILT_WAIT_SECONDS:-1200}"
   [ -n "$full" ] || return 1
-  info "looking for the prebuilt image $repo:$full (waiting up to $((wait_s / 60)) minutes while GitHub builds it)"
+  info "looking for the prebuilt image of $full in $repos (waiting up to $((wait_s / 60)) minutes while GitHub builds it)"
   while :; do
-    if docker pull -q "$repo:$full" >/dev/null 2>&1; then
+    for repo in $repos; do
+      docker pull -q "$repo:$full" >/dev/null 2>&1 || continue
       [ "$(docker image inspect -f '{{index .Config.Labels "finlit.commit"}}' "$repo:$full" 2>/dev/null)" = "$(git -C "$SRC" rev-parse --short=7 HEAD)" ] || {
         info "the prebuilt image is not labelled with this commit; building here instead"; docker rmi "$repo:$full" >/dev/null 2>&1 || true; return 1; }
       docker tag "$repo:$full" "$IMAGE:current" || { info "the prebuilt image could not be tagged; building here instead"; return 1; }
       docker rmi "$repo:$full" >/dev/null 2>&1 || true     # only the extra name goes: finlit-app:current keeps the image
+      info "the prebuilt image came from $repo"
       return 0
-    fi
+    done
     [ "$waited" -lt "$wait_s" ] || { info "no prebuilt image for this commit after $((wait_s / 60)) minutes; building here instead"; return 1; }
     sleep 30; waited=$((waited + 30))
   done

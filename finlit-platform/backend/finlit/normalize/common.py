@@ -8,6 +8,8 @@ crore values and plain floats.
 
 from __future__ import annotations
 
+from contextvars import ContextVar
+
 import re
 from datetime import date, datetime, timezone
 from typing import Any, Iterable, Optional
@@ -33,10 +35,15 @@ def to_number(value: Any) -> Optional[float]:
         return None
 
 
-def crore(value: Any, digits: int = 2) -> Optional[float]:
-    """Rupees -> ₹ crore."""
+# 22 Dec 2026 (for #899, the copy rule at full precision): the digits crore() rounds to when its caller gives none. normalize/statements.py
+# _copied_rows sets CRORE_DIGITS to 7 (one rupee) while it judges copies, so two periods that differ by a few lakh are never taken as equal.
+CRORE_DIGITS: ContextVar[int] = ContextVar("crore_digits", default=2)
+
+
+def crore(value: Any, digits: Optional[int] = None) -> Optional[float]:
+    """Rupees -> ₹ crore (to `digits` decimals; by default CRORE_DIGITS, 2)."""
     number = to_number(value)
-    return None if number is None else round(number / RUPEES_PER_CRORE, digits)
+    return None if number is None else round(number / RUPEES_PER_CRORE, CRORE_DIGITS.get() if digits is None else digits)
 
 
 def pct(value: Any, digits: int = 2) -> Optional[float]:

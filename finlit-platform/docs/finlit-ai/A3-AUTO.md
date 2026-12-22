@@ -125,6 +125,25 @@ Weekly, in the quiet hours:
 - A per-doc "questions answered" score on the panel and on the scorecard's coverage row; the weekly change posted on task #862. When the
   standard changes, the A3 sessions are told through the coordinator, so their reports gain the new aspects too.
 
+### Statements in the fact file (the coordinator, 21 Dec 2026: the owner's depth rule)
+`scripts/deep_report_facts.py` now carries, for each company in `results_top`, its stored yearly balance sheet and cash flow (`statements`:
+the last five fiscal years with their year ends, every row FinLit's statements hold, ₹ crore, from the same batch call that already gives the
+results, so no new request), and a few figures worked out from those rows only (capex as a share of revenue; not for a lender: cash
+conversion, net debt, receivable and inventory days). The KPI registry's per-company rows (each figure with its document, page and date) were
+already in `kpis`. The audit accepts any number in the fact file, so a figure from these fields passes as a results figure does and a figure
+in no field still fails (`tests/test_a3auto_862_statements.py`). Existing files take the block with `--refresh statements`, which keeps
+every other figure, price and date. Guards (A3-odd's dry run, 21 Dec 2026), each withheld figure blank with its reason in `withheld`:
+the capex plausibility rule (A3-odd's, adopted 22 Dec 2026 for the builder and every writer, refined the same day): with both fixed assets
+and capital work in progress stored, capex larger than their sum by ₹10 Cr or more; where either is not stored (557 of the first 995
+overshoots had no CWIP row: plants under construction), capex larger than revenue; and capex of 0 (under 1% of the investing outflow) while
+that outflow is over 1% of revenue. Capex above revenue is no general test (renewable builders). On all 3,046 stored companies it withholds
+964 of 12,957 capex rows (7.4%: 299 assets, 174 revenue fallback, 491 nil), every known fault (Hero, Mphasis, Berger FY26, SUMICHEM every
+year, ZF CV FY22/FY24, OIL FY26, Sona FY22, Star Health) and keeps Reliance, IOC, Cummins, UltraTech FY22, Adani Green, NTPC Green, Acme,
+SJVN, KPI Green and GIPCL; a year ending in another month than the company's usual one is a changed period
+(`periods`) whose revenue ratios are withheld (Siemens, Ambuja FY22); net debt is against cash only (`net_debt_cash_only`) and a missing
+borrowings row is not stated, never zero (Infosys). About 2 KB per company (measured on three); the builder runs on the writers' machines and the runner,
+never on the server.
+
 ### The measure, built (21 Dec 2026)
 `learn/autowrite/coverage.py` scores every deep report Learn serves: the standard's questions for each applicable aspect (task #871's
 `aspect_meta.META`), answered when the aspect is covered with its evidence (the audit's own rule), and the question bank (596) counted by
@@ -271,6 +290,15 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
   the method with their reasons until the fact file carries their data. Measured on the 85 fact files: no new audit error; highlights
   covered in 85, named mid-size in 61 (24 have no company beyond the snapshots), the KPI table in 2 (the others' registry rows are not
   filed yet).
+- **One handle per aspect (UPGRADE-PLAN L3, step c/f; 21 Dec 2026).** Every writer slot is the place for one aspect at most
+  (`sections.one_per_aspect`): the numbered drivers and risks take one aspect each, and a slot that carried several keeps its id, fallback
+  and first aspect while the rest become slots of their own (`<section>.<aspect>`), the least words shared out so each section keeps its floor, while each slot keeps the old slot's most, so a section can only grow (5,000
+  words is a floor, never a cap).
+  When the report is assembled, a slot that passed covers its aspect with its own text's evidence (its first sentence with a figure); a held
+  or unwritten slot owes it, with the reason, named word for word in the method's list. A new aspect is therefore a new slot, never a
+  rewrite. Measured on all 205 fact files in the tree: the aspect check's errors went from 3,107 (every writer aspect unaccounted) to 0,
+  with nothing written and with every slot written (then 7,685 aspects covered and 2,628 owed with their reasons). (The 3,107 quoted in
+  #2040 was this same count over all 205 files, not 85.)
 - **Redirected sub-industries (A14 and the coordinator, 21 Dec 2026).** A single-child sub-industry whose page redirects to its industry
   (tree `canonical`) is never queued, and a report for one is held on the server (`queue.redirected`): it would sit unseen behind the
   redirect, so the pipeline writes the industry's report instead, from industry-level facts. Seven such subs left the queue (164 docs; 95 once every even rank went to the hand writers).
