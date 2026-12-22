@@ -1,0 +1,162 @@
+{
+ "doc_id": "B51",
+ "path": "/learn/economy/india-balance-of-payments-crisis",
+ "title": "Balance-of-payments crises: India in 1991",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Trade and the rupee",
+ "sub": "What a balance-of-payments crisis is, how India's 1991 crisis happened, in the RBI's own figures, and the measures that warn of one.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>India's reserves</b>, 4 Dec 2026</span><span>Next release <b>Weekly reserves, every Friday</b></span><span>Source: RBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Trade and the rupee",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "Balance of payments": "The record of all money flowing between a country and the rest of the world: trade, services, remittances, investment and loans.",
+  "Import cover": "How many months of imports a country's foreign exchange reserves could pay for.",
+  "Short-term debt": "External debt falling due within a year of when it was taken; lenders may refuse to roll it over in a crisis."
+ },
+ "questions": [
+  "What causes a balance-of-payments crisis, with India's 1991 crisis as the example?",
+  "Why did India pledge its gold in 1991?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What causes a balance-of-payments crisis, with India's 1991 crisis as the example?",
+   "a": "Reserves run short when more foreign currency leaves than arrives; in 1991 the Gulf War cut remittances and raised oil costs, reserves fell to $5.8 bn and the RBI pledged gold.",
+   "src": "From Balance-of-payments crises: India in 1991 › What happened in 1991 · RBI"
+  },
+  {
+   "q": "Why did India pledge its gold in 1991?",
+   "a": "To raise foreign currency loans when reserves were near exhausted, in July 1991.",
+   "src": "From Balance-of-payments crises: India in 1991 › What happened in 1991 · RBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "India's reserves were $5.8 billion at end-March 1991, three weeks of imports at end-1990; they were $698.59 billion on 4 Dec 2026.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Reserves, Mar 1991</small><b>$5.8 bn</b><span>End-March · RBI</span></div><div class=\"kd-tile\"><small>Import cover, Dec 1990</small><b>3 weeks</b><span>RBI</span></div><div class=\"kd-tile\"><small>Short-term debt to reserves</small><b>147%</b><span>End-March 1991 · RBI</span></div><div class=\"kd-tile\"><small>Debt service</small><b>35%</b><span>Of current receipts, 1991 · RBI</span></div><div class=\"kd-tile\"><small>Reserves now</small><b>$698.59 bn</b><span>4 Dec 2026 · RBI</span></div><div class=\"kd-tile\"><small>Current account now</small><b>−2.0% of GDP</b><span>Jul–Sep 2026 · RBI</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 52
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "India's reserves fell from a $785.71 bn peak in September 2026 to $698.59 bn on 4 Dec; the current account deficit was 2.0% of GDP in Jul–Sep 2026.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>4 Dec 2026</time><span>Reserves $698.59 bn, of which gold $95.93 bn. <a class=\"kd-lk2\" href=\"/learn/economy/rupee-and-forex-reserves\">FinLit: Rupee and forex reserves</a></span></li><li><time>Jul–Sep 2026</time><span>Current account deficit $19.2 bn, 2.0% of GDP. <a class=\"kd-lk2\" href=\"/learn/economy/current-account\">FinLit: Current account</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 29
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "What a balance-of-payments crisis is",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "A country runs short of foreign currency to pay for imports and debts, because more leaves than arrives and lenders stop lending.",
+   "body_html": "<p>The <span class=\"kd-term\">Balance of payments</span><button type=\"button\" class=\"kd-i\" data-g=\"Balance of payments\" aria-label=\"What is Balance of payments?\">i</button> records trade, services, remittances, investment and loans. A deficit on the current account must be paid for with capital inflows or reserves. A crisis comes when inflows dry up: <span class=\"kd-term\">Import cover</span><button type=\"button\" class=\"kd-i\" data-g=\"Import cover\" aria-label=\"What is Import cover?\">i</button> shrinks, <span class=\"kd-term\">Short-term debt</span><button type=\"button\" class=\"kd-i\" data-g=\"Short-term debt\" aria-label=\"What is Short-term debt?\">i</button> cannot be rolled over, and the country must borrow on hard terms, let its currency fall, or both.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 59
+  },
+  {
+   "no": 4,
+   "key": "y1991",
+   "title": "What happened in 1991",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The Gulf War of 1990 cut remittances and raised oil costs; reserves fell to $5.8 billion by end-March 1991 and the RBI pledged gold in July.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>When</th><th>What (RBI)</th></tr></thead><tbody><tr><td>Aug 1990</td><td>Gulf War: remittances from West Asia lost; oil import bill up as prices jumped; export demand weak</td></tr><tr><td>End-Dec 1990</td><td>Import cover shrank to 3 weeks</td></tr><tr><td>End-Mar 1991</td><td>Reserves $5.8 bn; short-term debt 147% of reserves</td></tr><tr><td>May 1991</td><td>Government leased 19.99 tonnes of confiscated gold to SBI, which sold 18.36 tonnes with a repurchase option</td></tr><tr><td>Jul 1991</td><td>RBI temporarily pledged gold with the Bank of England to raise loans</td></tr><tr><td>Nov–Dec 1991</td><td>SBI repurchased the gold; the pledged gold was redeemed after the loans were repaid</td></tr><tr><td>End-Mar 2002</td><td>Reserves $54.1 bn, import cover about 11.5 months; short-term debt 8% of reserves (end-Mar 2001)</td></tr></tbody></table></div><p>The sequence is from a 2002 speech by the RBI's then Deputy Governor and a 2011 RBI working paper; working papers give the author's views, not the RBI's.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 134
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read external safety in the RBI's own post-1991 measures: import cover, short-term debt against reserves, debt service and the current account.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Measure</th><th>1991</th><th>Why it matters</th></tr></thead><tbody><tr><td>Import cover</td><td>3 weeks (Dec 1990)</td><td>How long reserves pay for imports</td></tr><tr><td>Short-term debt to reserves</td><td>147%</td><td>Debt due within a year against what can pay it</td></tr><tr><td>Debt service to current receipts</td><td>35%</td><td>How much of export and other earnings goes on debt</td></tr><tr><td>Current account deficit</td><td>–</td><td>Must be paid for by inflows; <a class=\"kd-lk2\" href=\"/learn/economy/current-account\">FinLit: Current account</a> has today's</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 63
+  },
+  {
+   "no": 6,
+   "key": "sec",
+   "title": "What it means for sectors",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Describes which topics the external position touches; it makes no call on any stock.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Topic</th><th>Link</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/rupee-and-forex-reserves\">Rupee and forex reserves</a></td><td>Reserves and the rupee, week by week.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/current-account\">Current account</a></td><td>The deficit that inflows or reserves must cover.</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 23
+  },
+  {
+   "no": 7,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about balance-of-payments crises and 1991.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What causes a balance-of-payments crisis, with India's 1991 crisis as the example?</summary><div><p>A balance-of-payments crisis comes when a country cannot pay for its imports or debts in foreign currency: reserves run short because more currency leaves than comes in and lenders stop rolling over loans. In India, the Gulf War of 1990 cut remittances from West Asia and raised the oil import bill; reserves fell to $5.8 billion by end-March 1991, short-term debt was 147% of reserves, and import cover had shrunk to three weeks by end-December 1990. In July 1991 the RBI pledged gold to raise loans. After liberalisation reserves reached $54.1 billion by end-March 2002 (RBI).</p></div></details><details class=\"kd-dd\"><summary>Why did India pledge its gold in 1991?</summary><div><p>To raise foreign currency loans when reserves were near exhausted: in July 1991 the RBI temporarily pledged gold with the Bank of England. In May 1991 the government had leased 19.99 tonnes of confiscated gold to SBI, which sold 18.36 tonnes with an option to repurchase, and repurchased it in November–December 1991 (RBI).</p></div></details><details class=\"kd-dd\"><summary>How do India's reserves today compare with 1991?</summary><div><p>$698.59 billion on 4 Dec 2026, against $5.8 billion at end-March 1991. India's current account deficit was 2.0% of GDP in Jul–Sep 2026 (RBI).</p></div></details><details class=\"kd-dd\"><summary>What signs show a country's external position is weakening?</summary><div><p>The RBI's own measures after 1991: fewer months of imports covered by reserves, short-term debt rising against reserves, debt service taking a larger share of current receipts, and a widening current account deficit.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 243
+  },
+  {
+   "no": 8,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The 1991 figures are from an RBI speech of 10 May 2002 and an RBI working paper of 11 Oct 2011; today's figures are from FinLit's reserves and current-account docs.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/BS_SpeechesView.aspx?Id=109\" target=\"_blank\" rel=\"noopener\">RBI</a>: India's Foreign Exchange Reserves: Policy, Status and Issues, speech by the Deputy Governor, 10 May 2002</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=13843\" target=\"_blank\" rel=\"noopener\">RBI</a>: Working Paper 14/2011, Recent Global Crisis and the Demand for Gold by Central Banks, 11 Oct 2011</li><li><a class=\"kd-lk2\" href=\"/learn/economy/rupee-and-forex-reserves\">FinLit: Rupee and forex reserves</a>: reserves, 4 Dec 2026 (RBI)</li><li><a class=\"kd-lk2\" href=\"/learn/economy/current-account\">FinLit: Current account</a>: Jul–Sep 2026 (RBI)</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 55
+  }
+ ]
+}

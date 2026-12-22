@@ -1,0 +1,163 @@
+{
+ "doc_id": "B49",
+ "path": "/learn/economy/bank-failures-and-safeguards",
+ "title": "Why banks fail: Silicon Valley Bank and India's safeguards",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Banks and jobs",
+ "sub": "Why Silicon Valley Bank failed, in the Federal Reserve's own findings, and the safeguards Indian depositors and banks have.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Federal Reserve review of SVB</b>, 28 Apr 2023</span><span>Next release <b>RBI Financial Stability Report</b></span><span>Source: Federal Reserve, RBI, DICGC</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Banks and jobs",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "Uninsured deposits": "Deposits above the deposit insurance limit, which depositors can lose if a bank fails; they tend to leave first under stress.",
+  "Unrealised loss": "A fall in the market value of an asset the holder has not sold; it becomes a realised loss if the asset is sold.",
+  "Liquidity coverage ratio": "A bank's high-quality liquid assets against the cash it could lose in 30 days of stress; the RBI sets a minimum.",
+  "Deposit insurance": "Protection that repays depositors up to a set limit if their bank fails; in India it is provided by the DICGC, a subsidiary of the RBI."
+ },
+ "questions": [
+  "What caused past bank failures like Silicon Valley Bank, and could it happen here?",
+  "Why did Silicon Valley Bank fail so fast?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What caused past bank failures like Silicon Valley Bank, and could it happen here?",
+   "a": "Poor risk management, concentrated uninsured deposits and long-term bonds that lost value as rates rose, plus weak supervision (Federal Reserve, 2023); India has liquidity rules and ₹5 lakh deposit insurance per bank.",
+   "src": "From Why banks fail: Silicon Valley Bank and India's safeguards › What the Federal Reserve's review found; India's safeguards · Federal Reserve, DICGC"
+  },
+  {
+   "q": "Why did Silicon Valley Bank fail so fast?",
+   "a": "Its uninsured, concentrated deposits left together: over $40 billion on 9 Mar 2023.",
+   "src": "From Why banks fail: Silicon Valley Bank and India's safeguards › What the Federal Reserve's review found · Federal Reserve"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Silicon Valley Bank lost over $40 billion of deposits on 9 Mar 2023 and was closed the next day; India insures each depositor up to ₹5 lakh per bank.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>SVB's size</small><b>$212 bn</b><span>Total assets, Mar 2023 · Federal Reserve</span></div><div class=\"kd-tile\"><small>Lost in one day</small><b>$40 bn+</b><span>9 Mar 2023 · Federal Reserve</span></div><div class=\"kd-tile\"><small>Closed</small><b>10 Mar 2023</b><span>By California's regulator · Federal Reserve</span></div><div class=\"kd-tile\"><small>India deposit cover</small><b>₹5 lakh</b><span>Per depositor per bank · DICGC</span></div><div class=\"kd-tile\"><small>Paid within</small><b>90 days</b><span>Of RBI restrictions · DICGC</span></div><div class=\"kd-tile\"><small>Private banks' LCR</small><b>122.1%</b><span>End-Sep 2025 · RBI</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 61
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "The Federal Reserve's review of 28 Apr 2023 named four causes; since 1 Sep 2021 India's DICGC pays insured depositors within 90 days of RBI restrictions.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>28 Apr 2023</time><span>Federal Reserve published its review of the supervision and regulation of Silicon Valley Bank. <a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a></span></li><li><time>10 Mar 2023</time><span>Silicon Valley Bank closed by the California Department of Financial Protection and Innovation. <a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a></span></li><li><time>1 Sep 2021</time><span>DICGC to pay insured depositors of banks under RBI restrictions within 90 days. <a class=\"kd-lk2\" href=\"https://www.dicgc.org.in/guide-to-deposit-insurance\" target=\"_blank\" rel=\"noopener\">DICGC</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 54
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "What the Federal Reserve's review found",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Four causes: SVB's board and management did not manage risk; supervisors missed its weaknesses, did not act fast enough, and worked under weaker rules.",
+   "body_html": "<p>SVB tripled in size in 2019–21 as technology and venture-capital clients deposited cash at very low interest rates. Those deposits were largely <span class=\"kd-term\">Uninsured deposits</span><button type=\"button\" class=\"kd-i\" data-g=\"Uninsured deposits\" aria-label=\"What is Uninsured deposits?\">i</button>; the bank put them mostly in longer-term securities. When rates rose in 2022, deposits flowed out and <span class=\"kd-term\">Unrealised loss</span><button type=\"button\" class=\"kd-i\" data-g=\"Unrealised loss\" aria-label=\"What is Unrealised loss?\">i</button>es on the securities grew. From July 2022 the bank repeatedly failed its own internal liquidity stress tests.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Cause (Federal Reserve review, 28 Apr 2023)</th><th>Detail</th></tr></thead><tbody><tr><td>Board and management</td><td>Did not manage risks; pay was tied to short-term earnings without risk measures</td></tr><tr><td>Supervisors missed the risks</td><td>Did not fully see the weaknesses as the bank grew in size and complexity</td></tr><tr><td>Slow action</td><td>Problems identified were not fixed quickly enough</td></tr><tr><td>Weaker rules</td><td>The Federal Reserve's tailoring of rules after the EGRRCPA law and a less assertive supervisory stance</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 133
+  },
+  {
+   "no": 4,
+   "key": "india",
+   "title": "India's safeguards",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The RBI requires banks to keep liquid assets against 30 days of stressed outflows, and the DICGC insures each depositor up to ₹5 lakh per bank.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Safeguard</th><th>What it does</th></tr></thead><tbody><tr><td><span class=\"kd-term\">Deposit insurance</span><button type=\"button\" class=\"kd-i\" data-g=\"Deposit insurance\" aria-label=\"What is Deposit insurance?\">i</button></td><td>Up to ₹5 lakh per depositor per bank, principal and interest together; paid within 90 days of RBI restrictions (DICGC)</td></tr><tr><td><span class=\"kd-term\">Liquidity coverage ratio</span><button type=\"button\" class=\"kd-i\" data-g=\"Liquidity coverage ratio\" aria-label=\"What is Liquidity coverage ratio?\">i</button></td><td>Liquid assets against 30 days of stressed outflows: private banks 122.1% at end-September 2025, public sector banks 132.1% at end-March 2025 (RBI)</td></tr><tr><td>Restrictions</td><td>The RBI can place a bank under All-Inclusive Directions that restrict its business; the DICGC then pays insured depositors within 90 days</td></tr></tbody></table></div><p>The cover is per bank, so deposits spread across banks are insured separately. Deposits of governments, of other banks and received outside India are not covered. See <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/private-sector-bank\">FinLit: Private sector banks</a> and <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/public-sector-bank\">FinLit: Public sector banks</a> for each group's liquidity and capital.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 118
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read a bank's risk in the same three places the Federal Reserve review pointed to: how concentrated its deposits are, how its bonds are valued, and how much liquid cash it holds.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Deposit mix</td><td>Large, uninsured, concentrated deposits can leave together</td></tr><tr><td>Bond losses</td><td>Long-term bonds lose value as rates rise</td></tr><tr><td>Liquidity coverage</td><td>Shows how many days of stressed outflows liquid assets cover</td></tr><tr><td>Deposit cover</td><td>₹5 lakh per depositor per bank</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 42
+  },
+  {
+   "no": 6,
+   "key": "sec",
+   "title": "What it means for sectors",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Describes where these risks sit in Indian finance; it makes no call on any stock.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Industry</th><th>Link</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks\">Banks</a></td><td>Liquidity rules and deposit insurance apply to them.</td></tr><tr><td><a class=\"kd-lk2\" href=\"/learn/economy/us-fed-and-global-markets\">US Federal Reserve and global markets</a></td><td>US rate moves change the value of banks' bond holdings worldwide.</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 28
+  },
+  {
+   "no": 7,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about bank failures and India's safeguards.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What caused past bank failures like Silicon Valley Bank, and could it happen here?</summary><div><p>The Federal Reserve's review of 28 Apr 2023 found that Silicon Valley Bank failed because its board and management did not manage their risks: it had tripled in size in 2019–21 on largely uninsured deposits from technology firms, put them into long-term securities that lost value as rates rose, and lost over $40 billion of deposits in one day, 9 Mar 2023. The review also faulted the Federal Reserve's own supervision. India's rules differ in ways that bear on those causes: the RBI sets a liquidity coverage ratio for banks (Indian private banks were at 122.1% at end-September 2025), and the DICGC insures each depositor up to ₹5 lakh per bank, paid within 90 days of RBI restrictions. No rule rules out a failure; these are the safeguards, not a forecast.</p></div></details><details class=\"kd-dd\"><summary>Why did Silicon Valley Bank fail so fast?</summary><div><p>Its deposits were largely uninsured and concentrated among technology and venture-capital firms, so they left together: over $40 billion on 9 Mar 2023, with more than $100 billion more expected on 10 Mar. It was closed on 10 Mar 2023 (Federal Reserve).</p></div></details><details class=\"kd-dd\"><summary>How much of my bank deposit is insured in India?</summary><div><p>Up to ₹5 lakh per depositor per bank, principal and interest together, for deposits held in the same right and capacity, by the DICGC. Deposits at different banks are insured separately; the bank pays the premium.</p></div></details><details class=\"kd-dd\"><summary>What did the Federal Reserve say it got wrong with SVB?</summary><div><p>Supervisors did not fully see the bank's weaknesses as it grew, did not push it to fix problems quickly enough, and the Federal Reserve's tailoring of rules and a less assertive supervisory stance weakened oversight (review of 28 Apr 2023).</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 292
+  },
+  {
+   "no": 8,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The causes are the Federal Reserve's own review; deposit cover is the DICGC's guide; liquidity ratios are from FinLit's bank docs, which cite the RBI.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank, executive summary, 28 Apr 2023</li><li><a class=\"kd-lk2\" href=\"https://www.dicgc.org.in/guide-to-deposit-insurance\" target=\"_blank\" rel=\"noopener\">DICGC</a>: A Guide to Deposit Insurance, read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/private-sector-bank\">FinLit: Private sector banks</a>: liquidity coverage ratio, end-September 2025 (RBI)</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/public-sector-bank\">FinLit: Public sector banks</a>: liquidity coverage ratio, end-March 2025 (RBI)</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 53
+  }
+ ]
+}

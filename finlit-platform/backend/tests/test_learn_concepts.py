@@ -30,6 +30,10 @@ ASKED = {
     "B45": {"ALT-17": "What is peer-to-peer lending, and what are the RBI's rules for it?"},
     "B46": {"REG-10": "When must a company get a credit rating or appoint independent directors?"},
     "B47": {"PFT-24": "How much can a resident Indian send abroad each year under LRS, and what TCS applies?"},
+    "B48": {"ECO-10": "What do inflation expectation surveys show?"},
+    "B49": {"BNK-17": "What caused past bank failures like Silicon Valley Bank, and could it happen here?"},
+    "B50": {"CUR-10": "What share of world reserves is held in dollars, and is it falling?"},
+    "B51": {"EDU-24": "What causes a balance-of-payments crisis, with India's 1991 crisis as the example?"},
 }
 KEYS = {"doc_id", "path", "title", "level", "view", "eb", "sub", "meta", "bc", "type", "as_of", "reviewed", "glossary", "questions", "ai_answers",
         "sections"}
