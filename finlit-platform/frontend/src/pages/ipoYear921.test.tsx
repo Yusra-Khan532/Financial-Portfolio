@@ -38,6 +38,12 @@ describe("a year of IPOs", () => {
     expect(document.body.textContent).not.toMatch(/%|GMP|₹|record begins/);
     expect(within(screen.getByRole("region", { name: "Other years" })).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/ipo/year/2026", "/ipo/year/2024"]);
   });
+  it("has its whole header while the list loads, so the page does not jump", async () => {
+    open("/ipo/year/2025");
+    const before = document.querySelector("header")!.textContent!;
+    expect(before).toMatch(/IPO list 2025.*The issues that opened for bids in 2025, mainboard and SME\. Each name opens.*not a recommendation to apply/);
+    await screen.findByRole("region", { name: "December 2025" });
+  });
   it("finds an issue by name and says when nothing matches", async () => {
     open("/ipo/year/2025");
     const box = await screen.findByRole("searchbox", { name: "Find an IPO of 2025" });

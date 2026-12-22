@@ -45,6 +45,14 @@ describe("a fund house", () => {
     fireEvent.change(box, { target: { value: "zzz" } });
     expect(document.body.textContent).toMatch(/No fund of this house matches “zzz”/);
   });
+  it("has its whole header while the list loads, so the page does not jump", async () => {
+    open("/funds/house/alpha");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Fund house: all funds");
+    const before = document.querySelector("header")!.textContent!;
+    expect(before).toMatch(/The funds in the Direct plan with the Growth option\. Each name opens/);
+    expect(before).toMatch(/Not investment advice/);
+    await screen.findByRole("region", { name: "Equity" });
+  });
   it("says so when no house has the address", async () => {
     open("/funds/house/nope");
     expect((await screen.findByRole("heading", { level: 1, name: "No fund house at this address" }))).toBeTruthy();
