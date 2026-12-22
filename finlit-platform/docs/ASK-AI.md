@@ -1643,6 +1643,15 @@ Two mends with no model, on every answer after the working-note cut (`ask/claims
   no two add up to a third exactly), one line goes above its "Sources:" line: "Note: 210.1 + 46.1 = 256.2 mtpa, which differs from the 240 mtpa
   also given above." It states the arithmetic only, never a reason. B3's grader (#2069, #2070) measures the same faults across the answer bank.
 
+## The address /ai opens FinLit AI (task #876, seen 20 Dec 2026)
+
+https://finlitventures.com/ai showed "Page not found" (a true 404 from the server); the panel opened only from the header's "Ask FinLit AI" button.
+Now the server answers /ai with a 301 to `/?ask=1`, its query kept (`seo.KEEP_QUERY`, so `/ai?q=What is ROE?` carries the question), and the
+site's own routes send an in-app link to /ai the same way (`App.tsx`). On the home page `AssistantLauncher` sees `ask=1`, opens the panel exactly
+as the button does (the same `OPEN_AI` event, so a signed-out visitor sees what the button shows them) and asks `q` once open (`openAiWith`); the
+two parameters leave the address, so a reload does not open it again. /ai is never listed in the sitemap. Tests:
+`frontend/src/components/aiDeepLink876.test.tsx`, `backend/tests/test_ai_address_876.py`.
+
 ## What an answer names as its source (task #867, points 2 and 4, 20 Dec 2026)
 
 The owner's member run of 20 Dec 2026 saw an answer name its source "portfolio_risk, FinLit, 1 year daily to 17 Dec 2026", the internal name of the
