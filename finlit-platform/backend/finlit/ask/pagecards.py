@@ -552,7 +552,8 @@ async def page_card(gw: Any, question: str, page_symbol: Optional[str], store: A
         ratios = await gw.json(f"/api/stocks/{sym}/ratios", subject="The ratios")
         if kind == "trend":
             key = trend_metric(question) or ""
-            label = cards.LABELS.get(key) or (((ratios or {}).get("latest") or {}).get(key) or {}).get("label") or cards._label_of(key)
+            label = (cards.LABELS.get(key) or cards.LENDER_LABELS.get(key) or (((ratios or {}).get("latest") or {}).get(key) or {}).get("label")
+                     or cards._label_of(key))
             title = f"{label} by year, from its FinLit company report"
             rows_held = ((ratios or {}).get("history") or {}).get("rows") or {}
             if key in REPORT_LENDER_LEFT_OUT and not rows_held.get(key) and await cards._is_lender(gw, sym):
