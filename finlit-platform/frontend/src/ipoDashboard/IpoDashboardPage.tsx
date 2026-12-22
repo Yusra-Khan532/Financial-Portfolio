@@ -34,6 +34,7 @@ import { ListedTable, ListingChart } from "./Listed";
 import { CompareModal, CompareTray, Layer } from "./Compare";
 import { IpoDetails } from "./IpoDetails";
 import { HelpSection } from "./HelpSection";
+import { IpoYears } from "./IpoYears";
 import { Timeline } from "./Timeline";
 import { useToast } from "./parts";
 // the views kept from the page before draw with their own sheets, as they did (Discover's dropdowns, the all-IPOs table, the GMP record, the deals)
@@ -261,6 +262,7 @@ export function IpoDashboardPage() {
           {body}
         </section>
 
+        <IpoYears rows={hist.data?.items} />
         <HelpSection updatedLabel={updatedLabel} fromProvider={fromProvider} />
       </div>
 

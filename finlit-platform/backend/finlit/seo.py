@@ -219,15 +219,18 @@ LEARN_DOC = re.compile(r"^learn/(?:sectors|economy|indices|tools)/[a-z0-9]+(?:-[
 DATA_STORIES = "research/data"
 DATA_STORY = re.compile(r"^research/data/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Task #662 (search pipeline S2): a value under these is answered only once web.py has looked it up the way its page does (an unknown value is a 404).
-LOOKUP_PREFIXES = ("funds/house", "etfs", "ipo", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
+LOOKUP_PREFIXES = ("funds/house", "etfs", "ipo", "ipo/year", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
 SYMBOL_VALUE = re.compile(r"^[A-Za-z0-9&_.\-]{1,24}$")       # an ETF or company symbol in any case (the pages upper-case it), or an ETF's ISIN
 IPO_ID = re.compile(r"^[1-9][0-9]{0,7}$")                     # an IPO record's number
+IPO_YEAR = re.compile(r"^20[0-9]{2}$")                       # task #921: a year of IPOs
 SLUG_VALUE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")       # a sector, an investor, a blog post: lower-case words and hyphens
 
 
 def _value_ok(head: str, value: str) -> bool:
     if head == "ipo":
         return bool(IPO_ID.match(value))
+    if head == "ipo/year":
+        return bool(IPO_YEAR.match(value))
     if head in ("etfs", "timeline", "prism"):
         return bool(SYMBOL_VALUE.match(value))
     return len(value) <= 120 and bool(SLUG_VALUE.match(value))
@@ -1894,6 +1897,47 @@ def render_ipo(base: str, ig_id: int, r: Dict[str, Any]) -> Rendered:
     ld = [_crumbs(base, [("IPOs", "/ipo"), (f"{name} IPO", "/" + path)])]
     return Rendered(200, _head(base, path, title, desc, True, ld, "article"),
                     _body(f"{name} IPO", paras, NAV, path, lead=own + f"<p>{_e(IPO_NOTE)}</p>", lead_links=used), "index", title)
+
+
+MONTH_NAMES = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+
+
+def ipo_when(r: Dict[str, Any]) -> str:
+    """Where an issue of ipoyears stands, in a few words with its date: "listed 10 Nov 2026", "bidding 3 Nov 2026 to 5 Nov 2026", "withdrawn"."""
+    opened, closed, listed = (say_day(_day(r[k])) for k in ("open", "close", "listing"))
+    if r["status"] == "withdrawn":
+        return "withdrawn"
+    if r["status"] == "listed":
+        return f"listed {listed}" if listed else "listed"
+    return f"bidding {opened} to {closed}" if opened and closed else (f"bidding from {opened}" if opened else "dates not announced yet")
+
+
+def ipo_item(r: Dict[str, Any]) -> str:
+    return f'<li><a href="/ipo/{r["id"]}">{_e(r["name"])}</a> · {"SME" if r["sme"] else "Mainboard"}, {_e(ipo_when(r))}</li>'
+
+
+def render_ipo_year(base: str, year: str, years: Dict[str, List[Dict[str, Any]]]) -> Rendered:
+    """/ipo/year/<year> (task #921, ipoyears.held): every issue whose bidding opened that year, by month, newest first, each a link. No price or gain."""
+    rows, path = years[year], f"ipo/year/{year}"
+    n, sme = len(rows), sum(1 for r in rows if r["sme"])
+    kinds = _and([f"{k} {w}" for k, w in ((n - sme, "mainboard"), (sme, "SME")) if k])
+    title = _title(f"IPOs of {year}: All {n} Mainboard and SME Issues | {BRAND}", f"IPOs of {year} | {BRAND}")
+    first = f"FinLit's record has {n} {'IPO' if n == 1 else 'IPOs'} that opened for bids in {year}: {kinds}."
+    desc = _fit(first, "Open any for its dates, price band, subscription and listing.", "Information only.")
+    months: Dict[str, List[Dict[str, Any]]] = {}
+    for r in rows:
+        months.setdefault(r["day"][:7], []).append(r)
+    lead = "".join(f"<h2>{MONTH_NAMES[int(m[5:7]) - 1]} {year} ({len(v)})</h2><ul>" + "".join(ipo_item(r) for r in v) + "</ul>" for m, v in months.items())
+    known = [y for y in years if y]
+    others = [y for y in known if y != year]
+    lead += ("<h2>Other years</h2><ul>" + "".join(f'<li><a href="/ipo/year/{y}">IPOs of {y}</a> ({len(years[y])})</li>' for y in others) + "</ul>") if others else ""
+    paras = [first, "Each name opens the issue's page: its timetable, price band, subscription by investor category, listing and offer documents, each with its source.",
+             "The months go by the day bidding opened, newest first. The list is not a ranking."]
+    if year == min(known):
+        paras.append(f"The record begins in {MONTH_NAMES[int(rows[-1]['day'][5:7]) - 1]} {year}, so earlier issues are not in it.")
+    ld = [_crumbs(base, [("IPOs", "/ipo"), (f"IPOs of {year}", "/" + path)]),
+          {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": f"{base}/{path}", "description": desc}]
+    return Rendered(200, _head(base, path, title, desc, True, ld), _body(f"IPOs of {year}", paras, NAV, path, lead=lead + f"<p>{_e(IPO_NOTE)}</p>"), "index", title)
 
 
 def render_sector(base: str, slug: str, row: Dict[str, Any], kind: str) -> Rendered:

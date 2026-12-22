@@ -52,6 +52,16 @@ export const SIZE_OPTIONS: [Filters["size"], string][] = [["any", "Any issue siz
 
 /** The year an issue belongs to: the year its bidding opened (or, failing that, it listed). */
 export const yearOf = (r: IpoRow) => (r.openDate || r.listingDate || "").slice(0, 4) || null;
+/** Task #921: the issues by the year bidding opened (yearOf), years and issues newest first. The server groups them the same way (backend finlit/ipoyears.py). */
+export function byYear(rows: IpoRow[]): [string, IpoRow[]][] {
+  const day = (r: IpoRow) => r.openDate || r.listingDate || "";
+  const out = new Map<string, IpoRow[]>();
+  for (const r of [...rows].sort((a, b) => day(b).localeCompare(day(a)) || b.id - a.id)) {
+    const y = yearOf(r);
+    if (y) out.set(y, [...(out.get(y) ?? []), r]);
+  }
+  return [...out];
+}
 
 const inGain = (v: number | null, g: Filters["gain"]) =>
   g === "any" || (v != null && (g === "up" ? v > 0 : g === "down" ? v < 0 : g === "gt25" ? v > 25 : g === "gt50" ? v > 50 : v > 100));

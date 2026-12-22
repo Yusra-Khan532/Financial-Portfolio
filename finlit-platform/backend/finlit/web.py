@@ -186,6 +186,12 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             t = (await etf._ters(app, cache.get("rows") or list(by.values()))).get(row.get("isin")) or {}
             return seo.render_etf(base, {**row, "category_label": etf.CATEGORIES.get(row.get("category") or "", {}).get("label"), "ter": t.get("value"),
                                          "ter_date": t.get("asOf"), "ter_why": None if t.get("value") is not None else t.get("unavailable")})
+        if head == "ipo/year":                  # task #921: a year of IPOs, from the copy of the records the IPO pages read
+            from . import ipoyears
+            years = await ipoyears.held(app)
+            if years is None:
+                return None
+            return seo.render_ipo_year(base, value, years) if value in years else seo.not_found(base)
         if head == "ipo":
             from . import ipoapi
             hit, rec = seo.recall(f"ipo:{value}")        # a number with no IPO, kept ten minutes, so a made-up address is not looked up again and again

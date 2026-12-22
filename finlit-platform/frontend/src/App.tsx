@@ -130,6 +130,7 @@ const FundListPage = lazy(() => import("./pages/Funds").then((m) => ({ default: 
 const FundDetailPage = lazy(() => import("./mf/report/FundReport").then((m) => ({ default: m.FundReportPage })));   // task #546: the MF report pack
 const FundSimilarPage = lazy(() => import("./pages/FundSimilar").then((m) => ({ default: m.FundSimilarPage })));   // task #473
 const FundComparePage = lazy(() => import("./pages/Funds").then((m) => ({ default: m.FundComparePage })));
+const IpoYearPage = lazy(() => import("./pages/IpoYear").then((m) => ({ default: m.IpoYearPage })));   // task #921 part C
 const FundHousePage = lazy(() => import("./pages/FundHouse").then((m) => ({ default: m.FundHousePage })));   // task #921
 const FundInsightsPage = lazy(() => import("./pages/FundInsights").then((m) => ({ default: m.FundInsightsPage })));
 const SipPulsePage = lazy(() => import("./sippulse/SipPulse").then((m) => ({ default: m.SipPulsePage })));   // task #550
@@ -228,6 +229,7 @@ export default function App() {
             <Route path="ipo" element={<IpoPage />} />
             <Route path="ipo/all" element={<IpoAllRedirect />} />
             <Route path="deals" element={<DealsRedirect />} />
+            <Route path="ipo/year/:year" element={<IpoYearPage />} />{/* task #921: a year of IPOs */}
             <Route path="ipo/:id" element={<IpoReportPage />} />
             <Route path="status" element={<StatusPage />} />
             <Route path="concalls" element={<ConcallMonitorPage />} />
