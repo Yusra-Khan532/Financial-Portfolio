@@ -143,6 +143,8 @@ class AskIn(BaseModel):
     # Task #614: the address of the FinLit page the member asked from (location.pathname), so "these results" or "this page" is read from it.
     page: Optional[str] = Field(default=None, max_length=200, pattern=r"^/[A-Za-z0-9/_&.%-]*$")
     clarified: bool = False      # task #775 (D16): the member answered a clarifying question (or chose to answer without): never asked back again
+    # The head-to-head on FinLit's own path (22 Dec 2026), with `check`, administrators only: try the answer card first, as a member gets it.
+    cards: bool = False
 
     @model_validator(mode="after")
     def by_kind(self) -> "AskIn":
@@ -470,8 +472,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # Task #767 (docs/finlit-ai/PLAN.md B3): an answer card without a model. A first question the Glossary, the Learn docs or the company report
     # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
     # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
-    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history and not checking \
-        and body.depth != "deep" else None
+    # The coordinator's decision (22 Dec 2026): the finlit-own head-to-head asks with `cards`, so it measures what a member receives (card first).
+    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history \
+        and (not checking or body.cards) and body.depth != "deep" else None
     if cd is not None:
         # Task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (Combined,
         # Gold, Platinum); Free and the one-area plans keep cards uncounted; a used-up month still gets the card, with the renew note, uncounted.
@@ -488,7 +491,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("text", {"text": renew + cd["text"]})
                 yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd["kind"] in ("figures", "compare") else (subj or {}).get("kind")),
                                    "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
-                                   "card": cd["kind"], "level": "brief", "counted": card_counted})
+                                   "card": cd["kind"], "level": "brief", "counted": card_counted,
+                                   # the finlit-own head-to-head (cards=true, 22 Dec 2026): a card answer is kept as engine "card" with its kind
+                                   **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None, "card": cd["kind"],
+                                                 "stop": "card", "usage": {}, "bank": qbank.classify(question).as_dict()}} if checking else {})})
             finally:
                 if card_counted and not sent:   # the member left before the card reached them: not delivered, given back
                     asyncio.get_running_loop().create_task(_give_back(store, ctx.user_id, month, kind))
