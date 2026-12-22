@@ -21,10 +21,10 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from .screener.catalog import visitor_count
 from .normalize.glossary import TERMS
 from .report_format import day_text
 from . import datastory, seo_pages
-from .screener.catalog import visitor_count
 
 _SITE_ROOT = "https://finlitventures.com"
 BRAND = "FinLit"
