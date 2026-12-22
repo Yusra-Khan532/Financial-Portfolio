@@ -94,3 +94,20 @@ describe("task #192: the waiting page names NSE's industry", () => {
     expect(screen.queryByText(/· Services$/)).toBeNull();
   });
 });
+
+describe("task #916: a busy queue says what is true, and there is no hourly limit", () => {
+  it("busy no longer claims the report is in the queue (the server did not queue it) and says the page asks again", () => {
+    show({ mode: "busy" });
+    expect(screen.getByText("Many reports are being prepared right now")).toBeTruthy();
+    const t = document.body.textContent || "";
+    expect(t).not.toContain("Yours is in the queue");
+    expect(t).toContain("This page asks again by itself");
+    expect(t).not.toMatch(/an hour|this hour/);
+  });
+  it("a busy answer is asked again, as told", () => {
+    expect(shouldRetry(0, new ApiError(429, { status: "busy", retryAfter: 15 }))).toBe(true);
+    expect(shouldRetry(7, new ApiError(429, { status: "busy" }))).toBe(true);
+    expect(shouldRetry(8, new ApiError(429, { status: "busy" }))).toBe(false);
+    expect(retryDelayMs(0, new ApiError(429, { status: "busy", retryAfter: 15 }))).toBe(15000);
+  });
+});

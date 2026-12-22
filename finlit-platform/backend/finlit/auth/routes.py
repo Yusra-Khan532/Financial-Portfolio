@@ -1264,6 +1264,8 @@ async def admin_data_health(request: Request, ctx: Ctx = Depends(admin_ctx)):
     body["fundGaps"] = await dataaudit.fund_gaps(request.app.state.store.pool)   # task #281: every fund data gap, counted each time the panel opens
     from .. import integrity
     body["integrity"] = await integrity.last_result(request.app.state.store.pool)
+    from .. import datachecks
+    body["dataChecks"] = await datachecks.last_result(request.app.state.store.pool)   # task #675 (L9): the three nightly data checks
     try:
         from .. import results_light
         body["resultsLight"] = await results_light.coverage(request.app.state.store)
