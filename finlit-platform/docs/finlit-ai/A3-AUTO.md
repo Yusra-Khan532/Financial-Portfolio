@@ -144,6 +144,11 @@ SJVN, KPI Green and GIPCL; a year ending in another month than the company's usu
 borrowings row is not stated, never zero (Infosys). About 2 KB per company (measured on three); the builder runs on the writers' machines and the runner,
 never on the server.
 
+The pipeline's reports show them: the balance sheets section gains a table of each company's cash from operations, capital spending, free
+cash flow, capex over revenue and (not for a lender) cash conversion, and a table of receivable and inventory days, net debt and borrowings,
+each for its latest fiscal year, every figure the fact file's own (`sections._statement_blocks`). They cover the capex and working-capital
+aspects, the third and seventh most often missing in the first coverage run.
+
 ### The measure, built (21 Dec 2026)
 `learn/autowrite/coverage.py` scores every deep report Learn serves: the standard's questions for each applicable aspect (task #871's
 `aspect_meta.META`), answered when the aspect is covered with its evidence (the audit's own rule), and the question bank (596) counted by
@@ -307,6 +312,24 @@ Correction (21 Dec, 12:40 IST): this table was first headed "Sunday 21 Dec"; 21 
 - **The checks.** A KPI is its company's own figure: in a sentence about another company it is held. The attribution check also no longer
   counts a name inside a handle's id (`{{c.HDFCBANK.pe}}`) as the sentence naming that company; before, another bank's sentence could carry
   HDFC Bank's figure unheld (a test shows the old code missed it).
+
+### Lenders other than banks (the coordinator's launch fix, 22 Dec 2026)
+
+A3-odd-2 found 243 operating margins of 67-97% for lenders in 7 live reports (housing finance, finance, NBFC, financial institution, financial
+services at sector and macro level, microfinance). Two causes. First, the reports were stored before #1845, so their figures were still on the old
+basis, with interest added back; C2's #2179 restates those on read. Second, the fact builder marked only banks as lenders. Since this change
+`scripts/deep_report_facts.py lender_by` also marks a company whose NSE basic industry is Non Banking Financial Company (NBFC), Housing Finance
+Company, Financial Institution or Microfinance Institutions. Investment Company, Holding Company and Other Financial Services are mixed, so the
+industry name alone never marks them. Each results item says why it is marked (`lender_by`), and its operating margin is taken over total income,
+as the site does for a lender (snapshot `_opm`). The site's own test (summary `iqInputs.lender`) is used whenever the stored financials carry it
+(`lender`, or `meta.lender`; C2's addition on #2179 serves it as `lenders: {SYMBOL: {lender}}` beside the batch financials, and
+`fetch_financials_all` copies it onto each company). On 22 Dec 2026 no public batch route carried it: the batch financials have no flag, and the screener list drops
+`is_bank` at the public level.
+
+Measured on the stored financials of 21 Dec 2026, with #2179's restatement applied: in the 7 reports the lenders above 50% go from 45 to 7. Five of
+those (four companies: Authum Investment is in two reports) are real figures after interest, each matching the company's own profit before tax (latest quarter: Aptus Value Housing 52%, Authum
+Investment 74%, IFCI 58%, Tourism Finance 58%). The other two are micro-caps with quarterly revenue under ₹1 Cr. So the check after the rebuild is
+that every lender's operating profit is after interest, not a blanket ceiling of 50%.
 
 ## What step a built (this pull request)
 - `backend/finlit/learn/autowrite/handles.py`: the handle registry (every handle traced to the fact file; a test checks each), the prose check, the renderer with the live marks and the ranking-sentence rule.
