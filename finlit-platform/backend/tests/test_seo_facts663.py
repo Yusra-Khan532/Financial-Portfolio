@@ -260,6 +260,10 @@ async def test_the_prune_keeps_each_record_before_it_drops_the_report(store):  #
         await conn.executemany("INSERT INTO snapshots (symbol, statement, section, body, etag, generated_at) VALUES ($1, 'consolidated', $2, $3, 'e', now())",
                                [("ZZFONE", k, json.dumps(v)) for k, v in snap.items()] + [("ZZFONE", "ratios", "{}")]
                                + [("ZZFBAD", "summary", "{not json"), ("ZZFNOSUM", "financials", json.dumps(snap["financials"]))])
+        # for #899: prune drops a report only when the FinEdge capture holds the company's statements (prune_guard, "no-copy")
+        await conn.executemany("INSERT INTO finedge_plan (req_key, tier, endpoint, path, symbol, basis, state) VALUES ($1, 2, 'financials:pl:annual', "
+                               "'/financials', $2, 'c', 'ok') ON CONFLICT (req_key) DO UPDATE SET state = 'ok'",
+                               [(f"zzf|{s}", s) for s in ("ZZFONE", "ZZFBAD", "ZZFNOSUM")])
     out = await store.prune(keep_top=0, keep_viewed_days=0)
     assert "failed" not in out and out["companies"] >= 3 and out["facts_kept"] >= 1
     async with store.pool.acquire() as conn:
@@ -268,6 +272,7 @@ async def test_the_prune_keeps_each_record_before_it_drops_the_report(store):  #
         assert got == seofacts.build(sections())                               # the page's figures stay
         assert await seofacts.stored(conn, "ZZFBAD", True) is None and await seofacts.stored(conn, "ZZFNOSUM", True) is None
         await conn.execute("DELETE FROM seo_facts WHERE symbol LIKE 'ZZF%'")
+        await conn.execute("DELETE FROM finedge_plan WHERE req_key LIKE 'zzf|%'")
 
 
 @pg
