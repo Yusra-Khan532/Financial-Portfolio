@@ -115,8 +115,8 @@ def test_the_section_route_the_ai_tool_and_the_index_screen_carry_the_mark():
     root = Path(__file__).resolve().parents[1] / "finlit"
     api = (root / "api.py").read_text(encoding="utf-8")
     serve = api[api.index("async def serve_hit"):api.index("async def redacted")]
-    assert serve.index('if name == "ownership":') < serve.index("with_provider_mark(hit)") < serve.index("varies_by_plan(name)")
-    assert "provider_end.mark_ownership(body, day)" in api
+    assert serve.index('if name in ("ownership", "financials"):') < serve.index("provider_end.mark_hit(name, hit, provider_end.today_ist())") \
+        < serve.index("varies_by_plan(name)")
     tools = (root / "mcp" / "tools.py").read_text(encoding="utf-8")
     get = tools[tools.index("async def get_shareholding"):tools.index("RANGES = ")]
     assert 'mark = o.get("provider")' in get and "notes.insert(0, mark[\"text\"]" in get
@@ -132,3 +132,61 @@ def test_the_ai_tool_says_the_mark_before_any_figure():
     out = asyncio.run(MT.get_shareholding(GW(), {"symbol": "TCS"}))
     assert out.data["provider"]["missingQuarters"] == ["Dec 2026"] and out.as_of == "Sep 2026"
     assert out.notes[0].startswith("Shareholding to Sep 2026: provider figures as of 26 Dec 2026.")
+
+
+# ------------------------------------------------------------------------------------------------ results (Reg 33)
+def test_results_are_due_45_days_after_a_quarter_and_60_after_the_year():
+    sep, mar = date(2026, 9, 30), date(2026, 3, 31)
+    assert PE.results_due_missing(sep, mar, date(2027, 2, 14)) == {"quarters": [], "years": []}        # Dec 2026: due by 14 Feb
+    assert PE.results_due_missing(sep, mar, date(2027, 2, 15)) == {"quarters": ["Dec 2026"], "years": []}
+    assert PE.results_due_missing(sep, mar, date(2027, 5, 16)) == {"quarters": ["Dec 2026"], "years": []}   # Mar 2027: the year's 60 days
+    assert PE.results_due_missing(sep, mar, date(2027, 5, 31)) == {"quarters": ["Dec 2026", "Mar 2027"], "years": ["Mar 2027"]}
+    dec_year = date(2025, 12, 31)                                                                  # a company whose year ends in December
+    assert PE.results_due_missing(date(2026, 9, 30), dec_year, date(2027, 3, 1)) == {"quarters": [], "years": []}   # due on 1 Mar itself
+    assert PE.results_due_missing(date(2026, 9, 30), dec_year, date(2027, 3, 2)) == {"quarters": ["Dec 2026"], "years": ["Dec 2026"]}
+    assert PE.results_due_missing(None, None, date(2027, 6, 1)) == {"quarters": [], "years": []}
+
+
+def test_the_results_mark_names_what_is_missing():
+    assert PE.results_mark(date(2026, 9, 30), date(2026, 3, 31), date(2026, 12, 26)) is None            # before the end: nothing
+    assert PE.results_mark(date(2026, 9, 30), date(2026, 3, 31), date(2027, 1, 20)) is None            # ended, nothing due yet
+    m = PE.results_mark(date(2026, 9, 30), date(2026, 3, 31), date(2027, 2, 15))
+    assert m["note"] == "provider figures as of 26 Dec 2026" and m["missingQuarters"] == ["Dec 2026"] and m["missingYears"] == []
+    assert m["text"] == ("Results to Sep 2026: provider figures as of 26 Dec 2026. The results for the Dec 2026 quarter are due and not in "
+                         "FinLit's data yet.")
+    both = PE.results_mark(date(2026, 9, 30), date(2026, 3, 31), date(2027, 6, 1))
+    assert both["text"].endswith("The results for the Dec 2026 quarter, the Mar 2027 quarter and the year to Mar 2027 are due and not in FinLit's data yet.")
+
+
+def test_the_financials_section_is_marked_when_served_and_the_stored_one_is_left_alone():
+    body = {"unit": "Cr", "quarterly": {"pl": {"periods": ["Jun 2026", "Sep 2026"], "periodEnds": ["2026-06-30", "2026-09-30"]}},
+            "yearly": {"pl": {"periods": ["FY25", "FY26"], "periodEnds": ["2025-03-31", "2026-03-31"]}}}
+    assert PE.mark_financials(body, date(2027, 1, 10)) is body
+    marked = PE.mark_financials(body, date(2027, 2, 20))
+    assert marked["provider"]["missingQuarters"] == ["Dec 2026"] and "provider" not in body and marked["quarterly"] is body["quarterly"]
+
+
+def test_the_served_hit_carries_the_mark_with_a_new_validator_and_unmarked_sections_pass_through():
+    import json as _json
+    fin = {"quarterly": {"pl": {"periodEnds": ["2026-09-30"]}}, "yearly": {"pl": {"periodEnds": ["2026-03-31"]}}}
+    hit = (_json.dumps(fin).encode(), '"abc"')
+    assert PE.mark_hit("financials", hit, date(2027, 1, 10)) is hit                       # nothing due: the very same hit
+    body, etag = PE.mark_hit("financials", hit, date(2027, 2, 20))
+    assert _json.loads(body)["provider"]["missingQuarters"] == ["Dec 2026"] and etag != '"abc"'
+    assert PE.mark_hit("financials", hit, date(2027, 2, 21))[1] != etag                  # the validator carries the day
+    body, _ = PE.mark_hit("ownership", (_json.dumps(SEP_BODY).encode(), '"o"'), date(2027, 1, 22))
+    assert _json.loads(body)["provider"]["missingQuarters"] == ["Dec 2026"]
+    assert PE.mark_hit("summary", hit, date(2027, 2, 20)) is hit and PE.mark_hit("financials", (b"not json", '"x"'), date(2027, 2, 20)) == (b"not json", '"x"')
+
+
+def test_get_financials_says_the_results_mark_before_any_figure():
+    from finlit.mcp import tools as MT
+    body = {"unit": "Cr", "meta": {"statement": "standalone"},
+            "quarterly": {"pl": {"periods": ["Sep 2026"], "periodEnds": ["2026-09-30"], "rows": []}},
+            "yearly": {"pl": {"periods": ["FY26"], "periodEnds": ["2026-03-31"], "rows": []}}}
+
+    class GW:
+        async def json(self, path, *a, **k):
+            return PE.mark_financials(body, date(2027, 2, 20))
+    out = asyncio.run(MT.get_financials(GW(), {"symbol": "TCS", "period": "quarterly", "limit": 4}))
+    assert out.notes[0].startswith("Results to Sep 2026: provider figures as of 26 Dec 2026.") and out.data["provider"]["missingQuarters"] == ["Dec 2026"]
