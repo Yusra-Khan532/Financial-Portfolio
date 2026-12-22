@@ -171,5 +171,7 @@ def _score(question: str, text: str, named: str = "", context: str = "") -> floa
     if not topic:
         return 0.8 if re.search(r"\d", text) else 0.6
     if hits < max(1, -(-len(topic) // 4)):
+        if not subject and hits < 2:      # nothing named to anchor it, one shared word: chance ("world" for "the football world cup in 1966")
+            return 0.0
         return 0.5 * share
     return max(share, 0.8 if re.search(r"\d", text) else 0.0)

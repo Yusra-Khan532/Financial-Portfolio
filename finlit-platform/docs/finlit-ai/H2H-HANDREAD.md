@@ -91,6 +91,14 @@ On a no-key Gold run of the bank and the 130, with 40 switched answers hand-read
 MKT-02), and a regulator or agency asked about (SEBI, RBI, AMFI…) is a soft subject when the line carries half of what is asked, three words
 at least (MFD-03). Neither changes a verdict on the 41 reads above; a GST Council line for "what did SEBI change at its board meeting" stays out.
 
+## One shared word (22 Dec 2026, OWN-AI's launch proof)
+
+"Who won the football world cup in 1966?" scored exactly ON_TOPIC on Learn lines sharing only "world" (Healthcare and Sugar growth drivers), so
+the guard served them. Three options were measured on the 41 reads: scoring 0 below the needed hits whenever the question names no subject
+(hides M6-20, a real partial); raising the line above 0.1 (hides M6-20 and CBK-17 too); and the rule taken: with no named subject, fewer than
+the needed hits and a single shared word, the line scores 0. With it the guard hides 1 of 7 good answers (T1) and lets 1 of 26 off-topic
+answers through (VCS-17), down from 3 (MAC-03 and REG-03 now hidden); the fresh 20 agree on 18 of 20.
+
 ## Known limits
 
 * The on-topic check is lexical (the question's capitalised subject and its content words, on any line's first sentence): a related line can
