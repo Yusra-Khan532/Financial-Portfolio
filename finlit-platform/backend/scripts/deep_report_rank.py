@@ -38,7 +38,8 @@ def rank(rows: List[Dict[str, Any]], cls: Dict[str, Dict[str, Any]], extra: bool
         g = groups.of(d)
         syms = groups.members(g, cap, cls)
         out.append({"doc_id": d["doc_id"], "name": d["name"], "level": g["level"], "companies": len(syms),
-                    "value_cr": round(sum(cap[s] for s in syms)), "deep": (DEEP / f"{d['doc_id']}.json").exists()})
+                    "value_cr": round(sum(cap[s] for s in syms)), "deep": (DEEP / f"{d['doc_id']}.json").exists(),
+                    "redirect": bool(d.get("canonical"))})       # a sub whose page redirects to its industry: the industry's report covers it
     out.sort(key=lambda x: (-x["value_cr"], x["doc_id"]))
     for i, x in enumerate(out, 1):
         x["rank"] = i
@@ -60,10 +61,11 @@ def main() -> None:
     if a.json:
         Path(a.json).write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
     lines = [f"| {x['rank']} | {'odd' if x['rank'] % 2 else 'even'} | `{x['doc_id']}` | {x['name']} | {x['level']} | {x['companies']} | "
-             f"{inr(x['value_cr'])} | {'deep' if x['deep'] else ''} |" for x in got]
+             f"{inr(x['value_cr'])} | {'deep' if x['deep'] else 'redirect' if x.get('redirect') else ''} |" for x in got]
     head = (f"# A3: the order of the 227 deep reports\n\nMade by `backend/scripts/deep_report_rank.py` from {base}/api/screener/universe "
             f"(prices of {uni.get('as_of')}) and FinLit's classification table (learn/groups.py). The odd ranks are one A3 session's queue, the even "
-            "ranks the other's (FinLit AI plan, A3); `deep` marks a doc whose deep report is in `backend/finlit/learn/data/deep/`. The order is "
+            "ranks the other's (FinLit AI plan, A3); `deep` marks a doc whose deep report is in `backend/finlit/learn/data/deep/`, and `redirect` a sub-industry whose page "
+            "redirects to its industry, whose report covers it (never written on its own). The order is "
             "fixed on the day it was made so the two queues never overlap; re-running it later moves the ranks with prices.\n\n"
             "| Rank | Queue | Doc | Name | Level | Companies | Value (₹ Cr) | Status |\n|---|---|---|---|---|---|---|---|\n")
     Path(a.out).write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
