@@ -121,3 +121,14 @@ def test_a_figure_carries_its_sign_as_the_source_writes_it():
             "figures": [{"company": "x", "measure": "net_loss", "label": "Loss", "period": "FY26", "unit": "₹ Cr", "value": 53,
                          "source_kind": "rating_rationale", "link": "https://www.careratings.com/a.pdf", "quote": "a loss of 53"}]}
     assert any("negative profit" in e for e in validate(data))
+
+
+def test_brickworks_rationale_on_its_document_host_is_accepted_only_as_a_rationale_on_that_path():
+    # the coordinator, 21 Dec 2026: brickworkratings.com links its rationales at bcrisp.in/BLRHTML/HTMLDocument/ViewRatingRationale... (seen there)
+    link = "https://bcrisp.in///BLRHTML/HTMLDocument/ViewRatingRationaleInitial?id=225423"
+    assert unlisted.validate(_file(link=link)) == []
+    assert unlisted.validate(_file(link="https://bcrisp.in/BLRHTML/HTMLDocument/ViewRatingRationaleReview?id=225838")) == []
+    assert unlisted.validate(_file(link="https://bcrisp.in/Home/Index")), "any other bcrisp.in page is refused"
+    assert unlisted.validate(_file(link="http://bcrisp.in/BLRHTML/HTMLDocument/ViewRatingRationaleInitial?id=1")), "https only"
+    assert unlisted.validate(_file(link=link, source_kind="annual_report")), "a rationale host never sources another kind"
+    assert "bcrisp.in" not in checks.REGULATED_DISCLOSURE and "bcrisp.in" not in checks.OFFICIAL          # not a general host anywhere
