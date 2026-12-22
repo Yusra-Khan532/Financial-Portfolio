@@ -271,9 +271,9 @@ export function CompareSec({ r }: { r: Report }) {
     <Lead t="Same fund house or another? Compare returns and the Mutual Fund Score." sub="Returns are for Growth options. Direct is compared with Direct, Regular with Regular." />
     <details className="msr-info" open><summary><span className="msr-i" aria-hidden="true">i</span><span className="msr-dt">What are AMC and Non-AMC?</span><span className="msr-chev" aria-hidden="true" /></summary>
       <div className="msr-infob">
-        <div><h4>AMC</h4><p>The Asset Management Company is the fund house that runs the fund. Here it is {amcShort}. The AMC list shows the other plans of this same fund: Regular and Direct, Growth and IDCW payout. They own the same shares, so only cost and returns differ.</p></div>
-        <div><h4>Non-AMC</h4><p>Funds of the same kind, {cat}, run by other fund houses. They own different shares, so returns and scores can differ more.</p></div>
-        <div><h4>How to read the lists</h4><p>Compare Direct with Direct and Regular with Regular. Returns are for Growth options. The Mutual Fund Score describes the past and is out of 100.</p></div>
+        <div><h4 aria-level={3}>AMC</h4><p>The Asset Management Company is the fund house that runs the fund. Here it is {amcShort}. The AMC list shows the other plans of this same fund: Regular and Direct, Growth and IDCW payout. They own the same shares, so only cost and returns differ.</p></div>
+        <div><h4 aria-level={3}>Non-AMC</h4><p>Funds of the same kind, {cat}, run by other fund houses. They own different shares, so returns and scores can differ more.</p></div>
+        <div><h4 aria-level={3}>How to read the lists</h4><p>Compare Direct with Direct and Regular with Regular. Returns are for Growth options. The Mutual Fund Score describes the past and is out of 100.</p></div>
       </div></details>
     <div className="msr-rankbar"><span>Rank by</span><Seg value={rankBy} label="Rank by" onChange={setBy} options={RANKS} disabled={(k) => k === "sc" && !canScore} />
       {!canScore && <span className="msr-tiny">{locked ? "Ranking by score needs the Gold plan." : "Ranking by score needs the other scores."}</span>}</div>
@@ -301,7 +301,7 @@ const Row = ({ k, v, why, sub }: { k: string; v: React.ReactNode; why?: string |
  *  section 09, so it showed only when that section was open. The same 12 questions, link and Show / Hide; closed at first. */
 export function FundFaqLine() {
   const [open, setOpen] = useState(false);
-  return <section className="msr-faqblk" aria-label="Questions about this page"><PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open, onOpen: setOpen }} allLink /></section>;
+  return <section className="msr-faqblk"><PageFaqs faq={MUTUAL_FUNDS_FAQ} fold={{ open, onOpen: setOpen }} allLink /></section>;
 }
 export function FactsSec({ r }: { r: Report }) {
   const { d } = r;
