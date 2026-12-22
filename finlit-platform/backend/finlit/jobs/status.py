@@ -145,6 +145,37 @@ def starved_summary(jobs, states: Dict[str, "JobState"], rows: List[Dict[str, An
             "rule": "a due job waiting longer than its own rhythm plus 3 hours, or a day without a run, takes the run-alone turn first, the longest wait first"}
 
 
+def not_running_code(rows: List[Dict[str, Any]], jobs: list, gate: Dict[str, Any], version: Optional[str]) -> List[str]:
+    """22 Dec 2026 (for #899, the coordinator: company-mix showed no reason at all): a job in this code's registry that the running supervisor does
+    not have (its published weights name every job it runs) waits for the jobs container to move to newer code. Its row says so when it has no other
+    reason. Only when the weights are the supervisor's own (not worked out here). Returns the names. Pure: tested."""
+    if gate.get("by") != "supervisor" or not isinstance(gate.get("jobs"), dict) or not gate["jobs"]:
+        return []
+    known = set(gate["jobs"])
+    ours = {j.name for j in jobs if not j.external}
+    out = []
+    for r in rows:
+        if r["name"] in ours and r["name"] not in known and not r.get("reason") and r.get("state") not in ("running", "disabled"):
+            r["reason"] = (f"not in the jobs container's code yet (it runs {version or 'an older version'}): it starts once the jobs container "
+                           "moves to the code that has this job (deploy gate)")
+            r["notInRunningCode"] = True
+            out.append(r["name"])
+    return out
+
+
+def alone_turn(turn: Any, rows: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """22 Dec 2026 (for #899): the run-alone turn the supervisor published (its heartbeat's aloneTurn: the job, the memory it needs, the most this
+    container has had free with nothing running, what is free now, what it still waits for) and the jobs queued behind it. None when no job holds
+    the turn. Pure: tested."""
+    if not isinstance(turn, dict) or not turn.get("job"):
+        return None
+    lead = f"waiting: {turn['job']} needs the memory to itself"
+    queued = sorted(r["name"] for r in rows if str(r.get("reason") or "").startswith(lead))
+    return {**turn, "queued": queued,
+            "note": "a job heavier than this container has free with nothing running runs alone, never skipped: the running jobs finish, nothing new "
+                    "starts beside it except a light job that fits now and is done before they are expected to end"}
+
+
 async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Optional[Mapping[str, str]] = None, admin: bool = False) -> Dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     env = os.environ if env is None else env
@@ -219,6 +250,10 @@ async def build(store: Any, redis: Any, now: Optional[datetime] = None, env: Opt
         if w:
             r.update(w)
     out["memoryGate"] = {k: v for k, v in gate.items() if k != "jobs"}
+    not_running_code(rows, jobs, gate, out["supervisor"].get("version"))
+    out["aloneTurn"] = alone_turn(beat.get("aloneTurn"), rows)
+    if out["aloneTurn"]:
+        out["starved"]["heldBehindAlone"] = len(out["aloneTurn"]["queued"])
     try:   # Global Desk Part 24: each offloaded task is a row like any other (class "offload"), from the run ledger; a failed read only leaves them out
         from ..world.offload.ledger import status_rows
         rows += await status_rows(store.pool, now)
