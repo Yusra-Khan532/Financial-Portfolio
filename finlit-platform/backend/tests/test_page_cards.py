@@ -415,6 +415,69 @@ async def test_the_last_call_is_the_newest_checked_call_article_of_the_company(a
     assert got["pages"] == PAGES
     assert PG.call_lines(got, "demand")[0] == "- “rural demand has started to recover in the last two months” (page 4) [Call transcript filed 12 Nov 2026]"
     assert await PG.last_call(app.state.store, "PGNONE") is None
+
+
+# ---------------------------------------------------------------------------------------------------- the last call, asked without "call" (item 2)
+@pytest.mark.parametrize("q, topics", [("What guidance did management give for revenue and margins?", ["guidance", "margins"]),    # EST-16
+                                       ("What is the company's capex plan for the next three years, and how will it be funded?", ["capex"]),   # COM-17
+                                       ("What are the main risks to this company's business?", ["risks"]),                       # COM-41
+                                       ("What is management's guidance?", ["guidance"])])
+def test_guidance_capex_plans_and_risks_are_the_call_card(q, topics):
+    assert PG.asks_page(q) == "call" and PG.call_topics(q) == topics
+
+
+@pytest.mark.parametrize("q", ["Is unsecured retail lending (personal loans, credit cards) a risk?", "What are the risks of investing in small caps?",
+                               "How does the company's guidance compare with what analysts expect?",          # EST-19: estimates FinLit does not hold
+                               "What capex plans do the top five cement companies have?", "Should I trust management's guidance?"])
+def test_other_guidance_or_risk_questions_are_not_the_call_card(q):
+    assert PG.asks_page(q) is None
+
+
+ARTICLE2 = {"sections": {
+    "guidance": [{"point": "Revenue growth guided", "page": 7, "quote": "we expect volume growth of 6 to 8% in FY27"}],
+    "margins": [{"point": "Margin band", "page": 8, "quote": "EBITDA margin should stay in the 20 to 22% band"}],
+    "capex": [{"point": "New plant", "page": 3, "quote": "we will commission the new plant at Dahej by March 2028"}],
+    "risks": [{"point": "Input costs", "page": 2, "quote": "volatility in crude-linked input costs remains the key risk"}]}}
+PAGES2 = ["Cover", "Volatility in crude-linked input costs remains the key risk for us.", "We will commission the new plant at Dahej by March 2028.",
+          "x", "x", "x", "Guidance: we expect volume growth of 6 to 8% in FY27.", "EBITDA margin should stay in the 20 to 22% band."]
+CALL2 = {"link": "https://example.com/t2.pdf", "filed": "2026-11-12", "article": ARTICLE2, "pages": PAGES2}
+
+
+def test_guidance_and_margins_quotes_both_sections_and_the_title_names_both():
+    lines = PG.call_lines(CALL2, ["guidance", "margins"], "What guidance did management give for revenue and margins?")
+    assert lines == ["- “we expect volume growth of 6 to 8% in FY27” (page 7) [Call transcript filed 12 Nov 2026]",
+                     "- “EBITDA margin should stay in the 20 to 22% band” (page 8) [Call transcript filed 12 Nov 2026]"]
+    assert PG.topic_words(["guidance", "margins"]) == "guidance and the outlook and margins and costs"
+
+
+def test_a_capex_plan_says_plainly_when_the_call_does_not_speak_of_its_funding():
+    q = "What is the company's capex plan for the next three years, and how will it be funded?"
+    assert PG.call_lines(CALL2, ["capex"], q) == [
+        "- “we will commission the new plant at Dahej by March 2028” (page 3) [Call transcript filed 12 Nov 2026]",
+        "- How it is funded: none of these points of that call speaks of it [FinLit's checked article of the call transcript]"]
+    funded = dict(CALL2, article={"sections": {"capex": [{"point": "x", "page": 3, "quote": "the new plant at Dahej will be funded through internal accruals"}]}},
+                  pages=["Cover", "x", "The new plant at Dahej will be funded through internal accruals."])
+    assert PG.call_lines(funded, ["capex"], q) == ["- “the new plant at Dahej will be funded through internal accruals” (page 3) [Call transcript filed 12 Nov 2026]"]
+    # funding not asked: no funding line
+    assert len(PG.call_lines(CALL2, ["capex"], "What is the company's capex plan?")) == 1
+
+
+async def test_the_risks_card_for_the_page_company():
+    from datetime import date
+    conn = CallConn({"link": "https://example.com/t2.pdf", "filed": date(2026, 11, 12), "article": ARTICLE2, "pages": PAGES2})
+    c = await PG.page_card(gw_for(), "What are the main risks to this company's business?", "RELIANCE", DatesStore(conn))
+    assert c["text"].splitlines() == [
+        "Reliance Industries Ltd (RELIANCE), the company of this page: what management said about risks and challenges in its last earnings call "
+        "FinLit has read (transcript filed 12 Nov 2026), in the transcript's own words, each found on its page:",
+        "- “volatility in crude-linked input costs remains the key risk” (page 2) [Call transcript filed 12 Nov 2026]"]
+
+
+@pytest.mark.parametrize("q", ["What guidance did the RBI give on rates?", "What guidance does SEBI give on mutual fund risk?",
+                               "What did the RBI governor say about inflation on the call?", "What did the finance minister say about demand on the call?",
+                               "What is the government's guidance on the fiscal deficit?", "What did the Fed say about demand on its last call?"])
+def test_a_regulator_or_the_government_is_never_the_page_company_management(q):
+    # B3's check layer (22 Dec): what a regulator, the government or a central bank says is not the page company's call
+    assert PG.asks_page(q) is None
 @pytest.mark.parametrize("q", ["What is Adani's dividend yield and payout history?", "Have insiders bought or sold Tata's shares recently?",
                                "What is HDFC’s dividend yield?"])
 async def test_a_company_the_index_does_not_resolve_is_never_answered_for_the_page_company(q):
