@@ -64,6 +64,8 @@ export type Announcement = { date: string; time: string | null; category: string
 export type Events = {
   meta: Meta; actions: Action[]; dividendYieldTtm: number | null; announcements: Announcement[];
   dividendsByFY: { periods: string[]; dps: number[]; dpsUnadjusted: number[]; basis: string; partial?: string[]; endedFY?: string };
+  // #899: from 27 Dec 2026, splits and bonuses after FinEdge's end are not in the data; a fall no recorded action explains is named
+  actionsNote?: string; unadjustedFalls?: { from: string; fromClose: number; day: string; close: number; fall: number }[];
 };
 export type Segment = { name: string; revenue: number | null; ebit: number | null; sharePct: number | null; growthPct: number | null; includes?: string[] };
 export type SegmentTrend = "growing" | "declining" | "steady" | "new" | "discontinued" | "short";

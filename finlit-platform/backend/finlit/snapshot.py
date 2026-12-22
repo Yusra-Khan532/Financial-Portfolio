@@ -19,7 +19,7 @@ import logging
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from . import coverage
+from . import candles, coverage
 from . import quality as quality_checks
 from .analytics import derived, indicators, insights, pricestats, returns, scoring
 from .normalize import events, market, ownership, ratios, statements
@@ -315,6 +315,17 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     summary["dataQuality"]["checks"] = quality_checks.run(sections, today=(now or datetime.now(timezone.utc)).date())
     quality_checks.withhold_unbelievable(summary, summary["dataQuality"]["checks"])      # a figure the checks cannot stand behind is blanked with its reason
     summary["dataQuality"]["coverage"] = coverage.assess(bundle, sections)   # what the provider sent against what this report shows
+    # #899 (after FinEdge's access ends): a standing note that splits and bonuses after 26 Dec 2026 are not in the data, and each fall in the
+    # company's own closes after that date that no recorded action explains, named (candles.unadjusted_after)
+    when = (now or datetime.now(timezone.utc))
+    if when.astimezone(timezone.utc).date() > candles.ACTIONS_SOURCE_ENDS:
+        events_section["actionsNote"] = candles.ACTIONS_NOTE
+    flagged = candles.unadjusted_after(symbol, official.get("t") or [], official.get("c") or [])
+    if flagged:
+        events_section["unadjustedFalls"] = flagged
+        summary["dataQuality"]["notes"] = [*summary["dataQuality"].get("notes", []), *(
+            f"The price fell {f['fall']}% on {f['day']} and no split or bonus is on record for it: if it was one, the prices before it are not "
+            "adjusted yet" for f in flagged)]
     if bundle.get("_source"):
         summary["dataQuality"]["notes"] = [*summary["dataQuality"].get("notes", []), "Some figures come from our secondary data source."]
         summary["dataQuality"]["coverage"]["reasons"].append("complete via secondary source: " + ", ".join(sorted(bundle["_source"])))
