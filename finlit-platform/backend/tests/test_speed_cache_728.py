@@ -305,17 +305,20 @@ async def test_the_hubs_public_part_is_kept_for_its_ttl_and_rebuilt_once_after(a
 
 # ------------------------------------------------------------------------------------------------ jobs status
 def _status_app(monkeypatch, delay=0.05):
-    calls = []
+    calls, gate = [], {"event": None}
 
     async def fake_build(store, redis, now=None, env=None, admin=False):
         calls.append(admin)
         await asyncio.sleep(delay)
+        if gate["event"] is not None:
+            await gate["event"].wait()          # a build held open by the test
         return {"n": len(calls)}
     monkeypatch.setattr(jobs_status, "build", fake_build)
     jobs_status._cache.update(t=0.0, body=None)
     a = FastAPI()
     a.include_router(jobs_status.router)
     a.state.store = type("St", (), {"redis": None, "pool": None})()
+    a.state.gate = gate
     return a, calls
 
 
@@ -327,10 +330,14 @@ async def test_jobs_status_one_build_for_a_burst_then_stale_while_one_rebuild_ru
         assert all(r.headers["cache-control"] == "no-store" for r in got)
         assert (await c.get("/api/jobs/status")).json()["n"] == 1 and len(calls) == 1     # a hit
         jobs_status._cache["t"] -= jobs_status.STATUS_TTL + 1                              # past the ttl, inside the stale window
-        t0 = time.perf_counter()
-        quick = await asyncio.gather(*[c.get("/api/jobs/status") for _ in range(10)])
-        assert {r.json()["n"] for r in quick} == {1} and time.perf_counter() - t0 < 0.05 + 0.04   # served at once
-        await asyncio.sleep(0.1)
+        # served at once: all ten answers come back while the one rebuild they started is held open (before: under 0.09 s of wall clock,
+        # then a fixed 0.1 s for the rebuild to end)
+        a.state.gate["event"] = held = asyncio.Event()
+        quick = await asyncio.wait_for(asyncio.gather(*[c.get("/api/jobs/status") for _ in range(10)]), 120)
+        assert {r.json()["n"] for r in quick} == {1} and not jobs_status._lock["task"].done()
+        held.set()
+        await asyncio.wait_for(jobs_status._lock["task"], 120)
+        a.state.gate["event"] = None
         assert len(calls) == 2 and (await c.get("/api/jobs/status")).json()["n"] == 2       # one rebuild for the ten
         jobs_status._cache.update(t=0.0, body=None)                                        # emptied (what the older tests do): built while waiting
         assert (await c.get("/api/jobs/status")).json()["n"] == 3
@@ -422,15 +429,15 @@ def test_the_calendar_days_are_byte_for_byte_what_they_were():
 def test_the_three_month_calendar_is_lighter():
     decls, entries, today = _synthetic_quarter(n=5000)
     lo, hi = date(2026, 9, 14), date(2026, 12, 14)
-    t = time.perf_counter()
+    t = time.thread_time()          # this thread's CPU time, not the wall clock: a burst of load on a CI runner cannot land on one side only
     for _ in range(5):
         _calendar_days_before(decls, entries, lo, hi, today)
-    before = (time.perf_counter() - t) / 5
+    before = (time.thread_time() - t) / 5
     R.rows_by_date(entries["2026-09"])
-    t = time.perf_counter()
+    t = time.thread_time()
     for _ in range(5):
         R.calendar_days(decls, entries, lo, hi, today)
-    after = (time.perf_counter() - t) / 5
+    after = (time.thread_time() - t) / 5
     assert after < before                                              # (measured: about 10x less work for 5,000 companies)
 
 
