@@ -95,7 +95,7 @@ _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9₹(\"'])|\s*;\s+")
 _PAST = {"sold": "sell", "bought": "buy", "grew": "grow", "rose": "rise", "fell": "fall", "paid": "pay", "won": "win", "spent": "spend",
          "held": "hold", "cut": "cut", "raised": "rais", "lost": "los", "growth": "grow", "growing": "grow", "risen": "rise", "rising": "rise",
          "returned": "return", "returning": "return", "earned": "earn", "earning": "earn", "earnings": "earn", "taxed": "tax", "banking": "bank", "highest": "high", "lowest": "low",
-         "higher": "high", "lower": "low", "yielded": "yield", "flowing": "flow", "monthly": "month", "yields": "yield", "closed": "close", "traded": "trade",
+         "higher": "high", "lower": "low", "yielded": "yield", "flowing": "flow", "monthly": "month", "worth": "value", "yields": "yield", "closed": "close", "traded": "trade",
          "taxes": "tax"}
 # Measures written in capitals (P/E, GDP, FIIs) are what is asked, not who it is about: they count as topic words, never as the subject.
 _MEASURES = {"pe", "gdp", "cpi", "wpi", "eps", "roe", "roce", "nim", "npa", "casa", "ipo", "fii", "fpi", "dii", "sip", "nav", "aum", "ebitda",
@@ -114,7 +114,7 @@ _FINANCE = {"equity", "equitie", "stock", "nifty", "sensex", "fund", "mutual", "
             "volatility", "derivative", "hedge", "treasury", "coupon", "maturity", "pension", "annuity", "nps", "ppf", "elss",
             "ltcg", "stcg", "capitalisation", "capitalization", "shareholder", "consolidated", "standalone", "subsidiary", "merger",
             "acquisition", "buyback", "qip", "fpo", "sme", "mainboard", "subscription", "allotment", "pledge",
-            "guidance", "utilisation", "realisation", "infrastructure", "msme", "fintech", "business"}
+            "guidance", "utilisation", "realisation", "infrastructure", "msme", "fintech", "business", "marketcap"}
 # The off-topic probe (22 Dec 2026, 207 general questions against every Learn line FinLit's own path served): with no named subject, these words
 # matched finance lines by chance ("the world's largest ocean", "the capital of India", "the value of pi", "players in a football team"). Alone they
 # are no evidence that a line is on the question; a line needs one other shared word.
@@ -178,7 +178,11 @@ _FRAME = {"compare", "affect", "expect", "expected", "reach", "changed", "help",
 _SAME = [(re.compile(r"\bforeign (?:portfolio |institutional )?(?:investors?|institutions?)\b|\bforeign institutional\b"), " fii "),
          (re.compile(r"\bdomestic (?:institutional )?(?:investors?|institutions?)\b|\bdomestic institutional\b"), " dii "),
          (re.compile(r"\bforeign exchange\b"), " forex "), (re.compile(r"\bcrude oil\b"), " crude "),
-         (re.compile(r"\bmoney plants?\b"), " moneyplant ")]      # a houseplant, not money
+         (re.compile(r"\bmoney plants?\b"), " moneyplant "),      # a houseplant, not money
+         # the market's own names: a line on the Nifty or the Sensex is on "the stock market"; passenger vehicles are cars (the 3 finance
+         # answers the word test refused, named in the probe test since 22 Dec 2026)
+         (re.compile(r"\bmarket (?:cap|capitali[sz]ation)\b"), " marketcap value "),   # "the Nifty 50 companies are worth ..." is its market cap
+         (re.compile(r"\b(?:nifty(?: 50)?|sensex)\b", re.I), " nifty market "), (re.compile(r"\bpassenger (?:vehicles?|cars?)\b"), " car ")]
 
 
 def _plain(text: str) -> str:
