@@ -6,6 +6,7 @@ nor to 370 of the 372 Learn docs. Each list here is the one on the page, under t
   /superinvestors   the investors FinLit's editors track, A to Z (superinvestors/TrackedNames.tsx)
   /glossary         its topics, each with its first terms (pages/Glossary.tsx); a term's page links the next terms of its topic (task #913)
   /learn/fno-academy   the lessons by module, and the practice tools (pages/FnoAcademy.tsx)
+  /discover         its themes, A to Z, each to its own page (only the ones that may be indexed: seo.theme_indexed)
   /learn            the economy docs by the question they answer, the industries, the indices and the tool guides (learn/LearnHub.tsx)
 A to Z inside a group, never by size or return: a list is not a ranking. A list that is not at hand is left out, and the page is served without it.
 """
@@ -20,7 +21,7 @@ from urllib.parse import quote
 log = logging.getLogger(__name__)
 
 KEEP_S = 600.0            # a finished list is kept this long in the process
-PAGES = ("etfs", "superinvestors", "learn", "learn/fno-academy", "glossary")
+PAGES = ("etfs", "superinvestors", "learn", "learn/fno-academy", "glossary", "discover")
 TOPIC_TERMS = 5           # terms linked under each glossary topic: the hub stays short, and each term leads to the rest of its topic
 UNCLASSIFIED = "Not classified"                                        # the word the ETF filter uses for a name that does not say its category
 TRACKED_HEADING = "Tracked investors, A to Z"                         # the same words as superinvestors/trackedNames.ts (tests/test_internal_links_921.py)
@@ -113,6 +114,13 @@ def glossary_html() -> str:
                                        for k in sorted(topics, key=str.lower))
 
 
+def themes_html(pages: Dict[str, Dict[str, Any]]) -> str:
+    """Discover's themes, A to Z, with how many companies have each as their main theme."""
+    from . import seo
+    mine = sorted(((t["label"], slug, t["n"]) for slug, t in pages.items() if seo.theme_indexed(t)), key=lambda x: x[0].lower())
+    return "<h2>Themes, A to Z</h2><ul>" + "".join(f'<li><a href="/discover/themes/{_e(s)}">{_e(name)}</a> ({n} companies)</li>' for name, s, n in mine) + "</ul>" if mine else ""
+
+
 async def of(app: Any, page: str) -> str:
     """The list of a hub page as HTML; "" for any other page, or when the list is not at hand. Never raises, never builds anything, and never asks the
     database for a list: the ETFs come from the copy the ETF pages hold (etf.held_rows)."""
@@ -129,6 +137,9 @@ async def of(app: Any, page: str) -> str:
             text = etfs_html(await etf.held_rows(app) or [])
         elif page == "superinvestors":
             text = investors_html()
+        elif page == "discover":
+            from .discovery.api import theme_pages
+            text = themes_html(await theme_pages(app, build=False) or {})
         elif page == "glossary":
             text = glossary_html()
         elif page == "learn/fno-academy":

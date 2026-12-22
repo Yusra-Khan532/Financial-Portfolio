@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+from collections import Counter
 from typing import Any, Dict, List, Optional
 
 from . import keywords as K
@@ -236,6 +237,26 @@ async def board(store, per_event: Optional[int] = FILINGS_PER_EVENT, per_theme: 
     return {"updated": last.isoformat() if last else None, "companies": len(out_rows), "read": sum(stat.values()), "days": NEWS_DAYS,
             "rows": out_rows, "themes": list(themes.values()), "efil": efil, "thfil": thfil, "events": list(EVENTS), "eventsTracked": sorted(set(S.EVENT_LABEL) & set(EVENTS)),
             "caution": K.CAUTION, "method": _method()}
+
+
+def theme_pages(b: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """What the server's own text of each theme page (/discover/themes/<slug>, seo.render_theme) needs, cut from the board: {slug: the theme's counts,
+    its companies as (name, symbol) A to Z, how many stand at each stage, their NSE industries, and the days of their presentations}. A theme shown
+    inside another ("Renewable Power") is {"moved": the other's slug}. The figures are the ones its page shows (discovery/Views.tsx ThemePage)."""
+    out: Dict[str, Dict[str, Any]] = {}
+    for t in b.get("themes") or []:
+        rows = [r for r in b.get("rows") or [] if r["th"] == t["name"]]
+        stages, inds = Counter(r["st"] for r in rows), Counter(r["ind"] for r in rows if r.get("ind"))
+        days = sorted(r["dd"] for r in rows if r.get("dd"))
+        out[t["slug"]] = {"label": t["label"], "broad": t["broad"], "n": t["n"], "also": t["also"], "filings": t["news"]["filings"], "days": b.get("days"),
+                          "verify": t["verify"][:5], "stages": [(s, stages[s]) for s in (*K.STAGE_LABEL.values(), "Not stated") if stages[s]],
+                          "industries": sorted(inds.items(), key=lambda x: (-x[1], x[0])), "from": days[0] if days else None, "to": days[-1] if days else None,
+                          "companies": sorted(((r["n"], r["s"]) for r in rows), key=lambda x: (x[0].lower(), x[1]))}
+    for t in b.get("themes") or []:
+        for name in t["merged"]:
+            slug = re.sub(r"^-|-$", "", re.sub(r"[^a-z0-9]+", "-", name.lower().replace("&", "and")))
+            out.setdefault(slug, {"moved": t["slug"]})
+    return out
 
 
 MINE_TTL_S = 600                 # task #660 (A1b): the board for a member's own list is cut from one copy kept 10 minutes per worker (built nightly)

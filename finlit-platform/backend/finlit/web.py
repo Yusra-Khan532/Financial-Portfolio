@@ -282,6 +282,15 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             if story is None:
                 return seo.not_found(base)
             return seo.render_data_story(base, story, *got) if got else None    # no stored figures yet: the plain app, which says so
+        if seo.THEME_PAGE.match(p):     # a theme of Discover, from the board the page itself reads
+            from .discovery.api import theme_pages
+            pages, slug = await theme_pages(request.app), p.rsplit("/", 1)[1]
+            if pages is None:
+                return None             # no company placed yet: the page says so itself
+            t = pages.get(slug)
+            if t is None:
+                return seo.not_found(base)
+            return seo.moved(f"/discover/themes/{t['moved']}") if t.get("moved") else seo.render_theme(base, slug, t)
         if seo.LEARN_DOC.match(p):      # task #640: a Learn doc, only while it is published (and the learn_docs switch is on)
             from .learn.site import seo_page
             return await seo_page(request, base, p)
@@ -363,11 +372,16 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 stories = await datastory.read_days(request.app.state.store)
             except Exception:   # nosec B110 - no data story table yet: the sitemap just leaves them out
                 stories = None
+            try:                # the themes of Discover that may be indexed
+                from .discovery.api import theme_pages
+                themes = tuple((s, seo._day(t["to"])) for s, t in (await theme_pages(request.app) or {}).items() if seo.theme_indexed(t))
+            except Exception:   # nosec B110 - the board cannot be read: the sitemap just leaves themes out
+                themes = ()
             from .learn.site import sitemap_paths
             from . import content_dates
             body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["changed"] or r["results"]) for r in rows], datetime.now(timezone.utc).date(),
                                    tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos, stories,
-                                   content_dates.dated())
+                                   content_dates.dated(), themes)
             try:
                 await redis.set(seo.SITEMAP_KEY, body, ex=3600)
             except Exception:   # nosec B110 - Redis down: built each time

@@ -149,6 +149,7 @@ async def test_the_pages_are_served_with_their_lists_and_without_them_when_not_a
 
 
 # ---------------------------------------------------------------- the walk: every page type of the sitemap from "/"
+THEMES = {"solar-technology": {"label": "Solar Technology", "broad": False, "n": 20}, "nuclear-energy": {"label": "Nuclear Energy", "broad": False, "n": 1}}
 COMPANIES = [("TCS", "Tata Consultancy Services Ltd", "IT"), ("500001", "Example Ltd", None)]
 
 
@@ -162,7 +163,7 @@ def rendered(path: str):
         return seo.render_data_stories(BASE, {s.slug: date(2026, 12, 21) for s in datastory.STORIES})
     if p in seo.PUBLIC:
         lists = {"etfs": lambda: seo_lists.etfs_html(rows(3)), "superinvestors": seo_lists.investors_html, "learn": seo_lists.learn_html,
-                 "learn/fno-academy": seo_lists.fno_html, "glossary": seo_lists.glossary_html}
+                 "learn/fno-academy": seo_lists.fno_html, "glossary": seo_lists.glossary_html, "discover": lambda: seo_lists.themes_html(THEMES)}
         return seo.render_static(BASE, p, lists[p]() if p in lists else "")
     if head == "stocks":
         return seo.render_company(BASE, value, value, None)
@@ -206,7 +207,7 @@ def test_every_page_type_of_the_sitemap_is_reached_by_links_from_the_home_page()
     dated = "written" in inspect.signature(getattr(seo, "sitemap_rows", seo.sitemap_xml)).parameters      # task #664 part 2 dates funds and docs
     xml = seo.sitemap_xml(BASE, [(s, day) for s, _, _ in COMPANIES], day, letters, funds=((119551, day),) if dated else (119551,),
                           learn=tuple((x, day) for x in learn) if dated else learn, etfs=tuple((r["symbol"], day) for r in rows(3)), ipos=((1913, day),),
-                          stories={s.slug: day for s in datastory.STORIES})
+                          stories={s.slug: day for s in datastory.STORIES}, themes=tuple((s, day) for s, t in THEMES.items() if seo.theme_indexed(t)))
     listed = [html.unescape(u).removeprefix(BASE) or "/" for u in re.findall(r"<loc>([^<]+)</loc>", xml)]
     assert len(listed) > 1500 and any(x.startswith("/funds/") for x in listed) and any(x.startswith("/ipo/") for x in listed)
     seen = walk()

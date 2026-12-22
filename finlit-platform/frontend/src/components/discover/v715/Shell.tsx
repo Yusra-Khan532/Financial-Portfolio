@@ -89,11 +89,12 @@ function Jump() {
 
 function TitleBox() {
   const c = useDsc(), b = c.d.board, phone = usePhone(), f = useFigsMaybe();
+  const Name = c.route.theme ? "p" : "h1";   // on a theme's page the heading of the page is the theme (Views.tsx ThemePage); this box looks the same
   const pres = dLong(b?.updated), px = dLong(c.d.pricesAsOf);
   const asOf = pres && px ? (pres === px ? `Presentations and prices to ${pres}` : `Presentations to ${pres}, prices to ${px}`) : pres ? `Presentations to ${pres}` : "";
   return <header className="d7-title" aria-labelledby="d7-h1">
     <div className="d7-title-l">
-      <div className="d7-title-r1">{!phone && <span className="d7-eyebrow">Research · Find stocks</span>}<h1 id="d7-h1" className="ui-title">Discover</h1><HowItWorks /></div>
+      <div className="d7-title-r1">{!phone && <span className="d7-eyebrow">Research · Find stocks</span>}<Name id="d7-h1" className="ui-title d7-name">Discover</Name><HowItWorks /></div>
       <p className="d7-title-s">Companies grouped by what they are building, from their newest investor presentations{asOf ? (phone ? " · " + (pres || "") : " · " + asOf) : ""}</p>
       {phone && f && <p className="d7-title-f"><b>{inGroup(f.strip.placed)}</b> placed · <b>{inGroup(f.strip.themes)}</b> themes · <b>{f.events.length}</b> filing groups</p>}
     </div>

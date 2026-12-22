@@ -147,7 +147,7 @@ export function ThemePage({ theme }: { theme: string }) {
   const follow = () => prefs.set({ followThemes: following ? p.followThemes.filter((x) => x !== id) : [...p.followThemes, id] });
   return <>
     <Crumb trail={[[BASE, "Themes"]]} here={t.label} />
-    <div className="dsc-dh"><div><h2>{t.label}{t.broad && <><span className="dsc-flg">Broad</span><I k="broad" /></>}</h2>
+    <div className="dsc-dh"><div><h1 className="ui-title dsc-th1">{t.label}{t.broad && <><span className="dsc-flg">Broad</span><I k="broad" /></>}</h1>
       <p>{s.n} {s.n === 1 ? "company has" : "companies have"} this as their main theme{t.also ? <>, and {alsoWords(t.also)} <I k="also" /></> : null}.</p></div>
       <div className="dsc-dha"><Jump />
         <Dd label="What to check" icon={Ico.list} title="What to check in this theme" wide right cls="dw-chk">{() => <>

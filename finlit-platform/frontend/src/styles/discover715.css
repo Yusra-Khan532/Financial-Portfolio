@@ -73,6 +73,10 @@
 .d715 .d7-title-r1 { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .d715 .d7-eyebrow { font-size: var(--ui-fs-11); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ui-d715-panel-edge); }
 .d715 .d7-title h1 { font: 500 var(--fs-28)/1.1 var(--serif); letter-spacing: -.01em; }
+/* on a theme's page the theme is the h1, and "Discover" here a paragraph that keeps the h1's look (finlit-premium.css; phones: mobile-app.css) */
+.d715 .d7-title p.ui-title.d7-name { font: 500 var(--fs-28)/1.1 var(--serif); letter-spacing: -.01em; }
+.is-side .shell-main .d715 .d7-title p.ui-title.d7-name { font-size: var(--fs-32); line-height: 1.15; letter-spacing: -.005em; }
+@media (max-width: 860px) { :root .d715 .d7-title p.ui-title.d7-name { font-size: var(--fs-24) !important; line-height: 1.2 !important; } }
 .d715 .d7-title-s { font-size: var(--fs-13); color: var(--d-ink2); margin-top: 4px; }
 .d715 .d7-title-f { font-size: var(--fs-14); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--d-line2); color: var(--d-ink2); }
 .d715 .d7-title-f b { color: var(--d-ink); font-size: var(--fs-16); }

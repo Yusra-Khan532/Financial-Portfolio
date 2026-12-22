@@ -219,6 +219,8 @@ LEARN_DOC = re.compile(r"^learn/(?:sectors|economy|indices|tools)/[a-z0-9]+(?:-[
 # Task #787: FinLit's monthly data stories (/research/data, /research/data/<slug>); only the slugs in finlit/datastory.py are pages.
 DATA_STORIES = "research/data"
 DATA_STORY = re.compile(r"^research/data/[a-z0-9]+(?:-[a-z0-9]+)*$")
+# A theme of Discover (/discover/themes/<slug>), answered only when the kept board has it (web.py); any other address under discover/themes/ is a 404.
+THEME_PAGE = re.compile(r"^discover/themes/[a-z0-9]+(?:-[a-z0-9]+)*$")
 # Task #662 (search pipeline S2): a value under these is answered only once web.py has looked it up the way its page does (an unknown value is a 404).
 LOOKUP_PREFIXES = ("etfs", "ipo", "sectors", "superinvestors", "superinvestors/name", "timeline", "prism", "blog")
 SYMBOL_VALUE = re.compile(r"^[A-Za-z0-9&_.\-]{1,24}$")       # an ETF or company symbol in any case (the pages upper-case it), or an ETF's ISIN
@@ -320,6 +322,8 @@ def is_known(path: str) -> Optional[bool]:
         return None if p == DATA_STORIES or p.rsplit("/", 1)[1] in datastory.BY_SLUG else False
     if p.startswith("companies/"):
         return None if p.count("/") == 1 and p.split("/")[1] in DIR_LETTERS else False
+    if p.startswith("discover/themes/"):
+        return None if THEME_PAGE.match(p) else False
     if p.startswith("discover/") and 1 <= p.count("/") <= 3:     # task #260: /discover/themes/<slug>, /discover/sectors/<macro>/<sector> ...
         return True
     head, _, value = p.rpartition("/")
@@ -1727,6 +1731,52 @@ SECTOR_ETFS = {"bank", "psu_bank", "pvt_bank", "financial", "ev", "auto", "healt
                "realty", "chemicals", "defence", "manufacturing", "theme"}
 
 
+# A theme page of Discover with fewer companies than this says too little of its own to be a search result; nor do the two broad groups, which
+# general words such as orders and capacity place, not a technology. Both stay open pages, kept out of search and of the sitemap.
+THEME_MIN = 5
+
+
+def theme_indexed(t: Dict[str, Any]) -> bool:
+    return not t.get("moved") and not t["broad"] and t["n"] >= THEME_MIN
+
+
+def render_theme(base: str, slug: str, t: Dict[str, Any]) -> Rendered:
+    """One theme of Discover (/discover/themes/<slug>): what its page shows from the stored board (discovery/board.theme_pages), and its companies A to
+    Z. Says what companies write about themselves; no company comes before another for any reason but its name."""
+    name, n, also, path = t["label"], t["n"], t["also"], f"discover/themes/{slug}"
+    title = _title(f"{name}: Listed Indian Companies | {BRAND}", f"{name}: Companies | {BRAND}")
+    if n:
+        what = (f"{n} listed Indian {'company has' if n == 1 else 'companies have'} {name} as {'its' if n == 1 else 'their'} main theme"
+                + (f", and {also} more {'mentions' if also == 1 else 'mention'} it" if also else "") + ".")
+    else:
+        what = f"No company on FinLit Discover has {name} as its main theme now" + (f"; {also} {'mentions' if also == 1 else 'mention'} it" if also else "") + "."
+    desc = _fit(what, "Placed by their own investor presentations.", "See each one's stage and filings.", "Information only.")
+    lines: List[str] = [what, "FinLit places a company in a theme by the words of its newest investor presentation filed with NSE."]
+    if t["from"]:
+        a, b = say_day(_day(t["from"])), say_day(_day(t["to"]))
+        lines.append(f"The {'presentation is' if n == 1 else 'presentations are'} dated {a}." if a == b else f"The presentations are dated {a} to {b}.")
+    if n:
+        said = [f"{k} {s if s.startswith('MoU') else s.lower()}" for s, k in t["stages"]]
+        lines += [Heading("How far along they are"), ("By the company's" if n == 1 else "By the companies'") + f" own sentences on the theme: {_and(said)}."]
+    if t["industries"]:
+        top, rest = t["industries"][:5], t["industries"][5:]
+        lines += [Heading("Where they sit on NSE's classification"), "By industry: " + _and([f"{i} ({k})" for i, k in top] + ([f"{len(rest)} more"] if rest else [])) + "."]
+    if t["filings"]:
+        lines += [Heading("Exchange filings"), f"{t['filings']:,} exchange {'filing' if t['filings'] == 1 else 'filings'} of the last {t['days']} days "
+                  f"{'names' if t['filings'] == 1 else 'name'} this theme."]
+    lead = ""
+    if t["verify"]:
+        lead += "<h2>What to check in this theme</h2><ul>" + "".join(f"<li>{_e(v)}</li>" for v in t["verify"]) + "</ul>"
+    lead += ("<p>A theme word or a filing alone is not proof of real business. Check the figures, orders and status in the company's own documents. "
+             "Information only, not a recommendation.</p>")
+    if t["companies"]:
+        lead += f"<h2>Companies in {_e(name)}, A to Z</h2><ul>" + "".join(f'<li><a href="/stocks/{_e(s)}">{_e(c)} ({_e(s)})</a></li>' for c, s in t["companies"]) + "</ul>"
+    ok = theme_indexed(t)
+    ld = [_crumbs(base, [("Discover", "/discover"), (name, "/" + path)]),
+          {"@context": "https://schema.org", "@type": "CollectionPage", "name": name, "url": f"{base}/{path}", "description": desc}]
+    return Rendered(200, _head(base, path, title, desc, ok, ld), _body(name, lines, NAV, path, lead=lead), "index" if ok else "noindex", title)
+
+
 def render_etf(base: str, r: Dict[str, Any]) -> Rendered:
     """One ETF (/etfs/<symbol>): its name, fund house, category and the latest price and returns the stored data holds, as its page shows them.
     Task #665 (part 7): the page's own words (etf_facts) say every stored figure of the ETF, so the page is more than the site's shared links."""
@@ -2243,7 +2293,7 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
                 funds: Tuple[Tuple[int, Optional[date]], ...] = (), journal: Tuple[Tuple[str, Optional[date]], ...] = (),
                 learn: Tuple[Tuple[str, Optional[date]], ...] = (), etfs: Tuple[Tuple[str, Optional[date]], ...] = (),
                 ipos: Tuple[Tuple[int, Optional[date]], ...] = (), stories: Optional[Dict[str, date]] = None,
-                written: Optional[Dict[str, Optional[date]]] = None) -> str:
+                written: Optional[Dict[str, Optional[date]]] = None, themes: Tuple[Tuple[str, Optional[date]], ...] = ()) -> str:
     """Task #664 part 2: each `lastmod` is a day the page's own content really changed, and a page whose day is not known has none (the protocol
     allows that; a made-up "today" teaches engines to ignore the field). `today` only keeps a day still to come (an IPO's coming listing) out of
     `lastmod`. `written`: the day each repository-written page (glossary terms, F&O lessons, tracked investors) last changed (content_dates.dated);
@@ -2292,6 +2342,8 @@ def sitemap_xml(base: str, companies: List[Tuple[str, Optional[date]]], today: d
         add(f"learn/paths/{x['slug']}", None, "monthly", "0.7")
     for key in tracked_keys():                        # task #662: the investors FinLit's editors track, dated by their own entry (#664)
         add(f"superinvestors/{key}", written.get(f"superinvestors/{key}"), "monthly", "0.5")
+    for slug, day in themes:                          # each theme of Discover that may be indexed, dated by its companies' newest presentation
+        add(f"discover/themes/{slug}", day, "weekly", "0.6")
     for sym, day in etfs:                             # task #662: each active ETF, dated by its last price
         if SYMBOL.match(sym):
             add(f"etfs/{sym}", day, "weekly", "0.6")
