@@ -129,6 +129,30 @@ def falls(t: List[str], c: List[Any], limit: float = FALL_FLAG) -> List[tuple]:
     return [(t[i - 1], c[i - 1], t[i], c[i]) for i in range(1, len(t)) if c[i - 1] and c[i] and c[i] / c[i - 1] < limit]
 
 
+# 22 Dec 2026 (for #899, docs/finlit-ai/FINEDGE-AFTER-26-DEC.md): after FinEdge's access ends no source gives FinLit a new split or bonus, so a
+# fall it would have explained is named on the report instead (snapshot: events.unadjustedFalls and a data-quality note); nothing is adjusted
+# from the prices alone
+ACTIONS_SOURCE_ENDS = date(2026, 12, 26)
+ACTIONS_NOTE = ("Splits and bonuses after 26 Dec 2026 are not in this data (FinLit's corporate-actions source ended then): per-share history, "
+                "dividends per share and yields are not adjusted for one after that date unless it is marked here.")
+
+
+def unadjusted_after(symbol: str, t: List[str], c: List[Any], since: date = ACTIONS_SOURCE_ENDS) -> List[dict]:
+    """The one-day falls of more than 40% in a company's closes after `since` that no recorded action (ACTIONS) explains: a split or bonus FinLit
+    has no record of, or a real crash. [{"from", "fromClose", "day", "close", "fall"}]. Pure: tested."""
+    acts = ACTIONS.get(str(symbol or "").upper()) or []
+    out = []
+    for prev_day, prev, day, close in falls(t, c):
+        d = date.fromisoformat(str(day)[:10])
+        if d <= since:
+            continue
+        if any(abs((d - date.fromisoformat(ex)).days) <= ACTION_DAYS and abs((prev / close) / ratio - 1) <= ACTION_FIT for ex, ratio, _ in acts):
+            continue
+        out.append({"from": str(prev_day)[:10], "fromClose": float(prev), "day": str(day)[:10], "close": float(close),
+                    "fall": round(100 * (1 - float(close) / float(prev)), 1)})
+    return out
+
+
 async def big_falls(store, days: int = 400) -> List[dict]:
     """Task #659, fault 6: every company whose stored candles hold a one-day fall of more than 40% in the last `days` that no recorded action explains,
     for a check (a bonus or split not adjusted, or a real crash). Read-only."""

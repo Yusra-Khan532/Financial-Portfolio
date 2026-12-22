@@ -42,7 +42,7 @@ def test_a_company_s_balance_sheet_and_cash_flow_come_five_years_dated_with_the_
 def test_a_lender_gets_its_statements_but_no_cash_conversion_net_debt_or_working_capital_days():
     st = DRF.statements_of(BATCH["HDFCBANK"], lender=True)
     assert st["cash_flow"]["rows"]["operating"] and st["balance_sheet"]["rows"]["total_assets"]
-    assert set(st["worked_out"]) == {"years", "rule", "capex_to_revenue_pct"}
+    assert set(st["worked_out"]) == {"years", "rule", "capex_to_revenue_pct", "finance_costs", "effective_tax_rate_pct"}
     assert DRF.statements_of({}, lender=False) is None                                  # nothing stored: no block, never zeros
 
 
@@ -84,6 +84,36 @@ def test_refresh_statements_adds_the_block_and_keeps_every_other_figure_of_the_f
     monkeypatch.setattr(DRF, "fetch_financials_all", lambda base, syms, prepare, **k: ({}, {"ULTRACEMCO": "HTTP 503"}, {}))
     with pytest.raises(DRF.FactBuildFailed):
         DRF.refresh(p, "https://finlitventures.com", ["statements"])                       # never a half-refreshed file
+
+
+def _report(doc_id, lender_syms=()):
+    from finlit.learn.autowrite import handles, sections
+    f = json.loads((ROOT / "docs" / "learn-deep" / "facts" / f"{doc_id}.json").read_text(encoding="utf-8"))
+    for r in f["results_top"]:
+        if r["symbol"] in BATCH:
+            r["statements"] = DRF.statements_of(BATCH[r["symbol"]], lender=r["symbol"] in lender_syms)
+    reg = handles.Registry(f)
+    doc, _ = sections.assemble(sections.skeleton(f, reg, doc_id=doc_id), reg, {})
+    return f, doc, next(s["body_html"] for s in doc["sections"] if s["key"] == "bs")
+
+
+def test_the_pipeline_report_shows_the_companies_cash_flow_capex_and_working_capital_every_figure_traced():
+    f, doc, bs = _report("A-I-construction-materials--cement-cement-products")
+    assert "Cash flow and capital spending of the largest companies" in bs and "Working capital and debt of the largest companies" in bs
+    assert "15,316" in bs and "−9,678" in bs and "187.6%" in bs and "25 days" in bs
+    assert doc["aspects"]["capex"]["status"] == "covered" and doc["aspects"]["working_capital"]["status"] == "covered"
+    assert [e for e in AUDIT.audit_numbers(doc, f) if e.startswith("bs")] == []                    # every figure is the fact file's
+    from finlit.learn import aspects
+    assert not [e for e in aspects.of_doc(doc)[0] if "capex" in e or "working_capital" in e]
+
+
+def test_a_bank_report_shows_cash_flow_but_no_cash_conversion_or_working_capital_table_and_no_statements_shows_nothing():
+    f, doc, bs = _report(BANKS, lender_syms=("HDFCBANK",))
+    assert "Cash flow and capital spending" in bs and "Cash conversion" not in bs and "Working capital and debt" not in bs
+    f2 = json.loads((ROOT / "docs" / "learn-deep" / "facts" / f"{BANKS}.json").read_text(encoding="utf-8"))
+    from finlit.learn.autowrite import handles, sections
+    blocks, ev = sections._statement_blocks(f2, lender=True)
+    assert blocks == [] and ev == {}                                                               # no statements in the file: no table
 
 
 def _ultra():
@@ -164,6 +194,16 @@ def test_net_debt_is_against_cash_only_and_a_missing_borrowings_row_is_not_state
     st = DRF.statements_of(f, lender=False)
     assert "net_debt" not in st["worked_out"] and st["worked_out"]["net_debt_cash_only"] == [None] * 5
     assert sum(1 for w in st["withheld"] if w["row"] == "net_debt_cash_only" and "not stated" in w["reason"]) == 5
+
+
+def test_a_changed_period_is_labelled_in_the_table_and_withheld_figures_show_a_dash_with_why():
+    from finlit.learn.autowrite import sections
+    st = DRF.statements_of(_ultra(), lender=False)
+    st["periods"][-1]["changed"], st["periods"][-1]["end"] = True, "2026-09-30"
+    f = {"results_top": [{"symbol": "ULTRACEMCO", "name": "UltraTech Cement Ltd", "statements": st}]}
+    blocks, ev = sections._statement_blocks(f, lender=False)
+    h = "".join(b.html for b in blocks)
+    assert "FY26 (period to 2026-09-30, not a full year)" in h and "Net debt (cash only)" in h and set(ev) == {"capex", "working_capital"}
 
 
 def test_working_capital_days_are_withheld_under_one_crore_of_revenue_or_above_ten_years_of_it():
