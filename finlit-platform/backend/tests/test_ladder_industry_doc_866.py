@@ -79,3 +79,17 @@ async def test_the_fertilizer_question_is_answered_from_the_fertilizers_doc_end_
     res = await smoke.run(app.state.settings, app.state.store, limiter=Open())
     docs = [x.split("(FinLit Learn: ")[1].split(" ›")[0] for x in seen[0]["text"].splitlines() if "(FinLit Learn: " in x]
     assert res["passed"] == 1 and docs and set(docs) == {"Fertilizers & Agrochemicals"}, (res, docs)
+
+
+@pytest.mark.parametrize("q", [
+    "What is the neutral interest rate, and where do central banks think it is?",      # h2h CBK-10: a central bank is not the Banks industry
+    "What did the Reserve Bank of India say?", "When does the Bank of England meet?", "What does the World Bank expect for India?",
+    "How does a Fed rate cut affect the rupee?", "What did the ECB decide?", "What is the People's Bank of China doing?",
+])
+def test_a_central_bank_is_not_the_banks_industry(q):
+    assert ladder.industry_doc(q) is None
+
+
+def test_a_question_on_banks_beside_a_central_bank_still_reads_the_banks_doc():
+    assert ladder.industry_doc("How does the RBI rate hike affect bank margins?") == "/learn/sectors/financial-services/banks"
+    assert ladder.industry_doc("How do central bank rate cuts affect banks' net interest margins?") == "/learn/sectors/financial-services/banks"

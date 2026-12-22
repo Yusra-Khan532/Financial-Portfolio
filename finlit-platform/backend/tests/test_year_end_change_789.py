@@ -37,7 +37,7 @@ def test_the_results_table_and_the_ratio_history_name_the_same_year_alike():
     m = statements.year_label_map(t)
     assert m == {"2023-09": "FY23", "2024-09": "FY24", "2025-09": "FY25", "2026-03": "FY26"}
     assert ratios._fy({"header": "Sep 2025"}, 9, m) == "FY25" and ratios._fy({"header": "Mar 2026"}, 9, m) == "FY26"
-    assert ratios._fy({"header": "Sep 2025"}, 9) == "FY26"                                 # without the map: the old name
+    assert ratios._fy({"header": "Sep 2025"}, 9) == "FY25"                                 # without the map: the year it ends in (#899; was FY26)
     assert ratios._fy({"header": "Dec 2025"}, 3, {"2026-03": "FY26"}) is None              # an interim row of a March company is still dropped
 
 
