@@ -84,7 +84,6 @@ export default defineConfig({
     // a font is always a file, however small (S6, the rupee sign's 1.4 KB one): the site's CSP is font-src 'self', which refuses a font inside a sheet
     assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
     sourcemap: "hidden", chunkSizeWarningLimit: 300,
-    manifest: true,   // S6 (task #666): read by scripts/critical-css.mjs (each page's own first style sheet), which then removes it
     // Fewer page files (task #745). Every release renames every file, so right after a deploy no Cloudflare location has them and each one is
     // fetched from the server in Sydney: measured live on 15 Dec 2026 with Cloudflare's copy empty, the company report needed 160 files and showed
     // its content after 20.4 s, the dashboard (132 files) after 15.6 s. Most of those files were tiny shared pieces (72 of the report's 157 under
