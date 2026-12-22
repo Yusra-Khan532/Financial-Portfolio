@@ -518,3 +518,25 @@ def test_a_segment_table_is_not_a_statement():
             "i. Finance Cost 1,078.57 1,085.59 1,109.80 2,164.16 2,230.66 4,529.26\n"
             "Profit before Tax 19,771.61 22,848.02 12,544.71 42,619.63 23,289.04 42,414.89\n")
     assert pl.read([text]) == []
+
+
+def test_a_note_number_closing_the_labels_bracket_is_not_a_figure():
+    # Hero MotoCorp, Jun 2026 consolidated: "Share in net profit/(loss) of associates (Refer note 10) (43.89) (52.27) 629.44 384.58"
+    assert pl.split_row("Share in net profit/(loss) of associates (Refer note 10) (43.89) (52.27) 629.44 384.58") == (
+        "Share in net profit/(loss) of associates (Refer note 10)", ["(43.89)", "(52.27)", "629.44", "384.58"])
+
+
+def test_an_exceptional_expense_with_blank_cells_is_placed_by_the_pbt_tie_as_a_cost():
+    # Hero MotoCorp, Jun 2026 consolidated: "6 Exceptional item" then "Expenses towards New Labour Code - 119.00", profit before tax (5-6)
+    text = _text("xyz_q2fy27_standalone_SYNTHETIC.txt")
+    for a, b in (("4   Exceptional items (refer note 4)   (25.00)          -            -         (25.00)          -        40.00",
+                  "4   Exceptional items\n    Expenses towards new labour codes (refer note 4)  25.00   25.00"),
+                 ("5   Profit before tax (3+4)            795.70       669.40       623.20      1,465.10     1,211.40     2,695.65",
+                  "5   Profit before tax (3-4)            795.70       669.40       623.20      1,465.10     1,211.40     2,655.65"),
+                 ("640.20", "610.20"), ("30.15\n", "20.15\n"), ("670.35", "630.35")):
+        assert a in text, a
+        text = text.replace(a, b)
+    (tab,) = pl.read([text])
+    exc = [c["row"].get("exceptionalItemsBeforeTax") for c in tab["columns"]]
+    assert exc == [pytest.approx(-25 * CR), 0.0, 0.0, pytest.approx(-25 * CR), 0.0, 0.0]
+    assert all(c["ties"]["pbt"] for c in tab["columns"]) and tab["counts"]["dropped"] == 0

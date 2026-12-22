@@ -95,6 +95,9 @@ def split_row(line: str) -> Tuple[str, List[str]]:
     k = len(parts)
     while k > 0 and _is_fig(parts[k - 1]):
         k -= 1
+    # "(Refer note 10) (43.89) ..." split at "note": the "10)" closes the label's bracket, it is not a figure the scan lost an opening bracket of
+    if k < len(parts) and re.fullmatch(r"\d{1,3}\)", parts[k]) and re.search(r"\((?:refer\s+)?notes?\s*(?:no\.?)?$", " ".join(parts[:k]), re.I):
+        k += 1
     return " ".join(parts[:k]), parts[k:]
 
 
@@ -449,8 +452,8 @@ def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_
         low = clean_label(lab)
         if key in ("total_expenses", "pre_exc", "exceptional", "associates", "pbt", "tax_total", "tax_current", "pat_pre", "pat"):
             in_exp = False                                          # the expense block ends at its total, or at the first row after it
-        if low.startswith("expenses") or low in ("expenditure", "expenses:", "total expenditure") and key is None:
-            in_exp = True
+        if (low.startswith("expenses") or low in ("expenditure", "expenses:", "total expenditure")) and key is None and "total_expenses" not in got:
+            in_exp = True                     # the expenses heading; never after their total ("Expenses towards New Labour Code" is exceptional)
         if "attributable" in low:
             attr = "tci" if "comprehensive" in low else ("profit" if not owners_taken else "tci")
         elif "comprehensive" in low and key is None:
@@ -461,6 +464,12 @@ def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_
             rev_cands.append((lab, [value_of(f) for f in fs]))      # revenue, its parts, or its total: the income tie picks
         if key in ("total_income", "total_expenses") or key in EXPENSE_LINES or low.startswith("expenses") or low.startswith("expenditure"):
             income_block = False
+        if key is None and fs and len(fs) != ncols and low and "pre_exc" in got and "pbt" not in got and not in_exp:
+            unread.add("exceptional")      # "Expenses towards New Labour Code - 119.00": an exceptional line with blank cells; placed by the pbt tie
+            skipped.append(f"exceptional: line '{lab[:40]}': {len(fs)} figures for {ncols} columns")
+            if "exceptional" not in got:
+                partial.append(("exceptional", lab, fs))
+            continue
         if key is None and len(fs) == ncols and low and "pre_exc" in got and "pbt" not in got and not in_exp:
             exc_parts.append((lab, [value_of(f) for f in fs]))      # "8. Exceptional item" / "Impact of Labour Codes": its lines
             continue
@@ -606,8 +615,12 @@ def _place_partial(cols: List[date], got: Dict[str, Any], extra: List[Tuple[str,
         if key == "exceptional" and "pbt" in got and "pre_exc" in got:
             resid = [None if col("pbt", i) is None or col("pre_exc", i) is None else col("pbt", i) - col("pre_exc", i) - (col("associates", i) or 0.0)
                      for i in range(n)]
-            placed = place([value_of(f) for f in fs], resid, 2 * 10 ** -decs(["pbt", "pre_exc"]) + 1e-9)
-            if placed:
+            tol = 2 * 10 ** -decs(["pbt", "pre_exc"]) + 1e-9
+            placed = place([value_of(f) for f in fs], resid, tol)
+            if not placed and re.search(r"expense|provision|impairment|loss|write|cost", lab, re.I) and not re.search(r"income|gain|profit", lab, re.I):
+                # an exceptional expense printed as a positive figure under a "(5-6)" total: the same placement with the figures as costs
+                placed = place([(-v if v is not None else None, d) for v, d in (value_of(f) for f in fs)], resid, tol)
+            if placed and sum(1 for p in partial if p[0] == "exceptional") == 1:
                 got["exceptional"] = placed
                 labels["exceptional"] = lab
                 unread.discard("exceptional")
