@@ -371,13 +371,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # turned every question into a 429. It stays safe: the month's allowance (Postgres, taken atomically) still caps each member's written answers,
     # a member whose allowance cannot be written either is answered without a model (no model cost), and the site-wide limits still apply.
     await limit(request, "ask:min", f"u:{ctx.user_id}", 6, 60, fail_open=True)
-    if no_key and kind == "summary":
-        # FinLit AI plan F3 (docs/finlit-ai/NO-API.md row 2): with no model key at all, the Prism summary is written from the card by rules
-        # (ask/prism_local.py: the same stance, checked by the same rule); not taken from the month's summaries. No card: the answer from FinLit's
-        # own data below (task #771, never a dead end).
-        local = await local_summary(request, st, store, ctx, body.symbol or "", cap, month)
-        if local is not None:
-            return local
+    if (no_key or local) and kind == "summary":
+        # FinLit AI plan F3 (docs/finlit-ai/NO-API.md row 2): with no model key at all, or the Prism summary in local mode (OWN-AI, 22 Dec 2026), the
+        # Prism summary is written from the card by rules (ask/prism_local.py: the same stance, checked by the same rule); not taken from the month's
+        # summaries. No card: the answer from FinLit's own data below (task #771, never a dead end).
+        card_reply = await local_summary(request, st, store, ctx, body.symbol or "", cap, month)
+        if card_reply is not None:
+            return card_reply
     # Global Desk Part 20 (D121): the desk's tools are offered only while the desk is open to this member (administrators always)
     world_open = kind == "question" and await world_desk_open(request)
     if kind == "question" and guard.find(question):
