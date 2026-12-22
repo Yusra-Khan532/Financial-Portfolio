@@ -798,7 +798,9 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     With `max_minutes` the run stops itself at that budget (looked at before every company, each company capped at INGEST_COMPANY_TIMEOUT_S) and
     ends normally, so the job is recorded as finished and the rest is taken by the next run. Without it (14 Nov 2026) every night's run tried all
     ~5,800 stale companies, reached the job's hard limit, was killed mid-chunk and never recorded a success, so the job showed overdue for days."""
-    pending = await store.pending_symbols(statement, hours, limit)
+    # 22 Dec 2026 (for #899): with a top set, the companies up to prune's kept rank that have no stored report are loaded after it
+    keep = prune_keep(os.environ) if limit is not None else None
+    pending = await (store.pending_symbols(statement, hours, limit, keep=keep) if keep else store.pending_symbols(statement, hours, limit))
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
     lenders_before = await _lenders_pending(store, statement, limit)
     fin_before = await _count(store, "financials_missing", statement, limit)
