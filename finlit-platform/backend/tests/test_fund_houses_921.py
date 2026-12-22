@@ -100,8 +100,10 @@ async def test_the_addresses_the_data_and_the_list_on_the_funds_page(tmp_path):
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
         r = await c.get("/funds/house/beta-sons")
         assert r.status_code == 200 and "beta &amp; Sons Mutual Fund: all funds" in r.text and 'href="/funds/4"' in r.text
-        for gone in ("/funds/house/not-a-house", "/funds/house", "/funds/house/a/b", "/funds/house/Alpha"):
+        for gone in ("/funds/house/not-a-house", "/funds/house", "/funds/house/a/b", "/funds/house/Not-A-House"):
             assert (await c.get(gone)).status_code == 404, gone
+        r = await c.get("/funds/house/Alpha")                                       # task #917: another case is one 301 to the page
+        assert r.status_code == 301 and r.headers["location"] == "/funds/house/alpha"
         hub = (await c.get("/funds")).text
         assert f"<h2>{seo_lists.HOUSES_HEADING}</h2>" in hub and '<a href="/funds/house/alpha">Alpha Mutual Fund</a> (3)' in hub
         md = await c.get("/funds/house/alpha.md")
