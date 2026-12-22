@@ -23,6 +23,8 @@ import time
 import zlib
 from calendar import monthrange
 from dataclasses import dataclass, field
+import os
+from collections import OrderedDict
 from datetime import date, datetime, timedelta, timezone
 from statistics import median
 from typing import Any, Dict, List, Optional, Tuple
@@ -564,8 +566,38 @@ async def _build(store, e: date, decls: Dict[str, Decl], today: date) -> Entry:
 
 # ------------------------------------------------------------------ cache (stale-while-revalidate, like the screener table)
 _decl: Optional[Tuple[float, Dict[str, Dict[str, Decl]]]] = None
-_entries: Dict[str, Entry] = {}
+_entries: "OrderedDict[str, Entry]" = OrderedDict()   # the least recently used quarter first (see _keep)
 _tasks: Dict[str, asyncio.Task] = {}
+
+
+def quarters_kept() -> int:
+    """RESULTS_QUARTERS_KEPT (default 6, never below the 2 pinned quarters)."""
+    try:
+        return max(2, int(os.environ.get("RESULTS_QUARTERS_KEPT", "6")))
+    except ValueError:
+        return 6
+
+
+QUARTERS_KEPT = quarters_kept()
+
+
+def _keep(qkey: str, entry: Optional[Entry] = None) -> None:
+    """22 Dec 2026 (memory headroom): one Entry per quarter a visitor opens holds the whole market's rows for it, and they used to stay for the life
+    of the website process (only a reset cleared them). Now `qkey` becomes the most recently used and, past QUARTERS_KEPT, the least recently used
+    quarter goes, except the two latest quarters kept (what the pages ask most). One let go is built again when asked (get_entry).
+    Tested: tests/test_results_quarters_lru.py."""
+    if entry is not None:
+        _entries[qkey] = entry
+    if qkey in _entries:
+        _entries.move_to_end(qkey)
+    if len(_entries) <= QUARTERS_KEPT:
+        return
+    pinned = set(sorted(_entries, key=lambda k: parse_quarter(k) or date.min, reverse=True)[:2])
+    for k in list(_entries):
+        if len(_entries) <= QUARTERS_KEPT:
+            break
+        if k not in pinned:
+            del _entries[k]
 _dlock, _elock = asyncio.Lock(), asyncio.Lock()   # two locks: building a quarter reads the declarations, which may need their own lock
 
 
@@ -621,14 +653,16 @@ async def get_entry(store, qkey: str, force: bool = False) -> Entry:
     assert e is not None
     cur = _entries.get(qkey)
     if cur and not force:
+        _keep(qkey)
         if time.time() - cur.loaded >= _ttl(cur) and qkey not in _tasks:
             _tasks[qkey] = asyncio.create_task(_refresh_entry(store, qkey))
         return cur
     async with _elock:
         cur = _entries.get(qkey)
         if cur is None or force:
-            _entries[qkey] = await _built(store, qkey, force)
-    return _entries[qkey]
+            cur = await _built(store, qkey, force)
+        _keep(qkey, cur)
+    return cur
 
 
 async def _refresh_entry(store, qkey: str) -> None:
@@ -636,8 +670,9 @@ async def _refresh_entry(store, qkey: str) -> None:
         cur = _entries.get(qkey)
         if cur is not None and cur.sig is not None and cur.sig == await _probe(store, today_ist()):
             cur.loaded = time.time()   # nothing it is built from has changed: as current as a rebuild would be
-        else:
+        elif cur is not None:              # a quarter let go meanwhile is not brought back by its refresh (the next request builds it)
             _entries[qkey] = await _built(store, qkey)
+            _keep(qkey)
     except Exception:
         log.exception("results for %s not refreshed", qkey)
     finally:
