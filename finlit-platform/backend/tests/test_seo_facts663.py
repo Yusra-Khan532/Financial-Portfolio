@@ -6,6 +6,8 @@ integration tests, which load the recorded provider fixtures of a listed company
 import copy
 import json
 import re
+from datetime import datetime, timezone
+from decimal import Decimal
 
 import httpx
 import pytest
@@ -14,7 +16,7 @@ from fastapi import FastAPI
 from finlit import seo, seofacts
 from finlit.web import mount_frontend
 from test_seo import BASE, INDEX
-from test_seo_company import GROUP, sections
+from test_seo_company import ADVICE, GROUP, sections, visible
 
 
 def test_the_kept_record_is_the_page_s_own_facts_and_the_report_is_not_changed():
@@ -84,6 +86,31 @@ async def test_keeping_the_record_never_fails_the_load():
     assert await seofacts.keep(FakeStore(), "EXIND", "consolidated", {"summary": "not a report"}) is False
 
 
+def score_row(**kw):
+    """The score row of a company scored in bulk long ago, joined with last night's listing price. The figures are made up."""
+    more = {"is_bank": 0.0, "sales_cagr_5y": 9.5, "profit_cagr_5y": 11.25, "p2_fy": 2026.0, "q_revenue": 120.0, "q_net_profit": 8.0, "q_period_end": 20260930.0,
+            **kw.pop("more", {})}
+    return {"statement": "standalone", "pe": Decimal("18.40"), "pb": 2.1, "roe": 12.0, "roce": 15.5, "debt_to_equity": 0.35, "dividend_yield": 0.8,
+            "operating_margin": 11.0, "market_cap": 300.0, "sector": "Industrial Machinery", "industry": "Industrial Products", "macro_sector": "Industrials",
+            "metrics": json.dumps(more), "worked_at": datetime(2026, 12, 3, 20, 0, tzinfo=timezone.utc),       # 4 Dec 01:30 in India
+            "l_price": Decimal("52.40"), "l_market_cap": Decimal("310.00"), "l_high52": Decimal("80.00"), "l_low52": Decimal("41.10"),
+            "l_traded_at": datetime(2026, 12, 21, 10, 0, tzinfo=timezone.utc), **kw}
+
+
+def test_the_score_row_s_facts_are_each_dated_and_nothing_undated_is_kept():
+    f = seofacts.from_score(score_row())
+    assert f["metrics"]["pe"] == {"v": 18.4, "p": "As of 4 Dec 2026"} and f["metrics"]["market_cap"] == {"v": 310.0, "p": "Today"}
+    assert (f["price"], f["priceDay"], f["ratiosAsOf"], f["fundamentalsAsOf"], f["statement"]) == (52.4, "2026-12-21", "2026-12-04", "FY26", "standalone")
+    assert f["metrics"]["sales_cagr"] == {"v": 9.5, "p": "5Y"} and f["quarter"]["now"] == "Sep 2026"
+    assert not {"owners", "peers", "years", "dividend"} & set(f)              # the row does not say which quarter or years: left out, never guessed
+    f = seofacts.from_score(score_row(l_price=None, l_traded_at=None))      # not in the nightly listing: no price, the market cap of the ratios' day
+    assert "price" not in f and f["metrics"]["market_cap"] == {"v": 300.0, "p": "As of 4 Dec 2026"}
+    assert "debt_to_equity" not in seofacts.from_score(score_row(more={"is_bank": 1.0}))["metrics"]
+    assert "pe" not in seofacts.from_score(score_row(pe=-4.0))["metrics"]
+    empty = dict.fromkeys(("pe", "pb", "roe", "roce", "debt_to_equity", "dividend_yield", "operating_margin", "metrics"))
+    assert seofacts.from_score(score_row(**empty)) is None and seofacts.from_score(score_row(worked_at=None)) is None
+
+
 @pytest.fixture
 def kept_only(tmp_path):
     """A company with no stored report (scored in bulk, or its report pruned) and a kept facts record."""
@@ -92,8 +119,14 @@ def kept_only(tmp_path):
     asked = []
 
     class C:
-        async def fetchrow(self, q, sym):
-            return {"name": "Example Industries Ltd", "sector": "Industrials", "has_consolidated": True} if sym in ("EXIND", "NOFACTS") else None
+        async def fetchrow(self, q, sym, *_a):
+            asked.append(q)
+            if "FROM scores" in q:
+                return score_row() if sym == "SCORED" else None
+            if "FROM ingest_runs" in q:
+                return {"status": "rejected", "started_at": datetime(2026, 12, 18, 20, 0, tzinfo=timezone.utc)}
+            asked.pop()
+            return {"name": "Example Industries Ltd", "sector": "Industrials", "has_consolidated": True} if sym in ("EXIND", "NOFACTS", "SCORED") else None
 
         async def fetch(self, q, *a):
             asked.append(q)
@@ -145,8 +178,41 @@ async def test_a_company_without_a_stored_report_shows_its_kept_figures(kept_onl
     assert '<a href="/sectors/industrial-machinery">' in r.text and '<a href="/stocks/PEERA">' in r.text
     assert [("snapshots" in q, "seo_facts" in q) for q in asked] == [(True, False), (False, True)]   # the stored report is looked for first
     seo._cache.clear()
-    r = await client.get("/stocks/NOFACTS")                                  # neither: the plain page, as before
+    r = await client.get("/stocks/NOFACTS")                                  # none at all: the plain page, which says why
     assert r.status_code == 200 and "How healthy" not in r.text and "Example Industries Ltd (NOFACTS) share analysis" in r.text
+    assert "No figures are shown for Example Industries yet: its last load, on 19 Dec 2026, did not pass FinLit&#x27;s accuracy checks" in r.text
+
+
+async def test_a_company_with_only_a_score_row_shows_those_figures_dated(kept_only, monkeypatch):
+    """22 Dec 2026: 8 of 40 sampled pages were companies last scored before seo_facts existed; their figures were in the scores row all along."""
+    from finlit import sector_api
+    monkeypatch.setattr(sector_api, "group_of", lambda sym: None)
+    no_identity(monkeypatch, isins={"SCORED": "INE000X01036"})
+    client, asked = kept_only
+    seo._cache.clear()
+    r = await client.get("/stocks/SCORED")
+    assert [next(t for t in ("snapshots", "seo_facts", "scores") if f"FROM {t}" in q) for q in asked] == ["snapshots", "seo_facts", "scores"]   # the last resort
+    text = visible(r.text)
+    assert "How healthy is Example Industries financially?" in text
+    assert ("In FinLit's figures of 4 Dec 2026, Example Industries had a debt to equity ratio of 0.35, a return on capital employed of 15.5% and an operating "
+            "margin of 11.0% (standalone figures to FY26).") in text
+    for row in ("Share price ₹52.40 21 Dec 2026", "Market capitalisation ₹310 crore 21 Dec 2026", "Price to earnings (P/E) 18.40 4 Dec 2026"):
+        assert row in text, row
+    assert "In the quarter to Sep 2026, revenue was ₹120 crore and net profit was ₹8 crore. These are standalone figures" in text
+    assert "0.80% over the last twelve months, at the 4 Dec 2026 share price" in text and "Who owns" not in text and "None" not in text
+    desc = re.search(r'<meta name="description" content="([^"]*)"', r.text).group(1)
+    assert "market cap ₹310 crore (21 Dec 2026), P/E 18.4" in desc and "(4 Dec 2026)" in desc and len(desc) <= 155     # each figure beside its own day
+    assert "INE000X01036" in r.text and not ADVICE.search(text.split("not a recommendation")[0])
+
+
+def test_the_audit_reads_the_reason_a_thin_page_gives():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("seo_audit", Path(__file__).parents[1] / "scripts" / "seo_audit.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    page = seo.render_company(BASE, "NOFACTS", "Example Industries Ltd", None, {"missing": "its statements have not been loaded yet."})
+    assert mod.WHY_THIN.search(page.body).group(1) == "its statements have not been loaded yet."
 
 
 async def test_the_structured_data_carries_the_isin_and_the_full_name_as_the_api_sends_them(kept_only, monkeypatch):
@@ -225,3 +291,20 @@ async def test_a_slim_load_keeps_the_record_and_a_full_load_refreshes_it(store):
     assert again["built_at"] > row["built_at"]
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM seo_facts WHERE symbol = 'RELIANCE'")
+
+
+@pg
+async def test_the_score_row_and_the_reason_are_read_from_the_real_tables(store):  # noqa: F811
+    """The two queries against the real schema: a scored company with no report and no kept record, then one never scored whose load failed."""
+    async with store.pool.acquire() as conn:
+        await store._upsert_score(conn, {"symbol": "ZZFSCO", "statement": "standalone", "model": "v1", "overall": 50, "pe": 18.4, "roce": 15.5, "market_cap": 300.0,
+                                         "metrics": {"sales_cagr_5y": 9.5, "q_revenue": 120.0, "q_period_end": 20260930.0}})
+        await conn.execute("INSERT INTO listing_quotes (symbol, price, market_cap, traded_at) VALUES ('ZZFSCO', 52.4, 310, '2026-12-21T10:00:00Z') ON CONFLICT (symbol) DO NOTHING")
+        facts, _ = await seofacts.company_facts(conn, "ZZFSCO", True)
+        assert facts["metrics"]["pe"]["v"] == 18.4 and facts["price"] == 52.4 and facts["priceDay"] == "2026-12-21" and facts["quarter"]["now"] == "Sep 2026"
+        assert (await seofacts.company_facts(conn, "ZZFNONE", True))[0] is None
+        assert await seofacts.why_none(conn, "ZZFNONE") == "its statements have not been loaded yet."
+    await store.log_run("ZZFNONE", "consolidated", "failed", 1, 5, {})
+    async with store.pool.acquire() as conn:
+        assert "did not complete" in await seofacts.why_none(conn, "ZZFNONE")
+        await conn.execute("DELETE FROM listing_quotes WHERE symbol = 'ZZFSCO'")
