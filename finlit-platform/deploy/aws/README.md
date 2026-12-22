@@ -128,6 +128,13 @@ server only; the fallback is `finlit-2026-12-20_204417.dump`. The script runs in
   to its copy (etag and body md5), added but different, kept (a row stored meanwhile, listed with its count), or missing. Any different or missing
   row rolls the whole transaction back. The live rows are read again after the commit. `REMOVE_DUMP=yes` deletes the fetched dump only after
   that, and only if it is named in `OFFSITE_DUMPS`.
+- **Prices too:** the prune deleted each dropped company's report and its rows in `price_daily` together. Nothing else went per company: the
+  score row stays, the page facts were kept in `seo_facts`, and the other tables are thinned by age, as they still are. Each restored `price`
+  section holds the daily series the report was saved with, which is what `save_snapshot` wrote to `price_daily`. So in the same transaction,
+  its last 500 days go back insert-only, classed the same way: a day stored meanwhile is kept, a day that differs rolls everything back. Until
+  then, a report save puts them back only when that company is rebuilt.
+- **A second prune** (22 Dec, old code): its copy is `finlit-2026-12-22_165142.dump`. Name it outright with `DUMP=` and that prune's start as
+  the cutoff. Restore the newer dump first, so a company both prunes touched gets its newer report.
 - **When:** `run` only after #2206 is live in the jobs container. Otherwise the next prune (old code) removes the restored companies outside the
   top 2,500 again. Not across the 20:30 UTC nightly backup, whose offsite step thins the backups folder.
 - **After 29 Dec:** offsite thinning (7 days there) removes the 21 Dec dump from the top folder. Both pre-prune dumps are hard-linked in

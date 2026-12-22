@@ -20,6 +20,9 @@
 #   4. run (same command, with -e CONFIRM=yes; add -e REMOVE_DUMP=yes to delete the fetched dump once the restore is verified, which it does
 #      only for a dump named in OFFSITE_DUMPS, so its checked copy stays on the other server):
 #      bash deploy.sh compose exec -T -e OFFSITE_DUMPS="$THERE" -e CONFIRM=yes -e REMOVE_DUMP=yes backup sh -s -- run < restore-lost-reports.sh
+#   A second prune (22 Dec, old code, before #2206 reached the jobs container): its copy is the 22 Dec 16:51 dump. Name it outright, with that
+#   prune's start (UTC) as the cutoff: -e DUMP=finlit-2026-12-22_165142.dump ... sh -s -- check 2026-12-22T21:10:00Z. Same rules. Restore the
+#   NEWER dump first: a company both prunes touched then gets its newer report, and the older dump's run skips it (insert-only).
 #   "run" only after #2206 (prune keeps what the FinEdge capture does not hold) is live in the jobs container, or the next prune removes the
 #   restored companies outside the top 2,500 again; and not across the 20:30 UTC nightly backup (its offsite step thins the backups folder).
 #
@@ -40,6 +43,9 @@
 #      and body md5 both), added but different (a failure: rolled back), not added because a row was stored meanwhile (kept; listed, with
 #      its count), or missing (a failure: rolled back);
 #   5. after the commit the live database is read again; 6. the scratch database is dropped (on exit, also on a failure);
+#   4b. in the same transaction, the daily prices the prune also deleted (price_daily; it deletes a company's report and its prices together):
+#      each restored price section holds the series the report was saved with (sections.price.daily, which save_snapshot wrote to price_daily),
+#      so its last PRICE_DAYS (500) days go back with INSERT ... ON CONFLICT DO NOTHING, classed the same way (a day stored meanwhile is kept);
 #   7. with REMOVE_DUMP=yes, the dump file is removed, only now and only if it is on the other server (OFFSITE_DUMPS).
 # The site reads Postgres for a company not in its Redis cache, so a restored report shows at its next open; the nightly loader refreshes it.
 set -eu
@@ -50,13 +56,15 @@ SCRATCH="${SCRATCH_DB:-finlit_restore}"
 LIVE="${PGDATABASE:-finlit}"
 LISTED_DAYS="${LISTED_DAYS:-30}"
 MAX_RANK="${MAX_RANK:-0}"
+DUMP="${DUMP:-}"                           # a dump named outright (still strictly before the cutoff), e.g. tonight's prune: see the header
+PRICE_DAYS="${PRICE_DAYS:-500}"             # store.PRICE_DAYS: price_daily keeps this many days
 DUMP_BYTES="${DUMP_BYTES:-1400000000}"      # a nightly dump's size, for the room needed to fetch one (1.26 and 1.31 GB on 20 and 21 Dec)
 FETCH="bash /opt/finlit/src/finlit-platform/deploy/aws/backup-offsite.sh fetch"
 log() { echo "$(date -u '+%F %T') UTC restore-lost-reports: $*"; }
 die() { log "$*" >&2; exit 1; }
 mb() { echo "$(( $1 / 1048576 )) MB"; }
 case "$MODE" in check|run) ;; *) echo "usage: restore-lost-reports.sh check|run [CUTOFF, default 2026-12-21T21:10:00Z]" >&2; exit 2 ;; esac
-case "$LISTED_DAYS$MAX_RANK$DUMP_BYTES" in *[!0-9]*) die "LISTED_DAYS, MAX_RANK and DUMP_BYTES must be whole numbers" ;; esac
+case "$LISTED_DAYS$MAX_RANK$DUMP_BYTES$PRICE_DAYS" in *[!0-9]*) die "LISTED_DAYS, MAX_RANK, DUMP_BYTES and PRICE_DAYS must be whole numbers" ;; esac
 # finlit-YYYY-MM-DD_HHMMSS.dump sorts by its UTC start time; the cutoff in the same form
 cut="$(printf '%s' "$CUTOFF" | sed -E 's/^([0-9]{4}-[0-9]{2}-[0-9]{2})[T _]([0-9]{2}):?([0-9]{2}):?([0-9]{2}).*$/\1_\2\3\4/')"
 printf '%s' "$cut" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{6}$' || die "CUTOFF not understood: $CUTOFF"
@@ -78,6 +86,14 @@ fi
 pick_here="$(printf '%s\n' $here | newest_before)"
 pick_there="$(printf '%s\n' ${OFFSITE_DUMPS:-} | newest_before)"
 best="$(printf '%s\n%s\n' "$pick_here" "$pick_there" | newest_before)"
+if [ -n "$DUMP" ]; then                     # named outright: the same rules (its name before the cutoff; here, or fetched first)
+  DUMP="$(basename "$DUMP")"
+  printf '%s\n' "$DUMP" | grep -Eq "$NAME" || die "DUMP must be a name like finlit-2026-12-22_165142.dump (got $DUMP)"
+  [ "$(printf '%s\n' "$DUMP" | newest_before)" = "$DUMP" ] || die "$DUMP was taken at or after the cutoff $cut: refused"
+  best="$DUMP"
+  if printf '%s\n' $here | grep -qx "$DUMP"; then pick_here="$DUMP"
+  elif ! printf '%s\n' ${OFFSITE_DUMPS:-} | grep -qx "$DUMP"; then die "$DUMP is not here${OFFSITE_DUMPS:+ nor on the other server}"; fi
+fi
 live_bytes="$(psql -d "$LIVE" -At -v ON_ERROR_STOP=1 -c "SELECT pg_total_relation_size('snapshots')")"
 if [ -n "$best" ] && [ "$best" != "$pick_here" ]; then
   need=$(( DUMP_BYTES + 2 * live_bytes )); free=$(free_bytes)
@@ -129,6 +145,13 @@ psql -d "$SCRATCH" -v ON_ERROR_STOP=1 -q \
                        WHERE NOT EXISTS (SELECT 1 FROM live_summary l WHERE l.symbol = d.symbol AND l.statement = d.statement)" \
   -c "CREATE TABLE chosen AS SELECT symbol, statement FROM gone WHERE listed AND ($MAX_RANK = 0 OR rn <= $MAX_RANK)" \
   -c "CREATE TABLE lost AS SELECT s.* FROM snapshots s JOIN chosen c USING (symbol, statement)" \
+  -c "CREATE TABLE lost_prices AS SELECT DISTINCT ON (symbol, day) symbol, day, o AS open, h AS high, l AS low, c AS close, v AS volume FROM (
+        SELECT l.symbol, (t.d)::date AS day, round((b->'daily'->'o'->>(t.i - 1)::int)::numeric, 2) AS o, round((b->'daily'->'h'->>(t.i - 1)::int)::numeric, 2) AS h,
+               round((b->'daily'->'l'->>(t.i - 1)::int)::numeric, 2) AS l, round((b->'daily'->'c'->>(t.i - 1)::int)::numeric, 2) AS c,
+               round((b->'daily'->'v'->>(t.i - 1)::int)::numeric)::bigint AS v, l.statement
+        FROM (SELECT symbol, statement, body::jsonb AS b FROM lost WHERE section = 'price') l,
+             jsonb_array_elements_text(CASE WHEN jsonb_typeof(l.b->'daily'->'t') = 'array' THEN l.b->'daily'->'t' ELSE '[]'::jsonb END) WITH ORDINALITY AS t(d, i)
+      ) x WHERE c IS NOT NULL AND day >= current_date - $PRICE_DAYS ORDER BY symbol, day, (statement = 'consolidated') DESC" \
   -c "CREATE TABLE lost_now AS SELECT f.* FROM facts f WHERE f.listed AND NOT EXISTS (SELECT 1 FROM live_summary l WHERE l.symbol = f.symbol)"
 S() { psql -d "$SCRATCH" -At -F ' | ' -v ON_ERROR_STOP=1 -c "$1"; }
 log "in the dump with no stored summary now, by rank band (company-bases; listed now = in companies with a successful load in $LISTED_DAYS days):"
@@ -154,8 +177,10 @@ S "SELECT l.symbol, l.rn, CASE WHEN l.in_capture THEN 'capture' ELSE 'not in cap
 log "no copy in the dump (first built after it, or never built; rebuild these from the capture or ingest them): $(S "SELECT count(*) FROM lost_now l WHERE NOT EXISTS (SELECT 1 FROM dump_summary d WHERE d.symbol = l.symbol)")"
 companies="$(S "SELECT count(*) FROM chosen")"
 rows="$(S "SELECT count(*) FROM lost")"
+prices="$(S "SELECT count(*) FROM lost_prices")"
 limit=""; [ "$MAX_RANK" = 0 ] || limit=" (MAX_RANK $MAX_RANK)"
 log "to restore: $companies company-bases, $rows rows$limit"
+log "and their daily prices (price_daily, which the prune also emptied; from each restored price section, the last $PRICE_DAYS days): $prices rows for $(S "SELECT count(DISTINCT symbol) FROM lost_prices") companies"
 S "SELECT statement || ': ' || string_agg(symbol, ',' ORDER BY symbol) FROM chosen GROUP BY statement ORDER BY statement"
 
 if [ "$MODE" = check ]; then
@@ -167,6 +192,7 @@ fi
 
 # 4. add them and class every wanted row, in ONE transaction: a row added but different, or missing, rolls it all back
 psql -d "$SCRATCH" -At -v ON_ERROR_STOP=1 -c "COPY (SELECT symbol, statement, section, body, etag, generated_at FROM lost) TO STDOUT" > "$work/rows"
+psql -d "$SCRATCH" -At -v ON_ERROR_STOP=1 -c "COPY (SELECT symbol, day, open, high, low, close, volume FROM lost_prices) TO STDOUT" > "$work/prices"
 psql -d "$LIVE" -At -F ' | ' -v ON_ERROR_STOP=1 -q > "$work/classes" <<SQL || die "rolled back: nothing changed in $LIVE (the reason is above; the scratch database is dropped on exit, the dump is kept)"
 BEGIN;
 CREATE TEMP TABLE restore_in (symbol text, statement text, section text, body text, etag text, generated_at timestamptz) ON COMMIT DROP;
@@ -186,16 +212,36 @@ CREATE TEMP TABLE classed ON COMMIT DROP AS
   FROM restore_in w
   LEFT JOIN snapshots s USING (symbol, statement, section)
   LEFT JOIN added a USING (symbol, statement, section);
+CREATE TEMP TABLE prices_in (symbol text, day date, open numeric, high numeric, low numeric, close numeric, volume bigint) ON COMMIT DROP;
+\\copy prices_in FROM '$work/prices'
+CREATE TEMP TABLE added_p (symbol text, day date) ON COMMIT DROP;
+WITH ins AS (INSERT INTO price_daily (symbol, day, open, high, low, close, volume)
+             SELECT symbol, day, open, high, low, close, volume FROM prices_in
+             ON CONFLICT (symbol, day) DO NOTHING RETURNING symbol, day)
+INSERT INTO added_p SELECT symbol, day FROM ins;
+INSERT INTO classed
+  SELECT w.symbol, 'prices', w.day::text,
+         CASE WHEN p.symbol IS NULL THEN 'missing'
+              WHEN a.symbol IS NOT NULL AND (p.open, p.high, p.low, p.close, p.volume) IS NOT DISTINCT FROM (w.open, w.high, w.low, w.close, w.volume)
+                   THEN 'prices: added, equal to its copy'
+              WHEN a.symbol IS NOT NULL THEN 'prices: added, DIFFERENT from its copy'
+              ELSE 'prices: kept, a day stored meanwhile'
+         END
+  FROM prices_in w
+  LEFT JOIN price_daily p USING (symbol, day)
+  LEFT JOIN added_p a USING (symbol, day);
 SELECT class, count(*) FROM classed GROUP BY class ORDER BY class;
 SELECT 'kept (stored meanwhile) | ' || string_agg(symbol || ' ' || statement || ' ' || section, ', ' ORDER BY symbol, statement, section) FROM classed WHERE class LIKE 'kept%' HAVING count(*) > 0;
+SELECT 'prices kept (stored meanwhile) | ' || count(*) || ' days of ' || string_agg(DISTINCT symbol, ',' ORDER BY symbol) FROM classed WHERE class = 'prices: kept, a day stored meanwhile' HAVING count(*) > 0;
 DO \$\$ DECLARE bad int; BEGIN
-  SELECT count(*) INTO bad FROM classed WHERE class IN ('missing', 'added, DIFFERENT from its copy');
+  SELECT count(*) INTO bad FROM classed WHERE class IN ('missing', 'added, DIFFERENT from its copy', 'prices: added, DIFFERENT from its copy');
   IF bad > 0 THEN RAISE EXCEPTION 'restore-lost-reports: % rows missing or different from their copy: rolled back', bad; END IF;
 END \$\$;
 COMMIT;
 SQL
 log "committed; the rows wanted, by class:"; sed 's/^/  /' "$work/classes"
 added="$(awk -F' [|] ' '$1 == "added, equal to its copy" {print $2}' "$work/classes")"; added="${added:-0}"
+padded="$(awk -F' [|] ' '$1 == "prices: added, equal to its copy" {print $2}' "$work/classes")"; padded="${padded:-0}"
 
 # 5. the live database read again, after the commit
 psql -d "$SCRATCH" -At -v ON_ERROR_STOP=1 -c "COPY (SELECT symbol, statement, section, etag, md5(body) FROM lost) TO STDOUT" > "$work/want"
@@ -207,6 +253,15 @@ missing="${after% *}"; equal="${after#* }"
 [ "$missing" = 0 ] || die "after the commit $missing wanted rows are missing from $LIVE: look before anything else (the dump is kept)"
 [ "$equal" -ge "$added" ] || die "after the commit only $equal rows equal their copy, $added were added: look before anything else (the dump is kept)"
 log "checked after the commit: $added rows added, each equal to its copy; $equal of $rows wanted rows equal their copy (the others were stored meanwhile and kept)"
+psql -d "$SCRATCH" -At -v ON_ERROR_STOP=1 -c "COPY (SELECT symbol, day, open, high, low, close, volume FROM lost_prices) TO STDOUT" > "$work/pwant"
+pafter="$(psql -d "$LIVE" -At -F ' ' -v ON_ERROR_STOP=1 -q \
+  -c "CREATE TEMP TABLE pwant (symbol text, day date, open numeric, high numeric, low numeric, close numeric, volume bigint)" \
+  -c "\\copy pwant FROM '$work/pwant'" \
+  -c "SELECT count(*) FILTER (WHERE p.symbol IS NULL), count(*) FILTER (WHERE (p.open, p.high, p.low, p.close, p.volume) IS NOT DISTINCT FROM (w.open, w.high, w.low, w.close, w.volume)) FROM pwant w LEFT JOIN price_daily p USING (symbol, day)")"
+pmissing="${pafter% *}"; pequal="${pafter#* }"
+[ "$pmissing" = 0 ] || die "after the commit $pmissing wanted price days are missing from $LIVE: look before anything else (the dump is kept)"
+[ "$pequal" -ge "$padded" ] || die "after the commit only $pequal price days equal their copy, $padded were added: look before anything else (the dump is kept)"
+log "checked after the commit: $padded price days added, each equal to its copy; $pequal of $prices wanted days equal their copy (the others were stored meanwhile and kept)"
 # 6. the scratch database goes on exit (trap)
 # 7. the fetched dump, only now, only when asked, and only if its checked copy is on the other server
 if [ "${REMOVE_DUMP:-}" = yes ]; then

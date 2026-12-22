@@ -22,7 +22,8 @@ q "CREATE TABLE snapshots (symbol text NOT NULL, statement text NOT NULL, sectio
    CREATE TABLE index_members (symbol text);
    CREATE TABLE scores (symbol text, market_cap numeric, updated_at timestamptz);
    CREATE TABLE ingest_runs (symbol text, status text, started_at timestamptz);
-   CREATE TABLE finedge_plan (symbol text, endpoint text, state text)" >/dev/null
+   CREATE TABLE finedge_plan (symbol text, endpoint text, state text);
+   CREATE TABLE price_daily (symbol text NOT NULL, day date NOT NULL, open numeric(14,2), high numeric(14,2), low numeric(14,2), close numeric(14,2) NOT NULL, volume bigint, PRIMARY KEY (symbol, day))" >/dev/null
 # AAA kept by the prune; BBB (in the capture) and CCC lost, CCC rebuilt since; DDD lost but delisted (no successful load in 30 days);
 # EEE first built after the dump (no copy); FFF lost, the dump is its only copy (not in the capture)
 q "INSERT INTO companies SELECT s, s FROM unnest(ARRAY['AAA','BBB','CCC','DDD','EEE','FFF']) s;
@@ -31,10 +32,18 @@ q "INSERT INTO companies SELECT s, s FROM unnest(ARRAY['AAA','BBB','CCC','DDD','
    INSERT INTO ingest_runs VALUES ('DDD', 'ok', now() - interval '60 days'), ('DDD', 'failed', now() - interval '1 day');
    INSERT INTO finedge_plan VALUES ('BBB', 'financials:pl:annual', 'ok'), ('FFF', 'financials:pl:annual', 'pending');
    INSERT INTO snapshots SELECT s, 'consolidated', sec, '{\"x\":\"' || s || sec || '\"}', 'e-' || s || sec, now() - interval '1 day'
-     FROM unnest(ARRAY['AAA','BBB','CCC','DDD','FFF']) s, unnest(ARRAY['summary','financials']) sec" >/dev/null
+     FROM unnest(ARRAY['AAA','BBB','CCC','DDD','FFF']) s, unnest(ARRAY['summary','financials']) sec;
+   -- each report's price section holds its daily series (three recent days and one older than the 500 kept), and price_daily the same days
+   INSERT INTO snapshots SELECT s, 'consolidated', 'price',
+       json_build_object('daily', json_build_object('t', json_build_array(current_date - 600, current_date - 3, current_date - 2, current_date - 1),
+                         'o', json_build_array(1.111, 10.5, 11.5, 12.5), 'h', json_build_array(1, 11, 12, 13), 'l', json_build_array(1, 10, 11, 12),
+                         'c', json_build_array(1, 10.25, 11.25, 12.25), 'v', json_build_array(1, 1000, 2000, 3000)))::text, 'e-' || s || 'price', now() - interval '1 day'
+     FROM unnest(ARRAY['AAA','BBB','CCC','DDD','FFF']) s;
+   INSERT INTO price_daily SELECT s, current_date - k, 9.5 + k, 10 + k, 9 + k, 10.25 + (3 - k), 1000 * (4 - k)
+     FROM unnest(ARRAY['AAA','BBB','CCC','DDD','FFF']) s, generate_series(1, 3) k" >/dev/null
 pg_dump --format=custom -f "$T/finlit-2026-12-20_204417.dump" "$DB"                       # an older nightly dump
 pg_dump --format=custom -f "$T/finlit-2026-12-21_210834.dump" "$DB"                       # the dump 90 s before the prune
-q "DELETE FROM snapshots WHERE symbol IN ('BBB', 'CCC', 'DDD', 'FFF')" >/dev/null          # the prune at 21:10:04
+q "DELETE FROM snapshots WHERE symbol IN ('BBB', 'CCC', 'DDD', 'FFF'); DELETE FROM price_daily WHERE symbol IN ('BBB', 'CCC', 'DDD', 'FFF')" >/dev/null   # the prune at 21:10:04: reports and prices
 pg_dump --format=custom -f "$T/finlit-2026-12-22_163557.dump" "$DB"                       # a later dump, after it: never the one used
 q "INSERT INTO snapshots VALUES ('CCC', 'consolidated', 'summary', '{\"new\":1}', 'e-new', now())" >/dev/null   # CCC rebuilt since
 q "INSERT INTO ingest_runs VALUES ('GGG', 'ok', now())" >/dev/null                         # a load of a symbol not in companies: ignored
@@ -46,7 +55,7 @@ ok "only there: it stops with exit 3" "$rc" "3"
 ok "only there: it names the dump to fetch, by the time in its name" "$(echo "$out" | grep -c 'would use finlit-2026-12-21_210834.dump (the newest before 2026-12-21_211000), which is only on the other server')" "1"
 ok "only there: it prints the exact fetch command" "$(echo "$out" | grep -c 'on the server: bash /opt/finlit/src/finlit-platform/deploy/aws/backup-offsite.sh fetch finlit-2026-12-21_210834.dump$')" "1"
 ok "only there: it prints the room needed and the free space" "$(echo "$out" | grep -c 'room to fetch it and restore: need about .* free: ')" "1"
-ok "only there: nothing written, no scratch database" "$(q "SELECT count(*) FROM snapshots"):$(psql -d postgres -At -c "SELECT count(*) FROM pg_database WHERE datname = '$SC'")" "3:0"
+ok "only there: nothing written, no scratch database" "$(q "SELECT count(*) FROM snapshots"):$(psql -d postgres -At -c "SELECT count(*) FROM pg_database WHERE datname = '$SC'")" "4:0"
 set +e; out="$(DUMP_BYTES=999999999999999 OFFSITE_DUMPS="finlit-2026-12-21_210834.dump" R check)"; rc=$?; set -e
 ok "only there, no room: it stops before the fetch" "$rc:$(echo "$out" | grep -c 'not enough room to fetch it')" "1:1"
 mv "$T/away.dump" "$T/finlit-2026-12-21_210834.dump"                                       # fetched
@@ -59,21 +68,30 @@ ok "check names the delisted company as left out" "$(echo "$out" | grep -A1 'not
 ok "check counts by rank band" "$(echo "$out" | grep -c '^  <=500 | 2 | 1$')" "1"
 ok "check: coverage by group" "$(echo "$out" | grep -E -c '^  NOT in the capture \(the dump is the only copy\) \| 2 \| 1 \| 1$|^  statements in the FinEdge capture \| 1 \| 1 \| 0$')" "2"
 ok "check: the company with no copy in the dump comes first, NONE" "$(echo "$out" | grep -A1 'per lost company' | tail -n 1 | cut -d'|' -f1,4 | tr -d ' ')" "EEE|NONE"
-ok "check writes nothing" "$(q "SELECT count(*) FROM snapshots")" "3"
+ok "check counts the prices to put back (3 recent days each for BBB and FFF)" "$(echo "$out" | grep -c 'their daily prices (price_daily.*): 6 rows for 2 companies')" "1"
+ok "check writes nothing" "$(q "SELECT count(*) FROM snapshots")" "4"
 ok "check drops its scratch database" "$(psql -d postgres -At -c "SELECT count(*) FROM pg_database WHERE datname = '$SC'")" "0"
 set +e; R run >/dev/null; rc=$?; set -e
-ok "run without CONFIRM=yes stops" "$rc:$(q "SELECT count(*) FROM snapshots")" "1:3"
+ok "run without CONFIRM=yes stops" "$rc:$(q "SELECT count(*) FROM snapshots")" "1:4"
 
 # a row that would not equal its copy (a trigger changes it on the way in) rolls the whole restore back
 q "CREATE FUNCTION spoil() RETURNS trigger LANGUAGE plpgsql AS \$\$ BEGIN IF NEW.symbol = 'FFF' AND NEW.section = 'financials' THEN NEW.body := '{}'; END IF; RETURN NEW; END \$\$;
    CREATE TRIGGER spoil BEFORE INSERT ON snapshots FOR EACH ROW EXECUTE FUNCTION spoil()" >/dev/null
 set +e; out="$(CONFIRM=yes R run)"; rc=$?; set -e
-ok "a different row: rolled back, nothing added" "$rc:$(echo "$out" | grep -c 'rolled back: nothing changed'):$(q "SELECT count(*) FROM snapshots")" "1:1:3"
+ok "a different row: rolled back, nothing added" "$rc:$(echo "$out" | grep -c 'rolled back: nothing changed'):$(q "SELECT count(*) FROM snapshots")" "1:1:4"
 q "DROP TRIGGER spoil ON snapshots" >/dev/null
+q "CREATE FUNCTION spoilp() RETURNS trigger LANGUAGE plpgsql AS \$\$ BEGIN IF NEW.symbol = 'BBB' AND NEW.day = current_date - 2 THEN NEW.close := 1; END IF; RETURN NEW; END \$\$;
+   CREATE TRIGGER spoilp BEFORE INSERT ON price_daily FOR EACH ROW EXECUTE FUNCTION spoilp()" >/dev/null
+set +e; out="$(CONFIRM=yes R run)"; rc=$?; set -e
+ok "a price day that would differ: rolled back, reports and prices both" "$rc:$(q "SELECT count(*) FROM snapshots"):$(q "SELECT count(*) FROM price_daily")" "1:4:3"
+q "DROP TRIGGER spoilp ON price_daily" >/dev/null
 
 out="$(CONFIRM=yes REMOVE_DUMP=yes R run)"
-ok "run adds BBB's and FFF's rows, each equal to its copy" "$(echo "$out" | grep -c '^  added, equal to its copy | 4$')$(echo "$out" | grep -c 'checked after the commit: 4 rows added')" "11"
-ok "BBB and FFF are back as they were" "$(q "SELECT string_agg(symbol || '=' || etag, ',' ORDER BY symbol, section) FROM snapshots WHERE symbol IN ('BBB', 'FFF')")" "BBB=e-BBBfinancials,BBB=e-BBBsummary,FFF=e-FFFfinancials,FFF=e-FFFsummary"
+ok "run adds BBB's and FFF's rows, each equal to its copy" "$(echo "$out" | grep -c '^  added, equal to its copy | 6$')$(echo "$out" | grep -c 'checked after the commit: 6 rows added')" "11"
+ok "run puts back their prices, each day equal to its copy" "$(echo "$out" | grep -c '^  prices: added, equal to its copy | 6$')$(echo "$out" | grep -c 'checked after the commit: 6 price days added')" "11"
+ok "the prices are the report's own series (FFF)" "$(q "SELECT string_agg(day - current_date || ':' || open || '/' || close || '/' || volume, ',' ORDER BY day) FROM price_daily WHERE symbol = 'FFF'")" "-3:10.50/10.25/1000,-2:11.50/11.25/2000,-1:12.50/12.25/3000"
+ok "no price older than the 500 days kept, none for DDD or CCC" "$(q "SELECT count(*) FROM price_daily WHERE day < current_date - 500 OR symbol IN ('CCC', 'DDD')")" "0"
+ok "BBB and FFF are back as they were" "$(q "SELECT string_agg(symbol || '=' || etag, ',' ORDER BY symbol, section) FROM snapshots WHERE symbol IN ('BBB', 'FFF')")" "BBB=e-BBBfinancials,BBB=e-BBBprice,BBB=e-BBBsummary,FFF=e-FFFfinancials,FFF=e-FFFprice,FFF=e-FFFsummary"
 ok "CCC keeps its newer report, DDD stays out" "$(q "SELECT string_agg(symbol || ':' || section || '=' || etag, ',' ORDER BY symbol, section) FROM snapshots WHERE symbol IN ('CCC', 'DDD')")" "CCC:summary=e-new"
 ok "the scratch database is gone" "$(psql -d postgres -At -c "SELECT count(*) FROM pg_database WHERE datname = '$SC'")" "0"
 ok "REMOVE_DUMP=yes keeps a dump not on the other server" "$(ls "$T" | grep -c '^finlit-2026-12-21_210834.dump$'):$(echo "$out" | grep -c 'kept .*not named in OFFSITE_DUMPS')" "1:1"
@@ -81,11 +99,22 @@ out="$(CONFIRM=yes R run)"
 ok "a second run finds nothing to do" "$(echo "$out" | grep -c 'nothing to restore')" "1"
 
 # a pre-existing row is kept and named; the dump is removed after the verified restore when its copy is on the other server
-q "DELETE FROM snapshots WHERE symbol = 'BBB'; INSERT INTO snapshots VALUES ('BBB', 'consolidated', 'financials', '{\"newer\":1}', 'e-newer', now())" >/dev/null
+q "DELETE FROM snapshots WHERE symbol = 'BBB'; INSERT INTO snapshots VALUES ('BBB', 'consolidated', 'financials', '{\"newer\":1}', 'e-newer', now());
+   DELETE FROM price_daily WHERE symbol = 'BBB' AND day < current_date - 1; UPDATE price_daily SET close = 99 WHERE symbol = 'BBB'" >/dev/null
 out="$(OFFSITE_DUMPS="finlit-2026-12-21_210834.dump" CONFIRM=yes REMOVE_DUMP=yes R run)"
 ok "a row stored meanwhile is kept, counted and named" "$(echo "$out" | grep -c '^  kept: a row stored meanwhile | 1$'):$(echo "$out" | grep -c 'kept (stored meanwhile) | BBB consolidated financials')" "1:1"
-ok "only the missing summary was added" "$(q "SELECT string_agg(section || '=' || etag, ',' ORDER BY section) FROM snapshots WHERE symbol = 'BBB'")" "financials=e-newer,summary=e-BBBsummary"
+ok "only the missing sections were added" "$(q "SELECT string_agg(section || '=' || etag, ',' ORDER BY section) FROM snapshots WHERE symbol = 'BBB'")" "financials=e-newer,price=e-BBBprice,summary=e-BBBsummary"
+ok "a price day stored meanwhile is kept and counted; the missing days added" "$(echo "$out" | grep -c '^  prices: kept, a day stored meanwhile | 1$'):$(q "SELECT string_agg(day - current_date || '=' || close, ',' ORDER BY day) FROM price_daily WHERE symbol = 'BBB'")" "1:-3=10.25,-2=11.25,-1=99.00"
 ok "REMOVE_DUMP=yes removes the verified, offsite dump; the others stay" "$(ls "$T" | grep -c '^finlit-2026-12-21_210834.dump$'):$(ls "$T" | grep -c '\.dump$')" "0:2"
+
+# a dump named outright (the second prune's copy): it must be before the cutoff, and it is used as named
+set +e; out="$(DUMP=finlit-2026-12-22_163557.dump R check 2026-12-21T21:10:00Z)"; rc=$?; set -e
+ok "a named dump at or after the cutoff is refused" "$rc:$(echo "$out" | grep -c 'taken at or after the cutoff 2026-12-21_211000: refused')" "1:1"
+q "DELETE FROM snapshots WHERE symbol = 'AAA'" >/dev/null                                   # a second prune, after the later dump
+out="$(DUMP=finlit-2026-12-20_204417.dump R check 2026-12-22T21:10:00Z)"
+ok "a named older dump is used as named, not the newest" "$(echo "$out" | grep -c 'would use: .*/finlit-2026-12-20_204417.dump')" "1"
+out="$(DUMP=finlit-2026-12-22_163557.dump R check 2026-12-22T21:10:00Z)"
+ok "the second prune's dump names what that prune removed" "$(echo "$out" | grep -c 'would use: .*/finlit-2026-12-22_163557.dump'):$(echo "$out" | grep '^consolidated: ')" "1:consolidated: AAA"
 
 # the cutoff: no dump before it stops; a cutoff at the later dump's time still never picks it
 set +e; R check 2026-12-20T20:00:00Z >/dev/null; rc=$?; set -e
