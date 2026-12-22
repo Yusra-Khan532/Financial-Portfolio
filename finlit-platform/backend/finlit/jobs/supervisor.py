@@ -940,6 +940,12 @@ class Supervisor:
             # the job's essential step is done and an optional one is not (fund facts: scheme master ok, expense ratios or fund size not): degraded, not failed.
             # The last good figures stay in use; the reason names each step that did not work.
             status, reason = "partial", explain(detail) or (f"exit code {rc}: {tail}" if tail else f"exit code {rc}")
+            # 22 Dec 2026 (for #899, the coordinator: price-sections stopped at its 40-minute time box with 1,415 reports left and was not tried
+            # again for 4 hours, so #812's charts never cleared): a resumable job whose own result says work is left (`left`) continues after its
+            # min_gap (it picks up where it stopped), not after DEGRADED_RETRY_MIN; a degraded optional step keeps its own, longer rhythm
+            left = detail.get("left") if isinstance(detail, dict) else None
+            if r.job.resumable and isinstance(left, int) and not isinstance(left, bool) and left > 0:
+                counts["continues"] = left
         else:
             why_text = explain(detail) or tail     # the job's own stored reason first, then the end of its output
             status, reason = "failed", f"exit code {rc}" + (f": {why_text}" if why_text else "")
@@ -968,7 +974,7 @@ class Supervisor:
         if status == "partial":
             # degraded: counts as done for the schedule (the last good figures are served), is never a failure, is not held, and is tried again after a while
             st.last_success_at, st.consecutive_failures, st.held_until, st.held_reason, st.forced_at = now, 0, None, None, None
-            st.retry_at = now + timedelta(minutes=DEGRADED_RETRY_MIN)
+            st.retry_at = now + timedelta(minutes=max(YIELD_RETRY_MIN, job.min_gap_min or 0) if counts.get("continues") else DEGRADED_RETRY_MIN)
             st.state, st.state_reason = "degraded", (reason or "an optional step did not work")[:300]
             await self._clear_alerts(job.name)
             return
