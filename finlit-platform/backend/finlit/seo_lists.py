@@ -125,7 +125,8 @@ def glossary_html() -> str:
 async def of(app: Any, page: str) -> str:
     """The list of a hub page as HTML; "" for any other page, or when the list is not at hand. Never raises, never builds anything. The ETFs
     come from the copy the ETF pages hold (etf.held_rows), the fund houses from their own (fundhouses.held: one read an hour)."""
-    if page not in PAGES:
+    page = next((x for x in PAGES if x == page), "")      # this module's own word from here on, never the visitor's address (it is logged below)
+    if not page:
         return ""
     kept: Dict[str, Tuple[float, str]] = getattr(app.state, "seo_lists", None) or {}
     at, text = kept.get(page, (float("-inf"), ""))
