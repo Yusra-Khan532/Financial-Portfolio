@@ -367,6 +367,105 @@ def say_basis(text: str, gaps: Dict[str, List[int]], basis: Optional[str]) -> Tu
     return text.rstrip() + "\n\n" + BASIS_SAID.format(basis=basis), True
 
 
+# Task #867 (the owner's check of 22 Dec 2026): one answer said HDFC Bank's quarterly profit was "₹19.5 billion" and, further down, "₹195.1 billion",
+# the figure FinLit's results hold (₹19,510 Cr). A call's "19.5 thousand crore" read as billions gives exactly that: a figure ten times off. An
+# answer must never state one amount at two scales, so a money figure that is not found in what the answer read, while the same answer states a
+# found figure 10, 100 or 1,000 times it (or a tenth, a hundredth, a thousandth), is that figure at the wrong scale: it is replaced by the found
+# figure as the answer wrote it. Always on (not behind the cut switch): it changes no figure that the reads do not hold, only a slip of one that
+# the answer itself states correctly elsewhere. The slipped figure has three significant digits at least, so two unrelated amounts (a dividend
+# and a profit) are not taken for one by chance.
+RUPEES = {"crore": 1e7, "lakh crore": 1e12, "lakh": 1e5, "billion": 1e9, "million": 1e6, "trillion": 1e12, "k": 1e3, "money": 1.0}
+SLIP_POWERS = (1, 2, 3, -1, -2, -3)
+
+
+def _amount(f: Dict[str, Any]) -> Optional[Tuple[str, float]]:
+    """(unit key, the multiplier to rupees) of a money figure, or None: a figure with ₹, Rs or $ before it, or in crore or lakh (rupees by name)."""
+    key = scale_key(f["unit"], f["money"])
+    if key not in RUPEES or not (f["money"] or key in ("crore", "lakh crore", "lakh")):
+        return None
+    return key, RUPEES[key]
+
+
+def scale_slips(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Tuple[str, List[Dict[str, str]]]:
+    """The answer with each money figure that is a power-of-ten slip of another figure in the same answer replaced by that figure (see above),
+    and the slips mended ([{"was", "now"}]). A figure is a slip only when it is not found in the reads and the other one is. Pure: tested."""
+    figs = figures_in(text)
+    if len(figs) < 2:
+        return text, []
+    src = Sources(reads)
+    if not src.count:
+        return text, []
+    money = []
+    for f in figs:
+        a = _amount(f)
+        if a:
+            found = src.find(f["value"], f["decimals"], SCALES[scale_key(f["unit"], f["money"])]) is not None
+            money.append((f, a, found))
+    lines = text.split("\n")
+    mended: List[Dict[str, str]] = []
+    for f, (_, mult_f), found_f in money:
+        if found_f or not f["value"] or len(re.sub(r"\D", "", f["text"]).lstrip("0")) < 3:
+            continue                    # three significant digits at least ("19.5"), so a slip is never matched by chance
+        for g, (_, mult_g), found_g in money:
+            if g is f or not found_g or g["negative"] != f["negative"]:
+                continue
+            rupees_g = g["value"] * mult_g
+            if any(_same(rupees_g / (10.0 ** k) / mult_f, f["value"], f["decimals"]) for k in SLIP_POWERS):
+                line = lines[f["line"]]
+                if f["text"] in line:
+                    lines[f["line"]] = line.replace(f["text"], g["text"], 1)
+                    mended.append({"was": f["text"], "now": g["text"]})
+                break
+    return ("\n".join(lines), mended) if mended else (text, [])
+
+
+# Task #867 (the same answer, point 5): its profit figure named neither standalone nor consolidated. A profit figure the answer leaves unlabelled is
+# labelled with the basis of the results read it is found in ("₹195.1 billion (standalone)"): the read's statementBasis, or otherBasis's when it
+# is found only there. A figure not found in a read with a basis (a call's words alone) is left as written: its basis is not known, never guessed.
+PROFIT = re.compile(r"\b(?:net profits?|profits? after tax|net income|PAT|earnings|profits?)\b", re.I)
+BASIS_WORD = re.compile(r"\b(?:standalone|stand-alone|consolidated)\b", re.I)
+
+
+def _basis_reads(reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> List[Tuple[str, "Sources"]]:
+    """(basis, the read's numbers) for each read that names its statementBasis: the main figures, and otherBasis's apart from them. Pure."""
+    out: List[Tuple[str, Sources]] = []
+    for name, args, res in reads:
+        try:
+            got = json.loads(res) if isinstance(res, str) else res
+        except (TypeError, ValueError):
+            continue
+        data = got.get("data") if isinstance(got, dict) and isinstance(got.get("data"), dict) else got
+        if not isinstance(data, dict) or data.get("statementBasis") not in ("standalone", "consolidated"):
+            continue
+        other = data.get("otherBasis") if isinstance(data.get("otherBasis"), dict) else None
+        main = {k: v for k, v in data.items() if k != "otherBasis"}
+        out.append((data["statementBasis"], Sources([(name, args, json.dumps(main, default=str))])))
+        if other and other.get("statementBasis") in ("standalone", "consolidated"):
+            out.append((other["statementBasis"], Sources([(name, args, json.dumps(other, default=str))])))
+    return out
+
+
+def profit_basis(text: str, reads: Sequence[Tuple[str, Dict[str, Any], Any]]) -> Tuple[str, int]:
+    """The answer with each unlabelled profit figure followed by its basis in brackets (see above), and how many were labelled. A line that
+    already names a basis is left alone. Pure: tested."""
+    bases = _basis_reads(reads)
+    if not bases or not PROFIT.search(text or ""):
+        return text, 0
+    lines = text.split("\n")
+    done = 0
+    for f in figures_in(text):
+        line = lines[f["line"]]
+        if not _amount(f) or not PROFIT.search(line) or BASIS_WORD.search(line) or f["text"] not in line:
+            continue
+        keys = SCALES[scale_key(f["unit"], f["money"])]
+        hit = [b for b, src in bases if src.find(f["value"], f["decimals"], keys) is not None]
+        if len(set(hit)) != 1:
+            continue                    # not found in a read with a basis, or found in both: nothing is said that is not known
+        lines[f["line"]] = line.replace(f["text"], f"{f['text']} ({hit[0]})", 1)
+        done += 1
+    return ("\n".join(lines), done) if done else (text, 0)
+
+
 LEFT_OUT = "{n} point{s} left out: {its} figure{fs} could not be found in what FinLit read for this answer."
 
 
