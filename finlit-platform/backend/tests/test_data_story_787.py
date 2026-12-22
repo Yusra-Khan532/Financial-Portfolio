@@ -260,7 +260,7 @@ async def test_api_csv_crawler_page_markdown_and_sitemap(store):  # noqa: F811
                 assert ix.status_code == 200 and "<h1>FinLit data stories</h1>" in ix.text and f'href="/research/data/{SLUG}"' in ix.text
                 assert (await c.get("/research/data/no-such-story")).status_code == 404
 
-                await store.redis.delete(seo.SITEMAP_KEY)
+                await store.redis.delete(seo.SITEMAP_KEY, seo.SITEMAP_LAST_KEY)
                 sm = await every_sitemap(c)
                 assert f"/research/data/{SLUG}</loc><lastmod>{today.isoformat()}</lastmod>" in sm
     finally:

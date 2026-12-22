@@ -2238,6 +2238,8 @@ def inject(index_html: str, r: Rendered) -> str:
 # F&O Academy, v3 since task #664 part 2 dated each page by its own last change, v4 since part 3 keeps the index and its parts together (JSON), so a
 # copy made before them is never served.
 SITEMAP_KEY = "seo:sitemap:v4"
+SITEMAP_LAST_KEY, SITEMAP_LOCK_KEY = SITEMAP_KEY + ":last", SITEMAP_KEY + ":building"   # the last one built whole, and one build at a time (web.py sitemap_copy)
+SITEMAP_FLAT_LAST_KEY = "seo:sitemap:v3:last"   # the last good flat sitemap from before part 3: its rows stand in on the first start, until v4 has a last copy of its own
 
 
 # Task #664 part 3: /sitemap.xml is an index of one sitemap per page type, so Search Console and Bing report indexing per type (the stage's plan:

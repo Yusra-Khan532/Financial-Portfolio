@@ -158,6 +158,11 @@ async def run(store: Any, settings: Any, client: Optional[httpx.AsyncClient] = N
             raise RuntimeError(f"the key file {base}/<key>.txt answered {r.status_code}, not the key: IndexNow would refuse the call")
         if "noindex" in r.headers.get("x-robots-tag", "").lower():
             raise RuntimeError(f"the key file {base}/<key>.txt carries noindex: IndexNow may refuse the call")
+        try:   # the companies' days for the sitemap, worked out here because a job may take the time the website may not (finlit/sitemapdays.py)
+            from . import sitemapdays
+            await sitemapdays.refresh(store)
+        except Exception:
+            log.warning("the companies' sitemap days could not be refreshed; the earlier ones stay", exc_info=True)
         listed = await listed_paths(client, base)
         if not listed:
             raise RuntimeError(f"the sitemap lists no address on {base}")

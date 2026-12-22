@@ -521,7 +521,7 @@ async def test_crawlers_get_the_free_sections_with_faq_data_and_the_sitemap_list
         for path in ("/learn/indices/nifty-50", "/learn/tools/stock-screener", "/learn/economy/west-asia-hormuz-and-shipping"):
             r = await c.get(path)
             assert r.status_code == 200 and "Information only, not investment advice." in r.text, path
-        await app.state.store.redis.delete(seo.SITEMAP_KEY)
+        await app.state.store.redis.delete(seo.SITEMAP_KEY, seo.SITEMAP_LAST_KEY)
         sm = (await every_sitemap(c))
         assert "/learn/sectors/financial-services/banks/private-sector-bank</loc>" in sm and "/learn/economy/cpi-inflation</loc>" in sm
         assert "/learn/economy/wpi-inflation<" not in sm and "/learn</loc>" in sm
