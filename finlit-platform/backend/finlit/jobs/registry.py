@@ -679,8 +679,8 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # FinEdge ends (INGEST_DAY_UNTIL, by its day rule: after 26 Dec it never starts again). Low in the order (priority 85): the live prices,
         # the market-facing jobs and any run-alone turn go first, the memory gate keeps it from starting where price-sections or listing need the
         # room, and as a bulk job it never runs beside the nightly ingest.
-        Job("ingest-day", ("ingest-all", "--hours", "20", *limit, "--parallel", parallel, "--max-minutes", "25"), cls="bulk", priority=85,
-            max_runtime_min=40, weight_mb=200, interval_min=60, active_hours=(9, 14), day_rule=_until_finedge_ends, sla=Sla("none"), resumable=True,
+        Job("ingest-day", ("ingest-all", "--hours", "20", *limit, "--parallel", parallel, "--max-minutes", "40"), cls="bulk", priority=85,
+            max_runtime_min=55, weight_mb=200, interval_min=60, active_hours=(9, 14), day_rule=_until_finedge_ends, sla=Sla("none"), resumable=True,
             catchup=False, what="the nightly loader's set and the unbuilt companies up to rank 2,500, by day until FinEdge ends (26 Dec 2026), so "
                                 "they are built from FinEdge's live answers"),
         Job("score", ("score-all", "--max-minutes", "70"), cls="bulk", priority=30, max_runtime_min=90, weight_mb=300, windows=night_morning, sla=Sla("hours", 26), resumable=True,

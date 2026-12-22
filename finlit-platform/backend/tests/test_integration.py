@@ -313,8 +313,16 @@ async def test_rejected_data_is_never_published(ingested, monkeypatch):
     assert after == before  # last good snapshot still served
 
 
-async def test_ingest_all_works_through_the_universe_in_chunks_and_skips_fresh(store):
+async def test_ingest_all_works_through_the_universe_in_chunks_and_skips_fresh(store, monkeypatch):
     # The recorded fixtures only cover RELIANCE, so the other companies fail upstream; the run must carry on past them.
+    # 22 Dec 2026 (for #899): the top set alone here; the unbuilt companies up to prune's kept rank and those a live deep report cites are added
+    # after it (tests/test_ingest_unbuilt_day_899.py covers both)
+    monkeypatch.setenv("PRUNE_KEEP", "5")
+    monkeypatch.delenv("INGEST_LIMIT", raising=False)
+
+    async def no_cited(_store):
+        return []
+    monkeypatch.setattr(worker, "_cited", no_cited)
     async with FinEdgeClient(make_settings()) as client:
         await worker.refresh_universe(client, store)
         await worker.ingest_one(client, store, "RELIANCE")

@@ -17,7 +17,7 @@ import asyncio
 import zlib
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Awaitable, Callable, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Awaitable, Callable, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import asyncpg
 import os
@@ -1140,14 +1140,16 @@ class Store:
                f"OR {LENDER_STALE})")
 
     async def pending_symbols(self, statement: str = "consolidated", older_than_hours: int = 24, limit: Optional[int] = None,
-                              keep: Optional[int] = None) -> List[str]:
+                              keep: Optional[int] = None, first: Optional[Sequence[str]] = None) -> List[str]:
         """The companies to load or refresh, most important first: members of the NIFTY index lists (NIFTY 50 ... NIFTY 500, midcap and
         smallcap lists), then by market cap. `limit` is the size of that whole set (INGEST_LIMIT): only its companies are ever loaded by
         the bulk jobs. Order (21 Dec 2026): the code-driven rebuilds (REBUILD), then the rest oldest first by the later of its build and its last
         attempt (never built nor attempted first), then rank. Companies outside it are loaded only when someone opens their report, except (22 Dec
         2026, for #899, the coordinator: 896 of the top 2,500 had no stored report, 882 of them ranked above the top set of 500) a company up to
         rank `keep` (prune's kept rank, worker.prune_keep) with no stored report (no summary, or no financials section): after the whole top set,
-        by the same order (never built nor attempted first, then rank)."""
+        by the same order (never built nor attempted first, then rank). `first` (22 Dec 2026, for #899, the coordinator: 152 of the 483 companies
+        A3's even batches count read null): the companies a live deep report cites (learn/cited.py); one of them with no stored report, not
+        attempted within the refresh window, goes before everything else, by rank, at any rank (prune's guard keeps a deep report's companies)."""
         pinned = [*await self.pinned_symbols(), *await self.viewed_symbols()] if limit is not None else []   # what members use, and what anyone opened lately, outside the top set is refreshed too
         async with self.pool.acquire() as conn:
             rows = await conn.fetch(
@@ -1160,7 +1162,7 @@ class Store:
                 # task #789 (21 Dec 2026, the coordinator's option b): a lender's report built before #1845 is rebuilt even outside the top set (about
                 # 406 of the 571 Finance companies are outside the top 2,500), once each, after the whole top set (ordered first below)
                 f"WHERE (r.rn <= $3 OR r.symbol = ANY($4::text[]) OR (s.symbol IS NOT NULL AND {self.LENDER_STALE}) "
-                "OR (r.rn <= $5 AND (s.symbol IS NULL OR f.held IS NULL))) "   # 22 Dec 2026: unbuilt up to prune's kept rank, after the top set
+                "OR ((r.rn <= $5 OR r.symbol = ANY($6::text[])) AND (s.symbol IS NULL OR f.held IS NULL))) "   # 22 Dec 2026: unbuilt up to prune's kept rank, or cited by a live deep report
                 "AND (s.symbol IS NULL OR s.generated_at < now() - make_interval(hours => $2) "
                 "OR (jsonb_array_length(coalesce(s.body::jsonb -> 'dataQuality' -> 'missing', '[]'::jsonb)) > 0 AND s.generated_at < now() - interval '3 hours') "   # a part the provider failed to send: ask again
                 "OR f.held IS NULL "   # 21 Dec 2026 (Bikaji, Dodla, EIFFL answered "busy"): a summary but no financials section is built again, whatever its age
@@ -1172,11 +1174,14 @@ class Store:
                 # first by the later of its build and its last attempt, a company never built nor attempted first of all ('-infinity'); then rank. So
                 # the night's budget no longer re-reads the top-ranked companies while a low-ranked lender waits for days, and a company that keeps
                 # failing (about 20% of the top set has no page) waits its turn instead of going first every night.
-                f"ORDER BY (r.rn <= $3 OR r.symbol = ANY($4::text[])) DESC, (s.symbol IS NOT NULL AND {self.REBUILD} AND (la.started_at IS NULL OR la.started_at <= s.generated_at)) DESC, "
+                # 22 Dec 2026 (for #899): an unbuilt company a live deep report cites, not attempted within the refresh window, first of all, by rank
+                "ORDER BY CASE WHEN r.symbol = ANY($6::text[]) AND (s.symbol IS NULL OR f.held IS NULL) "
+                "AND (la.started_at IS NULL OR la.started_at < now() - make_interval(hours => $2)) THEN r.rn END NULLS LAST, "
+                f"(r.rn <= $3 OR r.symbol = ANY($4::text[])) DESC, (s.symbol IS NOT NULL AND {self.REBUILD} AND (la.started_at IS NULL OR la.started_at <= s.generated_at)) DESC, "
                 # a summary without a financials section, not yet attempted since that summary was built, goes with the never-built ones ('-infinity')
                 "coalesce(CASE WHEN s.symbol IS NOT NULL AND f.held IS NULL AND (la.started_at IS NULL OR la.started_at <= s.generated_at) THEN NULL "
                 "ELSE greatest(s.generated_at, la.started_at) END, '-infinity'::timestamptz), r.rn",
-                statement, older_than_hours, limit or 100000, pinned, keep or 0)
+                statement, older_than_hours, limit or 100000, pinned, keep or 0, list(first or ()))
         return [r["symbol"] for r in rows]
 
     async def lender_rebuilds_pending(self, statement: str = "consolidated", limit: Optional[int] = None) -> Dict[str, int]:
