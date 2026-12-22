@@ -193,13 +193,20 @@ def test_the_figure_text_is_unchanged_and_a_link_that_fails_the_check_writes_no_
 
 # ---------------------------------------------------------------------------------------------------- 5. fail-open
 class _Broken:
+    async def fetchval(self, *a, **k):
+        return True
+
     async def fetch(self, *a, **k):
         raise RuntimeError("the database went away")
 
 
 class _Conn:
-    def __init__(self, feed):
-        self.feed = feed
+    def __init__(self, feed, on=True):
+        self.feed, self.on = feed, on
+
+    async def fetchval(self, sql, *args):
+        assert "feature_flags" in sql and args == ("learn_source_marks",)
+        return self.on
 
     async def fetch(self, sql, *args):
         if "FROM companies" in sql:
@@ -213,6 +220,7 @@ async def test_an_error_serves_the_report_unmarked_and_is_counted():
     body = "<p>HDFC Bank earned net profit of ₹20,700 Cr in Jul–Sep 2026.</p>"
     doc = {"doc_id": "x", "sections": [_sec(body)]}
     M._NAMES.clear()
+    M.reset()
     before = M.STATS["failed"]
     assert await M.add(_Broken(), doc, {"companies": {"HDFCBANK": {}}}) == 0
     assert doc["sections"][0]["body_html"] == body and M.STATS["failed"] == before + 1 and "database went away" in M.STATS["lastError"]
@@ -221,6 +229,23 @@ async def test_an_error_serves_the_report_unmarked_and_is_counted():
     assert await M.add(ok, doc, {"companies": {"HDFCBANK": {}}}) == 1 and f'href="{LINK}"' in doc["sections"][0]["body_html"]
     doc2 = {"doc_id": "x", "sections": [_sec(body)]}
     assert await M.add(ok, doc2, None) == 0 and doc2["sections"][0]["body_html"] == body      # no night's figures: no group, no marks
+
+
+async def test_the_off_switch_serves_every_report_as_written_and_is_read_again_after_a_change():
+    body = "<p>HDFC Bank earned net profit of ₹20,700 Cr in Jul–Sep 2026.</p>"
+    title = "HDFC Bank Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026."
+    feed = [_feed(2, "HDFCBANK", title, date(2026, 10, 18))]
+    M.reset()
+    off = M.STATS["switchedOff"]
+    doc = {"doc_id": "x", "sections": [_sec(body)]}
+    assert await M.add(_Conn(feed, on=False), doc, {"companies": {"HDFCBANK": {}}}) == 0
+    assert doc["sections"][0]["body_html"] == body and M.STATS["switchedOff"] == off + 1
+    assert await M.add(_Conn(feed, on=True), doc, {"companies": {"HDFCBANK": {}}}) == 0      # the switch is cached for FLAG_TTL seconds
+    M.reset()                                                                                  # an administrator changed it
+    assert await M.add(_Conn(feed, on=True), doc, {"companies": {"HDFCBANK": {}}}) == 1
+    M.reset()
+    assert await M.add(_Conn(feed, on=None), {"doc_id": "x", "sections": [_sec(body)]}, {"companies": {"HDFCBANK": {}}}) == 0   # no row: off
+    M.reset()
 
 
 # ---------------------------------------------------------------------------------------------------- 6. every deep report
@@ -296,6 +321,17 @@ async def test_the_page_serves_the_mark_from_the_stored_filing_and_the_admin_rou
     s = await a.get("/api/admin/learn/source-marks")
     assert s.status_code == 200 and "no-store" in s.headers["cache-control"]
     assert s.json()["marks"] >= 1 and s.json()["withMarks"] >= 1
+    # the off switch: on by default (migration 333), listed in Console > Feature switches, and off at once for the next view, with no deploy
+    feats = {f["name"]: f["enabled"] for f in (await a.get("/api/admin/features")).json()["features"]}
+    assert feats.get("learn_source_marks") is True
+    assert (await a.put("/api/admin/features/learn_source_marks", json={"enabled": False})).status_code == 200
+    async with new_client(app) as out:
+        r = await out.get("/api/learn/doc", params={"path": slug, "view": "full"})
+    assert r.status_code == 200 and LINK not in json.dumps(r.json(), ensure_ascii=False)
+    assert (await a.put("/api/admin/features/learn_source_marks", json={"enabled": True})).status_code == 200
+    async with new_client(app) as out:
+        r = await out.get("/api/learn/doc", params={"path": slug, "view": "full"})
+    assert LINK in json.dumps(r.json(), ensure_ascii=False)
     async with st.pool.acquire() as conn:
         await conn.execute("DELETE FROM feed_items WHERE dedupe = 'sm890'")
         await conn.execute("DELETE FROM snapshots WHERE etag = 'e766'")

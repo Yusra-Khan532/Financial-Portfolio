@@ -26,8 +26,10 @@ exchange keeps it. No page is named (the figure's page in the filing is not know
   - one mark per company and period in a section.
 
 Fail-open (the coordinator, 22 Dec 2026): any error in reading the filings or adding the marks serves the report as it was, unmarked, and is
-counted in STATS (GET /api/admin/learn/source-marks). The marking itself (`plan`, `apply_marks`) is pure, so A3-auto's writer and the tests run
-the same code; `candidates` is cached by the sections' own text, so the filings (one query per report view) are always the newest.
+counted in STATS (GET /api/admin/learn/source-marks). The switch learn_source_marks (Console > Feature switches, migration 333, on by
+default) turns every mark off within FLAG_TTL seconds with no deploy. The marking itself (`candidates`, `pick_filings`, `apply_marks`) is
+pure, so the tests run the same code as the page; `candidates` is cached by the sections' own text, so the filings (read on every view) are
+always the newest.
 """
 from __future__ import annotations
 
@@ -452,7 +454,29 @@ def pick_filings(pairs: Set[Tuple[str, str]], feed: Iterable[Dict[str, Any]], hi
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ serving
-STATS: Dict[str, Any] = {"served": 0, "withMarks": 0, "marks": 0, "failed": 0, "lastError": None, "lastErrorAt": None, "lastMs": None}
+FLAG = "learn_source_marks"         # the off switch (migration 333; Console > Feature switches), read at most every FLAG_TTL seconds
+FLAG_TTL = 20
+_flag: Dict[str, Any] = {"at": float("-inf"), "on": False}
+
+
+async def switched_on(conn) -> bool:
+    """Whether the marks are on. Off when the switch says so, when its row is missing, or when it cannot be read (the report is then served
+    as written, unmarked)."""
+    if time.monotonic() - _flag["at"] > FLAG_TTL:
+        try:
+            on = bool(await conn.fetchval("SELECT enabled FROM feature_flags WHERE name = $1", FLAG))
+        except Exception:
+            on = False
+        _flag.update(at=time.monotonic(), on=on)
+    return _flag["on"]
+
+
+def reset() -> None:
+    """Forget the cached switch (an administrator changed it; tests)."""
+    _flag["at"] = float("-inf")
+
+
+STATS: Dict[str, Any] = {"served": 0, "switchedOff": 0, "withMarks": 0, "marks": 0, "failed": 0, "lastError": None, "lastErrorAt": None, "lastMs": None}
 _CANDS: Dict[str, Tuple[float, List[Dict[str, Any]]]] = {}
 _NAMES: Dict[str, Tuple[float, Dict[str, str], Dict[str, str]]] = {}
 CACHE_N = 256                       # report views kept (each a few kilobytes)
@@ -497,6 +521,9 @@ async def add(conn, doc: Dict[str, Any], figs: Optional[Dict[str, Any]]) -> int:
     sections = doc.get("sections") or []
     before = [(s.get("lead"), s.get("body_html")) for s in sections]
     try:
+        if not await switched_on(conn):
+            STATS["switchedOff"] += 1
+            return 0
         symbols = sorted((figs or {}).get("companies") or {})
         if not symbols or not sections:
             return 0
