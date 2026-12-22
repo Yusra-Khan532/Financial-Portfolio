@@ -65,6 +65,62 @@ async def _hold_quote(store: Store, symbol: str, bundle: dict) -> None:
         bundle["heldQuote"] = held
 
 
+KEPT_NOTE_S = 3 * 86400     # task #923: how long the "kept the stored report" note stays in Redis (ingest:kept:<symbol>:<statement>)
+
+
+def _n(sec: Any, *path: str) -> int:
+    for k in path:
+        sec = sec.get(k) if isinstance(sec, dict) else None
+    return len(sec) if isinstance(sec, (list, dict)) else 0
+
+
+def thinner_than_stored(new: dict, stored: Dict[str, Any]) -> List[str]:
+    """Task #923, B1 (22 Dec 2026): what a freshly built report lacks that the stored one has: a price, the profile, the yearly P&L, the balance
+    sheet, the quarterly P&L or the ratios. After FinEdge ends a core part may come back as a 404 or an empty answer ("404 everywhere"); the
+    report built from it must never replace a stored one that has those figures. Pure: `stored` is {section: parsed body}."""
+    out: List[str] = []
+    ns, ss = new.get("summary") or {}, stored.get("summary") or {}
+    if not (ns.get("quote") or {}).get("price") and (ss.get("quote") or {}).get("price"):
+        out.append("price")
+    keys = ("sector", "industry", "description")
+    if not any((ns.get("profile") or {}).get(k) for k in keys) and any((ss.get("profile") or {}).get(k) for k in keys):
+        out.append("profile")
+    nf, sf = new.get("financials") or {}, stored.get("financials") or {}
+    for label, path in (("yearly P&L", ("yearly", "pl", "periods")), ("balance sheet", ("yearly", "bs", "periods")),
+                        ("quarterly P&L", ("quarterly", "pl", "periods"))):
+        if not _n(nf, *path) and _n(sf, *path):
+            out.append(label)
+    if not _n(new.get("ratios"), "latest") and _n(stored.get("ratios"), "latest"):
+        out.append("ratios")
+    return out
+
+
+async def _keep_if_thinner(store: Store, symbol: str, bundle: dict, sections: dict) -> None:
+    """Raises FinEdgeError (the stored report is kept, as on any provider failure) when a core part came back as a 404 or empty and the new
+    report would lack figures the stored one has; the reason is noted in Redis (ingest:kept:...) and logged. Reads the store only then."""
+    errors = bundle.get("errors") or {}
+    if not any(errors.get(k) == "404" or not _has_rows(bundle.get(k)) for k in CORE_PARTS):
+        return
+    statement = bundle.get("requestedStatement") or bundle.get("statement") or "consolidated"
+    stored: Dict[str, Any] = {}
+    for name in ("summary", "financials", "ratios"):
+        try:
+            hit = await store.get_section(symbol, statement, name)
+            stored[name] = jsonx.loads(hit[0]) if hit else {}
+        except Exception:
+            stored[name] = {}
+    thinner = thinner_than_stored(sections, stored)
+    if not thinner:
+        return
+    why = f"kept the stored report: this load had no {', '.join(thinner)}, which the stored report has"
+    log.warning("%s %s: %s", symbol, statement, why)
+    try:
+        await store.redis.set(f"ingest:kept:{symbol}:{statement}", json.dumps({"why": why, "missing": thinner, "at": int(time.time())}), ex=KEPT_NOTE_S)
+    except Exception:   # nosec B110 - the note is a convenience; the log line and the run's error carry the same reason
+        pass
+    raise FinEdgeError("bundle", None, why)
+
+
 async def _mf_dashboard_empty(store) -> bool:
     """True while no scheme has a fund size, SIP return or checklist yet (a deploy that added those columns after the last refresh ran): the boot
     refresh then runs even though the last run is recent, so the mutual fund dashboard does not stay empty until the next nightly run."""
@@ -102,6 +158,7 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
         raise FinEdgeError("bundle", None, "provider did not answer for " + ", ".join(failed_core))
     await _hold_quote(store, symbol, bundle)
     sections = snapshot.build(bundle)
+    await _keep_if_thinner(store, symbol, bundle, sections)   # task #923: never overwrite a stored report with less
     checks = sections["summary"]["dataQuality"]["checks"]
     if checks["status"] == "rejected":
         # Keep serving the last good snapshot; a human reviews the logged issues.
