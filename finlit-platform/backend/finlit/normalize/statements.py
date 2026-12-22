@@ -12,7 +12,7 @@ import logging
 from typing import Any, Callable, Dict, List, Optional
 
 from . import duplicates
-from .common import crore, fiscal_year_label, parse_date, quarter_label, rnd, sum_present, to_number
+from .common import crore, fiscal_year_label, parse_date, quarter_label, rnd, sum_present, to_number, year_end_label
 
 Row = Dict[str, Any]
 log = logging.getLogger("finlit.statements")
@@ -71,6 +71,30 @@ def unique_years(labels: List[Optional[str]], ends: List[Any]) -> List[Optional[
     return out if len(set(named)) == len(named) else labels
 
 
+def year_labels(rows: List[Row]) -> List[Optional[str]]:
+    """#899 (22 Dec 2026): each yearly period named by the calendar year it ends in (year_end_label: Sep 2026 -> FY26), as the company names
+    it. When two periods of one table would share a name that way, the FY name goes to the period on the company's current year end (the month
+    of the latest period) and the other, off-cycle one is named by its month (Siemens Energy India's period to 28 Feb 2025 beside its year to
+    30 Sep 2025: "Feb 2025", "FY25"; a year end moved from March to September in 2025: "Mar 2025", "FY25"), so no name repeats and every
+    statement of the company names the same period alike. Only if a name would still repeat does the table keep the April-March names (the
+    rule before, fiscal_year_label + unique_years)."""
+    named = [year_end_label(r.get("period_end"), r.get("year")) for r in rows]
+    present = [x for x in named if x]
+    if len(set(present)) == len(present):
+        return named
+    ends = [parse_date(r.get("period_end")) for r in rows]
+    month = next((e.month for e in reversed(ends) if e), None)
+    counts: Dict[str, int] = {}
+    for x in present:
+        counts[x] = counts.get(x, 0) + 1
+    out = [quarter_label(r.get("period_end")) if (lab and counts[lab] > 1 and e and e.month != month) else lab
+           for lab, e, r in zip(named, ends, rows)]
+    present = [x for x in out if x]
+    if len(set(present)) == len(present):
+        return out
+    return unique_years([fiscal_year_label(r.get("period_end"), r.get("year")) for r in rows], ends)
+
+
 def year_label_map(table: dict) -> Dict[str, str]:
     """{'2025-09': 'FY25', ...}: each yearly period's end month and its label, so a yearly ratio row of the same year end gets the same name."""
     out: Dict[str, str] = {}
@@ -87,8 +111,13 @@ def _copied_rows(every: List[Row], fields: Dict[str, Callable[[Row], Optional[fl
     if not kind:
         return {}
     lines = [k for k in duplicates.LINES[kind] if k in fields]
-    sigs = [duplicates.signature({k: fields[k](r) for k in lines}, kind) for r in every]
-    return {id(every[j]): every[i] for j, i in duplicates.copies(sigs).items()}
+    from .common import CRORE_DIGITS
+    token = CRORE_DIGITS.set(7)   # 22 Dec 2026: judged on the provider's full-rupee figures (one rupee = 1e-7 crore), not two-decimal crore
+    try:
+        sigs = [duplicates.signature({k: fields[k](r) for k in lines}, kind, digits=7) for r in every]
+    finally:
+        CRORE_DIGITS.reset(token)
+    return {id(every[j]): every[i] for j, i in duplicates.copies(sigs, min_equal=duplicates.COPY_MIN_EQUAL_RUPEES).items()}
 
 
 def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optional[float]]], limit: int, kind: Optional[str] = None) -> dict:
@@ -97,12 +126,11 @@ def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optio
     ordered = every[-limit:]
     if period != "quarterly":
         ordered = unbroken(ordered)
-    label = (lambda r: quarter_label(r.get("period_end"))) if period == "quarterly" else (lambda r: fiscal_year_label(r.get("period_end"), r.get("year")))
-    labels = [label(r) for r in ordered]
-    if period != "quarterly":
-        labels = unique_years(labels, [parse_date(r.get("period_end")) for r in ordered])
+    label = (lambda r: quarter_label(r.get("period_end"))) if period == "quarterly" else (lambda r: year_end_label(r.get("period_end"), r.get("year")))
+    labels = [label(r) for r in ordered] if period == "quarterly" else year_labels(ordered)   # #899: a year named by the year it ends in
     table = {
         "unit": "Cr",
+        **({"copiesBy": "rupees"} if kind else {}),   # copies judged at full precision (_copied_rows); the read-time guard leaves them as judged
         "period": period,
         "periods": labels,
         "periodEnds": [str(parse_date(r.get("period_end")) or "") or None for r in ordered],
@@ -117,6 +145,10 @@ def _table(rows: List[Row], period: str, fields: Dict[str, Callable[[Row], Optio
                 found[i] = (shown.get(id(orig)) or label(orig), str(parse_date(orig.get("period_end")) or "") or None)
         table = duplicates.blank_columns(table, found)
         log.warning("%s %s: %s", period, kind, "; ".join(duplicates.describe(table["blanked"])))
+    if kind:   # 22 Dec 2026: a near copy (one line patched onto an earlier period's figures) is blanked too, within the periods shown
+        table, near = duplicates.guard_table(table, kind)
+        if near:
+            log.warning("%s %s: %s", period, kind, "; ".join(duplicates.describe(near)))
     # Drop rows that are entirely empty or zero (FinEdge sends many structural zeros).
     table["rows"] = {k: v for k, v in table["rows"].items() if any(x not in (None, 0) for x in v)}
     return table
@@ -276,7 +308,7 @@ def reconcile(rows: List[Row], tolerance: float = 0.02) -> List[dict]:
     for r in _ordered(rows):
         for check, v in reconcile_row(r, tolerance).items():
             if not v["ok"]:
-                problems.append({"period": fiscal_year_label(r.get("period_end"), r.get("year")), "check": check, "computed": v["computed"], "reported": v["reported"]})
+                problems.append({"period": year_end_label(r.get("period_end"), r.get("year")), "check": check, "computed": v["computed"], "reported": v["reported"]})
     return problems
 
 
@@ -299,7 +331,7 @@ def basis_gaps(consolidated: List[Row], standalone: List[Row], tolerance: float 
             continue
         gap = abs(a - b) / max(abs(a), abs(b))
         if gap > tolerance:
-            gaps.append({"period": fiscal_year_label(r.get("period_end"), r.get("year")), "consolidated": a, "standalone": b, "gapPct": round(gap * 100, 1)})
+            gaps.append({"period": year_end_label(r.get("period_end"), r.get("year")), "consolidated": a, "standalone": b, "gapPct": round(gap * 100, 1)})
     return gaps
 
 
