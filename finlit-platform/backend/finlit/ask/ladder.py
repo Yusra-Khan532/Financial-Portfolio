@@ -261,13 +261,29 @@ def on_topic(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     return sorted([p for p in pieces if isinstance(p, dict)], key=lambda p: -hits(p))
 
 
+_FAQ_LEAD = re.compile(r"^(?:\w+\s+)?(?:short\s+)?answers\b(?:[^.:]*\.|\s*:)\s*", re.I)
+
+
+def faq_body(piece: Dict[str, Any]) -> str:
+    """A Learn piece's text, from its first answer when it is a "Questions people ask" piece: never the section's lead ("3 short answers, each
+    taken from a section above.", "Short answers to what investors ask most about ...", "4 answers: ..."), which is noise at the top of an
+    answer and is never on the question (the coordinator, 22 Dec 2026). Other pieces are unchanged. Pure: tested."""
+    text = str(piece.get("text") or "").strip()
+    faq = (str(piece.get("section") or "") == "Questions people ask" or str(piece.get("link") or "").endswith("#faq")
+           or "#faq~" in str(piece.get("piece") or ""))
+    if not faq:
+        return text
+    rest = _FAQ_LEAD.sub("", text, count=1).strip()
+    return (rest[:1].upper() + rest[1:]) if rest else text
+
+
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
     """FinLit Learn pieces (doc, heading, as_of, text, cite, link) as plain lines with their cite, the most on-topic first. Pure: tested."""
     out: List[str] = []
     for p in on_topic(pieces, question)[:PIECES]:
         if not isinstance(p, dict) or not str(p.get("text") or "").strip():
             continue
-        words = str(p["text"]).split()
+        words = faq_body(p).split()
         text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "")
         cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
         link = str(p.get("link") or "")

@@ -145,3 +145,28 @@ async def test_the_ladder_answers_from_a_live_faq_and_never_from_a_draft(store, 
         assert off.get("via") != "faq"
     finally:
         await _unseed(store)
+
+
+# ------------------------------------------------------------------------------------------------ the ladder's FAQ piece lines (the coordinator, 22 Dec 2026)
+@pytest.mark.parametrize("text, body", [
+    ("3 short answers, each taken from a section above. Emergency services are run by governments and contractors.",
+     "Emergency services are run by governments and contractors."),
+    ("Short answers to what investors ask most about world growth and China. The IMF expects 3.1% in 2026.", "The IMF expects 3.1% in 2026."),
+    ("4 answers: the sector's 9 listed companies are worth ₹1,234 Cr.", "The sector's 9 listed companies are worth ₹1,234 Cr."),
+    ("Eight short answers: the largest four grew 12%.", "The largest four grew 12%."),
+    ("8 short answers, each with a figure from this report. Revenue rose 9%.", "Revenue rose 9%."),
+    ("Revenue of the 25 companies with results rose 12.7%.", "Revenue of the 25 companies with results rose 12.7%."),   # an answer first: unchanged
+])
+def test_an_faq_piece_starts_at_its_first_answer_never_the_section_lead(text, body):
+    assert ladder.faq_body({"text": text, "link": "/learn/x#faq"}) == body
+
+
+def test_only_faq_pieces_lose_a_lead():
+    t = "3 short answers, each taken from a section above. A."
+    assert ladder.faq_body({"text": t, "link": "/learn/x#overview"}) == t                       # not an FAQ piece
+    assert ladder.faq_body({"text": t, "section": "Questions people ask"}) == "A."
+    assert ladder.faq_body({"text": t, "piece": "B39#faq~1"}) == "A."
+    line, = ladder.piece_lines([{"text": "Short answers to what investors ask most about world growth. The IMF expects 3.1% in 2026.",
+                                 "cite": "FinLit Learn: Global growth › Questions people ask › How fast is the world growing? · 22 Dec 2026",
+                                 "link": "/learn/economy/global-growth#faq"}], "How fast is the world growing?")
+    assert line.startswith("- The IMF expects 3.1% in 2026. (FinLit Learn: Global growth") and "Short answers" not in line

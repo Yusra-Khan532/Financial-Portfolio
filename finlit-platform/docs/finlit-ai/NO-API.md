@@ -221,7 +221,9 @@ data may go to one, never a member's data, exactly as for the offload runners.
   first part with a note saying so; one or two of the member's extra words may be in the FAQ's own answer, as in XIM-03 "as a share of GDP"). Measured 22 Dec 2026: 9 matches on the 596-question bank, 9 on subject (one, MKT-20, only points to the
   money-flows table); 3 on 470 unseen questions from the site's own text, 3 on subject; none on the 27 launch smoke questions. B3's card FAQ
   match (`cards.faq_match`) matched none of the bank questions and differs on every unseen one, so the two add up. Coverage grows with Learn's
-  FAQ sections (AI-CONTENT writes them in the matching form). Switch: `ASK_FAQ=off` stops it.
+  FAQ sections (AI-CONTENT writes them in the matching form). Switch: `ASK_FAQ=off` stops it. The ladder's Learn lines from a "Questions
+  people ask" piece start at its first answer, never the section's lead ("3 short answers, each taken from a section above."; `ladder.faq_body`,
+  the coordinator's ask of 22 Dec 2026): 452 of the library's 2,094 FAQ pieces lose a lead, the rest start with an answer already.
 - **F6. Our own writer**: a small open model run on free machines through the existing offload contract (GitHub Actions first, Kaggle and an
   Always Free VM as the other routes; see "Zero budget"), for batch writing first (summaries, "What changed" prose, filing articles,
   results-season rewrites (C3)) and the nightly precomputed answers, audited like every document; then a rung in the answer ladder (B7) before
