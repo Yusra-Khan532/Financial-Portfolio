@@ -20,7 +20,7 @@ def _crore(row, key):
 def test_techm_standalone_one_line_per_label_ties_whole():
     (tab,) = bs.read(_pages("techm_sep2026_stand_bs_page.json"))
     assert tab["basis"] == "standalone" and tab["unit"] == "million"
-    assert tab["counts"] == {"kept": 32, "dropped": 0, "labelInferred": 0}
+    assert tab["counts"] == {"kept": 36, "dropped": 0, "labelInferred": 0}
     sep, mar = tab["columns"]
     assert (sep["periodEnd"], mar["periodEnd"]) == ("2026-09-30", "2026-03-31")
     assert all(sep["ties"].values()) and set(sep["ties"]) == {"nca", "ca", "eq", "ncl", "cl", "assets", "equity_liabilities"}
@@ -34,7 +34,7 @@ def test_techm_standalone_one_line_per_label_ties_whole():
 def test_reliance_labels_and_figures_in_separate_blocks_are_put_back():
     (tab,) = bs.read(_pages("reliance_sep2026_bs_page.json"))
     assert tab["basis"] == "consolidated" and tab["unit"] == "crore"
-    assert tab["counts"]["dropped"] == 0 and tab["counts"]["kept"] == 40
+    assert tab["counts"]["dropped"] == 0 and tab["counts"]["kept"] == 44
     sep, mar = tab["columns"]
     assert all(mar["ties"].values())
     m = dict(mar["row"], date=mar["periodEnd"])
@@ -48,7 +48,7 @@ def test_reliance_labels_and_figures_in_separate_blocks_are_put_back():
 
 def test_tata_consumer_second_column_as_a_block_and_unlabelled_totals():
     (tab,) = bs.read(_pages("tataconsum_sep2026_stand_bs_page.json"))
-    assert tab["counts"] == {"kept": 34, "dropped": 0, "labelInferred": 4}
+    assert tab["counts"] == {"kept": 38, "dropped": 0, "labelInferred": 4}
     sep, mar = tab["columns"]
     assert all(sep["ties"].values()) and all(mar["ties"].values())
     assert _crore(sep["row"], "noncurrentAssets") == 17596.56 and _crore(mar["row"], "currentLiabilities") == 3625.06
@@ -86,3 +86,34 @@ def test_a_page_without_two_dated_columns_is_not_read():
 def test_running_subtotal_without_the_word_total_is_not_counted_twice():
     rows = [[(1.0, 2)], [(2.0, 2)], [(3.0, 2)], [(4.0, 2)]]          # 1 + 2 = 3 is a subtotal; then 4
     assert [r[0][0] for r in bs._without_running_subtotals(rows, 0)] == [1.0, 2.0, 4.0]
+
+
+def test_techm_borrowings_are_the_filings_and_leases_are_kept_apart_so_one_basis_can_run():
+    (tab,) = bs.read(_pages("techm_sep2026_cons_bs_page.json"))
+    assert tab["counts"]["dropped"] == 0
+    sep, mar = tab["columns"]
+    m = dict(mar["row"], date=mar["periodEnd"])
+    # the filing's own borrowings: what the site shows from 26 Dec, with its definition recorded beside it
+    assert ST.BS_FIELDS["borrowings"](m) == 69.6
+    assert tab["definitions"]["borrowings"].startswith("from 26 Dec 2026: the filing's borrowings")
+    assert _crore(mar["row"], "leaseLiabilitiesNoncurrent") == 1588.8 and _crore(mar["row"], "leaseLiabilitiesCurrent") == 527.8
+    # the provider's basis, borrowings with leases: the store's FY26 figure (2,186.2 crore) to the rupee, so a series of net debt or
+    # debt to equity keeps one basis across the switch and the definition alone never reads as a fall from 2,186.2 to 69.6
+    assert round(mar["borrowingsInclLeases"] / 1e7, 2) == 2186.2
+    assert round(sep["borrowingsInclLeases"] / 1e7, 2) == 2183.5
+    assert bs.borrowings_incl_leases(sep["row"]) == sep["borrowingsInclLeases"]
+
+
+def test_adani_restated_comparatives_are_marked_from_the_filings_own_note():
+    (tab,) = bs.read(_pages("adanient_sep2026_cons_bs_notes.json"))
+    assert tab["basis"] == "consolidated"
+    assert "comparative figures have been restated to give effect to the Composite" in tab["restated"]
+    sep, mar = tab["columns"]
+    assert mar["restated"] is True and "restated" not in sep
+    # the column the store's FY26 differs from by 1,361 crore: restated, so never taken for the year as first reported
+    assert _crore(mar["row"], "reserves") == 82157.96
+
+
+def test_no_restatement_without_the_filings_words():
+    assert bs.restatement("Previous period figures have been regrouped wherever necessary.") is None
+    assert bs.borrowings_incl_leases({}) is None

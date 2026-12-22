@@ -190,7 +190,7 @@ basis, two columns (the half year's end and the last year end), FinEdge's field 
   payables" is a heading only when its parts follow). A wrong pairing cannot pass, since every group still has to tie.
 - **Fields stored:** propertyPlantAndEquipment, capitalWorkInProgress, noncurrentInvestments, currentInvestments, inventories,
   tradeReceivablesCurrent / Noncurrent (billed and unbilled added), cashAndCashEquivalents, equityCapital, reserves (other equity),
-  equityAttributableToOwnersOfParent, nonControllingInterest, borrowingsCurrent / Noncurrent, the five group totals (noncurrentAssets,
+  equityAttributableToOwnersOfParent, nonControllingInterest, borrowingsCurrent / Noncurrent, leaseLiabilitiesCurrent / Noncurrent, the five group totals (noncurrentAssets,
   currentAssets, totalEquity, noncurrentLiabilities, currentLiabilities), liabilities (the two liability totals), assets and
   equityAndLiabilities. These feed `normalize/statements.BS_FIELDS` unchanged.
 
@@ -198,15 +198,26 @@ Measured on 22 Dec 2026 (tests/test_results_bs_923.py, fixtures from ril.com, te
 
 | Company | Kept | Dropped | Against the store's FY26 |
 |---|---|---|---|
-| Reliance consolidated | 40 | 0 | 16 of 16 lines the same |
-| Tech Mahindra consolidated | 40 | 0 | 13 of 16 the same; the 3 differ by the provider's convention: lease liabilities counted as borrowings, the suspense account as a liability |
-| Tech Mahindra standalone | 32 | 0 | (the store holds consolidated) |
-| Tata Consumer standalone | 34 | 0 | (the store holds consolidated) |
-| Adani Enterprises consolidated | 6 | 14 | 1 of 3 the same: the equity group ties, but reserves and total equity in the filing's March column are 1,361 crore above the store's FY26, not yet explained; scan damage elsewhere |
+| Reliance consolidated | 44 | 0 | 16 of 16 lines the same |
+| Tech Mahindra consolidated | 44 | 0 | 13 of 16 the same; the 3 differ by the provider's convention: lease liabilities counted as borrowings (borrowings with leases: 2,186.2 crore, the store's figure exactly), the suspense account as a liability |
+| Tech Mahindra standalone | 36 | 0 | (the store holds consolidated) |
+| Tata Consumer standalone | 38 | 0 | (the store holds consolidated) |
+| Adani Enterprises consolidated | 6 | 18 | 1 of 3 the same: the March column is restated (note 9 below); scan damage elsewhere |
 | Airtel consolidated | 0 | 20 | scan damage; XBRL list |
 
-The reader stores what the filing says. Where the provider folded leases into borrowings, FinLit's figure after 26 Dec will be the filing's
-borrowings alone, with the change recorded in filing_statement_changes as every override is.
+The reader stores what the filing says (the coordinator, 22 Dec 2026), and two things keep a change of definition from reading as a real change:
+
+- **Leases apart, one basis per series.** Lease liabilities are read as their own fields, and each column carries `borrowingsInclLeases`
+  (borrowings plus lease liabilities, the provider's basis; Tech Mahindra FY26: 2,186.2 crore, the store's figure exactly). Every table carries
+  `definitions`: borrowings "from 26 Dec 2026: the filing's borrowings; lease liabilities shown separately". Where a series switches from the
+  provider's figures to the filing's, the store hook shows that definition, and net debt and debt to equity use one basis across all periods
+  (the provider's periods with leases, the filing's periods with `borrowingsInclLeases`), so Tech Mahindra never shows a fall from 2,186.2 to
+  69.6 crore that is only a change of definition.
+- **Restated comparatives are marked.** When the notes after a statement say its comparative figures were restated, the table carries that
+  sentence and the earlier column is marked `restated`; it is never taken for the year's figures as first reported. Adani Enterprises,
+  Sep 2026: note 9, "the comparative figures have been restated to give effect to the Composite Scheme from the beginning of the previous year
+  i.e. 1st April, 2025" (Ind AS 103, an amalgamation of group companies with appointed date 1 April 2026). That is the 1,361 crore by which its
+  March 2026 reserves exceed the store's FY26. No Adani figure is stored from that column as FY26.
 
 ## Build order (approved 22 Dec 2026)
 

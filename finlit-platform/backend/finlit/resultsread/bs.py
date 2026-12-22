@@ -54,9 +54,33 @@ _LINES = {
            ("reserves", re.compile(r"^other\s+equity$")),
            ("equityAttributableToOwnersOfParent", re.compile(r"(?:equity\s+)?attributable\s+to\s+(?:the\s+)?(?:owners|equity\s+holders|shareholders)")),
            ("nonControllingInterest", re.compile(r"^non[\s-]*controlling\s+interests?$"))),
-    "ncl": (("borrowingsNoncurrent", re.compile(r"^borrowings$")),),
-    "cl": (("borrowingsCurrent", re.compile(r"^borrowings$")),),
+    "ncl": (("borrowingsNoncurrent", re.compile(r"^borrowings$")),
+            ("leaseLiabilitiesNoncurrent", re.compile(r"^lease\s+liabilit(?:y|ies)$"))),
+    "cl": (("borrowingsCurrent", re.compile(r"^borrowings$")),
+           ("leaseLiabilitiesCurrent", re.compile(r"^lease\s+liabilit(?:y|ies)$"))),
 }
+
+# What "borrowings" means in a row this reader stores, recorded with every table and shown wherever a series switches from the provider's
+# figures to the filing's (the coordinator, 22 Dec 2026): a change that comes only from the definition must never read as a real fall.
+DEFINITIONS = {
+    "borrowings": "from 26 Dec 2026: the filing's borrowings; lease liabilities shown separately",
+    "borrowingsInclLeases": "the filing's borrowings plus its lease liabilities, the basis the provider used",
+}
+_RESTATED = re.compile(r"comparative\s+(?:figures|periods?|information)\s+(?:have|has)\s+been\s+restated[^.]*\.", re.I)
+
+
+def borrowings_incl_leases(row: Dict[str, float]) -> Optional[float]:
+    """Borrowings with lease liabilities added, both as the filing prints them: the provider's basis, so a series of net debt or debt to
+    equity keeps one basis across the periods before and after the switch. None when the filing gave neither. Pure."""
+    parts = [row.get(k) for k in ("borrowingsCurrent", "borrowingsNoncurrent", "leaseLiabilitiesCurrent", "leaseLiabilitiesNoncurrent")]
+    present = [v for v in parts if v is not None]
+    return sum(present) if present else None
+
+
+def restatement(text: str) -> Optional[str]:
+    """The filing's own sentence saying its comparative figures were restated, or None. Pure."""
+    m = _RESTATED.search(re.sub(r"\s+", " ", text or ""))
+    return m.group(0).strip() if m else None
 _TOTAL_FIELD = {"nca": "noncurrentAssets", "ca": "currentAssets", "eq": "totalEquity", "ncl": "noncurrentLiabilities", "cl": "currentLiabilities"}
 _RECEIVABLE_PARTS = re.compile(r"^(?:billed|unbilled)$")
 
@@ -325,14 +349,33 @@ def _tie(cols: List[date], unit: Tuple[float, str], lines: Dict[str, list], tota
 
 
 def read(pages: Sequence[Any]) -> List[Dict[str, Any]]:
-    """Every balance sheet in a filing's pages (standalone and consolidated), the first of each basis, with its page number. Pure."""
+    """Every balance sheet in a filing's pages (standalone and consolidated), the first of each basis, with its page number. Each table
+    carries the definitions of what it stores, and, when the filing's notes say its comparative figures were restated, that sentence: the
+    earlier column is then marked restated, so it is never taken for the year's figures as first reported. Pure."""
     out: List[Dict[str, Any]] = []
     seen = set()
-    for i, p in enumerate(pages):
-        tab = read_page(PL.page_text(p))
+    texts = [PL.page_text(p) for p in pages]
+    for i, text in enumerate(texts):
+        tab = read_page(text)
         if not tab or tab["basis"] in seen:
             continue
         seen.add(tab["basis"])
         tab["page"] = i + 1
+        tab["definitions"] = dict(DEFINITIONS)
+        # the notes that follow this statement, up to the next statement of the other basis
+        notes = []
+        for t in texts[i + 1:]:
+            if read_page(t):
+                break
+            notes.append(t)
+        said = restatement("\n".join(notes))
+        if said:
+            tab["restated"] = said
+            for col in tab["columns"][1:]:
+                col["restated"] = True
+        for col in tab["columns"]:
+            both = borrowings_incl_leases(col["row"])
+            if both is not None and any(k in col["row"] for k in ("leaseLiabilitiesCurrent", "leaseLiabilitiesNoncurrent")):
+                col["borrowingsInclLeases"] = both
         out.append(tab)
     return out
