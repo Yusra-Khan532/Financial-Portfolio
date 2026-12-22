@@ -382,6 +382,11 @@ class Supervisor:
                 self._alone_since.pop(job.name, None)
                 return (f"waiting: {late} is past its promise and needs the memory first (this job needs it to itself and is inside its promise; "
                         f"it takes that turn once {late} has started)")
+            if self._draining and plan.deploy_hold and not job.deploy_hold_exempt and not self._in_deadline_hours(job, now):
+                # 22 Dec 2026 (for #899): while a move drains, a job that would run alone waits like a long job (the gate counts one running
+                # alone as long), so the move goes once the running ones finish; it starts on the new version right after
+                self._alone_since.pop(job.name, None)
+                return plan.deploy_hold
             # more than this container has had free with no job running: it can never fit beside another job, so it runs alone (never skipped)
             plan.alone = job.name
             busy = [r.job.name for r in self.running.values()] + [j.name for j in plan.start]
@@ -750,16 +755,14 @@ class Supervisor:
         return ""
 
     def alone_names(self) -> List[str]:
-        """The jobs that run alone now (for the deploy gate, #881): a running job heavier than the most this container has had free with no job running,
-        and the job whose run-alone wait has begun (it starts within ALONE_SETTLE_S). Empty before the first idle reading."""
+        """The jobs running alone now (for the deploy gate, #881): a running job heavier than the most this container has had free with no job running.
+        Empty before the first idle reading. 22 Dec 2026 (for #899, the move drained from 14:44Z "waiting for market-mood", a 16-second job that was
+        idle): the job queued to run alone is no longer named. A move loses it nothing, and on this host one is nearly always queued, so the drain
+        never found a gap. While a move drains, such a job does not start (_blocker), so the gap comes once the running ones finish."""
         most = self.idle_max_mb()
         if most is None:
             return []
-        names = [r.job.name for r in self.running.values() if self.weight_mb(r.job) > most]
-        claim = self._alone_claim
-        if claim and claim not in self.running and claim in self._alone_since and claim not in names:
-            names.append(claim)
-        return sorted(names)
+        return sorted(r.job.name for r in self.running.values() if self.weight_mb(r.job) > most)
 
     def outstanding_mb(self) -> int:
         """Memory the running jobs are still expected to take: for each, its effective weight minus the peak it has reached so far (never below 0)."""
