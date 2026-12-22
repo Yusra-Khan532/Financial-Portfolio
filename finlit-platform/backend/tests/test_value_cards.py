@@ -163,3 +163,10 @@ async def test_a_lender_debt_card_says_why_and_card_for_reaches_these_cards(monk
         redis, pool = R(), Pool()
     c = await cards.card_for(Store(), gw(), "How much debt does Adani Enterprises have, and can it service it?", ["free"])
     assert c["kind"] == "value"
+
+
+@pytest.mark.parametrize("q", ["How much debt does the Indian government have?", "How much debt does India have?", "What is the US government's net debt?",
+                               "How much debt does the country have?", "How leveraged is the economy?"])
+def test_a_country_or_government_debt_is_not_the_company_debt_card(q):
+    # B3's check layer (22 Dec): a country's or a government's debt is not a company's
+    assert V.asks_value(q) is None
