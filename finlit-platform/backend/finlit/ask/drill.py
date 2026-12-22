@@ -35,7 +35,8 @@ QUESTION_SECONDS = 45.0     # one question's limit: a no-model answer takes a fe
 LAST_KEY = "ask:drill:last"
 DAY_KEY = "ask:drill:{day}"
 KEEP_DAYS = 120
-USEFUL = ("data", "guard", "refusal", "computed")       # an answer with FinLit's own figures or pieces, or a fixed reply that never needed a model
+USEFUL = ("data", "guard", "refusal", "computed", "card")   # an answer with FinLit's own figures or pieces, or a fixed reply that never needed a model
+FIGURE_SECONDS = 10.0       # the plan's target: a figure answer within 10 s (an answer at or over it is counted in latency.over10)
 
 
 def sample(day_number: int, n: int = SAMPLE) -> List[Dict[str, Any]]:
@@ -59,9 +60,33 @@ def rung_of(got: Dict[str, Any]) -> str:
     if done.get("fallback") in ("data", "have"):
         return str(done["fallback"])
     eng = str(done.get("engine") or "")
+    if eng == "card":             # OWN-AI: an answer card (ask/cards.py), the answer a member gets to a first question it covers
+        return "card"
     if eng in ("guard", "refusal"):
         return eng
     return "computed"            # served without a model by another path (the portfolio summary, "what's new" with nothing kept)
+
+
+def on_topic(question: str, text: str) -> Optional[bool]:
+    """OWN-AI (NO-KEY-READINESS.md): whether a piece list (the data rung's "- ..." lines) holds at least one piece carrying half or more of the
+    question's own words (the ladder's word rule: ladder._WORD less ladder._COMMON). False is a weak answer: pieces off the question's subject
+    (measured 22 Dec 2026: 400 of 549 piece lists). None when the answer is not a piece list or the question has no words of its own. Pure."""
+    from .ladder import _COMMON, _WORD
+    words = {w for w in _WORD.findall((question or "").lower()) if w not in _COMMON}
+    pieces = [ln.lower() for ln in (text or "").splitlines() if ln.startswith("- ")]
+    if not words or not pieces:
+        return None
+    need = (len(words) + 1) // 2
+    return any(sum(1 for w in words if w in p) >= need for p in pieces)
+
+
+def latency(seconds: List[float]) -> Dict[str, Any]:
+    """Each answer's seconds as p50, p95, the slowest, and how many took FIGURE_SECONDS or more. Pure: tested."""
+    s = sorted(float(x) for x in seconds)
+    if not s:
+        return {"p50": None, "p95": None, "max": None, "over10": 0}
+    at = lambda p: round(s[min(len(s) - 1, int(p * len(s)))], 2)    # noqa: E731
+    return {"p50": at(0.5), "p95": at(0.95), "max": round(s[-1], 2), "over10": sum(1 for x in s if x >= FIGURE_SECONDS)}
 
 
 def summarise(rungs: List[str], seconds: float, peak_mb: float, day: str, noted: int = 0) -> Dict[str, Any]:
@@ -73,6 +98,12 @@ def summarise(rungs: List[str], seconds: float, peak_mb: float, day: str, noted:
     asked = len(rungs)
     return {"day": day, "asked": asked, "useful": useful, "usefulPct": round(useful * 100 / asked, 1) if asked else None,
             "answered": asked - by.get("none", 0), "byRung": by, "workingNotes": int(noted), "seconds": round(seconds, 1), "peakMb": round(peak_mb, 1)}
+
+
+def quality(each: List[float], weak: int, judged: int) -> Dict[str, Any]:
+    """OWN-AI: what the drill adds to its record on how good the answers were: each answer's seconds (latency), and of the `judged` piece
+    lists, how many were `weak` (no piece on the question's own words, target 0). Pure: tested."""
+    return {"latency": latency(list(each)), "weakLists": int(weak), "judgedLists": int(judged)}
 
 
 def local_scores(rows: List[Dict[str, Any]], texts: List[str]) -> Dict[str, float]:
@@ -185,6 +216,7 @@ async def run(settings: Any, store: Any, n: int = SAMPLE, gap: float = GAP_SECON
     app = irisjob.private_app(off, store, ctx)
     rows = sample(today.toordinal(), n)
     rungs: List[str] = []
+    each: List[float] = []          # OWN-AI: each answer's own seconds (the asking that answered; a wait after a 429 is not counted)
     host = irisjob._host(off)
     transport = httpx.ASGITransport(app=app, client=("ask-drill", 0))
     async with httpx.AsyncClient(transport=transport, base_url=f"http://{host}", cookies={cookie_name(off): "ai-never-dead-end"},
@@ -193,7 +225,9 @@ async def run(settings: Any, store: Any, n: int = SAMPLE, gap: float = GAP_SECON
         for i, r in enumerate(rows):
             t0 = time.monotonic()
             got: Dict[str, Any] = {"text": "", "done": None}
+            t_ask = time.monotonic()
             for attempt in range(2):
+                t_ask = time.monotonic()
                 try:
                     async with http.stream("POST", "/api/ask", json={"question": str(r["question"])[:1000], "check": True}) as resp:
                         if resp.status_code == 429 and attempt == 0:
@@ -207,6 +241,7 @@ async def run(settings: Any, store: Any, n: int = SAMPLE, gap: float = GAP_SECON
                     log.warning("%s: question %s failed (%s)", JOB, r.get("id"), type(e).__name__)
                     got = {"text": "", "done": None}
                 break
+            each.append(time.monotonic() - t_ask)
             rungs.append(rung_of(got))
             texts.append(str(got.get("text") or "") if isinstance(got.get("done"), dict) else "")
             if (i + 1) % 10 == 0:
@@ -215,7 +250,10 @@ async def run(settings: Any, store: Any, n: int = SAMPLE, gap: float = GAP_SECON
                 await asyncio.sleep(max(0.0, gap - (time.monotonic() - t0)))
     ai_modes._state.update(saved_modes)           # this process's modes as they were (the job's process ends here anyway)
     from . import notes
+    judged = [on_topic(str(r.get("question") or ""), t) for r, t, g in zip(rows, texts, rungs) if g == "data"]
+    judged = [j for j in judged if j is not None]
     rec = summarise(rungs, time.monotonic() - started, peak_mb(), today.isoformat(), noted=sum(1 for t in texts if t and notes.found(t)))
+    rec.update(quality(each, sum(1 for j in judged if not j), len(judged)))
     rec["outsideCallsRefused"] = sum(ai_modes.blocked.values()) - refused_before     # a no-model rung that tried an outside host (target 0)
     try:
         mine = local_scores(rows[:len(texts)], texts)

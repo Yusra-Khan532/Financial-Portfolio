@@ -449,11 +449,19 @@ def unanswered_row(failed: Dict[str, int], failed_days: int, drill: Optional[Dic
         lines.append("Failures are counted from this release on (none counted yet).")
     as_of = None
     if isinstance(drill, dict) and drill.get("asked"):
-        nums["drill"] = {k: drill.get(k) for k in ("day", "asked", "useful", "usefulPct", "byRung", "workingNotes", "seconds", "peakMb")}
+        nums["drill"] = {k: drill.get(k) for k in ("day", "asked", "useful", "usefulPct", "byRung", "workingNotes", "seconds", "peakMb",
+                                                   "latency", "weakLists", "judgedLists")}
         as_of = drill.get("day")
         lines.append(f"Drill of {drill.get('day')} (every outside engine off, no API cost): {drill.get('useful')} of {drill.get('asked')} questions "
                      f"({drill.get('usefulPct')}%) still got an answer from FinLit's data: " +
                      ", ".join(f"{RUNG_WORDS.get(k, k)} {v}" for k, v in (drill.get("byRung") or {}).items()) + ".")
+        lat = drill.get("latency") if isinstance(drill.get("latency"), dict) else None
+        if lat and lat.get("p50") is not None:         # OWN-AI: each answer's seconds; the plan's target is a figure answer within 10 s
+            lines.append(f"Answer time with outside AI off: p50 {lat['p50']} s, p95 {lat['p95']} s, slowest {lat['max']} s; "
+                         f"{lat.get('over10', 0)} took 10 s or more (target 0).")
+        if drill.get("judgedLists"):                   # OWN-AI: a piece list with no piece on the question's own words is a weak answer
+            lines.append(f"{drill.get('weakLists', 0)} of the {drill['judgedLists']} piece lists had no piece on the question's own words "
+                         "(a weak answer; target 0).")
         cor = drill.get("correct") if isinstance(drill.get("correct"), dict) else None
         if cor and cor.get("overlap"):          # task #794 (F2): the no-model answers against outside mode, by the bank's own code checks
             nums["drill"]["correct"] = cor
