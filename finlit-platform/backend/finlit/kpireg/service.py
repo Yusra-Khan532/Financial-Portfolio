@@ -25,6 +25,7 @@ from fastapi.responses import Response
 
 from .. import jsonx
 from . import bank_results as BR
+from . import deck_results as DR
 from . import insurance_results as IR
 from . import nbfc_results as NR
 from . import registry as R
@@ -317,9 +318,15 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
 
 
 # ---------------------------------------------------------------------------------------------------- the job (rules, no model)
-# (NSE industry, reader id, reader): each rule reader reads the kept results filings of the companies NSE classifies in its industry
-READERS: Tuple[Tuple[str, str, Any], ...] = (("Banks", BR.READER, BR.read), ("Insurance", IR.READER, IR.read),
-                                              ("Finance", NR.READER, NR.read))
+# (NSE industry, reader id, reader, document kinds): each rule reader reads the kept documents of those kinds of the companies NSE classifies in
+# its industry. The banks', insurers' and NBFCs' ratios are in the results filing; IT, pharma and cement print their KPIs in the investor
+# presentation, the results press release (filed as the results) or the call (deck_results.py, task #887, A14). Each company is in one
+# industry, so each document is read by one reader (kpi_rule_reads is keyed by the document's link).
+DECK_KINDS = (R.RESULTS, R.DECK, "Investor day", R.CALL)
+READERS: Tuple[Tuple[str, str, Any, Tuple[str, ...]], ...] = (
+    ("Banks", BR.READER, BR.read, (R.RESULTS,)), ("Insurance", IR.READER, IR.read, (R.RESULTS,)), ("Finance", NR.READER, NR.read, (R.RESULTS,)),
+    ("IT - Software", DR.IT_READER, DR.read_it, DECK_KINDS), ("Pharmaceuticals & Biotechnology", DR.PHARMA_READER, DR.read_pharma, DECK_KINDS),
+    ("Cement & Cement Products", DR.CEMENT_READER, DR.read_cement, DECK_KINDS))
 
 
 async def _symbols(conn: Any, industry: str) -> List[str]:
@@ -327,14 +334,14 @@ async def _symbols(conn: Any, industry: str) -> List[str]:
 
 
 PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link "
-           "WHERE d.kind = $1 AND d.symbol = ANY($2::text[]) AND (r.link IS NULL OR r.reader IS DISTINCT FROM $3)")
+           "WHERE d.kind = ANY($1::text[]) AND d.symbol = ANY($2::text[]) AND (r.link IS NULL OR r.reader IS DISTINCT FROM $3)")
 
 
 async def has_work(store: Any) -> bool:
     async with store.pool.acquire() as conn:
-        for industry, reader, _ in READERS:
+        for industry, reader, _, kinds in READERS:
             syms = await _symbols(conn, industry)
-            if syms and await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", R.RESULTS, syms, reader):   # nosec B608 - a constant fragment
+            if syms and await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", list(kinds), syms, reader):   # nosec B608 - a constant fragment
                 return True
     return False
 
@@ -343,17 +350,17 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
     """Read the kept results filings of each rule reader's industry not read yet by that reader's version, newest first: their ratios kept with
     their page and line, every read recorded (with what was dropped and why). Database only; no network; no model."""
     started = time.monotonic()
-    res: Dict[str, Any] = {"status": "ok", "readers": [r for _, r, _ in READERS], "read": 0, "withValues": 0, "values": 0, "dropped": {},
+    res: Dict[str, Any] = {"status": "ok", "readers": [r for _, r, _, _ in READERS], "read": 0, "withValues": 0, "values": 0, "dropped": {},
                            "byIndustry": {}}
     todo: List[Tuple[Any, str, Any]] = []
     async with store.pool.acquire() as conn:
-        for industry, reader, fn in READERS:
+        for industry, reader, fn, kinds in READERS:
             syms = await _symbols(conn, industry)
             if not syms:
                 res["byIndustry"][industry] = "no companies classified"
                 continue
-            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $4",   # nosec B608 - constant
-                                    R.RESULTS, syms, reader, limit)
+            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, d.kind {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $4",   # nosec B608
+                                    list(kinds), syms, reader, limit)
             todo += [(t, reader, fn) for t in rows]
             res["byIndustry"][industry] = len(rows)
     todo.sort(key=lambda x: x[0]["filed"] or date.min, reverse=True)
@@ -376,7 +383,8 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
                     await conn.execute(
                         "INSERT INTO kpi_rule_values (symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, reader) "
                         "VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
-                        t["symbol"], v["kpi"], v["period"], v["period_end"], v["value"], v["unit"], v["basis"], t["link"], R.RESULTS, t["filed"],
+                        t["symbol"], v["kpi"], v["period"], v["period_end"], v["value"], v["unit"], v["basis"], t["link"], t["kind"] or R.RESULTS,
+                        t["filed"],
                         v["page"], v["quote"], reader)
                 await conn.execute(
                     "INSERT INTO kpi_rule_reads (link, symbol, reader, status, checks, made_at) VALUES ($1, $2, $3, $4, $5::jsonb, now()) "
@@ -418,7 +426,7 @@ async def registry_readers(request: Request) -> Response:
         drops = await conn.fetch("SELECT reader, key, sum(value::text::int) AS n FROM kpi_rule_reads, jsonb_each(checks) "
                                  "WHERE jsonb_typeof(value) = 'number' GROUP BY reader, key ORDER BY n DESC LIMIT 40")
     out: Dict[str, Any] = {}
-    for _, rid, _ in READERS:
+    for _, rid, _, _ in READERS:
         out[rid] = {"files": {r["status"]: r["n"] for r in reads if r["reader"] == rid},
                     "lastRead": max((r["at"] for r in reads if r["reader"] == rid), default=None),
                     "values": next(({"rows": r["n"], "companies": r["companies"], "newestPeriod": r["newest"]} for r in vals if r["reader"] == rid),
@@ -458,9 +466,10 @@ async def registry_reader_sample(request: Request, reason: str = "no column date
     "car: 0 figures for 5 columns"...), each with its link and, from the page holding a ratio label, that page's text and the head of the page
     before it. The exchanges' own public filing text, as FinLit stores it; no other data."""
     n = max(1, min(int(n), 3))
-    labels = {BR.READER: BR.LABELS, IR.READER: IR.LABELS}.get(reader)
+    labels = {BR.READER: BR.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, DR.IT_READER: DR.IT_LABELS, DR.PHARMA_READER: DR.PHARMA_LABELS,
+              DR.CEMENT_READER: DR.CEMENT_LABELS}.get(reader)
     if labels is None:
-        return _resp({"detail": "unknown reader", "readers": [r for _, r, _ in READERS]}, 400)
+        return _resp({"detail": "unknown reader", "readers": [r for _, r, _, _ in READERS]}, 400)
     async with request.app.state.store.pool.acquire() as conn:
         rows = await conn.fetch("SELECT r.link, r.symbol, r.checks, d.filed, d.pages FROM kpi_rule_reads r JOIN document_pages d ON d.link = r.link "
                                 "WHERE r.reader = $1 AND r.checks ? $2 ORDER BY d.filed DESC NULLS LAST LIMIT $3", reader, reason[:120], n)

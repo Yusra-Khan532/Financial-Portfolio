@@ -58,11 +58,11 @@ LIMIT_DAY_RE = re.compile(r"\b(daily|per[\s-]day|today|for\s+the\s+day|24[\s-]?h
 LIMIT_WORD_RE = re.compile(r"\b(limit|quota|exhausted|exceeded|reached|used\s+up)\b", re.I)
 LIMIT_STATUSES = (402, 403, 429)
 KEY_QUIET = timedelta(hours=6)
-# Task #899 (20 Dec 2026): FinEdge's plan ended at 18:29 UTC that day. From then on a run that meets the plan-ended refusal (dataplatform.PLAN_ENDED:
+# Task #899: FinEdge's plan ends on 26 Dec 2026 at 23:59 IST (the owner, 21 Dec 2026; first thought to be 20 Dec, corrected by task #923). From then on a run that meets the plan-ended refusal (dataplatform.PLAN_ENDED:
 # 401, 402, 403 or 410 on the market-wide company list, or 401/403 on a request) ends at once and is recorded as a completed run with this note:
 # nothing is captured, nothing is marked failed, and finedge_raw is left as it is. It does not read the whole store for the report (about 1 GB),
 # so the run takes seconds. Retiring the job is the owner's decision (in writing); until then it asks once after each KEY_QUIET and says so.
-PLAN_ENDED_NOTE = "FinEdge's plan ended on 20 Dec 2026; nothing to capture; the stored copy finedge_raw is unchanged"
+PLAN_ENDED_NOTE = "FinEdge refused the key (its plan has ended); nothing to capture; the stored copy finedge_raw is unchanged"
 MAX_SPLIT_DEPTH = 6                         # a refused window is halved at most this many times
 MAX_REFUSALS = 3                            # a chain whose windows are refused this many times in a row stops walking back
 EXPORTS_KEPT = 1                            # 11 Dec 2026 (the owner: clear what is waste): the newest complete, checksummed export per tier is the durable copy; an older one is superseded
@@ -114,7 +114,7 @@ from .jobs.resources import DISK_STOP_WRITES_PCT as DISK_STOP_PCT   # the disk l
 RECHECK_EVERY = timedelta(days=7)
 RECHECK_SHARE = 0.01
 PLAN_EVERY = timedelta(days=7)              # new listings join the plan once a week
-# 13 Dec 2026: FinEdge stops on 20 Dec 2026 23:59 IST. From 18 Dec 00:00 IST a tier still being captured (tier 5, the daily series) is exported as
+# 13 Dec 2026: FinEdge was then expected to stop on 20 Dec 2026 23:59 IST (since 21 Dec: 26 Dec, jobs/registry.py FINEDGE_ENDS). From 18 Dec 00:00 IST a tier still being captured (tier 5, the daily series) is exported as
 # it is, marked partial, so the FinLit Data platform can load what is held; the full export follows when the tier is finished.
 PARTIAL_FROM = datetime(2026, 12, 18, 0, 0, tzinfo=IST)
 PARTIAL_TIERS = (5,)
@@ -665,10 +665,30 @@ def limit_message(body: Any, status: Optional[int] = 429) -> Optional[str]:
     return redact(text[:200]).strip() if LIMIT_DAY_RE.search(text) and LIMIT_WORD_RE.search(text) else None
 
 
+LIVE_BACKOFF_S = 60.0   # a throttle while a live FinEdge call is in flight: the capture waits a minute so the live calls go first (#899, 22 Dec 2026)
+
+
 async def site_first(client, deadline: float, clock, sleep) -> float:
-    """Owner, 1 Dec 2026: the capture never delays FinLit's own live FinEdge calls. While a visitor waits on a report (the client's yield_to), no new
-    capture request starts, with no time cap (the shared helper holds a bulk job back at most 12 s in 30); the run's own deadline still ends it.
-    Returns the seconds held."""
+    """Owner, 1 Dec 2026: the capture never delays FinLit's own live FinEdge calls.
+
+    22 Dec 2026 (for #899, the coordinator's option 3): the capture had made no call since 21 Dec 00:41 UTC. It held for a whole run while a visitor
+    waited on a report (the bulk loader's flag), and with a steady stream of on-demand builds that flag never dropped. With the client's live_check
+    (finedge.live_in_flight: the live FinEdge calls actually on the wire, marked by the visitor lane) the capture now gives way per request: no
+    capture request is sent while a live call is in flight; it waits for that call to finish (each mark ends at the call's own deadline at the
+    latest) and then sends one. A live call never queues behind the capture, and builds with no call on the wire no longer stop it. Without
+    live_check (older callers, tests) the former hold on yield_to applies. Returns the seconds held."""
+    check = getattr(client, "live_check", None)
+    if check is not None:
+        held0 = clock()
+        while clock() < deadline:
+            try:
+                n, _first = await check()
+            except Exception:   # the marks cannot be read (Redis down): fail safe, hold as if a live call were in flight
+                n = 1
+            if not n:
+                break
+            await sleep(0.25)
+        return clock() - held0
     if getattr(client, "yield_to", None) is None:
         return 0.0
     held, t0 = 0.0, clock()
@@ -682,6 +702,25 @@ async def site_first(client, deadline: float, clock, sleep) -> float:
         await sleep(0.25)
     held = clock() - t0
     return held
+
+
+def wire_live(client, redis) -> None:
+    """#899 (22 Dec 2026): the capture client as the worker sets it up: it no longer holds on the bulk loader's flag (yield_to) and gives way per
+    request to the live FinEdge calls actually in flight (finedge.live_in_flight over LIVE_SET, which the visitor lane marks)."""
+    from .finedge import live_in_flight
+    client.yield_to = None
+    client.live_check = lambda: live_in_flight(redis)
+
+
+async def _live_now(client) -> bool:
+    """True when the client's live_check says a live FinEdge call is in flight now (False without live_check, or when it cannot tell)."""
+    check = getattr(client, "live_check", None)
+    if check is None:
+        return False
+    try:
+        return bool((await check())[0])
+    except Exception:   # cannot tell (Redis down): fail safe, back off as if a live call were in flight
+        return True
 
 
 def limit_alert(meta: Optional[Dict[str, Any]], now: Optional[datetime] = None) -> Optional[Tuple[str, str, str]]:
@@ -1387,7 +1426,28 @@ def _disk_pct() -> Optional[float]:
     return disk_percent("/")
 
 
+# 22 Dec 2026 (for #899): the time of the latest request sent, for the supervisor (Job.progress_key): a capture pass that sends nothing for ten
+# minutes gives the memory up to a run-alone or late job waiting for it. Written at most every PROGRESS_EVERY_S; a failure here never stops a request.
+PROGRESS_KEY = "finedge:capture:last_request"
+PROGRESS_EVERY_S = 30.0
+
+
+async def note_request(client, now: Optional[float] = None) -> None:
+    redis = getattr(client, "progress_redis", None)
+    if redis is None:
+        return
+    now = time.time() if now is None else now
+    if now - getattr(client, "_progress_at", float("-inf")) < PROGRESS_EVERY_S:
+        return
+    client._progress_at = now
+    try:
+        await redis.set(PROGRESS_KEY, f"{now:.0f}", ex=86400)
+    except Exception:   # nosec B110 - the mark is advisory: the supervisor treats an unreadable mark as working
+        pass
+
+
 async def _fetch(client, row: Dict[str, Any]) -> Tuple[Dict[str, Any], Optional[int], bytes, Optional[Exception]]:
+    await note_request(client)
     try:
         status, body = await client.get_raw(row["path"], row["params"], timeout=60)
         return row, status, body, None
@@ -1516,6 +1576,9 @@ async def _work_loop(store, client, today: date, stats: Dict[str, Any], deadline
                 slow_until, slow_s, slow_started = next_slow(tnow, slow_until, slow_s, slow_started)
                 stats["slowMinutes"] = max(stats.get("slowMinutes", 0), round(slow_s / 60))
                 next_start = max(next_start, tnow + (INTERVAL_THROTTLED_S if interval is not None else pace(now_ist(), True, len(throttles) + (2 if stats["pauses"] else 0))))
+                if await _live_now(client):        # #899: a throttle while visitors are served: a minute's wait, the live calls go first
+                    next_start = max(next_start, tnow + LIVE_BACKOFF_S)
+                    stats["liveBackoffs"] = stats.get("liveBackoffs", 0) + 1
                 async with store.pool.acquire() as conn:
                     await _throttled(conn, row, status, stats)
                 if len(throttles) >= THROTTLE_BURST:
@@ -1546,6 +1609,8 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     install_redaction(client.settings.finedge_api_key or "")
     from .finedge import PACE_MAX_BOUNDED
     client.pace_max = min(getattr(client, "pace_max", PACE_MAX_BOUNDED), PACE_MAX_BOUNDED)   # a time-boxed run: a throttle never holds a request past 2 s here
+    if getattr(client, "progress_redis", None) is None:   # #899: the time of each request sent, for the supervisor (note_request, Job.progress_key)
+        client.progress_redis = getattr(store, "redis", None)
     client.routed = False                       # Part 13: FinEdge itself, never the data source modes
     host = finedge_host(client)
     now_ist = now_ist or (lambda: datetime.now(IST))
@@ -1570,7 +1635,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     async with store.pool.acquire() as conn:
         before = await get_meta(conn, META_KEY)
     if before:
-        # FinEdge refused before (the plan ended on 20 Dec 2026): one request for the market-wide list first, before any planning or the report
+        # FinEdge refused before (its plan ends on 26 Dec 2026): one request for the market-wide list first, before any planning or the report
         from .dataplatform import PLAN_ENDED
         stats["calls"] += 1
         try:
@@ -1696,7 +1761,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
 
 
 def plan_ended(summary: Dict[str, Any]) -> Optional[str]:
-    """The run's note when FinEdge refused it (its plan ended on 20 Dec 2026): the job records a completed run with it, else None. Pure: tested."""
+    """The run's note when FinEdge refused it (its plan ends on 26 Dec 2026): the job records a completed run with it, else None. Pure: tested."""
     if summary.get("status") == "plan-ended" or (summary.get("run") or {}).get("key_refused"):
         return f"finedge capture: {summary.get('stop') or PLAN_ENDED_NOTE}"
     return None

@@ -26,7 +26,7 @@ async def test_files_shell_and_api(site):
     home = await site.get("/")
     assert "<h1>" in home.text and "<title>" in home.text           # the home page now carries its own title and content
     deep = await site.get("/stocks/TCS")  # a company address: the app shell (without a database here, the plain shell)
-    assert deep.status_code == 200 and 'id="root"' in deep.text and deep.headers["cache-control"] == "no-cache"
+    assert deep.status_code == 200 and 'id="root"' in deep.text and deep.headers["cache-control"] == "private, no-cache"
     asset = await site.get("/assets/app-abc123.js")
     assert asset.text == "console.log(1)" and "immutable" in asset.headers["cache-control"]
     assert "default-src 'self'" in deep.headers["content-security-policy"] and deep.headers["x-frame-options"] == "DENY"
