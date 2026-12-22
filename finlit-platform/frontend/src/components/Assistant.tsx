@@ -269,13 +269,15 @@ export function Assistant({ sector, startOpen = false }: { sector?: string | nul
   const qc = useQueryClient();
   const quota = useAskQuota(open);
   const qd = quota.data;
-  const aiOn = !!qd?.enabled;                                   // written answers are switched on (ANTHROPIC_API_KEY on the server)
+  // OWN-AI PR0 (22 Dec 2026): FinLit answers a typed question with or without an outside key ("answers"; with none, from its own data), so the
+  // question is sent either way; only an older server that says neither keeps the listed questions
+  const aiOn = !!(qd?.enabled || qd?.answers);
   const aiPlan = aiOn && (!user || quota.data?.limit === 0);           // a visitor or a Basic member: written answers are part of Silver and Gold
   // Task #621 (rework): a member whose plan has written answers (landing/goliveData.js) is never put in the Free listed-questions mode only because
   // the month's count is still loading or could not be read (a slow or restarting server): their own question goes to the server, which answers an
   // advice question with the fixed reply (never counted) and, with the month used up, says so with the day it renews. Only a count that says
   // written answers are switched off keeps the listed questions.
-  const aiPaid = !!user && writtenAnswersInPlan(planKey, seesAll) && qd?.enabled !== false;
+  const aiPaid = !!user && writtenAnswersInPlan(planKey, seesAll) && (qd?.enabled !== false || !!qd?.answers);
   const aiReady = (aiOn && !!user && (quota.data?.left ?? 0) > 0) || (aiPaid && !(qd && qd.left !== undefined && qd.left <= 0));   // questions left (or not yet known)
   const aiSend = aiReady || aiPaid;                                     // a typed question not listed goes to the server
   // task #827 (FinLit AI E1): with the Console switch on, a visitor's or Free member's own question gets an answer card (no model) before the listed

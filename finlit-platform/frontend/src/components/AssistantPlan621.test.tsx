@@ -85,3 +85,20 @@ describe("the Free plan is unchanged", () => {
     expect(screen.getByText(/FinLit AI answers its listed questions/)).toBeTruthy();
   });
 });
+
+describe("OWN-AI PR0: with no outside key FinLit still answers a typed question (the owner, 22 Dec 2026)", () => {
+  it.each(["gold", "platinum"])("a %s member's own question is posted to /api/ask when the server says answers: true, mode local", async (key) => {
+    ai.user = { id: "m1" }; ai.planKey = key; ai.events = REFUSED;
+    ai.quota = { enabled: false, answers: true, mode: "local", signedIn: true, limit: 500, used: 0, left: 500, resets: "2027-01-01" };
+    open();
+    await askFromHome("Should I buy TCS?");
+    expectFixed();
+  });
+  it("a Free member still gets the plans note with no key, and nothing is sent", async () => {
+    ai.user = { id: "f1" }; ai.quota = { enabled: false, answers: true, mode: "local", signedIn: true, limit: 0, used: 0, left: 0, resets: "2027-01-01" };
+    open();
+    await askFromHome("Should I buy TCS?");
+    expect(ai.sent).toEqual([]);
+    expect(screen.getByText(/part of the combined plan/)).toBeTruthy();
+  });
+});
