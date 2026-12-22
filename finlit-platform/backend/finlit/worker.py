@@ -527,9 +527,12 @@ async def refresh_quotes(client: FinEdgeClient, store: Store, symbols: Optional[
             fields = await scorelive.apply_live_price(store, symbol, statement, summary)
             if fields:
                 live_scores.append(fields)
+        # handed to the follow-up BEFORE the save (22 Dec 2026): the save is where QUOTES_COMPANY_S can cut a company off, and cut off after the write
+        # reached the database the price was stored while its screener numbers were never refreshed; a follow-up for a save that did not happen only
+        # recomputes the numbers from the price held
+        touched.append((symbol, statement))
         await store.save_snapshot(symbol, statement, {"summary": summary})
         updated += 1
-        touched.append((symbol, statement))
 
     gate = asyncio.Semaphore(QUOTES_AT_ONCE)
     reached = 0
@@ -2989,7 +2992,14 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             return 0
         if args.cmd == "indexnow":   # task #664: no FinEdge call; the site's own sitemap and the IndexNow endpoint
             from . import indexnow
-            print(json.dumps(await indexnow.run(store, settings), default=str))
+            from .mf import record_run
+            res = await indexnow.run(store, settings)
+            await record_run(store, args.cmd, {"status": "partial" if res.get("waiting") else "ok", "error": res.get("waiting"),   # /api/mf/status and the
+                                               **{k: res[k] for k in ("sent", "left", "note", "skipped") if k in res}})            # job's public reason
+            print(res.get("waiting") or json.dumps(res, default=str))
+            if res.get("waiting"):   # the key is not accepted yet (first 48 hours): shown as degraded with IndexNow's own words, not as a broken job
+                from .jobs.reasons import PARTIAL_EXIT
+                return PARTIAL_EXIT
             return 0
         if args.cmd == "shadow-compare":   # Part 13: no FinEdge call at all (the stored answers against the platform)
             from . import data_source

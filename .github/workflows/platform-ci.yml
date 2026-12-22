@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 
 # A PR's older run is cancelled when a newer commit is pushed to it, so the shared runners are not kept busy on outdated work.
@@ -23,7 +24,11 @@ jobs:
   # The shards are balanced by each file's measured seconds (backend/tests/ci_timings.json, greedy packing; a new file counts as the median file),
   # not by file name. Rerun a shard's exact file list locally: python -m pytest -q $(python scripts/ci_shards.py list --shard N)
   # The job named "backend" below turns the run red when the shards did not all pass; the deploy gate reads the run's conclusion, not job names.
+  # Draft gate (22 Dec 2026, the coordinator and the owner): a DRAFT pull request runs no CI here; marking it ready for review starts the full run
+  # on the same head. GitHub refuses to merge a draft, so a skipped draft run never lets untested code merge. Pushes to main, and the weekly
+  # runs, always run everything (github.event.pull_request is empty there, so the guard is true). Guarded by tests/test_ci_draft_gate.py.
   backend-shard:
+    if: ${{ !github.event.pull_request.draft }}
     name: backend shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
     permissions:
@@ -68,6 +73,17 @@ jobs:
           cache: pip
           cache-dependency-path: finlit-platform/backend/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
+      # The Learn pack's cleaned HTML, kept between shards and runs (22 Dec 2026, tests/conftest.py CleanKeeper): a shard's first database load cleaned
+      # all ~16,600 pack texts again, about 26 s per shard (60.5 s -> 34.8 s measured with the file). An answer in the file is used only when its key
+      # (the code that cleans, the Python version and the published-address map) equals this run's; shard 0 makes EVERY answer it takes from the file
+      # afresh and fails on a difference (LEARN_CLEAN_VERIFY=all), so each run proves the file. The cache key below only decides when a new file is
+      # saved; it never makes a wrong answer usable.
+      - name: Kept Learn clean answers
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: ${{ runner.temp }}/learn-clean.json.gz
+          key: learn-clean-v1-${{ hashFiles('finlit-platform/backend/finlit/learn/**', 'finlit-platform/backend/finlit/data/nse_classification.json') }}
+          restore-keys: learn-clean-v1-
       # The test database is a TimescaleDB container. Its background workers run the compression and retention policies that the migrations create;
       # on the live server they are needed, but in CI they kept compressing the tests' hypertables while the tests ran (thousands of
       # "compressing chunk ... failed" lines and lock waits in the job log), competing with the tests for the runner's 2 CPUs.
@@ -92,6 +108,8 @@ jobs:
       - name: Backend tests (this shard's files)
         env:
           PYTEST_FILE_TIMINGS: ${{ runner.temp }}/timings-${{ matrix.shard }}.json
+          LEARN_CLEAN_CACHE: ${{ runner.temp }}/learn-clean.json.gz
+          LEARN_CLEAN_VERIFY: ${{ matrix.shard == 0 && 'all' || '' }}
         run: |
           python scripts/ci_shards.py plan
           files=$(python scripts/ci_shards.py list --shard ${{ matrix.shard }})
@@ -142,6 +160,7 @@ jobs:
   # stand-in website, probes asking through Caddy all the time; every request must succeed across deploys, a broken release, rollbacks and a restart.
   # Also checks the Caddyfile with `caddy validate`. Images come from mirror.gcr.io (no Docker Hub pull limit). About 4 minutes.
   deploy-zero-downtime:
+    if: ${{ !github.event.pull_request.draft }}
     name: deploy (zero downtime, real Docker)
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -159,7 +178,8 @@ jobs:
     # Only when the shards did not all pass (22 Dec 2026): when they did, this job is skipped at once, without a runner. Before, it queued for one after
     # the last test (green main runs: median 11 min, worst 109 min) and held the deploy and main's next run meanwhile. It is not removed, because GitHub
     # counts skipped shards as a success: without it a run that tested nothing would be green. Guarded by tests/test_ci_backend_job.py.
-    if: ${{ !cancelled() && needs.backend-shard.result != 'success' }}
+    # On a draft the shards are skipped too (draft gate), so this job also skips there: without the draft guard it would run and fail every draft.
+    if: ${{ !cancelled() && !github.event.pull_request.draft && needs.backend-shard.result != 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: All backend shards passed
@@ -168,6 +188,7 @@ jobs:
           test "${{ needs.backend-shard.result }}" = "success"
 
   site-api:
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     timeout-minutes: 20      # about 1.5 min normally
     steps:
