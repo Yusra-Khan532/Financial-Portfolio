@@ -511,8 +511,68 @@ TRANSPORT_INFRA = Industry(
              "How many passengers used the airports.", applies=("Airport & Airport services",))),
 )
 
+# ---------------------------------------------------------------------------------------------------- and six more (A13, 23 Dec 2026)
+# Logistics, cinemas and restaurants are read at their NSE basic industry: their industries (Transport Services, Entertainment, Leisure
+# Services) also hold the airlines and the hotels the registry already reads, and a company is read by one reader only (kpi_rule_reads is
+# keyed by the document).
+CONSTRUCTION = Industry(
+    key="construction", name="Construction", note="Builders and engineering contractors print the order book and the quarter's order inflow in the presentation.",
+    levels=(("industry", "Construction"), ("basic_industry", "Civil Construction")),
+    kpis=(_k("order_book", "Order book", "Orders in hand at the end of the quarter, Rs crore.", "cr", "How much work is booked and not yet done."),
+          _k("order_inflow", "Order inflow", "New orders won in the quarter, Rs crore.", "cr", "How much new work came in."),
+          _k("book_to_bill", "Book-to-bill", "The order book as a multiple of the last twelve months' revenue, as the company prints it.", "x",
+             "How many years of revenue the order book covers.", comparable=False)),
+)
+_AMC, _BROKER, _DEPOSITORY = ("Asset Management Company",), ("Stockbroking & Allied",), ("Depositories, Clearing Houses and Other Intermediaries",)
+CAPMARKETS = Industry(
+    key="capmarkets", name="Capital Markets",
+    note="Asset managers print their average assets under management, brokers their active clients and depositories their demat accounts.",
+    levels=(("industry", "Capital Markets"), ("basic_industry", "Asset Management Company"), ("basic_industry", "Stockbroking & Allied"),
+            ("basic_industry", "Depositories, Clearing Houses and Other Intermediaries"), ("basic_industry", "Exchange and Data Platform"),
+            ("basic_industry", "Financial Products Distributor"), ("basic_industry", "Other Capital Market related Services")),
+    kpis=(_k("amc_aum", "Assets under management", "An asset manager's quarterly average assets under management (QAAUM), Rs crore.", "cr",
+             "How much money the asset manager runs.", applies=_AMC),
+          _k("active_clients", "Active clients", "A broker's active clients at the end of the quarter, on the exchange's count when printed.", "count",
+             "How many clients traded with the broker.", applies=_BROKER),
+          _k("demat_accounts", "Demat accounts", "Demat accounts held with the depository at the end of the quarter.", "count",
+             "How many investors hold shares in electronic form there.", applies=_DEPOSITORY)),
+)
+FERTILIZERS = Industry(
+    key="fertilizers", name="Fertilizers & Agrochemicals", note="Fertiliser makers print the tonnes they sold and produced in the presentation.",
+    levels=(("industry", "Fertilizers & Agrochemicals"), ("basic_industry", "Fertilizers"), ("basic_industry", "Pesticides & Agrochemicals")),
+    kpis=(_k("fert_sales_mt", "Fertiliser sales volume", "Fertiliser sold in the quarter, million tonnes.", "mt", "How much fertiliser the company "
+             "sold.", "A crop-protection company sells no fertiliser.", applies=("Fertilizers",)),
+          _k("fert_production_mt", "Fertiliser production", "Fertiliser produced in the quarter, million tonnes.", "mt",
+             "How much the plants made.", "A company that trades fertiliser makes none.", applies=("Fertilizers",))),
+)
+LOGISTICS = Industry(
+    key="logistics", name="Logistics", note="Logistics companies print containers handled (TEUs) or shipments in the presentation.",
+    levels=(("basic_industry", "Logistics Solution Provider"),),
+    kpis=(_k("teu", "Container volume (TEUs)", "Containers handled in the quarter, in twenty-foot equivalent units.", "count",
+             "How many containers the company moved.", "Only container carriers and terminals print it."),
+          _k("shipments", "Shipments", "Shipments or parcels handled in the quarter.", "count", "How many shipments the company carried.",
+             "Only express and parcel carriers print it.")),
+)
+CINEMAS = Industry(
+    key="cinemas", name="Cinemas", note="Cinema chains print screens, footfalls, the average ticket price and spend per head in the presentation.",
+    levels=(("basic_industry", "Film Production, Distribution & Exhibition"),),
+    kpis=(_k("screens", "Screens", "Cinema screens at the end of the quarter.", "count", "The size of the cinema network.",
+             "A film producer or distributor owns no screens."),
+          _k("footfalls", "Footfalls", "Cinema admissions in the quarter.", "count", "How many people came to the cinemas."),
+          _k("atp", "Average ticket price", "Box office revenue per admission, in rupees.", "rs", "What a ticket cost on average."),
+          _k("sph", "Spend per head", "Food and beverage revenue per admission, in rupees.", "rs", "What each visitor spent on food and drink.")),
+)
+RESTAURANTS = Industry(
+    key="restaurants", name="Restaurants", note="Restaurant chains print their store count and same-store sales growth in the presentation.",
+    levels=(("basic_industry", "Restaurants"),),
+    kpis=(_k("stores", "Stores", "Restaurants at the end of the quarter.", "count", "The size of the restaurant network."),
+          _k("ssg", "Same-store sales growth", "Sales growth of restaurants open a year or more, over a year ago, as the company defines it.", "%",
+             "Growth from existing restaurants, without new openings.", comparable=False)),
+)
+
 INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE, FINANCE, POWER, TELECOM, STEEL, NONFERROUS, FMCG, CHEMICALS,
-                                    REALTY, CAPGOODS, AIRLINES, HOTELS, RETAIL, OIL, PETROLEUM, GAS, COAL, HOSPITALS, TRANSPORT_INFRA)
+                                    REALTY, CAPGOODS, AIRLINES, HOTELS, RETAIL, OIL, PETROLEUM, GAS, COAL, HOSPITALS, TRANSPORT_INFRA,
+                                    CONSTRUCTION, CAPMARKETS, FERTILIZERS, LOGISTICS, CINEMAS, RESTAURANTS)
 
 # the order of the industries still to come (UPGRADE-PLAN.md L1a); each joins INDUSTRIES with its own pull request and measured coverage
 PLANNED: Tuple[str, ...] = ()        # every industry of UPGRADE-PLAN.md L1a is in the registry

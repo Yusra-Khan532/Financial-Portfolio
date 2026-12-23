@@ -196,3 +196,21 @@ These use the same A14 presentation reader, with one label set for each industry
 and `bcm` (ask/kpis.UNITS; `"mmt"` reads as million tonnes). The unit words `mmt`, `bcm`, `mmscmd` and `US$/bbl` let a row's own unit
 win over a "Rs crore" elsewhere on the page. A margin or price printed in rupees is dropped, never converted to dollars. The six NSE
 industries also join ask/kpis.INDUSTRY, so the capped model reader (write-doc-kpis) can fill what the rules miss, within its daily cap.
+
+## And six more (23 Dec 2026)
+
+| Registry entry | NSE level | KPIs | Applies to |
+|---|---|---|---|
+| Construction | industry | order book, order inflow (Rs crore), book-to-bill (not comparable) | every company |
+| Capital Markets | industry | assets under management (QAAUM, Rs crore), active clients, demat accounts | asset managers; brokers; depositories |
+| Fertilizers & Agrochemicals | industry | fertiliser sales, fertiliser production (mt; "LMT" read as lakh tonnes) | fertiliser makers, never crop protection |
+| Logistics | basic industry Logistics Solution Provider | containers (TEUs), shipments | every company |
+| Cinemas | basic industry Film Production, Distribution & Exhibition | screens, footfalls, average ticket price, spend per head | every company |
+| Restaurants | basic industry Restaurants | stores, same-store sales growth (not comparable) | every company |
+
+Logistics, cinemas and restaurants are read at their basic industry. Their NSE industries (Transport Services, Entertainment, Leisure Services)
+also hold the airlines and hotels the registry already reads, and a company is read by one reader only (`kpi_rule_reads` is keyed by the
+document). A test now checks that no two readers select the same companies.
+
+Changed for capital goods too (`deck_more._PCT_LABEL`): the "%" skip is now a % label ("(%)", "(% of revenue)", "% share"), never a % figure.
+An order-book row with a YoY "13%" column after the quarters used to be dropped whole. Now it is read, and the YoY column is read past.
