@@ -81,7 +81,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
   const gold = useGold();
   const auth = useAuthMaybe();
   const locked: Locked = gold ? null : auth?.user ? "member" : "visitor";
-  const free = auth?.showcase, lockOf = (sym: string): Locked => (free?.includes(sym) ? null : locked);   // task #879: the example company's score is open to everyone
+  const free = auth?.showcase, lockOf = (sym: string): Locked => (locked === "member" && free?.includes(sym) ? null : locked);   // task #879: the example company's score is open to every signed-in member
   const D = useGspData(open, q, tab, fundF, etfCat);
   const wl = useWatchlist();
   const fw = useFundWishlist();

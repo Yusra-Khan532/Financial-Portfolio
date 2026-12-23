@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // Task #879: search said "Not rated yet" and "too little filed data" of a company whose own page shows its FinLit Prism score. The panel reads the
 // scores from the screener's list; while that list was loading, or could not be read, every company looked unrated. And the example company, whose
-// score is open to everyone, was locked in search for a visitor. Company names and figures here are made up.
+// score is open to every signed-in member, was locked in search for a plan below Gold. Company names and figures here are made up.
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
@@ -84,9 +84,12 @@ describe("task #879: a plan without the score is told so", () => {
       cleanup();
     }
   });
-  it("the example company's score is open to everyone, as on its own page", async () => {
-    st.gold = false; st.user = false;
+  it("the example company's score is open to every signed-in member, as on its own page; signed out, both ask to sign in", async () => {
+    st.gold = false; st.user = true;
     const r = await look("alpha");
-    expect(r.cell).toContain("60"); expect(r.card).toContain("Average"); expect(r.card).not.toContain("Gold plan");
+    expect(r.cell).toContain("60"); expect(r.card).toContain("Average"); expect(r.card).not.toContain("Gold plan"); cleanup();
+    st.user = false;
+    const v = await look("alpha");
+    expect(v.cell).toBe("Sign in to see"); expect(v.card).not.toContain("Average"); expect(v.all).not.toMatch(WRONG);
   });
 });

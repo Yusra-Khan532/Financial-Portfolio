@@ -18,7 +18,7 @@ export type Act = "report" | "prism" | "compare" | "open" | "guide" | "company";
 export type Card = { body: React.ReactNode; actions: { what: Act; label: React.ReactNode; pri?: boolean }[] };
 export type PreviewCtx = {
   today: string; pricesAt: number | null; locked: Locked; detail: boolean;
-  /** the lock of one company's score: the example company's is open to everyone, as on its own page (task #879) */ lockOf: (sym: string) => Locked;
+  /** the lock of one company's score: the example company's is open to every signed-in member, as on its own page (task #879) */ lockOf: (sym: string) => Locked;
   uni: (sym: string) => UniRow | undefined; stock: (sym: string) => StockE | undefined;
   starred: (id: string) => boolean | null; onStar: (id: string) => void; onFill: (text: string) => void;
   indices: IndexE[]; news: NewsE[]; pages: PageE[]; docs: DocE[];
