@@ -1,0 +1,586 @@
+{
+ "doc_id": "A-B-forest-materials--paper-forest-jute-products--jute-jute-products",
+ "checked_on": "2026-12-21",
+ "companies": [
+  {
+   "key": "gloster_nuvo",
+   "name": "Gloster Nuvo Limited",
+   "cin": "U17299WB2020PLC236120",
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Gloster Limited (GLOSTERLTD)",
+   "what": "A wholly owned subsidiary of Gloster Limited, incorporated on 27 Jan 2020, that makes jute and allied products including fine yarns, and has started lifestyle products, shopping bags, upholstery and home furnishings under 'Unit - Globag'; its figures are inside Gloster's consolidated results.",
+   "aliases": [
+    "Gloster Nuvo"
+   ],
+   "site": "glosterjute.com"
+  },
+  {
+   "key": "fort_gloster",
+   "name": "Fort Gloster Industries Limited",
+   "cin": "U17232WB1890PLC000627",
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Gloster Limited (GLOSTERLTD)",
+   "what": "A wholly owned subsidiary and material subsidiary of Gloster Limited in its jute-goods group, incorporated on 24 Sep 1890; its figures are inside Gloster's consolidated results.",
+   "aliases": [
+    "Fort Gloster Industries"
+   ],
+   "site": "glosterjute.com"
+  },
+  {
+   "key": "anglo_india",
+   "name": "Anglo India Jute and Textile Industries Private Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private jute mill on the Jute Commissioner's list of mills that share the government's jute sacking orders.",
+   "aliases": [
+    "Anglo India Jute"
+   ],
+   "site": null
+  },
+  {
+   "key": "jankalyan",
+   "name": "Jankalyan Vinimay Private Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private company on the Jute Commissioner's list of mills that share the government's jute sacking orders.",
+   "aliases": [
+    "Jankalyan Vinimay"
+   ],
+   "site": null
+  },
+  {
+   "key": "premchand",
+   "name": "Premchand Jute and Industries Private Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private jute mill on the Jute Commissioner's list of mills that share the government's jute sacking orders.",
+   "aliases": [
+    "Premchand Jute"
+   ],
+   "site": null
+  },
+  {
+   "key": "gajmukh",
+   "name": "Gajmukh Vinimay Private Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private company on the Jute Commissioner's list of mills that share the government's jute sacking orders.",
+   "aliases": [
+    "Gajmukh Vinimay"
+   ],
+   "site": null
+  },
+  {
+   "key": "ganges_jute",
+   "name": "Ganges Jute Private Limited",
+   "cin": null,
+   "basic_industry": "Jute & Jute Products",
+   "ownership": [
+    "private"
+   ],
+   "parent": null,
+   "what": "A private jute mill on the Jute Commissioner's list of mills that share the government's jute sacking orders.",
+   "aliases": [
+    "Ganges Jute"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "gloster_nuvo",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 1.39,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "GLOSTER NUVO LIMITED 6500 6676 6500 1.39%"
+  },
+  {
+   "company": "gloster_nuvo",
+   "measure": "installed_capacity",
+   "label": "Installed capacity in the PCSO list",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 6676,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "GLOSTER NUVO LIMITED 6500 6676 6500 1.39%"
+  },
+  {
+   "company": "anglo_india",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 2.14,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 1,
+   "quote": "ANGLO INDIA JUTE AND TEXTILE INDUSTRIES PRIVATE LIMITED 10000 10387 10000 2.14%"
+  },
+  {
+   "company": "anglo_india",
+   "measure": "installed_capacity",
+   "label": "Installed capacity in the PCSO list",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 10387,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 1,
+   "quote": "ANGLO INDIA JUTE AND TEXTILE INDUSTRIES PRIVATE LIMITED 10000 10387 10000 2.14%"
+  },
+  {
+   "company": "jankalyan",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 2.14,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 3,
+   "quote": "JANKALYAN VINIMAY PVT LTD 10000 10406 10000 2.14%"
+  },
+  {
+   "company": "jankalyan",
+   "measure": "installed_capacity",
+   "label": "Installed capacity in the PCSO list",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 10406,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 3,
+   "quote": "JANKALYAN VINIMAY PVT LTD 10000 10406 10000 2.14%"
+  },
+  {
+   "company": "premchand",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 2.0,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 4,
+   "quote": "PREMCHAND JUTE AND INDUSTRIES PRIVATE LIMITED 10000 9344 9344 2.0%"
+  },
+  {
+   "company": "premchand",
+   "measure": "installed_capacity",
+   "label": "Installed capacity in the PCSO list",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 9344,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 4,
+   "quote": "PREMCHAND JUTE AND INDUSTRIES PRIVATE LIMITED 10000 9344 9344 2.0%"
+  },
+  {
+   "company": "gajmukh",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 1.8,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "GAJMUKH VINIMAY PRIAVTE LIMITED 8411 8411 8411 1.8%"
+  },
+  {
+   "company": "gajmukh",
+   "measure": "installed_capacity",
+   "label": "Installed capacity in the PCSO list",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 8411,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "GAJMUKH VINIMAY PRIAVTE LIMITED 8411 8411 8411 1.8%"
+  },
+  {
+   "company": "ganges_jute",
+   "measure": "pcso_allocation_share",
+   "label": "Share of the Jute Commissioner's PCSO allocation of government sacking orders",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 0.91,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "GANGES JUTE PRIVATE LIMITED 7000 4251 4251 0.91%"
+  },
+  {
+   "company": "ganges_jute",
+   "measure": "installed_capacity",
+   "label": "Installed capacity in the PCSO list",
+   "period": "May 2026",
+   "period_end": "2026-05-31",
+   "value": 4251,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "GANGES JUTE PRIVATE LIMITED 7000 4251 4251 0.91%"
+  },
+  {
+   "source_kind": "annual_report",
+   "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "company": "gloster_nuvo",
+   "measure": "revenue",
+   "label": "Revenue from operations",
+   "value": 26105,
+   "unit": "rupees lakh",
+   "page": 6,
+   "quote": "The Company has achieved Revenue from operations of Rs 26,105 lakhs, EBITDA of Rs. 4,831 lakhs and PAT of Rs. 1,188 lakhs during the FY 2025-26."
+  },
+  {
+   "source_kind": "annual_report",
+   "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "company": "gloster_nuvo",
+   "measure": "ebitda",
+   "label": "EBITDA",
+   "value": 4831,
+   "unit": "rupees lakh",
+   "page": 6,
+   "quote": "The Company has achieved Revenue from operations of Rs 26,105 lakhs, EBITDA of Rs. 4,831 lakhs and PAT of Rs. 1,188 lakhs during the FY 2025-26."
+  },
+  {
+   "source_kind": "annual_report",
+   "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "company": "gloster_nuvo",
+   "measure": "net_profit",
+   "label": "Profit after tax",
+   "value": 1188,
+   "unit": "rupees lakh",
+   "page": 6,
+   "quote": "The Company has achieved Revenue from operations of Rs 26,105 lakhs, EBITDA of Rs. 4,831 lakhs and PAT of Rs. 1,188 lakhs during the FY 2025-26."
+  },
+  {
+   "source_kind": "annual_report",
+   "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "company": "gloster_nuvo",
+   "measure": "output_per_day",
+   "label": "Output of jute and allied products a day (presently)",
+   "value": 104,
+   "unit": "tonnes a day",
+   "page": 6,
+   "quote": "Presently, GNL is producing around 104 MT of jute and allied products including fine yarns per day."
+  },
+  {
+   "source_kind": "annual_report",
+   "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "company": "gloster_nuvo",
+   "measure": "project_investment",
+   "label": "Capital investment in phase I",
+   "value": 270,
+   "unit": "rupees crore",
+   "page": 6,
+   "quote": "GNL has successfully implemented the project with a total capital investment of more than Rs. 270 crores in phase I to manufacture 92 MT jute and allied products per day."
+  },
+  {
+   "source_kind": "annual_report",
+   "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "company": "gloster_nuvo",
+   "measure": "total_assets",
+   "label": "Total assets (Form AOC-1)",
+   "value": 51460.57,
+   "unit": "rupees lakh",
+   "page": 260,
+   "quote": "Total Assets 1,076.34 1,029.61 5,031.82 51,460.57 81,691.99"
+  },
+  {
+   "source_kind": "annual_report",
+   "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "company": "fort_gloster",
+   "measure": "revenue",
+   "label": "Turnover (Form AOC-1)",
+   "value": 37674.09,
+   "unit": "rupees lakh",
+   "page": 260,
+   "quote": "Turnover - - - 26,105.08 37,674.09"
+  },
+  {
+   "source_kind": "annual_report",
+   "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "company": "fort_gloster",
+   "measure": "pre_tax_profit",
+   "label": "Profit before taxation (Form AOC-1)",
+   "value": -3356.42,
+   "unit": "rupees lakh",
+   "page": 260,
+   "quote": "Profit before Taxation 79.37 73.56 162.19 1,193.88 (3,356.42)"
+  },
+  {
+   "source_kind": "annual_report",
+   "link": "https://www.glosterjute.com/assets/pdf/annualreports/1783494187.pdf",
+   "period": "FY26",
+   "period_end": "2026-03-31",
+   "company": "fort_gloster",
+   "measure": "total_assets",
+   "label": "Total assets (Form AOC-1)",
+   "value": 81691.99,
+   "unit": "rupees lakh",
+   "page": 260,
+   "quote": "Total Assets 1,076.34 1,029.61 5,031.82 51,460.57 81,691.99"
+  }
+ ],
+ "totals": [
+  {
+   "measure": "pcso_mills",
+   "label": "Jute mills in the Jute Commissioner's PCSO allocation list",
+   "period": "May 2026",
+   "value": 71,
+   "unit": "mills",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 5,
+   "quote": "71 Yucon Exports Private Limited 2480 2484 2480 0.53%"
+  },
+  {
+   "measure": "pcso_commitment",
+   "label": "Total commitment capacity of the mills in the PCSO list",
+   "period": "May 2026",
+   "value": 510698,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 5,
+   "quote": "Total Commitment 510698"
+  },
+  {
+   "measure": "pcso_installed",
+   "label": "Total installed capacity of the mills in the PCSO list",
+   "period": "May 2026",
+   "value": 487951,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 5,
+   "quote": "Total Installed 487951"
+  },
+  {
+   "measure": "pcso_lower_commitment",
+   "label": "Total of the lower of each mill's commitment and installed capacity (the base of the allocation)",
+   "period": "May 2026",
+   "value": 466623,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 5,
+   "quote": "Total of Lower Commitment (In Bales): 466623"
+  },
+  {
+   "measure": "pcso_share_hukumchand",
+   "label": "Largest single mill's share of the PCSO allocation (Hukumchand Jute Mills)",
+   "period": "May 2026",
+   "value": 6.61,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "HUKUMCHAND JUTE MILLS 31000 30862 30862 6.61%"
+  },
+  {
+   "measure": "pcso_installed_hukumchand",
+   "label": "Installed capacity of Hukumchand Jute Mills in the PCSO list",
+   "period": "May 2026",
+   "value": 30862,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "HUKUMCHAND JUTE MILLS 31000 30862 30862 6.61%"
+  },
+  {
+   "measure": "pcso_share_bowreah",
+   "label": "Share of the PCSO allocation, Bowreah Jute Mill",
+   "period": "May 2026",
+   "value": 5.03,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 1,
+   "quote": "BOWREAH JUTE MILL 28000 23455 23455 5.03%"
+  },
+  {
+   "measure": "pcso_share_rdb_victoria",
+   "label": "Share of the PCSO allocation, RDB Textiles Limited Unit The Victoria Jute Company Limited",
+   "period": "May 2026",
+   "value": 3.55,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 4,
+   "quote": "RDB TEXTILES LIMITED UNIT THE VICTORIA JUTE COMPANY LIMITED 17500 16578 16578 3.55%"
+  },
+  {
+   "measure": "pcso_share_reliance",
+   "label": "Share of the PCSO allocation, Reliance Jute Mills International Limited",
+   "period": "May 2026",
+   "value": 3.52,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 4,
+   "quote": "RELIANCE JUTE MILLS INTERNATIONAL LIMITED 18600 16448 16448 3.52%"
+  },
+  {
+   "measure": "pcso_share_ludlow",
+   "label": "Share of the PCSO allocation, Ludlow Jute Mills (listed Ludlow Jute & Specialities)",
+   "period": "May 2026",
+   "value": 3.59,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 3,
+   "quote": "LUDLOW JUTE MILLS 20000 16748 16748 3.59%"
+  },
+  {
+   "measure": "pcso_installed_ludlow",
+   "label": "Installed capacity of Ludlow Jute Mills in the PCSO list",
+   "period": "May 2026",
+   "value": 16748,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 3,
+   "quote": "LUDLOW JUTE MILLS 20000 16748 16748 3.59%"
+  },
+  {
+   "measure": "pcso_share_cheviot",
+   "label": "Share of the PCSO allocation, Cheviot Company Limited (listed)",
+   "period": "May 2026",
+   "value": 2.98,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 1,
+   "quote": "CHEVIOT COMPANY LIMITED 15000 13883 13883 2.98%"
+  },
+  {
+   "measure": "pcso_installed_cheviot",
+   "label": "Installed capacity of Cheviot Company in the PCSO list",
+   "period": "May 2026",
+   "value": 13883,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 1,
+   "quote": "CHEVIOT COMPANY LIMITED 15000 13883 13883 2.98%"
+  },
+  {
+   "measure": "pcso_share_gloster",
+   "label": "Share of the PCSO allocation, Gloster Limited (listed)",
+   "period": "May 2026",
+   "value": 2.04,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "GLOSTER LIMITED 9500 10564 9500 2.04%"
+  },
+  {
+   "measure": "pcso_installed_gloster",
+   "label": "Installed capacity of Gloster Limited in the PCSO list",
+   "period": "May 2026",
+   "value": 10564,
+   "unit": "bales",
+   "source_kind": "regulator_table",
+   "link": "https://smart.jutecomm.gov.in/files/Monthly%20PCSO%20Allocation%20for%20Jute%20Mills%20for%20the%20Month%20of%20May-2026.pdf",
+   "page": 2,
+   "quote": "GLOSTER LIMITED 9500 10564 9500 2.04%"
+  },
+  {
+   "measure": "gst_jute_bags_new",
+   "label": "GST on hand bags and shopping bags of jute (4202 22 30), from 22 Sep 2025",
+   "period": "22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": 74,
+   "quote": "(12% to 5%)"
+  },
+  {
+   "measure": "gst_jute_machinery_fabrics",
+   "label": "GST on textile products for technical uses (5911), including jute fabrics and articles used in machinery or plant, from 22 Sep 2025 (textile sector: 12% to 5%)",
+   "period": "22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": 64,
+   "quote": "(12% to 5%)"
+  },
+  {
+   "measure": "gst_jute_bags_old",
+   "label": "GST on those bags before 22 Sep 2025",
+   "period": "22 Sep 2025",
+   "value": 12,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": 74,
+   "quote": "(12% to 5%)"
+  }
+ ]
+}

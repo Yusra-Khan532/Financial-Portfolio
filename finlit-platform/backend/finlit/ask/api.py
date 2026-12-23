@@ -57,9 +57,11 @@ from . import whatsnew  # task #349 PR 5: "what's new for me" in the member's ow
 from . import ownreports  # task #868: answers use FinLit's own deep reports and KPI facts first
 from ..learn import tree as learn_tree
 from . import figcheck  # task #762 (FinLit AI B4): every figure of an answer checked against what it read
+from . import claims    # task #867: an answer never contradicts its own figures
 from . import notes     # task #866 (FinLit AI B7): never a working note or planning text as an answer
 from . import followup  # task #349 PR 5: follow-ups keep the figures the earlier answers read
 from . import cards                # task #767 (plan B3): answer cards without a model
+from . import risk   # task #867: the member's equal-weighted portfolio said so in the answer
 from . import blueprints, shape, variant   # the answer style v2 (blueprints), the shape check, and its console switch
 from . import engine as engines   # Claude, ChatGPT or Perplexity (Console > FinLit AI > Engine)
 from . import depth                # the owner, 7 Dec 2026: answering levels (brief, standard, deep), no 200-word cap
@@ -141,6 +143,8 @@ class AskIn(BaseModel):
     # Task #614: the address of the FinLit page the member asked from (location.pathname), so "these results" or "this page" is read from it.
     page: Optional[str] = Field(default=None, max_length=200, pattern=r"^/[A-Za-z0-9/_&.%-]*$")
     clarified: bool = False      # task #775 (D16): the member answered a clarifying question (or chose to answer without): never asked back again
+    # The head-to-head on FinLit's own path (22 Dec 2026), with `check`, administrators only: try the answer card first, as a member gets it.
+    cards: bool = False
 
     @model_validator(mode="after")
     def by_kind(self) -> "AskIn":
@@ -265,11 +269,17 @@ async def get_quota(request: Request):
     """Whether written answers are switched on, and, for a signed-in member, the questions left this month (a visitor learns only the first)."""
     st = request.app.state.settings
     ctx = await current(request)
+    # OWN-AI PR0 (the owner, 22 Dec 2026: no outside key; FinLit relies on its own AI): "enabled" still says whether a model writes the answers; "answers"
+    # says FinLit answers a member's typed question at all (always since task #771: with no key, from its own data), so the page sends it; "mode" says
+    # which. A visitor's reply is unchanged (written answers are for members).
+    from .. import ai_modes
+    await ai_modes.load(request.app.state.store.pool)
+    served = {"answers": True, "mode": "written" if any_key(st) and ai_modes.outside("ask") else "local"}
     if not ctx.authed:
-        return JSONResponse({"enabled": any_key(st), "signedIn": False}, headers=NO_STORE)
+        return JSONResponse({"enabled": any_key(st), "signedIn": False}, headers=NO_STORE)    # a visitor learns only whether a model writes
     m, pool = quota.month_of(), request.app.state.store.pool
     n, ns = await quota.used(pool, ctx.user_id, m), await quota.used(pool, ctx.user_id, m, "summary")
-    return JSONResponse({"enabled": any_key(st), "signedIn": True, "plan": ctx.plan, **quota.status(quota.allowance(ctx), n, m),
+    return JSONResponse({"enabled": any_key(st), "signedIn": True, "plan": ctx.plan, **served, **quota.status(quota.allowance(ctx), n, m),
                          "summary": quota.status(quota.allowance(ctx, "summary"), ns, m)}, headers=NO_STORE)   # task #228: AI summaries, counted apart
 
 
@@ -462,8 +472,9 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
     # Task #767 (docs/finlit-ai/PLAN.md B3): an answer card without a model. A first question the Glossary, the Learn docs or the company report
     # answers outright (define, compare, a documented question, a doc's section, a company's figures) is answered from them at once, every line
     # with its source; no model, no question of the month used. A follow-up, a "Go deeper" (depth deep) or a test question goes to the written answer.
-    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history and not checking \
-        and body.depth != "deep" else None
+    # The coordinator's decision (22 Dec 2026): the finlit-own head-to-head asks with `cards`, so it measures what a member receives (card first).
+    cd = await card_lookup(request, st, store, ctx, body, question) if kind == "question" and wn is None and not body.history \
+        and (not checking or body.cards) and body.depth != "deep" else None
     if cd is not None:
         # Task #875 (22 Dec 2026, the coordinator for the owner): a delivered card is one of the month's questions on a plan that has them (Combined,
         # Gold, Platinum); Free and the one-area plans keep cards uncounted; a used-up month still gets the card, with the renew note, uncounted.
@@ -480,7 +491,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 yield sse("text", {"text": renew + cd["text"]})
                 yield sse("done", {"disclaimer": service.disclaimer_for("company" if cd["kind"] in ("figures", "compare") else (subj or {}).get("kind")),
                                    "sources": cd.get("sources") or [], "pages": cd.get("pages") or [], "engine": cards.ENGINE, "label": cards.LABEL,
-                                   "card": cd["kind"], "level": "brief", "counted": card_counted})
+                                   "card": cd["kind"], "level": "brief", "counted": card_counted,
+                                   # the finlit-own head-to-head (cards=true, 22 Dec 2026): a card answer is kept as engine "card" with its kind
+                                   **({"check": {"style": "v2" if v2 else "v1", "engine": cards.ENGINE, "model": None, "kind": None, "card": cd["kind"],
+                                                 "stop": "card", "usage": {}, "bank": qbank.classify(question).as_dict()}} if checking else {})})
             finally:
                 if card_counted and not sent:   # the member left before the card reached them: not delivered, given back
                     asyncio.get_running_loop().create_task(_give_back(store, ctx.user_id, month, kind))
@@ -1055,6 +1069,10 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             linked = shape.tool_names(linked, TOOL_TITLES)                     # task #867: a tool's title, never its internal name
             linked = shape.competitors(linked)                                 # task #867: never a competitor as a source
             linked = shape.one_sources(linked)                                 # task #867: one "Sources:" line, every source once
+            linked = shape.one_since(linked)                                   # task #867: one "Since you last asked" line
+            linked = shape.one_date_note(linked)                               # task #867: a repeated "date not given" is said on none
+            linked = shape.no_stance_unmeasured(linked)                        # task #867: no stance when the measure could not be made
+            linked = shape.sources_line(linked, result["tools"], TOOL_TITLES)  # task #867: FinLit's reads named when no source is
             if linked != result["text"]:
                 result["text"] = linked
                 yield sse("replace", {"text": linked})
@@ -1065,6 +1083,13 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
                 result["text"] = cleaned
                 yield sse("replace", {"text": cleaned})
                 await ladder.count_cut(store.redis, cut_n, checking=checking)
+        if result["text"] and result["stop"] not in ("withdrawn", "withheld"):  # task #867: an answer never contradicts its own figures (ask/claims.py)
+            consistent, n_claims = claims.unchanged_claims(result["text"])
+            consistent, sum_note = claims.parts_and_total(consistent)
+            if n_claims or sum_note:
+                log.info("ask: %d 'unchanged' claim(s) beside two different amounts taken off; sum note: %s", n_claims, sum_note or "-")
+                result["text"] = consistent
+                yield sse("replace", {"text": consistent})
         # Global Desk Part 20 (D121): an answer that read the desk passes the desk's wording checker (profile "desk") or is withheld; one that
         # passes carries D5's fixed label "AI-assisted · not reviewed" (the done event's `label`).
         world_read = world_open and world_ai.used(result["tools"])
@@ -1092,6 +1117,11 @@ async def ask(request: Request, body: AskIn, ctx: Ctx = Depends(secure_ctx)):   
             if tidied != result["text"]:
                 result["text"] = tidied
                 yield sse("replace", {"text": tidied})
+        if result["text"] and result["stop"] not in ("withdrawn", "withheld"):  # task #867: the member's equal-weighted portfolio said so, with no stance
+            said = risk.equal_mix_said(result["text"], memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or []))
+            if said != result["text"]:
+                result["text"] = said
+                yield sse("replace", {"text": said})
         m = shape.measure(result["text"] or "")
         log.info("ask shape: style=%s kind=%s words=%s sections=%s points=%s figures=%s cited=%s problems=%s", "v2" if v2 else "v1", shape_kind,
                  m["words"], m["sections"], m["points"], m["figures"], m["citedFigures"], "; ".join(shape.problems(m, shape_kind, level)) or "-")
@@ -1337,7 +1367,7 @@ async def since_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, quest
         out: Dict[str, Any] = {"named": named, "page": page, "topic": topic, "prev": None}
         why = memory.since_miss_reason("question", body.history, body.fresh, topic)
         if why is None:
-            out["prev"], why = await memory.match(store.pool, ctx.user_id, topic)
+            out["prev"], why = await memory.match(store.pool, ctx.user_id, topic, question)
         await memory.count_since(store.redis, why, hit=out["prev"] is not None)
         return out
     except Exception:
@@ -1488,6 +1518,7 @@ async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], che
         return None
     try:
         reads = memory.tool_results_of(done_.get("messages") or [], done_.get("cards") or [])
+        model_gaps = figcheck.basis_gaps(result["text"])   # measured on the model's own words, before any mend: noBasis counts the model
         slipped, slips = figcheck.scale_slips(result["text"], reads)         # task #867: one amount at two scales ("₹19.5 billion", "₹195.1 billion")
         if slips:
             log.warning("ask: %d money figure(s) at the wrong scale mended: %s", len(slips), "; ".join(f"{x['was']} -> {x['now']}" for x in slips[:4]))
@@ -1499,11 +1530,28 @@ async def figure_check(store, result: Dict[str, Any], done_: Dict[str, Any], che
         if slips or labelled:
             fc = {**fc, "replaced": True, "slips": len(slips), "labelled": labelled}
         cut = 0
+        held = None
         if fc["lines"] and not checking and await figcheck.hold_on(store.pool):
+            held = True
             text, cut = figcheck.cut(result["text"], fc)
             if cut:
                 result["text"] = text
                 fc = {**figcheck.check(text, reads, link_of=_page_of), "replaced": True, "cut": cut}
+        # the upgrade plan's "0 mixed-basis figures": every profit / EPS figure names its basis, every P/E its period. Counted on the model's own
+        # words (model_gaps); then mended: profit_basis labels inline above, and with the switch on, one line says the basis for what is still
+        # open (an EPS line, a figure found in no read) when all FinLit read was one basis (figcheck.basis_gaps, say_basis)
+        n_gaps = len(model_gaps["profit"]) + len(model_gaps["pe"])
+        if n_gaps:
+            fc = {**fc, "noBasis": n_gaps}
+        gaps = figcheck.basis_gaps(result["text"])
+        switch_on = False
+        if gaps["profit"] and not checking:
+            switch_on = held if held is not None else await figcheck.hold_on(store.pool)
+        # task #867 5(c): one place decides the basis line; with both bases read, the other basis's figure for the same period (always on)
+        text, said = figcheck.basis_line(result["text"], gaps, reads, switch_on)
+        if said:
+            result["text"] = text
+            fc = {**fc, "replaced": True, **({"basisSaid": True} if said == "one" else {"bothBases": True})}
         if not checking:
             await figcheck.count(store.redis, fc, cut, service.IST)
         return fc
