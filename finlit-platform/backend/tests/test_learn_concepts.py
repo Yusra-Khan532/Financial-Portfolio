@@ -23,6 +23,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B66": {"XIM-10": "Which markets are growing fastest for Indian engineering goods?"},
     "B65": {"M6-14": "Which Indian pharma companies received USFDA warning letters or import alerts in 2026?"},
     "B64": {"ECO-17": "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?"},
     "B63": {"PFT-03": "How much do I need to retire at 50, given my expenses and inflation?"},
@@ -80,6 +81,7 @@ NEXT_RELEASE = {
     "B51": date(2027, 3, 31),    # RBI balance of payments for Oct-Dec 2026, end-March 2027 (the reserves figure is dated; the weekly one is in B14)
     "B64": date(2027, 1, 1),    # December's GST, power and UPI figures (fuel and vehicle sales follow in early January)
     "B65": date(2027, 1, 31),    # FDA has no release calendar; FinLit re-reads the warning letter list and Import Alert 66-40 monthly
+    "B66": date(2027, 1, 15),    # DGCI&S's November 2026 trade data, about mid-January 2027
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49", "B52", "B58", "B59", "B60", "B61", "B62", "B63"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
