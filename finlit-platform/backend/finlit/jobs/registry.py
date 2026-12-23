@@ -27,6 +27,8 @@ from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta
 from typing import Callable, Dict, List, Mapping, Optional, Tuple
 
+from .. import finedge_end
+
 
 JOBS_RULE = ('Background jobs NEVER stop. Every scheduled job runs every day and completes every day. Never switch off, pause, skip, disable or weaken a job, its schedule, its time limit or its retries, and never ship a change that leaves a job stopped or unfinished. If a job cannot complete, the cause is fixed the same day. One job stopping, failing or being switched off never stops any other job: the others keep running on the data that is there. Only the founder can make an exception, in writing, for a named job (now: the sector job, which runs every morning before the market opens and on weekend nights by the owner\'s decisions of 18 Nov and 5 Dec 2026).')
 """The founder's rule for every background job, shown on GET /api/jobs/status and in the Admin Console. Do not weaken it."""
@@ -194,8 +196,8 @@ def _feed_check_hours_next(t: datetime) -> datetime:
     return step
 
 
-FINEDGE_ENDS = "2026-12-26T23:59:59+05:30"   # for #899: the owner, 21 Dec 2026: FinEdge access lasts until 26 Dec (Job.due_by of its capture and export)
-INGEST_DAY_UNTIL = date(2026, 12, 26)   # for #899: ingest-day's last day, FinEdge's last day of access (FINEDGE_ENDS)
+FINEDGE_ENDS = finedge_end.ENDS   # for #899: when FinEdge's access ends, 22 Jan 2027 23:59 IST (the owner, 23 Dec 2026): Job.due_by of its capture and export
+INGEST_DAY_UNTIL = finedge_end.LAST_DAY   # for #899: ingest-day's last day, FinEdge's last day of access (FINEDGE_ENDS)
 FEED_CHECK_RAISED_UNTIL = "2026-12-21T23:59:59+05:30"   # task #773: filing-feed-check ordered at 20 until then (Job.raised)
 FEED_CHECK_HOURS = TimeRule(_feed_check_hours, _feed_check_hours_next, "starts only from 16:00 to 02:00 IST and from 08:00 to 09:00, never in the "
                             "sector job's hours")
@@ -311,11 +313,11 @@ class Job:
     # A priority raised for a while (task #773, 18 Dec 2026): (the raised priority, the instant it ends, ISO with its offset). Until then the
     # supervisor orders the job by the raised priority; from then on by `priority` again, with no deploy and no restart (priority_at).
     raised: Optional[Tuple[int, str]] = None
-    # Work that must be done by an instant (for #899, 21 Dec 2026: FinEdge access ends 26 Dec), ISO with its offset. Until then a job with no time
+    # Work that must be done by an instant (for #899: FinEdge's access ends at FINEDGE_ENDS), ISO with its offset. Until then a job with no time
     # promise counts as overdue whenever it is due (supervisor.no_promise_overdue), so outside market hours it is not stopped for a run-alone
     # job and takes its turn; from then on the usual rules apply by themselves.
     due_by: Optional[str] = None
-    # 22 Dec 2026 (for #899, the coordinator's choice (A): FinEdge's capture needs about 59 working hours before 26 Dec 23:59 IST): until the job's
+    # 22 Dec 2026 (for #899, the coordinator's choice (A): FinEdge's capture needs its working hours before FINEDGE_ENDS): until the job's
     # due_by, from 15:45 to 09:00 IST every day, the job goes before the run-alone claim, the starved jobs and the other batch jobs
     # (Supervisor._off_market_first). Still before it: the live prices, a job past an active promise, a job past a market-facing promise or one of
     # members' daily-data jobs past its promise (rule (a) and CAPTURE_YIELDS_TO, with the two-hour guard), data-shadow when due, the sector job's
@@ -697,12 +699,12 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
             what="load or reload every company's statements (resumable; one run is capped so other bulk jobs get their turn)"),
         # 22 Dec 2026 (for #899, the coordinator: 896 of the top 2,500 had no stored report; build them while FinEdge answers live, so launch-day
         # visitors find built pages, not "preparing"): the same loader by day, 09:00-15:00 IST starts, an hour apart, 25 minutes a run, until
-        # FinEdge ends (INGEST_DAY_UNTIL, by its day rule: after 26 Dec it never starts again). Low in the order (priority 85): the live prices,
+        # FinEdge ends (INGEST_DAY_UNTIL, by its day rule: after that day it never starts again). Low in the order (priority 85): the live prices,
         # the market-facing jobs and any run-alone turn go first, the memory gate keeps it from starting where price-sections or listing need the
         # room, and as a bulk job it never runs beside the nightly ingest.
         Job("ingest-day", ("ingest-all", "--hours", "20", *limit, "--parallel", parallel, "--max-minutes", "40"), cls="bulk", priority=85,
             max_runtime_min=55, weight_mb=200, interval_min=60, active_hours=(9, 14), day_rule=_until_finedge_ends, sla=Sla("none"), resumable=True,
-            catchup=False, what="the nightly loader's set and the unbuilt companies up to rank 2,500, by day until FinEdge ends (26 Dec 2026), so "
+            catchup=False, what=f"the nightly loader's set and the unbuilt companies up to rank 2,500, by day until FinEdge ends ({finedge_end.LAST_DAY_TEXT}), so "
                                 "they are built from FinEdge's live answers"),
         Job("score", ("score-all", "--max-minutes", "70"), cls="bulk", priority=30, max_runtime_min=90, weight_mb=300, windows=night_morning, sla=Sla("hours", 26), resumable=True,
             boot=True, prerequisites=("ingest",), owns=("scores",), what="The retired overall score of every listed company (kept running, not shown, task #283)"),
@@ -1069,7 +1071,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # Owner, 29 Nov 2026: a run starting 00:00-07:00 IST works 50 minutes instead of 25 (the limit is 55, so the run in hand and its summary fit). The
         # audit lane runs one job at a time without pre-emption: coverage or integrity, if due meanwhile, waits at most one such run, far inside
         # their 30-hour promise. stall_min stays 25: the worker's heartbeat (every 20 s) keeps a long run alive.
-        # for #899 (the owner, 21 Dec 2026: FinEdge access lasts until 26 Dec; every capture run missed is data lost for good): on the 2 GB host it
+        # for #899 (the owner, 21 Dec 2026: FinEdge's access has an end, FINEDGE_ENDS; every capture run missed is data lost for good): on the 2 GB host it
         # was stopped for every run-alone job (paused for stress at 05:25 and commodity-history at 02:14 on 21 Dec) and has not completed since 18 Dec
         # with 156,540 requests left. Until FINEDGE_ENDS it counts as overdue whenever due (Job.due_by), as does its export.
         Job("finedge-capture", ("capture-finedge", "--max-minutes", "25", "--night-max-minutes", "50"), cls="audit", priority=90, max_runtime_min=55,
@@ -1087,7 +1089,7 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # task #898 (20 Dec 2026, the 2 GB server): declared 120 MB, measured over its last 20 runs (the gate's whole window) at a peak of 86 MB, so
         # p95 + 10% is about 95 MB, under the 105 MB the jobs container has had free with no job running. Declared at 95 it runs in the gap instead of
         # waiting for a run-alone turn; the gate still takes the larger of this and the measured p95 + 10%, so a heavier run raises it by itself.
-        # for #899 (21 Dec 2026): four clean nights in a row are needed before FinEdge ends on 26 Dec; like the capture, it counts as overdue whenever
+        # for #899 (21 Dec 2026): four clean nights in a row are needed before FinEdge ends (FINEDGE_ENDS); like the capture, it counts as overdue whenever
         # due until then (Job.due_by), so it is not stopped for a run-alone job at night
         Job("data-shadow", ("shadow-compare", "--max-minutes", "45"), cls="audit", priority=89, max_runtime_min=55, weight_mb=95, stall_min=25,
             resumable=True, probe="data-shadow", min_gap_min=10, sla=Sla("none"), due_by=FINEDGE_ENDS,
