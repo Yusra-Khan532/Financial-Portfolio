@@ -3,6 +3,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ApiError, apiGet } from "./api";
 import { MINUS, csvText, nf, dateFormat } from "./format";
+import { FEED_LAST_DAY_TEXT } from "./providerMark";
 
 export type QStatus = "declared" | "awaiting" | "due" | "missing";
 export type QRow = {
@@ -13,8 +14,9 @@ export type QRow = {
   gap: number | null; flagged: boolean; loss: boolean;
   /** Where the figures come from: the stored full report, or the light table (a smaller company, one provider call). Null without figures. */
   source?: "full" | "light" | null; basis?: "consolidated" | "standalone" | null;
-  /** For an awaiting row: "provider" = we asked and the data provider has not published the quarter yet; "ours" = our own report is still being updated. */
-  awaitingWhy?: "provider" | "ours" | null;
+  /** For an awaiting row: "provider" = we asked and the data provider has not published the quarter yet; "ours" = our own report is still being updated;
+   *  "ended" (task #923) = the provider's feed has ended, so the figures are not in FinLit's data yet and no hourly check will bring them. */
+  awaitingWhy?: "provider" | "ours" | "ended" | null;
   /** For an awaiting row: "recent" = declared today (the provider is normally still catching up), "late" = declared on an earlier day. */
   awaitingStage?: "recent" | "late" | null;
   /** When we last asked the provider about this company (ISO, UTC), and the newest quarter the provider holds for it (ISO date). Null when not asked yet. */
@@ -379,12 +381,16 @@ export const CSV_HEAD = ["Declared on", "Symbol", "Company", "Sector", "Market c
   "Price (Rs)", "52-week high (Rs)", "52-week low (Rs)", "Below 52-week high %", "Above 52-week low %", "All-time high (Rs)", "All-time high date", "Below all-time high %", "Price above a stored high"];
 const dayShort = (iso: string) => { const d = new Date(iso + "T00:00:00"); return Number.isNaN(d.getTime()) ? iso : dateFormat({ day: "numeric", month: "short" }).format(d); };
 /** The honest reason a declared company has no figures yet: the data provider is behind, or our own report is still being updated. */
-export const awaitingText = (date: string, why?: "provider" | "ours" | null): string =>
-  why === "provider" ? `Declared on ${dayShort(date)}; the data provider has not published the figures yet` : "Declared, report being updated";
+export const awaitingText = (date: string, why?: "provider" | "ours" | "ended" | null): string =>
+  why === "ended" ? `Declared on ${dayShort(date)}; ${ENDED_WHY}`
+    : why === "provider" ? `Declared on ${dayShort(date)}; the data provider has not published the figures yet` : "Declared, report being updated";
+/** Task #923: why a declared company has no figures once the feed has ended. */
+export const ENDED_WHY = `the figures are not in FinLit's data yet: the data provider's feed ended on ${FEED_LAST_DAY_TEXT}`;
 const istTime = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? "" : dateFormat({ timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).format(d) + " IST on " + dateFormat({ timeZone: "Asia/Kolkata", day: "numeric", month: "short" }).format(d); };
 /** The sentence under a declared company that has no figures yet. Declared today: the usual lag. Declared on an earlier day: say it is still loading, that we are
  *  retrying, when we last asked and what the provider holds, so a stuck company is visible and not passed off as normal. */
 export const awaitingNote = (r: Pick<QRow, "date" | "awaitingWhy" | "awaitingStage" | "lastCheckedAt" | "providerLatest">): string => {
+  if (r.awaitingWhy === "ended") return `${awaitingText(r.date, "ended")}.`;   // task #923: no "we check again every hour" or "we are retrying"
   const prov = r.awaitingWhy === "provider";
   if (r.awaitingStage !== "late") return prov ? `${awaitingText(r.date, "provider")}. We check again every hour.` : "Declared, report being updated. Figures appear here as soon as the company's report is refreshed.";
   const last = r.lastCheckedAt ? istTime(r.lastCheckedAt) : "";
