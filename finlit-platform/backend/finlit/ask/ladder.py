@@ -1355,8 +1355,12 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
 
     async def news_job() -> Dict[str, Any]:
         got = await T.run(gw, "get_world_stories", {"hours": newsy["hours"], "words": newsy["words"][:80], "limit": STORIES_SHOWN})  # type: ignore[index]
-        if got.get("error"):
-            return {"error": True}                          # a desk not read is never "no story"
+        if got.get("error"):                                # a desk not read is never "no story": said as not read, or closed as the desk says
+            from .world import CLOSED
+            why = str(got.get("text") or "")
+            line = (f"- {why} (finlitventures.com/world)" if why.startswith(CLOSED) else
+                    "- FinLit could not read its Global Desk right now, so no story is given; nothing is guessed. Ask again in a few minutes.")
+            return {"text": json.dumps({"tool": "get_desk_stories", "data": {"lines": [line]}}), "error": False}
         try:
             data = json.loads(got["text"]).get("data") or {}
         except (ValueError, TypeError):
