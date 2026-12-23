@@ -68,3 +68,15 @@ async def test_an_answer_the_on_topic_guard_hides_names_what_is_not_kept_once(mo
     monkeypatch.setattr(ladder, "relevant", lambda pieces, q: list(pieces))
     got = await ladder.no_model(GW(), PINNED["single facts"][0], intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "have" and got["text"].count("FinLit does not keep freight-rate or shipping-time series") == 1, got["text"]
+
+
+def test_not_kept_grows_linearly_on_a_long_question_that_never_matches():
+    import time
+
+    def took(q):
+        t = time.perf_counter()
+        ladder.not_kept(q)
+        return time.perf_counter() - t
+    for unit in ("analysts ", "cement ", "unicorns ", "freight "[:-1] + "x "):
+        small, big = took(unit * 1500), took(unit * 6000)
+        assert big < 0.02 or big < 10 * max(small, 1e-4), (unit, small, big)

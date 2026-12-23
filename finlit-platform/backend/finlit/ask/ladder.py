@@ -441,7 +441,7 @@ UNHELD = "FinLit's data read for this holds nothing on {what}; the nearest facts
 # Order Flow), bulk and block deals, index and rupee series and the Global Desk's stories ARE kept and are not listed.
 NOT_KEPT: Tuple[Tuple[str, str, re.Pattern], ...] = tuple((group, what, re.compile(p, re.I)) for group, what, p in (
     ("estimates", "analysts' estimates, consensus forecasts or target prices",
-     r"\banalysts?\b[^.?]*\b(?:cover\w*|estimates?|targets?|ratings?)\b|\bconsensus (?:estimates?|forecasts?)\b|\btarget prices?\b|"
+     r"\banalysts?\b[^.?]{0,80}\b(?:cover\w*|estimates?|targets?|ratings?)\b|\bconsensus (?:estimates?|forecasts?)\b|\btarget prices?\b|"
      r"\brange of estimates\b"),
     ("global indicators", "outside nowcasts such as the Atlanta Fed's GDPNow", r"\bgdpnow\b|\bnowcasts?\b"),
     ("private deals", "startup and venture funding records (funding rounds, unicorn counts, exits)",
@@ -450,8 +450,9 @@ NOT_KEPT: Tuple[Tuple[str, str, re.Pattern], ...] = tuple((group, what, re.compi
     ("single facts", "freight-rate or shipping-time series", r"\bfreight(?:[- ]rates?)?\b|\bshipping (?:times|costs|rates)\b|\bcontainer rates?\b"),
     ("single facts", "cement demand split by end use (housing, infrastructure, industry) or India's total cement tonnage; the listed makers' own "
      "sales volumes, where FinLit holds them, are those companies' volumes, not the market's",
-     r"\bcement\b[^?]*\bend[- ]uses?\b|\bcement demand by\b"),
+     r"\bcement\b[^?]{0,80}\bend[- ]uses?\b|\bcement demand by\b"),
 ))
+# every gap is bounded ([^?]{0,80}, never [^?]*): an unbounded gap before a word that may not follow is quadratic on a long question
 # a question about what a term means ("What is private equity, and how is it different from venture capital?", "Should I trust a target
 # price?") asks no figure, so it is never told a figure is not kept
 _CONCEPT_ASK = re.compile(r"^\s*(?:what (?:is|are) (?!the\b)(?:a |an )?[a-z' -]{2,40}(?:,|\?| and how)|should i\b|explain\b)|"
