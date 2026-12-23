@@ -3,7 +3,7 @@
  "industry": "Information Technology",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T07:49:15+00:00",
+ "fetched_at": "2026-12-21T14:18:23+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -23,10 +23,627 @@
   "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
   "op_margin": "operating profit as a share of revenue",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
   "status": "not at the macro level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=macro&name=Information%20Technology answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-M-information-technology",
+  "checked_on": "2026-12-20",
+  "companies": [
+   {
+    "key": "ust",
+    "name": "US Technology International Private Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "foreign_owned",
+     "private"
+    ],
+    "parent": "UST Holdings Limited (Bermuda), the UST Global group",
+    "what": "UST group's main Indian company: offshore software development and support for UST Global's clients, rated together with four group companies as UST-India.",
+    "aliases": [
+     "UST-India",
+     "UST India",
+     "US Technology International"
+    ],
+    "site": null
+   },
+   {
+    "key": "sds",
+    "name": "Samsung Data Systems India Private Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Samsung SDS (Samsung Group, South Korea)",
+    "what": "Provides IT consultancy and services and logistics services, mainly to Samsung Group companies in India.",
+    "aliases": [
+     "Samsung Data Systems India",
+     "SDS India"
+    ],
+    "site": null
+   },
+   {
+    "key": "ascendion",
+    "name": "Ascendion Digital Solutions Private Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Collabera group",
+    "what": "Moving from IT staffing to IT managed and digital engineering services for enterprise clients.",
+    "aliases": [
+     "Ascendion Digital Solutions",
+     "Ascendion"
+    ],
+    "site": null
+   },
+   {
+    "key": "indium",
+    "name": "Indium Software (India) Private Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Digital engineering, data and AI, quality engineering and gaming services, mostly for clients in the US.",
+    "aliases": [
+     "Indium Software"
+    ],
+    "site": null
+   },
+   {
+    "key": "sify",
+    "name": "Sify Digital Services Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Sify Technologies Limited (its shares trade on Nasdaq, US)",
+    "what": "Sify group's digital services arm: cloud and IT managed services, enterprise cloud infrastructure and related services.",
+    "aliases": [
+     "Sify Digital Services"
+    ],
+    "site": null
+   },
+   {
+    "key": "htl",
+    "name": "Hinduja Tech Limited",
+    "cin": null,
+    "basic_industry": "Computers - Software & Consulting",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Ashok Leyland Limited and Hinduja Automotive Limited (Hinduja Group)",
+    "what": "Automotive engineering and product development services: vehicle engineering, simulation, testing, propulsion and electronics.",
+    "aliases": [
+     "Hinduja Tech"
+    ],
+    "site": null
+   },
+   {
+    "key": "perfios",
+    "name": "Perfios Software Solutions Private Limited",
+    "cin": null,
+    "basic_industry": "Software Products",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Software for financial data analysis, used mainly by banks and other lenders.",
+    "aliases": [
+     "Perfios Software Solutions",
+     "Perfios"
+    ],
+    "site": null
+   },
+   {
+    "key": "ingram",
+    "name": "Ingram Micro India Private Limited",
+    "cin": null,
+    "basic_industry": "Computers Hardware & Equipments",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Ingram Micro Inc. (USA)",
+    "what": "Distributes computer systems, components, peripherals, networking and storage equipment, software and mobile phones from over 100 makers to resellers across India.",
+    "aliases": [
+     "Ingram Micro India",
+     "IMIPL"
+    ],
+    "site": null
+   },
+   {
+    "key": "ctrls",
+    "name": "CtrlS Datacenters Limited",
+    "cin": null,
+    "basic_industry": "IT Enabled Services",
+    "ownership": [
+     "private"
+    ],
+    "parent": null,
+    "what": "Runs data centres in India and provides co-location and managed infrastructure services to global and domestic clients.",
+    "aliases": [
+     "CtrlS Datacenters",
+     "CtrlS"
+    ],
+    "site": null
+   },
+   {
+    "key": "nxtra",
+    "name": "Nxtra Data Limited",
+    "cin": null,
+    "basic_industry": "IT Enabled Services",
+    "ownership": [
+     "subsidiary_of_listed_group"
+    ],
+    "parent": "Bharti Airtel Limited",
+    "what": "Sets up data centres and provides co-location and managed services to enterprises, hyperscalers, startups and governments.",
+    "aliases": [
+     "Nxtra Data",
+     "Nxtra"
+    ],
+    "site": "airtel.in"
+   },
+   {
+    "key": "stt",
+    "name": "STT Global Data Centres India Private Limited",
+    "cin": null,
+    "basic_industry": "IT Enabled Services",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "STT GDC Pte. Ltd. (Singapore), 74%",
+    "what": "Builds and runs data centres in major Indian cities, leasing capacity to enterprises and cloud providers.",
+    "aliases": [
+     "STT GDC India",
+     "STT Global Data Centres India"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "ust",
+    "measure": "total_income",
+    "label": "Total income, UST-India (five group companies combined)",
+    "period": "FY2024 (Apr 2023-Mar 2024)",
+    "period_end": "2024-03-31",
+    "value": 3866.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504130459_US_Technology_International_Private_Limited.pdf",
+    "page": 2,
+    "quote": "The total income for UST-India remains stable at ₹3,866.3 crore in FY24 (refers to April 1 to March 31) compared to ₹3,875.60 crore in FY23."
+   },
+   {
+    "company": "sds",
+    "measure": "revenue",
+    "label": "Revenue (standalone, provisional)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 2437.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
+    "page": 1,
+    "quote": "SDS India has a moderate scale (revenues of Rs. 2,437.9 crore in FY2026, as per provisional figures)"
+   },
+   {
+    "company": "sds",
+    "measure": "it_services_share",
+    "label": "IT consultancy and services as a share of revenue",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 49,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
+    "page": 1,
+    "quote": "with revenues derived from both logistics services (~51%) and IT consultancy/services (~49%)"
+   },
+   {
+    "company": "ascendion",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1320,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "Key Financial Indicators Particulars Unit 2025 2024 Operating income Rs crore 1320"
+   },
+   {
+    "company": "ascendion",
+    "measure": "pat",
+    "label": "Reported profit after tax",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 32.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "Reported Profit after tax (PAT) Rs crore 32.7"
+   },
+   {
+    "company": "ascendion",
+    "measure": "revenue_half_year",
+    "label": "Revenue, half year",
+    "period": "H1 FY2026 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 775,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "In the first half of fiscal 2026, the company achieved revenue of Rs 775 crore"
+   },
+   {
+    "company": "ascendion",
+    "measure": "operating_margin_half_year",
+    "label": "Operating margin, half year",
+    "period": "H1 FY2026 (Apr-Sep 2025)",
+    "period_end": "2025-09-30",
+    "value": 8.9,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
+    "page": null,
+    "quote": "Operating margin improved to 8.9% in the first half of fiscal 2026 from less than 1% in the corresponding period of fiscal 2025"
+   },
+   {
+    "company": "indium",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1176.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+    "page": 1,
+    "quote": "consolidated operating income increased by around 70% to Rs. 1,176.5 crore in FY2026 from Rs. 692.4 crore in FY2025"
+   },
+   {
+    "company": "indium",
+    "measure": "operating_margin",
+    "label": "Operating profit margin",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 16.4,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+    "page": 1,
+    "quote": "operating profit margin to 16.4% in FY2026 from 13.2% in FY2025"
+   },
+   {
+    "company": "indium",
+    "measure": "us_revenue_share",
+    "label": "Share of revenue from the US (around)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 83,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
+    "page": 1,
+    "quote": "The US market accounted for around 83% of revenues in FY2026"
+   },
+   {
+    "company": "sify",
+    "measure": "revenue",
+    "label": "Revenue",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 977,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601120118_Sify_Digital_Services_Limited.pdf",
+    "page": 2,
+    "quote": "Revenue remained flat at ₹977 crore in FY25 (FY24: ₹977 crore), and the segment reported operating losses in FY25 and H1FY26."
+   },
+   {
+    "company": "htl",
+    "measure": "total_operating_income",
+    "label": "Total operating income (consolidated)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 858.38,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
+    "page": 2,
+    "quote": "HTL’s consolidated TOI increased by ~25% to ₹858.38 crore in FY26 from ₹688.78 crore in FY25"
+   },
+   {
+    "company": "htl",
+    "measure": "promoter_holding",
+    "label": "Share of equity held by Ashok Leyland and Hinduja Automotive together (about)",
+    "period": "31 Mar 2026",
+    "period_end": "2026-03-31",
+    "value": 80,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
+    "page": 2,
+    "quote": "As on March 31, 2026, Ashok Leyland and HAL collectively held ~80% of HTL’s equity"
+   },
+   {
+    "company": "perfios",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 669.5,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 2,
+    "quote": "With an operating income of Rs. 669.5 crore in FY2025, Perfios’ scale of operations remains moderate."
+   },
+   {
+    "company": "perfios",
+    "measure": "operating_margin",
+    "label": "Operating profit margin",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 23.3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
+    "page": 1,
+    "quote": "In FY2025, Perfios achieved a healthy year-over-growth (YoY) growth of 20% and operating profit margins (OPM) of 23.3% (as against 19% in FY2024)"
+   },
+   {
+    "company": "ingram",
+    "measure": "operating_income",
+    "label": "Operating income (revenue from operations)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 43050.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
+    "page": 4,
+    "quote": "Operating income (Revenue from Operations) 40,206.3 43,050.4"
+   },
+   {
+    "company": "ingram",
+    "measure": "pat",
+    "label": "Profit after tax",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 484.6,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
+    "page": 4,
+    "quote": "PAT 515.1 484.6"
+   },
+   {
+    "company": "ingram",
+    "measure": "operating_margin",
+    "label": "Operating profit margin",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 1.8,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
+    "page": 2,
+    "quote": "operating margins declined to 1.8% in FY2025 from 2.0% in FY2024 (3.1% in FY2023)"
+   },
+   {
+    "company": "ingram",
+    "measure": "top_vendors_share",
+    "label": "Share of revenue from Apple, HP, Cisco, Lenovo and Dell together (around)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 72,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
+    "page": 2,
+    "quote": "Apple, Hewlett-Packard (HP), Cisco, Lenovo and Dell collectively generating around 72% of revenues in FY2025"
+   },
+   {
+    "company": "ctrls",
+    "measure": "operating_income",
+    "label": "Operating income (consolidated)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 1943.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146131",
+    "page": 4,
+    "quote": "Operating income 1,561.8 1,943.2"
+   },
+   {
+    "company": "ctrls",
+    "measure": "pat",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 263.1,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146131",
+    "page": 4,
+    "quote": "PAT 248.1 263.1"
+   },
+   {
+    "company": "ctrls",
+    "measure": "operational_capacity",
+    "label": "Operational data centre capacity",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 150,
+    "unit": "megawatts",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146131",
+    "page": 2,
+    "quote": "950-1,000 MW by FY2029 from 150 MW in FY2026"
+   },
+   {
+    "company": "nxtra",
+    "measure": "revenue",
+    "label": "Turnover (Nxtra Data's own accounts, as summarised in Bharti Airtel's Form AOC-1; table in rupees million)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 24341,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.airtel.in/airtel-annual-report-2025-26/files/pdfs/Consolidated-Financial-Statements.pdf",
+    "page": 111,
+    "quote": "Nxtra Data Limited 2-Jul-13 India INR Apr'25 to Mar'26 31-Mar-26 1.00 119 32,328 61,981 29,534 1,302 24,341 3,247 837 2,410 - 75.96%"
+   },
+   {
+    "company": "nxtra",
+    "measure": "pat",
+    "label": "Profit after tax (Nxtra Data's own accounts, as summarised in Bharti Airtel's Form AOC-1; table in rupees million)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 2410,
+    "unit": "rupees million",
+    "source_kind": "annual_report",
+    "link": "https://www.airtel.in/airtel-annual-report-2025-26/files/pdfs/Consolidated-Financial-Statements.pdf",
+    "page": 111,
+    "quote": "Nxtra Data Limited 2-Jul-13 India INR Apr'25 to Mar'26 31-Mar-26 1.00 119 32,328 61,981 29,534 1,302 24,341 3,247 837 2,410 - 75.96%"
+   },
+   {
+    "company": "nxtra",
+    "measure": "revenue_growth",
+    "label": "Revenue growth on the year before (Bharti Airtel's management discussion)",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 17,
+    "unit": "per cent",
+    "source_kind": "annual_report",
+    "link": "https://www.airtel.in/airtel-annual-report-2025-26/files/pdfs/Management-Discussion-And-Analysis.pdf",
+    "page": 3,
+    "quote": "Nxtra Data Limited (data centre arm) also reported strong 17% revenue growth led by capacity augmentation."
+   },
+   {
+    "company": "nxtra",
+    "measure": "operating_income",
+    "label": "Operating revenue",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 2434,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
+    "page": null,
+    "quote": "In fiscal 2026, the operating revenue grew ~18% to Rs 2,434 crore from Rs 2,079 crore in fiscal 2025"
+   },
+   {
+    "company": "nxtra",
+    "measure": "operating_margin",
+    "label": "Operating margin",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 40.3,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
+    "page": null,
+    "quote": "The operating margin remained healthy at 40.3% in fiscal 2026."
+   },
+   {
+    "company": "nxtra",
+    "measure": "pat",
+    "label": "Adjusted profit after tax",
+    "period": "FY2026 (Apr 2025-Mar 2026)",
+    "period_end": "2026-03-31",
+    "value": 241,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
+    "page": null,
+    "quote": "Adjusted profit after tax (PAT) Rs crore 241 224"
+   },
+   {
+    "company": "stt",
+    "measure": "operating_income",
+    "label": "Operating income (standalone)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 2354.2,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
+    "page": 2,
+    "quote": "Operating income (OI) 1,997.5 2,354.2"
+   },
+   {
+    "company": "stt",
+    "measure": "pat",
+    "label": "Profit after tax (standalone)",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 182.7,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
+    "page": 2,
+    "quote": "PAT 107.7 182.7"
+   },
+   {
+    "company": "stt",
+    "measure": "operational_capacity",
+    "label": "Operational data centre capacity",
+    "period": "Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 205,
+    "unit": "megawatts",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
+    "page": 2,
+    "quote": "As of March 2025, the company has 205 MW operational capacity spread across nine cities."
+   },
+   {
+    "company": "stt",
+    "measure": "parent_holding",
+    "label": "Share held by STT GDC Pte.",
+    "period": "Feb 2026 rationale (13 Feb 2026)",
+    "period_end": "2026-02-13",
+    "value": 74,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
+    "page": 1,
+    "quote": "is a step-down subsidiary (74% shareholding) of STT GDC Pte."
+   },
+   {
+    "company": "stt",
+    "measure": "operating_margin",
+    "label": "Operating profit before depreciation, interest and tax as a share of operating income",
+    "period": "FY2025 (Apr 2024-Mar 2025)",
+    "period_end": "2025-03-31",
+    "value": 46.2,
+    "unit": "per cent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
+    "page": 2,
+    "quote": "OPBDIT/OI 43.6% 46.2%"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  },
  "aggregate": {
   "listed_twice": [
@@ -36,29 +653,38 @@
     "why": "the same company (one ISIN) under its BSE code and its NSE symbol; counted once"
    }
   ],
-  "companies": 307,
-  "companies_100cr_plus": 181,
-  "total_value_cr": 3103587,
-  "total_value_text": "31,03,587",
-  "top5_share_pct": 68.0,
-  "top10_share_pct": 82.6,
-  "median_pe": 20.9,
+  "companies": 306,
+  "companies_100cr_plus": 180,
+  "total_value_cr": 3100102,
+  "total_value_text": "31,00,102",
+  "top5_share_pct": 68.1,
+  "top10_share_pct": 82.7,
+  "no_longer_listed": [
+   {
+    "symbol": "CIGNITITEC",
+    "into": "",
+    "why": "Cigniti Technologies has not traded since 14 May 2026, its last close (₹1,258.9) in FinLit's prices; its stored results stop at Oct-Dec 2025. The cause is not quoted here (the exchange archive refuses automated reads), so no merger is named.",
+    "source": "FinLit's own price store: /api/stocks/CIGNITITEC/price-1Y, priceAsOf 2026-05-14 (read 21 Dec 2026): https://finlitventures.com/api/stocks/CIGNITITEC; found by A3-odd-2"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
+  "median_pe": 21.2,
   "median_pb": 3.1,
   "median_roe": 13.4,
-  "median_roce": 15.1,
-  "median_operating_margin": 14.7,
+  "median_roce": 15.0,
+  "median_operating_margin": 14.6,
   "median_sales_cagr": 23.3,
-  "median_profit_cagr": 21.0,
-  "median_return_1y": -17.2,
+  "median_profit_cagr": 21.1,
+  "median_return_1y": -17.8,
   "median_dividend_yield": 0.0,
   "median_debt_to_equity": 0.1,
-  "median_pe_ttm": 27.0,
-  "with_pe_ttm": 62,
+  "median_pe_ttm": 20.4,
+  "with_pe_ttm": 95,
   "rose_1y": 52,
-  "fell_1y": 102,
-  "with_return_1y": 154,
+  "fell_1y": 103,
+  "with_return_1y": 155,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 162,
+  "with_pe": 161,
   "pe_stored_differs": [
    {
     "symbol": "WIPRO",
@@ -77,6 +703,12 @@
     "pe_stored": 44.51,
     "pe_ttm": 51.14,
     "differs_pct": -13.0
+   },
+   {
+    "symbol": "LTTS",
+    "pe_stored": 30.83,
+    "pe_ttm": 34.59,
+    "differs_pct": -10.9
    },
    {
     "symbol": "MPHASIS",
@@ -133,12 +765,6 @@
     "differs_pct": 3.0
    },
    {
-    "symbol": "526433",
-    "pe_stored": 149.03,
-    "pe_ttm": 108.8,
-    "differs_pct": 37.0
-   },
-   {
     "symbol": "E2E",
     "pe_stored": 75.39,
     "pe_ttm": 78.81,
@@ -169,10 +795,22 @@
     "differs_pct": -2.5
    },
    {
+    "symbol": "TECHNVISN",
+    "pe_stored": 858.61,
+    "pe_ttm": 881.99,
+    "differs_pct": -2.7
+   },
+   {
     "symbol": "539682",
     "pe_stored": 63.11,
     "pe_ttm": 52.77,
     "differs_pct": 19.6
+   },
+   {
+    "symbol": "DSSL",
+    "pe_stored": 16.8,
+    "pe_ttm": 15.95,
+    "differs_pct": 5.3
    },
    {
     "symbol": "BLUECLOUDS",
@@ -181,24 +819,150 @@
     "differs_pct": 3.6
    },
    {
-    "symbol": "IRIS",
-    "pe_stored": 34.6,
-    "pe_ttm": 43.59,
-    "differs_pct": -20.6
+    "symbol": "GENESYS",
+    "pe_stored": 42.06,
+    "pe_ttm": 40.05,
+    "differs_pct": 5.0
+   },
+   {
+    "symbol": "534535",
+    "pe_stored": 7.3,
+    "pe_ttm": 6.82,
+    "differs_pct": 7.0
+   },
+   {
+    "symbol": "517286",
+    "pe_stored": 59.05,
+    "pe_ttm": 62.49,
+    "differs_pct": -5.5
+   },
+   {
+    "symbol": "EXCELSOFT",
+    "pe_stored": 19.46,
+    "pe_ttm": 18.91,
+    "differs_pct": 2.9
+   },
+   {
+    "symbol": "ONWARDTEC",
+    "pe_stored": 17.64,
+    "pe_ttm": 15.98,
+    "differs_pct": 10.4
+   },
+   {
+    "symbol": "KELLTONTEC",
+    "pe_stored": 9.57,
+    "pe_ttm": 7.16,
+    "differs_pct": 33.7
+   },
+   {
+    "symbol": "ACSTECH",
+    "pe_stored": 32.32,
+    "pe_ttm": 38.26,
+    "differs_pct": -15.5
+   },
+   {
+    "symbol": "SOFTTECH",
+    "pe_stored": 118.7,
+    "pe_ttm": 124.92,
+    "differs_pct": -5.0
+   },
+   {
+    "symbol": "VAKRANGEE",
+    "pe_stored": 52.4,
+    "pe_ttm": 50.59,
+    "differs_pct": 3.6
+   },
+   {
+    "symbol": "INNOVANA",
+    "pe_stored": 22.09,
+    "pe_ttm": 20.36,
+    "differs_pct": 8.5
+   },
+   {
+    "symbol": "SIGMA",
+    "pe_stored": 13.72,
+    "pe_ttm": 13.32,
+    "differs_pct": 3.0
+   },
+   {
+    "symbol": "DIGISPICE",
+    "pe_stored": 15.49,
+    "pe_ttm": 16.16,
+    "differs_pct": -4.1
+   },
+   {
+    "symbol": "INSPIRISYS",
+    "pe_stored": 9.62,
+    "pe_ttm": 9.25,
+    "differs_pct": 4.0
+   },
+   {
+    "symbol": "3IINFOLTD",
+    "pe_stored": 15.45,
+    "pe_ttm": 15.0,
+    "differs_pct": 3.0
+   },
+   {
+    "symbol": "ABMKNO",
+    "pe_stored": 38.35,
+    "pe_ttm": 40.46,
+    "differs_pct": -5.2
+   },
+   {
+    "symbol": "VGINFOTECH",
+    "pe_stored": 6.69,
+    "pe_ttm": 5.82,
+    "differs_pct": 14.9
+   },
+   {
+    "symbol": "SECMARK",
+    "pe_stored": 65.5,
+    "pe_ttm": 67.56,
+    "differs_pct": -3.0
+   },
+   {
+    "symbol": "DRCSYSTEMS",
+    "pe_stored": 7.61,
+    "pe_ttm": 7.3,
+    "differs_pct": 4.2
+   },
+   {
+    "symbol": "CALSOFT",
+    "pe_stored": 10.33,
+    "pe_ttm": 9.66,
+    "differs_pct": 6.9
+   },
+   {
+    "symbol": "AVANCE",
+    "pe_stored": 15.75,
+    "pe_ttm": 14.03,
+    "differs_pct": 12.3
+   },
+   {
+    "symbol": "EMPOWER",
+    "pe_stored": 7.77,
+    "pe_ttm": 7.51,
+    "differs_pct": 3.5
+   },
+   {
+    "symbol": "538713",
+    "pe_stored": 28.52,
+    "pe_ttm": 27.02,
+    "differs_pct": 5.6
    }
   ],
   "split": {
    "by": "NSE's industry (FinLit's classification table)",
-   "total": 307,
+   "total": 306,
    "rows": [
     {
      "label": "IT - Software",
      "companies": 162,
      "value_cr": 2783409,
      "value_text": "27,83,409",
-     "share_of_value_pct": 89.7,
+     "share_of_value_pct": 89.8,
      "median_pe_ttm": 21.3,
-     "with_pe_ttm": 42,
+     "with_pe_ttm": 54,
      "symbols": [
       "TCS",
       "INFY",
@@ -367,12 +1131,12 @@
     },
     {
      "label": "IT - Services",
-     "companies": 117,
-     "value_cr": 298193,
-     "value_text": "2,98,193",
-     "share_of_value_pct": 9.6,
-     "median_pe_ttm": 40.8,
-     "with_pe_ttm": 18,
+     "companies": 116,
+     "value_cr": 294708,
+     "value_text": "2,94,708",
+     "share_of_value_pct": 9.5,
+     "median_pe_ttm": 19.3,
+     "with_pe_ttm": 34,
      "symbols": [
       "LTTS",
       "TATATECH",
@@ -387,7 +1151,6 @@
       "E2E",
       "EMUDHRA",
       "DATAMATICS",
-      "CIGNITITEC",
       "SASKEN",
       "BLSE",
       "RSYSTEMS",
@@ -500,8 +1263,8 @@
      "value_cr": 21984,
      "value_text": "21,984",
      "share_of_value_pct": 0.7,
-     "median_pe_ttm": 21.0,
-     "with_pe_ttm": 2,
+     "median_pe_ttm": 16.2,
+     "with_pe_ttm": 7,
      "symbols": [
       "EBGNG",
       "RPTECH",
@@ -960,16 +1723,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 1539.5,
+   "ttm_net_profit": 1370.9,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": 30.8,
-   "pe_stored_vs_ttm_pct": 0.1,
-   "pe_stored_differs": false,
+   "pe_ttm": 34.59,
+   "pe_stored_vs_ttm_pct": -10.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 1.5
   },
   {
@@ -1274,7 +2037,7 @@
    "pe_ttm": 19.63,
    "pe_stored_vs_ttm_pct": 4.4,
    "pe_stored_differs": true,
-   "share_of_value_pct": 0.6
+   "share_of_value_pct": 0.7
   },
   {
    "symbol": "BBOX",
@@ -1563,16 +2326,11 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": 101.49,
-   "ttm_quarters": [
-    "Sep 2025",
-    "Dec 2025",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 108.8,
-   "pe_stored_vs_ttm_pct": 37.0,
-   "pe_stored_differs": true,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
   {
@@ -2222,44 +2980,6 @@
    "share_of_value_pct": 0.1
   },
   {
-   "symbol": "CIGNITITEC",
-   "isin": null,
-   "name": "Cigniti Technologies Ltd",
-   "market_cap": 3484.97,
-   "pe": 11.45,
-   "pb": 3.06,
-   "roe": 26.76,
-   "roce": 50.32,
-   "dividend_yield": 0.0,
-   "debt_to_equity": 0.0,
-   "sales_cagr": 18.23,
-   "profit_cagr": 10.48,
-   "operating_margin": 25.75,
-   "return_1y": -19.96,
-   "ret_3m": -5.95,
-   "ret_6m": -27.77,
-   "pct_from_high": 34.09,
-   "sector": "IT Enabled Services",
-   "market_cap_text": "3,485",
-   "cls_macro": "Information Technology",
-   "cls_sector": "Information Technology",
-   "nse_sector": "Information Technology",
-   "cls_industry": "IT - Services",
-   "nse_industry": "IT - Services",
-   "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 301.95,
-   "ttm_quarters": [
-    "Mar 2025",
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025"
-   ],
-   "pe_ttm": 11.54,
-   "pe_stored_vs_ttm_pct": -0.8,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 0.1
-  },
-  {
    "symbol": "SASKEN",
    "isin": "INE231F01020",
    "name": "Sasken Technologies Ltd",
@@ -2579,11 +3299,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 2.73,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 881.99,
+   "pe_stored_vs_ttm_pct": -2.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -2612,10 +3337,15 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 118.99,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.74,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2645,15 +3375,10 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": 31.32,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 70.18,
-   "pe_stored_vs_ttm_pct": -2.0,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2721,10 +3446,15 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 11.21,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 190.75,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2754,15 +3484,10 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": 126.36,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 15.73,
-   "pe_stored_vs_ttm_pct": -0.1,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2868,15 +3593,10 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": 47.27,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 34.66,
-   "pe_stored_vs_ttm_pct": 1.4,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2906,10 +3626,15 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 1044.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 1.56,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -2977,10 +3702,15 @@
    "cls_industry": "IT - Hardware",
    "nse_industry": "IT - Hardware",
    "basic_industry": "Computers Hardware & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 3.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 405.24,
+   "pe_stored_vs_ttm_pct": 1.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3010,10 +3740,15 @@
    "cls_industry": "IT - Hardware",
    "nse_industry": "IT - Hardware",
    "basic_industry": "Computers Hardware & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 97.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.16,
+   "pe_stored_vs_ttm_pct": -0.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -3043,11 +3778,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 92.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.95,
+   "pe_stored_vs_ttm_pct": 5.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -3114,15 +3854,10 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": 95.09,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 14.95,
-   "pe_stored_vs_ttm_pct": 0.3,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -3152,10 +3887,15 @@
    "cls_industry": "IT - Hardware",
    "nse_industry": "IT - Hardware",
    "basic_industry": "Computers Hardware & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 110.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.9,
+   "pe_stored_vs_ttm_pct": 0.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -3218,15 +3958,10 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": 25.45,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 53.27,
-   "pe_stored_vs_ttm_pct": -0.9,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -3327,10 +4062,15 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 134.38,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.91,
+   "pe_stored_vs_ttm_pct": 1.5,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -3601,11 +4341,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 25.22,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.05,
+   "pe_stored_vs_ttm_pct": 5.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -3634,10 +4379,15 @@
    "cls_industry": "IT - Hardware",
    "nse_industry": "IT - Hardware",
    "basic_industry": "Computers Hardware & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 34.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.83,
+   "pe_stored_vs_ttm_pct": 1.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -3667,11 +4417,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 139.78,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.82,
+   "pe_stored_vs_ttm_pct": 7.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -3700,15 +4455,10 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Software",
    "basic_industry": null,
-   "ttm_net_profit": 21.85,
-   "ttm_quarters": [
-    "Dec 2025",
-    "Mar 2026",
-    "Jun 2026",
-    "Sep 2026"
-   ],
-   "pe_ttm": 41.38,
-   "pe_stored_vs_ttm_pct": 0.1,
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -3771,8 +4521,13 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -3804,11 +4559,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 13.46,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 62.49,
+   "pe_stored_vs_ttm_pct": -5.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -3837,11 +4597,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 44.41,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.91,
+   "pe_stored_vs_ttm_pct": 2.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -3870,8 +4635,13 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -20.36,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -3903,11 +4673,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 47.59,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.98,
+   "pe_stored_vs_ttm_pct": 10.4,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -3969,8 +4744,13 @@
    "cls_industry": "IT - Hardware",
    "nse_industry": "IT - Hardware",
    "basic_industry": "Computers Hardware & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -2.63,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -4035,8 +4815,13 @@
    "cls_industry": "IT - Hardware",
    "nse_industry": "IT - Hardware",
    "basic_industry": "Computers Hardware & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -4.77,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -4139,11 +4924,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 90.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.16,
+   "pe_stored_vs_ttm_pct": 33.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4205,11 +4995,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 15.51,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.26,
+   "pe_stored_vs_ttm_pct": -15.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4238,11 +5033,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 4.73,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 124.92,
+   "pe_stored_vs_ttm_pct": -5.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4337,10 +5137,15 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Hardware",
    "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 22.48,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.86,
+   "pe_stored_vs_ttm_pct": -1.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -4403,11 +5208,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 10.86,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 50.59,
+   "pe_stored_vs_ttm_pct": 3.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4436,11 +5246,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 24.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.36,
+   "pe_stored_vs_ttm_pct": 8.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4634,11 +5449,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 31.47,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.32,
+   "pe_stored_vs_ttm_pct": 3.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4667,16 +5487,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": 9.58,
+   "ttm_net_profit": 12.07,
    "ttm_quarters": [
     "Dec 2025",
     "Mar 2026",
     "Jun 2026",
     "Sep 2026"
    ],
-   "pe_ttm": 43.59,
-   "pe_stored_vs_ttm_pct": -20.6,
-   "pe_stored_differs": true,
+   "pe_ttm": 34.6,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
   {
@@ -4870,11 +5690,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 22.95,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.16,
+   "pe_stored_vs_ttm_pct": -4.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4903,10 +5728,15 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 31.76,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.62,
+   "pe_stored_vs_ttm_pct": 0.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -4936,11 +5766,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 36.83,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.25,
+   "pe_stored_vs_ttm_pct": 4.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -4969,8 +5804,13 @@
    "cls_industry": "IT - Hardware",
    "nse_industry": "IT - Hardware",
    "basic_industry": "Computers Hardware & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -54.54,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -5002,11 +5842,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 22.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.0,
+   "pe_stored_vs_ttm_pct": 3.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5035,10 +5880,15 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 3.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 89.94,
+   "pe_stored_vs_ttm_pct": 1.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5068,11 +5918,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 8.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.46,
+   "pe_stored_vs_ttm_pct": -5.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5134,10 +5989,15 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 38.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.72,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5200,10 +6060,15 @@
    "cls_industry": "IT - Services",
    "nse_industry": "Media",
    "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 26.55,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.8,
+   "pe_stored_vs_ttm_pct": 1.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5233,11 +6098,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 48.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.82,
+   "pe_stored_vs_ttm_pct": 14.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5365,10 +6235,15 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 1.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 165.03,
+   "pe_stored_vs_ttm_pct": -0.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5700,10 +6575,15 @@
    "cls_industry": "IT - Hardware",
    "nse_industry": "IT - Hardware",
    "basic_industry": "Computers Hardware & Equipments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 18.77,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.46,
+   "pe_stored_vs_ttm_pct": -0.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5733,8 +6613,13 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -0.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -5821,7 +6706,7 @@
    "profit_cagr": 205.51,
    "operating_margin": null,
    "return_1y": null,
-   "ret_3m": null,
+   "ret_3m": 28.78,
    "ret_6m": null,
    "pct_from_high": 12.4,
    "sector": "Information Technology",
@@ -5865,10 +6750,15 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 14.66,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.27,
+   "pe_stored_vs_ttm_pct": 1.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5898,11 +6788,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 2.38,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 67.56,
+   "pe_stored_vs_ttm_pct": -3.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -5997,11 +6892,16 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Software",
    "basic_industry": null,
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 20.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.3,
+   "pe_stored_vs_ttm_pct": 4.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6030,11 +6930,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 15.28,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.66,
+   "pe_stored_vs_ttm_pct": 6.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6200,8 +7105,13 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -0.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -6365,11 +7275,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 8.9,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.03,
+   "pe_stored_vs_ttm_pct": 12.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6431,10 +7346,15 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 20.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.95,
+   "pe_stored_vs_ttm_pct": -1.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6485,7 +7405,7 @@
    "sales_cagr": null,
    "profit_cagr": null,
    "operating_margin": 17.75,
-   "return_1y": null,
+   "return_1y": -63.63,
    "ret_3m": 0.05,
    "ret_6m": -30.75,
    "pct_from_high": 65.02,
@@ -6530,11 +7450,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Computers - Software & Consulting",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 15.04,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.51,
+   "pe_stored_vs_ttm_pct": 3.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6633,7 +7558,7 @@
    "nse_sector": "Information Technology",
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
-   "basic_industry": null,
+   "basic_industry": "Software Products",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -6733,11 +7658,16 @@
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
    "basic_industry": "Software Products",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 3.98,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 27.02,
+   "pe_stored_vs_ttm_pct": 5.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6832,8 +7762,13 @@
    "cls_industry": "IT - Services",
    "nse_industry": "IT - Services",
    "basic_industry": "IT Enabled Services",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -17.84,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -6886,7 +7821,7 @@
    "sales_cagr": null,
    "profit_cagr": null,
    "operating_margin": 26.81,
-   "return_1y": null,
+   "return_1y": -26.29,
    "ret_3m": -8.73,
    "ret_6m": -16.52,
    "pct_from_high": 44.16,
@@ -8075,7 +9010,7 @@
    "profit_cagr": null,
    "operating_margin": 25.51,
    "return_1y": 71.08,
-   "ret_3m": null,
+   "ret_3m": -2.72,
    "ret_6m": -6.55,
    "pct_from_high": 28.63,
    "sector": "Information Technology",
@@ -8656,7 +9591,7 @@
   },
   {
    "symbol": "531960",
-   "isin": null,
+   "isin": "INE108B01029",
    "name": "June Industries Ltd",
    "market_cap": 33.69,
    "pe": null,
@@ -8854,7 +9789,7 @@
   },
   {
    "symbol": "540063",
-   "isin": null,
+   "isin": "INE925Q01024",
    "name": "Ecs Biztech Ltd",
    "market_cap": 29.91,
    "pe": null,
@@ -8887,7 +9822,7 @@
   },
   {
    "symbol": "538743",
-   "isin": null,
+   "isin": "INE491C01027",
    "name": "Mudunuru Ltd",
    "market_cap": 28.07,
    "pe": null,
@@ -9141,7 +10076,7 @@
    "nse_sector": "Information Technology",
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
-   "basic_industry": null,
+   "basic_industry": "Software Products",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -9184,7 +10119,7 @@
   },
   {
    "symbol": "531980",
-   "isin": null,
+   "isin": "INE564B01015",
    "name": "Senthil Infotek Ltd",
    "market_cap": 24.53,
    "pe": 1214.25,
@@ -9262,7 +10197,7 @@
    "sales_cagr": 1.59,
    "profit_cagr": 60.49,
    "operating_margin": -32.36,
-   "return_1y": null,
+   "return_1y": 81.67,
    "ret_3m": -6.65,
    "ret_6m": -20.15,
    "pct_from_high": 39.74,
@@ -9283,7 +10218,7 @@
   },
   {
    "symbol": "CEREBRAINT",
-   "isin": null,
+   "isin": "INE345B01019",
    "name": "Cerebra Integrated Technologies Ltd",
    "market_cap": 20.36,
    "pe": null,
@@ -10174,7 +11109,7 @@
   },
   {
    "symbol": "512405",
-   "isin": null,
+   "isin": "INE468F01010",
    "name": "I Power Solutions India Ltd",
    "market_cap": 7.82,
    "pe": null,
@@ -10296,7 +11231,7 @@
    "nse_sector": "Information Technology",
    "cls_industry": "IT - Software",
    "nse_industry": "IT - Software",
-   "basic_industry": null,
+   "basic_industry": "Computers - Software & Consulting",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -10405,7 +11340,7 @@
   },
   {
    "symbol": "530669",
-   "isin": null,
+   "isin": "INE035401020",
    "name": "Ace Engitech Ltd",
    "market_cap": 6.5,
    "pe": null,
@@ -10649,7 +11584,7 @@
    "profit_cagr": -14.57,
    "operating_margin": 14.74,
    "return_1y": 103.79,
-   "ret_3m": null,
+   "ret_3m": -23.69,
    "ret_6m": -60.3,
    "pct_from_high": 75.07,
    "sector": "Information Technology",
@@ -10768,7 +11703,7 @@
   },
   {
    "symbol": "BGLOBAL",
-   "isin": null,
+   "isin": "INE224M01013",
    "name": "Bharatiya Global Infomedia Ltd",
    "market_cap": 5.09,
    "pe": 2.13,
@@ -10801,7 +11736,7 @@
   },
   {
    "symbol": "531794",
-   "isin": null,
+   "isin": "INE331F01028",
    "name": "Seshachal Technologies Ltd",
    "market_cap": 4.81,
    "pe": 301.26,
@@ -10966,7 +11901,7 @@
   },
   {
    "symbol": "532403",
-   "isin": null,
+   "isin": "INE739B01039",
    "name": "Fourth Generation Information Systems Ltd",
    "market_cap": 2.28,
    "pe": null,
@@ -10999,7 +11934,7 @@
   },
   {
    "symbol": "532336",
-   "isin": null,
+   "isin": "INE228B01017",
    "name": "Baron Infotech Ltd",
    "market_cap": 2.12,
    "pe": null,
@@ -12322,8 +13257,8 @@
     17.6
    ],
    "revenue_cagr_4y_pct": 13.7,
-   "ttm_net_profit": 1539.5,
-   "pe_ttm": 30.8
+   "ttm_net_profit": 1370.9,
+   "pe_ttm": 34.59
   },
   {
    "symbol": "MPHASIS",
@@ -14241,619 +15176,5 @@
     }
    ]
   }
- },
- "unlisted": {
-  "doc_id": "A-M-information-technology",
-  "checked_on": "2026-12-20",
-  "companies": [
-   {
-    "key": "ust",
-    "name": "US Technology International Private Limited",
-    "cin": null,
-    "basic_industry": "Computers - Software & Consulting",
-    "ownership": [
-     "foreign_owned",
-     "private"
-    ],
-    "parent": "UST Holdings Limited (Bermuda), the UST Global group",
-    "what": "UST group's main Indian company: offshore software development and support for UST Global's clients, rated together with four group companies as UST-India.",
-    "aliases": [
-     "UST-India",
-     "UST India",
-     "US Technology International"
-    ],
-    "site": null
-   },
-   {
-    "key": "sds",
-    "name": "Samsung Data Systems India Private Limited",
-    "cin": null,
-    "basic_industry": "Computers - Software & Consulting",
-    "ownership": [
-     "foreign_owned"
-    ],
-    "parent": "Samsung SDS (Samsung Group, South Korea)",
-    "what": "Provides IT consultancy and services and logistics services, mainly to Samsung Group companies in India.",
-    "aliases": [
-     "Samsung Data Systems India",
-     "SDS India"
-    ],
-    "site": null
-   },
-   {
-    "key": "ascendion",
-    "name": "Ascendion Digital Solutions Private Limited",
-    "cin": null,
-    "basic_industry": "Computers - Software & Consulting",
-    "ownership": [
-     "private"
-    ],
-    "parent": "Collabera group",
-    "what": "Moving from IT staffing to IT managed and digital engineering services for enterprise clients.",
-    "aliases": [
-     "Ascendion Digital Solutions",
-     "Ascendion"
-    ],
-    "site": null
-   },
-   {
-    "key": "indium",
-    "name": "Indium Software (India) Private Limited",
-    "cin": null,
-    "basic_industry": "Computers - Software & Consulting",
-    "ownership": [
-     "private"
-    ],
-    "parent": null,
-    "what": "Digital engineering, data and AI, quality engineering and gaming services, mostly for clients in the US.",
-    "aliases": [
-     "Indium Software"
-    ],
-    "site": null
-   },
-   {
-    "key": "sify",
-    "name": "Sify Digital Services Limited",
-    "cin": null,
-    "basic_industry": "Computers - Software & Consulting",
-    "ownership": [
-     "subsidiary_of_listed_group"
-    ],
-    "parent": "Sify Technologies Limited (its shares trade on Nasdaq, US)",
-    "what": "Sify group's digital services arm: cloud and IT managed services, enterprise cloud infrastructure and related services.",
-    "aliases": [
-     "Sify Digital Services"
-    ],
-    "site": null
-   },
-   {
-    "key": "htl",
-    "name": "Hinduja Tech Limited",
-    "cin": null,
-    "basic_industry": "Computers - Software & Consulting",
-    "ownership": [
-     "subsidiary_of_listed_group"
-    ],
-    "parent": "Ashok Leyland Limited and Hinduja Automotive Limited (Hinduja Group)",
-    "what": "Automotive engineering and product development services: vehicle engineering, simulation, testing, propulsion and electronics.",
-    "aliases": [
-     "Hinduja Tech"
-    ],
-    "site": null
-   },
-   {
-    "key": "perfios",
-    "name": "Perfios Software Solutions Private Limited",
-    "cin": null,
-    "basic_industry": "Software Products",
-    "ownership": [
-     "private"
-    ],
-    "parent": null,
-    "what": "Software for financial data analysis, used mainly by banks and other lenders.",
-    "aliases": [
-     "Perfios Software Solutions",
-     "Perfios"
-    ],
-    "site": null
-   },
-   {
-    "key": "ingram",
-    "name": "Ingram Micro India Private Limited",
-    "cin": null,
-    "basic_industry": "Computers Hardware & Equipments",
-    "ownership": [
-     "foreign_owned"
-    ],
-    "parent": "Ingram Micro Inc. (USA)",
-    "what": "Distributes computer systems, components, peripherals, networking and storage equipment, software and mobile phones from over 100 makers to resellers across India.",
-    "aliases": [
-     "Ingram Micro India",
-     "IMIPL"
-    ],
-    "site": null
-   },
-   {
-    "key": "ctrls",
-    "name": "CtrlS Datacenters Limited",
-    "cin": null,
-    "basic_industry": "IT Enabled Services",
-    "ownership": [
-     "private"
-    ],
-    "parent": null,
-    "what": "Runs data centres in India and provides co-location and managed infrastructure services to global and domestic clients.",
-    "aliases": [
-     "CtrlS Datacenters",
-     "CtrlS"
-    ],
-    "site": null
-   },
-   {
-    "key": "nxtra",
-    "name": "Nxtra Data Limited",
-    "cin": null,
-    "basic_industry": "IT Enabled Services",
-    "ownership": [
-     "subsidiary_of_listed_group"
-    ],
-    "parent": "Bharti Airtel Limited",
-    "what": "Sets up data centres and provides co-location and managed services to enterprises, hyperscalers, startups and governments.",
-    "aliases": [
-     "Nxtra Data",
-     "Nxtra"
-    ],
-    "site": "airtel.in"
-   },
-   {
-    "key": "stt",
-    "name": "STT Global Data Centres India Private Limited",
-    "cin": null,
-    "basic_industry": "IT Enabled Services",
-    "ownership": [
-     "foreign_owned"
-    ],
-    "parent": "STT GDC Pte. Ltd. (Singapore), 74%",
-    "what": "Builds and runs data centres in major Indian cities, leasing capacity to enterprises and cloud providers.",
-    "aliases": [
-     "STT GDC India",
-     "STT Global Data Centres India"
-    ],
-    "site": null
-   }
-  ],
-  "figures": [
-   {
-    "company": "ust",
-    "measure": "total_income",
-    "label": "Total income, UST-India (five group companies combined)",
-    "period": "FY2024 (Apr 2023-Mar 2024)",
-    "period_end": "2024-03-31",
-    "value": 3866.3,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.careratings.com/upload/CompanyFiles/PR/202504130459_US_Technology_International_Private_Limited.pdf",
-    "page": 2,
-    "quote": "The total income for UST-India remains stable at ₹3,866.3 crore in FY24 (refers to April 1 to March 31) compared to ₹3,875.60 crore in FY23."
-   },
-   {
-    "company": "sds",
-    "measure": "revenue",
-    "label": "Revenue (standalone, provisional)",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 2437.9,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
-    "page": 1,
-    "quote": "SDS India has a moderate scale (revenues of Rs. 2,437.9 crore in FY2026, as per provisional figures)"
-   },
-   {
-    "company": "sds",
-    "measure": "it_services_share",
-    "label": "IT consultancy and services as a share of revenue",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 49,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=143261",
-    "page": 1,
-    "quote": "with revenues derived from both logistics services (~51%) and IT consultancy/services (~49%)"
-   },
-   {
-    "company": "ascendion",
-    "measure": "operating_income",
-    "label": "Operating income (consolidated)",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 1320,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
-    "page": null,
-    "quote": "Key Financial Indicators Particulars Unit 2025 2024 Operating income Rs crore 1320"
-   },
-   {
-    "company": "ascendion",
-    "measure": "pat",
-    "label": "Reported profit after tax",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 32.7,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
-    "page": null,
-    "quote": "Reported Profit after tax (PAT) Rs crore 32.7"
-   },
-   {
-    "company": "ascendion",
-    "measure": "revenue_half_year",
-    "label": "Revenue, half year",
-    "period": "H1 FY2026 (Apr-Sep 2025)",
-    "period_end": "2025-09-30",
-    "value": 775,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
-    "page": null,
-    "quote": "In the first half of fiscal 2026, the company achieved revenue of Rs 775 crore"
-   },
-   {
-    "company": "ascendion",
-    "measure": "operating_margin_half_year",
-    "label": "Operating margin, half year",
-    "period": "H1 FY2026 (Apr-Sep 2025)",
-    "period_end": "2025-09-30",
-    "value": 8.9,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/AscendionDigitalSolutionsPrivateLimited_March%2025_%202026_RR_391814.html",
-    "page": null,
-    "quote": "Operating margin improved to 8.9% in the first half of fiscal 2026 from less than 1% in the corresponding period of fiscal 2025"
-   },
-   {
-    "company": "indium",
-    "measure": "operating_income",
-    "label": "Operating income (consolidated)",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 1176.5,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
-    "page": 1,
-    "quote": "consolidated operating income increased by around 70% to Rs. 1,176.5 crore in FY2026 from Rs. 692.4 crore in FY2025"
-   },
-   {
-    "company": "indium",
-    "measure": "operating_margin",
-    "label": "Operating profit margin",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 16.4,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
-    "page": 1,
-    "quote": "operating profit margin to 16.4% in FY2026 from 13.2% in FY2025"
-   },
-   {
-    "company": "indium",
-    "measure": "us_revenue_share",
-    "label": "Share of revenue from the US (around)",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 83,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=145752",
-    "page": 1,
-    "quote": "The US market accounted for around 83% of revenues in FY2026"
-   },
-   {
-    "company": "sify",
-    "measure": "revenue",
-    "label": "Revenue",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 977,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202601120118_Sify_Digital_Services_Limited.pdf",
-    "page": 2,
-    "quote": "Revenue remained flat at ₹977 crore in FY25 (FY24: ₹977 crore), and the segment reported operating losses in FY25 and H1FY26."
-   },
-   {
-    "company": "htl",
-    "measure": "total_operating_income",
-    "label": "Total operating income (consolidated)",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 858.38,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
-    "page": 2,
-    "quote": "HTL’s consolidated TOI increased by ~25% to ₹858.38 crore in FY26 from ₹688.78 crore in FY25"
-   },
-   {
-    "company": "htl",
-    "measure": "promoter_holding",
-    "label": "Share of equity held by Ashok Leyland and Hinduja Automotive together (about)",
-    "period": "31 Mar 2026",
-    "period_end": "2026-03-31",
-    "value": 80,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.careratings.com/uploads/CompanyFiles/PR/202610151054_Hinduja_Tech_Limited.pdf",
-    "page": 2,
-    "quote": "As on March 31, 2026, Ashok Leyland and HAL collectively held ~80% of HTL’s equity"
-   },
-   {
-    "company": "perfios",
-    "measure": "operating_income",
-    "label": "Operating income (consolidated)",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 669.5,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
-    "page": 2,
-    "quote": "With an operating income of Rs. 669.5 crore in FY2025, Perfios’ scale of operations remains moderate."
-   },
-   {
-    "company": "perfios",
-    "measure": "operating_margin",
-    "label": "Operating profit margin",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 23.3,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140819",
-    "page": 1,
-    "quote": "In FY2025, Perfios achieved a healthy year-over-growth (YoY) growth of 20% and operating profit margins (OPM) of 23.3% (as against 19% in FY2024)"
-   },
-   {
-    "company": "ingram",
-    "measure": "operating_income",
-    "label": "Operating income (revenue from operations)",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 43050.4,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
-    "page": 4,
-    "quote": "Operating income (Revenue from Operations) 40,206.3 43,050.4"
-   },
-   {
-    "company": "ingram",
-    "measure": "pat",
-    "label": "Profit after tax",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 484.6,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
-    "page": 4,
-    "quote": "PAT 515.1 484.6"
-   },
-   {
-    "company": "ingram",
-    "measure": "operating_margin",
-    "label": "Operating profit margin",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 1.8,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
-    "page": 2,
-    "quote": "operating margins declined to 1.8% in FY2025 from 2.0% in FY2024 (3.1% in FY2023)"
-   },
-   {
-    "company": "ingram",
-    "measure": "top_vendors_share",
-    "label": "Share of revenue from Apple, HP, Cisco, Lenovo and Dell together (around)",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 72,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=139270",
-    "page": 2,
-    "quote": "Apple, Hewlett-Packard (HP), Cisco, Lenovo and Dell collectively generating around 72% of revenues in FY2025"
-   },
-   {
-    "company": "ctrls",
-    "measure": "operating_income",
-    "label": "Operating income (consolidated)",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 1943.2,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146131",
-    "page": 4,
-    "quote": "Operating income 1,561.8 1,943.2"
-   },
-   {
-    "company": "ctrls",
-    "measure": "pat",
-    "label": "Profit after tax (consolidated)",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 263.1,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146131",
-    "page": 4,
-    "quote": "PAT 248.1 263.1"
-   },
-   {
-    "company": "ctrls",
-    "measure": "operational_capacity",
-    "label": "Operational data centre capacity",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 150,
-    "unit": "megawatts",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/146131",
-    "page": 2,
-    "quote": "950-1,000 MW by FY2029 from 150 MW in FY2026"
-   },
-   {
-    "company": "nxtra",
-    "measure": "revenue",
-    "label": "Turnover (Nxtra Data's own accounts, as summarised in Bharti Airtel's Form AOC-1; table in rupees million)",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 24341,
-    "unit": "rupees million",
-    "source_kind": "annual_report",
-    "link": "https://www.airtel.in/airtel-annual-report-2025-26/files/pdfs/Consolidated-Financial-Statements.pdf",
-    "page": 111,
-    "quote": "Nxtra Data Limited 2-Jul-13 India INR Apr'25 to Mar'26 31-Mar-26 1.00 119 32,328 61,981 29,534 1,302 24,341 3,247 837 2,410 - 75.96%"
-   },
-   {
-    "company": "nxtra",
-    "measure": "pat",
-    "label": "Profit after tax (Nxtra Data's own accounts, as summarised in Bharti Airtel's Form AOC-1; table in rupees million)",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 2410,
-    "unit": "rupees million",
-    "source_kind": "annual_report",
-    "link": "https://www.airtel.in/airtel-annual-report-2025-26/files/pdfs/Consolidated-Financial-Statements.pdf",
-    "page": 111,
-    "quote": "Nxtra Data Limited 2-Jul-13 India INR Apr'25 to Mar'26 31-Mar-26 1.00 119 32,328 61,981 29,534 1,302 24,341 3,247 837 2,410 - 75.96%"
-   },
-   {
-    "company": "nxtra",
-    "measure": "revenue_growth",
-    "label": "Revenue growth on the year before (Bharti Airtel's management discussion)",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 17,
-    "unit": "per cent",
-    "source_kind": "annual_report",
-    "link": "https://www.airtel.in/airtel-annual-report-2025-26/files/pdfs/Management-Discussion-And-Analysis.pdf",
-    "page": 3,
-    "quote": "Nxtra Data Limited (data centre arm) also reported strong 17% revenue growth led by capacity augmentation."
-   },
-   {
-    "company": "nxtra",
-    "measure": "operating_income",
-    "label": "Operating revenue",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 2434,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
-    "page": null,
-    "quote": "In fiscal 2026, the operating revenue grew ~18% to Rs 2,434 crore from Rs 2,079 crore in fiscal 2025"
-   },
-   {
-    "company": "nxtra",
-    "measure": "operating_margin",
-    "label": "Operating margin",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 40.3,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
-    "page": null,
-    "quote": "The operating margin remained healthy at 40.3% in fiscal 2026."
-   },
-   {
-    "company": "nxtra",
-    "measure": "pat",
-    "label": "Adjusted profit after tax",
-    "period": "FY2026 (Apr 2025-Mar 2026)",
-    "period_end": "2026-03-31",
-    "value": 241,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NxtraDataLimited_July%2017_%202026_RR_398323.html",
-    "page": null,
-    "quote": "Adjusted profit after tax (PAT) Rs crore 241 224"
-   },
-   {
-    "company": "stt",
-    "measure": "operating_income",
-    "label": "Operating income (standalone)",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 2354.2,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
-    "page": 2,
-    "quote": "Operating income (OI) 1,997.5 2,354.2"
-   },
-   {
-    "company": "stt",
-    "measure": "pat",
-    "label": "Profit after tax (standalone)",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 182.7,
-    "unit": "rupees crore",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
-    "page": 2,
-    "quote": "PAT 107.7 182.7"
-   },
-   {
-    "company": "stt",
-    "measure": "operational_capacity",
-    "label": "Operational data centre capacity",
-    "period": "Mar 2025",
-    "period_end": "2025-03-31",
-    "value": 205,
-    "unit": "megawatts",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
-    "page": 2,
-    "quote": "As of March 2025, the company has 205 MW operational capacity spread across nine cities."
-   },
-   {
-    "company": "stt",
-    "measure": "parent_holding",
-    "label": "Share held by STT GDC Pte.",
-    "period": "Feb 2026 rationale (13 Feb 2026)",
-    "period_end": "2026-02-13",
-    "value": 74,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
-    "page": 1,
-    "quote": "is a step-down subsidiary (74% shareholding) of STT GDC Pte."
-   },
-   {
-    "company": "stt",
-    "measure": "operating_margin",
-    "label": "Operating profit before depreciation, interest and tax as a share of operating income",
-    "period": "FY2025 (Apr 2024-Mar 2025)",
-    "period_end": "2025-03-31",
-    "value": 46.2,
-    "unit": "per cent",
-    "source_kind": "rating_rationale",
-    "link": "https://www.icra.in/Rating/GetRationalReportFilePdf?id=140896",
-    "page": 2,
-    "quote": "OPBDIT/OI 43.6% 46.2%"
-   }
-  ],
-  "status": "ok",
-  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
  }
 }

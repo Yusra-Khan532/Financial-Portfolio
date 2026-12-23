@@ -1,5 +1,7 @@
 // Typed client for the FinLit API. Every stock section is a small precomputed JSON document,
 // served with an ETag; React Query caches them per stock and section.
+import type { ProviderMark } from "./providerMark";   // task #923
+import { takeEarly } from "./earlyStore";
 import { viewAsHeader } from "./adminView";
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 
@@ -41,14 +43,14 @@ export type Summary = {
   score?: { overall: number | null; band: Band; model: string; pillars: PillarSummary[] };
   thesis?: string | null; strengths: Note[]; watchouts: Note[]; keyMetrics: KeyMetric[]; returns: Return[]; dataQuality: DataQuality;
 };
-export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table } };
+export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table }; provider?: ProviderMark };   // task #923: results due and missing after 26 Dec 2026
 export type RatioEntry = { value: number; period: string; label: string; unit: string | null; better: "higher" | "lower" | null; group: string | null; note?: string; basis?: string };
 export type Glossary = { key: string; label: string; unit?: string; better?: string | null; group?: string; term?: string; what?: string; why?: string; read?: string; formula?: string; note?: string; lines?: (string | { k: string; t: string })[] };   // task #509: a line may lead with a bold label (k)
 export type PillarInput = { key: string; label: string; value: number | null; score: number | null; thresholds: number[]; lowerIsBetter: boolean };
 export type Ratios = {
   meta: Meta; notes: string[]; latest: Record<string, RatioEntry>;
   groups: { id: string; label: string; pillar: string; keys: string[] }[];
-  history: { periods: string[]; rows: Record<string, Series> };
+  history: { periods: string[]; rows: Record<string, Series>; periodEnds?: (string | null)[] };   // periodEnds: #899, each year's end (absent on older reports)
   valuationHistory: { periods: string[]; rows: Record<"pe" | "pb" | "ps" | "average_price", Series> };
   /** Task #283 PR C: no longer sent (the retired overall score's pillar drawer). */
   score?: { model: string; overall: number | null; band: Band; pillars: (PillarSummary & { inputs: PillarInput[] })[] };
@@ -58,12 +60,15 @@ export type Ratios = {
 export type Ownership = {
   meta: Meta; periods: string[]; asOf: string | null; comparedWith: string | null; series: Record<string, Series>;
   latest: { key: string; label: string; value: number | null; change1yPts: number | null }[];
+  provider?: ProviderMark;   // task #923: a shareholding filing due and missing after 26 Dec 2026
 };
 export type Action = { date: string; type: string; title: string; amount: number | null; adjustedAmount: number | null; ratio: string | null; paidInFY: string | null; forFY: string | null };
 export type Announcement = { date: string; time: string | null; category: string; description: string; link: string | null };
 export type Events = {
   meta: Meta; actions: Action[]; dividendYieldTtm: number | null; announcements: Announcement[];
   dividendsByFY: { periods: string[]; dps: number[]; dpsUnadjusted: number[]; basis: string; partial?: string[]; endedFY?: string };
+  // #899: from 27 Dec 2026, splits and bonuses after FinEdge's end are not in the data; a fall no recorded action explains is named
+  actionsNote?: string; unadjustedFalls?: { from: string; fromClose: number; day: string; close: number; fall: number }[];
 };
 export type Segment = { name: string; revenue: number | null; ebit: number | null; sharePct: number | null; growthPct: number | null; includes?: string[] };
 export type SegmentTrend = "growing" | "declining" | "steady" | "new" | "discontinued" | "short";
@@ -203,6 +208,8 @@ export async function apiSend<T = { status?: string }>(method: "POST" | "PUT" | 
 }
 
 export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
+  const early = init ? null : takeEarly(path);   // S6 (task #666): already asked for as the site started
+  if (early) return early as Promise<T>;
   const res = await fetch(apiUrl(path), { credentials: API_BASE ? "include" : "same-origin", ...init, headers: { Accept: "application/json", ...viewAsHeader(), ...(init?.headers as Record<string, string> | undefined) } });
   if (res.status === 202 || !res.ok) {
     let body: ApiError["body"] = {};
@@ -270,7 +277,7 @@ function sectionQuery<T>(symbol: string, path: string, extra?: Partial<UseQueryO
     staleTime: SECTION_STALE,
     // A stock that has never been opened is prepared on demand: the first request itself waits (server side) for its key numbers, so most open at once.
     // Past that wait the answer is 202 and the page keeps asking, 1 s then 2 s, for about 45 s (the server counts only the first request).
-    // 429 means many reports are being prepared at once: wait as told and ask again. 503 build_failed (the provider did not answer) and build_rejected (our accuracy checks refused it) are final.
+    // 429 means many reports are being prepared at once: wait as told and ask again (task #916: there is no per-visitor hourly limit). 503 build_failed (the provider did not answer) and build_rejected (our accuracy checks refused it) are final.
     retry: shouldRetry,
     retryDelay: retryDelayMs,
     ...extra,
@@ -297,9 +304,10 @@ export const useIntraday = (s: string, range: IntradayRange, enabled = true) =>
     refetchInterval: (q) => (q.state.data && q.state.data.phase !== "closed" ? 60_000 : false),
   });
 
-export const useSearchIndex = (enabled: boolean) =>
+/** `repeat`: the caller's own rules for asking again (the A to Z pages wait as long as the server says, task #922). */
+export const useSearchIndex = (enabled: boolean, repeat?: Pick<UseQueryOptions<SearchIndex, ApiError>, "retry" | "retryDelay">) =>
   useQuery<SearchIndex, ApiError>({
-    queryKey: ["search-index"], queryFn: () => apiGet("/api/stocks/search-index"), enabled, staleTime: 3_600_000, gcTime: Infinity,
+    queryKey: ["search-index"], queryFn: () => apiGet("/api/stocks/search-index"), enabled, staleTime: 3_600_000, gcTime: Infinity, ...repeat,
   });
 /** Price, day change, score (or "locked" below Silver) and logo per company, joined to the name list by symbol. Private: varies by plan. */
 export const useSearchQuotes = (enabled: boolean) =>

@@ -106,8 +106,7 @@ class Settings:
     # alone (firewall the VPS to Cloudflare's IP ranges), otherwise anyone can spoof it.
     client_ip_header: str = field(default_factory=lambda: os.getenv("CLIENT_IP_HEADER", "").lower())
     rate_limit_per_minute: int = field(default_factory=lambda: int(os.getenv("RATE_LIMIT_PER_MINUTE", "300")))
-    # Opening a stock that has no snapshot yet costs ~21 FinEdge calls; cap how many one client can trigger.
-    queue_limit_per_hour: int = field(default_factory=lambda: int(os.getenv("QUEUE_LIMIT_PER_HOUR", "30")))
+    # Opening a stock that has no snapshot yet costs ~21 provider calls: capped in total by queue_max_pending (task #916, 22 Dec 2026: no per-visitor hourly limit).
     ondemand_wait_seconds: float = field(default_factory=lambda: float(os.getenv("ONDEMAND_WAIT_SECONDS", "9")))   # how long a request for an unstored company waits for its key numbers before the page polls
     queue_max_pending: int = field(default_factory=lambda: int(os.getenv("QUEUE_MAX_PENDING", "500")))
 
@@ -128,6 +127,12 @@ class Settings:
     # Where each query raised on a page is emailed (finlit/page_feedback.py): the team's mailbox, chosen by the founder. FEEDBACK_NOTIFY_EMAIL changes it; set it to "-" to switch the email off.
     # Every query and every piece of feedback is stored either way and read at /admin/feedback.
     feedback_notify_email: str = field(default_factory=lambda: (lambda v: "" if v == "-" else v)((os.getenv("FEEDBACK_NOTIFY_EMAIL") or "finlit.start@gmail.com").strip()))
+    # Where the daily "errors today" mail goes (finlit/errortrack.py, job errors-mail, task #672): ERRORS_NOTIFY_EMAIL, else the same team mailbox as the
+    # page queries above; "-" switches the mail off (the list stays in Console > Monitoring).
+    errors_notify_email: str = field(default_factory=lambda: os.getenv("ERRORS_NOTIFY_EMAIL", "").strip())
+    # Who is mailed when the server runs short of memory or disk (finlit/hostalerts.py, task #674): HOST_ALERT_EMAIL, one address or several with
+    # commas; empty = one mail to the same team mailbox as the page queries above; "-" switches the mail off.
+    host_alert_email: str = field(default_factory=lambda: os.getenv("HOST_ALERT_EMAIL", "").strip())
     # Earnings-call summaries (finlit/earnings, docs/EARNINGS-CALLS.md). Empty key = the nightly job reports "not configured" and the site says the summaries are not available yet.
     gemini_api_key: str = field(default_factory=lambda: os.getenv("GEMINI_API_KEY", "").strip())
     gemini_model: str = field(default_factory=lambda: os.getenv("EARNINGS_LLM_MODEL", "").strip() or os.getenv("GEMINI_MODEL", "").strip() or "gemini-3.8-flash")
@@ -165,6 +170,9 @@ class Settings:
     session_days: int = field(default_factory=lambda: int(os.getenv("SESSION_DAYS", "30")))
     session_idle_days: int = field(default_factory=lambda: int(os.getenv("SESSION_IDLE_DAYS", "7")))
     admin_session_hours: int = field(default_factory=lambda: int(os.getenv("ADMIN_SESSION_HOURS", "12")))
+    # Task #914 (the owner, 22 Dec 2026, the testing period): an administrator stays signed in until they sign out; no idle or 12-hour limit, so the
+    # authenticator is asked only at sign-in. Members keep SESSION_DAYS / SESSION_IDLE_DAYS. "0" brings back ADMIN_SESSION_HOURS and the 1-hour idle limit.
+    admin_stay_signed_in: bool = field(default_factory=lambda: os.getenv("ADMIN_STAY_SIGNED_IN", "1").strip().lower() not in ("0", "false", "no", "off"))
     # "0" lets administrators in with the password alone (an account that already has an authenticator is still asked for its code). Default: required.
     admin_require_mfa: bool = field(default_factory=lambda: os.getenv("ADMIN_REQUIRE_MFA", "1").strip().lower() not in ("0", "false", "no", "off"))
 
