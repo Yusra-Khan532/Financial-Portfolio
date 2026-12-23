@@ -241,6 +241,10 @@ def card_lines(data: Dict[str, Any], as_of: Any = None) -> List[str]:
     score = _num(prism.get("score") if prism.get("score") is not None else prism.get("final"))
     if score is not None and prism.get("label"):
         out.append(f"- FinLit Prism: {_fmt(score)} of 100 ({prism['label']})")
+    # every line with a figure names its source beside it, as a Learn line does (A12b's #873 analysis, 22 Dec 2026: a source on the
+    # closing line only left each figure above it unsourced to a reader or grader)
+    cite = f" (FinLit's {sym} company page, finlitventures.com/stocks/{sym})"
+    out = out[:1] + [x + cite for x in out[1:]]
     day = _day(as_of)
     out.append(f"Source: FinLit's {sym} company page (finlitventures.com/stocks/{sym})" + (f", as of {day}" if day else "") + ".")
     return out if len(out) > 2 else []
