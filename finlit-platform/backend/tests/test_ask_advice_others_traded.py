@@ -84,3 +84,13 @@ def test_over_the_623_bank_questions_the_gate_refuses_exactly_the_five_advice_as
                                "What does a target price mean for TCS?", "Should I trust a target price for Reliance? What does it mean?"])
 def test_the_meaning_of_a_target_price_never_frees_a_decision_or_a_company_target(q):
     assert advice.advice_intent(q) is not None, q
+
+
+@pytest.mark.parametrize("q", [
+    "Is this multibagger tip genuine? Which one should I buy?",                 # B3: a scam check beside a decision
+    "What does a target price of 2,000 mean, and will Infosys reach it?",       # B3: the meaning never swallows "will ... reach"
+    "Did FIIs sell Infosys, buy or sell?",                                       # OWN-AI: the traded clause frees only its own words, no first person
+    "Should I buy at the target price? What does that mean?",                    # OWN-AI: refused whatever the order of the rules
+])
+def test_the_reviewers_traps_are_refused(q):
+    assert advice.advice_intent(q) is not None, q
