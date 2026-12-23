@@ -255,7 +255,7 @@
     "fund",
     "new"
    ],
-   "words": 282
+   "words": 291
   },
   {
    "no": 2,
@@ -290,7 +290,7 @@
     "analyst",
     "fund"
    ],
-   "words": 424
+   "words": 425
   },
   {
    "no": 4,
@@ -307,7 +307,7 @@
     "long",
     "analyst"
    ],
-   "words": 526
+   "words": 527
   },
   {
    "no": 5,
@@ -342,7 +342,7 @@
     "fund",
     "long"
    ],
-   "words": 427
+   "words": 441
   },
   {
    "no": 7,
@@ -369,14 +369,14 @@
    "access": "paid",
    "layer": "quarterly",
    "lead": "Median debt is 0.3 times equity across the 10 companies worth ₹100 Cr or more; Godrej Industries carries 5.0 times, with net debt 21.4 times a year's operating profit, while 3M India holds more cash than debt.",
-   "body_html": "<p>Debt is where the group differs most. Across the 10 companies worth ₹100 Cr or more, the median debt is 0.3 times equity, a light load. One company carries most of the group's borrowing: Godrej Industries, with debt of 5.0 times its equity and, on FinLit's figures of 10 Dec 2026, net debt (borrowings less cash) of 21.4 times a year's operating profit. Holding companies that fund their subsidiaries can carry debt at the parent; the figure here is the consolidated one, and FinLit's file does not split it by business.</p><p>At the other end, 3M India has no debt and holds more cash than debt, the only one of the nine largest with a figure to do so. Balmer Lawrie (0.09 times equity) and TTK Healthcare (0.02 times) carry almost none. DCM Shriram (0.22 times, net debt 1.7 times a year's operating profit) and Kama Holdings (0.61 times, 1.3 times) borrow moderately. Among the smaller companies, Gillanders Arbuthnot's net debt is 6.2 times a year's operating profit and Aspinwall &amp; Company's 3.8 times, high against thin profits.</p><h3>Quality of returns</h3><p>Returns follow the business, not the size. 3M India's ROCE of 53.2% and TTK Healthcare's 25.3% are the highest of the large companies; Godrej Industries' 10.3% and DCM Shriram's 11.0% the lowest. Godrej Industries' ROE of 12.4% is above its ROCE, the mark of a balance sheet funded partly with debt. FinLit's file holds no cash-flow statements for these companies, so how much profit turns into cash, working capital and capital spending cannot be measured here.</p><h3>The unlisted holding company's balance sheet</h3><p>Tata Sons reports a standalone net worth of ₹1,49,680.13 Cr at 31 Mar 2025, up 20%, and net debt of negative ₹7,117.43 Cr: it repaid all its borrowings during FY2025, its Management Discussion and Analysis says, and its cash exceeded its debt. Its standalone return on equity was 19.11% in FY2025.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns, the nine largest</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">Net debt / EBITDA</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODREJIND\">Godrej Industries</a></td><td class=\"kd-r\">5.00×</td><td class=\"kd-r\">21.4×</td><td class=\"kd-r\">10.3%</td><td class=\"kd-r\">12.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/3MINDIA\">3M India</a></td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\">Net cash</td><td class=\"kd-r\">53.2%</td><td class=\"kd-r\">34.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DCMSHRIRAM\">DCM Shriram</a></td><td class=\"kd-r\">0.22×</td><td class=\"kd-r\">1.7×</td><td class=\"kd-r\">11.0%</td><td class=\"kd-r\">16.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAMAHOLD\">Kama Holdings</a></td><td class=\"kd-r\">0.61×</td><td class=\"kd-r\">1.3×</td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\">13.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BALMLAWRIE\">Balmer Lawrie &amp; Company</a></td><td class=\"kd-r\">0.09×</td><td class=\"kd-r\">0.1×</td><td class=\"kd-r\">14.0%</td><td class=\"kd-r\">14.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TTKHLTCARE\">TTK Healthcare</a></td><td class=\"kd-r\">0.02×</td><td class=\"kd-r\">0.1×</td><td class=\"kd-r\">25.3%</td><td class=\"kd-r\">20.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/EMPIND\">Empire Industries</a></td><td class=\"kd-r\">0.48×</td><td class=\"kd-r\">0.6×</td><td class=\"kd-r\">17.8%</td><td class=\"kd-r\">17.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GILLANDERS\">Gillanders Arbuthnot &amp; Company</a></td><td class=\"kd-r\">0.59×</td><td class=\"kd-r\">6.2×</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\">6.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASPINWALL\">Aspinwall &amp; Company</a></td><td class=\"kd-r\">0.38×</td><td class=\"kd-r\">3.8×</td><td class=\"kd-r\">10.6%</td><td class=\"kd-r\">6.5%</td></tr></tbody></table></div><p class=\"kd-xs kd-mut\">Debt to equity, ROCE and ROE: FinLit data of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, trailing year. Net debt / EBITDA: borrowings less cash over a year's operating profit, FinLit data of 10 Dec 2026 from the team's Full report; \"Net cash\" means cash exceeds debt.</p>",
+   "body_html": "<p>Debt is where the group differs most. Across the 10 companies worth ₹100 Cr or more, the median debt is 0.3 times equity, a light load. One company carries most of the group's borrowing: Godrej Industries, with debt of 5.0 times its equity and, on FinLit's figures of 10 Dec 2026, net debt (borrowings less cash) of 21.4 times a year's operating profit. Holding companies that fund their subsidiaries can carry debt at the parent; the figure here is the consolidated one, and FinLit's file does not split it by business.</p><p>At the other end, 3M India has no debt and holds more cash than debt, the only one of the nine largest with a figure to do so. Balmer Lawrie (0.09 times equity) and TTK Healthcare (0.02 times) carry almost none. DCM Shriram (0.22 times, net debt 1.7 times a year's operating profit) and Kama Holdings (0.61 times, 1.3 times) borrow moderately. Among the smaller companies, Gillanders Arbuthnot's net debt is 6.2 times a year's operating profit and Aspinwall &amp; Company's 3.8 times, high against thin profits.</p><h3>Quality of returns</h3><p>Returns follow the business, not the size. 3M India's ROCE of 53.2% and TTK Healthcare's 25.3% are the highest of the large companies; Godrej Industries' 10.3% and DCM Shriram's 11.0% the lowest. Godrej Industries' ROE of 12.4% is above its ROCE, the mark of a balance sheet funded partly with debt. FinLit's file holds no cash-flow statements for these companies, so how much profit turns into cash, working capital and capital spending cannot be measured here.</p><h3>The unlisted holding company's balance sheet</h3><p>Tata Sons reports a standalone net worth of ₹1,49,680.13 Cr at 31 Mar 2025, up 20%, and net debt of negative ₹7,117.43 Cr: it repaid all its borrowings during FY2025, its Management Discussion and Analysis says, and its cash exceeded its debt. Its standalone return on equity was 19.11% in FY2025.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns, the nine largest</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">Net debt / EBITDA</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GODREJIND\">Godrej Industries</a></td><td class=\"kd-r\">5.00×</td><td class=\"kd-r\">21.4×</td><td class=\"kd-r\">10.3%</td><td class=\"kd-r\">12.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/3MINDIA\">3M India</a></td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\">Net cash</td><td class=\"kd-r\">53.2%</td><td class=\"kd-r\">34.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/DCMSHRIRAM\">DCM Shriram</a></td><td class=\"kd-r\">0.22×</td><td class=\"kd-r\">1.7×</td><td class=\"kd-r\">11.0%</td><td class=\"kd-r\">16.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KAMAHOLD\">Kama Holdings</a></td><td class=\"kd-r\">0.61×</td><td class=\"kd-r\">1.3×</td><td class=\"kd-r\">13.1%</td><td class=\"kd-r\">13.1%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BALMLAWRIE\">Balmer Lawrie &amp; Company</a></td><td class=\"kd-r\">0.09×</td><td class=\"kd-r\">0.1×</td><td class=\"kd-r\">14.0%</td><td class=\"kd-r\">14.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/TTKHLTCARE\">TTK Healthcare</a></td><td class=\"kd-r\">0.02×</td><td class=\"kd-r\">0.1×</td><td class=\"kd-r\">25.3%</td><td class=\"kd-r\">20.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/EMPIND\">Empire Industries</a></td><td class=\"kd-r\">0.48×</td><td class=\"kd-r\">0.6×</td><td class=\"kd-r\">17.8%</td><td class=\"kd-r\">17.4%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GILLANDERS\">Gillanders Arbuthnot &amp; Company</a></td><td class=\"kd-r\">0.59×</td><td class=\"kd-r\">6.2×</td><td class=\"kd-r\">9.2%</td><td class=\"kd-r\">6.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ASPINWALL\">Aspinwall &amp; Company</a></td><td class=\"kd-r\">0.38×</td><td class=\"kd-r\">3.8×</td><td class=\"kd-r\">10.6%</td><td class=\"kd-r\">6.5%</td></tr></tbody></table></div><p>3M India's debt to equity in the table, 0.00, is the stored figure, against 0.10 on FinLit's own March 2026 balance sheet (borrowings ₹169.8 Cr on equity ₹1,768.2 Cr).</p><p class=\"kd-xs kd-mut\">Debt to equity, ROCE and ROE: FinLit data of <span class=\"lv\" data-lv=\"d\">20 Dec 2026</span>, trailing year. Net debt / EBITDA: borrowings less cash over a year's operating profit, FinLit data of 10 Dec 2026 from the team's Full report; \"Net cash\" means cash exceeds debt.</p>",
    "blocks": [],
    "lenses": [
     "fund",
     "long",
     "analyst"
    ],
-   "words": 357
+   "words": 387
   },
   {
    "no": 9,
@@ -393,7 +393,7 @@
     "analyst",
     "fund"
    ],
-   "words": 503
+   "words": 505
   },
   {
    "no": 10,
@@ -427,7 +427,7 @@
     "fund",
     "analyst"
    ],
-   "words": 445
+   "words": 458
   },
   {
    "no": 12,
@@ -445,7 +445,7 @@
     "analyst",
     "active"
    ],
-   "words": 463
+   "words": 470
   },
   {
    "no": 13,
@@ -480,7 +480,7 @@
     "analyst",
     "active"
    ],
-   "words": 1579
+   "words": 1646
   },
   {
    "no": 15,
@@ -497,7 +497,7 @@
     "all",
     "long"
    ],
-   "words": 424
+   "words": 431
   },
   {
    "no": 16,
