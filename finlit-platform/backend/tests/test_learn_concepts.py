@@ -56,7 +56,8 @@ ASKED = {
             "CTY-CN-02": "How deep is China's property crisis, and how exposed are banks and local governments?"},
     "B57": {"CTY-TW-01": "How much of Taiwan's stock market is TSMC?",
             "CTY-TW-02": "How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?",
-            "CTY-TW-05": "What is Taiwan's central bank doing on rates and the Taiwan dollar?"},
+            "CTY-TW-05": "What is Taiwan's central bank doing on rates and the Taiwan dollar?",
+            "MAC-24": "How would a conflict over Taiwan affect chip supply and markets?"},
 }
 KEYS = {"doc_id", "path", "title", "level", "view", "eb", "sub", "meta", "bc", "type", "as_of", "reviewed", "glossary", "questions", "ai_answers",
         "sections"}
