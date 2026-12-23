@@ -1,0 +1,27 @@
+{
+  "_rule": "Task #884. An HS chapter (the first two digits of an ITC (HS) code) mapped to FinLit's Learn industry or sub-industry doc ids (finlit/learn/tree.py) only when the whole chapter is that industry's goods. A chapter not listed here stays unmapped: its notices keep their chapter and codes, with no industry, never a guess. Chapters left out on purpose: 09 (coffee and tea, but also spices), 15 (fats and oils, edible and not), 27 (coal, coke and oil together), 28 and 29 (inorganic and organic chemicals, but also pharmaceutical ingredients), 38 (miscellaneous chemical products), 53 (vegetable fibres, jute among them, which the NSE tree puts under forest materials), 70 (glass, consumer and industrial), 84 and 85 (machinery and electrical goods, many industries). tests/test_tradepolicy_884.py checks every doc id below exists in the Learn tree.",
+  "chapters": {
+    "10": {"title": "Cereals", "industries": ["A-I-fast-moving-consumer-goods--agricultural-food-other-products"]},
+    "11": {"title": "Products of the milling industry; malt; starches; inulin; wheat gluten", "industries": ["A-I-fast-moving-consumer-goods--agricultural-food-other-products"]},
+    "17": {"title": "Sugars and sugar confectionery", "industries": ["A-B-fast-moving-consumer-goods--agricultural-food-other-products--sugar"]},
+    "22": {"title": "Beverages, spirits and vinegar", "industries": ["A-I-fast-moving-consumer-goods--beverages"]},
+    "24": {"title": "Tobacco and manufactured tobacco substitutes", "industries": ["A-I-fast-moving-consumer-goods--cigarettes-tobacco-products"]},
+    "30": {"title": "Pharmaceutical products", "industries": ["A-B-healthcare--pharmaceuticals-biotechnology--pharmaceuticals"]},
+    "31": {"title": "Fertilisers", "industries": ["A-B-chemicals--fertilizers-agrochemicals--fertilizers"]},
+    "48": {"title": "Paper and paperboard; articles of paper pulp, of paper or of paperboard", "industries": ["A-B-forest-materials--paper-forest-jute-products--paper-paper-products"]},
+    "50": {"title": "Silk", "industries": ["A-I-textiles--textiles-apparels"]},
+    "51": {"title": "Wool, fine or coarse animal hair; horsehair yarn and woven fabric", "industries": ["A-I-textiles--textiles-apparels"]},
+    "52": {"title": "Cotton", "industries": ["A-I-textiles--textiles-apparels"]},
+    "54": {"title": "Man-made filaments", "industries": ["A-I-textiles--textiles-apparels"]},
+    "55": {"title": "Man-made staple fibres", "industries": ["A-I-textiles--textiles-apparels"]},
+    "60": {"title": "Knitted or crocheted fabrics", "industries": ["A-I-textiles--textiles-apparels"]},
+    "61": {"title": "Articles of apparel and clothing accessories, knitted or crocheted", "industries": ["A-B-textiles--textiles-apparels--garments-apparels"]},
+    "62": {"title": "Articles of apparel and clothing accessories, not knitted or crocheted", "industries": ["A-B-textiles--textiles-apparels--garments-apparels"]},
+    "71": {"title": "Natural or cultured pearls, precious or semi-precious stones, precious metals, and articles thereof; imitation jewellery; coin", "industries": ["A-B-consumer-durables--consumer-durables--gems-jewellery-and-watches"]},
+    "72": {"title": "Iron and steel", "industries": ["A-B-metals-mining--ferrous-metals--iron-steel"]},
+    "73": {"title": "Articles of iron or steel", "industries": ["A-B-capital-goods--industrial-products--iron-steel-products"]},
+    "74": {"title": "Copper and articles thereof", "industries": ["A-B-metals-mining--non-ferrous-metals--copper"]},
+    "76": {"title": "Aluminium and articles thereof", "industries": ["A-B-metals-mining--non-ferrous-metals--aluminium"]},
+    "87": {"title": "Vehicles other than railway or tramway rolling stock, and parts and accessories thereof", "industries": ["A-I-automobile-and-auto-components--automobiles"]}
+  }
+}
