@@ -303,13 +303,38 @@ def anchors_of(question: str) -> set:
     return {a.lower() for a in found | plural} - _COMMON - {"how", "why", "who", "can", "the", "and", "are", "for"}
 
 
+# OWN-AI (run 6 of the answer check, 23 Dec 2026): a Learn "questions people ask" piece is stored as its section's intro ("Short answers to what
+# investors ask most about foreign and domestic flows.") then the answer, which often opens on a pronoun ("They bought a net ₹1,35,911.86 Cr in
+# November 2026"). Pasted as it was, its first sentence was the intro, so the line read as about nothing: the on-topic guard and the grader
+# (both read a line by its first sentence) scored MKT-17's exact answer 0 and the member got "not held". The intro is dropped and the piece's
+# question leads, as the signed-in answer writes it (research.learn_lines), when the answer cannot stand without it: one that opens on a pronoun
+# or on a word or three ("They bought ...", "Not directly.", "Mostly from prices."): "**Did foreign investors buy or sell in November 2026?** They
+# bought ...". An answer that names its own subject keeps its own lead, so a question that only shares words with the member's ("What is WPI
+# inflation now?" against "What do inflation expectation surveys show?") lends it no topic it does not have.
+_FAQ_INTRO = re.compile(r"^\s*(?:\d+\s+)?short answers\b[^.]*\.\s*", re.I)
+_NEEDS_QUESTION = re.compile(r"^(?:(?:it|its|they|their|them|these|those|this|that|he|she|both|neither|none|yes|no)\b|(?:\S+\s+){0,2}\S+[.!:](?:\s|$))",
+                             re.I)
+
+
+def piece_text(p: Dict[str, Any]) -> str:
+    """A Learn piece's text as a line opens: the section's intro left out, and an answer that needs its question led by it. Pure: tested."""
+    text = " ".join(str(p.get("text") or "").split())
+    bare = _FAQ_INTRO.sub("", text)
+    heading = " ".join(str(p.get("heading") or "").split())
+    if bare and heading.endswith("?") and heading != str(p.get("section") or "").strip() and _NEEDS_QUESTION.match(bare):
+        return f"**{heading}** {bare}"
+    return bare
+
+
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
     """FinLit Learn pieces (doc, heading, as_of, text, cite, link) as plain lines with their cite, the most on-topic first. Pure: tested."""
     out: List[str] = []
     for p in on_topic(pieces, question)[:PIECES]:
         if not isinstance(p, dict) or not str(p.get("text") or "").strip():
             continue
-        words = str(p["text"]).split()
+        words = piece_text(p).split()
+        if not words:
+            continue
         text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "")
         cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
         link = str(p.get("link") or "")
@@ -321,10 +346,10 @@ def piece_lines_all(pieces: Sequence[Dict[str, Any]]) -> List[str]:
     """Pieces as Learn lines in their own order, every one (the caller has capped them). Pure: tested."""
     out: List[str] = []
     for p in pieces:
-        if isinstance(p, dict) and str(p.get("text") or "").strip():
+        if isinstance(p, dict) and piece_text(p):
             link = str(p.get("link") or "")
             cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading")) if x)
-            out.append(f"- {' '.join(str(p['text']).split())} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")
+            out.append(f"- {piece_text(p)} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")
     return out
 
 
