@@ -1,0 +1,63 @@
+{
+ "doc_id": "A-B-media-entertainment-publication--media--advertising-media-agencies",
+ "checked_on": "2026-12-22",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "cbc_websites_panel",
+   "label": "Websites on the Central Bureau of Communication's empanelled panel for government digital advertising, expanded from 200; Ministry of Information and Broadcasting, Annual Report 2025-26 (read 22 Dec 2026 03:47 IST)",
+   "period": "FY 2025-26 (Annual Report 2025-26)",
+   "value": 300,
+   "unit": "websites",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 39,
+   "quote": "expanding the empanelled panel of websites from 200 to 300"
+  },
+  {
+   "measure": "cbc_print_ads",
+   "label": "Pan-India print display advertisements released by the CBC during the year (it also coordinated 20 print advertisements in over 500 newspapers to mark 11 years of the Government); Ministry of Information and Broadcasting, Annual Report 2025-26 (read 22 Dec 2026 03:47 IST)",
+   "period": "FY 2025-26 (Annual Report 2025-26)",
+   "value": 100,
+   "unit": "advertisements",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 39,
+   "quote": "CBC released around 100 pan-India print display advertisements"
+  },
+  {
+   "measure": "cbc_print_campaign",
+   "label": "Print advertisements the CBC coordinated in over 500 newspapers to mark 11 years of the Government; Ministry of Information and Broadcasting, Annual Report 2025-26 (read 22 Dec 2026 03:47 IST)",
+   "period": "FY 2025-26 (Annual Report 2025-26)",
+   "value": 20,
+   "unit": "advertisements",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 39,
+   "quote": "coordinated 20 print advertisements in over 500 newspapers"
+  },
+  {
+   "measure": "empanelled_publications",
+   "label": "Publications empanelled with the CBC for government advertisements (big 340, medium 401, small 6,691); print advertisements are released 50:35:15 among big, medium and small (Print Media Advertisement Policy, 2020); Ministry of Information and Broadcasting, Annual Report 2025-26 (read 22 Dec 2026 03:47 IST)",
+   "period": "at present (Annual Report 2025-26)",
+   "value": 7432,
+   "unit": "publications",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 40,
+   "quote": "No. of Publication 340 401 6691 7432"
+  },
+  {
+   "measure": "scheme_outlay_information",
+   "label": "Central sector scheme outlay (gross budgetary support) for the Ministry's information sector, whose scheme is Development Communication & Information Dissemination (DCID); Ministry of Information and Broadcasting, Annual Report 2025-26 (read 22 Dec 2026 03:47 IST)",
+   "period": "FY 2025-26",
+   "value": 196.11,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://mib.gov.in/sites/default/files/2026-10/annual-report-english.pdf",
+   "page": 149,
+   "quote": "1. Information 196.11"
+  }
+ ]
+}

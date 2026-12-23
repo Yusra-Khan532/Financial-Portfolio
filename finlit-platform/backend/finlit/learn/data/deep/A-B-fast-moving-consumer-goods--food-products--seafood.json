@@ -1,0 +1,555 @@
+{
+ "doc_id": "A-B-fast-moving-consumer-goods--food-products--seafood",
+ "path": "/learn/sectors/fast-moving-consumer-goods/food-products/seafood",
+ "title": "Seafood",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed shrimp and seafood exporters earn, what MPEDA's FY26 export figures show by product and market, the US tariff as the companies state it, and each company's Jul–Sep 2026 results, debt and valuation, from FinLit data, MPEDA and the companies' sites.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-fast-moving-consumer-goods--food-products--seafood.json",
+ "type": "full",
+ "questions": [
+  "How big are India's seafood exports, and who buys them?",
+  "What happened to US tariffs on Indian shrimp?",
+  "Why did Apex Frozen Foods' profit fall in Jul–Sep 2026?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed seafood companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,721</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); India exported ₹73,890.46 Cr of seafood in FY26, an all-time high, 66.52% of its dollar earnings from frozen shrimp.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,721</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a> alone holds <span class=\"lv\" data-lv=\"c:APEX:share_of_value_pct:1\">42.3</span>% of that value.</span></li><li><b>Exports.</b> <span>India exported 19,72,018 tonnes of seafood worth ₹73,890.46 Cr ($8.46 billion) in FY26, an all-time high by volume and value, against ₹62,408.45 Cr in FY25, MPEDA reported on 1 Jun 2026.</span></li><li><b>Shrimp.</b> <span>Frozen shrimp earned ₹49,037.93 Cr in FY26: 40.19% of the quantity exported and 66.52% of the dollar earnings; its rupee value rose 13.16%.</span></li><li><b>The US.</b> <span>Exports to the US fell 10.82% in rupee value to ₹20,263.27 Cr in FY26, and frozen shrimp was 93.55% of what the US bought; Apex Frozen Foods said on 12 Nov 2026 that the US tariff on Indian shrimp had come down to 10% from about 50%.</span></li><li><b>Results.</b> <span>The four companies with stored results earned revenue of ₹827 Cr in Jul–Sep 2026, up 31.4% on a year earlier, but their combined net profit attributable to shareholders was a loss of ₹0.2 Cr, against a profit of ₹15.9 Cr.</span></li><li><b>Valuation.</b> <span>The median P/E across the 3 companies with four quarters of results and a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">27.6</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies worth ₹100 Cr or more with a one-year price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−12.9</span>%.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 233
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed companies farm, process and export shrimp and fish, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,721</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a> holds <span class=\"lv\" data-lv=\"c:APEX:share_of_value_pct:1\">42.3</span>% of that value.",
+   "body_html": "<p>Seafood companies farm, process and export fish and shrimp. FinLit's Quick view of 11 Dec 2026 describes them as companies that farm, process and export fish and shrimp, mainly frozen shrimp to the US, Europe and Asia. Shrimp is grown in coastal ponds, and it is India's largest seafood export. The companies buy farmed shrimp from ponds, peel, grade, freeze and pack it, and sell it to buyers abroad; some also run hatcheries, feed mills and farms of their own.</p><p><b>Value chain.</b> The chain runs from hatchery to feed, pond, processing plant and export buyer. Sharat Industries says on its own site that it operates an end-to-end shrimp supply chain across feed, hatchery, farming, processing and exports, with hatchery and farming now outsourced. Waterbase describes integrated divisions for shrimp feeds, shrimp hatcheries, shrimp farms, aqua diagnostic centres, processing and exports, and frozen seafood for Indian consumers. Kings Infra Ventures says it is fully integrated in the seafood value chain, from aquaculture and seafood processing to international trade and domestic retail. Apex Frozen Foods calls itself an integrated producer and exporter of shelf-stable aquaculture products, with shrimp farms around its Kakinada processing plant in Andhra Pradesh. FinLit's Quick view notes that prices depend on global shrimp supply, US and EU tariffs and farm-gate prices in Andhra Pradesh.</p><p><b>Where it sits.</b> This report is one part of FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/fast-moving-consumer-goods/food-products?view=full\">Food Products industry deep report</a>, which covers every kind of food maker and the industry-wide picture. Shrimp feed makers such as Avanti Feeds are classed under animal feed, FinLit's Quick view notes, and are in the <a class=\"kd-lk2\" href=\"/learn/sectors/fast-moving-consumer-goods/food-products/animal-feed\">Animal Feed report</a>; the <a class=\"kd-lk2\" href=\"/learn/sectors/fast-moving-consumer-goods/food-products/meat-products-including-poultry\">Meat Products report</a>, the <a class=\"kd-lk2\" href=\"/learn/sectors/fast-moving-consumer-goods/food-products/packaged-foods\">Packaged Foods report</a> and the <a class=\"kd-lk2\" href=\"/learn/sectors/fast-moving-consumer-goods/food-products/dairy-products\">Dairy Products report</a> cover their own groups. This report does not repeat them. It goes deeper on the exporters: MPEDA's official export figures by product and market, the US duties as the companies state them, and each listed company's results and balance sheet.</p><p><b>Size and concentration.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed companies in the sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,721</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. It is small and concentrated: the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">86.2</span>% of the value. <a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a> is worth ₹<span class=\"lv\" data-lv=\"c:APEX:market_cap:0g\">1,150</span> Cr (<span class=\"lv\" data-lv=\"c:APEX:share_of_value_pct:1\">42.3</span>%) and <a class=\"kd-lk2\" href=\"/stocks/SHINDL\">Sharat Industries</a> ₹<span class=\"lv\" data-lv=\"c:SHINDL:market_cap:0\">617</span> Cr (<span class=\"lv\" data-lv=\"c:SHINDL:share_of_value_pct:1\">22.7</span>%); the next five are worth between ₹132 Cr and ₹239 Cr each, and the last three less than ₹100 Cr (prices of 21 Dec 2026). Seven of the ten are worth ₹100 Cr or more in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.</p><p><b>Product split.</b> The industry's own split by product comes from MPEDA's export tables. In FY26 frozen shrimp earned ₹49,037.93 Cr of the ₹73,890.46 Cr exported, frozen fish ₹5,658.37 Cr, dried items ₹5,079.09 Cr, frozen squid ₹4,493.80 Cr, frozen cuttlefish ₹2,916.04 Cr, chilled items ₹622.31 Cr, live items ₹545.62 Cr and other items ₹5,537.31 Cr. Frozen shrimp was 40.19% of the quantity and 66.52% of the dollar earnings. The listed companies say they work mostly in shrimp: L. vannamei, the white-leg shrimp, and black tiger shrimp, Apex Frozen Foods lists on its site.</p><p><b>Listed and unlisted.</b> India exported 19,72,018 tonnes of seafood in FY26, and the ten listed companies are a small part of it: Apex Frozen Foods' FY26 revenue was ₹931 Cr and Coastal Corporation's ₹971 Cr, against ₹73,890.46 Cr of national exports. Their revenue includes domestic sales and is not the same measure as exports, so FinLit gives no listed share of the market. Most exporters are not listed, and no company's own site or official page read for this report gives an unlisted exporter's figures, so none is profiled. Sums, shares of value and medians in this report cover the listed companies only.</p><p><b>The operating environment.</b> FY26 was a record year for exports, but the US, the largest market by value, bought less: India's exports there fell 10.82% in rupee value and 19.51% in volume. China became the largest market by quantity, with 4,90,369 tonnes. In Jul–Sep 2026 Apex Frozen Foods grew revenue 14.8% but its profit fell 82% after a one-off charge; Coastal Corporation's revenue rose 67.9% and it made a loss of ₹2 Cr. Consumer prices were 6.09% higher in October 2026 than a year earlier, and India's goods exports reached a record $49.47 billion that month, FinLit's Quick view notes.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">10</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>FinLit's classification table (NSE Indices)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,721</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Apex Frozen Foods <span class=\"lv\" data-lv=\"c:APEX:share_of_value_pct:1\">42.3</span>%</td></tr><tr><td>India's seafood exports</td><td>₹73,890.46 Cr; 19,72,018 tonnes</td><td>FY26</td><td>All-time high by volume and value (MPEDA)</td></tr><tr><td>Frozen shrimp exports</td><td>₹49,037.93 Cr</td><td>FY26</td><td>66.52% of dollar earnings</td></tr><tr><td>Exports to the US</td><td>₹20,263.27 Cr (−10.82%)</td><td>FY26</td><td>The largest market by value</td></tr><tr><td>Revenue, 4 companies with stored results</td><td>₹827 Cr (+31.4%)</td><td>Jul–Sep 2026</td><td>On Jul–Sep 2025</td></tr><tr><td>Net profit attributable to shareholders, the same 4</td><td>₹−0.2 Cr</td><td>Jul–Sep 2026</td><td>Against ₹15.9 Cr a year earlier</td></tr><tr><td>US tariff on Indian shrimp</td><td>10%, from about 50%</td><td>Apex, 12 Nov 2026</td><td>The company's statement</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 715
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's seafood exports reached ₹73,890.46 Cr in FY26; the US bought ₹20,263.27 Cr (−10.82%), China ₹14,091.69 Cr and the European Union ₹13,935.29 Cr, MPEDA's figures show.",
+   "body_html": "<p>Demand for Indian seafood comes mostly from abroad. MPEDA, the Marine Products Export Development Authority under the Ministry of Commerce and Industry, publishes the official export figures by product, market and port. Its press release of 1 Jun 2026 says India exported 19,72,018 tonnes of seafood worth ₹73,890.46 Cr ($8.46 billion) in FY26, an all-time high by volume and value despite global odds. A year earlier exports were 16,98,170 tonnes worth ₹62,408.45 Cr; in FY24, ₹60,523.89 Cr.</p><p><b>The markets.</b> The US and China remained the main buyers, MPEDA says. The US was the largest market by value, with ₹20,263.27 Cr ($2,328.74 million) and 2,79,193 tonnes, but its purchases fell 10.82% in rupee value, 14.22% in dollar value and 19.51% in volume. China was the largest by quantity, with 4,90,369 tonnes worth $1,611.32 million. The European Union was third in dollar terms with 2,97,518 tonnes worth $1,592.09 million, and its rupee value rose from ₹9,429.56 Cr in FY25 to ₹13,935.29 Cr. South-East Asia, Japan and the Middle East followed. The table below sets out every market in MPEDA's table, adding up to the total.</p><p><b>What the US buys.</b> Frozen shrimp had a 93.55% share of the US's seafood purchases from India by dollar value in FY26. The US imported 2,56,128 tonnes of Indian frozen shrimp, China 1,69,505 tonnes, the European Union 1,35,599 tonnes, South-East Asia 83,810 tonnes, Japan 40,776 tonnes, the Middle East 30,478 tonnes and all other countries 76,351 tonnes, MPEDA reports. So the US is the market that matters most for shrimp processors, and the one whose duties they talk about most.</p><p><b>Products.</b> Frozen shrimp exports were 7,92,647 tonnes worth ₹49,037.93 Cr in FY26, up from 7,41,529 tonnes and ₹43,334.25 Cr in FY25; their rupee value rose 13.16% and their dollar value 8.64%. Exports of both L. vannamei and black tiger shrimp rose in volume and value, MPEDA says. Frozen fish was the second largest item at ₹5,658.37 Cr, dried items third at ₹5,079.09 Cr, up 78.05% in rupee value, and frozen squid fourth at ₹4,493.80 Cr on 1,02,060 tonnes. Frozen cuttlefish grew 13.32% in quantity and 16.25% in dollar value to 67,157 tonnes, and live items grew 11.46% in dollar value.</p><p><b>Ten years of exports.</b> MPEDA's tables go back to FY17, when exports were ₹37,870.9 Cr on 11,34,948 tonnes. They rose to ₹46,662.85 Cr in FY20, dipped to ₹43,720.98 Cr in FY21, jumped to ₹57,586.48 Cr in FY22 and ₹63,969.14 Cr in FY23, slipped to ₹60,523.89 Cr in FY24 and ₹62,408.45 Cr in FY25, then reached ₹73,890.46 Cr in FY26. Exports to the US peaked at ₹24,603.34 Cr in FY22 in the table and were ₹20,263.27 Cr in FY26.</p><p><b>Ports.</b> The top three ports for seafood cargo were Vizag, JNPT and Kochi, MPEDA says; Vizag handled ₹20,217.95 Cr of exports in FY26, J N P ₹8,717.85 Cr and Kochi ₹7,285.4 Cr. Vizag is the port for Andhra Pradesh, where FinLit's Quick view places the farm-gate prices that set the processors' costs.</p><p><b>Demand at the listed companies.</b> Apex Frozen Foods' revenue rose 14.8% to ₹274 Cr in Jul–Sep 2026 and 7% to ₹530 Cr in Apr–Sep 2026, and the company expects its US business to recover after tariffs fell to 10%, it said in its results call of November 2026. Coastal Corporation's revenue rose 67.9% to ₹268 Cr and Sharat Industries' 27.4% to ₹191 Cr. FinLit holds no company's split of sales by market. Domestic demand is not measured in FinLit's sources; Waterbase and Kings Infra Ventures say on their sites that they also sell frozen seafood or retail marine products in India.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Seafood exports by market, FY26 and FY25 (₹ Cr, MPEDA)</caption><thead><tr><th>Market</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">FY25</th><th>Note</th></tr></thead><tbody><tr><td>USA</td><td class=\"kd-r\">20,263.27</td><td class=\"kd-r\">22,722.69</td><td>2,79,193 t; frozen shrimp 93.55% of $ value</td></tr><tr><td>China</td><td class=\"kd-r\">14,091.69</td><td class=\"kd-r\">10,667.82</td><td>Largest by quantity: 4,90,369 t</td></tr><tr><td>European Union</td><td class=\"kd-r\">13,935.29</td><td class=\"kd-r\">9,429.56</td><td>2,97,518 t; third largest in $ terms</td></tr><tr><td>South East Asia</td><td class=\"kd-r\">11,819.13</td><td class=\"kd-r\">8,172.21</td><td>4,51,756 t</td></tr><tr><td>Japan</td><td class=\"kd-r\">3,963.36</td><td class=\"kd-r\">3,452.92</td><td>1,05,228 t</td></tr><tr><td>Middle East</td><td class=\"kd-r\">2,466.34</td><td class=\"kd-r\">2,328.50</td><td>76,743 t</td></tr><tr><td>Other markets</td><td class=\"kd-r\">7,351.39</td><td class=\"kd-r\">5,634.75</td><td>All other countries</td></tr><tr><td><b>Total</b></td><td class=\"kd-r\">73,890.46</td><td class=\"kd-r\">62,408.45</td><td>19,72,018 t in FY26</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 594
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Apex Frozen Foods turned ₹274 Cr of Jul–Sep 2026 revenue into ₹13.3 Cr of operating profit (4.9%) and ₹2.1 Cr of net profit, after an exceptional charge of ₹9.4 Cr.",
+   "body_html": "<p>A seafood exporter earns the gap between what it pays for raw shrimp or fish and what buyers abroad pay for the processed product, after processing, freight and duties. FinLit's Quick view of 11 Dec 2026 sets out four parts. Farm-gate prices are what processors pay farmers. Export prices are set by global supply from Ecuador, Vietnam and India. Tariffs, the US and EU duties, change how competitive Indian shrimp is. And value-added packs, such as ready-to-eat shrimp, earn more than plain frozen shrimp.</p><p><b>Integration.</b> Several of the companies try to hold more of the chain. Apex Frozen Foods farms shrimp in the areas around its Kakinada processing plant and runs a hatchery, its site states, and says its integrated operations give it economies of scale. Sharat Industries describes four divisions, hatchery, farm, feed mill and processing plant; Waterbase sells shrimp feed and seed beside processing; Kings Infra Ventures runs shrimp farms in Tuticorin, Tamil Nadu. Owning the farm or the feed mill changes which costs a company carries, so the companies' margins are not strictly comparable.</p><p><b>A worked example: Apex Frozen Foods, Jul–Sep 2026.</b> Its revenue from operations, its sales, was ₹274 Cr, 14.8% more than the ₹238 Cr of Jul–Sep 2025 and 6.7% more than the ₹257 Cr of Apr–Jun 2026. Other income added ₹4 Cr, for total income of ₹278 Cr. After the cost of shrimp, processing, staff and freight it kept operating profit of ₹13.3 Cr, an operating margin of 4.9%, against 11.8% in Apr–Jun 2026 and 4.8% a year earlier. Operating profit, as FinLit defines it for every company, is revenue less operating costs, before interest, depreciation, other income and tax. Net profit attributable to shareholders was ₹2.1 Cr, against ₹11.9 Cr a year earlier, after an exceptional item of ₹9.4 Cr, the company reported on 12 Nov 2026. An exceptional item is a one-off gain or charge that the company reports separately from its regular business.</p><p><b>What swings the profit.</b> The margin is thin, so small moves in prices or costs swing the profit. Apex's yearly operating margin was 8.7% in FY22, fell to 3.1% in FY25 and recovered to 6.0% in FY26; its net profit went from ₹41 Cr to ₹4 Cr and back to ₹39 Cr while revenue moved between ₹804 Cr and ₹1,070 Cr. Apex said its margins depend on farm-gate prices and freight, in its results call of November 2026. FinLit's Quick view lists farm-gate prices as having risen in Aug–Sep 2026; it gives no price figure.</p><p><b>The other companies' quarter.</b> Coastal Corporation's revenue was ₹268 Cr in Jul–Sep 2026 and it lost ₹1.6 Cr; Sharat Industries earned ₹7.7 Cr on ₹191 Cr; Waterbase lost ₹8.4 Cr on ₹95 Cr. Their operating margins in FinLit's data were 3.9%, 6.5% and −7.9%. Sharat Industries had the widest margin of the four in the quarter and Waterbase the only negative one. FinLit's results data does not say why, and the companies' businesses differ, Waterbase's including feed, so each is read against its own history.</p><p><b>Unit economics.</b> Realisation per kilo, the Quick view's second check after volumes, is not in FinLit's results data for any company. MPEDA's national figures give the two parts: frozen shrimp exports earned ₹49,037.93 Cr on 7,92,647 tonnes in FY26. FinLit does not divide one by the other into a per-kilo figure, because MPEDA does not publish it as one and the products in the total differ.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Apex Frozen Foods, Jul–Sep 2026: from revenue to net profit</caption><thead><tr><th>Line</th><th class=\"kd-r\">₹ Cr</th><th>What it is</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">274</td><td>Sales of processed shrimp</td></tr><tr><td>Other income</td><td class=\"kd-r\">4</td><td>Income outside the main business</td></tr><tr><td>Total income</td><td class=\"kd-r\">278</td><td>Revenue plus other income</td></tr><tr><td>Operating profit</td><td class=\"kd-r\">13.3</td><td>Revenue less operating costs, before interest, depreciation, other income and tax</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">4.9%</td><td>Operating profit over revenue (4.8% a year earlier, 11.8% in Apr–Jun 2026)</td></tr><tr><td>Exceptional item</td><td class=\"kd-r\">9.4</td><td>A one-off charge, the company's own figure</td></tr><tr><td>Net profit</td><td class=\"kd-r\">2.1</td><td>Attributable to shareholders (₹11.9 Cr a year earlier)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 568
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The four companies with stored results earned ₹827 Cr of revenue in Jul–Sep 2026, up 31.4% on a year earlier and 10.0% on the quarter before, but a combined loss of ₹0.2 Cr against ₹15.9 Cr of profit.",
+   "body_html": "<p>Four of the ten listed companies have five quarters of results in FinLit's stored data: Apex Frozen Foods, Sharat Industries, Coastal Corporation and Waterbase. Kings Infra Ventures, Zeal Aqua, NCC Bluewater Products and Uniroyal Marine Exports were not stored when this report's fact file was built, and Green Asia Impex and Essex Marine have only yearly figures in FinLit's data, so none of those six is in any sum below.</p><p><b>The sums.</b> Together the four reported revenue of ₹827 Cr in Jul–Sep 2026, up 31.4% on Jul–Sep 2025 and 10.0% on Apr–Jun 2026. Their combined net profit attributable to shareholders was a loss of ₹0.2 Cr, against a profit of ₹15.9 Cr a year earlier and ₹40.8 Cr in Apr–Jun 2026: a fall of 101.3% on the year and 100.5% on the quarter. Their combined operating margin was 3.5%, against 4.7% a year earlier and 9.0% in Apr–Jun 2026. Sales grew while profit vanished.</p><p><b>Who grew and who fell.</b> Revenue rose at all four on a year earlier: by 67.9% at Coastal Corporation, 27.4% at Sharat Industries, 15.8% at Waterbase and 14.8% at Apex Frozen Foods. Net profit grew at one, Sharat Industries (+33.6%, to ₹7.7 Cr), and fell at two: Apex Frozen Foods (−82.1%, to ₹2.1 Cr, after its exceptional charge) and Coastal Corporation, which moved from a profit of ₹3.7 Cr to a loss of ₹1.6 Cr. Waterbase was in a loss in both quarters, ₹8.4 Cr against ₹5.4 Cr. Two of the four, Coastal Corporation and Waterbase, were in a loss in Jul–Sep 2026.</p><p><b>Quarter by quarter.</b> The combined revenue went from ₹629 Cr in Jul–Sep 2025 to ₹811 Cr in Oct–Dec 2025, ₹689 Cr in Jan–Mar 2026, ₹752 Cr in Apr–Jun 2026 and ₹827 Cr. The combined profit went from ₹15.9 Cr to ₹19.3 Cr, ₹14.5 Cr, ₹40.8 Cr and a loss of ₹0.2 Cr. Apr–Jun 2026 was the strongest quarter for profit and margin: Apex Frozen Foods earned ₹21.7 Cr at an operating margin of 11.8%, and Coastal Corporation ₹11.6 Cr. Jan–Mar 2026 was the weakest for revenue at Apex (₹168 Cr) and Sharat (₹117 Cr). Five quarters are too few to show a seasonal pattern, and FinLit's data does not separate a season from the other moves.</p><p><b>What the companies said.</b> Apex Frozen Foods reported on 12 Nov 2026 revenue of ₹274 Cr (+14.8%) and profit of ₹2.1 Cr against ₹11.9 Cr, after an exceptional item of ₹9.4 Cr. It said the US tariff on Indian shrimp had come down to 10% from about 50%, restoring parity with other supplying countries, and it expects its US business to recover; it gave no numeric guidance, and said its margins depend on farm-gate prices and freight. FinLit's Quick view asks whether lower US tariffs will help exporters, and names export volumes and margins in Oct–Dec 2026 as what would answer it. FinLit holds no dated statements from the other listed companies for this report.</p><p><b>Six companies outside the sums.</b> Green Asia Impex's yearly revenue was ₹340 Cr in FY25 and Essex Marine's ₹61 Cr in FY26, from FinLit's yearly data; neither has quarterly results in it. Kings Infra Ventures and Zeal Aqua, both worth more than ₹100 Cr, will join the sums when FinLit's refill of stored statements brings their results in.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 results, the four companies with stored results</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">On a year</th><th class=\"kd-r\">On the quarter</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Net profit, Jul–Sep 2025</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a></td><td class=\"kd-r\">₹274 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+14.8%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+6.7%</span></td><td class=\"kd-r\">₹2.1 Cr</td><td class=\"kd-r\">₹11.9 Cr</td><td class=\"kd-r\">4.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHINDL\">Sharat Industries</a></td><td class=\"kd-r\">₹191 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+27.4%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+58.6%</span></td><td class=\"kd-r\">₹7.7 Cr</td><td class=\"kd-r\">₹5.7 Cr</td><td class=\"kd-r\">6.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/COASTCORP\">Coastal Corporation</a></td><td class=\"kd-r\">₹268 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+67.9%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+5.6%</span></td><td class=\"kd-r\">₹−1.6 Cr</td><td class=\"kd-r\">₹3.7 Cr</td><td class=\"kd-r\">3.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WATERBASE\">Waterbase</a></td><td class=\"kd-r\">₹95 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+15.8%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−22.1%</span></td><td class=\"kd-r\">₹−8.4 Cr</td><td class=\"kd-r\">₹−5.4 Cr</td><td class=\"kd-r\">−7.9%</td></tr><tr><td><b>Total, 4 companies</b></td><td class=\"kd-r\">₹827 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+31.4%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+10.0%</span></td><td class=\"kd-r\">₹−0.2 Cr</td><td class=\"kd-r\">₹15.9 Cr</td><td class=\"kd-r\">3.5%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters, the four companies combined</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">629</td><td class=\"kd-r\">15.9</td><td class=\"kd-r\">4.7%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">811</td><td class=\"kd-r\">19.3</td><td class=\"kd-r\">4.8%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">689</td><td class=\"kd-r\">14.5</td><td class=\"kd-r\">4.4%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">752</td><td class=\"kd-r\">40.8</td><td class=\"kd-r\">9.0%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">827</td><td class=\"kd-r\">−0.2</td><td class=\"kd-r\">3.5%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 546
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a> is worth ₹<span class=\"lv\" data-lv=\"c:APEX:market_cap:0g\">1,150</span> Cr, the largest of the ten (prices of 21 Dec 2026), with an ROE of 7.7%; Kings Infra Ventures' ROE is 14.2% and Waterbase's −9.8%.",
+   "body_html": "<p>The table sets all ten listed companies side by side, largest first. P/E is the market value over the last four quarters' profit attributable to shareholders, for the three with four quarters of stored results and a profit; P/B is the market value over the shareholders' funds in the books; ROE is net profit over those funds, ROCE operating profit before interest over all the capital, debt included; operating margin and five-year sales growth are FinLit's trailing figures. A dash means FinLit has no figure.</p><p><b>The leaders.</b> <a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a> is the largest by value, with an ROE of 7.7%, an ROCE of 10.7% and five-year sales growth of only 2.6% a year. <a class=\"kd-lk2\" href=\"/stocks/SHINDL\">Sharat Industries</a>, the second largest, earns an ROE of 11.1% and an ROCE of 18.3%, with sales growth of 16.4% a year. <a class=\"kd-lk2\" href=\"/stocks/COASTCORP\">Coastal Corporation</a> has an ROCE of 18.2% and sales growth of 15.4% a year. Among the smaller companies, Kings Infra Ventures shows an ROE of 14.2%, an ROCE of 20.4% and an operating margin of 17.1%, and Zeal Aqua an ROCE of 32.2%, but their results were not stored, so those trailing ratios cannot be checked against quarters here. Waterbase's ROE is −9.8%, the only negative one, after losses in FY23 to FY26.</p><p><b>The medians.</b> Across the seven companies worth ₹100 Cr or more, the median ROE is 10.1%, the median ROCE 18.3%, the median operating margin 6.5% and the median five-year sales growth 16.4% a year, each over those with the figure. Over the year, Apex Frozen Foods' price moved <span class=\"lv\" data-lv=\"c:APEX:return_1y:1s\">+28.9</span>%; Kings Infra Ventures' <span class=\"lv\" data-lv=\"c:530215:return_1y:1s\">−44.4</span>%.</p><p><b>Shares of revenue.</b> Among the four with stored results, Coastal Corporation's revenue grew fastest in Jul–Sep 2026 (+67.9%), so its quarter's revenue, ₹268 Cr, came close to Apex Frozen Foods' ₹274 Cr, against ₹160 Cr and ₹238 Cr a year earlier. In FY26 Coastal Corporation's yearly revenue of ₹971 Cr passed Apex's ₹931 Cr, from ₹491 Cr against ₹914 Cr in FY22. By value Apex is worth several times as much.</p><p><b>Mid-size and new listings.</b> Below the two leaders, five companies are each worth between ₹132 Cr and ₹239 Cr, and three less than ₹100 Cr (prices of 21 Dec 2026). Essex Marine is the newest in FinLit's data, with a single year of figures, FY26: revenue of ₹61 Cr and net profit of ₹6 Cr. Green Asia Impex's yearly figures start in FY23.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The ten listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales growth 5y</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:APEX:market_cap:0g\">1,150</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APEX:pe_ttm:1\">27.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APEX:pb:2\">2.12</span>×</td><td class=\"kd-r\">7.7%</td><td class=\"kd-r\">10.7%</td><td class=\"kd-r\">7.0%</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APEX:return_1y:1s\">+28.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHINDL\">Sharat Industries</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:SHINDL:market_cap:0\">617</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHINDL:pe_ttm:1\">32.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHINDL:pb:2\">3.62</span>×</td><td class=\"kd-r\">11.1%</td><td class=\"kd-r\">18.3%</td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\">16.4%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/COASTCORP\">Coastal Corporation</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:COASTCORP:market_cap:0\">239</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COASTCORP:pe_ttm:1\">8.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COASTCORP:pb:2\">0.80</span>×</td><td class=\"kd-r\">9.1%</td><td class=\"kd-r\">18.2%</td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\">15.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COASTCORP:return_1y:1s\">−22.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WATERBASE\">Waterbase</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:WATERBASE:market_cap:0\">180</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:WATERBASE:pb:2\">1.33</span>×</td><td class=\"kd-r\">−9.8%</td><td class=\"kd-r\">−6.3%</td><td class=\"kd-r\">−2.2%</td><td class=\"kd-r\">10.6%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530215\">Kings Infra Ventures</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:530215:market_cap:0\">161</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530215:pb:2\">1.61</span>×</td><td class=\"kd-r\">14.2%</td><td class=\"kd-r\">20.4%</td><td class=\"kd-r\">17.1%</td><td class=\"kd-r\">38.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530215:return_1y:1s\">−44.4</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GREENASIA\">Green Asia Impex</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:GREENASIA:market_cap:0\">152</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GREENASIA:pb:2\">3.66</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">35.6%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539963\">Zeal Aqua</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:539963:market_cap:0\">132</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539963:pb:2\">1.21</span>×</td><td class=\"kd-r\">14.4%</td><td class=\"kd-r\">32.2%</td><td class=\"kd-r\">5.8%</td><td class=\"kd-r\">17.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539963:return_1y:1s\">−3.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544475\">Essex Marine</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:544475:market_cap:0\">64</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544475:pb:2\">1.59</span>×</td><td class=\"kd-r\">15.9%</td><td class=\"kd-r\">19.2%</td><td class=\"kd-r\">17.9%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544475:return_1y:1s\">+65.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/519506\">NCC Bluewater Products</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:519506:market_cap:0\">18</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:519506:pb:2\">1.20</span>×</td><td class=\"kd-r\">16.8%</td><td class=\"kd-r\">20.0%</td><td class=\"kd-r\">62.2%</td><td class=\"kd-r\">−1.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:519506:return_1y:1s\">+5.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526113\">Uniroyal Marine Exports</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:526113:market_cap:0\">10</span> Cr</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526113:pb:2\">12.70</span>×</td><td class=\"kd-r\">32.1%</td><td class=\"kd-r\">68.2%</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">−3.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526113:return_1y:1s\">+25.6</span>%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 398
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The four companies' combined operating margin fell to 3.5% in Jul–Sep 2026 from 9.0% in Apr–Jun 2026; Apex Frozen Foods' yearly margin ranged from 8.7% in FY22 to 3.1% in FY25.",
+   "body_html": "<p>Margins in this business are thin and move a lot. The four companies with stored results kept a combined operating margin of 4.7% in Jul–Sep 2025, 4.8% in Oct–Dec 2025 and 4.4% in Jan–Mar 2026, then 9.0% in Apr–Jun 2026, before falling to 3.5% in Jul–Sep 2026.</p><p><b>Five quarters, company by company.</b> Apex Frozen Foods' operating margin went from 4.8% to 5.1%, 7.6%, 11.8% and back to 4.9%. Its net profit followed: ₹11.9 Cr, ₹10.1 Cr, ₹7.8 Cr, ₹21.7 Cr and ₹2.1 Cr. Sharat Industries' margin went from 8.0% to 6.7%, 2.8%, 10.8% and 6.5%, and its profit from ₹5.7 Cr to ₹4.7 Cr, ₹0.1 Cr, ₹6.3 Cr and ₹7.7 Cr. Coastal Corporation's margin went from 7.0% to 5.7%, 5.0%, 8.2% and 3.9%, and its profit from ₹3.7 Cr to ₹7.1 Cr, ₹9.9 Cr, ₹11.6 Cr and a loss of ₹1.6 Cr. Waterbase's margin was negative in four of the five quarters, from −5.6% to −7.9%, with a positive 2.8% in Apr–Jun 2026. All four margins narrowed from Apr–Jun 2026 to Jul–Sep 2026. FinLit's Quick view lists rising farm-gate prices in Aug–Sep 2026 and freight costs as pressures; the companies' results in FinLit's data do not split their costs, so how much each explains is not given.</p><p><b>Five years.</b> Apex Frozen Foods' yearly operating margin was 8.7% in FY22, 7.8% in FY23, 5.1% in FY24, 3.1% in FY25 and 6.0% in FY26. Coastal Corporation's ran from 3.3% to 5.6%, 6.5%, 4.9% and 6.2%; its net profit from ₹14 Cr to ₹7 Cr, ₹5 Cr, ₹4 Cr and ₹27 Cr, as its revenue rose from ₹353 Cr in FY23 to ₹971 Cr in FY26. Sharat Industries' margin held between 5.5% and 7.5% from FY23 to FY26 while its revenue grew from ₹333 Cr to ₹525 Cr and its profit from ₹6 Cr to ₹16 Cr. Waterbase's went from 2.4% in FY22 to −6.6% in FY25 and −2.9% in FY26, with losses from FY23 to FY26.</p><p><b>Pricing power.</b> The history shows little. When Apex Frozen Foods' revenue fell from ₹1,070 Cr in FY23 to ₹804 Cr in FY24, its operating margin fell too, from 7.8% to 5.1%, and it fell again to 3.1% in FY25 on revenue of ₹814 Cr: margins did not hold when sales dropped. In FY26 revenue of ₹931 Cr came with a margin of 6.0%. The export price is set by global supply from Ecuador, Vietnam and India, FinLit's Quick view notes, so a single Indian processor takes the price rather than sets it.</p><p><b>Entry barriers.</b> A processor needs an approved plant and access to buyers abroad. Apex Frozen Foods says its facility is approved by the Export Inspection Council for export to all countries except Australia and the Custom Union, and that it has long-standing relationships with global customers. Exporters register with MPEDA, whose site lists approved processing plants and cold storages. Scale is low as a barrier in this group: three of the ten listed companies are worth less than ₹100 Cr and seven less than ₹617 Cr (prices of 21 Dec 2026).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin, last five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a></td><td class=\"kd-r\">4.8%</td><td class=\"kd-r\">5.1%</td><td class=\"kd-r\">7.6%</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">4.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHINDL\">Sharat Industries</a></td><td class=\"kd-r\">8.0%</td><td class=\"kd-r\">6.7%</td><td class=\"kd-r\">2.8%</td><td class=\"kd-r\">10.8%</td><td class=\"kd-r\">6.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/COASTCORP\">Coastal Corporation</a></td><td class=\"kd-r\">7.0%</td><td class=\"kd-r\">5.7%</td><td class=\"kd-r\">5.0%</td><td class=\"kd-r\">8.2%</td><td class=\"kd-r\">3.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WATERBASE\">Waterbase</a></td><td class=\"kd-r\">−5.6%</td><td class=\"kd-r\">−1.2%</td><td class=\"kd-r\">−2.0%</td><td class=\"kd-r\">2.8%</td><td class=\"kd-r\">−7.9%</td></tr><tr><td><b>Four companies combined</b></td><td class=\"kd-r\">4.7%</td><td class=\"kd-r\">4.8%</td><td class=\"kd-r\">4.4%</td><td class=\"kd-r\">9.0%</td><td class=\"kd-r\">3.5%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin, five years</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a></td><td class=\"kd-r\">8.7%</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">5.1%</td><td class=\"kd-r\">3.1%</td><td class=\"kd-r\">6.0%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHINDL\">Sharat Industries</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">5.5%</td><td class=\"kd-r\">7.0%</td><td class=\"kd-r\">7.5%</td><td class=\"kd-r\">6.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/COASTCORP\">Coastal Corporation</a></td><td class=\"kd-r\">3.3%</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">6.5%</td><td class=\"kd-r\">4.9%</td><td class=\"kd-r\">6.2%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WATERBASE\">Waterbase</a></td><td class=\"kd-r\">2.4%</td><td class=\"kd-r\">1.3%</td><td class=\"kd-r\">−1.1%</td><td class=\"kd-r\">−6.6%</td><td class=\"kd-r\">−2.9%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544475\">Essex Marine</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">12.0%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 507
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Debt to equity runs from 0.04× at Apex Frozen Foods to 2.32× at Zeal Aqua among the companies worth ₹100 Cr or more, whose median is 0.8×; none of the six with figures had pledged promoter shares at 30 Sep 2026.",
+   "body_html": "<p>A seafood processor carries stock, frozen shrimp waiting to ship, and money owed by buyers abroad, and it usually borrows to fund them. FinLit holds each company's debt to equity, borrowings over shareholders' funds, and its returns; it does not yet hold their cash-flow statements, so how much profit turned into cash, and how long stock and receivables take, are not given here.</p><p><b>Debt.</b> The companies differ widely. Apex Frozen Foods' debt to equity is 0.04×, close to none. Waterbase's is 0.62×, Sharat Industries' 0.74× and Kings Infra Ventures' 0.9×. Coastal Corporation's is 1.67×, and Zeal Aqua's 2.32×, the highest of the companies worth ₹100 Cr or more. Among the smallest, Uniroyal Marine Exports' is 19.92× and NCC Bluewater Products' 0.0×. The median across the companies worth ₹100 Cr or more with the figure is 0.8×. Higher debt means more interest to pay out of a thin margin: Coastal Corporation's operating profit was ₹10.4 Cr in Jul–Sep 2026 and it made a loss of ₹1.6 Cr.</p><p><b>Returns on capital.</b> ROCE, which counts debt as part of the capital, is above ROE at most of the companies: 18.2% against 9.1% at Coastal Corporation, 18.3% against 11.1% at Sharat Industries, 10.7% against 7.7% at Apex Frozen Foods. Waterbase's ROCE is −6.3%. Zeal Aqua's ROCE of 32.2% and ROE of 14.4% come with its high debt; its results were not stored, so they are FinLit's trailing figures.</p><p><b>Promoter pledges and holdings.</b> None of the six companies with a pledge figure in FinLit's data had pledged promoter shares at 30 Sep 2026. Promoters held 72.62% of Apex Frozen Foods and 42.32% of Coastal Corporation; the other companies' latest holdings are not in FinLit's data for this report.</p><p><b>Capital spending.</b> FinLit does not yet hold the companies' spending on plants, farms and hatcheries from their cash-flow statements. Apex Frozen Foods' operating profit rose from ₹25 Cr in FY25 to ₹56 Cr in FY26, and Coastal Corporation's from ₹31 Cr to ₹60 Cr; how much of it went into new capacity is not in FinLit's data.</p><p><b>The industry's KPIs.</b> A seafood exporter is judged by its volumes, its price per kilo, its farm-gate costs, the tariffs it faces and its one-off items, FinLit's Quick view says; the food family's KPIs add volume growth, rural and urban growth, gross margin and advertising spend. FinLit's KPI registry does not cover Seafood yet, so the second table below gives each KPI with where FinLit stands: the national figures MPEDA publishes, such as 7,92,647 tonnes of frozen shrimp in FY26, and the company figures FinLit holds with their source.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Balance sheet and returns, the ten companies</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">P/B</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a></td><td class=\"kd-r\">0.04×</td><td class=\"kd-r\">7.7%</td><td class=\"kd-r\">10.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APEX:pb:2\">2.12</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHINDL\">Sharat Industries</a></td><td class=\"kd-r\">0.74×</td><td class=\"kd-r\">11.1%</td><td class=\"kd-r\">18.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHINDL:pb:2\">3.62</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/COASTCORP\">Coastal Corporation</a></td><td class=\"kd-r\">1.67×</td><td class=\"kd-r\">9.1%</td><td class=\"kd-r\">18.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COASTCORP:pb:2\">0.80</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WATERBASE\">Waterbase</a></td><td class=\"kd-r\">0.62×</td><td class=\"kd-r\">−9.8%</td><td class=\"kd-r\">−6.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:WATERBASE:pb:2\">1.33</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530215\">Kings Infra Ventures</a></td><td class=\"kd-r\">0.90×</td><td class=\"kd-r\">14.2%</td><td class=\"kd-r\">20.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530215:pb:2\">1.61</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GREENASIA\">Green Asia Impex</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GREENASIA:pb:2\">3.66</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539963\">Zeal Aqua</a></td><td class=\"kd-r\">2.32×</td><td class=\"kd-r\">14.4%</td><td class=\"kd-r\">32.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539963:pb:2\">1.21</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544475\">Essex Marine</a></td><td class=\"kd-r\">0.47×</td><td class=\"kd-r\">15.9%</td><td class=\"kd-r\">19.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544475:pb:2\">1.59</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/519506\">NCC Bluewater Products</a></td><td class=\"kd-r\">0.00×</td><td class=\"kd-r\">16.8%</td><td class=\"kd-r\">20.0%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:519506:pb:2\">1.20</span>×</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/526113\">Uniroyal Marine Exports</a></td><td class=\"kd-r\">19.92×</td><td class=\"kd-r\">32.1%</td><td class=\"kd-r\">68.2%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:526113:pb:2\">12.70</span>×</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Export volume</td><td>Tonnes shipped</td><td>National: 19,72,018 tonnes of seafood and 7,92,647 tonnes of frozen shrimp in FY26 (MPEDA). Companies: Not read yet: FinLit's KPI registry does not cover Seafood yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Volume growth</td><td>Change in tonnes sold</td><td>National: frozen cuttlefish +13.32% in FY26; exports to the US −19.51% (MPEDA). Companies: Not read yet: FinLit's KPI registry does not cover Seafood yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Price per kilo (realisation)</td><td>Revenue per kilo sold</td><td>Not read yet: FinLit's KPI registry does not cover Seafood yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Farm-gate costs</td><td>What processors pay farmers for raw shrimp</td><td>Rose in Aug–Sep 2026, FinLit's Quick view notes, with no figure. Not read yet: FinLit's KPI registry does not cover Seafood yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Tariffs and duties</td><td>The duties buyers' countries charge</td><td>US tariff on Indian shrimp down to 10% from about 50%, as Apex Frozen Foods stated on 12 Nov 2026</td></tr><tr><td>One-off items</td><td>Gains or charges outside the regular business</td><td>Apex Frozen Foods: exceptional item of ₹9.4 Cr in Jul–Sep 2026, its own figure</td></tr><tr><td>Gross margin</td><td>Revenue less the cost of raw material, over revenue</td><td>Not read yet: FinLit's KPI registry does not cover Seafood yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Rural and urban growth</td><td>Domestic sales by area</td><td>Not a measure the companies report in FinLit's sources; Not read yet: FinLit's KPI registry does not cover Seafood yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Advertising spend</td><td>Spending on brands</td><td>Not read yet: FinLit's KPI registry does not cover Seafood yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 429
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive seafood exporters: US tariffs (10%, from about 50%, Apex said), the shift of markets to China and Europe, farm-gate shrimp costs and freight, and products beyond frozen shrimp's 66.52% of dollar earnings.",
+   "body_html": "<h3>US duties and the US market</h3><p>The US is the largest market by value, and frozen shrimp is 93.55% of what it buys from India. In FY26 India's exports there fell 10.82% in rupee value, 14.22% in dollar value and 19.51% in volume, to ₹20,263.27 Cr, MPEDA reported. On 12 Nov 2026 Apex Frozen Foods said the US tariff on Indian shrimp had come down to 10% from about 50%, restoring parity with other supplying countries, and that it expects its US business to recover. FinLit's Quick view lists anti-dumping provisions among the pressures. The US figures are the companies' and MPEDA's; FinLit has not read the US order itself for this report.</p><h3>China, Europe and South-East Asia</h3><p>While the US bought less, other markets bought more. China became the largest market by quantity in FY26, with 4,90,369 tonnes worth ₹14,091.69 Cr against ₹10,667.82 Cr in FY25. The European Union's purchases rose from ₹9,429.56 Cr to ₹13,935.29 Cr, and South-East Asia's from ₹8,172.21 Cr to ₹11,819.13 Cr, MPEDA's tables show. FinLit's Quick view lists EU demand as recovering. Kings Infra Ventures says on its site that it has a strong presence in Europe, the US, Japan and China. The spread of markets is what carried national exports to ₹73,890.46 Cr in a year when the US fell.</p><h3>Farm-gate costs, freight and the cycle</h3><p>Raw shrimp is the largest cost of a processor, and its price at the pond moves with supply. FinLit's Quick view lists farm-gate prices as having risen in Aug–Sep 2026 and freight costs as a pressure; in Jul–Sep 2026 the four companies' combined operating margin fell to 3.5% from 9.0%. The yearly figures show the cycle: Apex Frozen Foods' net profit fell from ₹41 Cr in FY22 to ₹4 Cr in FY25 and came back to ₹39 Cr in FY26; Coastal Corporation's fell from ₹14 Cr to ₹4 Cr and rose to ₹27 Cr. MPEDA's national exports dipped from ₹46,662.85 Cr in FY20 to ₹43,720.98 Cr in FY21 and from ₹63,969.14 Cr in FY23 to ₹60,523.89 Cr in FY24 before the record of FY26.</p><h3>Products beyond plain frozen shrimp</h3><p>Value-added packs, such as ready-to-eat shrimp, earn more, FinLit's Quick view notes, and Apex Frozen Foods says it makes shelf-stable aquaculture products, from hatcheries to ready-to-eat packs. In the national figures, dried items rose 78.05% in rupee value in FY26 to ₹5,079.09 Cr, frozen squid reached ₹4,493.80 Cr and frozen cuttlefish grew 16.25% in dollar value, while frozen shrimp grew 13.16% in rupee value. Exports of both L. vannamei and black tiger shrimp rose, MPEDA says. Technology at the farm is changing too: Kings Infra Ventures says its shrimp farms are run without antibiotics on its own protocols, and Waterbase lists aqua diagnostic centres that test shrimp health and water quality.</p><h3>Deals and listings</h3><p>FinLit's sources for this report name no merger, demerger or acquisition among the ten companies in the last year. Essex Marine is the newest listing in FinLit's data, with figures only for FY26 (revenue ₹61 Cr), and Green Asia Impex's figures begin in FY23. FinLit holds no listing dates for them, so none is given.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 521
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "MPEDA announced its 2026–27 aquaculture scheme, Sustainable Primary Production, on 16 Dec 2026, taking applications to 15 Jan 2027; Apex said the US tariff on Indian shrimp fell to 10% from about 50%.",
+   "body_html": "<p>Three sets of rules shape seafood exporters, FinLit's Quick view says: export promotion by MPEDA, fisheries and aquaculture policy by the Department of Fisheries, and food safety standards and testing by FSSAI; the Ministry of Commerce publishes the monthly trade figures. Buyers' countries add their own rules through tariffs and anti-dumping duties.</p><p><b>MPEDA's aquaculture scheme.</b> On 16 Dec 2026 MPEDA announced its Aquaculture Scheme for 2026–27 under the scheme head Sustainable Primary Production, part of its schemes for the period 2026-27 to 2030-31. Its field offices accept applications from 16 Dec 2026 to 15 Jan 2027, with advance intimation due by 31 Dec 2026, on a first-come, first-served basis. MPEDA says the scheme aims to promote technology upgradation and modernisation of primary aquaculture production: advanced production technologies, hatchery and nursery infrastructure, biosecurity, diversification into commercially important species, post-harvest handling and environmentally sustainable practice, with separate rates of assistance for general, SC/ST and north-eastern beneficiaries. It names the problems it is meant to meet: modern technology, post-harvest infrastructure, disease, climate risks and high production costs (<a class=\"kd-lk2\" href=\"https://mpeda.gov.in/wp-content/uploads/2026/12/Scheme-Announcement-for-the-EFC-Period-2026-27-to-2030-31.pdf\">MPEDA, 16 Dec 2026</a>).</p><p><b>US duties.</b> Apex Frozen Foods said on 12 Nov 2026 that the US tariff on Indian shrimp had come down to 10% from about 50%, restoring parity with other supplying countries. FinLit has not read the US order itself for this report, so the figure is given as the company's statement. Anti-dumping provisions are listed as a pressure in FinLit's Quick view, with no rate.</p><p><b>Export approvals.</b> Processing plants that export are approved by the Export Inspection Council, and MPEDA lists approved processing plants and cold storages. Apex Frozen Foods says its facility is approved for export to all countries except Australia and the Custom Union.</p><p><b>Taxes.</b> FinLit's sources for this report give no GST rate or customs duty specific to seafood; the Union Budget on 1 Feb 2027 is the next date for taxes and spending.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>MPEDA Aquaculture Scheme 2026–27, Sustainable Primary Production: applications 16 Dec 2026 to 15 Jan 2027</td><td>16 Dec 2026</td><td>Farmers, hatcheries and other primary producers</td></tr><tr><td>US tariff on Indian shrimp down to 10% from about 50%, as Apex stated</td><td>12 Nov 2026</td><td>Shrimp exporters to the US</td></tr><tr><td>Seafood export promotion</td><td>MPEDA, continuing</td><td>All exporters</td></tr><tr><td>Aquaculture policy</td><td>Department of Fisheries, continuing</td><td>Farms and hatcheries</td></tr><tr><td>Food safety standards and testing</td><td>FSSAI, continuing</td><td>All processors</td></tr><tr><td>Export Inspection Council plant approvals</td><td>As each plant is approved</td><td>Processing plants that export</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>Taxes and spending</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 317
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E across the 3 companies with four quarters of results and a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">27.6</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); the median P/B of the companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">1.6</span>×.",
+   "body_html": "<p>Only three companies have the four quarters of stored results and a profit that a P/E on FinLit's basis needs. Their median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">27.6</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a> trades at <span class=\"lv\" data-lv=\"c:APEX:pe_ttm:1\">27.6</span>× its last four quarters' profit, <a class=\"kd-lk2\" href=\"/stocks/SHINDL\">Sharat Industries</a> at <span class=\"lv\" data-lv=\"c:SHINDL:pe_ttm:1\">32.9</span>× and <a class=\"kd-lk2\" href=\"/stocks/COASTCORP\">Coastal Corporation</a> at <span class=\"lv\" data-lv=\"c:COASTCORP:pe_ttm:1\">8.9</span>×. Waterbase, with a loss over the four quarters, has no P/E, nor do the companies whose results were not stored or which have only yearly figures.</p><p><b>Price to book.</b> P/B covers more companies. The median across the companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">1.6</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Of all <span class=\"lv\" data-lv=\"a:with_pb:0\">10</span> listed companies with a P/B, <span class=\"lv\" data-lv=\"a:below_book:0\">1</span> trades below its book value. Coastal Corporation trades at <span class=\"lv\" data-lv=\"c:COASTCORP:pb:2\">0.80</span>×, Apex Frozen Foods at <span class=\"lv\" data-lv=\"c:APEX:pb:2\">2.12</span>×, Sharat Industries at <span class=\"lv\" data-lv=\"c:SHINDL:pb:2\">3.62</span>× and Green Asia Impex at <span class=\"lv\" data-lv=\"c:GREENASIA:pb:2\">3.66</span>×.</p><p><b>Against growth and returns.</b> The P/Es sit against very different records. Coastal Corporation's revenue rose 67.9% in Jul–Sep 2026 and its five-year sales growth is 15.4% a year, with the highest debt of the three. Apex Frozen Foods' five-year sales growth is 2.6% a year and its ROE 7.7%, with almost no debt. Sharat Industries' ROE is 11.1% and its sales growth 16.4% a year. FinLit describes these figures side by side and draws no conclusion from them.</p><p><b>Over the year.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies worth ₹100 Cr or more with a one-year price record rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−12.9</span>%. Apex Frozen Foods moved <span class=\"lv\" data-lv=\"c:APEX:return_1y:1s\">+28.9</span>%, Zeal Aqua <span class=\"lv\" data-lv=\"c:539963:return_1y:1s\">−3.0</span>%, Coastal Corporation <span class=\"lv\" data-lv=\"c:COASTCORP:return_1y:1s\">−22.8</span>% and Kings Infra Ventures <span class=\"lv\" data-lv=\"c:530215:return_1y:1s\">−44.4</span>%. Over six months Coastal Corporation moved <span class=\"lv\" data-lv=\"c:COASTCORP:ret_6m:1s\">−31.8</span>% and Apex <span class=\"lv\" data-lv=\"c:APEX:ret_6m:1s\">−11.9</span>%. Apex is <span class=\"lv\" data-lv=\"c:APEX:pct_from_high:1\">28.4</span>% below its 52-week high.</p><p><b>Ownership and flows.</b> Promoters held 72.62% of Apex Frozen Foods at 30 Sep 2026, unchanged from 30 Jun 2026; foreign institutions held 4.82%, down 1.01 points, domestic institutions 0.61% and retail and other holders 21.94%. At Coastal Corporation promoters held 42.32% (+0.02 points), foreign institutions held 1.33% (+0.28 points), domestic institutions 1.03% and retail and other holders 55.32%. Institutions hold little of either. FinLit holds no shareholding filing for the other companies for those two quarters, and no fund-flow series for the sub-industry.</p><p><b>Dividends.</b> Apex Frozen Foods' dividend yield is <span class=\"lv\" data-lv=\"c:APEX:dividend_yield:2\">0.68</span>% and Coastal Corporation's <span class=\"lv\" data-lv=\"c:COASTCORP:dividend_yield:2\">0.78</span>%; the median across the companies worth ₹100 Cr or more is 0.0%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation, the companies worth ₹100 Cr or more (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">6 months</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APEX:pe_ttm:1\">27.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APEX:pb:2\">2.12</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APEX:dividend_yield:2\">0.68</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APEX:return_1y:1s\">+28.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:APEX:ret_6m:1s\">−11.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SHINDL\">Sharat Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHINDL:pe_ttm:1\">32.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHINDL:pb:2\">3.62</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHINDL:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SHINDL:ret_6m:1s\">−0.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/COASTCORP\">Coastal Corporation</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COASTCORP:pe_ttm:1\">8.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COASTCORP:pb:2\">0.80</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COASTCORP:dividend_yield:2\">0.78</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COASTCORP:return_1y:1s\">−22.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:COASTCORP:ret_6m:1s\">−31.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/WATERBASE\">Waterbase</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:WATERBASE:pb:2\">1.33</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:WATERBASE:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530215\">Kings Infra Ventures</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530215:pb:2\">1.61</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530215:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530215:return_1y:1s\">−44.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530215:ret_6m:1s\">−52.2</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GREENASIA\">Green Asia Impex</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GREENASIA:pb:2\">3.66</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GREENASIA:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539963\">Zeal Aqua</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539963:pb:2\">1.21</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539963:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539963:return_1y:1s\">−3.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:539963:ret_6m:1s\">−24.5</span>%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 405
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Five risks: US duties (the US bought 10.82% less in FY26), thin margins (3.5% combined in Jul–Sep 2026), shrimp disease, debt (Zeal Aqua 2.32×) and the rupee, with shrimp up 13.16% in rupees but 8.64% in dollars.",
+   "body_html": "<h3>Tariffs and anti-dumping duties</h3><p>A change in US duties moves the largest market. US purchases fell 10.82% in rupee value in FY26, and frozen shrimp is 93.55% of them. Apex Frozen Foods says the tariff fell to 10% from about 50%; anti-dumping provisions remain a pressure in FinLit's Quick view. The companies most exposed are the shrimp exporters to the US: Apex Frozen Foods, which says it expects its US business to recover, and Kings Infra Ventures, which names the US among its markets.</p><h3>Thin margins and farm-gate prices</h3><p>With operating margins of a few per cent, a small rise in raw shrimp or freight costs can turn a profit into a loss. In Jul–Sep 2026 the four companies' combined margin was 3.5% and two of them lost money: Coastal Corporation (₹1.6 Cr) and Waterbase (₹8.4 Cr). Waterbase's yearly margin has been negative since FY24. Farm-gate prices rose in Aug–Sep 2026, FinLit's Quick view says.</p><h3>Shrimp disease and supply</h3><p>Disease in the ponds cuts supply. FinLit's Quick view names shrimp disease as a risk that would show first in supply, and MPEDA's 2026–27 scheme names incidents of disease, climate-related risks and high production costs among the sector's challenges. The companies with their own farms and hatcheries are most exposed at the pond: Apex Frozen Foods, Kings Infra Ventures and Waterbase. FinLit holds no disease or harvest figures; Apex's 4.9% margin in Jul–Sep 2026 shows how little room there is.</p><h3>Debt</h3><p>Borrowed money is a fixed cost against a margin that moves. Zeal Aqua's debt to equity is 2.32× and Coastal Corporation's 1.67×, against a median of 0.8× for the companies worth ₹100 Cr or more; Uniroyal Marine Exports, the smallest, is at 19.92×. Apex Frozen Foods, at 0.04×, is least exposed. Coastal Corporation's loss in Jul–Sep 2026 came on operating profit of ₹10.4 Cr.</p><h3>The rupee and global prices</h3><p>Exports are priced in dollars and booked in rupees. In FY26 frozen shrimp exports grew 13.16% in rupee value but 8.64% in dollar value, and US exports fell 10.82% in rupees but 14.22% in dollars, MPEDA reported: the gap is the change in rupees per dollar over the year, which raised the rupee figures. A stronger rupee would work the other way. Export prices are set by global supply from Ecuador, Vietnam and India, FinLit's Quick view says. FinLit holds no exchange-rate or interest-rate series for this report, and none of the companies' hedging. ESG: FinLit does not yet hold the companies' BRSR disclosures.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 413
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Oct–Dec 2026 results, due by 14 Feb 2027, will show export volumes and margins after the US tariff cut; MPEDA's scheme closes for applications on 15 Jan 2027 and the Union Budget comes on 1 Feb 2027.",
+   "body_html": "<p>The next readings are the companies' results and the official trade figures. FinLit's Quick view names export volumes and margins in Oct–Dec 2026 as what would show whether lower US tariffs help exporters. The Oct–Dec 2026 results are due by 14 Feb 2027.</p><p>MPEDA's own figures come in two forms: the monthly trade data the Ministry of Commerce publishes, the November 2026 figures due around 15 Dec 2026 in FinLit's Quick view, and MPEDA's yearly export press release, the last on 1 Jun 2026 for FY26. Applications under MPEDA's 2026–27 aquaculture scheme close on 15 Jan 2027, and the Union Budget on 1 Feb 2027 will set taxes and spending. Kings Infra Ventures, Zeal Aqua, NCC Bluewater Products and Uniroyal Marine Exports join FinLit's sums when their stored statements are refilled.</p><p>Within the results, three figures will matter most for each company: revenue growth against Jul–Sep 2026 (+14.8% at Apex Frozen Foods, +67.9% at Coastal Corporation), the operating margin against the 3.5% the four companies made together, and any one-off item like Apex's ₹9.4 Cr charge. These are indicators to read, not a forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>Export volumes and margins after the US tariff cut</td><td>By 14 Feb 2027</td></tr><tr><td>Monthly trade data</td><td>Seafood shipments by month</td><td>Ministry of Commerce, around mid-month (November 2026 data around 15 Dec 2026)</td></tr><tr><td>MPEDA yearly export figures</td><td>Exports by product and market for FY27</td><td>The last release was 1 Jun 2026</td></tr><tr><td>MPEDA aquaculture scheme</td><td>Applications for 2026–27</td><td>Close 15 Jan 2027</td></tr><tr><td>Union Budget</td><td>Taxes and spending</td><td>1 Feb 2027</td></tr><tr><td>Farm-gate shrimp prices</td><td>Raw material cost</td><td>Each company's results commentary</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 184
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods</a> (₹1,150 Cr) leads the ten listed seafood companies by value (prices of 21 Dec 2026); Coastal Corporation's FY26 revenue of ₹971 Cr was the largest of those with stored results.",
+   "body_html": "<p>Every listed company in the sub-industry has a snapshot below, largest first by value. What each company does is taken from FinLit's Quick view or the company's own site, read on 22 Dec 2026; the figures are FinLit's. No unlisted company has a snapshot: no company's own site or official page read for this report gives an unlisted seafood exporter's figures.</p><h3>Apex Frozen Foods</h3><p>Apex Frozen Foods processes and exports farmed shrimp, from hatcheries to ready-to-eat packs, with farms around its Kakinada plant in Andhra Pradesh, FinLit's Quick view and its site state. In Jul–Sep 2026 its revenue was ₹274 Cr (+14.8%) and its net profit ₹2.1 Cr (−82.1%). The exceptional item was ₹9.4 Cr, and the company said the US tariff fell to 10%. Its FY26 revenue was ₹931 Cr and profit ₹39 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:APEX:market_cap:0g\">1,150</span> Cr, P/E <span class=\"lv\" data-lv=\"c:APEX:pe_ttm:1\">27.6</span>×, P/B <span class=\"lv\" data-lv=\"c:APEX:pb:2\">2.12</span>×, ROE 7.7%, debt to equity 0.04× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/APEX\">Apex Frozen Foods company report</a></p><h3>Sharat Industries</h3><p>Sharat Industries runs a shrimp supply chain across feed, hatchery, farming, processing and exports, its site states, with hatchery and farming now outsourced. In Jul–Sep 2026 its revenue was ₹191 Cr (+27.4%) and its net profit ₹7.7 Cr (+33.6%). Its profit was the only one of the four to grow; FY26 revenue was ₹525 Cr, up from ₹333 Cr in FY23. It is worth ₹<span class=\"lv\" data-lv=\"c:SHINDL:market_cap:0\">617</span> Cr, P/E <span class=\"lv\" data-lv=\"c:SHINDL:pe_ttm:1\">32.9</span>×, P/B <span class=\"lv\" data-lv=\"c:SHINDL:pb:2\">3.62</span>×, ROE 11.1%, debt to equity 0.74× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/SHINDL\">Sharat Industries company report</a></p><h3>Coastal Corporation</h3><p>Coastal Corporation exports shrimp, FinLit's Quick view notes. In Jul–Sep 2026 its revenue was ₹268 Cr (+67.9%) and its net profit ₹−1.6 Cr (−144.4%). Its FY26 revenue of ₹971 Cr and profit of ₹27 Cr were the highest in five years. It trades below book value and moved <span class=\"lv\" data-lv=\"c:COASTCORP:return_1y:1s\">−22.8</span>% over the year. It is worth ₹<span class=\"lv\" data-lv=\"c:COASTCORP:market_cap:0\">239</span> Cr, P/E <span class=\"lv\" data-lv=\"c:COASTCORP:pe_ttm:1\">8.9</span>×, P/B <span class=\"lv\" data-lv=\"c:COASTCORP:pb:2\">0.80</span>×, ROE 9.1%, debt to equity 1.67× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/COASTCORP\">Coastal Corporation company report</a></p><h3>Waterbase</h3><p>Waterbase makes shrimp feed and runs hatcheries, farms, aqua diagnostic centres, processing and exports and a domestic frozen seafood range, its site states. In Jul–Sep 2026 its revenue was ₹95 Cr (+15.8%) and its net profit ₹−8.4 Cr, against ₹−5.4 Cr a year earlier. It has lost money every year from FY23 to FY26 (₹15 Cr in FY26), so it has no P/E. It is worth ₹<span class=\"lv\" data-lv=\"c:WATERBASE:market_cap:0\">180</span> Cr, P/B <span class=\"lv\" data-lv=\"c:WATERBASE:pb:2\">1.33</span>×, ROE −9.8%, debt to equity 0.62× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/WATERBASE\">Waterbase company report</a></p><h3>Kings Infra Ventures</h3><p>Kings Infra Ventures says it is integrated across aquaculture, seafood processing, international trade, domestic retail, aquaculture consultancy and infrastructure, with shrimp farms in Tuticorin, Tamil Nadu. Its results were not stored when this report was built, so it has no quarter or P/E here and is in no sum. Its trailing operating margin is 17.1% and ROCE 20.4%; it moved <span class=\"lv\" data-lv=\"c:530215:return_1y:1s\">−44.4</span>% over the year. It is worth ₹<span class=\"lv\" data-lv=\"c:530215:market_cap:0\">161</span> Cr, P/B <span class=\"lv\" data-lv=\"c:530215:pb:2\">1.61</span>×, ROE 14.2%, debt to equity 0.90× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/530215\">Kings Infra Ventures company report</a></p><h3>Green Asia Impex</h3><p>Green Asia Impex is placed in Seafood by FinLit's classification table; FinLit's sources for this report do not describe its business. FinLit holds its yearly figures only: revenue of ₹185 Cr in FY23, ₹318 Cr in FY24 and ₹340 Cr in FY25, and profit of ₹10 Cr in FY25. With no quarterly results, it has no P/E here. It is worth ₹<span class=\"lv\" data-lv=\"c:GREENASIA:market_cap:0\">152</span> Cr, P/B <span class=\"lv\" data-lv=\"c:GREENASIA:pb:2\">3.66</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/GREENASIA\">Green Asia Impex company report</a></p><h3>Zeal Aqua</h3><p>Zeal Aqua is placed in Seafood by FinLit's classification table; FinLit's sources for this report do not describe its business. Its results were not stored when this report was built, so it has no quarter or P/E here and is in no sum. Its trailing ROCE is 32.2% and five-year sales growth 17.5% a year; it moved <span class=\"lv\" data-lv=\"c:539963:return_1y:1s\">−3.0</span>% over the year. It is worth ₹<span class=\"lv\" data-lv=\"c:539963:market_cap:0\">132</span> Cr, P/B <span class=\"lv\" data-lv=\"c:539963:pb:2\">1.21</span>×, ROE 14.4%, debt to equity 2.32× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/539963\">Zeal Aqua company report</a></p><h3>Essex Marine</h3><p>Essex Marine is placed in Seafood by FinLit's classification table; FinLit's sources for this report do not describe its business. FinLit holds one year of its figures: FY26 revenue of ₹61 Cr, operating profit of ₹7 Cr (a margin of 12.0%) and net profit of ₹6 Cr. It is worth less than ₹100 Cr, so it is outside the medians. It is worth ₹<span class=\"lv\" data-lv=\"c:544475:market_cap:0\">64</span> Cr, P/B <span class=\"lv\" data-lv=\"c:544475:pb:2\">1.59</span>×, ROE 15.9%, debt to equity 0.47× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/544475\">Essex Marine company report</a></p><h3>NCC Bluewater Products</h3><p>NCC Bluewater Products is placed in Seafood by FinLit's classification table; FinLit's sources for this report do not describe its business. Its results were not stored when this report was built, and it is worth less than ₹100 Cr. FinLit's trailing figures show an operating margin of 62.2% on falling sales (−1.4% a year over five years), which FinLit's data does not explain. It is worth ₹<span class=\"lv\" data-lv=\"c:519506:market_cap:0\">18</span> Cr, P/B <span class=\"lv\" data-lv=\"c:519506:pb:2\">1.20</span>×, ROE 16.8%, debt to equity 0.00× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/519506\">NCC Bluewater Products company report</a></p><h3>Uniroyal Marine Exports</h3><p>Uniroyal Marine Exports is placed in Seafood by FinLit's classification table; FinLit's sources for this report do not describe its business. Its results were not stored when this report was built. FinLit's trailing figures show a P/B of <span class=\"lv\" data-lv=\"c:526113:pb:1\">12.7</span>× and debt to equity of 19.92×. It is worth ₹<span class=\"lv\" data-lv=\"c:526113:market_cap:0\">10</span> Cr, P/B <span class=\"lv\" data-lv=\"c:526113:pb:2\">12.70</span>×, ROE 32.1%, debt to equity 19.92× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/526113\">Uniroyal Marine Exports company report</a></p><p><b>How the ten compare.</b> Apex Frozen Foods is the largest by value but has the slowest five-year sales growth of the four with stored results, and almost no debt. Coastal Corporation's revenue has grown fastest and it now sells as much in a year as Apex, with more debt and a much smaller value. Sharat Industries had the steadiest margins of the four. Waterbase, with feed as well as processing, has lost money for four years. The six smaller companies wait for stored quarterly results.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1018
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "India exported ₹73,890.46 Cr of seafood in FY26; eight common questions on the exports, the markets, US tariffs, the listed companies, margins, debt and valuation, answered with figures.",
+   "body_html": "<details><summary>Which seafood companies are listed in India?</summary><p>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed companies in Seafood, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">2,721</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>): Apex Frozen Foods, Sharat Industries, Coastal Corporation, Waterbase, Kings Infra Ventures, Green Asia Impex, Zeal Aqua, Essex Marine, NCC Bluewater Products and Uniroyal Marine Exports. Apex Frozen Foods is <span class=\"lv\" data-lv=\"c:APEX:share_of_value_pct:1\">42.3</span>% of that value. Shrimp feed makers such as Avanti Feeds are in the Animal Feed group.</p></details><details><summary>How big are India's seafood exports?</summary><p>India exported 19,72,018 tonnes of seafood worth ₹73,890.46 Cr ($8.46 billion) in FY26, an all-time high by volume and value, MPEDA reported on 1 Jun 2026. Frozen shrimp earned ₹49,037.93 Cr of it, 66.52% of the dollar earnings.</p></details><details><summary>Which countries are the largest markets for Indian seafood?</summary><p>By value the US, with ₹20,263.27 Cr in FY26, then China (₹14,091.69 Cr), the European Union (₹13,935.29 Cr) and South-East Asia (₹11,819.13 Cr). By quantity China was the largest, with 4,90,369 tonnes. US purchases fell 10.82% in rupee value, while China's and the European Union's rose.</p></details><details><summary>What happened to US tariffs on Indian shrimp?</summary><p>Apex Frozen Foods said on 12 Nov 2026 that the US tariff on Indian shrimp had come down to 10% from about 50%, restoring parity with other supplying countries. FinLit gives this as the company's statement; frozen shrimp was 93.55% of what the US bought from India in FY26.</p></details><details><summary>Why did Apex Frozen Foods' profit fall in Jul–Sep 2026?</summary><p>Its revenue rose 14.8% to ₹274 Cr, but net profit fell to ₹2.1 Cr from ₹11.9 Cr after an exceptional item of ₹9.4 Cr, the company reported on 12 Nov 2026. Its operating margin was 4.9%, against 11.8% in Apr–Jun 2026.</p></details><details><summary>What margins do seafood exporters earn?</summary><p>Thin ones. The four companies with stored results had a combined operating margin of 3.5% in Jul–Sep 2026 and 9.0% in Apr–Jun 2026. Apex Frozen Foods' yearly margin ranged from 8.7% in FY22 to 3.1% in FY25, and Waterbase's has been negative since FY24.</p></details><details><summary>How much debt do seafood companies carry?</summary><p>Debt to equity ranges from 0.04× at Apex Frozen Foods to 1.67× at Coastal Corporation and 2.32× at Zeal Aqua; the median across the companies worth ₹100 Cr or more is 0.8×. None of the six with a pledge figure had pledged promoter shares at 30 Sep 2026.</p></details><details><summary>What P/E do seafood stocks trade at?</summary><p>The median P/E of the 3 with four quarters of results and a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">27.6</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>): Apex Frozen Foods <span class=\"lv\" data-lv=\"c:APEX:pe_ttm:1\">27.6</span>×, Sharat Industries <span class=\"lv\" data-lv=\"c:SHINDL:pe_ttm:1\">32.9</span>× and Coastal Corporation <span class=\"lv\" data-lv=\"c:COASTCORP:pe_ttm:1\">8.9</span>×. The median P/B of the companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">1.6</span>×.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 442
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "12 terms, from farm-gate price and L. vannamei to exceptional item, debt to equity and price to book, explained in plain English.",
+   "body_html": "<dl><dt>Frozen shrimp</dt><dd>Shrimp peeled or whole, graded and frozen for export; India's largest seafood export by value.</dd><dt>L. vannamei</dt><dd>The white-leg shrimp, a farmed shrimp grown in Indian ponds; black tiger is the other farmed species MPEDA names.</dd><dt>Farm-gate price</dt><dd>The price a processor pays a farmer for raw shrimp at the pond.</dd><dt>Value-added product</dt><dd>A processed pack, such as ready-to-eat shrimp, that sells for more than plain frozen shrimp.</dd><dt>Tariff</dt><dd>A duty a buyer's country charges on imports; the US tariff on Indian shrimp is one.</dd><dt>Anti-dumping duty</dt><dd>An extra duty a country charges when it finds imports sold below a fair price.</dd><dt>MPEDA</dt><dd>The Marine Products Export Development Authority, under the Ministry of Commerce and Industry, which promotes seafood exports and publishes their figures.</dd><dt>Exceptional item</dt><dd>A one-off gain or charge reported separately from a company's regular business.</dd><dt>Operating margin</dt><dd>Operating profit (revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Debt to equity</dt><dd>Borrowings over shareholders' funds; 1× means as much debt as equity.</dd><dt>Price to earnings (P/E)</dt><dd>The market value over the last four quarters' profit attributable to shareholders.</dd><dt>Price to book (P/B)</dt><dd>The market value over the shareholders' funds in the balance sheet; below 1× is below book value.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 211
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">10</span> listed companies, results to Jul–Sep 2026; export figures from MPEDA's tables and its press release of 1 Jun 2026; descriptions from the companies' sites.",
+   "body_html": "<p><b>Not stored, and other gaps.</b> Four of the ten companies' statements were not stored when this report's fact file was built: Kings Infra Ventures and Zeal Aqua, both worth ₹100 Cr or more, and NCC Bluewater Products and Uniroyal Marine Exports, both smaller. Their results are not stored; they are kept out of every results sum and the P/E median and are folded back in after FinLit's refill of stored statements. Green Asia Impex and Essex Marine have yearly figures only, so they are in no quarterly sum. FinLit's KPI registry does not cover Seafood yet; FinLit holds no cash-flow statements, cost splits, capital spending, BRSR or insider-trading disclosures for these companies, and no unlisted company's figures were found in the allowed sources. No figure here is missing because of a closed host.</p><p><b>What the figures cover.</b> This report covers the 10 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Seafood, in FinLit's data of 21 Dec 2026. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the companies worth ₹100 Cr or more (7 of the 10), each median over those with the figure (P/E: the 3 with four quarters of results and a profit; one-year return: the 4 with a one-year price record). ROE, ROCE, operating margin, debt to equity and five-year sales growth are FinLit's trailing figures. No company of this sub-industry sits inside another's results in FinLit's list and none has stopped trading, so nothing is counted twice or dropped.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the company's sales; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax; the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. A company's own release may give another figure; this report quotes those only as the company's own, as for Apex Frozen Foods' exceptional item.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date. Waterbase, with a loss over the four quarters, and the six companies without four stored quarters have no P/E here.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the combined sums add the own lines of the 4 companies with those quarters (Apex Frozen Foods, Sharat Industries, Coastal Corporation and Waterbase). Companies worth ₹100 Cr or more that were not stored, 2 of them: Kings Infra Ventures (worth ₹<span class=\"lv\" data-lv=\"c:530215:market_cap:0\">161</span> Cr in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>) and Zeal Aqua (₹<span class=\"lv\" data-lv=\"c:539963:market_cap:0\">132</span> Cr); their results are not stored, and they are kept out of every results sum and the P/E median until the refill folds them back in. Yearly figures are FY22 to FY26 (Sharat Industries from FY23). A quarter label names the quarter's last month. The companies' statements, the US tariff as Apex stated it, inflation and the dates ahead are from FinLit's analyst-written Quick view of 11 Dec 2026, which cites the companies' filings and the official sources named. Shareholding is at 30 Sep 2026 against 30 Jun 2026.</p><p><b>Official figures and company sites.</b> Export figures are MPEDA's: its Marine Products Exports page with ten years of exports by item, market and port, and its press release of 1 Jun 2026 on FY26, both read on 22 Dec 2026 at 04:00 IST. The aquaculture scheme is from MPEDA's announcement of 16 Dec 2026, read at 04:01 IST. What each company does is from its own site, read on 22 Dec 2026 at 04:01 IST (Apex Frozen Foods, Sharat Industries, Waterbase, Kings Infra Ventures); Coastal Corporation's site did not answer and Zeal Aqua's gave no description. No unlisted company is profiled: no company's own site or official page read for this report gives an unlisted seafood exporter's figures, and no rating agency's site was used for this report.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://mpeda.gov.in/?page_id=438\">MPEDA</a>: Marine Products Exports, item-, market- and port-wise export data, FY17 to FY26 (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://mpeda.gov.in/wp-content/uploads/2026/06/MPEDA_2025-26_Export_Figures_ENGLISH_June-1.pdf\">MPEDA</a>: press release, India's seafood exports net US $ 8.46 billion in 2025-26 (1 Jun 2026)</li><li><a class=\"kd-lk2\" href=\"https://mpeda.gov.in/wp-content/uploads/2026/12/Scheme-Announcement-for-the-EFC-Period-2026-27-to-2030-31.pdf\">MPEDA</a>: Aquaculture Scheme Announcement for 2026–27, Sustainable Primary Production (16 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Apex Frozen Foods, results for Jul–Sep 2026 (12 Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: consumer prices, October 2026 (released Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://apexfrozenfoods.in/\">Apex Frozen Foods</a>: company site (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://sharatindustries.com/\">Sharat Industries</a>: company site (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://waterbaseindia.com/\">Waterbase</a>: company site (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://kingsinfra.com/\">Kings Infra Ventures</a>: company site (page read 22 Dec 2026)</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; FinLit's Quick view of 11 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 10 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots, and the industry's split by product is given from MPEDA's export tables</li><li><b>Named mid-size companies</b>: The sub-industry has 10 listed companies in FinLit's data of 21 Dec 2026, and every one has its own snapshot, so there are no companies beyond the top 15 to name</li><li><b>Organised against unorganised</b>: FinLit holds no official split of seafood processing between organised and unorganised businesses; MPEDA's figures cover all exporters together, and the listed companies' revenue includes domestic sales, so no listed or organised share is measured</li><li><b>Capacity and its use</b>: MPEDA's list of processing plants with their capacity is a search form that FinLit could not read for this report, and FinLit holds no company's plant capacity or its use from filings</li><li><b>Raw materials and input costs</b>: FinLit holds no official series of farm-gate shrimp or feed prices; its Quick view says farm-gate prices rose in Aug–Sep 2026 but gives no figure, and the companies' cost of materials is not split in FinLit's results data</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split the companies' power, staff and freight costs; freight is named as a pressure in FinLit's Quick view without a figure</li><li><b>Unit economics</b>: FinLit does not yet hold the companies' volumes or realisation per kilo from their filings; MPEDA gives national tonnes and values, which FinLit does not turn into a per-kilo price because MPEDA does not publish one</li><li><b>Working capital and cash conversion</b>: FinLit does not yet hold the companies' cash-flow statements, inventory or receivable days from their filings, so how much profit turned into cash is not given</li><li><b>Capital spending</b>: FinLit does not yet hold the companies' spending on plants, farms and hatcheries from their cash-flow statements</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10); promoter holdings at 30 Sep 2026 are given for the two companies FinLit holds them for</li><li><b>Taxes and duties</b>: FinLit's sources for this report give no GST rate or Indian customs duty specific to seafood; the US tariff is given as Apex Frozen Foods stated it</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year</li><li><b>Industry KPI table per company</b>: FinLit's KPI registry does not cover Seafood yet (UPGRADE-PLAN layer L1a), so no five-quarter KPI table per company can be shown; the KPIs and where FinLit stands are in the balance sheet section</li><li><b>Unlisted and foreign-owned players</b>: No company's own site or official page read for this report gives an unlisted seafood exporter's figures, and rating agencies' sites were outside this report's sources, so no unlisted company is profiled; MPEDA's national export totals are given instead</li><li><b>The world</b>: FinLit holds no figures for global shrimp supply or prices, or for foreign seafood companies; its Quick view names Ecuador and Vietnam as the other main suppliers without figures</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1461
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Seafood companies farm, process and export fish and shrimp"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The chain runs from hatchery to feed, pond, processing plant and export buyer"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "In FY26 frozen shrimp earned ₹49,037.93 Cr of the ₹73,890.46 Cr exported"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "It is small and concentrated"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Seven of the ten are worth ₹100 Cr or more"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "The US was the largest market by value"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "India exported 19,72,018 tonnes of seafood worth ₹73,890.46 Cr"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Frozen shrimp exports were 7,92,647 tonnes worth ₹49,037.93 Cr in FY26"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, its sales, was ₹274 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together the four reported revenue of ₹827 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Revenue rose at all four on a year earlier"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Apr–Jun 2026 was the strongest quarter for profit and margin"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Apex Frozen Foods reported on 12 Nov 2026 revenue of ₹274 Cr"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "is the largest by value, with an ROE of 7.7%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Coastal Corporation's revenue grew fastest in Jul–Sep 2026"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Essex Marine is the newest in FinLit's data"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Apex Frozen Foods' operating margin went from 4.8% to 5.1%"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Apex Frozen Foods' yearly operating margin was 8.7% in FY22"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "margins did not hold when sales dropped"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "three of the ten listed companies are worth less than ₹100 Cr"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Coastal Corporation's is 1.67×"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "such as 7,92,647 tonnes of frozen shrimp in FY26"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The yearly figures show the cycle"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Technology at the farm is changing too"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Essex Marine is the newest listing in FinLit's data, with figures only for FY26"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "On 16 Dec 2026 MPEDA announced its Aquaculture Scheme for 2026–27"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Its field offices accept applications from 16 Dec 2026"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Their median P/E is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more with a one-year price record rose and"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Promoters held 72.62% of Apex Frozen Foods at 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions held 1.33% (+0.28 points)"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Zeal Aqua's debt to equity is 2.32×"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "frozen shrimp exports grew 13.16% in rupee value but 8.64% in dollar value"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results are due by 14 Feb 2027"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 10 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots, and the industry's split by product is given from MPEDA's export tables"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 10 listed companies in FinLit's data of 21 Dec 2026, and every one has its own snapshot, so there are no companies beyond the top 15 to name"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official split of seafood processing between organised and unorganised businesses; MPEDA's figures cover all exporters together, and the listed companies' revenue includes domestic sales, so no listed or organised share is measured"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "MPEDA's list of processing plants with their capacity is a search form that FinLit could not read for this report, and FinLit holds no company's plant capacity or its use from filings"
+  },
+  "inputs": {
+   "status": "no_data",
+   "reason": "FinLit holds no official series of farm-gate shrimp or feed prices; its Quick view says farm-gate prices rose in Aug–Sep 2026 but gives no figure, and the companies' cost of materials is not split in FinLit's results data"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split the companies' power, staff and freight costs; freight is named as a pressure in FinLit's Quick view without a figure"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' volumes or realisation per kilo from their filings; MPEDA gives national tonnes and values, which FinLit does not turn into a per-kilo price because MPEDA does not publish one"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' cash-flow statements, inventory or receivable days from their filings, so how much profit turned into cash is not given"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' spending on plants, farms and hatcheries from their cash-flow statements"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10); promoter holdings at 30 Sep 2026 are given for the two companies FinLit holds them for"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no GST rate or Indian customs duty specific to seafood; the US tariff is given as Apex Frozen Foods stated it"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry does not cover Seafood yet (UPGRADE-PLAN layer L1a), so no five-quarter KPI table per company can be shown; the KPIs and where FinLit stands are in the balance sheet section"
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "No company's own site or official page read for this report gives an unlisted seafood exporter's figures, and rating agencies' sites were outside this report's sources, so no unlisted company is profiled; MPEDA's national export totals are given instead"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit holds no figures for global shrimp supply or prices, or for foreign seafood companies; its Quick view names Ecuador and Vietnam as the other main suppliers without figures"
+  }
+ },
+ "standard": 2
+}

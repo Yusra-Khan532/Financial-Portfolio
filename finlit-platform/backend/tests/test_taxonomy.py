@@ -17,6 +17,20 @@ from test_integration import ingested, make_settings, store  # noqa: F401  (fixt
 
 # ---------------------------------------------------------------- the lists, from NSE's file
 
+@pytest.fixture
+async def classified(ingested):  # noqa: F811
+    """The ingested store for these tests, which empty company_classification and place the whole universe in it (classify_all, 5,745 rows).
+    Each leaves the table exactly as it found it, so a later test never reads these rows (22 Dec 2026: test_isin's industry list then began with
+    "Industrial Products", 217 companies, instead of its own "Banks")."""
+    async with ingested.pool.acquire() as conn:
+        before = await conn.fetch("SELECT * FROM company_classification")
+    yield ingested
+    async with ingested.pool.acquire() as conn, conn.transaction():
+        await conn.execute("DELETE FROM company_classification")
+        if before:
+            await conn.copy_records_to_table("company_classification", records=[tuple(r.values()) for r in before], columns=list(before[0].keys()))
+
+
 def test_nse_lists_have_12_22_59_197_and_every_level_has_one_parent():
     data = json.loads(taxonomy.DATA.read_text(encoding="utf-8"))
     rows = data["basic_industries"]
@@ -94,8 +108,8 @@ def test_every_basic_industry_the_site_showed_is_placed_by_its_own_name():
 
 # ---------------------------------------------------------------- stored per company, served by the API
 
-async def test_every_company_is_placed_at_start_and_the_api_counts_each_level(ingested):  # noqa: F811
-    store = ingested
+async def test_every_company_is_placed_at_start_and_the_api_counts_each_level(classified):
+    store = classified
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM company_classification")
     placed = await store.classify_all()
@@ -122,8 +136,8 @@ async def test_every_company_is_placed_at_start_and_the_api_counts_each_level(in
             assert (await api.get("/api/taxonomy/company/NOSUCHCO")).status_code == 404
 
 
-async def test_a_full_report_build_places_the_company_and_a_quote_patch_does_not(ingested):  # noqa: F811
-    store = ingested
+async def test_a_full_report_build_places_the_company_and_a_quote_patch_does_not(classified):
+    store = classified
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM company_classification WHERE symbol = 'RELIANCE'")
         summary = json.loads(await conn.fetchval("SELECT body FROM snapshots WHERE symbol = 'RELIANCE' AND section = 'summary' LIMIT 1"))
@@ -134,8 +148,8 @@ async def test_a_full_report_build_places_the_company_and_a_quote_patch_does_not
     assert (await store.classification("RELIANCE"))["industry"] == "Petroleum Products"
 
 
-async def test_a_score_only_save_places_a_new_company_but_never_replaces_a_full_report_place(ingested):  # noqa: F811
-    store = ingested
+async def test_a_score_only_save_places_a_new_company_but_never_replaces_a_full_report_place(classified):
+    store = classified
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM company_classification WHERE symbol IN ('TCS', 'RELIANCE')")
     await store.save_score_only("TCS", "consolidated", {"symbol": "TCS", "model": "v1", "overall": 60, "band": "good", "name": "TCS",
@@ -149,17 +163,17 @@ async def test_a_score_only_save_places_a_new_company_but_never_replaces_a_full_
     assert (await store.classification("RELIANCE"))["basic_industry"] == before["basic_industry"] == "Refineries & Marketing"
 
 
-async def test_peer_rows_name_nse_industry_and_basic_industry_not_the_mixed_sector(ingested):  # noqa: F811
+async def test_peer_rows_name_nse_industry_and_basic_industry_not_the_mixed_sector(classified):
     """The peers list sent a `sector` that was mostly a basic industry ("Computers - Software & Consulting" for INFY); round 2a names both levels."""
-    store = ingested
+    store = classified
     await store.classify_all(force=True)
     [row] = await store.peer_rows(["RELIANCE"])
     assert row["industry"] == "Petroleum Products" and row["basic_industry"] == "Refineries & Marketing"
     assert "sector" not in row
 
 
-async def test_many_companies_at_once_for_a_watchlist_or_portfolio(ingested):  # noqa: F811
-    store = ingested
+async def test_many_companies_at_once_for_a_watchlist_or_portfolio(classified):
+    store = classified
     await store.classify_all(force=True)
     app = create_app(make_settings(), store=store)
     async with app.router.lifespan_context(app):

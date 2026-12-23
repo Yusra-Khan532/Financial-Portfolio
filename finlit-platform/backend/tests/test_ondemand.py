@@ -15,6 +15,7 @@ from finlit.config import Settings
 from finlit.finedge import ESSENTIAL_KEYS, FinEdgeClient, fixture_transport
 from finlit.worker import CORE_PARTS
 from test_integration import ingested, make_settings, store  # noqa: F401  (fixtures)
+from waits import until
 
 
 class SlowTransport(httpx.AsyncBaseTransport):
@@ -248,10 +249,8 @@ async def test_the_first_request_waits_for_the_key_numbers_and_returns_the_page(
     app, tr = await _app(ingested, ondemand_wait_seconds=60.0)
     c = client_with(SlowTransport(0.05))
     async def the_worker():                                  # the always-on drain loop, started by the enqueue's flag
-        for _ in range(100):
-            if await ingested.queue_length():
-                return await worker.drain_queue(c, ingested)
-            await asyncio.sleep(0.05)
+        await until(ingested.queue_length, what="the request queued")
+        return await worker.drain_queue(c, ingested)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
         t0 = time.perf_counter()
         task = asyncio.create_task(the_worker())
@@ -289,27 +288,26 @@ async def test_a_provider_that_is_down_ends_in_a_clear_failure_not_endless_waiti
     async def quick(path, params=None, timeout=10, retries=3, low=False):
         raise worker.FinEdgeError(path, 500, "down")
     c = client_with(SlowTransport(0.0)); c.get = quick
-    async def the_worker():
-        for _ in range(3):
-            for _ in range(100):
-                if await ingested.queue_length():
-                    break
-                await asyncio.sleep(0.05)
-            await worker.drain_queue(c, ingested)
+    async def the_worker(visit):           # the always-on drain loop: whatever is queued while the visitor waits is built (before: three rounds,
+        while not visit.done():             # each waiting at most 5 s for something to be queued)
+            if await ingested.queue_length():
+                await worker.drain_queue(c, ingested)
+            else:
+                await asyncio.sleep(0.02)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
-        task = asyncio.create_task(the_worker())
-        r = await http.get("/api/stocks/TCS")
+        visit = asyncio.create_task(http.get("/api/stocks/TCS"))
+        task = asyncio.create_task(the_worker(visit))
+        r = await visit
         await task
     assert r.status_code == 503 and r.json()["status"] == "build_failed"
 
 
-async def test_limits_per_visitor_and_in_total_still_hold(ingested):
-    app, tr = await _app(ingested, queue_limit_per_hour=1, ondemand_wait_seconds=0.0)
+async def test_the_total_limit_still_holds(ingested):
+    # task #916: there is no per-visitor hourly limit any more; the total cap on companies visitors wait for stays
+    app, tr = await _app(ingested, ondemand_wait_seconds=0.0)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
         assert (await http.get("/api/stocks/TCS")).status_code == 202
-        r = await http.get("/api/stocks/INFY")
-        assert r.status_code == 429 and r.json()["status"] == "busy"
-    app, tr = await _app(ingested, queue_max_pending=1, queue_limit_per_hour=50, ondemand_wait_seconds=0.0)
+    app, tr = await _app(ingested, queue_max_pending=1, ondemand_wait_seconds=0.0)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
         assert (await http.get("/api/stocks/WIPRO")).status_code == 429                    # TCS is already waiting: the total cap of 1 is reached
 
@@ -404,16 +402,16 @@ async def test_a_report_refused_by_our_own_checks_says_so_and_not_that_the_provi
     monkeypatch.setattr(worker, "_build_sections", refuse)
     c = client_with(SlowTransport(0.0))
 
-    async def the_worker():
-        for _ in range(3):
-            for _ in range(100):
-                if await ingested.queue_length():
-                    break
-                await asyncio.sleep(0.05)
-            await worker.drain_queue(c, ingested)
+    async def the_worker(visit):           # the always-on drain loop: whatever is queued while the visitor waits is built (before: three rounds,
+        while not visit.done():             # each waiting at most 5 s for something to be queued)
+            if await ingested.queue_length():
+                await worker.drain_queue(c, ingested)
+            else:
+                await asyncio.sleep(0.02)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
-        task = asyncio.create_task(the_worker())
-        r = await http.get("/api/stocks/TCS")
+        visit = asyncio.create_task(http.get("/api/stocks/TCS"))
+        task = asyncio.create_task(the_worker(visit))
+        r = await visit
         await task
     assert r.status_code == 503 and r.json()["status"] == "build_rejected"
     assert "did not pass our own accuracy checks" in r.json()["detail"] and "did not answer" not in r.json()["detail"]
@@ -433,16 +431,16 @@ async def test_a_refused_report_is_not_rebuilt_on_every_visit_until_the_code_cha
     monkeypatch.setattr(worker, "_build_sections", refuse)
     c = client_with(SlowTransport(0.0))
 
-    async def the_worker():
-        for _ in range(3):
-            for _ in range(100):
-                if await ingested.queue_length():
-                    break
-                await asyncio.sleep(0.05)
-            await worker.drain_queue(c, ingested)
+    async def the_worker(visit):           # the always-on drain loop: whatever is queued while the visitor waits is built (before: three rounds,
+        while not visit.done():             # each waiting at most 5 s for something to be queued)
+            if await ingested.queue_length():
+                await worker.drain_queue(c, ingested)
+            else:
+                await asyncio.sleep(0.02)
     async with app.router.lifespan_context(app), httpx.AsyncClient(transport=tr, base_url="http://test") as http:
-        task = asyncio.create_task(the_worker())
-        r = await http.get("/api/stocks/TCS")
+        visit = asyncio.create_task(http.get("/api/stocks/TCS"))
+        task = asyncio.create_task(the_worker(visit))
+        r = await visit
         await task
         assert r.json()["status"] == "build_rejected" and await ingested.redis.get(refused_key("TCS", "consolidated")) == b"v-old"
         made = len(builds)

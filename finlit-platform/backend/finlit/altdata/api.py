@@ -5,7 +5,8 @@
     GET /api/alt-data/series/{key}         one series, up to 60 months, each with its official link and date
     GET /api/alt-data/industry/{doc_id}    the series that describe one Learn document (vehicles for autos, mutual fund flows for asset managers,
                                            UPI for payments and banks, CEA's power figures for the power sector, industry and sub-industries and
-                                           the Utilities macro sector); since task #893 also "makers": the listed makers' units and shares
+                                           the Utilities macro sector), or an economy document (task #842: B11, B19, B21, B25, B01); since
+                                           task #893 also "makers": the listed makers' units and shares
                                            from FADA's maker-wise tables that describe the document
     GET /api/alt-data/company/{symbol}     task #893: one listed maker's series from FADA's maker-wise tables (retail units and market share by
                                            vehicle class, each with its month, link and date; a figure FADA does not give is marked "not given")
@@ -48,12 +49,16 @@ async def one(request: Request, key: str = Path(..., pattern=r"^[a-z0-9_]{2,40}$
 
 
 @router.get("/api/alt-data/industry/{doc_id}")
-async def industry(request: Request, doc_id: str = Path(..., pattern=r"^A-[IBSM]-[a-z0-9\-]{3,160}$")) -> JSONResponse:
-    """Public. The series that describe one Learn industry, sub-industry, sector or macro sector (an empty list when none does)."""
+async def industry(request: Request, doc_id: str = Path(..., pattern=r"^(A-[IBSM]-[a-z0-9\-]{3,160}|B\d{2})$")) -> JSONResponse:
+    """Public. The series that describe one Learn industry, sub-industry, sector or macro sector, or an economy document (task #842: B11 GST
+    collections, B19 auto sales, B21 digital payments, B25 fund flows, B01 the hub); an empty list when none does. `families` holds each
+    listed series' source and its state (UPI: refused, with the reason)."""
     async with request.app.state.store.pool.acquire() as conn:
         series = await store.for_industry(conn, doc_id) if for_doc(doc_id) else []
         makers = await store.for_industry_makers(conn, doc_id) if for_doc(doc_id, makers=True) else []
-    return JSONResponse({"docId": doc_id, "series": series, "makers": makers, "note": NOTE}, headers=HEADERS)
+        fams = {s["family"] for s in series}
+        families = {k: v for k, v in (await store.families(conn)).items() if k in fams} if fams else {}
+    return JSONResponse({"docId": doc_id, "series": series, "makers": makers, "families": families, "note": NOTE}, headers=HEADERS)
 
 
 @router.get("/api/alt-data/company/{symbol}")

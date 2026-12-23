@@ -26,6 +26,7 @@ from finlit.api import create_app
 from finlit.swot.words import advice_words
 from finlit.web import mount_frontend
 from test_integration import make_settings, store  # noqa: F401  (fixture)
+from test_seo import every_sitemap
 
 BASE = "https://finlitventures.com"
 INDEX = (Path(__file__).resolve().parents[2] / "frontend" / "index.html").read_text()
@@ -134,6 +135,13 @@ def test_story_registry_heads_and_the_advice_guard():
         assert advice_words(w) == [], (advice_words(w), w[:80])
     assert "not investment advice" in t["disclaimer"] and "not registered with SEBI or AMFI" in t["disclaimer"]
     assert "18 December 2026" in t["lead"][0] and "18 December 2026" in " ".join(t["method"])
+
+
+def test_llms_txt_lists_the_data_stories_page():
+    # the list page, not one month's story, so the line stays true when the next story comes
+    llms = (Path(__file__).resolve().parents[2] / "frontend" / "public" / "llms.txt").read_text(encoding="utf-8")
+    assert "(https://finlitventures.com/research/data)" in llms
+    assert "/research/data/" not in llms
 
 
 def test_addresses_are_known_only_for_real_stories():
@@ -252,8 +260,8 @@ async def test_api_csv_crawler_page_markdown_and_sitemap(store):  # noqa: F811
                 assert ix.status_code == 200 and "<h1>FinLit data stories</h1>" in ix.text and f'href="/research/data/{SLUG}"' in ix.text
                 assert (await c.get("/research/data/no-such-story")).status_code == 404
 
-                await store.redis.delete(seo.SITEMAP_KEY)
-                sm = (await c.get("/sitemap.xml")).text
+                await store.redis.delete(seo.SITEMAP_KEY, seo.SITEMAP_LAST_KEY)
+                sm = await every_sitemap(c)
                 assert f"/research/data/{SLUG}</loc><lastmod>{today.isoformat()}</lastmod>" in sm
     finally:
         await _wipe(store)

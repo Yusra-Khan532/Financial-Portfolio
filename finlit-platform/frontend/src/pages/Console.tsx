@@ -1,5 +1,5 @@
 import { JobsBanner } from "../components/JobsBanner";
-import { AiModes } from "../components/admin/AiModes";   // task #794 (F2): outside / local / off per AI feature
+import { AI_OUTSIDE_WARNING, AiModes, confirmOutsideOn } from "../components/admin/AiModes";   // task #794 (F2): outside / local / off per AI feature
 import { useState } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -26,6 +26,7 @@ import { StorageAdmin } from "../components/admin/StorageAdmin";
 import { VisitorsAdmin } from "../components/admin/VisitorsAdmin";
 import { MailAdmin } from "../components/admin/MailAdmin";
 import { DataSourceAdmin } from "../components/admin/DataSourceAdmin";
+import { DataChecks } from "../components/admin/DataChecks";   // task #675 (L9)
 import { AnswerCheck } from "../components/admin/AnswerCheck";
 import { AskEngine } from "../components/admin/AskEngine";
 import { AskCost } from "../components/admin/AskCost";
@@ -71,8 +72,8 @@ function NotifyList() {
   );
 }
 
-/** Switches that show a feature to administrators only until they are turned on for everyone. */
-function Features() {
+/** Switches that show a feature to administrators only until they are turned on for everyone. Exported for its test. */
+export function Features() {
   const qc = useQueryClient(); const { toast } = useUI();
   const q = useQuery({ queryKey: ["admin-features"], queryFn: () => apiGet<{ features: { name: string; enabled: boolean; updatedAt: string; updatedBy: string | null }[] }>("/api/admin/features"), retry: false });
   const set = useMutation({
@@ -99,7 +100,9 @@ function Features() {
         <div key={f.name} style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", padding: "8px 0" }}>
           <b>{LABEL[f.name] || f.name}</b>
           <span className="muted">{f.enabled ? "On for everyone" : "Administrators only"}{f.updatedBy ? ` · Changed by ${f.updatedBy}, ${stamp(f.updatedAt)}` : ""}</span>
-          <button className={"btn" + (f.enabled ? "" : " primary")} disabled={set.isPending} onClick={() => set.mutate({ name: f.name, enabled: !f.enabled })}>{f.enabled ? "Switch off" : "Switch on for everyone"}</button>
+          <button className={"btn" + (f.enabled ? "" : " primary")} disabled={set.isPending}
+            onClick={() => { if (f.enabled || f.name !== "ai_outside" || confirmOutsideOn()) set.mutate({ name: f.name, enabled: !f.enabled }); }}>{f.enabled ? "Switch off" : "Switch on for everyone"}</button>
+          {f.name === "ai_outside" && f.enabled && <p className="aimd-warn" role="alert" style={{ flexBasis: "100%", margin: 0 }}>{AI_OUTSIDE_WARNING}</p>}{/* the owner, 22 Dec 2026 (PR #2163) */}
         </div>))}
     </section>
   );
@@ -265,6 +268,7 @@ function Health() {
           </>
         )}
       </div>
+      <DataChecks r={h.dataChecks} />
       {h.recentProblems.length > 0 && <div className="tw"><table className="qtt"><thead><tr><th>Company</th><th>Result</th><th>When</th><th>Detail</th></tr></thead><tbody>{h.recentProblems.map((p, i) => <tr key={i}><td><b>{codeText(p.symbol)}</b></td><td>{p.status}</td><td>{stamp(p.at)}</td><td className="mono">{p.detail}</td></tr>)}</tbody></table></div>}
     </section>
     </>
