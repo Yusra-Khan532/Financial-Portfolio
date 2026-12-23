@@ -9,6 +9,9 @@ POST /api/concalls/summary         the AI summary of a call, written once from i
                                    it uses one of the plan's AI summaries (Silver and Gold, counted with the FinLit Prism summaries); after that it opens free.
                                    Task #432: headings the model chooses, points with page references (checked); one kept in the old short form is written
                                    again once in the new form without using anyone's summaries.
+GET  /api/concalls/company/{symbol}  task #882: one company's calls (the same cards), each with its stored AI summary where one is kept and the
+                                   member's plan opens AI summaries. Reads only: it never writes a summary and never uses one of anyone's summaries.
+                                   FinLit AI's get_earnings_calls tool reads it as the member.
 """
 from __future__ import annotations
 
@@ -274,6 +277,71 @@ async def file(request: Request, link: str = Query(..., max_length=600)):
     return Response(content=pdf, media_type="application/pdf", headers={
         "Content-Disposition": "inline", "Cache-Control": "public, max-age=86400", "X-Frame-Options": "SAMEORIGIN",
         "Content-Security-Policy": "default-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"})
+
+
+# ------------------------------------------------------------------------------------------------ one company's calls, for FinLit AI (task #882)
+# FinLit AI had no tool for the calls and their summaries (plan A8's coverage check, family "concalls"). The tool asks the website as the member
+# (ask/gateway.py), so the plan rule lives here, the same as the AI Summary button's: a stored summary's text is given only to a plan that opens AI
+# summaries (quota.allowance(ctx, "summary") > 0: every paid plan; an administrator counts as Gold). A visitor or the Free plan gets the reason, never a
+# word of the text, and is not told whether one is stored. Nothing is written: no summary is made, no member's summaries are used, the member's own
+# list of summaries (concall_summary_mine) is not touched. A summary is read from the call's transcript link first, then its presentation's (one written
+# before the transcript was filed is kept under the presentation's link); its text is shown as the page shows it (trim_cut: a point cut off mid-word and
+# any line that reads as advice are left out; the stored row is not changed).
+COMPANY_CALLS = 8
+NOT_OPEN = "AI summaries of calls are part of every paid plan, which this member's plan does not include."
+NOT_KEPT = ("No AI summary of this call is stored on FinLit yet. One is written once, when a member on a paid plan presses AI Summary on the call's "
+            "card on the Concall Monitor (finlitventures.com/concalls); it is not written here.")
+
+
+def summary_links(card: Dict[str, Any]) -> List[str]:
+    """The documents a call's stored summary may be kept under: its transcript, then its presentation. Pure: tested."""
+    out = [((card.get("transcript") or {}).get("doc") or {}).get("link"), ((card.get("ppt") or {}).get("doc") or {}).get("link")]
+    return [x for x in dict.fromkeys(out) if x]
+
+
+def with_summary(card: Dict[str, Any], opens: bool, kept: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+    """One card for the company route: the page's card (without its sort key) and its summary as this plan may see it. Pure: tested."""
+    out = {k: v for k, v in card.items() if k != "sortKey"}
+    links = summary_links(card)
+    if not links:
+        out["summary"] = {"why": (card.get("summary") or {}).get("why") or "Neither a transcript nor a presentation is filed for this call."}
+    elif not opens:
+        out["summary"] = {"why": NOT_OPEN, "plan": "silver"}
+    else:
+        row = next((kept[x] for x in links if x in kept), None)
+        if row is None:
+            out["summary"] = {"why": NOT_KEPT}
+        else:
+            text = row["text"] or ""
+            shown = trim_cut(text) if is_sectioned(text) else clean_summary(text)
+            written = row.get("created_at")
+            out["summary"] = {"source": row["source_kind"], "link": row["link"], "text": shown or text,
+                              "written": written.isoformat() if hasattr(written, "isoformat") else written}
+    return out
+
+
+@router.get("/company/{symbol}")
+async def company_calls(request: Request, symbol: str, limit_: int = Query(6, ge=1, le=COMPANY_CALLS, alias="limit")):
+    from ..aliases import canonical
+    from ..ask import quota
+    sym = canonical(symbol)
+    if not re.fullmatch(r"[A-Z0-9&.\-]{1,20}", sym):
+        raise fail(404, "not_found", "No such company.")
+    ctx = await current(request)
+    data = await _cards(request)
+    mine = [c for c in data["cards"] if c["symbol"] == sym]          # the page's order: upcoming calls first, then the newest held call
+    pick = mine[:limit_]
+    opens = quota.allowance(ctx, "summary") > 0
+    kept: Dict[str, Dict[str, Any]] = {}
+    links = [x for c in pick for x in summary_links(c)]
+    if opens and links:
+        async with request.app.state.store.pool.acquire() as conn:
+            kept = {r["link"]: dict(r) for r in await conn.fetch(
+                "SELECT link, source_kind, text, created_at FROM concall_summaries WHERE link = ANY($1::text[]) AND symbol = $2", links, sym)}
+    return _json({"symbol": sym, "name": mine[0]["name"] if mine else None, "calls": [with_summary(c, opens, kept) for c in pick], "total": len(mine),
+                  "summariesOpen": opens, "readAt": data["readAt"], "source": service.SOURCE, "disclaimer": DISCLAIMER,
+                  "why": None if mine else (f"No call filings of {sym} from the last {service.LOOKBACK_DAYS} days, and no scheduled call, are stored on "
+                                            "FinLit's Concall Monitor.")})
 
 
 class SummaryIn(BaseModel):

@@ -26,7 +26,7 @@ def _got(text, filed=F):
 
 
 def test_minerals_and_mining_is_in_the_registry_with_one_vocabulary():
-    assert len(R.INDUSTRIES) == 31 and R.MINERALS.levels[0] == ("industry", "Minerals & Mining")
+    assert len(R.INDUSTRIES) == 36 and R.MINERALS.levels[0] == ("industry", "Minerals & Mining")
     assert R.MINERALS.kpi_ids == ("ore_production_mt", "ore_sales_mt")
     assert set(R.MINERALS.kpi_ids) == {m.key for m in K.MEASURES["minerals"]} and K.key_of("Minerals & Mining") == "minerals"
     assert all(k.unit == "mt" and k.comparable and not k.required for k in R.MINERALS.kpis)

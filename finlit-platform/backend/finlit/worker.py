@@ -1539,6 +1539,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_hh.add_argument("--force", action="store_true", help="run the set even when it is not due")
     p_hh.add_argument("--own-when-no-key", action="store_true", help="with no model key (or outside AI off), ask the set on FinLit's own path "
                       "(every outside engine off, graded by code) instead of skipping it (the no-key launch, 22 Dec 2026)")
+    p_rc = sub.add_parser("run-recheck", help="after each deploy: the owner's recheck set (task #867; finlit/ask/recheckjob.py), asked on FinLit's own path and graded by code, only when due (the code changed, or the last run is 7 days old)")
+    p_rc.add_argument("--force", action="store_true", help="run the set even when it is not due")
     p_cd = sub.add_parser("company-docs", help="nightly: one document per listed company (task #807, FinLit AI A4; finlit/company_docs.py), built by code from FinLit's public data, every figure traced, no outside model")
     p_cd.add_argument("--max-minutes", type=float, default=25.0, help="stop after this many minutes; the next run continues")
     p_cd.add_argument("--limit", type=int, default=400, help="companies built in this run")
@@ -2921,6 +2923,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .mf import record_run
             try:
                 res = await irisjob.run(settings, store, force=args.force, own_fallback=args.own_when_no_key)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0 if res.get("status") != "failed" else 1
+        if args.cmd == "run-recheck":
+            from .ask import recheckjob
+            from .mf import record_run
+            try:
+                res = await recheckjob.run(settings, store, force=args.force)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
