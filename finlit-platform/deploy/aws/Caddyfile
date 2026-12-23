@@ -30,6 +30,25 @@
 	@www host www.finlitventures.com
 	redir @www https://finlitventures.com{uri} permanent
 
+	# app.finlitventures.com (task #706, 18 Dec 2026): every page there goes to the same path and query on the bare domain with a permanent redirect,
+	# so search engines see one site, not a full second copy (before: every page answered 200 there, with a canonical link to finlitventures.com).
+	# Only GET and HEAD of pages and site files move. These keep answering on the app host exactly as before, because programs call them there:
+	#   /api, /api/*        the browser extension asks the FinLit address the person last visited, which can be the app host (extension/background.js
+	#                       ORIGINS; the sign-in cookie belongs to that exact host), and a tab still open on the app host keeps calling its own /api
+	#   /mcp, /mcp/*        AI assistants connected to the MCP server on that address
+	#   /.well-known/*      the MCP card and domain proofs (task #678)
+	#   /assets/*           the code chunks a tab still open on the app host loads later (a cross-site redirect would break them)
+	#   /version.json       that open tab's "a new version is ready" check, so it offers the reload that then lands on finlitventures.com
+	#   /sw.js              the browser's own update check of the app host's offline worker (a redirected worker script is refused)
+	# There is no sign-in callback (no OAuth) on any host. POST, PUT and the rest are never redirected. The same list is checked in
+	# backend/tests/test_app_host_redirect_706.py and, through a real Caddy, in deploy/aws/test-app-host.sh.
+	@app_page {
+		host app.finlitventures.com
+		method GET HEAD
+		not path /api /api/* /mcp /mcp/* /.well-known/* /assets/* /version.json /sw.js
+	}
+	redir @app_page https://finlitventures.com{uri} permanent
+
 	# Security headers. "?" = only when the app has not already set the same header.
 	header {
 		?X-Content-Type-Options "nosniff"
@@ -44,8 +63,10 @@
 	# Cache-Control is decided by the app (backend/finlit/web.py), per file, and Caddy passes it through untouched:
 	#   /assets/*  hashed names -> immutable for a year, but a MISSING asset is a 404 with no-store
 	#   index.html, version.json, sw.js, theme-init.js -> no-cache (always revalidated)
+	#   pages (/, /stocks/TCS ...) -> the app says which ones Cloudflare may keep for 5 minutes (backend/finlit/edgecache.py, task #673), so "/"
+	#   is not in the list below: a second Cache-Control header on it would contradict the app's
 	# Do NOT add a blanket header for /assets/* here: it would also stamp "immutable, 1 year" on the 404 of a file from an older release.
-	@fresh path / /index.html /version.json /sw.js /theme-init.js
+	@fresh path /index.html /version.json /sw.js /theme-init.js
 	header @fresh Cache-Control "no-cache"
 
 	# Caddy puts the visitor's address into X-Forwarded-For and discards whatever the visitor sent, which is exactly what the app expects

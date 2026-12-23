@@ -55,8 +55,16 @@ VERBS = re.compile(r"\b(buy|sell|hold|accumulate|reduce your|avoid)\b", re.I)   
 # Advice words are fine inside the disclaimer and a few fixed phrases; the scan removes those first.
 ADVICE_OK = re.compile(r"not a recommendation to buy, sell or hold[^.]*\.|buy, sell or hold any security|buy-back|buyback|sell-off|"
                        r"shareholding|holdings?\b|holders?\b|household|threshold|stakeholders?", re.I)
+WHY_THIN = re.compile(r"No figures are shown for .{1,120}? yet: ([^<]{1,200}?\.)(?:<|\s|$)")   # the reason a company page without figures gives (seofacts.why_none)
 OLD_LOGO_HINTS = ("og-finlit-1200x630", "finlit-ventures-logo", "finlit-ventures-pdf-logo")   # the 28 Nov 2026 walking-figure artwork
 NEW_LOGO_HINTS = ("finlit-lockup", "finlit-mark", "icon-512", "favicon", "apple-touch-icon")    # the 6 Dec 2026 pack (task #553)
+# Sentences a person has read (task #915, 22 Dec 2026) that say what a company, a bank or a fund does, never what a reader should do. Exact words, removed
+# before the scan, so any other sentence with one of the verbs is still listed for a person to read.
+READ_OK = re.compile("|".join(re.escape(x) for x in (
+    "Can I still sell my gold fund of funds units?", "sells bonds to the RBI and agrees to buy them back", "which buy vehicles from makers and sell and service them",
+    "covers the companies that design, build and sell finished vehicles in India", "Makers of the packs that hold food, medicines, cosmetics and goods")), re.I)
+# Moved addresses whose new page is kept out of search on purpose, with the reason (the same list as tests/test_seo_pipeline.py).
+MOVED_NOINDEX_OK = {"/sector-rotation": "Sector Rotation is for Gold members (decided 12 Dec 2026)"}
 
 
 class Page(HTMLParser):
@@ -199,20 +207,35 @@ class Audit:
             if bot.lower() not in robots.lower():
                 self.flag("low", "robots", f"{bot} is not named in robots.txt (it then follows the * group)")
         r = await self.get(c, self.base + "/sitemap.xml")
-        locs = [html.unescape(x) for x in re.findall(r"<loc>([^<]+)</loc>", r.text)] if r.status_code == 200 else []   # XML writes & as &amp; (task #665)
-        mods = re.findall(r"<lastmod>([^<]+)</lastmod>", r.text) if r.status_code == 200 else []
+        text = r.text if r.status_code == 200 else ""
+        parts: Dict[str, int] = {}
+        if "<sitemapindex" in text:   # task #664 part 3: an index of one sitemap per page type; read each part
+            body = []
+            for part in [html.unescape(x) for x in re.findall(r"<loc>([^<]+)</loc>", text)]:
+                rp = await self.get(c, part)
+                parts[part] = rp.status_code
+                if rp.status_code != 200:
+                    self.flag("high", "sitemap", f"the sitemap part {part} answers {rp.status_code}")
+                else:
+                    body.append(rp.text)
+            text = "\n".join(body)
+        locs = [html.unescape(x) for x in re.findall(r"<loc>([^<]+)</loc>", text)]   # XML writes & as &amp; (task #665)
+        mods = re.findall(r"<lastmod>([^<]+)</lastmod>", text)
         kinds: Dict[str, List[str]] = defaultdict(list)
         for u in locs:
             p = urlsplit(u).path.strip("/")
             head = p.split("/")[0] if p else "(home)"
             kinds[head if "/" in p else (head if head in ("stocks", "funds", "glossary") else "pages")].append(u)
         common = Counter(mods).most_common(3)
-        f["sitemap"] = {"status": r.status_code, "urls": len(locs), "is_index": "<sitemapindex" in r.text, "by_type": {k: len(v) for k, v in sorted(kinds.items())},
+        f["sitemap"] = {"status": r.status_code, "urls": len(locs), "is_index": "<sitemapindex" in r.text, "parts": parts, "with_lastmod": len(mods),
+                        "by_type": {k: len(v) for k, v in sorted(kinds.items())},
                         "lastmod_most_common": common, "hosts": sorted({urlsplit(u).netloc for u in locs})}
         if r.status_code != 200 or not locs:
             self.flag("high", "sitemap", f"sitemap.xml answers {r.status_code} with {len(locs)} addresses")
-        if mods and common and common[0][1] / max(len(mods), 1) > 0.5:
-            self.flag("medium", "sitemap", f"{common[0][1]} of {len(mods)} lastmod dates are the same day ({common[0][0]}): not the real last-change dates")
+        # task #664's target: under a tenth of the lastmod dates on any one day (real last-change days spread; a stamp does not)
+        f["sitemap"]["lastmod_top_share"] = round(common[0][1] / len(mods), 4) if mods else None
+        if mods and common[0][1] / len(mods) > 0.1:
+            self.flag("medium", "sitemap", f"{common[0][1]} of {len(mods)} lastmod dates are the same day ({common[0][0]}): more than a tenth, so perhaps a stamp rather than real last-change dates")
         if not f["sitemap"]["is_index"] and len(locs) > 5000:
             self.flag("low", "sitemap", f"one flat sitemap of {len(locs)} addresses (the plan: an index plus stocks/funds/glossary/pages children)")
         r = await self.get(c, self.base + "/llms.txt")
@@ -239,10 +262,14 @@ class Audit:
             for alt in ("https://www.finlitventures.com/", "http://finlitventures.com/", "https://app.finlitventures.com/"):
                 st, loc = await self.status(c, alt)
                 f.setdefault("hosts", {})[alt] = [st, loc]
-                if alt.startswith("https://app.") and st == 200:
-                    self.flag("low", "hosts", "app.finlitventures.com serves full copies (200) instead of a 301 to the main site")
-                elif not alt.startswith("https://app.") and st not in (301, 308):
-                    self.flag("high", "hosts", f"{alt} answers {st}, not a permanent redirect")
+                # every alternative host, the app host too since task #706 (18 Dec 2026), must answer a page with a permanent redirect to the main site
+                if st not in (301, 308) or not str(loc or "").startswith("https://finlitventures.com/"):
+                    self.flag("high", "hosts", f"{alt} answers {st} ({loc or 'no Location'}), not a permanent redirect to https://finlitventures.com/")
+            # ...while the app host keeps answering /api itself: the browser extension may still call it there (task #706)
+            st, loc = await self.status(c, "https://app.finlitventures.com/api/health")
+            f["hosts"]["https://app.finlitventures.com/api/health"] = [st, loc]
+            if st != 200:
+                self.flag("high", "hosts", f"https://app.finlitventures.com/api/health answers {st} ({loc or 'no Location'}): the extension's API calls there break")
         self.findings["files"] = f
         return locs
 
@@ -267,7 +294,7 @@ class Audit:
                     "seo_links": len(g.hrefs), "ld_types": sorted({str(i.get("@type")) for i in items}), "ld_images": sorted(set(logos_in(items))),
                     "og_image": g.meta.get("og:image", ""), "twitter_card": g.meta.get("twitter:card", ""), "icons": icons,
                     "internal_links": sorted({h for h in g.all_hrefs if h.startswith("/") and not h.startswith("//")})})
-        clean = ADVICE_OK.sub(" ", text)
+        clean = READ_OK.sub(" ", ADVICE_OK.sub(" ", text))
         out["advice_words"] = sorted({m.group(0).lower() for m in ADVICE.finditer(clean)})
         out["verbs"] = [clean[max(0, m.start() - 70):m.end() + 40].strip() for m in VERBS.finditer(clean)][:3]
         out["sentences"] = [x.strip() for x in re.split(r"(?<=[.!?:])\s+|\s{2,}", text) if x.strip()]
@@ -347,7 +374,7 @@ class Audit:
                     r = await self.get(c, tgt)
                     g = Page()
                     g.feed(r.text)
-                    if r.status_code != 200 or "noindex" in g.meta.get("robots", ""):
+                    if r.status_code != 200 or ("noindex" in g.meta.get("robots", "") and p["path"] not in MOVED_NOINDEX_OK):
                         self.flag("medium", "moved", f"{p['path']} redirects to {p['location']}, which answers {r.status_code} {g.meta.get('robots', '')}".strip())
             # Made-up addresses must answer 404.
             for fake in FAKE:
@@ -368,7 +395,14 @@ class Audit:
             stocks = self.rnd.sample(by_type.get("stocks", []), min(40, len(by_type.get("stocks", []))))
             got = await asyncio.gather(*(self.get(c, self.base + p) for p in stocks))
             thin = [p for p, r in zip(stocks, got) if r.status_code == 200 and "How healthy is" not in r.text]
-            self.findings["company_facts"] = {"sampled": len(stocks), "with_facts": len(stocks) - len(thin), "thin": thin}
+            text = {p: r.text for p, r in zip(stocks, got)}
+            why = {p: (m.group(1) if (m := WHY_THIN.search(html.unescape(text[p]))) else "no reason given") for p in thin}
+            other = {p: r.status_code for p, r in zip(stocks, got) if r.status_code != 200}
+            self.findings["company_facts"] = {"sampled": len(stocks), "with_facts": len(stocks) - len(thin) - len(other), "thin": thin, "why": why, "not_200": other,
+                                              "symbols": [p.rsplit("/", 1)[-1] for p in stocks]}
+            silent = [p for p, w in why.items() if w == "no reason given"]
+            if silent:
+                self.flag("medium", "content", f"{len(silent)} of the thin company pages do not say why they have no figures: {', '.join(p.rsplit('/', 1)[-1] for p in silent)}")
             if stocks and len(thin) > len(stocks) // 20:
                 self.flag("high", "content", f"{len(stocks) - len(thin)} of {len(stocks)} random company pages carry the facts block; the rest are thin "
                           f"(for example {', '.join(t.rsplit('/', 1)[-1] for t in thin[:5])})")
@@ -405,7 +439,8 @@ class Audit:
                  f"- llms.txt {files['llms']['status']} ({files['llms']['chars']} characters); files: {files.get('files')}",
                  f"- hosts: {files.get('hosts', {})}",
                  f"- pages audited: {len(f['pages'])}; links and sitemap addresses checked: {f['links_checked']}",
-                 f"- company pages with the facts block: {f.get('company_facts', {}).get('with_facts')} of {f.get('company_facts', {}).get('sampled')} sampled", "",
+                 f"- company pages with the facts block: {f.get('company_facts', {}).get('with_facts')} of {f.get('company_facts', {}).get('sampled')} sampled",
+                 *(f"  - {p.rsplit('/', 1)[-1]}: {w}" for p, w in f.get("company_facts", {}).get("why", {}).items()), "",
                  "## Problems found (most serious first)", ""]
         order = {"high": 0, "medium": 1, "low": 2}
         seen = set()

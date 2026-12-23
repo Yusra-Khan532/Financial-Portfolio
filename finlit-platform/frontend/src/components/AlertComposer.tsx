@@ -309,7 +309,7 @@ export function AlertButton({ symbol, className, label }: { symbol: string; clas
   const { upgrade } = useUI();
   return (
     <>
-      <button className={className || "alx-bell"} onClick={() => (user ? setOpen(true) : upgrade("basic", "Alerts need a free account."))} aria-label={`Create an alert for ${symbol}`} title="Create an alert">
+      <button className={className || "alx-bell"} onClick={() => (user ? setOpen(true) : upgrade("basic", "Alerts need a free account."))} aria-label={label ? `${label} for ${symbol}` : `Create an alert for ${symbol}`} title="Create an alert">
         <Icon name="bell" />{label && <span>{label}</span>}
       </button>
       <AlertModal open={open} onClose={() => setOpen(false)} preset={{ symbol }} />

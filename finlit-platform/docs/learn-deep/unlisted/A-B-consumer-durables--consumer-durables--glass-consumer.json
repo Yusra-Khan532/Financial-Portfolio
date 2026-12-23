@@ -1,0 +1,151 @@
+{
+ "doc_id": "A-B-consumer-durables--consumer-durables--glass-consumer",
+ "checked_on": "2026-12-21",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "imports_subject_tonnes",
+   "label": "Imports of opal glassware from China PR and UAE (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "Apr 2020 to Mar 2021 (DGTR's period of investigation)",
+   "value": 3410,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 16,
+   "quote": "Subject imports MT 2,466 3,041 6,6s9 3,410"
+  },
+  {
+   "measure": "imports_subject_tonnes_fy18",
+   "label": "Imports of opal glassware from China PR and UAE (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "FY18",
+   "value": 2466,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 16,
+   "quote": "Subject imports MT 2,466 3,041 6,6s9 3,410"
+  },
+  {
+   "measure": "imports_china_tonnes",
+   "label": "Imports of opal glassware from China PR (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "Apr 2020 to Mar 2021",
+   "value": 2993,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 16,
+   "quote": "China PR MT 2,158 2,343 4,386 2,993"
+  },
+  {
+   "measure": "imports_uae_tonnes",
+   "label": "Imports of opal glassware from UAE (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "Apr 2020 to Mar 2021",
+   "value": 417,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 16,
+   "quote": "UAE MT 308 697 417"
+  },
+  {
+   "measure": "imports_other_tonnes",
+   "label": "Imports of opal glassware from other countries (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "Apr 2020 to Mar 2021",
+   "value": 517,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 16,
+   "quote": "Other imports MT 1,598 1,619 t,240 517"
+  },
+  {
+   "measure": "import_share_original",
+   "label": "Share of imports from China PR and UAE in Indian demand, injury period of the original investigation (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "injury period of the original investigation",
+   "value": 42,
+   "unit": "% of Indian demand",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 36,
+   "quote": "the share of subject imports in Indian demand was as high as 42%o over the injury period of the original investigation, and the same declined to 4%o ovet the injury period of the first sunset review. It was 12Yo at the time of the present review."
+  },
+  {
+   "measure": "import_share_first_review",
+   "label": "Share of imports from China PR and UAE in Indian demand, injury period of the first sunset review (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "injury period of the first sunset review",
+   "value": 4,
+   "unit": "% of Indian demand",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 36,
+   "quote": "the share of subject imports in Indian demand was as high as 42%o over the injury period of the original investigation, and the same declined to 4%o ovet the injury period of the first sunset review. It was 12Yo at the time of the present review."
+  },
+  {
+   "measure": "import_share_2022_review",
+   "label": "Share of imports from China PR and UAE in Indian demand at the 2022 review (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "Apr 2020 to Mar 2021",
+   "value": 12,
+   "unit": "% of Indian demand",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 36,
+   "quote": "the share of subject imports in Indian demand was as high as 42%o over the injury period of the original investigation, and the same declined to 4%o ovet the injury period of the first sunset review. It was 12Yo at the time of the present review."
+  },
+  {
+   "measure": "capacity_2011",
+   "label": "Indian opal glassware capacity in 2011 (the Authority's note) (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "2011",
+   "value": 3500,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 36,
+   "quote": "increase in the capacity from 3,500 MT (2011) to 55,000 MT at present."
+  },
+  {
+   "measure": "capacity_2022",
+   "label": "Indian opal glassware capacity at the 2022 review (the Authority's note) (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "at the 2022 review",
+   "value": 55000,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 36,
+   "quote": "increase in the capacity from 3,500 MT (2011) to 55,000 MT at present."
+  },
+  {
+   "measure": "capacity_installed_submitted",
+   "label": "Installed capacity of the three Indian producers, as the domestic industry submitted it (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "at the 2022 review",
+   "value": 54500,
+   "unit": "tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 31,
+   "quote": "includes three producers with a total installed capacity of 54,500 MT."
+  },
+  {
+   "measure": "planned_investment",
+   "label": "Investment the Indian producers planned to expand capacity (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "at the 2022 review",
+   "value": 305,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 34,
+   "quote": "the Indian industry is also plaruring further investments to the tune of Rs. 305 crores in future to expand their production capacities"
+  },
+  {
+   "measure": "price_decline",
+   "label": "Fall in the price of opal glassware over the base year (DGTR final findings, second sunset review, 6 May 2022; read 21 Dec 2026)",
+   "period": "FY13 to Apr 2020-Mar 2021",
+   "value": 12,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://dgtr.gov.in/sites/default/files/2024-08/Final%20Finding-SSR.pdf",
+   "page": 33,
+   "quote": "Decline over base year (-)12%"
+  }
+ ]
+}

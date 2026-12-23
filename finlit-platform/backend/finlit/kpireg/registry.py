@@ -112,6 +112,11 @@ BANKS = Industry(
 # a regulator's results format: each company chooses what it prints, so a blank is often the company's choice, and the reason says so.
 _OWN = "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call."
 
+# IT, pharma and cement (task #887, A14): a KPI the registry's own words say each company prints on its own basis (constant-currency growth over
+# the quarter or the year; deal value counted with or without renewals; voluntary or total attrition; utilisation with or without trainees;
+# "North America" or "the Americas" or "the US"; US or North America formulations; branded or all domestic sales; R&D on its own revenue base;
+# ANDAs cumulative or in the period; volume with or without clinker; EBITDA and realisation per tonne with or without other operating income) is
+# marked comparable=False: read against the company's own past, never ranked or put side by side (charts.kpi_pick, the report writer, the cards)
 IT = Industry(
     key="it", name="IT - Software",
     levels=(("industry", "IT - Software"), ("basic_industry", "Computers - Software & Consulting"), ("basic_industry", "Software Products")),
@@ -121,21 +126,21 @@ IT = Industry(
         Kpi("cc_growth", "Revenue growth in constant currency", "Revenue growth with currency moves taken out, over the quarter or the year, as "
             "the company prints it.", "%", (DECK, CALL), "Growth from the business itself, not from the rupee or other currencies; the "
             "company says whether it is over the quarter or the year.", _OWN + " Smaller companies that bill mostly in rupees often do not print it.",
-            sources=("cc_growth",)),
+            sources=("cc_growth",), comparable=False),
         Kpi("deal_wins", "Deal wins (total contract value)", "Total contract value of the deals signed in the quarter.", "usd_mn", (DECK, CALL),
             "Work signed for the coming years; companies count it differently (new deals only, or renewals too).",
-            _OWN + " Several companies print no deal value at all.", sources=("deal_wins",)),
+            _OWN + " Several companies print no deal value at all.", sources=("deal_wins",), comparable=False),
         Kpi("headcount", "Employees", "Total employees at the end of the quarter.", "count", (DECK, CALL, RESULTS),
             "The size of the workforce; changes show hiring or cuts.", _OWN, sources=("headcount",)),
         Kpi("attrition", "Attrition", "Employees who left over the last twelve months, as a % of employees.", "%", (DECK, CALL),
             "How many people leave; companies print voluntary or total attrition, so the basis is read with the figure.", _OWN,
-            sources=("attrition",)),
+            sources=("attrition",), comparable=False),
         Kpi("utilisation", "Utilisation", "Billed effort as a % of available effort, excluding trainees when both are printed.", "%", (DECK, CALL),
-            "How much of the workforce is on paid work.", _OWN + " Many companies stopped printing it.", sources=("utilisation",)),
+            "How much of the workforce is on paid work.", _OWN + " Many companies stopped printing it.", sources=("utilisation",), comparable=False),
         Kpi("geo_north_america", "Revenue share: North America", "Share of revenue from North America (or the Americas, or the US).", "%",
-            (DECK,), "Where the revenue comes from.", _OWN, sources=("geo_north_america",)),
+            (DECK,), "Where the revenue comes from.", _OWN, sources=("geo_north_america",), comparable=False),
         Kpi("geo_europe", "Revenue share: Europe", "Share of revenue from Europe, with the UK when printed together.", "%", (DECK,),
-            "Where the revenue comes from.", _OWN, sources=("geo_europe",)),
+            "Where the revenue comes from.", _OWN, sources=("geo_europe",), comparable=False),
         Kpi("geo_india", "Revenue share: India", "Share of revenue from India.", "%", (DECK,), "Where the revenue comes from.", _OWN,
             sources=("geo_india",)),
     ),
@@ -148,16 +153,16 @@ PHARMA = Industry(
           "company, cumulatively or in the period, as it says."),
     kpis=(
         Kpi("us_revenue", "US revenue", "Revenue from the US (or North America) formulations in the quarter.", "cr", (DECK, CALL),
-            "The size of the US generics business.", _OWN + " A company with no US business has none.", sources=("us_revenue",)),
+            "The size of the US generics business.", _OWN + " A company with no US business has none.", sources=("us_revenue",), comparable=False),
         Kpi("india_revenue", "India revenue", "Revenue from India (branded generics or domestic formulations) in the quarter.", "cr", (DECK, CALL),
-            "The size of the India business.", _OWN, sources=("india_revenue",)),
+            "The size of the India business.", _OWN, sources=("india_revenue",), comparable=False),
         Kpi("rnd_spend", "R&D spend", "Research and development expense in the quarter.", "cr", (DECK, CALL, RESULTS),
             "Money spent on new products.", _OWN, sources=("rnd_spend",)),
         Kpi("rnd_pct", "R&D spend, % of revenue", "Research and development expense as a % of revenue, as the company prints it.", "%",
-            (DECK, CALL), "Research spending against the size of the company.", _OWN, sources=("rnd_pct",)),
+            (DECK, CALL), "Research spending against the size of the company.", _OWN, sources=("rnd_pct",), comparable=False),
         Kpi("anda_filed", "ANDAs filed", "Abbreviated new drug applications filed with the US FDA, cumulative or in the period as printed.", "count",
             (DECK,), "The pipeline of US generic products.", _OWN + " Only companies selling generics in the US file ANDAs.",
-            sources=("anda_filed",)),
+            sources=("anda_filed",), comparable=False),
         Kpi("anda_pending", "ANDAs pending approval", "ANDAs awaiting US FDA approval at the end of the quarter.", "count", (DECK,),
             "US products still to be approved.", _OWN + " Only companies selling generics in the US file ANDAs.", sources=("anda_pending",)),
     ),
@@ -169,13 +174,13 @@ CEMENT = Industry(
     note="Cement companies print volume, capacity and per-tonne figures in the presentation or press release, on their own basis (with or without clinker).",
     kpis=(
         Kpi("volume", "Sales volume", "Cement (and clinker, when printed together) sold in the quarter.", "mt", (DECK, CALL, RESULTS),
-            "How much the company sold.", _OWN, sources=("volume",)),
+            "How much the company sold.", _OWN, sources=("volume",), comparable=False),
         Kpi("capacity", "Installed capacity", "Installed cement grinding capacity at the end of the quarter.", "mtpa", (DECK, CALL),
             "How much the plants can make in a year.", _OWN, sources=("capacity",)),
         Kpi("ebitda_per_tonne", "EBITDA per tonne", "Operating profit (EBITDA) per tonne sold.", "rs_t", (DECK, CALL),
-            "Profit on each tonne; companies differ on whether other operating income is in.", _OWN, sources=("ebitda_per_tonne",)),
+            "Profit on each tonne; companies differ on whether other operating income is in.", _OWN, sources=("ebitda_per_tonne",), comparable=False),
         Kpi("realisation", "Realisation per tonne", "Net sales revenue per tonne sold.", "rs_t", (DECK, CALL),
-            "The price received for each tonne, after discounts.", _OWN, sources=("realisation",)),
+            "The price received for each tonne, after discounts.", _OWN, sources=("realisation",), comparable=False),
     ),
 )
 
@@ -201,9 +206,9 @@ AUTOS = Industry(
         Kpi("vol_export", "Vehicles exported", "Vehicles exported in the quarter.", "units", (DECK, CALL), "Sales outside India.", _OWN,
             sources=("vol_export",)),
         Kpi("asp", "Average selling price", "Revenue per vehicle, as the company prints it.", "rs", (DECK, CALL),
-            "The average price per vehicle; it moves with the mix of models.", _OWN, sources=("asp",)),
+            "The average price per vehicle; it moves with the mix of models.", _OWN, sources=("asp",), comparable=False),
         Kpi("ev_share", "Electric vehicles, share of volume", "Electric vehicles as a % of vehicles sold.", "%", (DECK, CALL),
-            "How much of the volume is electric.", _OWN, sources=("ev_share",)),
+            "How much of the volume is electric.", _OWN, sources=("ev_share",), comparable=False),
     ),
 )
 
@@ -282,11 +287,119 @@ FINANCE = Industry(
     ),
 )
 
-INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE, FINANCE)
+# ---------------------------------------------------------------------------------------------------- the other ten (task #887, group 5)
+# No regulator's format holds these: each company prints its operating figures in its presentation, press release or call, on its own
+# definitions. A KPI the company defines for itself (a per-unit figure on its own mix, a growth or share on its own base, a ratio on its own
+# capacity or portfolio) is comparable=False: read against the company's own past, never ranked or charted side by side (the coordinator,
+# 22 Dec 2026, as A14 did for IT, Pharma and Cement). The ids are the measure keys of ask/kpis.py (read by task #805's local rules first, the capped model only as the fallback).
+
+
+def _k(id_: str, name: str, definition: str, unit: str, read: str, extra: str = "", filed: Tuple[str, ...] = (DECK, CALL),
+       comparable: bool = True) -> Kpi:
+    return Kpi(id_, name, definition, unit, filed, read, _OWN + (" " + extra if extra else ""), sources=(id_,), comparable=comparable)
+
+
+POWER = Industry(
+    key="power", name="Power", note="Power companies print capacity, generation and plant load factor in the presentation; each says which plants it counts.",
+    levels=(("industry", "Power"), ("basic_industry", "Power Generation"), ("basic_industry", "Integrated Power Utilities"),
+            ("basic_industry", "Power - Transmission"), ("basic_industry", "Power Distribution"), ("basic_industry", "Power Trading")),
+    kpis=(_k("capacity_mw", "Installed capacity", "Generation capacity installed at the end of the quarter, MW.", "mw", "How much power the plants can make.",
+             "A transmission, distribution or trading company owns little or no generation."),
+          _k("plf", "Plant load factor", "Power generated as a % of what the plants could make running all the time.", "%",
+             "How hard the plants ran; thermal and renewable plants are read apart.", "A company without thermal plants often prints none."),
+          _k("generation_mu", "Electricity generated", "Electricity generated in the quarter, million units (MU).", "mu", "The power actually produced.",
+             "A company without generation has none."),
+          _k("renewable_share", "Renewable share of capacity", "Solar, wind and hydro capacity as a % of total capacity.", "%",
+             "How much of the capacity is renewable.")),
+)
+TELECOM = Industry(
+    key="telecom", name="Telecom - Services", note="Telecom companies print customers and revenue per user in the quarterly fact sheet; tower companies print towers.",
+    levels=(("industry", "Telecom - Services"), ("basic_industry", "Telecom - Cellular & Fixed line services"), ("basic_industry", "Telecom - Infrastructure")),
+    kpis=(_k("subscribers", "Subscribers", "Customers at the end of the quarter.", "count", "The size of the customer base.", "A tower company has none."),
+          _k("arpu", "ARPU", "Average revenue per user per month, in rupees.", "rs", "What each customer pays a month on average.", "A tower company has none.", comparable=False),
+          _k("churn", "Monthly churn", "Customers leaving in a month, as a % of customers.", "%", "How many customers leave.", "Several operators do not print it.", comparable=False),
+          _k("towers", "Towers", "Towers (sites) at the end of the quarter.", "count", "The size of a tower company's network.", "Only tower companies print it.")),
+)
+STEEL = Industry(
+    key="steel", name="Ferrous Metals", note="Steel makers print production, sales and EBITDA per tonne in the quarterly presentation or production update.",
+    levels=(("industry", "Ferrous Metals"), ("basic_industry", "Iron & Steel")),
+    kpis=(_k("steel_sales", "Steel sales volume", "Steel sold in the quarter, million tonnes.", "mt", "How much steel the company sold."),
+          _k("steel_production", "Crude steel production", "Crude steel produced in the quarter, million tonnes.", "mt", "How much steel the plants made."),
+          _k("steel_ebitda_t", "EBITDA per tonne", "Operating profit (EBITDA) per tonne of steel sold.", "rs_t", "Profit on each tonne sold.", comparable=False),
+          _k("steel_capacity", "Steel capacity", "Installed crude steel capacity, million tonnes a year.", "mtpa", "How much steel the plants can make in a year.")),
+)
+NONFERROUS = Industry(
+    key="nonferrous", name="Non - Ferrous Metals", note="Aluminium, copper and zinc producers print production and sales volumes in the quarterly presentation.",
+    levels=(("industry", "Non - Ferrous Metals"), ("basic_industry", "Aluminium"), ("basic_industry", "Copper"), ("basic_industry", "Zinc")),
+    kpis=(_k("metal_production", "Metal production", "Metal produced in the quarter, thousand tonnes.", "kt", "How much metal the plants made."),
+          _k("metal_sales", "Metal sales volume", "Metal sold in the quarter, thousand tonnes.", "kt", "How much metal the company sold."),
+          _k("nf_ebitda_t", "EBITDA per tonne", "Operating profit (EBITDA) per tonne of metal sold.", "rs_t", "Profit on each tonne sold.",
+             "Few producers print it.", comparable=False)),
+)
+FMCG = Industry(
+    key="fmcg", name="Fast Moving Consumer Goods", note="Consumer goods companies print volume growth and margins in the presentation or the call, each on its own basis.",
+    levels=(("sector", "Fast Moving Consumer Goods"), ("industry", "Diversified FMCG"), ("industry", "Personal Products"), ("industry", "Food Products"),
+            ("industry", "Household Products"), ("industry", "Beverages")),
+    kpis=(_k("volume_growth", "Underlying volume growth", "Growth in the quantity sold over the same quarter a year ago, as the company prints it.", "%",
+             "Growth from selling more, not from prices.", "Many companies say it only in words.", comparable=False),
+          _k("gross_margin", "Gross margin", "Revenue less the cost of materials, as a % of revenue.", "%", "What is left after the cost of materials.", comparable=False),
+          _k("ad_spend_pct", "Advertising and promotion, % of revenue", "Advertising and promotion spend as a % of revenue.", "%",
+             "How much the company spends on its brands.", comparable=False)),
+)
+CHEMICALS = Industry(
+    key="chemicals", name="Chemicals & Petrochemicals", note="Chemical makers print plant utilisation and export share in the presentation, when they print them.",
+    levels=(("industry", "Chemicals & Petrochemicals"), ("basic_industry", "Specialty Chemicals"), ("basic_industry", "Commodity Chemicals")),
+    kpis=(_k("capacity_utilisation", "Capacity utilisation", "Production as a % of the plants' capacity.", "%", "How full the plants ran.", comparable=False),
+          _k("export_share", "Export share of revenue", "Exports as a % of revenue.", "%", "How much of the business is sold abroad.")),
+)
+REALTY = Industry(
+    key="realty", name="Realty", note="Developers print bookings, collections and area sold in the quarterly presentation or business update.",
+    levels=(("industry", "Realty"), ("basic_industry", "Residential, Commercial Projects")),
+    kpis=(_k("presales", "Pre-sales (bookings)", "Value of homes and offices booked by customers in the quarter.", "cr", "New sales signed in the quarter.",
+             "A REIT or a services company has none."),
+          _k("collections", "Collections", "Money collected from customers in the quarter.", "cr", "Cash coming in from earlier and new sales."),
+          _k("area_sold", "Area sold", "Area booked by customers in the quarter, million square feet.", "msf", "The size of what was sold.")),
+)
+CAPGOODS = Industry(
+    key="capgoods", name="Capital Goods", note="Engineering and equipment makers print orders in hand and new orders in the presentation or the press release.",
+    levels=(("sector", "Capital Goods"), ("industry", "Electrical Equipment"), ("industry", "Industrial Manufacturing"),
+            ("industry", "Industrial Products"), ("industry", "Aerospace & Defense")),
+    kpis=(_k("order_book", "Order book", "Orders in hand at the end of the quarter.", "cr", "Work already won and still to be delivered.",
+             "A company selling from stock has none."),
+          _k("order_inflow", "Order inflow", "New orders received in the quarter.", "cr", "New work won in the quarter."),
+          _k("book_to_bill", "Book-to-bill", "Order book as a multiple of the last twelve months' revenue, as printed.", "x",
+             "How many years of revenue the orders in hand cover.", comparable=False)),
+)
+AIRLINES = Industry(
+    key="airlines", name="Airline", note="Airlines print passengers, load factor and fleet in the quarterly presentation.",
+    levels=(("basic_industry", "Airline"),),
+    kpis=(_k("passengers", "Passengers flown", "Passengers carried in the quarter.", "count", "How many people flew."),
+          _k("load_factor", "Load factor", "Seats filled as a % of seats flown.", "%", "How full the flights were."),
+          _k("fleet", "Fleet", "Aircraft in the fleet at the end of the quarter.", "count", "The size of the airline.")),
+)
+HOTELS = Industry(
+    key="hotels", name="Hotels & Resorts", note="Hotel companies print occupancy, room rates and RevPAR in the quarterly presentation, for the hotels they count.",
+    levels=(("basic_industry", "Hotels & Resorts"),),
+    kpis=(_k("occupancy", "Occupancy", "Rooms sold as a % of rooms available.", "%", "How full the hotels were.", comparable=False),
+          _k("arr", "Average room rate", "Average price of a room sold, in rupees.", "rs", "The price per room night.", comparable=False),
+          _k("revpar", "RevPAR", "Room revenue per available room, in rupees.", "rs", "Occupancy and price together.", comparable=False),
+          _k("rooms", "Rooms", "Rooms operated (owned, leased and managed) at the end of the quarter.", "count", "The size of the hotel portfolio.")),
+)
+RETAIL = Industry(
+    key="retail", name="Retailing", note="Retailers print stores, area and like-for-like growth in the quarterly presentation or business update.",
+    levels=(("industry", "Retailing"), ("basic_industry", "Speciality Retail"), ("basic_industry", "Diversified Retail")),
+    kpis=(_k("stores", "Stores", "Stores at the end of the quarter.", "count", "The size of the store network.", "An online retailer has none."),
+          _k("retail_area", "Retail area", "Retail area at the end of the quarter, million square feet.", "msf", "The size of the stores together.",
+             "An online retailer has none."),
+          _k("ssg", "Same-store sales growth", "Sales growth of stores open a year ago and now, over the same quarter a year ago.", "%",
+             "Growth from existing stores, not new ones.", comparable=False)),
+)
+
+INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE, FINANCE, POWER, TELECOM, STEEL, NONFERROUS, FMCG, CHEMICALS,
+                                    REALTY, CAPGOODS, AIRLINES, HOTELS, RETAIL)
 
 # the order of the industries still to come (UPGRADE-PLAN.md L1a); each joins INDUSTRIES with its own pull request and measured coverage
-PLANNED = ("Power", "Telecommunication", "Metals & Mining", "Fast Moving Consumer Goods", "Chemicals", "Realty", "Capital Goods",
-           "Airlines", "Hotels", "Retail")
+PLANNED: Tuple[str, ...] = ()        # every industry of UPGRADE-PLAN.md L1a is in the registry
 
 
 def slug(name: str) -> str:
@@ -307,11 +420,11 @@ def find(name_or_slug: str) -> Optional[Tuple[Industry, str, str]]:
     return None
 
 
-def for_classification(industry: Optional[str], basic_industry: Optional[str]) -> Optional[Industry]:
-    """The registry industry a company belongs to, from its NSE industry or basic industry. Pure."""
-    for ind in INDUSTRIES:
-        for level, nse in ind.levels:
-            if (level == "industry" and industry == nse) or (level == "basic_industry" and basic_industry == nse):
+def for_classification(industry: Optional[str], basic_industry: Optional[str], sector: Optional[str] = None) -> Optional[Industry]:
+    """The registry industry a company belongs to, from its NSE basic industry first, then its industry, then its sector. Pure."""
+    for level, value in (("basic_industry", basic_industry), ("industry", industry), ("sector", sector)):
+        for ind in INDUSTRIES:
+            if value and (level, value) in ind.levels:
                 return ind
     return None
 

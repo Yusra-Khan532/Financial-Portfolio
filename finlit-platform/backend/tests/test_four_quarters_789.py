@@ -24,7 +24,8 @@ def test_the_nightly_figures_give_no_four_quarter_profit_across_a_gap():
 def test_the_screener_gives_no_ttm_figures_across_a_gap():
     def fin(ends):
         q = {"periods": [f"Q{i}" for i in range(5)], "periodEnds": ends,
-             "rows": {"revenue": [100.0] * 5, "net_profit": [10.0] * 5, "operating_profit": [20.0] * 5, "eps": [1.0] * 5}}
+             "rows": {"revenue": [100.0] * 5, "net_profit": [10.0] * 5, "operating_profit": [20.0, 21.0, 22.0, 23.0, 24.0], "eps": [1.0] * 5}}
+        # (22 Dec 2026: operating profit varies, so the quarters are not taken as copies of the first by the run rule, normalize/duplicates.RUN_MIN)
         return {"financials": {"yearly": {}, "quarterly": {"pl": q}}}
     gap, even = compute.compute(fin(ALLCARGO)), compute.compute(fin(EVEN))
     assert gap.get("ttm_net_profit") is None and gap.get("ttm_revenue") is None and gap.get("ttm_eps") is None
