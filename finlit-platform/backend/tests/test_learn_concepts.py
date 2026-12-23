@@ -23,6 +23,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B80": {"CMD-03": "Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?"},
     "B79": {"ETF-03": "What are smart-beta or factor ETFs (momentum, low volatility, quality)?"},
     "B78": {"EDU-10": "What is the DuPont breakdown of ROE?"},
     "B77": {"EDU-03": "What is market capitalisation, and how is it different from enterprise value?"},
@@ -104,6 +105,7 @@ NEXT_RELEASE = {
     "B75": date(2027, 7, 31),    # World Bank WDI update (PPP and exchange-rate series)
     "B77": date(2027, 2, 15),    # Q3 FY27 results
     "B78": date(2027, 6, 30),    # FY27 annual results
+    "B80": date(2027, 1, 12),    # EIA Short-Term Energy Outlook
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
