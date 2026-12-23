@@ -46,6 +46,7 @@ REFRESH_DAYS = 25.0                  # the premium figures (pledge, lock-in, sha
 REASON_PENDING = "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
 REASON_NOT_CONNECTED = "The data provider connection for these details is not set up on this server."
 REASON_NONE = "The data provider has no shareholder, pledge, share-count or lock-in figures for this company."
+REASON_ONE_FILING = ("FinLit has one quarterly shareholding filing of this company so far. What changed is shown once there are two filings to compare.")
 REASON_FAILED = "The data provider did not answer the last time we asked; it is tried again automatically."
 # task #923: FinEdge's feed ended on 26 Dec 2026; after it the premium call is not made, the last figures fetched stay, labelled with their date
 REASON_ENDED = ("These details came from the data provider, whose feed ended on 26 Dec 2026, and were not fetched for this company before then; "
@@ -67,6 +68,11 @@ def parse_body(raw: Any) -> Optional[dict]:
     if not isinstance(body, dict) or not body.get("periods") or not isinstance(body.get("series"), dict):
         return None
     return body
+
+
+def comparable(body: dict) -> bool:
+    """Two quarterly filings or more: the analysis reads changes, so one filing (a new listing) has nothing to compare (ownership.analyse refuses it)."""
+    return len(body.get("periods") or []) >= 2
 
 
 def latest_period(body: dict) -> Optional[str]:
@@ -187,6 +193,10 @@ async def insights_for(store: Store, symbol: str, statement: str) -> Tuple[Optio
         return None, "The shareholding filings for this company have not been loaded yet."
     if row and row["as_of"] == latest_period(own):
         return served(from_row(row), row["built_at"], True), None
+    if not comparable(own):
+        if row:   # fewer quarters stored than when the analysis was made: the kept one is shown
+            return served(from_row(row), row["built_at"], True), None
+        return None, REASON_ONE_FILING
     extra = row["extra"] if row else None
     view = build_view(symbol, own, extra)
     state = row["premium_state"] if row else "missing"
@@ -306,7 +316,7 @@ async def refresh(store: Store, settings, *, max_minutes: float = 20.0, limit: i
     started = time.monotonic()
     deadline = started + max_minutes * 60
     now = datetime.now(timezone.utc)
-    stats: Dict[str, Any] = {"companies": 0, "built": 0, "rebuilt": 0, "premium_ok": 0, "premium_none": 0, "premium_failed": 0, "left": 0, "premium": "connected"}
+    stats: Dict[str, Any] = {"companies": 0, "built": 0, "rebuilt": 0, "premium_ok": 0, "premium_none": 0, "premium_failed": 0, "one_filing": 0, "left": 0, "premium": "connected"}
     todo: List[Tuple[int, float, str]] = []
     wanted: Dict[str, float] = {}
     try:
@@ -333,6 +343,9 @@ async def refresh(store: Store, settings, *, max_minutes: float = 20.0, limit: i
                 last = sym
                 own = parse_body(r["body"])
                 if own is None:
+                    continue
+                if not comparable(own):
+                    stats["one_filing"] += 1      # a new listing: nothing to compare yet, and no fault
                     continue
                 stats["companies"] += 1
                 e = existing.get(sym)
@@ -383,7 +396,7 @@ async def refresh(store: Store, settings, *, max_minutes: float = 20.0, limit: i
             async with store.pool.acquire() as conn:
                 hit = await conn.fetchrow("SELECT body FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = 'ownership'", sym, statement)
                 own = parse_body(hit["body"]) if hit else None
-                if own is None:
+                if own is None or not comparable(own):
                     return
                 row = await load_row(store, sym, statement)
                 out = await rebuild_one(store, conn, sym, statement, own, row, premium, fail)

@@ -8,6 +8,7 @@ Unknown paths fall back to the app shell so client-side routes (/stocks/TCS) wor
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import mimetypes
 import time
@@ -18,21 +19,10 @@ from typing import Dict, Optional
 from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
-from . import asset_archive, crawlers, edgecache, newsjournal, sector_api, seo, seo_md, seofacts
+from . import asset_archive, crawlers, edgecache, newsjournal, sector_api, seo, seo_md, seofacts, sitemapdays
 from .blog_articles import ARTICLES
 from .mf import ETF_OF_SCHEME, LIST_COLS, growth_siblings
 from .store import TRANSIENT_DB_ERRORS
-
-# Task #664 part 2: each company page's sitemap day. `changed`: the last time its own figures were seen to change (seo_facts.changed_at, never a new
-# price); `results`: else the latest results day (FinLit's results calendar) on or before its figures were last built, the day those figures changed.
-# Neither known: no date (seo.sitemap_xml leaves lastmod out).
-# One grouped join (only the calendar's result rows, never a walk through each company's news), run at most once an hour (the sitemap is cached).
-COMPANY_DATES = ("SELECT c.symbol, f.changed::date AS changed, max(i.item_date) AS results "
-                 "FROM companies c "
-                 "LEFT JOIN (SELECT symbol, max(changed_at) AS changed, max(built_at) AS built FROM seo_facts GROUP BY symbol) f ON f.symbol = c.symbol "
-                 "LEFT JOIN feed_items i ON i.kind = 'result' AND i.symbol = c.symbol AND i.item_date <= COALESCE(f.built::date, current_date) "
-                 "WHERE EXISTS (SELECT 1 FROM scores s WHERE s.symbol = c.symbol AND s.model = 'v1') "
-                 "GROUP BY c.symbol, f.changed ORDER BY c.symbol")
 
 log = logging.getLogger("finlit.web")
 
@@ -40,6 +30,8 @@ log = logging.getLogger("finlit.web")
 # home page's (an indexable copy of the home page under the page's address). Search engines read a 503 as "come back later" and keep the page as
 # it was; the crawler visit counter (crawlers.py, Console > Monitoring) counts these answers in its 5xx column.
 BUSY_PAUSE_S = 1.0
+# Task #664: how long the last good sitemap is kept, and when one that could not be built whole is tried again (sitemap_copy, sitemapdays.py)
+SITEMAP_LAST_S, SITEMAP_AGAIN_S = 7 * 86400, 600
 BUSY_RETRY_AFTER_S = 120
 
 SITE_HEADERS = {
@@ -326,52 +318,153 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             return seo.render_private(base, p)
         return seo.render_generic(base, p)
 
-    @app.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
-    async def sitemap(request: Request):
+    async def sitemap_build(request: Request, last_xml: Optional[str], days_try_s: float) -> tuple:
+        """(the sitemap index and its parts as one JSON text, the page types that could not be read). Those take their rows from the last good copy; without one they are left out, and the
+        list of companies itself then raises."""
+        store, missed, last = request.app.state.store, [], sitemapdays.listed(last_xml)
+
+        async def part(name: str, read, kept):
+            try:
+                return await read()
+            except Exception:
+                log.warning("sitemap: %s could not be read", name, exc_info=True)
+                missed.append(name)
+                return kept()
+
+        async def read_letters():
+            groups = await directory(request)
+            return tuple(k for k in seo.DIR_LETTERS if groups.get(k))
+
+        async def read_funds():
+            async with store.pool.acquire() as conn:
+                return tuple((r["code"], r["day"]) for r in await conn.fetch(f"SELECT code, GREATEST(aum_asof, ter_date) AS day FROM mf_schemes s WHERE active AND plan = 'Direct' AND option_class = 'Growth' AND ({ETF_OF_SCHEME}) IS NULL ORDER BY code"))  # nosec B608 - a fixed sub-query; ETFs are listed under /etfs
+
+        async def read_journal():                 # task #535: published News Journal posts
+            return tuple(await newsjournal.sitemap_rows(store.pool))
+
+        async def read_etfs():                    # task #662: each active ETF (the ETF list's own rows)
+            from . import etf
+            return tuple((r["symbol"], r.get("price_date")) for r in (await etf._load(request.app))["rows"])
+
+        async def read_ipos():                    # task #662: each IPO record
+            async with store.pool.acquire() as conn:
+                return tuple((r["ig_id"], r["day"]) for r in await conn.fetch("SELECT ig_id, COALESCE(listing_date, close_date, open_date) AS day FROM ipo_gmp ORDER BY ig_id"))
+
+        async def read_stories():                 # task #787: the data stories, dated by the day their figures were read
+            from . import datastory
+            return await datastory.read_days(store)
+
+        async def read_learn():
+            from .learn import site
+            return await site.sitemap_paths(store)
+
+        def kept_stories():
+            from . import datastory
+            return {x.slug: last[x.path] for x in datastory.STORIES if last.get(x.path)} if seo.DATA_STORIES in last else None
+
+        def kept_learn():
+            from .learn import tree
+            return tuple((d["slug"], last[seo.clean(d["slug"])]) for d in tree.phase1() if seo.clean(d["slug"]) in last)
+
+        try:
+            companies, dated = await sitemapdays.companies(store, days_try_s)
+        except Exception:
+            companies, dated = sitemapdays.under(last, "stocks/"), True
+            if not companies:
+                raise
+            missed.append("companies")
+        if not dated:
+            missed.append("the companies' days")
+            companies = [(sym, last.get(f"stocks/{sym}")) for sym, _ in companies]
+        letters = await part("letters", read_letters, lambda: tuple(k for k in seo.DIR_LETTERS if f"companies/{k}" in last))
+        funds = await part("funds", read_funds, lambda: tuple((int(c), d) for c, d in sitemapdays.under(last, "funds/") if c.isdigit()))
+        journal = await part("journal", read_journal, lambda: tuple(sitemapdays.under(last, "news/journal/")))
+        etfs = await part("etfs", read_etfs, lambda: tuple(sitemapdays.under(last, "etfs/")))
+        ipos = await part("ipos", read_ipos, lambda: tuple((int(i), d) for i, d in sitemapdays.under(last, "ipo/") if i.isdigit()))
+        stories = await part("data stories", read_stories, kept_stories)
+        learn = await part("learn", read_learn, kept_learn)
+        from . import content_dates
+        base = base_of(request)
+        return json.dumps(seo.sitemap_set(base, seo.sitemap_rows(base, companies, datetime.now(timezone.utc).date(), letters, funds, journal, learn, etfs,
+                                                                 ipos, stories, content_dates.dated()))), missed
+
+    async def sitemap_new(request: Request, last: Optional[str], days_try_s: float) -> str:
+        """Build the sitemap and keep it: an hour when it is whole, SITEMAP_AGAIN_S when a page type could not be read. The last good copy is replaced by
+        a whole one only."""
+        redis = request.app.state.store.redis
+        body, missed = await sitemap_build(request, last, days_try_s)
+        try:
+            await redis.set(seo.SITEMAP_KEY, body, ex=SITEMAP_AGAIN_S if missed else 3600)
+            if not missed:
+                await redis.set(seo.SITEMAP_LAST_KEY, body, ex=SITEMAP_LAST_S)
+        except Exception:   # nosec B110 - Redis down: built each time
+            pass
+        return body
+
+    async def sitemap_behind(request: Request, last: str) -> None:
+        """The new sitemap, built after the reader was answered with the last good one; one at a time for all processes. When it fails, the lock stays
+        for its SITEMAP_AGAIN_S, so a busy database is asked again then and not by every reader."""
         redis = request.app.state.store.redis
         try:
-            cached = await redis.get(seo.SITEMAP_KEY)
+            if not await redis.set(seo.SITEMAP_LOCK_KEY, "1", nx=True, ex=SITEMAP_AGAIN_S):
+                return
+            await sitemap_new(request, last, 10.0)
+            await redis.delete(seo.SITEMAP_LOCK_KEY)
         except Exception:
-            cached = None
-        if cached:
-            body = cached.decode() if isinstance(cached, bytes) else cached
-        else:
-            async with request.app.state.store.pool.acquire() as conn:
-                rows = await conn.fetch(COMPANY_DATES)
-            groups = await directory(request)
+            log.warning("sitemap: not rebuilt; the last good copy stays", exc_info=True)
+
+    async def sitemap_files(request: Request) -> dict:
+        """The sitemap index and its parts (seo.sitemap_set), always from one and the same build."""
+        return json.loads(await sitemap_copy(request))
+
+    async def sitemap_copy(request: Request) -> str:
+        """The hour's copy (JSON); else, at once, the last good one while the new one is built behind it. Only when there is neither is it built in the request."""
+        redis = request.app.state.store.redis
+
+        async def kept(key: str) -> Optional[str]:
             try:
-                async with request.app.state.store.pool.acquire() as conn:
-                    fund_codes = tuple((r["code"], r["day"]) for r in await conn.fetch(f"SELECT code, GREATEST(aum_asof, ter_date) AS day FROM mf_schemes s WHERE active AND plan = 'Direct' AND option_class = 'Growth' AND ({ETF_OF_SCHEME}) IS NULL ORDER BY code"))  # nosec B608 - a fixed sub-query; ETFs are listed under /etfs
-            except Exception:   # nosec B110 - no fund table yet: the sitemap just leaves funds out
-                fund_codes = ()
+                v = await redis.get(key)
+            except Exception:
+                return None
+            return v.decode() if isinstance(v, bytes) else v
+
+        async def whole(key: str) -> Optional[str]:
+            v = await kept(key)
             try:
-                journal = tuple(await newsjournal.sitemap_rows(request.app.state.store.pool))   # task #535: published News Journal posts
-            except Exception:   # no journal table yet: the sitemap just leaves posts out
-                journal = ()
-            try:                # task #662: each active ETF (the ETF list's own rows) and each IPO record
-                from . import etf
-                etfs = tuple((r["symbol"], r.get("price_date")) for r in (await etf._load(request.app))["rows"])
-            except Exception:   # nosec B110 - no ETF table yet: the sitemap just leaves ETFs out
-                etfs = ()
-            try:
-                async with request.app.state.store.pool.acquire() as conn:
-                    ipos = tuple((r["ig_id"], r["day"]) for r in await conn.fetch("SELECT ig_id, COALESCE(listing_date, close_date, open_date) AS day FROM ipo_gmp ORDER BY ig_id"))
-            except Exception:   # nosec B110 - no IPO table yet: the sitemap just leaves IPOs out
-                ipos = ()
-            try:                # task #787: the data stories, dated by the day their figures were read
-                from . import datastory
-                stories = await datastory.read_days(request.app.state.store)
-            except Exception:   # nosec B110 - no data story table yet: the sitemap just leaves them out
-                stories = None
-            from .learn.site import sitemap_paths
-            from . import content_dates
-            body = seo.sitemap_xml(base_of(request), [(r["symbol"], r["changed"] or r["results"]) for r in rows], datetime.now(timezone.utc).date(),
-                                   tuple(k for k in seo.DIR_LETTERS if groups.get(k)), fund_codes, journal, await sitemap_paths(request.app.state.store), etfs, ipos, stories,
-                                   content_dates.dated())
-            try:
-                await redis.set(seo.SITEMAP_KEY, body, ex=3600)
-            except Exception:   # nosec B110 - Redis down: built each time
+                return v if v and "index" in json.loads(v) else None
+            except (ValueError, TypeError):   # a damaged copy counts as none
+                return None
+
+        body = await whole(seo.SITEMAP_KEY)
+        if body:
+            try:   # a copy made before there was a last good one (the first hour after the deploy) becomes it, if it was kept as a whole one
+                if not await redis.exists(seo.SITEMAP_LAST_KEY) and await redis.ttl(seo.SITEMAP_KEY) > SITEMAP_AGAIN_S:
+                    await redis.set(seo.SITEMAP_LAST_KEY, body, ex=SITEMAP_LAST_S)
+            except Exception:   # nosec B110 - the next reader tries again
                 pass
+            return body
+        last = await whole(seo.SITEMAP_LAST_KEY)
+        if last:
+            task = asyncio.create_task(sitemap_behind(request, last))
+            behind.add(task)
+            task.add_done_callback(behind.discard)
+            return last
+        async with first_build:   # readers who come together wait for one build
+            return await whole(seo.SITEMAP_KEY) or await sitemap_new(request, await kept(seo.SITEMAP_FLAT_LAST_KEY), sitemapdays.WEB_TRY_S)
+
+    behind: set = set()   # a running task is held here, or it could be collected before it ends
+    first_build = asyncio.Lock()
+
+    @app.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
+    async def sitemap(request: Request):
+        """The sitemap index (task #664 part 3): one sitemap per page type, at /sitemaps/<part>.xml."""
+        return Response((await sitemap_files(request))["index"], media_type="application/xml", headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
+
+    @app.api_route("/sitemaps/{part}.xml", methods=["GET", "HEAD"], include_in_schema=False)
+    async def sitemap_part(request: Request, part: str):
+        body = (await sitemap_files(request)).get(part) if part in seo.SITEMAP_PARTS else None
+        if body is None:
+            return Response("Not found", status_code=404, media_type="text/plain", headers={"X-Robots-Tag": "noindex"})
         return Response(body, media_type="application/xml", headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
 
     async def page(request: Request, path: str) -> Response:

@@ -41,7 +41,7 @@ from finlit.learn import live, pack  # noqa: E402
 from test_learn_640 import _seed, pg  # noqa: E402,F401
 from test_integration import ingested, store  # noqa: E402,F401
 
-DOCS = 385          # what the loader writes: the pack's 383 pages and the repo's 2 concept docs (B42, B43)
+DOCS = 389          # what the loader writes: the pack's 383 pages and the repo's 6 concept docs (B42-B47)
 
 
 def test_pack_numbers_compare_as_numbers():
