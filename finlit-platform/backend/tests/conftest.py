@@ -319,3 +319,7 @@ def _let_old_apps_go():
     objects by the end of a long run, and Python's own clean-up then froze the run for seconds in the middle of tests that measure time."""
     yield
     _forget_route_functions()
+
+
+# CI speed (22 Dec 2026): the Learn loader's two pure hot functions keep their answers for the session (tests/learn_memo.py).
+from learn_memo import _learn_memo  # noqa: E402,F401
