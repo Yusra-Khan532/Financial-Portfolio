@@ -345,6 +345,9 @@ class FinEdgeClient:
         if self.pace_max < PACE_MAX:      # a time-bounded job never holds the whole client back for longer than its cap
             wait = min(wait, self.pace_max)
         self._next_at = max(self._next_at, self._clock() + wait)
+        # 23 Dec 2026 (for #899): a throttle was never logged, so a slow bulk run could not be told from a throttled one
+        log.warning("FinEdge asked this client to slow down (throttle %d): calls now %.1f s apart%s", self.throttled, self.pace,
+                    f", Retry-After {retry_after:g} s" if retry_after is not None else "")
 
     def _recovered(self) -> None:
         if self.pace:
