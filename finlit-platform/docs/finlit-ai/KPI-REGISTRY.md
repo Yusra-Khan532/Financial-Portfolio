@@ -120,3 +120,15 @@ Pages scanned with garbled figures (SBIN on 22 Dec), and pages that are not a re
   reader has read it (`company_segment_reads`, kept in the read map as `seg:<link>`). Companies whose segments are places or service lines
   (Wipro, HCLTech) give the reason. The share in their investor presentation needs a deck reader spec (A14's reader).
 - North America and Europe shares stay with A14's IT deck reader (`it-deck-1`). It had not run live when the gap was measured (0 files).
+
+## The deck readers' first live run (23 Dec 2026, 10:03Z, A13's samples)
+
+`it-deck-1` read 69 files and kept 2 values, `pharma-deck-1` 75 and 13, `cement-deck-1` 16 and 0. Most of the dropped counts are documents
+that are not presentations: the readers also read the company's "Results filing" kind, which holds clarification letters, a board meeting's
+outcome and call intimations, and on those "no geography heading" or "not a row" is the right answer. What the samples showed, and the
+`-2` readers do with it:
+- A head of month ranges ("July-Sept, 26  July-Sept, 25  Apr-Sept, 26"): three months are that quarter, a longer range a column read past.
+- A decimal the PDF's text split ("61 .69") is one figure, and "Lac Tonnes" is lakh tonnes (JK Lakshmi's results release: 2.983 mt in
+  Jul–Sep 2026).
+- A tile page ("9.7 MTPA / Grinding capacity / 6.1 MTPA / Clinker capacity", Star Cement's and NCL's presentations) stays unread: a figure
+  sits above and below the label, and the text alone does not say which is its own. Reading tiles needs the page's layout, not its text.

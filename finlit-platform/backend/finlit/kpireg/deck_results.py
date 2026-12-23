@@ -106,6 +106,10 @@ CEMENT_SPECS: Tuple[Spec, ...] = (
 )
 
 # ---------------------------------------------------------------------------------------------------- heads of periods
+# a range of months ("July-Sept, 26", "Oct-Dec'25", "Apr-Jun 2026"): three months are that quarter; a longer range (a half year, nine months) is a
+# column read past (the first live run, 23 Dec 2026: JK Lakshmi's results release)
+_RANGE_HEAD = re.compile(r"(jan|apr|jul|oct)[a-z]*\.?\s*[-–]\s*(mar|jun|sept|sep|dec)[a-z]*\.?\s*,?\s*['’]?\s*(20\d{2}|\d{2})(?!\d)", re.I)
+_START = {"jan": 1, "apr": 4, "jul": 7, "oct": 10}
 _Q_HEAD = re.compile(r"(?:q([1-4])|([1-4])q)\s*['’-]?\s*fy\s*['’-]?\s*(\d{2}(?:\d{2})?)", re.I)
 _MY_HEAD = re.compile(r"(mar|jun|sept|sep|dec)[a-z]*\.?\s*['’-]?\s*(20\d{2}|\d{2})(?!\d)", re.I)
 _OTHER_HEAD = re.compile(r"(?:h[12]|9m)\s*['’-]?\s*fy\s*['’-]?\s*\d{2}(?:\d{2})?|fy\s*['’-]?\s*\d{2}(?:\d{2})?|"
@@ -147,6 +151,11 @@ def head_columns(line: str) -> Optional[List[Optional[date]]]:
         return None
     cols: List[Tuple[int, Optional[date]]] = []
     rest = line
+    for m in list(_RANGE_HEAD.finditer(rest)):
+        start, end = _START[m.group(1).lower()], _MONTHS[m.group(2).lower()]
+        y = int(m.group(3)) if len(m.group(3)) == 4 else 2000 + int(m.group(3))
+        cols.append((m.start(), _end_of(end, y) if (end - start) % 12 == 2 else None))
+        rest = _blank(rest, m)
     for m in list(_Q_HEAD.finditer(rest)):
         cols.append((m.start(), _qend(int(m.group(1) or m.group(2)), int(m.group(3)[-2:]) + 2000)))
         rest = _blank(rest, m)
@@ -154,7 +163,7 @@ def head_columns(line: str) -> Optional[List[Optional[date]]]:
         y = int(m.group(2)) if len(m.group(2)) == 4 else 2000 + int(m.group(2))
         cols.append((m.start(), _end_of(_MONTHS[m.group(1).lower()], y)))
         rest = _blank(rest, m)
-    if not cols:
+    if not any(d is not None for _, d in cols):
         return None
     first = min(p for p, _ in cols)
     for m in list(_OTHER_HEAD.finditer(rest)):
@@ -180,9 +189,12 @@ _UNIT_WORDS = re.compile(
     r"per\s+tonne|bps|basis\s+points|%|per\s*cent", re.I)
 
 
+_LAC = re.compile(r"\blacs?\b(?=\s+(?:tonnes?|tons?|t)\b)", re.I)     # "Lac Tonnes": lakh tonnes
+
+
 def _unit_candidates(text: str) -> List[str]:
     """The unit phrases written in a piece of text, figures taken out first ("US$ 8.6 bn" -> "us$ bn"). Pure."""
-    plain = re.sub(r"\(?-?\d[\d,]*(?:\.\d+)?\)?", " ", text or "")
+    plain = re.sub(r"\(?-?\d[\d,]*(?:\.\d+)?\)?", " ", _LAC.sub("lakh", text or ""))
     plain = re.sub(r"\s+", " ", plain)
     return [m.group(0).strip() for m in _UNIT_WORDS.finditer(plain) if m.group(0).strip()]
 
@@ -236,7 +248,7 @@ def _basis_words(line: str) -> str:
     return ", ".join(seen)
 
 
-_PERIODS = re.compile(_Q_HEAD.pattern + "|" + _OTHER_HEAD.pattern + r"|" + _MY_HEAD.pattern + r"|\b20\d{2}\b|\b\d{1,2}(?:st|nd|rd|th)?\s+"
+_PERIODS = re.compile(_RANGE_HEAD.pattern + "|" + _Q_HEAD.pattern + "|" + _OTHER_HEAD.pattern + r"|" + _MY_HEAD.pattern + r"|\b20\d{2}\b|\b\d{1,2}(?:st|nd|rd|th)?\s+"
                       r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*", re.I)
 
 
@@ -246,8 +258,12 @@ _QUALIFIER = re.compile(r"\([^()\d]{0,60}\)")      # "(LTM)", "(excluding traine
 _THOUSAND = re.compile(r"(?<![\w,.])['’]?000(?=\s+(?:tonnes?|tons?|t|units?|nos)\b)", re.I)   # "('000 tonnes)": a unit, never a figure
 
 
+_SPLIT_DECIMAL = re.compile(r"(?<=\d) \.(?=\d)")    # "61 .69": a decimal the PDF's text split (the first live run, 23 Dec 2026)
+
+
 def _lines(page: str) -> List[str]:
-    return [ln for ln in (_THOUSAND.sub("thousand", re.sub(r"[ \t]+", " ", x)).strip() for x in (page or "").splitlines()) if ln]
+    return [ln for ln in (_SPLIT_DECIMAL.sub(".", _THOUSAND.sub("thousand", re.sub(r"[ \t]+", " ", x))).strip() for x in (page or "").splitlines())
+            if ln]
 
 
 def _sentences(line: str) -> List[str]:
