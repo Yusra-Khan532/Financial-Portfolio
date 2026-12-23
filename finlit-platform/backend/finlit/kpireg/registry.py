@@ -570,9 +570,17 @@ RESTAURANTS = Industry(
              "Growth from existing restaurants, without new openings.", comparable=False)),
 )
 
+MINERALS = Industry(
+    key="minerals", name="Minerals & Mining", note="Miners print ore production and sales in the quarterly presentation or their monthly production updates.",
+    levels=(("industry", "Minerals & Mining"), ("basic_industry", "Industrial Minerals")),
+    kpis=(_k("ore_production_mt", "Ore production", "Iron, manganese or other ore produced in the quarter, million tonnes.", "mt",
+             "How much ore the mines produced."),
+          _k("ore_sales_mt", "Ore sales", "Ore sold in the quarter, million tonnes.", "mt", "How much ore customers took.")),
+)
+
 INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE, FINANCE, POWER, TELECOM, STEEL, NONFERROUS, FMCG, CHEMICALS,
                                     REALTY, CAPGOODS, AIRLINES, HOTELS, RETAIL, OIL, PETROLEUM, GAS, COAL, HOSPITALS, TRANSPORT_INFRA,
-                                    CONSTRUCTION, CAPMARKETS, FERTILIZERS, LOGISTICS, CINEMAS, RESTAURANTS)
+                                    CONSTRUCTION, CAPMARKETS, FERTILIZERS, LOGISTICS, CINEMAS, RESTAURANTS, MINERALS)
 
 # the order of the industries still to come (UPGRADE-PLAN.md L1a); each joins INDUSTRIES with its own pull request and measured coverage
 PLANNED: Tuple[str, ...] = ()        # every industry of UPGRADE-PLAN.md L1a is in the registry

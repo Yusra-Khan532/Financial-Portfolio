@@ -214,3 +214,11 @@ document). A test now checks that no two readers select the same companies.
 
 Changed for capital goods too (`deck_more._PCT_LABEL`): the "%" skip is now a % label ("(%)", "(% of revenue)", "% share"), never a % figure.
 An order-book row with a YoY "13%" column after the quarters used to be dropped whole. Now it is read, and the YoY column is read past.
+
+## Minerals & Mining (23 Dec 2026)
+
+Ore production and ore sales (million tonnes; "MT", "MMT", "'000 tonnes" and "LMT" read as printed), reader `minerals-deck-1`. A small
+miner that prints metric tonnes as "MT" ("1,45,000 MT") falls outside the 0.01 to 100 million tonnes range and is dropped, never misread.
+Left out on purpose: Paper (its "MT" means metric tonnes, which the unit table reads as million tonnes, so rows would mostly be dropped),
+IT Services (A14's IT readers; the NSE industry mixes adtech, hardware and engineering services) and Diversified Metals (one company
+prints by business, so one company-level figure would be ambiguous).
