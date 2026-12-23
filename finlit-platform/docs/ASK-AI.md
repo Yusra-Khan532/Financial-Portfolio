@@ -1568,6 +1568,10 @@ Until now every FinLit AI tool only read. A member can now ask the chat to do th
 - **Recorded**: every proposal and what the member did (`done`, `cancelled`, `failed` with the route's code, `undone`) is a row of `ask_actions`
   (migration 274, the member's own, 180 days, deleted with the account; POST /api/ask/actions/<id>); administrators read the totals by kind and
   outcome at GET /api/ask/actions/summary. Daily counts in `ask:served:<day>` as `action` and `clarify`.
+- **On the scorecard** (task #775, plan D16's open item): Console > FinLit AI has an "Actions and asking back" row for the last 7 days:
+  requests read as an action and questions asked back (`ask:served` "action", "clarify"), each proposal's outcome by kind from `ask_actions`
+  (done, undone, cancelled, failed, waiting for the member's press), and the share of confirmed actions carried out. Met when no confirmed action
+  failed; not measured when nothing was asked. `scorecard.actions_row`; tests: `backend/tests/test_ai_scorecard_actions_775.py`.
 
 **Asking back** (`ask/clarify.py`): before anything is counted and without the model, on a plan with written answers, only the first question of a
 chat, never a test question, never again once answered (`clarified`):
