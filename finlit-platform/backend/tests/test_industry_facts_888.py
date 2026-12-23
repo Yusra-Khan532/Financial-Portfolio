@@ -205,4 +205,4 @@ def test_refresh_adds_the_fpi_and_insider_blocks_alone_to_an_existing_fact_file(
     assert seen == {"fpi": ("industry", "Banks", ["AAA"]), "ins": ("industry", "Banks")}
     assert {k: v for k, v in new.items() if k not in ("fpi_flows", "insider", "refreshed")} == old and set(new["refreshed"]) == {"fpi_flows", "insider"}
     with pytest.raises(SystemExit):
-        facts.refresh(p, "https://x", ["esg"])
+        facts.refresh(p, "https://x", ["waste"])
