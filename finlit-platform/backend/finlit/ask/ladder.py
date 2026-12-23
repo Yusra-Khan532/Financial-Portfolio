@@ -64,7 +64,10 @@ REASONS = {
 FALLBACK_SECONDS = 12.0          # the whole no-model rung (its quick reads included) finishes within this
 RETRY_PAUSE = 1.5                # the pause before the same engine is asked once more (a passing fault, no stand-in)
 ALERT_EVERY = 6 * 3600           # a refused key raises the alert at most this often per engine (the Notifier also de-duplicates)
-CARD_READS = 2                   # companies read for a no-model answer when nothing was read yet
+# companies read for a no-model answer when nothing was read yet: every one the question names, up to 5 (the Learn pieces route's own most);
+# 2 read only two of the three cement makers M6-04 asks about (A12b's #873 analysis). The reads run together, each a small page read, within
+# the answer's time left; one not done in time is left out.
+CARD_READS = 5
 PIECES = 3                       # FinLit Learn pieces in a no-model answer
 SECTION_LINES = 5                # FinLit Learn section leads in a no-model answer, from the industry docs the question names (OWN-AI, #873 M6)
 SECTION_DOCS = 4                 # Learn docs read for their section leads: the sub-industries named, the industry, its sub-industries (3 at most)
