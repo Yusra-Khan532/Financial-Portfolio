@@ -303,7 +303,8 @@ def not_comparable(question: str) -> List[Tuple[str, List[Any]]]:
 
 
 # With one company named, only words that bring in other companies make it a comparison ("HDFC Bank's NIM compared with last year" is its own past).
-CROSS = re.compile(r"\b(?:peers?|rivals?|competitors?|others?|other (?:banks|companies|lenders|nbfcs)|industry|sector|across|among|rank|ranks|"
+# S2 (23 Dec 2026): "any other drivers" is not another company; "other" counts only as "other banks / companies / lenders / NBFCs", "others" as such
+CROSS = re.compile(r"\b(?:peers?|rivals?|competitors?|others|other (?:banks|companies|lenders|nbfcs)|industry|sector|across|among|rank|ranks|"
                    r"ranked|ranking|highest|lowest|best|worst|top|bottom)\b")
 
 

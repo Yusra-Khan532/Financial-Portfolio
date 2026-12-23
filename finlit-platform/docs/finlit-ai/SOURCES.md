@@ -47,6 +47,10 @@ Every figure the fact builder emits can carry a `src`:
   its tests (`tests/test_learn_890_sourcemarks.py`). Marks are added to the served text only (nothing is written to the report files), so a
   filing that arrives later shows its mark with no rebuild; the work on the text is cached by the sections' own text, and the filings are read
   in one query per report view. Any error serves the report unmarked (fail-open) and is counted at `GET /api/admin/learn/source-marks`.
+  Tables too (22 Dec 2026): in a table whose rows are companies (each row's first cell links `/stocks/<SYMBOL>`) and whose period is named by
+  its caption or a column's header, the first statement figure of each row and period gets the same mark; never a column of another measure
+  (P/E, ROE, market value, return ...) or about a year earlier, a footnoted cell (another source), a blank, or a half-year column. Measured on
+  the 210 reports: 835 of 2,706 sections with a mark (579 from sentences alone), about 4,000 marks.
   A3-auto's new reports are served through the same path and get the same marks; a writer's own `sources.mark` comes first (a marked figure is
   never marked again).
 

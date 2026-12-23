@@ -387,7 +387,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1182,11 +1182,14 @@ async def _financials(gw: Any, sym: str) -> Dict[str, Any]:
 _BETA_ASK = re.compile(r"(?<!smart-)(?<!smart )\bbeta\b", re.I)     # "smart-beta ETFs" is a kind of fund, not a beta asked
 _CORR_ASK = re.compile(r"\bcorrelat\w*", re.I)
 _WEIGHT = re.compile(r"(?P<w>\d{1,3}(?:\.\d{1,2})?) ?%(?: (?:in|of|is|on))? (?P<name>[^,;?%\d]{2,60})")
-_WEIGHT_END = re.compile(r" (?:and|plus|&)$| (?:and|plus|&) .*$| against .*$| versus .*$| vs\.? .*$| relative to .*$", re.I)
+# Where a weighted name ends: the first " and " / " plus " / " & " (or one at the very end), or " against " / " versus " / " vs " / " relative to ".
+# Found with fixed-length patterns and cut with a slice, never "<separator> .*$" in a sub: that retries the scan to the end from every separator
+# when it fails (a line break), quadratic in the length (CodeQL, "polynomial regular expression on uncontrolled data", 23 Dec 2026).
+_WEIGHT_CUT = re.compile(r" (?:and|plus|&)(?: |$)| (?:against|versus|vs\.?|relative to) ", re.I)
 _AGAINST = re.compile(r"\b(?:against|versus|vs\.?|relative to) (?:the )?(?P<b>[A-Za-z0-9&/ ]{2,30})", re.I)
 _PAIR = re.compile(r"\bbetween (?:the )?(?P<a>[A-Za-z0-9&/ ]{2,30}) and (?:the )?(?P<b>[A-Za-z0-9&/ ]{2,30})|"
                    r"\bof (?:the )?(?P<c>[A-Za-z0-9&/ ]{2,30}) (?:with|and|to) (?:the )?(?P<d>[A-Za-z0-9&/ ]{2,30})", re.I)
-_SERIES_END = re.compile(r" (?:index|over|in|during|for|since|across|from|this|last|past)\b.*$", re.I)
+_SERIES_CUT = re.compile(r" (?:index|over|in|during|for|since|across|from|this|last|past)\b", re.I)     # where a series' name ends (as above)
 _RISK_LOOK = ((re.compile(r"\b(?:3|three) years?\b", re.I), "3y"), (re.compile(r"\b(?:2|two) years?\b", re.I), "2y"),
               (re.compile(r"\b(?:6|six) months?\b|\bhalf[- ]year\b", re.I), "6m"))
 RISK_SCAN = 400
@@ -1195,12 +1198,18 @@ RISK_SCAN = 400
 def _series(name: str) -> Optional[str]:
     """The risk tools' code for an index or USD/INR the words name, only when FinLit's own list names it (never a guessed code)."""
     from . import risk
-    words = _SERIES_END.sub("", " ".join((name or "").split())).strip(" .")
+    words = _cut(_SERIES_CUT, " ".join((name or "").split())).strip(" .")
     try:
         risk.series_code("NIF50")                           # fills the list of names once
     except Exception:
         return None
     return (risk._ALIAS or {}).get(risk._norm(words)) if words else None
+
+
+def _cut(rx: "re.Pattern[str]", text: str) -> str:
+    """text up to the first match of rx (a fixed-length pattern), else all of it: linear in the length. Pure: tested."""
+    m = rx.search(text)
+    return text[:m.start()] if m else text
 
 
 def risk_ask(question: str) -> Optional[Dict[str, Any]]:
@@ -1221,7 +1230,7 @@ def risk_ask(question: str) -> Optional[Dict[str, Any]]:
         return {"kind": "corr", "series": codes, "lookback": look}
     if not _BETA_ASK.search(q):
         return None
-    weights = [(float(m.group("w")), _WEIGHT_END.sub("", m.group("name")).strip(" .")) for m in _WEIGHT.finditer(q)]
+    weights = [(float(m.group("w")), _cut(_WEIGHT_CUT, m.group("name")).strip(" .")) for m in _WEIGHT.finditer(q)]
     m = _AGAINST.search(q)
     bench = _series(m.group("b")) if m else "NIF50"
     if not bench or bench == "USDINR":
@@ -1593,6 +1602,99 @@ def my_lines(kind: str, data: Optional[Dict[str, Any]], error: str = "", plan: s
     return out
 
 
+# OWN-AI B11 (the coordinator's queue, 23 Dec 2026): mutual funds with no model. "Which flexi-cap funds have the highest 5-year returns?", "the
+# lowest expense ratio large-cap funds", "What is the expense ratio and exit load of Parag Parikh Flexi Cap Fund?" were "not held", though FinLit
+# keeps every scheme (AMFI NAVs, returns worked out by FinLit, expense ratios, size, exit loads). They are read from the fund list's own route
+# (/api/mf: a sub-category and a sort, or a name; Direct plan, Growth option, as the Mutual funds page lists them first) and described: past
+# returns with their date, expense ratio, size, exit load. Never "the best fund", never which to buy.
+FUND_SUBS: Tuple[Tuple[str, str, str], ...] = (
+    (r"\blarge (?:and|&) mid[- ]?caps?\b", "large-mid-cap", "Large & Mid Cap"), (r"\bflexi[- ]?caps?\b", "flexi-cap", "Flexi Cap"),
+    (r"\blarge[- ]?caps?\b", "large-cap", "Large Cap"), (r"\bmid[- ]?caps?\b", "mid-cap", "Mid Cap"), (r"\bsmall[- ]?caps?\b", "small-cap", "Small Cap"),
+    (r"\bmulti[- ]?caps?\b", "multi-cap", "Multi Cap"), (r"\belss\b|\btax[- ]sav(?:er|ing)\b", "elss", "ELSS (Tax Savings)"),
+    (r"\bfocused\b", "focused", "Focused"), (r"\bvalue funds?\b", "value", "Value"), (r"\bcontra\b", "contra", "Contra"),
+    (r"\bdividend yield\b", "dividend-yield", "Dividend Yield"), (r"\bindex funds?\b", "index-funds", "Index Funds"),
+    (r"\bliquid funds?\b", "liquid", "Liquid"), (r"\bovernight funds?\b", "overnight", "Overnight"), (r"\bgilt funds?\b", "gilt", "Gilt"),
+    (r"\barbitrage\b", "arbitrage", "Arbitrage"), (r"\bbalanced advantage\b", "balanced-advantage", "Balanced Advantage / Dynamic Asset Allocation"),
+    (r"\baggressive hybrid\b", "aggressive-hybrid", "Aggressive Hybrid"), (r"\bmulti[- ]asset\b", "multi-asset", "Multi Asset Allocation"),
+    (r"\bcorporate bond\b", "corporate-bond", "Corporate Bond"), (r"\bshort duration\b", "short-duration", "Short Duration"),
+    (r"\bmoney market\b", "money-market", "Money Market"), (r"\bcredit risk\b", "credit-risk", "Credit Risk"),
+    (r"\bbanking (?:and|&) psu\b", "banking-psu", "Banking & PSU"), (r"\bequity savings\b", "equity-savings", "Equity Savings"),
+)
+_FUND_RANK = re.compile(r"\b(?:which|top|highest|lowest|largest|biggest|smallest|cheapest|list|rank\w*|best[- ]performing)\b", re.I)
+# advice, a verdict on one fund for the member, a hypothetical, or a measure the list does not hold (benchmark, rolling returns, tracking error)
+_FUND_NOT = re.compile(r"\bshould\b|\bbuy\b|\binvest in\b|\bfor me\b|\bif\b|\bwould\b|\bbenchmark\b|\brolling\b|\btracking\b|\betfs?\b|\bnfo\b|"
+                       r"\bmanager\b|\bhold(?:s|ing)?\b|\bbought\b|\bsold\b", re.I)
+_FUND_NAMED = re.compile(r"((?:[A-Z][A-Za-z&.'-]*\s+){1,6})(?:Fund|Scheme)\b")
+FUNDS_SHOWN = 8
+
+
+def fund_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"sub", "label", "sort", "dir", "years"} for a ranking of one sub-category, or {"name"} for one scheme named in full ("... Flexi Cap Fund");
+    None for advice, a hypothetical, an ETF, or a measure the fund list does not hold. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if _FUND_NOT.search(q) or not re.search(r"\bfunds?\b|\bschemes?\b|\belss\b", q, re.I):
+        return None
+    m = _FUND_NAMED.search(q)
+    name = " ".join(m.group(1).split()) if m else ""
+    if name and name.split()[0].lower() not in ("which", "what", "the", "top", "list", "best", "is", "are", "how", "show"):
+        return {"name": name}
+    sub = next(((k, label) for rx, k, label in FUND_SUBS if re.search(rx, q, re.I)), None)
+    if not sub or not _FUND_RANK.search(q):
+        return None
+    years = next((n for n, rx in ((1, r"\b(?:1|one)[- ]years?\b|\b1y\b|\blast year\b"), (3, r"\b(?:3|three)[- ]years?\b|\b3y\b"),
+                                  (5, r"\b(?:5|five)[- ]years?\b|\b5y\b")) if re.search(rx, q, re.I)), 5)
+    if re.search(r"\bexpense ratio\b|\bcheapest\b|\blowest cost\b|\bter\b", q, re.I):
+        sort, d = "ter", "asc"
+    elif re.search(r"\blargest\b|\bbiggest\b|\bsize\b|\baum\b|\bassets\b", q, re.I):
+        sort, d = "aum", "desc"
+    else:
+        sort, d = f"r{years}y", "desc"
+    return {"sub": sub[0], "label": sub[1], "sort": sort, "dir": d, "years": years}
+
+
+def _fund_line(f: Dict[str, Any], years: int = 5) -> str:
+    bits = []
+    for n in (1, 3, 5):
+        v = f.get(f"r{n}y")
+        if isinstance(v, (int, float)):
+            bits.append(f"{n}-year return {v:+.2f}%" + (" a year" if n > 1 else ""))
+    if f.get("retDate") and bits:
+        bits[-1] += f" (to {f['retDate']})"
+    if isinstance(f.get("ter"), (int, float)):
+        bits.append(f"expense ratio {f['ter']:.2f}%" + (f" (as of {f['terDate']})" if f.get("terDate") else ""))
+    if isinstance(f.get("aum"), (int, float)):
+        bits.append(f"size ₹{f['aum']:,.0f} Cr" + (f" (as of {f['aumAsOf']})" if f.get("aumAsOf") else ""))
+    ex = ((f.get("x") or {}).get("exit") if isinstance(f.get("x"), dict) else None) or {}
+    if isinstance(ex, dict) and isinstance(ex.get("pct"), (int, float)):
+        bits.append(f"exit load {ex['pct']:g}%" + (f" within {ex['days']} days" if ex.get("days") else ""))
+    elif isinstance(ex, dict) and ex.get("state") == "nil":
+        bits.append("no exit load")
+    held = f" ({', '.join(str(x) for x in f['retHeld'])} return held back while FinLit checks it)" if f.get("retHeld") else ""
+    return f"- {f.get('name')} ({f.get('amc')}): " + ("; ".join(bits) or "no figure held yet") + held + "."
+
+
+def fund_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """A sub-category's schemes in the order asked, or the one scheme named, each with its past returns (dated), expense ratio, size and exit
+    load, from FinLit's fund data; nothing found or a read that failed said so. Pure: tested."""
+    if data is None:
+        return ["- FinLit could not read its mutual fund data right now, so no fund is listed; nothing is guessed. Ask again in a few minutes."]
+    rows = [r for r in data.get("items") or [] if isinstance(r, dict) and r.get("name")]
+    src = "FinLit's mutual fund data (AMFI NAVs; returns are each fund's own past performance, worked out by FinLit)"
+    if ask.get("name"):
+        words = [w.lower() for w in re.findall(r"[A-Za-z0-9]+", ask["name"]) if len(w) > 1]
+        hit = next((r for r in rows if all(w in str(r.get("name") or "").lower() for w in words)), None)
+        if not hit:
+            return [f"- FinLit's fund list holds no scheme named \"{ask['name']} Fund\"; nothing is guessed (finlitventures.com/funds)."]
+        return [f"- {hit.get('name')}, {hit.get('plan') or 'Direct'} plan, from {src} (finlitventures.com/funds/{hit.get('code')}):",
+                _fund_line(hit)]
+    if not rows:
+        return [f"- FinLit's fund list holds no {ask['label']} fund with this figure; nothing is guessed (finlitventures.com/funds)."]
+    by = {"ter": "lowest expense ratio first", "aum": "largest first"}.get(ask["sort"], f"highest {ask['years']}-year return first")
+    out = [f"- {ask['label']} funds, Direct plan, Growth option, {by}, from {src}. Past returns do not say what a fund will do; this is a list, "
+           "not a recommendation (finlitventures.com/funds):"]
+    return out + [_fund_line(r, ask["years"]) for r in rows[:FUNDS_SHOWN]]
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -1655,6 +1757,23 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_deals_qips", "data": {"lines": lines}}), "error": False}
     if dealy:
         jobs.insert(0, ("get_deals_qips", {"period": dealy["period"]}, deals_job()))
+    fundy = fund_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def funds_job() -> Dict[str, Any]:
+        ask: Dict[str, Any] = fundy                          # type: ignore[assignment]
+        params: Dict[str, Any] = {"plan": "Direct", "extra": "true", "size": FUNDS_SHOWN if not ask.get("name") else 10}
+        if ask.get("name"):
+            params["q"] = ask["name"]
+        else:
+            params.update({"subs": ask["sub"], "sort": ask["sort"], "dir": ask["dir"]})
+        try:
+            data = await gw.json("/api/mf", params, subject="Mutual funds")
+        except Exception:
+            data = None
+        lines = fund_lines(ask, data if isinstance(data, dict) else None)
+        return {"text": json.dumps({"tool": "search_funds", "data": {"lines": lines}}), "error": False}
+    if fundy:
+        jobs.insert(0, ("search_funds", {k: v for k, v in fundy.items() if k in ("sub", "sort", "name")}, funds_job()))
     mine = my_ask(question) if hasattr(gw, "json") and not named else None
 
     async def my_job() -> Dict[str, Any]:
