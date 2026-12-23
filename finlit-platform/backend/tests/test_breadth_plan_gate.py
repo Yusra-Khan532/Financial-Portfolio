@@ -75,12 +75,14 @@ async def test_a_free_member_gets_the_gates_answer(cards_on, monkeypatch):
     assert c["pages"] == [{"to": "/plans", "label": "See the plans"}]
 
 
-async def test_before_the_first_count_it_says_so(cards_on, monkeypatch):
+async def test_before_the_first_count_there_is_no_card(cards_on, monkeypatch):
+    # B7's dry run 2 (23 Dec 2026): "not counted yet" as a card grades a fail (no figure); with no count the ladder goes on to the written
+    # answer's honest "not held" instead (graded a gap), so the breadth card gives nothing
     async def payload(store):
         return None
     monkeypatch.setattr(breadth, "payload", payload)
-    c = await cards.card_for(_Store(), _NoRoute(), TRD_03, ["paid"], sector_ok=True)
-    assert c["kind"] == "breadth" and c["text"] == f"{breadth.NOT_YET} [FinLit market breadth]"
+    assert await cards.breadth_card_gated(_Store(), True, True) is None
+    assert await cards.live_card(_NoRoute(), TRD_03, _Store(), True) is None
 
 
 async def test_no_access_passed_keeps_the_route_path(cards_on):

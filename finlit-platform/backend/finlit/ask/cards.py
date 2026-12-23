@@ -1249,8 +1249,9 @@ async def breadth_card(gw: Any, crossed: bool) -> Optional[Dict[str, Any]]:
 
 async def breadth_card_gated(store: Any, crossed: bool, sector_ok: bool) -> Optional[Dict[str, Any]]:
     """The breadth card read from the breadth job's store (breadth.payload), as Sector Pulse's header and Today card read it whatever the old
-    page's p2_breadth switch says, behind Sector Pulse's plan gate (sector_api.opens_sectors): the gate's answer for a plan without it, and
-    "not counted yet" before the first count (B3, 23 Dec 2026, the coordinator)."""
+    page's p2_breadth switch says, behind Sector Pulse's plan gate (sector_api.opens_sectors): the gate's answer for a plan without it, and no
+    card before the first count (B3, 23 Dec 2026, the coordinator; B7's dry run 2: a "not counted yet" card grades a fail, the honest not-held
+    reply a gap)."""
     from .. import breadth as BR
     from ..sector_api import PLAN_REQUIRED
     if not sector_ok:
@@ -1258,9 +1259,8 @@ async def breadth_card_gated(store: Any, crossed: bool, sector_ok: bool) -> Opti
                 f"{PLAN_REQUIRED['detail']} [FinLit plans]", "pages": [{"to": "/plans", "label": "See the plans"}], "sources": [], "shared": False,
                 "subject": {"kind": "market", "id": "breadth"}}
     b = await BR.payload(store)
-    if b is None:
-        return {"kind": "breadth", "text": f"{BR.NOT_YET} [FinLit market breadth]", "pages": [{"to": "/sectors", "label": "Sector Pulse"}],
-                "sources": ["get_market_overview"], "shared": False, "subject": {"kind": "market", "id": "breadth"}}
+    if b is None:                     # before the first count: no card, the written answer says plainly it is not held (B7's dry run 2)
+        return None
     lines = breadth_lines({**b, "available": True}, crossed)
     if not lines:
         return None
