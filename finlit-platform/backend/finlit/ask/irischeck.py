@@ -87,11 +87,25 @@ def honest_gap(text: Optional[str]) -> bool:
     return _gap(text or "")
 
 
-def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text: Optional[str] = None, question: Optional[str] = None) -> str:
+CLARIFY_ENGINE = "clarify"                    # ask/api.data_answer's "which company do you mean?" (B7, #2348): done.engine == "clarify"
+
+
+def clarify_is_right(question: str, named: Optional[Sequence[str]] = None) -> bool:
+    """True when a clarify is the right answer to a prompt (the coordinator's decision, 23 Dec 2026): it points at a company, fund or IPO
+    ("this stock") and names none. The serve path's own rule, ask/clarify.unanchored, with no page and no history (the head-to-head has
+    neither); `named`, the prompt's own entities (qbank.entities_of, kept on each row), stands in for the companies the serve path finds. Pure."""
+    from .clarify import unanchored
+    return not named and unanchored(question or "", [], None) is not None
+
+
+def verdict(score: Optional[float], fixed: Dict[str, Any], answered: bool, text: Optional[str] = None, question: Optional[str] = None,
+            engine: Optional[str] = None, named: Optional[Sequence[str]] = None) -> str:
     rule = data()["rule"]
     s = float(score or 0)
     if not answered:
         return "fail"
+    if engine == CLARIFY_ENGINE:               # a clarify is judged by whether the prompt needed one, never by its wording or score
+        return "pass" if clarify_is_right(question or "", named) else "fail"
     if honest_gap(text):
         return GAP
     if question and text:                      # the hand-read of 22 Dec 2026: no line on the question's subject and topic is a fail
@@ -144,7 +158,8 @@ def regrade(a: Dict[str, Any], row: Dict[str, Any]) -> Dict[str, Any]:
     fixed = adjust(bankcheck.fixed(text, err, row, engine), text, row)
     g = bank_grade(row, text, fixed["score"]) if text and engine != "guard" else None
     score = bankcheck.total(fixed["score"], g) if text else 0.0
-    return {"verdict": verdict(score, fixed, bool(text.strip()) and not err, text, row.get("question")), "score": score, "notes": fixed.get("notes") or []}
+    return {"verdict": verdict(score, fixed, bool(text.strip()) and not err, text, row.get("question"), engine=engine, named=row.get("entities")),
+            "score": score, "notes": fixed.get("notes") or []}
 
 
 def comparison(engine: Optional[str], prior_run: Optional[int]) -> Dict[str, Any]:
