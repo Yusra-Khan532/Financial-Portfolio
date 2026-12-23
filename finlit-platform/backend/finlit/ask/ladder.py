@@ -383,7 +383,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1449,6 +1449,61 @@ def deals_lines(ask: Dict[str, Any], deals: Optional[Dict[str, Any]], filings: O
     return out
 
 
+# OWN-AI B8 (the coordinator's go, 23 Dec 2026): "which F&O stocks are seeing long build-up / the biggest OI change today" is answered on the
+# Trading Lab's Order Flow page (lab/flow.py: every few minutes in market hours, each F&O stock's price change, its futures' open interest change
+# against the previous close, and the build-up those two give). With no model it was never read. It is read here AS THE MEMBER: the Lab is open
+# by invitation (lab/access.lab_ctx), so a member with a grant gets the lists, described (price change, OI change, time, source; never a call),
+# and everyone else, signed in or not, gets the line that says the Lab is open by invitation. Nothing is read around the grant.
+_FLOW_KIND = (("long_buildup", r"\blong build[- ]?ups?\b"), ("short_buildup", r"\bshort build[- ]?ups?\b"),
+              ("short_covering", r"\bshort[- ]covering\b"), ("long_unwinding", r"\blong unwinding\b"))
+_FLOW_ASK = re.compile(r"\b(?:long|short) build[- ]?ups?\b|\bshort[- ]covering\b|\blong unwinding\b|\border flow\b|"
+                       r"\b(?:oi|open interest) (?:change|changes|build[- ]?ups?|added|addition|rising|rise|falling|fall|jump\w*|surge\w*)\b|"
+                       r"\b(?:rising|falling|highest|biggest|largest|most) (?:oi|open interest)\b|\boi gainers?\b", re.I)
+FLOW_SHOWN = 8
+FLOW_LABEL = {"long_buildup": "long build-up (price up, open interest up)", "short_buildup": "short build-up (price down, open interest up)",
+              "short_covering": "short covering (price up, open interest down)", "long_unwinding": "long unwinding (price down, open interest down)"}
+FLOW_INVITE = ("- The Trading Lab, where FinLit's Order Flow (open interest and build-up of F&O stocks) is, is open by invitation, and this "
+               "account does not have it, so that is not given here. Ask the FinLit team for access (finlitventures.com/lab).")
+FLOW_UNREAD = "- FinLit could not read its Order Flow right now, so no stock is listed; nothing is guessed. Ask again in a few minutes."
+
+
+def flow_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"kind": a build-up or None} for a question about F&O stocks' open interest or build-up as the Order Flow shows it; None for a question
+    about what a term means, or about something else. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _FLOW_ASK.search(q) or _CONCEPT_ASK.search(q):
+        return None
+    kinds = [k for k, rx in _FLOW_KIND if re.search(rx, q, re.I)]
+    return {"kind": kinds[0] if len(kinds) == 1 else None}
+
+
+def flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], error: str = "") -> List[str]:
+    """The Order Flow's stocks for the question (one build-up, or all), largest open-interest change first, each with its price change, its OI
+    change, the snapshot's time and the source; no grant said as the Lab's invitation, a read that failed as not read. Pure: tested."""
+    if data is None:
+        return [FLOW_INVITE if "open by invitation" in (error or "") else FLOW_UNREAD]
+    if not data.get("ready"):
+        why = " ".join(str(data.get("reason") or "").split())
+        return [f"- FinLit's Order Flow holds no snapshot for today yet; nothing is guessed. {why} (finlitventures.com/lab/flow)"]
+    day, at = str(data.get("tradeDay") or ""), str(data.get("takenAt") or "")[11:16]
+    kind = ask.get("kind")
+    rows = [r for r in data.get("stocks") or [] if isinstance(r, dict) and isinstance(r.get("oiChangePct"), (int, float))
+            and isinstance(r.get("changePct"), (int, float)) and (not kind or r.get("buildup") == kind)]
+    rows.sort(key=lambda r: (-abs(r["oiChangePct"]), str(r.get("symbol"))))
+    what = FLOW_LABEL[kind] if kind else "the largest open-interest changes"
+    when = f"at {at} IST on {day}" if at else f"on {day}"
+    if not rows:
+        return [f"- FinLit's Order Flow {when} shows no F&O stock in {what}; nothing is guessed (finlitventures.com/lab/flow)."]
+    out = [f"- F&O stocks in {what}, from FinLit's Order Flow {when} (exchange quotes read every few minutes; open interest of the current and "
+           "next futures contracts against the previous close), largest open-interest change first. A description of price and open interest, "
+           "never a call to trade (finlitventures.com/lab/flow):"]
+    for r in rows[:FLOW_SHOWN]:
+        b = str(r.get("buildup") or "").replace("_", " ").replace("buildup", "build-up")
+        out.append(f"- {r.get('name') or r.get('symbol')} ({r.get('symbol')}): price {r['changePct']:+.2f}%, futures open interest "
+                   f"{r['oiChangePct']:+.1f}%" + (f", {b}" if b and not kind else "") + ".")
+    return out
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -1511,6 +1566,17 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_deals_qips", "data": {"lines": lines}}), "error": False}
     if dealy:
         jobs.insert(0, ("get_deals_qips", {"period": dealy["period"]}, deals_job()))
+    flowy = flow_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def flow_job() -> Dict[str, Any]:
+        try:                                                 # read as the member: the Lab's own grant check decides, never this code
+            data, err = await gw.json("/api/lab/flow", subject="The Order Flow"), ""
+        except Exception as e:                               # ToolError: no grant (403 open by invitation), or the read failed
+            data, err = None, str(e)
+        lines = flow_lines(flowy, data if isinstance(data, dict) else None, err)   # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "get_order_flow", "data": {"lines": lines}}), "error": False}
+    if flowy:
+        jobs.insert(0, ("get_order_flow", {"kind": flowy["kind"]}, flow_job()))
 
     async def growth_read() -> Dict[str, Any]:
         metric, first, last = grow                         # type: ignore[misc]
@@ -1686,7 +1752,7 @@ _ONE_UNNAMED = re.compile(r"\b(?:the|this) (?:bank|company|stock|firm|lender|ins
 # data answer: B7's dry run (23 Dec 2026, the coordinator's (D)) graded N-fx and NEW-10 as fails where main gave the honest reply. The answer
 # becomes the honest reply, with what was found missing said first.
 _NOT_HELD_LINE = re.compile(r"^- (?:[^:]{0,40}: )?(?:FinLit could not read\b|FinLit's [\w&/ ]{1,40}? holds? no\b|FinLit's list of companies does not "
-                            r"name\b|The Global Desk is being prepared\b)")
+                            r"name\b|The Global Desk is being prepared\b|The Trading Lab, where FinLit's Order Flow\b)")
 
 
 class _OnlyNotHeld(Exception):
