@@ -83,6 +83,13 @@ or more that a Python process frees goes back to the kernel at once. Without it,
 freed query results and JSON stay in the process. This needs no special step: the website picks it up at its normal zero-downtime deploy, and the jobs
 at their next move (`deploy.sh jobs`). Undo: revert the change.
 
+**The website's heap (23 Dec 2026, `finlit/memtrim.py`):** every 5 minutes the website calls glibc's `malloc_trim(0)` from the host watch, in a
+worker thread, which returns the free pages anywhere in its heap (in RAM or in swap) to the server. On 23 Dec the container's own limit killed the
+website at 06:35 UTC (dmesg: `oom-kill`, constraint MEMCG), and the next process grew 419 -> 674 MB with no new module: its snapshots showed the
+heap +67 MB and pymalloc's arenas +82 MB against +24 MB in use, so freed memory the allocator kept. Every host sample shows the last trim
+(`trimFreedMb`, `trimMs`) and the total since the start (`trimTotalMb`, `trims`) in `/api/jobs/status`. `MALLOC_TRIM_EVERY_S` in `.env.aws` sets the
+seconds between trims (default 300, at least 60; `0` turns it off, picked up at the website's next start). Undo: `MALLOC_TRIM_EVERY_S=0`, or revert.
+
 
 ## Background jobs: first-deploy steps for the job supervisor (see `docs/JOBS.md`)
 
