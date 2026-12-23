@@ -94,3 +94,11 @@ async def test_card_for_answers_cmd_10_from_the_stored_prices(cards_on):
 async def test_a_history_not_answering_gives_no_card_never_an_error(cards_on):
     gw = _Gw({"/api/indices/NIF50/history": NIFTY})
     assert await cards.versus_card(gw, CMD_10) is None
+
+
+def test_cmd_10_is_never_taken_by_the_index_cards_and_never_answers_20_years_with_3():
+    # B7's review (23 Dec 2026): live_card's index cards run first and must not take "gold against the Nifty"
+    assert cards.index_trend_ask(CMD_10) is None and cards.index_high_ask(CMD_10) is None and cards.economy_ask(CMD_10) == []
+    lines = VC.versus_lines(GOLD, NIFTY, 20)
+    assert lines[0].startswith("- 20 years is more than FinLit holds") and "the span FinLit holds both" in lines[0]   # said before any figure
+    assert all("20 years" not in l for l in lines[1:]) and "Over the same 3.0 years" in lines[-1]
