@@ -140,6 +140,13 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
                 await up.aclose()
         except Exception:
             log.exception("secondary source skipped for %s", symbol)
+    # task #923: the quarters FinLit read from the company's own results filings (finlit/resultsread): a quarter the provider copy lacks is filled,
+    # a quarter it holds changes only in the fields logged as the filing's own figures (never raises)
+    from .resultsread import store as filing_rows
+    await filing_rows.supplement(store, symbol, bundle)
+    # and the years of the balance sheet and cash flow it read (a year the provider lacks or shows blank as a copy; borrowings on one basis)
+    from .resultsread import statements as filing_years
+    await filing_years.supplement(store, symbol, bundle)
     if company:
         bundle["symbol_row"] = {"symbol": company["symbol"], "name": company["name"], "nse_code": company["nse_code"],
                                 "bse_code": company["bse_code"], "consolidated_ind": company["has_consolidated"]}
@@ -1518,9 +1525,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
     p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
     p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    p_rj = sub.add_parser("results-reader", help="task #923: the quarterly profit and loss of each kept results filing read by rules (finlit/resultsread), "
+                          "kept in filing_statement_rows and merged at every report build; no model, database only, newest first")
+    p_rj.add_argument("--limit", type=int, default=120, help="documents read in this run")
+    p_rj.add_argument("--batch", type=int, default=10, help="documents fetched from the store at a time")
+    p_rj.add_argument("--max-minutes", type=float, default=8.0, help="start no new document after this many minutes; the next run continues")
+    p_rr = sub.add_parser("results-reader-check", help="task #923: the rule reader of results filings (finlit/resultsread) run on the kept filings "
+                          "(document_pages) and compared with the stored quarters, every difference with its cause; read-only, nothing written, no fetch")
+    p_rr.add_argument("symbols", nargs="*", help="companies to check; none: the companies with the most results filings kept")
+    p_rr.add_argument("--companies", "--limit", dest="limit", type=int, default=20,
+                      help="companies checked when none are named (default 20, a few minutes; raise it for the full 50)")
+    p_rr.add_argument("--filings", type=int, default=6, help="newest results filings read per company")
+    p_rr.add_argument("--quarters", type=int, default=4, help="newest stored quarters compared per company")
+    p_rr.add_argument("--max-minutes", type=float, default=10.0, help="start no new company after this many minutes (the cap is 20)")
+    p_rr.add_argument("--show", type=int, default=200, help="differences printed")
     p_cm = sub.add_parser("company-mix", help="a company's revenue by segment and geography (task #889; finlit/kpireg/mix.py): the segment revenue table of each kept results filing, read by rules, no model, newest first")
     p_cm.add_argument("--limit", type=int, default=300, help="documents read in this run")
     p_cm.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    p_br = sub.add_parser("brsr", help="a company's ESG figures from the BRSR in its annual report (task #888; finlit/kpireg/brsr.py): kept annual reports read by rules, no model, newest first")
+    p_br.add_argument("--limit", type=int, default=120, help="annual reports read in this run")
+    p_br.add_argument("--max-minutes", type=float, default=10.0, help="start no new report after this many minutes; the next run continues")
     p_re = sub.add_parser("reported-eps", help="the EPS each company reported in its own results filing or annual report (task #896; finlit/repeps): kept filings read by rules, no model, newest first, small batches")
     p_re.add_argument("--limit", type=int, default=120, help="documents read in this run")
     p_re.add_argument("--batch", type=int, default=20, help="documents fetched from the store at a time")
@@ -1530,6 +1554,14 @@ def build_parser() -> argparse.ArgumentParser:
                           "first refusal; nothing written")
     p_rx.add_argument("symbols", nargs="+", help="companies to probe, e.g. ITC BHARTIARTL WIPRO")
     p_rx.add_argument("--budget", type=int, default=15, help="the most requests in this run (robots.txt included)")
+    p_xc = sub.add_parser("results-reader-xbrl-compare", help="task #923: read-only check of the rule reader against the exchange's own XBRL "
+                          "(finlit/resultsread/xbrlcmp.py): each company's newest kept results filing read by the reader, its quarter beside the "
+                          "same filing's XBRL line by line with the cause of each difference; the XBRL through the results-xbrl-probe route, "
+                          "stopping at the first refusal; nothing written")
+    p_xc.add_argument("symbols", nargs="*", help="companies to check (at most 20 with --scans), e.g. a mix of standalone and consolidated, banks, NBFCs")
+    p_xc.add_argument("--scans", type=int, default=0, help="also check this many companies whose newest kept filing is a scan (found by one SELECT)")
+    p_xc.add_argument("--budget", type=int, default=60, help="the most requests in this run (robots.txt included; at most 80)")
+    p_xc.add_argument("--max-minutes", type=float, default=10.0, help="start no new company after this many minutes (the cap is 20)")
     p_dk = sub.add_parser("write-doc-kpis", help="industry KPIs from filings (task #763, FinLit AI A2; finlit/ask/kpis.py): the statement rows of every company once a day, then the newest documents of the five industries read and checked, within today's cap")
     p_dk.add_argument("--limit", type=int, default=60, help="documents read in this run")
     p_dk.add_argument("--max-minutes", type=float, default=20.0, help="start no new document after this many minutes; the next run continues")
@@ -1786,6 +1818,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     if args.cmd == "audit-data":   # read-only, own connection, no migration, nothing written to the database; never fails (exit 0)
         from .dataaudit import run_cli
         return await run_cli(settings, args.only, args.quick, args.json)
+    if args.cmd == "results-reader-xbrl-compare":   # read-only (task #923): SELECT on document_pages only, no migration; one JSON on stdout
+        from .resultsread import xbrlcmp
+        store = await Store.connect(settings, migrate=False)
+        try:
+            scans = [s for s in await xbrlcmp.scanned(store, min(args.scans, 5)) if s not in args.symbols]
+            res = await xbrlcmp.run(store, (list(args.symbols) + scans)[:20], budget=min(args.budget, 80), max_minutes=min(args.max_minutes, 20.0))
+            res["scans"] = scans
+        finally:
+            await store.close()
+        print(json.dumps(res, indent=1, default=str))
+        return 0
     if args.cmd == "results-xbrl-probe":     # read-only (task #923): no database, nothing written; one JSON on stdout
         from .resultsread import xbrl as rx
         print(json.dumps(await rx.probe(args.symbols[:5], budget=min(args.budget, 30)), indent=1, default=str))
@@ -1803,6 +1846,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             return 0 if d.go else 3
         finally:
             await store.close()
+    if args.cmd == "results-reader-check":   # read-only (task #923): no migration, nothing written; one JSON on stdout
+        from .resultsread import check as rr_check
+        store = await Store.connect(settings, migrate=False)
+        try:
+            res = await rr_check.run(store, symbols=args.symbols, limit=args.limit, filings=args.filings, quarters=args.quarters,
+                                     max_minutes=min(args.max_minutes, 20.0), show=args.show)
+        finally:
+            await store.close()
+        print(json.dumps(res, indent=1, default=str))
+        return 0
     if args.cmd == "jobs-status":
         store = await Store.connect(settings, migrate=False)
         try:
@@ -3004,6 +3057,28 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             try:
                 res = await kpimix.run(store, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "brsr":
+            from .kpireg import esg as kpiesg
+            from .mf import record_run
+            try:
+                res = await kpiesg.run(store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "results-reader":
+            from .mf import record_run
+            from .resultsread import store as rstore
+            try:
+                res = await rstore.run(store, max_minutes=args.max_minutes, limit=args.limit, batch=args.batch)
+            except Exception as e:     # recorded so the jobs status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
             await record_run(store, args.cmd, res)
