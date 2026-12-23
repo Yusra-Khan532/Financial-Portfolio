@@ -479,6 +479,12 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         got = None
         if doc:      # task #866: a question naming one industry reads that industry's own doc first (the open search ranked other docs first)
             got = await gw.json("/api/learn/pieces", {"q": question[:200], "id": doc, "limit": PIECES})
+            # AI-CONTENT (23 Dec 2026, h2h M6-14): a Learn answer written for this very question (a concept doc's FAQ whose heading is the
+            # member's question, word for word) comes before the industry doc: "Which Indian pharma companies received USFDA warning letters
+            # ...?" names pharma, and the Pharmaceuticals doc's pieces, none on warning letters, hid the USFDA doc's answer
+            opened = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": "", "limit": PIECES})
+            if any(written_for(p, question) for p in (opened or {}).get("pieces") or []):
+                got = opened
         if not (got or {}).get("pieces"):
             got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": PIECES})
         return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:PIECES]}}), "error": False}
@@ -497,6 +503,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
             if isinstance(r, dict) and not r.get("error"):
                 out.append((name, args, r.get("text")))
     return out
+
+
+def written_for(piece: Any, question: str) -> bool:
+    """A Learn piece written as the answer to this question: a FAQ whose heading is the question, word for word (case and spacing aside). Pure: tested."""
+    def norm(x: Any) -> str:
+        return " ".join(str(x or "").lower().split()).rstrip("?").strip()
+    return isinstance(piece, dict) and bool(norm(question)) and norm(piece.get("heading")) == norm(question)
 
 
 def engine_of(rung: str) -> str:
