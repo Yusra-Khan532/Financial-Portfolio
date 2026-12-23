@@ -55,11 +55,41 @@ def test_the_quick_views_what_changed_names_a_section_it_does_not_carry_without_
     assert s["key"] == "cos" and "locked" not in s and "figures_new" not in s
 
 
+def _audit():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("deep_report_audit", Path(__file__).resolve().parents[1] / "scripts" / "deep_report_audit.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _facts_of(doc_id):
+    import json
+    from pathlib import Path
+    p = Path(__file__).resolve().parents[2] / "docs" / "learn-deep" / "facts" / f"{doc_id}.json"
+    return json.loads(p.read_text("utf-8")) if p.exists() else None
+
+
 def test_every_deep_reports_quick_view_reads_in_about_ten_minutes():
+    # 8 to 12 minutes; a thin A3-extra doc (deep_report_audit.thin_extra, the coordinator's rule of 21 Dec 2026) may read shorter, never longer
+    au = _audit()
     for doc_id in pack.deep_ids():
         full, quick = _sections(doc_id)
         m = learn_api.reading(quickview.compose(full, quick, "/x?view=full"))["minutes"]
-        assert 8 <= m <= 12, (doc_id, m)
+        lo, hi = au.quick_minutes({"doc_id": doc_id}, _facts_of(doc_id))
+        assert lo <= m <= hi, (doc_id, m, (lo, hi))
+
+
+def test_only_a_thin_a3_extra_doc_may_read_under_eight_minutes():
+    au = _audit()
+    thin = {"aggregate": {"total_value_cr": 56}, "pack": {"quick": {"sections": [{"key": "what", "text": "word " * 450}]}}}
+    cycles = {"doc_id": "A-B-consumer-durables--consumer-durables--cycles"}          # an A3-extra doc: no Full report in the team's pack
+    assert au.quick_minutes(cycles, thin) == (1, 12)
+    assert au.quick_minutes(cycles, dict(thin, aggregate={"total_value_cr": 1000})) == (8, 12)      # worth ₹1,000 Cr: not thin
+    assert au.quick_minutes(cycles, None) == (8, 12)                                                 # no fact file: never thin
+    assert au.quick_minutes({"doc_id": BANKS}, thin) == (8, 12)                                     # a doc with a Full report
+    assert all(au.quick_minutes({"doc_id": d}, _facts_of(d)) == (8, 12) for d in pack.deep_ids() if not au.thin_extra({"doc_id": d}, _facts_of(d)))
 
 
 @pytest.mark.integration
