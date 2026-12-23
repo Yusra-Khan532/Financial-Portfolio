@@ -44,7 +44,11 @@ COMPARE = re.compile(r"\b(highest|lowest|largest|smallest|biggest|most|least|fas
                      r"in order|ahead of|behind|premium|discount)\b", re.I)
 # STANDARD.md "Valuation in context" and the working rules: describe, never advise (checks.CALLS covers the calls themselves)
 JUDGE = re.compile(r"\b(cheap(?:er|est)?|expensive|attractive(?:ly)?|undervalued|overvalued|bargain|multibagger|top picks?|must[- ]own|"
-                   r"best (?:stock|share|company|bet|buy)s?|target(?:s|ed)?|recommend(?:s|ed|ation)?)\b", re.I)
+                   r"best (?:stock|share|company|bet|buy)s?|target(?:s|ed)?|recommend(?:s|ed|ation)?|"
+                   # 23 Dec 2026 (the CPU dry run wrote "reasonable returns", "robust"): verdicts, not figures (STANDARD.md, no rating words);
+                   # words the standard itself uses to describe (strong or weak quarters, a stable share) stay allowed
+                   r"reasonabl[ey]|healthy|robust|solid|impressive(?:ly)?|stellar|remarkabl[ey]|excellent|un-?favou?rabl[ey]|favou?rabl[ey]|"
+                   r"concerning|worrying|disappointing|encouraging|promising)\b", re.I)
 QMONTHS = {"Mar": "Jan–Mar", "Jun": "Apr–Jun", "Sep": "Jul–Sep", "Dec": "Oct–Dec"}
 MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
 # a figure in the pack text (the team's analyst-written pack v44, which the fact file carries): a date first, else a number with its unit

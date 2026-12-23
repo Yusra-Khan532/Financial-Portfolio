@@ -226,6 +226,10 @@ def value_text(value: float, unit: str) -> str:
         return f"₹{_indian(v)}"
     if unit == "x":
         return f"{v:.2f}".rstrip("0").rstrip(".") + "x"
+    if unit == "usd_bbl":
+        return f"US$ {v:.2f}".rstrip("0").rstrip(".") + "/bbl"
+    if unit in ("mmscmd", "bcm"):
+        return f"{v:.2f}".rstrip("0").rstrip(".") + f" {unit}"
     return f"{v:g} {unit}".strip()
 
 

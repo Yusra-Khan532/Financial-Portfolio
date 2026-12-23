@@ -587,7 +587,12 @@ class Supervisor:
         if not plan.draining:
             return []
         live = [r for r in self.running.values() if r.job.cls in LONG_CLASSES and r.term_at is None]
-        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now) for r in live):
+        # 23 Dec 2026 (for #899, the coordinator): inside its capture-first hours (15:45-09:00 IST, until FinEdge ends; #2160) the FinEdge capture
+        # is never stopped for a move: every move used to stop its run at the drain point and hold it until the move (22 to 23 Dec: its 01:32 UTC
+        # run stopped at 02:03, held from then), while each hour of access counts. It finishes its run (its own limit), the move waits for it like
+        # any running long job (within the hard bound), and the drain keeps it from starting again, so the move goes in the gap after that run.
+        if not live or not all(yields_to_move(r.job) and r.job.name != plan.first and not self._in_deadline_hours(r.job, now)
+                               and not self._off_market_first(r.job, now) for r in live):
             return []
         return live
 
