@@ -16,6 +16,8 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
+from . import finedge_end
+
 log = logging.getLogger("finlit.calendars")
 LIST_KEYS = ("data", "rows", "results", "items", "ipos", "calendar")
 SOURCE_RESULTS = "FinEdge results calendar"
@@ -33,7 +35,7 @@ def now_ist() -> datetime:
 
 # 22 Dec 2026 (for #899, B6 in docs/finlit-ai/FINEDGE-AFTER-26-DEC.md): after FinEdge's access ends, an empty answer or a provider error is the
 # source having ended, not a fault: the part is recorded as skipped with this reason and the calendar keeps what it holds (the job completes)
-ENDED_REASON = "source ended: FinEdge's access ended on 26 Dec 2026, so no new rows come; the calendar keeps the dates it holds"
+ENDED_REASON = f"source ended: FinEdge's access ended on {finedge_end.LAST_DAY_TEXT}, so no new rows come; the calendar keeps the dates it holds"
 
 
 def source_ended() -> bool:

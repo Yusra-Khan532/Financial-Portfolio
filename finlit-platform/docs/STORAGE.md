@@ -499,3 +499,11 @@ days is only left out of counts, sums, medians and screens, and comes back the n
 |---|---|---|---|
 | `doc_facts` (migration 260): each Learn doc with a Full report, its facts worked out every night from FinLit's own database (`finlit/learn/nightfacts.py`), the fingerprint of the figures a report writes in words, and what moved | new table; one row per doc (227 at most), a few KB of JSON each (not measured live yet: read `GET /api/admin/learn/facts` after the first night); the step runs inside `learn-docs` with a 4-minute budget, the docs worked out longest ago first | the database | drop the table and remove migration 260 with the PR (nothing else reads it) |
 
+**23 Dec 2026, task #899** (FinEdge renewed to 22 Jan 2027: more files in the FinEdge export folder; nothing removed or moved by this change, no migration):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Plan files: `finedge_plan_tier<t>_<stamp>.ndjson.gz` beside each tier export, one short line for each request of the tier (582,404 in all six on 23 Dec 2026) | written with every export from this change on; their size on the server is not measured yet (each manifest states it) | `/data/exports/finedge_capture` | revert the PR; the files can be made again at any time from the database |
+| Interim exports, only when asked for by hand (`export-finedge-capture --all-tiers`) | one more export of a tier beside its newest complete one while requests are left to capture. The stored answers were 1.29 GB on 23 Dec 2026, so six interim exports can take about that much again; no file is started past 85% disk | the same folder; the newest interim export is kept until a complete export of its tier replaces it, and it never removes a complete one | delete by a new complete export |
+| Superseded exports | as before, the newest complete export of each tier is kept; an older one now goes with its plan file | the answers stay in the database (`finedge_raw`) | a new export |
+| `finedge_plan` | `finedge-ask-again --apply` sets chosen rows to pending and marks them in `meta` (`reask`, `reasked`); no row and no stored answer is removed | the database | the capture answers them; nothing to undo |
