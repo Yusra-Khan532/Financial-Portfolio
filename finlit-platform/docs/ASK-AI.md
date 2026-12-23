@@ -1235,6 +1235,12 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
   `request.state.ctx` (`irisjob._AsMember`, a plain ASGI wrapper), so a Gold check reads the paid sections and a Free one doesn't, as those
   members' own requests would. The drill, smoke and own-writer runs that build the same private app read Learn as their member too. Tests:
   `tests/test_ask_873_learn_ctx.py`.
+- **A clarify to a prompt with no anchor is a pass (task #873, the coordinator's decision, 23 Dec 2026):** when a prompt points at a company,
+  fund or IPO ("this stock") but names none, the own path asks back "Which company do you mean?" (B7, #2348; `done.engine == "clarify"`). In
+  the head-to-head that is the right answer, so it scores **pass**. To an anchored prompt (it names a company, or doesn't point at one) a clarify
+  scores **fail**. `irischeck.clarify_is_right` uses the serve path's own rule, `ask/clarify.unanchored`, with no page or history, plus the
+  prompt's own entities. It flags COM-31, MFD-10, NEW-17, EST-03 and EST-10. A clarify is recognised by its engine, never its wording, both when
+  asked (`check.run`) and when graded again (`irischeck.regrade`). Tests: `tests/test_ask_873_clarify.py`.
 
 **B8, the head-to-head again (task #799, 18 Dec 2026).** The newest job run (11 Dec, run 2, Claude Haiku) passed 10 of the 13 prompts in the file
 (2 partial, 1 fail) against FinLit's 1 pass of the same 13 on 6 Dec; the other 13 of the 26 are not in the repository (the team's file
