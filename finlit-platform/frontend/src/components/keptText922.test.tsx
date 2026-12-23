@@ -136,7 +136,8 @@ describe("lib/retryRules", () => {
   it("quick repeats: never a 404, a 429 or a long wait; the server's own seconds otherwise", () => {
     const r = quickRetry(1);
     expect([r(0, { status: 500 }), r(1, { status: 500 }), r(0, { status: 404 }), r(0, { status: 429 }), r(0, { status: 503, body: { retryAfter: 60 } }), r(0, new TypeError("x"))]).toEqual([true, false, false, false, false, true]);
-    expect([quickDelay(0, { status: 503, body: { retryAfter: 5 } }), quickDelay(1, { status: 500 })]).toEqual([5000, 2000]);
+    expect(quickDelay(1, { status: 500 })).toBe(2000);
+    const w = quickDelay(0, { status: 503, body: { retryAfter: 5 } }); expect(w >= 5000 && w < 6000, String(w)).toBe(true);   // and up to a second by chance
   });
   it("slow repeats: as told, else 15 s doubling to a minute, and an end", () => {
     expect([keptDelay(0, { status: 429, body: { retryAfter: 120 } }), keptDelay(0, { status: 500 }), keptDelay(5, { status: 500 }), keptDelay(KEPT_TRIES, { status: 500 }), keptDelay(0, { status: 403 })]).toEqual([120_000, 15_000, 60_000, null, null]);
