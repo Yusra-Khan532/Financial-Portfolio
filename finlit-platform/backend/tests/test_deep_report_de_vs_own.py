@@ -79,3 +79,16 @@ def test_the_loader_reads_the_de_lists_beside_the_fault_lists(tmp_path, monkeypa
     assert got["neg_equity_de"] == [["NDTV", -19.27]] and got["de_vs_statements"] == [["REPRO", 0.02, 0.47, "FY26"]]
     monkeypatch.setattr(a, "FAULT_LISTS_DE", tmp_path / "missing.json")
     assert "de_vs_statements" not in a.fault_lists()
+
+
+def test_the_own_statement_ratio_from_cs_list_is_a_known_figure_for_the_reports_own_companies(monkeypatch):
+    """The sweep gives the own-statement D/E beside the stored one; the number audit accepts it from C2's dated D/E list, only for a company
+    in the report's own fact file (another company's ratio stays unknown)."""
+    a = _audit()
+    monkeypatch.setattr(a, "fault_lists", lambda: {"de_vs_statements": [["ELGIRUBCO", 1.92, 4.13, "FY26"], ["OTHER", 0.5, 7.77, "FY26"]]})
+    facts = {"companies": [{"symbol": "ELGIRUBCO", "name": "Elgi Rubber Company Ltd"}]}
+    doc = {"sections": [{"key": "bs", "lead": "", "body_html": "<p>Elgi Rubber carries 1.92 times equity (stored figure, against 4.13 on "
+                                                             "FinLit's own March 2026 balance sheet).</p>"}]}
+    assert not [b for b in a.audit_numbers(doc, facts) if "4.13" in b]
+    doc["sections"][0]["body_html"] = "<p>Another company's own ratio is 7.77.</p>"
+    assert [b for b in a.audit_numbers(doc, facts) if "7.77" in b]
