@@ -825,7 +825,9 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
         # task #759 (FinLit AI plan B1): FinLit's own vectors, made on our own server by the image's bge-small model (no outside service). Bulk, in
         # the night shift only, under the memory gate (measured 18 Dec 2026: 121 MB loaded, 312 MB at the peak in batches of 4), and a run stops by
         # itself when the host's free memory falls below OWN_EMBED_MIN_FREE_MB (the website comes first); resumable, the next night continues
-        Job("own-embed", ("own-embed", "--max-minutes", "40", "--limit", "4000"), cls="bulk", priority=62, max_runtime_min=50, weight_mb=255,
+        # weight_mb stays 350 (for #899, 23 Dec 2026): its documented peak is 312 MB in batches of 4 (measured 18 Dec, above), above the one
+        # measured run behind p95 x 1.4 (255 MB), so it is kept at its documented peak with margin, as sectors and lab-rsi are
+        Job("own-embed", ("own-embed", "--max-minutes", "40", "--limit", "4000"), cls="bulk", priority=62, max_runtime_min=50, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 0),), sla=Sla("none"), resumable=True, catchup=False, max_attempts=5, probe="own-embed", min_gap_min=30,
             what="FinLit's own vectors (task #759, docs/finlit-ai/PLAN.md B1): every FinLit Learn piece (task #760: the sections cut at their sub-"
                  "headings, at most half of a run while passages wait) and every kept filing passage embedded on our own server by the small open "

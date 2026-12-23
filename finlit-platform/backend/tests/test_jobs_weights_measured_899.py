@@ -36,7 +36,7 @@ FIX = json.loads((Path(__file__).parent / "fixtures" / "jobs_weights_899.json").
 
 def test_single_run_jobs_carry_p95_times_1_4_and_the_under_declared_the_gates_figure():
     jobs = {j.name: j for j in build_jobs()}
-    assert FIX["single_run_p95_x_1_4"] == {"ai-never-dead-end": 230, "alt-data": 140, "ask-cards": 135, "connection-map": 125, "own-embed": 255,
+    assert FIX["single_run_p95_x_1_4"] == {"ai-never-dead-end": 230, "alt-data": 140, "ask-cards": 135, "connection-map": 125,
                                            "unlisted": 150}
     for name, mb in FIX["single_run_p95_x_1_4"].items():
         assert jobs[name].weight_mb == mb, name
@@ -46,6 +46,8 @@ def test_single_run_jobs_carry_p95_times_1_4_and_the_under_declared_the_gates_fi
         assert jobs[name].weight_mb == row["now"] == min(effective_weight(10, [float(row["p95"])]).mb, 800), name   # what the gate reserves (its cap: 800 MB)
         assert row["now"] > row["before"] and row["p95"] > row["before"], name
     assert jobs["ai-h2h-check"].weight_mb == 300 and jobs["reported-eps"].weight_mb == 170
+    # own-embed keeps 350: its documented peak (312 MB in batches of 4, measured 18 Dec) is above its one measured run x 1.4 (255 MB)
+    assert jobs["own-embed"].weight_mb == 350 >= 312 * 1.1
     # a job whose measured figure reaches the container's size (800 MB) keeps its declared weight: declared at 800 it would never start
     # (registry.disabled_reason); the gate already reserves the container for it (it runs alone)
     for name, row in FIX["kept_below_the_container"].items():
