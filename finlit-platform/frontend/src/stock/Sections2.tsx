@@ -99,6 +99,7 @@ export function DividendsSection({ e, price, r }: { e?: Events; price?: number |
           <div><span className="label">Years paid in a row</span><b className="dk-v">{d.streak} of {d.total}</b><div className="dk-dots">{d.years.filter((y) => !y.part || y.v > 0).map((y) => <i key={y.p} className={(y.v > 0 ? "on" : "") + (y.part ? " part" : "")} title={y.part ? `${y.p} so far: ₹${nf(y.v, 2)}` : `${y.p}: ₹${nf(y.v, 2)}`} />)}</div></div>
         </div>
       </div>
+      {e.actionsNote && <p className="faint div-actions-note" role="note">{e.actionsNote}{(e.unadjustedFalls ?? []).map((f) => ` The price fell ${nf(f.fall, 1)}% on ${f.day} and no split or bonus is on record for it.`).join("")}</p>}
       <TabGroup label="Dividends" views={[
         { key: "history", label: "Dividend history", content: <>
       <div className="div3">
