@@ -387,7 +387,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name == "screen_shareholding" and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -930,6 +930,104 @@ def ownership_lines(d: Dict[str, Any]) -> List[str]:
     return out
 
 
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's B1): "Which NSE sectors shifted from weak to broad-based strength during
+# November 2026? Was the move FII- or DII-led?" (T1) and "Which sectors moved into confirmed strength on Sector Pulse in the last week, and on
+# what date did each change?" (N3) are answered by FinLit's Sector Pulse history with NSDL's fortnightly FPI flows by sector (task #562,
+# ask/sector_turns.get_sector_history), but only the model's tool read them; with no model the member got "not held". When the question asks
+# which sectors turned, shifted or moved into strength, that tool's own reading is rendered: each shift with its first day, whether it came
+# from weak, the sector's FPI flow for the fortnight, the market-wide FII and DII figures, and plainly that DII flows by sector are not published.
+_TURN_SUBJECT = re.compile(r"\bsectors?\b|\bindustr(?:y|ies)\b|\bsector pulse\b", re.I)
+_TURN_MOVE = re.compile(r"\bshift(?:ed|s|ing)?\b|\bturn(?:ed|s|ing)?\b|\bmov(?:ed|e|es|ing) into\b|\bbroad[- ]based strength\b|\bconfirmed strength\b|"
+                        r"\brising together\b|\bbounc(?:ed|ing) back\b|\binto strength\b|\bthrust\b", re.I)
+_TURN_CONFIRMED = re.compile(r"\bconfirmed\b|\brising together\b", re.I)
+_TURN_MONTH = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{4})\b", re.I)
+_TURN_WEEKS = re.compile(r"\b(?:last|past)\s+(?:(\d+|two|three|four|six|eight)\s+)?weeks?\b", re.I)
+TURNS_SHOWN = 12
+
+
+def turns_ask(question: str, today: Optional[Any] = None) -> Optional[Dict[str, str]]:
+    """The Sector Pulse history read a question asks (month, or start for "the last week"/"the last N weeks"; industries when it asks about
+    industries alone; confirmed: only moves into Confirmed), or None when it does not ask which sectors turned. Pure: tested."""
+    from datetime import date as _d, timedelta as _td
+    q = question or ""
+    if not (_TURN_SUBJECT.search(q) and _TURN_MOVE.search(q)):
+        return None
+    # the market's breadth reading only: "which sectors ..." or Sector Pulse named, never a business turning ("turned profitable")
+    if not re.search(r"\bwhich (?:nse |indian )?(?:sectors|industries)\b|\bsector pulse\b|\bstrength\b|\bweak\b", q, re.I) or \
+            re.search(r"\bprofit\w*|\bloss(?:es)?\b|\bmargins?\b|\brevenue\b|\bdebt\b|\bearnings\b", q, re.I):
+        return None
+    out: Dict[str, str] = {}
+    if re.search(r"\bindustr", q, re.I) and not re.search(r"\bsectors?\b", q, re.I):
+        out["show"] = "industries"
+    m = _TURN_MONTH.search(q)
+    w = _TURN_WEEKS.search(q)
+    if m:
+        out["month"] = f"{m.group(2)}-{('jan feb mar apr may jun jul aug sep oct nov dec'.split().index(m.group(1).lower()[:3]) + 1):02d}"
+    elif w:
+        n = w.group(1) or "1"
+        n = int(n) if n.isdigit() else {"two": 2, "three": 3, "four": 4, "six": 6, "eight": 8}[n.lower()]
+        day = today or _d.today()
+        out["start"] = (day - _td(days=7 * n)).isoformat()
+    if _TURN_CONFIRMED.search(q):
+        out["confirmed"] = "yes"
+    return out
+
+
+def _cr(v: Any) -> str:
+    return (f"₹{v:,.0f} Cr" if v >= 0 else f"−₹{abs(v):,.0f} Cr") if isinstance(v, (int, float)) else "not stated"
+
+
+def turns_lines(out: Any, confirmed: bool = False) -> List[str]:
+    """get_sector_history's reading as lines: the window, each shift into broad strength (or into Confirmed alone) with its first day, from weak
+    or not, the state at the window's end and the sector's FPI flow for that fortnight, the market-wide FII and DII figures, the DII gap, then
+    the source and date. [] when the history could not be read. Pure: tested."""
+    d = getattr(out, "data", None) or {}
+    if not d.get("window"):
+        return []
+    from datetime import date as _d
+    fmt = lambda x: f"{_d.fromisoformat(x).day} {_d.fromisoformat(x):%b %Y}"    # noqa: E731
+    shifts = [s for s in d.get("shiftsIntoBroadStrength") or [] if not confirmed or s.get("to") == "Confirmed" or s.get("stateAtWindowEnd") == "Confirmed"]
+    what = "into Confirmed (most stocks trending up together)" if confirmed else "into broad-based strength"
+    lines = [f"FinLit's Sector Pulse history, {d['window']['label']} (week closes: {', '.join(d.get('weekCloses') or [])}): {d.get('show')} that moved {what}:"]
+    if not shifts:
+        lines.append(f"- None of the {d.get('show')} moved {what} in this window.")
+    for s in sorted(shifts, key=lambda x: (x.get("firstDay") or "", x.get("group") or ""))[:TURNS_SHOWN]:
+        line = f"- {s.get('group')}: {s.get('from')} to {s.get('to')} on {fmt(s['firstDay'])}"
+        if s.get("fromWeak"):
+            line += f", from weak (last Washout or Fading reading {fmt(s['lastWeakDay'])})" if s.get("lastWeakDay") else ", from weak"
+        if s.get("stateAtWindowEnd") and s.get("stateAtWindowEnd") != s.get("to"):
+            line += f"; {s['stateAtWindowEnd']} at the window's end"
+        cell = s.get("turnFortnightFpi") or {}
+        if cell.get("status") == "ok":
+            pct = cell.get("netAsPctOfFpiHoldings")
+            line += (f"; FPIs' net investment in the sector, NSDL {cell.get('fortnight')}: {_cr(cell.get('fpiEquityNetCr'))}"
+                     + (f" ({pct}% of their holdings)" if pct is not None else "") + (", so FII-led" if (cell.get("fpiEquityNetCr") or 0) > 0 else ""))
+        elif cell:
+            line += f"; FPI flow for {cell.get('fortnight')}: {cell.get('reason')}"
+            before = s.get("fortnightBeforeFpi") or {}
+            if before.get("status") == "ok":
+                line += f" (the fortnight before, {before.get('fortnight')}: {_cr(before.get('fpiEquityNetCr'))})"
+        lines.append(line + ".")
+    if len(shifts) > TURNS_SHOWN:
+        lines.append(f"- … and {len(shifts) - TURNS_SHOWN} more.")
+    if d.get("weakToBroadStrength") and not confirmed:
+        lines.append("- From weak to broad strength: " + ", ".join(d["weakToBroadStrength"]) + ".")
+    mk = d.get("marketWideByFortnight")
+    if isinstance(mk, dict) and mk and "status" not in mk:
+        for label, v in mk.items():
+            if isinstance(v, dict) and v.get("sessions"):
+                lines.append(f"- Market-wide, {label} ({v.get('sessions')} sessions): FIIs net {_cr(v.get('fiiNetCr'))}, DIIs net {_cr(v.get('diiNetCr'))}"
+                             + (f" ({v['basis']})" if v.get("basis") else "") + ".")
+    lines.append("- DII flows by sector are not published by any source, so no move is called DII-led by sector; a move is called FII-led only "
+                 "where FPIs were net buyers of that sector in that fortnight.")
+    for w in d.get("weeksWithNoSession") or []:
+        lines.append(f"- No reading for the {w.get('week')}: {w.get('reason')}.")
+    notes = [str(n) for n in getattr(out, "notes", []) or [] if "six months" in str(n) or "latest session" in str(n) or "could not be read" in str(n)]
+    lines.append(f"Source: {getattr(out, 'source', '')}; history as of {d.get('historyDate')}." + (" " + " ".join(notes) if notes else "")
+                 + " Describes what the data shows; not a recommendation.")
+    return lines
+
+
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
     """Reads made now, without a model, when nothing usable was read yet: the companies named (their cards) and FinLit Learn's pieces on the
     question's words (keywords and FinLit's own vectors; no outside API). Within the time left; a read not done in time is left out."""
@@ -960,6 +1058,20 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "screen_shareholding", "data": {"lines": ownership_lines(d)}}), "error": False}
     if screen:
         jobs.insert(0, ("screen_shareholding", dict(screen), owners()))
+    turn = turns_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def turns() -> Dict[str, Any]:
+        from . import sector_turns
+        args = {k: v for k, v in (turn or {}).items() if k in ("show", "month", "start")}
+        try:
+            got = turns_lines(await sector_turns.get_sector_history(gw, args), bool((turn or {}).get("confirmed")))
+        except Exception:
+            return {"error": True}                       # the history not loaded or not on the plan: left out, and the reply says what FinLit has
+        if not got:
+            return {"error": True}
+        return {"text": json.dumps({"tool": "get_sector_history", "data": {"lines": got}}), "error": False}
+    if turn is not None:
+        jobs.insert(0, ("get_sector_history", dict(turn), turns()))
 
     async def pieces() -> Dict[str, Any]:
         got = None
