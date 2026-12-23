@@ -105,11 +105,14 @@ jobs:
       # faulthandler_timeout (pytest's own option, no plugin): a single test still running after 900 s (the slowest measured is about 245 s) has every
       # thread's stack written to the log, so a hung test is named; the job's timeout-minutes then ends it.
       # PYTEST_FILE_TIMINGS writes each file's seconds (tests/conftest.py); the artifact refreshes tests/ci_timings.json (scripts/ci_shards.py merge).
+      # LEARN_MEMO_VERIFY (tests/learn_memo.py): shard 0 works out afresh every answer the suite's Learn memory gives and fails on any difference,
+      # on every run; the other shards use the memory.
       - name: Backend tests (this shard's files)
         env:
           PYTEST_FILE_TIMINGS: ${{ runner.temp }}/timings-${{ matrix.shard }}.json
           LEARN_CLEAN_CACHE: ${{ runner.temp }}/learn-clean.json.gz
           LEARN_CLEAN_VERIFY: ${{ matrix.shard == 0 && 'all' || '' }}
+          LEARN_MEMO_VERIFY: ${{ matrix.shard == 0 && 'all' || '' }}
         run: |
           python scripts/ci_shards.py plan
           files=$(python scripts/ci_shards.py list --shard ${{ matrix.shard }})

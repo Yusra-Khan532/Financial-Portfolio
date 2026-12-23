@@ -21,6 +21,7 @@ The page NEVER calls the premium fundamentals endpoint (40 s or more for a compa
    * pass 2, the slow call: `GET {SITE_API_URL}/api/stocks/admin/fundamentals?query=SYM` with the gateway token (as `finlit/premium.py` and Prism do), 3 at a time (`--concurrency`), 120 a run (`--limit`), nothing new started after 20 minutes (`--max-minutes`). Companies a visitor opened without a premium part (Redis `ownership:wanted`) go first, then companies with none, then those with a newer filing than the kept figures, then those older than 25 days. A failed call is tried again after 6 hours. Resumable: the next run continues with what is missing.
    * `ownership.pack_from_site(ownership_json, premium_json)` builds the pack; only its `structure` and `holders` are kept (`extra`), so a row can be rebuilt with no call.
 3. `GET /api/stocks/SYM/ownership-insights` reads the row. If the stored shareholding has a newer filing than the row, or there is no row, it builds one at once from the stored shareholding (pure, cheap), saves a missing row and queues the company in `ownership:wanted`. A page is never empty and never waits for the provider.
+   A company with only one quarterly filing (a new listing) has nothing to compare: the route answers `available: false` with that reason (404), the page shows it, and the job passes the company by (`one_filing` in its result).
 4. Data-freshness dataset `ownership`: the last completed run of the job (under 40 h fresh, 96 h stale).
 
 ## Blanks and their reasons
