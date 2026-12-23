@@ -67,7 +67,8 @@ def results_of(symbol: str, q: Any) -> Optional[Dict[str, Any]]:
         return None
     cont = last("net_profit_continuing")
     return {"symbol": symbol, "quarters": per[-5:], "revenue": rev, "net_profit": npf, "net_profit_continuing": cont or npf,
-            "operating_profit": last("operating_profit"), "discontinued": last("discontinued_profit"), "exceptional": last("exceptional_items")}
+            "operating_profit": last("operating_profit"), "discontinued": last("discontinued_profit"), "exceptional": last("exceptional_items"),
+            "finance_costs": last("finance_costs")}       # a bank's: interest expended (M6-07, its net interest income)
 
 
 def quarter_sums(results: List[Dict[str, Any]], left_out: List[str]) -> Optional[Dict[str, Any]]:
@@ -86,7 +87,13 @@ def quarter_sums(results: List[Dict[str, Any]], left_out: List[str]) -> Optional
     exceptional = [{"symbol": r["symbol"], "quarter": qp[i], "exceptional": r["exceptional"][i], "net_profit": r["net_profit"][i]}
                    for r in same if r.get("exceptional") for i in range(5)
                    if r["exceptional"][i] and r["net_profit"][i] is not None and abs(r["exceptional"][i]) >= EXCEPTIONAL * max(abs(r["net_profit"][i]), 1.0)]
-    return {"quarters": qp, "companies": len(same), **s, "one_offs": one_offs, "exceptional": exceptional}
+    # M6-07 (run 6, 23 Dec 2026): for banks, revenue is interest earned and finance costs are interest expended, so their difference is net
+    # interest income as each bank publishes it (checked on five banks' Jul-Sep 2025 standalone results). Summed over the same companies and
+    # quarters as the lines above; a company without its finance costs in all five quarters is left out of this sum only, and named.
+    costed = [r for r in same if r.get("finance_costs") and None not in r["finance_costs"]]
+    nii = [round(sum(r["revenue"][i] - r["finance_costs"][i] for r in costed), 1) for i in range(5)] if costed else None
+    return {"quarters": qp, "companies": len(same), **s, "one_offs": one_offs, "exceptional": exceptional,
+            "net_interest_income": nii, "nii_companies": len(costed), "nii_left_out": [r["symbol"] for r in same if r not in costed]}
 
 
 def split_of(rows: List[Dict[str, Any]], g: Dict[str, Any], cls: Dict[str, Dict[str, Any]]) -> Optional[Dict[str, Any]]:

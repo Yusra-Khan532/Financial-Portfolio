@@ -1,4 +1,4 @@
-"""Task #923, B1 + B4 (22 Dec 2026): after FinEdge ends (26 Dec 2026, 23:59 IST) it may go dark without ever refusing the key: timeouts,
+"""Task #923, B1 + B4 (22 Dec 2026): after FinEdge ends (22 Jan 2027, 23:59 IST) it may go dark without ever refusing the key: timeouts,
 refused connections, 5xx, 404 everywhere or empty answers. The safety net must start for every one of those shapes (a streak of bad answers on
 the core datasets over at least DARK_MIN_S, then every probe bad too, so one blip never flips it); an empty platform answer where empty means
 "missing" goes to the stored copy first; and a rebuild never replaces a stored report with one that has less (finlit/dataplatform.py,
@@ -124,13 +124,14 @@ def test_the_streak_needs_twelve_bad_core_answers_in_a_row_over_two_minutes(monk
     assert dp._DARK["streak"] == 0
 
 
-def test_the_dates_say_26_dec():
+def test_the_dates_say_the_configured_end():
     import inspect
-    from finlit import finedge_capture as fc
+    from finlit import finedge_capture as fc, finedge_end
     for mod in (dp, fc):
         src = inspect.getsource(mod)
         assert "FinEdge stops on 20 Dec" not in src and "plan ended on 20 Dec" not in src and "ended at 23:59 IST that day" not in src
-    assert "26 Dec 2026" in dp.__doc__
+        assert "26 Dec" not in src
+    assert finedge_end.LAST_DAY_TEXT in dp.__doc__
 
 
 # ------------------------------------------------------------------------------------------------ every shape of "dark" starts the net
