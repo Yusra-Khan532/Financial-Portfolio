@@ -385,6 +385,13 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 | `alt_point` (migration `308_alt_data.sql`): one value per series and month (GST collections, vehicle registrations, mutual fund flows, and since task #894 CEA's power generation, capacity and peak demand) with its official link, date and the line it was read from; a revised value adds a row and marks the old one superseded | new table; about 15 series x 12 months a year, a few hundred rows a year (kilobytes); a first live run stored 78. Task #894 adds 28 CEA series: 28 rows a month, about 340 a year (each row under 1 KB with its quoted line: well under 1 MB a year). Task #893 adds FADA's tractor growth and the listed makers' retail units and shares (54 maker series, family "vehicles"; no new table or migration): at most 55 rows a month, 53 in November 2026, about 660 a year (each row under 1 KB with its quoted table row: under 1 MB a year) | the database | `DROP TABLE alt_point` and revert the PR |
 | `alt_source` (same migration): each family's state (ok, refused with the reason, ...) and the release links already read | new table; four rows | the database | `DROP TABLE alt_source` |
 
+**20 Dec 2026, task #884** (FinLit AI plan A8 gap, trade policy and tariffs: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `trade_notice` (migration `323_trade_policy.sql`): one row per official trade-policy notice (DGFT's notifications, public notices and trade notices): family, number and year, title as published, date of issue, official link, the HS codes and chapters its title states and the Learn industries they map to, first seen, the SHA-256 of the row's source; never changed in place (a trigger refuses an UPDATE); a corrigendum is its own row linked to the notice it corrects | new table; measured on the test database with DGFT's two saved lists of 20 Dec 2026: 403 rows, 376 KB with its indexes (481 bytes a row on average); DGFT lists about 230 notifications and 180 public notices over three years, so a few hundred rows a year. Nothing is removed | the database | `DROP TABLE trade_notice; DROP FUNCTION trade_notice_no_update()` and revert the PR (take a copy first with `pg_dump -t trade_notice` and check its checksum) |
+| `trade_source` (same migration): each family's state (ok, refused with the reason, ...), last try and success, the list pages read, the rows listed and refused | new table; four rows (32 KB with its index) | the database | `DROP TABLE trade_source` |
+
 **18 Dec 2026, task #820** (FinLit AI plan A10, insider and SAST trades: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
 | What | Done | Where it is now | Undo |
@@ -499,3 +506,11 @@ days is only left out of counts, sums, medians and screens, and comes back the n
 |---|---|---|---|
 | `doc_facts` (migration 260): each Learn doc with a Full report, its facts worked out every night from FinLit's own database (`finlit/learn/nightfacts.py`), the fingerprint of the figures a report writes in words, and what moved | new table; one row per doc (227 at most), a few KB of JSON each (not measured live yet: read `GET /api/admin/learn/facts` after the first night); the step runs inside `learn-docs` with a 4-minute budget, the docs worked out longest ago first | the database | drop the table and remove migration 260 with the PR (nothing else reads it) |
 
+**23 Dec 2026, task #899** (FinEdge renewed to 22 Jan 2027: more files in the FinEdge export folder; nothing removed or moved by this change, no migration):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| Plan files: `finedge_plan_tier<t>_<stamp>.ndjson.gz` beside each tier export, one short line for each request of the tier (582,404 in all six on 23 Dec 2026) | written with every export from this change on; their size on the server is not measured yet (each manifest states it) | `/data/exports/finedge_capture` | revert the PR; the files can be made again at any time from the database |
+| Interim exports, only when asked for by hand (`export-finedge-capture --all-tiers`) | one more export of a tier beside its newest complete one while requests are left to capture. The stored answers were 1.29 GB on 23 Dec 2026, so six interim exports can take about that much again; no file is started past 85% disk | the same folder; the newest interim export is kept until a complete export of its tier replaces it, and it never removes a complete one | delete by a new complete export |
+| Superseded exports | as before, the newest complete export of each tier is kept; an older one now goes with its plan file | the answers stay in the database (`finedge_raw`) | a new export |
+| `finedge_plan` | `finedge-ask-again --apply` sets chosen rows to pending and marks them in `meta` (`reask`, `reasked`); no row and no stored answer is removed | the database | the capture answers them; nothing to undo |

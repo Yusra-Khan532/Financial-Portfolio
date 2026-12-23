@@ -311,7 +311,7 @@ async def features(request: Request, ctx: Ctx = Depends(admin_ctx)) -> Response:
 async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depends(admin_ctx)) -> Response:
     from .p1_flags import P1_FLAGS, reset as p1_reset   # task #621: the phase 1 packs' switches
     from .world import flags as world_flags             # Global Desk Part 16: the desk's release switches
-    if name not in (FLAG, "macro_sectors", "ask_answer_v2", "ask_figure_check_hold", "world_desk", "learn_version_trim", "broker_link", "ai_outside", "ai_cards_open", "ask_trace", "deep_auto_publish") + P1_FLAGS + world_flags.NAMES:
+    if name not in (FLAG, "macro_sectors", "ask_answer_v2", "ask_figure_check_hold", "world_desk", "learn_version_trim", "broker_link", "ai_outside", "ai_cards_open", "ask_trace", "deep_auto_publish", "learn_source_marks") + P1_FLAGS + world_flags.NAMES:
         return _bad("unknown_feature", 404)
     async with request.app.state.store.pool.acquire() as conn:
         await conn.execute("UPDATE feature_flags SET enabled = $2, updated_at = now(), updated_by = $3 WHERE name = $1", name, body.enabled, ctx.email)
@@ -328,6 +328,8 @@ async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depe
     world_api._flag["at"] = 0.0
     world_flags.reset()
     p1_reset()
+    from .learn import sourcemarks   # task #890 (L4): the deep reports' filing marks, read again at once
+    sourcemarks.reset()
     from .ask import opencards   # task #827: answer cards for visitors and the Free plan
     opencards.reset()
     from .ask import replay as ask_replay   # task #840: the answer trace switch

@@ -24,9 +24,12 @@ from fastapi import APIRouter, Request
 from fastapi.responses import Response
 
 from .. import jsonx
+from . import bank_deck as BD
 from . import bank_results as BR
 from . import deck_results as DR
 from . import insurance_results as IR
+from . import life_deck as LD
+from . import nbfc_deck as ND
 from . import nbfc_results as NR
 from . import registry as R
 
@@ -88,6 +91,14 @@ def _doc(d: Dict[str, Any]) -> Dict[str, Any]:
             **({"title": d["title"]} if d.get("title") else {})}
 
 
+def _is_read(kpi: R.Kpi, d: Dict[str, Any], read: Dict[str, str]) -> bool:
+    """A document is read for a KPI once a reader of that KPI read it: a KPI kept from the segment table (Kpi.segment) counts a results filing as
+    read only once the segment reader read it (its reads are in `read` as "seg:<link>", _docs); every other KPI by its own readers."""
+    if kpi.segment and d["kind"] == R.RESULTS:
+        return ("seg:" + d["link"]) in read
+    return d["link"] in read
+
+
 def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[str, Any]], read: Dict[str, str]) -> Dict[str, Any]:
     """Why a cell has no value, from the documents FinLit keeps for that company and quarter and which of them were read. Pure: tested."""
     q = quarter_label(end)
@@ -100,7 +111,7 @@ def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[st
         kept = sorted({d["kind"] for d in docs}, key=lambda k: KIND_RANK.get(k, 9))
         return {"reason": "not_kept", "why": f"{kpi.name} is printed in the {_kinds_said(kpi.filed)}; FinLit keeps only the {_kinds_said(kept)} of "
                                              f"{name} for {q}. {kpi.not_filed}"}
-    done = [d for d in where if d["link"] in read]
+    done = [d for d in where if _is_read(kpi, d, read)]
     if not done:
         d = min(where, key=lambda x: KIND_RANK.get(x["kind"], 9))
         return {"reason": "not_read", "why": f"The {d['kind'].lower()} of {d['filed']:%d %b %Y} is kept but not read for its KPIs yet.",
@@ -111,6 +122,61 @@ def reason(kpi: R.Kpi, name: str, end: date, today: date, docs: Sequence[Dict[st
         return {"reason": "not_printed", "why": f"Not read from {said}: its format requires {kpi.name}, so FinLit could not read the line by rules; "
                                                 f"the figure is in the filing.", "document": _doc(d)}
     return {"reason": "not_printed", "why": f"Not printed in {said}. {kpi.not_filed}", "document": _doc(d)}
+
+
+def derive_cost(values: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Cost per tonne where the company does not print it (the coordinator, 23 Dec 2026, M6-04): its realisation per tonne less its EBITDA per
+    tonne, only when one reader read both from ONE document for ONE quarter, in one unit and on one basis, each read once, and the difference is
+    above zero; never when that document's own cost per tonne was read. The basis says how it was made and the quote holds both lines, so the
+    figure is checked from the page like any other. Pure."""
+    groups: Dict[Tuple[Any, ...], Dict[str, List[Dict[str, Any]]]] = {}
+    for v in values:
+        if v.get("kpi") in ("realisation", "ebitda_per_tonne", "cost_per_tonne"):
+            key = (v["symbol"], v["link"], v["period_end"], v["source"])
+            groups.setdefault(key, {}).setdefault(v["kpi"], []).append(v)
+    printed = {(v["symbol"], v["link"], v["period_end"]) for v in values if v.get("kpi") == "cost_per_tonne"}
+    out: List[Dict[str, Any]] = []
+    for (sym, link, end, _src), g in groups.items():
+        rs, es = g.get("realisation", []), g.get("ebitda_per_tonne", [])
+        if (sym, link, end) in printed or len(rs) != 1 or len(es) != 1:
+            continue
+        r, e = rs[0], es[0]
+        if r["unit"] != "rs_t" or e["unit"] != "rs_t" or (r.get("basis") or "") != (e.get("basis") or ""):
+            continue
+        cost = float(r["value"]) - float(e["value"])
+        if cost <= 0:
+            continue
+        basis = "realisation less EBITDA per tonne, both as printed in this document" + (f"; {r['basis']}" if r.get("basis") else "")
+        out.append({"id": r.get("id"), "symbol": sym, "kpi": "cost_per_tonne", "period": r["period"], "period_end": end, "value": round(cost, 2),
+                    "unit": "rs_t", "basis": basis, "link": link, "kind": r["kind"], "filed": r["filed"], "page": r["page"],
+                    "quote": f"{r.get('quote') or ''} (p.{r['page']}); {e.get('quote') or ''} (p.{e['page']})", "made_at": r.get("made_at"),
+                    "source": "derived"})
+    return out
+
+
+def segment_values(ind: R.Industry, rows: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """The registry values kept from the segment table (company_segment_values, #889) for the industry's KPIs that have a Kpi.segment: the
+    quarterly row of that kind whose whole printed name matches, as its share of the segments' total. Two rows of one filing and quarter that
+    could each be it give none (no guess between them). Pure."""
+    kpis = [k for k in ind.kpis if k.segment]
+    out: List[Dict[str, Any]] = []
+    for k in kpis:
+        kind, pat = k.segment
+        rx = re.compile(pat, re.I)
+        hits: Dict[Tuple[str, str, date], List[Dict[str, Any]]] = {}
+        for r in rows:
+            if r["kind"] == kind and not r.get("annual") and rx.fullmatch(" ".join(r["segment"].split())):
+                hits.setdefault((r["symbol"], r["link"], r["period_end"]), []).append(r)
+        for (_sym, _link, _end), lst in hits.items():
+            if len(lst) != 1:
+                continue
+            r = lst[0]
+            out.append({"id": f"seg-{r['id']}", "symbol": r["symbol"], "kpi": k.id, "period": r["period"], "period_end": r["period_end"],
+                        "value": round(float(r["share"]), 2), "unit": "%",
+                        "basis": f"{r['basis']}; the share of the segments' total of the segment printed as \"{' '.join(r['segment'].split())}\"",
+                        "link": r["link"], "kind": r["kind_doc"], "filed": r["filed"], "page": r["page"], "quote": r["quote"],
+                        "made_at": r.get("made_at"), "source": "rules"})
+    return out
 
 
 def pick(values: Sequence[Dict[str, Any]]) -> Dict[Tuple[str, str, date], Dict[str, Any]]:
@@ -273,6 +339,10 @@ async def _values(conn: Any, ind: R.Industry, symbols: Sequence[str], since: dat
         d["kpi"] = to_kpi[d.pop("measure")]
         d["source"], d["basis"] = "filing", None
         out.append(d)
+    if any(k.segment for k in ind.kpis):
+        out += segment_values(ind, [dict(r) for r in await conn.fetch(
+            "SELECT id, symbol, kind, segment, period, period_end, annual, share, basis, link, kind_doc, filed, page, quote, made_at "
+            "FROM company_segment_values WHERE symbol = ANY($1::text[]) AND period_end >= $2 AND NOT annual", list(symbols), since)])
     return out
 
 
@@ -284,6 +354,8 @@ async def _docs(conn: Any, symbols: Sequence[str], since: date) -> Tuple[List[Di
     read = {r["link"]: "rules" for r in await conn.fetch("SELECT link FROM kpi_rule_reads WHERE link = ANY($1::text[]) AND status <> 'failed'", links)}
     for r in await conn.fetch("SELECT link FROM doc_kpi_reads WHERE link = ANY($1::text[]) AND status IN ('ok', 'none')", links):
         read.setdefault(r["link"], "model")
+    for r in await conn.fetch("SELECT link FROM company_segment_reads WHERE link = ANY($1::text[]) AND status <> 'failed'", links):
+        read["seg:" + r["link"]] = "segments"      # the segment reader's reads count only for the KPIs kept from the segment table (_is_read)
     return docs, read
 
 
@@ -294,6 +366,8 @@ async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today
     syms = [c["symbol"] for c in companies]
     since = today - timedelta(days=QUARTERS * 92 + 200)
     values = await _values(conn, ind, syms, since) if syms else []
+    if "cost_per_tonne" in ind.kpi_ids:
+        values += derive_cost(values)
     docs, read = await _docs(conn, syms, since) if syms else ([], {})
     titles = {d["link"]: d["title"] for d in docs if d.get("title")}
     body = table(ind, companies, values, docs, read, today, titles)
@@ -324,7 +398,14 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
 # industry, so each document is read by one reader (kpi_rule_reads is keyed by the document's link).
 DECK_KINDS = (R.RESULTS, R.DECK, "Investor day", R.CALL)
 READERS: Tuple[Tuple[str, str, Any, Tuple[str, ...]], ...] = (
-    ("Banks", BR.READER, BR.read, (R.RESULTS,)), ("Insurance", IR.READER, IR.read, (R.RESULTS,)), ("Finance", NR.READER, NR.read, (R.RESULTS,)),
+    ("Banks", BR.READER, BR.read, (R.RESULTS,)),
+    # a bank's CASA, NIM, PCR, credit cost and RoE are in its presentation, not in SEBI's ratios (the coordinator, 23 Dec; #873 M6-05)
+    ("Banks", BD.READER, BD.read, (R.DECK, "Investor day")),
+    ("Insurance", IR.READER, IR.read, (R.RESULTS,)), ("Finance", NR.READER, NR.read, (R.RESULTS,)),
+    # a lender's Stage 1 and 2 loans and its ECL are in its presentation (the coordinator, 23 Dec; the run 6 gap S10)
+    ("Finance", ND.READER, ND.read, (R.DECK, "Investor day")),
+    # a life insurer's APE, VNB and VNB margin are in its presentation (the coordinator, 23 Dec; the run 6 gap S3)
+    ("Insurance", LD.READER, LD.read, (R.DECK, "Investor day")),
     ("IT - Software", DR.IT_READER, DR.read_it, DECK_KINDS), ("Pharmaceuticals & Biotechnology", DR.PHARMA_READER, DR.read_pharma, DECK_KINDS),
     ("Cement & Cement Products", DR.CEMENT_READER, DR.read_cement, DECK_KINDS))
 
@@ -346,6 +427,12 @@ async def has_work(store: Any) -> bool:
     return False
 
 
+def order(todo: Sequence[Tuple[Any, str, Any]]) -> List[Tuple[Any, str, Any]]:
+    """The run's reading order: results filings first (the ratios a regulator's format requires), then the presentations and calls; each newest
+    first, a document without a filing date last. Pure: tested."""
+    return sorted(todo, key=lambda x: (x[0]["kind"] != R.RESULTS, -(x[0]["filed"] or date.min).toordinal()))
+
+
 async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[str, Any]:
     """Read the kept results filings of each rule reader's industry not read yet by that reader's version, newest first: their ratios kept with
     their page and line, every read recorded (with what was dropped and why). Database only; no network; no model."""
@@ -363,8 +450,7 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
                                     list(kinds), syms, reader, limit)
             todo += [(t, reader, fn) for t in rows]
             res["byIndustry"][industry] = len(rows)
-    todo.sort(key=lambda x: x[0]["filed"] or date.min, reverse=True)
-    for t, reader, fn in todo[:limit]:
+    for t, reader, fn in order(todo)[:limit]:
         if time.monotonic() - started > max_minutes * 60:
             res["status"] = "partial (time)"
             break
@@ -476,14 +562,17 @@ async def registry_company(request: Request, symbol: str) -> Response:
     return _resp(body)
 
 
+SAMPLE_LABELS = {BR.READER: BR.LABELS, BD.READER: BD.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, ND.READER: ND.LABELS, LD.READER: LD.LABELS, DR.IT_READER: DR.IT_LABELS,
+                 DR.PHARMA_READER: DR.PHARMA_LABELS, DR.CEMENT_READER: DR.CEMENT_LABELS}
+
+
 @router.get("/readers/sample")
 async def registry_reader_sample(request: Request, reason: str = "no column dates", reader: str = BR.READER, n: int = 1) -> Response:
     """For fixing a rule reader (task #887): up to three filings a reader read where a value was dropped for `reason` ("no column dates",
     "car: 0 figures for 5 columns"...), each with its link and, from the page holding a ratio label, that page's text and the head of the page
     before it. The exchanges' own public filing text, as FinLit stores it; no other data."""
     n = max(1, min(int(n), 3))
-    labels = {BR.READER: BR.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, DR.IT_READER: DR.IT_LABELS, DR.PHARMA_READER: DR.PHARMA_LABELS,
-              DR.CEMENT_READER: DR.CEMENT_LABELS}.get(reader)
+    labels = SAMPLE_LABELS.get(reader)
     if reader == "ops-generic-1":
         from . import ops_results as OPS
         labels = OPS.LABELS
