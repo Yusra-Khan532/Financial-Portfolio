@@ -284,6 +284,27 @@ filings (FY columns).
   borrowings of 2,186.2 crore (the series' basis, with leases), the filing's own 69.6 crore beside; Adani's restated March column fills
   nothing. The job reads 120 filings in 12.6 s at a peak of 72.7 MB (65.1 MB for the worker's imports).
 
+## The check against the exchange's XBRL: `backend/finlit/resultsread/xbrlcmp.py` (23 Dec 2026)
+
+The coordinator asked for a read-only check of the reader against the XBRL that companies file with their Reg 33 results. The XBRL is on the
+exchanges only. From the session's container NSE refused (so it is closed for this work) and BSE is a closed host, so the check runs on the
+server, through the #2174 route and under its conditions: existing route, robots.txt, a request budget, the first refusal (403, 429, a dropped
+connection) stops the run, nothing retried.
+
+    python -m finlit.worker results-reader-xbrl-compare LT TCS ITC ... (at most 20 companies; --budget 60, --max-minutes 10)
+
+For each company, its newest kept results filing (document_pages) is read by the reader. For each basis read, the quarter column is put beside
+the XBRL file the results list gives for that period and basis (never the nearest period, never the other basis), line by line. The cause of
+each difference is one of: `match`, `rounding` (within half the printed unit or the XBRL's own precision), `scale` (a power of ten), `sign`,
+`missing-in-xbrl`, `missing-in-pdf`, `disagree`. XBRL tags not in the map are listed with their counts, never guessed. It writes nothing; its
+only queries are SELECTs on document_pages.
+
+The tag map follows the names of SEBI's Ind AS results taxonomy and is unconfirmed (`TAGMAP_CONFIRMED = False`) until the probe shows the tags
+that real filings carry. A bank, an NBFC or an insurer is A13's: the reader declining one, with its reason, is the expected answer.
+
+The newest quarter filed is September 2026 (filed in October and November): Q3 results are due by 14 February 2027 and start in January, so
+"this week" holds almost no quarterly results.
+
 ## Build order (approved 22 Dec 2026)
 
 1. 23 Dec: reader v1 (this file), PR 1.
