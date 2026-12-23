@@ -23,6 +23,7 @@ with the same advice check as a written answer, and the figures are FinLit's own
 from __future__ import annotations
 
 import asyncio
+import html
 import json
 import logging
 import re
@@ -278,18 +279,22 @@ def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     def named_in_title(p: Dict[str, Any]) -> bool:     # the recall check: the question's name or acronym and two of its words in the title
         title = f"{p.get('doc') or ''} {p.get('heading') or ''}".lower()
         return (any(re.search(r"\b" + re.escape(a) + r"\b", title) for a in anchors)
-                and sum(1 for w in words if re.search(r"\b" + re.escape(w), title)) >= 2)
+                and sum(1 for w in words if re.search(r"\b" + re.escape(single.get(w, w)), title)) >= 2)
     anchors = anchors_of(question)
+    single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
     return [p for p in rows if hits(p) >= need or named_in_title(p)]
 
 
 _ANCHOR = re.compile(r"\b[A-Z][A-Z&]{1,6}s?\b|(?<!^)\b[A-Z][a-z]{2,}\b")
+_PLURAL_ACRONYM = re.compile(r"[A-Z][A-Z&]{1,6}s")       # an acronym of capitals with a small plural "s": NBFCs, REITs, FIIs, PSUs
 
 
 def anchors_of(question: str) -> set:
-    """The names and acronyms a question carries (RBI, Fed, Nestle; "OMOs" as "omos"), lower case; the first word of the question is not taken
+    """The names and acronyms a question carries (RBI, Fed, Nestle; "OMOs" as "omos" and "omo"), lower case; the first word of the question is not taken
     for a name, nor a common word that opens a later sentence ("What"). Pure: tested."""
-    return {a.lower() for a in _ANCHOR.findall((question or "").strip())} - _COMMON - {"how", "why", "who", "can", "the", "and", "are", "for"}
+    found = set(_ANCHOR.findall((question or "").strip()))
+    plural = {a[:-1] for a in found if _PLURAL_ACRONYM.fullmatch(a)}     # "NBFCs" also anchors "NBFC" (a title says "NBFC"), never "Banks"
+    return {a.lower() for a in found | plural} - _COMMON - {"how", "why", "who", "can", "the", "and", "are", "for"}
 
 
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
@@ -303,6 +308,18 @@ def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[st
         cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
         link = str(p.get("link") or "")
         out.append(f"- {text} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")
+    return out
+
+
+def plain_pieces(pieces: Any) -> List[Any]:
+    """Learn pieces with their text as a reader sees it: some are stored HTML-escaped ("F&amp;O", "Oil &amp; Natural Gas"), which a member saw
+    as written in the no-model answer (83 of 1,081 drilled answers, OWN-AI, 22 Dec 2026) and which hid "F&O" from the relevance gate and the
+    on-topic guard (SEBI's F&O finding, TRD-20, read as off its subject). Unescaped once, here, before either reads them. Pure: tested."""
+    out: List[Any] = []
+    for p in pieces or []:
+        if isinstance(p, dict):
+            p = {k: (html.unescape(v) if isinstance(v, str) and k != "link" else v) for k, v in p.items()}
+        out.append(p)
     return out
 
 
@@ -326,7 +343,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
         elif name == "search_documents" and isinstance(data.get("learn"), list):
             # OWN-AI (NO-KEY-READINESS.md W1): only the pieces on the question's subject; with none, no Learn lines (the next rung says what
             # FinLit has). Asked without a question (a withdrawn or timed-out written answer), every piece read is kept, as before.
-            got = piece_lines(relevant(data["learn"], question), question or str((args or {}).get("query") or ""))
+            got = piece_lines(relevant(plain_pieces(data["learn"]), question), question or str((args or {}).get("query") or ""))
             if got:
                 lines += ([""] if lines else []) + ["From FinLit Learn:"] + got
                 used.append((name, args))
