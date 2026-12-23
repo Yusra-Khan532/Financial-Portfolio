@@ -225,6 +225,21 @@ def test_written_prose_keeps_the_quick_view_within_eight_to_twelve_minutes(frac)
     assert max(paras) <= 75                      # 70 words plus a handle's figure at most
 
 
+def test_a_statements_refreshed_fact_file_keeps_every_pipeline_paragraph_within_the_cap():
+    """A fact file with the stored balance sheet and cash flow (--refresh statements, #2084) adds the statements note to Balance sheet and
+    quality; that note read 85 words as one paragraph, over the 75-word cap above, so it is two paragraphs (A12b, 22 Dec 2026)."""
+    from finlit.learn.autowrite import handles, sections
+    f = _facts()
+    assert any(r.get("statements") for r in f.get("results_top") or []), "the autos fact file carries the stored statements"
+    reg = handles.Registry(f)
+    doc, _held = sections.assemble(sections.skeleton(f, reg, doc_id=AUTOS), reg, _writerlike(sections.skeleton(f, reg, doc_id=AUTOS), 1.0),
+                                   check=lambda *a: [])
+    bs = next(s for s in doc["sections"] if s["key"] == "bs")
+    assert "Cash conversion is cash from operations over net profit" in bs["body_html"]           # the note is there
+    paras = [len(re.sub(r"<[^>]+>", " ", p).split()) for s in doc["sections"] for p in re.findall(r"<p>[\s\S]*?</p>", s["body_html"])]
+    assert max(paras) <= 75
+
+
 def test_a_sub_industry_whose_page_redirects_to_its_industry_is_never_queued_or_published():
     """A14 and the coordinator (21 Dec 2026; tests/test_learn_890_deep_redirect.py): a single-child sub's page redirects to its industry, so
     its report would sit unseen; the pipeline writes the industry's report instead."""

@@ -16,6 +16,8 @@ a measure FinLit does not record yet says so and why, never a guess:
   9. unanswered task #771 (plan B7, never a dead end): questions that ended with no answer (target 0), and every failure and fallback by reason
                 and by the rung that answered instead (Redis ask:failed:<day>, ask/ladder.py), with the newest daily drill (ask:drill:last,
                 ask/drill.py: the question bank with every outside engine off)
+  10. actions   task #775 (plan D16): requests read as an action and questions asked back (ask:served), and every proposal's outcome by kind
+                (ask_actions: done, undone, cancelled, failed, waiting); met when no confirmed action failed
 
 One measure that cannot be read never hides the others: each is worked out on its own and a fault is said plainly on its row.
 """
@@ -53,10 +55,12 @@ TARGETS = {
     "feed": f"every announcement of every listed company, counted daily, after FinEdge ends ({finedge_end.LAST_DAY_TEXT})",
     "unanswered": "0 questions without an answer",
     "families": "every data family FinLit holds: FinLit AI reads it, a document carries it, it is fresh",
+    "actions": "every action a member confirms is carried out (0 failed); asking back only when a question reads two ways",
 }
 NAMES = {"untraced": "Figures without a source", "correct": "Correct figures", "pagehit": "Right page in the first 6", "h2h": "Head-to-head",
          "fresh": "Freshness", "coverage": "Coverage", "cost": "Cost", "speed": "Speed",
-         "feed": "Filing feed", "unanswered": "Unanswered", "families": "Everything covered"}
+         "feed": "Filing feed", "unanswered": "Unanswered", "families": "Everything covered",
+         "actions": "Actions and asking back"}
 STATUS = ("met", "short", "partial", "not_measured", "error")   # met the target / measured, below it / part measured / not recorded yet / not read
 
 
@@ -449,6 +453,51 @@ RUNG_WORDS = {"standin": "the stand-in engine", "retry": "the same engine asked 
               "data": "FinLit's own data, no model", "have": "what FinLit has on this", "none": "no answer"}
 
 
+# Task #775 (plan D16, "Open: a scorecard row for actions and clarifications"): what FinLit AI did from the chat in the last 7 days. The requests read
+# as an action and the questions asked back are counted per day (ask:served "action" and "clarify"); each proposal and its outcome is a row of
+# ask_actions (proposed, done, cancelled, failed, undone). Met when no action a member confirmed failed.
+ACTION_KINDS = {"watch_add": "add to a watchlist", "watch_remove": "remove from a watchlist", "alert_set": "set an alert", "screen_save": "save a screen"}
+
+
+def actions_row(served: Dict[str, int], served_days: int, outcomes: Dict[str, Dict[str, int]], days: int = WINDOW_DAYS) -> Dict[str, Any]:
+    """`outcomes`: {kind: {status: n}} from ask_actions in the window. Pure: tested."""
+    src = "ask_actions (each proposal and its outcome) and the daily served counts (ask:served action, clarify)"
+    by_status: Dict[str, int] = {}
+    for st in outcomes.values():
+        for k, n in st.items():
+            by_status[k] = by_status.get(k, 0) + int(n)
+    proposals = sum(by_status.values())
+    asked, back = served.get("action", 0), served.get("clarify", 0)
+    if not proposals and not asked and not back:
+        return row("actions", "not_measured", f"No action or asking back in the last {days} days",
+                   ["Nothing was asked of FinLit AI as an action (add to a watchlist, set an alert, save a screen) and no question was asked back."],
+                   None, src, {"proposals": 0, "asked": 0, "clarify": 0})
+    done, failed = by_status.get("done", 0), by_status.get("failed", 0)
+    confirmed = done + failed + by_status.get("undone", 0)
+    lines = [f"Requests read as an action: {asked}; questions asked back (a business group or a period that reads two ways): {back}"
+             + (f" ({served_days} day{'s' if served_days != 1 else ''} counted)." if served_days else ".")]
+    for kind in ACTION_KINDS:
+        st = outcomes.get(kind) or {}
+        if sum(st.values()):
+            parts = [f"{st[k]} {k}" for k in ("done", "undone", "cancelled", "failed", "proposed") if st.get(k)]
+            lines.append(f"{ACTION_KINDS[kind].capitalize()}: {', '.join(parts)}.")
+    if by_status.get("proposed"):
+        lines.append(f"Still waiting for the member's press: {by_status['proposed']}.")
+    value = f"{done} of {confirmed} confirmed actions carried out" if confirmed else f"{proposals} proposed, none confirmed yet"
+    value += f"; {back} question{'s' if back != 1 else ''} asked back"
+    return row("actions", "short" if failed else "met" if confirmed else "partial", value, lines, None, src,
+               {"proposals": proposals, "confirmed": confirmed, "done": done, "failed": failed, "undone": by_status.get("undone", 0),
+                "cancelled": by_status.get("cancelled", 0), "waiting": by_status.get("proposed", 0), "asked": asked, "clarify": back})
+
+
+async def _action_outcomes(conn: Any, days: int = WINDOW_DAYS) -> Dict[str, Dict[str, int]]:
+    out: Dict[str, Dict[str, int]] = {}
+    for r in await conn.fetch("SELECT kind, status, count(*) AS n FROM ask_actions WHERE created_at >= now() - make_interval(days => $1) "
+                              "GROUP BY kind, status", days):
+        out.setdefault(r["kind"], {})[r["status"]] = int(r["n"])
+    return out
+
+
 def unanswered_row(failed: Dict[str, int], failed_days: int, drill: Optional[Dict[str, Any]]) -> Dict[str, Any]:
     """Measure 9 (task #771): questions left without an answer (rung "none", target 0), every failure and fallback by reason and rung over the
     window, and the newest drill (the question bank with every outside engine off). Pure: tested."""
@@ -660,7 +709,8 @@ async def _inr(app) -> Tuple[Optional[float], Optional[str]]:
 
 
 async def build(app) -> Dict[str, Any]:
-    """The eight rows, in the plan's order, then the filing feed's daily count (task #773) and the data families covered (plan A8, task #823). Each is read on its own; a fault says so on its row."""
+    """The eight rows, in the plan's order, then the filing feed's daily count (task #773), the data families covered (plan A8, task #823) and the
+    actions and asking back from the chat (plan D16, task #775). Each is read on its own; a fault says so on its row."""
     store = app.state.store
     today = ist_today()
     rows: List[Dict[str, Any]] = []
@@ -756,8 +806,13 @@ async def build(app) -> Dict[str, Any]:
                 r["numbers"]["lastMonthly"] = None
         return r
 
+    async def m_actions() -> Dict[str, Any]:
+        async with store.pool.acquire() as conn:
+            return actions_row(served, served_days, await _action_outcomes(conn))
+
     for key, make in (("untraced", m_untraced), ("correct", m_correct), ("pagehit", m_pagehit), ("h2h", m_h2h), ("fresh", m_fresh),
-                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed), ("unanswered", m_unanswered), ("families", m_families)):
+                      ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed), ("unanswered", m_unanswered), ("families", m_families),
+                      ("actions", m_actions)):
         await safe(key, make)
     counts = {s: sum(1 for r in rows if r["status"] == s) for s in STATUS}
     return {"rows": rows, "counts": counts, "today": today.isoformat(), "windowDays": WINDOW_DAYS, "freshDays": FRESH_DAYS,
