@@ -1248,6 +1248,19 @@ async def _risk_run(gw: Any, name: str, args: Dict[str, Any]) -> Tuple[Optional[
         return None, ""
 
 
+# a tool's reason is a finding only when the series were read and were too short ("These series share only 12 daily returns ..."); any other
+# reason (a price being prepared, a load that failed, a timeout) is said as not read just now, never as something FinLit found
+_RISK_FINDING = re.compile(r"^These (?:series|holdings and the benchmark) share only\b")
+
+
+def _risk_why(what: str, why: str) -> List[str]:
+    if not why or why.startswith("Invalid"):
+        return []
+    if _RISK_FINDING.match(why):
+        return [f"- FinLit's {what}: {why}"]
+    return [f"- FinLit could not read the {what} right now, so this is not worked out; nothing is guessed. Ask again in a few minutes."]
+
+
 async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[str]:
     """The lines for a risk ask: the shares a beta names found in FinLit's list (each weight's own words; one named share alone counts 100%),
     the tool read, and its lines; a share not found or a series FinLit cannot work out said so, never filled."""
@@ -1255,7 +1268,7 @@ async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[
     if ask["kind"] == "corr":
         data, why = await _risk_run(gw, "get_market_series", {"series": ask["series"], "lookback": ask["lookback"]})
         if data is None:
-            return [f"- FinLit's index and USD/INR series could not give this correlation: {why}"] if why and not why.startswith("Invalid") else []
+            return _risk_why("index and USD/INR series", why)
         return risk_lines("corr", data)
     holdings: List[Dict[str, Any]] = []
     for w, words in ask["weights"]:
@@ -1270,7 +1283,7 @@ async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[
         holdings = [{"symbol": syms[0], "weight": 100}]
     data, why = await _risk_run(gw, "portfolio_risk", {"holdings": holdings, "benchmark": ask["benchmark"], "lookback": ask["lookback"]})
     if data is None:
-        return [f"- FinLit's prices could not give this beta: {why}"] if why and not why.startswith("Invalid") else []
+        return _risk_why("share and index prices", why)
     return risk_lines("beta", data, [h["symbol"] for h in holdings])
 
 

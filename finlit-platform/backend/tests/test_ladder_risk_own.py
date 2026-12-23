@@ -66,7 +66,18 @@ async def test_n_fx_gives_the_correlation_with_the_window_and_the_rupees_timing(
     short = Gw({"/api/indices/NIFIT/history": index(A[:10], days=DAYS[:11], name="Nifty IT"),
                 "/api/macro/usdinr/daily": fx(M)})
     said = await ladder.risk_read(short, ladder.risk_ask(N_FX), [])
-    assert said and said[0].startswith("- FinLit's index and USD/INR series could not give this correlation: These series share only")
+    assert said and said[0].startswith("- FinLit's index and USD/INR series: These series share only")          # read, and too short: a finding
+
+
+async def test_a_failed_load_is_said_as_not_read_right_now_never_as_a_finding():
+    """B7's dry run (the coordinator's (D)): N-fx with the index not loadable read as if FinLit had found something."""
+    gw = Gw({"/api/macro/usdinr/daily": fx(M)})                                       # the Nifty IT history cannot be read
+    said = await ladder.risk_read(gw, ladder.risk_ask(N_FX), [])
+    assert said == ["- FinLit could not read the index and USD/INR series right now, so this is not worked out; nothing is guessed. Ask again in "
+                    "a few minutes."]
+    gw = Gw({"/api/indices/NIF50/history": index(M)})                                 # no share prices
+    said = await ladder.risk_read(gw, ladder.risk_ask("What is the beta of AAA?"), ["AAA"])
+    assert said[0].startswith("- FinLit could not read the share and index prices right now")
 
 
 async def test_with_no_model_n_fx_is_answered_from_the_risk_tool_first():
