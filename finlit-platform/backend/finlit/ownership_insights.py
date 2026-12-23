@@ -16,18 +16,22 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import importlib.util
 import json
 import logging
 import re
+import sys
+import threading
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
 from . import jsonx
 from fastapi import APIRouter, Query, Request, Response
 
-from . import provider_end
+from . import finedge_end, provider_end
 from .background import etag_matches, spawn
 from .premium import gateway_token
 from .store import Store
@@ -46,16 +50,34 @@ REFRESH_DAYS = 25.0                  # the premium figures (pledge, lock-in, sha
 REASON_PENDING = "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
 REASON_NOT_CONNECTED = "The data provider connection for these details is not set up on this server."
 REASON_NONE = "The data provider has no shareholder, pledge, share-count or lock-in figures for this company."
+REASON_ONE_FILING = ("FinLit has one quarterly shareholding filing of this company so far. What changed is shown once there are two filings to compare.")
 REASON_FAILED = "The data provider did not answer the last time we asked; it is tried again automatically."
-# task #923: FinEdge's feed ended on 26 Dec 2026; after it the premium call is not made, the last figures fetched stay, labelled with their date
-REASON_ENDED = ("These details came from the data provider, whose feed ended on 26 Dec 2026, and were not fetched for this company before then; "
+# task #923: FinEdge's feed ends (finedge_end.py); after it the premium call is not made, the last figures fetched stay, labelled with their date
+REASON_ENDED = (f"These details came from the data provider, whose feed ended on {finedge_end.LAST_DAY_TEXT}, and were not fetched for this company before then; "
                 "they return once FinLit reads them from the exchange filings.")
 
 
 # ---------------------------------------------------------------------------------------------- the pure part
+_ENGINE = None
+_ENGINE_LOCK = threading.Lock()
+
+
 def _ownership():
-    from finlit_technicals import ownership
-    return ownership
+    """finlit_technicals/ownership.py is plain Python (math, re, typing); it is loaded by path because importing the package runs its __init__, which
+    imports the technicals engine with numpy, pandas and openpyxl. On 23 Dec 2026 the website's hourly snapshot (webmem heavyBy) named this route,
+    GET /api/stocks/{symbol}/ownership-insights, as what loaded numpy and pandas into the website, which then kept them for the life of the process.
+    Same file, same code: the answers do not change (tests/test_ownership_insights_light.py). Loaded once, under a lock (worker threads)."""
+    global _ENGINE
+    if _ENGINE is None:
+        with _ENGINE_LOCK:
+            if _ENGINE is None:
+                path = Path(__file__).resolve().parents[1] / "finlit_technicals" / "ownership.py"
+                spec = importlib.util.spec_from_file_location("finlit_ownership_engine", path)
+                mod = importlib.util.module_from_spec(spec)         # type: ignore[arg-type]
+                sys.modules[spec.name] = mod                         # type: ignore[union-attr]
+                spec.loader.exec_module(mod)                         # type: ignore[union-attr]
+                _ENGINE = mod
+    return _ENGINE
 
 
 def parse_body(raw: Any) -> Optional[dict]:
@@ -67,6 +89,11 @@ def parse_body(raw: Any) -> Optional[dict]:
     if not isinstance(body, dict) or not body.get("periods") or not isinstance(body.get("series"), dict):
         return None
     return body
+
+
+def comparable(body: dict) -> bool:
+    """Two quarterly filings or more: the analysis reads changes, so one filing (a new listing) has nothing to compare (ownership.analyse refuses it)."""
+    return len(body.get("periods") or []) >= 2
 
 
 def latest_period(body: dict) -> Optional[str]:
@@ -101,16 +128,14 @@ def build_view(symbol: str, ownership_body: dict, extra: Optional[dict]) -> dict
 
 def premium_block(state: str, reason: Optional[str], extra: Optional[dict], fetched_at: Optional[datetime] = None,
                   today: Optional[Any] = None) -> Dict[str, Any]:
-    """Where the premium part stands. After FinEdge's feed ended (26 Dec 2026), figures kept from before are still shown, labelled with the
+    """Where the premium part stands. After FinEdge's feed ended (finedge_end.py), figures kept from before are still shown, labelled with the
     date they were fetched ("provider figures as of ..."): never blanked, never an error."""
     out = {"state": state, "reason": None if state == "ok" else reason,
            "has": {"structure": bool(extra and extra.get("structure")), "holders": bool(extra and extra.get("holders"))}}
     day = today or provider_end.today_ist()
     if state == "ok" and provider_end.ended(day):
-        when = provider_end.today_ist(fetched_at) if fetched_at else provider_end.PROVIDER_ENDED
-        when = min(when, provider_end.PROVIDER_ENDED)
-        out["asOf"] = when.isoformat()
-        out["note"] = f"provider figures as of {when.day} {when.strftime('%b %Y')}"
+        served = provider_end.today_ist(fetched_at) if fetched_at else None
+        out["asOf"], out["note"] = provider_end.as_of(served), provider_end.note(served)
     return out
 
 
@@ -187,6 +212,10 @@ async def insights_for(store: Store, symbol: str, statement: str) -> Tuple[Optio
         return None, "The shareholding filings for this company have not been loaded yet."
     if row and row["as_of"] == latest_period(own):
         return served(from_row(row), row["built_at"], True), None
+    if not comparable(own):
+        if row:   # fewer quarters stored than when the analysis was made: the kept one is shown
+            return served(from_row(row), row["built_at"], True), None
+        return None, REASON_ONE_FILING
     extra = row["extra"] if row else None
     view = build_view(symbol, own, extra)
     state = row["premium_state"] if row else "missing"
@@ -306,7 +335,7 @@ async def refresh(store: Store, settings, *, max_minutes: float = 20.0, limit: i
     started = time.monotonic()
     deadline = started + max_minutes * 60
     now = datetime.now(timezone.utc)
-    stats: Dict[str, Any] = {"companies": 0, "built": 0, "rebuilt": 0, "premium_ok": 0, "premium_none": 0, "premium_failed": 0, "left": 0, "premium": "connected"}
+    stats: Dict[str, Any] = {"companies": 0, "built": 0, "rebuilt": 0, "premium_ok": 0, "premium_none": 0, "premium_failed": 0, "one_filing": 0, "left": 0, "premium": "connected"}
     todo: List[Tuple[int, float, str]] = []
     wanted: Dict[str, float] = {}
     try:
@@ -333,6 +362,9 @@ async def refresh(store: Store, settings, *, max_minutes: float = 20.0, limit: i
                 last = sym
                 own = parse_body(r["body"])
                 if own is None:
+                    continue
+                if not comparable(own):
+                    stats["one_filing"] += 1      # a new listing: nothing to compare yet, and no fault
                     continue
                 stats["companies"] += 1
                 e = existing.get(sym)
@@ -383,7 +415,7 @@ async def refresh(store: Store, settings, *, max_minutes: float = 20.0, limit: i
             async with store.pool.acquire() as conn:
                 hit = await conn.fetchrow("SELECT body FROM snapshots WHERE symbol = $1 AND statement = $2 AND section = 'ownership'", sym, statement)
                 own = parse_body(hit["body"]) if hit else None
-                if own is None:
+                if own is None or not comparable(own):
                     return
                 row = await load_row(store, sym, statement)
                 out = await rebuild_one(store, conn, sym, statement, own, row, premium, fail)

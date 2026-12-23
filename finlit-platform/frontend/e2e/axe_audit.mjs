@@ -52,6 +52,12 @@ export const PAGES = [
   ["data-sources", "/data-sources"],
   ["data-stories", "/research/data"],
   ["data-story", "/research/data/debt-free-listed-companies-india-december-2026"],
+  ["learning-paths", "/learn/paths"],
+  ["path-basics", "/learn/paths/investing-basics"],
+  ["path-statements", "/learn/paths/reading-financial-statements"],
+  ["path-ratios", "/learn/paths/financial-ratios"],
+  ["path-valuation", "/learn/paths/valuation-basics"],
+  ["path-funds", "/learn/paths/mutual-funds-basics"],
   ["login", "/login", { api: true }],   // the demo build has no accounts and sends /login to the dashboard: a normal build, /api mocked as a signed-out visitor
 ];
 const THEMES = ["light", "dark"];
