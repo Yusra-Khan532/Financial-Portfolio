@@ -291,7 +291,10 @@ exchanges only. From the session's container NSE refused (so it is closed for th
 server, through the #2174 route and under its conditions: existing route, robots.txt, a request budget, the first refusal (403, 429, a dropped
 connection) stops the run, nothing retried.
 
-    python -m finlit.worker results-reader-xbrl-compare LT TCS ITC ... (at most 20 companies; --budget 60, --max-minutes 10)
+    python -m finlit.worker results-reader-xbrl-compare LT TCS ITC ... --scans 2 (at most 20 companies; --budget 60, --max-minutes 10)
+
+`--scans N` adds N companies whose newest kept filing is a scan (its pages average under 200 characters), found by one SELECT, so the mix holds
+a scanned PDF without the owner having to know one.
 
 For each company, its newest kept results filing (document_pages) is read by the reader. For each basis read, the quarter column is put beside
 the XBRL file the results list gives for that period and basis (never the nearest period, never the other basis), line by line. The cause of

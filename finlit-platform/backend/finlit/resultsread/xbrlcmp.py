@@ -156,6 +156,24 @@ def pick_xbrl(listing: Any, end: date, basis: str) -> Optional[str]:
     return None
 
 
+SCAN_CHARS_PER_PAGE = 200      # a filing whose pages average fewer characters than this is a scan with little or no text layer
+
+
+async def scanned(store: Any, n: int) -> list:
+    """The companies whose newest kept results filing is a scan (its pages average under SCAN_CHARS_PER_PAGE characters), newest first, at most
+    n. One SELECT; for the check's mix ("a scanned PDF"), so the owner need not know one."""
+    if n <= 0:
+        return []
+    async with store.pool.acquire() as conn:
+        rows = await conn.fetch(
+            "WITH newest AS (SELECT DISTINCT ON (symbol) symbol, link, filed, pages FROM document_pages WHERE kind = $1 AND symbol IS NOT NULL "
+            "ORDER BY symbol, filed DESC NULLS LAST, link) "
+            "SELECT symbol FROM newest n WHERE jsonb_typeof(n.pages) = 'array' AND jsonb_array_length(n.pages) > 0 "
+            "AND (SELECT avg(length(p #>> '{}')) FROM jsonb_array_elements(n.pages) p) < $2 "
+            "ORDER BY filed DESC NULLS LAST, symbol LIMIT $3", KIND, SCAN_CHARS_PER_PAGE, n)
+    return [r["symbol"] for r in rows]
+
+
 async def run(store: Any, symbols: Sequence[str], budget: int = 60, max_minutes: float = 10.0, transport: Any = None, relay: Any = None,
               sleep: Any = None) -> Dict[str, Any]:
     """For each company: its newest kept results filing read by the reader; for each basis read, the quarter column beside the same filing's

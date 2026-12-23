@@ -203,3 +203,21 @@ async def test_the_queries_run_on_the_real_document_pages_table(store):  # noqa:
     finally:
         async with store.pool.acquire() as conn:
             await conn.execute("DELETE FROM document_pages WHERE link = $1", link)
+
+
+async def test_the_scanned_filings_are_found_by_their_thin_text(store):  # noqa: F811
+    """--scans: the companies whose newest kept filing averages under 200 characters a page; an older scan behind a newer text filing is not one."""
+    rows = [("https://x/scan-a.pdf", "SCANA", date(2026, 11, 10), ["", "  ", "Page 3"]),
+            ("https://x/text-b.pdf", "TEXTB", date(2026, 11, 9), LT),
+            ("https://x/scan-c-old.pdf", "TEXTB", date(2026, 8, 1), ["", ""])]
+    async with store.pool.acquire() as conn:
+        for link, sym, filed, pages in rows:
+            await conn.execute("INSERT INTO document_pages (link, symbol, kind, filed, pages) VALUES ($1, $2, 'Results filing', $3, $4::jsonb) "
+                               "ON CONFLICT (link) DO NOTHING", link, sym, filed, json.dumps(pages))
+    try:
+        got = await C.scanned(store, 5)
+        assert "SCANA" in got and "TEXTB" not in got
+        assert await C.scanned(store, 0) == []
+    finally:
+        async with store.pool.acquire() as conn:
+            await conn.execute("DELETE FROM document_pages WHERE link = ANY($1::text[])", [r[0] for r in rows])
