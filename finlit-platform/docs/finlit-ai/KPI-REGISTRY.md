@@ -96,3 +96,20 @@ On the seven live sample pages (measured locally on their stored text) v2 kept 2
 | FINOPB | 2 | 3 (capital adequacy above 80% kept) |
 
 Pages scanned with garbled figures (SBIN on 22 Dec), and pages that are not a results table (one of SURYODAY's), still give nothing: rules never guess a figure.
+
+## The M6 gaps (23 Dec 2026, from the nightly answer check's fails, #873)
+
+- **Cost per tonne (cement, M6-04).** `cost_per_tonne` is the company's total operating cost per tonne as it prints it. When it does not print
+  one, and one reader read both its realisation per tonne and its EBITDA per tonne from ONE document for ONE quarter, in one unit and on one
+  basis, it is that realisation less that EBITDA per tonne (`service.derive_cost`): source `derived`, the basis says so, and the quote holds both
+  lines with their pages. A printed figure always comes first. Realisation and cost per tonne stay **not comparable across companies**: the
+  tonnes are cement only or cement and clinker, freight is in or out, and the figure is for grey cement in India or the whole group. A FinLit
+  "revenue ÷ volume" would mix in other businesses, so none is made. A question naming the companies can still show each company's own figure
+  side by side, each with its basis; a question asking for a ranking cannot.
+- **BFSI share (IT, M6-11).** TCS and Infosys report their Reg 33 segments by industry vertical, so `vertical_bfsi` is that segment's share of
+  the segments' total, from the results filing's segment table that the company-mix job keeps (#889, `company_segment_values`). It is taken only
+  when the whole printed segment name is BFSI's ("Banking, Financial Services and Insurance", "BFSI", "Financial Services", "Financial services
+  and insurance"); two rows in one filing that could each be it give none. For this KPI a results filing counts as read only once the segment
+  reader has read it (`company_segment_reads`, kept in the read map as `seg:<link>`). Companies whose segments are places or service lines
+  (Wipro, HCLTech) give the reason. The share in their investor presentation needs a deck reader spec (A14's reader).
+- North America and Europe shares stay with A14's IT deck reader (`it-deck-1`). It had not run live when the gap was measured (0 files).

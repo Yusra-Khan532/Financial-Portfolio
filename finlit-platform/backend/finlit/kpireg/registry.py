@@ -35,6 +35,8 @@ class Kpi:
     applies: Tuple[str, ...] = ()  # the NSE basic industries it applies to (empty: every company of the industry); others show "not applicable"
     comparable: bool = True        # False: each company prints it on its own base (NIM, PCR, credit cost), so it is read against the company's own
                                    # past and never ranked or compared across companies (the coordinator, 21 Dec; with data-even's #1954 bases)
+    segment: Tuple[str, str] = ()  # (segment kind, pattern): also kept from the Reg 33 segment table the company-mix job reads (#889,
+                                   # company_segment_values), as that segment's share; the pattern must match the whole printed segment name
 
 
 @dataclass(frozen=True)
@@ -143,6 +145,17 @@ IT = Industry(
             "Where the revenue comes from.", _OWN, sources=("geo_europe",), comparable=False),
         Kpi("geo_india", "Revenue share: India", "Share of revenue from India.", "%", (DECK,), "Where the revenue comes from.", _OWN,
             sources=("geo_india",)),
+        # the coordinator, 23 Dec 2026 (M6-11): TCS and Infosys report their Reg 33 segments by industry vertical, so the BFSI share is the
+        # segment's share in the results filing's segment table (company-mix, #889); each company names and bounds its vertical itself
+        Kpi("vertical_bfsi", "Revenue share: BFSI", "Share of revenue from banking, financial services and insurance clients, as the segment the "
+            "company reports them in (its share of the segments' total).", "%", (RESULTS,),
+            "How much of the revenue comes from banks, insurers and other financial firms; each company draws the vertical its own way.",
+            "Read from the results filing's segment table only when the company's reportable segments are its industry verticals (as TCS and "
+            "Infosys report them); companies whose segments are places or service lines print the share, if at all, in the investor "
+            "presentation, which FinLit does not read for it yet.",
+            sources=("vertical_bfsi",), comparable=False,
+            segment=("business", r"(?:banking,? financial services,? (?:and|&) insurance|bfsi|financial services(?: (?:and|&) insurance)?)"
+                                 r"(?: \(bfsi\))?")),
     ),
 )
 
@@ -181,6 +194,14 @@ CEMENT = Industry(
             "Profit on each tonne; companies differ on whether other operating income is in.", _OWN, sources=("ebitda_per_tonne",), comparable=False),
         Kpi("realisation", "Realisation per tonne", "Net sales revenue per tonne sold.", "rs_t", (DECK, CALL),
             "The price received for each tonne, after discounts.", _OWN, sources=("realisation",), comparable=False),
+        # the coordinator, 23 Dec 2026 (M6-04): as the company prints it, or its realisation less its EBITDA per tonne when both are printed in
+        # one document for one quarter on one basis (service.derive_cost), said so; never compared across companies (tonnes with or without
+        # clinker, freight in or out, grey cement or the whole group)
+        Kpi("cost_per_tonne", "Cost per tonne", "Total operating cost per tonne sold, as the company prints it; otherwise its realisation per "
+            "tonne less its EBITDA per tonne, both printed in the same document for the same quarter.", "rs_t", (DECK, CALL),
+            "What making and selling each tonne cost; companies differ on what is in it (freight, other operating income).",
+            _OWN + " When the company prints neither its cost per tonne nor both its realisation and EBITDA per tonne, there is no figure.",
+            sources=("cost_per_tonne",), comparable=False),
     ),
 )
 

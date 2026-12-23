@@ -80,7 +80,9 @@ def test_a_kpi_on_each_companys_own_base_is_never_compared_across_companies():
                    # IT, pharma and cement (A14, #887): the KPIs the registry's own words say each company prints on its own basis
                    ("it", "cc_growth"), ("it", "deal_wins"), ("it", "attrition"), ("it", "utilisation"), ("it", "geo_north_america"),
                    ("it", "geo_europe"), ("pharma", "us_revenue"), ("pharma", "india_revenue"), ("pharma", "rnd_pct"), ("pharma", "anda_filed"),
-                   ("cement", "volume"), ("cement", "ebitda_per_tonne"), ("cement", "realisation")}
+                   ("cement", "volume"), ("cement", "ebitda_per_tonne"), ("cement", "realisation"),
+                   # the M6 gaps (the coordinator, 23 Dec): cost per tonne and the BFSI share, each company on its own basis
+                   ("cement", "cost_per_tonne"), ("it", "vertical_bfsi")}
     pub = {k["id"]: k["comparableAcrossCompanies"] for k in R.public(R.BANKS)["kpis"]}
     assert pub["nim"] is False and pub["gnpa"] is True
     assert not any("margin" in k.id for k in R.FINANCE.kpis)            # no lender margin KPI here: #1954's basis does not mix in
