@@ -82,3 +82,22 @@ def test_the_registry_says_both_are_read_from_the_presentation():
     assert R.DECK in bfsi.filed and R.RESULTS in bfsi.filed and bfsi.filed[0] == R.RESULTS     # the segment table first, the deck after
     assert R.DECK in cost.filed
     assert "vertical_bfsi" in {s.kpi for s in D.IT_SPECS} and "cost_per_tonne" in {s.kpi for s in D.CEMENT_SPECS}
+
+
+# ---------------------------------------------------------------------------------------------------- A13's two gaps (23 Dec, bank-deck-1)
+def test_a_unit_before_the_periods_is_not_a_column_and_a_trailing_change_column_still_is():
+    q2_26, q1_27, q2_27 = date(2025, 9, 30), date(2026, 6, 30), date(2026, 9, 30)
+    for head in ("Particulars (%) Q2FY26 Q1FY27 Q2FY27", "Ratios (%) Q2 FY26 Q1 FY27 Q2 FY27", "In % Q2FY26 Q1FY27 Q2FY27", "% Q2FY26 Q1FY27 Q2FY27"):
+        assert D.head_columns(head) == [q2_26, q1_27, q2_27], head
+    assert D.head_columns("In % Q2FY26 Q2FY27 YoY") == [q2_26, q2_27, None]          # YoY after the periods: still a column read past
+    assert D.head_columns("Particulars Q2FY27 Q2FY26 %") == [q2_27, q2_26, None]      # a % column after the periods: still a column
+    vals, checks = D.read_it(["Operating metrics (Consolidated)\nParticulars (%) Q2FY26 Q1FY27 Q2FY27\nAttrition (LTM) 14.2 13.1 12.6\n"], FILED_IT)
+    got = by(vals)
+    assert got[("attrition", "Q2 FY27")]["value"] == 12.6 and got[("attrition", "Q2 FY26")]["value"] == 14.2      # no longer "3 figures for 4 columns"
+
+
+def test_a_bracketed_qualifier_opening_with_a_percent_sign_stays_part_of_the_label():
+    assert not D._PERIODS.search("(% of total deposits)")
+    assert D._PERIODS.search("YoY (%)") and D._PERIODS.search("Q2FY27 %")
+    vals, _ = D.read_it(["Revenue by vertical (% of revenue)\nQ1 FY27 Q2 FY27\nBFSI (% of revenue) 30.8 31.5\n"], FILED_IT)
+    assert by(vals)[("vertical_bfsi", "Q2 FY27")]["value"] == 31.5

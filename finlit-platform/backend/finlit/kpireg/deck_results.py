@@ -109,7 +109,9 @@ CEMENT_SPECS: Tuple[Spec, ...] = (
 _Q_HEAD = re.compile(r"(?:q([1-4])|([1-4])q)\s*['’-]?\s*fy\s*['’-]?\s*(\d{2}(?:\d{2})?)", re.I)
 _MY_HEAD = re.compile(r"(mar|jun|sept|sep|dec)[a-z]*\.?\s*['’-]?\s*(20\d{2}|\d{2})(?!\d)", re.I)
 _OTHER_HEAD = re.compile(r"(?:h[12]|9m)\s*['’-]?\s*fy\s*['’-]?\s*\d{2}(?:\d{2})?|fy\s*['’-]?\s*\d{2}(?:\d{2})?|"
-                         r"(?:y\s*-?\s*o\s*-?\s*y|q\s*-?\s*o\s*-?\s*q|growth|change|chg|var(?:iance)?)(?:\s*\(?\s*%\s*\)?)?|(?<!\S)\(?%\)?(?!\S)", re.I)
+                         r"(?:y\s*-?\s*o\s*-?\s*y|q\s*-?\s*o\s*-?\s*q|growth|change|chg|var(?:iance)?)(?:\s*\(\s*%\s*\)|\s*%)?|(?<!\S)(?:\(%\)|%)(?!\S)", re.I)
+# a bracket or sign only when it is whole: "(%)" or "%", never the "(%" that opens a qualifier ("CASA ratio (% of total deposits)": A13, 23 Dec)
+_UNIT_ONLY = re.compile(r"^\(?\s*%\s*\)?$")
 _MONTHS = {"mar": 3, "jun": 6, "sep": 9, "sept": 9, "dec": 12}
 _FILLER = re.compile(r"[a-z₹$().,/&'’:-]+", re.I)
 
@@ -154,7 +156,11 @@ def head_columns(line: str) -> Optional[List[Optional[date]]]:
         rest = _blank(rest, m)
     if not cols:
         return None
+    first = min(p for p, _ in cols)
     for m in list(_OTHER_HEAD.finditer(rest)):
+        if m.start() < first and _UNIT_ONLY.match(m.group(0)):
+            rest = _blank(rest, m)      # a unit before the periods ("Particulars (%) Q2FY26 ..."): not a column (A13, 23 Dec)
+            continue
         cols.append((m.start(), None))
         rest = _blank(rest, m)
     words = 0
@@ -362,7 +368,7 @@ def labels(specs: Sequence[Spec]) -> Tuple[Tuple[str, Pattern[str], float, float
     return tuple((s.kpi, s.label, s.lo, s.hi) for s in specs)
 
 
-IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-2", "pharma-deck-1", "cement-deck-2"   # v2: vertical_bfsi, cost_per_tonne (23 Dec)
+IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-2", "pharma-deck-2", "cement-deck-2"   # v2 (23 Dec): vertical_bfsi, cost_per_tonne; a unit before the periods is not a column
 IT_LABELS, PHARMA_LABELS, CEMENT_LABELS = labels(IT_SPECS), labels(PHARMA_SPECS), labels(CEMENT_SPECS)
 
 
