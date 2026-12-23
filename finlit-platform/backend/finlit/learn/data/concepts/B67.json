@@ -1,0 +1,128 @@
+{
+ "doc_id": "B67",
+ "path": "/learn/economy/how-often-the-market-falls-10-percent",
+ "title": "How often the market falls 10% or more: five years of the Nifty 50",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "How often the Nifty 50 fell 10% or more from a high, year by year and as separate falls, worked out by FinLit from the index's daily closes.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Nifty 50 close</b>, 22 Dec 2026</span><span>Next release <b>A fixed five-year window</b></span><span>Source: FinLit, from the Nifty 50's daily closes</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Drawdown": "A fall from the highest close so far to a later low, as a percentage of that high.",
+  "Correction": "A common name for a fall of 10% or more from a high, short of 20%.",
+  "Price index": "An index that tracks share prices alone; dividends are left out."
+ },
+ "questions": [
+  "How often does the market fall 10% or more in a year?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How often does the market fall 10% or more in a year?",
+   "a": "In 3 of the last 5 calendar years (2022, 2024, 2026); 3 separate falls of 10% or more, each 15–17% deep (22 Dec 2021 to 22 Dec 2026).",
+   "src": "From How often the market falls 10% › Year by year · FinLit, Nifty 50 closes"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The Nifty 50 fell 10% or more from a high within the year in 3 of the last 5 calendar years (2026 to 22 Dec), and had 3 such falls in all, 22 Dec 2021 to 22 Dec 2026.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Years with a 10% fall</small><b>3 of 5</b><span>Nifty 50 · FinLit</span></div><div class=\"kd-tile\"><small>Separate 10% falls</small><b>3</b><span>Since 22 Dec 2021</span></div><div class=\"kd-tile\"><small>Deepest fall</small><b>-16.5%</b><span>17 Jan 2022 to 17 Jun 2022</span></div><div class=\"kd-tile\"><small>Smallest yearly fall</small><b>-7.1%</b><span>2023, within the year</span></div><div class=\"kd-tile\"><small>Highest close</small><b>26,328.55</b><span>2 Jan 2026</span></div><div class=\"kd-tile\"><small>Close</small><b>25,465.20</b><span>22 Dec 2026</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 49
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "Year by year",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The Nifty 50's largest <span class=\"kd-term\">Drawdown</span><button type=\"button\" class=\"kd-i\" data-g=\"Drawdown\" aria-label=\"What is Drawdown?\">i</button> within a year ranged from 7.1% in 2023 to 16.5% in 2022; 3 of the 5 years had a fall of 10% or more.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Year</th><th>Largest fall in the year</th><th>From the high (close)</th><th>To the low (close)</th><th>Year's change</th></tr></thead><tbody><tr><td>2022</td><td>-16.5%</td><td>17 Jan 2022, 18,308.10</td><td>17 Jun 2022, 15,293.50</td><td>+4.3%</td></tr><tr><td>2023</td><td>-7.1%</td><td>3 Jan 2023, 18,232.55</td><td>24 Mar 2023, 16,945.05</td><td>+20.0%</td></tr><tr><td>2024</td><td>-10.9%</td><td>26 Sep 2024, 26,216.05</td><td>21 Nov 2024, 23,349.90</td><td>+8.8%</td></tr><tr><td>2025</td><td>-8.7%</td><td>2 Jan 2025, 24,188.65</td><td>4 Mar 2025, 22,082.65</td><td>+10.5%</td></tr><tr><td>2026 (to 22 Dec)</td><td>-15.6%</td><td>2 Jan 2026, 26,328.55</td><td>8 Oct 2026, 22,231.80</td><td>-2.5%</td></tr></tbody></table></div><p>Each year's change runs from the last close of the year before. The Nifty 50 is a <span class=\"kd-term\">Price index</span><button type=\"button\" class=\"kd-i\" data-g=\"Price index\" aria-label=\"What is Price index?\">i</button>, so dividends are left out. FinLit worked these out from the index's 1,232 daily closes, 22 Dec 2021 to 22 Dec 2026; FinLit serves five years of index history, so earlier years are not counted here. More on the index: <a class=\"kd-lk2\" href=\"/learn/indices/nifty-50\">Nifty 50</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 138
+  },
+  {
+   "no": 3,
+   "key": "falls",
+   "title": "Every fall of 10% or more",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Counted across calendar years, the Nifty 50 had 3 falls of 10% or more from a high, a <span class=\"kd-term\">Correction</span><button type=\"button\" class=\"kd-i\" data-g=\"Correction\" aria-label=\"What is Correction?\">i</button> each, in the five years.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>From the high</th><th>To the low</th><th>Fall</th><th>Months, high to low</th><th>Back to the high</th></tr></thead><tbody><tr><td>17 Jan 2022, 18,308.10</td><td>17 Jun 2022, 15,293.50</td><td>-16.5%</td><td>About 5</td><td>11 Nov 2022</td></tr><tr><td>26 Sep 2024, 26,216.05</td><td>4 Mar 2025, 22,082.65</td><td>-15.8%</td><td>About 5</td><td>2 Jan 2026</td></tr><tr><td>2 Jan 2026, 26,328.55</td><td>8 Oct 2026, 22,231.80</td><td>-15.6%</td><td>About 9</td><td>Not yet, at 22 Dec 2026</td></tr></tbody></table></div><p>A fall starts at the highest close so far and ends at the lowest close before a new high. The 2024–25 fall shows in neither year's row above as its full depth, because it spans two years. Source: FinLit, from the Nifty 50's daily closes, 22 Dec 2021 to 22 Dec 2026.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 112
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "How to read these counts",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "A count over five years shows what happened in those years only; it says nothing about how often falls will come.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>Within a year or across years</td><td>A fall that spans 31 December is split between two years' rows</td></tr><tr><td>From a high, not from 1 January</td><td>The fall is measured from the highest close so far</td></tr><tr><td>Closes only</td><td>Falls within a trading day are not counted</td></tr><tr><td>Five years</td><td>A short record; a longer one gives other counts</td></tr></tbody></table></div><p>How much of the same five years' rise came on a few days: <a class=\"kd-lk2\" href=\"/learn/economy/missing-the-markets-best-days\">Missing the market’s best days</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 80
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on how often the market falls.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How often does the market fall 10% or more in a year?</summary><div><p>In the Nifty 50's last five years (22 Dec 2021 to 22 Dec 2026), the index fell 10% or more from a high within the same calendar year in 3 of the 5 years: 2022 (-16.5%), 2024 (-10.9%) and 2026 (-15.6%, to 22 Dec). Counting across years, it had 3 falls of 10% or more from a high, of 16.5%, 15.8% and 15.6%. These are FinLit's figures from the index's daily closes; five years is a short record.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 90
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Every figure is FinLit's, from the Nifty 50's daily closes as FinLit serves them, read on 23 Dec 2026.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit: Nifty 50 daily closes, 22 Dec 2021 to 22 Dec 2026, read 23 Dec 2026 (<a class=\"kd-lk2\" href=\"/learn/indices/nifty-50\">Nifty 50</a>)</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 20
+  }
+ ]
+}

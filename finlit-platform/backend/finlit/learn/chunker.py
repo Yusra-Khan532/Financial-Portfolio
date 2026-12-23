@@ -15,12 +15,14 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from .sanitize import glue
+
 TABLE_ROW_LIMIT = 40
 
 
 def _text(html: str) -> Tuple[str, List[str]]:
     """Prose without tables, plus tables as 'cell · cell · cell' lines, so numbers stay with their labels."""
-    html = html or ""
+    html = glue(html)                                   # "Trading day</span>s" reads as "Trading days", not "Trading day s"
     rows: List[str] = []
     for tbl in re.findall(r"<table[\s\S]*?</table>", html):
         head = [re.sub(r"<[^>]+>", " ", c).strip() for c in re.findall(r"<th[^>]*>([\s\S]*?)</th>", tbl)]
@@ -41,7 +43,7 @@ def chunks(doc: Dict[str, Any], as_of: str, sources_by_section: Optional[Dict[st
         if s.get("held") or s.get("writing"):
             continue                                   # FinLit AI reads only what the page shows
         prose, rows = _text(s.get("body_html") or "")
-        lead = " ".join(re.sub(r"<[^>]+>", " ", s.get("lead") or "").split())
+        lead = _plain(s.get("lead") or "")
         out.append({
             "chunk_id": f"{doc['doc_id']}#{s['key']}",
             "doc_id": doc["doc_id"], "doc_title": doc["title"], "section_no": i, "section_key": s["key"], "section_title": s["title"],
@@ -62,7 +64,7 @@ _SYMBOL = re.compile(r"href=[\"']/stocks/([A-Za-z0-9&._-]{1,24})[\"'/?#]")
 
 
 def _plain(html: str) -> str:
-    return " ".join(re.sub(r"<[^>]+>", " ", html or "").split())
+    return " ".join(re.sub(r"<[^>]+>", " ", glue(html)).split())
 
 
 def _words(prose: str, rows: List[str]) -> int:

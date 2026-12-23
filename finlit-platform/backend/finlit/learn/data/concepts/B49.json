@@ -6,7 +6,7 @@
  "view": "quick",
  "eb": "Economy · Banks and jobs",
  "sub": "Why Silicon Valley Bank failed, in the Federal Reserve's own findings, and the safeguards Indian depositors and banks have.",
- "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>Federal Reserve review of SVB</b>, 28 Apr 2023</span><span>Next release <b>RBI Financial Stability Report</b></span><span>Source: Federal Reserve, RBI, DICGC</span>",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>DICGC Annual Report 2025-26</b>, end-Mar 2026 figures</span><span>Next release <b>DICGC Annual Report 2026-27, about Oct 2027</b></span><span>Source: Federal Reserve, RBI, DICGC</span>",
  "bc": [
   {
    "name": "Learn",
@@ -22,8 +22,8 @@
   }
  ],
  "type": "quick",
- "as_of": "2026-12-22",
- "reviewed": "2026-12-22",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
  "glossary": {
   "Uninsured deposits": "Deposits above the deposit insurance limit, which depositors can lose if a bank fails; they tend to leave first under stress.",
   "Unrealised loss": "A fall in the market value of an asset the holder has not sold; it becomes a realised loss if the asset is sold.",
@@ -55,7 +55,7 @@
    "access": "free",
    "layer": "live",
    "lead": "Silicon Valley Bank lost over $40 billion of deposits on 9 Mar 2023 and was closed the next day; India insures each depositor up to ₹5 lakh per bank.",
-   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>SVB's size</small><b>$212 bn</b><span>Total assets, Mar 2023 · Federal Reserve</span></div><div class=\"kd-tile\"><small>Lost in one day</small><b>$40 bn+</b><span>9 Mar 2023 · Federal Reserve</span></div><div class=\"kd-tile\"><small>Closed</small><b>10 Mar 2023</b><span>By California's regulator · Federal Reserve</span></div><div class=\"kd-tile\"><small>India deposit cover</small><b>₹5 lakh</b><span>Per depositor per bank · DICGC</span></div><div class=\"kd-tile\"><small>Paid within</small><b>90 days</b><span>Of RBI restrictions · DICGC</span></div><div class=\"kd-tile\"><small>Private banks' LCR</small><b>122.1%</b><span>End-Sep 2025 · RBI</span></div></div>",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>SVB's size</small><b>$212 bn</b><span>Total assets, Mar 2023 · Federal Reserve</span></div><div class=\"kd-tile\"><small>Lost in one day</small><b>$40 bn+</b><span>9 Mar 2023 · Federal Reserve</span></div><div class=\"kd-tile\"><small>Closed</small><b>10 Mar 2023</b><span>By California's regulator · Federal Reserve</span></div><div class=\"kd-tile\"><small>India deposit cover</small><b>₹5 lakh</b><span>Per depositor per bank · DICGC</span></div><div class=\"kd-tile\"><small>Deposits insured, by value</small><b>39.7%</b><span>End-Mar 2026 · DICGC</span></div><div class=\"kd-tile\"><small>Private banks' LCR</small><b>122.1%</b><span>End-Sep 2025 · RBI</span></div></div>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
@@ -68,12 +68,12 @@
    "short": null,
    "access": "free",
    "layer": "event",
-   "lead": "The Federal Reserve's review of 28 Apr 2023 named four causes; since 1 Sep 2021 India's DICGC pays insured depositors within 90 days of RBI restrictions.",
-   "body_html": "<ul class=\"kd-chg\"><li><time>28 Apr 2023</time><span>Federal Reserve published its review of the supervision and regulation of Silicon Valley Bank. <a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a></span></li><li><time>10 Mar 2023</time><span>Silicon Valley Bank closed by the California Department of Financial Protection and Innovation. <a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a></span></li><li><time>1 Sep 2021</time><span>DICGC to pay insured depositors of banks under RBI restrictions within 90 days. <a class=\"kd-lk2\" href=\"https://www.dicgc.org.in/guide-to-deposit-insurance\" target=\"_blank\" rel=\"noopener\">DICGC</a></span></li></ul>",
+   "lead": "At end-March 2026 India's deposit insurance covered 39.7% of deposits by value and fully protected 97.4% of accounts; the Federal Reserve's SVB review of 28 Apr 2023 named four causes.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>31 Mar 2026</time><span>Deposit insurance covered 39.7% of assessable deposits by value, down from 41.5% a year earlier, and fully protected 97.4% of accounts (provisional). <a class=\"kd-lk2\" href=\"https://www.dicgc.org.in/sites/default/files/2026-10/dicgc-annual-report-2025-26-english-version-compressed.pdf\" target=\"_blank\" rel=\"noopener\">DICGC Annual Report 2025-26</a></span></li><li><time>28 Apr 2023</time><span>Federal Reserve published its review of the supervision and regulation of Silicon Valley Bank. <a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a></span></li><li><time>10 Mar 2023</time><span>Silicon Valley Bank closed by the California Department of Financial Protection and Innovation. <a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a></span></li><li><time>1 Sep 2021</time><span>DICGC to pay insured depositors of banks under RBI restrictions within 90 days. <a class=\"kd-lk2\" href=\"https://www.dicgc.org.in/guide-to-deposit-insurance\" target=\"_blank\" rel=\"noopener\">DICGC</a></span></li></ul>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 54
+   "words": 83
   },
   {
    "no": 3,
@@ -97,11 +97,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "The RBI requires banks to keep liquid assets against 30 days of stressed outflows, and the DICGC insures each depositor up to ₹5 lakh per bank.",
-   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Safeguard</th><th>What it does</th></tr></thead><tbody><tr><td><span class=\"kd-term\">Deposit insurance</span><button type=\"button\" class=\"kd-i\" data-g=\"Deposit insurance\" aria-label=\"What is Deposit insurance?\">i</button></td><td>Up to ₹5 lakh per depositor per bank, principal and interest together; paid within 90 days of RBI restrictions (DICGC)</td></tr><tr><td><span class=\"kd-term\">Liquidity coverage ratio</span><button type=\"button\" class=\"kd-i\" data-g=\"Liquidity coverage ratio\" aria-label=\"What is Liquidity coverage ratio?\">i</button></td><td>Liquid assets against 30 days of stressed outflows: private banks 122.1% at end-September 2025, public sector banks 132.1% at end-March 2025 (RBI)</td></tr><tr><td>Restrictions</td><td>The RBI can place a bank under All-Inclusive Directions that restrict its business; the DICGC then pays insured depositors within 90 days</td></tr></tbody></table></div><p>The cover is per bank, so deposits spread across banks are insured separately. Deposits of governments, of other banks and received outside India are not covered. See <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/private-sector-bank\">FinLit: Private sector banks</a> and <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/public-sector-bank\">FinLit: Public sector banks</a> for each group's liquidity and capital.</p>",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Safeguard</th><th>What it does</th></tr></thead><tbody><tr><td><span class=\"kd-term\">Deposit insurance</span><button type=\"button\" class=\"kd-i\" data-g=\"Deposit insurance\" aria-label=\"What is Deposit insurance?\">i</button></td><td>Up to ₹5 lakh per depositor per bank, principal and interest together; paid within 90 days of RBI restrictions (DICGC)</td></tr><tr><td><span class=\"kd-term\">Liquidity coverage ratio</span><button type=\"button\" class=\"kd-i\" data-g=\"Liquidity coverage ratio\" aria-label=\"What is Liquidity coverage ratio?\">i</button></td><td>Liquid assets against 30 days of stressed outflows: private banks 122.1% at end-September 2025, public sector banks 132.1% at end-March 2025 (RBI)</td></tr><tr><td>Restrictions</td><td>The RBI can place a bank under All-Inclusive Directions that restrict its business; the DICGC then pays insured depositors within 90 days</td></tr><tr><td>How much is covered</td><td>At end-March 2026, 39.7% of assessable deposits by value (₹109 lakh crore of ₹275 lakh crore) and 97.4% of accounts, provisional (DICGC Annual Report 2025-26)</td></tr></tbody></table></div><p>The cover is per bank, so deposits spread across banks are insured separately. Deposits of governments, of other banks and received outside India are not covered. See <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/private-sector-bank\">FinLit: Private sector banks</a> and <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/public-sector-bank\">FinLit: Public sector banks</a> for each group's liquidity and capital.</p>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 118
+   "words": 147
   },
   {
    "no": 5,
@@ -139,11 +139,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what investors ask about bank failures and India's safeguards.",
-   "body_html": "<details class=\"kd-dd\" open><summary>What caused past bank failures like Silicon Valley Bank, and could it happen here?</summary><div><p>The Federal Reserve's review of 28 Apr 2023 found that Silicon Valley Bank failed because its board and management did not manage their risks: it had tripled in size in 2019–21 on largely uninsured deposits from technology firms, put them into long-term securities that lost value as rates rose, and lost over $40 billion of deposits in one day, 9 Mar 2023. The review also faulted the Federal Reserve's own supervision. India's rules differ in ways that bear on those causes: the RBI sets a liquidity coverage ratio for banks (Indian private banks were at 122.1% at end-September 2025), and the DICGC insures each depositor up to ₹5 lakh per bank, paid within 90 days of RBI restrictions. No rule rules out a failure; these are the safeguards, not a forecast.</p></div></details><details class=\"kd-dd\"><summary>Why did Silicon Valley Bank fail so fast?</summary><div><p>Silicon Valley Bank's deposits were largely uninsured and concentrated among technology and venture-capital firms, so they left together: over $40 billion on 9 Mar 2023, with more than $100 billion more expected on 10 Mar. It was closed on 10 Mar 2023 (Federal Reserve).</p></div></details><details class=\"kd-dd\"><summary>How much of my bank deposit is insured in India?</summary><div><p>Up to ₹5 lakh per depositor per bank, principal and interest together, for deposits held in the same right and capacity, by the DICGC. Deposits at different banks are insured separately; the bank pays the premium.</p></div></details><details class=\"kd-dd\"><summary>What did the Federal Reserve say it got wrong with SVB?</summary><div><p>Supervisors did not fully see the bank's weaknesses as it grew, did not push it to fix problems quickly enough, and the Federal Reserve's tailoring of rules and a less assertive supervisory stance weakened oversight (review of 28 Apr 2023).</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>What caused past bank failures like Silicon Valley Bank, and could it happen here?</summary><div><p>The Federal Reserve's review of 28 Apr 2023 found that Silicon Valley Bank failed because its board and management did not manage their risks: it had tripled in size in 2019–21 on largely uninsured deposits from technology firms, put them into long-term securities that lost value as rates rose, and lost over $40 billion of deposits in one day, 9 Mar 2023. The review also faulted the Federal Reserve's own supervision. India's rules differ in ways that bear on those causes: the RBI sets a liquidity coverage ratio for banks (Indian private banks were at 122.1% at end-September 2025), and the DICGC insures each depositor up to ₹5 lakh per bank, paid within 90 days of RBI restrictions. No rule rules out a failure; these are the safeguards, not a forecast.</p></div></details><details class=\"kd-dd\"><summary>Why did Silicon Valley Bank fail so fast?</summary><div><p>Silicon Valley Bank's deposits were largely uninsured and concentrated among technology and venture-capital firms, so they left together: over $40 billion on 9 Mar 2023, with more than $100 billion more expected on 10 Mar. It was closed on 10 Mar 2023 (Federal Reserve).</p></div></details><details class=\"kd-dd\"><summary>How much of my bank deposit is insured in India?</summary><div><p>Up to ₹5 lakh per depositor per bank, principal and interest together, for deposits held in the same right and capacity, by the DICGC. Deposits at different banks are insured separately; the bank pays the premium. At end-March 2026 the cover fully protected 97.4% of accounts and 39.7% of deposits by value (DICGC Annual Report 2025-26, provisional).</p></div></details><details class=\"kd-dd\"><summary>What did the Federal Reserve say it got wrong with SVB?</summary><div><p>Supervisors did not fully see the bank's weaknesses as it grew, did not push it to fix problems quickly enough, and the Federal Reserve's tailoring of rules and a less assertive supervisory stance weakened oversight (review of 28 Apr 2023).</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 294
+   "words": 315
   },
   {
    "no": 8,
@@ -152,12 +152,12 @@
    "short": null,
    "access": "free",
    "layer": "live",
-   "lead": "The causes are the Federal Reserve's own review; deposit cover is the DICGC's guide; liquidity ratios are from FinLit's bank docs, which cite the RBI.",
-   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank, executive summary, 28 Apr 2023</li><li><a class=\"kd-lk2\" href=\"https://www.dicgc.org.in/guide-to-deposit-insurance\" target=\"_blank\" rel=\"noopener\">DICGC</a>: A Guide to Deposit Insurance, read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/private-sector-bank\">FinLit: Private sector banks</a>: liquidity coverage ratio, end-September 2025 (RBI)</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/public-sector-bank\">FinLit: Public sector banks</a>: liquidity coverage ratio, end-March 2025 (RBI)</li></ol>",
+   "lead": "The causes are the Federal Reserve's own review; deposit cover is the DICGC's guide and annual report; liquidity ratios are from FinLit's bank docs, which cite the RBI.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm\" target=\"_blank\" rel=\"noopener\">Federal Reserve</a>: Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank, executive summary, 28 Apr 2023</li><li><a class=\"kd-lk2\" href=\"https://www.dicgc.org.in/guide-to-deposit-insurance\" target=\"_blank\" rel=\"noopener\">DICGC</a>: A Guide to Deposit Insurance, read 22 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.dicgc.org.in/sites/default/files/2026-10/dicgc-annual-report-2025-26-english-version-compressed.pdf\" target=\"_blank\" rel=\"noopener\">DICGC</a>: Annual Report 2025-26, figures at end-March 2026 (provisional), read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/private-sector-bank\">FinLit: Private sector banks</a>: liquidity coverage ratio, end-September 2025 (RBI)</li><li><a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/banks/public-sector-bank\">FinLit: Public sector banks</a>: liquidity coverage ratio, end-March 2025 (RBI)</li></ol>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 53
+   "words": 67
   }
  ]
 }

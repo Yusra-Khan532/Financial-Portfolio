@@ -153,8 +153,14 @@ async def company_mix(conn: Any, symbol: str, today: Optional[date] = None) -> D
             "read by rules, no model.", "disclaimer": DISCLAIMER}
 
 
-PENDING = ("FROM document_pages d LEFT JOIN company_segment_reads r ON r.link = d.link "
+PENDING = ("FROM document_pages d LEFT JOIN company_segment_reads r ON r.link = d.link LEFT JOIN listing_quotes q ON q.symbol = d.symbol "
            "WHERE d.kind = $1 AND (r.link IS NULL OR r.reader IS DISTINCT FROM $2)")
+# The reading order (the coordinator, 23 Dec 2026, #889): the latest results season first (filed in the last SEASON_DAYS), largest company
+# first by market value (listing_quotes), so the companies members ask about are read in the first runs, not after thousands of smaller
+# companies' newer filings; then every older filing, newest first, as before. Nothing is skipped: only the order changes.
+SEASON_DAYS = 120
+ORDER = (f"ORDER BY (d.filed >= current_date - {SEASON_DAYS}) DESC NULLS LAST, "
+         f"(CASE WHEN d.filed >= current_date - {SEASON_DAYS} THEN q.market_cap END) DESC NULLS LAST, d.filed DESC NULLS LAST, d.link")
 
 
 async def has_work(store: Any) -> bool:
@@ -163,12 +169,13 @@ async def has_work(store: Any) -> bool:
 
 
 async def run(store: Any, max_minutes: float = 10.0, limit: int = 300) -> Dict[str, Any]:
-    """Read the kept results filings not read yet by this reader version, newest first: their segment revenue kept with page and line, every read
+    """Read the kept results filings not read yet by this reader version, the latest season's largest companies first (ORDER): their segment
+    revenue kept with page and line, every read
     recorded with what was not read and why. Database only; no network; no model."""
     started = time.monotonic()
     res: Dict[str, Any] = {"status": "ok", "reader": SG.READER, "read": 0, "withSegments": 0, "rows": 0, "byKind": {}, "dropped": {}}
     async with store.pool.acquire() as conn:
-        todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $3",   # nosec B608 - constant
+        todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} {ORDER} LIMIT $3",   # nosec B608 - constant
                                 R.RESULTS, SG.READER, limit)
     res["pending"] = len(todo)
     for t in todo:

@@ -65,3 +65,10 @@ again.
   (`geo_north_america`, `geo_europe`, `geo_india`) when FinLit keeps the presentation.
 
 Describes, never advises; the disclaimer travels with every answer.
+
+## Reading order (23 Dec 2026)
+
+The job reads the latest results season first (filings of the last 120 days, `mix.SEASON_DAYS`), largest company first by market value
+(`listing_quotes`), then every older filing newest first. Before this it read newest first only. On 23 Dec its first two live runs (600
+filings) reached thousands of smaller companies' November filings, while the October filings of TCS, Infosys, HCLTech, Wipro, L&T and
+Reliance still answered "kept but not read". Nothing is skipped; only the order changes.

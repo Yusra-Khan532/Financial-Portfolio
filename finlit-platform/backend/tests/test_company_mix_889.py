@@ -288,3 +288,31 @@ async def test_the_public_route_gives_the_mix_and_the_reader_counts(app):  # noq
         assert (await out.get("/api/company-mix/bad%20sym")).status_code == 400
         rd = (await out.get("/api/company-mix/reader")).json()
         assert rd["reader"] == SG.READER and rd["files"].get("ok", 0) >= 1 and rd["rows"]["business"]["companies"] >= 1
+
+
+# ---------------------------------------------------------------------------------------------------- the reading order (23 Dec 2026)
+ZZO = ("ZZORDBIG", "ZZORDSMALL", "ZZORDOLD")
+
+
+@pytest.mark.integration
+async def test_the_latest_seasons_largest_companies_are_read_first_then_older_filings_newest_first(store):  # noqa: F811
+    from datetime import timedelta
+    today = date.today()
+    docs = [("https://x/zzord-small-new.pdf", "ZZORDSMALL", today - timedelta(days=20)),     # a small company's newest filing
+            ("https://x/zzord-big-older.pdf", "ZZORDBIG", today - timedelta(days=60)),      # a large company's filing in the same season
+            ("https://x/zzord-old.pdf", "ZZORDOLD", today - timedelta(days=400)),           # the largest company, but a filing a year old
+            ("https://x/zzord-big-prev.pdf", "ZZORDBIG", today - timedelta(days=150))]      # the large company's previous season
+    async with store.pool.acquire() as c:
+        try:
+            await c.executemany("INSERT INTO document_pages (link, symbol, kind, title, filed, pages) VALUES ($1, $2, 'Results filing', 'r', $3, "
+                                "'[]'::jsonb) ON CONFLICT (link) DO NOTHING", docs)
+            await c.executemany("INSERT INTO listing_quotes (symbol, market_cap) VALUES ($1, $2) ON CONFLICT (symbol) DO UPDATE SET market_cap = "
+                                "EXCLUDED.market_cap", [("ZZORDBIG", 900000), ("ZZORDSMALL", 500), ("ZZORDOLD", 2000000)])
+            rows = await c.fetch(f"SELECT d.link {MX.PENDING} AND d.symbol LIKE 'ZZORD%' {MX.ORDER} LIMIT $3",   # nosec B608 - constants
+                                 MX.R.RESULTS, MX.SG.READER, 10)
+            assert [r["link"] for r in rows] == ["https://x/zzord-big-older.pdf", "https://x/zzord-small-new.pdf",
+                                                 "https://x/zzord-big-prev.pdf", "https://x/zzord-old.pdf"]
+            assert await MX.has_work(store) is True                                  # the join keeps the probe's query valid
+        finally:
+            await c.execute("DELETE FROM document_pages WHERE symbol = ANY($1::text[])", list(ZZO))
+            await c.execute("DELETE FROM listing_quotes WHERE symbol = ANY($1::text[])", list(ZZO))
