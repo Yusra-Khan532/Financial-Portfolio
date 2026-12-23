@@ -47,6 +47,8 @@ CHANGE = re.compile(r"\bhow (?:has|have|did) .*\b(?:chang\w*|mov\w*|trend\w*)\b|
 SIZE = re.compile(r"\b(?:the )?(?:(top|largest|biggest) (two|three|four|five|six|2|3|4|5|6)|(two|three|four|five|six|2|3|4|5|6) (?:largest|biggest))\b")
 HIGH = re.compile(r"\b(?:highest|best|top|strongest|leading|most)\b")
 LOW = re.compile(r"\b(?:lowest|weakest|least|worst)\b")
+# "Rank private banks by gross NPA" (B3's launch pass, 23 Dec 2026): ordered by the newest filed figure, highest first (the card says so).
+RANK = re.compile(r"\b(?:rank|ranked|ranking|order|ordered|sort|sorted)\b")
 # Anything that asks more than the figures: the written answer (with the same rows among its reads).
 OTHER = re.compile(r"\b(?:why|how come|reasons?|explain|because|causes?|should|buy|sell|hold|invest|worth|good|bad|safe|risky|forecast|predict|"
                    r"expect\w*|outlook|guidance|target|will|going to|next (?:quarter|year)|impact|affect\w*|mean|means|meaning|define|definition|"
@@ -56,7 +58,8 @@ ALLOWED = set("""what which who is are was were the a an of for in on over acros
 comparison show give list tell me table their its each all every as at ratio ratios figure figures number numbers level levels value values
 latest last past previous recent most current this quarter quarters q1 q2 q3 q4 fy25 fy26 fy27 how has have did changed change changes moved
 trend over time highest lowest top largest biggest best strongest weakest least worst leading two three four five six 2 3 4 5 6 banks bank
-companies company stocks firms players makers lenders sector industry india indian listed per cent percent % it they them these those 's""".split())
+companies company stocks firms players makers lenders sector industry india indian listed per cent percent % it they them these those 's
+rank ranked ranking order ordered sort sorted first""".split())
 MOST_COMPANIES = 6
 DEFAULT_GROUP = 5
 
@@ -96,7 +99,7 @@ def order_asked(question: str) -> Tuple[str, Optional[int]]:
         return "size", NUMBER[m.group(2) or m.group(3)]
     if LOW.search(q):
         return "low", None
-    if HIGH.search(q):
+    if HIGH.search(q) or RANK.search(q):
         return "high", None
     return "named", None
 
@@ -119,7 +122,8 @@ def asks_table(question: str) -> bool:
     q = norm(question)
     if not q or len(question) > 200 or KC.ANY.search(q) is None or OTHER.search(q):
         return False
-    return group_of(question) is not None or bool(re.search(r"\b(?:compare|comparison|vs|versus|between|and|highest|lowest|largest|top)\b|,", q))
+    return group_of(question) is not None or bool(re.search(r"\b(?:compare|comparison|vs|versus|between|and|highest|lowest|largest|top)\b|,", q)
+                                                       or RANK.search(q))
 
 
 _SHORT = {"due": "not due yet", "no_document": "no filing kept yet", "not_read": "filing not read yet", "not_printed": "not printed in the filing",
@@ -136,11 +140,23 @@ def _newest(row: Dict[str, Any], kpi: str) -> Optional[float]:
     return float(c["value"]) if c and c.get("value") is not None and c.get("status") == "filed" else None
 
 
+# Words that rank or judge one company against another ("compare" and "vs" only put them side by side).
+RANKING = re.compile(r"\b(?:highest|lowest|best|worst|top|bottom|rank|ranks|ranked|ranking|rankings|most|least|largest|smallest|biggest|strongest|"
+                     r"weakest|leaders?|laggards?|better|worse|higher|lower|more|less|ahead|behind|beats?|outperform\w*|which one|which of|peers?)\b")
+
+
+def side_by_side_ok(question: str, named: int, group: bool) -> bool:
+    """M6-04 (A13 through the coordinator, 23 Dec 2026): a KPI the registry marks not comparable is put side by side only for two to six named
+    companies and never with a ranking word; an NSE group or a ranking is refused (kpicards.not_ranked_card says why). Pure: tested."""
+    return not group and 2 <= named <= MOST_COMPANIES and not RANKING.search(norm(question)) and order_asked(question)[0] == "named"
+
+
 def table_card(block: Dict[str, Any], kpis: Sequence[str], n_quarters: int, order: Tuple[str, Optional[int]], label: str,
-               caps: Optional[Dict[str, float]] = None, named: Optional[Sequence[str]] = None) -> Optional[Dict[str, Any]]:
+               caps: Optional[Dict[str, float]] = None, named: Optional[Sequence[str]] = None, side: bool = False) -> Optional[Dict[str, Any]]:
     """The card from an industry block (service.industry_table) for the KPIs asked, or None when fewer than two companies have a filed newest
-    figure for every KPI. `order`: from order_asked; `caps`: market value by symbol (for "largest"); `named`: the symbols named, in order.
-    Pure: tested."""
+    figure for every KPI. `order`: from order_asked; `caps`: market value by symbol (for "largest"); `named`: the symbols named, in order;
+    `side`: a KPI not comparable across companies, side by side for the named companies, each cell with its basis and the filing's words, never
+    ranked (M6-04). Pure: tested."""
     rows = list(block.get("companies") or [])
     defs = {k["id"]: k for k in block.get("kpis") or []}
     qs = [q["quarter"] for q in block.get("quarters") or []][:max(1, min(n_quarters, 5))]
@@ -168,14 +184,22 @@ def table_card(block: Dict[str, Any], kpis: Sequence[str], n_quarters: int, orde
             return None
     names = " and ".join((defs.get(k) or {}).get("name") or k for k in kpis)
     span = qs[0] if len(qs) == 1 else f"{qs[0]} back to {qs[-1]}"
-    lines = [f"{names} of {label}" + (f", {note}" if note else "") + f" ({span}): each company's own figures, copied from its filings "
-             f"(FinLit KPI registry):"]
+    if side:
+        lines = [f"{names} of {label}, each on its own basis, not ranked ({span}): each company's own figure as it prints it, copied from its "
+                 f"filings (FinLit KPI registry):"]
+    else:
+        lines = [f"{names} of {label}" + (f", {note}" if note else "") + f" ({span}): each company's own figures, copied from its filings "
+                 f"(FinLit KPI registry):"]
     for r in rows:
         for k in kpis:
             klabel = (defs.get(k) or {}).get("name") or k
             parts = []
             for c in ((r.get("kpis") or {}).get(k) or [])[:len(qs)]:
-                if c.get("status") == "filed" and c.get("value") is not None and c.get("valueText"):
+                if c.get("status") == "filed" and c.get("value") is not None and c.get("valueText") and side:
+                    basis = f" ({c['basis']})" if c.get("basis") else ""
+                    words = f", “{str(c['quote']).strip()}”" if str(c.get("quote") or "").strip() else ""
+                    parts.append(f"{c['quarter']} {c['valueText']}{basis}{words} [{KC.cite(c)}]")
+                elif c.get("status") == "filed" and c.get("value") is not None and c.get("valueText"):
                     parts.append(f"{c['quarter']} {c['valueText']} [{KC.cite(c)}]")
                 else:
                     parts.append(f"{c.get('quarter')}: {_blank(c)} [FinLit KPI registry]")
@@ -184,6 +208,10 @@ def table_card(block: Dict[str, Any], kpis: Sequence[str], n_quarters: int, orde
         d = (defs.get(k) or {}).get("definition")
         if d:
             lines.append(f"- What {(defs.get(k) or {}).get('name') or k} measures: {d} [FinLit KPI registry]")
+        if side and (defs.get(k) or {}).get("comparableAcrossCompanies") is False:
+            kname = (defs.get(k) or {}).get("name") or k
+            lines.append(f"- Not ranked: each company prints {kname} on its own basis. {(defs.get(k) or {}).get('howRead') or ''}".rstrip()
+                         + f" [FinLit KPI registry: {kname}]")
     pages = [{"to": f"/stocks/{r['symbol']}", "label": f"{r['symbol']} company report"} for r in rows[:3]]
     slug = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
     return {"kind": "kpi_table", "text": "\n".join(lines), "pages": pages, "sources": ["search_documents"], "shared": False,
@@ -236,7 +264,8 @@ async def kpi_table_card(conn: Any, question: str, names: List[Tuple[str, str, b
         scope, syms, label = ind.levels[0], list(named), "these companies"
     rest = _without(question, named, names)
     kpis = KC.kpis_asked(rest, ind.kpi_ids, rest)
-    if not kpis or any(not k.comparable for k in ind.kpis if k.id in kpis):
+    side = any(not k.comparable for k in ind.kpis if k.id in kpis)
+    if not kpis or (side and not side_by_side_ok(question, len(named), grp is not None)):
         return None
     if leftover(question, kpis, rest):
         return None                             # a word the table does not answer (a measure FinLit does not hold): the written answer
@@ -247,4 +276,4 @@ async def kpi_table_card(conn: Any, question: str, names: List[Tuple[str, str, b
         got = [r["symbol"] for r in block.get("companies") or []]
         caps = {r["symbol"]: float(r["market_cap"]) for r in await conn.fetch(
             "SELECT symbol, market_cap FROM listing_quotes WHERE symbol = ANY($1::text[]) AND market_cap IS NOT NULL", got)}
-    return table_card(block, kpis, quarters_asked(question), order, label, caps, named if grp is None else None)
+    return table_card(block, kpis, quarters_asked(question), order, label, caps, named if grp is None else None, side=side)
