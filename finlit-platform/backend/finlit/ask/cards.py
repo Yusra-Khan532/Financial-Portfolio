@@ -1451,6 +1451,18 @@ def with_meaning(card: Dict[str, Any], gloss: Optional[Dict[str, Any]]) -> Dict[
                 pages=(card.get("pages") or []) + [p for p in (gloss or {}).get("pages") or [] if p not in (card.get("pages") or [])])
 
 
+async def ipo_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
+    """M6-25: the IPOs of one sector that listed in a year, from FinLit's IPO records (ask/ipocards.py); never kept (prices move)."""
+    from . import ipocards as IC
+    if not IC.IPO.search(IC.norm(question)):
+        return None
+    try:
+        return passes_guard(await IC.ipo_card(gw, conn, question))
+    except Exception as e:       # the records or the classification not read: the ladder goes on
+        log.warning("ask cards: the IPO card was not read (%s)", type(e).__name__)
+        return None
+
+
 def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[str]) -> Optional[str]:
     """The measure a definition is about, when FinLit shows it for the page's company ("what is ROE?" asked on TCS's page). Pure: tested."""
     if card.get("kind") != "define" or not page_symbol:
@@ -1546,6 +1558,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
             card = await kpi_card(gw, conn, question)
             if card is None:
                 card = await profile_card(gw, question, page_symbol)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
+            if card is None:
+                card = await ipo_card(gw, conn, question)        # M6-25 (B3, 23 Dec 2026): one sector's IPOs of a year, from FinLit's IPO records
             if card is None:
                 card = await library_card(conn, question, levels)
     if fresh and card is not None and card.get("shared"):
