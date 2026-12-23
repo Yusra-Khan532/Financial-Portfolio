@@ -47,6 +47,17 @@ Overrides (environment variables for `deploy.sh`): `REPO_URL`, `REPO_BRANCH` (de
   - auto-deploy.sh reads it at every check, with no restart. Within the slot no website deploy starts, but a waiting jobs move is still asked at every check. `auto-deploy.sh now` deploys at once when needed; it still waits for green checks.
   - Undo once the calm-host gate (#2338) is live: `sudo sed -i '/^AUTO_DEPLOY_MIN_GAP_MIN=/d' /opt/finlit/auto-deploy.conf`, which brings back the default of 15 minutes.
   - `bash /opt/finlit/src/finlit-platform/deploy/aws/auto-deploy.sh status` shows the slot in force.
+- **The host first (23 Dec 2026, `auto-deploy.sh`):** on 23 Dec the site stopped answering from 01:30 to 01:39 UTC while a deploy ran on a host that was swapping 1.5 GB. Swap-in rose from 311 to 2,154 pages a second in the ten minutes before, and memory pressure "full" reached 7%. The measurements, from 841 per-minute samples taken 20-23 Dec:
+  - a starting website container takes 300-380 MB (anon) in its first minutes;
+  - MemAvailable is about 270-350 MB at every hour, and 530 MB (that peak plus a margin) was there in only 0-2% of minutes.
+
+  So "room for a second container" is almost never there, and what breaks the site is the host swapping actively. Before the pre-deploy backup and before `deploy.sh deploy`, while nothing has changed yet, an automatic deploy waits for a calm host, read on the host itself. It needs all of these:
+  - swap-in (`/proc/vmstat` pswpin) over 60 s under 500 pages a second;
+  - memory pressure "full" avg60 (`/proc/pressure/memory`) under 3%;
+  - MemAvailable at least 250 MB;
+  - no long job running (`job_runs`; the bulk and audit jobs less finedge-capture, which runs most of the night under #2160 and whose additions the swap and pressure readings catch).
+
+  It asks again every 30 s for up to 20 minutes, logging why with the numbers. After that the deploy is deferred to a later check: not failed, and no deploy slot taken. A waiting jobs move is asked before the first wait, and no job is stopped. In the samples the host was calm in 33% of minutes (at least 19% in the worst hour); it would have refused every minute from 01:20 to 01:29 UTC. `auto-deploy.sh force` skips the wait. Settings, in `auto-deploy.conf` or the environment: `HANDOVER_GATE` (on/off), `HANDOVER_SWAPIN_MAX`, `HANDOVER_SWAPIN_WINDOW_S`, `HANDOVER_PSI_FULL_MAX`, `HANDOVER_AVAIL_MIN_MB`, `HANDOVER_RECHECK_S`, `HANDOVER_WAIT_MIN`. Tests: `test-auto-deploy.sh` section 20, and `backend/tests/test_handover_gate_jobs.py`, which pins the job list to the registry.
 - **Same-version restarts:** Docker restarts `app` only when its main process ends (the health check only reports; no autoheal). The site backend inside it is the first out-of-memory victim (`oom_score_adj` 1000, restarted by start.sh in 3 s), and the health check is a few bytes over bash instead of a 23 MB Python process.
 - **Two app containers from one image:** `app` (website, research API, site backend; 500 MB) and `jobs` (job supervisor, on-demand report lane, commodity loop; 800 MB). A website deploy replaces `app` only (handed over through `app-b`); `jobs` moves only when the job code changed and no long job runs (`deploy.sh jobs`, `deploy.sh status` shows which job code it runs).
 
@@ -120,6 +131,14 @@ The prune of 21 Dec 21:10:04 UTC (old code: top 500, no guard) removed the only 
 before. The copy is `finlit-2026-12-21_210834.dump` (pg_dump started 90 s before the prune; its snapshot is taken at its start), on the other
 server only; the fallback is `finlit-2026-12-20_204417.dump`. The script runs inside the backup container; the exact commands are in its header.
 
+- **The host first (23 Dec 2026):** before anything is read from a dump or written, `check` and `run` print the host's MemAvailable and swap,
+  then refuse:
+  - outside the quiet gap 16:00 to 17:30 UTC (21:30 to 23:00 IST). `FORCE=yes` overrides the time only, and says so;
+  - when the host has under 400 MB available (`MIN_AVAIL_MB`), with no override;
+  - while a long job (bulk or audit class) is running, read from the database's `job_runs` (never from the site), with no override.
+  The script, and every `pg_restore` and `psql` it starts, then runs at the lowest CPU priority, and in the idle disk class where `ionice` exists.
+  The database server's own work isn't lowered by that: the gap and the two refusals are the protection. (On 23 Dec about 01:30 UTC the site
+  stopped answering on a swapping host; a scratch restore reads the dump twice and writes the table and its WAL, so it waits for a quiet host.)
 - **Which dump:** the newest whose name (its UTC start) is strictly before the cutoff (default `2026-12-21T21:10:00Z`). A later dump is never used.
 - **check:** lists the dumps here and on the other server (`OFFSITE_DUMPS`, from `backup-offsite.sh status`). If the dump to use is only there,
   it prints the room needed (the dump plus twice the snapshots table) against the free disk and the exact command, then stops:

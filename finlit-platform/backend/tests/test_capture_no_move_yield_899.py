@@ -11,6 +11,7 @@ from datetime import timedelta
 
 import pytest
 
+from finlit import finedge_end
 from finlit.jobs import deploy_gate as dg
 from finlit.jobs.registry import FINEDGE_ENDS
 from test_deploy_gate import FakeRedis, FakeStore, beat
@@ -66,7 +67,8 @@ async def test_by_day_it_pauses_at_the_drain_point_as_before():
 @pytest.mark.asyncio
 async def test_after_finedge_ends_it_pauses_at_the_drain_point_as_before():
     from datetime import datetime
-    after = ist(2026, 12, 28, 1, 0)                                                     # 28 Dec 01:00 IST, after FinEdge ended
+    last = finedge_end.LAST_DAY + timedelta(days=1)                                     # 01:00 IST the night after FinEdge's access ends (#2384)
+    after = ist(last.year, last.month, last.day, 1, 0)
     assert after > datetime.fromisoformat(FINEDGE_ENDS)
     sup, _ = await _drain_with_the_capture_running(after)
     assert "finedge-capture" not in sup.running
