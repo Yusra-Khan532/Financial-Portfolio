@@ -179,8 +179,14 @@ async def test_the_console_panel_route_is_for_administrators_only(app, anon):  #
     assert r.status_code == 200 and "no-store" in r.headers["cache-control"]
     body = r.json()
     assert body["switch"] is False and body["queue"]["total"] == len(queue.queue()) and body["queue"]["sessionRanks"] == {"odd": 143, "even": 226}
-    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219]),
-                                                                                                ("A3-even-2", 228, 245, []), ("data-even", 246, 263, []), ("A3-odd-2", 264, 273, []), ("A12b", 274, 282, [])]
+    # the console lists queue.SESSION_HOLDS as they stand (moved again on 23 Dec 2026, the coordinator; the first matching row wins)
+    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [
+        ("A3-odd", 145, 195, []), ("A3-odd-2", 197, 225, [219]),
+        ("data-even", 243, 245, [244]), ("A3-even-2", 228, 245, [235, 237]),
+        ("data-even", 246, 263, []), ("A3-odd-2", 264, 273, []),
+        ("data-even", 274, 276, [275]), ("A3-even-2", 277, 282, [278]), ("A12b", 274, 282, [])]
+    assert [(h["session"], h["first"], h["last"], h["left"]) for h in body["queue"]["sessionHolds"]] == [
+        (s, f, la, list(left)) for s, _q, f, la, left in queue.SESSION_HOLDS]   # and the panel never drifts from the holds the pipeline uses
     assert body["shadow"]["docs"] == 0 and body["counts"]["published"] == 0
 
 
