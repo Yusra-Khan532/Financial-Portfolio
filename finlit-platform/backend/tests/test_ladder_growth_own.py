@@ -28,19 +28,19 @@ def test_the_growth_a_question_asks():
 
 def test_q5_the_working_from_the_companys_reported_eps_and_the_bonus_never_applied_twice():
     lines = ladder.growth_lines("RELIANCE", fin([36.33, 44.87, 49.29, 51.45, 51.47, 55.01], reported={"FY21": 38.20, "FY26": 59.69}), "eps", 21, 26, Q5)
-    assert lines[0] == ("- RELIANCE EPS: FY21 ₹38.20, FY26 ₹59.69; over 5 years, (59.69 ÷ 38.2)^(1/5) − 1 = 9.3% a year (in all 56.3%) "
-                        "(FinLit's financials, finlitventures.com/stocks/RELIANCE).")
+    assert lines[0] == ("- RELIANCE EPS: FY21 ₹38.20, FY26 ₹59.69; compound annual growth (CAGR) of 9.3% a year over 5 years, worked as "
+                        "(59.69 ÷ 38.2)^(1/5) − 1 (in all 56.3%) (FinLit's financials, finlitventures.com/stocks/RELIANCE).")
     assert lines[1].startswith("- Basis: the EPS the company printed in its own filings, adjusted for each later bonus and split")
     assert lines[2] == "- The bonus is already in these figures: halving the earlier year's EPS again would count it twice."
     # the provider's row when the company's own figure is not held for both years, with its basis said
     lines = ladder.growth_lines("RELIANCE", fin([36.33, 44.87, 49.29, 51.45, 51.47, 55.01]), "eps", 21, 26, Q5)
-    assert "FY21 ₹36.33, FY26 ₹55.01; over 5 years" in lines[0] and "8.7% a year" in lines[0]
+    assert "FY21 ₹36.33, FY26 ₹55.01; compound annual growth (CAGR) of 8.7% a year over 5 years" in lines[0]
     assert "already on today's share count" in lines[1] and PROVIDER in lines[1]
 
 
 def test_s4_says_the_like_for_like_figure_is_not_held_and_a_missing_year_is_never_filled():
     lines = ladder.growth_lines("ITC", fin([16.4, 15.1, 15.5]  , periods=("FY24", "FY25", "FY26")), "eps", 24, 26, S4)
-    assert "FY24 ₹16.40, FY26 ₹15.50; over 2 years" in lines[0] and "−2.8% a year" not in lines[0] and "-2.8% a year" in lines[0]
+    assert "FY24 ₹16.40, FY26 ₹15.50; compound annual growth (CAGR) of -2.8% a year over 2 years" in lines[0]
     assert lines[-1].startswith("- These are ITC's figures as reported; a like-for-like figure that leaves out one business is not in FinLit's data")
     gap = ladder.growth_lines("ITC", fin([16.4, 15.1], periods=("FY24", "FY25")), "eps", 24, 26, S4)
     assert gap == ["- ITC EPS: FinLit's financials hold no figure for FY26, so the growth rate is not worked out "
@@ -60,5 +60,16 @@ async def test_q5_with_no_model_answers_the_growth_first_and_no_longer_says_eps_
         return fin([36.33, 44.87, 49.29, 51.45, 51.47, 55.01], reported={"FY21": 38.20, "FY26": 59.69})
     monkeypatch.setattr(ladder, "_financials", financials)
     got = await ladder.no_model(GW(), Q5, named=["RELIANCE"], intro=ladder.DATA_INTRO_NO_MODEL)
-    assert got["rung"] == "data" and "9.3% a year" in got["text"], got["text"]
+    assert got["rung"] == "data" and "compound annual growth (CAGR) of 9.3% a year" in got["text"], got["text"]
     assert "holds nothing on EPS growth" not in got["text"]
+
+
+async def test_a_growth_read_that_holds_neither_year_is_the_honest_reply_with_that_said_first(monkeypatch):
+    """B7's dry run (the coordinator's (D)): an answer whose only line says a read found nothing is the honest reply, never a data answer."""
+    async def financials(gw, sym):
+        return fin([16.4, 15.1], periods=("FY24", "FY25"))
+    monkeypatch.setattr(ladder, "_financials", financials)
+    got = await ladder.no_model(GW(), S4, named=["ITC"], intro=ladder.DATA_INTRO_NO_MODEL)
+    assert got["rung"] == "have", got["text"]
+    assert got["text"].startswith("ITC EPS: FinLit's financials hold no figure for FY26, so the growth rate is not worked out")
+    assert ladder.HAVE_INTRO in got["text"]
