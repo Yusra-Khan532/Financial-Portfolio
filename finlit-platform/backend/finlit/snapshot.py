@@ -251,7 +251,9 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         logging.getLogger("finlit.snapshot").warning("consolidated vs standalone revenue differ >1%% for %s: %s", symbol, quality["basisGaps"])
 
     meta = {"symbol": symbol, "statement": statement, "generatedAt": generated_at,
-            "version": SNAPSHOT_VERSION, "scoreModel": score["model"], "lenderOp": LENDER_OP, "lenderRule": LENDER_RULE}
+            "version": SNAPSHOT_VERSION, "scoreModel": score["model"], "lenderOp": LENDER_OP, "lenderRule": LENDER_RULE,
+            # task #899: built from FinLit's stored copy of FinEdge's answers: the day the oldest statement or shareholding answer in it was fetched
+            **({"providerAsOf": bundle["storedAsOf"]} if bundle.get("storedAsOf") else {})}
 
     one_year = market.slice_since(history, f"{(last_day or date.today()).year - 1}-{(last_day or date.today()):%m-%d}")
     spark = market.weekly(one_year)
@@ -333,7 +335,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     summary["dataQuality"]["checks"] = quality_checks.run(sections, today=(now or datetime.now(timezone.utc)).date())
     quality_checks.withhold_unbelievable(summary, summary["dataQuality"]["checks"])      # a figure the checks cannot stand behind is blanked with its reason
     summary["dataQuality"]["coverage"] = coverage.assess(bundle, sections)   # what the provider sent against what this report shows
-    # #899 (after FinEdge's access ends): a standing note that splits and bonuses after 26 Dec 2026 are not in the data, and each fall in the
+    # #899 (after FinEdge's access ends): a standing note that splits and bonuses after its last day are not in the data, and each fall in the
     # company's own closes after that date that no recorded action explains, named (candles.unadjusted_after)
     when = (now or datetime.now(timezone.utc))
     if when.astimezone(timezone.utc).date() > candles.ACTIONS_SOURCE_ENDS:
