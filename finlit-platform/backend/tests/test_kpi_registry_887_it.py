@@ -15,6 +15,7 @@ from finlit.kpireg import registry as R
 from finlit.kpireg import service as S
 from test_auth import app, new_client  # noqa: F401
 from test_integration import ingested, make_settings, store  # noqa: F401
+from own_cpu import own_cpu
 
 FILED = date(2026, 10, 15)
 DECK = """Zeta Infotech Ltd  Investor presentation  Q2 FY27  (Consolidated)
@@ -94,10 +95,10 @@ def test_a_period_after_the_document_is_dropped():
 
 
 def test_a_hostile_long_line_is_read_in_linear_time():
-    started = time.monotonic()
-    D.read_it(["Attrition " + "1 " * 200_000, "Q2 FY27 " * 400 + "x", ("utilisation " + "a" * 5000 + " ") * 50], FILED)
-    D.head_columns("Q2 FY27 " * 180)
-    assert time.monotonic() - started < 2.0
+    with own_cpu() as took:             # this thread's own user CPU time, collector paused (tests/own_cpu.py): neither a busy runner nor other tests' garbage can fail it
+        D.read_it(["Attrition " + "1 " * 200_000, "Q2 FY27 " * 400 + "x", ("utilisation " + "a" * 5000 + " ") * 50], FILED)
+        D.head_columns("Q2 FY27 " * 180)
+    assert took() < 2.0
 
 
 # ---------------------------------------------------------------------------------------------------- the job and the table (Postgres)

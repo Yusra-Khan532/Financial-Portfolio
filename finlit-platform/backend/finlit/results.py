@@ -23,19 +23,22 @@ import time
 import zlib
 from calendar import monthrange
 from dataclasses import dataclass, field
+import os
+from collections import OrderedDict
 from datetime import date, datetime, timedelta, timezone
 from statistics import median
 from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
 import asyncpg
-from . import jsonx
+from . import jsonx, provider_end
 from fastapi import APIRouter, Depends, Query, Request, Response
 
 from .auth.entitlements import has
 from .auth.routes import NO_STORE, fail
 from .auth.service import current
 from .calendars import SOURCE_RESULTS, parse_date
+from .errortrack import SCOPE_NOTE
 from .normalize.duplicates import guard_quarterly_pl
 from .screener.compute import quarter_block
 from .screener.data import get_table
@@ -311,7 +314,9 @@ def build_row(sym: str, decl: Decl, base: dict, m: Dict[str, Optional[float]], e
         "netProfit": _r(np_), "profitYoY": _r(py, 1), "profitQoQ": _r(m.get("q_profit_qoq"), 1), "npm": _r(npm, 1), "npmChange": _r(npm_change, 1),
         "eps": _r(m.get("q_eps")), "gap": _r(gap, 1), "flagged": bool(gap is not None and gap >= GAP_FLAG), "loss": bool(np_ is not None and np_ < 0),
         "source": "light" if has_numbers and (light or {}).get("used") else ("full" if has_numbers else None), "basis": (light or {}).get("basis") if has_numbers and (light or {}).get("used") else None,
-        "awaitingWhy": ("provider" if (light or {}).get("asked") else "ours") if status == "awaiting" else None,
+        # task #923: after FinEdge's feed ended (26 Dec 2026) the provider will not publish these figures: "ended", never "provider"
+        "awaitingWhy": (("ended" if provider_end.ended(today) else "provider") if (light or {}).get("asked") or provider_end.ended(today) else "ours")
+                       if status == "awaiting" else None,
         "awaitingStage": ("recent" if decl.date >= today else "late") if status == "awaiting" else None,
         "lastCheckedAt": (light or {}).get("checkedAt") if status == "awaiting" else None,
         "providerLatest": (light or {}).get("providerLatest") if status == "awaiting" else None,
@@ -564,8 +569,38 @@ async def _build(store, e: date, decls: Dict[str, Decl], today: date) -> Entry:
 
 # ------------------------------------------------------------------ cache (stale-while-revalidate, like the screener table)
 _decl: Optional[Tuple[float, Dict[str, Dict[str, Decl]]]] = None
-_entries: Dict[str, Entry] = {}
+_entries: "OrderedDict[str, Entry]" = OrderedDict()   # the least recently used quarter first (see _keep)
 _tasks: Dict[str, asyncio.Task] = {}
+
+
+def quarters_kept() -> int:
+    """RESULTS_QUARTERS_KEPT (default 6, never below the 2 pinned quarters)."""
+    try:
+        return max(2, int(os.environ.get("RESULTS_QUARTERS_KEPT", "6")))
+    except ValueError:
+        return 6
+
+
+QUARTERS_KEPT = quarters_kept()
+
+
+def _keep(qkey: str, entry: Optional[Entry] = None) -> None:
+    """22 Dec 2026 (memory headroom): one Entry per quarter a visitor opens holds the whole market's rows for it, and they used to stay for the life
+    of the website process (only a reset cleared them). Now `qkey` becomes the most recently used and, past QUARTERS_KEPT, the least recently used
+    quarter goes, except the two latest quarters kept (what the pages ask most). One let go is built again when asked (get_entry).
+    Tested: tests/test_results_quarters_lru.py."""
+    if entry is not None:
+        _entries[qkey] = entry
+    if qkey in _entries:
+        _entries.move_to_end(qkey)
+    if len(_entries) <= QUARTERS_KEPT:
+        return
+    pinned = set(sorted(_entries, key=lambda k: parse_quarter(k) or date.min, reverse=True)[:2])
+    for k in list(_entries):
+        if len(_entries) <= QUARTERS_KEPT:
+            break
+        if k not in pinned:
+            del _entries[k]
 _dlock, _elock = asyncio.Lock(), asyncio.Lock()   # two locks: building a quarter reads the declarations, which may need their own lock
 
 
@@ -621,14 +656,16 @@ async def get_entry(store, qkey: str, force: bool = False) -> Entry:
     assert e is not None
     cur = _entries.get(qkey)
     if cur and not force:
+        _keep(qkey)
         if time.time() - cur.loaded >= _ttl(cur) and qkey not in _tasks:
             _tasks[qkey] = asyncio.create_task(_refresh_entry(store, qkey))
         return cur
     async with _elock:
         cur = _entries.get(qkey)
         if cur is None or force:
-            _entries[qkey] = await _built(store, qkey, force)
-    return _entries[qkey]
+            cur = await _built(store, qkey, force)
+        _keep(qkey, cur)
+    return cur
 
 
 async def _refresh_entry(store, qkey: str) -> None:
@@ -636,8 +673,9 @@ async def _refresh_entry(store, qkey: str) -> None:
         cur = _entries.get(qkey)
         if cur is not None and cur.sig is not None and cur.sig == await _probe(store, today_ist()):
             cur.loaded = time.time()   # nothing it is built from has changed: as current as a rebuild would be
-        else:
+        elif cur is not None:              # a quarter let go meanwhile is not brought back by its refresh (the next request builds it)
             _entries[qkey] = await _built(store, qkey)
+            _keep(qkey)
     except Exception:
         log.exception("results for %s not refreshed", qkey)
     finally:
@@ -1262,6 +1300,41 @@ async def results_calendar_post(request: Request) -> Response:
     return await _calendar(request, frm, to, scope, ",".join(syms))
 
 
+def _quarters_job(store, keys: List[str]) -> "asyncio.Future[Dict[str, Entry]]":
+    """The one build of these quarters that every request for them waits on; it goes on when a request stops waiting, and is let go when it ends."""
+    k = tuple(keys)
+    job = _cal_jobs.get(k)
+    if job is None or job.done():
+        job = _cal_jobs[k] = asyncio.ensure_future(_entries_of(store, keys))
+
+        def ended(j: "asyncio.Future[Dict[str, Entry]]") -> None:
+            if _cal_jobs.get(k) is j:
+                del _cal_jobs[k]
+            if not j.cancelled() and j.exception() is not None:
+                log.warning("results calendar: quarters %s not built: %s", ", ".join(k), type(j.exception()).__name__)
+        job.add_done_callback(ended)
+    return job
+
+
+def _calendar_keys(decls: Dict[str, Dict[str, "Decl"]], lo: date, hi: date) -> List[str]:
+    wanted = set(day_quarters(decls, lo, hi).values())   # task #631 RS1: was majority_quarter once per announcement (8 s for three months)
+    return sorted(k for k in wanted if k and parse_quarter(k) is not None)
+
+
+WARM_CALENDAR_S = 45.0   # inside the 60 s after which a new process reports ready whatever its warm-up does (ready.READY_MAX_S)
+
+
+async def warm_calendar(store, ranges: List[Tuple[date, date]], wait_s: Optional[float] = None) -> bool:
+    """The start-up warm-up's own way in (api.py): builds the quarters behind these ranges and waits for them, longer than a visitor is kept waiting.
+    True when they are ready; False when they take longer (the build goes on in the background)."""
+    decls = await get_declarations(store)
+    jobs = [_quarters_job(store, keys) for keys in (_calendar_keys(decls, lo, hi) for lo, hi in ranges) if keys]
+    if not jobs:
+        return True
+    done, pending = await asyncio.wait(jobs, timeout=WARM_CALENDAR_S if wait_s is None else wait_s)
+    return not pending and all(not j.cancelled() and j.exception() is None for j in done)
+
+
 async def _calendar(request: Request, from_: str, to: str, scope: str, symbols: str) -> Response:
     ctx = await current(request)
     today = today_ist()
@@ -1276,22 +1349,16 @@ async def _calendar(request: Request, from_: str, to: str, scope: str, symbols: 
         if len(own) > 500 or not all(re.fullmatch(r"[A-Z0-9&_.-]{1,20}", s) for s in own):
             raise fail(400, "bad_request", "symbols is a comma-separated list of up to 500 NSE symbols or BSE codes.")
         syms = own if syms is None else syms & own
-    wanted = set(day_quarters(decls, lo, hi).values())   # task #631 RS1: was majority_quarter once per announcement (8 s for three months)
-    keys = sorted(k for k in wanted if k and parse_quarter(k) is not None)
+    keys = _calendar_keys(decls, lo, hi)
     # Task #616 rework (11 Dec 2026): after a restart the first request builds each quarter (6 to 21 s measured, more while the server is busy) and the
     # dashboard waited 40 s+ on "Loading…". The build now goes on in the background and this answer stops after CAL_WAIT_S with a reason and a
     # Retry-After; the next request finds the quarter ready.
-    job = _cal_jobs.get(tuple(keys))
-    if job is None or job.done() and (job.cancelled() or job.exception() is not None):
-        job = _cal_jobs[tuple(keys)] = asyncio.ensure_future(_entries_of(store, keys))
     try:
-        entries = await asyncio.wait_for(asyncio.shield(job), CAL_WAIT_S)
+        entries = await asyncio.wait_for(asyncio.shield(_quarters_job(store, keys)), CAL_WAIT_S)
     except asyncio.TimeoutError:
+        request.scope[SCOPE_NOTE] = "CalendarBeingPrepared"   # "errors today" names the cause: before, 22 of these read only "HTTP 503"
         return Response(content=jsonx.dumps({"status": "busy", "detail": "The results calendar is being prepared after an update. Try again in a minute."}),
                         status_code=503, media_type="application/json", headers={"Retry-After": "30", "Cache-Control": "no-store"})
-    finally:
-        if job.done():
-            _cal_jobs.pop(tuple(keys), None)
     body = {"today": today.isoformat(), "from": lo.isoformat(), "to": hi.isoformat(), "days": calendar_days(decls, entries, lo, hi, today, syms),
             "meaning": "Board-meeting dates for quarterly results as announced to the exchanges; a passed date counts as declared."}
     if syms is None:   # task #728: every company, no member list (scope=all, no symbols): the same answer for every visitor, kept a minute by the browser
