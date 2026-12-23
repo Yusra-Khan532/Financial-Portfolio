@@ -1987,6 +1987,46 @@ _NOT_HELD_LINE = re.compile(r"^- (?:[^:]{0,40}: )?(?:FinLit could not read\b|Fin
                             r"Your Equity portfolio and watchlists on FinLit are part of\b|Your (?:Equity portfolio|watchlists) on FinLit holds? no\b)")
 
 
+def without_block(lines: Sequence[str], block: Sequence[str]) -> List[str]:
+    """`lines` with the Learn block `block` (its "From FinLit Learn:" heading and its lines, as facts_of wrote it) taken out, and the blank line
+    left before it. Pure: tested."""
+    n = len(block)
+    if not n:
+        return list(lines)
+    for i in range(len(lines) - n + 1):
+        if list(lines[i:i + n]) == list(block):
+            head = lines[:i]
+            if head and not str(head[-1]).strip():
+                head = head[:-1]
+            return list(head) + list(lines[i + n:])
+    return list(lines)
+
+
+def off_topic_search(lines: List[str], used: List[Tuple[str, Dict[str, Any]]], reads: Sequence[Tuple[str, Dict[str, Any], Any]],
+                     question: str, named: str = "") -> Tuple[List[str], List[Tuple[str, Dict[str, Any]]]]:
+    """B7's dry run 3 (23 Dec 2026, the coordinator's train-23 ask): the open search's Learn block, scored on its own by the on-topic test when
+    other reads sit beside it (a risk, KPI or company read). An answer of Learn lines alone goes through the whole-answer guard in no_model, as
+    before; the sections of the industry the question names are built for it and are never scored. Off the question (below ON_TOPIC on every
+    line, N-fx's "Leaving a few of the 1,231 trading days out ..." at 0.00), the block is left out and so is its read, so an answer left with only
+    "could not read" lines becomes the honest reply. Pure apart from the guard's switch: tested."""
+    if not question or any(n == "search_documents" and (a or {}).get("industry_doc") for n, a in used):
+        return lines, used
+    opened = [(n, a) for n, a in used if n == "search_documents"]
+    if not opened or len(opened) == len(used):
+        return lines, used
+    for name, args, text in reads:
+        if name != "search_documents" or not any(a is args or a == args for _, a in opened):
+            continue
+        block, _ = facts_of([(name, args, text)], question)
+        if not block or not any(x.startswith("- ") for x in block):
+            continue
+        score = topic_score(question, "\n".join(block), named)
+        if score is not None and score < _on_topic_min():
+            lines = without_block(lines, block)
+            used = [(n, a) for n, a in used if not (n == name and (a is args or a == args))]
+    return lines, used
+
+
 class _OnlyNotHeld(Exception):
     """Raised inside no_model when every line says a read found nothing or could not be read: the honest reply, with those lines first."""
 
@@ -2029,6 +2069,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             lines, used = facts_of(more, question)
             quick = True
         lines = describe_only(lines)
+        lines, used = off_topic_search(lines, used, more if quick else reads, question, " ".join(who))
         facts = [x for x in lines if x.startswith("- ")]
         if facts and all(_NOT_HELD_LINE.match(x) for x in facts):
             raise _OnlyNotHeld(facts)
