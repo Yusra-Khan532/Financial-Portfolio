@@ -59,7 +59,7 @@ comparison show give list tell me table their its each all every as at ratio rat
 latest last past previous recent most current this quarter quarters q1 q2 q3 q4 fy25 fy26 fy27 how has have did changed change changes moved
 trend over time highest lowest top largest biggest best strongest weakest least worst leading two three four five six 2 3 4 5 6 banks bank
 companies company stocks firms players makers lenders sector industry india indian listed per cent percent % it they them these those 's
-rank ranked ranking order ordered sort sorted first""".split())
+rank ranked ranking order ordered sort sorted first share shares revenue revenues get gets got clients client customers do does""".split())
 MOST_COMPANIES = 6
 DEFAULT_GROUP = 5
 
@@ -145,10 +145,29 @@ RANKING = re.compile(r"\b(?:highest|lowest|best|worst|top|bottom|rank|ranks|rank
                      r"weakest|leaders?|laggards?|better|worse|higher|lower|more|less|ahead|behind|beats?|outperform\w*|which one|which of|peers?)\b")
 
 
+# "the top three IT companies", "the five largest", "the leading IT companies": the N largest of a group by market value (M6-11)
+TOP = re.compile(r"\b(?:the )?(?:top|largest|biggest|leading)(?: (two|three|four|five|six|[2-6]))?\b|\b(?:the )?(two|three|four|five|six|[2-6]) "
+                 r"(?:largest|biggest)\b")
+
+
+def top_of_group(question: str) -> Optional[int]:
+    """How many of a group's largest the question asks for ("top" alone: DEFAULT_GROUP), or None. Pure: tested."""
+    m = TOP.search(norm(question))
+    if not m:
+        return None
+    w = m.group(1) or m.group(2)
+    return NUMBER[w] if w else DEFAULT_GROUP
+
+
 def side_by_side_ok(question: str, named: int, group: bool) -> bool:
-    """M6-04 (A13 through the coordinator, 23 Dec 2026): a KPI the registry marks not comparable is put side by side only for two to six named
-    companies and never with a ranking word; an NSE group or a ranking is refused (kpicards.not_ranked_card says why). Pure: tested."""
-    return not group and 2 <= named <= MOST_COMPANIES and not RANKING.search(norm(question)) and order_asked(question)[0] == "named"
+    """M6-04 (A13 through the coordinator, 23 Dec 2026): a KPI the registry marks not comparable is put side by side for two to six named
+    companies, and (M6-11) for the top N of an NSE group by market value, never with a ranking word (kpicards.not_ranked_card says why); a
+    whole group with no size is refused. Pure: tested."""
+    q = norm(question)
+    if group:
+        # "top cement companies BY realisation" ranks by the KPI: refused; "the top three IT companies' Europe share" lists them by size
+        return top_of_group(question) is not None and not RANKING.search(TOP.sub(" ", q)) and not RANK.search(q) and not re.search(r"\bby\b", q)
+    return 2 <= named <= MOST_COMPANIES and not RANKING.search(q) and order_asked(question)[0] == "named"
 
 
 def table_card(block: Dict[str, Any], kpis: Sequence[str], n_quarters: int, order: Tuple[str, Optional[int]], label: str,
@@ -185,7 +204,8 @@ def table_card(block: Dict[str, Any], kpis: Sequence[str], n_quarters: int, orde
     names = " and ".join((defs.get(k) or {}).get("name") or k for k in kpis)
     span = qs[0] if len(qs) == 1 else f"{qs[0]} back to {qs[-1]}"
     if side:
-        lines = [f"{names} of {label}, each on its own basis, not ranked ({span}): each company's own figure as it prints it, copied from its "
+        lines = [f"{names} of {label}, each on its own basis, not ranked" + (f", {note}" if note else "") + f" ({span}): each company's own "
+                 f"figure as it prints it, copied from its "
                  f"filings (FinLit KPI registry):"]
     else:
         lines = [f"{names} of {label}" + (f", {note}" if note else "") + f" ({span}): each company's own figures, copied from its filings "
@@ -264,13 +284,16 @@ async def kpi_table_card(conn: Any, question: str, names: List[Tuple[str, str, b
         scope, syms, label = ind.levels[0], list(named), "these companies"
     rest = _without(question, named, names)
     kpis = KC.kpis_asked(rest, ind.kpi_ids, rest)
+    three = KC.kpis_asked(rest, ind.kpi_ids, rest, most=3)
+    if three and all(not k.comparable for k in ind.kpis if k.id in three):
+        kpis = three                            # M6-11: up to three KPIs side by side, each on its own basis
     side = any(not k.comparable for k in ind.kpis if k.id in kpis)
     if not kpis or (side and not side_by_side_ok(question, len(named), grp is not None)):
         return None
     if leftover(question, kpis, rest):
         return None                             # a word the table does not answer (a measure FinLit does not hold): the written answer
     block = await KS.industry_table(conn, ind, scope[0], scope[1], today, symbols=syms)
-    order = order_asked(question)
+    order = ("size", top_of_group(question)) if side and grp is not None else order_asked(question)
     caps: Dict[str, float] = {}
     if grp is not None:
         got = [r["symbol"] for r in block.get("companies") or []]
