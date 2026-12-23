@@ -100,6 +100,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     bs = sanity.guard_bs(bs, pl)[0]   # 22 Dec 2026, rule 4: a balance-sheet year in the wrong unit is withheld with its reason (normalize/sanity.py)
     pl = sanity.guard_latest_pl(pl, bs)[0]   # 23 Dec 2026, rule 4b: the latest year's profit and loss, when its balance sheet was withheld with it
     cf = statements.cash_flow(_rows(bundle.get("cf_annual")), "yearly")
+    pl = sanity.guard_far_years(pl, bs)[0]   # 23 Dec 2026, rule 5: years in a far unit (Glittek's FY19-FY21, about 100,000 times) in every table
+    cf = sanity.guard_far_years(cf, bs)[0]
     pl_q = statements.profit_and_loss(pl_q_rows, "quarterly")
 
     # ---------------------------------------------------------------- market

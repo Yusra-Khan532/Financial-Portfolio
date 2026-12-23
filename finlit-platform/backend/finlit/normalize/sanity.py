@@ -45,6 +45,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import math
 from collections import OrderedDict
 from datetime import date, datetime, timedelta, timezone
 from statistics import median
@@ -303,19 +304,149 @@ def bs_latest_slip(bs: Dict[str, Any]) -> Optional[Tuple[int, bool]]:
     return last, ways[0]
 
 
+# ------------------------------------------------------------------------------------------------ rule 5: a run of years in a FAR unit
+# 23 Dec 2026 (for #899; C2's measure of A3-odd's #2434 data notes, the coordinator's yes): Glittek Granites' (513528) FY19-FY21 are about
+# 100,000 times FY22-FY26 in every yearly table (share capital 1,329,085 "Cr" against 13.29, total assets 3,791,453 against 33.38, revenue
+# 2,101,057 against 9.17) while its share count stays 2.6 crore. Rules 1, 4 and 4b judge "about 100 times" only, and rule 4's "revenue grew with
+# it" lets such a year through when its profit and loss is in the same wrong unit. THE RULE, the same shape as 4b with share capital the witness:
+# the anchor is the latest year and every year whose share capital is within BS_AGREE times the latest's (at least two). A year outside it is
+# withheld when its share capital, its total assets and (both above zero) its equity are each FAR_BAND of the same power of ten 10^k, |k| from
+# FAR_MIN to FAR_MAX, against the nearest anchor years (up to NEIGHBOURS), all the same way, and its share count (diluted_shares_cr in the
+# profit and loss) is within NEIGHBOUR_SPREAD of theirs: a real capital reduction or issue moves the share count with the capital. A year far
+# BELOW is judged only with that share count (a tiny early shell may be real). The profit and loss year is withheld too when its revenue (a
+# lender: total income) and its expenses agree on the same factor; the cash-flow year follows the balance sheet. About 100 times (|k| = 2) stays
+# with rules 1, 4 and 4b, unchanged. Nothing is multiplied back.
+FAR_MIN, FAR_MAX = 3, 7
+FAR_BAND = (0.4, 2.5)                 # a factor of 10^k with room for a real swing of 2.5 times either way
+FAR_NAMES = {3: "one thousandth", 4: "one ten-thousandth", 5: "one hundred-thousandth", 6: "one millionth", 7: "one ten-millionth"}
+FAR_RULE = "unit_slip_far"
+
+
+def far_reason(k: int) -> str:
+    size = f"{10 ** k:,} times" if k > 0 else f"{FAR_NAMES[-k]} of"
+    return f"Figures about {size} the years beside them, share capital too; being checked"
+
+
+def _power(r: Optional[float]) -> Optional[int]:
+    """k when r is 10^k within FAR_BAND, |k| from FAR_MIN to FAR_MAX; None otherwise."""
+    if r is None or r <= 0:
+        return None
+    k = round(math.log10(r))
+    if not FAR_MIN <= abs(k) <= FAR_MAX:
+        return None
+    return k if FAR_BAND[0] <= r / 10 ** k <= FAR_BAND[1] else None
+
+
+def _nearest(vals: List[Optional[float]], anchor: List[int], i: int) -> List[float]:
+    near = sorted(anchor, key=lambda j: (abs(j - i), j))[:NEIGHBOURS]
+    return [vals[j] for j in near if vals[j] is not None and vals[j] > 0]
+
+
+def _rel(x: Optional[float], base: List[float]) -> Optional[float]:
+    if x is None or x <= 0 or not base:
+        return None
+    m = median(base)
+    return x / m if m > 0 else None
+
+
+def far_slip_years(bs: Dict[str, Any], pl: Optional[Dict[str, Any]] = None) -> List[Tuple[int, int]]:
+    """[(index, k)] of the yearly balance-sheet columns rule 5 withholds, oldest first: k is the power of ten (5 for about 100,000 times)."""
+    rows = (bs or {}).get("rows") or {}
+    periods = (bs or {}).get("periods") or []
+    n = len(periods)
+    cap, ta, eq = _col(rows, "equity_capital", n), _col(rows, "total_assets", n), _col(rows, "total_equity", n)
+    idx = [i for i in range(n) if cap[i] is not None and cap[i] > 0]
+    if len(idx) < 3:
+        return []
+    last = idx[-1]
+    anchor = [i for i in idx if max(cap[i], cap[last]) <= BS_AGREE * min(cap[i], cap[last])]
+    if len(anchor) < 2:
+        return []
+    by_period = dict(zip((pl or {}).get("periods") or [], _col((pl or {}).get("rows") or {}, "diluted_shares_cr", len((pl or {}).get("periods") or []))))
+    shares = [by_period.get(p) for p in periods]
+    out: List[Tuple[int, int]] = []
+    for i in idx:
+        if i in anchor:
+            continue
+        k = _power(_rel(cap[i], _nearest(cap, anchor, i)))
+        if k is None or _power(_rel(ta[i], _nearest(ta, anchor, i))) != k:
+            continue
+        if eq[i] is not None and eq[i] > 0 and _nearest(eq, anchor, i) and _power(_rel(eq[i], _nearest(eq, anchor, i))) != k:
+            continue
+        near_sh = _nearest(shares, anchor, i)
+        if shares[i] and near_sh:
+            r = _rel(shares[i], near_sh)
+            if r is None or max(r, 1 / r) > NEIGHBOUR_SPREAD:
+                continue     # the share count moved with the capital: a real reduction or issue
+        elif k < 0:
+            continue         # far below with no share count to witness it: never judged
+        out.append((i, k))
+    return out
+
+
+def guard_far_years(table: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
+    """Rule 5 on a yearly profit and loss or cash flow: the years whose balance sheet rule 5 withheld (entries with rule FAR_RULE) are withheld
+    too; a profit and loss year only when its revenue (or total income) and expenses agree on the same factor against the nearest years not
+    withheld. (table, the newly withheld entries); the same object when nothing is found."""
+    if not isinstance(table, dict) or not table.get("periods") or not isinstance(table.get("rows"), dict) or not isinstance(bs, dict):
+        return table, []
+    marks = [e for e in bs.get("withheld") or [] if isinstance(e, dict) and e.get("rule") == FAR_RULE and isinstance(e.get("far"), int)]
+    if not marks:
+        return table, []
+    ends = list(table.get("periodEnds") or [])
+    n = len(table.get("periods") or [])
+    done = {e.get("periodEnd") for e in table.get("withheld") or [] if isinstance(e, dict)}
+    far_ends = {m.get("periodEnd") for m in marks}
+    rows_in = table["rows"]
+    is_pl = "expenses" in rows_in or "revenue" in rows_in or "total_income" in rows_in
+    scale = "revenue" if any(_col(rows_in, "revenue", n)) else "total_income"
+    keep = [j for j in range(n) if (ends[j] if j < len(ends) else None) not in far_ends]
+    rows, added = None, []
+    for m in marks:
+        end = m.get("periodEnd")
+        if end not in ends or end in done:
+            continue
+        i = ends.index(end)
+        if is_pl:
+            ok = True
+            for key in (scale, "expenses"):
+                col = _col(rows_in, key, n)
+                if _power(_rel(abs(col[i]) if col[i] else None, [abs(v) for v in _nearest(col, keep, i)] or [])) != m["far"]:
+                    ok = False
+            if not ok:
+                continue
+        rows = rows or {k: (list(v) if isinstance(v, list) else v) for k, v in rows_in.items()}
+        for v in rows.values():
+            if isinstance(v, list) and i < len(v):
+                v[i] = None
+        added.append({**_entry(table, i, FAR_RULE, far_reason(m["far"]), "all"), "far": m["far"]})
+    if not added:
+        return table, []
+    log.warning("yearly %s: %s", "profit and loss" if is_pl else "cash flow", "; ".join(describe(added)))
+    return {**table, "rows": rows, "withheld": list(table.get("withheld") or []) + added}, added
+
+
 def guard_bs(bs: Any, pl: Any = None) -> Tuple[Any, List[Dict[str, Any]]]:
     """A yearly balance-sheet table with rules 4 and 4b applied: (table, the newly withheld entries); the same object when nothing is found."""
     if not isinstance(bs, dict) or not bs.get("periods") or not isinstance(bs.get("rows"), dict):
         return bs, []
-    found = bs_slip_columns(bs, pl if isinstance(pl, dict) else None)
+    plx = pl if isinstance(pl, dict) else None
+    far = far_slip_years(bs, plx)                                       # rule 5 first: a far unit also withholds the profit and loss and cash flow
+    far_idx = {i for i, _ in far}
+    found = [(i, t) for i, t in bs_slip_columns(bs, plx) if i not in far_idx]
     done = any(isinstance(e, dict) and e.get("latest") for e in bs.get("withheld") or [])   # judged once: never the year before it next
     latest = None if done else bs_latest_slip(bs)
-    if latest and any(i == latest[0] for i, _ in found):
+    if latest and (latest[0] in far_idx or any(i == latest[0] for i, _ in found)):
         latest = None
-    if not found and not latest:
+    if not found and not latest and not far:
         return bs, []
     rows = {k: (list(v) if isinstance(v, list) else v) for k, v in bs["rows"].items()}
     added: List[Dict[str, Any]] = []
+    for i, k in far:
+        for v in rows.values():
+            if isinstance(v, list) and i < len(v):
+                v[i] = None
+        added.append({**_entry(bs, i, FAR_RULE, far_reason(k), "all"), "far": k})
     for i, times in found:
         for v in rows.values():
             if isinstance(v, list) and i < len(v):
@@ -462,6 +593,12 @@ def guard_financials(section: Any, today: date) -> Tuple[Any, bool]:
             if not changed:
                 out, changed = {**out}, True
             out["yearly"] = {**out["yearly"], "pl": pl}
+        for name in ("pl", "cf"):                                   # rule 5: the same far-unit years of the profit and loss and cash flow
+            t, far_more = guard_far_years(out["yearly"].get(name), bs)
+            if far_more:
+                if not changed:
+                    out, changed = {**out}, True
+                out["yearly"] = {**out["yearly"], name: t}
     return out, changed
 
 
@@ -477,6 +614,10 @@ def withheld_of(section: Any, key: str = "withheld") -> List[Dict[str, Any]]:
     for e in (bs or {}).get(key) or [] if isinstance(bs, dict) else []:   # rule 4
         if isinstance(e, dict):
             out.append({"table": "yearly balance sheet", **e})
+    cf = ((section or {}).get("yearly") or {}).get("cf") if isinstance(section, dict) and isinstance(section.get("yearly"), dict) else None
+    for e in (cf or {}).get(key) or [] if isinstance(cf, dict) else []:   # rule 5
+        if isinstance(e, dict):
+            out.append({"table": "yearly cash flow", **e})
     return out
 
 
