@@ -12,6 +12,7 @@ from datetime import timedelta
 
 import pytest
 
+from finlit import finedge_end
 from finlit.jobs.due import JobState
 from finlit.jobs.registry import Sla
 from test_deploy_gate_no_promise_yield import _late, capture_job, work_waiting
@@ -57,7 +58,9 @@ async def test_by_day_a_late_world_job_gets_the_memory_first():
 
 @pytest.mark.asyncio
 async def test_after_finedge_ends_a_late_world_job_gets_the_memory_first_at_night_too():
-    sup, _ = await _waiting_late_job_and_capture(ist(2026, 12, 28, 1, 0))
+    after = finedge_end.LAST_DAY + timedelta(days=1)                    # 01:00 IST the night after FinEdge's access ends (finedge_end, #2384)
+    assert ist(after.year, after.month, after.day, 1, 0) > finedge_end.ENDS_AT
+    sup, _ = await _waiting_late_job_and_capture(ist(after.year, after.month, after.day, 1, 0))
     assert "finedge-capture" not in sup.runner.started
     assert (await sup.state.load_all())["finedge-capture"].state_reason.startswith("waiting: world-markets is late and needs the memory first")
 
