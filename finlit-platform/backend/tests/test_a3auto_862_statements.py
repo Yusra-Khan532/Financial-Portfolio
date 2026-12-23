@@ -219,3 +219,18 @@ def test_working_capital_days_are_withheld_under_one_crore_of_revenue_or_above_t
     assert all("more than ten years" in w["reason"] for w in nk["withheld"] if w["row"] == "receivable_days")
     assert all(d is not None for d in nk["worked_out"]["inventory_days"])                   # its inventory days are ordinary: kept
     assert DRF.statements_of(CASES["ULTRACEMCO"], lender=False)["worked_out"]["receivable_days"][-1] == 25
+
+
+def test_the_statement_note_types_no_figure_of_its_own():
+    """Found by the audit on the hand-written report 237 (23 Dec 2026): the note under the working-capital table said "times 365", a number
+    in no fact file, so every report with statements failed the audit ('365' not in the fact file). Main's wording since A12b's split, "as days of the year's
+    revenue", types no figure either; this test keeps it so."""
+    import re
+    from finlit.learn.autowrite import sections
+    st = DRF.statements_of(_ultra(), lender=False)
+    f = {"results_top": [{"symbol": "ULTRACEMCO", "name": "UltraTech Cement Ltd", "statements": st}]}
+    blocks, _ev = sections._statement_blocks(f, lender=False)
+    notes = [b.html for b in blocks if b.html.startswith("<p>")]
+    text = re.sub(r"<[^>]+>", " ", " ".join(notes))
+    assert notes and "days of the year's revenue" in text
+    assert not re.search(r"\d", text)
