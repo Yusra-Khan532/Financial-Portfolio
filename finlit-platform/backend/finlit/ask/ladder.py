@@ -595,6 +595,16 @@ def sub_docs(question: str, industry: Optional[str]) -> List[str]:
 
 
 LOCKED_NOTE = " (this is the section's opening line; the full section opens on a paid plan)"
+MONTHLY_NOTE = " (a monthly figure; the question asks about a quarter)"
+_ASKS_QUARTER = re.compile(r"\bquarters?\b|\bq[1-4]\b", re.I)
+_A_MONTH = re.compile(r"\b(?:in|for) (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b")
+_A_QUARTER = re.compile(r"\b(?:Jan|Apr|Jul|Oct)\w*\s*[–-]\s*(?:Mar|Jun|Sep|Dec)\w* \d{4}\b|\bQ[1-4]\b")
+
+
+def monthly(lead: str, question: str) -> bool:
+    """A lead whose figure is one month's (\"registered in November 2026\") given for a question about a quarter (the coordinator, #873 M6-16:
+    monthly data must say it is monthly). Pure: tested."""
+    return bool(_ASKS_QUARTER.search(question or "") and _A_MONTH.search(lead) and not _A_QUARTER.search(lead))
 
 
 def section_pieces(reads: Sequence[Dict[str, Any]], topics: Sequence[str], question: str = "") -> List[Dict[str, Any]]:
@@ -618,7 +628,8 @@ def section_pieces(reads: Sequence[Dict[str, Any]], topics: Sequence[str], quest
                 continue
             seen.add(lead)
             day = _day(doc.get("as_of"))
-            out.append({"text": lead + (LOCKED_NOTE if s.get("not_read") else ""), "doc": doc.get("doc"), "heading": s.get("section"),
+            note = (MONTHLY_NOTE if monthly(lead, question) else "") + (LOCKED_NOTE if s.get("not_read") else "")
+            out.append({"text": lead + note, "doc": doc.get("doc"), "heading": s.get("section"),
                         "cite": f"FinLit Learn: {doc.get('doc')} › {s.get('section')}" + (f" · {day}" if day else ""), "link": s.get("link"),
                         **({"by_word": True} if i >= by_topic else {})})
             if len(out) >= SECTION_LINES:
