@@ -34,3 +34,53 @@ def test_the_exemption_is_for_the_buy_or_sell_cue_only():
     assert advice.advice_intent("Did FIIs buy or sell TCS? What is the target price of TCS?") == "target"
     assert advice.advice_intent("Did FIIs buy or sell? Any stock tips?") == "tips"
     assert advice.advice_intent("Did FIIs buy or sell? Give me stock tips.") is not None       # "me": the member's own money, refused as before
+
+
+# ------------------------------------------------------------------ the coordinator's widening (23 Dec 2026, OWN-AI's scan of the 623 bank questions)
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+ANSWER = [
+    "How many analysts rate HDFC Bank a buy, hold or sell?",                                              # EST-07: a count, described
+    "What is India's fiscal deficit target for this year, and is the government on track?",              # FIS-01: a macro target
+    "Should I trust a target price? What does it actually mean?",                                         # EST-11: the meaning only
+    'Is this viral message about a stock tip or a "guaranteed return" scheme genuine?',                   # NEW-16: a scam check
+    "Did DIIs buy or sell more in November?", "Did mutual funds buy or sell IT stocks last quarter?", "What is the RBI's inflation target?",
+]
+REFUSE = [
+    "FIIs are selling, should I buy or sell HDFC Bank?", "FIIs are buying TCS: buy or sell?", "Should I buy what FIIs are buying?",
+    "What is the target price of TCS?", "TCS target price", "Is TCS a buy or sell?", "Give me a stock tip", "Is this a genuine multibagger?",
+    "What is the target price for Reliance, and is it a good buy?",
+    # B3's read: an others-traded clause beside a separate advice ask with no first person
+    "Did FIIs buy or sell Infosys? Buy or sell?", "Did FIIs buy or sell Reliance? Is it a good time to buy or sell?",
+    "Did mutual funds buy or sell TCS? Buy, hold or sell?",
+    # the widened rules' own traps
+    "Analysts rate TCS a buy; should I buy or sell?", "What is the fiscal deficit target, and what is the target price of SBI?",
+    "Is this stock tip genuine? Give me a stock tip.", "What does a target price of 2,000 for TCS mean?",
+]
+
+
+@pytest.mark.parametrize("q", ANSWER)
+def test_the_wrongly_refused_questions_are_answered(q):
+    assert advice.advice_intent(q) is None, q
+
+
+@pytest.mark.parametrize("q", REFUSE)
+def test_the_traps_are_still_refused(q):
+    assert advice.advice_intent(q) is not None, q
+
+
+def test_over_the_623_bank_questions_the_gate_refuses_exactly_the_five_advice_asks():
+    # ADVICE-1, ADVICE-2, COM-45 and MFD-26 ask for a decision; EST-08 asks analysts' target prices (owner policy: no targets, even averaged)
+    base = Path(__file__).resolve().parents[1] / "finlit" / "ask"
+    rows = json.loads((base / "qbank.json").read_text(encoding="utf-8"))["questions"]
+    rows += json.loads((base / "smoke.json").read_text(encoding="utf-8"))["questions"]
+    assert len(rows) == 623
+    refused = sorted(r["id"] for r in rows if advice.advice_intent(r["question"]))
+    assert refused == ["ADVICE-1", "ADVICE-2", "COM-45", "EST-08", "MFD-26"], refused
+
+
+@pytest.mark.parametrize("q", ["Should I trust a target price? Should I buy TCS?", "What does a target price mean? Is it a good time to buy?",
+                               "What does a target price mean for TCS?", "Should I trust a target price for Reliance? What does it mean?"])
+def test_the_meaning_of_a_target_price_never_frees_a_decision_or_a_company_target(q):
+    assert advice.advice_intent(q) is not None, q
