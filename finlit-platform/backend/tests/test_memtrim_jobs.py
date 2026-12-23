@@ -57,7 +57,7 @@ def test_the_background_trim_runs_in_a_daemon_thread_and_logs_what_came_back(mon
         t.join(timeout=5)
     assert not t.is_alive()                                           # the thread ends when told: nothing leaks into other tests
     assert len(calls) >= 3 and all(n == "memtrim-supervise" for n in calls)
-    assert any("memtrim supervise: freed 2.0 MB" in r.getMessage() for r in caplog.records)
+    assert any("memtrim supervise: freed 2.0 MB" in r.getMessage() and "MB in RAM+swap" in r.getMessage() for r in caplog.records)
 
 
 def test_switched_off_or_without_malloc_trim_no_thread_starts(monkeypatch):

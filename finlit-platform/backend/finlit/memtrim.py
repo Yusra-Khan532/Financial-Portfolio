@@ -114,7 +114,9 @@ def start_background(label: str, every: Optional[float] = None, log: Optional[lo
             out = trim()
             n += 1
             if out is not None and ((out.get("freedMb") or 0) >= 1 or n % 12 == 0):
-                log.info("memtrim %s: freed %s MB in %s ms (total %s MB over %s trims)", label, out.get("freedMb"), out.get("ms"), TOTAL["mb"], TOTAL["n"])
+                held = held_mb()
+                log.info("memtrim %s: freed %s MB in %s ms (total %s MB over %s trims); holds %s MB in RAM+swap", label, out.get("freedMb"), out.get("ms"),
+                         TOTAL["mb"], TOTAL["n"], round(held, 1) if held is not None else None)
 
     t = threading.Thread(target=loop, name=f"memtrim-{label}", daemon=True)
     t.stop = stop   # type: ignore[attr-defined]
