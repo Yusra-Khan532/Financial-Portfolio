@@ -73,10 +73,11 @@ async def _clone_test_database():
 
 
 @pytest.fixture
-async def store():
+async def store(request):
+    from_ingested = _wants_ingested_template(request)
     if _template_mode():
         try:
-            await _clone_test_database()
+            await (_clone_ingested_template() if from_ingested else _clone_test_database())
         except (OSError, asyncpg.exceptions.PostgresError) as exc:     # the server answered but the copy failed: fail, never skip
             pytest.fail(f"the test database could not be copied from its template ({type(exc).__name__}: {exc}); "
                         "set TEST_DB_TEMPLATE=0 to use the old drop-and-migrate way")
@@ -106,6 +107,16 @@ async def store():
             await asyncio.sleep(0.5 * (attempt + 1))
     await s.redis.flushdb()
     await s.migrate()
+    if from_ingested:
+        await _restore_redis(_INGEST_TEMPLATE["redis"])   # the keys the template's ingest left, each with its time to live
+        s.from_ingested_template = True                   # the `ingested` fixture below then has nothing left to do
+    else:
+        await _test_rows(s)
+    yield s
+    await s.close()
+
+
+async def _test_rows(s):
     async with s.pool.acquire() as conn:   # tables the drop list above does not cover but tests here write to
         await conn.execute("DELETE FROM index_members")
         await conn.execute("DELETE FROM feedback")        # test_feedback counts every row: a second run on the same database saw the first run's too
@@ -114,16 +125,127 @@ async def store():
         # back). The default itself is tested in test_privacy_ai_713; tests of local mode switch it off themselves (test_ai_modes_794).
         await conn.execute("INSERT INTO feature_flags (name, enabled, updated_by) VALUES ('ai_outside', true, 'tests') "
                            "ON CONFLICT (name) DO UPDATE SET enabled = true, updated_by = 'tests', updated_at = now()")
-    yield s
-    await s.close()
 
+
+# The ingested template (CI speed, 23 Dec 2026): 1,264 tests use `ingested`, and each loaded the FinEdge universe (5,000+ companies) and RELIANCE
+# again, about 0.9 s a test (copy 0.4 s, connect 0.25 s, universe 0.25 s, RELIANCE 0.65 s, measured locally). Now a second template holds the base
+# template's copy AFTER exactly the steps `store` and `ingested` take (the rows of _test_rows, then refresh_universe and ingest_one("RELIANCE")),
+# and a test that asks for `ingested` gets a copy of it, with Redis holding every key that ingest left (DUMP and RESTORE, each with its time to live).
+# The template is made again when it is more than INGEST_TEMPLATE_MAX_AGE_S old, so the ingest's own times are never more than five minutes old.
+# A test that needs an ingest made at its own start carries @pytest.mark.fresh_ingest and gets one, as before.
+# TEST_INGEST_TEMPLATE=0 keeps the old way everywhere. Verify mode: CI's backend shard 0 sets LEARN_MEMO_VERIFY=all (tests/learn_memo.py) and,
+# with it, runs every test the old way too, so each run proves both: shards 1 to 3 with the template, shard 0 without it.
+# Guards: tests/test_ingested_template.py (the same RELIANCE report, the same Redis keys and types, the age limit, the switches).
+INGEST_TEMPLATE_MAX_AGE_S = 300
+_INGEST_TEMPLATE = {"built": None, "redis": []}
+
+
+def _ingest_template_mode() -> bool:
+    return (_template_mode() and os.getenv("TEST_INGEST_TEMPLATE", "1") != "0"
+            and os.getenv("LEARN_MEMO_VERIFY") != "all")
+
+
+def _wants_ingested_template(request) -> bool:
+    return (_ingest_template_mode() and "ingested" in request.fixturenames
+            and request.node.get_closest_marker("fresh_ingest") is None)
+
+
+def _raw_redis():
+    import redis.asyncio as aioredis
+    return aioredis.from_url(TEST_REDIS, decode_responses=False)
+
+
+async def _dump_redis():
+    r = _raw_redis()
+    try:
+        out = []
+        async for key in r.scan_iter(count=1000):
+            data, ttl, kind = await r.dump(key), await r.pttl(key), await r.type(key)
+            if data is not None:
+                out.append((key, max(int(ttl), 0), data, kind))
+        return sorted(out)
+    finally:
+        await r.aclose()
+
+
+async def _restore_redis(keys):
+    if not keys:
+        return
+    r = _raw_redis()
+    try:
+        for key, ttl, data, _kind in keys:
+            await r.restore(key, ttl, data, replace=True)
+    finally:
+        await r.aclose()
+
+
+async def _ingest(s):
+    async with FinEdgeClient(make_settings()) as client:
+        assert await worker.refresh_universe(client, s) > 5000
+        result = await worker.ingest_one(client, s, "RELIANCE")
+    assert result["status"] in ("ok", "warnings"), result  # fixtures age, so freshness may warn
+
+
+def _db_names():
+    from urllib.parse import urlsplit
+    db = urlsplit(TEST_DB).path.lstrip("/")
+    return db, f"{db}_tmpl", f"{db}_tmpl_ing", f"{db}_ingwork"
+
+
+def _db_url(name):
+    from urllib.parse import urlsplit, urlunsplit
+    return urlunsplit(urlsplit(TEST_DB)._replace(path="/" + name))
+
+
+async def _clone_ingested_template():
+    db, _, ing, _ = _db_names()
+    built = _INGEST_TEMPLATE["built"]
+    if built is None or time.monotonic() - built > INGEST_TEMPLATE_MAX_AGE_S:
+        await _build_ingested_template()
+    admin = await asyncpg.connect(_db_url("postgres"))
+    try:
+        await admin.execute(f'DROP DATABASE IF EXISTS "{db}" WITH (FORCE)')
+        await admin.execute(f'CREATE DATABASE "{db}" TEMPLATE "{ing}"')
+    finally:
+        await admin.close()
+
+
+async def _build_ingested_template():
+    """The base template's copy after _test_rows and _ingest, kept as the template `{db}_tmpl_ing`, and the Redis keys that ingest left."""
+    _, base, ing, work = _db_names()
+    await _clone_test_database()                         # makes the base template when this process has none yet
+    admin = await asyncpg.connect(_db_url("postgres"))
+    try:
+        await admin.execute(f'DROP DATABASE IF EXISTS "{work}" WITH (FORCE)')
+        await admin.execute(f'CREATE DATABASE "{work}" TEMPLATE "{base}"')
+    finally:
+        await admin.close()
+    s = await Store.connect(make_settings(database_url=_db_url(work)))
+    try:
+        await s.redis.flushdb()
+        await s.migrate()
+        await _test_rows(s)
+        await _ingest(s)
+        keys = await _dump_redis()
+    finally:
+        await s.close()
+    admin = await asyncpg.connect(_db_url("postgres"))
+    try:
+        if await admin.fetchval("SELECT 1 FROM pg_database WHERE datname = $1", ing):
+            await admin.execute(f'ALTER DATABASE "{ing}" WITH IS_TEMPLATE false')
+        await admin.execute(f'DROP DATABASE IF EXISTS "{ing}" WITH (FORCE)')
+        await admin.execute(f'CREATE DATABASE "{ing}" TEMPLATE "{work}"')
+        await admin.execute(f'ALTER DATABASE "{ing}" WITH ALLOW_CONNECTIONS false IS_TEMPLATE true')
+        await admin.execute(f'DROP DATABASE IF EXISTS "{work}" WITH (FORCE)')
+    finally:
+        await admin.close()
+    _INGEST_TEMPLATE.update(built=time.monotonic(), redis=keys)
 
 @pytest.fixture
 async def ingested(store):
-    async with FinEdgeClient(make_settings()) as client:
-        assert await worker.refresh_universe(client, store) > 5000
-        result = await worker.ingest_one(client, store, "RELIANCE")
-    assert result["status"] in ("ok", "warnings"), result  # fixtures age, so freshness may warn
+    if getattr(store, "from_ingested_template", False):    # copied from the ingested template (see _clone_ingested_template)
+        return store
+    await _ingest(store)
     return store
 
 
