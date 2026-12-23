@@ -201,10 +201,13 @@ function OneInvestor({ byName }: { byName: boolean }) {
   // a portfolio without kind_of_page (a stored or demo answer from before task #289) is a filed name's own page
   const d: Exclude<OnePage, Moved> | undefined = q.data && !("status" in q.data && q.data.status === "moved") ? ("kind_of_page" in q.data ? q.data : { ...(q.data as unknown as SiPortfolio), kind_of_page: "name" as const }) : undefined;
   const brief = list.data?.investors.find((x) => x.key === key);
-  const name = d?.name ?? brief?.tracked?.name ?? brief?.name ?? key.replace(/-/g, " ");
+  // Task #915: a tracked investor's address is often no filed name's own ("radhakishan-damani"; the filings write another), so the name comes from the rows
+  // grouped under it, not from the address. A filed name's page (/name/<key>) says the name as filed, as the list that links to it does.
+  const mark = byName ? undefined : list.data?.investors.find((x) => x.tracked?.key === key)?.tracked ?? brief?.tracked;
+  const name = d?.name ?? mark?.name ?? brief?.name ?? key.replace(/-/g, " ");
   useDocTitle(kept.title ?? `${name}: portfolio`, `What ${name} holds, from companies' shareholding filings: stakes of 1% or more, their value today, FinLit's view of each stock and the year's moves. Information only, not advice.`);
   // Below Gold the server is not asked: a key that is neither a filed name in the list nor a tracked investor is unknown
-  const known = !!brief || !!list.data?.investors.some((x) => x.tracked?.key === key);
+  const known = !!brief || !!mark;
   const notFound = q.error?.status === 404 || (!gold && !!list.data && !known);
   const names = useMemo(() => Object.fromEntries((tracked.data?.investors ?? []).map((i) => [i.key, i.name])), [tracked.data]);
   const f = useFollows();
