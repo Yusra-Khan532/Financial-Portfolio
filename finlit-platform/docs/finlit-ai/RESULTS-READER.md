@@ -292,7 +292,13 @@ reader read none of them (Rajesh Power, 544291). `pl.half_columns` reads that sh
 `H1` (six months to 30 September), `H2` (six months to 31 March) and `FY`, with every tie of the quarterly reader. None is `Q`, so the store,
 the proof and the XBRL check, which take quarters only, are unchanged, and quarterly reading is untouched (it is tried first). Storing
 half-years (a statement of their own in filing_statement_rows, a migration) and the reader version bump that re-reads filings come with that
-step. The fixtures (`abc_sme_h1fy27`, `abc_sme_h2fy26`) are SYNTHETIC until a real kept SME filing confirms the layout.
+step. The fixtures `abc_sme_h1fy27` and `abc_sme_h2fy26` are SYNTHETIC. The real layout is confirmed on Rajesh Power's own published H1 FY27
+results (`rajeshpower_h1fy27_stand_LAYOUT_FIXTURE.json`, the standalone table only, fetched once with the coordinator's leave on 23 Dec 2026,
+robots.txt allowing it; the PDF is not kept). It is a scan with a text layer, as pypdf gives it, and needed three things, all on the
+half-year path only: a head whose months carry some days inline and take the others from the line below (`mixed_month_dates`), the
+column rules taken out, and a short list of misread words and serials mended (`_rules_out`, never a digit). Of its H1 column, income,
+expenses, profit before exceptional items and profit before tax tie, so revenue, every expense line and PBT are kept. Its garbled figures
+("224328" for 2,243.28) are dropped with their reason, never guessed. Its consolidated head is too garbled to read and is declined.
 
 ## The check against the exchange's XBRL: `backend/finlit/resultsread/xbrlcmp.py` (23 Dec 2026)
 

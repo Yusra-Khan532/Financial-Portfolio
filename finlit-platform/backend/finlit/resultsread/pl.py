@@ -451,6 +451,60 @@ def _half_back(d: date) -> Optional[date]:
     return None
 
 
+_MON_TOKEN = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:[^\S\n]*(\d{1,2})[^\S\n]*,[^\S\n]*((?:19|20)\d{2}))?",
+                        re.I)
+_DAY_YEAR = re.compile(r"(?<![\d.,])(\d{1,2})[^\S\n]*,[^\S\n]*((?:19|20)\d{2})(?!\d)")
+
+
+def mixed_month_dates(head: str) -> List[Tuple[int, date]]:
+    """Column dates on a line of months where some carry their day and year ("March 31,2026") and the others take theirs, in order, from the
+    next line ("September ... September" over "30,2026 30,2025"): a scanned SME head. Every month must get a day and year, else none. Pure."""
+    lines = head.split("\n")
+    pos = 0
+    for k, ln in enumerate(lines):
+        toks = list(_MON_TOKEN.finditer(ln))
+        if len(toks) >= 3 and k + 1 < len(lines):
+            spare = [(m.start(), m) for m in _DAY_YEAR.finditer(lines[k + 1])]
+            need = sum(1 for m in toks if not m.group(2))
+            if need and len(spare) == need:
+                out: List[Tuple[int, date]] = []
+                it = iter(spare)
+                for m in toks:
+                    mon = BR._MON[m.group(1).lower()[:3]]
+                    if m.group(2):
+                        day, yr, at = int(m.group(2)), int(m.group(3)), pos + m.start()
+                    else:
+                        off, d = next(it)
+                        day, yr, at = int(d.group(1)), int(d.group(2)), pos + len(ln) + 1 + off
+                    try:
+                        out.append((at, date(yr, mon, day)))
+                    except ValueError:
+                        return []
+                return out
+        pos += len(ln) + 1
+    return []
+
+
+def _rules_out(text: str) -> str:
+    """A scanned table's column rules taken out without touching a digit: a lone "|", "[" or "]" between words or figures, and one glued to the
+    end of a figure ("(3,636.74)|", "(1.55)]"). Pure."""
+    text = re.sub(r"(?<=[\d)])[|\]](?=\s|$)", "", text, flags=re.M)
+    text = re.sub(r"(?<!\S)[|\[\]](?!\S)", " ", text)
+    text = re.sub(r"(?<!\S)[|\[](?=[A-Za-z(])", "", text)                    # a rule glued to the start of a label ("[Expenses", "|Profit")
+    # a serial OCR'd to stray letters ("W", "v", "Vi", "VIl", "Xl", "il") before a label, at a line's start or after a row's figures
+    text = re.sub(r"(?m)(^|(?<=[\d)\-]) )[IVXLivxlW1]{1,4}\s+(?=[A-Z(])", r"\1", text)
+    for bad, good in _OCR_WORDS:
+        text = re.sub(rf"(?i)\b{bad}\b", good, text)
+    text = re.sub(r"\s+(tax\s?expenses?:)", r"\n\1", text, flags=re.I)        # a heading the scan put after a row's figures
+    return text
+
+
+# letters a scan misread in the words of a results table, whole words only, never a digit (each found in a real SME filing, Rajesh Power
+# 544291, Sep 2026; the figures they name are still kept only when the filing's totals tie them)
+_OCR_WORDS = (("ltems", "items"), ("\\(ioss\\)", "(loss)"), ("ioss", "loss"), ("deterred", "deferred"), ("eartier", "earlier"),
+              ("cansumed", "consumed"), ("peid", "paid"), ("taxexpense", "tax expense"), ("exceptionalitems", "exceptional items"))
+
+
 def half_columns(found: Sequence[date]) -> Optional[List[date]]:
     """An SME results filing's columns (half-yearly, SEBI LODR Reg 33 for the SME platform): the half year, the previous half year, the same
     half year a year ago, then the year's 31 March (with the March half, the year and the year before). None when the dates do not make that
@@ -483,12 +537,13 @@ def _head_and_columns(text: str) -> Optional[Tuple[int, List[date]]]:
                 positions = [p for p, _ in found[i:i + len(cols)]]
                 end = text.find("\n", positions[-1])
                 return (end + 1 if end >= 0 else len(text)), cols
-    for found in (BR.header_dates(head), split_dates(head[:first.start()] if first else head)):    # an SME filing: half years, then the year
+    h = head[:first.start()] if first else head
+    for found in (BR.header_dates(head), split_dates(h), mixed_month_dates(h)):    # an SME filing: half years, then the year
         for i in range(len(found) - 2):
             cols = half_columns([d for _, d in found[i:]])
             if cols:
                 positions = [p for p, _ in found[i:i + len(cols)]]
-                end = text.find("\n", positions[-1])
+                end = text.find("\n", max(positions))       # a mixed head takes some days from the line below the months
                 if not _HALF_WORDS.search(text[:end if end >= 0 else len(text)]):    # the head itself says half year
                     return None
                 return (end + 1 if end >= 0 else len(text)), cols
@@ -725,7 +780,10 @@ def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_
     head = text[:start]
     unit = unit_of(text[:start + 600]) or unit_of(text) or default_unit
     ncols = len(cols)
-    rows = rows_of(text[start:], ncols)
+    body = text[start:]
+    if cols and len(cols) >= 3 and cols[1] == _half_back(cols[0]):
+        body = _rules_out(body)                  # a scanned SME page prints the column rules; the quarterly reading is left exactly as it was
+    rows = rows_of(body, ncols)
     got: Dict[str, List[Tuple[Optional[float], int]]] = {}
     extra_lines: List[Tuple[str, List[Tuple[Optional[float], int]]]] = []
     labels: Dict[str, str] = {}

@@ -59,3 +59,44 @@ def test_dates_six_months_apart_without_half_year_words_are_not_read_as_a_half_y
 def test_a_quarterly_filing_is_read_as_before():
     (tab,) = pl.read([(FIX / "xyz_q2fy27_standalone_SYNTHETIC.txt").read_text(encoding="utf-8")])
     assert [c["kind"] for c in tab["columns"]] == ["Q", "Q", "Q", "H1", "H1", "FY"]
+
+
+# ------------------------------------------------------------------------------------------------ the real layout (Rajesh Power, 544291)
+import json  # noqa: E402
+
+RP = json.loads((FIX / "rajeshpower_h1fy27_stand_LAYOUT_FIXTURE.json").read_text(encoding="utf-8"))
+
+
+def test_the_real_sme_scan_is_read_its_garbled_figures_dropped_never_guessed():
+    """Rajesh Power's own published H1 FY27 results (a scan with a text layer, as pypdf gives it): the mixed head ("September [ March 31,2026
+    ..." over "30,2026 30,2025"), the column rules and the misread serials and words are read; every figure kept ties the filing's totals."""
+    (tab,) = pl.read(RP["pages"])
+    assert tab["basis"] == "standalone" and tab["unit"] == "lakh"
+    assert [(c["periodEnd"], c["kind"]) for c in tab["columns"]] == [("2026-09-30", "H1"), ("2026-03-31", "H2"), ("2025-09-30", "H1"),
+                                                                     ("2026-03-31", "FY")]
+    h1 = tab["columns"][0]
+    assert {k for k, ok in h1["ties"].items() if ok} >= {"income", "expenses", "before_exc", "pbt"}
+    assert h1["row"]["revenueFromOperations"] == pytest.approx(92926.09 * LAKH)
+    assert h1["row"]["income"] == pytest.approx(93201.20 * LAKH)
+    assert h1["row"]["expenses"] == pytest.approx(82646.89 * LAKH)
+    assert h1["row"]["profitBeforeTax"] == pytest.approx(10554.31 * LAKH)
+    assert h1["row"]["costOfMaterialsConsumed"] == pytest.approx(74864.61 * LAKH)
+    # the scan's garbled figures (2,243.28 read "224328", 225.53 read "22553") are dropped with their reason
+    dropped = {(d["column"], d["kind"], d["field"]): d["reason"] for d in tab["dropped"]}
+    assert dropped[("2026-03-31", "H2", "employeeBenefitExpense")].startswith("does not tie")
+    assert dropped[("2025-09-30", "H1", "otherIncome")].startswith("does not tie")
+    assert all(v is None or abs(v) < 2e5 * LAKH for c in tab["columns"] for v in c["row"].values() if not isinstance(v, str))
+
+
+def test_a_mixed_month_head_takes_the_missing_days_in_order_from_the_line_below():
+    head = "Particulars Half Year ended Year ended\nSeptember [ March 31,2026 September | March 31,2026\n30,2026 30,2025\n"
+    assert [d.isoformat() for _, d in sorted(pl.mixed_month_dates(head), key=lambda x: x[0])][:2] == ["2026-03-31", "2026-03-31"]
+    assert [d.isoformat() for _, d in pl.mixed_month_dates(head)] == ["2026-09-30", "2026-03-31", "2025-09-30", "2026-03-31"]
+    assert pl.mixed_month_dates(head.replace("30,2026 30,2025", "30,2026")) == []          # a month left without its day: none
+
+
+def test_column_rules_and_misread_words_are_taken_out_without_touching_a_digit():
+    line = "Changes in inventories 224.40 (3636.74)|  (2.573.06) (6,209.80)\nW |Profit/(ioss) before tax 1,234.50 | 99.10\n"
+    out = pl._rules_out(line)
+    assert "(3636.74) " in out and "|" not in out and "Profit/(loss) before tax 1,234.50" in out
+    assert [c for c in out if c.isdigit()] == [c for c in line if c.isdigit()]
