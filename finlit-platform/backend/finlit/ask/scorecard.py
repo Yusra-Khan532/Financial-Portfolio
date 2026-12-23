@@ -32,6 +32,7 @@ from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tup
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import Response
 
+from .. import finedge_end
 from ..auth.routes import NO_STORE, Ctx, admin_ctx
 
 log = logging.getLogger("finlit.ask.scorecard")
@@ -51,7 +52,7 @@ TARGETS = {
     "coverage": "every listed company with data has a deep document",
     "cost": "most answers at no model cost",
     "speed": "first words under 2 s for answer cards",
-    "feed": "every announcement of every listed company, counted daily, after FinEdge ends (20 Dec 2026)",
+    "feed": f"every announcement of every listed company, counted daily, after FinEdge ends ({finedge_end.LAST_DAY_TEXT})",
     "unanswered": "0 questions without an answer",
     "families": "every data family FinLit holds: FinLit AI reads it, a document carries it, it is fresh",
     "actions": "every action a member confirms is carried out (0 failed); asking back only when a question reads two ways",
