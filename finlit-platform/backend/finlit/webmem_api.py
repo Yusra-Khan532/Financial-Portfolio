@@ -1,7 +1,8 @@
 """Console: where the website process's memory lives (21 Dec 2026, memory headroom). Administrators only (with their authenticator code), read-only,
 nothing a member sees changes. Figures and code names only: never a key, a value, a member or a path inside the data.
 
-  GET  /api/admin/memory                 the process figures, /proc/self/smaps by kind, Python's small-object pools, and the last trace (finlit/webmem.py)
+  GET  /api/admin/memory[?deep=1]        the process figures, /proc/self/smaps by kind, Python's small-object pools and the last trace
+                                         (finlit/webmem.py); with deep=1 also the biggest holders measured exactly (webmem.deep_holders)
   POST /api/admin/memory/trace?seconds=  starts one time-limited tracemalloc window (10 to 300 s; 202 at once, the result shows on the GET when done;
                                          409 while one runs). Each start is written to the audit log.
 
@@ -30,9 +31,12 @@ def _json(body: dict, status: int = 200) -> Response:
 
 
 @router.get("")
-async def memory(request: Request, ctx: Ctx = Depends(admin_ctx)):
+async def memory(request: Request, deep: bool = Query(False), ctx: Ctx = Depends(admin_ctx)):
+    """?deep=1 also measures the biggest holders exactly (webmem.deep_holders): a few seconds of CPU at most, in a thread."""
     body = await asyncio.to_thread(webmem.memory)
     body["trace"] = dict(webmem.TRACE)
+    if deep:
+        body["deep"] = await asyncio.to_thread(webmem.deep_holders)
     return _json(body)
 
 

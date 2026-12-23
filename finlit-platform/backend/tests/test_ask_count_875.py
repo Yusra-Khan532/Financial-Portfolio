@@ -20,6 +20,7 @@ from test_auth import app, signed_in  # noqa: F401  (fixtures and the sign-in he
 from test_integration import ingested, store  # noqa: F401  (fixtures)
 
 from finlit.ask import repeat, service
+from waits import settled, until
 
 
 def test_the_repeat_key_ignores_case_and_spacing_and_keeps_the_page_and_the_chat():
@@ -113,16 +114,13 @@ async def _ask_and_leave(app, m, question):  # noqa: F811
 
     scope = {"type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": "POST", "scheme": "http", "path": "/api/ask",
              "raw_path": b"/api/ask", "query_string": b"", "root_path": "", "headers": headers, "client": ("127.0.0.1", 50000), "server": ("test", 80)}
-    await asyncio.wait_for(app(scope, receive, send), 20)
+    await settled(app(scope, receive, send))
     return b"".join(s.get("body", b"") for s in sent if s["type"] == "http.response.body")
 
 
 async def _mark(app, kind, member, question, symbol=None):  # noqa: F811
-    for _ in range(40):                    # the mark is written by a background task once the stream has closed
-        if await app.state.store.redis.exists(f"ask:{kind}:" + repeat.key(member, question, symbol)):
-            return True
-        await asyncio.sleep(0.05)
-    return False
+    # the mark is written by a background task once the stream has closed (before: 2 s of polling, then False)
+    return bool(await until(lambda: app.state.store.redis.exists(f"ask:{kind}:" + repeat.key(member, question, symbol)), what=f"the {kind} mark"))
 
 
 @pg
@@ -141,7 +139,9 @@ async def test_a_cut_answer_stays_counted_once_and_asking_it_again_is_not_counte
     assert r.status_code == 200 and ev[0][0] == "meta" and ev[0][1]["used"] == 1 and ev[0][1]["left"] == 59 and ev[-1][0] == "done"
     assert (await m.get("/api/ask/quota")).json()["used"] == 1                # not counted a second time (it was 2)
     assert not await app.state.store.redis.exists("ask:retry:" + repeat.key(uid, q, None))   # the mark is used up
-    assert not await app.state.store.redis.exists("ask:inflight:" + repeat.key(uid, q, None))
+    async def answered_mark_gone():          # cleared by a background task as the stream closes (before: checked at once, which a slow runner could beat)
+        return not await app.state.store.redis.exists("ask:inflight:" + repeat.key(uid, q, None))
+    await until(answered_mark_gone, what="the being-answered mark cleared")
     enable(app, FakeClient([{"text": ["Infosys's revenue grew 4%."]}]))
     r, ev = await ask(m, "How did Infosys's revenue grow in FY2026?")          # another question: counted as usual
     assert ev[0][1]["used"] == 2 and (await m.get("/api/ask/quota")).json()["used"] == 2
@@ -149,11 +149,13 @@ async def test_a_cut_answer_stays_counted_once_and_asking_it_again_is_not_counte
 
 
 class _SlowStream(FakeStream):
+    release = None                             # the model writes only once the test lets it (before: after a fixed 1.5 s)
+
     def __aiter__(self):
         inner = super().__aiter__()
 
         async def gen():
-            await asyncio.sleep(1.5)
+            await self.release.wait()
             async for ev in inner:
                 yield ev
         return gen()
@@ -162,22 +164,28 @@ class _SlowStream(FakeStream):
 class _SlowClient(FakeClient):
     def stream(self, **params):
         self.calls.append(params)
-        return _SlowStream(self.turns.pop(0))
+        s = _SlowStream(self.turns.pop(0))
+        s.release = self.release
+        return s
 
 
 @pg
 async def test_the_same_question_sent_twice_at_once_is_counted_once(app):  # noqa: F811
-    enable(app, _SlowClient([{"text": ["P/E is price over earnings per share."]}, {"text": ["P/E is price over earnings per share."]}]))
+    client = _SlowClient([{"text": ["P/E is price over earnings per share."]}, {"text": ["P/E is price over earnings per share."]}])
+    client.release = asyncio.Event()
+    enable(app, client)
     m = await signed_in(app, "twice875@example.com", plan="gold")
     uid = (await m.get("/api/auth/me")).json()["user"]["id"]
     first = asyncio.create_task(ask(m, "What does a high P/E tell me?"))
-    for _ in range(100):                     # the first has taken its question and is still being written (the model waits 1.5 s)
+    async def counted_once():                # the first has taken its question and is still being written (the model waits 1.5 s)
         async with app.state.store.pool.acquire() as conn:
-            if await conn.fetchval("SELECT used FROM ai_usage WHERE user_id = $1 AND month = $2", uid, quota.month_of()) == 1:
-                break
-        await asyncio.sleep(0.02)
-    assert not first.done()
-    r2, e2 = await ask(m, "What does a high P/E tell me?")         # the same question again while the first is still being answered
+            return await conn.fetchval("SELECT used FROM ai_usage WHERE user_id = $1 AND month = $2", uid, quota.month_of()) == 1
+    await until(counted_once, what="the first question counted")
+    assert not first.done()                                          # certain now: its model cannot write until released below
+    second = asyncio.create_task(ask(m, "What does a high P/E tell me?"))   # the same question again while the first is still being answered
+    await until(lambda: len(client.calls) == 2 or second.done(), what="the second question reached the model")
+    client.release.set()
+    r2, e2 = await second
     r1, e1 = await first
     assert r1.status_code == r2.status_code == 200 and e1[-1][0] == e2[-1][0] == "done"     # both answered
     assert (e1[0][1]["used"], e2[0][1]["used"]) == (1, 1)            # the second used none: the month still shows the first one
@@ -286,10 +294,8 @@ async def test_a_same_day_replay_is_free_for_the_member_who_paid_and_counted_for
     q = "What does a P/E of 30 mean for a company?"
     r, ev = await ask(a, q)
     assert ev[0][1]["cached"] is False and ev[-1][0] == "done" and await _used(a) == (1, 499)
-    for _ in range(40):                                        # the paid mark is written as the stream closes
-        if await app.state.store.redis.exists(repeat.paid_key(repeat.key((await a.get("/api/auth/me")).json()["user"]["id"], q, None), ask_api.ist_today())):
-            break
-        await asyncio.sleep(0.05)
+    uid_a = (await a.get("/api/auth/me")).json()["user"]["id"]
+    await until(lambda: app.state.store.redis.exists(repeat.paid_key(repeat.key(uid_a, q, None), ask_api.ist_today())), what="the paid mark")   # written as the stream closes
     await app.state.store.redis.delete(f"ask:done:{repeat.key((await a.get('/api/auth/me')).json()['user']['id'], q, None)}")   # past the retry minute
     r, ev = await ask(a, q)                                       # the same member, the same day: the replay, free
     assert ev[0][1]["cached"] is True and ev[-1][1]["counted"] is False and await _used(a) == (1, 499)

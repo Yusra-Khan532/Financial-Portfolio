@@ -3,7 +3,7 @@
  "industry": "Chemicals",
  "path": null,
  "as_of": "2026-12-18",
- "fetched_at": "2026-12-18T09:24:35+00:00",
+ "fetched_at": "2026-12-21T14:17:07+00:00",
  "source": "https://finlitventures.com",
  "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
  "group": {
@@ -23,10 +23,13 @@
   "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
   "op_margin": "operating profit as a share of revenue",
   "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
-  "pe": "market value divided by the last four quarters' profit attributable to shareholders"
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
   "status": "not at the sector level: the KPIs from filings are read per industry (task #763); the industry reports carry them"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sector&name=Chemicals answered 404"
  },
  "unlisted": {
   "doc_id": "A-S-chemicals",
@@ -646,10 +649,30 @@
   ],
   "companies": 337,
   "companies_100cr_plus": 225,
-  "total_value_cr": 1432013,
-  "total_value_text": "14,32,013",
-  "top5_share_pct": 38.0,
-  "top10_share_pct": 54.7,
+  "total_value_cr": 1429305,
+  "total_value_text": "14,29,305",
+  "top5_share_pct": 38.1,
+  "top10_share_pct": 54.8,
+  "no_longer_listed": [
+   {
+    "symbol": "MANGCHEFER",
+    "into": "PARADEEP",
+    "why": "Mangalore Chemicals & Fertilizers has not traded since 30 Oct 2025, its last close in FinLit's prices (its stored results end Apr-Jun 2025); the filings on its amalgamation with Paradeep Phosphates sit on the exchange archive, which breaks off automated reads, so the amalgamation itself is not quoted here.",
+    "source": "FinLit's own price store: /api/stocks/MANGCHEFER, dataQuality.priceAsOf 2025-10-30 (read 20 Dec 2026): https://finlitventures.com/api/stocks/MANGCHEFER; found by A3 batch 7 (task #855)"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source.",
+  "total_value_cr_with_overlap": 1432013,
+  "total_value_text_with_overlap": "14,32,013",
+  "overlap": [
+   {
+    "leave_out": "NACLIND",
+    "inside": "COROMANDEL",
+    "why": "NACL Industries is a subsidiary of Coromandel International (53.08% since 8 Aug 2025): Coromandel's consolidated results and its market value include NACL's.",
+    "source": "Crisil Ratings' rationale on NACL Industries of 7 Nov 2025 ('NACL became subsidary of Coromandel International Limited (CIL) post CIL acquiring 53.08% stake in NACL On August 8, 2025'): https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/NACLIndustriesLimited_November%2007_%202025_RR_382593.html (read 21 Dec 2026); found by A3-odd-2"
+   }
+  ],
+  "overlap_rule": "Sums, shares and top-5/top-10 leave out the companies named here (their value and results are inside another listed company of this industry). '_with_overlap' figures are the plain sums, named so; never quote them as the total.",
   "median_pe": 20.6,
   "median_pb": 2.2,
   "median_roe": 11.4,
@@ -660,8 +683,8 @@
   "median_return_1y": -6.4,
   "median_dividend_yield": 0.2,
   "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 23.5,
-  "with_pe_ttm": 45,
+  "median_pe_ttm": 21.4,
+  "with_pe_ttm": 134,
   "rose_1y": 91,
   "fell_1y": 114,
   "with_return_1y": 205,
@@ -717,10 +740,28 @@
     "differs_pct": 2.3
    },
    {
+    "symbol": "NEOGEN",
+    "pe_stored": 182.86,
+    "pe_ttm": 199.79,
+    "differs_pct": -8.5
+   },
+   {
+    "symbol": "GALAXYSURF",
+    "pe_stored": 18.33,
+    "pe_ttm": 18.85,
+    "differs_pct": -2.8
+   },
+   {
     "symbol": "RAIN",
     "pe_stored": 7.73,
     "pe_ttm": 8.02,
     "differs_pct": -3.6
+   },
+   {
+    "symbol": "GHCL",
+    "pe_stored": 7.47,
+    "pe_ttm": 7.79,
+    "differs_pct": -4.1
    },
    {
     "symbol": "KIRIINDUS",
@@ -729,10 +770,202 @@
     "differs_pct": -5.7
    },
    {
+    "symbol": "NFL",
+    "pe_stored": 7.71,
+    "pe_ttm": 7.5,
+    "differs_pct": 2.8
+   },
+   {
+    "symbol": "PREMEXPLN",
+    "pe_stored": 104.64,
+    "pe_ttm": 102.45,
+    "differs_pct": 2.1
+   },
+   {
+    "symbol": "JUBLCPL",
+    "pe_stored": 27.27,
+    "pe_ttm": 26.72,
+    "differs_pct": 2.1
+   },
+   {
+    "symbol": "DDEVPLSTIK",
+    "pe_stored": 11.04,
+    "pe_ttm": 10.67,
+    "differs_pct": 3.5
+   },
+   {
+    "symbol": "BHAGCHEM",
+    "pe_stored": 81.98,
+    "pe_ttm": 79.62,
+    "differs_pct": 3.0
+   },
+   {
+    "symbol": "JGCHEM",
+    "pe_stored": 22.11,
+    "pe_ttm": 22.71,
+    "differs_pct": -2.6
+   },
+   {
+    "symbol": "506528",
+    "pe_stored": 58.83,
+    "pe_ttm": 54.68,
+    "differs_pct": 7.6
+   },
+   {
     "symbol": "BODALCHEM",
     "pe_stored": 10.78,
     "pe_ttm": 11.17,
     "differs_pct": -3.5
+   },
+   {
+    "symbol": "OAL",
+    "pe_stored": 147.73,
+    "pe_ttm": 143.8,
+    "differs_pct": 2.7
+   },
+   {
+    "symbol": "INDOBORAX",
+    "pe_stored": 26.77,
+    "pe_ttm": 29.01,
+    "differs_pct": -7.7
+   },
+   {
+    "symbol": "INDOKEM",
+    "pe_stored": 592.59,
+    "pe_ttm": 572.3,
+    "differs_pct": 3.5
+   },
+   {
+    "symbol": "ULTRAMAR",
+    "pe_stored": 11.4,
+    "pe_ttm": 10.85,
+    "differs_pct": 5.1
+   },
+   {
+    "symbol": "MADRASFERT",
+    "pe_stored": 8.98,
+    "pe_ttm": 8.6,
+    "differs_pct": 4.4
+   },
+   {
+    "symbol": "VALIANTORG",
+    "pe_stored": 14.13,
+    "pe_ttm": 13.69,
+    "differs_pct": 3.2
+   },
+   {
+    "symbol": "SUNSHIEL",
+    "pe_stored": 28.67,
+    "pe_ttm": 23.02,
+    "differs_pct": 24.5
+   },
+   {
+    "symbol": "TRANSPEK",
+    "pe_stored": 15.13,
+    "pe_ttm": 16.13,
+    "differs_pct": -6.2
+   },
+   {
+    "symbol": "ADVANCE",
+    "pe_stored": 16.47,
+    "pe_ttm": 16.05,
+    "differs_pct": 2.6
+   },
+   {
+    "symbol": "JAYAGROGN",
+    "pe_stored": 11.32,
+    "pe_ttm": 10.93,
+    "differs_pct": 3.6
+   },
+   {
+    "symbol": "VINYLINDIA",
+    "pe_stored": 19.57,
+    "pe_ttm": 21.64,
+    "differs_pct": -9.6
+   },
+   {
+    "symbol": "ALUFLUOR",
+    "pe_stored": 15.54,
+    "pe_ttm": 16.96,
+    "differs_pct": -8.4
+   },
+   {
+    "symbol": "KHAICHEM",
+    "pe_stored": 10.0,
+    "pe_ttm": 9.13,
+    "differs_pct": 9.5
+   },
+   {
+    "symbol": "DICIND",
+    "pe_stored": 17.92,
+    "pe_ttm": 17.43,
+    "differs_pct": 2.8
+   },
+   {
+    "symbol": "LORDSCHLO",
+    "pe_stored": 10.92,
+    "pe_ttm": 12.06,
+    "differs_pct": -9.5
+   },
+   {
+    "symbol": "514440",
+    "pe_stored": 353.0,
+    "pe_ttm": 376.45,
+    "differs_pct": -6.2
+   },
+   {
+    "symbol": "IGCL",
+    "pe_stored": 8.84,
+    "pe_ttm": 8.6,
+    "differs_pct": 2.8
+   },
+   {
+    "symbol": "CHEMBOND",
+    "pe_stored": 18.43,
+    "pe_ttm": 19.24,
+    "differs_pct": -4.2
+   },
+   {
+    "symbol": "524444",
+    "pe_stored": 126.0,
+    "pe_ttm": 153.55,
+    "differs_pct": -17.9
+   },
+   {
+    "symbol": "PODDARMENT",
+    "pe_stored": 18.27,
+    "pe_ttm": 17.43,
+    "differs_pct": 4.8
+   },
+   {
+    "symbol": "524336",
+    "pe_stored": 8.68,
+    "pe_ttm": 8.24,
+    "differs_pct": 5.3
+   },
+   {
+    "symbol": "HINDCON",
+    "pe_stored": 30.21,
+    "pe_ttm": 31.9,
+    "differs_pct": -5.3
+   },
+   {
+    "symbol": "ARCL",
+    "pe_stored": 18.57,
+    "pe_ttm": 17.17,
+    "differs_pct": 8.2
+   },
+   {
+    "symbol": "530757",
+    "pe_stored": 803.16,
+    "pe_ttm": 1693.12,
+    "differs_pct": -52.6
+   },
+   {
+    "symbol": "531257",
+    "pe_stored": 6.16,
+    "pe_ttm": 7.34,
+    "differs_pct": -16.1
    }
   ],
   "split": {
@@ -744,9 +977,9 @@
      "companies": 273,
      "value_cr": 1112995,
      "value_text": "11,12,995",
-     "share_of_value_pct": 77.7,
-     "median_pe_ttm": 25.5,
-     "with_pe_ttm": 34,
+     "share_of_value_pct": 77.9,
+     "median_pe_ttm": 22.9,
+     "with_pe_ttm": 106,
      "symbols": [
       "SOLARINDS",
       "PIDILITIND",
@@ -1027,11 +1260,11 @@
     {
      "label": "Fertilizers & Agrochemicals",
      "companies": 63,
-     "value_cr": 311439,
-     "value_text": "3,11,439",
-     "share_of_value_pct": 21.7,
-     "median_pe_ttm": 23.0,
-     "with_pe_ttm": 10,
+     "value_cr": 308731,
+     "value_text": "3,08,731",
+     "share_of_value_pct": 21.6,
+     "median_pe_ttm": 12.5,
+     "with_pe_ttm": 27,
      "symbols": [
       "COROMANDEL",
       "FACT",
@@ -1097,7 +1330,9 @@
       "506543",
       "506580"
      ],
-     "left_out_of_value": []
+     "left_out_of_value": [
+      "NACLIND"
+     ]
     },
     {
      "label": "Not classified",
@@ -1167,16 +1402,7 @@
   },
   "quarter_profit_grew": 16,
   "quarter_profit_fell": 9,
-  "quarter_in_loss": 1,
-  "no_longer_listed": [
-   {
-    "symbol": "MANGCHEFER",
-    "into": "PARADEEP",
-    "why": "Mangalore Chemicals & Fertilizers has not traded since 30 Oct 2025, its last close in FinLit's prices (its stored results end Apr-Jun 2025); the filings on its amalgamation with Paradeep Phosphates sit on the exchange archive, which breaks off automated reads, so the amalgamation itself is not quoted here.",
-    "source": "FinLit's own price store: /api/stocks/MANGCHEFER, dataQuality.priceAsOf 2025-10-30 (read 20 Dec 2026): https://finlitventures.com/api/stocks/MANGCHEFER; found by A3 batch 7 (task #855)"
-   }
-  ],
-  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source."
+  "quarter_in_loss": 1
  },
  "companies": [
   {
@@ -1215,7 +1441,7 @@
    "pe_ttm": 79.4,
    "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
-   "share_of_value_pct": 12.5
+   "share_of_value_pct": 12.6
   },
   {
    "symbol": "PIDILITIND",
@@ -1633,7 +1859,7 @@
    "pe_ttm": 20.89,
    "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.5
+   "share_of_value_pct": 1.6
   },
   {
    "symbol": "PIIND",
@@ -2155,10 +2381,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 597.55,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.7,
+   "pe_stored_vs_ttm_pct": 1.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.9
   },
@@ -2226,10 +2457,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 411.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.92,
+   "pe_stored_vs_ttm_pct": 0.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.8
   },
@@ -2477,11 +2713,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 40.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 199.79,
+   "pe_stored_vs_ttm_pct": -8.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.6
   },
   {
@@ -2510,11 +2751,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 407.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.85,
+   "pe_stored_vs_ttm_pct": -2.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.5
   },
   {
@@ -2619,10 +2865,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 247.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 30.07,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.5
   },
@@ -2652,10 +2903,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 233.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.42,
+   "pe_stored_vs_ttm_pct": -0.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.5
   },
@@ -2685,10 +2941,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 98.61,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 69.46,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.5
   },
@@ -2756,10 +3017,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 237.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.8,
+   "pe_stored_vs_ttm_pct": 1.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
@@ -2827,10 +3093,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 130.6,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 41.75,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
@@ -2860,10 +3131,15 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Fertilizers",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 472.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 11.35,
+   "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
@@ -2893,10 +3169,15 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Fertilizers",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 568.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.24,
+   "pe_stored_vs_ttm_pct": 0.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.4
   },
@@ -2964,8 +3245,13 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -345.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -2997,10 +3283,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 117.29,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 38.53,
+   "pe_stored_vs_ttm_pct": -0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -3063,10 +3354,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 284.88,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.09,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -3096,11 +3392,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 545.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.79,
+   "pe_stored_vs_ttm_pct": -4.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.3
   },
   {
@@ -3162,10 +3463,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 86.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 47.68,
+   "pe_stored_vs_ttm_pct": -0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -3195,10 +3501,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 171.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.7,
+   "pe_stored_vs_ttm_pct": -0.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -3228,10 +3539,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 132.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 30.56,
+   "pe_stored_vs_ttm_pct": -0.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -3261,10 +3577,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 62.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 60.79,
+   "pe_stored_vs_ttm_pct": -1.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -3398,10 +3719,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 152.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 23.77,
+   "pe_stored_vs_ttm_pct": -2.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.3
   },
@@ -3464,10 +3790,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 155.34,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.37,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3497,10 +3828,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 251.29,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.44,
+   "pe_stored_vs_ttm_pct": 0.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3568,11 +3904,16 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Fertilizers",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 406.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.5,
+   "pe_stored_vs_ttm_pct": 2.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -3601,11 +3942,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Explosives",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 27.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 102.45,
+   "pe_stored_vs_ttm_pct": 2.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -3634,11 +3980,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 105.14,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.72,
+   "pe_stored_vs_ttm_pct": 2.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -3667,10 +4018,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 221.88,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.45,
+   "pe_stored_vs_ttm_pct": -0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3705,7 +4061,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 0.2
+   "share_of_value_pct": null
   },
   {
    "symbol": "ROSSARI",
@@ -3733,10 +4089,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 152.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.24,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3766,11 +4127,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 218.31,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.67,
+   "pe_stored_vs_ttm_pct": 3.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -3832,10 +4198,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 78.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 28.3,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3865,10 +4236,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Industrial Gases",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 43.09,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 50.84,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.2
   },
@@ -3898,11 +4274,16 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Pesticides & Agrochemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 27.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 79.62,
+   "pe_stored_vs_ttm_pct": 3.0,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.2
   },
   {
@@ -3931,11 +4312,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 87.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.71,
+   "pe_stored_vs_ttm_pct": -2.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -3997,10 +4383,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 94.42,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.89,
+   "pe_stored_vs_ttm_pct": 1.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -4030,11 +4421,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Explosives",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 30.58,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 54.68,
+   "pe_stored_vs_ttm_pct": 7.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -4172,10 +4568,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 168.66,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.13,
+   "pe_stored_vs_ttm_pct": 0.4,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -4238,10 +4639,15 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Pesticides & Agrochemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 122.24,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.49,
+   "pe_stored_vs_ttm_pct": -0.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -4304,11 +4710,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 10.37,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 143.8,
+   "pe_stored_vs_ttm_pct": 2.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -4408,8 +4819,13 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -83.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -4611,11 +5027,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 45.4,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 29.01,
+   "pe_stored_vs_ttm_pct": -7.7,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -4644,16 +5065,21 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 2.26,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 572.3,
+   "pe_stored_vs_ttm_pct": 3.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
    "symbol": "506373",
-   "isin": null,
+   "isin": "INE795B01031",
    "name": "Citurgia Biochemicals Ltd",
    "market_cap": 1288.19,
    "pe": null,
@@ -4710,10 +5136,15 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Pesticides & Agrochemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 86.57,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.87,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -4743,8 +5174,13 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -152.55,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -4880,10 +5316,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 79.09,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 15.1,
+   "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -4913,10 +5354,15 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Fertilizers",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 190.8,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 6.03,
+   "pe_stored_vs_ttm_pct": 1.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -4946,8 +5392,13 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Pesticides & Agrochemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -79.59,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -5012,11 +5463,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Dyes And Pigments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 102.17,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.85,
+   "pe_stored_vs_ttm_pct": 5.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -5078,10 +5534,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 96.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.88,
+   "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -5253,11 +5714,16 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Fertilizers",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 108.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.6,
+   "pe_stored_vs_ttm_pct": 4.4,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -5319,11 +5785,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 65.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 13.69,
+   "pe_stored_vs_ttm_pct": 3.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -5352,10 +5823,15 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Pesticides & Agrochemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 56.05,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.03,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -5385,10 +5861,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 101.69,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.47,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -5418,11 +5899,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 36.27,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 23.02,
+   "pe_stored_vs_ttm_pct": 24.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -5555,10 +6041,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 40.73,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.14,
+   "pe_stored_vs_ttm_pct": -1.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -5588,10 +6079,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Trading - Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 19.32,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 40.24,
+   "pe_stored_vs_ttm_pct": -0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -5621,10 +6117,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 23.77,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 32.38,
+   "pe_stored_vs_ttm_pct": -0.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -5654,10 +6155,15 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Fertilizers",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 170.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 4.46,
+   "pe_stored_vs_ttm_pct": 1.6,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.1
   },
@@ -5687,11 +6193,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 46.93,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.13,
+   "pe_stored_vs_ttm_pct": -6.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -5720,8 +6231,13 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -57.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -5786,11 +6302,16 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Pesticides & Agrochemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 44.81,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.05,
+   "pe_stored_vs_ttm_pct": 2.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -5819,11 +6340,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 65.71,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.93,
+   "pe_stored_vs_ttm_pct": 3.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.1
   },
   {
@@ -5918,10 +6444,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Petrochemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 73.05,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.13,
+   "pe_stored_vs_ttm_pct": 0.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -5951,10 +6482,15 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Fertilizers",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 53.01,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.44,
+   "pe_stored_vs_ttm_pct": 1.1,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6017,10 +6553,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 34.07,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 18.89,
+   "pe_stored_vs_ttm_pct": -0.6,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6088,11 +6629,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Trading - Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 27.2,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 21.64,
+   "pe_stored_vs_ttm_pct": -9.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6154,10 +6700,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 37.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.74,
+   "pe_stored_vs_ttm_pct": -0.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6225,11 +6776,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 32.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 16.96,
+   "pe_stored_vs_ttm_pct": -8.4,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6291,10 +6847,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 34.72,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 14.74,
+   "pe_stored_vs_ttm_pct": 0.6,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6324,10 +6885,15 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Pesticides & Agrochemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 48.13,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 10.6,
+   "pe_stored_vs_ttm_pct": -0.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6423,11 +6989,16 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Fertilizers",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 48.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.13,
+   "pe_stored_vs_ttm_pct": 9.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6489,11 +7060,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Printing Inks",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 25.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.43,
+   "pe_stored_vs_ttm_pct": 2.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6522,10 +7098,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Dyes And Pigments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 47.45,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.11,
+   "pe_stored_vs_ttm_pct": -0.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6555,10 +7136,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 11.39,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 37.87,
+   "pe_stored_vs_ttm_pct": 1.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6588,8 +7174,13 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -0.35,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -6654,10 +7245,15 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Fertilizers",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 55.63,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.48,
+   "pe_stored_vs_ttm_pct": 1.6,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6753,11 +7349,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 32.97,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 12.06,
+   "pe_stored_vs_ttm_pct": -9.5,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6786,11 +7387,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 1.05,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 376.45,
+   "pe_stored_vs_ttm_pct": -6.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -6819,10 +7425,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 8.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 45.27,
+   "pe_stored_vs_ttm_pct": 1.5,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -6852,11 +7463,16 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Pesticides & Agrochemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 43.56,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.6,
+   "pe_stored_vs_ttm_pct": 2.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -7281,11 +7897,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 15.1,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 19.24,
+   "pe_stored_vs_ttm_pct": -4.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -7314,10 +7935,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 12.03,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.03,
+   "pe_stored_vs_ttm_pct": -0.8,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -7413,11 +8039,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Trading - Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 1.82,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
+   "pe_ttm": 153.55,
+   "pe_stored_vs_ttm_pct": -17.9,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -7578,10 +8209,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Dyes And Pigments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 28.74,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 9.1,
+   "pe_stored_vs_ttm_pct": -1.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -7611,11 +8247,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Dyes And Pigments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 14.79,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.43,
+   "pe_stored_vs_ttm_pct": 4.8,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -7677,8 +8318,13 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -21.21,
+   "ttm_quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -7842,8 +8488,13 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -8.12,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -7974,10 +8625,15 @@
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
    "basic_industry": "Fertilizers",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 7.94,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.77,
+   "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -7997,7 +8653,7 @@
    "operating_margin": 5.16,
    "return_1y": 118.33,
    "ret_3m": 98.48,
-   "ret_6m": null,
+   "ret_6m": 76.75,
    "pct_from_high": 7.09,
    "sector": "Chemicals",
    "market_cap_text": "192",
@@ -8106,11 +8762,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 23.23,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.24,
+   "pe_stored_vs_ttm_pct": 5.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -8172,10 +8833,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 32.16,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 5.29,
+   "pe_stored_vs_ttm_pct": -0.2,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -8370,11 +9036,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 4.99,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 31.9,
+   "pe_stored_vs_ttm_pct": -5.3,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -8403,8 +9074,13 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
+   "ttm_net_profit": -0.43,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
@@ -8436,11 +9112,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 9.0,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 17.17,
+   "pe_stored_vs_ttm_pct": 8.2,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -8469,10 +9150,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 6.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 22.82,
+   "pe_stored_vs_ttm_pct": -0.7,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -8535,10 +9221,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 0.75,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 198.09,
+   "pe_stored_vs_ttm_pct": 0.0,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -8610,7 +9301,7 @@
   },
   {
    "symbol": "530757",
-   "isin": null,
+   "isin": "INE0OUS01029",
    "name": "Midaas Fashions Ltd",
    "market_cap": 135.45,
    "pe": 803.16,
@@ -8634,11 +9325,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 0.08,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 1693.12,
+   "pe_stored_vs_ttm_pct": -52.6,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -8667,10 +9363,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Dyes And Pigments",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 3.7,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 34.58,
+   "pe_stored_vs_ttm_pct": 0.5,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -8766,10 +9467,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Commodity Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 4.27,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.93,
+   "pe_stored_vs_ttm_pct": 1.3,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -8799,10 +9505,15 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 4.49,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 24.94,
+   "pe_stored_vs_ttm_pct": 0.9,
    "pe_stored_differs": false,
    "share_of_value_pct": 0.0
   },
@@ -8832,11 +9543,16 @@
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
    "basic_industry": "Specialty Chemicals",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
-   "pe_stored_differs": false,
+   "ttm_net_profit": 14.91,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.34,
+   "pe_stored_vs_ttm_pct": -16.1,
+   "pe_stored_differs": true,
    "share_of_value_pct": 0.0
   },
   {
@@ -9359,7 +10075,7 @@
    "nse_sector": "Commodities",
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
-   "basic_industry": null,
+   "basic_industry": "Commodity Chemicals",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -9514,7 +10230,7 @@
    "profit_cagr": 18.47,
    "operating_margin": null,
    "return_1y": null,
-   "ret_3m": null,
+   "ret_3m": -44.09,
    "ret_6m": null,
    "pct_from_high": 44.89,
    "sector": "Chemicals",
@@ -9548,7 +10264,7 @@
    "operating_margin": 5.52,
    "return_1y": null,
    "ret_3m": 34.18,
-   "ret_6m": null,
+   "ret_6m": 6.31,
    "pct_from_high": 32.14,
    "sector": "Chemicals",
    "market_cap_text": "62",
@@ -9975,7 +10691,7 @@
    "sales_cagr": 22.12,
    "profit_cagr": -36.27,
    "operating_margin": 8.27,
-   "return_1y": null,
+   "return_1y": 181.15,
    "ret_3m": 124.76,
    "ret_6m": null,
    "pct_from_high": 53.51,
@@ -10250,7 +10966,7 @@
    "nse_sector": "Commodities",
    "cls_industry": "Fertilizers & Agrochemicals",
    "nse_industry": "Fertilizers & Agrochemicals",
-   "basic_industry": null,
+   "basic_industry": "Pesticides & Agrochemicals",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -11438,7 +12154,7 @@
    "nse_sector": "Commodities",
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
-   "basic_industry": null,
+   "basic_industry": "Commodity Chemicals",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,
@@ -12174,7 +12890,7 @@
   },
   {
    "symbol": "532167",
-   "isin": null,
+   "isin": "INE501C01015",
    "name": "Omkar Pharmachem Ltd",
    "market_cap": 7.22,
    "pe": 170.75,
@@ -12329,7 +13045,7 @@
    "nse_sector": "Commodities",
    "cls_industry": "Chemicals & Petrochemicals",
    "nse_industry": "Chemicals & Petrochemicals",
-   "basic_industry": null,
+   "basic_industry": "Commodity Chemicals",
    "ttm_net_profit": null,
    "ttm_quarters": null,
    "pe_ttm": null,

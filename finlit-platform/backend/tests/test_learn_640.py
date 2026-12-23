@@ -19,6 +19,7 @@ from finlit.web import mount_frontend
 from test_auth import ORIGIN, app, new_client, signed_in  # noqa: F401  (fixtures + helpers)
 from test_news_journal_535 import INDEX
 from test_integration import ingested, store  # noqa: F401
+from test_seo import every_sitemap  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PSB = content.PSB
@@ -92,7 +93,8 @@ def test_every_page_of_the_pack_is_published_with_its_path_from_the_sheet():
     assert all(sheet[d["slug"]]["doc_id"] == d["doc_id"] and sheet[d["slug"]]["key"] for d in p1 if d["doc_id"] not in concepts)
     assert tree.by_slug()["/learn/indices/nifty-50"]["doc_id"] == "C01" and tree.by_slug()["/learn/tools/stock-screener"]["doc_id"] == "D01"
     assert tree.by_id()["B41"]["slug"] == "/learn/economy/mutual-fund-categories" and tree.by_id()["B36"]["name"] == "Income tax and capital gains tax"
-    assert sum(1 for d in p1 if d.get("full_report")) == 227 and tree.by_id()["A-M-energy"]["full_report"]
+    team_full = {k[0] for k in pack._index() if k[1] == "full"}       # the team pack's Full reports (a session's hand-written A3-extra deep report is not one)
+    assert sum(1 for d in p1 if d["doc_id"] in team_full) == 227 and tree.by_id()["A-M-energy"]["full_report"]
     groups = Counter(d["group"] for d in p1 if d["family"] == "D")
     assert groups == {"Discover": 8, "Company 360": 7, "Quant Lab": 8, "Track & manage": 6, "Follow the market": 10, "Learn & connect": 5}   # 21 Dec 2026: Connect AI assistants unpublished
 
@@ -267,7 +269,12 @@ async def test_the_loader_writes_every_doc_and_phase_1_sections(store):  # noqa:
         assert not await conn.fetchval("""SELECT count(*) FROM ai_chunk c JOIN doc_section s ON s.doc_id = c.doc_id AND s.view = c.view
                                           AND s.section_key = c.section_key AND s.is_current WHERE s.held OR s.writing""")
         assert await conn.fetchval("SELECT count(*) FROM check_result WHERE level = 'error'") == 0          # the v44 text passes every check
-        assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 605   # 589 pack views + B42-B57 (concept docs, Quick view only); 590 before D45 (Connect AI assistants) was unpublished on 21 Dec 2026
+        # 589 views in the team's pack (590 before D45, Connect AI assistants, was unpublished on 21 Dec 2026), plus one Full view for each
+        # A3-extra doc whose first Full report is a session's hand-written deep report (A3-even-2, ranks 228-245), plus the Quick view of
+        # each repo concept doc (learn/data/concepts/, B42 onwards)
+        from finlit.learn import pack
+        extra_full = [d for d in pack.deep_ids() if (d, "full") not in pack._index()]
+        assert await conn.fetchval("SELECT count(DISTINCT (doc_id, view)) FROM doc_section WHERE is_current") == len(content.every_view()) == 589 + len(extra_full) + len(pack.concept_files())
         fam = dict(await conn.fetch("SELECT family, count(*) FROM doc WHERE status = 'live' GROUP BY family"))
         assert fam == {"A": 290, "B": 57, "C": 7, "D": 44}   # B42-B57: concept docs; 21 Dec 2026: D45 written but unpublished (tree.UNPUBLISHED)
         n = await conn.fetchval("SELECT count(*) FROM doc_change")
@@ -427,7 +434,7 @@ def test_e1_shows_the_first_sentence_of_the_latest_change_as_plain_text():
     assert f("A &amp; B rose.") == "A & B rose." and f("") == ""
 
 
-def team_written_doc(keys=("money",)):
+def team_written_doc(keys=("money",), allow_deep=False):
     """The first doc (sector, then industry, then sub-industry, in the tree's order) whose Quick view the team wrote (no deep report in
     data/deep: a deep report's Quick view is composed from its Full report, #1923) and has every section in `keys`: (doc_id, path). Chosen by
     this rule, not by name, because the A3 batches keep turning named docs into deep reports (21 Dec 2026: #1888 named Forest Materials, which
@@ -438,6 +445,12 @@ def team_written_doc(keys=("money",)):
             if d.get("level") == level and d["doc_id"] not in deep and not d.get("canonical"):
                 if set(keys) <= {s.get("key") for s in (pack.doc(d["doc_id"], "quick") or {}).get("sections") or []}:
                     return d["doc_id"], d["slug"]
+    if allow_deep:                          # every such doc is now a deep report (A3 batch 10, 22 Dec 2026): the pack still holds the team's
+        for level in ("sector", "industry", "sub"):   # Quick view for it, and the caller serves that text by leaving the doc out of deep_ids()
+            for d in tree.phase1():
+                if d.get("level") == level and d["doc_id"] in deep and not d.get("canonical"):
+                    if set(keys) <= {s.get("key") for s in (pack.doc(d["doc_id"], "quick") or {}).get("sections") or []}:
+                        return d["doc_id"], d["slug"]
     raise AssertionError(f"no doc with a team-written Quick view holding {keys} is left; this test needs a new subject")
 
 
@@ -511,8 +524,8 @@ async def test_crawlers_get_the_free_sections_with_faq_data_and_the_sitemap_list
         for path in ("/learn/indices/nifty-50", "/learn/tools/stock-screener", "/learn/economy/west-asia-hormuz-and-shipping"):
             r = await c.get(path)
             assert r.status_code == 200 and "Information only, not investment advice." in r.text, path
-        await app.state.store.redis.delete(seo.SITEMAP_KEY)
-        sm = (await c.get("/sitemap.xml")).text
+        await app.state.store.redis.delete(seo.SITEMAP_KEY, seo.SITEMAP_LAST_KEY)
+        sm = (await every_sitemap(c))
         assert "/learn/sectors/financial-services/banks/private-sector-bank</loc>" in sm and "/learn/economy/cpi-inflation</loc>" in sm
         assert "/learn/economy/wpi-inflation<" not in sm and "/learn</loc>" in sm
         assert "/learn/indices/nifty-50</loc>" in sm and "/learn/tools/stock-screener</loc>" in sm
