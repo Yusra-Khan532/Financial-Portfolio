@@ -72,8 +72,16 @@ INDUSTRY.update({"Power": "power", "Telecom - Services": "telecom", "Ferrous Met
 # NSE basic industries read on their own (an airline is one basic industry of Transport Services, a hotel one of Leisure Services): a company's
 # set is its basic industry's when it has one here, else its industry's
 BASIC = {"Airline": "airlines", "Hotels & Resorts": "hotels"}
+# task #887 (A13, 23 Dec 2026): six more NSE industries in the registry
+INDUSTRY.update({"Oil": "oil", "Petroleum Products": "petroleum", "Gas": "gas", "Consumable Fuels": "coal", "Healthcare Services": "hospitals",
+                 "Transport Infrastructure": "transport_infra"})
+INDUSTRY.update({"Construction": "construction", "Capital Markets": "capmarkets", "Fertilizers & Agrochemicals": "fertilizers",
+                 "Minerals & Mining": "minerals"})
+BASIC.update({"Logistics Solution Provider": "logistics", "Film Production, Distribution & Exhibition": "cinemas", "Restaurants": "restaurants"})
 INDUSTRY_NAME = {v: k for k, v in INDUSTRY.items()}
 INDUSTRY_NAME.update({"fmcg": "Fast Moving Consumer Goods", "capgoods": "Capital Goods", "airlines": "Airline", "hotels": "Hotels & Resorts"})
+INDUSTRY_NAME.update({"logistics": "Logistics Solution Provider", "cinemas": "Film Production, Distribution & Exhibition",
+                      "restaurants": "Restaurants"})
 
 
 def key_of(industry: Optional[str], basic_industry: Optional[str] = None) -> Optional[str]:
@@ -201,6 +209,66 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("retail_area", "Retail area", "msf", "retail area, million square feet"),
         Measure("ssg", "Same-store sales growth", "%", "same-store (like-for-like) sales growth over a year ago"),
     ),
+    # task #887 (A13, 23 Dec 2026): six more industries in the KPI registry, read by rules first (kpireg/deck_more.py)
+    "oil": (
+        Measure("crude_mt", "Crude oil production", "mt", "crude oil production in the period, million tonnes"),
+        Measure("gas_bcm", "Natural gas production", "bcm", "natural gas production in the period, billion cubic metres"),
+        Measure("oil_realisation", "Crude oil price realised", "usd_bbl", "crude oil price realised, US$ per barrel"),
+    ),
+    "petroleum": (
+        Measure("throughput_mt", "Crude throughput", "mt", "crude oil processed by the refineries in the period, million tonnes"),
+        Measure("grm", "Gross refining margin", "usd_bbl", "gross refining margin, US$ per barrel"),
+        Measure("sales_mt", "Product sales volume", "mt", "petroleum products sold in the period, million tonnes"),
+    ),
+    "gas": (
+        Measure("transmission_mmscmd", "Gas transmission volume", "mmscmd", "gas transmitted through the pipelines, million standard cubic metres a day"),
+        Measure("gas_sales_mmscmd", "Gas sales volume", "mmscmd", "gas sold, million standard cubic metres a day"),
+    ),
+    "coal": (
+        Measure("coal_mt", "Coal production", "mt", "coal produced in the period, million tonnes"),
+        Measure("coal_offtake_mt", "Coal offtake", "mt", "coal dispatched to customers in the period, million tonnes"),
+    ),
+    "hospitals": (
+        Measure("arpob", "ARPOB", "rs", "average revenue per occupied bed per day, in rupees"),
+        Measure("occupancy_beds", "Bed occupancy", "%", "occupied beds as a % of operational beds"),
+        Measure("beds", "Operational beds", "count", "operational beds at the end of the period"),
+    ),
+    "transport_infra": (
+        Measure("cargo_mt", "Cargo handled", "mt", "cargo handled at the ports in the period, million tonnes"),
+        Measure("airport_pax", "Airport passengers", "count", "passengers handled at the airports in the period"),
+    ),
+    "construction": (
+        Measure("order_book", "Order book", "cr", "order book (orders in hand) at the end of the period"),
+        Measure("order_inflow", "Order inflow", "cr", "new orders received in the period"),
+        Measure("book_to_bill", "Book-to-bill", "x", "order book as a multiple of the last twelve months' revenue, as printed"),
+    ),
+    "capmarkets": (
+        Measure("amc_aum", "Assets under management", "cr", "an asset manager's quarterly average assets under management (QAAUM)"),
+        Measure("active_clients", "Active clients", "count", "a broker's active clients (on the exchange's count when printed)"),
+        Measure("demat_accounts", "Demat accounts", "count", "demat accounts held with the depository at the end of the period"),
+    ),
+    "fertilizers": (
+        Measure("fert_sales_mt", "Fertiliser sales volume", "mt", "fertiliser sold in the period, million tonnes"),
+        Measure("fert_production_mt", "Fertiliser production", "mt", "fertiliser produced in the period, million tonnes"),
+    ),
+    "logistics": (
+        Measure("teu", "Container volume (TEUs)", "count", "containers handled in the period, twenty-foot equivalent units"),
+        Measure("shipments", "Shipments", "count", "shipments or parcels handled in the period"),
+    ),
+    "cinemas": (
+        Measure("screens", "Screens", "count", "cinema screens at the end of the period"),
+        Measure("footfalls", "Footfalls", "count", "cinema admissions in the period"),
+        Measure("atp", "Average ticket price", "rs", "average ticket price, in rupees"),
+        Measure("sph", "Spend per head", "rs", "food and beverage spend per head, in rupees"),
+    ),
+    "restaurants": (
+        Measure("stores", "Stores", "count", "restaurants at the end of the period"),
+        Measure("ssg", "Same-store sales growth", "%", "same-store (like-for-like) sales growth over a year ago"),
+    ),
+    "minerals": (
+        Measure("ore_production_mt", "Ore production", "mt", "iron, manganese or other ore produced in the period, million tonnes"),
+        Measure("ore_sales_mt", "Ore sales", "mt", "ore sold in the period, million tonnes"),
+    ),
     "all": (
         Measure("cfo", "Cash flow from operations", "cr", "net cash generated from operating activities"),
         Measure("capex", "Capital expenditure", "cr", "capital expenditure (purchase of property, plant and equipment), as a positive amount"),
@@ -234,7 +302,7 @@ UNITS: Dict[str, Dict[str, float]] = {
     "usd_mn": {"usd mn": 1, "us$ mn": 1, "$ mn": 1, "usd million": 1, "us$ million": 1, "$ million": 1, "mn usd": 1, "usd bn": 1000,
                "us$ bn": 1000, "$ bn": 1000, "usd billion": 1000, "us$ billion": 1000, "$ billion": 1000, "bn usd": 1000},
     "%": {"%": 1, "per cent": 1, "percent": 1, "pct": 1, "bps": 0.01, "basis points": 0.01},
-    "mt": {"mt": 1, "mn t": 1, "mnt": 1, "mn tonnes": 1, "million tonnes": 1, "million tons": 1, "mtpa": 1, "lakh tonnes": 0.1, "lakh t": 0.1,
+    "mt": {"mt": 1, "mmt": 1, "lmt": 0.1, "mn t": 1, "mnt": 1, "mn tonnes": 1, "million tonnes": 1, "million tons": 1, "mtpa": 1, "lakh tonnes": 0.1, "lakh t": 0.1,
            "tonnes": 1e-6, "tons": 1e-6, "t": 1e-6, "'000 tonnes": 1e-3, "000 tonnes": 1e-3, "thousand tonnes": 1e-3},
     "mtpa": {"mtpa": 1, "mt": 1, "mn t": 1, "million tonnes": 1, "million tonnes per annum": 1, "mnt": 1, "lakh tonnes": 0.1, "lakh tpa": 0.1},
     "rs_t": {"rs": 1, "inr": 1, "rs/t": 1,   # a bare ₹ on a per-tonne line ("EBITDA/t (₹)"): the label says per tonne
@@ -247,6 +315,11 @@ UNITS: Dict[str, Dict[str, float]] = {
               "passengers": 1, "aircraft": 1, "rooms": 1, "keys": 1, "stores": 1, "towers": 1, "sites": 1},
     # task #887: the other ten industries' units
     "mw": {"mw": 1, "megawatt": 1, "megawatts": 1, "gw": 1000, "gigawatt": 1000, "gigawatts": 1000},
+    # task #887 (A13, 23 Dec 2026): oil, refining and gas
+    "usd_bbl": {"us$/bbl": 1, "$/bbl": 1, "usd/bbl": 1, "us$ per barrel": 1, "$ per barrel": 1, "usd per barrel": 1, "us$/barrel": 1,
+                "$/barrel": 1, "usd/barrel": 1, "us$/bl": 1, "$/bl": 1},
+    "mmscmd": {"mmscmd": 1, "mmscm/d": 1, "mmscm/day": 1, "mmscm per day": 1, "million scmd": 1},
+    "bcm": {"bcm": 1, "billion cubic metres": 1, "billion cubic meters": 1, "mmscm": 0.001, "million cubic metres": 0.001},
     "mu": {"mu": 1, "million units": 1, "mn units": 1, "bu": 1000, "billion units": 1000, "bn units": 1000},
     "kt": {"kt": 1, "kmt": 1, "'000 tonnes": 1, "000 tonnes": 1, "thousand tonnes": 1, "lakh tonnes": 100, "mn tonnes": 1000, "million tonnes": 1000},
     "msf": {"msf": 1, "mn sq ft": 1, "mn sq. ft": 1, "million sq ft": 1, "million square feet": 1, "lakh sq ft": 0.1, "lakh square feet": 0.1},
