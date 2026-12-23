@@ -7,8 +7,8 @@ no call or judgement word, inside its word range. A slot that fails is written o
 empty with its reasons, and the server holds it (the C3 rule). The server checks every slot again with the full check
 (learn/autowrite/handles.Registry.check) and the whole deep report audit before anything is kept.
 
-The model is F6's (world/offload/writer.py on #1818: Qwen3 1.7B, Apache-2.0, the official GGUF pinned by SHA-256, llama.cpp on CPU); step b
-measures it on 10 docs and records the choice.
+The model: Qwen3 4B (Apache-2.0, the official GGUF pinned by revision and SHA-256), chosen by step b's measurement against F6's Qwen3 1.7B;
+llama.cpp on Kaggle's GPU (the main route) or the Actions CPU (the fallback).
 
 Standard library only at import (client.py imports this on every runner). Prints nothing (lint.py): never a brief, a figure or a slot's text in
 a log.
@@ -21,9 +21,18 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 TASK = "deep-writer"
 PROMPT_VERSION = "a3auto-2026-12-20.1"
+# The writer, chosen by step b's measurement (PR #1889, docs/finlit-ai/A3-AUTO.md): Qwen3 4B (Apache-2.0), the Qwen team's own GGUF at a pinned
+# revision, 4-bit (Q4_K_M), checked against its SHA-256 before it is loaded; downloaded by the free machine, never by FinLit's server.
+MODEL: Dict[str, Any] = {
+    "name": "Qwen3-4B Q4_K_M (GGUF)", "licence": "Apache-2.0", "repo": "Qwen/Qwen3-4B-GGUF",
+    "revision": "bc640142c66e1fdd12af0bd68f40445458f3869b", "file": "Qwen3-4B-Q4_K_M.gguf",
+    "sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5", "bytes": 2497280256,
+}
+MODEL_NAME = f"{MODEL['repo']}@{MODEL['revision'][:12]}/{MODEL['file']}"
 BUDGET_S = 170 * 60          # stop starting new docs after this (the workflow's limit is 200 minutes)
 MAX_TOKENS = {"lead": 120, "short": 420, "long": 1000}     # a handle is about 10 tokens, so 450 words with their handles fit 1,000
 CTX = 4096
+TEMPERATURE, SEED = 0.2, 7       # F6's settings (world/offload/writer.py)
 HANDLE = re.compile(r"\{\{\s*([A-Za-z0-9_.&\-/]+?)\s*(?:\|\s*([a-z]+)\s*)?\}\}")
 FILTERS = {"signed", "fixed", "rose", "up", "grew", "higher", "widened", "gain", "above", "rise"}
 _THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
@@ -31,7 +40,7 @@ _THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
 CALLS = (r"\b(should|must|consider|time to|good time to|investors may|you may|you can)\s+(buy|sell|hold|accumulate|exit|book profits?)\b",
          r"\b(buy|sell|accumulate)\s+(the|this|these|on|at|now|more)\b", r"(^|[.!?]\s+)(buy|sell|accumulate|avoid)\b",
          r"\b(target price|price target|upside of|downside of)\b", r"\btarget of\s*₹", r"\b(set-?up|entry (point|level|price)|break-?out|stop-?loss)\b",
-         r"\b(hold|buy|sell) rating\b")
+         r"\b(hold|buy|sell) rating\b", r"\b(over-?valued|under-?valued|fairly valued|attractively valued)\b")
 JUDGE = re.compile(r"\b(cheap(?:er|est)?|expensive|attractive(?:ly)?|undervalued|overvalued|bargain|multibagger|top picks?|must[- ]own|"
                    r"best (?:stock|share|company|bet|buy)s?|target(?:s|ed)?|recommend(?:s|ed|ation)?)\b", re.I)
 OTHER_SITES = re.compile(r"multibagg|screener\.in|tickertape|moneycontrol|trendlyne|valueresearch", re.I)
@@ -107,7 +116,7 @@ def _handle_keys(slot: Dict[str, Any]) -> Dict[Tuple[str, str], List[Dict[str, A
 
 def _subject(hid: str) -> str:
     p = hid.split(".")
-    return p[1] if p[0] in ("c", "r") and len(p) >= 3 else ""
+    return p[1] if p[0] in ("c", "r", "k") and len(p) >= 3 else ""        # k.: a company's own KPI (task #887)
 
 
 def _names(slot: Dict[str, Any]) -> Dict[str, str]:
@@ -116,7 +125,7 @@ def _names(slot: Dict[str, Any]) -> Dict[str, str]:
 
 
 def _named(sentence: str, names: Dict[str, str]) -> set:
-    low = sentence.lower()
+    low = HANDLE.sub(" ", sentence).lower()          # a name in the words, never inside a handle's id ({{k.HDFCBANK.gnpa}} names no one)
     out = {s for s, nm in names.items() if nm and (nm.lower() in low or (len(nm.split()[0]) >= 4 and nm.split()[0].lower() in low))}
     out |= {_subject(m.group(1)) for m in HANDLE.finditer(sentence) if m.group(1).endswith(".name")}
     return {x for x in out if x}
@@ -377,10 +386,181 @@ def check(text: str, slot: Dict[str, Any]) -> List[str]:
         out.append(f"too short ({n} words, at least {lo})")
     elif n > int(hi * 1.5) + 10:
         out.append(f"too long ({n} words, at most {hi})")
+    return out + own_basis(text, slot)
+
+
+# a KPI each company prints on its own base (the KPI registry's comparableAcrossCompanies false: NIM, PCR, credit cost; task #887, #1962) is read
+# against the company's own past only: never ranked, never set against another company's figure (the coordinator, 21 Dec 2026)
+ACROSS = re.compile(r"\b(highest|lowest|largest|smallest|biggest|best|worst|top|bottom|most|least|leads?|leading|led|ranks?|ranked|ranking|"
+                    r"among|peers?|rivals?|versus|vs\.?|ahead of|behind|median|average|compared with (?:the )?(?:other|rest|its peers|peers)|"
+                    r"than (?:the other|other|its peers|peers|the rest)|of the (?:banks|lenders|companies|insurers|leaders))\b", re.I)
+
+
+def own_basis(text: str, slot: Dict[str, Any]) -> List[str]:
+    """Held: a KPI marked own basis in a sentence that ranks or compares companies, next to another company's figure of the same KPI, or in a
+    sentence naming more than one company."""
+    alone = {h["id"] for h in slot.get("handles") or [] if h.get("alone")}
+    if not alone:
+        return []
+    names = _names(slot)
+    out: List[str] = []
+    for sent in re.findall(r"(?:[^.!?]|[.!?](?=\d)|[.](?=[A-Za-z0-9_&-]+[.|}]))+(?:[.!?]+|$)", text or ""):
+        ids = [m.group(1) for m in HANDLE.finditer(sent)]
+        mine = [i for i in ids if i in alone]
+        if not mine:
+            continue
+        kpis = {i.split(".", 2)[2] for i in mine}
+        same = {i.split(".")[1] for i in ids if i.startswith("k.") and i.split(".", 2)[2] in kpis}
+        words_only = HANDLE.sub(" ", sent)
+        why = ("it is set against another company's figure" if len(same) > 1 else
+               "the sentence names more than one company" if len(_named(sent, names)) > 1 else
+               f"the sentence ranks or compares companies ({ACROSS.search(words_only).group(0)})" if ACROSS.search(words_only) else "")
+        if why:
+            out.append(f"{{{{{mine[0]}}}}} is printed on each company's own basis and is never compared across companies: {why}")
     return out
 
 
 Writer = Callable[[List[Dict[str, str]], int], Tuple[str, int]]
+
+
+def fetch_model(where: Any = None, opener: Any = None) -> Any:
+    """The pinned model file, downloaded once and checked against its SHA-256 (F6's way, world/offload/writer.fetch_model, for this pin); a
+    download that does not match is removed and refused."""
+    import hashlib
+    import os
+    import urllib.request
+    from pathlib import Path
+    where = Path(where or os.environ.get("OFFLOAD_MODEL_DIR") or Path.home() / ".cache" / "finlit-writer")
+    where.mkdir(parents=True, exist_ok=True)
+    path = where / MODEL["file"]
+
+    def sha(p: Path) -> str:
+        h = hashlib.sha256()
+        with p.open("rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+        return h.hexdigest()
+    if path.exists() and path.stat().st_size == MODEL["bytes"] and sha(path) == MODEL["sha256"]:
+        return path
+    url = f"https://huggingface.co/{MODEL['repo']}/resolve/{MODEL['revision']}/{MODEL['file']}"
+    part = path.with_suffix(".part")
+    req = urllib.request.Request(url, headers={"User-Agent": "FinLit-offload/1"})
+    with (opener or urllib.request.urlopen)(req, timeout=120) as r, part.open("wb") as f:     # nosec B310 - a fixed https address
+        while True:
+            block = r.read(1 << 20)
+            if not block:
+                break
+            f.write(block)
+    if part.stat().st_size != MODEL["bytes"] or sha(part) != MODEL["sha256"]:
+        part.unlink()
+        raise ValueError("the model download does not match its pinned checksum")
+    part.replace(path)
+    return path
+
+
+# the site's rules for automated reads (the coordinator, 21 Dec 2026, 13:55 UTC): batch routes only, never a single company's on-demand route
+# (the build queue allows 30 an hour per address), one call per 15 s, and stop at the first refusal (429 or 403)
+PAUSE_S = 15.0
+REFUSED = (403, 429)
+
+
+class Refused(Exception):
+    """The site refused a read: the run reads nothing more, and the docs left wait for next week's run."""
+
+
+def polite(drf: Any, pause: float = PAUSE_S, sleep: Callable[[float], None] = time.sleep, clock: Callable[[], float] = time.monotonic) -> Any:
+    """scripts/deep_report_facts.py as the runner may use it, whichever version the checkout holds: every call to the site (its `get`, which
+    every reader of the script goes through) one at a time at least `pause` seconds apart, one try (no quick retry), each path read once per
+    run, and after a refusal (429 or 403) nothing more; single-company calls off whatever the script's default (`SINGLE_ROUTE`, and every
+    financials entry point: `fetch_financials` and, since A13's #2018, `fetch_financials_all`), so the companies the batch does not hold keep
+    their blank and its reason: never prepared on demand, never filled from elsewhere. The A3 sessions' script is not changed."""
+    import inspect
+    raw, cache, state = drf.get, {}, {"last": None, "refused": False}
+
+    def get(base: str, path: str, tries: int = 1) -> Any:
+        if state["refused"]:
+            raise Refused(path)
+        if path in cache:
+            return cache[path]
+        if state["last"] is not None and clock() - state["last"] < pause:
+            sleep(pause - (clock() - state["last"]))
+        state["last"] = clock()
+        try:
+            got = raw(base, path, tries=1)
+        except Exception as exc:              # noqa: BLE001
+            if getattr(exc, "code", None) in REFUSED:
+                state["refused"] = True
+                raise Refused(path) from exc
+            raise
+        cache[path] = got
+        return got
+
+    def batch_only(fin: Callable[..., Any]) -> Callable[..., Any]:
+        off = "single_route" in inspect.signature(fin).parameters
+
+        def call(base: str, symbols: List[str], prepare: List[str], *args: Any, **kw: Any) -> Any:
+            if off:
+                kw["single_route"] = False
+            return fin(base, symbols, [], *args, **kw)
+        return call
+
+    drf.get = get
+    if hasattr(drf, "SINGLE_ROUTE"):
+        drf.SINGLE_ROUTE = False
+    for name in ("fetch_financials", "fetch_financials_all"):
+        if callable(getattr(drf, name, None)):
+            setattr(drf, name, batch_only(getattr(drf, name)))
+    return drf
+
+
+def facts_only(export: Dict[str, Any]) -> Dict[str, Any]:
+    """The server's reduced run: no model on the server, so nothing is written (the docs wait for the next run)."""
+    return {"task": TASK, "promptVersion": PROMPT_VERSION, "asOf": export.get("asOf"), "docs": [], "scope": "reduced"}
+
+
+def run(export: Dict[str, Any], writer: Optional["Writer"] = None, facts_of: Optional[Callable[[str], Dict[str, Any]]] = None,
+        base: str = "https://finlitventures.com") -> Dict[str, Any]:
+    """The runner's whole task (client.COMPUTE): for each doc the export names, its fact file from FinLit's public routes (scripts/
+    deep_report_facts.py, as the A3 sessions build it), the code-filled report and the writer's brief (learn/autowrite), the prose (compute),
+    and back to the server: {doc_id, mode, facts, slots, seconds, tokens} per doc. The backend package is imported here only (a full checkout on
+    this runner); `writer` and `facts_of` are injected by the tests."""
+    import importlib.util
+    import time as _t
+    from pathlib import Path
+    from ...learn.autowrite import brief as B
+    from ...learn.autowrite import handles as H
+    from ...learn.autowrite import sections as S
+    if facts_of is None:
+        spec = importlib.util.spec_from_file_location("deep_report_facts", Path(__file__).resolve().parents[3] / "scripts" / "deep_report_facts.py")
+        drf = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(drf)          # type: ignore[union-attr]
+        polite(drf)
+
+        def facts_of(doc_id: str) -> Dict[str, Any]:
+            return drf.build(doc_id, base, 25)
+    if writer is None:
+        writer = load(fetch_model())
+    out = {"task": TASK, "promptVersion": PROMPT_VERSION, "asOf": export.get("asOf"), "model": MODEL_NAME, "docs": [], "dropped": {}}
+    start = _t.monotonic()
+    for d in export.get("docs") or []:
+        if _t.monotonic() - start > BUDGET_S:
+            out["dropped"]["time"] = out["dropped"].get("time", 0) + 1
+            continue
+        try:
+            facts = facts_of(d["doc_id"])
+        except Refused:                       # the site refused: nothing more is read this run; the docs left wait for next week
+            out["dropped"]["refused"] = out["dropped"].get("refused", 0) + 1
+            continue
+        except Exception:                     # noqa: BLE001 - a doc whose facts cannot be read waits for the next run
+            out["dropped"]["facts"] = out["dropped"].get("facts", 0) + 1
+            continue
+        reg = H.Registry(facts)
+        rep = S.skeleton(facts, reg, doc_id=d["doc_id"])
+        got = compute({"docs": [B.doc_brief(rep, reg, facts)]}, writer=writer)
+        r = (got.get("docs") or [{}])[0]
+        out["docs"].append({"doc_id": d["doc_id"], "mode": d.get("mode") or "new", "facts": facts, "slots": r.get("slots") or {},
+                            "held": r.get("held") or {}, "seconds": r.get("seconds") or 0.0, "tokens": r.get("tokens") or 0})
+    return out
 
 
 def load(path: Any, threads: Optional[int] = None) -> Writer:
@@ -389,11 +569,11 @@ def load(path: Any, threads: Optional[int] = None) -> Writer:
     import os
 
     from llama_cpp import Llama          # only on a runner that writes (runners/writer-requirements.txt)
-    from . import writer as f6
-    llm = Llama(model_path=str(path), n_ctx=CTX, n_threads=threads or max(1, os.cpu_count() or 1), seed=f6.SEED, verbose=False)
+    gpu = int(os.environ.get("OFFLOAD_GPU_LAYERS") or 0)        # Kaggle's GPU: every layer on it (-1); Actions' CPU: 0
+    llm = Llama(model_path=str(path), n_ctx=CTX, n_threads=threads or max(1, os.cpu_count() or 1), seed=SEED, verbose=False, n_gpu_layers=gpu)
 
     def write(messages: List[Dict[str, str]], max_tokens: int) -> Tuple[str, int]:
-        got = llm.create_chat_completion(messages=messages, temperature=f6.TEMPERATURE, top_p=0.8, max_tokens=max_tokens, seed=f6.SEED)
+        got = llm.create_chat_completion(messages=messages, temperature=TEMPERATURE, top_p=0.8, max_tokens=max_tokens, seed=SEED)
         return str(got["choices"][0]["message"].get("content") or ""), int((got.get("usage") or {}).get("completion_tokens") or 0)
     return write
 
@@ -407,9 +587,8 @@ def compute(export: Dict[str, Any], writer: Optional[Writer] = None,
     out: Dict[str, Any] = {"task": TASK, "promptVersion": PROMPT_VERSION, "asOf": export.get("asOf"), "docs": [], "dropped": {}}
     t0 = clock()
     if writer is None:
-        from . import writer as f6           # F6's pinned model (#1818): fetched and checked against its SHA-256, loaded on this machine only
-        writer = load(f6.fetch_model())
-        out["model"] = f6.MODEL_ID
+        writer = load(fetch_model())         # the pinned model, fetched and checked against its SHA-256, loaded on this machine only
+        out["model"] = MODEL_NAME
     else:
         out["model"] = export.get("model") or "injected"
     out["loadSeconds"] = round(clock() - t0, 2)

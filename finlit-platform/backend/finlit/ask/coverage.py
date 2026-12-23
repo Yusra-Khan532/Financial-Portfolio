@@ -53,7 +53,8 @@ FAMILIES: Tuple[Family, ...] = (
     Family("articles", "Document articles", ("doc_articles",), ("search_documents",), ("doc-articles",)),
     Family("concalls", "Earnings calls and concall summaries", ("concall_summaries", "earnings_calls"), (), ("concalls", "earnings-calls"),
            fresh_hours=8 * 24),
-    Family("brief", "Company briefs (the About section)", ("company_briefs",), (), ("company-brief",), fresh_hours=8 * 24),
+    Family("brief", "Company briefs (the About section)", ("company_briefs",), ("get_company_brief",), ("company-brief",), fresh_hours=8 * 24,
+           note="FinLit AI reads the published brief only, each line with its sources (ask/briefs.py, task #883)."),
     Family("shareholding", "Shareholding and ownership", ("ownership_insights",), ("get_shareholding", "screen_shareholding", "get_superinvestors"),
            ("ownership-insights",), sections=(("T1-D", "own"),), fresh_hours=8 * 24),
     Family("deals", "Bulk, block and short-selling deals", ("market_deals",), ("get_bulk_block_deals",), ("deals",)),
@@ -83,8 +84,8 @@ FAMILIES: Tuple[Family, ...] = (
     Family("funds", "Mutual funds", ("mf_schemes", "mf_history", "mf_holdings"), ("search_funds", "get_fund_details"), ("mf", "portfolios", "score-mf")),
     Family("etfs", "ETFs", ("etf_funds", "etf_history"), ("list_etfs", "get_etf"), ("etf",)),
     Family("ipos", "IPOs", ("ipos", "ipo_gmp"), ("get_ipo_calendar",), ("ipo-gmp", "ipo-prices")),
-    Family("member", "The member's own data (portfolio, funds, watchlists)", ("user_companies", "mf_holding_lots"),
-           ("get_my_portfolio", "get_my_funds", "get_my_watchlists"), (), doc=PRIVATE,
+    Family("member", "The member's own data (portfolio, funds, watchlists, past FinLit AI questions)", ("user_companies", "mf_holding_lots", "ai_question_memory"),
+           ("get_my_portfolio", "get_my_funds", "get_my_watchlists", "get_my_past_chats"), (), doc=PRIVATE,
            note="Private: never in a shared document; changed by the member, not by a job."),
 )
 

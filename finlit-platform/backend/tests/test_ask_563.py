@@ -228,9 +228,15 @@ async def test_the_members_own_portfolio_is_weighted_by_quantity_times_price():
     assert h["AAA"]["weightPct"] == 50.0 and h["BBB"]["weightPct"] == 50.0 and "CCC" not in h                # 10 x 150 and 15 x 100
     assert out["data"]["portfolio"]["beta"] == 1.0 and h["AAA"]["shareOfVariancePct"] == 90.91
     assert any("saved quantities x the latest price" in n for n in out["notes"]) and any("Left out" in n and "CCC" in n for n in out["notes"])
-    none = await T.run(synthetic(**{"/api/me/state": {"portfolio": {"holdings": [{"symbol": "AAA", "owned": False}]}}, "/api/portfolio/overview": ov}),
-                       "portfolio_risk", {"use_my_portfolio": True})
-    assert none["error"] and "No quantities are saved" in none["text"]
+    # task #867 (the owner's check of 22 Dec 2026): with no quantities saved, each share is weighted equally and said so (it was "cannot be measured")
+    none = await run(synthetic(**{"/api/me/state": {"portfolio": {"holdings": [{"symbol": "AAA", "owned": False}, {"symbol": "BBB"}]}},
+                                  "/api/portfolio/overview": ov}), "portfolio_risk", {"use_my_portfolio": True})
+    h = {x["holding"]: x for x in none["data"]["holdings"]}
+    assert h["AAA"]["weightPct"] == 50.0 and h["BBB"]["weightPct"] == 50.0
+    assert any("No quantities are saved" in n and "weighted equally" in n and "not the member's own amounts" in n for n in none["notes"])
+    unpriced = await T.run(synthetic(**{"/api/me/state": {"portfolio": {"holdings": [{"symbol": "ZZZ"}]}}, "/api/portfolio/overview": {"holdings": []}}),
+                           "portfolio_risk", {"use_my_portfolio": True})
+    assert unpriced["error"] and "No prices are held" in unpriced["text"]
     neither = await T.run(synthetic(), "portfolio_risk", {})
     assert neither["error"] and "use_my_portfolio" in neither["text"]
 
@@ -282,9 +288,10 @@ def test_a_question_for_a_meaning_stays_a_concept():
 
 def test_the_risk_patterns_stay_fast_on_long_runs_of_digits():
     import time
-    t = time.perf_counter()
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    t = time.thread_time()
     R.classify("beta " + "0" * 50_000 + " x")
-    assert time.perf_counter() - t < 1.0
+    assert time.thread_time() - t < 1.0
     assert "risk" in R.classify("beta of a 60 / 40 split") and "risk" in R.classify("volatility of 50 % in NIFBEES")
 
 
@@ -396,3 +403,33 @@ async def mstore():
     await st.migrate()
     yield st
     await st.close()
+
+
+async def test_the_members_own_portfolio_is_measured_on_up_to_25_shares():
+    # task #867 (the owner's check of 22 Dec 2026): the member's own portfolio is no longer cut to 12 shares
+    syms = [f"S{i:02d}" for i in range(30)]
+    state = {"portfolio": {"holdings": [{"symbol": s, "owned": True, "qty": 30 - i} for i, s in enumerate(syms)]}}
+    ov = {"holdings": [{"symbol": s, "price": 100.0} for s in syms]}
+    routes = {"/api/me/state": state, "/api/portfolio/overview": ov, **{f"/api/stocks/{s}/price": stock(A, DAYS) for s in syms}}
+    out = await run(synthetic(**routes), "portfolio_risk", {"use_my_portfolio": True})
+    held = [x["holding"] for x in out["data"]["holdings"]]
+    assert len(held) == K.MY_MAX_HOLDINGS == 25 and held[0] == "S00" and "S29" not in held
+    assert any("The 25 largest of the 30 holdings by value" in n for n in out["notes"])
+    many = await T.run(synthetic(), "portfolio_risk", {"holdings": [{"symbol": s, "weight": 100 / 13} for s in syms[:13]]})
+    assert many["error"] and "At most 12 shares" in many["text"]                          # weights given by hand: the limit is as before
+
+
+def test_an_equal_mix_is_said_in_the_answer_and_gets_no_stance():
+    # task #867 (the coordinator's conditions, 22 Dec 2026): the label in the answer itself, and no "Stance:" line
+    import inspect
+    from finlit.ask import api
+    reads = [("portfolio_risk", {"use_my_portfolio": True}, json.dumps({"notes": ["No quantities are saved in the member's Equity portfolio, so each "
+                                                                                  "of its 5 shares is weighted equally."]}))]
+    text = "Your portfolio's beta is 0.92 against the Nifty 50.\n- TCS has the highest volatility\n\n**Stance: Mixed (moderate risk).**\nIt moves less than the market."
+    out = K.equal_mix_said(text, reads)
+    assert out.split("\n")[2] == K.EQUAL_LABEL and "Stance" not in out and out.endswith("It moves less than the market.")
+    said = "With equal weights, your portfolio's beta is 0.92.\n**Stance: Mixed.**"
+    assert K.equal_mix_said(said, reads) == "With equal weights, your portfolio's beta is 0.92."      # said already: no second label
+    weighted = [("portfolio_risk", {"use_my_portfolio": True}, json.dumps({"notes": ["Weights are the member's saved quantities x the latest price."]}))]
+    assert K.equal_mix_said(text, weighted) == text and K.equal_mix_said(text, []) == text
+    assert "risk.equal_mix_said(result[\"text\"]" in inspect.getsource(api)

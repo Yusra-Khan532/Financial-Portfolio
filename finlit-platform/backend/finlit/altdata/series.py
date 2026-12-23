@@ -4,7 +4,9 @@ Learn documents it describes (doc ids of finlit/learn/tree.py); an empty tuple m
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
+
+from .makers import CLASS_WORDS, MAKERS
 
 AUTOS = "A-I-automobile-and-auto-components--automobiles"
 AUTO_COMP = "A-I-automobile-and-auto-components--auto-components"
@@ -41,6 +43,7 @@ class Series:
     family: str
     industries: Tuple[str, ...]
     what: str
+    company: Optional[str] = None      # task #893: the NSE symbol of a maker's series (FADA's maker-wise tables); None for an industry series
 
 
 SERIES: Tuple[Series, ...] = (
@@ -56,6 +59,8 @@ SERIES: Tuple[Series, ...] = (
     Series("veh_cv", "Vehicle registrations, commercial vehicles", "units", "vehicles", (CV_IND, CVS), "Commercial vehicles registered in the month"),
     Series("veh_tractor", "Vehicle registrations, tractors", "units", "vehicles", (CV_IND, TRACTORS), "Tractors registered in the month"),
     Series("veh_ce", "Vehicle registrations, construction equipment", "units", "vehicles", (CV_IND, CE), "Wheeled construction equipment registered in the month"),
+    Series("veh_tractor_yoy", "Vehicle registrations, tractors, growth on last year", "%", "vehicles", (CV_IND, TRACTORS),
+           "Tractors registered in the month against the same month last year, as FADA's release states it (kept when its tractor table agrees)"),
     Series("mf_net_flow", "Mutual fund net inflow, all schemes", "Rs crore", "amfi", (AMC, CAP_MKTS), "Funds mobilised less redemptions, all open- and close-ended schemes"),
     Series("mf_equity_net_flow", "Mutual fund net inflow, equity schemes", "Rs crore", "amfi", (AMC, CAP_MKTS), "Net inflow of the equity-oriented schemes"),
     Series("mf_aum", "Mutual fund assets under management", "Rs crore", "amfi", (AMC, CAP_MKTS), "Net assets under management at the month's end"),
@@ -92,6 +97,24 @@ SERIES: Tuple[Series, ...] = (
     Series("cea_peak_demand_ytd", "Peak power demand, April to date", "MW", "cea", POWER_ALL, "The highest all India demand from April to the month"),
     Series("cea_peak_met_ytd", "Peak power demand met, April to date", "MW", "cea", POWER_ALL, "The highest all India demand met from April to the month"),
 )
+# task #893: the documents each FADA maker-wise table describes (its class's industry and sub-industry)
+CLASS_DOCS: Dict[str, Tuple[str, ...]] = {"2w": (AUTOS, TWO_THREE), "3w": (AUTOS, TWO_THREE), "pv": (AUTOS, CARS), "cv": (CV_IND, CVS),
+                                          "ce": (CV_IND, CE), "tractor": (CV_IND, TRACTORS)}
+
+
+def _maker_series() -> Tuple[Series, ...]:
+    """Two series per listed maker row of FADA's tables (finlit/altdata/makers.py): its retail units and its market share, as FADA prints them."""
+    out = []
+    for m in MAKERS:
+        w = CLASS_WORDS[m.cls]
+        out.append(Series(m.units_key, f"{m.name}, {w} registrations", "units", "vehicles", CLASS_DOCS[m.cls],
+                          f"{m.name}: {w}s registered in the month (retail), as FADA's maker-wise table prints them", m.symbol))
+        out.append(Series(m.share_key, f"{m.name}, share of {w} registrations", "%", "vehicles", CLASS_DOCS[m.cls],
+                          f"{m.name}'s share of the month's {w} retail registrations, as FADA prints it (never computed by FinLit)", m.symbol))
+    return tuple(out)
+
+
+SERIES = SERIES + _maker_series()
 BY_KEY: Dict[str, Series] = {s.key: s for s in SERIES}
 
 FAMILIES: Dict[str, Dict[str, str]] = {
@@ -110,9 +133,21 @@ FAMILIES: Dict[str, Dict[str, str]] = {
 }
 
 
-def for_doc(doc_id: str) -> Tuple[Series, ...]:
-    """The series that describe one Learn document. An industry gets every series naming it; a sub-industry gets the series naming it, and the
+# Task #842 (A9 part 2): the economy documents (Learn family B) each figure belongs to: the document on its subject, and the economy hub.
+ECONOMY_DOCS: Dict[str, Tuple[str, ...]] = {
+    "B11": ("gst_gross", "gst_gross_domestic", "gst_gross_imports", "gst_refunds", "gst_net"),          # GST collections
+    "B19": ("veh_total", "veh_2w", "veh_pv", "veh_cv", "veh_3w", "veh_tractor", "veh_ce"),             # Auto sales and vehicle registrations
+    "B21": ("upi_volume", "upi_value"),                                                                # Digital payments
+    "B25": ("mf_net_flow", "mf_equity_net_flow", "mf_aum"),                                            # Mutual fund and SIP flows
+    "B01": ("gst_gross", "veh_total", "mf_net_flow", "upi_volume"),                                    # Indian economy hub
+}
+
+
+def for_doc(doc_id: str, makers: bool = False) -> Tuple[Series, ...]:
+    """The series that describe one Learn document (the industry series; with makers=True, the makers' series instead, task #893). An industry gets every series naming it; a sub-industry gets the series naming it, and the
     industry-wide series of its parent (those naming the parent and none of the parent's other sub-industries)."""
+    if doc_id in ECONOMY_DOCS:              # task #842: an economy document (the makers' series describe no economy document)
+        return () if makers else tuple(BY_KEY[k] for k in ECONOMY_DOCS[doc_id])
     parent = None
     if doc_id.startswith("A-B-"):
         parts = doc_id[4:].split("--")
@@ -120,8 +155,15 @@ def for_doc(doc_id: str) -> Tuple[Series, ...]:
             parent = f"A-I-{parts[0]}--{parts[1]}"
     out = []
     for s in SERIES:
+        if (s.company is not None) != makers:
+            continue
         if doc_id in s.industries:
             out.append(s)
         elif parent and parent in s.industries and not any(i.startswith("A-B-" + parent[4:] + "--") for i in s.industries):
             out.append(s)
     return tuple(out)
+
+
+def for_company(symbol: str) -> Tuple[Series, ...]:
+    """Task #893: one listed maker's series from FADA's maker-wise tables (an empty tuple for any other symbol)."""
+    return tuple(s for s in SERIES if s.company == symbol)

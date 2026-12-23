@@ -28,7 +28,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from .. import checks, figures, measures
+from .. import checks, figures, measures, sources
 
 HANDLE = re.compile(r"\{\{\s*([A-Za-z0-9_.&\-/]+?)\s*(?:\|\s*([a-z]+)\s*)?\}\}")
 WORDS: Dict[str, Tuple[str, str]] = {"rose": ("rose", "fell"), "up": ("up", "down"), "grew": ("grew", "fell"), "higher": ("higher", "lower"),
@@ -93,8 +93,16 @@ class Handle:
     fmt_prefix: str = ""            # around the marked number: "₹" ... " Cr"
     fmt_suffix: str = ""
     body: str = ""                  # the marked number alone
+    src: Optional[Dict[str, Any]] = None   # the document the figure is printed in (learn/sources.py, task #890): linked to its page
+    alone: bool = False             # a KPI each company prints on its own basis: never ranked or compared across companies (#887)
 
     def html(self, flt: Optional[str] = None, freeze: bool = False) -> str:
+        """The figure as HTML; a figure with a source is wrapped with it (a link to the document's page, else its name and date), a word
+        filter never is (it writes a word, not the figure)."""
+        out = self._html(flt, freeze)
+        return sources.mark(out, self.src) if self.src and flt not in WORDS else out
+
+    def _html(self, flt: Optional[str] = None, freeze: bool = False) -> str:
         if flt in WORDS:
             words = WORDS[flt]
             if self.value is None:
@@ -121,6 +129,49 @@ class Handle:
         return html.escape(self.text)
 
 
+KIND_OF = {"Results filing": "results", "Investor presentation": "presentation", "Call transcript": "call", "Annual report": "annual_report"}
+
+
+def kpi_src(name: str, v: Dict[str, Any]) -> Dict[str, Any]:
+    """A KPI's source in learn/sources.py's shape, from the registry's document (kind, filed, page, link); sources.check refuses one that
+    would mislead, and the figure is then written unmarked."""
+    d = v.get("document") or {}
+    kind = d.get("kind") or "filing"
+    return {"doc": f"{name}, {kind.lower()} for {v.get('period') or 'the quarter'}", "url": d.get("link"), "page": d.get("page"),
+            "date": str(d.get("filed") or "")[:10], "kind": KIND_OF.get(kind, "filing")}
+
+
+PARA_WORDS = 70                                         # the longest written paragraph, in words (the Quick view's openings, task #890)
+
+
+def split_long(para: str, most: int = PARA_WORDS) -> List[str]:
+    """One paragraph as paragraphs of at most `most` words each, cut only at a sentence break (a handle's dots never end a sentence; a single
+    longer sentence stays whole)."""
+    if len(para.split()) <= most:
+        return [para]
+    found = list(HANDLE.finditer(para))
+    tmp, last = "", 0
+    for k, m in enumerate(found):
+        tmp += para[last:m.start()] + f"\x00{k}\x00"
+        last = m.end()
+    tmp += para[last:]
+    sents = [x for x in re.findall(r"(?:[^.!?]|[.!?](?=\d))+(?:[.!?]+(?!\d)|$)", tmp) if x.strip()] or [tmp]
+    out: List[str] = []
+    cur: List[str] = []
+    n = 0
+    for sent in sents:
+        w = len(sent.split())
+        if cur and n + w > most:
+            out.append(" ".join(cur))
+            cur, n = [], 0
+        cur.append(sent.strip())
+        n += w
+    if cur:
+        out.append(" ".join(cur))
+    back = lambda t: re.sub(r"\x00(\d+)\x00", lambda m: found[int(m.group(1))].group(0), t)   # noqa: E731
+    return [back(c) for c in out]
+
+
 @dataclass
 class Registry:
     facts: Dict[str, Any]
@@ -139,6 +190,7 @@ class Registry:
             self._company(c)
         for r in f.get("results_top") or []:
             self._results(r)
+        self._kpis()
         self._pack()
 
     # ------------------------------------------------------------------------------------------------------------------ adding handles
@@ -279,6 +331,33 @@ class Registry:
         F(p + "div_yield", c.get("dividend_yield"), f"{nm}'s dividend yield", "pct", 2, mark=f"c:{s}:dividend_yield")
         F(p + "debt_equity", c.get("debt_to_equity"), f"{nm}'s debt to equity", "ratio", 2)
 
+    def _kpis(self) -> None:
+        """k.<SYMBOL>.<kpi>: each company's own KPI as its filing prints it (the Industry KPI registry, task #887, and the KPI reader of
+        task #763), newest quarter, with the document and page it is printed in as its source. A KPI not filed has no handle (its blank and
+        reason stay in the code-filled table)."""
+        k = self.facts.get("kpis") or {}
+        names = {c.get("symbol"): short_name(c.get("name") or c.get("symbol") or "") for c in self.facts.get("companies") or []}
+        own = {x.get("id") for x in k.get("registry") or [] if x.get("comparableAcrossCompanies") is False}
+        for co in k.get("companies") or []:
+            s = co.get("symbol")
+            if not s:
+                continue
+            nm = names.get(s) or s
+            for kid, v in (co.get("values") or {}).items():
+                if v.get("source") != "filing" or num(v.get("value")) is None or not v.get("asPrinted"):
+                    continue
+                d = v.get("document") or {}
+                kind = d.get("kind") or "filing"
+                h = self.add(Handle(f"k.{s}.{kid}", num(v["value"]), str(v["asPrinted"]),
+                                    f"{nm}'s {v.get('label') or kid}, {v.get('period') or 'latest quarter'}, as printed in its {kind.lower()}"
+                                    + (f" ({v['basis']})" if v.get("basis") else ""), "level"))
+                # the figure's source must be the document it is printed in (sources.matched: the cell's own src, A13 #1975, only when its file
+                # is the document's file and both pass the check; otherwise unmarked, never linked to another page)
+                h.src = sources.matched(v.get("src"), d.get("link"), kpi_src(nm, v))
+                if kid in own:
+                    h.alone = True
+                    h.meaning += "; printed on its own basis, so read against its own past, never against another company's"
+
     def _results(self, r: Dict[str, Any]) -> None:
         s = r.get("symbol")
         qp = r.get("quarters") or []
@@ -403,9 +482,13 @@ class Registry:
             out.append(s)
         return "".join(out).strip()
 
-    def render(self, prose: str) -> str:
-        """Prose (paragraphs split by a blank line) as HTML paragraphs."""
+    def render(self, prose: str, split: bool = True) -> str:
+        """Prose (paragraphs split by a blank line) as HTML paragraphs. A paragraph longer than PARA_WORDS is split again at its sentence
+        breaks (split=False keeps it whole, for a one-line answer): the Quick view shows each section's opening paragraphs only, so a long
+        opening paragraph would push it past its 8-12 minutes (task #890, tests/test_report_quickview_890.py)."""
         paras = [p.strip() for p in re.split(r"\n\s*\n", prose or "") if p.strip()]
+        if split:
+            paras = [c for p in paras for c in split_long(p)]
         return "".join(f"<p>{self.render_text(p)}</p>" for p in paras)
 
     def fill(self, hid: str, flt: Optional[str] = None) -> str:

@@ -11,11 +11,11 @@ import "../../styles/data-source-admin.css";
 
 type Mode = "finedge" | "shadow" | "platform" | "frozen";
 type Dataset = { dataset: string; label: string; mode: Mode; live: string; changedBy: string | null; changedAt: string | null };
-type Ready = { dataset: string; label: string; cleanNights: number; needed: number; ready: boolean; lastNight: string | null; matchRate: number | null;
+type Ready = { dataset: string; label: string; cleanNights: number; needed: number; ready: boolean; lastNight: string | null; lastSlice?: string | null; matchRate: number | null;
   compared: number; failed: number; liveMatchRate: number | null };
 type LogRow = { id: number; at: string; actor: string | null; dataset: string; from_mode: string; to_mode: string; via: string; undo_of: number | null };
 type Diff = { night: string; source: string; req_key: string; symbol: string | null; field: string; finedge: string | null; platform: string | null; diff_pct: number | null };
-export type DataSourceState = { datasets: Dataset[]; live: string; refused: { since?: string; status?: number } | null; platformKeySet: boolean; platformUrl: string;
+export type DataSourceState = { datasets: Dataset[]; live: string; refused: { since?: string; status?: number | null; kind?: string; reason?: string } | null; platformKeySet: boolean; platformUrl: string;
   readyNights: number; readiness: Ready[]; log: LogRow[]; worstDiffs: Record<string, Diff[]>; replaces: { job: string; what: string }[] };
 // Part 13R: each row's category (same / differs / missing on our side / only on our side / lagging) and its reason, each part's newest period on
 // both sides, the section grid and the parts where the platform lags (finlit/compare_classify.py). Optional: an answer without them still renders.
@@ -84,7 +84,7 @@ export function DataSourceAdmin() {
     <>
       <section className="card acct-c ds">
         <h2>Data source</h2>
-        <p className="muted">Where FinLit's company data comes from. FinEdge ends on 20 Dec 2026; the FinLit Data platform answers the same requests. A switch takes effect within a minute, without a deploy, for the site and its jobs. The Prism service (site-api) follows FINEDGE_ROUTE on the server and moves to the platform by itself if FinEdge refuses its key.</p>
+        <p className="muted">Where FinLit's company data comes from. FinEdge access ends on 26 Dec 2026 at 23:59 IST (the owner, 21 Dec); by then every dataset must be on the FinLit Data platform or frozen (FinLit's stored copy, FinEdge never asked). The platform answers the same requests. A switch takes effect within a minute, without a deploy, for the site and its jobs. The Prism service (site-api) follows FINEDGE_ROUTE on the server and moves to the platform by itself if FinEdge refuses its key.</p>
         <div className="hstat">
           <div><b data-testid="ds-live">{r.live}</b><span>live now</span></div>
           <div><b>{r.platformKeySet ? "Set" : "Not set"}</b><span>platform key (DATA_PLATFORM_API_KEY)</span></div>
@@ -92,7 +92,9 @@ export function DataSourceAdmin() {
         </div>
         {r.refused && (
           <div className="ds-alert" role="alert">
-            FinEdge refused the key (HTTP {r.refused.status}, since {when(r.refused.since ?? null)}). Datasets on FinEdge now use the FinLit Data platform, then FinLit's stored copy. Visitors see no error page.
+            {r.refused.kind === "dark"
+              ? <>FinEdge stopped answering (since {when(r.refused.since ?? null)}: {r.refused.reason}). Datasets on FinEdge now use the FinLit Data platform, then FinLit's stored copy. Visitors see no error page. This clears by itself once FinEdge answers with figures again (checked every 10 minutes).</>
+              : <>FinEdge refused the key (HTTP {r.refused.status}, since {when(r.refused.since ?? null)}). Datasets on FinEdge now use the FinLit Data platform, then FinLit's stored copy. Visitors see no error page.</>}
             <button type="button" onClick={() => ok.mutate()} disabled={ok.isPending}>FinEdge answers again</button>
           </div>
         )}
@@ -197,7 +199,7 @@ function Readiness({ r }: { r: DataSourceState }) {
   return (
     <section className="card acct-c ds">
       <h2>Ready to switch</h2>
-      <p className="muted">Each night (00:00-07:00 IST), every dataset in Shadow is compared for every company FinLit holds: FinLit's stored FinEdge answer against the platform's. A night is clean when at least 99.5% of the answers match within 0.5% on every figure. A dataset is ready after {r.readyNights} clean nights in a row.</p>
+      <p className="muted">Each night (00:00-07:00 IST), every dataset in Shadow is compared for one slice of the companies FinLit holds (the slices rotate night by night, so consecutive nights together cover every company; each night shows which slice it compared): FinLit's stored FinEdge answer against the platform's. A night is clean when at least 99.5% of the answers match within 0.5% on every figure. A dataset is ready after {r.readyNights} clean nights in a row.</p>
       <div className="tablewrap">
         <table className="ds-table">
           <thead><tr><th scope="col">Dataset</th><th scope="col">Last night</th><th scope="col">Match rate</th><th scope="col">Compared</th><th scope="col">Not on platform</th><th scope="col">Visitors' sample</th><th scope="col">Clean nights</th><th scope="col">Worst differences</th></tr></thead>
@@ -207,7 +209,7 @@ function Readiness({ r }: { r: DataSourceState }) {
               return (
                 <tr key={x.dataset}>
                   <th scope="row">{x.label}</th>
-                  <td>{x.lastNight ?? "—"}</td>
+                  <td>{x.lastNight ?? "—"}{x.lastSlice ? <span className="muted"> ({x.lastSlice})</span> : null}</td>
                   <td>{x.matchRate == null ? "—" : `${x.matchRate}%`}</td>
                   <td>{x.compared.toLocaleString("en-IN")}</td>
                   <td>{x.failed.toLocaleString("en-IN")}</td>

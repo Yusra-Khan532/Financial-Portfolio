@@ -22,6 +22,431 @@ state to #796. The newest version on `main` wins.
 6. Set up your own hourly check-in (see "The hourly check-in"), and disable the old one if it still fires into the old session.
 7. Continue: merge on green, unblock sessions, hand out next steps, answer the owner.
 
+## 23 Dec 2026, 00:30 UTC (06:00 IST): changes since 18:55 (read first)
+
+- **Merged:** train 14 (14 PRs incl. #2155 #2160 capture first, #2109 #2250), train 15 (#2242 security-scan skip, #2276 lender margins, #2288, #2214), train 16 (#2275 restore tool, #2087, #2269, #2290), train 17 at 00:20Z (#2296 #2298 #2181 #2246 #2194 #2295 #2258 #2149 #2300 #2273 #2268). Live f4ba68d holds the restore tool.
+- **Train 18** (lane 3, #2210, stacked on train 17): #2158 #2302 #2248 #2281 #2282 #2294 #2280 #2305 #2306 #2221 #2192 #2299 #2307. Its first build was red on B7's fertilizer test (#2192's on-topic guard hid the Fertilizers doc); OWN-AI fixed it test-first (48c946d). **Train 19** (forming, 14): #2141 #2311 #2091 #2297 #2309 #2082 #2293 #2312 #2314 #2317 #2315 #2318 #2319 #2320.
+- **Train build notes:** a PR stacked on another with criss-cross merge bases uses base "auto" (plain `git merge-tree --write-tree CUR HEAD`); trainsim.sh with an explicit base reports a false conflict there. A rebuilt train whose parent no longer exists must lose its trains/N.parent file, or the watcher waits forever. The other coordinator merges in :00-:20; each of its backend merges makes a built train stale (rebuild from the new main; the plan's heads and bases stay).
+- **[jobs-urgent]:** a squash merge of a one-commit PR takes the commit's title, not the PR title, so renaming #2296 did not carry the tag. It goes in this handover PR's title instead (docs only), so the jobs move carrying #2155/#2160 (FinEdge capture first) skips the 4 h spacing. The capture was idle 18:49Z-00:20Z+ behind run-alone turns; FinEdge access ends 26 Dec 23:59 IST.
+- **Lost reports:** the prune did not run on 22 Dec (lastAttempt 21 Dec 21:10:04Z), so only the 21 Dec restore is needed (finlit-2026-12-21_210834.dump from the off-site server). C2's runbook: step 0 sent to the owner; never `deploy.sh restore`.
+- **Answer check (#873):** run 6 (first run on the own no-model path) is not comparable with the 20 Dec model run. Faults found and being fixed: grader ignored FinLit Learn citations (#2314), timeouts counted as fails (#2317, latent), Learn reads ran signed out so Gold saw no paid sections (A12b, stacked on #2317), the on-topic rule failed correct answers (B7). Real gaps: the ladder reads only the parent industry doc (OWN-AI, one fix for nine prompts); KPI registry gaps (A13 #2320, a bank deck reader for CASA).
+- **Jobs:** an unmeasured light job (fewer than 3 runs) never went in a run-alone gap, so kpi-registry waited all night; C2 bounds it by its max runtime (PR coming). Migration 337 is A14's (#2306).
+
+## 22 Dec 2026, 18:55 UTC (00:25 IST 23 Dec): changes since 16:50
+
+- **Merged: train 8 (#2224) and train 10 (#2224 again, lane 4), 8 PRs at 18:45Z:** #2198 #2222 #2074 #2231 #2233 #2097 #2240 #2080. Train 9 was abandoned (its PRs went to trains 10, 12, 13). Train 11 (#2203 lane 2: the B3 page-card stack #2220 #2229 #2236 #2237 #2238 #2241 #2243 #2244 #2245 #2247 #2265, all merge commits) is landing. Train 12 (#2210 lane 3: #2213 #2271 #2257 #2261 #2264 #2252 #2262 #2254 #2256 #2259 #2272) and train 13 (#2190 lane 1: #2235 #2076 #2188 #2073 #2251 #2255 #2267 #2249 #2266 #2263 #2153) follow. Train 14 (#2224 lane 4, head 21551207, 15 PRs): #2155 #2160 #2092 #2088 #2234 #2093 #2034 #2260 #2239 #2109 #2250 #1855 #2275 #2279 #2270. #2276 was pushed by mistake and taken out with a tree-identical commit on top.
+- **How trains are built and landed now (scratchpad trains/N.*; write these into a new coordinator's scratchpad if lost):**
+  - Lane histories carry old train merges, so a plain `git merge` finds two merge bases and reports false conflicts. Build each train with an explicit base per PR: `t=$(git merge-tree --write-tree --merge-base=BASE CUR HEAD)`, `CUR=$(git commit-tree $t -p CUR -p HEAD)`. BASE is merge-base(PR, main), or the dependency's head for a stacked PR. Give the lane session the list (pr, head, base) and the expected final tree hash, and have it check the hash.
+  - Land on a lane without a force push: `c=$(git commit-tree CHAIN^{tree} -p <lane head> -p CHAIN)`, `git merge --ff-only $c`, check that `git diff CHAIN HEAD` is empty, then plain push.
+  - Stacks (a PR that contains another PR of the same train, or of an earlier train that lands it with a merge commit) land with merge commits: trains/N.mergecommit. Never stack on a PR that an earlier train squash-merges.
+  - Before merging, traintree.sh replays the train onto main exactly as trainmerge lands it (squash, or merge --no-ff for mergecommit PRs) and compares trees, excluding MERGE-TRAIN*.md. Since 18:40Z it accepts commits that reached main from outside the trains (at most 3, or none touching backend/.github/deploy, the owner's freshness rule) only when none of their files is one the train changes. This was tested both ways (#2116 accepted; a commit touching ask/api.py refused). It is meant to run before a train starts merging; mid-train it reports the train's own landed files as overlap.
+  - CI policy: a train's own run is the merge gate. Queued PR runs of PRs riding a train are cancelled to free runners (66 cancelled today, all ours; owners told). Never cancel a run of a commit whose Platform CI is running or green, or one a deploy waits on.
+- **LOST REPORTS (urgent, #899):** the 21 Dec 21:10:04Z prune ran pre-#2024 code (kept the top 500, no copy check). The owner's read-only count found about 1,936 companies with a successful load in 30 days and no stored report: 805 with statements in the FinEdge capture (AAVAS, Afcons, Bosch Home Comfort, IRCON, KSB, MapmyIndia, MedPlus, Neogen, RITES, V-Mart, Zee Media, HOMEFIRST, FEDFINA …) and 1,131 not in the capture (mostly BSE codes and small NSE names; the backup is their only copy).
+  - The copy: the live server keeps only the newest 2 dumps (both 22 Dec, after the prune). The other server (backup-offsite.sh status; 7 days kept; each earlier day keeps its newest) holds finlit-2026-12-21_210834.dump, which started 90 s before the prune (pg_dump's snapshot is fixed at its start). Fallback: finlit-2026-12-20_204417.dump. The owner hard-linked both (with .sha256) into /srv/finlit-backups/keep/ on the other server (link count 2), so thinning cannot remove them. He was asked to pin finlit-2026-12-22_165142.dump too (the copy of whatever tonight's prune removes).
+  - The tool: #2275 restore-lost-reports.sh (train 14), read in full. check builds and drops a scratch DB and proves coverage per company, by group and rank band, writing nothing live. run is one transaction: INSERT … ON CONFLICT DO NOTHING, then an explicit CASE per row on etag and md5; any different or missing row rolls everything back. It needs CONFIRM=yes. The owner runs it only after #2206 is live in the jobs container (the jobs move, drainAt about 20:48Z), and not across 20:30Z. C2 recommends restore over a frozen rebuild for the 805, which I agreed. Open question to C2: did that prune also delete price or other rows, and do they come back by themselves?
+  - Tonight's prune runs (jobs never stop) on cd3b24f code (keep 2,500, no no-copy guard). It cannot lose more of the 1,936, but the restore run must wait for the move.
+- **Lender margins (IRFC and others):** C2's lender-by-kind rule (finance costs ≥ 10% of expenses) with the guard that restates a period only when stored op = revenue − (expenses − finance − depreciation) within 0.02. Latest quarter before → after: IRFC 99.4 → 24.2, IFCI 71.2 → 58.0, SBI Card 33.2 → 17.8, VIJIFIN 76.5 → 72.6; SBI Card FY25 is already after interest and left alone. A3-odd-2's #2276 now withholds IFCI and SBI Card like IRFC until that lands (train 15). A14's #2181 (e840bf9) stops drawing margin charts for the five non-bank lender reports (the live five-quarter chart drew 65–98%) until the restate is live; C2's restate is the signal to lift it.
+- **Answer quality:** OWN-AI #2279: 83 of 1,081 no-key answers showed raw "&amp;" entities, fixed by unescaping in facts_of (answers render as text, so it is safe). B7 #2270 at 0b94d56 passed OWN-AI's 1,081-answer re-score: 0 real answers newly hidden, 17 wrongly hidden ones back, 4 known off-topic rows still shown (accepted). Both are in train 14. CI-speed #2255 (train 13) moves the claims_867 and figcheck timing tests to CPU time with the same limits.
+- **Train 15 (after train 13 lands, ping the owners in the scratchpad's ping_after_13.txt to merge main once):** OWN-AI #2221 #2273 #2192; A3-odd #2078 #2086; data-even #2258; A3-odd-2 #2246 #2276; A13 #2082 (#2248 after #2073); A12b #2091; A3-even-2 #2149 #2158; CI-speed #2269; A14 #2181 #2280 (migration 332); #2268 after #2188.
+- **Owner decisions open:** #2242 (skip three security scans on PRs that don't change their inputs; a security-check scope change, so the owner decides). An optional ingest command for the lenders is superseded by the restore.
+- **Migrations:** 331 (#2239), 332 (#2280), 336 (#2264). Next free: 337.
+
+## 22 Dec 2026, 16:50 UTC (22:20 IST): changes since 13:50 (read first)
+
+- **Merged: trains 6 and 7 (53 PRs today in trains 1-7).** Train 6 (15:55Z, #2210 lane 3): #2225 #2218 #2219 #2212 #2189 #2227 #2072 #2187 #2069 #2070. Train 7 (16:21Z, #2203 lane 2): #2165 #2176 #2193 #2079. Train 8 (#2224 lane 4: #2211 #2197 #2183 #2230 #2083 #2071 #2077) waits on its last check. Train 9 (#2190 lane 1, head a22167f, stacked on train 8): #2213 #2198 #2222 #2074 #2231 #2233 #2097 #2240 (#2235 and #2188 skipped for conflicts; their owners merge main after train 8). Train 10 plan: #2271, #2155, #2160, #2235, #2188, #2192, then the rest of knownqueue.
+- **#2165 revert trap, the recipe that worked (train 7):** train 2's revert c28df36 is in the lineage, and `git revert c28df36` conflicts. Instead merge #2165 at its sha (it conflicts in platform-ci.yml only), then `git checkout <#2165 sha> -- .github/workflows/codeql.yml .github/workflows/platform-ci.yml .github/workflows/platform-frontend.yml .github/workflows/platform-security.yml finlit-platform/backend/tests/test_ci_draft_gate.py` and commit. Verify the diff against the #2165 sha is empty for those five files.
+- **LESSON (my mistake, 14:10Z): never cancel a run of a deploy candidate.** auto-deploy deploys the newest commit whose EVERY push-event run finished success/skipped/neutral (CI_IGNORE=platform-image only), so codeql counts and cancelled counts as red. Clearing superseded queued main runs, I cancelled cd3b24f7's queued codeql; live then waited until a re-run finished (~15:45Z) and deployed at 16:41Z. trainmerge.sh now skips the runs of any commit whose Platform CI is running or green. Also: the deploy window is AUTO_DEPLOY_LOOKBACK 20 (up to _MAX 60 first-parent commits above the deployed one, 12 GitHub asks per check, oldest first, final reds kept). Trains add commits fast; a train's last commit is the one that turns green, so keep at least one green commit within 60 of live.
+- **Live:** cd3b24f since 16:41Z (trains 1-3: #2167 #2147 #2164 #2168 #2163 #2130 #2106 #2161 #2173 #2175 #2177 #2170 #2179 #2121 #2055 #2084 #2062 #2059 #2103 #2101 #2068 #2120 #2139 #2095 #2154 #2146). Sessions were told to run their live proofs.
+- **Jobs move bug (C2, #2271, urgent):** the jobs container stays on fdb1437 because deploy_gate counts jobs QUEUED to run alone as running (alone_names), and on this host one is almost always queued (market-mood every 30 min), so every move drains to its hard bound (295 min; ~17:39Z today). The fix names only jobs running alone; merges after #2213.
+- **FinEdge after 26 Dec (RESULTS-READER, C2): docs/finlit-ai/FINEDGE-AFTER-26-DEC.md (#2253).** 18 FinEdge-only series; 7 breakers. Fixes open:
+  - #2257, CRITICAL, on main by 24 Dec 12:00 IST: the safety net starts when FinEdge goes dark in any form (12 bad in a row over 2 min, then 3 probes); it clears by itself and shows in Console; a rebuild never overwrites a stored report with less.
+  - #2260: ingest price never older than stored.
+  - #2261: premium serves the last kept copy with its date; Redis cap 8 MB, worst case under 9 MB of 256 MB.
+  - #2264: durable kept copy, migration 336, after #2261.
+  - #2252: shareholding "provider figures as of 26 Dec 2026" when a quarter is due and missing.
+  - #2262: Reg 33 results due-and-missing mark, after #2252.
+  - #2254 (C2): calendars count "source ended" as a skip.
+  - #2256 (C2): read-only core-capture count script.
+  - #2259 (C2): split/bonus "not adjusted" note.
+  - Deadlines: the shareholding source (exchange Reg 31 XBRL, after the #2174 probe) must be live by ~21 Jan 2027. The FinEdge refresh pass needs ~65 of the 98 h left at 2,576/h; it ran 6 h today, so #2155, #2160 and #2213 lead the trains.
+- **Quality probes:**
+  - B3 #2265: 705 wrong-subject questions over 9 sectors, 198 false matches to 0, plus NBFC filed D/E from the KPI registry.
+  - OWN-AI #2268: a no-outside-key launch proof over every member path. It found the "1966 world cup" off-topic serve; B7's fix is #2270, which must grow to a ~200+200 probe with 0 off-topic shown before it merges.
+  - CI-speed #2251, #2255, #2267, #2269: wall-clock tests moved to events or CPU time, no limit raised, 2 never-failing tests fixed. The template DB run had 4,110 passed and 0 failed at 4,112 of 6,428; the first 214 files are being redone on one pinned sha.
+- **Migrations:** 336 RESULTS-READER (premium_kept). Next free: 337.
+- **Workspace:** #924 created for data-even's 17 extra reports (ranks 246-263; rank 262 left blank for lack of stored data).
+- **Owner, optional read-only checks:** the website may be killed by its 500 MiB limit (MEM: median 756 MB RAM+swap, restarts at 07:13, 10:01 and 11:30 UTC that match no deploy): `sudo dmesg -T | grep -iE 'killed process|oom' | tail -20` and `docker inspect finlit-app-1 --format '{{.State.OOMKilled}} {{.RestartCount}} {{.State.StartedAt}}'`. If live stalls again: `bash /opt/finlit/src/finlit-platform/deploy/aws/auto-deploy.sh status`.
+
+## 22 Dec 2026, 13:50 UTC (19:20 IST): changes since 08:50 (read first)
+
+- **39 PRs merged through trains today**: train 1 (10) and train 2 (9) at 12:22-12:23, train 3 (5) at 12:36, train 4 (7) at 12:55, train 5 (8) at 13:47. Train 6 (PR #2210, 10 PRs) is in CI; train 7 is built when its PRs are green (#2165 draft gate, #2176 FinLit AI for paid members, #2211, #2197, #2213, #2198, #2222, #2183, #2231, #2233, #2185, #2230, #2235).
+- **Four lanes, reused**: lane 1 TRAIN (claude/merge-train, PR #2190), lane 2 TRAIN2 (PR #2203), lane 3 TRAIN3 (claude/merge-train-3, PR #2210), lane 4 TRAIN4 (session_01BUFeL7wETmxQn13LuVk99E, claude/merge-train-4, PR #2224). A lane whose train merged takes the next train by `git merge --ff-only <newest train head>` (its old head is an ancestor), so no force push; the PR is retitled "TRAIN n (never merge)". Train PRs never merge.
+- **Merge window with the other sessions** (agreed 10:47-11:49 UTC): the other coordinator (task #914) and the repository-analysis session merge only at UTC minutes 00-19 (IST :30-:49); trainmerge.sh waits during it. A note asking the same is on tasks #917, #919 and #920 (their session couldn't be messaged).
+- **Stacked-train freshness** (trainfresh.py): main commits that are not an ancestor train's merges are judged exactly as pr_freshness.py judges a PR (the owner's rule, #2052): fresh if at most 3, or none touches backend/.github/deploy. Before, any such commit made the train stale, which is stricter than the owner's rule.
+- **TRAP, keep in mind**: train 2 took #2165 out with a revert commit (c28df36). Every train since descends from it, so #2165's old head counts as merged there and its changes stay reverted. The train that carries #2165 must first `git revert --no-edit c28df36`, then merge #2165 (7525fd9), and check that backend/tests/test_ci_draft_gate.py and the draft guard on every workflow job are present. Main is unaffected (each PR squash-merges with its own head). Found by CI-speed.
+- **Pre-merging a conflicting PR into another** (to get it into a train early) leaves it "dirty" against main once the first PR squash-merges; the owner then merges main in once more. Happened to #2211, #2197, #2213, #2198, #2074, #2222.
+- **Stacked PRs with a non-main base** (AI-CONTENT's #2194 → #2202 → #2215 → #2223 on #2188) can't ride a train; after each lands, AI-CONTENT retargets the next to main and merges main in.
+- **CI waste**: trainmerge.sh now cancels the queued codeql and platform-image runs of a train's intermediate merges (the owner's standing rule; Platform CI's concurrency already cancels its own). The Actions queue was 96 runs at 13:20; the live site lags main by about two hours for that reason.
+- **Jobs**: the 10-minute settle before every run-alone turn idled the box for hours (C2: #2213 starts after 60 s of nothing running). company-mix has never run (about 5 h behind three different heavy jobs) and kpi-registry not since 10:01: C2 is to cover a bounded turn for never-run light jobs in #2213 before train 7.
+- **Statements**: 348 stored / 135 null of the 483 cited companies at 13:18 (331/152 at 07:22), none dropped since 07:22; #2171 and #2206 merged in train 4.
+- **Owner, optional, nothing blocks**: #839 promise tracker look (TCS or INFY, signed in); open TITAGARH, JWL, ORIRAIL, CARERATING, ICRA, MEDPLUS, VIJAYPD and KMEW pages signed in (A3-even-2's guard refused live-side-effect calls); #2046's server-side proof (ci_reds file); the merge-queue setting question.
+
+## 22 Dec 2026, 08:50 UTC (14:20 IST): changes since 06:20 (read first)
+- **Three merge-train lanes.** Lane 1 TRAIN (session_01BUFeL8zQjheXTppBz7HTbj, branch `claude/merge-train`, PR #2190). Lane 2 TRAIN2
+  (session_01BUFeL8r3hXqrqbgCpoDiB8, its own branch, PR #2203). Lane 3 TRAIN3 (session_01BUFeL5qvvonaXiQZokvE17, branch
+  `claude/merge-train-3`, PR #2210). Each train PR is "never merge" (held in pending_holds). A lane session pushes only to its own branch;
+  it can't open a second train, so a new lane means a new session. Trains stack: train 2 is built on train 1's head and train 3 on train 2's,
+  so all three run CI at once. Train records live in the scratchpad `trains/<n>.{txt,in,pr,head,parent,merged,done}`:
+  - `trainbuild.sh <n> [max] [base]`: picks queued PRs that pass everything but freshness, skipping held PRs (a hold counts as met when its
+    PR rides this train or an open one) and PRs already on an open train.
+  - `trainwatch2.sh` (background): every 3 minutes, `trainmerge.sh <n>` for each open train, oldest first.
+  - `trainmerge.sh`: an unstacked train needs `VERIFYONLY=1 mergeknown.sh <trainPR>` (green and fresh). A stacked one needs its parent
+    `.done` and merged whole, its checks green, and `trainfresh.py` (main since its run's base holds only ancestor trains' merges, from the
+    `.allowed` file built from every ancestor's `.merged`). Then it squash-merges each PR with its exact head, back to back, stopping on any
+    head move or anyone else's commit.
+  - `mergeknown.sh`: a queued "backend" summary job is ignored when all 4 shards succeeded (#2196 removes that job), and `pr_freshness.py`
+    accepts a started-but-unfinished run.
+  - Single update-branch refreshes are switched off: stale PRs go by train.
+- **Trains going stale.** Other chats merge to main in bursts (7 commits in 30 minutes at 08:05), with a runner queue of about 2 h (92 queued runs).
+  The fix within the owner's freshness rule: refresh each train by a plain merge of main (lane 1), then of the parent train's new head (lanes 2
+  and 3), and record the new `.head`s. The rule is unchanged. CI-speed measured 9 h (18,289 runner-min): 29% went to PR runs later cancelled,
+  mostly superseded by another push to the same PR (a full Platform CI run is 139 runner-min). Every session has push discipline (push only
+  when local suites are green, one push per fix set; don't merge main into a green PR unless asked). After #2165 (draft gate) merges:
+  broadcast "open new PRs as draft, mark ready once". Early main-red alarm #2216. GitHub's merge queue may need an org-owned repository
+  (the owner checks Settings > Rules); CI-speed's `claude/ci-merge-group-ready` is prepared, not opened.
+- **Trains now.** Train 1 (#2190, refreshed head cf141fde on main 3ba92e40): #2095 #2139 #2120 #2068 #2101 #2103 #2059 #2062 #2084 #2055.
+  Train 2 (#2203, head 16fd01e7): #2165 #2121 #2179 #2170 #2177 #2175 #2173 #2161 #2106 #2130. Train 3 (#2210, head fa59cd80): #2163 #2168
+  #2164 #2147 #2167. These conflict with train 1/2 content, so their owners merge main in after trains 1 and 2 land: #2176 (launch, PLAN.md),
+  #2183 (with #2084 in deep_report_facts.py; A3-auto has it resolved locally), #2155, #2160, #2162.
+- **Vanished stored statements (data-even 07:19).** 152 of 483 companies cited by A3 even batches 6-9 read null (80 are ₹1,000 Cr+). Cause: the
+  21 Dec 21:10 UTC prune ran pre-#2024 code (jobs had not moved yet) and kept only the top 500. Fixed in jobs since 03:04. #2206: prune keeps a
+  company unless the capture holds its annual P&L, and names each drop with its reason; a capture-only rebuild test found one gap
+  (per-company announcements) and closed it, so a company can be rebuilt with no FinEdge call after 26 Dec. #2171: ingest-day 40 min, cited
+  companies (2,814, from every live deep report's links) built first; DEEPA/ARCOTECH linked in data-even batch 10. #789 reopened. C2's
+  read-only SQL (pruned vs never stored) waits for the owner.
+- **Jobs.** The nightly ingest skipped 21 Dec night by the 20-hour rule (the day run was late); #2171's ingest-day covers it. market-mood
+  (465 MB p95) holds the run-alone turn behind technicals; it can and does run. #2213 (on #2197): backfill (a light job starts beside only if
+  it fits now and ends first), aloneTurn on /api/jobs/status, a "not in the jobs code yet" reason. #2211: sentiment one text at a time (batch
+  scores depended on batch-mates, about 3% band noise; peak 492 → 174 MB). Re-score with a one-line version bump once #2211 and #2205 are
+  live, run on Actions. Jobs container moved to cb14069 at about 08:45.
+- **New PRs:** #2204 (TCS/LRS sense), #2205 (news-sentiment to Actions), #2206, #2207 (money sums, after #2201), #2211, #2212 (B7 cards:
+  flows, index high, trend, breadth, glossary), #2213, #2214 (B3 COM profile/mix + M6 table; partial cards 3 → 0), #2215 (stablecoins, after
+  #2202), #2216, #2217 (free Learn embeddings to Actions, after #2205). The session list gained TRAIN3, OWN-AI (session_01BUFeL5UFwKfqSMzxsecdfb)
+  and RESULTS-READER (session_01BUFeL9LSFhy1Xu3hoPwbN2, #923).
+
+## 22 Dec 2026, 06:20 UTC (11:50 IST): changes since 03:40 (read first)
+- **Merge train (new, the fix for the freshness deadlock):** the freshness rule (#2052, `pr_freshness.py`) re-tests a PR whose green run is older than
+  main's risky changes; main moves hourly and the job queue is about 2 h long, so PRs refreshed one by one never caught up. Session **TRAIN**
+  (session_01BUFeL8zQjheXTppBz7HTbj) owns branch `claude/merge-train` and PR **#2190 "[merge train: CI only, never merge]"** (held in
+  pending_holds as NEVER-MERGE-TRAIN). The coordinator picks up to 10 queued PRs that pass every merge check except freshness
+  (`CHECKONLY=1 mergeknown.sh`, via `trainbuild.sh <n>`), sends TRAIN "TRAIN <n>: base <sha>; <pr>:<sha> ...", TRAIN merges them onto main in
+  order (skipping conflicts) and pushes. When #2190's run is green and fresh (`VERIFYONLY=1 mergeknown.sh 2190`), `trainmerge.sh <n>` squash-merges
+  each PR with its exact head sha, back to back, stopping if any head moved or anyone else's commit lands on main in between (then rebuild).
+  `trainwatch.sh` runs this every 3 minutes. Train 1 (head dfbbb903): #2095 #2139 #2120 #2068 #2101 #2103 #2059 #2062 #2084 #2055.
+- **Slot fix:** `updating.txt` slots were never freed after an update finished green-but-stale again; mergeknown now frees a slot whenever it reaches
+  that PR with no pending checks. The PAUSE-after-merge step is dropped (auto-deploy deploys the newest green commit regardless).
+- **Launch block (queue front):** #2176 (FinLit AI for paid members, no key), #2121 (500/1000 quotas), #2163 (owner-approved Legal wording,
+  ai_outside off, migration 334), #2179 (lender basis at read time), #2183 (fact-builder lender flag), #2191 (C2 data correctness; #2141 then
+  #2150 hold on it), #2175, #2173.
+- **New PRs:** #2181 A14 five charts; #2182 C2 batch lender flag (after #2179); #2183 A3-auto lender flag; #2185 OWN-AI FAQ question matching
+  (section leads stripped); #2186 MEM results-quarters LRU (6 kept, 2 pinned); #2187 MEM cache byte caps (deals 16, table 16, traits 8 MB);
+  #2188 AI-CONTENT rates and bonds concepts; #2189 B7 central-bank names skip the Banks industry; #2191 C2 data correctness. Migration 335 =
+  #2178 learn_source_marks; next free 336.
+- **AI quality (honest):** strict grader 12 pass / 20 partial / 82 fail / 16 gap of 130 (local). OWN-AI's serve-time on-topic guard (branch
+  claude/own-ai-ontopic-guard, on B7's claude/h2h-grader-strict) hides 1 real answer per 20 switched in the worse sample; B7's fixes (Source lines,
+  regulator as soft subject, MFD-03 must-pass) are in. After the guard about 74% of no-key bank questions end in honest gaps: the headline for
+  the owner; OWN-AI is sending the top gap subjects for AI-CONTENT and the card sessions.
+- **Lender margins:** A3-odd-2's rewrite of 7 Learn reports is drafted on #2183 (flipped sentences rewritten, summed totals removed); it rebuilds
+  the fact files and runs the exact-match test once #2179 is live. A true after-interest margin above 50% is real (Aptus, Authum, IFCI, Tourism
+  Finance); under Rs 1 Cr quarterly revenue shows n.m.
+- **Memory:** web RSS step at market open was a one-time library import (#2095 removes it); results._entries was the only unbounded cache (#2186).
+- **B3:** #2163 pushed (9cacd84); faq_match off-subject fix (4 of 6 wrong) in progress, sharing one page-pointing helper with OWN-AI.
+
+## 22 Dec 2026, 03:40 UTC (09:10 IST): changes since 01:45 (read first)
+- **FinEdge freeze (the key finding):** the owner's read-only Console compares (TIMKEN, NATIONALUM, 512065, 504346, MMTC, then RELIANCE) show every platform financial dataset is `X-FDP-Source: finedge-copy` (statements including Sep 2026, segments, ratios, basic, price ratios, shareholding, dividends, corporate actions, profile, peers); only `quote` is the platform's own. From 27 Dec those figures freeze. Nothing breaks on 25-27 Dec (figures stay dated), but the Oct-Dec 2026 results (from about 10 Jan) need FinLit's own reader. Posted on #899 and #923.
+- **New session RESULTS-READER (session_01BUFeL9LSFhy1Xu3hoPwbN2, task #923):** rule-based quarterly results reader over the filing text already in document_pages (no new fetch path; the Worker relay route is the documented one). Every figure is tied to the filing's totals or dropped and counted; a row whose label the PDF lost is kept only when the layout fixes its identity ("label inferred", counted). #2156 (reader v1, pure code) is queued. Proof on 20 IR filings from 17 NIFTY 50 companies: 152 of 159 lines match; the 7 differences are 5 EPS (store divides by gross shares incl. treasury; filing right), 1 restated, 1 derived. Dates: proof 24 Dec, store path on migration 333 26-29 Dec, job 30 Dec-2 Jan, live 5 Jan 2027. Its read-only server proof command (after #2156 is live): `bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh compose exec -T jobs python -m finlit.worker results-reader-check`. **A13** builds lenders and insurers on the same contract (branch claude/923-pl-lenders, merges after #2156).
+- **Filing list dependency:** feed_items (results filings) come from FinEdge /corp-announcements routed as the platform's announcements dataset; after 26 Dec the reader and the as-of note need it to answer `platform`. C2's per-dataset source probe (shadow-priority PR) settles it on its first night.
+- **Copy rule rebuilt (C2, data-correctness PR):** 504346 was a false positive (two-decimal crore rounding). Build time: full-rupee test (at least 4 equal non-zero lines and at least 80%, plus a run rule); read time: two-decimal backstop (at least 6 lines and 80%, plus the run rule). TIMKEN x3, NATIONALUM FY20 bs, 512065 Jun 2026, MMTC Jun 2025 stay blank (confirmed copies).
+- **FinEdge capture:** 169,296 pending, no calls since 21 Dec 00:41Z. Queue front: #2161 (company-docs 300 to 200 MB, own-writer 300 to 120 MB, so company-docs rebuilds before its 22 Dec 16:21Z SLA), #2106, #2129, #2130, #2155 (late market-facing job before due_by; pinned list of 11, world jobs out), #2160 (capture first 15:45-09:00 IST daily to 26 Dec 23:59 IST; yields to members' daily-data jobs, data-shadow and company-docs past their promise; NIFTY 500 plus user_companies first; progress line on /api/jobs/finedge-capture). About 77 capture hours against about 59 needed; C2 sends a forecast every morning; on 24 Dec, if short, add day slots on 25/26 Dec.
+- **As-of note (C2, after launch, before 10 Jan):** "results filed, figures coming" wherever feed_items has a newer result than the stored statements; no figure labelled latest once a newer quarter is filed; quarter inferred only inside SEBI's 45/60-day window.
+- **P/E basis:** P/E = market cap / last four quarters' attributable profit on gross listed shares (incl. company trusts), so it's overstated where treasury shares exist (M&M about 11%). Before the freeze: the basis stated on the page (C2). After the reader stores filed EPS: P/E from filed basic EPS.
+- **OWN-AI:** #2142 corrected (the drill read Learn as a visitor); PR3 relevance gate serves (weak lists 330 to 71; 201 honest "what FinLit has" naming the question; recall checked on 20 hand-read samples); PR2 quoted answers in shadow until a 60-answer hand-read is at least 95% on-subject. F4 measured: in-process query vectors give no gain for +140 MB per worker, so OWN_QUERY_VECTORS stays off and the models service is not switched on for vectors; the re-ranker is measured next. have_text no longer promises a written answer when no engine has a key.
+- **Owner approved (03:25-03:30Z) the Legal wording in #2163 (B3), refined:** no AI provider or model named anywhere and no mention of outside services; only "answers are built from FinLit's own data, filings and reports, with sources" and "handled on FinLit's own server". Plus ai_outside default OFF (migration 334). #2163 enters the queue once B3 pushes both.
+- **Layer 4 (A14):** 0 of 2,706 figure sections carry a filing link. Approved design: serve-time source marks (registry cells to document and page; statement figures to the company's own results filing for that exact period, labelled "check in the company's results"), fail-open, about 61-65% coverage; risky merge, so by 24 Dec 18:00 IST with 20 hand-checked marks, or after launch.
+- **Merged since 01:45:** #2112 (Pillow scoped ignore, main green on pip-audit), #2108, #2110, #2114. **CI backlog:** about 136-161 queued runs (many from another team's PRs); main's deploy run (cb14069f) is waiting for runners, so live is still 04d6cb3. Superseded main runs and queued runs on held, later and superseded PRs were cancelled; CI-speed is designing main-first CI and path-filtered security scans.
+- **Migrations:** 333 RESULTS-READER, 334 B3 (ai_outside default off). Next free: 335.
+- **Closed hosts added:** commerce.gov.in, ionexchangeglobal.com, www.infosys.com, www.tcs.com, www.nestle.in, cdn.shriramfinance.in, media.britannia.co.in, ntpc.co.in.
+- **New PRs:** #2149 and #2158 (A3-even-2 A3-extra, after #2063), #2150 (A3-odd-2 fault fixes, after #2141), #2153 (isin test isolation), #2155, #2156, #2160, #2161, #2163 (owner text).
+- The merge queue hit its 2-hour limit at 03:23Z and was restarted; the deploy watcher was restarted at 03:20Z.
+
+## 22 Dec 2026, 01:45 UTC (07:15 IST): changes since 00:30 (read first)
+- **Owner decision (01:40Z): FinLit AI gives Gold 500 and Platinum 1000 questions a month (from 100 and 300; Combined stays 60), answered by our own AI only, with no outside API key.** Any path that still needs a key is a launch gap. #2121 (plans, B3) is out of the queue until it carries 500/1000, plus a test that the pages and the enforced quota agree and that retried or failed answers aren't double-counted. New session **OWN-AI** (`session_01BUFeL5UFwKfqSMzxsecdfb`) runs the no-model drill (`ai_outside` off) over the whole question bank, writes `NO-KEY-READINESS.md` (dead ends, capacity for these quotas on 2 GB, the quality bar for each local path) and fixes the gaps test-first, in coordination with B7 (ask engine) and B3 (cards, plans). The server upgrade is expected in about 2 weeks; nothing waits for it.
+- **Main red #2: Pillow pip-audit** (GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940; every Pillow version, no fixed release). Pillow reaches backend and site-api only through reportlab and pdfplumber; no FinLit code imports PIL or names ImageMath. The owner approved a scoped, dated ignore: #2112 (CI-speed) uses `.github/scripts/audit_ignores.py`, one advisory, both requirements files, until 29 Dec, with a guard test that fails if any FinLit code imports PIL; every other advisory stays strict. The queue accepts that one red on stale PRs only once #2112 is merged, only before 30 Dec, only if the PR touches no requirements or audit files, and only if the log names no other advisory. #2112 is first in the queue.
+- **#910 cause (data-even):** the jobs container on an older release rewrote the Learn docs hourly from its own files (`loader.sync` guarded only by the team-pack number), so batches 8 and 9 flip back to the old text whenever jobs lag web. Fix #2120 [urgent]: an older release never overwrites docs a newer one wrote (an explicit override for rollbacks; skip logged). It self-heals at the 02:35Z jobs drain until #2120 is live.
+- **price-sections is about 65 h late** (last success 19 Dec 08:43Z, waiting for memory while finedge-capture holds it with 0 calls), so price charts and technicals are on 18 Dec closes and listing (#908) waits behind it. C2 is checking that #2038 gives it the run-alone turn after the jobs move, and is adding a rule that a capture pass with 0 calls for 10 minutes yields to a job past its SLA.
+- **Data rules decided (C2):** near-copy statements with a ₹1 Cr line floor (3 real hits: WELENT FY23, PATELENG FY19, Ekansh FY25); TTM D/E kept with a note naming both periods where it differs from the latest FY (TEGA, VEDL), not replaced; underwriting insurers' D/E blank (MEDIASSIST excluded); negative-equity D/E blank everywhere; days over 3,650 blank; whole-year unit faults (300x above, anchored on the latest year) withheld; one missing year is a gap shown blank, and only two or more missing years break a run (NMDC, fixing #1841's rule). #2084 also withholds days on revenue under ₹1 Cr (1,415 figures) or a balance over ten years of revenue (95).
+- **Other:** #817 done (rank 65 redirect is spec 13.1; A3-odd retires the never-served file after #2063); #2063 moved up the queue (it unblocks data-even's batches 10-12); the A3-odd depth pass is complete (67 reports, audit PASS; PRs after #2084's real refresh); refills (A3-odd-2's no-results list, ICICIPRULI) go into C2's #2090 gap set. New PRs: #2113 (B3 shareholding card), #2114 (A3-auto Brickwork rule), #2120 (data-even sync order), #2121 (B3 plans, held), #2122 (B7 figure-answer speed row). B7's #623 fix runs the 5 core search modes for all 60 questions first.
+- The container restarted at 01:22Z; the merge queue and deploy watcher were restarted from the same scratchpad files.
+
+## 22 Dec 2026, 00:30 UTC (06:00 IST): changes since 23:00 (read first)
+
+- **Main went red from a stale merge.** #1888 merged at 22:33Z against an older main; its moved Learn test landed on Forest Materials, which #2049 had already made a deep report. test_learn_640 ai_read and test_learn_640_rework test_2 fail on main d7dbecbed. The fix is the CI session's #2099 (the tests pick their doc by rule, every assert kept); it is first in the queue and a watcher merges it the moment it is green.
+- **The queue now checks freshness before every merge** (`.github/scripts/pr_freshness.py`, #2052): a stale PR gets Update branch (5 at a time) instead of a merge. PRs red or cancelled only from the #1888 break wait for #2099, then get Update branch. Every session was told to merge its remote branch before pushing.
+- **32 PR runs cancelled at 00:05Z** (all created after 22:34Z, all testing against the red main) to free runners for main's deploy and #2099. Sessions must not restart CI by hand; the queue re-tests them.
+- **Live moved 4893c52 -> 04d6cb3 at 00:14Z** (#2038, #2005, #1996, #2041, #2049, #2042, #2045, #2051, #2050, #2052, #2057). The jobs container moves at the capture pass's end, by the 02:35Z drain at the latest. Live checks: B7 smoke 8/9 (ICICIPRULI has no stored financials, on C2's refill list); A12b saw the deep reports render and #1996's blanks with reasons.
+- **FinEdge capture has made 0 calls since 21 Dec** (C2, /api/jobs/finedge-capture). Cause, measured on the server by the owner: `ingest:reader:waiting` was set in 6 of 6 samples (TTL 92-119), renewed every 30 s, because the on-demand lane always has a build; the drain log shows 151 claims since 22:35Z, mostly obscure BSE codes and an alphabetical run at 05:50 IST (a crawler pattern). `site_first` holds capture with no cap while the flag is up. Decision: C2 builds [urgent] a Redis sorted set `finedge:live` around every live FinEdge call; capture sends one request only when no live call is in flight (keeps the owner's 1 Dec rule literally; Redis down = capture holds as today). Second PR: known crawler requests go to the low pre-warm queue and never raise the reader flag (crawlers still get the page). 169,296 requests are pending; FinEdge ends 26 Dec 18:29 UTC.
+- **#2084 guards** (A3-auto, head 64812361): capex withheld above revenue or above 5x net investing outflow and 25% of revenue (UltraTech FY22 pinned as kept), 0.0 capex beside an outflow of Rs 100 Cr or more is not stated, changed year ends flagged and their ratios withheld, net debt labelled cash only, missing borrowings not stated. Found by A3-odd's dry run (Hero, Mphasis, OIL, Siemens).
+- **#2088 held**: it and #2062 both define `PROFIT` in figcheck.py. B7 renamed theirs PROFIT_EPS (d1a779c) and adds a pin test after #2062; noBasis is counted on the model's text first, then the inline label, then basis_line only if needed. D16's 5(c) stacks on it.
+- **gov-schemes never ran** (0 rows): C2's #2104 seeds the 32 schemes at each release, with outlay and period "not stated". PIB is refused, so outlays need another official source (after launch).
+- **New PRs**: #2102 order wins (after #2085), #2103 [urgent] Sector Pulse header ("Not yet updated for ..."), #2104. A3-auto's facts-macro branch (macro, schemes, tax rate) follows #2084. A12b has all 42 even std2 upgrades; A3-even-2 has 14 of 18 ranks 228-245 passing (4 stay unlisted); B3's holding card and B7's three branches open after #2099.
+- **Memory**: forecast-calibrate (440 MB) holds the run-alone claim; gov-schemes, doc-history, sectors, world-cluster and own-writer wait behind it until #2038 reaches the jobs container.
+
+## 21 Dec 2026, 23:00 UTC (04:30 IST 22 Dec): changes since 21:50 (read first)
+
+**The owner's new standing rules (22:30-22:45Z).** (1) Full speed, no waiting for fixed timings (the CLAUDE.md quiet-gap timing gives way; measure, one reversible step, no long job running, undo ready all stay). (2) **No compromise in quality.** No audit minimum, test or standard is lowered to get work out. (3) **5,000 words is a floor, never a target or cap**; reports go as deep as sourced facts allow and nothing is missed (target 40+ of 42 aspects). So #2075 (lower MIN_WORDS for thin A3-extras) is pulled from the queue and stays open, unmerged; a report that can't reach the full standard from real sources stays unlisted, no padding (274 Leisure Products, 281 Cycles, 282 Food Storage held, sourced material kept). All 14 sessions told.
+
+**Owner DB step done (MEM's plan).** PG_SHARED_BUFFERS=128MB appended to /opt/finlit/.env.aws (backup .env.aws.bak-shared-buffers, sha256 identical), CHECKPOINT, db recreated alone at 22:41:18Z (before calendars started 22:41:26Z; no overlap). SHOW shared_buffers 128MB, health 200. First after-reading (MEM: PASSED): Shmem 258,480 to 146,388 kB, db 343.6 to 206.4 MiB; MemAvailable 298 to 472 MB and swap 1400 to 1090 MB are mixed with a website restart at 22:36:08Z. MALLOC_ARENA_MAX=2 and MALLOC_MMAP_THRESHOLD_=131072 live in both uvicorn processes (#2028). Second reading due about 23:20Z with app memory and app cgroup swap (scratchpad step8b.txt), to see whether the website regrows to about 800 MB. Lesson: re-read /api/jobs/status in the minute before any restart the owner runs. The next deploy would also recreate db by itself while the PG line is present.
+
+**Merges.** #2057 (parse5 override to 8.1.1, jsdom stays 26.1.0) went green 22:31Z and merged; then #2054 #2018 #2020 #1888 #2053 (22:32-22:33Z). Queue paused until live moves off 4893c52. mergeknown.sh accepts the parse5 audit red only after #2057 and only on PRs touching no package files.
+
+**Deploy is stuck on runners, not on code.** At 23:00Z, 67 runs queued and 11 in progress; main d7dbecbed's Platform CI and Security pending since 22:33Z. The CI session (session_01BUFeL6V5ps4N53FTCpNVi9) is cancelling superseded runs and designing main-first priority (no test skipped). #2061 (8 shards) measured slowest shard 22.2 min vs 35-42.
+
+**Jobs.** The supervisor moved at 22:35:11Z to 4893c52 (has #2015, #2048, #2024; not #2038, #2005). results ran 22:36 (16 h late), world-screen, calendars 22:41:26-22:41:57 OK. The others follow one at a time.
+
+**Depth route (the owner's rule).** #2084 (A3-auto): fact files carry 5 years of balance sheet and cash flow plus capex/revenue, cash conversion, net debt and receivable/inventory days, with `--refresh statements`; KPI registry rows (document/page/date) already pass the audit. #2082 (A13): industry insider/SAST trades, `--refresh insider`. Writers refresh after both merge. A13 then takes ESG/BRSR; A3-auto builds code-filled working-capital and capex tables. A3-auto's coverage measure (#2076): 74.8% of the standard's questions answered over 205 reports, every gap a missing fact.
+
+**Report writing.** A3-even-2 228-245 (228/230/238 pass, about 10k words, 38-41 aspects), data-even 246-263, A3-odd-2 264-273 (264-269 at 7,985-10,340 words), A12b 274-282 then even-ranked standard-2 upgrades (42 reports, batch 1 ranks 100-70, claimed in PR body). A3-odd: #2034, then #2078 (gap notes), #2086 (standard 2, ranks 3-25), batches B-E, depth pass after #2084. The weekly-limit stop at 22:25Z cleared with the reset.
+
+**Data.** C2 builds a nightly-ingest gap set (Learn full-report groups, then A3-extra groups; LEARN_GAP_LIMIT=300) to use the nights before FinEdge ends 26 Dec, then a data-correctness PR (IMPAL Apr-Jun 2026, Kaya FY25 discontinued operations, Lloyds Luxuries ROE, Jeena Sikho unclassified). A14 #2080 doc-history keeps registry companies outside the top 500.
+
+**FinLit AI fixes for the owner's 22 Dec check.** D16 #2062 (HDFC scale and basis), #2064, #2065, #2074; next (c) TCS "unchanged", (d2) UltraTech parts vs total, (f2) watchlist page bare code. B3 #2069/#2070 graders, #2071 docs, #2081 Iris page subject, then an own-data-not-used grader. B7 #2083 (memory drain hang), then the basis-check PR. The owner's recheck prompt is ready (scratchpad owner_recheck_final.txt), to send after the deploy that holds #2062.
+
+**Closed hosts (sessions only; one refusal closes for all):** acuite.in, India Ratings, pib.gov.in, crisil.com/crisilratings.com, meity.gov.in, bseindia.com, powermin.gov.in, www.hul.co.in, www.frontlinecorp.com, ppac.gov.in, cbic-gst.gov.in, acma.in, education.gov.in, mohua.gov.in, msde.gov.in; cbic.gov.in unused (TLS).
+
+**Queue order (scratchpad knownqueue.txt):** 2059 2062 2084 2034 2055 2046 2061 2060 2063 2064 2065 2066 2067 2068 2069 2070 2071 2072 2073 2074 2076 2077 2078 2079 2080 2081 2082 2083 2086. Holds: 2063 after 2059, 2072 after 2068, 2078 after 2034, 2086 after 2078.
+
+## 21 Dec 2026, 21:50 UTC (03:20 IST 22 Dec): changes since 20:10 (read first)
+
+- **Deploys:** live went to 72e402b at 20:24 UTC, then to 4893c52 at 21:18 UTC.
+- **Merged 20:25-20:27 UTC:** #2024 #2015 #2048 #2032 #1988 #2027 #2028 #1885 #2037 #2040 #2039 #2044 #2047.
+- **Merged 21:19-21:20 UTC:** #2038 #2005 #2050 #2051 #1996 #2041 #2042 #2045 #2049 #2052 (main ab5a45e52; deploys once main is green).
+- **Main is red only on the npm audit:** a new advisory, GHSA-wp8c-jm64-5g84 (parse5, high), was published about 21:23 UTC. The CI session is making an `overrides` PR (parse5 8.1.1 under jsdom 26), with the audit level unchanged. Merge it first. PRs whose CI ran after 21:23 UTC need main merged in after that fix: a re-run reuses the old lockfile.
+- **The merge queue now pauses itself:** `postmerge3.sh` reads `knownqueue.txt`. After a round that merged anything, it writes live's version to `pause_from.txt` and sets `PAUSE`. `deploywatch.sh` lifts `PAUSE` when live moves, and exits with code 3 if main's HEAD finishes red while paused (that is how the parse5 red was caught). Restart `deploywatch.sh` after the parse5 fix merges.
+- **Owner's signed-in browser check** (22 Dec 03:03-03:15 IST, live 4893c52): 13 of 14 PASS.
+  - FAIL check 5: the HDFC Bank profit answer names no basis and shows a 10x clash (19.5 billion vs 195.1 billion). D16 has it as top priority.
+  - Also routed: "Since you last asked" appears for a different question and repeats; the watchlist answer repeats "date not given"; the portfolio-risk answer has no Sources line and gives "Stance: Mixed" without a measurement (all D16). A grader should catch "unchanged" with different numbers, and the UltraTech capacity figures need reconciling (both B3).
+  - The filing viewer marks the whole page on table pages (`FilingPage.tsx markSentences`); B7 is fixing it.
+  - B3 writes its #762 and #868 done notes from the readings: Console 124 of 460 unsourced; 0.34 s and 0.33 s instant cards; textile first words in 13.4 s.
+- **The FinLit MCP connector refuses non-admin clients by design** (#1976, owner's 21 Dec instruction). It went live at 20:24 UTC, so sessions get 403 from it. The listings in `deploy/mcp-registry` and `deploy/openai-plugin` still point outside users at it until the subscription decision.
+- **New PRs:** #2051 (LoopWatch fix, merged), #2052 (pr_freshness.py, merged), #2053 (A13 #889 part 1, migration 330), #2054 (A3-auto: the runner keeps single-company calls off).
+- **#2046:** the CI session refreshes it at 14:30 UTC on 22 Dec. Merge it by hand at 16:00 UTC (the quiet gap).
+- **The kpi-registry rerun is not sent to the owner:** the scheduler starts it within the hour now that #1988 is live. A13 reads /api/kpi-registry/readers at 06:00 IST.
+- **Done:** all 28 of A3-even-2's ranks and all 20 of data-even's are on main. Data-even's next run is 03:30 UTC on 22 Dec (refill check, storedCoverage).
+
+## 21 Dec 2026, 20:10 UTC (01:40 IST 22 Dec): changes since 18:50 (read first)
+
+- **#2043 merged at 19:36 UTC** (main 72e402bc0). It fixes main's red queue test. Main's CI was 9 of 13 green at 20:03; the four backend shards were still running.
+- **Why live is still 905bcbe:** `deploy/aws/auto-deploy.sh` asks CI about at most 12 commits per check: the newest first, then the rest oldest first, re-asking known reds every time. 49 commits sit above live and about 24 of them are old reds, so green 6c8f966 is never reached. In practice the server deploys only when main's HEAD itself is green.
+  - The permanent fix is #2046. It's a server-setup change, so it merges by hand (`mergeone.sh`) only in the 22 Dec quiet gap, 21:30-23:00 IST. A reminder fires at 16:05 UTC 22 Dec.
+- **Merges are paused until live moves.** While the file `PAUSE` exists in the scratchpad, `mergeone.sh` and `mergeknown.sh` refuse to merge (exit 2). A watcher removes it once live's version changes from 905bcbe. A merge before then would put a not-yet-green commit at HEAD and push the deploy back again.
+- **One merge queue now:** `postmerge2.sh` reads `knownqueue.txt` each round and waits quietly while paused. `postmerge.sh` is retired. Order: #2024 #2015 #2038 #2005 #2048 (all [jobs-urgent]), #2032, #2050, then #2018 #1988 #2020 #2027 #2028 #2034 #1885 #1888 #1996 #2037 #2040 #2041 #2042 #2039 #2044 #2045 #2047 #2049.
+- **New PRs:**
+  - #2046: the deploy gate (quiet gap only; deliberately not in `approved.txt`).
+  - #2047: A3-even-2's judgement-line fixes.
+  - #2048: retires the pib-rss source. PIB refuses the reads with 403; the other 22 world-wire sources are unchanged.
+  - #2049: data-even batch 9, so all 20 of its ranks are written.
+  - #2050: the lab_timemachine intermittent test (a minute-window rate limiter).
+  - #2045: B7's launch smoke set, 27/27. Its own failure was fixed in 78a48b2: the topic check now applies only when FinLit holds at least one named company.
+  - #2042: B7's filing links at the page. Its failed jobs were re-run. test_looplag631 is intermittent, and the CI session is fixing it at the cause.
+- **Closed hosts (send no requests, use no workarounds):** acuite.in, India Ratings, pib.gov.in, crisil.com and crisilratings.com (406 at 18:17 UTC), and meity.gov.in (403 at 18:54 UTC). **One refusal by any writer or session closes a host for everyone** until the coordinator clears it. CRISIL figures read before the refusal stay.
+- **Main-fixed tests that `mergeknown.sh` accepts:** test_ci_shards, a3auto_862_kpis, a3auto_862_server (since #2043), and the kpi_chart_890 bank test, but only for PRs that touch no chart, KPI or report code.
+- **After live moves:** check `/api/health`, post on #796, and send the owner the one browser prompt (see the 18:50 section).
+
+## 21 Dec 2026, 18:50 UTC (00:20 IST): changes since 15:55 (read first)
+
+- **Main's red test is fixed.** The owner merged #2036, the stale timings entry, at about 17:58 UTC.
+- **Merges, 18:02-18:13 UTC: 24 PRs**, #2012 #2023 #2007 #2008 #2009 #2010 #2011 #2013 #2021 #2022 #2025 #2029 #2030 #2033 #1980 #1992 #2001 #2000 #1810 #2017 #2019 #2003 #2035, then #2016. #2016 merged on its prior all-green head: it's tests and CI only, and it carries the chart-test ordering fix.
+- **Deploy candidate 6c8f966** (#2014 #1982 #2036). Its shards are green; its "backend" summary job waits for a free runner.
+  - The scratchpad `prune_main_runs.sh [keep-sha]` cancels unfinished main runs except the kept sha and the newest two.
+- **Main is red after the burst** on test_a3auto_862_server: rank 197's report landed. #2043 [urgent] fixes it and is first in the queue.
+- **Merge tools (scratchpad):**
+  - `postmerge.sh` works a fixed list.
+  - `postmerge2.sh` re-reads `knownqueue.txt` each round, so add PRs there.
+  - Both use `mergeknown.sh`, which accepts only main-fixed reds:
+    - `test_ci_shards` and `a3auto_862_kpis`, always;
+    - `a3auto_862_server`, once #2043 merges;
+    - the `kpi_chart_890` bank test, once main's own shards pass, and only for PRs that touch no chart, KPI or report code.
+  - Re-running failed jobs reuses the old merge commit. A PR built before a main fix needs main merged in instead.
+- **Waiting:**
+  - [jobs-urgent]: #2024 (failed the 890 test; re-run started), then #2015, #2038 (starved jobs take the run-alone turn after an hour) and #2005.
+  - #2032: the CI guard, with a 90-minute shard timeout and faulthandler.
+  - Refreshed by their owners: #2018 #1988 #2020 #2027 #1996 #2028 #2034 #2037 #2039.
+  - New: #2040 #2041 #2042 #2044 #2045.
+  - #1885: Quick view length, being fixed.
+- **Migrations:** 324 A13 (#887), 330 A13 (#889, company mix). 325, 326, 328 and 329 are free.
+- **Second reader A3-odd-2:** figures match. A3-odd fixes three judgement lines and the not-stored names in 35 reports, after #2034. A3-even-2 fixes its own in #2037, #2039 and a gap-names branch.
+- **Tonight:** the shadow night runs the old way; the first slice night is 22/23 Dec, and all four FinEdge slices finish by 26 Dec (no spare night). The offload dispatch waits for memory (#2038). own-writer's refusal was fixed by #1943; B7 confirms at 21:30 UTC.
+- **Owner, after the deploy:** one browser prompt: D16's 9 checks, B3-1..B3-5 (scratchpad `owner_chrome_pending.txt`) and the member-only part of B7's smoke set.
+
+## 21 Dec 2026, 15:55 UTC (21:25 IST): changes since 14:10 (read this first, then the 14:10 section)
+
+- **#2014 merged** at 14:50 UTC as 0be3c19, after one re-run of an intermittent shard. It also fixes `test_a3auto_862_kpis`, which was red on main.
+- **#2016 is the next merge.** It fixes the stale `tests/ci_timings.json` entry and measures `test_webmem_ram` in a fresh process with the same bound. Its head is 9ba1a1a.
+  - The scratchpad `merge2016.sh` waits for it to go green, then squash-merges.
+  - Once it lands, tell every session.
+- **Then, in this order:**
+  1. #2024 and #2015, tagged `[jobs-urgent]`.
+  2. #2005 and #2032.
+  3. The rest of the approved list: #2018 #1988 #2021 #2020 #2022 #2023 #2025 #2027 #2028 #2029 #2030 #2033 #2034 #1885 #1888 #1980 #1992 #2001 #2008-#2013 and the older approved ones.
+- **Holds:**
+  - 1888 after 1885 (retarget #1888 to main once #1885 merges);
+  - 2032 after 2016;
+  - 2034 after 2010;
+  - 2005 after 2024 and 2015.
+- **`mergeknown.sh <pr> [tag]`** (scratchpad) merges a PR whose only failing tests are the two that already fail on main and are fixed there: `test_ci_shards`, fixed by #2016, and `test_a3auto_862_kpis::test_a_kpi_source_that_would_mislead...`, fixed by #2014. Use it only after #2016 is on main.
+- **Option A replaces the 23 Dec report deadline.** The owner told A12b, and the coordinator applied it to every held report: a held deep report publishes now with gap notes. The open report PRs are:
+  - A12b: #1885, #1888;
+  - A3-odd: #2010, #2034, #1980;
+  - A3-odd-2: #2029, #2030, #1992, #2001;
+  - A3-even-2: #2003 and batch 2;
+  - data-even: batch 8, which opens as Task #910.
+- **New PRs since 14:10:**
+  - #2025: storedCoverage and lenders progress in /api/jobs/status;
+  - #2027: #789 data guards. Rrp Semiconductor's negative revenue shows as reported, with a note, and its ratios are blank as not meaningful;
+  - #2028: PG and Redis settings from env, today's defaults, nothing restarts on merge;
+  - #2029 and #2030: 14 reports;
+  - #2031: autovacuum, still a draft. It recreates db on deploy, so it goes only in a later quiet gap;
+  - #2032: CI concurrency and the main-red alarm. pr_freshness.py opens after it;
+  - #2033: odd-rank holds and the batch runner;
+  - #2034: batch 10.
+- **Memory step moved to 22 Dec, 21:30-23:00 IST.** #2028 can't deploy before tonight's gap ends.
+  - First the owner runs MEM's readings A-M from the scratchpad file `owner_chrome_pending.txt` (copied in the 14:10 section).
+  - Then: add `PG_SHARED_BUFFERS=128MB` to `.env.aws`, recreate only db, check `SHOW shared_buffers`, and take the after readings.
+- **Intermittent `test_report_kpi_chart_890`** ("coroutine raised StopIteration") was sent to A14 to make deterministic. Never skip or weaken it.
+- **No questions to the owner.** Sessions send decisions to the coordinator and act on their own recommendation after 15 minutes. The coordinator decides itself (the owner, 21 Dec: "go with what will be right ... without any loss") and tells him afterwards.
+- **Owner tonight:** one browser prompt after the deploy. It covers D16's 9 checks and B3-1..B3-4, both from the scratchpad file `owner_chrome_pending.txt`.
+
+## 21 Dec 2026, 14:10 UTC (19:40 IST): newest state; a new coordinator starts HERE
+
+**The owner's prompt for a new Claude:** "Pick up the FinLit AI handover: read finlit-platform/docs/finlit-ai/HANDOVER.md and continue."
+The old coordinator was session `session_01BUFeL6xBz8c1EHHE7fuFQb`; every session below reports to it, so tell each one your id (Start here,
+step 5). The owner approved EVERY PR and merge ("all permission given to you, all approval is given to you"): never ask him to approve a
+merge. He also said (21 Dec 14:10 UTC) "go with what is right, without any loss": decide yourself and tell him after.
+
+**Main and the deploy (the first thing to finish):**
+- Main has been red since #1959 (3d34a71, 11:07 UTC); nothing after 54c611f is live. Two failures, each fixed by an open PR:
+  1. `test_a3auto_862_kpis` is fixed by **#2014** (A14; head 7e50cdc, tree equal to c5330ca, reviewed OK by A3-auto). Its shard 0 failed on
+     an intermittent figcheck test (D16 and A14 both passed it 3/3); the failed jobs were re-run at 14:04 UTC. Merge it when green, guarded on
+     head 7e50cdc. If its only red is `test_ci_shards::test_the_committed_timings_balance_the_shards`, merge anyway: that is fix 2.
+  2. `test_ci_shards` (stale tests/ci_timings.json after #1976 deleted a file) is fixed by **#2016** (CI speed, head 98fb417). When #2014 is
+     on main, ping CI speed; it merges main into #2016 within minutes (tested locally), then merge #2016. That is the first green main and it
+     deploys (auto-deploy.sh needs Platform CI and Security green on the commit).
+- Then merge **#2015** (C2, [jobs-urgent]: overdue results/calendars/market-mood take the run-alone turn) with the `[jobs-urgent]` title tag.
+- At 14:08 UTC the coordinator cancelled 10 superseded main CI runs that were bound to fail (the owner: "go with what is right"); the newest
+  main run (4752091) was kept.
+
+**Tonight (21 Dec) and tomorrow:**
+- Jobs stall, measured: host MemAvailable 259 MB minus the 250 MB reserve (keep it: the 18 Dec outage) leaves ~9 MB, so results have not run
+  since 06:35 UTC. No stray process (the owner's ps). Permanent fix: new session **MEM** (below).
+- Missing company reports: the nightly prune keeps INGEST_LIMIT=500 (set on the server, read by the owner) and drops every other company not
+  opened in 21 days (240 on 20 Dec). 484 of the top 2,500 have no stored report (data-even's count; list in its scratchpad
+  stale/fin2500.json). C2's PR in progress: prune gets its own PRUNE_KEEP (default 2500, never below INGEST_LIMIT) plus guards (>= Rs 1,000 Cr,
+  results in 30 days, companies in merged report fact files). Do NOT raise INGEST_LIMIT (it widens the nightly ingest on a full host). The
+  nightly ingest rebuilds missing reports first, so they come back once prune stops deleting them. Disk: 9.8G free of 38G.
+- "busy" on company pages = our sessions' shared IP spending the website's 30-an-hour build queue. Rule to all sessions: batch routes only
+  (/api/batch/*), 1 call per 15 s, 15-minute pause after a 429, no single-company /api/stocks/<sym>/ calls. #2018 (A13) makes the fact
+  builder batch-only by default.
+- Report decision: reports whose medians would miss pruned companies wait for the refill; deadline **23 Dec 06:00 IST**, then they go out
+  with a gap note naming the companies (A12b #1885/#1888, A3-even-2 #2003 and batch 2, data-even batch 8).
+- Lenders (#858): tonight's ingest moves ~165 lenders to the after-interest basis; #2013 covers the rest. Read lendersPending tomorrow.
+- Owner steps still to send (one at a time, verified commands only): kpi-registry rerun after #1988 is live (check Utkarsh SFB ROA is
+  negative); D16's 9-check member prompt after the deploy; MEM's before/after memory commands and any restart, only 21:30-23:00 IST.
+
+**Permanent fixes the owner asked for (21 Dec 14:05 UTC: "work on permanent solution"), each a PR:**
+| Agent | Fix |
+|---|---|
+| CI speed | Concurrency: one main run plus one pending per workflow, PR pushes cancel their older run; auto-deploy takes the newest green commit; a main-red alarm (an issue or a #796 post) |
+| MEM `session_01BUFeL6Eawjsu9xQ2G3oGzh` (new) | >= 300 MB permanent MemAvailable: DB pools and backends, Postgres settings, workers, MALLOC_ARENA_MAX; branch claude/memory-headroom |
+| C2 | Prune keep and guards (above), plus #2015 |
+| data-even | Stored-coverage figure and healthy=false thresholds in /api/jobs/status; live lendersPending |
+| B7 | Ask figure check fails closed when the check or the flag read errors (D16's finding, #2022 adds the diagnostics) |
+
+**Approved and waiting for green main (merge in this order after #2014/#2016/#2015):** #2018, #1988, #2021 (A13); #2020 (audit check for
+leftover template text; A3-auto); #2022 (D16); #2017, #2019 (CI speed, after #2016); #2013 (data-even); #2008 (data-even, SCILAL fix
+pushed); #2010 and #1980 (A3-odd); #1992, #2001 (A3-odd-2); #2000 (B3); #2007, #2012 (B7); #1810, #1996 (A12b); #2009 (this handover).
+Held: #1885 and #1888 (refill), #2003 (rebuild after the refill). The coordinator's merge helper only squash-merges a PR whose checks are all
+green and which has no conflict (PUT pulls/N/merge with sha); recreate it if the scratchpad is gone.
+
+**Report count:** 108 deep reports on main; 49 more in open PRs; ~62 being written; target ~219 (227 industries, 8 redirects get none).
+
+**Hourly:** read notifications, merge, post the live state to workspace #796 (x-member-id 5), keep this section current.
+
+## 21 Dec 2026, 11:55 UTC (17:25 IST): launch 25 Dec, the freeze, thirteen sessions
+
+**Launch date 25 Dec 2026** (the owner, 21 Dec: "Yeah, 25 is the launch date"). **Freeze:** risky merges by 24 Dec 18:00 IST; on 25 Dec
+only fixes go in. Every session was told. FinEdge access lasts until 26 Dec (the owner); the finedge-capture and data-shadow jobs keep
+running until then.
+
+**The owner does manual steps when asked** (21 Dec: "mention me with the Chrome extensions prompt. So I will do that and paste here the
+output"). Give him one server command at a time, guarded (it waits for 15:31 IST or for no job of 150 MB or more to be running, then runs),
+and say where it runs (the window whose prompt starts `ubuntu@ip-`). On 21 Dec he ran:
+- refresh-quotes at 13:33 IST (3,336 updated) and 15:47 IST (3,257 updated, 4,251 of 4,251 reached; closing prices live);
+- kpi-registry at about 14:10 IST (184 filings read, 466 values; the big banks blank, fixed by #1988, so one more run once it is live).
+
+Browser prompts for him are read-only, never click a Data source switch, and never put a member's email in the report.
+
+**Sessions (all children of the coordinator; ids in `list_sessions children=true`):**
+
+| Session | Work now |
+|---|---|
+| B7 | P3 research report rendering (#2007), then P4 links. #809 vectors stay Outside for launch. |
+| C2 | Job memory and moves (#1969 and #1971 merged). Today's filings #1960, #1965, quotes fallback guard #2005, ingest capacity after #1991. |
+| data-even | #1991 ingest order, #1993 (#908, 79 not-trading listings), #2006 (#812 technicals), batch 7 (#906), then 20 even ranks. |
+| A3-odd | Batches 9 and 10 (ranks 165-195), #1998 Aegis overlap, #1980. |
+| A12b | #1996 (#907 duplicated periods), #1885 and #1888 (held for the Aegis rebuild), #1810, then #1946. |
+| B3 | #2000 never-rank card. |
+| D16 | #867 done (7 points plus #1979 and #1984). The owner's 9-check member prompt is drafted; send it once it is live. |
+| A3-auto | #862 pipeline. deep_auto_publish stays OFF. |
+| A13 | #1988 bank reader v2, #2004 (#888 ownership facts), then #888 b-d and insurance reader v2. |
+| A14 | #2002 KPI trend chart; P1/P2 owner page checks after 22 Dec 01:00 UTC. |
+| CI speed | #1986, #1994, #1995, #1997, #1999. #1995 has a 15-minute revert promise and is not merged after 23 Dec 12:00 IST. |
+| A3-even-2 | #904, 28 even ranks (FMCG, Consumer Services, Media, Consumer Durables). |
+| A3-odd-2 | #903 (#1992, #2001) and #909 (14 even ranks taken from data-even). |
+
+**Even-rank split (21 Dec):** A3-odd-2 has 102, 104, 106, 110, 114, 118, 122, 126, 130, 144, 148, 150, 156, 158. data-even has 116, 120,
+128, 134, 136, 140, 168, 170, 174, 176, 178, 186, 188, 190, 192, 204, 206, 208, 210, 220. Redirect sub-industries 60, 62, 124, 152, 160,
+166, 200 and 219 get no report.
+
+**Migrations:** 325 C2 (#885), 326 C2 (BSE route), 327 A12b (#896). 328 was offered to A12b for #907 and is unused, so the next free is 328.
+
+**Crawl rules (21 Dec):**
+- Closed sites: acuite.in (all hosts), India Ratings and pib.gov.in. Nothing read from them before they closed is published (A3-odd-2
+  dropped one Acuité figure set).
+- Agency sites: one request per command, one writer per site at a time, ICRA at least 62 s apart.
+- Live-site reads by sessions: at most one every 5 s, stopping at the first 429.
+
+**Merge mechanics:**
+- `watch_approved.sh` in the coordinator's scratchpad merges approved PRs (approved.txt) when green and clean, holding pairs in holds.txt.
+  Run it with the 2-hour background limit and restart it when it stops.
+- `mergeurgent.sh <pr>` squashes with `[jobs-urgent]` so the jobs container moves without the 240-minute spacing. Urgent PRs are kept OFF
+  approved.txt so the plain watcher never merges them without the tag.
+- When main's Platform CI piles up, cancel intermediate main runs. Keep the newest, the one before it, any running run and any urgent commit.
+
+**Found and routed on 21 Dec:**
+- Not-trading listings worth Rs 1,48,690 Cr still counted: #908 / #1993.
+- Wrong vs-EMA200 across an unexplained break (JSWDULUX -68.71%): #2006.
+- The nightly ingest re-did the top ranks while lenders' pages stayed days old: #1991.
+- Duplicated periods at 88 companies: #1996.
+- Aegis Vopak double-counted inside Aegis Logistics: #1998.
+- Big-bank KPI tables unread: #1988.
+- A FinEdge fallback price could overwrite a newer one after 26 Dec: #2005.
+- Timing tests flaking on loaded runners: #1997, #1999.
+
+**After launch:**
+- Shared-list OVERLAP should name the side to drop (Firstsource inside RPSG Ventures).
+- One-off worker commands use migrate=False.
+- The "System restart required" reboot, in a quiet gap with the owner's go-ahead.
+
 ## Coordinator change (20 Dec 2026, 03:55 UTC)
 The coordinator is now session `session_01BUFeL6xBz8c1EHHE7fuFQb`, in a different Claude account from the sessions below. Its hourly
 check-in is `trig_017F6WiJV8DdhnK7VA1zzcyH` (cron `48 * * * *`, into its own session). The old check-in

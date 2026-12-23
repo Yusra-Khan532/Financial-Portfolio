@@ -276,3 +276,106 @@ def test_the_skeleton_script_writes_the_writers_brief_and_the_facts_only_report(
     assert "Never type a digit" in b["rules"]
     doc = json.loads((tmp_path / f"{doc_id}.facts-only.json").read_text(encoding="utf-8"))
     assert doc["writer"] == {"by": "a3-auto", "held": sorted(s["id"] for s in b["slots"])}
+
+
+def test_a_long_paragraph_is_split_at_its_sentence_breaks_and_a_handles_dots_never_split_it():
+    from finlit.learn.autowrite.handles import split_long
+    long = " ".join(f"Sentence {{{{g.pe}}}} number {i} with several more words in it to make it long." for i in range(12))
+    parts = split_long(long, 40)
+    assert len(parts) > 1 and all(len(p.split()) <= 40 for p in parts)
+    assert " ".join(parts) == long                                     # nothing lost, nothing changed
+    assert all(p.count("{{") == p.count("}}") for p in parts)          # a handle is never cut
+    assert split_long("Short one. Another.", 40) == ["Short one. Another."]
+    one = "word " * 90 + "end."
+    assert split_long(one, 40) == [one]                                 # a single longer sentence stays whole
+
+
+@pytest.mark.parametrize("doc_id", PILOT)
+def test_every_linked_source_in_the_method_carries_the_day_its_page_was_read(doc_id):
+    """Task #872's audit check (#1945): a linked method source with no date fails the report. The pipeline's sources are read by the fact
+    builder on the fact file's day, so each says "page read <that day>"."""
+    f, reg, _rep, doc, _held = _build(doc_id)
+    meth = next(s["body_html"] for s in doc["sections"] if s["key"] == "meth")
+    items = [li for li in re.findall(r"<li>([\s\S]*?)</li>", meth) if 'href="http' in li]
+    assert items and all(f"(page read {reg.day})" in li for li in items)
+    assert reg.day == figures.day(f["as_of"])
+
+
+NEW_871 = ("highlights", "kpi_table", "named_midsize", "product_split", "entry_barriers", "esg_metrics", "reg_transition", "rate_linked")
+
+
+@pytest.mark.parametrize("doc_id", PILOT)
+def test_the_pipeline_writes_to_standard_2_and_accounts_for_every_new_aspect(doc_id):
+    # task #871 (standard 2, UPGRADE-PLAN L2): the eight aspects of the 20 Dec member run; each covered by a code block or owed with its reason
+    f, reg, rep, doc, held = _build(doc_id)
+    assert doc["standard"] == 2
+    errs, cov = aspects.of_doc(doc)
+    assert cov["standard"] == 2 and cov["owes_standard_2"] == []
+    assert not [e for e in errs if any(a in e for a in NEW_871) or e.startswith("meth")]     # covered with evidence, or owed and said why
+    want = aspects.applicable("industry", (f.get("group") or {}).get("industry") or f.get("industry"), 2)
+    for aid in (a for a in NEW_871 if a in want):
+        a = doc["aspects"][aid]
+        assert a["status"] in ("covered", "no_data")
+        if a["status"] == "no_data":
+            assert len(a["reason"]) >= 20 and a["reason"] in aspects._text(next(s["body_html"] for s in doc["sections"] if s["key"] == "meth"))
+    assert doc["aspects"]["highlights"] == {"status": "covered", "section": "key", "evidence": "listed companies worth"}
+
+
+def test_the_kpi_table_is_covered_only_when_a_company_filed_and_the_next_companies_are_named_when_there_are_more():
+    f, reg, rep, doc, held = _build("A-I-financial-services--banks")
+    k = f.get("kpis") or {}
+    assert doc["aspects"]["kpi_table"]["status"] == ("covered" if (k.get("coverage") or {}).get("filled") else "no_data")
+    if doc["aspects"]["kpi_table"]["status"] == "covered":
+        assert doc["aspects"]["kpi_table"]["evidence"] == doc["aspects"]["kpis"]["evidence"]
+    f.pop("kpis", None)                                     # no registry table: owed, with the reason
+    reg2 = handles.Registry(f)
+    rep2 = sections.skeleton(f, reg2, doc_id="A-I-financial-services--banks")
+    assert rep2.aspects["kpi_table"]["status"] == "no_data" and "operating figures" in rep2.aspects["kpi_table"]["reason"]
+    many = [d for d in PILOT if len(sections.leaders(_facts(d))) > sections.SNAPSHOTS]
+    for d in many:
+        a = _build(d)[3]["aspects"]["named_midsize"]
+        assert a["status"] == "covered" and a["section"] == "cos" and a["evidence"].startswith("The next largest companies")
+
+
+TXT = "The {{g.word}} counts {{g.companies}} listed companies worth {{g.total_value}} on {{g.date}}."
+
+
+@pytest.mark.parametrize("doc_id", PILOT)
+def test_every_writer_slot_is_the_place_for_one_aspect_at_most(doc_id):
+    # UPGRADE-PLAN L3 (#862 step c/f): one handle per aspect, so an aspect is written, checked, held and recorded on its own
+    f, reg, rep, doc, held = _build(doc_id)
+    slots = rep.slots()
+    assert all(len(s.aspects) <= 1 for s in slots)
+    carried = [a for s in slots for a in s.aspects]
+    assert len(carried) == len(set(carried))                                      # each aspect in one slot only
+    d = {s.id: s.aspects for s in slots}
+    assert d["drivers.1"] == ("cycles",) and d["drivers.4"] == ("technology",) and d["risk.3"] == ("esg",)
+    assert d["demand.read"] == ("end_markets",) and d["demand.trade"] == ("trade",) and d["demand.read"] != d["demand.capacity"]
+    w = {s.id: s.words for s in slots}
+    # 5,000 words is a floor, never a cap (the owner, 21 Dec 2026): a split slot keeps the old slot's most, so splitting never lowers a ceiling
+    assert w["demand.read"][1] == w["demand.trade"][1] == w["demand.capacity"][1] == 450 and w["demand.trade"][0] < 300
+
+
+@pytest.mark.parametrize("doc_id", PILOT)
+def test_a_written_slot_covers_its_aspect_with_its_own_evidence_and_a_held_one_is_owed_in_the_method(doc_id):
+    f = _facts(doc_id)
+    reg = handles.Registry(f)
+    rep = sections.skeleton(f, reg, doc_id=doc_id)
+    prose = {s.id: TXT for s in rep.slots()}
+    prose["demand.trade"] = "Exports rose sharply."                                # no handle and no figure: held by the checks
+    doc, held = sections.assemble(rep, reg, prose)
+    errs, cov = aspects.of_doc(doc)
+    assert errs == []                                                              # every aspect accounted for, evidence found
+    end = doc["aspects"]["end_markets"]
+    assert end["status"] == "covered" and end["section"] == "demand" and "listed companies worth" in end["evidence"]
+    trade = doc["aspects"]["trade"]
+    meth = aspects._text(next(s["body_html"] for s in doc["sections"] if s["key"] == "meth"))
+    assert trade["status"] == "no_data" and "held by the checks" in trade["reason"] and aspects._text(trade["reason"]) in meth
+
+
+def test_with_nothing_written_every_writer_aspect_is_owed_with_its_reason_and_the_audit_accounts_for_all():
+    f, reg, rep, doc, held = _build(PILOT[0])
+    errs, cov = aspects.of_doc(doc)
+    assert errs == [] and cov["covered"] >= 1
+    assert doc["aspects"]["end_markets"] == {"status": "no_data", "reason": "the writer's text for this part is not written yet; the section's "
+                                                                           "code-filled tables and figures stand."}

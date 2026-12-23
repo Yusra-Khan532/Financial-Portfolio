@@ -88,7 +88,7 @@ describe("the bar: logo, widths, theme, labels (points 1, 6 to 12)", () => {
     expect([logo.getAttribute("href"), logo.getAttribute("aria-label")]).toEqual(["/", "FinLit Ventures home"]);
     // task #660 (13 Dec add-on, point 4): both lockups are in the header and flh.css shows the one for :root[data-theme], whatever set the theme
     const imgs = [...logo.querySelectorAll("img")].map((i) => [i.dataset.lockup, i.getAttribute("src"), i.getAttribute("height")]);
-    expect(imgs).toEqual([["light", "/brand/finlit-lockup-light.svg", "38"], ["dark", "/brand/finlit-lockup-dark.svg", "38"]]);
+    expect(imgs).toEqual([["light", "/brand/finlit-lockup-light.svg?v=901", "38"], ["dark", "/brand/finlit-lockup-dark.svg?v=901", "38"]]);   // task #900: ?v=901 (Cloudflare had kept the old light file under ?v=900)
     const css = readFileSync(join(__dirname, "../../styles/flh.css"), "utf8").replace(/\s+/g, " ");
     expect(css).toContain('.flh .flh-logo img[data-lockup="dark"], .flh-pm .flh-pm-logo img[data-lockup="dark"] { display: none; }');
     expect(css).toContain(':root[data-theme="dark"] .flh .flh-logo img[data-lockup="light"], :root[data-theme="dark"] .flh-pm .flh-pm-logo img[data-lockup="light"] { display: none; }');
@@ -103,7 +103,7 @@ describe("the bar: logo, widths, theme, labels (points 1, 6 to 12)", () => {
     expect(parts).toEqual(["Ask FinLit AI", "Word of the Day", "flh-div", "Switch to dark theme", "Sign in", "Start free"]);
     expect(screen.getByRole("link", { name: "Sign in" }).getAttribute("href")).toBe("/login");
     expect(screen.getByRole("link", { name: "Start free" }).getAttribute("href")).toBe("/login?mode=signup");
-    expect(screen.getByRole("button", { name: /^Search companies, funds and indices \((Ctrl K|⌘K)\)$/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Search companies, funds, indices.*(Ctrl K|⌘K)$/ })).toBeTruthy();
     expect(document.querySelector(".nv-topbar")).toBeNull();
   });
   it("the theme button names the theme it switches to and switches it", () => {

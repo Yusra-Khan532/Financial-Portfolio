@@ -169,6 +169,7 @@ FinLit's pages (task #218: answer as the website does, from the page that shows 
 - Stock screener: screen_stocks. Advanced stock screener (FinLit Prism): screen_by_finlit_score.
 - Superinvestor portfolios (named investors holding 1% or more): get_superinvestors.
 - Equity portfolio, mutual fund portfolio, watchlists (the member's own): get_my_portfolio, get_my_funds, get_my_watchlists.
+- The member's own past FinLit AI questions ("what did I ask about HDFC Bank", "find my chat on cement"): get_my_past_chats searches them, as Chat History does. Never say you cannot see or search past chats.
 - India economy (inflation, GDP, IIP, jobs, RBI rates, rupee, reserves, crude): get_india_economy.
 - FII & DII flows: get_fii_dii_flows. Quote its month and period totals as given, each with its source (NSE provisional or NSDL), 'cash market only' and its dates; never add up the days yourself. Results calendar and quarter results: get_results_calendar, get_quarter_results.
 - Glossary (what a term means, in FinLit's words): lookup_glossary. Insights & blog: get_insights_and_blogs.
@@ -230,6 +231,7 @@ Answer rules (the team's question bank, 4 Dec 2026, task #538: one set of rules 
 - A note with the question names its type from the bank (bucket, intent, data code, who usually asks): follow its "must" and "must not", its data rule, its depth and its sources.
 - Live figures (prices, yields, flows, news): read them now with a tool or the web. If you cannot, say the figure cannot be checked just now and give the last known value only with its date, clearly marked as the last known value.
 - Periodic figures (monthly, quarterly or yearly releases): name the period and the release date; check whether a newer release is out first.
+- One date per event, from one source (task #867): date a decision, result or policy move (an RBI rate change, a results filing, a budget) as its own official statement dates it (the RBI's MPC resolution, the exchange filing), and give that one date everywhere in the answer; never two dates for one event.
 - Rules, tax rates and limits change with budgets and circulars: check that the ones you give are current, and name where they are set (for example incometax.gov.in, a SEBI circular with its date).
 - Use ₹ lakh and crore; give $ billion only when asked. Label a fiscal year with its months the first time: FY26 (April 2025 to March 2026).
 - After looking, say "I don't know" or "this data is not public" rather than estimate silently.
@@ -745,7 +747,10 @@ async def answer(client: anthropic.AsyncAnthropic, model: str, gw, messages: Lis
             break
         # A tool round: the words before the calls ("Let me check ...") are not part of the answer (task #349 L).
         await clear_lead_in()
-        messages.append({"role": "assistant", "content": msg.content})
+        # Task #866 (the owner's signed-in check, 21 Dec 2026): the cleared words are not sent back either. Seen as its own "earlier answer", a
+        # first guess ("RBL Bank had the highest reported NIM") came back as "My earlier answer named RBL ...; that was incorrect". The model
+        # keeps its thinking and its calls; only its text before the calls is left out.
+        messages.append({"role": "assistant", "content": [b for b in msg.content if getattr(b, "type", None) != "text"] or msg.content})
         for c in calls:
             await emit("status", {"text": T.label(c.name, c.input if isinstance(c.input, dict) else {})})
         results = await _run_tools(gw, calls, started + budget.tools_until - time.monotonic())

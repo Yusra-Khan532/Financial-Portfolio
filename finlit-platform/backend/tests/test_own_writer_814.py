@@ -156,7 +156,7 @@ def test_the_runner_imports_only_the_standard_library_and_prints_nothing(tmp_pat
     code = "import sys; from finlit.world.offload import client; print(sorted(client.COMPUTE)); print('llama_cpp' in sys.modules)"
     got = subprocess.run([sys.executable, "-I", "-c", "import sys; sys.path.insert(0, '.'); " + code], cwd=tmp_path, capture_output=True, text=True)
     assert got.returncode == 0, got.stderr
-    assert got.stdout.split("\n")[:2] == ["['analog-stats', 'factor-betas', 'own-writer', 'world-betas']", "False"]
+    assert got.stdout.split("\n")[:2] == ["['analog-stats', 'deep-writer', 'factor-betas', 'own-writer', 'world-betas']", "False"]
     assert lint.check_quiet(off / "writer.py") == []
     noisy = tmp_path / "noisy.py"
     noisy.write_text("import sys\nsys.stderr.write('x')\n")
@@ -277,6 +277,36 @@ async def post(c, body, run, task="own-writer"):
     raw = gzip.compress(json.dumps(body).encode())
     h = contract.results_headers(KEY.encode(), task, run, raw)
     return await c.post(f"/api/world/offload/results/{task}", content=raw, headers={**h, "Content-Type": "application/json", "Content-Encoding": "gzip"})
+
+
+@pytest.mark.asyncio
+async def test_a_night_with_no_packs_is_recorded_as_skipped_never_as_empty_results(oapp):
+    # 20 Dec 2026 (for #814): the backup schedule ran before the server's own-writer job had read any packs; the export held none and asOf null,
+    # the empty "ok" was refused ("asOf must be a date") and the job showed failed. Now the export says there is nothing and the run is skipped.
+    run = "github-8140009-1"
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=oapp), base_url="http://test") as c:
+        q = contract.export_query(KEY.encode(), "own-writer", run, int(time.time()) + 600)
+        export = json.loads(gzip.decompress((await c.get(f"/api/world/offload/export/own-writer?{q}")).content))
+        assert export["packs"] == [] and export["asOf"] is None and export["nothing"] == "no packs to write"
+        got = (await post(c, {"task": "own-writer", "runId": run, "runner": "github", "status": "skipped", "error": export["nothing"]}, run)).json()
+        assert got["status"] == "recorded" and got["outcome"] == "skipped"
+        empty = dict(W.compute(export, writer=lambda m: ("x", 1)), runId="github-8140010-1", runner="github", status="ok")
+        q2 = contract.export_query(KEY.encode(), "own-writer", "github-8140010-1", int(time.time()) + 600)
+        await c.get(f"/api/world/offload/export/own-writer?{q2}")
+        assert (await post(c, empty, "github-8140010-1")).status_code == 422          # an empty "ok" is still never taken as tonight's results
+    async with oapp.state.store.pool.acquire() as conn:
+        st = await conn.fetchrow("SELECT status, error FROM offload_runs WHERE run_id = $1", run)
+        fresh = await conn.fetchval("SELECT count(*) FROM offload_runs WHERE task = 'own-writer' AND status = 'ok'")
+    assert st["status"] == "skipped" and st["error"] == "no packs to write" and fresh == 0     # nothing reads as fresh, so the real run still writes
+
+
+def test_the_client_reports_an_export_with_nothing_to_compute_as_skipped(monkeypatch, capsys):
+    sent = []
+    monkeypatch.setattr(client, "fetch_export", lambda base, key, task, rid: {"task": "own-writer", "packs": [], "asOf": None, "nothing": "no packs to write"})
+    monkeypatch.setattr(client, "post", lambda base, key, task, rid, payload, sleep=None: sent.append(payload) or {"status": "recorded"})
+    assert client.run("own-writer", "github", None, 20, env={"OFFLOAD_SECRET": KEY}) == 0
+    assert [p["status"] for p in sent] == ["skipped"] and sent[0]["error"] == "no packs to write"
+    assert capsys.readouterr().out.strip().endswith("skipped nothing=1")                     # counts only in the public log
 
 
 @pytest.mark.asyncio

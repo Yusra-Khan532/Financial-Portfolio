@@ -25,6 +25,9 @@ from fastapi.responses import Response
 
 from .. import jsonx
 from . import bank_results as BR
+from . import deck_results as DR
+from . import insurance_results as IR
+from . import nbfc_results as NR
 from . import registry as R
 
 log = logging.getLogger("finlit.kpireg")
@@ -154,10 +157,42 @@ def value_text(value: float, unit: str) -> str:
         return f"₹{_indian(v)}/t"
     if unit == "rs":
         return f"₹{_indian(v)}"
+    if unit == "x":
+        return f"{v:.2f}".rstrip("0").rstrip(".") + "x"
     return f"{v:g} {unit}".strip()
 
 
-def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "") -> Dict[str, Any]:
+# A14's figure-source contract (docs/finlit-ai/SOURCES.md, learn/sources.py, task #890 step c): every filed cell carries `src`
+SRC_KIND = {R.RESULTS: "results", R.DECK: "presentation", "Investor day": "presentation", R.CALL: "call"}
+SRC_WORD = {"results": "results", "presentation": "investor presentation", "call": "earnings call"}
+_QWORDS = {3: "Jan–Mar", 6: "Apr–Jun", 9: "Jul–Sep", 12: "Oct–Dec"}
+
+
+def src_of(v: Dict[str, Any], name: str) -> Optional[Dict[str, Any]]:
+    """The figure's source in A14's shape: {doc, url, page, date, kind}, e.g. "ABC Bank, results for Jul–Sep 2026", the filing's link, its page
+    and filed day; checked by learn/sources.check when it is there (None when it would mislead: the cell then has no src). Pure: tested."""
+    end, filed = v.get("period_end"), v.get("filed")
+    if not v.get("link") or not filed or not hasattr(end, "month"):
+        return None
+    kind = SRC_KIND.get(v.get("kind") or "", "filing")
+    word = SRC_WORD.get(kind, "exchange filing")
+    raw = {"doc": f"{name}, {word} for {_QWORDS.get(end.month, end.strftime('%b'))} {end.year}"[:160], "url": v["link"],
+           "page": v.get("page") if isinstance(v.get("page"), int) and v["page"] >= 1 else None,
+           "date": filed.isoformat() if hasattr(filed, "isoformat") else str(filed)[:10], "kind": kind}
+    try:
+        from ..learn import sources as SRC   # A14's helper (#1913); until it is on main the shape is kept as built here
+    except ImportError:
+        return raw if raw["url"].startswith("https://") else None
+    return SRC.check(raw)
+
+
+def quote_has_label(quote: Optional[str]) -> bool:
+    """Whether a quote says what its figure is: at least two words of three or more letters (a table row copied without its heading, "50.58
+    50.39 47.90 44.65", does not, so a card or a page never shows it as the evidence and cites the document and page instead). Pure: tested."""
+    return len(re.findall(r"[A-Za-z]{3,}", quote or "")) >= 2
+
+
+def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "", name: str = "") -> Dict[str, Any]:
     """One filled cell. Every value kept is checked (a rule value is the line copied from its page; a model value passed task #763's check:
     its quote and figure are on the cited page), so `checked` is always true here; the fields B3's answer cards and A14's charts read."""
     return {"id": f"{v['source']}:{v['id']}" if v.get("id") is not None else None, "kpi": v["kpi"], "label": label, "value": v["value"],
@@ -166,7 +201,7 @@ def cell(v: Dict[str, Any], titles: Dict[str, str], label: str = "") -> Dict[str
             "updatedAt": v["made_at"].isoformat() if hasattr(v.get("made_at"), "isoformat") else v.get("made_at"),
             "document": {"kind": v["kind"], "filed": v["filed"].isoformat() if v.get("filed") else None, "page": v["page"], "link": v["link"],
                          **({"title": titles[v["link"]]} if titles.get(v["link"]) else {})},
-            "quote": v.get("quote")}
+            "quote": v.get("quote"), "quoteHasLabel": quote_has_label(v.get("quote")), "src": src_of(v, name or v.get("symbol") or "")}
 
 
 def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence[Dict[str, Any]], docs: Sequence[Dict[str, Any]],
@@ -189,11 +224,18 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
             for end in qs:
                 total += 1
                 per_kpi[k.id]["cells"] += 1
+                if k.applies and c.get("basic_industry") not in k.applies:
+                    by_reason["not_applicable"] = by_reason.get("not_applicable", 0) + 1
+                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), "kpi": k.id, "label": k.name, "value": None,
+                                "status": "not_applicable", "reason": "not_applicable",
+                                "why": f"{k.name} is reported by {' and '.join(a.lower() + ' companies' for a in k.applies)}; "
+                                       f"{name} is {('a ' + c['basic_industry'].lower() + ' company') if c.get('basic_industry') else 'not one of them'}."})
+                    continue
                 v = chosen.get((sym, k.id, end))
                 if v is not None:
                     filled += 1
                     per_kpi[k.id]["filled"] += 1
-                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name)})
+                    lst.append({"quarter": quarter_label(end), "periodEnd": end.isoformat(), **cell(v, titles, k.name, name)})
                     continue
                 window = [d for d in by_doc.get(sym, []) if d.get("filed") and reports_on(d["filed"]) == end]
                 r = reason(k, name, end, today, window, read)
@@ -204,15 +246,15 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
                      "filled": sum(1 for lst in cells.values() for x in lst if x["value"] is not None), "kpis": cells})
     return {"quarters": [{"quarter": quarter_label(e), "periodEnd": e.isoformat()} for e in qs], "companies": rows,
             "coverage": {"companies": len(companies), "kpis": len(ind.kpis), "quarters": len(qs), "cells": total, "filled": filled,
-                         "notFilled": total - filled, "byReason": dict(sorted(by_reason.items())),
+                         "notFilled": total - filled, "applicable": total - by_reason.get("not_applicable", 0), "byReason": dict(sorted(by_reason.items())),
                          "companiesWithAValue": sum(1 for r in rows if r["filled"]),
                          "byKpi": {k: {**v, "share": round(v["filled"] / v["cells"], 3) if v["cells"] else 0.0} for k, v in per_kpi.items()}}}
 
 
 # ---------------------------------------------------------------------------------------------------- the database
 async def _companies(conn: Any, level: str, nse: str, symbols: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
-    col = "basic_industry" if level == "basic_industry" else "industry"
-    sql = (f"SELECT c.symbol, coalesce(co.name, c.symbol) AS name, c.basic_industry FROM company_classification c "   # nosec B608 - col is one of two constants
+    col = {"basic_industry": "basic_industry", "sector": "sector"}.get(level, "industry")
+    sql = (f"SELECT c.symbol, coalesce(co.name, c.symbol) AS name, c.basic_industry FROM company_classification c "   # nosec B608 - col is one of three constants
            f"LEFT JOIN companies co ON co.symbol = c.symbol WHERE c.{col} = $1 ORDER BY c.symbol")
     rows = [dict(r) for r in await conn.fetch(sql, nse)]
     return [r for r in rows if symbols is None or r["symbol"] in symbols]
@@ -262,8 +304,8 @@ async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today
 
 
 async def company_table(conn: Any, symbol: str, today: Optional[date] = None) -> Dict[str, Any]:
-    c = await conn.fetchrow("SELECT industry, basic_industry FROM company_classification WHERE symbol = $1", symbol)
-    ind = R.for_classification(c["industry"], c["basic_industry"]) if c else None
+    c = await conn.fetchrow("SELECT sector, industry, basic_industry FROM company_classification WHERE symbol = $1", symbol)
+    ind = R.for_classification(c["industry"], c["basic_industry"], c["sector"]) if c else None
     if ind is None:
         return {"symbol": symbol, "industry": None,
                 "why": "FinLit's KPI registry does not cover this company's industry yet (the industries follow one by one, "
@@ -276,35 +318,53 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
 
 
 # ---------------------------------------------------------------------------------------------------- the job (rules, no model)
-async def _bank_symbols(conn: Any) -> List[str]:
-    return [r["symbol"] for r in await conn.fetch("SELECT symbol FROM company_classification WHERE industry = $1", R.BANKS.levels[0][1])]
+# (NSE industry, reader id, reader, document kinds): each rule reader reads the kept documents of those kinds of the companies NSE classifies in
+# its industry. The banks', insurers' and NBFCs' ratios are in the results filing; IT, pharma and cement print their KPIs in the investor
+# presentation, the results press release (filed as the results) or the call (deck_results.py, task #887, A14). Each company is in one
+# industry, so each document is read by one reader (kpi_rule_reads is keyed by the document's link).
+DECK_KINDS = (R.RESULTS, R.DECK, "Investor day", R.CALL)
+READERS: Tuple[Tuple[str, str, Any, Tuple[str, ...]], ...] = (
+    ("Banks", BR.READER, BR.read, (R.RESULTS,)), ("Insurance", IR.READER, IR.read, (R.RESULTS,)), ("Finance", NR.READER, NR.read, (R.RESULTS,)),
+    ("IT - Software", DR.IT_READER, DR.read_it, DECK_KINDS), ("Pharmaceuticals & Biotechnology", DR.PHARMA_READER, DR.read_pharma, DECK_KINDS),
+    ("Cement & Cement Products", DR.CEMENT_READER, DR.read_cement, DECK_KINDS))
+
+
+async def _symbols(conn: Any, industry: str) -> List[str]:
+    return [r["symbol"] for r in await conn.fetch("SELECT symbol FROM company_classification WHERE industry = $1", industry)]
 
 
 PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link "
-           "WHERE d.kind = $1 AND d.symbol = ANY($2::text[]) AND (r.link IS NULL OR r.reader IS DISTINCT FROM $3)")
+           "WHERE d.kind = ANY($1::text[]) AND d.symbol = ANY($2::text[]) AND (r.link IS NULL OR r.reader IS DISTINCT FROM $3)")
 
 
 async def has_work(store: Any) -> bool:
     async with store.pool.acquire() as conn:
-        syms = await _bank_symbols(conn)
-        if not syms:
-            return False
-        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", R.RESULTS, syms, BR.READER))   # nosec B608 - a constant fragment
+        for industry, reader, _, kinds in READERS:
+            syms = await _symbols(conn, industry)
+            if syms and await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", list(kinds), syms, reader):   # nosec B608 - a constant fragment
+                return True
+    return False
 
 
 async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[str, Any]:
-    """Read the kept results filings of the banks not read yet by this reader version, newest first: their analytical ratios kept with
+    """Read the kept results filings of each rule reader's industry not read yet by that reader's version, newest first: their ratios kept with
     their page and line, every read recorded (with what was dropped and why). Database only; no network; no model."""
     started = time.monotonic()
-    res: Dict[str, Any] = {"status": "ok", "reader": BR.READER, "read": 0, "withValues": 0, "values": 0, "dropped": {}}
+    res: Dict[str, Any] = {"status": "ok", "readers": [r for _, r, _, _ in READERS], "read": 0, "withValues": 0, "values": 0, "dropped": {},
+                           "byIndustry": {}}
+    todo: List[Tuple[Any, str, Any]] = []
     async with store.pool.acquire() as conn:
-        syms = await _bank_symbols(conn)
-        if not syms:
-            res["status"] = "no banks classified"
-            return res
-        todo = await conn.fetch(f"SELECT d.link, d.symbol, d.filed {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $4",   # nosec B608 - constant
-                                R.RESULTS, syms, BR.READER, limit)
-    for t in todo:
+        for industry, reader, fn, kinds in READERS:
+            syms = await _symbols(conn, industry)
+            if not syms:
+                res["byIndustry"][industry] = "no companies classified"
+                continue
+            rows = await conn.fetch(f"SELECT d.link, d.symbol, d.filed, d.kind {PENDING} ORDER BY d.filed DESC NULLS LAST LIMIT $4",   # nosec B608
+                                    list(kinds), syms, reader, limit)
+            todo += [(t, reader, fn) for t in rows]
+            res["byIndustry"][industry] = len(rows)
+    todo.sort(key=lambda x: x[0]["filed"] or date.min, reverse=True)
+    for t, reader, fn in todo[:limit]:
         if time.monotonic() - started > max_minutes * 60:
             res["status"] = "partial (time)"
             break
@@ -313,7 +373,7 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
             if isinstance(pages, str):
                 pages = json.loads(pages)
             try:
-                vals, checks = BR.read(pages or [], t["filed"])
+                vals, checks = fn(pages or [], t["filed"])
                 status = "ok" if vals else "none"
             except Exception as exc:   # noqa: BLE001 - one bad file never stops the run; recorded
                 vals, checks, status = [], {"error": f"{type(exc).__name__}"}, "failed"
@@ -323,12 +383,13 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
                     await conn.execute(
                         "INSERT INTO kpi_rule_values (symbol, kpi, period, period_end, value, unit, basis, link, kind, filed, page, quote, reader) "
                         "VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
-                        t["symbol"], v["kpi"], v["period"], v["period_end"], v["value"], v["unit"], v["basis"], t["link"], R.RESULTS, t["filed"],
-                        v["page"], v["quote"], BR.READER)
+                        t["symbol"], v["kpi"], v["period"], v["period_end"], v["value"], v["unit"], v["basis"], t["link"], t["kind"] or R.RESULTS,
+                        t["filed"],
+                        v["page"], v["quote"], reader)
                 await conn.execute(
                     "INSERT INTO kpi_rule_reads (link, symbol, reader, status, checks, made_at) VALUES ($1, $2, $3, $4, $5::jsonb, now()) "
                     "ON CONFLICT (link) DO UPDATE SET reader = $3, status = $4, checks = $5::jsonb, made_at = now()",
-                    t["link"], t["symbol"], BR.READER, status, json.dumps(checks))
+                    t["link"], t["symbol"], reader, status, json.dumps(checks))
         res["read"] += 1
         res["withValues"] += 1 if vals else 0
         res["values"] += len(vals)
@@ -355,6 +416,26 @@ async def registry_list() -> Response:
     return _resp({"industries": R.every(), "planned": list(R.PLANNED)})
 
 
+@router.get("/readers")
+async def registry_readers(request: Request) -> Response:
+    """What the rule readers have read (task #887): per reader, the filings read by outcome, the values kept, the newest filing read, and the
+    most common reasons values were dropped; plus the kpi-registry job's last run. Counts only, no company's figures; the same for everyone."""
+    async with request.app.state.store.pool.acquire() as conn:
+        reads = await conn.fetch("SELECT reader, status, count(*) AS n, max(made_at) AS at FROM kpi_rule_reads GROUP BY reader, status")
+        vals = await conn.fetch("SELECT reader, count(*) AS n, count(DISTINCT symbol) AS companies, max(period_end) AS newest FROM kpi_rule_values GROUP BY reader")
+        drops = await conn.fetch("SELECT reader, key, sum(value::text::int) AS n FROM kpi_rule_reads, jsonb_each(checks) "
+                                 "WHERE jsonb_typeof(value) = 'number' GROUP BY reader, key ORDER BY n DESC LIMIT 40")
+    out: Dict[str, Any] = {}
+    for _, rid, _, _ in READERS:
+        out[rid] = {"files": {r["status"]: r["n"] for r in reads if r["reader"] == rid},
+                    "lastRead": max((r["at"] for r in reads if r["reader"] == rid), default=None),
+                    "values": next(({"rows": r["n"], "companies": r["companies"], "newestPeriod": r["newest"]} for r in vals if r["reader"] == rid),
+                                   {"rows": 0, "companies": 0, "newestPeriod": None}),
+                    "dropped": {r["key"]: int(r["n"]) for r in drops if r["reader"] == rid}}
+    return _resp({"readers": out, "note": "Each filing read once per reader version; a value is kept only when its line holds one figure per "
+                                         "column of the table and the figure is a plausible ratio; what is dropped is counted here."})
+
+
 @router.get("/industry/{name}")
 async def registry_industry(request: Request, name: str) -> Response:
     """The per-company KPI table of an industry or basic industry (banks, private-sector-bank, public-sector-bank, other-bank): every listed
@@ -368,6 +449,22 @@ async def registry_industry(request: Request, name: str) -> Response:
     return _resp(body)
 
 
+@router.get("/ops/industry/{name}")
+async def registry_ops_industry(request: Request, name: str) -> Response:
+    """The operating figures (installed capacity, production, sales volume, capacity utilisation) of an industry or basic industry's companies
+    that no registry reader covers (kpireg/ops_results.py, task #887): per company, each figure's newest period with its document, page and line."""
+    from . import ops_results as OPS
+    async with request.app.state.store.pool.acquire() as conn:
+        level, nse, syms = await OPS.group_symbols(conn, name)
+        if nse is None:
+            return _resp({"industry": None, "why": "Not an NSE industry or basic industry FinLit classifies."}, 404)
+        skip = await OPS.covered(conn)
+        rest = [s for s in syms if s not in skip]
+        names = {r["symbol"]: r["name"] for r in await conn.fetch("SELECT symbol, coalesce(name, symbol) AS name FROM companies WHERE symbol = ANY($1::text[])", rest)}
+        body = await OPS.table(conn, rest, names)
+    return _resp({"nseName": nse, "level": level, "companies_in_group": len(syms), "coveredByRegistry": len(syms) - len(rest), **body})
+
+
 @router.get("/company/{symbol}")
 async def registry_company(request: Request, symbol: str) -> Response:
     """One company's KPI block (a bank's NIM, CASA, GNPA...): five quarters, each with its document, page and date or the reason it is blank."""
@@ -377,3 +474,30 @@ async def registry_company(request: Request, symbol: str) -> Response:
     async with request.app.state.store.pool.acquire() as conn:
         body = await company_table(conn, sym)
     return _resp(body)
+
+
+@router.get("/readers/sample")
+async def registry_reader_sample(request: Request, reason: str = "no column dates", reader: str = BR.READER, n: int = 1) -> Response:
+    """For fixing a rule reader (task #887): up to three filings a reader read where a value was dropped for `reason` ("no column dates",
+    "car: 0 figures for 5 columns"...), each with its link and, from the page holding a ratio label, that page's text and the head of the page
+    before it. The exchanges' own public filing text, as FinLit stores it; no other data."""
+    n = max(1, min(int(n), 3))
+    labels = {BR.READER: BR.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, DR.IT_READER: DR.IT_LABELS, DR.PHARMA_READER: DR.PHARMA_LABELS,
+              DR.CEMENT_READER: DR.CEMENT_LABELS}.get(reader)
+    if reader == "ops-generic-1":
+        from . import ops_results as OPS
+        labels = OPS.LABELS
+    if labels is None:
+        return _resp({"detail": "unknown reader", "readers": [r for _, r, _, _ in READERS]}, 400)
+    async with request.app.state.store.pool.acquire() as conn:
+        reads = "ops_reads" if reader == "ops-generic-1" else "kpi_rule_reads"      # the generic reader keeps its own read log (task #887)
+        rows = await conn.fetch(f"SELECT r.link, r.symbol, r.checks, d.filed, d.pages FROM {reads} r JOIN document_pages d ON d.link = r.link "   # nosec B608
+                                "WHERE r.reader = $1 AND r.checks ? $2 ORDER BY d.filed DESC NULLS LAST LIMIT $3", reader, reason[:120], n)
+    out = []
+    for r in rows:
+        pages = r["pages"] if isinstance(r["pages"], list) else json.loads(r["pages"] or "[]")
+        hit = next((i for i, t in enumerate(pages) if any(p.search(str(t or "")) for _, p, _, _ in labels)), None)
+        out.append({"symbol": r["symbol"], "link": r["link"], "filed": r["filed"], "checks": r["checks"] if isinstance(r["checks"], dict) else json.loads(r["checks"]),
+                    "page": (hit + 1) if hit is not None else None, "pageText": str(pages[hit])[:6000] if hit is not None else None,
+                    "pageBeforeHead": str(pages[hit - 1])[:2500] if hit else None, "pages": len(pages)})
+    return _resp({"reader": reader, "reason": reason, "samples": out})

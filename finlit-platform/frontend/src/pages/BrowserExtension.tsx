@@ -54,7 +54,7 @@ export function BrowserExtensionPage() {
 
   return (
     <>
-      <PageHeader wrap title="Browser extension" art="report" learn={false} links={["/glossary", "/mcp"]}
+      <PageHeader wrap title="Browser extension" art="report" learn={false} links={["/glossary"]}
         description="Select a term or company on any web page to see a FinLit card. Free; it reads only your selection." />
       <div className="wrap ext">
         <div className="ext-hero">
@@ -94,7 +94,7 @@ export function BrowserExtensionPage() {
         </section>
 
         <div className="ext-three">
-          <section className="ext-card"><h3>Terms in plain words</h3><p>Select any of 440+ investing terms and see what it means, the formula and why it matters, from the FinLit glossary. No internet request is made for this.</p></section>
+          <section className="ext-card"><h3>Terms in plain words</h3><p>Select any term in the FinLit glossary and see what it means, the formula and why it matters. No internet request is made for this.</p></section>
           <section className="ext-card"><h3>A company's score at a glance</h3><p>Select a listed company's name or ticker to see its FinLit Prism score with its four parts, on a plan that has it (Gold). Plus market value, PE, ROE and debt to equity, then open the full analysis on FinLit.</p></section>
           <section className="ext-card"><h3>Private by design</h3><p>It acts only on text you select. It never reads the page or what is around your selection, and the words you select stay in your browser.</p></section>
         </div>

@@ -30,6 +30,17 @@ from test_auth import anon, app, make_admin, signed_in  # noqa: F401
 from test_integration import ingested, store  # noqa: F401
 from test_ask_sectors import TOOLS_SHA256
 
+
+@pytest.fixture(autouse=True)
+def _mcp_admin_gate_open(monkeypatch):
+    """21 Dec 2026: POST /mcp answers administrators only (finlit/mcp/server.py admin_allowed). These tests check the protocol and the tools,
+    so their anonymous test client is let through; the gate itself is tested in test_mcp_admin_only.py."""
+    from finlit.mcp import server as _srv
+
+    async def _yes(request):
+        return True
+    monkeypatch.setattr(_srv, "admin_allowed", _yes)
+
 pg = pytest.mark.integration
 BACKEND = Path(__file__).resolve().parents[1]
 
@@ -133,7 +144,7 @@ def test_the_tool_list_has_the_desk_tools_only_while_the_desk_is_open():
     assert hashlib.sha256(json.dumps(opened, ensure_ascii=False, sort_keys=True).encode()).hexdigest() == OPEN_SHA256
 
 
-OPEN_SHA256 = "6c196f21f3467504f6668819d7a810339d49868cce5fca8643315caa31c783f9"   # task #884 (21 Dec 2026): get_trade_policy (checked: the list without it hashes to 8be72fd7…); was 8be72fd7…, from task #867 (20 Dec 2026): the web search never reads a competitor's site (blocked_domains); was 29f3b948…, from task #825 (plan A6, 18 Dec 2026): get_government_schemes before the risk tools (was 743073d6…); task #769 (18 Dec 2026): get_my_exposure after get_my_watchlists (was 6194d8ce…); task #760 (18 Dec 2026): read_finlit_page says the Learn docs answer a query with their parts too (was f1047d58…); before that, the owner (15 Dec 2026): the forecast tool says "(Platinum)", not "(Gold)" (was a7af4c40…); before that, task #719: the MCP tool descriptions say only what they return (was 391248…). Before that: the list with the desk's seven tools (task #649), on top of task #640's FinLit Learn docs in read_finlit_page (was e7966d4e…; main moved under it, 893091… → 391248…)
+OPEN_SHA256 = "f2853cd754ff095f39b0977beb3bd55f7c4deefdff78ac44606aa501eba80fb1"   # task #884 (23 Dec 2026, merged over main): get_trade_policy (DGFT's trade-policy notices; checked: the list without it hashes to ab7d00b1…, main's); was ab7d00b1…, from task #842 (21 Dec 2026): get_insider_trades and get_official_monthly_data, after get_unlisted_company (checked: the list without them hashes to db447c1c…); was db447c1c…, from task #806 (21 Dec 2026): get_unlisted_company (checked: the list without it hashes to af4d678e…); was af4d678e…, from task #867 point 7 (21 Dec 2026): get_my_past_chats after get_my_watchlists; was fbb5fd96…, from task #883 (21 Dec 2026): get_company_brief (was bbb772ed…); task #839 (D3, 20 Dec 2026): the company report's sections add "promises" (was 8be72fd7…); task #867 (20 Dec 2026): the web search never reads a competitor's site (blocked_domains); was 29f3b948…, from task #825 (plan A6, 18 Dec 2026): get_government_schemes before the risk tools (was 743073d6…); task #769 (18 Dec 2026): get_my_exposure after get_my_watchlists (was 6194d8ce…); task #760 (18 Dec 2026): read_finlit_page says the Learn docs answer a query with their parts too (was f1047d58…); before that, the owner (15 Dec 2026): the forecast tool says "(Platinum)", not "(Gold)" (was a7af4c40…); before that, task #719: the MCP tool descriptions say only what they return (was 391248…). Before that: the list with the desk's seven tools (task #649), on top of task #640's FinLit Learn docs in read_finlit_page (was e7966d4e…; main moved under it, 893091… → 391248…)
 
 
 # ------------------------------------------------------------------------------------------------ the tools, on planted routes

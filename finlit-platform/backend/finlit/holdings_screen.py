@@ -28,7 +28,7 @@ import statistics
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from . import jsonx
+from . import jsonx, provider_end
 from fastapi import APIRouter, Query, Request, Response
 
 from .screener.catalog import INDEX_LISTS
@@ -329,6 +329,33 @@ def screen(universe: Sequence[str], names: Dict[str, str], owns: Dict[str, dict]
 
 
 # ---------------------------------------------------------------------------------------------- the data
+async def load_symbols(conn, syms: Sequence[str]) -> Tuple[Dict[str, dict], Dict[str, Tuple[Optional[dict], Optional[str]]], Optional[Any]]:
+    """(stored ownership by symbol, (pledge/lock-in structure, why missing) by symbol, the newest shareholding read time) for any list of
+    companies: the index screen's reads, shared with the industry facts (task #888, finlit/industry_facts.py)."""
+    owns: Dict[str, dict] = {}
+    newest = None
+    for r in await conn.fetch("SELECT DISTINCT ON (symbol) symbol, body, generated_at FROM snapshots WHERE section = 'ownership' "
+                              "AND symbol = ANY($1::text[]) ORDER BY symbol, (statement = 'consolidated') DESC", list(syms)):
+        try:
+            body = jsonx.loads(r["body"])
+        except jsonx.JSONDecodeError:
+            continue
+        if isinstance(body, dict) and body.get("periods"):
+            owns[r["symbol"]] = body
+            if newest is None or r["generated_at"] > newest:
+                newest = r["generated_at"]
+    structs: Dict[str, Tuple[Optional[dict], Optional[str]]] = {}
+    try:
+        for r in await conn.fetch("SELECT DISTINCT ON (symbol) symbol, extra->'structure' AS st, premium_state, premium_reason FROM ownership_insights "
+                                  "WHERE symbol = ANY($1::text[]) ORDER BY symbol, (statement = 'consolidated') DESC", list(syms)):
+            st = jsonx.loads(r["st"]) if r["st"] else None
+            why = None if st else (r["premium_reason"] or None)
+            structs[r["symbol"]] = (st if isinstance(st, dict) else None, why)
+    except Exception as exc:   # the pledge part is optional: every other holder still screens
+        log.warning("ownership structures not read: %s", type(exc).__name__)
+    return owns, structs, newest
+
+
 async def load(pool, code: str) -> Tuple[List[str], Dict[str, str], Dict[str, dict], Dict[str, Tuple[Optional[dict], Optional[str]]], Optional[str], Optional[str]]:
     """(members, names, stored ownership by symbol, (pledge/lock-in structure, why missing) by symbol, the index list's refresh date, the newest
     shareholding read date). Three reads: the members with their names, their ownership sections, their kept ownership structures."""
@@ -337,27 +364,7 @@ async def load(pool, code: str) -> Tuple[List[str], Dict[str, str], Dict[str, di
                                 "WHERE m.index_code = $1 ORDER BY m.symbol", code)
         syms = [r["symbol"] for r in rows]
         names = {r["symbol"]: r["name"] for r in rows if r["name"]}
-        owns: Dict[str, dict] = {}
-        newest = None
-        for r in await conn.fetch("SELECT DISTINCT ON (symbol) symbol, body, generated_at FROM snapshots WHERE section = 'ownership' "
-                                  "AND symbol = ANY($1::text[]) ORDER BY symbol, (statement = 'consolidated') DESC", syms):
-            try:
-                body = jsonx.loads(r["body"])
-            except jsonx.JSONDecodeError:
-                continue
-            if isinstance(body, dict) and body.get("periods"):
-                owns[r["symbol"]] = body
-                if newest is None or r["generated_at"] > newest:
-                    newest = r["generated_at"]
-        structs: Dict[str, Tuple[Optional[dict], Optional[str]]] = {}
-        try:
-            for r in await conn.fetch("SELECT DISTINCT ON (symbol) symbol, extra->'structure' AS st, premium_state, premium_reason FROM ownership_insights "
-                                      "WHERE symbol = ANY($1::text[]) ORDER BY symbol, (statement = 'consolidated') DESC", syms):
-                st = jsonx.loads(r["st"]) if r["st"] else None
-                why = None if st else (r["premium_reason"] or None)
-                structs[r["symbol"]] = (st if isinstance(st, dict) else None, why)
-        except Exception as exc:   # the pledge part is optional: every other holder still screens
-            log.warning("ownership structures not read: %s", type(exc).__name__)
+        owns, structs, newest = await load_symbols(conn, syms)
         listed = None
         try:
             got = await conn.fetchval("SELECT last_success_at FROM job_state WHERE job = 'indices'")
@@ -411,7 +418,11 @@ async def ownership_screen(request: Request, index: str = Query(..., max_length=
              ZERO_NOTE, DESCRIBE_NOTE]
     if any(h in ("pledge", "lock_in") for h in [*(c["holder"] for c in conds), *extra]):
         notes.insert(1, ENCUMBRANCE_NOTE)
+    mark = provider_end.shareholding_mark(quarter_label(b), provider_end.today_ist())
+    if mark and not to:   # task #923: the newest quarter held is older than one now due (FinEdge's feed ended on 26 Dec 2026)
+        notes.insert(0, mark["text"])
     payload = {"index": {"code": code, "name": label, "members": len(syms), "listRefreshed": listed}, **out,
+               **({"provider": mark} if mark and not to else {}),
                "asOf": f"shareholding filings for the quarter ended {out['quarters']['to']}" + (f", as stored by FinLit on {read}" if read else ""),
                "source": SOURCE, "notes": notes}
     return _reply(request, payload, started)

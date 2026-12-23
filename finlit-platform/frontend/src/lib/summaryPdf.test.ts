@@ -71,7 +71,7 @@ describe("task #432: the AI summary PDF", () => {
   });
 
   it("embeds the logo when given, read from the JPEG's own header", () => {
-    const jpeg = new Uint8Array(readFileSync(resolve(__dirname, "../../public/brand/finlit-ventures-pdf-logo.jpg")));
+    const jpeg = new Uint8Array(readFileSync(resolve(__dirname, "../../public/brand/finlit-lockup-pdf.jpg")));
     const sz = jpegSize(jpeg)!;
     expect(sz.width).toBeGreaterThan(sz.height);
     const s = latin(summaryPdf(base, { jpeg, ...sz }));

@@ -88,6 +88,125 @@ def test_shares_chart_without_figures_says_why():
     assert c is None and "not held yet" in why
 
 
+# ------------------------------------------------------------------------------------------------ the company-by-company charts (five a report)
+CEMENT = "A-I-construction-materials--cement-cement-products"
+
+
+def test_growth_chart_is_each_companys_revenue_on_the_same_quarter_a_year_earlier():
+    f = facts_of(CEMENT)
+    c, why = charts.growth_chart(f, {"ULTRACEMCO": "UltraTech Cement Ltd"}, "")
+    assert why is None and c["kind"] == "rank" and c["id"] == "growth"
+    first = f["results_top"][0]
+    assert c["x"][0] == "UltraTech Cement Ltd" and first["symbol"] == "ULTRACEMCO"
+    assert c["series"][0]["values"][0] == round(100 * (first["revenue"][4] / first["revenue"][0] - 1), 1)
+    assert len(c["x"]) <= charts.TOP_RANK and c["title"] == "Revenue growth by company, Jul–Sep 2026 on Jul–Sep 2025"
+    qs = f["quarter_sums"]
+    assert c["ref"] == {"label": "The largest companies together", "value": round(100 * (qs["revenue"][4] / qs["revenue"][0] - 1), 1)}
+    same_numbers(c)
+    banks, _ = charts.growth_chart(facts_of("A-I-financial-services--banks"), {}, "all")
+    assert banks["title"].startswith("Interest earned growth by company")
+
+
+def test_growth_chart_leaves_out_a_company_whose_quarters_are_not_a_year_apart_or_included_in_another():
+    f = facts_of(CEMENT)
+    r0 = f["results_top"][0]
+    f["results_top"][0] = dict(r0, quarters=["Jun 2025"] + r0["quarters"][1:])     # not a year apart: left out, never a wrong growth rate
+    f["left_out"] = [f["results_top"][1]["symbol"]]                                 # inside another listed company's figures: left out
+    c, _ = charts.growth_chart(f, {}, "")
+    assert r0["symbol"] not in c["x"] and f["results_top"][1]["symbol"] not in c["x"]
+    c, why = charts.growth_chart({"results_top": f["results_top"][:2]}, {}, "")
+    assert c is None and "fewer than three" in why
+
+
+def test_company_margins_chart_is_operating_profit_over_revenue_and_not_for_a_lender():
+    f = facts_of(CEMENT)
+    c, why = charts.company_margins_chart(f, {}, "")
+    assert why is None and c["id"] == "company_margins" and c["title"] == "Operating margin by company, Jul–Sep 2026"
+    assert charts._qwords("Dec 2025") == "Oct–Dec 2025" and charts._qwords("Mar 2026") == "Jan–Mar 2026" and charts._qwords("FY26") == "FY26"
+    r = f["results_top"][0]
+    assert c["series"][0]["values"][0] == round(100 * r["operating_profit"][4] / r["revenue"][4], 1)
+    drawn = [x for x in f["results_top"] if x["symbol"] in c["x"]]
+    assert c["ref"]["value"] == round(100 * sum(x["operating_profit"][4] for x in drawn) / sum(x["revenue"][4] for x in drawn), 1)
+    same_numbers(c)
+    assert charts.company_margins_chart(facts_of("A-I-financial-services--banks"), {}, "all") == (None, None)   # the margins note says why
+
+
+def test_a_non_bank_lender_group_draws_no_margin_chart_and_says_why():
+    """The coordinator, 22 Dec 2026: NBFCs, housing finance, microfinance and financial institutions would show 70-99% operating margins on
+    the before-interest quarters still stored for them (IRFC 99.4%, a withheld margin): no margin chart, the reason once."""
+    for doc_id in ("A-B-financial-services--finance--non-banking-financial-company", "A-B-financial-services--finance--housing-finance-company",
+                   "A-B-financial-services--finance--financial-institution", "A-B-financial-services--finance--microfinance-institutions",
+                   "A-I-financial-services--finance"):
+        d = tree.by_id()[doc_id]
+        got = asyncio.run(charts.for_doc(FakeConn(facts_of(doc_id), FIGS3), None, {"doc_id": doc_id, "industry": d.get("industry"), "name": d.get("name")}))
+        assert "profit" not in got["by_section"], doc_id                       # neither the five quarters nor the company chart
+        assert got["notes"]["profit"] == [charts.FINANCE_MARGINS], doc_id      # one reason, never repeated
+        assert "after interest" in charts.FINANCE_MARGINS
+        assert [c["id"] for c in got["by_section"]["quarter"]][0] == "quarters"   # the other charts stay
+
+
+def test_pe_chart_is_the_reports_basis_and_a_loss_or_tiny_profit_is_nm_never_a_bar():
+    figs = {"as_of": "2026-12-18", "group": {"median_pe_ttm": 9.4},
+            "companies": {"A": {"market_cap": 900000, "pe_ttm": 16.8}, "B": {"market_cap": 800000, "pe_ttm": 20.2},
+                          "C": {"market_cap": 700000, "pe_ttm": None},             # a loss over the four quarters
+                          "D": {"market_cap": 600000, "pe_ttm": -4.0},
+                          "T": {"market_cap": 500, "pe_ttm": 900.0},                # profit ₹0.56 Cr: under ₹1 Cr, n.m.
+                          "E": {"market_cap": 400000, "pe_ttm": 11.1}}}
+    c, why = charts.pe_chart(figs, {"C": "Loss Ltd", "T": "Tiny Ltd"})
+    assert why is None and c["x"] == ["A", "B", "E"] and c["series"][0]["values"] == [16.8, 20.2, 11.1] and c["unit"] == "×"
+    assert c["ref"] == {"label": "The group's median", "value": 9.4}
+    assert "n.m. (not meaningful, so not drawn): Loss Ltd, D, Tiny Ltd" in c["note"] and "under ₹1 Cr" in c["note"]
+    assert "Market value over the last four quarters' profit attributable to shareholders" in c["note"]
+    same_numbers(c)
+    c, why = charts.pe_chart({"companies": {"A": {"market_cap": 1000, "pe_ttm": 5}}}, {})
+    assert c is None and "fewer than three" in why
+
+
+def test_a_quarter_blanked_as_a_provider_copy_is_never_drawn_and_is_named():
+    f = facts_of(CEMENT)
+    r1 = f["results_top"][1]
+    rev = list(r1["revenue"]); rev[0] = None                     # #907: the store blanks a quarter that copies another (results_of)
+    op = list(r1["operating_profit"]); op[4] = None
+    f["results_top"][1] = dict(r1, revenue=rev, operating_profit=op)
+    g, _ = charts.growth_chart(f, {r1["symbol"]: "Copied Ltd"}, "")
+    m, _ = charts.company_margins_chart(f, {r1["symbol"]: "Copied Ltd"}, "")
+    for c in (g, m):
+        assert "Copied Ltd" not in c["x"] and None not in c["series"][0]["values"]      # dropped, never interpolated
+        assert "Left out" in c["note"] and "Copied Ltd" in c["note"] and "repeated another quarter's figures" in c["note"]
+        assert len(c["x"]) == charts.TOP_RANK                                           # the next company takes its place
+        same_numbers(c)
+
+
+def test_one_bar_of_each_new_chart_recomputed_from_the_stores_matches_its_table_and_label():
+    f = facts_of(CEMENT)
+    raw = json.loads((FACTS / f"{CEMENT}.json").read_text())
+    from finlit.learn import figures as F
+    figs = {"as_of": raw["as_of"], "group": F.group_of(raw["companies"]), "companies": F.companies_of(raw["companies"])}
+    names = {c["symbol"]: c["name"] for c in raw["companies"]}
+    r = next(x for x in f["results_top"] if x["symbol"] == "SHREECEM")
+    co = next(c for c in raw["companies"] if c["symbol"] == "SHREECEM")
+    want = {"growth": round(100 * (r["revenue"][4] / r["revenue"][0] - 1), 1),
+            "company_margins": round(100 * r["operating_profit"][4] / r["revenue"][4], 1),
+            "pe": round(co["market_cap"] / co["ttm_net_profit"], 1),
+            "returns": round(co["return_1y"], 1)}
+    built = {"growth": charts.growth_chart(f, names, "")[0], "company_margins": charts.company_margins_chart(f, names, "")[0],
+             "pe": charts.pe_chart(figs, names)[0], "returns": charts.returns_chart(figs, names)[0]}
+    for cid, c in built.items():
+        i = c["x"].index(names["SHREECEM"])                       # the label is the company's own name
+        assert c["series"][0]["values"][i] == want[cid], cid       # the bar
+        assert c["table"]["rows"][i] == [names["SHREECEM"], want[cid]], cid   # its table row, the same number beside the same label
+        assert c["asOf"] == raw["as_of"], cid                     # the source date is the figures' own date
+
+
+def test_returns_chart_keeps_the_sign_and_the_median():
+    c, why = charts.returns_chart(FIGS3, {"ULTRACEMCO": "UltraTech Cement Ltd"})
+    assert why is None and c["x"][0] == "UltraTech Cement Ltd" and c["series"][0]["values"] == [4.4, -36.3, -33.9]
+    assert c["ref"]["value"] == -25.4 and c["source"] and c["asOf"] == "2026-12-18"
+    same_numbers(c)
+    c, why = charts.returns_chart(None, {})
+    assert c is None and why
+
+
 def _rows(n: int, start: float = 10.0):
     out, d = [], 0
     for i in range(n):
@@ -139,14 +258,35 @@ class FakeConn:
         return [{"symbol": s, "name": s.title() + " Ltd"} for s in a[0]]
 
 
+FIGS3 = {"as_of": "2026-12-18", "group": {"median_pe_ttm": 24.5, "median_return_1y": -25.4},
+         "companies": {"ULTRACEMCO": {"share_of_value_pct": 50, "market_cap": 350000, "pe_ttm": 40.4, "return_1y": 4.4},
+                       "ACC": {"share_of_value_pct": 30, "market_cap": 34000, "pe_ttm": 23.6, "return_1y": -33.9},
+                       "AMBUJACEM": {"share_of_value_pct": 20, "market_cap": 120000, "pe_ttm": 30.5, "return_1y": -36.3}}}
+
+
 def test_for_doc_builds_each_chart_on_its_section():
     doc_id = "A-I-construction-materials--cement-cement-products"
+    got = asyncio.run(charts.for_doc(FakeConn(facts_of(doc_id), FIGS3), None, {"doc_id": doc_id, "industry": "Cement & Cement Products"}))
+    assert [c["id"] for c in got["by_section"]["quarter"]] == ["quarters", "growth"]
+    assert [c["id"] for c in got["by_section"]["profit"]] == ["margins", "company_margins"]
+    assert [c["id"] for c in got["by_section"]["peer"]] == ["shares", "returns"]
+    assert got["by_section"]["peer"][0]["x"] == ["Ultracemco Ltd", "Acc Ltd", "Ambujacem Ltd"]
+    assert [c["id"] for c in got["by_section"]["val"]] == ["pe"]       # cement has no NSE index of its own companies: no valuation chart,
+    assert "val" not in got["notes"]                                   # and nothing to explain about it
+    assert set(got["notes"]) <= {"bs"}                                 # only the KPI trend may explain itself (its filings not read here)
+    assert sum(len(v) for v in got["by_section"].values()) >= 5        # the plan's row: five charts or more a report
+
+
+def test_a_chart_whose_builder_fails_is_left_out_without_taking_the_others_with_it(monkeypatch):
+    doc_id = "A-I-construction-materials--cement-cement-products"
     figs = {"as_of": "2026-12-18", "companies": {"ULTRACEMCO": {"share_of_value_pct": 50, "market_cap": 5}, "ACC": {"share_of_value_pct": 50, "market_cap": 5}}}
+
+    def broken(*a, **k):
+        raise ValueError("a store in a shape the builder does not expect")
+    monkeypatch.setattr(charts, "margins_chart", broken)
     got = asyncio.run(charts.for_doc(FakeConn(facts_of(doc_id), figs), None, {"doc_id": doc_id, "industry": "Cement & Cement Products"}))
-    assert [c["id"] for c in got["by_section"]["quarter"]] == ["quarters"]
-    assert [c["id"] for c in got["by_section"]["profit"]] == ["margins"]
-    assert got["by_section"]["peer"][0]["x"] == ["Ultracemco Ltd", "Acc Ltd"]
-    assert "val" not in got["by_section"] and not got["notes"]          # cement has no NSE index of its own companies: no chart, nothing to explain
+    assert [c["id"] for c in got["by_section"]["profit"]] == ["company_margins"] and "profit" not in got["notes"]   # the failed one: out, nothing claimed
+    assert [c["id"] for c in got["by_section"]["quarter"]] == ["quarters", "growth"] and got["by_section"]["peer"]   # the others: still drawn
 
 
 def test_for_doc_is_empty_for_a_doc_without_a_deep_report():
@@ -182,8 +322,11 @@ async def test_the_full_report_carries_its_charts_only_to_a_reader_its_sections_
         gold = await learn_api.doc_payload(conn, tree.by_id()[BANKS], "full", Ctx(user_id=str(uuid.uuid4()), plan="gold", plan_key="gold"), record=False)
         out = await learn_api.doc_payload(conn, tree.by_id()[BANKS], "full", Ctx(), record=False)
     by = {s["key"]: s for s in gold["sections"]}
-    assert [c["id"] for c in by["quarter"]["charts"]] == ["quarters"]
+    assert [c["id"] for c in by["quarter"]["charts"]] == ["quarters", "growth"]
     assert by["quarter"]["charts"][0]["series"][0]["name"] == "Interest earned"
-    assert [c["id"] for c in by["peer"]["charts"]] == ["shares"]
-    assert "total income" in by["profit"]["chart_notes"][0]
+    assert by["quarter"]["charts"][1]["title"].startswith("Interest earned growth by company")
+    assert [c["id"] for c in by["peer"]["charts"]] == ["shares", "returns"]
+    assert [c["id"] for c in by["val"]["charts"]] == ["pe"]       # no saved index valuation in a test: the P/E chart only
+    assert "total income" in by["profit"]["chart_notes"][0] and not by["profit"].get("charts")   # a bank: no margin charts, the reason once
+    assert sum(len(s.get("charts") or []) for s in gold["sections"]) >= 5
     assert not any(s.get("charts") or s.get("chart_notes") for s in out["sections"])      # signed out: those sections are locked stubs

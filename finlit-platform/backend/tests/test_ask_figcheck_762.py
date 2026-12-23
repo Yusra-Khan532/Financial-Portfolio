@@ -7,6 +7,7 @@ found is left out (the lead line and tables never).
 from __future__ import annotations
 
 import json
+import logging
 import time
 from datetime import datetime
 
@@ -93,9 +94,9 @@ def test_random_figures_are_not_found_by_chance_in_a_large_read():
              for i in range(8)]
     ans = "Lead 12.5% here.\n" + "\n".join(f"- Point {rnd.random() * 1000:.1f} Cr and {rnd.random() * 50:.1f}%" for _ in range(20))
     figcheck.check(ans, reads)
-    started = time.monotonic()
+    started = time.thread_time()        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
     r = figcheck.check(ans, reads)
-    assert r["figures"] == 41 and r["found"] <= 1 and time.monotonic() - started < 0.5
+    assert r["figures"] == 41 and r["found"] <= 1 and time.thread_time() - started < 0.5
 
 
 def test_no_reads_nothing_found_and_a_large_read_is_bounded():
@@ -103,6 +104,21 @@ def test_no_reads_nothing_found_and_a_large_read_is_bounded():
     big = figcheck.Sources([("x", {}, "1.5 " * 1_000_000)])
     assert big.count <= figcheck.MAX_SOURCE_CHARS // 4 + 1 and big.find(1.5, 1) == 0
 
+
+
+def test_a_date_or_a_clock_time_in_a_read_is_never_where_a_figure_is_found():
+    # 21 Dec 2026: the company card stamps the time it was read ("2026-12-21T17:13:08.987918+00:00"); when the seconds read 37.5, the answer's
+    # "37.5%" was "found" in the stamp and its point was not cut (test_with_the_switch_on... failed now and then in CI, by the clock)
+    for stamp in ("2026-12-21T16:37:37.512+00:00", "2026-12-21 16:37:37.5", "16:37:37.51", "11:37:37.5+05:30", "2026-12-21T09:15:00.375Z"):
+        src = figcheck.Sources([("get_company_card", {"symbol": "RELIANCE"}, json.dumps({"asOf": stamp, "pe": 24.6}))])
+        assert src.find(37.5, 1, figcheck.SCALES["%"]) is None, stamp
+        assert src.find(24.6, 1) == 0, stamp                        # the figures beside the stamp are read as before
+    r = figcheck.check(LEAD + POINTS, [("get_company_card", {"symbol": "RELIANCE"},
+                                        json.dumps({"score": 85.4, "parts": {"quality": 90, "risk": 84}, "at": "2026-12-21T17:13:37.5+00:00"}))])
+    assert r["found"] == 3 and r["lines"] == [2]
+    # a figure written beside a date or a ratio is still read ("12.5% on 2026-12-21", "37.5 at 10:15")
+    src = figcheck.Sources([("x", {}, "growth 12.5% on 2026-12-21, price 37.5 at 10:15")])
+    assert src.find(12.5, 1) == 0 and src.find(37.5, 1) == 0
 
 # ------------------------------------------------------------------------------------------------------------------ the check, the cut and the line
 
@@ -164,9 +180,9 @@ def test_the_items_listed_are_bounded_but_all_are_counted():
 
 def test_the_check_is_quick_on_a_large_read():
     reads = [("get_financials", {"symbol": "TCS"}, json.dumps({"rows": [[i * 1.37, i * 2.11, i / 7] for i in range(8000)]}))]
-    started = time.monotonic()
+    started = time.thread_time()        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
     r = figcheck.check(ANSWER * 5, reads)
-    assert r["figures"] == 30 and time.monotonic() - started < 2.0
+    assert r["figures"] == 30 and time.thread_time() - started < 2.0
 
 
 # ------------------------------------------------------------------------------------------------------------------ whole answers
@@ -218,16 +234,24 @@ async def test_an_answer_with_no_figures_has_no_check_but_is_counted(app):
 
 
 @pg
-async def test_with_the_switch_on_a_point_whose_figure_was_not_found_is_left_out(app):
+async def test_with_the_switch_on_a_point_whose_figure_was_not_found_is_left_out(app, caplog):
+    # 21 Dec 2026: this failed once in a full CI shard with no "replace" event at all (the check cut nothing) and passes alone every time. The
+    # two silent paths that give that are the switch read as off (hold_on returns False on a database error) and figure_check()'s except branch
+    # (it logs a warning and returns None). Both are now named when it happens: the switch is checked on before asking, and the warnings are
+    # kept and shown with the assertion. No assertion of the test is changed.
+    caplog.set_level(logging.WARNING)
     await store_prism(app)
     await switch(app, True)
     try:
+        assert await figcheck.hold_on(app.state.store.pool), "the figure-check switch reads off right after switch(app, True)"
         enable(app, FakeClient([{"text": [LEAD, POINTS]}]))
         m = await signed_in(app, "fc3@example.com", plan="gold")
         r, ev = await ask(m, "prism score now?", symbol="RELIANCE")
         assert r.status_code == 200
         rep = [d["text"] for e, d in ev if e == "replace"]
-        assert rep and "37.5%" not in rep[-1] and "Quality part 90" in rep[-1] and rep[-1].startswith("Reliance's FinLit Prism reads 85.4")
+        warned = [f"{x.name}: {x.getMessage()}" for x in caplog.records if x.levelno >= logging.WARNING]
+        assert rep and "37.5%" not in rep[-1] and "Quality part 90" in rep[-1] and rep[-1].startswith("Reliance's FinLit Prism reads 85.4"), \
+            f"no point was cut; warnings logged during the answer: {warned}"
         assert rep[-1].endswith("1 point left out: its figure could not be found in what FinLit read for this answer.")
         fc = ev[-1][1]["figureCheck"]
         assert fc["figures"] == 3 and fc["found"] == 3 and fc["line"] == "All 3 figures found in the data FinLit read for this answer"
@@ -275,3 +299,88 @@ async def test_the_switch_can_be_set_from_the_console_and_a_failing_check_never_
     m = await signed_in(app, "fc6@example.com", plan="gold")
     r, ev = await ask(m, "prism score please?", symbol="RELIANCE")
     assert r.status_code == 200 and ev[-1][0] == "done" and "figureCheck" not in ev[-1][1]
+    assert not [d for e, d in ev if e == "replace" and figcheck.NOT_CHECKED in d["text"]]   # the switch off: as before, no note
+
+
+# ------------------------------------------------------------------------------------------------------------------ fail closed (before launch)
+
+class _DownPool:
+    """A pool whose every read fails, as on a loaded server."""
+    def acquire(self):
+        raise ConnectionError("pool timed out")
+
+
+class _FlagPool:
+    def __init__(self, on: bool):
+        self.on = on
+
+    def acquire(self):
+        pool = self
+
+        class _C:
+            async def __aenter__(self):
+                class _Conn:
+                    async def fetchval(self, *a):
+                        return pool.on
+                return _Conn()
+
+            async def __aexit__(self, *a):
+                return False
+        return _C()
+
+
+async def test_a_switch_that_cannot_be_read_counts_as_on_never_as_off():
+    figcheck.reset()
+    try:
+        assert await figcheck.hold_on(_DownPool()) is True           # never read: a failed read counts as on
+        figcheck.reset()
+        assert await figcheck.hold_on(_FlagPool(False)) is False     # read as off ...
+        figcheck._flag["at"] = 0.0
+        assert await figcheck.hold_on(_DownPool()) is False          # ... a failed read keeps the last value read
+        figcheck.reset()
+        assert await figcheck.hold_on(_FlagPool(True)) is True
+        figcheck._flag["at"] = 0.0
+        assert await figcheck.hold_on(_DownPool()) is True
+        assert 0 < 60 - (time.monotonic() - figcheck._flag["at"]) <= 5.5   # tried again within 5 seconds, not a minute
+    finally:
+        figcheck.reset()
+
+
+@pg
+async def test_with_the_switch_on_a_check_that_cannot_run_says_so_and_never_shows_figures_as_checked(app, monkeypatch):
+    await store_prism(app)
+    await switch(app, True)
+    try:
+        def boom(*a, **k):
+            raise RuntimeError("check failed on a loaded server")
+        monkeypatch.setattr(figcheck, "check", boom)
+        enable(app, FakeClient([{"text": [LEAD, POINTS]}]))
+        m = await signed_in(app, "fc7@example.com", plan="gold")
+        r, ev = await ask(m, "prism score at last?", symbol="RELIANCE")
+        assert r.status_code == 200 and ev[-1][0] == "done" and "figureCheck" not in ev[-1][1]
+        rep = [d["text"] for e, d in ev if e == "replace"]
+        assert rep and rep[-1].endswith(figcheck.NOT_CHECKED) and rep[-1].count(figcheck.NOT_CHECKED) == 1
+        assert "left out" not in rep[-1] and "figures found" not in rep[-1]          # never a "found" line for figures not checked
+    finally:
+        await switch(app, False)
+
+
+@pg
+async def test_with_the_switch_unreadable_a_check_that_cannot_run_still_says_so(app, monkeypatch):
+    await store_prism(app)
+    figcheck.reset()
+
+    real = figcheck.hold_on
+    monkeypatch.setattr(figcheck, "hold_on", lambda pool: real(_DownPool()))   # the real switch read, on a pool that fails
+
+    def boom(*a, **k):
+        raise RuntimeError("check failed")
+    monkeypatch.setattr(figcheck, "check", boom)
+    try:
+        enable(app, FakeClient([{"text": [LEAD, POINTS]}]))
+        m = await signed_in(app, "fc8@example.com", plan="gold")
+        r, ev = await ask(m, "prism score at the end?", symbol="RELIANCE")
+        assert r.status_code == 200 and ev[-1][0] == "done"
+        assert [d for e, d in ev if e == "replace" and d["text"].endswith(figcheck.NOT_CHECKED)]
+    finally:
+        figcheck.reset()

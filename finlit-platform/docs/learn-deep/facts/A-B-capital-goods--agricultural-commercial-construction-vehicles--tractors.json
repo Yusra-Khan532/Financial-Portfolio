@@ -1,0 +1,2129 @@
+{
+ "doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors",
+ "industry": "Agricultural, Commercial & Construction Vehicles",
+ "path": null,
+ "as_of": "2026-12-21",
+ "fetched_at": "2026-12-21T13:08:41+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Tractors",
+  "column": "basic_industry",
+  "value": "Tractors",
+  "industry": "Agricultural, Commercial & Construction Vehicles",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+ },
+ "ownership": {
+  "status": "not available: /api/industry-facts/ownership?level=sub&name=Tractors answered 404"
+ },
+ "unlisted": {
+  "doc_id": "A-B-capital-goods--agricultural-commercial-construction-vehicles--tractors",
+  "checked_on": "2026-12-21",
+  "companies": [
+   {
+    "key": "itl",
+    "name": "International Tractors Ltd",
+    "cin": null,
+    "basic_industry": "Tractors",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Sonalika group (Mittal family 69.6%); Yanmar Co. Ltd of Japan holds 30.36%",
+    "what": "The Sonalika group's tractor maker, with one plant at Hoshiarpur, Punjab, selling 20-120 HP tractors under the Sonalika, Solis and Yanmar brands in India and abroad.",
+    "aliases": [
+     "Sonalika",
+     "ITL",
+     "International Tractors"
+    ],
+    "site": null
+   },
+   {
+    "key": "tafe",
+    "name": "Tractors and Farm Equipment Ltd",
+    "cin": null,
+    "basic_industry": "Tractors",
+    "ownership": [
+     "private"
+    ],
+    "parent": "Amalgamations group (99.99% held through its holding company SCL)",
+    "what": "The Chennai-based Amalgamations group's tractor maker, with plants at Madurai, Tamil Nadu and Doddaballapur, Karnataka, selling Massey Ferguson tractors in India, Nepal and Bhutan.",
+    "aliases": [
+     "TAFE",
+     "Tractors and Farm Equipment"
+    ],
+    "site": null
+   },
+   {
+    "key": "jdi",
+    "name": "John Deere India Private Limited",
+    "cin": null,
+    "basic_industry": "Tractors",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "Deere & Company (United States)",
+    "what": "Makes and sells John Deere farm equipment, including tractors, in India; its captive financier John Deere Financial India lends to its buyers.",
+    "aliases": [
+     "John Deere India",
+     "John Deere"
+    ],
+    "site": null
+   },
+   {
+    "key": "cnh",
+    "name": "CNH Industrial (India) Private Limited",
+    "cin": null,
+    "basic_industry": "Tractors",
+    "ownership": [
+     "foreign_owned"
+    ],
+    "parent": "CNH Industrial",
+    "what": "Sells tractors in India under the CNH group; FADA lists it as a tractor maker.",
+    "aliases": [
+     "CNH Industrial (India)",
+     "CNH India"
+    ],
+    "site": null
+   }
+  ],
+  "figures": [
+   {
+    "company": "itl",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 10021.8,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "Operating income 9,352.5 9,789.7 9,485.4 10,021.8"
+   },
+   {
+    "company": "itl",
+    "measure": "revenue",
+    "label": "Operating income (consolidated)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 9485.4,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "Operating income 9,352.5 9,789.7 9,485.4 10,021.8"
+   },
+   {
+    "company": "itl",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1780.9,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "PAT 1,757.2 1,818.8 1,740.3 1,780.9"
+   },
+   {
+    "company": "itl",
+    "measure": "net_profit",
+    "label": "Profit after tax (consolidated)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1740.3,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "PAT 1,757.2 1,818.8 1,740.3 1,780.9"
+   },
+   {
+    "company": "itl",
+    "measure": "op_margin",
+    "label": "Operating profit before depreciation, interest and tax over operating income (consolidated)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 18.8,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "OPBDIT/OI 20.2% 19.3% 19.8% 18.8%"
+   },
+   {
+    "company": "itl",
+    "measure": "op_margin",
+    "label": "Operating profit before depreciation, interest and tax over operating income (consolidated)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 19.8,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "OPBDIT/OI 20.2% 19.3% 19.8% 18.8%"
+   },
+   {
+    "company": "itl",
+    "measure": "market_share",
+    "label": "Domestic tractor market share",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 13.2,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 1,
+    "quote": "The company is the third-largest player in the domestic tractor industry (a market share of 13.2% in FY2025)"
+   },
+   {
+    "company": "itl",
+    "measure": "export_share",
+    "label": "Share of India's tractor exports",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 30,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 1,
+    "quote": "the leading tractor exporter (a 30% share in the overall industry exports in FY2025)"
+   },
+   {
+    "company": "itl",
+    "measure": "export_volume",
+    "label": "Tractors exported",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 30000,
+    "unit": "tractors",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 2,
+    "quote": "ITL saw a decline of ~11% in export volumes to 30,000 units in FY2025"
+   },
+   {
+    "company": "itl",
+    "measure": "domestic_share_of_volume",
+    "label": "Share of volumes sold in India",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 80,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "In FY2025, 80% of ITL’s total volumes was sold in the domestic market"
+   },
+   {
+    "company": "itl",
+    "measure": "domestic_volume_growth",
+    "label": "Domestic volume growth",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 7,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 1,
+    "quote": "Its domestic volumes grew by 7% in FY2025 and 18% in 7M FY2026"
+   },
+   {
+    "company": "itl",
+    "measure": "domestic_volume_growth",
+    "label": "Domestic volume growth, first seven months",
+    "period": "Apr-Oct 2025",
+    "period_end": "2025-10-31",
+    "value": 18,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 1,
+    "quote": "Its domestic volumes grew by 7% in FY2025 and 18% in 7M FY2026"
+   },
+   {
+    "company": "itl",
+    "measure": "capacity",
+    "label": "Tractor capacity a year (three shifts)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 300000,
+    "unit": "tractors a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "with a manufacturing capacity of 3,00,000 tractors/annum (on a three-shift basis)"
+   },
+   {
+    "company": "itl",
+    "measure": "capex_plan",
+    "label": "Planned capital spending, FY2027-FY2029 (lower end of the range)",
+    "period": "FY27-FY29",
+    "period_end": "2029-03-31",
+    "value": 800,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 1,
+    "quote": "material capex plans of Rs. 800-1,000 crore primarily over FY2027-FY2029"
+   },
+   {
+    "company": "itl",
+    "measure": "planned_capacity",
+    "label": "Planned second plant, capacity a year",
+    "period": "FY27-FY29",
+    "period_end": "2029-03-31",
+    "value": 1,
+    "unit": "lakh tractors a year",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 1,
+    "quote": "with a capacity of around 1 lakh tractors/annum, which is planned to cater to exports"
+   },
+   {
+    "company": "itl",
+    "measure": "cash_and_liquid_investments",
+    "label": "Cash and liquid investments (lower end of the range)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 7700,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 1,
+    "quote": "strong liquidity (Rs. 7,700-7,800 crore as of September 30, 2025)"
+   },
+   {
+    "company": "itl",
+    "measure": "debt",
+    "label": "Total debt (lease obligations)",
+    "period": "31 Mar 2025",
+    "period_end": "2025-03-31",
+    "value": 300,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 1,
+    "quote": "total debt of around Rs. 300 crore as of March 31, 2025, which is in the form of lease obligations"
+   },
+   {
+    "company": "itl",
+    "measure": "op_margin_range",
+    "label": "Operating margin over the last five fiscals (lower end of the range)",
+    "period": "FY21-FY25",
+    "period_end": "2025-03-31",
+    "value": 16,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 1,
+    "quote": "healthy operating margin of 16-21% over the last five fiscals"
+   },
+   {
+    "company": "itl",
+    "measure": "acquisition",
+    "label": "Consideration for a 50% stake in Burder Industries, Australia",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 58,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 1,
+    "quote": "the company acquired a 50% stake in Burder Industries, Australia in FY2025 at a consideration of Rs. 58 crore"
+   },
+   {
+    "company": "itl",
+    "measure": "yanmar_stake",
+    "label": "Stake held by Yanmar Co. Ltd",
+    "period": "28 Nov 2025",
+    "period_end": "2025-11-28",
+    "value": 30.36,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "Yanmar Corporation, which also owns a 30.36% stake in ITL"
+   },
+   {
+    "company": "itl",
+    "measure": "promoter_stake",
+    "label": "Stake held by the Mittal family",
+    "period": "28 Nov 2025",
+    "period_end": "2025-11-28",
+    "value": 69.6,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 4,
+    "quote": "The company is promoted by the Delhi-based Mittal family, who has a 69.6% share in the company"
+   },
+   {
+    "company": "itl",
+    "measure": "regional_share",
+    "label": "Market share in southern and western India (lower end of the range)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 11,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.icra.in/Rating/ShowRationalReportFilePdf/139360",
+    "page": 3,
+    "quote": "where it had a relatively lower market share of 11-11.5% in FY2025"
+   },
+   {
+    "company": "itl",
+    "measure": "retail_registrations",
+    "label": "Tractors registered (retail), month, with share of all tractors",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 10511,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "INTERNATIONAL TRACTORS LIMITED 10,511 13.44% 16,092 12.41%"
+   },
+   {
+    "company": "itl",
+    "measure": "retail_registrations",
+    "label": "Tractors registered (retail), year, with share of all tractors",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 134030,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "INTERNATIONAL TRACTORS LIMITED 1,34,030 12.76% 1,15,162 13.04%"
+   },
+   {
+    "company": "itl",
+    "measure": "retail_share",
+    "label": "Share of tractors registered (retail), year",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 12.76,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "INTERNATIONAL TRACTORS LIMITED 1,34,030 12.76% 1,15,162 13.04%"
+   },
+   {
+    "company": "itl",
+    "measure": "retail_share",
+    "label": "Share of tractors registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 13.44,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "INTERNATIONAL TRACTORS LIMITED 10,511 13.44% 16,092 12.41%"
+   },
+   {
+    "company": "tafe",
+    "measure": "revenue",
+    "label": "Net sales (TAFE group)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 12632,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Net sales Rs crore 12632 12285"
+   },
+   {
+    "company": "tafe",
+    "measure": "revenue",
+    "label": "Net sales (TAFE group)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 12285,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Net sales Rs crore 12632 12285"
+   },
+   {
+    "company": "tafe",
+    "measure": "net_profit",
+    "label": "Profit after tax (TAFE group)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 1655,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 1655 1827"
+   },
+   {
+    "company": "tafe",
+    "measure": "net_profit",
+    "label": "Profit after tax (TAFE group)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 1827,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Profit after tax (PAT) Rs crore 1655 1827"
+   },
+   {
+    "company": "tafe",
+    "measure": "pat_margin",
+    "label": "Profit after tax over net sales",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 13.1,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "PAT margin % 13.1 14.9"
+   },
+   {
+    "company": "tafe",
+    "measure": "pat_margin",
+    "label": "Profit after tax over net sales",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 14.9,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "PAT margin % 13.1 14.9"
+   },
+   {
+    "company": "tafe",
+    "measure": "op_margin",
+    "label": "Operating profitability (TAFE group)",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 9.6,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "which declined by 90 basis points to 9.6% in fiscal 2025 from 10.5% in fiscal 2024"
+   },
+   {
+    "company": "tafe",
+    "measure": "op_margin",
+    "label": "Operating profitability (TAFE group)",
+    "period": "FY24",
+    "period_end": "2024-03-31",
+    "value": 10.5,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "which declined by 90 basis points to 9.6% in fiscal 2025 from 10.5% in fiscal 2024"
+   },
+   {
+    "company": "tafe",
+    "measure": "op_margin",
+    "label": "Operating profitability (TAFE group), first half",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 10.1,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "TAFE group's operating profitability improved by 140 basis points to 10.1% in the first half of fiscal 2026"
+   },
+   {
+    "company": "tafe",
+    "measure": "revenue_growth",
+    "label": "Revenue growth (TAFE group), first half on a year earlier",
+    "period": "Apr-Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 14,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "TAFE group has witnessed a healthy revenue growth of 14% on-year basis during first six months of fiscal 2026"
+   },
+   {
+    "company": "tafe",
+    "measure": "market_share",
+    "label": "Domestic tractor market share (TAFE-TMTL combine)",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 18,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "The TAFE-TMTL combine is the second-largest tractor manufacturer in India with market share of 18% in nine months of fiscal 2026"
+   },
+   {
+    "company": "tafe",
+    "measure": "market_share_peak",
+    "label": "Peak domestic tractor market share (TAFE-TMTL combine)",
+    "period": "FY16",
+    "period_end": "2016-03-31",
+    "value": 23,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "TAFE-TMTL combine had peak market share of over 23% in fiscal 2016"
+   },
+   {
+    "company": "tafe",
+    "measure": "net_worth",
+    "label": "Net worth (TAFE group)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 15800,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "robust net worth of ~Rs.15,800 crore"
+   },
+   {
+    "company": "tafe",
+    "measure": "liquid_surplus",
+    "label": "Liquid surplus (TAFE group)",
+    "period": "30 Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 7600,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "a debt-free balance sheet and liquid surplus of ~Rs 7,600 crore at September 30, 2025"
+   },
+   {
+    "company": "tafe",
+    "measure": "dealers",
+    "label": "Dealers in India (TAFE-TMTL combine)",
+    "period": "9 Feb 2026",
+    "period_end": "2026-02-09",
+    "value": 1600,
+    "unit": "dealers",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "well-established distribution network of over 1,600 dealers across India"
+   },
+   {
+    "company": "tafe",
+    "measure": "domestic_share_of_volume",
+    "label": "Share of tractor volume sold in India (TAFE-TMTL combine)",
+    "period": "9 Feb 2026",
+    "period_end": "2026-02-09",
+    "value": 94,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "The TAFE-TMTL combine derives about 94% of its tractor volumes from th e domestic market"
+   },
+   {
+    "company": "tafe",
+    "measure": "export_share_of_volume",
+    "label": "Exports' share of tractor volumes",
+    "period": "FY25",
+    "period_end": "2025-03-31",
+    "value": 8,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "the share of exports in overall volumes declined to 8% in fiscal 2025"
+   },
+   {
+    "company": "tafe",
+    "measure": "tractor_share_of_revenue",
+    "label": "Tractors' share of group revenue",
+    "period": "9 Feb 2026",
+    "period_end": "2026-02-09",
+    "value": 90,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Tractors account for ~90% of the group’s revenue"
+   },
+   {
+    "company": "tafe",
+    "measure": "agco_stake",
+    "label": "Stake held in AGCO Corporation (TAFE and TMTL)",
+    "period": "9 Feb 2026",
+    "period_end": "2026-02-09",
+    "value": 16.3,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "its 16.3% stake in AGCO Corporation, USA"
+   },
+   {
+    "company": "tafe",
+    "measure": "buyback",
+    "label": "Rupee cost of buying back the 20.7% stake held by AGCO",
+    "period": "Sep 2025",
+    "period_end": "2025-09-30",
+    "value": 2300,
+    "unit": "rupees crore",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "TAFE also bought back 20.7% of its stake held by AGCO for $260 million (Rs.2300 crore in September 2025"
+   },
+   {
+    "company": "tafe",
+    "measure": "industry_41_50hp_share",
+    "label": "Share of 41-50 HP tractors in India's tractor volumes, as the rationale reports",
+    "period": "Apr-Dec 2025",
+    "period_end": "2025-12-31",
+    "value": 66,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "overall volume share rising from less than 50% in fiscal 2020 to 66% in 9months fiscal 2026"
+   },
+   {
+    "company": "tafe",
+    "measure": "trem4_cost_rise",
+    "label": "Rise in what tractors above 50 HP cost after TREM-IV, as the rationale reports (upper end of the range)",
+    "period": "Jan 2023",
+    "period_end": "2023-01-31",
+    "value": 20,
+    "unit": "percent",
+    "source_kind": "rating_rationale",
+    "link": "https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/TractorsandFarmEquipmentLimited_February%2009_%202026_RR_387902.html",
+    "page": null,
+    "quote": "Implementation of Tractor Emission Norms (Trem) - IV for >50 horsepower (HP) tractors in January 2023 saw ~15-20% higher price of these tractors"
+   },
+   {
+    "company": "tafe",
+    "measure": "retail_registrations",
+    "label": "Tractors registered (retail), month, with share of all tractors",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 9410,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "TAFE LIMITED 9,410 12.03% 13,659 10.53%"
+   },
+   {
+    "company": "tafe",
+    "measure": "retail_registrations",
+    "label": "Tractors registered (retail), year, with share of all tractors",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 118326,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "TAFE LIMITED 1,18,326 11.27% 99,257 11.24%"
+   },
+   {
+    "company": "tafe",
+    "measure": "retail_share",
+    "label": "Share of tractors registered (retail), year",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 11.27,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "TAFE LIMITED 1,18,326 11.27% 99,257 11.24%"
+   },
+   {
+    "company": "tafe",
+    "measure": "retail_share",
+    "label": "Share of tractors registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 12.03,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "TAFE LIMITED 9,410 12.03% 13,659 10.53%"
+   },
+   {
+    "company": "jdi",
+    "measure": "retail_registrations",
+    "label": "Tractors registered (retail), month, with share of all tractors",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 6265,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "JOHN DEERE INDIA PVT LTD (TRACTOR DEVISION) 6,265 8.01% 9,531 7.35%"
+   },
+   {
+    "company": "jdi",
+    "measure": "retail_registrations",
+    "label": "Tractors registered (retail), year, with share of all tractors",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 80086,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "JOHN DEERE INDIA PVT LTD (TRACTOR DEVISION) 80,086 7.63% 67,409 7.64%"
+   },
+   {
+    "company": "jdi",
+    "measure": "retail_share",
+    "label": "Share of tractors registered (retail), year",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 7.63,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "JOHN DEERE INDIA PVT LTD (TRACTOR DEVISION) 80,086 7.63% 67,409 7.64%"
+   },
+   {
+    "company": "jdi",
+    "measure": "retail_share",
+    "label": "Share of tractors registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 8.01,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "JOHN DEERE INDIA PVT LTD (TRACTOR DEVISION) 6,265 8.01% 9,531 7.35%"
+   },
+   {
+    "company": "cnh",
+    "measure": "retail_registrations",
+    "label": "Tractors registered (retail), month, with share of all tractors",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 3526,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "CNH INDUSTRIAL (INDIA) PVT LTD 3,526 4.51% 5,881 4.54%"
+   },
+   {
+    "company": "cnh",
+    "measure": "retail_registrations",
+    "label": "Tractors registered (retail), year, with share of all tractors",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 47122,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "CNH INDUSTRIAL (INDIA) PVT LTD 47,122 4.49% 35,746 4.05%"
+   },
+   {
+    "company": "cnh",
+    "measure": "retail_share",
+    "label": "Share of tractors registered (retail), year",
+    "period": "FY26",
+    "period_end": "2026-03-31",
+    "value": 4.49,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "CNH INDUSTRIAL (INDIA) PVT LTD 47,122 4.49% 35,746 4.05%"
+   },
+   {
+    "company": "cnh",
+    "measure": "retail_share",
+    "label": "Share of tractors registered (retail), month",
+    "period": "Nov 2026",
+    "period_end": "2026-11-30",
+    "value": 4.51,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "CNH INDUSTRIAL (INDIA) PVT LTD 3,526 4.51% 5,881 4.54%"
+   }
+  ],
+  "totals": [
+   {
+    "measure": "retail_tractors",
+    "label": "Tractors registered (retail), all India, month",
+    "period": "Nov 2026",
+    "value": 78226,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 1,
+    "quote": "Tractors 78,226 -39.68% -1.34% Record Nov’25 base"
+   },
+   {
+    "measure": "retail_tractors_yoy",
+    "label": "Tractors registered (retail), change on Nov 2025",
+    "period": "Nov 2026",
+    "value": -39.68,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 1,
+    "quote": "Tractors 78,226 -39.68% -1.34% Record Nov’25 base"
+   },
+   {
+    "measure": "retail_tractors_months",
+    "label": "Tractors registered (retail): Nov 2026, Oct 2026, Nov 2025",
+    "period": "Nov 2025",
+    "value": 129675,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "TRAC 78,226 79,285 1,29,675 -1.34% -39.68%"
+   },
+   {
+    "measure": "retail_tractors_months",
+    "label": "Tractors registered (retail): Nov 2026, Oct 2026, Nov 2025",
+    "period": "Oct 2026",
+    "value": 79285,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "TRAC 78,226 79,285 1,29,675 -1.34% -39.68%"
+   },
+   {
+    "measure": "retail_tractors_ytd",
+    "label": "Tractors registered (retail), April to November",
+    "period": "Apr-Nov 2026",
+    "value": 716622,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "TRAC 7,16,622 6,71,318 6.75%"
+   },
+   {
+    "measure": "retail_tractors_ytd",
+    "label": "Tractors registered (retail), April to November",
+    "period": "Apr-Nov 2025",
+    "value": 671318,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "TRAC 7,16,622 6,71,318 6.75%"
+   },
+   {
+    "measure": "retail_tractors_ytd_growth",
+    "label": "Tractors registered (retail), April to November, growth",
+    "period": "Apr-Nov 2026",
+    "value": 6.75,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 4,
+    "quote": "TRAC 7,16,622 6,71,318 6.75%"
+   },
+   {
+    "measure": "tractor_urban_yoy",
+    "label": "Tractors registered in urban transport offices, change on Nov 2025",
+    "period": "Nov 2026",
+    "value": -49.52,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 6,
+    "quote": "Urban -4.71% -49.52%"
+   },
+   {
+    "measure": "tractor_rural_yoy",
+    "label": "Tractors registered in rural transport offices, change on Nov 2025",
+    "period": "Nov 2026",
+    "value": -36.76,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 7,
+    "quote": "Rural -0.50% -36.76%"
+   },
+   {
+    "measure": "tractor_diesel_share",
+    "label": "Diesel share of tractors registered",
+    "period": "Nov 2026",
+    "value": 99.98,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 5,
+    "quote": "Diesel 99.98% 99.96% 99.98%"
+   },
+   {
+    "measure": "tractor_ev_share",
+    "label": "Electric share of tractors registered",
+    "period": "Nov 2026",
+    "value": 0.02,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 5,
+    "quote": "EV 0.02% 0.04% 0.01%"
+   },
+   {
+    "measure": "rabi_sowing_lag",
+    "label": "Rabi sowing behind last year, as FADA reports",
+    "period": "Dec 2026",
+    "value": 9,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 3,
+    "quote": "Rabi sowing about 9% behind last year"
+   },
+   {
+    "measure": "dealer_survey_growth",
+    "label": "Dealers expecting growth in December 2026",
+    "period": "Nov 2026",
+    "value": 40.09,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 3,
+    "quote": "40.09% of dealers expect growth in December"
+   },
+   {
+    "measure": "repo_rate_cited",
+    "label": "Repo rate after the early-December rise, as FADA reports",
+    "period": "Dec 2026",
+    "value": 6.0,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 3,
+    "quote": "The Reserve Bank has raised the repo rate by a further 50 basis points to 6.00% in early December"
+   },
+   {
+    "measure": "rto_coverage",
+    "label": "Transport offices reporting",
+    "period": "Nov 2026",
+    "value": 1469,
+    "unit": "offices",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 7,
+    "quote": "has been gathered from 1,469 out of 1,470 RTOs"
+   },
+   {
+    "measure": "retail_tractor_company",
+    "label": "Mahindra & Mahindra (tractor) registrations, month",
+    "period": "Nov 2026",
+    "value": 18340,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "MAHINDRA & MAHINDRA LIMITED (TRACTOR) 18,340 23.44% 31,960 24.65%"
+   },
+   {
+    "measure": "retail_tractor_company",
+    "label": "Mahindra & Mahindra (Swaraj division) registrations, month",
+    "period": "Nov 2026",
+    "value": 14289,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "MAHINDRA & MAHINDRA LIMITED (SWARAJ DIVISION) 14,289 18.27% 23,224 17.91%"
+   },
+   {
+    "measure": "retail_tractor_company",
+    "label": "Escorts Kubota (agri machinery) registrations, month",
+    "period": "Nov 2026",
+    "value": 8539,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "ESCORTS KUBOTA LIMITED (AGRI MACHINERY GROUP) 8,539 10.92% 14,519 11.20%"
+   },
+   {
+    "measure": "retail_tractor_brand",
+    "label": "Eicher Tractors registrations, month",
+    "period": "Nov 2026",
+    "value": 4751,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "EICHER TRACTORS 4,751 6.07% 7,235 5.58%"
+   },
+   {
+    "measure": "retail_tractor_others",
+    "label": "Makers under 1% share (others), registrations, month",
+    "period": "Nov 2026",
+    "value": 2595,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/16b1629a8e2526FADA%20Releases%20November%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 13,
+    "quote": "Others 2,595 3.32% 7,574 5.84%"
+   },
+   {
+    "measure": "retail_tractors_fy",
+    "label": "Tractors registered (retail), all India, year",
+    "period": "FY26",
+    "value": 1050077,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 6,
+    "quote": "TRAC 10,50,077 8,82,825 18.95%"
+   },
+   {
+    "measure": "retail_tractors_fy",
+    "label": "Tractors registered (retail), all India, year",
+    "period": "FY25",
+    "value": 882825,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 6,
+    "quote": "TRAC 10,50,077 8,82,825 18.95%"
+   },
+   {
+    "measure": "retail_tractors_fy_growth",
+    "label": "Tractors registered (retail), growth",
+    "period": "FY26",
+    "value": 18.95,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 6,
+    "quote": "TRAC 10,50,077 8,82,825 18.95%"
+   },
+   {
+    "measure": "retail_tractors_month",
+    "label": "Tractors registered (retail), month (Mar 2026, Feb 2026, Mar 2025)",
+    "period": "Mar 2026",
+    "value": 82080,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 6,
+    "quote": "TRAC 82,080 89,418 74,032 -8.21% 10.87%"
+   },
+   {
+    "measure": "retail_tractors_month_yoy",
+    "label": "Tractors registered (retail), change on Mar 2025",
+    "period": "Mar 2026",
+    "value": 10.87,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 6,
+    "quote": "TRAC 82,080 89,418 74,032 -8.21% 10.87%"
+   },
+   {
+    "measure": "tractor_urban_growth_fy",
+    "label": "Tractors registered in urban transport offices, growth",
+    "period": "FY26",
+    "value": 22.37,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 9,
+    "quote": "Urban 22.37%"
+   },
+   {
+    "measure": "tractor_rural_growth_fy",
+    "label": "Tractors registered in rural transport offices, growth",
+    "period": "FY26",
+    "value": 18.17,
+    "unit": "percent",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 9,
+    "quote": "Rural 18.17%"
+   },
+   {
+    "measure": "retail_tractor_company_fy",
+    "label": "Mahindra & Mahindra (tractor) registrations, year",
+    "period": "FY26",
+    "value": 249973,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "MAHINDRA & MAHINDRA LIMITED (TRACTOR) 2,49,973 23.81% 2,08,056 23.57%"
+   },
+   {
+    "measure": "retail_tractor_company_fy",
+    "label": "Mahindra & Mahindra (Swaraj division) registrations, year",
+    "period": "FY26",
+    "value": 196975,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "MAHINDRA & MAHINDRA LIMITED (SWARAJ 1,96,975 18.76% 1,65,565 18.75% DIVISION)"
+   },
+   {
+    "measure": "retail_tractor_company_fy",
+    "label": "Escorts Kubota (agri machinery) registrations, year",
+    "period": "FY26",
+    "value": 114468,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "ESCORTS KUBOTA LIMITED (AGRI MACHINERY 1,14,468 10.90% 87,631 9.93% GROUP)"
+   },
+   {
+    "measure": "retail_tractor_company_fy",
+    "label": "Escorts Kubota (agri machinery) registrations, year",
+    "period": "FY25",
+    "value": 87631,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "ESCORTS KUBOTA LIMITED (AGRI MACHINERY 1,14,468 10.90% 87,631 9.93% GROUP)"
+   },
+   {
+    "measure": "retail_tractor_brand_fy",
+    "label": "Eicher Tractors registrations, year",
+    "period": "FY26",
+    "value": 65215,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "EICHER TRACTORS 65,215 6.21% 57,198 6.48%"
+   },
+   {
+    "measure": "retail_tractor_others_fy",
+    "label": "Makers under 1% share (others), registrations, year",
+    "period": "FY26",
+    "value": 43882,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "Others 43,882 4.18% 46,801 5.30%"
+   },
+   {
+    "measure": "retail_tractor_total_fy",
+    "label": "All tractor makers, registrations, year",
+    "period": "FY26",
+    "value": 1050077,
+    "unit": "units",
+    "source_kind": "industry_body",
+    "link": "https://fada.in/images/press-release/169d329fc83770FADA%20releases%20FY%202026%20and%20March%202026%20Vehicle%20Retail%20Data.pdf",
+    "page": 17,
+    "quote": "Total 10,50,077 100% 8,82,825 100%"
+   }
+  ],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 4,
+  "companies_100cr_plus": 3,
+  "total_value_cr": 30025,
+  "total_value_text": "30,025",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 21.6,
+  "median_pb": 2.2,
+  "median_roe": 9.3,
+  "median_roce": 11.8,
+  "median_operating_margin": 11.2,
+  "median_sales_cagr": 10.5,
+  "median_profit_cagr": 16.6,
+  "median_return_1y": -40.1,
+  "median_dividend_yield": 0.8,
+  "median_debt_to_equity": 0.0,
+  "median_pe_ttm": 21.0,
+  "with_pe_ttm": 3,
+  "rose_1y": 0,
+  "fell_1y": 3,
+  "with_return_1y": 3,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": [
+   {
+    "symbol": "ESCORTS",
+    "pe_stored": 21.59,
+    "pe_ttm": 20.3,
+    "differs_pct": 6.4
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 3,
+   "revenue": [
+    3210.6,
+    3700.7,
+    3430.7,
+    3631.2,
+    3679.6
+   ],
+   "net_profit": [
+    348.2,
+    394.3,
+    334.3,
+    440.0,
+    278.0
+   ],
+   "revenue_text": [
+    "3,211",
+    "3,701",
+    "3,431",
+    "3,631",
+    "3,680"
+   ],
+   "net_profit_text": [
+    "348",
+    "394",
+    "334",
+    "440",
+    "278"
+   ],
+   "revenue_yoy_pct": 14.6,
+   "revenue_qoq_pct": 1.3,
+   "net_profit_yoy_pct": -20.2,
+   "net_profit_qoq_pct": -36.8,
+   "op_margin_pct": [
+    12.9,
+    13.2,
+    13.0,
+    11.3,
+    9.1
+   ]
+  },
+  "quarter_profit_grew": 1,
+  "quarter_profit_fell": 2,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "ESCORTS",
+   "isin": "INE042A01014",
+   "name": "Escorts Kubota Ltd",
+   "market_cap": 26690.64,
+   "pe": 21.59,
+   "pb": 2.25,
+   "roe": 11.04,
+   "roce": 13.45,
+   "dividend_yield": 2.14,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 10.47,
+   "profit_cagr": 22.4,
+   "operating_margin": 13.52,
+   "return_1y": -31.24,
+   "ret_3m": -13.22,
+   "ret_6m": -8.87,
+   "pct_from_high": 40.34,
+   "sector": "Tractors",
+   "market_cap_text": "26,691",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Tractors",
+   "ttm_net_profit": 1314.99,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.3,
+   "pe_stored_vs_ttm_pct": 6.4,
+   "pe_stored_differs": true,
+   "share_of_value_pct": 88.9
+  },
+  {
+   "symbol": "VSTTILLERS",
+   "isin": "INE764D01017",
+   "name": "VST Tillers Tractors Ltd",
+   "market_cap": 2770.18,
+   "pe": 26.2,
+   "pb": 2.43,
+   "roe": 9.29,
+   "roce": 11.81,
+   "dividend_yield": 0.79,
+   "debt_to_equity": 0.0,
+   "sales_cagr": 13.19,
+   "profit_cagr": -6.99,
+   "operating_margin": 11.17,
+   "return_1y": -42.89,
+   "ret_3m": -24.01,
+   "ret_6m": -29.18,
+   "pct_from_high": 49.75,
+   "sector": "Tractors",
+   "market_cap_text": "2,770",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Tractors",
+   "ttm_net_profit": 106.36,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 26.05,
+   "pe_stored_vs_ttm_pct": 0.6,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 9.2
+  },
+  {
+   "symbol": "INDOFARM",
+   "isin": "INE622H01018",
+   "name": "Indo Farm Equipment Ltd",
+   "market_cap": 531.98,
+   "pe": 21.05,
+   "pb": 0.94,
+   "roe": 4.46,
+   "roce": 8.39,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.27,
+   "sales_cagr": 5.77,
+   "profit_cagr": 16.64,
+   "operating_margin": 11.14,
+   "return_1y": -40.11,
+   "ret_3m": -18.88,
+   "ret_6m": -21.13,
+   "pct_from_high": 50.58,
+   "sector": "Tractors",
+   "market_cap_text": "532",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Tractors",
+   "ttm_net_profit": 25.34,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 20.99,
+   "pe_stored_vs_ttm_pct": 0.3,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 1.8
+  },
+  {
+   "symbol": "GURUNANAK",
+   "isin": "INE1CCX01012",
+   "name": "Gurunanak Agriculture India Ltd",
+   "market_cap": 32.34,
+   "pe": 8.98,
+   "pb": 0.91,
+   "roe": 10.1,
+   "roce": 15.71,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.25,
+   "sales_cagr": 2.42,
+   "profit_cagr": 115.21,
+   "operating_margin": 20.28,
+   "return_1y": -27.16,
+   "ret_3m": -25.45,
+   "ret_6m": -32.37,
+   "pct_from_high": 45.22,
+   "sector": "Capital Goods",
+   "market_cap_text": "32",
+   "cls_macro": "Industrials",
+   "cls_sector": "Capital Goods",
+   "nse_sector": "Industrials",
+   "cls_industry": "Agricultural, Commercial & Construction Vehicles",
+   "nse_industry": "Agricultural, Commercial & Construction Vehicles",
+   "basic_industry": "Tractors",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "share_of_value_pct": 0.1
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "ESCORTS",
+   "name": "Escorts Kubota Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    2791.6,
+    3280.5,
+    2968.2,
+    3207.6,
+    3243.4
+   ],
+   "operating_profit": [
+    359.7,
+    434.7,
+    380.5,
+    354.5,
+    288.0
+   ],
+   "net_profit": [
+    318.2,
+    358.3,
+    320.5,
+    385.9,
+    250.2
+   ],
+   "other_income": [
+    134.2,
+    154.3,
+    121.7,
+    207.8,
+    123.4
+   ],
+   "total_income": [
+    2925.8,
+    3434.8,
+    3089.8,
+    3415.4,
+    3366.8
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 16.2,
+   "revenue_qoq_pct": 1.1,
+   "net_profit_yoy_pct": -21.4,
+   "op_margin_pct": [
+    12.9,
+    13.3,
+    12.8,
+    11.1,
+    8.9
+   ],
+   "revenue_text": [
+    "2,792",
+    "3,280",
+    "2,968",
+    "3,208",
+    "3,243"
+   ],
+   "net_profit_text": [
+    "318",
+    "358",
+    "321",
+    "386",
+    "250"
+   ],
+   "other_income_text": [
+    "134",
+    "154",
+    "122",
+    "208",
+    "123"
+   ],
+   "total_income_text": [
+    "2,926",
+    "3,435",
+    "3,090",
+    "3,415",
+    "3,367"
+   ],
+   "total_income_yoy_pct": 15.1,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7238,
+    8429,
+    8850,
+    10244,
+    11540
+   ],
+   "net_profit_yearly": [
+    736,
+    637,
+    1049,
+    1265,
+    2394
+   ],
+   "operating_profit_yearly": [
+    951,
+    778,
+    1167,
+    1165,
+    1496
+   ],
+   "op_margin_yearly_pct": [
+    13.1,
+    9.2,
+    13.2,
+    11.4,
+    13.0
+   ],
+   "revenue_cagr_4y_pct": 12.4,
+   "ttm_net_profit": 1314.99,
+   "pe_ttm": 20.3
+  },
+  {
+   "symbol": "VSTTILLERS",
+   "name": "VST Tillers Tractors Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    315.1,
+    314.3,
+    328.5,
+    313.4,
+    321.6
+   ],
+   "operating_profit": [
+    40.9,
+    40.7,
+    46.8,
+    40.3,
+    35.1
+   ],
+   "net_profit": [
+    25.0,
+    30.4,
+    5.1,
+    48.4,
+    22.4
+   ],
+   "other_income": [
+    2.6,
+    7.0,
+    -31.2,
+    28.1,
+    -0.1
+   ],
+   "total_income": [
+    317.8,
+    321.3,
+    297.3,
+    341.5,
+    321.6
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 2.1,
+   "revenue_qoq_pct": 2.6,
+   "net_profit_yoy_pct": -10.3,
+   "op_margin_pct": [
+    13.0,
+    12.9,
+    14.3,
+    12.9,
+    10.9
+   ],
+   "revenue_text": [
+    "315",
+    "314",
+    "328",
+    "313",
+    "322"
+   ],
+   "net_profit_text": [
+    "25",
+    "30",
+    "5",
+    "48",
+    "22"
+   ],
+   "other_income_text": [
+    "3",
+    "7",
+    "−31",
+    "28",
+    "−0"
+   ],
+   "total_income_text": [
+    "318",
+    "321",
+    "297",
+    "341",
+    "322"
+   ],
+   "total_income_yoy_pct": 1.2,
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    968,
+    995,
+    1240
+   ],
+   "net_profit_yearly": [
+    121,
+    93,
+    105
+   ],
+   "operating_profit_yearly": [
+    124,
+    111,
+    166
+   ],
+   "op_margin_yearly_pct": [
+    12.8,
+    11.2,
+    13.4
+   ],
+   "ttm_net_profit": 106.36,
+   "pe_ttm": 26.05
+  },
+  {
+   "symbol": "INDOFARM",
+   "name": "Indo Farm Equipment Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    103.9,
+    105.9,
+    134.0,
+    110.2,
+    114.6
+   ],
+   "operating_profit": [
+    12.8,
+    13.5,
+    18.6,
+    14.5,
+    13.4
+   ],
+   "net_profit": [
+    5.0,
+    5.6,
+    8.7,
+    5.7,
+    5.4
+   ],
+   "other_income": [
+    1.9,
+    1.8,
+    1.2,
+    1.1,
+    1.1
+   ],
+   "total_income": [
+    105.8,
+    107.6,
+    135.2,
+    111.3,
+    115.7
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 10.3,
+   "revenue_qoq_pct": 3.9,
+   "net_profit_yoy_pct": 8.4,
+   "op_margin_pct": [
+    12.3,
+    12.8,
+    13.9,
+    13.1,
+    11.7
+   ],
+   "revenue_text": [
+    "104",
+    "106",
+    "134",
+    "110",
+    "115"
+   ],
+   "net_profit_text": [
+    "5",
+    "6",
+    "9",
+    "6",
+    "5"
+   ],
+   "other_income_text": [
+    "2",
+    "2",
+    "1",
+    "1",
+    "1"
+   ],
+   "total_income_text": [
+    "106",
+    "108",
+    "135",
+    "111",
+    "116"
+   ],
+   "total_income_yoy_pct": 9.4,
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    372,
+    376,
+    387,
+    440
+   ],
+   "net_profit_yearly": [
+    16,
+    16,
+    24,
+    25
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    58,
+    58
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    15.0,
+    13.2
+   ],
+   "ttm_net_profit": 25.34,
+   "pe_ttm": 20.99
+  },
+  {
+   "symbol": "GURUNANAK",
+   "name": "Gurunanak Agriculture India Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    39,
+    44,
+    44,
+    42
+   ],
+   "net_profit_yearly": [
+    1,
+    2,
+    6,
+    6
+   ],
+   "operating_profit_yearly": [
+    null,
+    null,
+    null,
+    10
+   ],
+   "op_margin_yearly_pct": [
+    null,
+    null,
+    null,
+    22.6
+   ],
+   "ttm_net_profit": null,
+   "pe_ttm": null
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "4 listed companies; FinLit covers 1, worth ₹0.29 lakh Cr. Escorts Kubota's revenue rose 16% in Jul–Sep 2026, but profit fell 21% as commodity costs squeezed margins. The median stock trades at 21.7× earnings and is down 30% in a year.",
+     "text": "Companies 4 1 with full data Total market value ₹28,580 Cr 11 Dec 2026 Net profit, Jul–Sep 2026 −21.4% 1 companies, on a year earlier Sector Pulse i Below trend Industry, latest reading Median P/E i 21.7× Companies with a profit Median 1-year move −29.6% Weekly closes to 11 Dec"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "Profit fell 21% on revenue up 16%: tractor volumes were flat and higher commodity costs cut margins.",
+     "text": "2 Nov Escorts Kubota : revenue ₹3,243 Cr (+16.2%); profit from continuing businesses ₹250 Cr against ₹318 Cr. 2 Nov Tractor sales rose 0.4% to 34,017; construction equipment sales rose 53.9% to 1,764 machines; farm machinery margin fell to 7.8% from 12.8%. 26 Nov The first estimate puts kharif foodgrain output at 167.14 million tonnes, 9.77 million tonnes above the five-year average. Ministry of Agriculture (PIB)"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Makers of farm tractors and implements, sold mostly to farmers through dealers, often on loans.",
+     "text": "Escorts Kubota, majority owned by Japan's Kubota, makes Farmtrac, Powertrac and Kubota tractors across horsepower bands i , and construction equipment. It sold its railway business in 2025. Mahindra & Mahindra, the largest tractor maker, sits under Passenger Cars in FinLit; VST Tillers has no sub-industry. Who does what Company What it does Escorts Kubota Farmtrac, Powertrac, Kubota tractors"
+    },
+    {
+     "key": "inside",
+     "title": "What is inside this sub-industry",
+     "lead": "Escorts Kubota is the only company here with FinLit data, so the table below sets out its quarter, with VST Tillers, which FinLit keeps without a sub-industry.",
+     "text": "By company Group Companies Value Revenue growth Profit or loss, Jul–Sep 2026 Profit growth Tractors and construction equipment Escorts Kubota ₹0.29 lakh Cr +16.2% ₹250 Cr −21.4% Source: FinLit company data, Jul–Sep 2026 against Jul–Sep 2025. Profit growth covers companies with both quarters reported; \"Loss\" means the group lost money this quarter, \"–\" a missing year. Escorts Kubota, Jul–Sep 2026, and VST Tillers Measure or company Jul–Sep 2026 Change Notes Reported Revenue (continuing businesses) ₹3,243 Cr +16.2% Consolidated 2 Nov Profit (continuing businesses) ₹250 Cr −21.3% ₹318 Cr a year earlier 2 Nov Tractors sold 34,017 +0.4% Apr–Sep 70,879, +10% 2 Nov Construction equipment sold 1,764 +53.9% Cranes, loaders, compactors 2 Nov Farm machinery margin (EBIT) 7.8% From 12.8% Higher commodity costs 2 Nov VST Tillers Tractors Revenue +2.1% (FinLit) ₹22 Cr, −10.3% (FinLit) Small tractors and power tillers; no sub-industry in FinLit FinLit Sources: Escorts Kubota results, 2 Nov 2026, on NSE ; FinLit where marked."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Kharif foodgrain output is estimated at 167.14 million tonnes, above the five-year average despite El Niño; Escorts' tractor sales were flat in Jul–Sep.",
+     "text": "Measure Latest Period What it tells you Kharif foodgrain output (first estimate) 167.14 million t 2026-27 Farm incomes Against five-year average +9.77 million t 2026-27 Despite a delayed monsoon Foodgrain output (final) 378.54 million t 2025-26 A record year Escorts tractors sold 34,017 (+0.4%) Jul–Sep 2026 Demand Escorts tractors sold 70,879 (+10%) Apr–Sep 2026 Half-year Sources: Ministry of Agriculture (PIB) , 26 Nov 2026; Escorts Kubota."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "Tractor makers earn a margin on each tractor and on spare parts; steel and other commodity costs swing margins. Operating margin was 8.9% against 12.9%.",
+     "text": "Volumes. Follow crops, rural incomes and farm loans across horsepower bands i . Pricing. Price rises lag commodity costs. Exports. Add volume when India is weak. Construction equipment. A second business for Escorts."
+    },
+    {
+     "key": "ind",
+     "title": "Indicators to watch",
+     "lead": "Inflation was 6.09% and WPI 12.29% in October 2026; factory output grew strongly.",
+     "text": "Indicator Latest Period What it means here Doc IIP +22.5% capital goods Oct 2026 Activity IIP CPI 6.09% Oct 2026 Household budgets CPI WPI 12.29% Oct 2026 Input costs WPI Sources: MoSPI; Office of the Economic Adviser."
+    },
+    {
+     "key": "read",
+     "title": "How to read a tractor maker",
+     "lead": "Read volumes, market share and margins first; tractor demand follows the monsoon and crops.",
+     "text": "Check What it tells you Tractors sold Demand Market share Competition EBIT margin Pricing and costs Exports Diversification Dealer stock Channel health Median P/E here is 21.7×."
+    },
+    {
+     "key": "now",
+     "title": "Where it stands now",
+     "lead": "0 of 1 stocks are above their 50-day average and 0 trade within 10% of their 52-week high; the median stock is 36.1% below its high and moved −14.2% in three months.",
+     "text": "Sector Pulse i Below trend Industry reading Above 50-day average i 0 of 1 11 Dec 2026 Within 10% of 52-week high 0 of 1 11 Dec 2026 Median from 52-week high −36.1% Latest price Median 3-month move −14.2% Weekly closes Value-weighted 3 months −14.2% Large companies count more Sector Pulse breadth and the Sector Rotation trail come from the live blocks on the page. Prices: FinLit, weekly closes and latest quote."
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Will demand pick up after the kharif harvest? Escorts' tractor sales were flat in Jul–Sep 2026 after a delayed monsoon.",
+     "text": "Supporting Pressuring Kharif output above average El Niño and a delayed monsoon Construction equipment +53.9% Commodity costs Kubota products Margins fell to 7.8% What would answer it: tractor sales and margins in Oct–Dec."
+    },
+    {
+     "key": "res",
+     "title": "Latest results season",
+     "lead": "Jul–Sep 2026: across the 1 companies that reported, revenue rose 16.2% and net profit fell 21.4%. Profit grew at 0 of 1; the median company's sales grew 16.2%.",
+     "text": "Companies reported 1 of 1 Jul–Sep 2026 Revenue +16.2% ₹3,243 Cr combined Operating profit −19.9% Margin 8.9% (was 12.9%) Net profit −21.4% ₹250 Cr combined Company Revenue Revenue YoY Op. profit YoY Op. margin Net profit Profit YoY Escorts Kubota ₹3,243 Cr +16.2% −19.9% 8.9% ₹250 Cr −21.4% FinLit quarterly results data, Jul–Sep 2026 against the same quarter of 2025. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "cos",
+     "title": "Companies",
+     "lead": "Escorts Kubota is the largest at ₹28,580 Cr, 100% of the group's value.",
+     "text": "Company Value ₹ Cr P/E ROE Revenue YoY 1 year Escorts Kubota Farmtrac, Powertrac, Kubota tractors 28,580 21.7× 11.0% +16.2% −29.6% Market value 11 Dec 2026; P/E as of 10 Dec 2026; ROE trailing year; revenue Jul–Sep 2026 against a year earlier; 1-year price move from weekly closes. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "buy",
+     "title": "Who's buying",
+     "lead": "Weighted by value, foreign institutions own 7.1% (+1.81 pts in a year) and domestic institutions 10.0% (−1.80 pts); promoters hold 68.0%.",
+     "text": "Foreign institutions 7.1% +1.81 pts in a year Domestic institutions 10.0% −1.80 pts in a year Promoters 68.0% 0.00 pts in a year Company Promoter Change Foreign Change Domestic Change Escorts Kubota 68.04% 0.00 pts 7.08% +1.81 pts 10.00% −1.80 pts Shareholding at 30 Sep 2026 against 30 Sep 2025, FinLit shareholding data; group figures weighted by market value across 1 companies. The largest 8 are shown."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Crop estimates, minimum support prices and farm credit shape tractor demand.",
+     "text": "Rule What it does Source Crops Production estimates and MSP. Ministry of Agriculture Farm credit Agricultural lending. RBI Emission rules Tractor engine standards. Ministry of Road Transport Prices Monthly CPI. MoSPI"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "A weak rabi crop, commodity costs and competition would show first.",
+     "text": "Risk The number that would show it early Monsoon and crops Volumes Steel costs Margins Competition Market share Farm loans Demand"
+    },
+    {
+     "key": "you",
+     "title": "For you",
+     "lead": "Shown only to you: which of the 4 companies here you hold or watch, with each one's Jul–Sep 2026 result.",
+     "text": "This section reads your own portfolio and watchlist when you are signed in. It never shows another member's holdings."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did Escorts Kubota do in Jul–Sep 2026? Revenue +16.2%; profit from continuing businesses −21.3% to ₹250 Cr. Why did profit fall? Higher commodity costs, lower other income and higher overheads; farm machinery margin fell to 7.8% from 12.8%. Is Mahindra here? No: FinLit lists Mahindra & Mahindra under Passenger Cars & Utility Vehicles."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Agriculture (PIB) : first advance estimates, 2026-27 Ministry of Agriculture Escorts Kubota, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  },
+  "full": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "key",
+     "title": "Key findings",
+     "lead": "5 things from the Jul–Sep 2026 results and the official figures since, each with its source.",
+     "text": "Results. Revenue +16.2%, profit −21.4%. Source: FinLit. Escorts. Profit −21.3%. Source: Escorts Kubota. Tractors. 34,017 sold, +0.4%. Source: Escorts Kubota. Crops. Kharif foodgrain 167.14 million tonnes. Source: Ministry of Agriculture. Valuation. Median P/E 21.7×; median one-year return −29.6%. Source: FinLit."
+    },
+    {
+     "key": "num",
+     "title": "The quarter in numbers",
+     "lead": "Revenue +16.2%, operating profit −19.9%, net profit −21.4% on a year earlier, across 1 companies; operating margin 8.9% against 12.9%.",
+     "text": "Revenue ₹3,243 Cr +16.2% YoY Operating profit ₹288 Cr −19.9% YoY Operating margin 8.9% was 12.9% Net profit ₹250 Cr −21.4% YoY Profit grew at 0 of 1 Year on year In a loss 0 of 1 Jul–Sep 2026 On the previous quarter (Apr–Jun 2026), revenue moved +1.1% and operating profit −18.7%. FinLit quarterly results data. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "peer",
+     "title": "Full peer table",
+     "lead": "All 1 companies side by side; median P/E 21.7×.",
+     "text": "Company Value ₹ Cr P/E P/B EV/EBITDA ROE ROCE Debt/equity Op. margin Sales 5-yr 1 year Escorts Kubota 28,580 21.7× 2.26× 14.1× 11.0% 13.4% 0.00 13.0% 10.5% −29.6% FinLit data: market value 11 Dec 2026, other ratios trailing year as of 10 Dec 2026, sales growth a year on average over five years, 1-year move from weekly closes. A dash means FinLit has no figure. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "scale",
+     "title": "Competitive landscape: who sells the most",
+     "lead": "The five largest by sales make 100% of the group's ₹11,540 Cr of annual revenue. Escorts Kubota sells the most (100%).",
+     "text": "Escorts Kubota competes with Mahindra, TAFE, Sonalika, John Deere and New Holland. Company Revenue ₹ Cr Share of group Net profit ₹ Cr Net margin ROCE Sales 5-yr Escorts Kubota 11,540 100.0% 1,366 11.8% 13.4% 10.5% FinLit data: revenue and net profit for the last full year (FY26), return on capital employed and five-year sales growth as of 10 Dec 2026. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Profit fell 21%: crops, farm incomes, commodity costs and construction demand drive this sub-industry.",
+     "text": "Driver What it means for companies here The evidence so far Crops Kharif and rabi Above average Farm incomes MSP, prices Steady Costs Steel Higher Construction Equipment +53.9%"
+    },
+    {
+     "key": "guide",
+     "title": "Growth and what management said",
+     "lead": "Escorts Kubota gave no numeric guidance; it said commodity costs hurt margins.",
+     "text": "Company What management said When Escorts Kubota Margin fall blamed on commodity prices, lower other income and higher overheads; no numeric guidance. Results, 2 Nov 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "val",
+     "title": "Valuation",
+     "lead": "Median P/E is 21.7×, median P/B 2.26×, median EV/EBITDA 14.1×. Lowest P/B: Escorts Kubota (2.26×).",
+     "text": "Company P/E P/B EV/EBITDA Dividend yield Escorts Kubota 21.7× 2.26× 14.1× 1.99% FinLit data as of 10 Dec 2026, trailing year."
+    },
+    {
+     "key": "own",
+     "title": "Ownership and flows",
+     "lead": "Weighted by value, foreign institutions own 7.1% (+1.81 pts in a year) and domestic institutions 10.0% (−1.80 pts); promoters hold 68.0%.",
+     "text": "Company Promoter Change Foreign Change Domestic Change Escorts Kubota 68.04% 0.00 pts 7.08% +1.81 pts 10.00% −1.80 pts Shareholding at 30 Sep 2026; change on 30 Sep 2025. FinLit shareholding data."
+    },
+    {
+     "key": "size",
+     "title": "Size and concentration",
+     "lead": "1 companies; Escorts Kubota holds 100% of the value.",
+     "text": "Company Value ₹ Cr Share of group Revenue, last full year Escorts Kubota 28,580 100.0% ₹11,540 Cr Market value 11 Dec 2026; revenue for the last full financial year in FinLit's data. Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed."
+    },
+    {
+     "key": "px",
+     "title": "Price action",
+     "lead": "Over three months the median stock moved −14.2%; over a year −29.6%, against −29.6% for the group weighted by value.",
+     "text": "Company 1 month 3 months 1 year From 52-week high Escorts Kubota +3.8% −14.2% −29.6% −36.1% Price change from FinLit weekly closes to the week of 11 Dec 2026, without dividends; distance from the 52-week high at the latest price."
+    },
+    {
+     "key": "prof",
+     "title": "Company by company",
+     "lead": "One card for each of the 1 largest: what it does, its Jul–Sep 2026 result and its key ratios.",
+     "text": "Escorts Kubota ₹28,580 Cr Farmtrac, Powertrac, Kubota tractors Jul–Sep 2026: revenue ₹3,243 Cr ( +16.2% ), operating profit ₹288 Cr ( −19.9% ), net profit ₹250 Cr ( −21.4% ). P/E 21.7×, ROE 11.0%, debt/equity 0.00, 1 year −29.6% . Open the company report"
+    },
+    {
+     "key": "risk",
+     "title": "Risks, and who is most exposed",
+     "lead": "A weak rabi crop, commodity costs and competition would show first.",
+     "text": "Risk Most exposed Why Monsoon and crops Companies here Volumes Steel costs Companies here Margins Competition Companies here Market share Farm loans Companies here Demand"
+    },
+    {
+     "key": "outlook",
+     "title": "Outlook by segment",
+     "lead": "Demand follows the rabi crop; margins depend on commodity costs.",
+     "text": "Segment Supporting it Weighing on it The number that settles it Tractors Rabi sowing Weather Volumes Construction equipment Infrastructure Competition Volumes Exports Kubota network Global demand Volumes Built from official data and company statements dated on this page. It is not a forecast and not a recommendation."
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: Oct–Dec results by 14 Feb 2027; second crop estimates in Feb–Mar 2027.",
+     "text": "By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Feb–Mar 2027 Second advance crop estimates · Ministry of Agriculture Rabi harvest outlook. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from this page.",
+     "text": "How did Escorts Kubota do in Jul–Sep 2026? Revenue +16.2%; profit from continuing businesses −21.3% to ₹250 Cr. Why did profit fall? Higher commodity costs, lower other income and higher overheads; farm machinery margin fell to 7.8% from 12.8%. Is Mahindra here? No: FinLit lists Mahindra & Mahindra under Passenger Cars & Utility Vehicles."
+    },
+    {
+     "key": "gloss",
+     "title": "The terms used here",
+     "lead": "Plain definitions of the terms on this page.",
+     "text": "Horsepower band Tractors are grouped by engine power; most Indian farms buy 31–50 hp models, while bigger farms and haulage use 50 hp and above."
+    },
+    {
+     "key": "meth",
+     "title": "Method and sources",
+     "lead": "Company figures from FinLit data to 11 Dec 2026; official figures from the bodies named; statements from company filings.",
+     "text": "Figures cover 1 company of the 4 listed: those whose sub-industry FinLit's stock pages confirm, read on 11 Dec 2026. The rest are added as they are confirmed. FinLit makes no forecast and no recommendation. Sources Ministry of Agriculture (PIB) : first advance estimates, 2026-27 Ministry of Agriculture Escorts Kubota, results for Jul–Sep 2026 FinLit company data for Jul–Sep 2026; results filings on NSE FinLit company data: market values 11 Dec 2026; ratios as of 10 Dec; results to Jul–Sep 2026; shareholding at the latest filing FinLit Sector Pulse and Sector Rotation, 9 Dec 2026"
+    }
+   ]
+  }
+ }
+}

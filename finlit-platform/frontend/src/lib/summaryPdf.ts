@@ -106,7 +106,7 @@ export function summaryPdf(s: PdfSummary, logo?: Logo | null): Uint8Array {
     ops = []; pages.push(ops);
     // header: the logo (or the name), what this is, a gold rule
     if (logo) {
-      const h = 36, w = (logo.width / logo.height) * h;   // the whole logo with VENTURES (owner, 28 Nov 2026), above the gold rule at H - 80
+      const h = 36, w = (logo.width / logo.height) * h;   // the whole lockup, "FinLit" over "Ventures" (task #900), above the gold rule at H - 80
       ops.push(`q ${w.toFixed(2)} 0 0 ${h} ${M} ${H - 40 - h} cm /Im1 Do Q`);
     } else text(M, H - 62, "FinLit Ventures", 16, true, GREEN);
     const tag = "AI summary  \x95  Concall monitor";
@@ -202,7 +202,7 @@ function build(pages: string[][], logo: Logo | null, title: string): Uint8Array 
   return out;
 }
 
-export const LOGO_URL = "/brand/finlit-ventures-pdf-logo.jpg";
+export const LOGO_URL = "/brand/finlit-lockup-pdf.jpg";   // task #900: the new logo (scripts/make-share-images.py)
 
 /** The logo for the PDF's header; null (the name in text instead) when it cannot be read. */
 export async function loadLogo(): Promise<Logo | null> {

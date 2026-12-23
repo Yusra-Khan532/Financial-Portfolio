@@ -1043,7 +1043,7 @@ export const AREAS = [
      "See where your list is concentrated by industry",
      "Group and sort by industry, size or score"
     ],
-    "4 lists of 20 stocks on Gold · 8 lists of 40 on Platinum",
+    "3 lists and 30 stocks on Equity Portfolio and Combined · 50 lists and 1,000 stocks on Gold and Platinum",
     "/watchlist",
     null,
     false,
@@ -1608,10 +1608,10 @@ export const AREAS = [
     "ai",
     "FinLit AI",
     "Gold",
-    "Ask anything about a company, the market or the economy, and get a clear, direct answer, powered by Claude’s advanced model.",
+    "Ask anything about a company, the market or the economy, and get a clear, direct answer. Answers from FinLit’s own data, filings and reports, with sources.",
     [
      "Any question about the market, the economy or a company",
-     "Powered by Claude’s advanced model, explaining scores, charts and terms",
+     "Answers from FinLit’s own data, filings and reports, with sources, explaining scores, charts and terms",
      "Never gives investment advice"
     ],
     "On Gold and Platinum",
@@ -1625,13 +1625,13 @@ export const AREAS = [
       "chat"
      ],
      [
-      "Claude’s advanced model",
-      "Clear · Direct answers",
+      "FinLit’s own data",
+      "Filings · Reports · With sources",
       "spark"
      ],
      [
-      "100 a month",
-      "300 on Platinum",
+      "500 a month",
+      "1,000 on Platinum",
       "clock"
      ],
      [
@@ -1644,14 +1644,14 @@ export const AREAS = [
    [
     "ext",
     "Browser extension",
-    "Gold",
+    "Free",
     "FinLit readings on any web page you read.",
     [
      "Select a term on any web page to see what it means",
      "A listed company’s FinLit readings where you read about it",
      "It reads only what you select"
     ],
-    "From Gold",
+    "Free · FinLit Prism from Gold",
     "/browser-extension",
     null,
     false,
@@ -1674,42 +1674,6 @@ export const AREAS = [
      [
       "Private",
       "Reads only what you select",
-      "shield"
-     ]
-    ]
-   ],
-   [
-    "conn",
-    "Connect AI assistants",
-    "Gold",
-    "Bring FinLit data into the AI assistant you already use.",
-    [
-     "Company and fund data in the assistant you already use",
-     "Read-only: it cannot change an account, a watchlist or a portfolio"
-    ],
-    "From Gold",
-    "/mcp",
-    null,
-    false,
-    [
-     [
-      "Your assistant",
-      "The one you already use",
-      "plug"
-     ],
-     [
-      "Company data",
-      "Right in your chat",
-      "building"
-     ],
-     [
-      "Mutual fund data",
-      "Right in your chat",
-      "pie"
-     ],
-     [
-      "Read-only",
-      "Cannot change anything",
       "shield"
      ]
     ]
@@ -2539,9 +2503,9 @@ export const PLANS = {
      "v": [
       "N",
       "N",
-      "1 list",
-      "4 lists",
-      "8 lists",
+      "3 lists",
+      "50 lists",
+      "50 lists",
       "3 lists"
      ],
      "ao": "",
@@ -2552,23 +2516,23 @@ export const PLANS = {
        "v": [
         "N",
         "N",
-        "1",
-        "4",
-        "8",
+        "3",
+        "50",
+        "50",
         "3"
        ],
        "ao": ""
       },
       {
-       "n": "Stocks in each list",
+       "n": "Stocks across all lists",
        "line": "With notes and a target price on each",
        "v": [
         "N",
         "N",
-        "20",
-        "20",
-        "40",
-        "20"
+        "30",
+        "1,000",
+        "1,000",
+        "30"
        ],
        "ao": ""
       }
@@ -2895,16 +2859,16 @@ export const PLANS = {
     },
     {
      "n": "FinLit AI",
-     "line": "Ask anything about a company, the market or the economy, and get a clear, direct answer, powered by Claude’s advanced model.",
-     "k": "Ask anything · Powered by Claude’s advanced model",
+     "line": "Ask anything about a company, the market or the economy, and get a clear, direct answer. Answers from FinLit’s own data, filings and reports, with sources.",
+     "k": "Ask anything · Answers from FinLit’s own data, filings and reports, with sources",
      "added": null,
      "usp": false,
      "v": [
       "N",
       "N",
       "N",
-      "100 questions a month",
-      "300 questions a month",
+      "500 questions a month",
+      "1,000 questions a month",
       "60 questions a month"
      ],
      "ao": "",
@@ -2917,29 +2881,12 @@ export const PLANS = {
      "added": null,
      "usp": false,
      "v": [
-      "N",
-      "N",
-      "N",
+      "No FinLit Prism",
+      "No FinLit Prism",
+      "No FinLit Prism",
       "Y",
       "Y",
-      "N"
-     ],
-     "ao": "",
-     "subs": []
-    },
-    {
-     "n": "Connect AI assistants",
-     "line": "Bring FinLit data into the AI assistant you already use.",
-     "k": "FinLit data · In your AI assistant",
-     "added": null,
-     "usp": false,
-     "v": [
-      "N",
-      "N",
-      "N",
-      "Y",
-      "Y",
-      "N"
+      "No FinLit Prism"
      ],
      "ao": "",
      "subs": []
@@ -2981,7 +2928,7 @@ export const roundedCount = (n) => (n >= 10 ? Math.floor(n / 10) * 10 + "+" : St
 export const COMBINED = {head:[
  'Combined',
  '#8a5a1c'
-],y:4499,extras:[['All my investments','Shares, funds and ETFs in one view'],['Full dashboard','Shares, funds and alerts on one screen'],['Watchlists','3 lists of 20 stocks'],['Discussion forums','Moderated threads by company'],['FinLit AI','60 questions a month']]};
+],y:4499,extras:[['All my investments','Shares, funds and ETFs in one view'],['Full dashboard','Shares, funds and alerts on one screen'],['Watchlists','3 lists, 30 stocks in all'],['Discussion forums','Moderated threads by company'],['FinLit AI','60 questions a month']]};
 
 // Task #553 (pack of 6 Dec 2026, 06-tool-videos): the four clips that were missing (News sentiments, the Sharpe and Sortino ratio calculators and
 // News Journal) are added, so every one of the 44 tools has a video: a clip here, or a part of the product tour (golive.js REC).
@@ -3011,7 +2958,6 @@ export const CLIPS = {
  "Insights & blog": "/landing/golive/clips/insights-blog.mp4",
  "Discussion forums": "/landing/golive/clips/discussion-forums.mp4",
  "Browser extension": "/landing/golive/clips/browser-extension.mp4",
- "Connect AI assistants": "/landing/golive/clips/connect-ai-assistants.mp4",
  "Query builder & baskets": "/landing/golive/clips/query-builder.mp4",
  "All my investments": "/landing/golive/clips/all-my-investments.mp4",
  "Equity portfolio": "/landing/golive/clips/equity-portfolio.mp4",

@@ -1,0 +1,560 @@
+{
+ "doc_id": "A-B-healthcare--pharmaceuticals-biotechnology--biotechnology",
+ "path": "/learn/sectors/healthcare/pharmaceuticals-biotechnology/biotechnology",
+ "title": "Biotechnology",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed biotechnology companies, led by contract drug developer Anthem Biosciences, and the far larger unlisted vaccine and biosimilar makers earn their money: the Jul–Sep 2026 results, margins, exports, valuations and risks.",
+ "as_of": "2026-12-21",
+ "standard": 2,
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-healthcare--pharmaceuticals-biotechnology--biotechnology.json",
+ "type": "full",
+ "questions": [
+  "Why did Anthem Biosciences' profit rise 21.9% in Jul–Sep 2026 when its Apr–Sep revenue was 7.2% lower?",
+  "Which large biotechnology companies in India are not listed, and how big are they?",
+  "How are the listed biotechnology stocks valued against their profits?"
+ ],
+ "aspects": {
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Biotechnology companies use living systems, such as cells, microbes, fermentation and enzymes"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from research, where a drug company or a biotech developer finds a molecule"
+  },
+  "sub_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "By what they are, the parts are one contract developer worth ₹58,359 Cr"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "No official body publishes the organised or listed share of India's biotechnology market in FinLit's file; the unlisted vaccine and biosimilar makers' own figures are given under Scale and peers instead."
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "So the five largest hold 100.0% of the value"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "exports were 82% of its revenue in FY25, with UNICEF and PAHO among its major customers"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "They were $2.75 billion in October 2026, 10.6% more than a year earlier"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "and $18.89 billion in Apr–Oct 2026, up 5.7%"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "so the Jul–Sep and Jan–Mar quarters were strong and the Oct–Dec and Apr–Jun quarters weak"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "its revenue reached ₹25,645 Cr in FY22 on Covishield vaccine sales"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no installed capacity or utilisation figure for these companies, and the rating rationales read describe plants without capacity numbers; it waits for capacity figures from filings."
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "the WPI headline of 12.29% in October 2026 is the broadest measure of input costs"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no split of power, staff or freight costs for the listed biotechnology companies; it waits for cost lines from their annual reports."
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Serum Institute's margin stood at about 47% in FY25"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Anthem Biosciences' revenue from operations was ₹594 Cr"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "Revenue or profit per dose, batch, project or employee is not in FinLit's file or the rationales read for this report; it waits for operating figures from filings."
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Advanced Enzyme Technologies' yearly operating margin was 38.0% in FY22"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Serum Institute generated cash accrual of ₹5,128 Cr in FY25"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Biological E plans capital spending of up to ₹550 Cr in FY2027"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Anthem Biosciences' debt is 0.01 times its equity"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they earned revenue of ₹826 Cr in Jul–Sep 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Anthem Biosciences' operating margin was 39.6% in Jul–Sep 2025"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Profit grew at all 3 companies with both quarters"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "It said Apr–Sep revenue was 7.2% below a year earlier"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "its profit attributable to shareholders over those four quarters was ₹613.98 Cr"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "Genomic Valley Biotech (₹15 Cr), is snapshot 5"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Advanced Enzyme Technologies gained share of the three reporting companies' revenue over the year"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Bharat Biotech demerged its treasury and real estate operations from 1 Apr 2025"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Anthem Biosciences' promoters held 71.40%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "reported total operating income of ₹9,715 Cr and a profit after tax of ₹4,631 Cr in FY25"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10."
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Biological E is pre-qualified to supply about 15 vaccines to WHO, ICRA said on 30 Jun 2026"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's file names the BioE3 policy for biomanufacturing but holds no official figure or date for it or for central incentives paid to these companies; it waits for the Department of Biotechnology's and the Budget's scheme figures."
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's file holds no official figure on the GST and customs duties that apply to biotechnology products; it waits for GST Council, CBIC and Budget data."
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "India's pharmaceutical exports rose 5.7% to $18.89 billion in Apr–Oct 2026"
+  },
+  "currency_rates": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Exports were 82% of Serum Institute's FY25 revenue, and the US about 41% of Biocon Biologics'"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "so the median P/E across the"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "and the median moved"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions 3.79% (+2.12 points)"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Biosimilars, near-copies of biological medicines whose patents have expired"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data."
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "of the sub-industry's value, is the most exposed"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The Oct–Dec 2026 results are due by 14 Feb 2027"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "The pharma family's measures are US revenue, India revenue, research spending and US generic filings"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Biotechnology is one of the basic industries NSE uses inside the Pharmaceuticals &amp; Biotechnology industry"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "made up 25-30% of revenue in 9M FY2026, against more than 75% in FY2018"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Biological E is pre-qualified to supply about 15 vaccines to the World Health Organization"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry is not built out yet: it asked for US revenue, India revenue, R&D and ANDA figures for every listed company for five quarters and found none filed in the documents FinLit keeps, so no per-company table can be shown."
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Profit up in the latest quarter."
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has only 6 listed companies, all with full snapshots; there are no companies beyond the top 15 to name."
+  }
+ },
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed biotechnology companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">61,816</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; Anthem Biosciences is <span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>% of that, and its Jul–Sep 2026 profit rose 21.9% as delayed deliveries arrived.",
+   "body_html": "<ul><li><b>A small group led by one company.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies in the Biotechnology sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">61,816</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. <a class=\"kd-lk2\" href=\"/stocks/ANTHEM\">Anthem Biosciences</a> is worth ₹<span class=\"lv\" data-lv=\"c:ANTHEM:market_cap:0g\">58,359</span> Cr, <span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>% of the total, and <a class=\"kd-lk2\" href=\"/stocks/ADVENZYMES\">Advanced Enzyme Technologies</a> ₹<span class=\"lv\" data-lv=\"c:ADVENZYMES:market_cap:0g\">3,395</span> Cr, <span class=\"lv\" data-lv=\"c:ADVENZYMES:share_of_value_pct:1\">5.5</span>%. The other four are worth ₹31 Cr or less, or have no market value in FinLit's data (prices of 21 Dec 2026).</li><li><b>Profit up in the latest quarter.</b> The three companies with five quarters of results earned revenue of ₹826 Cr in Jul–Sep 2026, 10.4% more than a year earlier, and net profit attributable to shareholders of ₹261 Cr, up 19.9%; profit grew at all three.</li><li><b>Delayed deliveries arrived at Anthem.</b> Anthem Biosciences' revenue rose 8.0% to ₹594 Cr in Jul–Sep 2026 and its operating margin reached 45.7%, against 39.6% a year earlier, after customers moved Apr–Jun deliveries into the quarter; its Apr–Sep revenue was still 7.2% below a year earlier (results of 3 Nov 2026).</li><li><b>Enzymes grew faster.</b> Advanced Enzyme Technologies' revenue rose 16.2% to ₹214.5 Cr and its net profit 11.5% to ₹48.3 Cr in Jul–Sep 2026.</li><li><b>The largest players have no share price.</b> Serum Institute of India reported total operating income of ₹9,715 Cr and a profit after tax of ₹4,631 Cr in FY25; Biocon Biologics ₹9,017 Cr of operating income and Biological E ₹4,977.2 Cr, by their rating rationales.</li><li><b>Exports grew.</b> India's pharmaceutical exports rose 10.6% to $2.75 billion in October 2026 and 5.7% to $18.89 billion in Apr–Oct 2026 (Pharmexcil).</li><li><b>Shares split.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, Anthem Biosciences <span class=\"lv\" data-lv=\"w:c:ANTHEM:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:ANTHEM:return_1y:2\">57.55</span>% and Advanced Enzyme Technologies <span class=\"lv\" data-lv=\"w:c:ADVENZYMES:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:ADVENZYMES:return_1y:2\">4.39</span>%; the median P/E across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">57.5</span>×.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 292
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">61,816</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, Anthem Biosciences <span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>% of it; the unlisted Serum Institute's FY25 operating income of ₹9,715 Cr is larger than any listed company's revenue.",
+   "body_html": "<p>Biotechnology companies use living systems, such as cells, microbes, fermentation and enzymes, to make medicines, drug ingredients and industrial products. In FinLit's classification the listed group is small and mixed. Its largest member develops and makes drug molecules for global drug companies under contract, from early research to commercial supply, and also sells specialty ingredients such as probiotics and enzymes. The second makes enzymes and probiotics. The rest are small companies whose business FinLit's file does not describe, so this report gives only what their figures show. The customers are drug makers abroad and in India, food and industrial buyers of enzymes, and, for the unlisted vaccine makers, governments and global agencies such as UNICEF and PAHO.</p><p>The value chain runs from research, where a drug company or a biotech developer finds a molecule or a vaccine, through development and clinical trials, to approval by regulators and commercial manufacture. A contract developer and manufacturer (CRDMO, short for contract research, development and manufacturing organisation) sits in the middle: it is paid fees while a customer's molecule moves through trials and earns a margin on supply once the drug is approved. Vaccine and biosimilar makers own their products and sell them, directly or through partners, to governments, global buyers and hospitals. Ingredient makers sell enzymes and probiotics to food, nutrition and industrial customers.</p><p><b>Where this sub-industry sits.</b> Biotechnology is one of the basic industries NSE uses inside the Pharmaceuticals &amp; Biotechnology industry, beside the much larger Pharmaceuticals sub-industry, and holds 6 of the industry's listed companies in FinLit's data of 21 Dec 2026. The <a class=\"kd-lk2\" href=\"/learn/sectors/healthcare/pharmaceuticals-biotechnology\">Pharmaceuticals &amp; Biotechnology industry report</a> covers the industry as a whole, and the <a class=\"kd-lk2\" href=\"/learn/sectors/healthcare/pharmaceuticals-biotechnology/pharmaceuticals\">Pharmaceuticals sub-industry report</a> covers the drug makers, including Biocon and Concord Biotech, which FinLit places under Pharmaceuticals even though they are often called biotech companies. This report goes deeper into the biotechnology companies themselves and the large unlisted vaccine and biosimilar makers, and does not repeat those reports.</p><p><b>Shape.</b> FinLit counts <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies here, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">61,816</span> Cr together on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> of them are worth ₹100 Cr or more. <a class=\"kd-lk2\" href=\"/stocks/ANTHEM\">Anthem Biosciences</a> is worth ₹<span class=\"lv\" data-lv=\"c:ANTHEM:market_cap:0g\">58,359</span> Cr, <span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>% of the total, and <a class=\"kd-lk2\" href=\"/stocks/ADVENZYMES\">Advanced Enzyme Technologies</a> ₹<span class=\"lv\" data-lv=\"c:ADVENZYMES:market_cap:0g\">3,395</span> Cr, <span class=\"lv\" data-lv=\"c:ADVENZYMES:share_of_value_pct:1\">5.5</span>%. So the five largest hold 100.0% of the value, and the two largest almost all of it (prices of 21 Dec 2026). Every median and rose-or-fell count in this report is across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> companies worth ₹100 Cr or more, each median over those with the figure. No company here sits inside another's results on FinLit's overlap list, so every sum leaves no company out.</p><p><b>Parts and their weights.</b> NSE places all 6 companies in FinLit's data of 21 Dec 2026 in one basic industry, so there is no official split below this sub-industry. By what they are, the parts are one contract developer worth ₹58,359 Cr, one enzyme maker worth ₹3,395 Cr, three small companies worth ₹31 Cr, ₹17 Cr and ₹15 Cr, and Ennature Bio Pharma, which has no market value in FinLit's data (prices of 21 Dec 2026). The useful split is between listed and unlisted: the largest biotechnology businesses in India, the vaccine makers Serum Institute of India, Biological E and Bharat Biotech and the biosimilar maker Biocon Biologics, have no share price of their own and report through their rating rationales (see \"Scale and peers\").</p><p><b>Product split.</b> No official table splits the sub-industry's revenue by product, but the companies' own figures show the mix. Anthem Biosciences aims for specialty ingredients to be about 20% of its sales, the rest being development and manufacturing for customers (its results of November 2026). At Biological E, one vaccine (liquid pentavalent, LPV) made up 25-30% of revenue in 9M FY2026, against more than 75% in FY2018, as new vaccines were added (ICRA, 30 Jun 2026). Serum Institute earned 82% of its FY25 revenue from exports and 18% in India (CareEdge, 31 Dec 2025).</p><p><b>Organised and listed shares.</b> No official body in FinLit's file publishes the organised or listed share of India's biotechnology market. What the figures do show is scale: Serum Institute's FY25 operating income of ₹9,715 Cr and Biocon Biologics' ₹9,017 Cr are each more than four times Anthem Biosciences' FY26 revenue of ₹2,124 Cr, the largest of the listed companies.</p><p><b>Operating environment.</b> The quarter to September 2026 brought back delayed deliveries for contract developers, steady exports and high wholesale inflation. Pharmaceutical exports rose 10.6% in October 2026; wholesale prices were 12.29% higher than a year earlier and consumer prices 6.09%. Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+26.6</span>%.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">6</td><td>21 Dec 2026</td><td>FinLit's classification table, NSE basic industry Biotechnology</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">61,816</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>listed companies only; Anthem Biosciences is <span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>%</td></tr><tr><td>Revenue of the three with five quarters</td><td class=\"kd-r\">₹826 Cr</td><td>Jul–Sep 2026</td><td>+10.4% on Jul–Sep 2025 (FinLit)</td></tr><tr><td>Net profit attributable to shareholders, same three</td><td class=\"kd-r\">₹261 Cr</td><td>Jul–Sep 2026</td><td>+19.9% on Jul–Sep 2025 (FinLit)</td></tr><tr><td>Pharmaceutical exports</td><td class=\"kd-r\">$2.75 billion</td><td>Oct 2026</td><td>+10.6% on October 2025 (Pharmexcil)</td></tr><tr><td>Serum Institute total operating income</td><td class=\"kd-r\">₹9,715 Cr</td><td>FY25</td><td>the largest unlisted player (CareEdge)</td></tr><tr><td>Wholesale price inflation (WPI)</td><td class=\"kd-r\">12.29%</td><td>Oct 2026</td><td>input costs (Office of the Economic Adviser)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 772
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's pharmaceutical exports rose 10.6% to $2.75 billion in October 2026; Serum Institute earned 82% of its FY25 revenue abroad and the US was about 41% of Biocon Biologics' revenue.",
+   "body_html": "<p>Demand for biotechnology comes from three places, and each moves on its own clock. Global drug companies buy development work and commercial supply from contract developers such as Anthem Biosciences. Food, nutrition and industrial buyers take enzymes and probiotics from makers such as Advanced Enzyme Technologies. Governments and global agencies buy vaccines from the unlisted makers, and hospitals and health systems in the US, Europe and emerging markets buy biosimilars, the near-copies of biological medicines whose patents have run out.</p><p><b>Exports, the official measure.</b> The broadest official figure FinLit holds is Pharmexcil's count of India's pharmaceutical exports, which include biologics, vaccines and drug ingredients beside medicines. They were $2.75 billion in October 2026, 10.6% more than a year earlier; $8.04 billion in Jul–Sep 2026, up 3.1%; and $18.89 billion in Apr–Oct 2026, up 5.7%. No ministry table in FinLit's file splits out biotechnology alone, so this report reads the market's size from these exports and from the companies' own accounts.</p><p><b>Segments and end markets.</b> The unlisted makers show where the money comes from. Serum Institute supplies vaccines to more than 160 countries, and exports were 82% of its revenue in FY25, with UNICEF and PAHO among its major customers, its rating agency said. Most of Bharat Biotech's revenue comes from sales to government institutions through the Universal Immunization Programme. Biological E's vaccines are sold mainly to institutional buyers abroad, and it had an order book of about ₹4,400 Cr in June 2026 with orders from UNICEF, PAHO and the Government of India. The US accounted for about 41% of Biocon Biologics' consolidated revenue. Anthem Biosciences serves global drug makers, and its quarters swing with their delivery schedules.</p><p><b>The size of the market from the companies' accounts.</b> The four largest unlisted makers reported operating income of ₹9,715 Cr (Serum Institute, FY25), ₹9,017 Cr (Biocon Biologics, FY25), ₹4,977.2 Cr (Biological E, FY25) and ₹1,584.3 Cr (Bharat Biotech, FY26). The listed companies' latest full years are smaller: Anthem Biosciences ₹2,124 Cr and Advanced Enzyme Technologies ₹746 Cr in FY26. These are each company's own revenue on its own basis and year, so they are shown side by side and never added into one market total.</p><p><b>Global scale.</b> Biological E is among the top five vaccine makers in the world, with a 7% share of global vaccine volumes in CY2024, its rating agency said, though its share of value is far lower because it sells mainly to low- and middle-income countries. Serum Institute is the world's largest vaccine manufacturer by doses produced and sold, CareEdge said in December 2025.</p><p><b>Capacity.</b> FinLit's file holds no installed capacity or utilisation figure for the listed companies, and the rationales read for this report describe the unlisted makers' plants (Bharat Biotech has three vaccine plants; Serum Institute's units cover land in Hadapsar, Manjari and the Netherlands) without a capacity number; see the method.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand indicators and the largest players' revenue</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>India's pharmaceutical exports</td><td class=\"kd-r\">$2.75 billion (+10.6%)</td><td>Oct 2026</td><td>Pharmexcil</td></tr><tr><td>India's pharmaceutical exports</td><td class=\"kd-r\">$8.04 billion (+3.1%)</td><td>Jul–Sep 2026</td><td>Pharmexcil</td></tr><tr><td>India's pharmaceutical exports</td><td class=\"kd-r\">$18.89 billion (+5.7%)</td><td>Apr–Oct 2026</td><td>Pharmexcil</td></tr><tr><td>Serum Institute: exports' share of revenue</td><td class=\"kd-r\">82%</td><td>FY25</td><td>CareEdge, 31 Dec 2025</td></tr><tr><td>Biocon Biologics: US share of revenue</td><td class=\"kd-r\">about 41%</td><td>Dec 2025</td><td>Crisil, 16 Dec 2025</td></tr><tr><td>Biological E: order book</td><td class=\"kd-r\">about ₹4,400 Cr</td><td>Jun 2026</td><td>ICRA, 30 Jun 2026</td></tr><tr><td>Biological E: share of global vaccine volumes</td><td class=\"kd-r\">7%</td><td>CY2024</td><td>ICRA, 30 Jun 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 475
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anthem Biosciences turned ₹594 Cr of Jul–Sep 2026 revenue into ₹271.5 Cr of operating profit, a 45.7% margin, and ₹211.5 Cr of net profit attributable to shareholders.",
+   "body_html": "<p>The listed biotechnology companies earn in two different ways. A contract developer is paid by its customers: development fees while a molecule moves through research and trials, and a margin on commercial supply once a drug is approved and sold. One approved drug can lift revenue for years, but customers decide when shipments go out, so single quarters swing. An ingredient maker sells enzymes and probiotics by the kilogram to food, nutrition and industrial buyers, which gives steadier sales. The unlisted vaccine and biosimilar makers own their products: they spend on research and plants up front, then sell large volumes under long contracts with governments and global agencies, or launch biosimilars in regulated markets through partners.</p><p><b>Research first, money later.</b> The model needs years of spending before the revenue comes. Biological E expects to invest heavily in new product development over the next two to three years, its rating agency said, and plans capital spending of up to ₹550 Cr in FY2027. Biocon Biologics' net research spending, after the part it capitalises, was 7% of revenue in FY25. A product that fails in trials or waits for approval earns nothing for that spending.</p><p><b>A worked example: Anthem Biosciences in Jul–Sep 2026.</b> Anthem Biosciences' revenue from operations was ₹594 Cr. Its operating costs left an operating profit (EBITDA) of ₹271.5 Cr, a margin of 45.7%, before interest, depreciation, other income and tax. It also earned other income of ₹58.9 Cr, mostly income outside the main business such as interest on its cash, so its total income was ₹652.9 Cr. After depreciation, interest and tax, its net profit attributable to shareholders was ₹211.5 Cr, 21.9% more than the ₹173.4 Cr of a year earlier. The company's own release counts EBITDA including other income, ₹330 Cr, a 50.6% margin; this report uses operating profit without other income, so its margin is 45.7%.</p><p><b>The same quarter at the enzyme maker.</b> Advanced Enzyme Technologies' revenue was ₹214.5 Cr, its operating profit ₹72.1 Cr, a 33.6% margin, its other income ₹8.7 Cr and its net profit attributable to shareholders ₹48.3 Cr. Its margin is lower than Anthem's and its quarters swing less: revenue moved between ₹171.9 Cr and ₹214.5 Cr over the five quarters, where Anthem's moved between ₹418.2 Cr and ₹610.9 Cr.</p><p><b>How the unlisted makers turn revenue into profit.</b> Serum Institute's profit before interest, lease rentals, depreciation and tax was ₹4,526 Cr on total operating income of ₹9,715 Cr in FY25, a margin of about 47%, and its profit after tax ₹4,631 Cr; its own rating agency notes that other operating income, including scheme incentives and exchange gains, rose to ₹1,166 Cr in FY25 from ₹498 Cr. Biological E's operating margin (OPBDIT over operating income) was 45.7% in FY25 and 38.4% in FY26 on provisional figures; Bharat Biotech's was 25.9% and 20.4%.</p><p><b>Unit economics.</b> Per-unit figures, such as revenue per dose, per batch or per project, are not in FinLit's file or the rationales read for this report; see the method.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>From revenue to profit, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Total income</th><th class=\"kd-r\">Net profit attributable to shareholders</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTHEM\">Anthem Biosciences</a></td><td class=\"kd-r\">594.0</td><td class=\"kd-r\">271.5</td><td class=\"kd-r\">45.7%</td><td class=\"kd-r\">58.9</td><td class=\"kd-r\">652.9</td><td class=\"kd-r\">211.5</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADVENZYMES\">Advanced Enzyme Technologies</a></td><td class=\"kd-r\">214.5</td><td class=\"kd-r\">72.1</td><td class=\"kd-r\">33.6%</td><td class=\"kd-r\">8.7</td><td class=\"kd-r\">223.2</td><td class=\"kd-r\">48.3</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VIVOBIOT\">Vivo Bio Tech</a></td><td class=\"kd-r\">17.2</td><td class=\"kd-r\">6.1</td><td class=\"kd-r\">35.4%</td><td class=\"kd-r\">1.6</td><td class=\"kd-r\">18.7</td><td class=\"kd-r\">1.1</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted makers: revenue to profit (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Operating income</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Profit after tax</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Serum Institute of India (standalone)</td><td class=\"kd-r\">9,715</td><td class=\"kd-r\">about 47%</td><td class=\"kd-r\">4,631</td><td>FY25</td><td>CareEdge, 31 Dec 2025</td></tr><tr><td>Biocon Biologics (consolidated)</td><td class=\"kd-r\">9,017</td><td class=\"kd-r\">–</td><td class=\"kd-r\">890</td><td>FY25</td><td>Crisil, 16 Dec 2025</td></tr><tr><td>Biological E (consolidated)</td><td class=\"kd-r\">4,977.2</td><td class=\"kd-r\">45.7%</td><td class=\"kd-r\">753.3</td><td>FY25</td><td>ICRA, 30 Jun 2026</td></tr><tr><td>Bharat Biotech (consolidated, provisional)</td><td class=\"kd-r\">1,584.3</td><td class=\"kd-r\">20.4%</td><td class=\"kd-r\">148.3</td><td>FY26</td><td>ICRA, 30 Nov 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 497
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The three companies with five quarters of results earned ₹826 Cr of revenue in Jul–Sep 2026, up 10.4%, and ₹261 Cr of net profit attributable to shareholders, up 19.9%; profit grew at all three.",
+   "body_html": "<p>Three of the <span class=\"lv\" data-lv=\"a:companies:0\">6</span> companies have five quarters of results in FinLit's data: Anthem Biosciences, Advanced Enzyme Technologies and Vivo Bio Tech. Together they earned revenue of ₹826 Cr in Jul–Sep 2026, 10.4% more than in Jul–Sep 2025 and 32.7% more than in Apr–Jun 2026. Their combined operating margin was 42.4%, against 37.9% a year earlier and 33.2% in the quarter before. Their net profit attributable to shareholders was ₹261 Cr, 19.9% more than a year earlier and 66.0% more than in Apr–Jun 2026. Shree Ganesh Biotech and Genomic Valley Biotech have no results in FinLit's stored data, and Ennature Bio Pharma only three quarters, so they are not in these sums.</p><p><b>Who grew and who fell.</b> Profit grew at all 3 companies with both quarters, fell at none, and none was in a loss in the quarter. Revenue grew fastest at the smallest: Vivo Bio Tech's rose 31.1% to ₹17.2 Cr, Advanced Enzyme Technologies' 16.2% to ₹214.5 Cr, and Anthem Biosciences' 8.0% to ₹594 Cr. Net profit rose 26.4% at Vivo Bio Tech, 21.9% at Anthem and 11.5% at Advanced Enzyme. Ennature Bio Pharma, outside the sums, reported revenue of ₹78.5 Cr and a profit of ₹4.9 Cr, against ₹54.1 Cr and a loss of ₹1.3 Cr in Jul–Sep 2025.</p><p><b>What explains the spread.</b> Anthem Biosciences carries the sums: it was ₹594 Cr of the ₹826 Cr of revenue. Its revenue jumped 42.0% on the quarter before because customers moved deliveries from Apr–Jun into Jul–Sep, the company said, and its operating profit rose 24.6% on a year earlier, faster than revenue, so its margin widened to 45.7% from 39.6%. Advanced Enzyme Technologies' operating margin rose to 33.6% from 32.5%. The combined margin of 42.4% is the highest of the five quarters, and the jump from 33.2% in Apr–Jun 2026 is mostly Anthem's.</p><p><b>What management said.</b> Anthem Biosciences' results of 3 Nov 2026 reported revenue of ₹594 Cr (+7.9% on its own count), EBITDA of ₹330 Cr including other income, a 50.6% margin, and a profit of ₹211 Cr (+21.9%, against ₹174 Cr a year earlier). It said Apr–Sep revenue was 7.2% below a year earlier because customers moved Apr–Jun deliveries to later quarters. It gave no formal FY27 guidance but said it aims for double-digit revenue growth in FY27, catching up in Oct–Mar, with specialty ingredients at about 20% of sales. Those are the company's words; FinLit makes no forecast.</p><p><b>Seasonality.</b> The five quarters show a pattern at Anthem Biosciences: revenue was ₹550.0 Cr in Jul–Sep 2025, ₹423.1 Cr in Oct–Dec 2025, ₹610.9 Cr in Jan–Mar 2026, ₹418.2 Cr in Apr–Jun 2026 and ₹594.0 Cr in Jul–Sep 2026, so the Jul–Sep and Jan–Mar quarters were strong and the Oct–Dec and Apr–Jun quarters weak. The company puts the swings down to customers' delivery schedules, not the calendar, and five quarters are a short record, so this is history, not a rule. Advanced Enzyme Technologies' revenue swung far less, between ₹171.9 Cr and ₹214.5 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter in numbers: the three companies with five quarters (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit attributable to shareholders</th><th class=\"kd-r\">Op. margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">748</td><td class=\"kd-r\">218</td><td class=\"kd-r\">37.9%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">608</td><td class=\"kd-r\">136</td><td class=\"kd-r\">34.9%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">828</td><td class=\"kd-r\">228</td><td class=\"kd-r\">40.5%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">622</td><td class=\"kd-r\">157</td><td class=\"kd-r\">33.2%</td></tr><tr><td><b>Jul–Sep 2026</b></td><td class=\"kd-r\"><b>826</b></td><td class=\"kd-r\"><b>261</b></td><td class=\"kd-r\"><b>42.4%</b></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue and profit by company, Jul–Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Revenue QoQ</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTHEM\">Anthem Biosciences</a></td><td class=\"kd-r\">594.0</td><td class=\"kd-r\"><span class=\"kd-up\">+8.0%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+42.0%</span></td><td class=\"kd-r\">211.5</td><td class=\"kd-r\"><span class=\"kd-up\">+21.9%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADVENZYMES\">Advanced Enzyme Technologies</a></td><td class=\"kd-r\">214.5</td><td class=\"kd-r\"><span class=\"kd-up\">+16.2%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+13.0%</span></td><td class=\"kd-r\">48.3</td><td class=\"kd-r\"><span class=\"kd-up\">+11.5%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VIVOBIOT\">Vivo Bio Tech</a></td><td class=\"kd-r\">17.2</td><td class=\"kd-r\"><span class=\"kd-up\">+31.1%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+20.4%</span></td><td class=\"kd-r\">1.1</td><td class=\"kd-r\"><span class=\"kd-up\">+26.4%</span></td></tr><tr><td>Sum of the three</td><td class=\"kd-r\">825.7</td><td class=\"kd-r\"><span class=\"kd-up\">+10.4%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+32.7%</span></td><td class=\"kd-r\">260.9</td><td class=\"kd-r\"><span class=\"kd-up\">+19.9%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 494
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anthem Biosciences is worth ₹<span class=\"lv\" data-lv=\"c:ANTHEM:market_cap:0g\">58,359</span> Cr on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>% of the sub-industry; the unlisted Serum Institute reported ₹9,715 Cr of operating income in FY25 and Biocon Biologics ₹9,017 Cr.",
+   "body_html": "<p>The peer table shows all <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies in order of market value (prices of 21 Dec 2026). <a class=\"kd-lk2\" href=\"/stocks/ANTHEM\">Anthem Biosciences</a> is worth ₹<span class=\"lv\" data-lv=\"c:ANTHEM:market_cap:0g\">58,359</span> Cr and trades at <span class=\"lv\" data-lv=\"c:ANTHEM:pe_ttm:1\">95.0</span> times its last four quarters' earnings: its profit attributable to shareholders over those four quarters was ₹613.98 Cr. Its return on equity (ROE) is 18.71%, its return on capital employed (ROCE) 25.58% and its debt 0.01 times its equity; FinLit holds no five-year sales growth for it. <a class=\"kd-lk2\" href=\"/stocks/ADVENZYMES\">Advanced Enzyme Technologies</a> is worth ₹<span class=\"lv\" data-lv=\"c:ADVENZYMES:market_cap:0g\">3,395</span> Cr and trades at <span class=\"lv\" data-lv=\"c:ADVENZYMES:pe_ttm:1\">19.9</span> times its last four quarters' earnings of ₹170.86 Cr, with an ROE of 10.26%, an ROCE of 13.6% and sales growth of 8.24% a year over five years.</p><p>The four small companies are a different kind of business on the figures. <a class=\"kd-lk2\" href=\"/stocks/VIVOBIOT\">Vivo Bio Tech</a> is worth ₹<span class=\"lv\" data-lv=\"c:VIVOBIOT:market_cap:0\">31</span> Cr, trades at <span class=\"lv\" data-lv=\"c:VIVOBIOT:pb:2\">0.33</span> times its book value and has no P/E because it lost ₹2.62 Cr over the last four quarters; its debt is 0.85 times its equity. <a class=\"kd-lk2\" href=\"/stocks/539470\">Shree Ganesh Biotech (India)</a> and <a class=\"kd-lk2\" href=\"/stocks/539206\">Genomic Valley Biotech</a> are worth ₹<span class=\"lv\" data-lv=\"c:539470:market_cap:0\">17</span> Cr and ₹<span class=\"lv\" data-lv=\"c:539206:market_cap:0\">15</span> Cr, with no results in FinLit's stored data. <a class=\"kd-lk2\" href=\"/stocks/ENNATURE\">Ennature Bio Pharma</a> has no market value in FinLit's data.</p><p><b>Share of revenue.</b> Advanced Enzyme Technologies gained share of the three reporting companies' revenue over the year, because its revenue grew 16.2% against Anthem's 8.0%: it earned ₹214.5 Cr of ₹825.7 Cr in Jul–Sep 2026, against ₹184.5 Cr of ₹747.6 Cr a year earlier. Anthem's revenue was ₹594.0 Cr of the total, against ₹550.0 Cr. In FY26 Anthem earned ₹2,124 Cr and Advanced Enzyme ₹746 Cr.</p><p><b>The unlisted players are larger than the listed sub-industry.</b> India's largest biotechnology businesses have no share price. The second table lists them with their reported figures, each from its published credit rating rationale, with its period. Serum Institute of India, wholly owned by the Poonawalla family, reported total operating income of ₹9,715 Cr and a profit after tax of ₹4,631 Cr in FY25. Biocon Biologics, a subsidiary of the listed Biocon, which FinLit places in the Pharmaceuticals sub-industry, reported ₹9,017 Cr and ₹890 Cr. Biological E, held by its promoters, reported ₹4,977.2 Cr and ₹753.3 Cr in FY25 and ₹4,976.0 Cr on provisional figures in FY26. Bharat Biotech reported ₹1,584.3 Cr and ₹148.3 Cr in FY26 on provisional figures. Biocon Biologics' figures are inside Biocon's results, so they are never added to the Pharmaceuticals sub-industry's totals either.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Peer table: the listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share of value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTHEM\">Anthem Biosciences</a></td><td class=\"kd-r\">58,359</td><td class=\"kd-r\">94.4%</td><td class=\"kd-r\">95.0×</td><td class=\"kd-r\">18.05×</td><td class=\"kd-r\">18.71%</td><td class=\"kd-r\">25.58%</td><td class=\"kd-r\">39.74%</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"kd-up\">+57.55%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADVENZYMES\">Advanced Enzyme Technologies</a></td><td class=\"kd-r\">3,395</td><td class=\"kd-r\">5.5%</td><td class=\"kd-r\">19.9×</td><td class=\"kd-r\">1.97×</td><td class=\"kd-r\">10.26%</td><td class=\"kd-r\">13.6%</td><td class=\"kd-r\">28.39%</td><td class=\"kd-r\">8.24%</td><td class=\"kd-r\"><span class=\"kd-dn\">−4.39%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VIVOBIOT\">Vivo Bio Tech</a></td><td class=\"kd-r\">31</td><td class=\"kd-r\">0.1%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">0.33×</td><td class=\"kd-r\"><span class=\"kd-dn\">−2.79%</span></td><td class=\"kd-r\">6.36%</td><td class=\"kd-r\">17.66%</td><td class=\"kd-r\">0.59%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539470\">Shree Ganesh Biotech (India)</a></td><td class=\"kd-r\">17</td><td class=\"kd-r\">0.0%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">0.27×</td><td class=\"kd-r\"><span class=\"kd-dn\">−0.76%</span></td><td class=\"kd-r\">0.81%</td><td class=\"kd-r\"><span class=\"kd-dn\">−8.44%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−22.0%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−30.65%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/539206\">Genomic Valley Biotech</a></td><td class=\"kd-r\">15</td><td class=\"kd-r\">0.0%</td><td class=\"kd-r\">–</td><td class=\"kd-r\">3.82×</td><td class=\"kd-r\"><span class=\"kd-dn\">−0.07%</span></td><td class=\"kd-r\">0.18%</td><td class=\"kd-r\">5.5%</td><td class=\"kd-r\">5.15%</td><td class=\"kd-r\"><span class=\"kd-up\">+103.57%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ENNATURE\">Ennature Bio Pharma</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The largest unlisted players: reported figures</caption><thead><tr><th>Company</th><th>Owner</th><th class=\"kd-r\">Operating income ₹ Cr</th><th class=\"kd-r\">Profit after tax ₹ Cr</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Serum Institute of India (standalone)</td><td>Poonawalla family</td><td class=\"kd-r\">9,715</td><td class=\"kd-r\">4,631</td><td>FY25</td><td>CareEdge, 31 Dec 2025</td></tr><tr><td>Biocon Biologics (consolidated)</td><td>Biocon (listed)</td><td class=\"kd-r\">9,017</td><td class=\"kd-r\">890</td><td>FY25</td><td>Crisil, 16 Dec 2025</td></tr><tr><td>Biological E (consolidated)</td><td>Its promoters, 100%</td><td class=\"kd-r\">4,977.2</td><td class=\"kd-r\">753.3</td><td>FY25</td><td>ICRA, 30 Jun 2026</td></tr><tr><td>Bharat Biotech (consolidated, provisional)</td><td>Promoted by Dr. Krishna Ella</td><td class=\"kd-r\">1,584.3</td><td class=\"kd-r\">148.3</td><td>FY26</td><td>ICRA, 30 Nov 2026</td></tr></tbody></table></div><p><small>Operating income is each rating agency's own line (total operating income at CareEdge, operating income at Crisil and ICRA). Unlisted companies have no share price, so no market value, P/E or return; they are left out of every listed-only sum, share and median.</small></p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 445
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anthem Biosciences' operating margin ran from 36.0% to 45.7% over five quarters with its deliveries; Advanced Enzyme Technologies' yearly margin fell from 38.0% in FY22 to 30.7% in FY26.",
+   "body_html": "<p>Anthem Biosciences' operating margin was 39.6% in Jul–Sep 2025, 37.1% in Oct–Dec 2025, 43.7% in Jan–Mar 2026, 36.0% in Apr–Jun 2026 and 45.7% in Jul–Sep 2026: it widened in the quarters when deliveries were large. Its net profit attributable to shareholders went from ₹173.4 Cr to ₹92.8 Cr, ₹189.8 Cr, ₹119.9 Cr and ₹211.5 Cr. Advanced Enzyme Technologies' margin moved in a narrower band, from 32.5% to 28.7%, 31.1%, 26.9% and 33.6%, and its profit stayed between ₹37.1 Cr and ₹48.3 Cr. Vivo Bio Tech's margin eased from 41.3% to 35.4%, and it lost ₹5.2 Cr in Jan–Mar 2026.</p><p><b>Margins over five years.</b> Advanced Enzyme Technologies' yearly operating margin was 38.0% in FY22, fell to 28.9% in FY23, and was 32.8% in FY24, 30.5% in FY25 and 30.7% in FY26. Its revenue grew from ₹529 Cr to ₹746 Cr, 8.9% a year, and its net profit attributable to shareholders from ₹120 Cr to ₹169 Cr, with a dip to ₹106 Cr in FY23. Vivo Bio Tech's margin rose from 30.8% in FY22 to 46.4% in FY24 and was 40.2% in FY26, on revenue of ₹51 Cr to ₹53 Cr, but it turned a profit of ₹7 Cr in FY25 into a loss of ₹2 Cr in FY26. FinLit holds only FY26 for Anthem Biosciences: revenue of ₹2,124 Cr, operating profit of ₹834 Cr, a 39.3% margin, and net profit of ₹592 Cr.</p><p><b>Pricing power.</b> The record shows margins holding up when costs rose. Wholesale prices were 12.29% higher in October 2026 than a year earlier, yet the three reporting companies' combined operating margin was 42.4% in Jul–Sep 2026, the highest of the five quarters. Anthem Biosciences' margin moved with its delivery volumes over the five quarters, between 36.0% and 45.7%. Among the unlisted makers, Serum Institute's margin stood at about 47% in FY25, against about 48% the year before, which its rating agency put down to higher fixed overheads and no price increases.</p><p><b>Raw materials and other costs.</b> The main inputs are media and chemicals for fermentation and cell culture, packaging, power and skilled staff. FinLit's file holds no cost split for the listed companies and no official price series for these inputs; the WPI headline of 12.29% in October 2026 is the broadest measure of input costs in FinLit's file. Bharat Biotech shows how fixed costs bite in this business: its operating margin fell to 20.4% in FY26 from 25.9% because a new plant ran below capacity in its first phase and another was disrupted by batch testing for a new malaria vaccine, ICRA said.</p><p><b>Entry barriers.</b> A new biotechnology maker needs regulatory approval for each plant and product, years of research money and, to sell to global buyers, international quality approvals. Biological E is pre-qualified to supply about 15 vaccines to the World Health Organization, which its rating agency says gives it a significant advantage and creates entry barriers for new entrants. Biocon Biologics' net research spending was 7% of revenue in FY25. Serum Institute's net worth of ₹44,918 Cr at 31 Mar 2025 shows the scale of capital the largest player has built.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Five quarters: operating margin and net profit attributable to shareholders</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Anthem op. margin</th><th class=\"kd-r\">Anthem net profit ₹ Cr</th><th class=\"kd-r\">Advanced Enzyme op. margin</th><th class=\"kd-r\">Advanced Enzyme net profit ₹ Cr</th><th class=\"kd-r\">Vivo Bio Tech net profit ₹ Cr</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">39.6%</td><td class=\"kd-r\">173.4</td><td class=\"kd-r\">32.5%</td><td class=\"kd-r\">43.3</td><td class=\"kd-r\">0.9</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">37.1%</td><td class=\"kd-r\">92.8</td><td class=\"kd-r\">28.7%</td><td class=\"kd-r\">42.5</td><td class=\"kd-r\">1.2</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">43.7%</td><td class=\"kd-r\">189.8</td><td class=\"kd-r\">31.1%</td><td class=\"kd-r\">43.0</td><td class=\"kd-r\"><span class=\"kd-dn\">−5.2</span></td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">36.0%</td><td class=\"kd-r\">119.9</td><td class=\"kd-r\">26.9%</td><td class=\"kd-r\">37.1</td><td class=\"kd-r\">0.2</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">45.7%</td><td class=\"kd-r\">211.5</td><td class=\"kd-r\">33.6%</td><td class=\"kd-r\">48.3</td><td class=\"kd-r\">1.1</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Advanced Enzyme Technologies over five years (₹ Cr)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit attributable to shareholders</th></tr></thead><tbody><tr><td>FY22</td><td class=\"kd-r\">529</td><td class=\"kd-r\">201</td><td class=\"kd-r\">38.0%</td><td class=\"kd-r\">120</td></tr><tr><td>FY23</td><td class=\"kd-r\">541</td><td class=\"kd-r\">156</td><td class=\"kd-r\">28.9%</td><td class=\"kd-r\">106</td></tr><tr><td>FY24</td><td class=\"kd-r\">624</td><td class=\"kd-r\">204</td><td class=\"kd-r\">32.8%</td><td class=\"kd-r\">133</td></tr><tr><td>FY25</td><td class=\"kd-r\">637</td><td class=\"kd-r\">194</td><td class=\"kd-r\">30.5%</td><td class=\"kd-r\">131</td></tr><tr><td>FY26</td><td class=\"kd-r\">746</td><td class=\"kd-r\">229</td><td class=\"kd-r\">30.7%</td><td class=\"kd-r\">169</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 516
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anthem Biosciences' and Advanced Enzyme Technologies' debt is 0.01 times their equity and Serum Institute's gearing was 0.02 times in FY25, while Biocon Biologics owed ₹14,373 Cr at 30 Sep 2025.",
+   "body_html": "<p>The listed biotechnology companies carry almost no debt. Anthem Biosciences' debt is 0.01 times its equity and Advanced Enzyme Technologies' also 0.01; the median debt-to-equity across the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> companies worth ₹100 Cr or more is 0.0. Their returns differ: Anthem's ROCE is 25.58% and Advanced Enzyme's 13.6%. The small companies carry more debt against thinner returns: Vivo Bio Tech's debt is 0.85 times its equity with an ROCE of 6.36%, and Shree Ganesh Biotech's 0.17 times with an ROCE of 0.81%.</p><p><b>Leverage at the unlisted makers.</b> The rating rationales show the same pattern at the vaccine makers and a different one at the biosimilar maker. Serum Institute's overall gearing was 0.02 times in FY25 and it has no external borrowings at the standalone level. Biological E's total debt was 0.4 times its operating profit before depreciation (OPBDIT) in FY25 and 0.2 times in FY26 on provisional figures. Bharat Biotech's rose to 2.6 times in FY26 from 0.8 times, ICRA said, largely because preference shares and deposits from its demerged treasury company were counted as debt, while its external borrowings stood at ₹183.6 Cr. Biocon Biologics, which took on debt for its acquisition of the biosimilars business of Viatris, had total debt of ₹14,373 Cr at 30 Sep 2025.</p><p><b>Cash conversion.</b> FinLit's file holds no cash-flow statements or receivable days for the listed companies. Among the unlisted, Serum Institute generated cash accrual of ₹5,128 Cr in FY25, against a profit after tax of ₹4,631 Cr, and met its working capital from its own accruals; Bharat Biotech's rating agency names high inventory, kept to meet vaccine orders, as a weakness.</p><p><b>Capital spending.</b> The listed companies' capital spending is not in FinLit's file. The unlisted makers' plans are on record: Biological E plans capital spending of up to ₹550 Cr in FY2027, beside product development spending over the next two to three years, and Bharat Biotech about ₹25 Cr a year over the medium term, ICRA said.</p><p><b>The sub-industry's own measures.</b> The pharma family's measures are US revenue, India revenue, research spending and US generic filings (ANDAs), and FinLit's KPI registry asked for each of them for the 6 listed companies in FinLit's data of 21 Dec 2026 for five quarters and found none filed in the documents it keeps (180 cells, 0 filled). The nearest figures are the unlisted makers': the US market accounted for about 41% of Biocon Biologics' consolidated revenue, its net research spending was 7% of revenue in FY25, and exports were 82% of Serum Institute's revenue in FY25. The table below gives what the filings and rationales read for this report show.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns</caption><thead><tr><th>Company</th><th>Debt measure</th><th class=\"kd-r\">Value</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTHEM\">Anthem Biosciences</a></td><td>Debt to equity</td><td class=\"kd-r\">0.01</td><td>trailing year</td><td>FinLit</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADVENZYMES\">Advanced Enzyme Technologies</a></td><td>Debt to equity</td><td class=\"kd-r\">0.01</td><td>trailing year</td><td>FinLit</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/VIVOBIOT\">Vivo Bio Tech</a></td><td>Debt to equity</td><td class=\"kd-r\">0.85</td><td>trailing year</td><td>FinLit</td></tr><tr><td>Serum Institute of India</td><td>Overall gearing</td><td class=\"kd-r\">0.02×</td><td>FY25</td><td>CareEdge, 31 Dec 2025</td></tr><tr><td>Biological E</td><td>Total debt / OPBDIT</td><td class=\"kd-r\">0.2×</td><td>FY26 (provisional)</td><td>ICRA, 30 Jun 2026</td></tr><tr><td>Bharat Biotech</td><td>Total debt / OPBDIT</td><td class=\"kd-r\">2.6×</td><td>FY26 (provisional)</td><td>ICRA, 30 Nov 2026</td></tr><tr><td>Biocon Biologics</td><td>Total debt</td><td class=\"kd-r\">₹14,373 Cr</td><td>30 Sep 2025</td><td>Crisil, 16 Dec 2025</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The family's measures from filings and rationales</caption><thead><tr><th>Company</th><th>Measure</th><th class=\"kd-r\">Value</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>Biocon Biologics</td><td>US share of revenue</td><td class=\"kd-r\">about 41%</td><td>Dec 2025</td><td>Crisil, 16 Dec 2025</td></tr><tr><td>Biocon Biologics</td><td>Net R&amp;D, share of revenue</td><td class=\"kd-r\">7%</td><td>FY25</td><td>Crisil, 16 Dec 2025</td></tr><tr><td>Serum Institute of India</td><td>Exports' share of revenue</td><td class=\"kd-r\">82%</td><td>FY25</td><td>CareEdge, 31 Dec 2025</td></tr><tr><td>Biological E</td><td>Vaccines pre-qualified by WHO</td><td class=\"kd-r\">about 15</td><td>Jun 2026</td><td>ICRA, 30 Jun 2026</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTHEM\">Anthem Biosciences</a></td><td>US revenue, India revenue, R&amp;D</td><td class=\"kd-r\">not filed in the documents FinLit keeps</td><td>Jul–Sep 2026</td><td>FinLit KPI registry</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 434
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anthem Biosciences' revenue rose 42.0% on the quarter when delayed deliveries arrived: customers' pipelines, foreign demand, ingredients and new vaccines drive the sub-industry.",
+   "body_html": "<p>Four things drive the biotechnology companies: their customers' drug pipelines and delivery schedules, global demand for vaccines and biosimilars, the steadier ingredient business, and new products and deals. Each has its evidence in the figures and statements on this page; none is a forecast.</p><h3>Customers' pipelines and delivery timing</h3><p>A contract developer's revenue follows its customers' molecules as they move from research to trials to approval, and its quarters follow their shipping dates. Anthem Biosciences' revenue fell to ₹418.2 Cr in Apr–Jun 2026 when customers moved deliveries to later quarters, then rose 42.0% on the quarter to ₹594 Cr in Jul–Sep 2026 when they arrived; its Apr–Sep revenue was still 7.2% below a year earlier. Its margin moved with the volume, from 36.0% to 45.7%. The company aims for double-digit revenue growth in FY27, catching up in Oct–Mar, it said in November 2026. The team's notes point to projects by stage and half-year revenue, rather than single quarters, as the measures that show the trend.</p><h3>Global demand and the world outside</h3><p>The sub-industry earns much of its money abroad. India's pharmaceutical exports rose 5.7% to $18.89 billion in Apr–Oct 2026, and 10.6% in October alone. Serum Institute supplies more than 160 countries and earned 82% of its FY25 revenue abroad; the US was about 41% of Biocon Biologics' revenue. Anthem Biosciences competes with Indian contract developers such as Syngene, Divi's, Laurus and Sai Life Sciences, and with Chinese and European contract manufacturers, the team's notes say. Biological E's 7% share of global vaccine volumes in CY2024 shows how far Indian makers already reach.</p><h3>Steadier ingredients and new products</h3><p>Ingredients smooth the swings. Advanced Enzyme Technologies' revenue grew 16.2% in Jul–Sep 2026 and 8.9% a year from FY22 to FY26, and its quarters moved far less than Anthem's. Anthem aims to lift specialty ingredients, such as probiotics and enzymes, to about 20% of its sales. New products are how the unlisted makers grow: Biological E cut its reliance on one vaccine to 25-30% of revenue in 9M FY2026 from more than 75% in FY2018, and Bharat Biotech has begun supplying new malaria and cholera vaccines, ICRA said. Biosimilars, near-copies of biological medicines whose patents have expired, are the technology that carries Biocon Biologics into regulated markets.</p><h3>Deals and the cycle</h3><p>Corporate actions have reshaped the unlisted players. Bharat Biotech demerged its treasury and real estate operations from 1 Apr 2025, which cut its consolidated net worth to ₹1,781.2 Cr at 31 Mar 2026 from ₹5,445.8 Cr a year earlier. Biocon announced on 6 Dec 2025 that it would make Biocon Biologics a wholly owned subsidiary by buying out the minority holders, Crisil said. The cycle shows in Serum Institute's record: its revenue reached ₹25,645 Cr in FY22 on Covishield vaccine sales and was ₹9,549 Cr in FY24 and ₹9,715 Cr in FY25 once that demand ended. Among the listed, Advanced Enzyme Technologies' operating margin fell from 38.0% in FY22 to 28.9% in FY23 and recovered to 30.7% by FY26.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 498
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Regulators approve every plant and product: Biological E is pre-qualified to supply about 15 vaccines to WHO, and Biocon Biologics' US FDA inspections were resolved by 16 Dec 2025.",
+   "body_html": "<p>Biotechnology is regulated at every step. The Central Drugs Standard Control Organisation (CDSCO) licenses and inspects drug and vaccine plants and approves products in India; the US Food and Drug Administration and European regulators approve products and inspect plants for their markets; the World Health Organization pre-qualifies vaccines for purchase by UN agencies; and the Department of Biotechnology runs the BioE3 policy for biomanufacturing. Pharmexcil, under the Ministry of Commerce, promotes exports and publishes the export figures.</p><p><b>Approvals that matter now.</b> Biological E is pre-qualified to supply about 15 vaccines to WHO, ICRA said on 30 Jun 2026, which lets it sell to UNICEF and PAHO. Biocon Biologics' operational risks eased after US FDA inspections at its key plants in Bengaluru and Malaysia were resolved, Crisil said on 16 Dec 2025. Serum Institute's plants comply with WHO's good manufacturing practices and its facility complies with US FDA standards, CareEdge said on 31 Dec 2025. Most of Bharat Biotech's revenue depends on government purchases under the Universal Immunization Programme, ICRA said on 30 Nov 2026.</p><p><b>Schemes.</b> The Department of Biotechnology's BioE3 policy supports biomanufacturing in India, but FinLit's file holds no figure or date for it or for central incentives paid to these companies; see the method. One state incentive shows in the accounts: Serum Institute benefits from the Package Scheme of Incentives 2013 as an ultra-mega unit, and its other operating income, which includes such incentives, compensation and exchange gains, was ₹1,166 Cr in FY25, CareEdge said.</p><p><b>Taxes.</b> FinLit's file holds no official figure on the GST or customs duties that apply to these products; see the method. The Union Budget on 1 Feb 2027 is the next dated event for taxes and spending.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Bharat Biotech's treasury and real estate demerger takes effect</td><td>1 Apr 2025</td><td>Bharat Biotech (net worth ₹1,781.2 Cr after it)</td></tr><tr><td>Biocon announces full integration of Biocon Biologics</td><td>6 Dec 2025</td><td>Biocon Biologics and its minority holders</td></tr><tr><td>US FDA inspections at Biocon Biologics' Bengaluru and Malaysia plants resolved</td><td>as of 16 Dec 2025</td><td>Biocon Biologics</td></tr><tr><td>WHO pre-qualification of about 15 vaccines</td><td>as of 30 Jun 2026</td><td>Biological E</td></tr><tr><td>Universal Immunization Programme purchases</td><td>as of 30 Nov 2026</td><td>Bharat Biotech and other vaccine makers</td></tr><tr><td>CDSCO licences and inspections; BioE3 policy</td><td>standing</td><td>every maker in India</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>taxes and spending for all</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 284
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anthem Biosciences trades at <span class=\"lv\" data-lv=\"c:ANTHEM:pe_ttm:1\">95.0</span> times its last four quarters' earnings and Advanced Enzyme Technologies at <span class=\"lv\" data-lv=\"c:ADVENZYMES:pe_ttm:1\">19.9</span> times; the median one-year move across the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> with a return was <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+26.6</span>%.",
+   "body_html": "<p>With only <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> companies worth ₹100 Cr or more, every median here is a median of two. <a class=\"kd-lk2\" href=\"/stocks/ANTHEM\">Anthem Biosciences</a> trades at <span class=\"lv\" data-lv=\"c:ANTHEM:pe_ttm:1\">95.0</span> times its last four quarters' earnings and <a class=\"kd-lk2\" href=\"/stocks/ADVENZYMES\">Advanced Enzyme Technologies</a> at <span class=\"lv\" data-lv=\"c:ADVENZYMES:pe_ttm:1\">19.9</span> times, so the median P/E across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies with four quarters of results and a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">57.5</span>×. The gap between the two follows their figures: Anthem's profit rose 21.9% in the latest quarter and its ROE is 18.71%, against 11.5% and 10.26% at Advanced Enzyme. On book value, Anthem trades at <span class=\"lv\" data-lv=\"c:ANTHEM:pb:2\">18.05</span> times and Advanced Enzyme at <span class=\"lv\" data-lv=\"c:ADVENZYMES:pb:2\">1.97</span> times, and the median P/B is <span class=\"lv\" data-lv=\"a:median_pb:1\">10.0</span>×.</p><p><b>Against growth and returns.</b> Advanced Enzyme's sales grew 8.24% a year over five years and its profit 2.91% a year; FinLit holds no five-year growth for Anthem, which has one full year in its data. The team's notes of 10 Dec 2026 put Anthem's EV/EBITDA, which compares the value of the whole business, debt included, with its operating profit, at 58.0×. Anthem's dividend yield is <span class=\"lv\" data-lv=\"c:ANTHEM:dividend_yield:2\">0.19</span>% and Advanced Enzyme's <span class=\"lv\" data-lv=\"c:ADVENZYMES:dividend_yield:2\">0.44</span>%; the median is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.3</span>%. This report describes the multiples and their basis; it makes no judgement on them.</p><p><b>Index and breadth.</b> Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> companies with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, and the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+26.6</span>%. Anthem Biosciences <span class=\"lv\" data-lv=\"w:c:ANTHEM:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:ANTHEM:return_1y:2\">57.55</span>% and is <span class=\"lv\" data-lv=\"c:ANTHEM:pct_from_high:1\">6.6</span>% below its 52-week high; it moved <span class=\"lv\" data-lv=\"c:ANTHEM:ret_3m:1s\">+13.5</span>% over three months and <span class=\"lv\" data-lv=\"c:ANTHEM:ret_6m:1s\">+32.0</span>% over six. Advanced Enzyme Technologies <span class=\"lv\" data-lv=\"w:c:ADVENZYMES:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:ADVENZYMES:return_1y:2\">4.39</span>% and is <span class=\"lv\" data-lv=\"c:ADVENZYMES:pct_from_high:1\">27.2</span>% below its high, with <span class=\"lv\" data-lv=\"c:ADVENZYMES:ret_3m:1s\">+1.0</span>% over three months and <span class=\"lv\" data-lv=\"c:ADVENZYMES:ret_6m:1s\">−22.2</span>% over six. Among the small companies, Genomic Valley Biotech <span class=\"lv\" data-lv=\"w:c:539206:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:539206:return_1y:2\">103.57</span>% and Shree Ganesh Biotech <span class=\"lv\" data-lv=\"w:c:539470:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:539470:return_1y:2\">30.65</span>%; both are worth less than ₹100 Cr, so they are outside the medians.</p><p><b>Ownership and flows.</b> At 30 Sep 2026 Anthem Biosciences' promoters held 71.40% (−3.29 points on a year earlier), foreign institutions 3.79% (+2.12 points) and domestic institutions 12.10% (+4.88 points), by FinLit's shareholding data. Domestic institutions added most over the year. FinLit's file holds no shareholding pattern for the other companies here, and no figure on pledged shares.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/ANTHEM\">Anthem Biosciences</a></td><td class=\"kd-r\">95.0×</td><td class=\"kd-r\">18.05×</td><td class=\"kd-r\">0.19%</td><td class=\"kd-r\"><span class=\"kd-up\">+13.51%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+57.55%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−6.56%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ADVENZYMES\">Advanced Enzyme Technologies</a></td><td class=\"kd-r\">19.9×</td><td class=\"kd-r\">1.97×</td><td class=\"kd-r\">0.44%</td><td class=\"kd-r\"><span class=\"kd-up\">+0.96%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−4.39%</span></td><td class=\"kd-r\"><span class=\"kd-dn\">−27.25%</span></td></tr><tr><td><b>Median, 2 companies worth ₹100 Cr or more</b></td><td class=\"kd-r\"><b>57.5×</b></td><td class=\"kd-r\"><b>10.0×</b></td><td class=\"kd-r\"><b>0.3%</b></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><b>+26.6%</b></td><td class=\"kd-r\">–</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Who owns Anthem Biosciences, 30 Sep 2026</caption><thead><tr><th>Holder</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">Change on 30 Sep 2025</th></tr></thead><tbody><tr><td>Promoters</td><td class=\"kd-r\">71.40%</td><td class=\"kd-r\"><span class=\"kd-dn\">−3.29 pts</span></td></tr><tr><td>Foreign institutions</td><td class=\"kd-r\">3.79%</td><td class=\"kd-r\"><span class=\"kd-up\">+2.12 pts</span></td></tr><tr><td>Domestic institutions</td><td class=\"kd-r\">12.10%</td><td class=\"kd-r\"><span class=\"kd-up\">+4.88 pts</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 360
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anthem Biosciences' Apr–Sep 2026 revenue was 7.2% lower on delivery timing and it is <span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>% of the value: deliveries, trials, the rupee, valuation and small companies' thin results would show first.",
+   "body_html": "<p>Five risks would show first in the figures. Each names who is most exposed per the data on this page.</p><h3>Delivery timing and customer concentration</h3><p>A contract developer's quarter depends on when a few large customers ship. Anthem Biosciences' revenue fell to ₹418.2 Cr in Apr–Jun 2026 and rose to ₹594 Cr in Jul–Sep 2026 as deliveries moved; its Apr–Sep revenue was 7.2% lower than a year earlier. Anthem, <span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>% of the sub-industry's value, is the most exposed. The number that would show it: half-year revenue against the double-digit growth it aims for in FY27.</p><h3>Trial failures and approvals</h3><p>Revenue from a molecule or a new vaccine depends on trials succeeding and regulators approving. A customer's failed trial ends a development project; a delayed approval holds back supply. Anthem is exposed through its customers' pipelines. Among the unlisted, Bharat Biotech's margin fell to 20.4% in FY26 from 25.9% partly because of batch testing for its new malaria vaccine, and Biocon Biologics' research spending was 7% of revenue in FY25 with uncertain payoff, its rating agency said.</p><h3>The rupee and foreign demand</h3><p>Much of the revenue is earned abroad, so the rupee and foreign buyers matter. Exports were 82% of Serum Institute's FY25 revenue, and the US about 41% of Biocon Biologics'; Pharmexcil's exports grew only 3.1% in Jul–Sep 2026. A stronger rupee would cut the rupee value of those sales; FinLit's file holds no official exchange-rate series to show the recent move. Anthem Biosciences, which serves global drug makers, is the listed company most exposed; Serum Institute's own rating agency counts exchange gains in its other operating income.</p><h3>Valuation and concentration of value</h3><p>The sub-industry's value rests on one stock. Anthem Biosciences is <span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>% of it and trades at <span class=\"lv\" data-lv=\"c:ANTHEM:pe_ttm:1\">95.0</span> times its last four quarters' earnings and <span class=\"lv\" data-lv=\"c:ANTHEM:pb:2\">18.05</span> times book; its stock <span class=\"lv\" data-lv=\"w:c:ANTHEM:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:ANTHEM:return_1y:2\">57.55</span>% over the year. A change in how the market values that one company moves the whole sub-industry's figures. This is a description of exposure, not a judgement on the price.</p><h3>Small companies with thin results</h3><p>Four of the <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies are very small or have little data: Vivo Bio Tech lost ₹2.62 Cr over the last four quarters and carries debt of 0.85 times its equity; Shree Ganesh Biotech's operating margin is −8.44% and its sales shrank 22.0% a year over five years; Genomic Valley Biotech and Shree Ganesh have no results in FinLit's stored data; Ennature Bio Pharma has no market value in FinLit's data. Their figures can change sharply on small amounts.</p><p><b>Sustainability disclosures.</b> FinLit does not yet hold the companies' business responsibility and sustainability reports; see the method for this and for the ESG operating measures.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 447
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Oct–Dec results by 14 Feb 2027 will show whether Anthem's Apr–Sep revenue gap of 7.2% is closing; Pharmexcil's monthly exports and the Budget on 1 Feb 2027 follow.",
+   "body_html": "<p>The numbers and dates below will show where the sub-industry is heading. None is a forecast; each is a release FinLit will read when it comes.</p><p><b>Results.</b> The Oct–Dec 2026 results are due by 14 Feb 2027. For Anthem Biosciences they will show whether the catch-up in Oct–Mar it described is happening: its Apr–Sep revenue was 7.2% below a year earlier, and its Oct–Dec 2025 revenue was ₹423.1 Cr. For Advanced Enzyme Technologies, whether revenue keeps growing from ₹214.5 Cr.</p><p><b>Exports and prices.</b> Pharmexcil's monthly export figures (October 2026: $2.75 billion, +10.6%) show foreign demand. Inflation, 6.09% on the CPI and 12.29% on the WPI in October 2026, moves costs.</p><p><b>Policy.</b> The Union Budget on 1 Feb 2027 sets taxes and spending; regulators' approvals and plant inspections, in India and abroad, decide when new products can be sold. For the unlisted makers, the next rating rationales will bring audited FY26 figures for Biological E and Bharat Biotech, whose FY26 operating income of ₹4,976.0 Cr and ₹1,584.3 Cr are provisional, and the first full-year figures for Biocon Biologics as a wholly owned subsidiary of Biocon.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>revenue, margins and Anthem's delivery catch-up</td><td>By 14 Feb 2027</td></tr><tr><td>Pharmexcil monthly exports (October: $2.75 billion)</td><td>foreign demand for Indian drugs and biologics</td><td>Monthly</td></tr><tr><td>Union Budget</td><td>taxes, spending and biotech schemes</td><td>1 Feb 2027</td></tr><tr><td>CPI and WPI inflation (6.09% and 12.29% in October 2026)</td><td>costs and interest rates</td><td>Monthly</td></tr><tr><td>Regulators' approvals and inspections</td><td>when new products and plants can sell</td><td>As issued</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 184
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Anthem Biosciences, worth ₹58,359 Cr (prices of 21 Dec 2026), earned ₹211.5 Cr attributable to shareholders in Jul–Sep 2026; among unlisted players, Serum Institute reported ₹9,715 Cr of operating income in FY25.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies by market value on <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, in order (prices of 21 Dec 2026), then the largest unlisted players. Quarter figures are Jul–Sep 2026 against Jul–Sep 2025 unless stated; ratios are FinLit data as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. Every listed company has a snapshot, so there is no table of the next largest; the smallest on 21 Dec 2026, Genomic Valley Biotech (₹15 Cr), is snapshot 5, and Ennature Bio Pharma, with no market value in FinLit's data, snapshot 6. FinLit's file holds no listing dates, so new listings are not marked out. The unlisted players follow, each with its own source; they have no share price, so no market value, P/E or return is given for them. One of them, Biocon Biologics, is inside the listed Biocon's results, which sit in the Pharmaceuticals sub-industry.</p><h3>1. Anthem Biosciences</h3><p>A contract research, development and manufacturing company for global drug makers, taking molecules from research to commercial supply, which also sells specialty ingredients such as probiotics and enzymes. Worth ₹<span class=\"lv\" data-lv=\"c:ANTHEM:market_cap:0g\">58,359</span> Cr, <span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>% of the sub-industry. In Jul–Sep 2026 revenue was ₹594 Cr (+8.0%), operating profit ₹271.5 Cr at a 45.7% margin, and net profit attributable to shareholders ₹211.5 Cr (+21.9%), after customers moved Apr–Jun deliveries into the quarter. FY26 revenue was ₹2,124 Cr and net profit ₹592 Cr. Its P/E is <span class=\"lv\" data-lv=\"c:ANTHEM:pe_ttm:1\">95.0</span>×, its ROE 18.71% and its debt 0.01 times equity; the stock <span class=\"lv\" data-lv=\"w:c:ANTHEM:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:ANTHEM:return_1y:2\">57.55</span>% over the year. <a class=\"kd-lk2\" href=\"/stocks/ANTHEM\">Open the Anthem Biosciences company report</a>.</p><h3>2. Advanced Enzyme Technologies</h3><p>A maker of enzymes and probiotics, the team's notes say. Worth ₹<span class=\"lv\" data-lv=\"c:ADVENZYMES:market_cap:0g\">3,395</span> Cr, <span class=\"lv\" data-lv=\"c:ADVENZYMES:share_of_value_pct:1\">5.5</span>% of the sub-industry. In Jul–Sep 2026 revenue rose 16.2% to ₹214.5 Cr, operating profit was ₹72.1 Cr at a 33.6% margin, and net profit attributable to shareholders rose 11.5% to ₹48.3 Cr. Over five years its revenue grew from ₹529 Cr in FY22 to ₹746 Cr in FY26 and its profit from ₹120 Cr to ₹169 Cr. It trades at <span class=\"lv\" data-lv=\"c:ADVENZYMES:pe_ttm:1\">19.9</span> times earnings, with an ROE of 10.26% and almost no debt; the stock <span class=\"lv\" data-lv=\"w:c:ADVENZYMES:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:ADVENZYMES:return_1y:2\">4.39</span>% over the year and is <span class=\"lv\" data-lv=\"c:ADVENZYMES:pct_from_high:1\">27.2</span>% below its high. <a class=\"kd-lk2\" href=\"/stocks/ADVENZYMES\">Open the Advanced Enzyme Technologies company report</a>.</p><h3>3. Vivo Bio Tech</h3><p>FinLit's file and the filings read for this report do not describe its business, so this snapshot gives what its figures show. Worth ₹<span class=\"lv\" data-lv=\"c:VIVOBIOT:market_cap:0\">31</span> Cr. Revenue rose 31.1% to ₹17.2 Cr in Jul–Sep 2026 and net profit attributable to shareholders was ₹1.1 Cr; its operating margin was 35.4%. It lost ₹5.2 Cr in Jan–Mar 2026 and ₹2.62 Cr over the last four quarters, so it has no P/E. Its yearly revenue has stayed between ₹45 Cr and ₹53 Cr since FY22. It trades at <span class=\"lv\" data-lv=\"c:VIVOBIOT:pb:2\">0.33</span> times book, its debt is 0.85 times equity and its ROCE 6.36%; it is <span class=\"lv\" data-lv=\"c:VIVOBIOT:pct_from_high:1\">59.1</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/VIVOBIOT\">Open the Vivo Bio Tech company report</a>.</p><h3>4. Shree Ganesh Biotech (India)</h3><p>FinLit's file does not describe its business and holds no quarterly results for it, so this snapshot gives its ratios. Worth ₹<span class=\"lv\" data-lv=\"c:539470:market_cap:0\">17</span> Cr. Its operating margin is −8.44%, its ROE −0.76% and its ROCE 0.81%; its sales shrank 22.0% a year over five years. Its debt is 0.17 times its equity and it trades at <span class=\"lv\" data-lv=\"c:539470:pb:2\">0.27</span> times book. The stock <span class=\"lv\" data-lv=\"w:c:539470:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:539470:return_1y:2\">30.65</span>% over the year and is <span class=\"lv\" data-lv=\"c:539470:pct_from_high:1\">44.0</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/539470\">Open the Shree Ganesh Biotech company report</a>.</p><h3>5. Genomic Valley Biotech</h3><p>FinLit's file does not describe its business and holds no quarterly results for it. Worth ₹<span class=\"lv\" data-lv=\"c:539206:market_cap:0\">15</span> Cr. Its operating margin is 5.5%, its ROE −0.07% and its ROCE 0.18%, with no debt; its sales grew 5.15% a year over five years. It trades at <span class=\"lv\" data-lv=\"c:539206:pb:2\">3.82</span> times book. The stock <span class=\"lv\" data-lv=\"w:c:539206:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:539206:return_1y:2\">103.57</span>% over the year and is <span class=\"lv\" data-lv=\"c:539206:pct_from_high:1\">20.2</span>% below its 52-week high. <a class=\"kd-lk2\" href=\"/stocks/539206\">Open the Genomic Valley Biotech company report</a>.</p><h3>6. Ennature Bio Pharma</h3><p>FinLit's file does not describe its business, and it has no market value or ratios in FinLit's data of 21 Dec 2026. Its stored results show revenue of ₹78.5 Cr and a profit of ₹4.9 Cr in Jul–Sep 2026, against ₹54.1 Cr and a loss of ₹1.3 Cr in Jul–Sep 2025, and ₹90.4 Cr and ₹4.7 Cr in Apr–Jun 2026; its FY26 revenue was ₹246 Cr and its profit ₹1 Cr. With only three quarters stored, it is outside the quarter's sums. <a class=\"kd-lk2\" href=\"/stocks/ENNATURE\">Open the Ennature Bio Pharma company report</a>.</p><h3>7. Serum Institute of India (unlisted)</h3><p>The flagship of the Poonawalla group, wholly owned by the family through its holding company, and the world's largest vaccine maker by doses produced and sold, its rating agency says, with vaccines for polio, measles, diphtheria, tetanus, pertussis and others supplied to more than 160 countries. Its standalone total operating income was ₹9,715 Cr in FY25 against ₹9,549 Cr, its PBILDT ₹4,526 Cr, and its profit after tax ₹4,631 Cr; exports were 82% of revenue. Revenue reached ₹25,645 Cr in FY22 on Covishield. Net worth was ₹44,918 Cr at 31 Mar 2025, and it had ₹5,670 Cr of operating income in H1 FY2026. <a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf\">Read the CareEdge rating rationale of 31 Dec 2025</a>.</p><h3>8. Biocon Biologics (unlisted)</h3><p>Biocon's biosimilars company, which develops, makes and sells near-copies of biological medicines in India, the US, Europe and emerging markets; Biocon held about 71% of it at 31 Mar 2025 and announced on 6 Dec 2025 that it would make it wholly owned. Its consolidated operating income was ₹9,017 Cr in FY25 against ₹8,824 Cr, and its reported profit after tax ₹890 Cr against ₹218 Cr. In H1 FY2026 it earned ₹5,179 Cr, 21% more than a year earlier, at a 24.0% operating margin. Total debt was ₹14,373 Cr at 30 Sep 2025, and the US was about 41% of revenue. <a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BioconBiologicsLimited_December%2016_%202025_RR_385013.html\">Read the Crisil rating rationale of 16 Dec 2025</a>.</p><h3>9. Biological E (unlisted)</h3><p>A Hyderabad company, held by its promoters, that began as Biological Products in 1953 and makes vaccines, sold mostly to institutional buyers abroad, and pharmaceutical formulations. It is among the top five vaccine makers in the world, with 7% of global volumes in CY2024, and is pre-qualified to supply about 15 vaccines to WHO. Its consolidated operating income nearly doubled to ₹4,977.2 Cr in FY25 from ₹2,606.0 Cr, with a profit after tax of ₹753.3 Cr, and was ₹4,976.0 Cr in FY26 on provisional figures at a 38.4% margin. It had an order book of about ₹4,400 Cr in June 2026. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/144017\">Read the ICRA rating rationale of 30 Jun 2026</a>.</p><h3>10. Bharat Biotech (unlisted)</h3><p>A vaccine maker incorporated in 1996 and promoted by Dr. Krishna Ella, with three vaccine plants making rotavirus, typhoid conjugate, oral polio, Japanese encephalitis and rabies vaccines; it developed COVAXIN with ICMR and has begun supplying new malaria and cholera vaccines. Most of its revenue comes from government purchases. Its consolidated operating income rose to ₹1,584.3 Cr in FY26 from ₹1,466.5 Cr on provisional figures, but its profit after tax fell to ₹148.3 Cr from ₹291.4 Cr and its margin to 20.4% from 25.9%. A demerger cut its net worth to ₹1,781.2 Cr. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/147326\">Read the ICRA rating rationale of 30 Nov 2026</a>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1200
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "7 short answers, each with a figure from this report: Anthem Biosciences' profit rose 21.9% in Jul–Sep 2026 and India's pharmaceutical exports were $18.89 billion in Apr–Oct 2026.",
+   "body_html": "<details><summary>How did Anthem Biosciences do in Jul–Sep 2026, and why was its half year weaker?</summary><p>Revenue rose 8.0% to ₹594 Cr and net profit attributable to shareholders 21.9% to ₹211.5 Cr, with an operating margin of 45.7% against 39.6%. Customers had moved Apr–Jun deliveries into later quarters, so Apr–Sep revenue was still 7.2% below a year earlier, the company said on 3 Nov 2026.</p></details><details><summary>Which large biotechnology companies are not listed, and how big are they?</summary><p>Serum Institute of India (total operating income ₹9,715 Cr in FY25), Biocon Biologics (₹9,017 Cr, a subsidiary of the listed Biocon), Biological E (₹4,977.2 Cr) and Bharat Biotech (₹1,584.3 Cr in FY26). Their figures come from their published rating rationales; they have no share price.</p></details><details><summary>Are Biocon and Concord Biotech in this sub-industry?</summary><p>No. FinLit lists both under Pharmaceuticals, following NSE's classification. The Biotechnology sub-industry holds 6 listed companies in FinLit's data of 21 Dec 2026, and Anthem Biosciences is <span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>% of their value.</p></details><details><summary>How are the listed biotechnology stocks valued?</summary><p>Anthem Biosciences trades at <span class=\"lv\" data-lv=\"c:ANTHEM:pe_ttm:1\">95.0</span> times its last four quarters' earnings and Advanced Enzyme Technologies at <span class=\"lv\" data-lv=\"c:ADVENZYMES:pe_ttm:1\">19.9</span> times; the median across the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with a profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">57.5</span>×. Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">2</span> with a one-year return, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell.</p></details><details><summary>Do these companies carry much debt, and who owns them?</summary><p>Very little: Anthem's and Advanced Enzyme's debt is 0.01 times their equity, and Serum Institute's gearing was 0.02 times in FY25. Anthem's promoters held 71.40% at 30 Sep 2026, foreign institutions 3.79% and domestic institutions 12.10%; FinLit holds no figure on pledged shares.</p></details><details><summary>How much do Indian biotech and pharma companies export?</summary><p>India's pharmaceutical exports were $18.89 billion in Apr–Oct 2026, 5.7% more than a year earlier, and $2.75 billion in October 2026 alone (Pharmexcil). Serum Institute earned 82% of its FY25 revenue abroad.</p></details><details><summary>When are the next results, and what are the main risks?</summary><p>The Oct–Dec 2026 results are due by 14 Feb 2027. The main risks are delivery timing at contract developers, failed trials or delayed approvals, the rupee and foreign demand, and the concentration of value in Anthem Biosciences (<span class=\"lv\" data-lv=\"c:ANTHEM:share_of_value_pct:1\">94.4</span>%).</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 360
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "11 terms, from CRDMO and biosimilar to vaccine pre-qualification and OPBDIT, explained in plain English.",
+   "body_html": "<dl><dt>Biotechnology</dt><dd>Using living systems, such as cells, microbes, fermentation and enzymes, to make medicines, ingredients and other products.</dd><dt>CRDMO</dt><dd>Contract research, development and manufacturing: making a drug company's molecules for it, from early research to commercial supply.</dd><dt>Biosimilar</dt><dd>A near-copy of a biological medicine whose patent has expired, approved by regulators as working the same way.</dd><dt>Vaccine pre-qualification (WHO-PQ)</dt><dd>The World Health Organization's approval that lets a vaccine be bought by UN agencies such as UNICEF.</dd><dt>Specialty ingredients</dt><dd>Probiotics, enzymes and similar products sold to food, nutrition and drug makers.</dd><dt>Operating margin</dt><dd>Operating profit (EBITDA: revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Other income</dt><dd>Income outside the main business, such as interest on cash, dividends and gains; not part of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>Consolidated profit after tax and after the share belonging to minority holders of subsidiaries; the profit earnings per share is quoted on.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>OPBDIT</dt><dd>Operating profit before depreciation, interest and tax, as rating agencies calculate it; close to EBITDA.</dd><dt>ANDA</dt><dd>Abbreviated new drug application: a filing with the US FDA to sell a generic drug in the US.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 208
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Sources",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> with results to Jul–Sep 2026; exports from Pharmexcil; unlisted makers from CareEdge, Crisil and ICRA rating rationales.",
+   "body_html": "<ul><li>Company figures are FinLit data for the 6 listed companies in FinLit's data of 21 Dec 2026 that FinLit's classification table (NSE Indices, July 2023) places in the Biotechnology sub-industry of the Pharmaceuticals &amp; Biotechnology industry: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, quarterly results to Jul–Sep 2026 and yearly results to FY26. Medians and rose/fell counts cover the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">2</span> companies worth ₹100 Cr or more, each median over those with the figure.</li><li><b>Revenue</b> is revenue from operations (sales); other income, such as interest on cash and dividends, is not in it; <b>total income</b> is the two together. <b>Operating profit</b> is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA), and the operating margin is its share of revenue. No company here is a bank. Anthem Biosciences' own release counts EBITDA including other income (₹330 Cr, 50.6%); this report does not.</li><li><b>Net profit</b> is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share is quoted on. A company's own release may round it differently: Anthem's results of 3 Nov 2026 gave ₹211 Cr against FinLit's ₹211.5 Cr.</li><li><b>P/E</b> is the market value divided by the last four quarters' profit attributable to shareholders, for every company and for the median (across the 2 companies worth ₹100 Cr or more with four quarters of results in FinLit's data and a profit). A dash means FinLit holds no figure or the company lost money over the four quarters. The screener's stored P/E of Advanced Enzyme Technologies differs from this basis by 3.7%, and this report never quotes it.</li><li>Quarter sums cover the three companies with five quarters of results in FinLit's data (Anthem Biosciences, Advanced Enzyme Technologies, Vivo Bio Tech). Shree Ganesh Biotech and Genomic Valley Biotech have no stored results and Ennature Bio Pharma only three quarters, and Ennature has no market value in FinLit's data of 21 Dec 2026. No company here is inside another's results on FinLit's overlap list, so nothing is left out of the sums, and no company is listed twice.</li><li>The sub-industry has no official split below it (NSE uses one basic industry for all its companies).</li><li>Anthem Biosciences' statements, its EBITDA including other income, its FY27 aim, its shareholding changes and EV/EBITDA, its competitors, Pharmexcil's export figures and the CPI and WPI figures are from the team's Quick view and Full report of 11 Dec 2026, built on FinLit's data, the companies' filings and the official bodies named.</li><li><b>Unlisted players</b>: figures from their published credit rating rationales (CareEdge, Crisil and ICRA, SEBI-registered rating agencies), each with its period, quote and page in FinLit's checked file. They are reported figures, never estimates; they have no share price, so no market value, P/E or return is given, and they are left out of every listed-only sum, share and median. Biocon Biologics is inside the listed Biocon's results (Pharmaceuticals sub-industry). Revenue lines differ by source (total operating income, operating income) and are named where used; Bharat Biotech's and Biological E's FY26 figures are provisional.</li><li>A quarter label names its last month: Sep 2026 is Jul–Sep 2026. Growth is against the same quarter a year earlier (YoY) or the quarter before (QoQ).</li><li>For the industry as a whole, see the <a class=\"kd-lk2\" href=\"/learn/sectors/healthcare/pharmaceuticals-biotechnology\">Pharmaceuticals &amp; Biotechnology industry report</a>; for Biocon, Concord Biotech and the drug makers, the <a class=\"kd-lk2\" href=\"/learn/sectors/healthcare/pharmaceuticals-biotechnology/pharmaceuticals\">Pharmaceuticals sub-industry report</a>.</li><li>FinLit describes; it makes no forecast and no recommendation.</li></ul><h3>Sources</h3><ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.careratings.com/upload/CompanyFiles/PR/202512131226_Serum_Institute_of_India_Private_Limited.pdf\">CareEdge rating rationale on Serum Institute of India</a>, 31 Dec 2025</li><li><a class=\"kd-lk2\" href=\"https://www.crisilratings.com/mnt/winshare/Ratings/RatingList/RatingDocs/BioconBiologicsLimited_December%2016_%202025_RR_385013.html\">Crisil rating rationale on Biocon Biologics</a>, 16 Dec 2025</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/144017\">ICRA rating rationale on Biological E</a>, 30 Jun 2026</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdf/147326\">ICRA rating rationale on Bharat Biotech International</a>, 30 Nov 2026</li><li>Anthem Biosciences' results for Jul–Sep 2026 (3 Nov 2026) and FinLit's quarterly results data, from filings on <a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a> (results to Jul–Sep 2026)</li><li><a class=\"kd-lk2\" href=\"https://pharmexcil.com\">Pharmexcil</a>: pharmaceutical exports, October 2026, through the team's notes of 11 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://cdsco.gov.in\">CDSCO</a> and the <a class=\"kd-lk2\" href=\"https://dbtindia.gov.in\">Department of Biotechnology</a>: drug regulation and the BioE3 policy, as named in the team's notes of 11 Dec 2026</li><li>MoSPI (CPI, IIP) and the Office of the Economic Adviser (WPI), October 2026, through the team's notes of 11 Dec 2026</li><li>FinLit company data: market values and ratios as of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; shareholding at 30 Sep 2026; KPI registry read on 21 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Organised against unorganised</b>: No official body publishes the organised or listed share of India's biotechnology market in FinLit's file; the unlisted vaccine and biosimilar makers' own figures are given under Scale and peers instead.</li><li><b>Capacity and its use</b>: FinLit's file holds no installed capacity or utilisation figure for these companies, and the rating rationales read describe plants without capacity numbers; it waits for capacity figures from filings.</li><li><b>Energy, labour and logistics</b>: FinLit's file holds no split of power, staff or freight costs for the listed biotechnology companies; it waits for cost lines from their annual reports.</li><li><b>Unit economics</b>: Revenue or profit per dose, batch, project or employee is not in FinLit's file or the rationales read for this report; it waits for operating figures from filings.</li><li><b>Insider and SAST trades</b>: The exchanges' insider-trading and substantial-acquisition disclosures are not in FinLit's data yet; they come with plan A10.</li><li><b>Government schemes</b>: FinLit's file names the BioE3 policy for biomanufacturing but holds no official figure or date for it or for central incentives paid to these companies; it waits for the Department of Biotechnology's and the Budget's scheme figures.</li><li><b>Taxes and duties</b>: FinLit's file holds no official figure on the GST and customs duties that apply to biotechnology products; it waits for GST Council, CBIC and Budget data.</li><li><b>Sustainability and ESG disclosures</b>: The companies' business responsibility and sustainability reports (SEBI BRSR) are not in FinLit's data yet; emissions, energy and safety figures wait for that data.</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures; emissions intensity, green power, water, waste and safety figures come when BRSR filings are added to FinLit's data.</li><li><b>Industry KPI table per company</b>: The Industry KPI registry is not built out yet: it asked for US revenue, India revenue, R&D and ANDA figures for every listed company for five quarters and found none filed in the documents FinLit keeps, so no per-company table can be shown.</li><li><b>Named mid-size companies</b>: The sub-industry has only <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies, all with full snapshots; there are no companies beyond the top 15 to name.</li></ul>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1081
+  }
+ ]
+}

@@ -74,12 +74,38 @@ def test_the_hard_bound_on_how_stale_the_job_code_gets():
     assert P.bound_min == 295
 
 
-def test_moves_are_spaced_a_gap_right_after_a_move_waits_but_not_past_the_batch():
+def test_moves_are_spaced_a_gap_right_after_a_move_waits_and_the_spacing_holds_past_the_batch():
+    """21 Dec 2026 (for #881): the spacing used to end with the batch ("any gap" after 120 minutes), so the jobs container moved four times in
+    4.5 hours that night. It now holds until the hard bound."""
     just_moved = T0 - 20 * 60
     d = dg.decide([], None, "abc", T0, P, pending_since=T0, supervisor_started=just_moved)
-    assert not d.go and d.hold["mode"] == "batching" and "next move goes in a gap from" in d.reason
+    assert not d.go and d.hold["mode"] == "batching" and "moves at most once every 1 h" in d.reason and d.hold["waitingFor"] == []
     assert dg.decide([], None, "abc", T0 + 41 * 60, P, pending_since=T0, supervisor_started=just_moved).go          # an hour after the last move
-    assert dg.decide([], None, "abc", T0 + 121 * 60, P, pending_since=T0, supervisor_started=T0 + 100 * 60).go      # the batch is over: any gap
+    late = dg.decide([], None, "abc", T0 + 121 * 60, P, pending_since=T0, supervisor_started=T0 + 100 * 60)          # the batch is over, 21 min up
+    assert not late.go and late.hold["mode"] == "batching"
+    assert dg.decide([], None, "abc", T0 + 161 * 60, P, pending_since=T0, supervisor_started=T0 + 100 * 60).go      # an hour after that move
+
+
+def test_by_default_the_jobs_container_moves_at_most_once_every_four_hours_until_the_hard_bound():
+    """Measured 20 to 21 Dec 2026: 99 merges changed the job code on 20 Dec, and with a 60-minute spacing the jobs container moved at 23:00, 00:54,
+    02:20 and 03:25 UTC, each move stopping what ran (ai-h2h-check at 03:25). Four hours allows at most six moves a day."""
+    pol = dg.Policy.from_env({})
+    assert pol.spacing_min == 240 and pol.bound_min > pol.spacing_min
+    moved = T0 - 65 * 60                                           # 65 minutes ago, as tonight between 02:20 and 03:25
+    d = dg.decide([], None, "abc", T0, pol, pending_since=T0 - 130 * 60, supervisor_started=moved)
+    assert not d.go and "moves at most once every 4 h" in d.reason and d.hold["mode"] == "batching"     # nothing held: long jobs start as usual
+    assert not dg.draining(d.hold)
+    assert dg.decide([], None, "abc", T0 + 176 * 60, pol, pending_since=T0 - 130 * 60, supervisor_started=moved).go   # four hours after the move
+    # the hard bound still caps how stale the job code gets: past it the move goes even inside the spacing
+    assert dg.decide([], None, "abc", T0, pol, pending_since=T0 - (pol.bound_min + 1) * 60, supervisor_started=moved).go
+
+
+def test_an_urgent_move_skips_the_spacing_but_still_waits_for_the_running_long_jobs():
+    pol = dg.Policy.from_env({})
+    moved = T0 - 30 * 60
+    assert dg.decide([], None, "abc", T0, pol, pending_since=T0, supervisor_started=moved, urgent=True).go
+    d = dg.decide(["ingest"], None, "abc", T0, pol, pending_since=T0, supervisor_started=moved, urgent=True)
+    assert not d.go and d.hold["waitingFor"] == ["ingest"]
 
 
 def test_the_pending_since_from_deploy_sh_wins_over_an_expired_flag():
@@ -106,7 +132,7 @@ def test_the_knobs_have_floors_and_survive_bad_values():
     assert dg.hold_max_min({"DEPLOY_HOLD_MAX_MIN": "5"}) == 30
     assert dg.hold_max_min({"DEPLOY_HOLD_MAX_MIN": "200"}) == 200
     assert dg.hold_max_min({"DEPLOY_HOLD_MAX_MIN": "soon"}) == 150
-    assert dg.batch_min({}) == 120 and dg.spacing_min({}) == 60 and dg.batch_min({"JOBS_MOVE_BATCH_MIN": "x"}) == 120
+    assert dg.batch_min({}) == 120 and dg.spacing_min({}) == 240 and dg.batch_min({"JOBS_MOVE_BATCH_MIN": "x"}) == 120
 
 
 def test_hold_reason_wording():
@@ -118,8 +144,8 @@ def test_hold_reason_wording():
 
 # ---- check(): the heartbeat in, the flag out ---------------------------------------------------------------------------------------
 
-def beat(running, at=T0, started=T0 - 5 * 3600):
-    return {BEAT_KEY: json.dumps({"at": at, "running": running, "startedAt": started})}
+def beat(running, at=T0, started=T0 - 5 * 3600, alone=None):
+    return {BEAT_KEY: json.dumps({"at": at, "running": running, "startedAt": started, **({"alone": alone} if alone is not None else {})})}
 
 
 @pytest.mark.asyncio
@@ -259,3 +285,71 @@ async def test_the_sector_job_in_its_morning_hours_is_never_held_by_a_draining_m
     assert sup.runner.started == ["sectors"]
     st = await sup.state.load_all()
     assert st["score"].state_reason.startswith("waiting for")
+
+
+@pytest.mark.asyncio
+async def test_a_job_that_runs_alone_counts_as_long_for_the_gate_whatever_its_class():
+    """21 Dec 2026 (for #881): ai-h2h-check (light, 650 MB, running alone) was stopped by the move at 03:25: light jobs never held a move."""
+    r = FakeRedis(beat(["ai-h2h-check"], alone=["ai-h2h-check"]))
+    d = await dg.check(FakeStore(r), "abc", env={}, now=T0 + 5)
+    assert not d.go and json.loads(r.data[dg.HOLD_KEY])["waitingFor"] == ["ai-h2h-check"]
+    r = FakeRedis(beat(["results_light"], alone=[]))                         # a light job that shares the container: never holds a move
+    assert (await dg.check(FakeStore(r), "abc", env={}, now=T0 + 5)).go
+
+
+@pytest.mark.asyncio
+async def test_a_job_only_queued_to_run_alone_never_holds_the_move():
+    """22 Dec 2026 (for #899): the live move drained from 17:01 to the hard bound at 21:56 UTC "waiting for data-shadow" with nothing running. The jobs
+    container (before #2271) named the job queued for the run-alone turn in `alone`; the drain kept it from starting, so the move waited for nothing.
+    The gate counts a name in `alone` only while it is running."""
+    r = FakeRedis(beat([], alone=["data-shadow"]))                              # queued for the turn, not running: the move goes in the gap
+    d = await dg.check(FakeStore(r), "abc", env={}, now=T0 + 5)
+    assert d.go and json.loads(r.data[dg.HOLD_KEY])["mode"] == "deploying"
+    r = FakeRedis(beat(["results_light"], alone=["ai-h2h-check"]))               # another job runs, the queued one is not counted
+    assert (await dg.check(FakeStore(r), "abc", env={}, now=T0 + 5)).go
+    r = FakeRedis(beat(["ai-h2h-check", "results_light"], alone=["ai-h2h-check"]))   # running alone: it holds the move, as before
+    d = await dg.check(FakeStore(r), "abc", env={}, now=T0 + 5)
+    assert not d.go and json.loads(r.data[dg.HOLD_KEY])["waitingFor"] == ["ai-h2h-check"]
+    # draining (pending past the batch): the queued name still holds nothing, the running one is waited for
+    since = T0 - 130 * 60
+    r = FakeRedis(beat([], alone=["data-shadow"]))
+    assert (await dg.check(FakeStore(r), "abc", env={}, now=T0, pending_since=since)).go
+    r = FakeRedis(beat(["data-shadow"], alone=["data-shadow"]))
+    d = await dg.check(FakeStore(r), "abc", env={}, now=T0, pending_since=since)
+    assert not d.go and json.loads(r.data[dg.HOLD_KEY])["mode"] == "draining" and json.loads(r.data[dg.HOLD_KEY])["waitingFor"] == ["data-shadow"]
+
+
+@pytest.mark.asyncio
+async def test_the_supervisor_names_the_jobs_that_run_alone_in_its_heartbeat():
+    from test_jobs_supervisor import settle
+    big = light("ai-h2h-check", 72, weight_mb=650)
+    sup, clock = make([big], free=900)
+    assert sup.alone_names() == []                                                     # no idle reading yet: nothing named
+    await settle(sup, clock, 60)
+    assert "ai-h2h-check" in sup.running
+    sup._idle_free = [(NOON.timestamp() - 600 + 60 * i, 300) for i in range(5)]       # the most seen free with no job running: 300 MB
+    assert sup.alone_names() == ["ai-h2h-check"]                                       # heavier than 300 MB: it runs alone
+    sup.runner.of("ai-h2h-check").touch()
+    await settle(sup, clock, 60)                                                       # a tick writes the heartbeat (while it still runs)
+    assert sup.signals.beats and sup.signals.beats[-1].get("alone") == ["ai-h2h-check"]
+
+
+
+@pytest.mark.asyncio
+async def test_a_heartbeat_from_the_current_supervisor_holds_the_move_as_before():
+    """22 Dec 2026 (for #899): the gate's running-only rule changes nothing for a supervisor with #2271 (it names only the jobs running alone): its
+    own heartbeat, read by check(), still holds the move for the job running alone, in batching and in draining, for as long as it runs."""
+    from test_jobs_supervisor import settle
+    big = light("ai-h2h-check", 72, weight_mb=650)
+    sup, clock = make([big], free=900)
+    await settle(sup, clock, 60)
+    sup._idle_free = [(NOON.timestamp() - 600 + 60 * i, 300) for i in range(5)]
+    sup.runner.of("ai-h2h-check").touch()
+    await settle(sup, clock, 60)
+    hb = dict(sup.signals.beats[-1])
+    assert hb.get("alone") == ["ai-h2h-check"] and "ai-h2h-check" in hb.get("running", [])
+    now = float(hb["at"]) + 5
+    for since in (None, now - 130 * 60, now - 290 * 60):                       # batching, draining, five minutes before the hard bound
+        r = FakeRedis({BEAT_KEY: json.dumps(hb)})
+        d = await dg.check(FakeStore(r), "abc", env={}, now=now, pending_since=since)
+        assert not d.go and json.loads(r.data[dg.HOLD_KEY])["waitingFor"] == ["ai-h2h-check"], since

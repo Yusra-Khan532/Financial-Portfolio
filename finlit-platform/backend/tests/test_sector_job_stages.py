@@ -108,11 +108,12 @@ def test_stage_timing_guard_the_peer_share_lookup_costs_one_lookup_per_market_va
         return real(s)
     monkeypatch.setattr(A, "norm_symbol", counting)
     monkeypatch.setattr(PR, "norm_symbol", counting)
-    t = time.perf_counter()
+    t = time.thread_time()              # (was time.perf_counter(): another clock than the end's, so `took` was negative and never failed)
     for _stock in range(2):                                                                     # score() and peer_label() each do it once
         for s in caps:
             A.canonical(s, db)
-    took = time.perf_counter() - t
+    # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+    took = time.thread_time() - t
     assert calls[0] <= 2 * len(caps), calls[0]
     assert took < 0.5, f"{took:.2f} s for {2 * len(caps)} lookups"
 

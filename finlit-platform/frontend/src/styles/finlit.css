@@ -102,7 +102,8 @@ body { margin: 0; color: var(--text); background: var(--page-glow), var(--bg); b
 button { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: var(--ui-r-mark); }
-[hidden] { display: none !important; }
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }   /* until-found (task #671): shut, but the browser's find-in-page can reach it; :where keeps the rule's weight */
+.room-kept { visibility: hidden; }   /* task #918: a stand-in of the usual size while the real thing loads, so nothing under it jumps */
 .label { font-size: var(--fs-12); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
 .eyebrow { font-size: var(--fs-12); font-weight: 600; text-transform: uppercase; letter-spacing: .18em; color: var(--gold); }
 .mono { font-family: var(--mono); }
@@ -134,11 +135,11 @@ a { color: inherit; }
 /* ---------- Top bar (solid: no blur, for smooth scrolling) ---------- */
 /* Task #553: the header's bar (.top, .top .wrap) is the one header's now: components/header/SiteHeader, styles/flh.css. */
 .logo { display: inline-flex; align-items: center; text-decoration: none; flex: none; line-height: 0; }
-/* The FinLit Ventures logo with no background (owner, 28 Nov 2026): the light site shows Fin, the person, the first steps and VENTURES in black; the dark site
-   shows them in white; the gold L, stairs, i, t and rules and the teal bars and arrow stay the same. The footer is dark in both themes, so it always takes the
-   white version. Made by scripts/make-logo-versions.py; proportions 1758 x 1065. */
-.lg-mark { display: block; height: 52px; aspect-ratio: 1758 / 1065; background: url("/brand/finlit-ventures-logo-light.webp") center / contain no-repeat; }
-:root[data-theme="dark"] .lg-mark, footer .lg-mark { background-image: url("/brand/finlit-ventures-logo-dark.webp"); }
+/* The FinLit Ventures logo as a picture box (the account pages: forgot and reset password, confirm e-mail). Task #900: the lockup made from the team's
+   logo PNGs (public/brand/finlit-lockup-<theme>.svg, components/brandLogo.ts), 1268 x 372; it replaces the 28 Nov 2026 logo with the walking figure that
+   these pages still showed. The footer is dark in both themes, so it always takes the dark-theme version. */
+.lg-mark { display: block; height: 52px; aspect-ratio: 1268 / 372; background: url("/brand/finlit-lockup-light.svg?v=901") center / contain no-repeat; }
+:root[data-theme="dark"] .lg-mark, footer .lg-mark { background-image: url("/brand/finlit-lockup-dark.svg?v=901"); }
 .fcta .lg-mark { height: 64px; }
 .search { flex: 1; max-width: 280px; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--r-ctl); background: var(--s1); color: var(--faint); cursor: pointer; min-width: 0; transition: border-color .15s; }
 .search:hover { border-color: var(--gold); }

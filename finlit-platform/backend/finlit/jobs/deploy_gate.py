@@ -32,6 +32,16 @@ $FINLIT_HOME/state/jobs_pending_since, so a Redis flag that expires while a webs
     about 5 hours with the defaults. Past it the move goes (a job that ran past its own limit plus 15 minutes is hung anyway), so the jobs' code is
     never more than that behind main.
 
+MOVES AT MOST EVERY FEW HOURS, AND RUN-ALONE JOBS COUNT (21 Dec 2026, for #881). The night of 20 to 21 Dec the jobs container moved at 23:00, 00:54,
+02:20 and 03:25 UTC (99 merges changed the job code on 20 Dec, so a move was pending almost all the time, and JOBS_MOVE_SPACING_MIN was 60 minutes).
+Each move stopped what was running and started the supervisor's memory again: ai-h2h-check (a light job that runs alone, 650 MB) was stopped at
+03:25 with every other job waiting behind it. Now:
+  * JOBS_MOVE_SPACING_MIN is 240 by default, and it holds until the hard bound: a move goes at most once every four hours (a pending move waits,
+    holding nothing, while the supervisor has run less than that), unless it is URGENT (a commit in the move marked [jobs-urgent], or the owner's
+    `deploy.sh jobs force`, which skips the gate as before). The hard bound (batch plus drain) still caps how stale the job code gets.
+  * A job that runs alone counts as a long job here (the supervisor names it in its heartbeat, `alone`): a move waits for it as for a bulk job,
+    within the same bound. Only while it runs (22 Dec 2026, for #899): a name in `alone` that is not in `running` is ignored. The website keeps deploying as before; only the jobs container waits.
+
 NO-PROMISE JOBS YIELD (12 Dec 2026). A job with no time promise (sla "none") never makes a move wait: at the drain point a resumable one running
 then stops and continues after the move (yields_to_move; the supervisor stops it only when every long job still running is such a job, so it keeps
 working while the move waits for another job anyway). The drain then lasts only as long as the jobs with a promise that are running need.
@@ -71,7 +81,7 @@ def batch_min(env: Optional[Mapping[str, str]] = None) -> float:
 
 
 def spacing_min(env: Optional[Mapping[str, str]] = None) -> float:
-    return _num(env, "JOBS_MOVE_SPACING_MIN", 60, 0)
+    return _num(env, "JOBS_MOVE_SPACING_MIN", 240, 0)
 
 
 def drain_max_min(env: Optional[Mapping[str, str]] = None, jobs: Optional[Iterable[Any]] = None) -> float:
@@ -84,7 +94,7 @@ def drain_max_min(env: Optional[Mapping[str, str]] = None, jobs: Optional[Iterab
 @dataclass
 class Policy:
     batch_min: float = 120.0
-    spacing_min: float = 60.0
+    spacing_min: float = 240.0
     drain_max_min: float = 175.0
 
     @property
@@ -109,9 +119,10 @@ def _hm(ts: float) -> str:
 
 
 def decide(long_running: Iterable[str], held: Optional[Dict[str, Any]], sha: str, now: float, policy: Any = None, supervisor_alive: bool = True,
-           pending_since: Optional[float] = None, supervisor_started: Optional[float] = None) -> Decision:
+           pending_since: Optional[float] = None, supervisor_started: Optional[float] = None, urgent: bool = False) -> Decision:
     """Pure: whether the jobs container may move to `sha` now. `pending_since` is when this move was first pending (deploy.sh's state file; else the
-    flag's own `since`), `supervisor_started` when the running supervisor started (the last move or restart)."""
+    flag's own `since`), `supervisor_started` when the running supervisor started (the last move or restart). `urgent`: a commit in the move is
+    marked [jobs-urgent], so the spacing does not apply (the running long jobs are still waited for)."""
     if not isinstance(policy, Policy):        # an older caller passing the hold cap in minutes
         policy = Policy(drain_max_min=float(policy)) if policy else Policy()
     names = [n for n in long_running if n]
@@ -121,9 +132,15 @@ def decide(long_running: Iterable[str], held: Optional[Dict[str, Any]], sha: str
     since = pending_since or (float(held["since"]) if held and held.get("since") and not held.get("deploying") else now)
     waited = max(0.0, (now - since) / 60.0)
     drain_at = since + policy.batch_min * 60
+    up = (now - supervisor_started) / 60.0 if supervisor_started else None
+    if not urgent and up is not None and up < policy.spacing_min and waited < policy.bound_min:
+        # 21 Dec 2026 (for #881): at most one move every spacing_min, whatever runs; nothing is held meanwhile, and every merge joins this move
+        nxt = supervisor_started + policy.spacing_min * 60
+        hold = {"sha": sha, "since": since, "mode": "batching", "waitingFor": names, "maxMinutes": policy.bound_min, "drainAt": max(drain_at, nxt)}
+        return Decision(False, f"batching: the last move or restart was {up:.0f} min ago and the jobs container moves at most once every "
+                               f"{policy.spacing_min / 60:.0f} h; this move goes from {_hm(nxt)} (pending {waited:.0f} min; no job is held)", hold)
     if not names:
-        up = (now - supervisor_started) / 60.0 if supervisor_started else None
-        if waited >= policy.batch_min or up is None or up >= policy.spacing_min:
+        if waited >= policy.batch_min or up is None or up >= policy.spacing_min or urgent:
             return Decision(True, f"no long job is running (pending {waited:.0f} min)", going)
         nxt = max(supervisor_started + policy.spacing_min * 60, now) if supervisor_started else now
         hold = {"sha": sha, "since": since, "mode": "batching", "waitingFor": [], "maxMinutes": policy.bound_min, "drainAt": drain_at}
@@ -147,7 +164,8 @@ async def read_hold(redis: Any) -> Optional[Dict[str, Any]]:
         return None
 
 
-async def check(store: Any, sha: str, env: Optional[Mapping[str, str]] = None, now: Optional[float] = None, pending_since: Optional[float] = None) -> Decision:
+async def check(store: Any, sha: str, env: Optional[Mapping[str, str]] = None, now: Optional[float] = None, pending_since: Optional[float] = None,
+                urgent: bool = False) -> Decision:
     """What auto-deploy asks before a deploy. Reads which jobs run from the supervisor's own heartbeat, writes or removes the flag."""
     from .alerts import HEARTBEAT_STALE_S
     from .registry import build_jobs
@@ -163,9 +181,15 @@ async def check(store: Any, sha: str, env: Optional[Mapping[str, str]] = None, n
     jobs = build_jobs(env)
     cls = {j.name: j.cls for j in jobs}
     long_running = [n for n in (beat.get("running") or []) if cls.get(n) in LONG_CLASSES]
+    # 21 Dec 2026 (for #881): a job that runs alone counts as long, whatever its class. 22 Dec 2026 (for #899): only while it is RUNNING. A jobs
+    # container without #2271 also names the job only queued for the run-alone turn, and once the move drains that job cannot start (it is long),
+    # so the move waited for it until the hard bound (17:01 to 21:56 UTC, "waiting for data-shadow", nothing running). This side runs in the app
+    # container, which takes every website deploy, so the check holds whatever job code the jobs container still runs.
+    running = set(beat.get("running") or [])
+    long_running += [n for n in (beat.get("alone") or []) if n and n in running and n not in long_running]
     started = beat.get("startedAt")
     d = decide(long_running, await read_hold(redis), sha, now, Policy.from_env(env, jobs), alive, pending_since,
-               float(started) if isinstance(started, (int, float)) else None)
+               float(started) if isinstance(started, (int, float)) else None, urgent)
     try:
         if d.hold:
             await redis.set(HOLD_KEY, json.dumps(d.hold), ex=hold_ttl_s(d.hold))

@@ -1,14 +1,15 @@
 /* The FinLit mark and its loading animation (components/LogoLoader.tsx). One file for the first-load splash in index.html (before any script has run)
    and the React component. Movement only for people who have not asked for less; otherwise the finished mark, still.
    Task #553: the mark of the team's developer pack of 6 Dec 2026 (01-logo/finlit-mark-{light,dark}.svg), in its light and dark colours, replaces the
-   28 Nov 2026 logo with the walking figure. --ll-f1 left face, --ll-f3 right face, --ll-f2 bottom face, --ll-gold the arrow. */
-.ll { --ll-d: 2.4s; --ll-f1: #4FAE7F; --ll-f2: #2B8A5E; --ll-f3: #1F6B49; --ll-gold: #C9A24E; display: block; width: 120px; height: auto; overflow: visible; }
-html[data-theme="dark"] .ll { --ll-f1: #8EDDB2; --ll-f2: #4FAE7F; --ll-f3: #2B8A5E; --ll-gold: #D4B26A; }   /* finlit-mark-dark.svg */
+   28 Nov 2026 logo with the walking figure. --ll-f1 left face, --ll-f3 right face, --ll-f2 bottom face, --ll-gold the arrow.
+   Task #900 (21 Dec 2026): the colours of the team's new logo PNGs (components/markPaths.ts MARK_COLOURS): the same three greens in both themes. */
+.ll { --ll-d: 2.4s; --ll-f1: #8EDDB4; --ll-f2: #52AF80; --ll-f3: #2E8B5E; --ll-gold: #C9A24E; display: block; width: 120px; height: auto; overflow: visible; }
+html[data-theme="dark"] .ll { --ll-f1: #8EDDB4; --ll-f2: #52AF80; --ll-f3: #2E8B5E; --ll-gold: #D4B26A; }   /* finlit-mark-dark.svg */
 .ll-sm { width: 34px; } .ll-md { width: 80px; } .ll-lg { width: 120px; } .ll-xl { width: 150px; }
 .ll-f1 { fill: var(--ll-f1); } .ll-f2 { fill: var(--ll-f2); } .ll-f3 { fill: var(--ll-f3); } .ll-gold { fill: var(--ll-gold); }
 .ll-stack { display: flex; flex-direction: column; align-items: center; }
 .ll-full { display: grid; place-items: center; min-height: 46vh; padding: 24px; }
-.ll-route { min-height: 100vh; }   /* S6 (task #666): a company report's loading screen holds a screen's height (components/LogoLoader.tsx PageLoading) */
+.ll-route { min-height: 100vh; }   /* S6 (task #666): a long page's loading screen holds a screen's height (components/LogoLoader.tsx PageLoading); its own skeleton too, until its data is in */
 .ll-splash { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; background: var(--bg); }
 /* the opening animation: it covers the page until it has played to its end (lib/splash.tsx), then fades away; a session that has seen it goes straight in */
 /* task #542 (item 57): the logo fades first (.2 s) and only then the cover (.25 s, after the logo has gone), so the logo never sits over the headline while

@@ -16,6 +16,7 @@ from finlit import seo
 from finlit.web import mount_frontend
 from test_auth import anon, app, make_admin, signed_in  # noqa: F401  (fixtures and helpers)
 from test_integration import ingested, store  # noqa: F401  (fixtures)
+from test_seo import every_sitemap  # noqa: E402
 
 pytestmark = pytest.mark.integration
 BASE = "https://finlitventures.com"
@@ -93,11 +94,12 @@ def test_hostile_bodies_render_fast():
     for bad in ("#" + " " * 30000 + "x", "* " + " " * 30000, "1. " + " " * 30000, "[" * 30000, "[\\" * 15000, "\t" * 30000 + "x\n",
                 "-" * 30000 + " x", "**" * 15000, "[a](" + "(" * 30000,
                 "\t\xa0" * 15000, "*\t!" + "\t\xa0" * 15000, "#" * 30000 + " x", "1" * 30000 + ". x"):
-        t = time.perf_counter()
+        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does (CI, 21 Dec 2026)
+        t = time.thread_time()
         N.render_markdown(bad)
         N.plain_text(bad)
         N._clean(N.PostIn(**post(body=bad)))
-        assert time.perf_counter() - t < 1.0, bad[:12]
+        assert time.thread_time() - t < 1.0, bad[:12]
 
 
 # ------------------------------------------------------------------ the rules that keep a post off the page
@@ -235,7 +237,7 @@ async def test_crawlers_get_a_published_post_and_a_404_for_a_draft(app, anon):  
             assert (await c.get("/news/journal/no-such-post")).status_code == 404
             j = await c.get("/news/journal")
             assert j.status_code == 200 and "<h1>FinLit News Journal</h1>" in j.text
-            await app.state.store.redis.delete(seo.SITEMAP_KEY)
-            sm = (await c.get("/sitemap.xml")).text
+            await app.state.store.redis.delete(seo.SITEMAP_KEY, seo.SITEMAP_LAST_KEY)
+            sm = (await every_sitemap(c))
             assert f"/news/journal/{pub['slug']}</loc>" in sm and "a-draft-nobody" not in sm
     await _wipe(app)

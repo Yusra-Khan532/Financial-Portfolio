@@ -45,7 +45,8 @@ from ..ai import ledger   # task #780 (plan F0): every outside call measured
 
 log = logging.getLogger("finlit.ask.kpis")
 
-PROMPT_VERSION = "kpi-2"   # kpi-2 (task #887): CET1, RoA and RoE added to the bank measures
+PROMPT_VERSION = "kpi-2"   # kpi-2 (task #887): CET1, RoA and RoE added to the bank measures. The ten industries added later need no new
+#                           version: their documents were never read, so they wait anyway, and a bump would re-read every document already read
 MODEL_DEFAULT = "claude-haiku-5-5"   # DOC_KPI_MODEL changes it
 DOC_CHARS = 90_000                   # the pages handed to the reader (about 24,000 tokens): the KPI pages of a presentation fit well within it
 MAX_TOKENS = 6000
@@ -60,7 +61,24 @@ IST = timezone(timedelta(hours=5, minutes=30))
 # NSE's industry (company_classification.industry) -> the measure set; the five industries of the deep-report pilot (task #754)
 INDUSTRY = {"Banks": "banks", "Cement & Cement Products": "cement", "IT - Software": "it", "Pharmaceuticals & Biotechnology": "pharma",
             "Automobiles": "autos"}
+# task #887 (the Industry KPI registry, the other ten industries): their NSE industries -> their measure sets; FMCG and capital goods are NSE
+# sectors of several industries, so each of their industries maps to the one set
+INDUSTRY.update({"Power": "power", "Telecom - Services": "telecom", "Ferrous Metals": "steel", "Non - Ferrous Metals": "nonferrous",
+                 "Chemicals & Petrochemicals": "chemicals", "Realty": "realty", "Retailing": "retail",
+                 **{i: "fmcg" for i in ("Diversified FMCG", "Personal Products", "Food Products", "Household Products", "Beverages",
+                                        "Cigarettes & Tobacco Products", "Agricultural Food & other Products")},
+                 **{i: "capgoods" for i in ("Aerospace & Defense", "Electrical Equipment", "Industrial Manufacturing", "Industrial Products",
+                                            "Agricultural, Commercial & Construction Vehicles")}})
+# NSE basic industries read on their own (an airline is one basic industry of Transport Services, a hotel one of Leisure Services): a company's
+# set is its basic industry's when it has one here, else its industry's
+BASIC = {"Airline": "airlines", "Hotels & Resorts": "hotels"}
 INDUSTRY_NAME = {v: k for k, v in INDUSTRY.items()}
+INDUSTRY_NAME.update({"fmcg": "Fast Moving Consumer Goods", "capgoods": "Capital Goods", "airlines": "Airline", "hotels": "Hotels & Resorts"})
+
+
+def key_of(industry: Optional[str], basic_industry: Optional[str] = None) -> Optional[str]:
+    """A company's measure set from its NSE industry and basic industry (task #887). Pure."""
+    return BASIC.get(basic_industry or "") or INDUSTRY.get(industry or "")
 
 
 @dataclass(frozen=True)
@@ -122,6 +140,65 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("asp", "Average selling price", "rs", "average selling price or realisation per vehicle"),
         Measure("ev_share", "Electric vehicles, share of volume", "%", "electric vehicles as a % of volumes sold"),
     ),
+    # task #887 (the Industry KPI registry): the other ten industries' measures, read the same way (each value with its quote on its page)
+    "power": (
+        Measure("capacity_mw", "Installed capacity", "mw", "installed generation capacity (MW or GW), total"),
+        Measure("plf", "Plant load factor", "%", "plant load factor (PLF) of the thermal fleet, or of the company's plants as printed"),
+        Measure("generation_mu", "Electricity generated", "mu", "electricity generated in the period, in million units (MU) or billion units (BU)"),
+        Measure("renewable_share", "Renewable share of capacity", "%", "renewable (solar, wind, hydro) capacity as a % of total capacity"),
+    ),
+    "telecom": (
+        Measure("subscribers", "Subscribers", "count", "total subscribers or customers at the end of the period"),
+        Measure("arpu", "ARPU", "rs", "average revenue per user (ARPU) per month, in rupees"),
+        Measure("churn", "Monthly churn", "%", "monthly churn (customers leaving), as a %"),
+        Measure("towers", "Towers", "count", "towers (sites) at the end of the period, for a tower company"),
+    ),
+    "steel": (
+        Measure("steel_sales", "Steel sales volume", "mt", "steel sold in the period (million tonnes)"),
+        Measure("steel_production", "Crude steel production", "mt", "crude steel produced in the period (million tonnes)"),
+        Measure("steel_ebitda_t", "EBITDA per tonne", "rs_t", "EBITDA per tonne of steel sold"),
+        Measure("steel_capacity", "Steel capacity", "mtpa", "installed crude steel capacity"),
+    ),
+    "nonferrous": (
+        Measure("metal_production", "Metal production", "kt", "metal produced in the period (aluminium, copper, zinc, silver: thousand tonnes)"),
+        Measure("metal_sales", "Metal sales volume", "kt", "metal sold in the period (thousand tonnes)"),
+        Measure("nf_ebitda_t", "EBITDA per tonne", "rs_t", "EBITDA per tonne of metal sold"),
+    ),
+    "fmcg": (
+        Measure("volume_growth", "Underlying volume growth", "%", "underlying volume growth over the same quarter a year ago"),
+        Measure("gross_margin", "Gross margin", "%", "gross margin (revenue less material cost, as a % of revenue)"),
+        Measure("ad_spend_pct", "Advertising and promotion, % of revenue", "%", "advertising and promotion (A&P) spend as a % of revenue"),
+    ),
+    "chemicals": (
+        Measure("capacity_utilisation", "Capacity utilisation", "%", "capacity utilisation of the plants"),
+        Measure("export_share", "Export share of revenue", "%", "exports as a % of revenue"),
+    ),
+    "realty": (
+        Measure("presales", "Pre-sales (bookings)", "cr", "value of sales bookings (pre-sales) in the period"),
+        Measure("collections", "Collections", "cr", "customer collections in the period"),
+        Measure("area_sold", "Area sold", "msf", "area sold (booked) in the period, million square feet"),
+    ),
+    "capgoods": (
+        Measure("order_book", "Order book", "cr", "order book (orders in hand) at the end of the period"),
+        Measure("order_inflow", "Order inflow", "cr", "new orders received in the period"),
+        Measure("book_to_bill", "Book-to-bill", "x", "order book as a multiple of the last twelve months' revenue, as printed"),
+    ),
+    "airlines": (
+        Measure("passengers", "Passengers flown", "count", "passengers carried in the period"),
+        Measure("load_factor", "Load factor", "%", "passenger load factor (seats filled as a % of seats flown)"),
+        Measure("fleet", "Fleet", "count", "aircraft in the fleet at the end of the period"),
+    ),
+    "hotels": (
+        Measure("occupancy", "Occupancy", "%", "room occupancy as a %"),
+        Measure("arr", "Average room rate", "rs", "average room rate (ARR) in rupees"),
+        Measure("revpar", "RevPAR", "rs", "revenue per available room (RevPAR) in rupees"),
+        Measure("rooms", "Rooms", "count", "rooms operated (owned, leased and managed) at the end of the period"),
+    ),
+    "retail": (
+        Measure("stores", "Stores", "count", "stores at the end of the period"),
+        Measure("retail_area", "Retail area", "msf", "retail area, million square feet"),
+        Measure("ssg", "Same-store sales growth", "%", "same-store (like-for-like) sales growth over a year ago"),
+    ),
     "all": (
         Measure("cfo", "Cash flow from operations", "cr", "net cash generated from operating activities"),
         Measure("capex", "Capital expenditure", "cr", "capital expenditure (purchase of property, plant and equipment), as a positive amount"),
@@ -163,7 +240,14 @@ UNITS: Dict[str, Dict[str, float]] = {
     "units": {"units": 1, "unit": 1, "nos": 1, "vehicles": 1, "numbers": 1, "": 1, "lakh units": 1e5, "lakh": 1e5, "'000 units": 1e3, "000 units": 1e3,
               "thousand units": 1e3, "k": 1e3, "mn units": 1e6, "million units": 1e6},
     "count": {"": 1, "count": 1, "nos": 1, "employees": 1, "people": 1, "number": 1, "andas": 1, "anda": 1, "applications": 1, "filings": 1,
-              "lakh": 1e5, "k": 1e3, "'000": 1e3, "thousand": 1e3},
+              "lakh": 1e5, "k": 1e3, "'000": 1e3, "thousand": 1e3, "mn": 1e6, "million": 1e6, "crore": 1e7, "subscribers": 1, "customers": 1,
+              "passengers": 1, "aircraft": 1, "rooms": 1, "keys": 1, "stores": 1, "towers": 1, "sites": 1},
+    # task #887: the other ten industries' units
+    "mw": {"mw": 1, "megawatt": 1, "megawatts": 1, "gw": 1000, "gigawatt": 1000, "gigawatts": 1000},
+    "mu": {"mu": 1, "million units": 1, "mn units": 1, "bu": 1000, "billion units": 1000, "bn units": 1000},
+    "kt": {"kt": 1, "kmt": 1, "'000 tonnes": 1, "000 tonnes": 1, "thousand tonnes": 1, "lakh tonnes": 100, "mn tonnes": 1000, "million tonnes": 1000},
+    "msf": {"msf": 1, "mn sq ft": 1, "mn sq. ft": 1, "million sq ft": 1, "million square feet": 1, "lakh sq ft": 0.1, "lakh square feet": 0.1},
+    "x": {"x": 1, "times": 1, "": 1},
 }
 
 
@@ -497,21 +581,31 @@ async def read_one(client: Any, model: str, doc: Dict[str, Any]) -> Tuple[str, L
              "cache_read": getattr(u, "cache_read_input_tokens", 0) or 0, "cache_write": getattr(u, "cache_creation_input_tokens", 0) or 0}
     micro = int(round(cost(model, usage) * 1e6))
     text = "".join(getattr(b, "text", "") for b in msg.content if getattr(b, "type", "") == "text")
+    from ..ai import pairs     # task #782 (plan F1): the input and reply kept as a training pair, with the checks' verdict
+
+    def lesson(verdict: str, grade: Dict[str, Any]) -> None:
+        pairs.keep("doc-kpis", model, prompt, text, verdict, {k: v for k, v in grade.items() if isinstance(v, (int, float, str, bool))},
+                   {"link": doc.get("link"), "symbol": doc.get("symbol"), "industry": doc.get("industry"), "kind": doc.get("kind"),
+                    "filed": str(doc.get("filed") or ""), "pages": len(pages)})
     got = parse(text)
     if got is None:
         stop = getattr(msg, "stop_reason", None)
+        lesson("failed", {"reason": "not the JSON asked for"})
         return "failed", [], {"reason": "the model declined" if stop == "refusal" else "the reply was not the JSON asked for", "stop": stop}, micro
     rows, report = check(got, pages, doc["industry"], doc.get("filed"))
     if not got:
+        lesson("unchecked", {**report, "reason": "the document prints none of the measures"})     # no check can confirm a "none"
         return "none", [], {**report, "reason": "the document prints none of the measures"}, micro
     if not rows:
+        lesson("failed", {**report, "reason": "no value survived the checks"})
         return "none", [], {**report, "reason": "no value survived the checks"}, micro
+    lesson("passed", report)
     return "ok", rows, report, micro
 
 
 # ---------------------------------------------------------------------------------------------------- the job
 PENDING = ("FROM document_pages d JOIN company_classification c ON c.symbol = d.symbol LEFT JOIN doc_kpi_reads r ON r.link = d.link "
-           "WHERE c.industry = ANY($3::text[]) AND d.kind = ANY($4::text[]) AND jsonb_array_length(d.pages) > 0 "
+           "WHERE (c.industry = ANY($3::text[]) OR c.basic_industry = ANY($5::text[])) AND d.kind = ANY($4::text[]) AND jsonb_array_length(d.pages) > 0 "
            "AND (r.link IS NULL OR (r.status = 'failed' AND r.tries < $1 AND r.made_at < now() - interval '1 day') "
            "OR (r.status IN ('ok', 'none') AND r.prompt IS DISTINCT FROM $2))")
 
@@ -540,7 +634,8 @@ async def has_work(store: Any, key: str, env: Optional[Dict[str, str]] = None) -
         n, c = await spent_today(conn)
         if n >= s["per_day"] or c >= s["usd_per_day"] * 1e6:
             return False
-        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", MAX_TRIES, PROMPT_VERSION, list(INDUSTRY), list(KINDS)))   # nosec B608 - a constant fragment, every value bound
+        return bool(await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", MAX_TRIES, PROMPT_VERSION, list(INDUSTRY), list(KINDS),   # nosec B608 - a constant fragment, every value bound
+                                        list(BASIC)))
 
 
 async def refresh_statements(store: Any, max_seconds: float = 600.0) -> Dict[str, Any]:
@@ -565,7 +660,7 @@ async def refresh_statements(store: Any, max_seconds: float = 600.0) -> Dict[str
         batch = []
 
     async with store.pool.acquire() as conn:
-        ind = {r["symbol"]: r["industry"] for r in await conn.fetch("SELECT symbol, industry FROM company_classification")}
+        ind = {r["symbol"]: key_of(r["industry"], r["basic_industry"]) for r in await conn.fetch("SELECT symbol, industry, basic_industry FROM company_classification")}
     done: List[str] = []
     for sym in syms:
         if time.monotonic() - started > max_seconds:
@@ -580,7 +675,7 @@ async def refresh_statements(store: Any, max_seconds: float = 600.0) -> Dict[str
         got = statement_rows(fin)
         done.append(sym)
         companies += 1
-        industry = INDUSTRY.get(ind.get(sym) or "", "")
+        industry = ind.get(sym) or ""
         for r in got:
             batch.append((sym, industry or None, r["measure"], r["period"], r["periodEnd"], r["value"], r["unit"], r["valueStd"], r["unitStd"]))
             rows += 1
@@ -611,8 +706,9 @@ async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 60, 
         import anthropic
         client = anthropic.AsyncAnthropic(api_key=key, max_retries=2, timeout=180.0)
     async with store.pool.acquire() as conn:
-        docs = await conn.fetch(f"SELECT d.link, d.symbol, d.kind, d.title, d.filed, d.pages, c.industry AS nse_industry {PENDING} "   # nosec B608 - a constant fragment, every value bound
-                                "ORDER BY d.filed DESC NULLS LAST, d.symbol LIMIT $5", MAX_TRIES, PROMPT_VERSION, list(INDUSTRY), list(KINDS), limit)
+        docs = await conn.fetch(f"SELECT d.link, d.symbol, d.kind, d.title, d.filed, d.pages, c.industry AS nse_industry, c.basic_industry AS nse_basic "   # nosec B608 - a constant fragment, every value bound
+                                f"{PENDING} ORDER BY d.filed DESC NULLS LAST, d.symbol LIMIT $6", MAX_TRIES, PROMPT_VERSION, list(INDUSTRY), list(KINDS),
+                                list(BASIC), limit)
     for r in docs:
         if time.monotonic() - started > max_minutes * 60:
             res["stopped"] = "time"
@@ -622,7 +718,7 @@ async def run(store: Any, key: str, max_minutes: float = 25.0, limit: int = 60, 
         if n >= s["per_day"] or c >= s["usd_per_day"] * 1e6:
             res["stopped"] = f"today's cap ({n} documents, ${c / 1e6:.2f})"
             break
-        doc = {**dict(r), "industry": INDUSTRY[r["nse_industry"]]}
+        doc = {**dict(r), "industry": key_of(r["nse_industry"], r["nse_basic"])}
         try:
             status, rows, checks, micro = await read_one(client, s["model"], doc)
         except Exception as exc:
@@ -753,7 +849,7 @@ async def coverage(conn: Any) -> Dict[str, Any]:
         "count(DISTINCT d.link) FILTER (WHERE d.kind = ANY($2::text[])) AS documents, "
         "count(DISTINCT r.link) AS read, count(DISTINCT r.link) FILTER (WHERE r.status = 'ok') AS with_values "
         "FROM company_classification c LEFT JOIN document_pages d ON d.symbol = c.symbol LEFT JOIN doc_kpi_reads r ON r.link = d.link "
-        "WHERE c.industry = ANY($1::text[]) GROUP BY c.industry", list(INDUSTRY), list(KINDS))
+        "WHERE c.industry = ANY($1::text[]) OR c.basic_industry = ANY($3::text[]) GROUP BY c.industry", list(INDUSTRY), list(KINDS), list(BASIC))
     vals = {r["industry"]: r for r in await conn.fetch(
         "SELECT industry, count(*) AS n, count(DISTINCT symbol) AS companies, max(period_end) AS newest FROM company_kpis "
         "WHERE source = 'filing' GROUP BY industry")}
@@ -761,7 +857,7 @@ async def coverage(conn: Any) -> Dict[str, Any]:
     spend = await conn.fetchrow("SELECT coalesce(sum(cost_micro), 0) AS c, count(*) AS n FROM doc_kpi_reads")
     out = []
     for r in rows:
-        k = INDUSTRY[r["industry"]]
+        k = INDUSTRY.get(r["industry"]) or "basic"
         v = vals.get(k)
         out.append({"industry": r["industry"], "key": k, "companies": r["companies"], "documents": r["documents"], "read": r["read"],
                     "withValues": r["with_values"], "values": int(v["n"]) if v else 0, "companiesWithValues": int(v["companies"]) if v else 0,
@@ -773,7 +869,7 @@ async def coverage(conn: Any) -> Dict[str, Any]:
 
 # ---------------------------------------------------------------------------------------------------- for FinLit AI (compact)
 UNIT_WORDS = {"cr": "Rs crore", "%": "%", "mt": "million tonnes", "mtpa": "MTPA", "rs_t": "Rs per tonne", "usd_mn": "US$ million", "count": "",
-              "units": "units", "rs": "Rs"}
+              "units": "units", "rs": "Rs", "mw": "MW", "mu": "million units", "kt": "thousand tonnes", "msf": "million sq ft", "x": "x"}
 
 
 def said(v: Dict[str, Any]) -> str:

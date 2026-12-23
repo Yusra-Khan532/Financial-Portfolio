@@ -61,6 +61,8 @@ class Encoder:
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = int(os.environ.get("EMBED_THREADS", "1"))
         opts.inter_op_num_threads = 1
+        from ..ortopts import apply as _ort_apply
+        _ort_apply(opts)                    # the memory arena off (finlit/ortopts.py, 22 Dec 2026)
         self._s = ort.InferenceSession(str(folder / "model.onnx"), opts, providers=["CPUExecutionProvider"])
         self._inputs = {i.name for i in self._s.get_inputs()}
         self._t = Tokenizer.from_file(str(folder / "tokenizer.json"))
@@ -190,7 +192,9 @@ async def search(conn: Any, src: str, qv: np.ndarray, model: str, refs: Optional
         rows = await conn.fetch("SELECT ref, emb FROM own_vectors WHERE src = $1 AND model = $2", src, model)
     if not rows:
         return []
-    sims = unpack([bytes(r["emb"]) for r in rows]) @ np.asarray(qv, dtype=np.float32)
+    # 21 Dec 2026: a chunk at a time (passages.cosine), never the whole float32 matrix: up to 60,000 passages of up to 6 windows each
+    from .passages import cosine
+    sims = cosine([bytes(r["emb"]) for r in rows], qv, dims=DIMS)
     return best_per_ref([r["ref"] for r in rows], sims, top)
 
 
