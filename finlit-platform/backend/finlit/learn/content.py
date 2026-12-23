@@ -33,15 +33,15 @@ AD = "A-I-capital-goods--aerospace-defense"
 
 # The economy directory's groups: the v44 preview's ECON list (frontend/index.html), the question each doc answers. All 41 economy docs, each once, plus the repo's concept docs (B42 onwards).
 ECON_GROUPS = [
-    ("RBI and rates", ["B03", "B04", "B42", "B43"]), ("Inflation", ["B05", "B06", "B48"]),
+    ("RBI and rates", ["B03", "B04", "B42", "B43"]), ("Inflation", ["B05", "B06", "B48", "B63"]),
     ("Growth and activity", ["B07", "B08", "B09", "B10", "B11", "B35"]),
-    ("Spending and demand", ["B19", "B21", "B22", "B20", "B23"]),
+    ("Spending and demand", ["B19", "B21", "B22", "B20", "B23", "B64"]),
     ("Money flows", ["B24", "B25", "B41", "B31", "B32"]),
-    ("Trade and the rupee", ["B12", "B33", "B13", "B14", "B51"]),
+    ("Trade and the rupee", ["B12", "B33", "B13", "B14", "B51", "B65", "B66"]),
     ("Government", ["B18", "B17", "B36", "B37", "B38"]), ("Banks and jobs", ["B15", "B16", "B49"]),
     ("World", ["B28", "B53", "B54", "B55", "B56", "B57", "B26", "B40", "B39", "B27", "B50"]),
-    ("Whole market", ["B01", "B02", "B29", "B30", "B34"]),
-    ("Rules for investors", ["B44", "B45", "B46", "B47", "B52"]),
+    ("Whole market", ["B01", "B02", "B29", "B30", "B34", "B59", "B61"]),
+    ("Rules for investors", ["B44", "B45", "B46", "B47", "B52", "B58", "B60", "B62"]),
 ]
 GROUP_OF = {d: g for g, ids in ECON_GROUPS for d in ids}
 

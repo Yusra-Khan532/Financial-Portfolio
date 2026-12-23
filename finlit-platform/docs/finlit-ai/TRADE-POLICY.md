@@ -44,6 +44,7 @@ The A8 coverage check (`backend/finlit/ask/coverage.py`, task #823) listed "Trad
 - **Public API, the same for every visitor and cached for 10 minutes:**
   - `GET /api/trade-policy`: the notices newest first (filters `family`, `industry` = a Learn doc id, `since` = yyyy-mm-dd; `limit` up to 200), each with its official link and date; each family's state; `refused`: the families that could not be read and why; `notReadYet`: USTR and the EU Official Journal.
   - `GET /api/trade-policy/industry/{doc_id}`: the notices whose title names one Learn industry's goods.
+- **On the Learn docs (23 Dec 2026):** "Trade-policy notices" (`frontend/src/learn/TradeNotices.tsx`, under the doc beside "Official monthly figures") on every industry or sub-industry doc a notice names: the newest 8 from `/api/trade-policy/industry/{doc_id}`, each with its number, date, title as published and the publisher's own link, a corrigendum saying what it corrects, and a family FinLit does not read named plainly (CBIC). Nothing is drawn for a doc no notice names. Tests: `frontend/src/learn/tradeNotices884.test.tsx`.
 - **FinLit AI:** `get_trade_policy` (`backend/finlit/ask/tradepolicy.py`) reads `/api/trade-policy` and returns each notice's number, date, title as published and link, with the rule "describe only: what was notified and when; never what it means for a stock" in its description and its result, and the refused families named.
 - **Tests:** `backend/tests/test_tradepolicy_884.py` on the saved pages (`backend/tests/fixtures/tradepolicy/`), with no network.
 - **Measured:** the saved lists parsed and stored (403 notices) in 0.33 s at 123 MB peak for the whole worker process; 376 KB for those 403 rows with indexes. A live run is not measured yet.
@@ -53,4 +54,4 @@ The A8 coverage check (`backend/finlit/ask/coverage.py`, task #823) listed "Trad
 - The trade notices page's layout: checked by the first live run (its state says so).
 - CBIC: needs its certificate chain fixed on CBIC's side (or a data feed the team can ask for).
 - USTR, then the EU Official Journal.
-- The Learn hub "Trade policy and tariffs" (template T11) reading these notices into its documents.
+- The Learn hub "Trade policy and tariffs" (template T11) reading these notices into its own text (the industry docs show them since 23 Dec 2026).

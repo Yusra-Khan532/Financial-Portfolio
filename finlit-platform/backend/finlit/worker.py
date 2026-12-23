@@ -22,7 +22,7 @@ import logging
 import os
 import time
 from datetime import date, timedelta
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Collection, Dict, Iterable, List, Optional, Tuple
 
 from . import jsonx
 from . import scorelive, seofacts, snapshot, wake
@@ -30,6 +30,7 @@ from .calendars import why as fail_reason
 from .config import Settings, get_settings
 from .finedge import ESSENTIAL_KEYS, PREWARM, FinEdgeClient, FinEdgeError, _has_rows, bundle_requests
 from .normalize import market
+from .normalize.common import bad_dates
 from .store import REFUSED_HOLD_S, Store, code_version, refused_key
 
 log = logging.getLogger("finlit.worker")
@@ -140,6 +141,13 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
                 await up.aclose()
         except Exception:
             log.exception("secondary source skipped for %s", symbol)
+    # task #923: the quarters FinLit read from the company's own results filings (finlit/resultsread): a quarter the provider copy lacks is filled,
+    # a quarter it holds changes only in the fields logged as the filing's own figures (never raises)
+    from .resultsread import store as filing_rows
+    await filing_rows.supplement(store, symbol, bundle)
+    # and the years of the balance sheet and cash flow it read (a year the provider lacks or shows blank as a copy; borrowings on one basis)
+    from .resultsread import statements as filing_years
+    await filing_years.supplement(store, symbol, bundle)
     if company:
         bundle["symbol_row"] = {"symbol": company["symbol"], "name": company["name"], "nse_code": company["nse_code"],
                                 "bse_code": company["bse_code"], "consolidated_ind": company["has_consolidated"]}
@@ -255,6 +263,20 @@ async def _exchange_candles(store: Store, bundle: dict, symbol: str) -> None:
 async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement: str = "consolidated", slim: bool = False, low: bool = False) -> dict:
     """Load one company. `slim` keeps only its score and screener figures (about 5 KB) and not its report or prices (about 100 KB): how the bulk
     scoring covers every listed company inside a small database. The report is built in full when somebody opens the company."""
+    with bad_dates() as seen:   # 23 Dec 2026 (for #899): the provider's dates read as missing are named in the run (errors.badDates)
+        result = await _ingest_one(client, store, symbol, statement, slim, low, seen)
+    return result
+
+
+BAD_DATES_REASON = ("dates the provider sent that are no usable date (a placeholder such as 0001-01-01 or 9999-12-31, or no calendar date); "
+                    "read as missing, the load went on")
+
+
+def _bad_dates_error(seen: List[str]) -> Dict[str, Any]:
+    return {"badDates": {"count": len(seen), "values": sorted(set(seen))[:10], "reason": BAD_DATES_REASON}} if seen else {}
+
+
+async def _ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement: str, slim: bool, low: bool, seen: List[str]) -> dict:
     started, calls_before = time.perf_counter(), client.calls
     symbol = symbol.strip().upper()
     company = await store.company(symbol)
@@ -289,6 +311,9 @@ async def ingest_one(client: FinEdgeClient, store: Store, symbol: str, statement
     except Exception as exc:  # one bad stock must never stop a batch
         log.exception("ingest %s failed", symbol)
         status, errors = "failed", {"error": failure_text(exc)}
+    errors = {**errors, **_bad_dates_error(seen)}
+    if seen:
+        log.warning("ingest %s %s: dates read as missing (no usable date): %s", symbol, statement, ", ".join(sorted(set(seen))[:10]))
     await _after_load(store, symbol, statement)
     await _record_failure(store, symbol, statement, status, errors)
     duration = int((time.perf_counter() - started) * 1000)
@@ -398,22 +423,32 @@ async def warm_peers_of(store: Store, sections: dict, n: int = 5) -> int:
     return len(todo[:n])
 
 
+STEPPED_ASIDE = {"seconds": 0.0, "times": 0}   # 23 Dec 2026 (for #899): the bulk loader's waits for visitors, for each chunk's log line
+
+
 async def _step_aside(store: Store, patience: float = 240.0) -> None:
     """The bulk loader waits while a visitor is waiting on a report: on a small free server, the two would share one slow CPU and the one
-    request somebody is staring at would crawl. A hard cap keeps the bulk load moving even if the flag is never cleared."""
+    request somebody is staring at would crawl. A hard cap keeps the bulk load moving even if the flag is never cleared. Each wait is counted
+    (STEPPED_ASIDE) so ingest-all's log says how long its companies stood aside (23 Dec 2026: 90 companies in 77 minutes, unexplained)."""
     waited = 0.0
-    while waited < patience:
-        try:
-            if not await store.redis.exists(store.READER_FLAG):
+    try:
+        while waited < patience:
+            try:
+                if not await store.redis.exists(store.READER_FLAG):
+                    return
+            except Exception:
                 return
-        except Exception:
-            return
-        await asyncio.sleep(2.0)
-        waited += 2.0
+            await asyncio.sleep(2.0)
+            waited += 2.0
+    finally:
+        if waited:
+            STEPPED_ASIDE["seconds"] += waited
+            STEPPED_ASIDE["times"] += 1
 
 
 async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple[str, str]], parallel: int = 2, yield_to_readers: bool = False,
-                      slim: bool = False, deadline: Optional[float] = None, company_timeout_s: Optional[float] = None) -> List[dict]:
+                      slim: bool = False, deadline: Optional[float] = None, company_timeout_s: Optional[float] = None,
+                      long_for: Optional[Collection[str]] = None, long_timeout_s: Optional[float] = None) -> List[dict]:
     # Each stock already fans out ~21 requests; a couple of stocks at a time keeps us inside rate limits.
     # With `deadline` (time.monotonic()) no new company starts after it ("skipped", taken by the next run); with `company_timeout_s` one slow company
     # never holds the run longer than that ("failed", tried again next run). Together they keep a capped run inside its job's time limit.
@@ -425,13 +460,27 @@ async def ingest_many(client: FinEdgeClient, store: Store, items: Iterable[Tuple
                 return {"symbol": symbol, "status": "skipped"}
             if yield_to_readers:
                 await _step_aside(store)
-            if company_timeout_s is None:
-                return await ingest_one(client, store, symbol, statement, slim=slim)
+            return await _one(symbol, statement)
+
+    async def _one(symbol, statement):
+        if company_timeout_s is None:
+            return await ingest_one(client, store, symbol, statement, slim=slim)
+        cap = long_timeout_s if long_for and long_timeout_s and symbol in long_for else company_timeout_s   # last run cut at the cap: the long one
+        calls_before, t0 = getattr(client, "calls", 0), time.perf_counter()
+        try:
+            return await asyncio.wait_for(ingest_one(client, store, symbol, statement, slim=slim), cap)
+        except asyncio.TimeoutError:
+            # 23 Dec 2026 (for #899): ingest_one was cancelled before it wrote its ingest_runs row, so a run cut at the cap left no row at all
+            # and the company looked untried since its last one (VINATIORGA's 19 Dec build took 130.6 s against this 150 s cap). The cap writes it.
+            reason = f"timed out after {cap:g} s"
+            log.warning("%s: no answer within %g s, tried again next run", symbol, cap)
+            errors = {"error": reason}
             try:
-                return await asyncio.wait_for(ingest_one(client, store, symbol, statement, slim=slim), company_timeout_s)
-            except asyncio.TimeoutError:
-                log.warning("%s: no answer within %.0f s, tried again next run", symbol, company_timeout_s)
-                return {"symbol": symbol, "status": "failed", "error": f"timed out after {company_timeout_s:.0f} s"}
+                await store.log_run(symbol, statement, "failed", getattr(client, "calls", 0) - calls_before, int((time.perf_counter() - t0) * 1000),
+                                    errors)
+            except Exception:   # the run's row is a record; never a reason to stop the batch
+                log.exception("ingest %s: the timed-out run's row was not written", symbol)
+            return {"symbol": symbol, "status": "failed", "error": reason, "errors": errors}
 
     return await asyncio.gather(*(run(s, st) for s, st in items))
 
@@ -893,6 +942,10 @@ def failure_text(exc: BaseException) -> str:
 
 
 INGEST_COMPANY_TIMEOUT_S = 150.0   # one company never holds ingest-all longer than this (as score-all)
+# 23 Dec 2026 (for #899): a company whose last run was cut at the cap above (its row says "timed out after ...", Store.timed_out) gets this on its
+# next try. Measured: VINATIORGA's build is 65 provider calls, and the 04:29Z run's client made one call every 3.1 s while throttled: 65 x 3.1 s
+# is about 200 s; 240 s leaves a fifth more, and the run's own deadline still bounds it.
+INGEST_COMPANY_TIMEOUT_LONG_S = 240.0
 
 
 async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "consolidated", hours: int = 24, limit: Optional[int] = None,
@@ -911,6 +964,7 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
     if first:
         log.info("ingest-all: %d companies cited by a live deep report are looked at first when unbuilt", len(first))
     log.info("ingest-all: %d companies to load (%s)", len(pending), statement)
+    STEPPED_ASIDE.update(seconds=0.0, times=0)
     lenders_before = await _lenders_pending(store, statement, limit)
     fin_before = await _count(store, "financials_missing", statement, limit)
     done = {"ok": 0, "warnings": 0, "rejected": 0, "failed": 0}
@@ -924,6 +978,11 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
         batch = pending[i:i + chunk]
         skipped = 0
         kw = {"deadline": deadline, "company_timeout_s": INGEST_COMPANY_TIMEOUT_S} if deadline is not None else {}
+        if kw:
+            try:
+                kw.update(long_for=await store.timed_out(statement, batch), long_timeout_s=INGEST_COMPANY_TIMEOUT_LONG_S)
+            except Exception:   # noqa: BLE001 - the long cap is a help, never a reason to stop the run
+                log.warning("ingest-all: the companies last cut at the cap were not read", exc_info=True)
         for r in await ingest_many(client, store, [(s, statement) for s in batch], parallel=parallel, yield_to_readers=True, **kw):
             if r["status"] == "skipped":
                 skipped += 1
@@ -931,11 +990,14 @@ async def ingest_all(client: FinEdgeClient, store: Store, statement: str = "cons
             done[r["status"]] = done.get(r["status"], 0) + 1
             refused.add(r)
         tried += len(batch) - skipped
-        log.info("ingest-all: %d / %d  %s  (%d upstream calls)", tried, len(pending), done, client.calls)
+        log.info("ingest-all: %d / %d  %s  (%d upstream calls, %d throttled, pace %.1f s, stood aside for visitors %.0f s in %d waits)",
+                 tried, len(pending), done, client.calls, getattr(client, "throttled", 0), getattr(client, "pace", 0.0) or 0.0,
+                 STEPPED_ASIDE["seconds"], STEPPED_ASIDE["times"])
     await store.invalidate_search()   # once at the end: each drop makes the next visitor read the whole name list from Postgres again
     lenders_after = await _lenders_pending(store, statement, limit)
     fin_after = await _count(store, "financials_missing", statement, limit)
-    out = {**done, "tried": tried, "waiting": len(pending) - tried, **refused.summary()}
+    out = {**done, "tried": tried, "waiting": len(pending) - tried, "throttled": getattr(client, "throttled", 0),
+           "stoodAsideS": round(STEPPED_ASIDE["seconds"]), **refused.summary()}
     if fin_before is not None:
         out["financialsMissing"] = {"before": fin_before, "after": fin_after}
         log.info("ingest-all: top-set companies with a summary but no financials section: before %s, after %s", fin_before, fin_after)
@@ -1518,9 +1580,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
     p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
     p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    p_rj = sub.add_parser("results-reader", help="task #923: the quarterly profit and loss of each kept results filing read by rules (finlit/resultsread), "
+                          "kept in filing_statement_rows and merged at every report build; no model, database only, newest first")
+    p_rj.add_argument("--limit", type=int, default=120, help="documents read in this run")
+    p_rj.add_argument("--batch", type=int, default=10, help="documents fetched from the store at a time")
+    p_rj.add_argument("--max-minutes", type=float, default=8.0, help="start no new document after this many minutes; the next run continues")
+    p_rr = sub.add_parser("results-reader-check", help="task #923: the rule reader of results filings (finlit/resultsread) run on the kept filings "
+                          "(document_pages) and compared with the stored quarters, every difference with its cause; read-only, nothing written, no fetch")
+    p_rr.add_argument("symbols", nargs="*", help="companies to check; none: the companies with the most results filings kept")
+    p_rr.add_argument("--companies", "--limit", dest="limit", type=int, default=20,
+                      help="companies checked when none are named (default 20, a few minutes; raise it for the full 50)")
+    p_rr.add_argument("--filings", type=int, default=6, help="newest results filings read per company")
+    p_rr.add_argument("--quarters", type=int, default=4, help="newest stored quarters compared per company")
+    p_rr.add_argument("--max-minutes", type=float, default=10.0, help="start no new company after this many minutes (the cap is 20)")
+    p_rr.add_argument("--show", type=int, default=200, help="differences printed")
     p_cm = sub.add_parser("company-mix", help="a company's revenue by segment and geography (task #889; finlit/kpireg/mix.py): the segment revenue table of each kept results filing, read by rules, no model, newest first")
     p_cm.add_argument("--limit", type=int, default=300, help="documents read in this run")
     p_cm.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    p_br = sub.add_parser("brsr", help="a company's ESG figures from the BRSR in its annual report (task #888; finlit/kpireg/brsr.py): kept annual reports read by rules, no model, newest first")
+    p_br.add_argument("--limit", type=int, default=120, help="annual reports read in this run")
+    p_br.add_argument("--max-minutes", type=float, default=10.0, help="start no new report after this many minutes; the next run continues")
     p_re = sub.add_parser("reported-eps", help="the EPS each company reported in its own results filing or annual report (task #896; finlit/repeps): kept filings read by rules, no model, newest first, small batches")
     p_re.add_argument("--limit", type=int, default=120, help="documents read in this run")
     p_re.add_argument("--batch", type=int, default=20, help="documents fetched from the store at a time")
@@ -1530,6 +1609,14 @@ def build_parser() -> argparse.ArgumentParser:
                           "first refusal; nothing written")
     p_rx.add_argument("symbols", nargs="+", help="companies to probe, e.g. ITC BHARTIARTL WIPRO")
     p_rx.add_argument("--budget", type=int, default=15, help="the most requests in this run (robots.txt included)")
+    p_xc = sub.add_parser("results-reader-xbrl-compare", help="task #923: read-only check of the rule reader against the exchange's own XBRL "
+                          "(finlit/resultsread/xbrlcmp.py): each company's newest kept results filing read by the reader, its quarter beside the "
+                          "same filing's XBRL line by line with the cause of each difference; the XBRL through the results-xbrl-probe route, "
+                          "stopping at the first refusal; nothing written")
+    p_xc.add_argument("symbols", nargs="*", help="companies to check (at most 20 with --scans), e.g. a mix of standalone and consolidated, banks, NBFCs")
+    p_xc.add_argument("--scans", type=int, default=0, help="also check this many companies whose newest kept filing is a scan (found by one SELECT)")
+    p_xc.add_argument("--budget", type=int, default=60, help="the most requests in this run (robots.txt included; at most 80)")
+    p_xc.add_argument("--max-minutes", type=float, default=10.0, help="start no new company after this many minutes (the cap is 20)")
     p_dk = sub.add_parser("write-doc-kpis", help="industry KPIs from filings (task #763, FinLit AI A2; finlit/ask/kpis.py): the statement rows of every company once a day, then the newest documents of the five industries read and checked, within today's cap")
     p_dk.add_argument("--limit", type=int, default=60, help="documents read in this run")
     p_dk.add_argument("--max-minutes", type=float, default=20.0, help="start no new document after this many minutes; the next run continues")
@@ -1771,9 +1858,23 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def resident(args: argparse.Namespace) -> Optional[str]:
+    """The commands that run for the life of the jobs container (deploy/scheduler.sh): the supervisor and the two --loop commands. Only these
+    trim their heap in the background (finlit/memtrim.py); a job process exits after its run and gives everything back anyway."""
+    if args.cmd == "supervise" and not getattr(args, "once", False):
+        return "supervise"
+    if args.cmd in ("drain-queue", "refresh-commodities") and getattr(args, "loop", False):
+        return args.cmd
+    return None
+
+
 async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
+    label = resident(args)
+    if label:   # 23 Dec 2026 (memory headroom, task #912): the jobs container's idle baseline is part of the host RAM the morning jobs wait on
+        from . import memtrim
+        memtrim.start_background(label, log=log)
 
     settings = settings or get_settings()
     if args.cmd == "switch-get":   # before Store.connect: must stay quick and quiet, and must work when the database is down
@@ -1786,6 +1887,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
     if args.cmd == "audit-data":   # read-only, own connection, no migration, nothing written to the database; never fails (exit 0)
         from .dataaudit import run_cli
         return await run_cli(settings, args.only, args.quick, args.json)
+    if args.cmd == "results-reader-xbrl-compare":   # read-only (task #923): SELECT on document_pages only, no migration; one JSON on stdout
+        from .resultsread import xbrlcmp
+        store = await Store.connect(settings, migrate=False)
+        try:
+            scans = [s for s in await xbrlcmp.scanned(store, min(args.scans, 5)) if s not in args.symbols]
+            res = await xbrlcmp.run(store, (list(args.symbols) + scans)[:20], budget=min(args.budget, 80), max_minutes=min(args.max_minutes, 20.0))
+            res["scans"] = scans
+        finally:
+            await store.close()
+        print(json.dumps(res, indent=1, default=str))
+        return 0
     if args.cmd == "results-xbrl-probe":     # read-only (task #923): no database, nothing written; one JSON on stdout
         from .resultsread import xbrl as rx
         print(json.dumps(await rx.probe(args.symbols[:5], budget=min(args.budget, 30)), indent=1, default=str))
@@ -1803,6 +1915,16 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             return 0 if d.go else 3
         finally:
             await store.close()
+    if args.cmd == "results-reader-check":   # read-only (task #923): no migration, nothing written; one JSON on stdout
+        from .resultsread import check as rr_check
+        store = await Store.connect(settings, migrate=False)
+        try:
+            res = await rr_check.run(store, symbols=args.symbols, limit=args.limit, filings=args.filings, quarters=args.quarters,
+                                     max_minutes=min(args.max_minutes, 20.0), show=args.show)
+        finally:
+            await store.close()
+        print(json.dumps(res, indent=1, default=str))
+        return 0
     if args.cmd == "jobs-status":
         store = await Store.connect(settings, migrate=False)
         try:
@@ -3004,6 +3126,28 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             try:
                 res = await kpimix.run(store, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "brsr":
+            from .kpireg import esg as kpiesg
+            from .mf import record_run
+            try:
+                res = await kpiesg.run(store, max_minutes=args.max_minutes, limit=args.limit)
+            except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "results-reader":
+            from .mf import record_run
+            from .resultsread import store as rstore
+            try:
+                res = await rstore.run(store, max_minutes=args.max_minutes, limit=args.limit, batch=args.batch)
+            except Exception as e:     # recorded so the jobs status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
             await record_run(store, args.cmd, res)
