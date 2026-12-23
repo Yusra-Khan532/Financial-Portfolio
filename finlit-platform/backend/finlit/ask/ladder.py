@@ -387,7 +387,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1507,6 +1507,92 @@ def flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], error: str =
     return out
 
 
+# OWN-AI B10 (the coordinator's go, 23 Dec 2026): "how is my portfolio doing today", "what is on my watchlist" was "not held" with no model,
+# though the member's own lists are on FinLit. They are read here AS THE MEMBER (get_my_portfolio, get_my_watchlists: /api/me/state and
+# /api/portfolio/overview, which applies the plan), so one member can only ever read their own lists. The answer carries a get_my_* tool, so it
+# is marked personal; the no-key answer is never cached or kept (ask/api.data_answer). A plan without the Equity portfolio gets the plan's line,
+# as the honest reply (never counted). Describes, never advises: what is held, its price and day's move, its share of the value; never a verdict.
+_MY_PORTFOLIO = re.compile(r"\bmy (?:equity )?(?:portfolio|holdings|stocks|shares)\b|\bwhat (?:do|did) i (?:own|hold)\b|\bstocks i (?:own|hold)\b", re.I)
+_MY_WATCH = re.compile(r"\bmy watch ?lists?\b|\bon my watch ?list\b", re.I)
+# hypotheticals, advice, verdicts and the measures other rungs answer (risk: B7's portfolio risk; exposure: get_my_exposure)
+_MY_NOT = re.compile(r"\bif\b|\bshould\b|\bwould\b|\bcould\b|\bgood\b|\bbad\b|\bsafe\b|\bmean\b|\bbeta\b|\bsharpe\b|\bsortino\b|\bdrawdown\b|"
+                     r"\bvolatil\w*|\brisk\w*|\bxirr\b|\bfactor\b|\bexposed\b|\bexposure\b|\bdepend\w*|\bprofit\w*|\bsales\b|\brevenue\b|\b(?:19|20)\d\d\b",
+                     re.I)
+MY_SHOWN = 15
+# the plans that open "the shares you own" (auth.entitlements.AREAS "eq": the Equity portfolio and watchlists), in the gate's own words
+# (auth.routes.need_area)
+MY_PLANS = frozenset({"equity", "combined", "gold", "platinum"})
+MY_PLAN_LINE = ("- Your Equity portfolio and watchlists on FinLit are part of the Equity Portfolio, combined, Gold and Platinum plans, so they "
+                "are not read for this account (finlitventures.com/pricing).")
+
+
+def my_ask(question: str) -> Optional[str]:
+    """"portfolio" or "watchlist" for a question about the member's own saved list as it stands; None for a hypothetical, advice, a verdict
+    or a measure another rung answers. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if _MY_NOT.search(q):
+        return None
+    if _MY_WATCH.search(q):
+        return "watchlist"
+    return "portfolio" if _MY_PORTFOLIO.search(q) else None
+
+
+def _inr(x: float) -> str:
+    return f"₹{x:,.2f}" if abs(x) < 1e7 else f"₹{x / 1e7:,.2f} Cr"
+
+
+def my_lines(kind: str, data: Optional[Dict[str, Any]], error: str = "", plan: str = "", admin: bool = False) -> List[str]:
+    """The member's own list, described: each holding with its saved quantity, price, day's move (with its date) and share of the value when
+    quantities are saved; each watchlist with its companies by name. Empty, a plan without it (`plan`: the member's plan key, as /api/auth/me
+    gives it), or a read that failed: each said so. Pure: tested."""
+    if (plan and plan not in MY_PLANS and not admin) or "plan_required" in (error or "") or "part of the Equity Portfolio" in (error or "") \
+            or "not included in this member's plan" in (error or ""):
+        return [MY_PLAN_LINE]
+    if data is None:
+        what = "Equity portfolio" if kind == "portfolio" else "watchlists"
+        return [f"- FinLit could not read your {what} right now, so nothing from it is given; nothing is guessed. Ask again in a few minutes."]
+    if kind == "watchlist":
+        lists = [x for x in data.get("lists") or [] if x.get("companies") or x.get("symbols")]
+        if not lists:
+            return ["- Your watchlists on FinLit hold no companies yet; nothing is guessed (Workspace > Watchlist, finlitventures.com/watchlist)."]
+        out = ["- Your watchlists on FinLit, as you saved them (finlitventures.com/watchlist):"]
+        for x in lists[:MY_SHOWN]:
+            names = [f"{c['name']} ({c['symbol']})" if c.get("name") else str(c.get("symbol") or c.get("code")) for c in x.get("companies") or []]
+            names = names or [str(s) for s in x.get("symbols") or []]
+            out.append(f"- {x.get('name') or 'Watchlist'}: " + ", ".join(names[:MY_SHOWN]) + (f" and {len(names) - MY_SHOWN} more" if len(names) > MY_SHOWN else "") + ".")
+        return out
+    rows = [h for h in data.get("holdings") or [] if h.get("symbol")]
+    if not rows:
+        return ["- Your Equity portfolio on FinLit holds no shares yet; nothing is guessed (Workspace > Equity portfolio, finlitventures.com/holdings)."]
+    vals = {}
+    for h in rows:
+        f = h.get("figures") or {}
+        if isinstance(h.get("quantity"), (int, float)) and isinstance(f.get("price"), (int, float)):
+            vals[h["symbol"]] = h["quantity"] * f["price"]
+    total = sum(vals.values())
+    whole = len(vals) == len(rows) and total > 0
+    head = f"- Your Equity portfolio on FinLit holds {len(rows)} compan{'y' if len(rows) == 1 else 'ies'}"
+    head += (f", worth {_inr(total)} at FinLit's latest prices" if whole else
+             " (quantities are not saved for every holding, so no total or shares of the value are worked out)" if vals or len(rows) else "")
+    out = [head + "; largest first where values are known (finlitventures.com/holdings):"]
+    rows.sort(key=lambda h: (-vals.get(h["symbol"], -1), h["symbol"]))
+    for h in rows[:MY_SHOWN]:
+        f = h.get("figures") or {}
+        name = f.get("name") or h["symbol"]
+        if f.get("status") not in (None, "ready") or not isinstance(f.get("price"), (int, float)):
+            out.append(f"- {name} ({h['symbol']}): " + str(f.get("reason") or "FinLit has no price for it right now.").rstrip(".") + ".")
+            continue
+        bits = [f"{h['quantity']:g} shares" if isinstance(h.get("quantity"), (int, float)) else "no quantity saved", f"price {_inr(f['price'])}"]
+        if isinstance(f.get("changePct"), (int, float)):
+            bits.append(f"{f['changePct']:+.2f}% on the day" + (f" (as of {str(f['priceAsOf'])[:10]})" if f.get("priceAsOf") else ""))
+        if whole:
+            bits.append(f"{vals[h['symbol']] / total * 100:.1f}% of the portfolio's value")
+        out.append(f"- {name} ({h['symbol']}): " + ", ".join(bits) + ".")
+    if len(rows) > MY_SHOWN:
+        out.append(f"- And {len(rows) - MY_SHOWN} more holdings on the Equity portfolio page.")
+    return out
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -1569,6 +1655,25 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_deals_qips", "data": {"lines": lines}}), "error": False}
     if dealy:
         jobs.insert(0, ("get_deals_qips", {"period": dealy["period"]}, deals_job()))
+    mine = my_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def my_job() -> Dict[str, Any]:
+        tool = "get_my_portfolio" if mine == "portfolio" else "get_my_watchlists"
+        me, got = await asyncio.gather(gw.json("/api/auth/me", subject="Your account"), T.run(gw, tool, {}), return_exceptions=True)
+        plan = str((me or {}).get("plan") or "") if isinstance(me, dict) else ""
+        admin = isinstance(me, dict) and str(((me or {}).get("user") or {}).get("role") or "") == "admin"
+        data, err = None, ""
+        if isinstance(got, dict) and not got.get("error"):
+            try:
+                data = json.loads(got["text"]).get("data") or {}
+            except (ValueError, TypeError):
+                data = None
+        else:
+            err = str(got.get("text") if isinstance(got, dict) else got)
+        lines = my_lines(mine, data, err, plan, admin)   # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": tool, "data": {"lines": lines}}), "error": False}
+    if mine:
+        jobs.insert(0, ("get_my_portfolio" if mine == "portfolio" else "get_my_watchlists", {}, my_job()))
     flowy = flow_ask(question) if hasattr(gw, "json") and not named else None
 
     async def flow_job() -> Dict[str, Any]:
@@ -1653,10 +1758,11 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         if not leads:
             return {"error": True}                       # nothing to add: the read is left out, as a read that failed is
         return {"text": json.dumps({"tool": "search_documents", "data": {"learn": [], "sections": leads}}), "error": False}
-    # a question about the member's own access or lists (the Order Flow behind the Lab's invitation) is answered by that read alone: the open
+    # a question about the member's own access or lists (the Order Flow behind the Lab's invitation, their portfolio or watchlists) is answered
+    # by that read alone: the open
     # search's nearest pieces (the Equity portfolio's plan table, an ETF tool) are not about it, and beside a "not open to this account" line
     # they made the honest reply read as a data answer (and counted it)
-    if len(question.strip()) >= 2 and hasattr(gw, "json") and not flowy:
+    if len(question.strip()) >= 2 and hasattr(gw, "json") and not flowy and not mine:
         if docs:         # first: facts_of shows the sections' leads before (and, when they answer, in place of) the open search's pieces
             jobs.append(("search_documents", {"query": question[:200], "industry_doc": docs[0], "sections": len(docs)}, sections()))
         jobs.append(("search_documents", search_args, pieces()))
@@ -1758,7 +1864,8 @@ _ONE_UNNAMED = re.compile(r"\b(?:the|this) (?:bank|company|stock|firm|lender|ins
 # data answer: B7's dry run (23 Dec 2026, the coordinator's (D)) graded N-fx and NEW-10 as fails where main gave the honest reply. The answer
 # becomes the honest reply, with what was found missing said first.
 _NOT_HELD_LINE = re.compile(r"^- (?:[^:]{0,40}: )?(?:FinLit could not read\b|FinLit's [\w&/ ]{1,40}? holds? no\b|FinLit's list of companies does not "
-                            r"name\b|The Global Desk is being prepared\b|The Trading Lab, where FinLit's Order Flow\b)")
+                            r"name\b|The Global Desk is being prepared\b|The Trading Lab, where FinLit's Order Flow\b|"
+                            r"Your Equity portfolio and watchlists on FinLit are part of\b|Your (?:Equity portfolio|watchlists) on FinLit holds? no\b)")
 
 
 class _OnlyNotHeld(Exception):
