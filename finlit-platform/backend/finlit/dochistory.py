@@ -873,6 +873,31 @@ STATUS_TTL_S = 60.0
 _status_cache: Dict[str, Any] = {}
 
 
+SIZES_SQL = """
+SELECT kind, count(*) AS files, round(avg(pages)) AS avg_pages, percentile_disc(0.9) WITHIN GROUP (ORDER BY pages) AS p90_pages,
+       round(avg(chars)) AS avg_chars, percentile_disc(0.9) WITHIN GROUP (ORDER BY chars) AS p90_chars
+FROM doc_history WHERE state IN ('kept', 'letter') AND pages IS NOT NULL AND chars IS NOT NULL GROUP BY kind
+"""
+STORED_SQL = """
+SELECT count(*) AS files, round(avg(pg_column_size(d.pages))) AS avg_bytes, max(pg_column_size(d.pages)) AS max_bytes
+FROM (SELECT link FROM doc_history WHERE kind = 'Annual report' AND state = 'kept' ORDER BY kept_at DESC NULLS LAST LIMIT 200) h
+JOIN document_pages d ON d.link = h.link
+"""
+
+
+async def sizes(conn: Any) -> Dict[str, Any]:
+    """Task #887 (A14; the coordinator's measure-first rule for keeping more annual reports): per kind, the files kept and their average and
+    90th-percentile pages and characters (doc_history records both per file), and the kept annual reports' stored size in the database
+    (average and largest pg_column_size of their text, over the newest 200: what one more report costs on disk). Read-only; one aggregate each."""
+    kinds = {r["kind"]: {"files": r["files"], "avgPages": int(r["avg_pages"] or 0), "p90Pages": r["p90_pages"], "avgChars": int(r["avg_chars"] or 0),
+                         "p90Chars": r["p90_chars"]} for r in await conn.fetch(SIZES_SQL)}
+    st = await conn.fetchrow(STORED_SQL)
+    stored = {"files": st["files"], "avgKb": round(float(st["avg_bytes"]) / 1024, 1) if st["avg_bytes"] else None,
+              "maxKb": round(float(st["max_bytes"]) / 1024, 1) if st["max_bytes"] else None} if st else None
+    return {"byKind": kinds, "annualReportStored": stored,
+            "note": "pages and characters of the text doc-history keeps (at most the first 120 pages), not the PDF; stored size after the database's compression"}
+
+
 async def status(store: Any, today: Optional[date] = None) -> Dict[str, Any]:
     """Counts only, for GET /api/jobs/doc-history: how far the history is, per state, kind and quarter; the last run; what is left and the time left at
     the last run's pace; why older quarters are missing when they are."""
@@ -931,6 +956,11 @@ async def status(store: Any, today: Optional[date] = None) -> Dict[str, Any]:
                   f"{URGENT_WITHIN_MIN:g} minutes of its promise or in its deadline hours", "pace": "one request at a time with a pause, robots.txt obeyed", "diskStopPercent": DISK_STOP_PERCENT,
                   "storeCapMb": env_int("DOC_HISTORY_STORE_CAP_MB", STORE_CAP_MB)},
     }
+    try:                                        # task #887 (A14): how big a kept filing is, by kind, as doc-history keeps it (its text, not the PDF)
+        async with store.pool.acquire() as conn:
+            out["sizes"] = await sizes(conn)
+    except Exception:                           # noqa: BLE001 - the counts above stand
+        pass
     try:                                        # task #887: NSE's annual-report listing, its probe (structure only) and its switch
         async with store.pool.acquire() as conn:
             ar = await _meta(conn, META_NSE_AR)
