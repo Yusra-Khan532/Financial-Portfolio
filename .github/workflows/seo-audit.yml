@@ -4,7 +4,7 @@ name: Search audit of the live site
 # The report goes into the run's summary page and is kept as an artifact for 90 days. The run is green whatever it finds: it reports, it does not
 # block anything. "high" problems are counted in the summary's first line; read it in the weekly check (CHECKLIST section 13, "Every week").
 on:
-  schedule: [{cron: "41 2 * * 1"}]    # Monday 08:11 IST, before the working day; outside the busy minute 0
+  schedule: [{cron: "41 0 * * 1"}]    # Monday 06:11 IST: over before 09:00 even when it runs slowly; outside the busy minute 0
   workflow_dispatch:
     inputs:
       base_url:
