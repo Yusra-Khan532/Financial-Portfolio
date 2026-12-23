@@ -2528,6 +2528,20 @@
       155.3,
       159.0
      ],
+     "finance_costs": [
+      2540.6,
+      2362.6,
+      2845.8,
+      2812.7,
+      4654.0
+     ],
+     "effective_tax_rate_pct": [
+      13.9,
+      1.8,
+      19.4,
+      15.3,
+      14.2
+     ],
      "capex_to_revenue_pct": [
       23.5,
       43.8,
@@ -2874,6 +2888,16 @@
       156.0,
       139.7,
       132.7
+     ],
+     "finance_costs": [
+      332.5,
+      265.7,
+      383.0
+     ],
+     "effective_tax_rate_pct": [
+      20.8,
+      15.6,
+      17.4
      ],
      "capex_to_revenue_pct": [
       6.6,
@@ -3340,6 +3364,21 @@
       355.6,
       355.8
      ],
+     "finance_costs": [
+      null,
+      28.2,
+      33.6,
+      58.4
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      14.8,
+      42.2,
+      21.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements"
+     ],
      "capex_to_revenue_pct": [
       null,
       3.4,
@@ -3615,6 +3654,20 @@
       737.3,
       -683.8,
       -1068.3
+     ],
+     "finance_costs": [
+      1.9,
+      1.6,
+      1.6,
+      2.9,
+      3.9
+     ],
+     "effective_tax_rate_pct": [
+      27.0,
+      16.4,
+      25.2,
+      25.4,
+      31.1
      ],
      "capex_to_revenue_pct": [
       0.1,
@@ -3905,6 +3958,6 @@
   }
  },
  "refreshed": {
-  "statements": "2026-12-22T12:33:51+00:00"
+  "statements": "2026-12-23T12:38:08+00:00"
  }
 }

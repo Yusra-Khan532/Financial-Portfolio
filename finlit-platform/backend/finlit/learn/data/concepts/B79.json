@@ -1,0 +1,148 @@
+{
+ "doc_id": "B79",
+ "path": "/learn/economy/smart-beta-factor-etfs",
+ "title": "Smart-beta and factor ETFs: momentum, low volatility, quality and the rest",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Whole market",
+ "sub": "What a factor ETF tracks, what each factor tilts towards, how many India lists, and how they did against a Nifty 50 ETF over the past year.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>FinLit ETF list</b>, 22 Dec 2026</span><span>Next release <b>ETF NAVs, each trading day</b></span><span>Source: FinLit (AMFI NAVs)</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Whole market",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Smart beta": "An index rule that picks or weights shares by a trait such as momentum or low volatility, instead of by company size alone.",
+  "Factor": "A trait of shares, such as momentum, value, quality or low volatility, that an index uses to choose or weight them.",
+  "Expense ratio": "The yearly fee a fund takes from its assets, as a percentage: its total expense ratio (TER)."
+ },
+ "questions": [
+  "What are smart-beta or factor ETFs (momentum, low volatility, quality)?",
+  "Do factor ETFs cost more than a Nifty 50 ETF?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What are smart-beta or factor ETFs (momentum, low volatility, quality)?",
+   "a": "ETFs on an index that picks or weights shares by a trait (momentum, low volatility, quality, value) instead of size. 57 of 369 ETFs on FinLit's list, 22 Dec 2026.",
+   "src": "From Smart-beta and factor ETFs › What each factor tilts towards · FinLit"
+  },
+  {
+   "q": "Do factor ETFs cost more than a Nifty 50 ETF?",
+   "a": "Usually: median 0.70% a year for momentum ETFs and 0.34% for quality, against 0.04% for the largest Nifty 50 ETF (AMFI, Nov–Dec 2026).",
+   "src": "From Smart-beta and factor ETFs › The factor ETFs in India · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "A factor ETF tracks an index built on a trait such as momentum or low volatility. FinLit's list held 57 on 22 Dec 2026; their past-year returns ranged widely.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Factor ETFs listed</small><b>57</b><span>Of 369 ETFs · 22 Dec 2026</span></div><div class=\"kd-tile\"><small>Largest group</small><b>Momentum</b><span>10 ETFs</span></div><div class=\"kd-tile\"><small>Past year, range</small><b>-6.76% to +2.51%</b><span>One ETF per factor · AMFI NAVs</span></div><div class=\"kd-tile\"><small>Nifty 50 ETF, past year</small><b>−1.77%</b><span>NIFTYBEES · AMFI NAV</span></div><div class=\"kd-tile\"><small>Median fee, momentum</small><b>0.70%</b><span>A year · AMFI</span></div><div class=\"kd-tile\"><small>Fee, Nifty 50 ETF</small><b>0.04%</b><span>A year · AMFI</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 56
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "What each factor tilts towards",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "An ordinary index weights shares by company size. A factor index uses a fixed, published rule to pick or weight them by a trait instead, and rebalances on a schedule.",
+   "body_html": "<p><span class=\"kd-term\">Smart beta</span><button type=\"button\" class=\"kd-i\" data-g=\"Smart beta\" aria-label=\"What is Smart beta?\">i</button> and factor investing mean the same thing here: a rules-based index built on a <span class=\"kd-term\">Factor</span><button type=\"button\" class=\"kd-i\" data-g=\"Factor\" aria-label=\"What is Factor?\">i</button>. Each index's exact rules are in its methodology from the index provider (NSE Indices or Asia Index for BSE).</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Factor</th><th>What the index tilts towards</th></tr></thead><tbody><tr><td>Momentum</td><td>Shares whose prices have risen most over the past several months</td></tr><tr><td>Low volatility</td><td>Shares whose prices have moved least, weighted towards the steadiest</td></tr><tr><td>Quality</td><td>Companies with high return on equity, low debt and steady earnings</td></tr><tr><td>Value</td><td>Shares that are cheap against earnings, book value or dividends</td></tr><tr><td>Alpha</td><td>Shares whose returns have run furthest ahead of what market moves explain</td></tr><tr><td>Equal weight</td><td>The same index members, each given the same weight instead of weight by size</td></tr><tr><td>Dividend</td><td>Companies that pay the highest or steadiest dividends</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 130
+  },
+  {
+   "no": 3,
+   "key": "india",
+   "title": "The factor ETFs in India",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "FinLit's list held 57 factor ETFs on 22 Dec 2026: momentum is the largest group. Fees are higher than for a Nifty 50 ETF.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Factor</th><th>ETFs in FinLit's list</th><th>Median return, past year</th><th>Median <span class=\"kd-term\">Expense ratio</span><button type=\"button\" class=\"kd-i\" data-g=\"Expense ratio\" aria-label=\"What is Expense ratio?\">i</button></th></tr></thead><tbody><tr><td>Momentum</td><td>10</td><td>-3.4%</td><td>0.70%</td></tr><tr><td>Equal weight</td><td>9</td><td>+2.1%</td><td>0.27%</td></tr><tr><td>Value</td><td>9</td><td>-6.0%</td><td>0.41%</td></tr><tr><td>Quality</td><td>8</td><td>-5.6%</td><td>0.34%</td></tr><tr><td>Low volatility</td><td>7</td><td>-2.1%</td><td>0.50%</td></tr><tr><td>Momentum and quality together</td><td>5</td><td>+6.6%</td><td>0.70%</td></tr><tr><td>Dividend</td><td>4</td><td>-5.5%</td><td>0.63%</td></tr><tr><td>Alpha</td><td>3</td><td>+4.6%</td><td>0.74%</td></tr></tbody></table></div><p>Two more track a Shariah and an ESG index. Returns are on NAV to 22 Dec 2026, for the ETFs with a full year of history. Source: <a class=\"kd-lk2\" href=\"/etfs\">FinLit: ETFs</a> (AMFI).</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 80
+  },
+  {
+   "no": 4,
+   "key": "year",
+   "title": "One of each against the Nifty 50",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Over the year to 22 Dec 2026, the longest-running ETF of each factor returned between -6.76% and +2.51%, against −1.77% for a Nifty 50 ETF; past returns are no guide to the next year's.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>ETF</th><th>Factor</th><th>Return, past year</th><th>Volatility, past year</th><th>Largest fall, past year</th><th>Expense ratio</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/etfs/NIFTYBEES\">NIFTYBEES</a></td><td>Market-cap weight (the Nifty 50)</td><td>-1.77%</td><td>13.96%</td><td>-14.82%</td><td>0.04%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/etfs/LOWVOLIETF\">LOWVOLIETF</a></td><td>Low volatility</td><td>-2.50%</td><td>14.19%</td><td>-13.88%</td><td>0.51%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/etfs/MOM30IETF\">MOM30IETF</a></td><td>Momentum</td><td>-3.94%</td><td>19.07%</td><td>-14.95%</td><td>0.64%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/etfs/QUAL30IETF\">QUAL30IETF</a></td><td>Quality</td><td>-6.15%</td><td>14.72%</td><td>-15.48%</td><td>0.34%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/etfs/NV20IETF\">NV20IETF</a></td><td>Value</td><td>-6.76%</td><td>13.03%</td><td>-17.45%</td><td>0.41%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/etfs/ALPHAETF\">ALPHAETF</a></td><td>Alpha</td><td>+1.89%</td><td>20.07%</td><td>-15.07%</td><td>0.74%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/etfs/SBIEQLWT50\">SBIEQLWT50</a></td><td>Equal weight</td><td>+2.51%</td><td>18.07%</td><td>-12.35%</td><td>0.21%</td></tr></tbody></table></div><p>Factors take turns: a trait that led over one year has often lagged over another, which is why a single year says little about a factor.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 88
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Check what the index actually holds, how often it rebalances and what it costs; a factor ETF is a narrower bet than the whole market.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>The index methodology</td><td>Two 'momentum' indices can use different look-back periods and stock universes</td></tr><tr><td>Concentration</td><td>Many hold 20–50 shares, and one sector can dominate</td></tr><tr><td>Fees and turnover</td><td>Higher fees and frequent rebalancing come off the return</td></tr><tr><td>Trading volume</td><td>A thinly traded ETF can trade away from its NAV</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 52
+  },
+  {
+   "no": 6,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on factor ETFs.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What are smart-beta or factor ETFs (momentum, low volatility, quality)?</summary><div><p>ETFs that track an index which picks or weights shares by a trait, a factor, instead of by company size alone: momentum (prices that have risen most), low volatility (prices that have moved least), quality (high return on equity, low debt, steady earnings), value, alpha or equal weight. Rules are fixed and public, so it is still passive investing. FinLit's list held 57 factor ETFs of 369 on 22 Dec 2026; over the year to then their returns ran from -6.76% to +2.51% against −1.77% for a Nifty 50 ETF (AMFI NAVs). This describes; it is not advice.</p></div></details><details class=\"kd-dd\"><summary>Do factor ETFs cost more than a Nifty 50 ETF?</summary><div><p>Usually, yes. On FinLit's list the median expense ratio of a momentum ETF was 0.70% a year and of a quality ETF 0.34%, against 0.04% for the largest Nifty 50 ETF (expense ratios as filed with AMFI, Nov–Dec 2026; list of 22 Dec 2026). The index is rebalanced more often, so trading costs inside the fund are also higher.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 177
+  },
+  {
+   "no": 7,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Counts, returns, volatility, largest falls and fees are from FinLit's ETF list on 22 Dec 2026: NAVs from AMFI, expense ratios as filed with AMFI.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"/etfs\">FinLit: ETFs</a>: 369 ETFs, NAVs and returns to 22 Dec 2026 (AMFI)</li><li><a class=\"kd-lk2\" href=\"/etfs\">FinLit: ETFs</a>: expense ratios as filed with AMFI, 4 Nov to 18 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 28
+  }
+ ]
+}
