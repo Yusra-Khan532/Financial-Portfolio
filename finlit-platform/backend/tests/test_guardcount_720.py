@@ -28,9 +28,9 @@ async def test_administrators_read_the_refusals_and_the_switch(app):  # noqa: F8
     assert b["days"][0]["refused"] == {"visitor4": {"day": 4, "minute": 0, "addresses": 2}, "bot": {"day": 0, "minute": 1, "addresses": 1}}
     try:
         assert (await admin.put("/api/admin/features/guard_visitor_room", json={"enabled": True})).status_code == 200
-        assert (await admin.get("/api/admin/model-guard")).json()["room"] is True and modelguard.room_on(None) is True
+        assert (await admin.get("/api/admin/model-guard")).json()["room"] is True and modelguard.room_on() is True
     finally:
         await admin.put("/api/admin/features/guard_visitor_room", json={"enabled": False})
         await modelguard.read_room(app.state.store)
-    assert modelguard.room_on(None) is False
+    assert modelguard.room_on() is False
     await admin.aclose()

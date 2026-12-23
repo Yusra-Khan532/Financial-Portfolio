@@ -74,4 +74,4 @@ async def refusals(request: Request, days: int = 14, ctx: Ctx = Depends(admin_ct
         out.append({"date": day, "refused": refused})
     from . import modelguard
     await modelguard.read_room(request.app.state.store)
-    return JSONResponse({"days": out, "room": modelguard.room_on(None)}, headers=NO_STORE)
+    return JSONResponse({"days": out, "room": modelguard.room_on()}, headers=NO_STORE)

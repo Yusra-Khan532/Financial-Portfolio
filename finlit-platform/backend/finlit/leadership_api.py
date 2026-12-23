@@ -333,5 +333,5 @@ async def set_feature(request: Request, name: str, body: FlagIn, ctx: Ctx = Depe
     from .ask import replay as ask_replay   # task #840: the answer trace switch
     ask_replay.reset()
     from . import modelguard   # task #720: more room for visitors on one IPv4 address
-    modelguard.reset_room()
+    await modelguard.read_room(request.app.state.store)
     return Response(content=jsonx.dumps({"name": name, "enabled": body.enabled}), media_type="application/json", headers={"Cache-Control": PRIVATE})

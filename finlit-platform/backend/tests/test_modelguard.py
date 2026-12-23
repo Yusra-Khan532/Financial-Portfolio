@@ -1,4 +1,6 @@
 """The model guard: distinct-company budgets, the per-minute crawl limit, trap addresses, and stepping aside when Redis fails."""
+import asyncio
+
 import httpx
 import pytest
 from fastapi import FastAPI
@@ -10,7 +12,7 @@ from finlit.modelguard import ModelGuardMiddleware
 @pytest.fixture(autouse=True)
 def room(monkeypatch):
     """The switch guard_visitor_room as last read: off, as it ships, unless a test turns it on."""
-    state = {"at": float("inf"), "on": False, "task": None}
+    state = {"on": False}
     monkeypatch.setattr(modelguard, "_room", state)
     return state
 
@@ -235,16 +237,29 @@ class Pool:
         return self.value
 
 
-async def test_the_switch_is_read_in_the_background_and_a_failed_read_keeps_the_last_answer(room):
-    room["at"], store = float("-inf"), Pool(True)
-    assert modelguard.room_on(store) is False and store.reads == 0       # the first request does not wait
-    await room["task"]
-    assert modelguard.room_on(store) is True and store.reads == 1        # and is not asked again for 20 seconds
-    store.value = None
-    modelguard.reset_room()
-    modelguard.room_on(store)
-    await room["task"]
-    assert store.reads == 2 and modelguard.room_on(store) is True
+async def test_a_page_never_starts_a_read_of_the_switch():
+    """A read started by a request held a database connection just when the page asked for one (CI, 23 Dec 2026)."""
+    c, store = at_address(FakeRedis(), V4), Pool(True)
+    c._transport.app.state.store = store
+    assert (await c.get("/api/stocks/A")).status_code == 200
+    await asyncio.sleep(0)                                              # a read left for later would start here
+    await asyncio.sleep(0)
+    assert store.reads == 0
+
+
+async def test_the_switch_is_read_on_its_own_clock_and_a_failed_read_keeps_the_last_answer(monkeypatch):
+    assert modelguard.ROOM_READ_SECONDS == 20
+    monkeypatch.setattr(modelguard, "ROOM_READ_SECONDS", 0)
+    store = Pool(True)
+    keeper = asyncio.create_task(modelguard.keep_room(store))
+    try:
+        for value, on in ((True, True), (None, True), (False, False), (None, False), (True, True)):
+            store.value, seen = value, store.reads
+            while store.reads < seen + 2:                              # one whole read with this value
+                await asyncio.sleep(0)
+            assert modelguard.room_on() is on, value
+    finally:
+        keeper.cancel()
 
 
 async def test_every_refusal_is_counted_by_reader_and_reason_and_no_address_is_kept():

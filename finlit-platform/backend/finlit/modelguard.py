@@ -47,7 +47,7 @@ ROOM_VISITOR = (1000, 120)
 ROOM_FLAG_SECONDS = 24 * 3600
 SHORT = "day"                  # the value of a mark that lasts ROOM_FLAG_SECONDS
 ROOM_READ_SECONDS = 20
-_room = {"at": float("-inf"), "on": False, "task": None}
+_room = {"on": False}
 
 
 async def read_room(store) -> None:
@@ -59,17 +59,17 @@ async def read_room(store) -> None:
         log.info("model guard: the switch %s was not read", ROOM)
 
 
-def room_on(store) -> bool:
-    """The switch as last read. Asked for again in the background every ROOM_READ_SECONDS, so no page ever waits for the database here."""
-    if store is not None and time.monotonic() - _room["at"] > ROOM_READ_SECONDS:
-        _room["at"] = time.monotonic()
-        _room["task"] = asyncio.create_task(read_room(store))
+async def keep_room(store) -> None:
+    """The website's own reader of the switch, started with it (api.py). On its own clock, never from a request: a read started by a request holds a
+    database connection just when that page asks for one."""
+    while True:
+        await read_room(store)
+        await asyncio.sleep(ROOM_READ_SECONDS)
+
+
+def room_on() -> bool:
+    """The switch as last read."""
     return _room["on"]
-
-
-def reset_room() -> None:
-    """Read the switch again at the next request (an administrator changed it; tests)."""
-    _room["at"] = float("-inf")
 
 
 def shared_kind(ip: str) -> bool:
@@ -121,7 +121,7 @@ class ModelGuardMiddleware:
             return await self.app(scope, receive, send)
         who, member, v4 = self.identity(scope)
         try:
-            room = v4 and room_on(getattr(scope["app"].state, "store", None))
+            room = v4 and room_on()
             if trap:
                 await redis.set(f"mg:flag:{who}", SHORT if room else "1", ex=ROOM_FLAG_SECONDS if room else FLAG_SECONDS)
                 log.warning("model guard: client %s asked for a trap address (%s) and is flagged for a %s", who, path, "day" if room else "week")

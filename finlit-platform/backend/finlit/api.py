@@ -473,6 +473,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
         from . import ai_modes   # task #794 (F2): the AI modes read once a minute; local mode never reaches an outside AI host
         ai_modes.install()
         ai_modes_keep = asyncio.create_task(ai_modes.keep_fresh(app.state.store.pool)) if store is None else None
+        from . import modelguard   # task #720: the switch guard_visitor_room, read every 20 seconds
+        room_keep = asyncio.create_task(modelguard.keep_room(app.state.store)) if store is None else None
         pages_keep = None
         if store is None and os.environ.get("SECTOR_PAGES_KEEP", "1") == "1":   # task #753 send-back (18 Dec 2026): Sector Pulse / Rotation's model kept ready
             from .sector_api import pages_keeper
@@ -491,6 +493,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             db_warm.cancel()
         if ai_modes_keep:
             ai_modes_keep.cancel()
+        if room_keep:
+            room_keep.cancel()
         if host_watch:
             host_watch.cancel()
         if host_alerts:
