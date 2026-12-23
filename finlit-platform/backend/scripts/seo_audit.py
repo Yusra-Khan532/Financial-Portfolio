@@ -4,9 +4,10 @@ Run it after any redesign, new logo, page move or new page type, and once a mont
 
     .venv/bin/python scripts/seo_audit.py                       # the live site, report to stdout (Markdown)
     .venv/bin/python scripts/seo_audit.py --json out.json       # the raw findings too
-    .venv/bin/python scripts/seo_audit.py --base http://localhost:8000 --sample 3
+    .venv/bin/python scripts/seo_audit.py --base http://localhost:8000 --sample 3 --at-once 4 --pause 0     # a local server: fast
 
-Read-only and polite: GET/HEAD only, at most 4 requests at a time, a few hundred requests in all. It checks:
+Read-only and polite: GET only, one request at a time with a pause of 2 s after each, a few hundred requests in all, so it takes 15 to 40 minutes.
+On 23 Dec 2026 four at once slowed the live site to 6.6 s an answer within 49 seconds (workspace task #720): not on the live site. It checks:
 - the site files (robots.txt, sitemap.xml, llms.txt, favicon.ico, security.txt, the web manifest and its icons) and the hosts (www, http, app.);
 - for every page type (home, company, fund, glossary, tools, sectors, learn, news, legal...): the status, title, description, canonical, robots,
   H1, the crawler text (<main data-seo>), JSON-LD types and logos, the share image and the tab icons, the same HTML for Googlebot and GPTBot,
@@ -162,11 +163,12 @@ def logos_in(items: List[Dict[str, Any]]) -> List[str]:
 
 
 class Audit:
-    def __init__(self, base: str, sample: int, seed: int) -> None:
+    def __init__(self, base: str, sample: int, seed: int, at_once: int = 1, pause: float = 2.0) -> None:
         self.base = base.rstrip("/")
         self.sample = sample
         self.rnd = random.Random(seed)
-        self.sem = asyncio.Semaphore(4)
+        self.sem = asyncio.Semaphore(at_once)
+        self.pause = pause
         self.status_cache: Dict[str, Tuple[int, str]] = {}
         self.findings: Dict[str, Any] = {"base": self.base, "date": date.today().isoformat()}
         self.problems: List[Tuple[str, str, str]] = []   # (severity, area, text)
@@ -178,7 +180,9 @@ class Audit:
         async with self.sem:
             for attempt in range(3):
                 try:
-                    return await c.get(url, headers={"User-Agent": UA.get(ua, ua)}, follow_redirects=follow, timeout=30)
+                    r = await c.get(url, headers={"User-Agent": UA.get(ua, ua)}, follow_redirects=follow, timeout=30)
+                    await asyncio.sleep(self.pause)   # inside the turn: the next request waits for it too
+                    return r
                 except httpx.HTTPError:
                     if attempt == 2:
                         raise
@@ -466,8 +470,12 @@ def main() -> int:
     ap.add_argument("--sample", type=int, default=2, help="sitemap addresses audited per page type (and 3x that checked for status)")
     ap.add_argument("--seed", type=int, default=12)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--at-once", type=int, default=1, help="requests at a time (default 1; 4 only for a local server)")
+    ap.add_argument("--pause", type=float, default=2.0, help="seconds to wait after each request (default 2)")
     a = ap.parse_args()
-    audit = Audit(a.base, a.sample, a.seed)
+    if a.at_once < 1 or a.pause < 0:
+        ap.error("--at-once must be 1 or more, --pause 0 or more")
+    audit = Audit(a.base, a.sample, a.seed, a.at_once, a.pause)
     asyncio.run(audit.run())
     sys.stdout.write(audit.report())
     if a.json:

@@ -1,6 +1,6 @@
 name: Search audit of the live site
 # Every Monday, and on demand: what Google and the AI crawlers receive from https://finlitventures.com (finlit-platform/backend/scripts/seo_audit.py;
-# docs/search-growth/PROGRESS.md "Pipeline", stage S0). Read-only and polite (GET only, 4 at a time, a few hundred requests).
+# docs/search-growth/PROGRESS.md "Pipeline", stage S0). Read-only and polite (GET only, one at a time, 2 s apart, a few hundred requests).
 # The report goes into the run's summary page and is kept as an artifact for 90 days. The run is green whatever it finds: it reports, it does not
 # block anything. "high" problems are counted in the summary's first line; read it in the weekly check (CHECKLIST section 13, "Every week").
 on:
@@ -17,7 +17,7 @@ concurrency: {group: seo-audit, cancel-in-progress: false}
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60    # one request at a time since 23 Dec 2026 (workspace task #720): 15 to 40 minutes
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
