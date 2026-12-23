@@ -159,6 +159,13 @@ _GENERIC = {"world", "largest", "biggest", "smallest", "most", "best", "highest"
             "earn", "return", "doing", "learn", "plan", "free", "day", "month", "week", "hour", "real", "true", "type", "unit", "size",
             "trade", "develop", "has", "have", "had", "does", "did", "get", "got", "give", "take", "show", "tell", "know", "need", "want",
             "go", "come", "see", "look", "find", "keep", "calculate", "calculation", "compute", "mean", "define", "explain", "balance"}
+# Two words that are finance together though neither is alone (CBK-10, dry run 2, 23 Dec 2026: "What is the neutral interest rate, and where do
+# central banks think it is?" scored its own Learn FAQ answer 0: "interest", "rate" and "bank" are kept out of _FINANCE for "bank of the river",
+# so "central" had to be in the line too). The question stays a general one (its own other words must all be in the line), the pair only stops
+# asking for its own words. Only pairs no general question uses, and only those that say how a question asks, never what it is about ("term
+# life cover", "capital gains", "balance of payments" are the subject: PFT-10's glossary line on premiums stays hidden).
+_FINANCE_PHRASE = re.compile(r"\b(?:interest rates?|central banks?|policy rates?|rate (?:cuts?|hikes?))\b", re.I)
+
 _NOT_SUBJECT = {"india", "indian", "i", "nse", "bse"}       # the exchange is where, never what: "NSE sectors" (T1)
 _GENERIC_SUBJECT = {"bank", "banks", "life", "insurance", "financ", "finance", "fund", "funds", "group", "ltd", "limited", "industri", "industries",
                     "motor", "motors", "company", "corporation", "corp", "services", "servic",
@@ -205,7 +212,7 @@ _FRAME = {"compare", "affect", "expect", "expected", "reach", "changed", "help",
           "spending", "spend", "expenditure", "outlook", "release", "trend", "management", "guiding", "guidance", "peer", "flow", "account",
           "theme", "group", "chain", "leader", "council", "meeting", "band", "figure", "holding", "own", "fallen", "us", "mid-size", "textile",
           "home-loan", "sym", "w", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "affected", "impact",
-          "guide", "read", "understand", "check", "doing", "happened", "future", "risk", "safe", "cheap", "expensive",
+          "guide", "read", "understand", "think", "check", "doing", "happened", "future", "risk", "safe", "cheap", "expensive",
           "worth", "main", "behind", "ahead", "against", "versus", "since", "ago", "recent", "recently", "now", "still", "yet", "again", "back"}
 
 _SAME = [(re.compile(r"\bforeign (?:portfolio |institutional )?(?:investors?|institutions?)\b|\bforeign institutional\b"), " fii "),
@@ -314,7 +321,11 @@ def _score(question: str, text: str, named: str = "", context: str = "") -> floa
     if not subject and not _words(question) & _FINANCE:
         # nothing named and no word of finance: the question's own words, those neither common nor how a finance question asks ("football",
         # "cactus", "state", "music"), decide: every one of them in the text, or two (the off-topic probe and OWN-AI's real answers, 22 Dec 2026)
+        # a pair that is finance together ("central bank", "interest rate") is how the question asks, not what it is about: its words leave
+        # the question's own, so the rest ("neutral") decides
+        how = {w for m in _FINANCE_PHRASE.finditer(question) for w in _words(m.group(0))}
         own = {w for w in topic - _GENERIC - _FRAME if not w.isdigit()}
+        own = (own - how) or own        # never all of them: "What is the policy rate?" still asks its own words
         if own and not (own <= said or len(own & said) >= 2):
             return 0.0
         page = bool(_PAGE.search(question)) and bool(own) and own <= said
