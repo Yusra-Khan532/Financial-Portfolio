@@ -1239,12 +1239,37 @@ def breadth_lines(b: Dict[str, Any], crossed: bool) -> Optional[List[str]]:
         net = f": the count rose by a net {t['a200'] - p['a200']:,}." if p and isinstance(p.get("a200"), int) and t["a200"] >= p["a200"] else \
             (f": the count fell by a net {p['a200'] - t['a200']:,}." if p and isinstance(p.get("a200"), int) else ".")
         lines.append("- FinLit's breadth counts do not name the stocks, so which ones crossed above the 200-day average is not held" + net)
+        # B3 (23 Dec 2026, TRD-03): where the stocks above a 200-day average are listed now, and that it is another average, never the crossers
+        lines.append("- The Stock screener lists the stocks now above their 200-day exponential average (its \"Price against 200-day average\" "
+                     "filter above 0), a different average from the simple one counted above; it keeps no record of the day each stock crossed. "
+                     "[FinLit Stock screener]")
     return lines
 
 
 async def breadth_card(gw: Any, crossed: bool) -> Optional[Dict[str, Any]]:
     b = await gw.json("/api/sectors/breadth", subject="Market breadth")
     lines = breadth_lines(b or {}, crossed)
+    if not lines:
+        return None
+    return {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
+            "shared": False, "subject": {"kind": "market", "id": "breadth"}}
+
+
+async def breadth_card_gated(store: Any, crossed: bool, sector_ok: bool) -> Optional[Dict[str, Any]]:
+    """The breadth card read from the breadth job's store (breadth.payload), as Sector Pulse's header and Today card read it whatever the old
+    page's p2_breadth switch says, behind Sector Pulse's plan gate (sector_api.opens_sectors): the gate's answer for a plan without it, and no
+    card before the first count (B3, 23 Dec 2026, the coordinator; B7's dry run 2: a "not counted yet" card grades a fail, the honest not-held
+    reply a gap)."""
+    from .. import breadth as BR
+    from ..sector_api import PLAN_REQUIRED
+    if not sector_ok:
+        return {"kind": "breadth_gate", "text": "Market breadth (how many stocks closed above their 200-day average) is part of Sector Pulse. "
+                f"{PLAN_REQUIRED['detail']} [FinLit plans]", "pages": [{"to": "/plans", "label": "See the plans"}], "sources": [], "shared": False,
+                "subject": {"kind": "market", "id": "breadth"}}
+    b = await BR.payload(store)
+    if b is None:                     # before the first count: no card, the written answer says plainly it is not held (B7's dry run 2)
+        return None
+    lines = breadth_lines({**b, "available": True}, crossed)
     if not lines:
         return None
     return {"kind": "breadth", "text": "\n".join(lines), "pages": [{"to": "/sectors", "label": "Sector Pulse"}], "sources": ["get_market_overview"],
@@ -1358,7 +1383,7 @@ async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optio
     return None
 
 
-async def live_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+async def live_card(gw: Any, question: str, store: Any = None, sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
     """A card of live figures: India's economy (the India economy page), or the company figures the member's plan shows (figures or compare)."""
     keys = economy_ask(question)
     if keys:
@@ -1374,6 +1399,8 @@ async def live_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
         return passes_guard(await index_trend_card(gw, it))
     br = breadth_ask(question)
     if br:
+        if store is not None and sector_ok is not None:      # B3 (23 Dec 2026): the counts from the store, behind Sector Pulse's plan gate
+            return passes_guard(await breadth_card_gated(store, br["crossed"], sector_ok))
         return passes_guard(await breadth_card(gw, br["crossed"]))
     names, symbols = await C.load(gw)
     ask = figures_ask(question, names, symbols)
@@ -1410,9 +1437,49 @@ async def page_figures_card(gw: Any, question: str, page_symbol: Optional[str]) 
     return passes_guard(figures_card(rows, settled)) if settled is not None else None
 
 
+async def holders_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """Institutions' holding of ONE named company, asked with no page or on another company's page (B3, 23 Dec 2026, the coordinator after #2113):
+    the page holders card's own lines (pagecards.holder_lines) from the company's shareholding pattern; None for no company or two."""
+    from . import pagecards as PG
+    if not PG.asks_holders(question):
+        return None
+    try:
+        names, symbols = await C.load(gw)
+        found = C.find(question, names, symbols, limit=2)
+        if len(found) != 1:
+            return None
+        sym = found[0]
+        lines = PG.holder_lines(await gw.json(f"/api/stocks/{sym}/ownership", subject="The shareholding"), question)
+        if not lines:
+            return None
+        try:
+            name = ((await gw.json(f"/api/stocks/{sym}", subject=f"The company {sym}") or {}).get("profile") or {}).get("name") or sym
+        except Exception:            # the name only: the lines stand without it
+            name = sym
+    except Exception as e:           # the pattern not read: the ladder goes on
+        log.warning("ask cards: the holders card was not read (%s)", type(e).__name__)
+        return None
+    return passes_guard({"kind": "holders", "text": "\n".join([f"{name} ({sym}): what institutions hold, from its shareholding pattern:"] + lines),
+                         "pages": [{"to": f"/stocks/{sym}", "label": f"{sym} company report"}], "sources": ["get_shareholding"], "shared": False,
+                         "subject": {"kind": "company", "id": sym}})
+
+
+async def versus_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """CMD-10: a commodity against an index over the span FinLit holds both (ask/versuscards.py); never kept (prices move)."""
+    from . import versuscards as VC
+    if VC.versus_ask(question) is None:
+        return None
+    try:
+        return passes_guard(await VC.versus_card(gw, question))
+    except Exception as e:       # a history not read: the ladder goes on
+        log.warning("ask cards: the versus card was not read (%s)", type(e).__name__)
+        return None
+
+
 async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
     """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
-    or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead."""
+    or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead; named
+    companies with no ranking word get it side by side, each on its own basis (M6-04), when the registry holds two filed figures."""
     from . import kpicards as KC
     from . import kpitable as KT
     table = KT.asks_table(question)
@@ -1420,7 +1487,21 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
         return None
     try:
         names, symbols = await C.load(gw)
-        n = len(C.find(question, names, symbols, limit=3))
+        found = C.find(question, names, symbols, limit=3)
+        n = len(found)
+        if n >= 2 and conn is not None and not KC.RANK.search(KC.norm(question)):
+            try:                                       # S2 (23 Dec 2026): counted only the companies with the KPI asked, so one bank's own NIM
+                n = len(await KC.with_kpi(conn, question, found, names))        # over time is never taken for a cross-company ask
+            except Exception as e:                     # not read: counted as named, as before
+                log.warning("ask cards: the companies' industries were not read (%s)", type(e).__name__)
+        if table and KC.not_comparable(question) and KT.side_by_side_ok(question, n, KT.group_of(question) is not None):
+            try:                                       # M6-04 (23 Dec 2026): named companies, each on its own basis, side by side, never ranked
+                t = await KT.kpi_table_card(conn, question, names, symbols)
+            except Exception as e:                     # not read: the card saying why it is not ranked, as before
+                log.warning("ask cards: the side-by-side KPI table was not read (%s)", type(e).__name__)
+                t = None
+            if t is not None:
+                return passes_guard(t)
         why = KC.not_ranked_card(question, n)          # a KPI each company prints on its own base is never ranked (registry: comparable)
         if why is not None:
             return passes_guard(why)
@@ -1527,7 +1608,8 @@ async def value_card(gw: Any, question: str, page_symbol: Optional[str]) -> Opti
         return None
 
 
-async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
+async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], page_symbol: Optional[str] = None,
+                   sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
     """The card for a question, or None: a kept document card first (nightly, or from an earlier ask of the same tier), then the Glossary, the live
     figures (India's economy, FII and DII flows, the company's report), then a company's KPI from FinLit's KPI registry (task #868), then the Learn docs. A Glossary or document card is kept for its tier; live figures never."""
     if not enabled() or not question or len(question) > 300:
@@ -1548,18 +1630,25 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         if card is not None:
             words = (PG.doc_ask(question) or ("", (), ""))[2]
             card = with_meaning(card, glossary_card(question) or (glossary_card(f"What is {words}?") if words else None))
+    if card is None:                          # B3 (23 Dec 2026, PFT-17): old against new tax regime, the formula and the steps (ask/taxcards.py)
+        from .taxcards import regime_card
+        card = passes_guard(regime_card(question))
     if card is None:
         card = glossary_card(question)
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
         card = await page_card(gw, question, page_symbol, store)
+    if card is None:                          # B3 (23 Dec 2026): institutions' holding of one named company, no page needed
+        card = await holders_card(gw, question)
     if card is None:
-        card = await live_card(gw, question)
+        card = await live_card(gw, question, store, sector_ok)
     if card is None and page_symbol:          # B3 (23 Dec 2026): a figure asked of the page's company ("What is the bank's debt to equity?")
         try:
             card = await page_figures_card(gw, question, page_symbol)
         except Exception as e:       # a route that does not answer: the ladder goes on
             log.warning("ask cards: the page figures were not read (%s)", type(e).__name__)
             card = None
+    if card is None:                          # B3 (23 Dec 2026, CMD-10): gold or silver against the Nifty, over the span FinLit holds both
+        card = await versus_card(gw, question)
     if card is None:                          # B3 (22 Dec 2026): a company's latest quarterly results, figures and the filing's checked words
         card = await results_card(gw, store, question, page_symbol)
     if card is None:                          # B3 (22 Dec 2026): debt, one measure against peers, P/E against its own past (ask/valuecards.py)

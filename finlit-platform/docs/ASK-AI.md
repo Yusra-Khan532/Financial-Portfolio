@@ -1235,6 +1235,12 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
   `request.state.ctx` (`irisjob._AsMember`, a plain ASGI wrapper), so a Gold check reads the paid sections and a Free one doesn't, as those
   members' own requests would. The drill, smoke and own-writer runs that build the same private app read Learn as their member too. Tests:
   `tests/test_ask_873_learn_ctx.py`.
+- **A clarify to a prompt with no anchor is a pass (task #873, the coordinator's decision, 23 Dec 2026):** when a prompt points at a company,
+  fund or IPO ("this stock") but names none, the own path asks back "Which company do you mean?" (B7, #2348; `done.engine == "clarify"`). In
+  the head-to-head that is the right answer, so it scores **pass**. To an anchored prompt (it names a company, or doesn't point at one) a clarify
+  scores **fail**. `irischeck.clarify_is_right` uses the serve path's own rule, `ask/clarify.unanchored`, with no page or history, plus the
+  prompt's own entities. It flags COM-31, MFD-10, NEW-17, EST-03 and EST-10. A clarify is recognised by its engine, never its wording, both when
+  asked (`check.run`) and when graded again (`irischeck.regrade`). Tests: `tests/test_ask_873_clarify.py`.
 
 **B8, the head-to-head again (task #799, 18 Dec 2026).** The newest job run (11 Dec, run 2, Claude Haiku) passed 10 of the 13 prompts in the file
 (2 partial, 1 fail) against FinLit's 1 pass of the same 13 on 6 Dec; the other 13 of the 26 are not in the repository (the team's file
@@ -1482,6 +1488,13 @@ NPAs, TCS and HCLTech geography and auto market shares ended without figures. Th
   last year") is not a ranking.
   The company card leaves out a quote the registry marks `quoteHasLabel: false` (a bare row of numbers, A13's #1975) and cites the document
   and page alone.
+
+- **The reading order, measured** (22 Dec 2026, B3; `ask/owncheck.py`, applied by the check run after the fixed checks): when FinLit holds what a question asks, its own industry report
+  (the Learn doc ownreports reads first) or filed KPI registry values for the company asked about (a page company in the answer check, filed cells
+  only), an answer that uses neither loses 15 points per thing missed (at most two) in the answer check's code checks (`bankcheck.fixed`,
+  `check.fixed_score`), with the reason named ("FinLit's own report on Textiles & Apparels was not used"; "FinLit's filed Gross NPA for
+  CENTRALBK (2.39%, Q2 FY27) was not used"). Used means the report cited (FinLit Learn) or one of the KPI's last filed values in the text. A
+  fixed reply (guard, advice, no estimates) is never marked down for what it did not read; a store that cannot be read costs nothing.
 
 ## The Prism summary without a model (task #832, FinLit AI plan F3, row 2 of docs/finlit-ai/NO-API.md)
 
