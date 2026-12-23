@@ -57,3 +57,25 @@ def test_a_company_card_line_with_no_source_is_still_unsourced():
     assert bankcheck.measures(t)["cited"] is False
     row = {"intent": "FACT", "freshness": "L", "refusal": None, "question": QUESTION}
     assert "no source named" in bankcheck.fixed(t, None, row, "local")["notes"]
+
+
+# B7's review of 248 served own-path answers (23 Dec 2026): 22 still read as unsourced. A doc or section title with its own brackets ("Real Estate
+# Investment Trusts (REITs)", "The industry today (part 1)") broke the bracket match, and a "?view=full#..." link could pass 200 characters.
+SERVED = (
+    "- REITs held ₹1.2 lakh Cr of assets in Sep 2026 (FinLit Learn: Real Estate Investment Trusts (REITs) › Who is in it · 22 Dec 2026, "
+    "finlitventures.com/learn/sectors/realty/reits)",
+    "- GDP grew 7.1% in Jul–Sep 2026 (FinLit Learn: Indian economy › The industry today (part 1) · 22 Dec 2026, finlitventures.com/learn/economy)",
+    "- The repo rate is 6.00% since 4 Dec 2026 (FinLit Learn: RBI monetary policy and interest rates › Method and sources (part 3) · 22 Dec 2026, "
+    "finlitventures.com/learn/economy/rbi-monetary-policy-and-interest-rates?view=full#meth-the-rate-decisions-and-the-dates-of-the-next-meetings"
+    "-with-their-sources-and-each-figure-as-the-release-gives-it)",
+)
+
+
+def test_a_served_learn_cite_with_brackets_in_its_title_or_a_long_link_names_its_source():
+    for t in SERVED:
+        assert bankcheck.measures(t)["cited"] is True, t
+
+
+def test_a_half_written_or_bare_finlit_bracket_is_still_no_source():
+    for t in ("- Bank credit rose 11.8% in the year to 5 Dec 2026 (FinLit)", "- Bank credit rose 11.8% in 2026 (FinLit Learn: Banks"):
+        assert bankcheck.measures(t)["cited"] is False, t

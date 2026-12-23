@@ -107,9 +107,26 @@ async def admin_ctx(pool):
                verified=True, mfa_ok=True, totp=True, csrf="ai-h2h-check")
 
 
+class _AsMember:
+    """Every request into the private app carries the check's member as request.state.ctx, the place auth.service.current() reads first (task
+    #873, OWN-AI's finding on dev, 23 Dec 2026). The dependency overrides below answer the routes that ask for secure_ctx or user_ctx; FinLit
+    Learn's routes (/api/learn/doc, /pieces, /ai) call current(request), which knew only the session cookie the private app never has, so a
+    Gold check read Learn as a signed-out visitor (free sections only). A plain ASGI wrapper: the streamed answer passes through untouched.
+    Each request gets its own state dict, so nothing is shared between requests or checks."""
+
+    def __init__(self, app: Any, ctx: Any) -> None:
+        self.app, self.ctx = app, ctx
+
+    async def __call__(self, scope: Dict[str, Any], receive: Any, send: Any) -> None:
+        if scope.get("type") in ("http", "websocket"):
+            scope = dict(scope, state={**(scope.get("state") or {}), "ctx": self.ctx})
+        await self.app(scope, receive, send)
+
+
 def private_app(settings, store, ctx):
     """The site's own app in this process, with its state set as the web process sets it (store, settings, limiter) but none of its warm-ups, and the
-    sign-in step answered with `ctx`. Nothing outside this process can reach it."""
+    sign-in step answered with `ctx`, for every route (the dependency overrides) and for every read of the member (`_AsMember`: FinLit Learn's
+    routes read it with current()). Nothing outside this process can reach it."""
     from .. import dataplatform
     from ..api import create_app
     from ..auth import routes as auth_routes
@@ -125,6 +142,7 @@ def private_app(settings, store, ctx):
         return ctx
     app.dependency_overrides[auth_routes.secure_ctx] = as_admin
     app.dependency_overrides[auth_routes.user_ctx] = as_admin
+    app.add_middleware(_AsMember, ctx=ctx)
     return app
 
 
