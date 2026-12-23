@@ -23,6 +23,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B74": {"CTY-US-03": "What are the Magnificent Seven, and how much of the index's return came from them?"},
     "B73": {"CTY-EU-02": "Why are European stocks cheaper than US stocks?"},
     "B72": {"MAC-10": "Are emerging markets expected to do better than developed markets next year?"},
     "B71": {"PEQ-17": "How do listed managers like Blackstone and KKR make money, and how are they valued?"},
@@ -93,6 +94,7 @@ NEXT_RELEASE = {
     "B71": date(2027, 3, 5),    # Blackstone and KKR annual reports (Form 10-K) for 2026, about late Feb 2027
     "B72": date(2027, 1, 31),    # IMF World Economic Outlook Update, about late January 2027
     "B73": date(2027, 5, 31),    # ECB Financial Stability Review, May 2027
+    "B74": date(2027, 5, 31),    # ECB Financial Stability Review, May 2027
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)

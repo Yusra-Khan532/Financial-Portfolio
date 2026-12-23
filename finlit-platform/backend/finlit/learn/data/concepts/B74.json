@@ -1,0 +1,128 @@
+{
+ "doc_id": "B74",
+ "path": "/learn/economy/magnificent-seven-index-concentration",
+ "title": "The Magnificent Seven: index concentration, and how a group's share of the return is worked out",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · World",
+ "sub": "Who the Magnificent Seven are, what the ECB says about concentration in US shares, and how to work out how much of an index's return came from a group.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>ECB Financial Stability Review</b>, 18 Nov 2026</span><span>Next release <b>ECB Financial Stability Review, May 2027</b></span><span>Source: ECB; FinLit</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "World",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Magnificent Seven": "A market nickname for seven large US technology-related companies.",
+  "Market-value weighting": "An index rule that gives each company a weight equal to its share of the index's total market value.",
+  "Return contribution": "A member's weight at the start of a period times its return over the period: its part of the index's return."
+ },
+ "questions": [
+  "What are the Magnificent Seven, and how much of the index's return came from them?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What are the Magnificent Seven, and how much of the index's return came from them?",
+   "a": "A nickname for Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia, Tesla. Their share of an index's return is weight × return, summed, over the index return; FinLit's example gives 57%. FinLit holds no S&P 500 weights.",
+   "src": "From The Magnificent Seven › How the share is worked out · FinLit; ECB"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The <span class=\"kd-term\">Magnificent Seven</span><button type=\"button\" class=\"kd-i\" data-g=\"Magnificent Seven\" aria-label=\"What is Magnificent Seven?\">i</button> are seven large US technology-related companies; the ECB notes rising concentration among the largest such firms.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Companies</small><b>7</b><span>A market nickname</span></div><div class=\"kd-tile\"><small>Concentration</small><b>Increased</b><span>Largest US tech and AI firms · ECB, Nov 2026</span></div><div class=\"kd-tile\"><small>Example weight</small><b>30%</b><span>FinLit's example</span></div><div class=\"kd-tile\"><small>Example index return</small><b>13.1%</b><span>FinLit's example</span></div><div class=\"kd-tile\"><small>Example share of return</small><b>57%</b><span>FinLit's example</span></div><div class=\"kd-tile\"><small>Actual share</small><b>Not held</b><span>FinLit holds no S&P 500 weights</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 45
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "Who they are",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The name covers Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia and Tesla; it is a market nickname for these seven US-listed companies.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Company</th><th>Listed in</th></tr></thead><tbody><tr><td>Alphabet</td><td>United States</td></tr><tr><td>Amazon</td><td>United States</td></tr><tr><td>Apple</td><td>United States</td></tr><tr><td>Meta Platforms</td><td>United States</td></tr><tr><td>Microsoft</td><td>United States</td></tr><tr><td>Nvidia</td><td>United States</td></tr><tr><td>Tesla</td><td>United States</td></tr></tbody></table></div><p>The ECB's November 2026 review notes that concentration risk has increased as valuations have kept rising, especially among the largest US technology and AI-related firms, and that euro area markets are less concentrated in these sectors. Source: <a class=\"kd-lk2\" href=\"https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a>, ECB, Financial Stability Review, November 2026 (published 18 Nov 2026).</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 74
+  },
+  {
+   "no": 3,
+   "key": "how",
+   "title": "How the share is worked out",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Under <span class=\"kd-term\">Market-value weighting</span><button type=\"button\" class=\"kd-i\" data-g=\"Market-value weighting\" aria-label=\"What is Market-value weighting?\">i</button>, a group's <span class=\"kd-term\">Return contribution</span><button type=\"button\" class=\"kd-i\" data-g=\"Return contribution\" aria-label=\"What is Return contribution?\">i</button> is its weight times its return; FinLit's example gives 57% of the index's return.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Step</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td>1. Group's weight at the start</td><td>Its market value ÷ the index's</td><td>30%</td></tr><tr><td>2. Group's return</td><td>Over the period</td><td>25%</td></tr><tr><td>3. The rest's return</td><td>The other 70%</td><td>8%</td></tr><tr><td>4. Index return</td><td>0.30 × 25% + 0.70 × 8%</td><td>13.1%</td></tr><tr><td>5. Group's contribution</td><td>0.30 × 25%</td><td>7.5 points</td></tr><tr><td>6. Share of the index return</td><td>7.5 ÷ 13.1</td><td>57%</td></tr></tbody></table></div><p>The figures are round and stated, not the S&P 500's. Over longer periods weights change as prices move, so the sum is done period by period.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 86
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "What to read",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "A large share of the return from a few companies means the index's result depends on them; it says nothing on its own about what comes next.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Which index</td><td>Each index gives the seven its own weights</td></tr><tr><td>Which period</td><td>The share swings from year to year</td></tr><tr><td>Equal weighting</td><td>An equal-weighted version of the same index shows how the average member did</td></tr><tr><td>Valuations</td><td><a class=\"kd-lk2\" href=\"/learn/economy/european-vs-us-share-valuations\">European and US share valuations</a></td></tr></tbody></table></div><p>FinLit holds no S&P 500 constituent weights, so it does not give the seven's actual share, and it gives no view on any of them.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 69
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on the Magnificent Seven.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What are the Magnificent Seven, and how much of the index's return came from them?</summary><div><p>The Magnificent Seven is a market nickname for seven large US technology-related companies: Alphabet, Amazon, Apple, Meta Platforms, Microsoft, Nvidia and Tesla. The ECB's November 2026 Financial Stability Review notes that concentration has increased as valuations of the largest US technology and AI-related firms kept rising. A group's share of an index's return is each member's weight times its return, added up, divided by the index's return: in FinLit's example, a 30% weight returning 25% gives 57% of a 13.1% index return. FinLit holds no S&P 500 weights, so it does not give the actual share.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 111
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The concentration finding is the ECB's, from its review of November 2026; the method and example are FinLit's arithmetic on stated figures.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.ecb.europa.eu/press/financial-stability-publications/fsr/html/ecb.fsr202611~e03b919d36.en.html\" target=\"_blank\" rel=\"noopener\">ECB</a>: Financial Stability Review, November 2026, chapters 2 and 4, published 18 Nov 2026</li><li>FinLit: the return-contribution method and example, Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 23
+  }
+ ]
+}
