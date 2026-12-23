@@ -1093,6 +1093,8 @@ def page_links(calls: Iterable[Tuple[str, Dict[str, Any]]]) -> List[Dict[str, st
                 from ..learn.api import piece_chips
                 for c in piece_chips(args.get("query"))[:1]:
                     add(c["to"], c["label"])
+        elif name == "get_earnings_calls":   # task #882: the calls and their summaries are on the Concall Monitor
+            add("/concalls", "Concall monitor")
         elif name == "read_finlit_page":     # task #614: any FinLit page, linked by its own address
             from .site_pages import BY_KEY, link_of
             pg = BY_KEY.get(str(args.get("page") or ""))

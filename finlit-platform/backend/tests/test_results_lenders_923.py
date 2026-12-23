@@ -81,3 +81,42 @@ async def test_the_pending_query_runs_on_postgres_and_reads_a_lenders_filing_aga
             await c.execute("DELETE FROM filing_statement_reads WHERE link = ANY($1::text[])", links)
             await c.execute("DELETE FROM document_pages WHERE link = ANY($1::text[])", links)
             await c.execute("DELETE FROM company_classification WHERE symbol LIKE 'ZZ923%'")
+
+
+# ------------------------------------------------------------------------------------------- insurers (kpireg/insurer_pl.py)
+def test_an_insurers_filing_is_read_by_irdais_formats_with_its_own_reader_version():
+    from finlit.kpireg import insurer_pl as IPL
+    from test_insurer_pl_923 import FILED as IFILED, GENERAL, GHEAD, HEAD as IHEAD, LIFE
+    assert RS.reader_for("Insurance") == RS.JOB_READER_INS == f"{RS.JOB_READER}+{IPL.READER}"
+    assert len({RS.reader_for(i) for i in ("Banks", "Finance", "Insurance", None)}) == 4
+    for pages in ([IHEAD + LIFE], [GHEAD + GENERAL]):
+        tabs = RS.tables_for("Insurance", pages, IFILED)
+        assert tabs and {t["reader"] for t in tabs} == {IPL.READER}
+        q = max((c for c in tabs[0]["columns"] if c["kind"] == "Q"), key=lambda c: c["periodEnd"])
+        assert q["periodEnd"] == "2026-09-30" and q["row"]["profitLossAfterTaxAndExtraordinaryItems"] > 0
+    # an insurance company without IRDAI's formats (a broker, a claims administrator) is read by pl.read as before, never lost
+    assert RS.tables_for("Insurance", LT_PAGES) == pl.read(LT_PAGES) != []
+
+
+@pytest.mark.integration
+async def test_the_pending_query_reads_an_insurers_filing_again_only_for_the_insurer_version(store):  # noqa: F811
+    links = ["https://x/zzins-q2.pdf"]
+    async with store.pool.acquire() as c:
+        try:
+            await c.execute("INSERT INTO company_classification (symbol, macro_sector, sector, industry, basic_industry, source, rule_version) "
+                            "VALUES ('ZZ923INS', 'x', 'x', 'Insurance', 'Life Insurance', 'test', 1) ON CONFLICT (symbol) DO UPDATE SET "
+                            "industry = EXCLUDED.industry")
+            await c.execute("INSERT INTO document_pages (link, symbol, kind, title, filed, pages) VALUES ($1, 'ZZ923INS', $2, 'r', $3, '[]'::jsonb) "
+                            "ON CONFLICT (link) DO NOTHING", links[0], RS.KIND, FILED)
+            await c.execute("INSERT INTO filing_statement_reads (link, symbol, reader, status, kept, dropped, not_read, read_at) "
+                            "VALUES ($1, 'ZZ923INS', $2, 'none', 0, 0, '{}'::jsonb, now()) ON CONFLICT (link) DO UPDATE SET reader = EXCLUDED.reader",
+                            links[0], RS.JOB_READER)
+            q = f"SELECT d.link, c.industry {RS.PENDING} AND d.symbol LIKE 'ZZ923%' LIMIT $3"   # nosec B608 - a constant fragment
+            rows = await c.fetch(q, RS.KIND, RS.JOB_READER, 10, RS.JOB_READER_BANK, RS.JOB_READER_NBFC)
+            assert [(r["link"], r["industry"]) for r in rows] == [(links[0], "Insurance")]
+            await c.execute("UPDATE filing_statement_reads SET reader = $2 WHERE link = $1", links[0], RS.JOB_READER_INS)
+            assert await c.fetch(q, RS.KIND, RS.JOB_READER, 10, RS.JOB_READER_BANK, RS.JOB_READER_NBFC) == []
+        finally:
+            await c.execute("DELETE FROM filing_statement_reads WHERE link = ANY($1::text[])", links)
+            await c.execute("DELETE FROM document_pages WHERE link = ANY($1::text[])", links)
+            await c.execute("DELETE FROM company_classification WHERE symbol LIKE 'ZZ923%'")

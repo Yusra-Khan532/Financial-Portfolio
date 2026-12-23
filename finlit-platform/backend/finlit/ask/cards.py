@@ -1384,7 +1384,17 @@ async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optio
 
 
 async def live_card(gw: Any, question: str, store: Any = None, sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
-    """A card of live figures: India's economy (the India economy page), or the company figures the member's plan shows (figures or compare)."""
+    """A card of live figures: India's economy (the India economy page), or the company figures the member's plan shows (figures or compare).
+    A route that does not answer is no card, never an error (B3's pass of 23 Dec 2026: MKT-17's flows read raised out of card_for, so every card
+    rung after this one was skipped): the ladder goes on, as with the page figures card."""
+    try:
+        return await _live_card(gw, question, store, sector_ok)
+    except Exception as e:
+        log.warning("ask cards: the live figures were not read (%s)", type(e).__name__)
+        return None
+
+
+async def _live_card(gw: Any, question: str, store: Any = None, sector_ok: Optional[bool] = None) -> Optional[Dict[str, Any]]:
     keys = economy_ask(question)
     if keys:
         return passes_guard(await economy_card(gw, keys))
@@ -1543,6 +1553,19 @@ def with_meaning(card: Dict[str, Any], gloss: Optional[Dict[str, Any]]) -> Dict[
                 pages=(card.get("pages") or []) + [p for p in (gloss or {}).get("pages") or [] if p not in (card.get("pages") or [])])
 
 
+async def group_growth_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
+    """M6-10: an NSE group's fastest revenue growers and the ones that shrank in the latest quarter, from FinLit's results page
+    (ask/groupresults.py); never kept (results are declared through the season)."""
+    from . import groupresults as GR
+    if GR.asks_group_growth(question) is None:
+        return None
+    try:
+        return passes_guard(await GR.group_growth_card(gw, conn, question))
+    except Exception as e:       # the results or the classification not read: the ladder goes on
+        log.warning("ask cards: the group results card was not read (%s)", type(e).__name__)
+        return None
+
+
 async def ipo_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
     """M6-25: the IPOs of one sector that listed in a year, from FinLit's IPO records (ask/ipocards.py); never kept (prices move)."""
     from . import ipocards as IC
@@ -1659,7 +1682,9 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
             if card is None:
                 card = await profile_card(gw, question, page_symbol)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
             if card is None:
-                card = await ipo_card(gw, conn, question)        # M6-25 (B3, 23 Dec 2026): one sector's IPOs of a year, from FinLit's IPO records
+                card = await ipo_card(gw, conn, question)
+            if card is None:
+                card = await group_growth_card(gw, conn, question)    # M6-10 (B3, 23 Dec 2026): a group's revenue growth, latest quarter        # M6-25 (B3, 23 Dec 2026): one sector's IPOs of a year, from FinLit's IPO records
             if card is None:
                 card = await library_card(conn, question, levels)
     if fresh and card is not None and card.get("shared"):
