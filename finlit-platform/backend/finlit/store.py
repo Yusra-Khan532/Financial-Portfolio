@@ -29,8 +29,9 @@ from .snapshot import LENDER_OP, LENDER_RULE, SNAPSHOT_VERSION
 from .normalize.statements import LENDER_SECTORS
 
 LENDER_SECTORS_SQL = ", ".join("'" + s.replace("'", "''") + "'" for s in sorted(LENDER_SECTORS))   # code constants only
-# 23 Dec 2026 (for #899): from this moment (FinEdge ended: 26 Dec 23:59 IST) a flagged lender-kind report built before lenderRule 2 is rebuilt
-# also outside the top set (Store.LENDER_FLAGGED_KIND); until then only inside it and among the reports members use or opened
+# 23 Dec 2026 (for #899): from this moment (27 Dec 00:00 IST, the coordinator's date; set when FinEdge was to end on 26 Dec and kept there after
+# #2384 moved that end to 22 Jan 2027) a flagged lender-kind report built before lenderRule 2 is rebuilt also outside the top set
+# (Store.LENDER_FLAGGED_KIND); until then only inside it and among the reports members use or opened
 LENDER_ALL_FROM = datetime(2026, 12, 26, 18, 30, tzinfo=timezone.utc)
 from .config import Settings, get_settings
 

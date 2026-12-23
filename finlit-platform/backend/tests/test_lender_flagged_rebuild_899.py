@@ -4,7 +4,7 @@ rebuild selection (store.LENDER_STALE, branch 2) took a lender-kind report only 
 reports built before #1845. A rebuild under #2288 strikes their operating profit after interest (the build marks a lender kind's rows) and stamps
 lenderRule 2, so it is asked once.
 
-Now a flagged lender-kind report built before lenderRule 2 is rebuilt too (store.LENDER_FLAGGED_KIND): until FinEdge ends (26 Dec 23:59 IST) only
+Now a flagged lender-kind report built before lenderRule 2 is rebuilt too (store.LENDER_FLAGGED_KIND): until 26 Dec 23:59 IST (the coordinator's date, set for FinEdge's end and kept after #2384 moved that end) only
 inside the top set or among the reports members use or opened (pinned, viewed), first in that set's order (REBUILD); from 27 Dec every one, also
 outside the top set, after the whole top set, each once, as #789 did. The read-time restatement (lender_basis.by_kind, stale) is unchanged, so a
 flagged lender is never restated twice. Never a bank; never a sector that is not a lender kind."""
@@ -20,7 +20,7 @@ from finlit.store import LENDER_ALL_FROM
 
 pytestmark = pytest.mark.integration
 
-BEFORE = datetime(2026, 12, 26, 18, 29, tzinfo=timezone.utc)      # 26 Dec 23:59 IST: FinEdge still on
+BEFORE = datetime(2026, 12, 26, 18, 29, tzinfo=timezone.utc)      # 26 Dec 23:59 IST: before the switch
 AFTER = datetime(2026, 12, 27, 0, 30, tzinfo=timezone.utc)        # 27 Dec 06:00 IST
 
 
@@ -61,7 +61,7 @@ async def _cleanup(store, top, low):  # noqa: F811
 NBFC = "Non Banking Financial Company (NBFC)"
 
 
-async def test_an_sbicard_like_flagged_nbfc_in_the_top_set_is_rebuilt_once_before_and_after_finedge_ends(store):  # noqa: F811
+async def test_an_sbicard_like_flagged_nbfc_in_the_top_set_is_rebuilt_once_before_and_after_the_switch(store):  # noqa: F811
     top, low, put, report = await _setup(store)
     try:
         await put(top, report(NBFC))                                               # flagged, built before lenderRule 2, fresh (1 hour)
@@ -79,7 +79,7 @@ async def test_a_vijifin_like_flagged_nbfc_outside_the_top_set_waits_for_27_dec_
     top, low, put, report = await _setup(store)
     try:
         await put(low, report(NBFC))
-        assert low not in await store.pending_symbols(limit=3, now=BEFORE)         # until FinEdge ends: the top set and what members use only
+        assert low not in await store.pending_symbols(limit=3, now=BEFORE)         # before the switch: the top set and what members use only
         assert await store.lender_rebuilds_pending(limit=3, now=BEFORE) == {"top": 0, "outside": 0}
         pending = await store.pending_symbols(limit=3, now=AFTER)                  # from 27 Dec: every one, after the whole top set
         assert low in pending
@@ -112,7 +112,8 @@ async def test_never_a_bank_never_a_sector_that_is_not_a_lender_kind_and_the_unf
         await _cleanup(store, top, low)
 
 
-def test_the_switch_is_after_finedge_ends():
-    from finlit.jobs.registry import FINEDGE_ENDS
-    assert LENDER_ALL_FROM == datetime(2026, 12, 26, 18, 30, tzinfo=timezone.utc) > datetime.fromisoformat(FINEDGE_ENDS)
+def test_the_switch_is_27_dec_whatever_finedges_end():
+    # 23 Dec 2026, the coordinator after #2384 moved FinEdge's end to 22 Jan 2027: the switch stays at 27 Dec 00:00 IST ("a wrong operating
+    # profit shouldn't wait a month"); it is a date of its own, not FinEdge's end
+    assert LENDER_ALL_FROM == datetime(2026, 12, 26, 18, 30, tzinfo=timezone.utc)
     assert BEFORE < LENDER_ALL_FROM <= AFTER
