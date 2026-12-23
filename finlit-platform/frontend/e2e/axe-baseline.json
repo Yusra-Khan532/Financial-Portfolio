@@ -1,59 +1,34 @@
 {
   "note": "Serious and critical axe findings still open per page (task #671). An empty list = a clean page: any serious or critical finding there fails e2e/axe_audit.mjs. Shrink a list when its finding is fixed; never add to it to make a check pass.",
   "axe": "4.14.1",
-  "measured": "2026-12-18",
+  "measured": "2026-12-22",
   "pages": {
-    "home": [
-      "aria-allowed-attr",
-      "aria-required-children",
-      "label-content-name-mismatch",
-      "nested-interactive"
-    ],
-    "company": [
-      "label-content-name-mismatch"
-    ],
-    "screener": [
-      "label-content-name-mismatch",
-      "nested-interactive"
-    ],
-    "fund": [
-      "color-contrast",
-      "label-content-name-mismatch",
-      "nested-interactive"
-    ],
-    "etf": [
-      "label-content-name-mismatch"
-    ],
-    "glossary-term": [
-      "label-content-name-mismatch"
-    ],
-    "learn": [
-      "label-content-name-mismatch"
-    ],
-    "news-journal": [
-      "label-content-name-mismatch"
-    ],
-    "global-desk": [
-      "label-content-name-mismatch"
-    ],
-    "calculators": [
-      "label-content-name-mismatch"
-    ],
-    "sip-calculator": [
-      "aria-valid-attr-value",
-      "label-content-name-mismatch",
-      "scrollable-region-focusable"
-    ],
-    "plans": [
-      "aria-required-children",
-      "label-content-name-mismatch"
-    ],
-    "about": [
-      "label-content-name-mismatch"
-    ],
-    "contact": [
-      "label-content-name-mismatch"
-    ],
-    "login": []
+    "home": [],
+    "company": [],
+    "company-up": [],
+    "screener": [],
+    "fund": [],
+    "etf": [],
+    "glossary-term": [],
+    "learn": [],
+    "news-journal": [],
+    "global-desk": [],
+    "calculators": [],
+    "sip-calculator": [],
+    "plans": [],
+    "about": [],
+    "contact": [],
+    "login": [],
+    "editorial-policy": [],
+    "corrections": [],
+    "data-sources": [],
+    "data-stories": [],
+    "data-story": [],
+    "learning-paths": [],
+    "path-basics": [],
+    "path-statements": [],
+    "path-ratios": [],
+    "path-valuation": [],
+    "path-funds": []
   }
 }

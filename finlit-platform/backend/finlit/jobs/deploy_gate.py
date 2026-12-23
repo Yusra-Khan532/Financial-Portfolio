@@ -40,7 +40,7 @@ Each move stopped what was running and started the supervisor's memory again: ai
     holding nothing, while the supervisor has run less than that), unless it is URGENT (a commit in the move marked [jobs-urgent], or the owner's
     `deploy.sh jobs force`, which skips the gate as before). The hard bound (batch plus drain) still caps how stale the job code gets.
   * A job that runs alone counts as a long job here (the supervisor names it in its heartbeat, `alone`): a move waits for it as for a bulk job,
-    within the same bound. The website keeps deploying as before; only the jobs container waits.
+    within the same bound. Only while it runs (22 Dec 2026, for #899): a name in `alone` that is not in `running` is ignored. The website keeps deploying as before; only the jobs container waits.
 
 NO-PROMISE JOBS YIELD (12 Dec 2026). A job with no time promise (sla "none") never makes a move wait: at the drain point a resumable one running
 then stops and continues after the move (yields_to_move; the supervisor stops it only when every long job still running is such a job, so it keeps
@@ -181,8 +181,12 @@ async def check(store: Any, sha: str, env: Optional[Mapping[str, str]] = None, n
     jobs = build_jobs(env)
     cls = {j.name: j.cls for j in jobs}
     long_running = [n for n in (beat.get("running") or []) if cls.get(n) in LONG_CLASSES]
-    # 21 Dec 2026 (for #881): a job that runs alone (running, or about to start: its run-alone wait has begun) counts as long, whatever its class
-    long_running += [n for n in (beat.get("alone") or []) if n and n not in long_running]
+    # 21 Dec 2026 (for #881): a job that runs alone counts as long, whatever its class. 22 Dec 2026 (for #899): only while it is RUNNING. A jobs
+    # container without #2271 also names the job only queued for the run-alone turn, and once the move drains that job cannot start (it is long),
+    # so the move waited for it until the hard bound (17:01 to 21:56 UTC, "waiting for data-shadow", nothing running). This side runs in the app
+    # container, which takes every website deploy, so the check holds whatever job code the jobs container still runs.
+    running = set(beat.get("running") or [])
+    long_running += [n for n in (beat.get("alone") or []) if n and n in running and n not in long_running]
     started = beat.get("startedAt")
     d = decide(long_running, await read_hold(redis), sha, now, Policy.from_env(env, jobs), alive, pending_since,
                float(started) if isinstance(started, (int, float)) else None, urgent)

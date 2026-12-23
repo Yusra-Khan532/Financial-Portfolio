@@ -1,0 +1,538 @@
+{
+ "doc_id": "A-B-financial-services--insurance--insurance-distributors",
+ "path": "/learn/sectors/financial-services/insurance/insurance-distributors",
+ "title": "Insurance Distributors",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's insurance distributors and health-claims administrators earn, what IRDAI's FY25 figures show for health claims, TPAs, brokers and the channels' shares of premium, and Medi Assist's Jul–Sep 2026 results and valuation, from FinLit data, IRDAI and the company.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-financial-services--insurance--insurance-distributors.json",
+ "type": "full",
+ "questions": [
+  "What does a TPA such as Medi Assist do, and how does it earn?",
+  "How much of India's health insurance goes through brokers, agents and TPAs?",
+  "How did Medi Assist do in Jul–Sep 2026?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Medi Assist, the one listed insurance distributor, is worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,847</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); TPAs settled 69 per cent of India's 326.01 lakh health claims in FY25, IRDAI reports.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company in Insurance Distributors, <a class=\"kd-lk2\" href=\"/stocks/MEDIASSIST\">Medi Assist Healthcare Services</a>, worth ₹<span class=\"lv\" data-lv=\"c:MEDIASSIST:market_cap:0g\">1,847</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).</span></li><li><b>Latest quarter.</b> <span>Medi Assist's revenue rose 3.9% to ₹241.5 Cr in Jul–Sep 2026 and its net profit attributable to shareholders to ₹21.5 Cr from ₹8.0 Cr, as its operating margin widened 3.3 points to 20.4%, in FinLit's stored results.</span></li><li><b>Claims.</b> <span>General and health insurers settled 326.01 lakh health claims worth ₹94,247.60 Cr in FY25; 224.08 lakh of them, worth ₹55,090.59 Cr, went through TPAs, IRDAI reports.</span></li><li><b>TPAs.</b> <span>There were 17 active TPAs at 31 Mar 2025, with 2,73,816 hospital network agreements between them.</span></li><li><b>Health premium.</b> <span>Health insurance premium of general and health insurers was ₹1,17,504.82 Cr in FY25, up 9.12%; brokers brought in 31.98% of it and individual agents 30.57%.</span></li><li><b>Intermediaries.</b> <span>India had 771 valid insurance brokers, 661 active corporate agents and 22 active web aggregators at 31 Mar 2025.</span></li><li><b>Price.</b> <span>Medi Assist's share price moved <span class=\"lv\" data-lv=\"c:MEDIASSIST:return_1y:1s\">−43.8</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; it trades at <span class=\"lv\" data-lv=\"c:MEDIASSIST:pe_ttm:1\">17.3</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:MEDIASSIST:pb:2\">2.07</span>× its book value.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 187
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company sits in Insurance Distributors: Medi Assist, a health-claims administrator worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,847</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); 17 TPAs, 771 brokers and 661 corporate agents were active at 31 Mar 2025.",
+   "body_html": "<p>Insurance distributors sell or service insurance for insurers. They do not carry the risk of a policy themselves: the insurer does. IRDAI, the insurance regulator, licenses each kind separately. Insurance brokers act for the buyer and place business with insurers; corporate agents are banks, NBFCs and other firms that sell insurers' policies to their own customers; web aggregators sell online; point of sales persons sell simple products; and third party administrators (TPAs) service health insurance claims for insurers. FinLit's Quick view of 11 Dec 2026 describes the group as firms that sell or service insurance for insurers, here a health-insurance claims administrator.</p><p><b>The listed company.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company in the sub-industry: <a class=\"kd-lk2\" href=\"/stocks/MEDIASSIST\">Medi Assist Healthcare Services</a>. It is a TPA, FinLit's Quick view notes: insurers pay it to process health claims and approve cashless hospital treatment; it also sells software and licences, and runs Mayfair We Care abroad. Its income follows the number of health policies and claims it handles. Medi Assist's own site says it was incorporated in 2000 and that Medi Assist TPA registered with IRDAI as a third party administrator in 2002.</p><p><b>Value chain.</b> In health insurance the chain runs from the insurer, which writes the policy and pays the claim, through the distributor that sold it (an agent, broker, bank or website), to the policyholder and the hospital that treats them. The TPA sits between the insurer, the hospital and the patient: it holds agreements with hospitals, approves cashless treatment and processes reimbursement claims. IRDAI's annual report for FY25 shows the scale: TPAs held 2,73,816 hospital network agreements at 31 Mar 2025, and a hospital may tie up with more than one TPA.</p><p><b>Where it sits.</b> This report is one part of FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/insurance?view=full\">Insurance industry deep report</a>, which covers the insurers themselves and the industry-wide picture; the <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/insurance/life-insurance\">Life Insurance report</a> and the <a class=\"kd-lk2\" href=\"/learn/sectors/financial-services/insurance/general-insurance\">General Insurance report</a> cover the two kinds of insurer. This report does not repeat them. It goes deeper on distribution and claims servicing: how the channels share premium, how many intermediaries IRDAI counts, how claims flow through TPAs, and the TPAs IRDAI names with their networks.</p><p><b>Size and concentration.</b> With one listed company, Medi Assist holds <span class=\"lv\" data-lv=\"c:MEDIASSIST:share_of_value_pct:1\">100.0</span>% of the sub-industry's value of ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,847</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). The listed share of the business itself is far smaller: IRDAI counted 17 active TPAs at 31 Mar 2025, and the TPAs it names held hospital networks of up to 31,141 agreements each. Medi Assist Insurance TPA held 20,204, and Paramount Health Services & Ins. TPA, which Medi Assist's site says its TPA bought outright in 2025, held 27,045.</p><p><b>The other intermediaries.</b> At 31 Mar 2025 IRDAI counted 954 registered brokers, of which 771 were valid (690 direct, 77 composite and 4 reinsurance brokers); 661 active corporate agents (237 banks and 424 NBFCs and others); 32 certified web aggregators, 22 of them active; 27,18,487 point of sales persons; and 31.23 lakh individual agents of life insurers. None of these is listed in this sub-industry in FinLit's data; banks and NBFCs that act as corporate agents are classed under their own businesses.</p><p><b>The operating environment.</b> Health insurance grew more slowly in FY25: premium rose 9.12% to ₹1,17,504.82 Cr, after 20.32% the year before, IRDAI reports, and the incurred claims ratio, claims over premium earned, fell to 86.98% from 88.15%. Medi Assist's Jul–Sep 2026 revenue grew 3.9% while its profit more than doubled, as integration costs from an acquisition fell away, it said.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">1</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>FinLit's classification table (NSE Indices)</td></tr><tr><td>Medi Assist market value</td><td>₹<span class=\"lv\" data-lv=\"c:MEDIASSIST:market_cap:0g\">1,847</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>The whole sub-industry's value</td></tr><tr><td>Active TPAs</td><td>17</td><td>31 Mar 2025</td><td>IRDAI</td></tr><tr><td>TPA hospital network agreements</td><td>2,73,816</td><td>31 Mar 2025</td><td>Hospitals may tie up with more than one TPA</td></tr><tr><td>Health claims settled through TPAs</td><td>224.08 lakh (69 per cent)</td><td>FY25</td><td>₹55,090.59 Cr paid</td></tr><tr><td>Health insurance premium</td><td>₹1,17,504.82 Cr (+9.12%)</td><td>FY25</td><td>General and health insurers, without PA and travel</td></tr><tr><td>Valid insurance brokers</td><td>771</td><td>31 Mar 2025</td><td>Of 954 registered</td></tr><tr><td>Medi Assist revenue</td><td>₹241.5 Cr (+3.9%)</td><td>Jul–Sep 2026</td><td>Net profit ₹21.5 Cr against ₹8.0 Cr (FinLit's stored results)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 583
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Health insurance premium was ₹1,17,504.82 Cr in FY25 (+9.12%), covering 5,806.47 lakh lives; insurers settled 326.01 lakh health claims worth ₹94,247.60 Cr, 69 per cent of them through TPAs.",
+   "body_html": "<p>Demand for a health-claims administrator comes from the number of health policies and the claims made on them; demand for brokers and agents comes from the premium they help insurers sell. IRDAI's annual report for FY25 gives both.</p><p><b>Premium.</b> General and health insurers wrote ₹1,17,504.82 Cr of health insurance premium in FY25, without personal accident and travel, up 9.12% from ₹1,07,680.74 Cr. Group business, mostly employers' cover for staff, was ₹61,434.68 Cr; individual business ₹46,611.39 Cr; and government-sponsored schemes ₹9,458.75 Cr. The policies numbered 264.90 lakh and covered 5,806.47 lakh lives. Health was the largest segment of non-life insurance, with 41.42 percent of the premium, IRDAI says.</p><p><b>Claims.</b> Insurers settled 326.01 lakh health claims and paid ₹94,247.60 Cr in FY25. The average amount paid per claim was ₹28,910. By number, 69 per cent of the claims were settled through TPAs and 31 per cent through insurers' own in-house teams. Through TPAs that was 224.08 lakh claims worth ₹55,090.59 Cr; in-house, 101.93 lakh worth ₹39,157.02 Cr. Of the claims settled through TPAs, 136.33 lakh, worth ₹37,574.02 Cr, were cashless only: the hospital was paid directly, approved by the TPA.</p><p><b>Who buys through whom.</b> Brokers brought in 31.98% of health premium in FY25, and 52.99% of group health premium, where employers buy through brokers. Individual agents brought in 30.57% of all health premium and 72.19% of individual health premium. Banks acting as corporate agents added 8.21% and other corporate agents 3.47%; direct sales other than online 23.69%, online 1.68%, point of sales 0.20%, insurance marketing firms 0.13% and web aggregators 0.05%. In general insurance as a whole, brokers' share was 40.08%, and 45.63% at private general insurers.</p><p><b>Life insurance.</b> For life insurers' individual new business, individual agents brought in 49.44% of premium, banks 32.59%, direct sales 10.68% and brokers 3.72%; brokers' share of group new business was 2.28%. Web aggregators procured ₹83.43 Cr of premium across insurance in FY25 through 3,31,498 policies.</p><p><b>Demand at the listed company.</b> Medi Assist's revenue rose 3.9% to ₹241.5 Cr in Jul–Sep 2026, and its software and licensing revenue more than doubled, up 112.6%; revenue from Mayfair We Care, its business abroad, rose 7.7% to ₹10.7 Cr. FinLit's Quick view reads the revenue figure as a guide to claims volume. In FinLit's stored yearly results its revenue grew from ₹519 Cr in FY23 to ₹635 Cr in FY24, ₹723 Cr in FY25 and ₹905 Cr in FY26. FinLit holds no figure for the premium or claims Medi Assist handles.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Health insurance, FY25 (IRDAI)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY24</th><th>Note</th></tr></thead><tbody><tr><td>Gross premium, ₹ Cr</td><td class=\"kd-r\">1,17,504.82</td><td class=\"kd-r\">1,07,680.74</td><td>+9.12%; without PA and travel</td></tr><tr><td>Group business premium, ₹ Cr</td><td class=\"kd-r\">61,434.68</td><td class=\"kd-r\">–</td><td>Employers and other groups</td></tr><tr><td>Individual business premium, ₹ Cr</td><td class=\"kd-r\">46,611.39</td><td class=\"kd-r\">–</td><td>Retail policies</td></tr><tr><td>Government-sponsored premium, ₹ Cr</td><td class=\"kd-r\">9,458.75</td><td class=\"kd-r\">–</td><td>Government schemes</td></tr><tr><td>Lives covered, lakh</td><td class=\"kd-r\">5,806.47</td><td class=\"kd-r\">–</td><td>264.90 lakh policies</td></tr><tr><td>Claims settled, lakh</td><td class=\"kd-r\">326.01</td><td class=\"kd-r\">–</td><td>₹94,247.60 Cr paid</td></tr><tr><td>Claims through TPAs, lakh</td><td class=\"kd-r\">224.08</td><td class=\"kd-r\">–</td><td>69 per cent of the number</td></tr><tr><td>Incurred claims ratio</td><td class=\"kd-r\">86.98%</td><td class=\"kd-r\">88.15%</td><td>Claims over premium earned</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 412
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Insurers pay distributors: life insurers paid ₹60,800 Cr of commission in FY25 (6.86% of premium) and non-life insurers ₹47,266 Cr; a TPA earns fees, and Medi Assist kept a 20.4% operating margin in Jul–Sep 2026.",
+   "body_html": "<p>Distributors earn from insurers, not from the policyholder's claim. Agents, brokers, banks and web aggregators earn commission or remuneration on the premium they bring in. A TPA earns an administration fee on each policy it services, paid by the insurer, FinLit's Quick view notes; more policies mean more fees, and software licences to insurers and services abroad add to it. Its costs are mostly staff and technology.</p><p><b>The commission pool.</b> IRDAI's annual report shows how large the pool is. Life insurers paid ₹60,800 Cr as commission in FY25, and their commission expenses ratio, commission as a share of premium, rose to 6.86% from 6.21%. The gross commission expenses of the whole non-life industry, general, health and specialised insurers, were ₹47,266 Cr. The limits on insurers' expenses of management, commission included, are set by the IRDAI (Expenses of Management, including Commission, of Insurers) Regulations, 2024, which take into account the type of product, its premium paying term and the duration of the business.</p><p><b>A worked example: Medi Assist, Jul–Sep 2026.</b> In FinLit's stored results its revenue was ₹241.5 Cr, 3.9% more than a year earlier. Its operating profit, before interest, depreciation, other income and tax, was ₹49.2 Cr, an operating margin of 20.4%, up 3.3 points from 17.1%. Other income added ₹3.9 Cr, for total income of ₹245.4 Cr. Its net profit attributable to shareholders was ₹21.5 Cr, against ₹8.0 Cr a year earlier. The company said integration costs from an acquisition had fallen away, so profit grew faster than revenue. Its own release of 30 Oct 2026 gave a profit of ₹21.6 Cr against ₹8.1 Cr, on the company's own basis. Inside the revenue, software and licensing income rose 112.6%, and Mayfair We Care's revenue was ₹10.7 Cr, the company reported; FinLit's stored results do not split revenue by business.</p><p><b>What moves the margin.</b> A TPA's revenue follows the policies and claims it handles, and its costs follow its staff and systems, so volume growth with steady costs widens the margin, and one-off costs such as integrating an acquisition narrow it. FinLit's stored yearly results put Medi Assist's operating margin at 21.0% in FY24, 21.3% in FY25 and 19.3% in FY26, and its quarterly margin rose from 17.1% in Jul–Sep 2025 to 20.4% in Jul–Sep 2026. FinLit's screener gives a trailing operating margin of 12.98%, five-year sales growth of 20.36% a year and five-year profit growth of 5.88% a year; the screener's margin is on another basis and differs from the stored results, and FinLit's data does not say why. Profit grew far more slowly than sales over five years on the screener's figures.</p><p><b>Unit economics.</b> Per-policy or per-claim fees are not in FinLit's data or in IRDAI's report. IRDAI gives the scale of the work: the average health claim paid was ₹28,910 in FY25, and TPAs handled 224.08 lakh claims. FinLit does not divide Medi Assist's revenue by any of these, because the company's share of the claims is not in FinLit's sources.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Medi Assist, Jul–Sep 2026: FinLit's stored results, with the company's own segment figures</caption><thead><tr><th>Line</th><th>Figure</th><th>What it is</th></tr></thead><tbody><tr><td>Revenue</td><td>₹241.5 Cr (+3.9%)</td><td>Fees from insurers, software and services abroad (FinLit)</td></tr><tr><td>Operating profit</td><td>₹49.2 Cr</td><td>Before interest, depreciation, other income and tax (FinLit)</td></tr><tr><td>Operating margin</td><td>20.4% (+3.3 points)</td><td>Operating profit over revenue (FinLit)</td></tr><tr><td>Other income</td><td>₹3.9 Cr</td><td>Income outside the main business (FinLit)</td></tr><tr><td>Net profit</td><td>₹21.5 Cr (₹8.0 Cr a year earlier)</td><td>Attributable to shareholders (FinLit)</td></tr><tr><td>Software and licensing revenue</td><td>+112.6%</td><td>Licences to insurers (the company)</td></tr><tr><td>Mayfair We Care revenue</td><td>₹10.7 Cr (+7.7%)</td><td>The business abroad (the company)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 494
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Medi Assist, the sub-industry's one listed company, had Jul–Sep 2026 revenue of ₹241.5 Cr (+3.9% on the year, +2.1% on the quarter) and net profit attributable to shareholders of ₹21.5 Cr against ₹8.0 Cr, in FinLit's stored results.",
+   "body_html": "<p>The sub-industry has one listed company, so the sub-industry's quarter is Medi Assist's: FinLit's stored results now hold its last five quarters, and the sum of the <span class=\"lv\" data-lv=\"a:companies:0\">1</span> company's results is its own. Its profit grew on the year, and no listed company in the group fell, because there is no other. What follows is FinLit's stored quarter, the company's own words, and the official industry figures beside it.</p><p><b>The quarter.</b> Medi Assist's revenue was ₹241.5 Cr in Jul–Sep 2026, up 3.9% on a year earlier and 2.1% on Apr–Jun 2026. Its operating profit was ₹49.2 Cr and its operating margin 20.4%, 3.3 points wider than a year earlier. Its net profit attributable to shareholders was ₹21.5 Cr, against ₹8.0 Cr a year earlier and ₹27.7 Cr in Apr–Jun 2026, so the profit rose by much more than the revenue on the year but fell on the quarter; the company said the integration costs of an acquisition had fallen away. Its other income was ₹3.9 Cr, against ₹10.5 Cr in Apr–Jun 2026. Software and licensing revenue rose 112.6%, and Mayfair We Care's revenue rose 7.7% to ₹10.7 Cr, the company reported on 30 Oct 2026.</p><p><b>What management said.</b> Medi Assist said its integration costs fell away and its margin widened 3.3 points to 20.4%, in its results of 30 Oct 2026. It gave no numeric guidance in FinLit's sources. FinLit's Quick view asks whether Medi Assist can grow revenue faster: profit more than doubled, but revenue grew only 3.9%. It lists the margin and software income as supporting, and insurers handling claims in-house and fee pressure as pressuring, and names revenue growth in Oct–Dec 2026 as what would answer it.</p><p><b>The industry beside it.</b> The latest official year is FY25. Insurers settled 326.01 lakh health claims worth ₹94,247.60 Cr; 69 per cent of the number went through TPAs. In-house settlement, the alternative to a TPA, handled 101.93 lakh claims worth ₹39,157.02 Cr. Health premium grew 9.12%. FinLit holds no quarterly figure for the industry's claims or premium for Jul–Sep 2026.</p><p><b>Seasonality.</b> FinLit's five stored quarters, Jul–Sep 2025 to Jul–Sep 2026, are a little over one year, too short to show which quarter is usually strongest: revenue ran between ₹232.5 Cr and ₹242.0 Cr in each of them. The Oct–Dec 2026 results, due by 14 Feb 2027, will add the next quarter.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Medi Assist, Jul–Sep 2026 against a year earlier (FinLit's stored results; segment lines as the company reported)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Change</th><th>Source</th></tr></thead><tbody><tr><td>Revenue</td><td class=\"kd-r\">₹241.5 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+3.9%</span></td><td>FinLit's stored results</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">₹21.5 Cr</td><td class=\"kd-r\">₹8.0 Cr a year earlier</td><td>FinLit's stored results</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">20.4%</td><td class=\"kd-r\">+3.3 points</td><td>FinLit's stored results</td></tr><tr><td>Software and licensing revenue</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"kd-up\">+112.6%</span></td><td>Medi Assist results, 30 Oct 2026</td></tr><tr><td>Mayfair We Care revenue</td><td class=\"kd-r\">₹10.7 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+7.7%</span></td><td>Medi Assist results, 30 Oct 2026</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Medi Assist, five quarters in FinLit's stored results (₹ Cr; net profit attributable to shareholders)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin %</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">232.5</td><td class=\"kd-r\">39.7</td><td class=\"kd-r\">17.1</td><td class=\"kd-r\">2.3</td><td class=\"kd-r\">8.0</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">239.7</td><td class=\"kd-r\">44.6</td><td class=\"kd-r\">18.6</td><td class=\"kd-r\">7.6</td><td class=\"kd-r\">4.2</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">242.0</td><td class=\"kd-r\">48.3</td><td class=\"kd-r\">19.9</td><td class=\"kd-r\">1.2</td><td class=\"kd-r\">53.4</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">236.5</td><td class=\"kd-r\">48.0</td><td class=\"kd-r\">20.3</td><td class=\"kd-r\">10.5</td><td class=\"kd-r\">27.7</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">241.5</td><td class=\"kd-r\">49.2</td><td class=\"kd-r\">20.4</td><td class=\"kd-r\">3.9</td><td class=\"kd-r\">21.5</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 391
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Medi Assist is worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,847</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>) with an ROE of 12.1%; among unlisted TPAs, IRDAI shows Link-K with 31,141 hospital agreements at 31 Mar 2025 and Medi Assist's own TPA with 20,204.",
+   "body_html": "<p>The sub-industry has one listed company, so the peer table has one listed row. Its P/E, the market value over the last four quarters' profit attributable to shareholders, is <span class=\"lv\" data-lv=\"c:MEDIASSIST:pe_ttm:1\">17.3</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). P/B is the market value over the shareholders' funds; ROE is net profit over those funds; ROCE operating profit before interest over all the capital.</p><p><b>The unlisted peers.</b> IRDAI's annual report names every TPA with its hospital network agreements, the one measure it publishes for each on the same basis. Link-K Insurance TPA had the largest network at 31 Mar 2025 with 31,141 agreements, up from 12,759 after it added 18,382; Family Health Plan Insurance TPA had 28,257 and Paramount Health Services & Ins. TPA 27,045. Medi Assist Insurance TPA, the listed group's own TPA, had 20,204, and Raksha Health Insurance TPA, with 12,569 at 31 Mar 2024, merged into it from 1 Jan 2025. Network agreements show reach, not revenue: IRDAI publishes no premium, claims or income per TPA in this report.</p><p><b>Share moves.</b> The networks changed in FY25: TPAs added 55,342 agreements and removed 12,333, taking the total from 2,44,017 to 2,73,816. All 17 active TPAs ended the year with larger networks than they began it, IRDAI's annexure shows. MDIndia removed 4,191 while adding 4,772; AKNA added 8,046 to reach 14,164. Paramount, now owned by Medi Assist's TPA according to Medi Assist's site, is kept out of any total here as part of the listed group.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed company (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales growth 5y</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/MEDIASSIST\">Medi Assist Healthcare Services</a></td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"c:MEDIASSIST:market_cap:0g\">1,847</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDIASSIST:pe_ttm:1\">17.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDIASSIST:pb:2\">2.07</span>×</td><td class=\"kd-r\">12.1%</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">13.0%</td><td class=\"kd-r\">20.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDIASSIST:return_1y:1s\">−43.8</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>TPAs' hospital network agreements (IRDAI)</caption><thead><tr><th>TPA</th><th class=\"kd-r\">31 Mar 2025</th><th class=\"kd-r\">31 Mar 2024</th></tr></thead><tbody><tr><td>Link-K Insurance TPA Private Ltd.</td><td class=\"kd-r\">31,141</td><td class=\"kd-r\">12,759</td></tr><tr><td>Paramount Health Services & Ins. TPA Pvt. Ltd.</td><td class=\"kd-r\">27,045</td><td class=\"kd-r\">25,115</td></tr><tr><td>MDIndia Health Insurance TPA Pvt. Ltd.</td><td class=\"kd-r\">24,684</td><td class=\"kd-r\">24,103</td></tr><tr><td>Heritage Health Insurance TPA Pvt. Ltd.</td><td class=\"kd-r\">17,888</td><td class=\"kd-r\">15,260</td></tr><tr><td>Health India Insurance TPA Services Pvt. Ltd.</td><td class=\"kd-r\">16,979</td><td class=\"kd-r\">15,920</td></tr><tr><td>Ericson Insurance TPA Pvt. Ltd</td><td class=\"kd-r\">14,464</td><td class=\"kd-r\">13,394</td></tr><tr><td>AKNA Health Insurance TPA Pvt. Ltd</td><td class=\"kd-r\">14,164</td><td class=\"kd-r\">6,118</td></tr><tr><td>Vidal Health Insurance TPA Pvt. Ltd.</td><td class=\"kd-r\">12,766</td><td class=\"kd-r\">12,150</td></tr><tr><td>Safeway Insurance TPA Pvt. Ltd.</td><td class=\"kd-r\">11,624</td><td class=\"kd-r\">10,156</td></tr><tr><td>Medi Assist Insurance TPA Pvt. Ltd. (listed group)</td><td class=\"kd-r\">20,204</td><td class=\"kd-r\">19,305</td></tr><tr><td>Family Health Plan Insurance TPA Ltd.</td><td class=\"kd-r\">28,257</td><td class=\"kd-r\">26,644</td></tr><tr><td>All TPAs (hospitals may tie up with more than one)</td><td class=\"kd-r\">2,73,816</td><td class=\"kd-r\">2,44,017</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 244
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Medi Assist's operating margin widened 3.3 points to 20.4% in Jul–Sep 2026; FinLit's trailing figure is 12.98%, and its profit grew 5.88% a year over five years against sales growth of 20.36%.",
+   "body_html": "<p>FinLit's stored results now hold five quarters and four years of Medi Assist's figures, so its margins can be read over time beside its trailing ratios.</p><p><b>Five quarters.</b> Medi Assist's operating margin widened in each of the five quarters to Jul–Sep 2026: 17.1% in Jul–Sep 2025, 18.6% in Oct–Dec 2025, 19.9% in Jan–Mar 2026, 20.3% in Apr–Jun 2026 and 20.4% in Jul–Sep 2026, as its operating profit rose from ₹39.7 Cr to ₹49.2 Cr while revenue rose from ₹232.5 Cr to ₹241.5 Cr. The company said integration costs had fallen away. Net profit attributable to shareholders moved far more: ₹8.0 Cr, ₹4.2 Cr, ₹53.4 Cr, ₹27.7 Cr and ₹21.5 Cr; FinLit's stored data does not say why the Jan–Mar 2026 quarter's profit stands apart, and its other income in those quarters ran from ₹1.2 Cr to ₹10.5 Cr.</p><p><b>Four years and five.</b> In FinLit's stored yearly results Medi Assist's revenue grew from ₹519 Cr in FY23 to ₹905 Cr in FY26, while its net profit moved from ₹74 Cr to ₹67 Cr, ₹91 Cr and ₹88 Cr; its operating margin was 21.0% in FY24, 21.3% in FY25 and 19.3% in FY26. FinLit's screener figures put its trailing operating margin at 12.98%, its ROE at 12.09% and its ROCE at 11.94%. Its sales grew 20.36% a year over five years and its profit 5.88% a year. The gap means the net margin over the whole period narrowed. The screener's 12.98% is on another basis and differs from the stored results' margins; FinLit's data does not say why, and it does not split the costs, so the cause is given only as the company states it for the quarter.</p><p><b>The clients' economics.</b> A TPA's clients are insurers, and their health business is what pays its fees. IRDAI reports that the incurred claims ratio of health insurance, claims over premium earned, was 86.98% in FY25, down from 88.15% in FY24. Insurers keep the rest for commission, expenses and profit; commission alone was ₹47,266 Cr across non-life insurers. FinLit holds no figure for what insurers pay TPAs in total.</p><p><b>Pricing power.</b> FinLit's Quick view lists fee pressure and insurers handling claims in-house as the pressures on Medi Assist, and names fee cuts as a risk that would show first in margins. In FY25, 31 per cent of health claims by number were settled in-house by insurers, IRDAI reports, so the insurer always has the choice of not using a TPA. FinLit has no history of fee rates to show how margins held when fees moved.</p><p><b>Entry barriers.</b> Every distributor needs IRDAI's registration. A TPA operates under IRDAI's TPA regulations of 2016 (Third Party Administrators – Health Services), and IRDAI can refuse a renewal: it rejected the renewal of Anmol Medicare Insurance TPA's certificate by an order of July 2024, IRDAI's report says, leaving 17 active TPAs at 31 Mar 2025. A web aggregator needs minimum paid-up capital of rupees twenty-five lakhs. A corporate agent may tie up with up to nine life insurers, nine non-life insurers and nine stand-alone health insurers. Scale matters too: the four largest TPA networks each had 24,684 or more hospital agreements at 31 Mar 2025, IRDAI's annexure shows.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Medi Assist by year in FinLit's stored results (₹ Cr; net profit attributable to shareholders; – where not stored)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Operating margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>FY23</td><td class=\"kd-r\">519</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">74</td></tr><tr><td>FY24</td><td class=\"kd-r\">635</td><td class=\"kd-r\">133</td><td class=\"kd-r\">21.0</td><td class=\"kd-r\">67</td></tr><tr><td>FY25</td><td class=\"kd-r\">723</td><td class=\"kd-r\">154</td><td class=\"kd-r\">21.3</td><td class=\"kd-r\">91</td></tr><tr><td>FY26</td><td class=\"kd-r\">905</td><td class=\"kd-r\">175</td><td class=\"kd-r\">19.3</td><td class=\"kd-r\">88</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 529
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Medi Assist's debt to equity is 0.0 in FinLit's data, its ROE 12.09% and ROCE 11.94%; its dividend yield is <span class=\"lv\" data-lv=\"c:MEDIASSIST:dividend_yield:2\">0.80</span>% (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), and its group TPA held 20,204 hospital network agreements at 31 Mar 2025.",
+   "body_html": "<p>A distributor needs little capital: it holds no insurance risk and no stock. FinLit's figures for Medi Assist show it: debt to equity of 0.0, borrowings close to none against shareholders' funds, with an ROE of 12.09% and an ROCE of 11.94%. FinLit's stored statements (consolidated, ₹ Cr, read on 23 Dec 2026) now give its balance sheets and cash flows for FY23 to FY26, the FY23 balance sheet in total only. Its dividend yield is <span class=\"lv\" data-lv=\"c:MEDIASSIST:dividend_yield:2\">0.80</span>% (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).</p><p><b>Working capital.</b> A TPA holds no stock: Medi Assist's stored balance sheets state no inventory, so it has no inventory days. Its working capital is mostly fees owed by insurers. Its receivables rose from ₹178.6 Cr at 31 Mar 2024 to ₹221.4 Cr in FY25 and ₹286.7 Cr at 31 Mar 2026, so its receivable days (year-end receivables over the year's revenue, times the days in a year) went from 103 to 112 and then 116: in FY26 insurers owed it close to four months of revenue at the year-end. The stored statements hold no trade payables, so payable days and the cash conversion cycle cannot be worked out.</p><p><b>Cash conversion.</b> Cash conversion here is net cash from operating activities as a share of the year's net profit in FinLit's stored statements. Medi Assist's operations brought in ₹118.0 Cr in FY26 against a net profit of ₹88 Cr, a conversion of 134.3%, after 152.0% in FY25 (₹138.1 Cr), 99.2% in FY24 (₹66.4 Cr) and 109.5% in FY23 (₹81.1 Cr). Its stored FY26 tax line is a credit, so FinLit works out no tax rate for that year; its tax rate was 15.5% in FY24 and 18.1% in FY25.</p><p><b>Capital spending and deals.</b> The stored cash flows give its purchase of fixed assets, mostly systems and offices for a business of this kind: ₹55.9 Cr in FY26 (6.2% of revenue), ₹45.8 Cr in FY25 (6.3%) and ₹18.4 Cr in FY24 (2.9%). Against its operating cash flow that left free cash flow (operating cash flow less capital spending) of ₹62.1 Cr in FY26, ₹92.3 Cr in FY25 and ₹48.0 Cr in FY24. Its investing outflows were larger than its capital spending, ₹218.2 Cr in FY25 and ₹159.6 Cr in FY26; the stored cash flows do not split the rest. Medi Assist's growth has come partly through acquisitions, its own site states: Medi Assist TPA acquired DHS TPA in 2016; Medicare Insurance TPA Services in 2018; Medvantage TPA and Raksha Insurance TPA in 2023; and a 100% stake in Paramount TPA in 2025. IRDAI records Raksha's merger into Medi Assist Insurance TPA from 1 Jan 2025. The amounts paid are not in FinLit's sources.</p><p><b>Debt in the stored balance sheets.</b> Medi Assist's stored borrowings were 0.0 at 31 Mar 2024, ₹150.1 Cr at 31 Mar 2025 and 0.0 again at 31 Mar 2026. Against cash of ₹54.6 Cr it held net cash of ₹54.6 Cr in FY26, after net debt against cash of ₹67.1 Cr in FY25. Its finance costs rose from ₹3.2 Cr in FY24 to ₹10.3 Cr in FY25 and ₹21.4 Cr in FY26, though its year-end borrowings in FY26 were 0.0; the stored statements do not say why. Its equity rose from ₹541.5 Cr to ₹838.9 Cr in FY26, with ₹13.5 Cr more held by minority shareholders in its subsidiaries, and its investments were ₹158.0 Cr. FinLit's stored balance sheet gives investments as one line, not split into liquid and long-term holdings, so net debt here is borrowings less cash only, with investments shown beside it. The screener's debt to equity of 0.0 matches the stored FY26 borrowings.</p><p><b>The industry's KPIs.</b> The insurance family's KPIs, gross written premium, value of new business, its margin, persistency, combined ratio and solvency, measure insurers, not distributors. A distributor is judged by the premium it handles, its revenue growth, its operating margin and its top clients, FinLit's Quick view says, and a TPA also by the claims it processes and its hospital network. FinLit's KPI registry does not cover Insurance Distributors yet, so the table gives each KPI with where FinLit stands.</p><p><b>The group's TPA network.</b> Medi Assist Insurance TPA's own network went from 19,305 agreements at 31 Mar 2024 to 20,204 at 31 Mar 2025, IRDAI reports, after it added 2,187 and removed 1,288. Raksha Health Insurance TPA, with 12,569 agreements at 31 Mar 2024, merged into it from 1 Jan 2025, and Paramount's 27,045 came into the group in 2025, Medi Assist's site says.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Medi Assist's cash and working capital by year (FinLit's stored statements, consolidated; days worked out by FinLit; – where not stored)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Receivables, ₹ Cr</th><th class=\"kd-r\">Receivable days</th><th class=\"kd-r\">Operating cash flow, ₹ Cr</th><th class=\"kd-r\">Cash conversion %</th><th class=\"kd-r\">Capital spending, ₹ Cr</th><th class=\"kd-r\">Capital spending % of revenue</th><th class=\"kd-r\">Free cash flow, ₹ Cr</th></tr></thead><tbody><tr><td>FY23</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">81.1</td><td class=\"kd-r\">109.5</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td></tr><tr><td>FY24</td><td class=\"kd-r\">178.6</td><td class=\"kd-r\">103</td><td class=\"kd-r\">66.4</td><td class=\"kd-r\">99.2</td><td class=\"kd-r\">18.4</td><td class=\"kd-r\">2.9</td><td class=\"kd-r\">48.0</td></tr><tr><td>FY25</td><td class=\"kd-r\">221.4</td><td class=\"kd-r\">112</td><td class=\"kd-r\">138.1</td><td class=\"kd-r\">152.0</td><td class=\"kd-r\">45.8</td><td class=\"kd-r\">6.3</td><td class=\"kd-r\">92.3</td></tr><tr><td>FY26</td><td class=\"kd-r\">286.7</td><td class=\"kd-r\">116</td><td class=\"kd-r\">118.0</td><td class=\"kd-r\">134.3</td><td class=\"kd-r\">55.9</td><td class=\"kd-r\">6.2</td><td class=\"kd-r\">62.1</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Medi Assist's balance sheet by year end (FinLit's stored statements, consolidated, ₹ Cr; net debt is borrowings less cash, a minus being net cash; – where not stored)</caption><thead><tr><th>Year</th><th class=\"kd-r\">Borrowings</th><th class=\"kd-r\">Cash</th><th class=\"kd-r\">Investments</th><th class=\"kd-r\">Net debt</th><th class=\"kd-r\">Equity</th><th class=\"kd-r\">Finance costs</th></tr></thead><tbody><tr><td>FY23</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">383.7</td><td class=\"kd-r\">–</td></tr><tr><td>FY24</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">50.9</td><td class=\"kd-r\">76.8</td><td class=\"kd-r\">−50.9</td><td class=\"kd-r\">471.7</td><td class=\"kd-r\">3.2</td></tr><tr><td>FY25</td><td class=\"kd-r\">150.1</td><td class=\"kd-r\">83.0</td><td class=\"kd-r\">274.1</td><td class=\"kd-r\">67.1</td><td class=\"kd-r\">541.5</td><td class=\"kd-r\">10.3</td></tr><tr><td>FY26</td><td class=\"kd-r\">0.0</td><td class=\"kd-r\">54.6</td><td class=\"kd-r\">158.0</td><td class=\"kd-r\">−54.6</td><td class=\"kd-r\">838.9</td><td class=\"kd-r\">21.4</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>What it measures</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Premiums handled</td><td>Premium sold or serviced</td><td>Medi Assist: not in FinLit's sources. Not read yet: FinLit's KPI registry does not cover Insurance Distributors yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Claims processed</td><td>Health claims a TPA settles</td><td>All TPAs: 224.08 lakh in FY25 (IRDAI). Medi Assist: Not read yet: FinLit's KPI registry does not cover Insurance Distributors yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Hospital network</td><td>Hospital agreements a TPA holds</td><td>Medi Assist Insurance TPA: 20,204 at 31 Mar 2025 (IRDAI)</td></tr><tr><td>Revenue growth</td><td>Change in revenue</td><td>Medi Assist: +3.9% in Jul–Sep 2026 (FinLit's stored results)</td></tr><tr><td>Operating margin</td><td>Operating profit over revenue</td><td>Medi Assist: 20.4% in Jul–Sep 2026 and 19.3% in FY26 (FinLit's stored results); 12.98% on the screener's trailing basis</td></tr><tr><td>Top clients</td><td>Revenue from the largest insurers</td><td>Not read yet: FinLit's KPI registry does not cover Insurance Distributors yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Gross written premium</td><td>An insurer's premium</td><td>Not a distributor's measure; health premium of all insurers ₹1,17,504.82 Cr in FY25 (IRDAI)</td></tr><tr><td>Value of new business and its margin</td><td>A life insurer's measure</td><td>Not a distributor's measure</td></tr><tr><td>Persistency</td><td>Policies still in force</td><td>Not read yet: FinLit's KPI registry does not cover Insurance Distributors yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Combined ratio</td><td>A non-life insurer's claims and costs over premium</td><td>Not a distributor's measure; health incurred claims ratio 86.98% in FY25 (IRDAI)</td></tr><tr><td>Solvency ratio</td><td>An insurer's capital over the required minimum</td><td>Not a distributor's measure</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 745
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive this group: health insurance growth (premium +9.12% in FY25), claims and cashless treatment (69 per cent via TPAs), consolidation among TPAs, and the shift of premium between channels.",
+   "body_html": "<h3>Health insurance growth</h3><p>More health policies mean more policies to administer and more claims to process. Health premium grew 9.12% in FY25 to ₹1,17,504.82 Cr, after 20.32% in FY24, and the lives covered rose to 5,806.47 lakh, IRDAI reports. Group business, where employers buy cover for staff, was the largest part at ₹61,434.68 Cr. The number of policies fell slightly, to 264.90 lakh, while lives and premium rose. Medi Assist's revenue grew 3.9% in Jul–Sep 2026, slower than the industry's premium grew in FY25. Individual business, ₹46,611.39 Cr, and government schemes, ₹9,458.75 Cr, make up the rest.</p><h3>Claims, cashless treatment and the in-house choice</h3><p>TPAs settled 224.08 lakh claims in FY25, 69 per cent of the total, and insurers settled the other 31 per cent in-house. Cashless claims, where the TPA approves treatment and the hospital is paid directly, were 136.33 lakh of the TPAs' claims, worth ₹37,574.02 Cr. The share settled in-house is the measure of the risk FinLit's Quick view names first: insurers handling claims themselves. The average claim paid was ₹28,910. In-house teams settled 101.93 lakh claims worth ₹39,157.02 Cr, so a shift of even a small part of that to TPAs, or of TPA work back in-house, would move the TPAs' volumes.</p><h3>Consolidation among TPAs</h3><p>The number of TPAs is falling and the large ones are getting larger. IRDAI counted 17 active TPAs at 31 Mar 2025; it rejected one renewal and Raksha merged into Medi Assist Insurance TPA from 1 Jan 2025. Medi Assist's site lists its TPA's acquisitions: DHS TPA in 2016; Medicare Insurance TPA Services in 2018; Medvantage and Raksha in 2023; and Paramount in 2025. Together, Medi Assist Insurance TPA's 20,204 network agreements and Paramount's 27,045 at 31 Mar 2025 now sit in one listed group, though a hospital may hold agreements with both. Among the unlisted TPAs, AKNA added 8,046 agreements in FY25 and Link-K 18,382.</p><h3>Channels, software and technology</h3><p>Premium is moving between channels. Brokers brought in 31.98% of health premium in FY25 and 40.08% of general insurance premium; online direct sales were 1.68% of health premium and web aggregators 0.05%. In life insurance, the share of individual new business premium from direct sales was 10.68% and from individual agents 49.44%, IRDAI says. On the servicing side, Medi Assist's software and licensing revenue rose 112.6% in Jul–Sep 2026, and its site says it now uses verified outbound channels for claim communication. Brokers also sponsored 14,81,248 of the 27,18,487 point of sales persons and 16,230 of the 26,316 motor insurance service providers at 31 Mar 2025, IRDAI reports.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 427
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "IRDAI licenses every distributor: TPAs under its 2016 TPA regulations, brokers under its 2018 regulations; its 2024 expenses of management rules cap commission, and 17 TPAs were active at 31 Mar 2025.",
+   "body_html": "<p>IRDAI licenses TPAs and sets the rules and timelines insurers must follow when settling health claims, FinLit's Quick view notes. Each kind of distributor has its own regulations, and IRDAI's annual report for FY25 lists them: the IRDAI (Insurance Brokers) Regulations, 2018; the IRDAI (Registration of Corporate Agents) Regulations, 2015; the IRDAI (Registration of Insurance Marketing Firm) Regulations, 2015; the IRDAI (Third Party Administrators – Health Services) Regulations, 2016; and the IRDAI (Insurance Web Aggregator) Regulations, 2017.</p><p><b>Commission.</b> The IRDAI (Expenses of Management, including Commission, of Insurers) Regulations, 2024 prescribe the allowable limits of insurers' expenses of management, taking into account the type and nature of product, the premium paying term and the duration of the business. Commission is paid by insurers within those limits; life insurers' commission expenses ratio was 6.86% in FY25. FinLit's sources give no separate cap per channel.</p><p><b>Health claims.</b> IRDAI issued its master circular on health insurance business in May 2024, and its report for FY25 refers to a further circular of 30 Jan 2025 on revisions of health premium rates. For claim settlements the master circular says the policyholder is not to be asked for any documents: insurers and TPAs collect them from the hospitals. IRDAI's report also notes that corporate agents may now tie up with up to nine insurers of each kind.</p><p><b>Government schemes.</b> Government-sponsored health insurance brought in ₹9,458.75 Cr of premium in FY25, and 99.93% of it came through insurers' direct sales other than online, IRDAI's channel table shows, so distributors have almost no part in selling the government schemes. FinLit's sources name no central scheme aimed at distributors themselves.</p><p><b>Registrations in FY25.</b> IRDAI issued 100 new broker certificates and renewed 215 broker registrations; it rejected the renewal of Anmol Medicare Insurance TPA's certificate by an order of July 2024; and Raksha Health Insurance TPA merged into Medi Assist Insurance TPA from 1 Jan 2025. Taxes: FinLit's sources give no GST rate specific to distributors' fees; the Union Budget on 1 Feb 2027 is the next date for taxes and spending.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>IRDAI (Third Party Administrators – Health Services) Regulations</td><td>2016</td><td>TPAs</td></tr><tr><td>IRDAI (Insurance Brokers) Regulations</td><td>2018</td><td>Brokers</td></tr><tr><td>IRDAI (Registration of Corporate Agents) Regulations</td><td>2015</td><td>Banks, NBFCs and other corporate agents</td></tr><tr><td>IRDAI (Insurance Web Aggregator) Regulations</td><td>2017</td><td>Web aggregators</td></tr><tr><td>IRDAI (Expenses of Management, including Commission, of Insurers) Regulations</td><td>2024</td><td>Insurers and the commission they pay</td></tr><tr><td>Master circular on health insurance business</td><td>May 2024</td><td>Health insurers and TPAs</td></tr><tr><td>Circular on revision of health premium rates</td><td>30 Jan 2025</td><td>Health insurers</td></tr><tr><td>Raksha Health Insurance TPA merged into Medi Assist Insurance TPA</td><td>1 Jan 2025</td><td>Medi Assist</td></tr><tr><td>Union Budget</td><td>1 Feb 2027</td><td>Taxes and spending</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 341
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Medi Assist trades at <span class=\"lv\" data-lv=\"c:MEDIASSIST:pe_ttm:1\">17.3</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:MEDIASSIST:pb:2\">2.07</span>× its book value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); its price moved <span class=\"lv\" data-lv=\"c:MEDIASSIST:return_1y:1s\">−43.8</span>% over the year.",
+   "body_html": "<p>With one listed company, the sub-industry's medians are Medi Assist's own figures. Its P/B, the market value over the shareholders' funds, is <span class=\"lv\" data-lv=\"c:MEDIASSIST:pb:2\">2.07</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Its P/E on FinLit's basis, the market value over the last four quarters' profit attributable to shareholders (₹106.81 Cr, Oct–Dec 2025 to Jul–Sep 2026), is <span class=\"lv\" data-lv=\"c:MEDIASSIST:pe_ttm:1\">17.3</span>×. With <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">1</span> company with four quarters of profit, the sub-industry's median P/E is the same, <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">17.3</span>×.</p><p><b>Over the year.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, Medi Assist's price moved <span class=\"lv\" data-lv=\"c:MEDIASSIST:return_1y:1s\">−43.8</span>%; over six months <span class=\"lv\" data-lv=\"c:MEDIASSIST:ret_6m:1s\">−32.5</span>% and over three months <span class=\"lv\" data-lv=\"c:MEDIASSIST:ret_3m:1s\">−24.4</span>%. It is <span class=\"lv\" data-lv=\"c:MEDIASSIST:pct_from_high:1\">47.3</span>% below its 52-week high. Of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">1</span> company with a one-year price record, <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell.</p><p><b>Against growth and returns.</b> The price sits against an ROE of 12.09%, five-year sales growth of 20.36% a year and five-year profit growth of 5.88% a year, and against a quarter in which its net profit rose to ₹21.5 Cr from ₹8.0 Cr on revenue up 3.9%. Its dividend yield is <span class=\"lv\" data-lv=\"c:MEDIASSIST:dividend_yield:2\">0.80</span>%. FinLit describes these figures side by side and draws no conclusion from them.</p><p><b>Ownership and flows.</b> FinLit's stored shareholding filings for Medi Assist (Sep 2026 and Dec 2026, read on 23 Dec 2026) show a company held mostly by institutions: domestic institutions, which include mutual funds, insurers, banks and pension funds, held 48.43%, up 2.35 points from 46.08%; foreign institutions 18.19%, down 6.36 points from 24.55%; retail and others 28.7%, up 3.93 points; and promoters 4.68%, up from 4.61%. FinLit holds no pledge figure for the Dec 2026 filing, and no fund-flow series for the sub-industry.</p><p><b>Insider and SAST trades.</b> FinLit's reader found no insider or SAST disclosure for Medi Assist in the 90 days from 24 Sep 2026 to 23 Dec 2026. That is an absence of a read, not proof that no one traded: the reader has run only since 3 Dec 2026, and it reads three kinds of filing made to the exchanges, SEBI's Form C for trades by promoters, directors and key managerial persons, a holding crossing 5% under Regulation 29(1) of the takeover rules, and a change of 2% or more in a holding of 5% or more under Regulation 29(2). The fall in foreign institutions' holding above is from the shareholding filings, not from a disclosure the reader holds.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">3 months</th><th class=\"kd-r\">From 52-week high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/MEDIASSIST\">Medi Assist Healthcare Services</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDIASSIST:pe_ttm:1\">17.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDIASSIST:pb:2\">2.07</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDIASSIST:dividend_yield:2\">0.80</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDIASSIST:return_1y:1s\">−43.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDIASSIST:ret_6m:1s\">−32.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDIASSIST:ret_3m:1s\">−24.4</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEDIASSIST:pct_from_high:1\">47.3</span>%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 391
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Five risks: insurers settling claims in-house (31 per cent in FY25), fee cuts, rule changes, client concentration and the share price, which moved <span class=\"lv\" data-lv=\"c:MEDIASSIST:return_1y:1s\">−43.8</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.",
+   "body_html": "<h3>Insurers handling claims in-house</h3><p>An insurer can settle claims itself instead of paying a TPA. In FY25, 31 per cent of health claims by number, 101.93 lakh worth ₹39,157.02 Cr, were settled in-house, IRDAI reports. FinLit's Quick view names in-house claims as the first risk and volumes as the number that would show it. Medi Assist, the only listed TPA, is the listed company exposed; the unlisted TPAs face the same choice.</p><h3>Fee cuts</h3><p>A TPA's fee is set with the insurer, and insurers' own margins are thin: the incurred claims ratio of health insurance was 86.98% in FY25. Fee pressure is listed as a pressure in FinLit's Quick view, with margins as the number that would show it first. Medi Assist's operating margin was 20.4% in Jul–Sep 2026; its trailing figure is 12.98%.</p><h3>Rule changes</h3><p>IRDAI's rules decide what a TPA may do and how claims are settled; a change to the business model would show first, FinLit's Quick view says. IRDAI rejected one TPA's renewal in July 2024, showing that a registration can be lost. Commission limits for brokers and agents sit inside the 2024 expenses of management regulations, which cover 6.86% of life premium in commission in FY25.</p><h3>Client concentration and loss</h3><p>A TPA serves a small number of insurers, so losing one shows first in revenue, FinLit's Quick view says. FinLit holds no figure for Medi Assist's revenue by client; what it shows is the fees insurers owe it, ₹286.7 Cr at 31 Mar 2026, or 116 days of its FY26 revenue in FinLit's stored statements, up from 103 days in FY24. The industry's health premium of ₹1,17,504.82 Cr in FY25 was written by general and health insurers together; how much of it each TPA serviced is not in IRDAI's report.</p><h3>The share price and integration</h3><p>Medi Assist's price moved <span class=\"lv\" data-lv=\"c:MEDIASSIST:return_1y:1s\">−43.8</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> and is <span class=\"lv\" data-lv=\"c:MEDIASSIST:pct_from_high:1\">47.3</span>% below its 52-week high. Its growth has come partly from buying other TPAs, most recently Paramount in 2025, its site states, and integration costs weighed on profit until they fell away in Jul–Sep 2026, the company said. ESG: FinLit does not yet hold its BRSR disclosures.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 363
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Medi Assist's Oct–Dec 2026 results, due by 14 Feb 2027, will show whether revenue grows faster than the 3.9% of Jul–Sep 2026; the Union Budget comes on 1 Feb 2027 and IRDAI's next annual report adds FY26.",
+   "body_html": "<p>The next readings are the company's results and IRDAI's figures. FinLit's Quick view names revenue growth in Oct–Dec 2026 as what would show whether Medi Assist can grow faster than the 3.9% of Jul–Sep 2026; the results are due by 14 Feb 2027. The Union Budget on 1 Feb 2027 will set taxes and spending.</p><p>IRDAI's annual report for FY25 is the latest in FinLit's sources; the next one will add FY26's health claims, the share settled through TPAs (69 per cent in FY25) and each TPA's network. Medi Assist's results and statements are now in FinLit's stored data: the Oct–Dec 2026 quarter, once stored, adds a sixth quarter to the series in Profitability and margins and moves the four quarters behind its P/E, and its FY27 statements will show whether its receivable days, 116 in FY26, move.</p><p>In IRDAI's next figures, four numbers will show where distribution is heading: the share of health claims settled through TPAs (69 per cent in FY25), the TPAs' network agreements (2,73,816 at 31 Mar 2025), brokers' share of health premium (31.98%) and the life insurers' commission expenses ratio (6.86%). These are indicators to read, not a forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Medi Assist Oct–Dec 2026 results</td><td>Revenue growth after the integration costs fell away</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>Taxes and spending</td><td>1 Feb 2027</td></tr><tr><td>IRDAI annual report for FY26</td><td>Health claims, the TPA share and each TPA's network</td><td>After FY26 closes</td></tr><tr><td>Share settled in-house</td><td>The risk of insurers not using a TPA</td><td>IRDAI annual report (31 per cent in FY25)</td></tr><tr><td>Health premium growth</td><td>Policies to administer</td><td>IRDAI (+9.12% in FY25)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 194
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Medi Assist, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,847</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), is the one listed company; IRDAI names the unlisted TPAs beside it, from Link-K with 31,141 hospital agreements at 31 Mar 2025 to Safeway with 11,624.",
+   "body_html": "<p>The sub-industry has one listed company, profiled first; the unlisted TPAs follow, largest network first, from IRDAI's annual report for FY25, the only allowed source read for this report that names them with a figure. Each unlisted snapshot gives what IRDAI states and nothing more. Family Health Plan Insurance TPA, with 28,257 agreements, is in the network table but has no snapshot, because IRDAI's report does not state its ownership; Health Insurance TPA of India and the smaller TPAs are left out for the same reason.</p><p><b><a class=\"kd-lk2\" href=\"/stocks/MEDIASSIST\">Medi Assist Healthcare Services</a>.</b> Medi Assist is a TPA: insurers pay it to process health claims and approve cashless hospital treatment; it also sells software and licences, and runs Mayfair We Care abroad, FinLit's Quick view says. Its own site says it was incorporated in 2000 and lists its TPA's acquisitions from DHS TPA in 2016 to Paramount in 2025. In Jul–Sep 2026 its revenue was ₹241.5 Cr (+3.9%) and its net profit attributable to shareholders ₹21.5 Cr against ₹8.0 Cr, with an operating margin of 20.4%, in FinLit's stored results; in FY26 it turned 134.3% of its profit into operating cash, and insurers owed it 116 days of revenue at the year-end. It is worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">1,847</span> Cr, trades at <span class=\"lv\" data-lv=\"c:MEDIASSIST:pe_ttm:1\">17.3</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:MEDIASSIST:pb:2\">2.07</span>× book, has an ROE of 12.09% and debt to equity of 0.0, and moved <span class=\"lv\" data-lv=\"c:MEDIASSIST:return_1y:1s\">−43.8</span>% over the year (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/MEDIASSIST\">Medi Assist company report</a></p><h3>Link-K Insurance TPA Private Ltd.</h3><p>Link-K Insurance TPA Private Ltd. is a third party administrator registered with IRDAI that services health insurance claims for insurers through its hospital network. IRDAI's annual report for FY25 lists its network agreements at 31,141 at 31 Mar 2025, against 12,759 at 31 Mar 2024. It added 18,382 agreements in FY25 and removed none, the largest addition of any TPA. It is not listed and has no share price; IRDAI's report gives no premium, claims or income for it. <a class=\"kd-lk2\" href=\"https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163\">IRDAI Annual Report 2024-25, Annexure 11</a></p><h3>Paramount Health Services & Ins. TPA Pvt. Ltd.</h3><p>Paramount Health Services & Ins. TPA Pvt. Ltd. is a third party administrator registered with IRDAI that services health insurance claims for insurers through its hospital network. IRDAI's annual report for FY25 lists its network agreements at 27,045 at 31 Mar 2025, against 25,115 at 31 Mar 2024. Medi Assist's own site says Medi Assist TPA acquired a 100% stake in Paramount TPA in 2025, so it is now part of the listed group and is kept out of every total here. It is not listed and has no share price; IRDAI's report gives no premium, claims or income for it. <a class=\"kd-lk2\" href=\"https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163\">IRDAI Annual Report 2024-25, Annexure 11</a></p><h3>MDIndia Health Insurance TPA Pvt. Ltd.</h3><p>MDIndia Health Insurance TPA Pvt. Ltd. is a third party administrator registered with IRDAI that services health insurance claims for insurers through its hospital network. IRDAI's annual report for FY25 lists its network agreements at 24,684 at 31 Mar 2025, against 24,103 at 31 Mar 2024. It added 4,772 agreements and removed 4,191 in FY25, the most removals of any TPA. It is not listed and has no share price; IRDAI's report gives no premium, claims or income for it. <a class=\"kd-lk2\" href=\"https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163\">IRDAI Annual Report 2024-25, Annexure 11</a></p><h3>Heritage Health Insurance TPA Pvt. Ltd.</h3><p>Heritage Health Insurance TPA Pvt. Ltd. is a third party administrator registered with IRDAI that services health insurance claims for insurers through its hospital network. IRDAI's annual report for FY25 lists its network agreements at 17,888 at 31 Mar 2025, against 15,260 at 31 Mar 2024. It added 3,500 agreements and removed 872 in FY25. It is not listed and has no share price; IRDAI's report gives no premium, claims or income for it. <a class=\"kd-lk2\" href=\"https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163\">IRDAI Annual Report 2024-25, Annexure 11</a></p><h3>Health India Insurance TPA Services Pvt. Ltd.</h3><p>Health India Insurance TPA Services Pvt. Ltd. is a third party administrator registered with IRDAI that services health insurance claims for insurers through its hospital network. IRDAI's annual report for FY25 lists its network agreements at 16,979 at 31 Mar 2025, against 15,920 at 31 Mar 2024. It added 1,368 agreements and removed 309 in FY25. It is not listed and has no share price; IRDAI's report gives no premium, claims or income for it. <a class=\"kd-lk2\" href=\"https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163\">IRDAI Annual Report 2024-25, Annexure 11</a></p><h3>Ericson Insurance TPA Pvt. Ltd</h3><p>Ericson Insurance TPA Pvt. Ltd is a third party administrator registered with IRDAI that services health insurance claims for insurers through its hospital network. IRDAI's annual report for FY25 lists its network agreements at 14,464 at 31 Mar 2025, against 13,394 at 31 Mar 2024. It added 1,216 agreements and removed 146 in FY25. It is not listed and has no share price; IRDAI's report gives no premium, claims or income for it. <a class=\"kd-lk2\" href=\"https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163\">IRDAI Annual Report 2024-25, Annexure 11</a></p><h3>AKNA Health Insurance TPA Pvt. Ltd</h3><p>AKNA Health Insurance TPA Pvt. Ltd is a third party administrator registered with IRDAI that services health insurance claims for insurers through its hospital network. IRDAI's annual report for FY25 lists its network agreements at 14,164 at 31 Mar 2025, against 6,118 at 31 Mar 2024. It added 8,046 agreements in FY25 and removed none, more than doubling its network. It is not listed and has no share price; IRDAI's report gives no premium, claims or income for it. <a class=\"kd-lk2\" href=\"https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163\">IRDAI Annual Report 2024-25, Annexure 11</a></p><h3>Vidal Health Insurance TPA Pvt. Ltd.</h3><p>Vidal Health Insurance TPA Pvt. Ltd. is a third party administrator registered with IRDAI that services health insurance claims for insurers through its hospital network. IRDAI's annual report for FY25 lists its network agreements at 12,766 at 31 Mar 2025, against 12,150 at 31 Mar 2024. It added 823 agreements and removed 207 in FY25. It is not listed and has no share price; IRDAI's report gives no premium, claims or income for it. <a class=\"kd-lk2\" href=\"https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163\">IRDAI Annual Report 2024-25, Annexure 11</a></p><h3>Safeway Insurance TPA Pvt. Ltd.</h3><p>Safeway Insurance TPA Pvt. Ltd. is a third party administrator registered with IRDAI that services health insurance claims for insurers through its hospital network. IRDAI's annual report for FY25 lists its network agreements at 11,624 at 31 Mar 2025, against 10,156 at 31 Mar 2024. It added 1,773 agreements and removed 305 in FY25. It is not listed and has no share price; IRDAI's report gives no premium, claims or income for it. <a class=\"kd-lk2\" href=\"https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163\">IRDAI Annual Report 2024-25, Annexure 11</a></p><p><b>How they compare.</b> Medi Assist's listed group, with its own TPA's 20,204 agreements and Paramount's 27,045 at 31 Mar 2025, holds two of the larger networks IRDAI lists, though a hospital may tie up with more than one TPA, so the two are not added. Link-K grew fastest in FY25 and AKNA more than doubled. IRDAI's figures measure reach, not business: none of the unlisted TPAs publishes revenue or claims in the sources read for this report.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1139
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "TPAs settled 69 per cent of India's health claims in FY25; eight common questions on the listed company, TPAs, brokers, commission, claims and valuation, answered with figures.",
+   "body_html": "<details><summary>Which insurance distributors are listed in India?</summary><p>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company in Insurance Distributors: Medi Assist Healthcare Services, a health-claims administrator worth ₹<span class=\"lv\" data-lv=\"c:MEDIASSIST:market_cap:0g\">1,847</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). The unlisted TPAs IRDAI names include Link-K, MDIndia, Heritage and Health India; Paramount now belongs to Medi Assist's TPA, its site says.</p></details><details><summary>What is a TPA?</summary><p>A third party administrator, licensed by IRDAI, that processes health claims for insurers and approves cashless hospital treatment. There were 17 active TPAs at 31 Mar 2025, and they settled 224.08 lakh health claims worth ₹55,090.59 Cr in FY25.</p></details><details><summary>How did Medi Assist do in Jul–Sep 2026?</summary><p>Its revenue rose 3.9% to ₹241.5 Cr and its net profit attributable to shareholders to ₹21.5 Cr from ₹8.0 Cr, as its operating margin widened 3.3 points to 20.4%, in FinLit's stored results. Software and licensing revenue rose 112.6%, the company reported on 30 Oct 2026.</p></details><details><summary>How much of health insurance is sold through brokers and agents?</summary><p>In FY25 brokers brought in 31.98% of health premium and individual agents 30.57%; banks added 8.21% and direct sales other than online 23.69%, IRDAI reports. In group health, brokers' share was 52.99%.</p></details><details><summary>How much commission do insurers pay?</summary><p>Life insurers paid ₹60,800 Cr of commission in FY25, 6.86% of premium, up from 6.21%; the non-life industry's gross commission was ₹47,266 Cr. Limits are set by IRDAI's 2024 expenses of management regulations.</p></details><details><summary>How many insurance brokers and agents are there?</summary><p>At 31 Mar 2025 IRDAI counted 954 registered brokers (771 valid), 661 active corporate agents, 22 active web aggregators, 27,18,487 point of sales persons and 31.23 lakh individual agents of life insurers.</p></details><details><summary>Do insurers have to use a TPA?</summary><p>No. In FY25, 31 per cent of health claims by number, 101.93 lakh worth ₹39,157.02 Cr, were settled in-house by insurers, IRDAI reports; FinLit's Quick view names in-house claims as the first risk for Medi Assist.</p></details><details><summary>What is Medi Assist's valuation?</summary><p>It trades at <span class=\"lv\" data-lv=\"c:MEDIASSIST:pe_ttm:1\">17.3</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:MEDIASSIST:pb:2\">2.07</span>× its book value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Its price moved <span class=\"lv\" data-lv=\"c:MEDIASSIST:return_1y:1s\">−43.8</span>% over the year, and its dividend yield is <span class=\"lv\" data-lv=\"c:MEDIASSIST:dividend_yield:2\">0.80</span>%.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 358
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "11 terms, from third party administrator and broker to cashless claim, incurred claims ratio and price to book, explained in plain English.",
+   "body_html": "<dl><dt>Third party administrator (TPA)</dt><dd>A firm licensed by IRDAI that processes health claims for insurers and approves cashless treatment.</dd><dt>Insurance broker</dt><dd>An intermediary registered with IRDAI that acts for the buyer and places business with insurers; direct, composite or reinsurance.</dd><dt>Corporate agent</dt><dd>A bank, NBFC or other firm registered to sell insurers' policies to its own customers.</dd><dt>Web aggregator</dt><dd>A website registered with IRDAI to compare and sell policies online.</dd><dt>Point of sales person (POSP)</dt><dd>A trained individual allowed to sell only the simple products IRDAI specifies.</dd><dt>Cashless claim</dt><dd>A claim where the hospital is paid directly after the insurer or TPA approves the treatment.</dd><dt>In-house settlement</dt><dd>Claims an insurer settles with its own team, without a TPA.</dd><dt>Network agreement</dt><dd>A TPA's agreement with a hospital to treat its policyholders; a hospital may hold agreements with more than one TPA.</dd><dt>Incurred claims ratio</dt><dd>Claims incurred over premium earned, as IRDAI measures it.</dd><dt>Commission expenses ratio</dt><dd>Commission paid by an insurer as a share of its premium.</dd><dt>Price to book (P/B)</dt><dd>The market value over the shareholders' funds in the balance sheet.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 181
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, with Medi Assist's results to Jul–Sep 2026 and statements to FY26 as FinLit stores them; industry and TPA figures are from IRDAI's annual report for FY25; Medi Assist's history from its own site.",
+   "body_html": "<p><b>Gaps.</b> Medi Assist Healthcare Services, worth ₹<span class=\"lv\" data-lv=\"c:MEDIASSIST:market_cap:0g\">1,847</span> Cr in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, is the sub-industry's one listed company. Its results (five quarters to Jul–Sep 2026, years FY23 to FY26), statements and shareholding filings are in FinLit's stored data; the fact file was rebuilt on 23 Dec 2026 with the prices of 21 Dec 2026 kept. FinLit holds no BRSR for it, and its KPI registry has read no values for the group yet. No figure here is missing because of a closed host.</p><p><b>What the figures cover.</b> This report covers the listed company FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Insurance Distributors, in FinLit's data of 21 Dec 2026. Market value, P/B, dividend yield and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. With one company, the medians are its own. Revenue is revenue from operations; other income is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on; the company's own release figure for Jul–Sep 2026 (₹21.6 Cr) is quoted once, with its basis, in How companies here make money. The software and licensing and Mayfair We Care figures are the company's own, from its results of 30 Oct 2026, because FinLit's stored results do not split revenue by business.</p><p><b>P/E.</b> FinLit's P/E is the market value over the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026, ₹106.81 Cr for Medi Assist), worked out from its stored results so every company is on one basis. It can differ from the P/E on the company's stock page; for Medi Assist the two differ by less than 2%.</p><p><b>Statements, shareholding and insider filings.</b> Balance sheets and cash flows are FinLit's stored financials (consolidated, ₹ Cr, fiscal years FY23 to FY26), read on 23 Dec 2026. Receivable days are the year-end receivables over the year's revenue, times the days in a year, worked out by FinLit; Medi Assist states no inventory and the statements hold no payables. Cash conversion is net cash from operating activities over the year's net profit, only where that profit is positive. Capital spending is the cash flow's purchase of fixed assets, and free cash flow is operating cash flow less it. Net debt is borrowings less cash. Shareholding is the company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit, read on 23 Dec 2026. Insider and SAST trades are FinLit's reader of the exchanges' filings (Form C, Regulation 29(1) and 29(2)) for the 90 days to 23 Dec 2026, read on 23 Dec 2026; the reader has run since 3 Dec 2026.</p><p><b>Official figures.</b> The industry's figures are from IRDAI's Annual Report 2024-25, downloaded from IRDAI's site and read on 22 Dec 2026 at 04:25 IST: health premium, lives and claims; the distribution channels' shares of premium; the counts of brokers, corporate agents, web aggregators, POSPs and agents; commission; and the TPAs with their network agreements (Annexure 11). Each figure's page is kept in FinLit's source file for this report. Hospitals may tie up with more than one TPA, so network agreements are not added across TPAs except as IRDAI's own total.</p><p><b>Unlisted TPAs.</b> The unlisted TPAs profiled are those IRDAI's annexure names whose names show them as private companies; Paramount Health Services & Ins. TPA is named as part of Medi Assist's listed group, which Medi Assist's own site states (read on 22 Dec 2026 at 04:30 IST), and kept out of every total. Family Health Plan Insurance TPA, Health Insurance TPA of India and the smaller TPAs are left out of the snapshots because the source does not state their ownership. No unlisted TPA has a market value, P/E or return, and none is in a listed sum or median. No rating agency's site was used for this report.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://irdai.gov.in/documents/37343/366637/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%95+%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F+_+IRDAI+Annual+Report+2024-25.pdf/06f02832-66a3-6308-a16f-f46a6640fc93?version=2.0&t=1767598639163\">IRDAI</a>: Annual Report 2024-25 (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Medi Assist Healthcare Services, results for Jul–Sep 2026 (30 Oct 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.mediassist.in/\">Medi Assist</a>: company site, vision and history (page read 22 Dec 2026)</li><li>FinLit company data: market value and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; FinLit's Quick view of 11 Dec 2026</li><li>FinLit stored financials: Medi Assist's balance sheets and cash flows, consolidated, FY23 to FY26, read 23 Dec 2026</li><li>FinLit shareholding data: Medi Assist's shareholding pattern for Sep 2026 and Dec 2026 as filed with the exchanges, read 23 Dec 2026</li><li>FinLit insider and SAST reader: Form C and Regulation 29(1) and 29(2) filings to the exchanges, 24 Sep 2026 to 23 Dec 2026 (90 days), read 23 Dec 2026; reader running since 3 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; The sub-industry has a single listed company in FinLit's data of 21 Dec 2026, Medi Assist, profiled on its own</li><li><b>Named mid-size companies:</b> The sub-industry has a single listed company in FinLit's data of 21 Dec 2026, Medi Assist, profiled on its own, so there are no companies beyond the top 15 to name; the unlisted TPAs IRDAI names have their own snapshots</li><li><b>Mid-size and new listings:</b> The sub-industry has a single listed company in FinLit's data of 21 Dec 2026, Medi Assist, profiled on its own; FinLit's sources name no other listing or new issue in the group</li><li><b>Seasonality:</b> FinLit's five stored quarters for the one listed company, Jul–Sep 2025 to Jul–Sep 2026, are a little over one year, and FinLit's sources hold no quarterly industry series from IRDAI, so no seasonal pattern can be shown</li><li><b>Organised against unorganised:</b> IRDAI registers every distributor, and FinLit's sources give no split between registered and informal selling or servicing, so no organised share is measured</li><li><b>Unit economics:</b> FinLit holds no fee per policy or per claim for Medi Assist or any TPA; IRDAI gives claims and averages for the industry, not distributors' income per unit</li><li><b>Fund flows:</b> FinLit holds no fund-flow series for the sub-industry; Medi Assist's shareholding filings for Sep 2026 and Dec 2026 are in Valuation in context</li><li><b>Taxes and duties:</b> FinLit's sources for this report give no GST rate specific to distributors' fees or commission, and the GST Council's tables were not read for it</li><li><b>Currency and interest rates:</b> FinLit holds no exchange-rate or interest-rate series for this report, and Medi Assist's foreign income is given only as Mayfair We Care's revenue</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold Medi Assist's BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures:</b> FinLit does not yet hold Medi Assist's BRSR operating measures, so none is given with its year</li><li><b>Industry KPI table per company:</b> FinLit's KPI registry does not cover Insurance Distributors yet (UPGRADE-PLAN layer L1a), so no five-quarter KPI table can be shown; the KPIs and where FinLit stands are in the balance sheet section</li><li><b>Regulatory transition per company:</b> FinLit holds no dated statement from Medi Assist on what a rule change, such as the 2024 expenses of management regulations or the health master circular, means for its business</li><li><b>Capacity and its use:</b> an insurer has no production capacity; its size is its premium and the solvency capital behind it (in the KPIs)</li><li><b>Raw materials and input costs:</b> an insurer buys no raw materials; its main costs are claims and commissions, under margins and the KPIs</li><li><b>Energy, labour and logistics:</b> energy and logistics are not material costs for an insurer; staff costs are in its operating expenses</li><li><b>Value chain:</b> an insurer's chain is its distribution, under the business model</li><li><b>Exports and imports:</b> insurance is not exported or imported as goods; reinsurance placed abroad is under the business model</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1333
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "Medi Assist's revenue rose 3.9% to ₹241.5 Cr"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Insurance distributors sell or service insurance for insurers"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "With one listed company, Medi Assist holds"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "of the sub-industry's value of"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Brokers brought in 31.98% of health premium in FY25"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "General and health insurers wrote ₹1,17,504.82 Cr of health insurance premium in FY25"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Group business, mostly employers' cover for staff, was ₹61,434.68 Cr"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "In FinLit's stored results its revenue was ₹241.5 Cr, 3.9% more than a year earlier"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Medi Assist's revenue was ₹241.5 Cr in Jul–Sep 2026, up 3.9% on a year earlier"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Medi Assist said its integration costs fell away and its margin widened 3.3 points to 20.4%"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Link-K Insurance TPA had the largest network at 31 Mar 2025 with 31,141 agreements"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Family Health Plan Insurance TPA had 28,257"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "TPAs added 55,342 agreements and removed 12,333"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Its sales grew 20.36% a year"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "31 per cent of health claims by number were settled in-house"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "leaving 17 active TPAs at 31 Mar 2025"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "of 0.0, borrowings close to none against shareholders' funds"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "its group TPA held 20,204 hospital network agreements"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Medi Assist TPA acquired DHS TPA in 2016"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "after 20.32% in FY24"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "its site says it now uses verified"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "IRDAI issued 100 new broker certificates"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Its P/B, the market value over the shareholders'"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "with a one-year price record,"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "were settled in-house, IRDAI reports"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "the results are due by 14 Feb 2027"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "All 17 active TPAs ended the year with larger networks"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Government-sponsored health insurance brought in ₹9,458.75 Cr of premium in FY25"
+  },
+  "world": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Care's revenue rose 7.7% to ₹10.7 Cr"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; The sub-industry has a single listed company in FinLit's data of 21 Dec 2026, Medi Assist, profiled on its own"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has a single listed company in FinLit's data of 21 Dec 2026, Medi Assist, profiled on its own, so there are no companies beyond the top 15 to name; the unlisted TPAs IRDAI names have their own snapshots"
+  },
+  "mid_new": {
+   "status": "no_data",
+   "reason": "The sub-industry has a single listed company in FinLit's data of 21 Dec 2026, Medi Assist, profiled on its own; FinLit's sources name no other listing or new issue in the group"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Medi Assist's operating margin widened in each of the five quarters to Jul–Sep 2026"
+  },
+  "seasonality": {
+   "status": "no_data",
+   "reason": "FinLit's five stored quarters for the one listed company, Jul–Sep 2025 to Jul–Sep 2026, are a little over one year, and FinLit's sources hold no quarterly industry series from IRDAI, so no seasonal pattern can be shown"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "IRDAI registers every distributor, and FinLit's sources give no split between registered and informal selling or servicing, so no organised share is measured"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit holds no fee per policy or per claim for Medi Assist or any TPA; IRDAI gives claims and averages for the industry, not distributors' income per unit"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "so its receivable days (year-end receivables over the year"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "₹55.9 Cr in FY26 (6.2% of revenue)"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "domestic institutions, which include mutual funds, insurers, banks and pension funds, held 48.43%"
+  },
+  "flows": {
+   "status": "no_data",
+   "reason": "FinLit holds no fund-flow series for the sub-industry; Medi Assist's shareholding filings for Sep 2026 and Dec 2026 are in Valuation in context"
+  },
+  "insider": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "FinLit's reader found no insider or SAST disclosure for Medi Assist in the 90 days"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no GST rate specific to distributors' fees or commission, and the GST Council's tables were not read for it"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit holds no exchange-rate or interest-rate series for this report, and Medi Assist's foreign income is given only as Mayfair We Care's revenue"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold Medi Assist's BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold Medi Assist's BRSR operating measures, so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry does not cover Insurance Distributors yet (UPGRADE-PLAN layer L1a), so no five-quarter KPI table can be shown; the KPIs and where FinLit stands are in the balance sheet section"
+  },
+  "reg_transition": {
+   "status": "no_data",
+   "reason": "FinLit holds no dated statement from Medi Assist on what a rule change, such as the 2024 expenses of management regulations or the health master circular, means for its business"
+  }
+ },
+ "standard": 2
+}

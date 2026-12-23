@@ -9,6 +9,7 @@ import { MINUS, cr, nf, num, dateFormat } from "../lib/format";
 import { useSection, type Events, type Financials, type Ratios, type Table } from "../lib/api";
 import { useBasis, type Basis } from "../lib/basis";
 import { SectionHead, blankedNotes, yearGaps } from "./Sections";
+import { yearEndNote } from "../lib/yearEnd";   // #899: how a non-March company's years are named
 import { PlfSlot } from "./PlFlagsLayer";
 import { NOT_MEANINGFUL, flaggedNotes, revenueForRatios, staleNote, withheldNotes } from "./sanityNotes789";
 import { TabGroup } from "../components/TabGroup";
@@ -265,6 +266,7 @@ export function TrendsSection({ f: pageF, e, r: pageR }: { f?: Financials; e?: E
         views={[{ key: "key", label: "Key metrics" }, { key: "margin", label: "Margins and investment" }, { key: "div", label: "Dividends" }]} />
       {chosen && f.meta.statement !== pageBasis && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>This section now shows {f.meta.statement} accounts; the rest of this page uses {pageBasis} accounts.</p>}
       {[...new Set(mode === "a" ? [...blankedNotes(A.pl), ...blankedNotes(A.bs), ...blankedNotes(A.cf)] : blankedNotes(f.quarterly.pl))].map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>{t}</p>)}
+      {mode === "a" && yearEndNote(A.pl.periods, A.pl.periodEnds) && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>{yearEndNote(A.pl.periods, A.pl.periodEnds)}</p>}
       {mode === "a" && yearGaps(A.pl.periods).map((g) => <p key={g} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>No {f.meta.statement} figures for {g} in our data sources: neighbouring columns and the trend lines below skip those years.</p>)}
       {[...new Set(flaggedNotes(mode === "a" ? A.pl : f.quarterly.pl))].map((t) => <p key={t} className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>{t}</p>)}
       {chosen && wantOther && ratQ.isError && <p className="faint" style={{ fontSize: "var(--fs-13)", margin: "0 2px 12px" }}>The {chosen} ratios (return on equity and capital, payout) could not be loaded right now, so those charts are left out.</p>}

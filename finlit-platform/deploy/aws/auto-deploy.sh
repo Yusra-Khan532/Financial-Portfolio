@@ -23,7 +23,7 @@
 # (default 20, first-parent order) that are newer than the deployed one, and deploys the newest green one it finds; a pending or red commit is passed over
 # (it never blocks an older green one) and the next check looks again, so the newest commit is deployed as soon as it turns green. Never backwards: nothing at
 # or before the deployed commit is considered, and a commit whose deploy failed is never tried again. A green verdict is final and kept in $STATE/ci_verdicts
-# (a red one is asked again: a re-run can turn it green); GitHub is asked at most CI_ASK_MAX (default 12, 29 Nov 2026) times per check: the server asks with
+# (a red one whose runs have all finished is kept too, since 21 Dec 2026, and asked again only with asks left over: a re-run can turn it green; see "Kept reds"); GitHub is asked at most CI_ASK_MAX (default 12, 29 Nov 2026) times per check: the server asks with
 # its token in $FINLIT_HOME/git-token (5000 an hour; without one GitHub allows 60 an hour, so set CI_ASK_MAX=4 or fewer).
 # The order of asking (29 Nov 2026): the newest commit first, then the others OLDEST FIRST, keeping the newest green one seen. Asked newest first, the budget
 # went on commits whose checks were still running and an older green one was never asked, so nothing was deployed (the live site waited about 90 minutes with
@@ -182,6 +182,8 @@ red = sorted("%s %s" % (n, r[1].get("conclusion")) for n, r in latest.items()
 running = sorted(n for n, r in latest.items() if r[1].get("status") != "completed")
 if red:
     print("red: " + ", ".join(red))
+    if not running and not missing and os.environ.get("CI_FINAL_FILE"):   # final: nothing will change it until somebody re-runs a check
+        open(os.environ["CI_FINAL_FILE"], "w").write("final\n")
 elif missing or running:
     print("pending: waiting for " + ", ".join(running + [m + " (not started)" for m in missing]))
 else:
@@ -301,17 +303,35 @@ candidates() {
 }
 # ci_cached SHA: sets CI_V to a green verdict seen before (free), else asks GitHub (at most CI_ASK_MAX times per check) and keeps a final answer. It is called
 # directly, never in $(...): a subshell would lose the count, and until 29 Nov 2026 it did, so the limit was never kept (every commit was asked, every check).
-asked=0; CI_V=""
+# Kept reds (21 Dec 2026, live: main green from about 19:15 UTC, nothing deployed): a red verdict whose runs had all finished used to be asked again at
+# every check, and the oldest-first order spent the whole budget on the same old red commits (24 of 49 above the deployed one), so the green commit 25th
+# from the bottom was never asked. Now such a FINAL red is kept in $STATE/ci_reds and, while CI_USE_KEPT_RED=1 (the first pass over the older commits),
+# answered free, so the budget walks up to the newest green commit; the asks left over then go to the kept reds newer than that green one (a re-run can
+# turn one green, and a new verdict replaces the kept one). A red with a run still going, or a required workflow not started, is never kept.
+asked=0; CI_V=""; CI_KEPT=0; CI_USE_KEPT_RED=0
 ci_cached() {
+  CI_KEPT=0
   CI_V="$(grep -m1 "^$1 " "$STATE/ci_verdicts" 2>/dev/null | cut -d' ' -f2-)"
   [ -z "$CI_V" ] || return 0
+  if [ "$CI_USE_KEPT_RED" = 1 ]; then
+    CI_V="$(grep -m1 "^$1 " "$STATE/ci_reds" 2>/dev/null | cut -d' ' -f2-)"
+    if [ -n "$CI_V" ]; then CI_KEPT=1; return 0; fi
+  fi
   if [ "$asked" -ge "$(conf CI_ASK_MAX 12)" ]; then CI_V="pending: not asked in this check (CI_ASK_MAX)"; return 0; fi
   asked=$((asked + 1))
-  CI_V="$(ci_verdict "$1")"
-  if [ "${CI_V%%:*}" = green ]; then              # only green is final: a red commit can still turn green on a re-run, so it is asked again
+  rm -f "$STATE/ci_final"
+  CI_V="$(CI_FINAL_FILE="$STATE/ci_final" ci_verdict "$1")"
+  if [ -s "$STATE/ci_reds" ]; then                  # a new answer replaces a kept red
+    grep -v "^$1 " "$STATE/ci_reds" > "$STATE/ci_reds.tmp"; mv -f "$STATE/ci_reds.tmp" "$STATE/ci_reds"
+  fi
+  if [ "${CI_V%%:*}" = green ]; then              # green is final: kept for good
     printf '%s %s\n' "$1" "$CI_V" >> "$STATE/ci_verdicts"
     tail -n 200 "$STATE/ci_verdicts" > "$STATE/ci_verdicts.tmp" && mv -f "$STATE/ci_verdicts.tmp" "$STATE/ci_verdicts"
+  elif [ "${CI_V%%:*}" = red ] && [ -f "$STATE/ci_final" ]; then    # a final red is kept, and asked again only with budget left over (above)
+    printf '%s %s\n' "$1" "$CI_V" >> "$STATE/ci_reds"
+    tail -n 400 "$STATE/ci_reds" > "$STATE/ci_reds.tmp" && mv -f "$STATE/ci_reds.tmp" "$STATE/ci_reds"
   fi
+  rm -f "$STATE/ci_final"
 }
 
 # The backup before a deploy (11 Dec 2026). Every deploy used to start with a full copy of the database (pg_dump, about 900 MB compressed). Measured on the
@@ -374,12 +394,23 @@ elif [ "$(conf CI_GATE on)" != off ]; then
   if failed_before "$remote"; then head_verdict="failed: its deploy failed before; it waits for a new commit"; else ci_cached "$remote"; head_verdict="$CI_V"; fi
   [ "${head_verdict%%:*}" = green ] && target="$remote"
   if [ -z "$target" ]; then                          # then the others, OLDEST first, keeping the newest green one (every one is newer than the deployed one)
-    while read -r c; do
+    mapfile -t olds < <(printf '%s\n' "$list" | awk '{ l[NR] = $0 } END { for (i = NR; i > 0; i--) print l[i] }')
+    tidx=-1; kept=()
+    CI_USE_KEPT_RED=1                                # first pass: kept reds answer free, so the budget reaches the commits not known yet
+    for i in "${!olds[@]}"; do
+      c="${olds[$i]}"
       [ -n "$c" ] && [ "$c" != "$remote" ] || continue
       failed_before "$c" && continue                 # a commit whose deploy failed is never tried again
-      ci_cached "$c"                                 # past CI_ASK_MAX only kept greens answer; the rest say pending, and the next check asks them
-      if [ "${CI_V%%:*}" = green ]; then target="$c"; fi
-    done < <(printf '%s\n' "$list" | awk '{ l[NR] = $0 } END { for (i = NR; i > 0; i--) print l[i] }')
+      ci_cached "$c"                                 # past CI_ASK_MAX only kept verdicts answer; the rest say pending, and the next check asks them
+      if [ "${CI_V%%:*}" = green ]; then target="$c"; tidx=$i; elif [ "$CI_KEPT" = 1 ]; then kept+=("$i"); fi
+    done
+    CI_USE_KEPT_RED=0                                # then the budget left over asks the kept reds newer than that green one again, oldest first
+    for i in "${kept[@]}"; do
+      [ "$i" -gt "$tidx" ] || continue
+      [ "$asked" -lt "$(conf CI_ASK_MAX 12)" ] || break
+      ci_cached "${olds[$i]}"
+      if [ "${CI_V%%:*}" = green ]; then target="${olds[$i]}"; tidx=$i; fi
+    done
   fi
   ci_note "$remote" "$head_verdict" || { [ "${1:-check}" = now ] && echo "checks of $remote: $head_verdict"; }   # a new verdict of the newest commit is logged (and shown)
   if [ "${head_verdict%%:*}" = pending ]; then         # a wait that runs long is said once
@@ -401,6 +432,69 @@ elif failed_before "$remote"; then
 fi
 if [ "$target" = "$remote" ]; then rm -f "$STATE/ci_wait_since" "$STATE/ci_wait_warned"; fi
 rm -f "$STATE/deploy_wait_note" "$STATE/deploy_now" "$STATE/jobs_note"   # deploy_* are notes of the old whole-deploy hold; nothing writes them now
+
+# The host first (23 Dec 2026, for #899). The site stopped answering 01:30-01:39 UTC on 23 Dec: a deploy started on a host swapping 1.5 GB (pages
+# read back from swap: 311 to 2,154 a second in the ten minutes before; memory pressure "full" up to 7%), and two website containers side by side
+# (handoff_app) or an in-place restart under swap kept the site from answering for minutes. Measured 20-23 Dec (841 per-minute samples): a starting
+# website container takes 300-380 MB (anon) in its first minutes, while MemAvailable is about 270-350 MB at every hour, so "free memory for a second
+# container" is almost never there; what breaks the site is the host swapping ACTIVELY. So before the backup and before deploy.sh starts (nothing
+# has changed yet: no checkout moved, no image tagged, no slot taken), the deploy waits for a calm host, read on the host itself:
+#   pages read back from swap (/proc/vmstat pswpin) over HANDOVER_SWAPIN_WINDOW_S (60) s under HANDOVER_SWAPIN_MAX (500) a second;
+#   memory pressure "full" avg60 (/proc/pressure/memory) under HANDOVER_PSI_FULL_MAX (3) %;
+#   MemAvailable at least HANDOVER_AVAIL_MIN_MB (250);
+#   no long job running (job_runs in the database: bulk and audit jobs, HANDOVER_LONG_JOBS, pinned to the registry by
+#   backend/tests/test_handover_gate_jobs.py), so the handover lands in a gap between long jobs' runs. finedge-capture is left out: under #2160 it
+#   runs most of the night, its memory is small (about 115 MB), and the swap and pressure readings already catch what it adds.
+# It asks again every HANDOVER_RECHECK_S (30) s, saying why with the numbers, for at most HANDOVER_WAIT_MIN (20) minutes; then the deploy is
+# DEFERRED to a later check: not counted as failed, no deploy slot taken, the commit stays the one to deploy. A waiting jobs move is asked before
+# the first wait, so it never waits for this. No job is stopped or paused for it. `force` skips the wait (an emergency; said in the log). HANDOVER_GATE=off turns
+# it off (auto-deploy.conf).
+HANDOVER_LONG_JOBS="backfill-dii backfill-history backfill-mf backtest-leadership breadth candles commodity-history company-brief coverage data-checks data-shadow discovery doc-history earnings-calls finedge-export fund-checks ingest ingest-day ingest-flagship integrity lab-scanner leadership mf-flags mf-screen news-sentiment own-embed peer-labels portfolios presets price-sections prism prune rebuild-metrics rotation-sets score score-mf sectors short-history stress technicals"
+hconf() { local v; v="${!1:-$(conf "$1" "$2")}"; case "$v" in ''|*[!0-9.]*) echo "$2" ;; *) echo "$v" ;; esac; }
+swapin_rate() {   # pages read back from swap per second over the window (HOST_SWAPIN_CMD replaces the reading in tests)
+  if [ -n "${HOST_SWAPIN_CMD:-}" ]; then sh -c "$HOST_SWAPIN_CMD" 2>/dev/null; return; fi
+  local w a b; w="$(hconf HANDOVER_SWAPIN_WINDOW_S 60)"
+  a="$(awk '$1 == "pswpin" { print $2; exit }' "${HOST_VMSTAT:-/proc/vmstat}" 2>/dev/null)"; sleep "$w"
+  b="$(awk '$1 == "pswpin" { print $2; exit }' "${HOST_VMSTAT:-/proc/vmstat}" 2>/dev/null)"
+  [ -n "$a" ] && [ -n "$b" ] && awk -v a="$a" -v b="$b" -v w="$w" 'BEGIN { printf "%d", (b - a) / (w > 0 ? w : 1) }'
+}
+psi_full() { awk '$1 == "full" { for (i = 2; i <= NF; i++) if ($i ~ /^avg60=/) { sub(/^avg60=/, "", $i); print $i; exit } }' "${HOST_PSI:-/proc/pressure/memory}" 2>/dev/null; }
+avail_mb() { awk '$1 == "MemAvailable:" { print int($2 / 1024); exit }' "${HOST_MEMINFO:-/proc/meminfo}" 2>/dev/null; }
+long_now() {      # the long jobs running now, from the database (LONG_RUNNING_CMD replaces the query in tests); exit 1 when it cannot be read
+  local q="SELECT coalesce(string_agg(DISTINCT job, ' ' ORDER BY job), '') FROM job_runs WHERE status = 'running' AND finished_at IS NULL AND started_at > now() - interval '6 hours' AND job = ANY (string_to_array('$HANDOVER_LONG_JOBS', ' '))"
+  if [ -n "${LONG_RUNNING_CMD:-}" ]; then sh -c "$LONG_RUNNING_CMD"; return; fi
+  timeout 60 bash "$DEPLOY_SH" compose exec -T db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -v ON_ERROR_STOP=1 -c "$1"' _ "$q" 2>/dev/null </dev/null
+}
+host_calm() {     # 0 when the host is calm enough for a website handover; HOST_NOTE says what it read
+  local rate psi av long why=""
+  rate="$(swapin_rate)"; psi="$(psi_full)"; av="$(avail_mb)"
+  if long="$(long_now)"; then :; else long="?"; fi
+  HOST_NOTE="swap-in ${rate:-?}/s (under $(hconf HANDOVER_SWAPIN_MAX 500)), memory pressure full avg60 ${psi:-?}% (under $(hconf HANDOVER_PSI_FULL_MAX 3)), MemAvailable ${av:-?} MB (at least $(hconf HANDOVER_AVAIL_MIN_MB 250)), long jobs running: ${long:-none}"
+  [ -n "$rate" ] && [ "$rate" -ge "$(hconf HANDOVER_SWAPIN_MAX 500)" ] && why="$why, swapping actively"
+  [ -n "$psi" ] && awk -v p="$psi" -v m="$(hconf HANDOVER_PSI_FULL_MAX 3)" 'BEGIN { exit !(p + 0 >= m + 0) }' && why="$why, memory pressure"
+  [ -n "$av" ] && [ "$av" -lt "$(hconf HANDOVER_AVAIL_MIN_MB 250)" ] && why="$why, too little memory available"
+  [ "$long" != "?" ] && [ -n "$long" ] && why="$why, a long job is running"
+  HOST_WHY="${why#, }"
+  [ -z "$why" ]
+}
+if [ "${1:-check}" != force ] && [ "${HANDOVER_GATE:-$(conf HANDOVER_GATE on)}" != off ]; then
+  t0="$(date +%s)"; waited=0; asked_jobs=0
+  until host_calm; do
+    # a waiting jobs move is asked before the wait: it never waits for the website deploy (a calm host deploys at once, as before)
+    [ "$asked_jobs" = 1 ] || { jobs_pending; asked_jobs=1; }
+    waited=$(( $(date +%s) - t0 ))
+    if [ "$waited" -ge $(( $(hconf HANDOVER_WAIT_MIN 20) * 60 )) ]; then
+      log "deferred: $target is not deployed now (the host stayed busy for $(( waited / 60 )) minutes: $HOST_WHY; $HOST_NOTE); a later check deploys it"
+      [ "${1:-check}" = now ] && echo "deferred: the host is busy ($HOST_WHY); a later check deploys $target"
+      exit 0
+    fi
+    log "waiting for a calm host before deploying $target: $HOST_WHY ($HOST_NOTE); asking again in $(hconf HANDOVER_RECHECK_S 30) s"
+    sleep "$(hconf HANDOVER_RECHECK_S 30)"
+  done
+  log "the host is calm for the handover: $HOST_NOTE"
+elif [ "${1:-check}" = force ]; then
+  log "force: deploying without waiting for a calm host"
+fi
 
 log "new commit $target on $REPO_BRANCH (deployed: ${deployed:-none}): deploying"
 date +%s > "$STATE/last_deploy_at"                  # the deploy slot starts now (a failed deploy took its slot too)

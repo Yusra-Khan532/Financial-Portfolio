@@ -1,0 +1,129 @@
+{
+ "doc_id": "B69",
+ "path": "/learn/economy/term-life-cover-how-much",
+ "title": "Term life cover: how to work out how much a family would need",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Inflation",
+ "sub": "The needs method for term life cover, step by step, with a worked example on round figures and how inflation and returns change the answer.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>A method</b>; worked example on stated figures</span><span>Next release <b>A method; no data to refresh</b></span><span>Source: FinLit</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Inflation",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Term life cover": "Life insurance that pays a fixed sum if the insured person dies during the policy's term, and nothing otherwise.",
+  "Sum assured": "The amount a life policy pays on a claim.",
+  "Present value": "What a stream of future payments is worth today, allowing for what money can earn in the meantime.",
+  "Needs method": "Working out cover from what the family would need, rather than from a multiple of income."
+ },
+ "questions": [
+  "How much term life cover do I need?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How much term life cover do I need?",
+   "a": "It depends on each household; FinLit recommends no amount. The needs method: family spending valued today, plus loans and goals, minus savings and cover; FinLit's example gives about ₹1.74 crore.",
+   "src": "From Term life cover › The method · FinLit"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The needs method adds a family's future spending, valued today, to loans and goals, and subtracts savings; FinLit's worked example gives about ₹1.74 crore.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Family spending</small><b>₹6.0 lakh a year</b><span>Example, today's money</span></div><div class=\"kd-tile\"><small>Years to meet it</small><b>25</b><span>Example</span></div><div class=\"kd-tile\"><small>Spending, valued today</small><b>₹134.3 lakh</b><span>6% inflation, 7% return</span></div><div class=\"kd-tile\"><small>Plus loans and goals</small><b>₹55.0 lakh</b><span>Example</span></div><div class=\"kd-tile\"><small>Minus savings</small><b>₹15.0 lakh</b><span>Example</span></div><div class=\"kd-tile\"><small>Cover in the example</small><b>₹1.74 crore</b><span>FinLit's arithmetic</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 44
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The method",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "The <span class=\"kd-term\">Needs method</span><button type=\"button\" class=\"kd-i\" data-g=\"Needs method\" aria-label=\"What is Needs method?\">i</button> sets <span class=\"kd-term\">Term life cover</span><button type=\"button\" class=\"kd-i\" data-g=\"Term life cover\" aria-label=\"What is Term life cover?\">i</button> at what the family would need if the earner's income stopped, less what it already has.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Step</th><th>What to add or take away</th></tr></thead><tbody><tr><td>1. Yearly spending</td><td>What the family would spend in a year without the earner, in today's money</td></tr><tr><td>2. Years</td><td>How long that spending must be met, for example until the youngest child is independent</td></tr><tr><td>3. Value it today</td><td>The <span class=\"kd-term\">Present value</span><button type=\"button\" class=\"kd-i\" data-g=\"Present value\" aria-label=\"What is Present value?\">i</button> of that spending, rising with inflation and earning a return</td></tr><tr><td>4. Add loans</td><td>Loans outstanding, such as a home loan</td></tr><tr><td>5. Add goals</td><td>Future costs, such as education, in today's money</td></tr><tr><td>6. Take away</td><td>Savings and investments, and any cover already held</td></tr></tbody></table></div><p>The result is the <span class=\"kd-term\">Sum assured</span><button type=\"button\" class=\"kd-i\" data-g=\"Sum assured\" aria-label=\"What is Sum assured?\">i</button> this method gives; it is arithmetic on a household's own figures, not a recommendation.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 112
+  },
+  {
+   "no": 3,
+   "key": "example",
+   "title": "A worked example",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "With spending of ₹6.0 lakh a year for 25 years, 6% inflation and a 7% return, the spending is worth ₹134.3 lakh today; with loans, goals and savings, about ₹1.74 crore.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Inflation</th><th>Return on the money</th><th>Spending, valued today</th><th>Cover by this method</th></tr></thead><tbody><tr><td>4%</td><td>7%</td><td>₹108.9 lakh</td><td>₹1.49 crore</td></tr><tr><td>4%</td><td>8%</td><td>₹98.9 lakh</td><td>₹1.39 crore</td></tr><tr><td>6%</td><td>7%</td><td>₹134.3 lakh</td><td>₹1.74 crore</td></tr><tr><td>6%</td><td>8%</td><td>₹121.0 lakh</td><td>₹1.61 crore</td></tr></tbody></table></div><p>The example's figures are round and stated, not anyone's: spending ₹6.0 lakh a year, 25 years, loans ₹30.0 lakh, goals ₹25.0 lakh, savings ₹15.0 lakh, no existing cover. Spending is paid at the start of each year and rises with inflation; what is left earns the return. Higher inflation raises the cover and a higher return lowers it. Today's inflation: <a class=\"kd-lk2\" href=\"/learn/economy/cpi-inflation\">CPI inflation</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 99
+  },
+  {
+   "no": 4,
+   "key": "read",
+   "title": "What changes the answer",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "The answer moves with the years of spending to cover, and with the return assumed against inflation.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Assumption</th><th>Effect</th></tr></thead><tbody><tr><td>More years</td><td>Raises the cover</td></tr><tr><td>Higher inflation</td><td>Raises the cover</td></tr><tr><td>Higher return assumed</td><td>Lowers the cover</td></tr><tr><td>Loans repaid</td><td>Lowers the cover over time</td></tr><tr><td>Savings grow</td><td>Lowers the cover over time</td></tr></tbody></table></div><p>The same arithmetic, for retirement: <a class=\"kd-lk2\" href=\"/learn/economy/retiring-early-and-inflation\">Retiring early: how inflation sets the money needed</a>.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 46
+  },
+  {
+   "no": 5,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers on how much term life cover a family would need.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How much term life cover do I need?</summary><div><p>It depends on your own household's figures, and FinLit recommends no amount. One common method adds up what your family would need if your income stopped: its yearly spending for the years it must be met, valued today allowing for inflation and for what the money earns, plus loans outstanding and future goals, minus savings and any cover you already have. In FinLit's worked example (spending ₹6.0 lakh a year for 25 years, 6% inflation, 7% return, ₹30.0 lakh of loans, ₹25.0 lakh of goals, ₹15.0 lakh saved), that comes to about ₹1.74 crore.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 102
+  },
+  {
+   "no": 6,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The method and the arithmetic are FinLit's, on stated round figures, written in Dec 2026; today's inflation is in FinLit's CPI doc.",
+   "body_html": "<ol class=\"kd-src\"><li>FinLit: the needs method and worked example, Dec 2026 (<a class=\"kd-lk2\" href=\"/learn/economy/cpi-inflation\">CPI inflation</a> for today's inflation)</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 15
+  }
+ ]
+}

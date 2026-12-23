@@ -386,6 +386,75 @@ SHORTER = ("\nYour previous answer was too long and was cut off. Write a shorter
            "at most 600 words, every point finished and ending with its page reference.")
 
 
+LOCAL_NOTE = ("Written by FinLit's own rules from the company's own sentences, each checked on the page it cites; no AI model wrote this summary, "
+              "and it does not count against your summaries.")
+
+
+def local_summary(kind: str, pages: Sequence[Any], article: Optional[Dict[str, Any]] = None) -> str:
+    """OWN-AI (NO-API.md F3): the summary of a call or presentation with no model: the local article (ask/articles_local.py, the company's own
+    sentences picked by rules and checked on their pages; the one the doc-articles-local job stored, else written now) under the same "## "
+    headings as a model's summary, each point "(p. N)". Checked again like a model's summary; fewer than two headings is no summary (""). Pure: tested."""
+    from ..ask import articles, articles_local
+    label = "Call transcript" if kind == "transcript" else "Investor presentation"
+    if article is None:
+        if not any(str(p or "").strip() for p in pages or []):
+            return ""
+        article, _ = articles_local.write(label, list(pages))
+    lines: List[str] = []
+    for key, desc in articles.SECTIONS[label]:
+        pts = [p for p in ((article or {}).get("sections") or {}).get(key) or [] if isinstance(p, dict) and str(p.get("point") or "").strip()]
+        if not pts:
+            continue
+        lines.append("## " + desc.split(":", 1)[0].strip())
+        lines.extend(f"- {' '.join(str(p['point']).split())} (p. {int(p.get('page') or 0)})" for p in pts if int(p.get("page") or 0) > 0)
+    sent = {i: str(p or "") for i, p in enumerate(pages or [], start=1) if str(p or "").strip()}
+    text = clean_summary("\n".join(lines), sent if sent else None)
+    return text if sum(ln.startswith("## ") for ln in text.splitlines()) >= 2 else ""
+
+
+async def _outside_summary(request: Request) -> bool:
+    """True when a model may write the summary now: an outside key is set and the concall summary is in outside mode (Console > AI modes)."""
+    from .. import ai_modes
+    if not request.app.state.settings.anthropic_api_key:
+        return False
+    await ai_modes.load(request.app.state.store.pool)
+    return ai_modes.outside("concall_summary")
+
+
+async def _local_answer(request: Request, ctx: Ctx, row, link: str, cap: int, month) -> Response:
+    """OWN-AI (F3): no outside model, so the summary FinLit's own rules write: the stored local article when the job made one by today's rules, else
+    from the file's pages read now. Not counted, not stored. Nothing checkable in the file: 422 with the reason (never a 503: trying again gives the same)."""
+    from ..ask import articles_local, docstore, quota
+    from ..ask.pages import _read_pages, DamagedFile, ToolError
+    store = request.app.state.store
+    await limit(request, "concall:sum", f"u:{ctx.user_id}", 4, 60)
+    async with store.pool.acquire() as conn:
+        got = await conn.fetchval("SELECT article FROM doc_articles_local WHERE link = $1 AND rules = $2", link, articles_local.RULES)
+    text = ""
+    if got:
+        text = local_summary(row["kind"], [], article=got if isinstance(got, dict) else json.loads(got))
+    if not text:
+        pages = await docstore.get_pages(store, link)
+        if not pages:
+            try:
+                pages, _ = await _read_pages(store, {"link": link, "title": row["title"], "date": row["filed"]}, row["symbol"],
+                                             "Call transcript" if row["kind"] == "transcript" else "Investor presentation")
+            except (DamagedFile, ToolError, TimeoutError) as e:
+                log.info("concall local summary: file not given for %s: %s", link[-60:].replace("\r", " ").replace("\n", " "),
+                         str(e)[:200].replace("\r", " ").replace("\n", " "))
+                raise _again("not_given", "The exchange did not give the file to FinLit just now, so no summary was written and none of your summaries "
+                             "was used. Try again in a few minutes.") from None
+        if not any(p.strip() for p in pages or []):
+            raise fail(422, "no_text", "The file is a scan with no text, so FinLit cannot summarise it; none of your summaries was used.")
+        text = local_summary(row["kind"], pages)
+    if not text:
+        raise fail(422, "too_thin", "This file has too few statements FinLit can check on their page to make a summary from, so none was made and "
+                   "none of your summaries was used. You can still read the file itself.")
+    n = await quota.used(store.pool, ctx.user_id, month, "summary")
+    return _json({"text": text, "source": row["kind"], "link": link, "written": None, "cached": False, "local": True, "note": LOCAL_NOTE,
+                  **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
+
+
 def is_sectioned(text: str) -> bool:
     """Task #432: a summary in the current form has "## " headings the model chose; one written before (fixed "**Heading**" lines) does not."""
     return any(ln.startswith("## ") for ln in (text or "").splitlines())
@@ -667,8 +736,8 @@ async def summary(request: Request, body: SummaryIn, ctx: Ctx = Depends(secure_c
                               **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
         return _json({"text": shown, "source": kept["source_kind"], "link": body.link, "written": kept["created_at"].isoformat(), "cached": True,
                       **quota.status(cap, n, month), "disclaimer": DISCLAIMER})
-    if not st.anthropic_api_key:
-        raise fail(503, "not_enabled", "AI summaries are not switched on yet.")
+    if not await _outside_summary(request):   # OWN-AI (F3): no outside model: FinLit's own rules write it (was 503 "not switched on yet")
+        return await _local_answer(request, ctx, row, body.link, cap, month)
     await limit(request, "concall:sum", f"u:{ctx.user_id}", 4, 60)
     pages = await docstore.get_pages(store, body.link)
     if not pages:

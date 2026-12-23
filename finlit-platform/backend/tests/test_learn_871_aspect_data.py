@@ -46,6 +46,8 @@ def test_standard_2_adds_them_where_they_apply():
 
 def test_a_standard_2_report_must_account_for_them_a_standard_1_report_only_owes_them():
     doc = json.loads((ROOT / "backend/finlit/learn/data/deep/A-I-financial-services--banks.json").read_text())
+    # the Banks report as a standard-1 report: without the standard-2 aspects (it is on standard 2 since #2297, 22 Dec 2026, which accounts for them)
+    doc = dict(doc, standard=1, aspects={k: v for k, v in (doc.get("aspects") or {}).items() if k not in M.NEW_ASPECTS})
     errs1, cov1 = A.check(doc, "industry", "Banks")
     assert not errs1 and "rate_linked" in cov1["owes_standard_2"]
     errs2, cov2 = A.check(dict(doc, standard=2), "industry", "Banks")
@@ -73,7 +75,8 @@ def test_the_standard_lists_every_aspect_with_its_questions():
 
 def test_the_kpi_table_speaks_the_registry_s_vocabulary():
     assert M.kpi_keys("Banks")[:9] == ["deposits", "advances", "casa", "gnpa", "nnpa", "nim", "pcr", "credit_cost", "car"]
-    assert "crar" not in M.kpi_keys("Banks") and M.kpi_keys("Realty") == ["cfo", "capex", "net_debt"]
+    assert "crar" not in M.kpi_keys("Banks") and M.kpi_keys("Textiles & Apparels") == ["cfo", "capex", "net_debt"]   # not in the registry: common only
+    assert M.kpi_keys("Realty") == ["presales", "collections", "area_sold", "cfo", "capex", "net_debt"]   # #887 group 5: its own set first
     assert "kpi_keys" in M.record("kpi_table") and "company_kpis" in M.record("kpi_table")["facts"][0]
 
 

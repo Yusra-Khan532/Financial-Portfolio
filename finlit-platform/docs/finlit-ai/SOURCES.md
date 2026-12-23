@@ -37,6 +37,32 @@ Every figure the fact builder emits can carry a `src`:
 - **Page (A14):** `frontend/src/learn/FigureSources.tsx` numbers each marked figure in a section, and lists its sources under the section as text:
   label, date, page, and a link where there is one. That covers phones (no hover) and screen readers.
 
+- **Filing marks when a deep report is served (A14, 22 Dec 2026, `backend/finlit/learn/sourcemarks.py`):** a statement figure the report wrote
+  without a mark gets one when its sentence names exactly one company of the report's group, exactly one period and the figure right after a
+  statement word (revenue, profit, margin, EBITDA ...), and FinLit stores that company's results filing for that exact period. The mark links
+  the exchange's own file (FinLit's kept copy `/filing/<id>/1` only when the filing history found the file gone, HTTP 404 or 410), and its label
+  is "<company>: check in the company's results for <period>, filed <date>" (no page: the figure's page is not known). The figure's text is never
+  changed; a figure already inside a mark or a live figure is left alone. The rules that keep a mark off another's figure (a group's total,
+  another company's possessive, the far end of a comparison or a range, a half-year, four quarters added up, a forecast) are in the module and
+  its tests (`tests/test_learn_890_sourcemarks.py`). Marks are added to the served text only (nothing is written to the report files), so a
+  filing that arrives later shows its mark with no rebuild; the work on the text is cached by the sections' own text, and the filings are read
+  in one query per report view. Any error serves the report unmarked (fail-open) and is counted at `GET /api/admin/learn/source-marks`.
+  Tables too (22 Dec 2026): in a table whose rows are companies (each row's first cell links `/stocks/<SYMBOL>`) and whose period is named by
+  its caption or a column's header, the first statement figure of each row and period gets the same mark; never a column of another measure
+  (P/E, ROE, market value, return ...) or about a year earlier, a footnoted cell (another source), a blank, or a half-year column. Measured on
+  the 210 reports: 835 of 2,706 sections with a mark (579 from sentences alone), about 4,000 marks.
+  A3-auto's new reports are served through the same path and get the same marks; a writer's own `sources.mark` comes first (a marked figure is
+  never marked again).
+  Brands (23 Dec 2026, `sourcemarks.ALIASES`): a company the reports name by its brand (IndiGo, L&T, SBI, DMart, Sun Pharma, Nykaa, Paytm,
+  MedPlus, HCLTech, Royal Enfield, Naukri, KFintech) is named by it, matched as a whole word in its own case. Each brand is in the table with
+  the company's own words that use it, from a filing FinLit stores or the company's website, with the link and the date. A brand names its one
+  company only: never another company's first word or first two words (SBI is State Bank, not SBI Life; Sun Pharma is not Sun Pharma Advanced
+  Research), and a capitalised word after it that is not the company's own still names the other company (SBI Life, L&T Finance). Left out: a
+  brand two listed companies use (Airtel), one that is another listed company's first word (Zee), and one with no such source found yet.
+  `tests/test_learn_890_brand_aliases.py` checks the sources and that no brand is another company's symbol or name or a word the reports write
+  in lower case. Measured on the 255 reports: 16,340 to 16,349 figures that can take a mark, 1,309 to 1,318 sections; the airline report goes
+  from none to 6; 4 Sun Pharma figures that named Sun Pharma Advanced Research now name Sun Pharma.
+
 ## The label
 `sources.label(src)`: "HDFC Bank, results for Jul–Sep 2026, 18 Oct 2026, page 5". It names the document and never says what to do.
 

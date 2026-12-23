@@ -157,6 +157,9 @@ section.block .own-chip:focus-visible { outline: 2px solid var(--focus); }
 .hx-d .hx-cls .s4 { background: color-mix(in srgb, var(--gold) 22%, var(--s1)); border-color: color-mix(in srgb, var(--gold) 60%, var(--border)); }
 .hx-d .hx-cls .hc-a { font-style: normal; font-weight: 700; color: var(--gold-deep, var(--gold)); font-size: var(--fs-16, 16px); }
 .hx-d .hx-cls .hc-why { flex-basis: 100%; font: 400 var(--fs-12, 12px)/1.4 var(--sans); color: var(--muted); }
+/* task #915: a row's room while its answer is read: the same boxes, unseen (their words are in data-room, so no reader or search engine takes them for text) */
+.hx-d .hx-room, .hx-d .hx-room * { visibility: hidden; }
+.hx-d .hx-room [data-room]::before { content: attr(data-room); }
 /* row 4: trading details */
 .hx-d .tfacts { margin: 10px 0 0; }
 .hx-d .hxd-more { margin-top: 10px; }
@@ -169,6 +172,7 @@ section.block .own-chip:focus-visible { outline: 2px solid var(--focus); }
   .hx-d .hxd-px, .hx-d .hxd-top .hx-acts { grid-column: 1 / -1; }
   .hx-d .hxd-strip { grid-template-columns: 1fr 1fr; grid-template-areas: "rate rate" "peer peer" "cap list"; }
   .hx-d .hxd-strip .hxpeer { grid-column: 1 / -1; }
+  .hx-d .hxd-strip .ld-wait { min-height: 60px; }   /* task #915: the chip's line and the two 12-month figures under it */
   .hx-d .hxd-strip > .hx-cap { border-right: 1px solid var(--border); }
   .hx-d .hxd-strip > div { border-right: 0; border-bottom: 1px solid var(--border); }
   .hx-d .hxd-strip > div:last-child { border-bottom: 0; }
@@ -307,6 +311,8 @@ section.block .pr-nm b { white-space: normal; overflow: visible; text-overflow: 
 }
 /* Task #310 G: the day's change chip by the price read 4.4:1 in dark (green on its 14% green tint); a lighter tint keeps the green figure */
 :root[data-theme="dark"] .hx-d .hxd-px .chip { background: color-mix(in srgb, currentColor 8%, transparent); }
+/* Task #671: in light, on a day the price is up, the same chip read 4.36:1 (green on its 10% green tint); at 5% it reads 4.67:1 and the red one 5.68:1 */
+:root[data-theme="light"] .hx-d .hxd-px .chip { background: color-mix(in srgb, currentColor 5%, transparent); }
 
 /* Task #338: the time of the last trade beside the price, so a price from an earlier moment is never taken for the current one. */
 .hx-d .hxd-px .hx-asof { font: 500 var(--fs-12) var(--sans); color: var(--muted); white-space: nowrap; }

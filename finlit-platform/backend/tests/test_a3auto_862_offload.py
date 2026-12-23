@@ -113,6 +113,7 @@ def test_the_runner_reads_the_site_by_batch_only_one_call_per_fifteen_seconds_an
     now, waits = [0.0], []
     deep_writer.polite(drf, sleep=lambda s: (waits.append(s), now.__setitem__(0, now[0] + s)), clock=lambda: now[0])
     got = drf.fetch_financials("https://finlitventures.com", ["AAA", "BBB", "CCC"], ["AAA", "BBB", "CCC"])
+    got = got[0] if isinstance(got, tuple) else got                    # (financials, failed, not stored) since #2018, else the financials
     assert got == {"AAA": {"ok": 1}} and calls and all(c.startswith("/api/batch/") for c in calls)     # BBB and CCC keep their blank
     drf.get("https://finlitventures.com", "/api/screener/universe")
     drf.get("https://finlitventures.com", "/api/screener/universe")                                    # read once per run
@@ -127,6 +128,30 @@ def test_the_runner_reads_the_site_by_batch_only_one_call_per_fifteen_seconds_an
     assert calls == ["/api/screener/universe"]                                                          # one try, no quick retry
 
 
+def test_the_polite_reader_holds_for_either_version_of_the_fact_script():
+    # the script's interface moves (A13's #2018: fetch_financials_all called by the build, single_route, a module SINGLE_ROUTE switch); the
+    # runner's rules hold for every version: single-company calls off at every entry point and by the switch, the readers paced through get
+    seen = {}
+
+    def fetch_financials_all(base, symbols, prepare, sleep=None, single_route=None):
+        seen["all"] = (list(prepare), single_route)
+        return {"AAA": {"ok": 1}}, {}, {}
+
+    def fetch_financials(base, symbols, prepare, sleep=None, single_route=None):
+        seen["one"] = (list(prepare), single_route)
+        return {"AAA": {"ok": 1}}
+
+    class New:
+        SINGLE_ROUTE = True                                                # even if someone flips the script's default
+    new = New()
+    new.get, new.fetch_financials, new.fetch_financials_all = (lambda base, path, tries=3: {}), fetch_financials, fetch_financials_all
+    deep_writer.polite(new, sleep=lambda s: None)
+    assert new.SINGLE_ROUTE is False
+    assert new.fetch_financials_all("https://finlitventures.com", ["AAA", "BBB"], ["AAA", "BBB"])[0] == {"AAA": {"ok": 1}}
+    assert new.fetch_financials("https://finlitventures.com", ["AAA", "BBB"], ["AAA", "BBB"]) == {"AAA": {"ok": 1}}
+    assert seen == {"all": ([], False), "one": ([], False)}
+
+
 def test_a_refusal_drops_the_docs_left_to_next_weeks_run():
     def facts_of(doc_id):
         raise deep_writer.Refused("/api/screener/universe")
@@ -135,7 +160,11 @@ def test_a_refusal_drops_the_docs_left_to_next_weeks_run():
     assert out["docs"] == [] and out["dropped"] == {"refused": 2}
 
 
-async def test_the_week_plans_rewrites_first_then_the_queue_and_results_are_kept_held_when_the_facts_disagree(store):  # noqa: F811
+async def test_the_week_plans_rewrites_first_then_the_queue_and_results_are_kept_held_when_the_facts_disagree(store, monkeypatch):  # noqa: F811
+    # since 21 Dec 2026, 22:08 UTC every A3-extra rank is a session's, so the live queue is empty: the week is planned in the state before those claims
+    from finlit.learn.autowrite import queue as Q
+    real = Q.queue
+    monkeypatch.setattr(Q, "queue", lambda *a, **k: real(*a, **{**k, "holds": Q.SESSION_HOLDS[:2]}))
     async with store.pool.acquire() as conn:
         await conn.execute("DELETE FROM deep_auto_doc")
         await conn.execute("DELETE FROM doc_facts WHERE doc_id = $1", AUTOS)
@@ -157,3 +186,20 @@ async def test_the_week_plans_rewrites_first_then_the_queue_and_results_are_kept
         assert r["status"] == "held" and r["run_id"] == "run1" and held["facts"][0].startswith("companies")
         await conn.execute("DELETE FROM deep_auto_doc")
         await conn.execute("DELETE FROM doc_facts WHERE doc_id = $1", AUTOS)
+
+
+async def test_an_empty_week_is_exported_as_nothing_so_the_runner_skips_before_loading_the_model(monkeypatch):
+    # B7's #1943 contract: an export with "nothing" is recorded as skipped by client.run, never an empty "ok" read as the week's results
+    import gzip as _gz
+    monkeypatch.setattr(DT, "plan", lambda conn, limit=DT.MAX_DOCS: _done([]))
+    body = json.loads(_gz.decompress((await DT.export_deep_writer(None))[0]))
+    assert body["docs"] == [] and "queue is empty" in body["nothing"]
+    monkeypatch.setattr(DT, "plan", lambda conn, limit=DT.MAX_DOCS: _done([{"doc_id": AUTOS, "mode": "shadow"}]))
+    body = json.loads(_gz.decompress((await DT.export_deep_writer(None))[0]))
+    assert body["docs"] and "nothing" not in body
+    body = json.loads(_gz.decompress((await DT.export_deep_writer(None, limit=0))[0]))      # the server's reduced run: unchanged
+    assert body["mode"] == "none" and "nothing" not in body
+
+
+async def _done(v):
+    return v

@@ -1,0 +1,282 @@
+{
+ "doc_id": "A-S-metals-mining",
+ "checked_on": "2026-12-20",
+ "companies": [
+  {
+   "key": "amns",
+   "name": "ArcelorMittal Nippon Steel India Limited",
+   "cin": null,
+   "basic_industry": "Iron & Steel",
+   "ownership": [
+    "foreign_owned",
+    "private"
+   ],
+   "parent": "A joint venture of ArcelorMittal and Nippon Steel",
+   "what": "Makes flat carbon steel at Hazira in Gujarat, with pellet plants and ports; owned by ArcelorMittal and Nippon Steel.",
+   "aliases": [
+    "AM/NS India",
+    "AMNS India"
+   ],
+   "site": null
+  },
+  {
+   "key": "rinl",
+   "name": "Rashtriya Ispat Nigam Limited",
+   "cin": null,
+   "basic_industry": "Iron & Steel",
+   "ownership": [
+    "government"
+   ],
+   "parent": "Government of India (Ministry of Steel)",
+   "what": "The state-owned steel plant at Visakhapatnam, making long steel products such as wire rods and bars.",
+   "aliases": [
+    "RINL",
+    "Vizag Steel"
+   ],
+   "site": null
+  },
+  {
+   "key": "ninl",
+   "name": "Neelachal Ispat Nigam Limited",
+   "cin": null,
+   "basic_industry": "Iron & Steel",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Tata Steel Limited (100%)",
+   "what": "An Odisha steel plant making TMT bars and pig iron, wholly owned by Tata Steel since 2022.",
+   "aliases": [
+    "NINL"
+   ],
+   "site": null
+  },
+  {
+   "key": "balco",
+   "name": "Bharat Aluminium Company Limited",
+   "cin": null,
+   "basic_industry": "Aluminium",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "The Vedanta group",
+   "what": "An aluminium smelter with captive power at Korba in Chhattisgarh, part of the Vedanta group.",
+   "aliases": [
+    "BALCO"
+   ],
+   "site": null
+  },
+  {
+   "key": "jssl",
+   "name": "Jindal Stainless Steelway Limited",
+   "cin": null,
+   "basic_industry": "Trading - Metals",
+   "ownership": [
+    "subsidiary_of_listed_group"
+   ],
+   "parent": "Jindal Stainless Limited",
+   "what": "Jindal Stainless's service centre and distribution arm, which processes and sells stainless steel coils, sheets and strips.",
+   "aliases": [
+    "JSSL"
+   ],
+   "site": null
+  }
+ ],
+ "figures": [
+  {
+   "company": "amns",
+   "measure": "revenue",
+   "label": "Total operating income, FY24 (CareEdge Ratings' rationale of 9 Oct 2024, brief financials) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 54604.86,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 5,
+   "quote": "Total operating income 55,748.15 54,604.86 12,165.89"
+  },
+  {
+   "company": "amns",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY24 (CareEdge Ratings' rationale of 9 Oct 2024) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 7324.54,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 5,
+   "quote": "PAT 2,700.59 7,324.54 289.64"
+  },
+  {
+   "company": "amns",
+   "measure": "sales_volume",
+   "label": "Sales volume, FY24 (CareEdge Ratings' rationale of 9 Oct 2024) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 7.34,
+   "unit": "million tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 1,
+   "quote": "Sales volume for FY24 (refers to the period April 01 to March 31) improved to 7.34 million tonne (MT)"
+  },
+  {
+   "company": "amns",
+   "measure": "capacity",
+   "label": "Finished steel capacity (CareEdge Ratings' rationale of 9 Oct 2024) (read 20 Dec 2026 13:07 IST)",
+   "period": "as of 9 Oct 2024",
+   "period_end": "2024-10-09",
+   "value": 8.6,
+   "unit": "million tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202410151057_Arcelormittal_Nippon_Steel_India_Limited.pdf",
+   "page": 5,
+   "quote": "flat carbon steel manufacturer with 8.6 MTPA finished steel capacity"
+  },
+  {
+   "company": "rinl",
+   "measure": "revenue",
+   "label": "Total operating income, FY25, standalone (CareEdge Ratings' rationale of 3 Oct 2025) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 18316.94,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141024_Rashtriya_Ispat_Nigam_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 23,201.44 18,316.94 NA"
+  },
+  {
+   "company": "rinl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25, standalone (CareEdge Ratings' rationale of 3 Oct 2025) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": -1388.62,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141024_Rashtriya_Ispat_Nigam_Limited.pdf",
+   "page": 3,
+   "quote": "PAT -4,848.86 -1,388.62 NA"
+  },
+  {
+   "company": "rinl",
+   "measure": "capacity",
+   "label": "Installed liquid steel capacity (CareEdge Ratings' rationale of 3 Oct 2025) (read 20 Dec 2026 13:07 IST)",
+   "period": "as of 3 Oct 2025",
+   "period_end": "2025-10-03",
+   "value": 7.3,
+   "unit": "million tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202510141024_Rashtriya_Ispat_Nigam_Limited.pdf",
+   "page": 2,
+   "quote": "with an installed liquid steel production capacity of 7.3"
+  },
+  {
+   "company": "ninl",
+   "measure": "revenue",
+   "label": "Total operating income, FY25 (CareEdge Ratings' rationale of 15 Sep 2025) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 5701,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+   "page": 4,
+   "quote": "Total operating income 5,505 5,701 927"
+  },
+  {
+   "company": "ninl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY25 (CareEdge Ratings' rationale of 15 Sep 2025) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 329,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+   "page": 4,
+   "quote": "PAT (639) 329 23"
+  },
+  {
+   "company": "ninl",
+   "measure": "sales_volume",
+   "label": "Sales volume, FY25 (CareEdge Ratings' rationale of 15 Sep 2025) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY25",
+   "period_end": "2025-03-31",
+   "value": 0.93,
+   "unit": "million tonnes",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202509140938_Neelachal_Ispat_Nigam_Limited.pdf",
+   "page": 1,
+   "quote": "During FY25 (FY refers to the period from April 01 to March 31), the total sales volumes was 0.93 million tonnes"
+  },
+  {
+   "company": "balco",
+   "measure": "revenue",
+   "label": "Revenue, FY23 (CRISIL Ratings' rationale of 4 Oct 2023, key financial indicators) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 13374,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+   "page": null,
+   "quote": "Revenue Rs crore 13,374 13,939"
+  },
+  {
+   "company": "balco",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY23 (CRISIL Ratings' rationale of 4 Oct 2023) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY23",
+   "period_end": "2023-03-31",
+   "value": 42,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+   "page": null,
+   "quote": "(PAT) Rs crore 42 2,736"
+  },
+  {
+   "company": "balco",
+   "measure": "capacity",
+   "label": "Aluminium smelting capacity (CRISIL Ratings' rationale of 4 Oct 2023) (read 20 Dec 2026 13:07 IST)",
+   "period": "as of 4 Oct 2023",
+   "period_end": "2023-10-04",
+   "value": 570,
+   "unit": "thousand tonnes a year",
+   "source_kind": "rating_rationale",
+   "link": "https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/BharatAluminiumCompanyLimited_October%2004,%202023_RR_328910.html",
+   "page": null,
+   "quote": "with smelting capacity of 570 KTPA"
+  },
+  {
+   "company": "jssl",
+   "measure": "revenue",
+   "label": "Total operating income, FY24 (CareEdge Ratings' rationale of 6 Jan 2025) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 3026.09,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+   "page": 3,
+   "quote": "Total operating income 2,621.20 3,026.09 1,528.28"
+  },
+  {
+   "company": "jssl",
+   "measure": "net_profit",
+   "label": "Profit after tax, FY24 (CareEdge Ratings' rationale of 6 Jan 2025) (read 20 Dec 2026 13:07 IST)",
+   "period": "FY24",
+   "period_end": "2024-03-31",
+   "value": 81.79,
+   "unit": "rupees crore",
+   "source_kind": "rating_rationale",
+   "link": "https://www.careratings.com/upload/CompanyFiles/PR/202501130120_Jindal_Stainless_Steelway_Limited.pdf",
+   "page": 3,
+   "quote": "PAT 75.31 81.79 56.45"
+  }
+ ],
+ "totals": []
+}
