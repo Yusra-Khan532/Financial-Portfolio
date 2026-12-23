@@ -76,6 +76,10 @@ STARVED_WAIT_S = 3600
 # The capture-first hours (Job.first_off_market; the coordinator's choice (A), 22 Dec 2026): 15:45 to 09:00 IST every day until the job's due_by.
 # 09:00-15:45 keeps the usual rules on every day, holidays and weekends included, so launch day's own jobs (world, Learn, docs, lists) run by day.
 CAPTURE_DAY_FROM, CAPTURE_DAY_TO = (9, 0), (15, 45)
+# 23 Dec 2026 (for #899, the coordinator, held for the 24 Dec 09:00 IST checkpoint): on these dates the capture is first all day, the day hours
+# too. 26 Dec is the Saturday after launch, not a market day and FinEdge's last; 25 Dec (launch day) keeps the usual day rules. Ends by itself:
+# the rule reads only dates before the job's due_by.
+CAPTURE_ALL_DAY = ("2026-12-26",)
 # In those hours these jobs, when past their promise, also go before the capture (members' daily data: reports, the screener's scores, Prism,
 # portfolio analytics, the ready-made lists, fund scores and NAVs, indices, macro, flows; and company-docs, the company pages' documents, added
 # 22 Dec 2026 at the coordinator's ask: member-facing, past its 30-hour promise it must not wait for the morning), with the same two-hour guard
@@ -783,10 +787,13 @@ class Supervisor:
 
     @staticmethod
     def _off_market_first(job: Job, now: datetime) -> bool:
-        """True for a job with first_off_market, before its due_by, outside 09:00-15:45 IST (any day). Pure: tested."""
+        """True for a job with first_off_market, before its due_by, outside 09:00-15:45 IST (any day), and all day on a date in CAPTURE_ALL_DAY.
+        Pure: tested."""
         if not job.first_off_market or not job.due_by or now >= datetime.fromisoformat(job.due_by):
             return False
         t = ist(now)
+        if t.date().isoformat() in CAPTURE_ALL_DAY:
+            return True
         return not (CAPTURE_DAY_FROM <= (t.hour, t.minute) < CAPTURE_DAY_TO)
 
     @staticmethod
