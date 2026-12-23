@@ -1,0 +1,553 @@
+{
+ "doc_id": "A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity",
+ "path": "/learn/sectors/services/transport-infrastructure/road-assets-toll-annuity-hybrid-annuity",
+ "title": "Road Assets–Toll, Annuity, Hybrid- Annuity",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's small listed road companies earn from tolls, annuities and collection contracts while InvITs hold most operating roads: NHAI's sale of road income, the hybrid annuity model, the Jul–Sep 2026 results, debt and valuation.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity.json",
+ "type": "full",
+ "questions": [
+  "Why are there so few listed toll road companies?",
+  "What is the hybrid annuity model?",
+  "How much has NHAI raised by selling toll road income?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed road companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,070</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), <a class=\"kd-lk2\" href=\"/stocks/BFUTILITIE\">BF Utilities</a> <span class=\"lv\" data-lv=\"c:BFUTILITIE:share_of_value_pct:1\">52.3</span>% of it; NHAI raised ₹48,995 Cr through toll-operate-transfer and ₹43,638 Cr through its InvIT till FY25.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,070</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); the five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">98.5</span>% of that value.</span></li><li><b>Where the roads are.</b> <span>FinLit's Quick view notes that most completed toll roads are held by InvITs, listed as units rather than shares, so few equity companies remain here; NHAI had moved 2,345 km of roads into its InvIT by FY25.</span></li><li><b>NHAI's monetisation.</b> <span>NHAI raised about ₹1.4 lakh Cr till FY25 through three routes: ₹48,995 Cr for 2,564 km under toll-operate-transfer, ₹43,638 Cr for 2,345 km through its InvIT and ₹46,847 Cr through the Delhi-Mumbai Expressway SPV.</span></li><li><b>The quarter.</b> <span>The three companies with five quarters of stored results earned revenue of ₹270 Cr in Jul–Sep 2026, 154.7% more than a year earlier, and net profit attributable to shareholders of ₹122 Cr, against ₹10 Cr.</span></li><li><b>Not stored.</b> <span>BF Utilities, ATLANTAA and MEP Infrastructure Developers had no stored results when this report's fact file was built, so the two largest by value are outside every results sum.</span></li><li><b>Hybrid annuity.</b> <span>Under the hybrid annuity model the government pays 40% of the cost during building and the rest in instalments, FinLit's Quick view says.</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies worth ₹100 Cr or more with a one-year price rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−27.3</span>%.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 230
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">7</span> small listed companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,070</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), own or run toll and annuity roads; most of India's completed toll roads sit in InvITs, which list units, and NHAI's own InvIT held 2,345 km by FY25.",
+   "body_html": "<p>A road-asset company builds or buys a road under a concession from the government, then earns from it for a fixed number of years: from tolls paid by road users on a toll road, from fixed payments by the government on an annuity road, or from a mix of the two under the hybrid annuity model, where, FinLit's Quick view says, the government pays 40% of the cost during building and the rest in instalments. Some companies here also collect tolls under contract for the National Highways Authority of India (NHAI), earning a fee for running toll plazas, and build roads for others.</p><p><b>The value chain.</b> NHAI and the Ministry of Road Transport and Highways plan the road and award it; a concessionaire builds it, usually with loans, and runs it; road users or the government pay; and once a road is completed and its traffic settled, NHAI or the owner can sell its future income: to a toll-operate-transfer (ToT) concessionaire for an upfront fee, to an infrastructure investment trust (InvIT), or through a special purpose vehicle. NHAI's asset monetization document says India has about 63 lakh km of roads, of which 1.46 lakh km are national highways.</p><p><b>The shape.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies in this sub-industry, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,070</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). It is concentrated: <a class=\"kd-lk2\" href=\"/stocks/BFUTILITIE\">BF Utilities</a> is <span class=\"lv\" data-lv=\"c:BFUTILITIE:share_of_value_pct:1\">52.3</span>% of the value, <a class=\"kd-lk2\" href=\"/stocks/HILINFRA\">Highway Infrastructure</a> <span class=\"lv\" data-lv=\"c:HILINFRA:share_of_value_pct:1\">19.3</span>% and <a class=\"kd-lk2\" href=\"/stocks/INNOVISION\">Innovision</a> <span class=\"lv\" data-lv=\"c:INNOVISION:share_of_value_pct:1\">16.5</span>%; <a class=\"kd-lk2\" href=\"/stocks/ATLANTAA\">ATLANTAA</a> <span class=\"lv\" data-lv=\"c:ATLANTAA:share_of_value_pct:1\">8.3</span>%, and <a class=\"kd-lk2\" href=\"/stocks/NOIDATOLL\">Noida Toll Bridge Company</a>, <a class=\"kd-lk2\" href=\"/stocks/GAYAHWS\">Gayatri Highways</a> and <a class=\"kd-lk2\" href=\"/stocks/MEP\">MEP Infrastructure Developers</a> less than 3% each. Four of them are worth ₹100 Cr or more.</p><p><b>Organised, listed and unlisted.</b> The largest owners of operating roads are not here. FinLit's Quick view notes that most completed toll roads are held by InvITs, which list units rather than shares and are not counted as companies; NHAI's InvIT alone had taken 2,345 km of roads by FY25, and ToT concessionaires 2,564 km. No unlisted company is profiled here, because none publishes figures on an official page or its own site in FinLit's sources.</p><p><b>Where it sits.</b> The sub-industry is the road part of Transport Infrastructure; the airports and ports beside it, and the industry's own figures, are in the <a class=\"kd-lk2\" href=\"/learn/sectors/services/transport-infrastructure?view=full\">Transport Infrastructure industry deep report</a>, which this report links to and does not repeat. BF Utilities, the largest here at ₹<span class=\"lv\" data-lv=\"c:BFUTILITIE:market_cap:0g\">1,605</span> Cr in FinLit's data, is a small part of that industry.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">7</span></td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Four worth ₹100 Cr or more</td></tr><tr><td>Combined value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,070</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>BF Utilities about half</td></tr><tr><td>National highways</td><td class=\"kd-r\">1.46 lakh km</td><td>NHAI, 2025</td><td>Of about 63 lakh km of roads</td></tr><tr><td>Roads in NHAI's InvIT</td><td class=\"kd-r\">2,345 km (₹43,638 Cr raised)</td><td>Till FY25</td><td>Held as InvIT units, not company shares</td></tr><tr><td>Roads under toll-operate-transfer</td><td class=\"kd-r\">2,564 km (₹48,995 Cr raised)</td><td>Till FY25</td><td>Upfront fee for toll rights</td></tr><tr><td>Revenue of the three with five quarters stored</td><td class=\"kd-r\">₹270 Cr (+154.7%)</td><td>Jul–Sep 2026</td><td>Against a year earlier</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 401
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Demand is traffic on tolled roads and NHAI's award of new ones; NHAI raised about ₹1.4 lakh Cr by selling road income till FY25 and considers assets with toll revenue above about ₹0.8 Cr a km a year.",
+   "body_html": "<p>A toll road's revenue is its traffic times its toll rates; an annuity road's is the government's payment schedule; a toll collector's is its contracts with NHAI. FinLit's sources for this report give no official traffic or toll collection series, so the market is measured here through NHAI's own figures on what road income is worth.</p><p><b>What road income sells for.</b> NHAI's asset monetization strategy document says that till FY25 it raised ₹48,995 Cr by handing 2,564 km of roads to toll-operate-transfer concessionaires, ₹43,638 Cr by moving 2,345 km into its InvIT and ₹46,847 Cr through a special purpose vehicle for the 1,337 km Delhi-Mumbai Expressway: about ₹1.4 lakh Cr in all. It considers for monetization the roads with toll revenue above about ₹0.8 Cr a km a year, and plans ToT bundles each quarter from about ₹2,000 Cr to about ₹9,000 Cr.</p><p><b>Which roads NHAI sells.</b> NHAI's criteria are the road's age (operational for at least a year), a finished stretch with no enhancement works due, toll revenue above about ₹0.8 Cr a km a year, and steady revenue growth since it opened, since very high or very low growth can mean traffic has not settled. It then sorts roads into classes by toll revenue per km and its growth, and bundles roads of different classes, preferably near one another, so each bundle balances income now with growth later.</p><p><b>Who pays.</b> The paying customers are road users on toll roads and NHAI on annuity roads and collection contracts; national highways alone are 1.46 lakh km by NHAI's count.</p><p><b>Concession lengths.</b> A ToT concession typically runs 15 to 30 years, and NHAI has now fixed it at 20 years after market consultations. The length of the remaining concession is what FinLit's Quick view calls the asset's life: a road company earns from a road only until its concession ends.</p><p><b>The companies' own demand.</b> Highway Infrastructure collects tolls for NHAI and builds roads (FinLit's Quick view); its revenue grew from ₹504 Cr in FY25 to ₹608 Cr in FY26. Innovision's revenue grew from ₹258 Cr in FY23 to ₹981 Cr in FY26. Noida Toll Bridge's DND Flyway has been toll-free since October 2016 by its own site, so its revenue does not come from tolls.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>NHAI's road monetisation till FY25 (NHAI)</caption><thead><tr><th>Route</th><th class=\"kd-r\">Road length (km)</th><th class=\"kd-r\">Raised (₹ Cr)</th></tr></thead><tbody><tr><td>Toll-operate-transfer</td><td class=\"kd-r\">2,564</td><td class=\"kd-r\">48,995</td></tr><tr><td>NHAI's InvIT</td><td class=\"kd-r\">2,345</td><td class=\"kd-r\">43,638</td></tr><tr><td>Delhi-Mumbai Expressway SPV</td><td class=\"kd-r\">1,337</td><td class=\"kd-r\">46,847</td></tr></tbody></table></div><p>NHAI gives the three together as about ₹1.4 lakh Cr.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 384
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Highway Infrastructure turned ₹217.4 Cr of Jul–Sep 2026 revenue into ₹7.9 Cr of operating profit (3.6%) and ₹9.7 Cr of net profit; a toll road keeps far more of each rupee, Noida Toll Bridge 28.5%.",
+   "body_html": "<p>FinLit's Quick view names four parts: tolls (traffic times toll rates), annuities (fixed government payments), collection contracts (fees for running plazas) and debt, since roads are mostly built with loans. An owner of a finished toll road has few costs beyond upkeep and interest, so its operating margin is high; a toll collector or road builder passes most of its revenue on as costs, so its margin is thin.</p><p><b>A worked example: Highway Infrastructure in Jul–Sep 2026.</b> Revenue from operations was ₹217.4 Cr, 129.9% more than a year earlier and lower than Apr–Jun's ₹303.3 Cr. Operating profit, before interest, depreciation, other income and tax, was ₹7.9 Cr, an operating margin of 3.6%. Other income added ₹5.5 Cr. Net profit attributable to shareholders was ₹9.7 Cr, against ₹9.6 Cr a year earlier, when other income was ₹20.7 Cr and operating profit a loss of ₹7.0 Cr. Over FY26 its margin was 4.3%.</p><p><b>The other model.</b> Noida Toll Bridge Company earned ₹11.4 Cr of revenue in Jul–Sep 2026 and kept ₹3.2 Cr as operating profit, a 28.5% margin; its margin over FY26 was 28.1%. Its site says the DND Flyway has charged no toll since October 2016 and its revenue is not toll income; FinLit's data does not split it.</p><p><b>How an InvIT earns.</b> An InvIT raises money by issuing units, buys completed roads and pays their cash flow out to unit holders; NHAI's document says its sponsor sets up the trust and appoints an investment manager and a project manager, and that NHAI itself is the project manager for the roads in its InvIT. A ToT concessionaire instead pays NHAI one upfront fee and keeps the tolls for the concession, carrying traffic risk only up to a 5% variation, beyond which the concession is lengthened or shortened.</p><p><b>Unit economics.</b> NHAI's threshold gives the one per-km figure in FinLit's sources: roads with toll revenue above about ₹0.8 Cr a km a year are considered for monetization. No source gives a listed company's toll revenue per km or per vehicle.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Highway Infrastructure's quarter, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Change</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">94.6</td><td class=\"kd-r\">217.4</td><td class=\"kd-r\"><span class=\"kd-up\">+129.9%</span></td></tr><tr><td>Operating profit</td><td class=\"kd-r\">−7.0</td><td class=\"kd-r\">7.9</td><td class=\"kd-r\">–</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">−7.4%</td><td class=\"kd-r\">3.6%</td><td class=\"kd-r\">–</td></tr><tr><td>Other income</td><td class=\"kd-r\">20.7</td><td class=\"kd-r\">5.5</td><td class=\"kd-r\">–</td></tr><tr><td>Net profit (attributable to shareholders)</td><td class=\"kd-r\">9.6</td><td class=\"kd-r\">9.7</td><td class=\"kd-r\"><span class=\"kd-up\">+1.5%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 337
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The three companies with five quarters of stored results earned ₹270 Cr of revenue in Jul–Sep 2026, 154.7% more than a year earlier and 16.2% less than in Apr–Jun; their net profit was ₹122 Cr against ₹10 Cr.",
+   "body_html": "<p>FinLit's quarter sums add each company's own lines from its stored results, for the companies with all five quarters: here 3 of the 7, Highway Infrastructure, Noida Toll Bridge and Gayatri Highways. Innovision has four quarters stored, from Oct–Dec 2025, and BF Utilities, ATLANTAA and MEP Infrastructure Developers none, so the sums leave out the two largest by value. On that basis revenue was ₹270 Cr in Jul–Sep 2026, 154.7% more than the ₹106 Cr of Jul–Sep 2025 and 16.2% less than the ₹322 Cr of Apr–Jun 2026. Net profit attributable to shareholders was ₹122 Cr, against ₹10 Cr a year earlier (+1,092.2%) and ₹4 Cr in Apr–Jun. The combined operating margin was 4.0%.</p><p><b>Who grew and who fell.</b> Of the three, 2 grew their profit and none fell: Highway Infrastructure's net profit rose 1.5% to ₹9.7 Cr and Noida Toll Bridge's 13.6% to ₹4.3 Cr. Gayatri Highways moved from a loss of ₹3.2 Cr to a profit of ₹107.6 Cr on revenue of ₹40.9 Cr, and that one figure is most of the three's profit; FinLit's data does not say what produced it, and this report does not guess. Innovision, outside the sums, earned ₹356.7 Cr of revenue and ₹5.2 Cr of profit in Jul–Sep 2026, after a loss of ₹7.0 Cr in Apr–Jun.</p><p><b>Two sources disagree.</b> FinLit's Quick view of 11 Dec 2026 gave Highway Infrastructure's Jul–Sep 2026 revenue as ₹303 Cr and profit as ₹1 Cr; FinLit's stored results now give ₹303.3 Cr and ₹1.1 Cr for Apr–Jun 2026, and ₹217.4 Cr and ₹9.7 Cr for Jul–Sep 2026. This report uses the stored results and does not explain the difference. The Quick view gave BF Utilities ₹6 Cr of revenue (-18.4%) and a loss of ₹3 Cr; its statements were not stored, so that figure is not checked here.</p><p><b>Seasonality.</b> The combined revenue rose each quarter from ₹106 Cr to ₹322 Cr in Apr–Jun 2026, then fell; five quarters are too few to call a season, and the rise is mostly Highway Infrastructure's.</p><p><b>Management's words.</b> Noida Toll Bridge's site reports higher revenue and profit for Jul–Sep 2026 and says the second phase of its carriageway upgrade is complete, with a five-year preventive maintenance programme under way.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter by company, Jul–Sep 2026 (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue change on a year</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Profit change on a year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HILINFRA\">Highway Infrastructure</a></td><td class=\"kd-r\">217.4</td><td class=\"kd-r\"><span class=\"kd-up\">+129.9%</span></td><td class=\"kd-r\">9.7</td><td class=\"kd-r\"><span class=\"kd-up\">+1.5%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NOIDATOLL\">Noida Toll Bridge Company</a></td><td class=\"kd-r\">11.4</td><td class=\"kd-r\"><span class=\"kd-up\">+8.4%</span></td><td class=\"kd-r\">4.3</td><td class=\"kd-r\"><span class=\"kd-up\">+13.6%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GAYAHWS\">Gayatri Highways</a></td><td class=\"kd-r\">40.9</td><td class=\"kd-r\"><span class=\"kd-up\">+4892.7%</span></td><td class=\"kd-r\">107.6</td><td class=\"kd-r\">from a loss</td></tr><tr><td><b>Total of the three</b></td><td class=\"kd-r\">269.7</td><td class=\"kd-r\"><span class=\"kd-up\">+154.7%</span></td><td class=\"kd-r\">121.6</td><td class=\"kd-r\"><span class=\"kd-up\">+1092.2%</span></td></tr></tbody></table></div><p>Innovision (four quarters stored) and BF Utilities, ATLANTAA and MEP Infrastructure Developers (results not stored) are not in the total.</p>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 389
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/BFUTILITIE\">BF Utilities</a> (₹<span class=\"lv\" data-lv=\"c:BFUTILITIE:market_cap:0g\">1,605</span> Cr) is the largest by value, then <a class=\"kd-lk2\" href=\"/stocks/HILINFRA\">Highway Infrastructure</a> (₹<span class=\"lv\" data-lv=\"c:HILINFRA:market_cap:0\">592</span> Cr) and <a class=\"kd-lk2\" href=\"/stocks/INNOVISION\">Innovision</a> (₹508 Cr) (prices of 21 Dec 2026); Highway Infrastructure earns an ROE of 10.7% and BF Utilities -8.5%.",
+   "body_html": "<p>The peer table puts the seven side by side on FinLit's figures; P/E is the market value over the last four quarters' profit attributable to shareholders, given only where four quarters were stored. BF Utilities, the largest, trades at <span class=\"lv\" data-lv=\"c:BFUTILITIE:pb:2\">10.18</span> times book value with a negative ROE (-8.5%) and an operating margin of -61.4% on FinLit's trailing figures, and no debt. Highway Infrastructure has an ROE of 10.7%, an ROCE of 15.1% and five-year sales growth of 20.5% a year. Innovision's sales grew 56.1% a year with an ROE of 5.0%. ATLANTAA carries the most debt, 1.43 times equity, with an operating margin of 36.1%. Noida Toll Bridge and Gayatri Highways have no book-based ratios in FinLit's data, and their P/Es are below 3 because four quarters of profit are close to or above their market values. MEP Infrastructure Developers' operating margin is -779.7%.</p><p><b>Share moves.</b> Among the three with five quarters, Highway Infrastructure's revenue was ₹217.4 Cr of ₹270 Cr in Jul–Sep 2026, against ₹94.6 Cr of ₹106 Cr a year earlier; Gayatri Highways' share rose as its revenue went from ₹0.8 Cr to ₹40.9 Cr.</p><p><b>InvITs beside them.</b> The InvITs that own most toll roads list units, so they are not in this table; NHAI's own InvIT had raised ₹43,638 Cr for 2,345 km by FY25 (NHAI).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The seven listed companies (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value (₹ Cr)</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Sales growth (5 yr a year)</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BFUTILITIE\">BF Utilities</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BFUTILITIE:market_cap:0g\">1,605</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BFUTILITIE:pb:2\">10.18</span>×</td><td class=\"kd-r\">−8.5%</td><td class=\"kd-r\">−7.6%</td><td class=\"kd-r\">−61.4%</td><td class=\"kd-r\">5.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BFUTILITIE:return_1y:1s\">−33.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HILINFRA\">Highway Infrastructure</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HILINFRA:market_cap:0g\">592</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HILINFRA:pe_ttm:1\">23.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HILINFRA:pb:2\">2.49</span>×</td><td class=\"kd-r\">10.7%</td><td class=\"kd-r\">15.1%</td><td class=\"kd-r\">4.4%</td><td class=\"kd-r\">20.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HILINFRA:return_1y:1s\">+40.6</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INNOVISION\">Innovision</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOVISION:market_cap:0g\">508</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOVISION:pe_ttm:1\">34.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOVISION:pb:2\">1.79</span>×</td><td class=\"kd-r\">5.0%</td><td class=\"kd-r\">9.9%</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\">56.1%</td><td class=\"kd-r\">–</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ATLANTAA\">ATLANTAA</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ATLANTAA:market_cap:0g\">255</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ATLANTAA:pb:2\">1.15</span>×</td><td class=\"kd-r\">9.6%</td><td class=\"kd-r\">12.0%</td><td class=\"kd-r\">36.1%</td><td class=\"kd-r\">−3.5%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ATLANTAA:return_1y:1s\">−27.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NOIDATOLL\">Noida Toll Bridge Company</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NOIDATOLL:market_cap:0g\">63</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NOIDATOLL:pe_ttm:1\">2.2</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">178.1%</td><td class=\"kd-r\">47.4%</td><td class=\"kd-r\">27.1%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NOIDATOLL:return_1y:1s\">−21.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GAYAHWS\">Gayatri Highways</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GAYAHWS:market_cap:0g\">37</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GAYAHWS:pe_ttm:1\">0.3</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">29.9%</td><td class=\"kd-r\">5.0%</td><td class=\"kd-r\">−29.1%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GAYAHWS:return_1y:1s\">−47.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MEP\">MEP Infrastructure Developers</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEP:market_cap:0g\">10</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">−207.7%</td><td class=\"kd-r\">−779.7%</td><td class=\"kd-r\">−51.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEP:return_1y:1s\">−73.6</span>%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 219
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Noida Toll Bridge's operating margin ran 22.8% to 36.1% over five quarters and Highway Infrastructure's -7.4% to 6.3%; Noida Toll Bridge's yearly margin rose from -2.0% in FY22 to 28.1% in FY26.",
+   "body_html": "<p>Margins separate the owners of finished roads from the builders and collectors. Noida Toll Bridge's operating margin was 25.8%, 28.7%, 22.8%, 36.1% and 28.5% over the five quarters to Jul–Sep 2026. Highway Infrastructure's was -7.4%, 6.3%, 4.9%, 1.2% and 3.6%. Gayatri Highways' swung from -228.0% to -0.5% on very small revenue. The three together went from -5.9% to 4.0%.</p><p><b>Five years.</b> Noida Toll Bridge's revenue grew from ₹16 Cr in FY22 to ₹43 Cr in FY26, 27.7% a year, its margin from -2.0% to 28.1%, and its net profit from a loss of ₹41 Cr to a profit of ₹27 Cr, after a loss of ₹244 Cr in FY25. Gayatri Highways' revenue fell from ₹93 Cr to ₹15 Cr; its net result went from a loss of ₹142 Cr in FY22 to a profit of ₹1,129 Cr in FY25 and a loss of ₹1 Cr in FY26, and FinLit's data does not say what produced the FY25 figure. Innovision's revenue rose from ₹258 Cr in FY23 to ₹981 Cr in FY26 and its profit from ₹9 Cr to ₹37 Cr; Highway Infrastructure's revenue from ₹504 Cr in FY25 to ₹608 Cr in FY26 and its profit from ₹22 Cr to ₹32 Cr.</p><p><b>Pricing power.</b> Toll rates on national highways are set by the government's rules, not by the operator, and FinLit's sources give no toll rate series; pricing power is read only from margins, where Noida Toll Bridge's held between 22.8% and 36.1% across five quarters.</p><p><b>Entry barriers.</b> Entry is by concession: NHAI awards ToT bundles to the bidder quoting the highest upfront fee, now for 20 years, and plans bundles of about ₹2,000 Cr to about ₹9,000 Cr; an InvIT's sponsor needs a net worth above ₹100 Cr, NHAI's document says.</p><p><b>Inputs, energy and labour.</b> FinLit's results data does not split staff, maintenance and other costs out of operating costs.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by quarter (FinLit's results)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/HILINFRA\">Highway Infrastructure</a></td><td class=\"kd-r\">−7.4%</td><td class=\"kd-r\">6.3%</td><td class=\"kd-r\">4.9%</td><td class=\"kd-r\">1.2%</td><td class=\"kd-r\">3.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NOIDATOLL\">Noida Toll Bridge Company</a></td><td class=\"kd-r\">25.8%</td><td class=\"kd-r\">28.7%</td><td class=\"kd-r\">22.8%</td><td class=\"kd-r\">36.1%</td><td class=\"kd-r\">28.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GAYAHWS\">Gayatri Highways</a></td><td class=\"kd-r\">−228.0%</td><td class=\"kd-r\">−50.9%</td><td class=\"kd-r\">5.8%</td><td class=\"kd-r\">7.1%</td><td class=\"kd-r\">−0.5%</td></tr><tr><td><b>All three</b></td><td class=\"kd-r\">−5.9%</td><td class=\"kd-r\">7.8%</td><td class=\"kd-r\">5.6%</td><td class=\"kd-r\">2.6%</td><td class=\"kd-r\">4.0%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Revenue and net profit, FY22 to FY26 (₹ Cr)</caption><thead><tr><th>Company and line</th><th class=\"kd-r\">FY22</th><th class=\"kd-r\">FY23</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th></tr></thead><tbody><tr><td>Noida Toll Bridge: revenue</td><td class=\"kd-r\">16</td><td class=\"kd-r\">24</td><td class=\"kd-r\">21</td><td class=\"kd-r\">40</td><td class=\"kd-r\">43</td></tr><tr><td>Noida Toll Bridge: net profit</td><td class=\"kd-r\">−41</td><td class=\"kd-r\">−35</td><td class=\"kd-r\">−32</td><td class=\"kd-r\">−244</td><td class=\"kd-r\">27</td></tr><tr><td>Gayatri Highways: revenue</td><td class=\"kd-r\">93</td><td class=\"kd-r\">8</td><td class=\"kd-r\">2</td><td class=\"kd-r\">6</td><td class=\"kd-r\">15</td></tr><tr><td>Gayatri Highways: net profit</td><td class=\"kd-r\">−142</td><td class=\"kd-r\">−140</td><td class=\"kd-r\">−441</td><td class=\"kd-r\">1,129</td><td class=\"kd-r\">−1</td></tr><tr><td>Innovision: revenue</td><td class=\"kd-r\">–</td><td class=\"kd-r\">258</td><td class=\"kd-r\">512</td><td class=\"kd-r\">896</td><td class=\"kd-r\">981</td></tr><tr><td>Innovision: net profit</td><td class=\"kd-r\">–</td><td class=\"kd-r\">9</td><td class=\"kd-r\">10</td><td class=\"kd-r\">29</td><td class=\"kd-r\">37</td></tr><tr><td>Highway Infrastructure: revenue</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">504</td><td class=\"kd-r\">608</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 311
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "ATLANTAA owes 1.43× its equity, Highway Infrastructure 0.52× and Innovision 0.44×, while BF Utilities has none; promoters of Gayatri Highways had pledged 59.0% of their shares at 30 Sep 2026; FinLit's KPI registry does not cover this sub-industry yet.",
+   "body_html": "<p>Roads are built mostly with loans, FinLit's Quick view says, so debt and its interest are the first balance-sheet check. On FinLit's trailing figures ATLANTAA's debt is 1.43 times its equity, Highway Infrastructure's 0.52 times, Innovision's 0.44 times and BF Utilities' nil. Noida Toll Bridge, Gayatri Highways and MEP Infrastructure Developers have no debt-to-equity in FinLit's data. Returns on capital employed are 15.1% at Highway Infrastructure, 12.0% at ATLANTAA and 9.9% at Innovision, and negative at BF Utilities (-7.6%) and MEP Infrastructure Developers (-207.7%).</p><p><b>Book value.</b> Noida Toll Bridge and Gayatri Highways have no P/B or ROE in FinLit's data, and BF Utilities trades at <span class=\"lv\" data-lv=\"c:BFUTILITIE:pb:2\">10.18</span> times its book value with a negative return on equity; the group's balance sheets differ more than its size suggests. FinLit's data holds no interest cost by company in this fact file, so interest cover is not given.</p><p><b>Pledges.</b> Promoters of Gayatri Highways had pledged 59.0% of their shares at 30 Sep 2026, the only pledge among the six companies with a filing in FinLit's data.</p><p><b>Cash and capital spending.</b> FinLit does not hold these companies' cash-flow statements in this fact file, so cash conversion, capital spending and distributions are not measured.</p><p><b>The KPIs.</b> The transport family's KPIs in FinLit's aspect map are volumes, fleet and yield; FinLit's Quick view names the ones for a road company: traffic, toll rates, debt, concession years left and contract wins. The table gives each with the figure an allowed source states, such as ATLANTAA's debt of 1.43 times equity.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Figure</th><th>Company or source, period</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Traffic (vehicles)</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Road Assets – Toll, Annuity, Hybrid-Annuity yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Toll income and toll rates</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Road Assets – Toll, Annuity, Hybrid-Annuity yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Debt to equity</td><td>1.43×; 0.52×; 0.44×; nil</td><td>ATLANTAA; Highway Infrastructure; Innovision; BF Utilities (FinLit's trailing figures)</td><td>From FinLit's data</td></tr><tr><td>Concession years left</td><td>20 years for a new ToT concession</td><td>NHAI, 2025</td><td>The rule, not a company's figure; Not read yet: FinLit's KPI registry does not cover Road Assets – Toll, Annuity, Hybrid-Annuity yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Contract wins (collection business)</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Road Assets – Toll, Annuity, Hybrid-Annuity yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Volumes, fleet and yield</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Road Assets – Toll, Annuity, Hybrid-Annuity yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 252
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive the group: NHAI's sale of road income (about ₹1.4 lakh Cr raised till FY25), traffic and tolls, the hybrid annuity model's 40% payment during building, and debt.",
+   "body_html": "<h3>NHAI selling road income</h3><p>NHAI's first toll-operate-transfer bundle was launched in July 2019 by its document, and by FY25 it had raised ₹48,995 Cr through ToT, ₹43,638 Cr through its InvIT and ₹46,847 Cr through the Delhi-Mumbai Expressway SPV. It plans three ToT bundles a quarter and one or two InvIT phases a year, and is considering a public InvIT open to retail investors. Each sale moves a road's income to a concessionaire or trust, which is why so few equity companies here own operating roads. NHAI also says it has capped the risk a ToT concessionaire bears: traffic variation up to 5%, beyond which the concession period moves in proportion, and that it will review its model concession agreement and bidding process with investors.</p><h3>Traffic and tolls</h3><p>A toll road's income is traffic times toll rates. FinLit's sources give no official traffic series for this report; NHAI considers a road ripe for monetization when its toll revenue passes about ₹0.8 Cr a km a year and its traffic has stabilised, and under its model ToT agreement checks the traffic variance twice over the concession. Technology enters through electronic tolling: FinLit's Quick view names FASTag among the rules that shape the group.</p><h3>Hybrid annuity and new building</h3><p>New roads are often built under the hybrid annuity model, in which the government pays 40% of the cost during building and the rest in instalments (FinLit's Quick view), so the builder carries less traffic risk. Highway Infrastructure, which builds roads and collects tolls, grew revenue from ₹504 Cr in FY25 to ₹608 Cr in FY26, and Innovision from ₹258 Cr in FY23 to ₹981 Cr in FY26. Under NHAI's risk table, a road built under the hybrid model can later be monetized through ToT or an InvIT once its construction period ends, which is how annuity roads leave builders' books.</p><h3>Debt, cycles and corporate events</h3><p>Debt decides what is left for shareholders. Noida Toll Bridge's history shows how a road's fortunes can turn: a loss of ₹244 Cr in FY25, then a profit of ₹27 Cr in FY26; its toll has been suspended since October 2016 and its site calls the DND Flyway legally challenged. Gayatri Highways' profit of ₹1,129 Cr in FY25 after a loss of ₹441 Cr in FY24 is the largest swing in the group. Noida Toll Bridge was promoted by IL&amp;FS as a special purpose vehicle, its site says.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 401
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "NHAI's concessions, toll rules and FASTag shape the group; NHAI fixed new toll-operate-transfer concessions at 20 years, and InvITs, which hold most completed roads, are regulated by SEBI.",
+   "body_html": "<p>FinLit's Quick view names the rules: NHAI for concessions and tolls, the Ministry of Road Transport and Highways for toll and highway policy, SEBI for infrastructure trusts and the Union Budget for highway spending. NHAI's asset monetization document adds the terms that decide who can own road income: ToT concessions now run 20 years, awarded to the highest upfront fee; InvITs are regulated by SEBI, and an InvIT's sponsor needs a net worth above ₹100 Cr; and future special purpose vehicles will not follow the earlier ones, in view of the Government Guarantee Policy of 2022.</p><p><b>The monetisation programme.</b> NHAI's asset monetization programme takes its objectives from NITI Aayog's National Monetization Pipeline: to unlock the value of public assets through private capital and reinvest it in new roads. Under it NHAI raised about ₹1.4 lakh Cr till FY25.</p><p><b>Who is affected.</b> The concession and toll rules reach every road owner here; the ToT and InvIT terms decide whether a company can buy or keep operating roads; the toll suspension on the DND Flyway since October 2016 and its legal challenge reach Noida Toll Bridge alone.</p><p><b>Taxes and schemes.</b> FinLit's sources for this report give no tax rate specific to road concessions; the Union Budget of 1 Feb 2027 is the next dated event for highway spending.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules that shape road assets</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>First toll-operate-transfer bundle (NHAI)</td><td>Jul 2019</td><td>Buyers of operating roads</td></tr><tr><td>ToT concession period fixed at 20 years (NHAI circular)</td><td>13 Dec 2019</td><td>ToT concessionaires</td></tr><tr><td>Government Guarantee Policy (no new SPVs on earlier lines)</td><td>2022</td><td>Future road SPVs</td></tr><tr><td>InvIT rules (SEBI)</td><td>Standing</td><td>Trusts that hold completed roads</td></tr><tr><td>Union Budget (Ministry of Finance)</td><td>1 Feb 2027</td><td>Highway spending</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 216
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E of the 2 companies worth ₹100 Cr or more with four quarters of profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">29.0</span>× and the median P/B of the four worth ₹100 Cr or more <span class=\"lv\" data-lv=\"a:median_pb:1\">2.1</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).",
+   "body_html": "<p>Only 2 companies worth ₹100 Cr or more have four quarters of profit stored: <a class=\"kd-lk2\" href=\"/stocks/HILINFRA\">Highway Infrastructure</a> at <span class=\"lv\" data-lv=\"c:HILINFRA:pe_ttm:1\">23.1</span>× and <a class=\"kd-lk2\" href=\"/stocks/INNOVISION\">Innovision</a> at <span class=\"lv\" data-lv=\"c:INNOVISION:pe_ttm:1\">34.8</span>×, a median of <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">29.0</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). BF Utilities and ATLANTAA have no P/E here because their results were not stored. The median price to book of the four worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.1</span>×: <a class=\"kd-lk2\" href=\"/stocks/BFUTILITIE\">BF Utilities</a> trades at <span class=\"lv\" data-lv=\"c:BFUTILITIE:pb:2\">10.18</span>× book with a negative ROE, <a class=\"kd-lk2\" href=\"/stocks/HILINFRA\">Highway Infrastructure</a> at <span class=\"lv\" data-lv=\"c:HILINFRA:pb:2\">2.49</span>×, <a class=\"kd-lk2\" href=\"/stocks/INNOVISION\">Innovision</a> at <span class=\"lv\" data-lv=\"c:INNOVISION:pb:2\">1.79</span>× and <a class=\"kd-lk2\" href=\"/stocks/ATLANTAA\">ATLANTAA</a> at <span class=\"lv\" data-lv=\"c:ATLANTAA:pb:2\">1.15</span>×. Of the smaller three, <a class=\"kd-lk2\" href=\"/stocks/NOIDATOLL\">Noida Toll Bridge Company</a> trades at <span class=\"lv\" data-lv=\"c:NOIDATOLL:pe_ttm:1\">2.2</span>× and <a class=\"kd-lk2\" href=\"/stocks/GAYAHWS\">Gayatri Highways</a> at <span class=\"lv\" data-lv=\"c:GAYAHWS:pe_ttm:1\">0.3</span>×, figures that reflect profits close to or above their market values, not a comparison.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">3</span> companies worth ₹100 Cr or more with a one-year price rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">2</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−27.3</span>%. Highway Infrastructure's price moved <span class=\"lv\" data-lv=\"c:HILINFRA:return_1y:1s\">+40.6</span>%, BF Utilities' <span class=\"lv\" data-lv=\"c:BFUTILITIE:return_1y:1s\">−33.6</span>% and ATLANTAA's <span class=\"lv\" data-lv=\"c:ATLANTAA:return_1y:1s\">−27.3</span>%; Innovision has no one-year price in FinLit's data, and moved <span class=\"lv\" data-lv=\"c:INNOVISION:ret_6m:1s\">−27.1</span>% over six months. None of the seven pays a dividend in FinLit's data.</p><p><b>Ownership.</b> Promoters held 74.17% of Innovision, 70.04% of Highway Infrastructure, 61.15% of Gayatri Highways and 26.37% of Noida Toll Bridge at 30 Sep 2026; FinLit's data holds no shareholding filing for BF Utilities, ATLANTAA or MEP Infrastructure Developers.</p><p><b>Flows.</b> Between Jun and Sep 2026 domestic institutions raised their holding in Innovision from 5.21% to 5.57% and foreign institutions theirs from 0.38% to 0.51%; elsewhere institutional holdings barely moved. Mutual funds alone are not in FinLit's data yet.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Valuation and returns (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">1 year</th><th class=\"kd-r\">6 months</th><th class=\"kd-r\">Below one-year high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BFUTILITIE\">BF Utilities</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BFUTILITIE:pb:2\">10.18</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BFUTILITIE:return_1y:1s\">−33.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BFUTILITIE:ret_6m:1s\">−34.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BFUTILITIE:pct_from_high:1\">41.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HILINFRA\">Highway Infrastructure</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HILINFRA:pe_ttm:1\">23.1</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HILINFRA:pb:2\">2.49</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HILINFRA:return_1y:1s\">+40.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HILINFRA:ret_6m:1s\">+71.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:HILINFRA:pct_from_high:1\">8.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INNOVISION\">Innovision</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOVISION:pe_ttm:1\">34.8</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOVISION:pb:2\">1.79</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOVISION:ret_6m:1s\">−27.1</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:INNOVISION:pct_from_high:1\">54.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/ATLANTAA\">ATLANTAA</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ATLANTAA:pb:2\">1.15</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ATLANTAA:return_1y:1s\">−27.3</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ATLANTAA:ret_6m:1s\">−22.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:ATLANTAA:pct_from_high:1\">38.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NOIDATOLL\">Noida Toll Bridge Company</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NOIDATOLL:pe_ttm:1\">2.2</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NOIDATOLL:return_1y:1s\">−21.5</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NOIDATOLL:ret_6m:1s\">−33.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:NOIDATOLL:pct_from_high:1\">55.1</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/GAYAHWS\">Gayatri Highways</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GAYAHWS:pe_ttm:1\">0.3</span>×</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GAYAHWS:return_1y:1s\">−47.8</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GAYAHWS:ret_6m:1s\">−25.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:GAYAHWS:pct_from_high:1\">54.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/MEP\">MEP Infrastructure Developers</a></td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEP:return_1y:1s\">−73.6</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEP:ret_6m:1s\">−26.9</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:MEP:pct_from_high:1\">74.0</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Shareholding, 30 Sep 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Promoters</th><th class=\"kd-r\">Foreign institutions</th><th class=\"kd-r\">Domestic institutions</th><th class=\"kd-r\">Pledged (% of promoter shares)</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/GAYAHWS\">Gayatri Highways</a></td><td class=\"kd-r\">61.15%</td><td class=\"kd-r\">1.50%</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\">59.00%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/HILINFRA\">Highway Infrastructure</a></td><td class=\"kd-r\">70.04%</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\">0.39%</td><td class=\"kd-r\">0.00%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/INNOVISION\">Innovision</a></td><td class=\"kd-r\">74.17%</td><td class=\"kd-r\">0.51%</td><td class=\"kd-r\">5.57%</td><td class=\"kd-r\">0.00%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/NOIDATOLL\">Noida Toll Bridge Company</a></td><td class=\"kd-r\">26.37%</td><td class=\"kd-r\">0.00%</td><td class=\"kd-r\">0.59%</td><td class=\"kd-r\">0.00%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 271
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Lower traffic, toll disputes, high debt, lost collection contracts and thin data are the risks; ATLANTAA owes 1.43× its equity, Gayatri Highways' promoters pledged 59.0% and the DND Flyway has charged no toll since October 2016.",
+   "body_html": "<h3>Traffic</h3><p>A toll road's income falls with traffic. FinLit's sources give no traffic figures for these companies, so the exposure cannot be measured; FinLit's Quick view names toll income as the number that would show it first. BF Utilities, whose roads are in Karnataka by the Quick view, is the most exposed by its description, and its results were not stored. Noida Toll Bridge's revenue, by contrast, does not come from tolls at present.</p><h3>Toll disputes</h3><p>A legal challenge can stop tolls altogether: Noida Toll Bridge's site says the DND Flyway has charged no toll since October 2016 and describes it as legally challenged. Its yearly results swung from a loss of ₹244 Cr in FY25 to a profit of ₹27 Cr in FY26.</p><h3>Debt and interest</h3><p>Roads are built mostly with loans. ATLANTAA owes 1.43 times its equity, Highway Infrastructure 0.52 times and Innovision 0.44 times on FinLit's trailing figures; Gayatri Highways' promoters had pledged 59.0% of their shares at 30 Sep 2026. MEP Infrastructure Developers' operating margin of -779.7% and ROCE of -207.7% are the weakest figures in the group.</p><h3>Contract loss</h3><p>A toll collector earns only while it holds NHAI's contracts. Highway Infrastructure collects tolls for NHAI and builds roads; its revenue was ₹303.3 Cr in Apr–Jun 2026 and ₹217.4 Cr in Jul–Sep 2026, so contract timing moves its quarters. FinLit holds no contract list for it.</p><h3>Thin data</h3><p>FinLit's Quick view calls this group's data thin. Three of the seven companies, including the largest by value, BF Utilities (₹<span class=\"lv\" data-lv=\"c:BFUTILITIE:market_cap:0g\">1,605</span> Cr), had no stored results when this report was built, and the InvITs that own most roads are outside the group. Any sum here describes 3 or 4 companies, not the road sector. Innovision, with ₹981 Cr of revenue in FY26, has only four quarters stored, so even its year-on-year growth cannot be read yet.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 308
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: Oct–Dec 2026 results by 14 Feb 2027 and the Union Budget on 1 Feb 2027 for highway spending, NHAI's quarterly ToT bundles of about ₹2,000 Cr to ₹9,000 Cr, and the stored results of BF Utilities and ATLANTAA.",
+   "body_html": "<p>The numbers that will show where the group is heading are the companies' quarterly results, NHAI's sales of road income and the next Budget's highway spending. None is a forecast.</p><p><b>What each will show.</b> The Oct–Dec 2026 results will show whether Highway Infrastructure's revenue returns toward the ₹303.3 Cr of Apr–Jun 2026 and whether Innovision stays in profit after ₹5.2 Cr in Jul–Sep. NHAI's ToT bundles and InvIT phases show what buyers pay for road income, against ₹48,995 Cr and ₹43,638 Cr raised till FY25. FinLit's refill of stored statements will bring BF Utilities, ATLANTAA and MEP Infrastructure Developers into the sums. Noida Toll Bridge's legal position on the DND Flyway, which its site follows, decides whether it ever tolls again; its Jul–Sep 2026 revenue of ₹11.4 Cr is the base its next quarter will be read against. Gayatri Highways' ₹107.6 Cr profit in Jul–Sep 2026 is the figure most likely to change the three companies' sums.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results (companies)</td><td>Toll and collection revenue, margins, debt</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget (Ministry of Finance)</td><td>Highway spending</td><td>1 Feb 2027</td></tr><tr><td>NHAI ToT bundles and InvIT phases</td><td>What buyers pay for operating roads</td><td>Planned each quarter (ToT) and once or twice a year (InvIT)</td></tr><tr><td>FinLit's refill of stored statements</td><td>Brings BF Utilities, ATLANTAA and MEP into the sums</td><td>Under way</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 157
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/BFUTILITIE\">BF Utilities</a> (₹1,605 Cr, prices of 21 Dec 2026) leads, then Highway Infrastructure and Innovision; all seven listed companies are profiled, three of them without stored results.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies are profiled, largest first by value. Business descriptions come from FinLit's Quick view and the companies' own sites where they could be read; Innovision's, Gayatri Highways' and others' sites could not be, and their businesses are described only where a source does.</p><h3><a class=\"kd-lk2\" href=\"/stocks/BFUTILITIE\">BF Utilities</a></h3><p>BF Utilities owns toll roads in Karnataka through subsidiaries, FinLit's Quick view says. Worth ₹<span class=\"lv\" data-lv=\"c:BFUTILITIE:market_cap:0g\">1,605</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), it is <span class=\"lv\" data-lv=\"c:BFUTILITIE:share_of_value_pct:1\">52.3</span>% of the sub-industry's value. Its results were not stored when this report was built, so no quarter or P/E is given; FinLit's Quick view gave its revenue as ₹6 Cr (-18.4%) with a loss of ₹3 Cr. FinLit's trailing figures give an ROE of -8.5%, an operating margin of -61.4% and no debt, and it trades at <span class=\"lv\" data-lv=\"c:BFUTILITIE:pb:2\">10.18</span>× book. Its price moved <span class=\"lv\" data-lv=\"c:BFUTILITIE:return_1y:1s\">−33.6</span>% over the year and it was <span class=\"lv\" data-lv=\"c:BFUTILITIE:pct_from_high:1\">41.5</span>% below its one-year high.</p><p>Its five-year sales growth is 5.3% a year on FinLit's trailing figures. FinLit's data holds no shareholding filing for it, and its own site did not answer for this report. <a class=\"kd-lk2\" href=\"/stocks/BFUTILITIE\">BF Utilities company report</a></p><h3><a class=\"kd-lk2\" href=\"/stocks/HILINFRA\">Highway Infrastructure</a></h3><p>Highway Infrastructure collects tolls for NHAI and builds roads (FinLit's Quick view). Worth ₹<span class=\"lv\" data-lv=\"c:HILINFRA:market_cap:0\">592</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), it earned ₹217.4 Cr of revenue in Jul–Sep 2026 (+129.9%) and ₹9.7 Cr of net profit (+1.5%), at a 3.6% operating margin; Apr–Jun 2026 revenue was ₹303.3 Cr. Revenue grew from ₹504 Cr in FY25 to ₹608 Cr in FY26 and profit from ₹22 Cr to ₹32 Cr. It trades at <span class=\"lv\" data-lv=\"c:HILINFRA:pe_ttm:1\">23.1</span>× profit and <span class=\"lv\" data-lv=\"c:HILINFRA:pb:2\">2.49</span>× book, with an ROE of 10.7%, debt of 0.52 times equity and a price move of <span class=\"lv\" data-lv=\"c:HILINFRA:return_1y:1s\">+40.6</span>% over the year; promoters held 70.04%.</p><p>Its five quarters show revenue of ₹94.6 Cr, ₹126.9 Cr, ₹274.6 Cr, ₹303.3 Cr and ₹217.4 Cr, and operating margins from -7.4% to 6.3%; the year-earlier profit of ₹9.6 Cr rested on ₹20.7 Cr of other income, while Jul–Sep 2026's ₹9.7 Cr came with ₹7.9 Cr of operating profit. <a class=\"kd-lk2\" href=\"/stocks/HILINFRA\">Highway Infrastructure company report</a></p><h3><a class=\"kd-lk2\" href=\"/stocks/INNOVISION\">Innovision</a></h3><p>FinLit's sources for this report do not describe Innovision's business, and its site refused the request. Worth ₹<span class=\"lv\" data-lv=\"c:INNOVISION:market_cap:0\">508</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), it earned ₹356.7 Cr of revenue and ₹5.2 Cr of profit in Jul–Sep 2026, after a loss of ₹7.0 Cr in Apr–Jun; FinLit holds four quarters of its results, from Oct–Dec 2025. Its revenue grew from ₹258 Cr in FY23 to ₹981 Cr in FY26 and profit from ₹9 Cr to ₹37 Cr. It trades at <span class=\"lv\" data-lv=\"c:INNOVISION:pe_ttm:1\">34.8</span>× profit and <span class=\"lv\" data-lv=\"c:INNOVISION:pb:2\">1.79</span>× book, with debt of 0.44 times equity; it has no one-year price in FinLit's data. Promoters held 74.17%, and domestic institutions raised theirs to 5.57%.</p><p>Its four stored quarters show revenue of ₹233.3 Cr, ₹267.5 Cr, ₹263.8 Cr and ₹356.7 Cr; its FY26 operating margin was 5.6%, closer to a builder's or contractor's than a toll road owner's. <a class=\"kd-lk2\" href=\"/stocks/INNOVISION\">Innovision company report</a></p><h3><a class=\"kd-lk2\" href=\"/stocks/ATLANTAA\">ATLANTAA</a></h3><p>FinLit's sources for this report do not describe ATLANTAA's business, and its results were not stored when this report was built, so only its ratios are given. Worth ₹<span class=\"lv\" data-lv=\"c:ATLANTAA:market_cap:0\">255</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), <span class=\"lv\" data-lv=\"c:ATLANTAA:share_of_value_pct:1\">8.3</span>% of the group's value, it trades at <span class=\"lv\" data-lv=\"c:ATLANTAA:pb:2\">1.15</span>× book. FinLit's trailing figures give an ROE of 9.6%, an ROCE of 12.0%, an operating margin of 36.1% and debt of 1.43 times equity, the highest in the group; its sales fell 3.5% a year over five years and profit 52.4% a year. Its price moved <span class=\"lv\" data-lv=\"c:ATLANTAA:return_1y:1s\">−27.3</span>% over the year. FinLit's data holds no shareholding filing for it. <a class=\"kd-lk2\" href=\"/stocks/ATLANTAA\">ATLANTAA company report</a></p><h3><a class=\"kd-lk2\" href=\"/stocks/NOIDATOLL\">Noida Toll Bridge Company</a></h3><p>Noida Toll Bridge Company was promoted by IL&amp;FS as a special purpose vehicle and owns the DND Flyway linking Noida and Delhi, which has charged no toll since October 2016 and which its site calls legally challenged. Worth ₹<span class=\"lv\" data-lv=\"c:NOIDATOLL:market_cap:0\">63</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), it earned ₹11.4 Cr of revenue in Jul–Sep 2026 (+8.4%) and ₹4.3 Cr of net profit (+13.6%), at a 28.5% margin. It lost ₹244 Cr in FY25 and earned ₹27 Cr in FY26. Its P/E is <span class=\"lv\" data-lv=\"c:NOIDATOLL:pe_ttm:1\">2.2</span>×; promoters held 26.37% at 30 Sep 2026 and retail and other holders 67.67%, with institutions holding under 1%.</p><p>Its quarterly revenue held between ₹10.5 Cr and ₹11.4 Cr over five quarters; Oct–Dec 2025's profit of ₹15.4 Cr included ₹12.7 Cr of other income. Its site reports the second phase of carriageway upgrading complete and a preventive maintenance programme under way. <a class=\"kd-lk2\" href=\"/stocks/NOIDATOLL\">Noida Toll Bridge Company company report</a></p><h3><a class=\"kd-lk2\" href=\"/stocks/GAYAHWS\">Gayatri Highways</a></h3><p>FinLit's sources for this report do not describe Gayatri Highways' business beyond its classification, and its site refused the request. Worth ₹<span class=\"lv\" data-lv=\"c:GAYAHWS:market_cap:0\">37</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), it earned ₹40.9 Cr of revenue in Jul–Sep 2026 and a profit of ₹107.6 Cr, against a loss of ₹3.2 Cr a year earlier; FinLit's data does not say what produced the profit. Its yearly results swung from a loss of ₹441 Cr in FY24 to a profit of ₹1,129 Cr in FY25 and a loss of ₹1 Cr in FY26. Its P/E is <span class=\"lv\" data-lv=\"c:GAYAHWS:pe_ttm:1\">0.3</span>×; promoters held 61.15% and had pledged 59.0% of their shares.</p><p>Its quarterly revenue went ₹0.8 Cr, ₹0.6 Cr, ₹14.6 Cr, ₹7.1 Cr and ₹40.9 Cr, with operating profit near nil throughout, so the profit of Jul–Sep 2026 did not come from operations as FinLit's results measure them. <a class=\"kd-lk2\" href=\"/stocks/GAYAHWS\">Gayatri Highways company report</a></p><h3><a class=\"kd-lk2\" href=\"/stocks/MEP\">MEP Infrastructure Developers</a></h3><p>FinLit's sources for this report do not describe MEP Infrastructure Developers' business, and its results were not stored when this report was built. Worth ₹<span class=\"lv\" data-lv=\"c:MEP:market_cap:0\">10</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), <span class=\"lv\" data-lv=\"c:MEP:share_of_value_pct:1\">0.3</span>% of the group's value and the smallest in it, it shows an operating margin of -779.7%, an ROCE of -207.7% and five-year sales falling 51.8% a year on FinLit's trailing figures. Its price moved <span class=\"lv\" data-lv=\"c:MEP:return_1y:1s\">−73.6</span>% over the year and it was <span class=\"lv\" data-lv=\"c:MEP:pct_from_high:1\">74.0</span>% below its one-year high. FinLit's data holds no shareholding filing for it. <a class=\"kd-lk2\" href=\"/stocks/MEP\">MEP Infrastructure Developers company report</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1001
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "NHAI raised about ₹1.4 lakh Cr from road income till FY25; eight common questions on road companies, InvITs, hybrid annuity, results, debt and valuation.",
+   "body_html": "<details><summary>Which road asset companies are listed in India?</summary><p>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies here: BF Utilities, Highway Infrastructure, Innovision, ATLANTAA, Noida Toll Bridge Company, Gayatri Highways and MEP Infrastructure Developers, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,070</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).</p></details><details><summary>Why are there so few companies here?</summary><p>Most completed toll roads are held by InvITs, which are listed as units rather than shares (FinLit's Quick view). NHAI alone had moved 2,345 km into its InvIT, raising ₹43,638 Cr, and 2,564 km to toll-operate-transfer concessionaires, raising ₹48,995 Cr, by FY25.</p></details><details><summary>What is the hybrid annuity model?</summary><p>The government pays 40% of the cost during building and the rest in instalments, FinLit's Quick view says, so the builder does not depend on traffic for that income.</p></details><details><summary>What is toll-operate-transfer?</summary><p>NHAI hands a completed road to a concessionaire that pays a lump sum upfront for the right to collect tolls and maintain it; concessions typically ran 15 to 30 years and are now fixed at 20 years, NHAI's document says.</p></details><details><summary>How did these companies do in Jul–Sep 2026?</summary><p>The three with five quarters of stored results earned ₹270 Cr of revenue, 154.7% more than a year earlier, and ₹122 Cr of net profit, against ₹10 Cr; Gayatri Highways' ₹107.6 Cr profit was most of it. BF Utilities, ATLANTAA and MEP had no stored results.</p></details><details><summary>How much debt do road companies carry?</summary><p>ATLANTAA owes 1.43 times its equity, Highway Infrastructure 0.52 times and Innovision 0.44 times on FinLit's trailing figures; BF Utilities has none. Gayatri Highways' promoters had pledged 59.0% of their shares at 30 Sep 2026.</p></details><details><summary>Do these companies pay distributions or dividends?</summary><p>None of the seven pays a dividend in FinLit's data. Distributions to unit holders come from the InvITs, which are not in this group.</p></details><details><summary>What P/E do road asset stocks trade at?</summary><p>Only two companies worth ₹100 Cr or more have four quarters of profit stored: Highway Infrastructure at <span class=\"lv\" data-lv=\"c:HILINFRA:pe_ttm:1\">23.1</span>× and Innovision at <span class=\"lv\" data-lv=\"c:INNOVISION:pe_ttm:1\">34.8</span>×, a median of <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">29.0</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>).</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 338
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "11 terms, from concession and toll road to hybrid annuity, toll-operate-transfer, InvIT, SPV and price to book, explained.",
+   "body_html": "<dl><dt>Concession</dt><dd>The right, granted by the government for a fixed number of years, to build or run a road and earn from it.</dd><dt>Toll road</dt><dd>A road whose owner earns from fees paid by vehicles using it.</dd><dt>Annuity road</dt><dd>A road whose owner earns fixed payments from the government, whatever the traffic.</dd><dt>Hybrid annuity model (HAM)</dt><dd>A model in which the government pays 40% of the cost during building and the rest in instalments.</dd><dt>Toll-operate-transfer (ToT)</dt><dd>NHAI hands a completed road to a concessionaire for an upfront fee, in return for its tolls for a fixed period.</dd><dt>Infrastructure investment trust (InvIT)</dt><dd>A trust that owns infrastructure such as roads, raises money by issuing units and pays out their cash flow.</dd><dt>Special purpose vehicle (SPV)</dt><dd>A company set up to hold one project, such as a road and its loans.</dd><dt>FASTag</dt><dd>The electronic tag used to pay tolls on national highways.</dd><dt>Toll collection contract</dt><dd>A contract to run toll plazas and collect fees on NHAI's behalf.</dd><dt>Operating margin</dt><dd>Operating profit (revenue less operating costs, before interest, depreciation, other income and tax) as a share of revenue.</dd><dt>Price to book (P/B)</dt><dd>The market value over the shareholders' funds in the balance sheet.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 200
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">7</span> listed companies, three without stored results; road monetisation figures from NHAI's asset monetization strategy document; descriptions from FinLit's Quick view and the companies' sites.",
+   "body_html": "<p><b>The gaps first.</b> FinLit has only a Quick view for this sub-industry, and it calls the group's data thin. Three companies had no stored statements when the fact file was built (a prune of stored copies; the refill is under way): BF Utilities (₹1,605 Cr in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>) and ATLANTAA (₹<span class=\"lv\" data-lv=\"c:ATLANTAA:market_cap:0\">255</span> Cr), both worth ₹100 Cr or more, and MEP Infrastructure Developers (₹<span class=\"lv\" data-lv=\"c:MEP:market_cap:0\">10</span> Cr). Their results are not stored, so they are kept out of every results sum and the P/E median, and are folded back in after the refill. Innovision has four quarters stored, so the quarter sums cover three companies. The Ministry of Road Transport and Highways' annual report could not be read (its site returned a page instead of the document), and the sites of Innovision and Gayatri Highways refused the request; the sites of BF Utilities and Highway Infrastructure did not answer.</p><p><b>What the figures cover.</b> This report covers the 7 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Road Assets – Toll, Annuity, Hybrid-Annuity, in FinLit's data of 21 Dec 2026. Market values, P/E, P/B and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 4 companies worth ₹100 Cr or more, each median over those with the figure. ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. No company sits inside another's results and none has stopped trading. InvITs, which list units, are not companies of the group.</p><p><b>What each results line means.</b> Revenue is revenue from operations; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax; the operating margin is operating profit over revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on.</p><p><b>P/E.</b> Every P/E is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations; the median counts the 2 companies worth ₹100 Cr or more with four quarters of profit stored. It can differ from the P/E on a company's stock page.</p><p><b>Official and company sources.</b> Road monetisation figures, concession terms and the road network are from NHAI's Asset Monetization Strategy Document for the roads sector (dated June 2025), read on 22 Dec 2026. Noida Toll Bridge's description is from its own site, read on 22 Dec 2026; no figure is taken from it. The hybrid annuity model, BF Utilities' and Highway Infrastructure's businesses and the rules are from FinLit's Quick view of 11 Dec 2026.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://nhai.gov.in/nhai/sites/default/files/mix_file/Asset-Monetization_Strategy_Document.pdf\">NHAI</a>: Asset Monetization Strategy for Roads Sector (Jun 2025; page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.ntbcl.com/\">Noida Toll Bridge Company</a>: home page (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: company results filings for Jul–Sep 2026 (Oct–Nov 2026)</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; FinLit's Quick view, 11 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 7 listed companies in FinLit's data of 21 Dec 2026 are compared one by one</li><li><b>Named mid-size companies</b>: The sub-industry has 7 listed companies in FinLit's data of 21 Dec 2026, every one with its own snapshot, so there are none beyond the top 15 to name</li><li><b>Unlisted and foreign-owned players</b>: No unlisted road owner or InvIT publishes figures on an official page or its own site in FinLit's sources for this report; NHAI's totals for its InvIT and ToT concessions are given instead</li><li><b>Mid-size and new listings</b>: FinLit's sources give no listing date for any company here; Innovision has no one-year price in FinLit's data, but no source states when it listed</li><li><b>Capacity and its use</b>: FinLit holds no road length, lane-km or traffic capacity for any listed company, so capacity and its use are not measured</li><li><b>Raw materials and input costs</b>: FinLit's results data does not split the companies' operating costs, and no official input price series is in this report's sources</li><li><b>Energy, labour and logistics</b>: FinLit's results data does not split staff, maintenance and other costs out of the companies' operating costs</li><li><b>Working capital and cash conversion</b>: FinLit does not yet hold the companies' cash-flow statements or receivable days</li><li><b>Capital spending</b>: FinLit does not yet hold the companies' cash-flow statements or their spending on roads from filings</li><li><b>Product split within the industry</b>: FinLit's sources give no split of the sub-industry's revenue between tolls, annuities, collection fees and construction for one period</li><li><b>Industry KPI table per company</b>: FinLit's KPI registry does not cover Road Assets – Toll, Annuity, Hybrid-Annuity yet, so a five-quarter table of each company's KPIs cannot be shown; the figures allowed sources give are in the KPI table in Balance sheet and quality</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10; they reach the fact files after task #2082)</li><li><b>Taxes and duties</b>: FinLit's sources for this report give no tax or duty rate specific to road concessions</li><li><b>Exports and imports</b>: Road concessions in India are used where they are built; they are not traded across borders, and no source names an export or import by these companies</li><li><b>The world</b>: FinLit's sources for this report give no foreign toll road owners' figures or global prices that move these companies</li><li><b>Currency and interest rates</b>: FinLit does not yet hold RBI and FBIL interest rate series for this report, nor the companies' borrowing costs from filings</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures</b>: FinLit does not yet hold the companies' BRSR operating measures, so none is given with its year</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1032
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "NHAI raised about ₹1.4 lakh Cr till FY25"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A road-asset company builds or buys a road under a concession"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "India has about 63 lakh km of roads"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "It is concentrated"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "NHAI's InvIT alone had taken 2,345"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is a small part of that industry"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "it raised ₹48,995 Cr by handing 2,564"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "The paying customers are road users on toll roads"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Revenue from operations was ₹217.4 Cr"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "NHAI's threshold gives the one per-km figure"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "On that basis revenue was ₹270 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Of the three, 2 grew their profit and none fell"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "The combined revenue rose each quarter from ₹106 Cr"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Noida Toll Bridge's site reports higher revenue and profit for Jul–Sep 2026"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Highway Infrastructure has an ROE of 10.7%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Gayatri Highways' share rose as its revenue went from ₹0.8 Cr"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Noida Toll Bridge's operating margin was 25.8%"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "its margin from -2.0% to 28.1%"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "where Noida Toll Bridge's held between 22.8% and 36.1%"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "an InvIT's sponsor needs a net worth above ₹100 Cr"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "ATLANTAA's debt is 1.43 times its equity"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "such as ATLANTAA's debt of 1.43 times equity"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "a loss of ₹244 Cr in"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Technology enters through electronic tolling"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "by FY25 it had raised ₹48,995 Cr through"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "an InvIT's sponsor needs a net worth above ₹100 Cr"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "Under it NHAI raised about ₹1.4 lakh"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "The median price to book of the four worth ₹100 Cr or more is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more with a one-year price rose"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Promoters held 74.17% of Innovision"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "domestic institutions raised their holding in Innovision from 5.21% to 5.57%"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "ATLANTAA owes 1.43 times its equity"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "By 14 Feb 2027"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 7 listed companies in FinLit's data of 21 Dec 2026 are compared one by one"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has 7 listed companies in FinLit's data of 21 Dec 2026, every one with its own snapshot, so there are none beyond the top 15 to name"
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "No unlisted road owner or InvIT publishes figures on an official page or its own site in FinLit's sources for this report; NHAI's totals for its InvIT and ToT concessions are given instead"
+  },
+  "mid_new": {
+   "status": "no_data",
+   "reason": "FinLit's sources give no listing date for any company here; Innovision has no one-year price in FinLit's data, but no source states when it listed"
+  },
+  "capacity": {
+   "status": "no_data",
+   "reason": "FinLit holds no road length, lane-km or traffic capacity for any listed company, so capacity and its use are not measured"
+  },
+  "inputs": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split the companies' operating costs, and no official input price series is in this report's sources"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split staff, maintenance and other costs out of the companies' operating costs"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' cash-flow statements or receivable days"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' cash-flow statements or their spending on roads from filings"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "FinLit's sources give no split of the sub-industry's revenue between tolls, annuities, collection fees and construction for one period"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry does not cover Road Assets – Toll, Annuity, Hybrid-Annuity yet, so a five-quarter table of each company's KPIs cannot be shown; the figures allowed sources give are in the KPI table in Balance sheet and quality"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10; they reach the fact files after task #2082)"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no tax or duty rate specific to road concessions"
+  },
+  "trade": {
+   "status": "not_applicable",
+   "reason": "Road concessions in India are used where they are built; they are not traded across borders, and no source names an export or import by these companies"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no foreign toll road owners' figures or global prices that move these companies"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL interest rate series for this report, nor the companies' borrowing costs from filings"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures, so none is given with its year"
+  }
+ },
+ "standard": 2
+}

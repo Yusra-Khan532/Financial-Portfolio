@@ -1,0 +1,85 @@
+{
+ "doc_id": "A-B-consumer-services--retailing--distributors",
+ "checked_on": "2026-12-21",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "gst_standard_rate",
+   "label": "GST standard rate under the two-rate structure approved at the GST Council's 56th meeting of 3 Sep 2025, in force for goods from 22 Sep 2025 (read 21 Dec 2026)",
+   "period": "from 22 Sep 2025",
+   "value": 18,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "a 2 rate structure with a Standard Rate of 18%"
+  },
+  {
+   "measure": "gst_merit_rate",
+   "label": "GST merit rate under the two-rate structure approved at the GST Council's 56th meeting of 3 Sep 2025, from 22 Sep 2025 (read 21 Dec 2026)",
+   "period": "from 22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "and a Merit Rate of 5%"
+  },
+  {
+   "measure": "gst_personal_care_new",
+   "label": "GST on hair oil, toilet soap bars, shampoos, toothbrushes and toothpaste from 22 Sep 2025, down from 18% or 12% (GST Council, 56th meeting, 3 Sep 2025; read 21 Dec 2026)",
+   "period": "from 22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "Reduction of GST from 18% OR 12% to 5% on a host of common man items such as, hair oil, toilet soap bars, shampoos, toothbrushes,"
+  },
+  {
+   "measure": "gst_personal_care_old_high",
+   "label": "GST on hair oil, toilet soap bars, shampoos and toothpaste before 22 Sep 2025: 18% or 12% (GST Council, 56th meeting, 3 Sep 2025; read 21 Dec 2026)",
+   "period": "before 22 Sep 2025",
+   "value": 12,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "Reduction of GST from 18% OR 12% to 5% on a host of common man items such as, hair oil, toilet soap bars, shampoos, toothbrushes,"
+  },
+  {
+   "measure": "gst_packaged_food_new",
+   "label": "GST on almost all food items such as packaged namkeens, sauces, pasta, instant noodles, chocolates, coffee, butter and ghee from 22 Sep 2025, down from 12% or 18% (GST Council, 56th meeting, 3 Sep 2025; read 21 Dec 2026)",
+   "period": "from 22 Sep 2025",
+   "value": 5,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "Reduction of GST from 12% OR 18% to 5% on almost all of the food"
+  },
+  {
+   "measure": "gst_coal_new",
+   "label": "GST on coal, briquettes and similar solid fuels (heading 2701) from 22 Sep 2025, up from 5% (GST Council, 56th meeting, 3 Sep 2025, annexure 'COAL (5% to 18%)'; read 21 Dec 2026)",
+   "period": "from 22 Sep 2025",
+   "value": 18,
+   "unit": "%",
+   "source_kind": "regulator_table",
+   "link": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau.pdf",
+   "page": null,
+   "quote": "(5% to 18%)"
+  },
+  {
+   "measure": "brsr_top_listed",
+   "label": "Listed companies (top by market capitalisation) for which filing the Business Responsibility and Sustainability Report is mandatory from FY2022-23 (SEBI circular SEBI/HO/CFD/CMD-2/P/CIR/2021/562 of 10 May 2021; read 21 Dec 2026)",
+   "period": "from FY2022-23",
+   "value": 1000,
+   "unit": "companies",
+   "source_kind": "regulator_table",
+   "link": "https://www.sebi.gov.in/sebi_data/attachdocs/may-2021/1620655793598.pdf",
+   "page": 2,
+   "quote": "filing of BRSR shall be mandatory for the top 1000 listed companies (by market"
+  }
+ ]
+}
