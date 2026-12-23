@@ -222,6 +222,19 @@ data may go to one, never a member's data, exactly as for the offload runners.
 - **F5. Answers from quoted sentences**: for explain / why / what changed questions that answer cards do not cover, an answer built from the best
   pieces' own sentences, each with its source and date, figures checked (B4), describe-never-advise checks as today; measured on the question
   bank against outside mode.
+- **The serve-time on-topic guard (OWN-AI, 22 Dec 2026, the coordinator's decision: "an off-topic excerpt is worse than an honest 'not held'"):**
+  with no model, a data answer made only of FinLit Learn lines, none of which is on the question's subject and topic by B7's strict test
+  (`ask/ontopic.on_topic`, the one the head-to-head grades with, below `ON_TOPIC` 0.1), is not served. The member gets the honest not-held reply
+  (`ladder.have_text`), which keeps "FinLit's data read for this holds nothing on X" when the answer said it, and names the Learn pages the
+  held-back answer read as the nearest pages (`ladder.learn_pages`). Answer cards, our own writer, Learn FAQ answers and a named company's
+  figures are built for their question and never pass through it. Counts: `ask:ontopic:<day>` (tested, hidden; no question text). Switch:
+  `ASK_ONTOPIC=off`. Measured on 22 Dec 2026 with every key off, as a Gold member, on the bank plus the head-to-head prompts (B7's test at
+  2758169, after its two fixes from this measurement: a line is read up to its "Source:" and a regulator asked about is a soft subject):
+  217 of 340 Learn-only data answers on the bank switch to the honest reply, and 47 of 79 on the 130. Hand-reads of two random samples of 20
+  switched bank answers: no clear real answer hidden; 3 partial or borderline (M6-17, a car figure for a two-wheeler question; COM-11, Bajaj
+  Finance figures without its ROE; COM-07, Tata Motors figures without its results' highlights); the rest off the subject. The 5 recall
+  fixtures (PFT-17, CBK-17, BNK-03, XIM-03, FIS-03) are never switched. On the 27 launch smoke questions the smoke set still passes, because the
+  honest reply names the page or the missing figure.
 - **F6. Our own writer**: a small open model run on free machines through the existing offload contract (GitHub Actions first, Kaggle and an
   Always Free VM as the other routes; see "Zero budget"), for batch writing first (summaries, "What changed" prose, filing articles,
   results-season rewrites (C3)) and the nightly precomputed answers, audited like every document; then a rung in the answer ladder (B7) before
