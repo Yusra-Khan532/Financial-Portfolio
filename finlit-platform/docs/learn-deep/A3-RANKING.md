@@ -267,12 +267,12 @@ deep report for one of them also gives the doc its Full report.
 | 249 | auto | `A-B-consumer-durables--consumer-durables--leather-and-leather-products` | Leather And Leather Products | sub | 11 | 6,746 | deep |
 | 250 | auto | `A-B-oil-gas-consumable-fuels--oil--oil-equipment-services` | Oil Equipment & Services | sub | 8 | 6,242 | deep |
 | 251 | auto | `A-B-metals-mining--ferrous-metals--pig-iron` | Pig Iron | sub | 1 | 6,132 | deep |
-| 252 | auto | `A-B-media-entertainment-publication--media--print-media` | Print Media | sub | 7 | 5,946 |  |
-| 253 | auto | `A-B-services--commercial-services-supplies--consulting-services` | Consulting Services | sub | 35 | 5,400 |  |
-| 254 | auto | `A-B-media-entertainment-publication--media--advertising-media-agencies` | Advertising & Media Agencies | sub | 28 | 4,638 |  |
-| 255 | auto | `A-B-power--power--power-trading` | Power Trading | sub | 1 | 3,964 |  |
-| 256 | auto | `A-B-oil-gas-consumable-fuels--oil--offshore-support-solution-drilling` | Offshore Support Solution Drilling | sub | 5 | 3,934 |  |
-| 257 | auto | `A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity` | Road Assets–Toll, Annuity, Hybrid- Annuity | sub | 7 | 3,093 |  |
+| 252 | auto | `A-B-media-entertainment-publication--media--print-media` | Print Media | sub | 7 | 5,946 | deep |
+| 253 | auto | `A-B-services--commercial-services-supplies--consulting-services` | Consulting Services | sub | 35 | 5,400 | deep |
+| 254 | auto | `A-B-media-entertainment-publication--media--advertising-media-agencies` | Advertising & Media Agencies | sub | 28 | 4,638 | deep |
+| 255 | auto | `A-B-power--power--power-trading` | Power Trading | sub | 1 | 3,964 | deep |
+| 256 | auto | `A-B-oil-gas-consumable-fuels--oil--offshore-support-solution-drilling` | Offshore Support Solution Drilling | sub | 5 | 3,934 | deep |
+| 257 | auto | `A-B-services--transport-infrastructure--road-assets-toll-annuity-hybrid-annuity` | Road Assets–Toll, Annuity, Hybrid- Annuity | sub | 7 | 3,093 | deep |
 | 258 | auto | `A-B-chemicals--chemicals-petrochemicals--trading-chemicals` | Trading - Chemicals | sub | 14 | 3,088 | deep |
 | 259 | auto | `A-B-automobile-and-auto-components--automobiles--auto-dealer` | Auto Dealer | sub | 7 | 3,071 | deep |
 | 260 | auto | `A-B-financial-services--capital-markets--other-capital-market-related-services` | Other Capital Market related Services | sub | 5 | 2,700 | deep |
