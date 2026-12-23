@@ -679,6 +679,7 @@ def fault_lists() -> Dict[str, Any]:
 
 _SF_NOTE = re.compile(r"provider's figure|latest balance sheet (?:it|the provider) holds", re.I)
 _SF_NOT_MEANINGFUL = re.compile(r"not meaningful for an insurer|not compared for (?:an )?insurer", re.I)
+_SF_OWN = re.compile(r"disagrees? with|does not match|do not match|contradict|FinLit's own [^.;]{0,60}balance sheet", re.I)
 _SF_NEG = re.compile(r"negative equity|equity is negative|equity (?:was|turned) negative", re.I)
 _SF_COPY = re.compile(r"identical|repeats?\b|repeated|same figures|read the same|reads the same|a copy|copies|copied|figure in question", re.I)
 _SF_UNIT = re.compile(r"unit fault|unit error|wrong unit", re.I)
@@ -723,6 +724,8 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
             rules.setdefault(sym, []).append(("ttm_de", float(ttm)))
     for sym, de in lists.get("neg_equity_de") or []:
         rules.setdefault(sym, []).append(("neg_de", float(de)))
+    for sym, stored, _own, _yr in lists.get("de_vs_statements") or []:     # a stored D/E that its own statements of the same year contradict
+        rules.setdefault(sym, []).append(("own_de", float(stored)))
     for sym, table, per, _same, *rest in (lists.get("exact_copies") or []) + (lists.get("near_copies") or []):
         if table in ("yearly pl", "quarterly pl"):
             label = per if table == "yearly pl" else f"{_SF_Q.get(per.split()[0], per.split()[0])} {per.split()[-1]}"
@@ -787,8 +790,8 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
                                 else:                        # a number in the same clause as a D/E word
                                     hit = any(re.search(anynum, x[max(0, m.start() - 40):m.end() + 160]) for m in _SF_DE.finditer(x))
                                 handled, what = bool(_SF_NOT_MEANINGFUL.search(x)), "an insurer's D/E is not quoted (not meaningful for an insurer)"
-                            elif kind in ("ttm_de", "neg_de"):
-                                vals = _sf_values(val)
+                            elif kind in ("ttm_de", "neg_de", "own_de"):
+                                vals = _sf_values(val) or (["0.00", "0.0", "0"] if kind == "own_de" else [])   # a stored 0.00 is a figure here
                                 num = lambda v, t: re.search(r"(?<![\d.])" + re.escape(v) + r"(?![\d%])(?!\s*%)", t)   # a "%" figure is never a ratio
                                 if where == "table row":     # only the D/E column of a table with one
                                     hit = x in de_cell and any(num(v, de_cell[x]) for v in vals)
@@ -799,7 +802,9 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
                                             for m in re.finditer(r"(?<![\d.])" + re.escape(v) + r"\s*(?:×|x\b|times\b)", x):
                                                 if not _SF_OTHER_AFTER.search(x[m.end():m.end() + 30]) and not _SF_OTHER_BEFORE.search(x[max(0, m.start() - 40):m.start()]):
                                                     hit = True
-                                if kind == "ttm_de":
+                                if kind == "own_de":
+                                    handled, what = bool(_SF_OWN.search(x)), "the stored D/E disagrees with the company's own statements: say so, or give the own-statement ratio"
+                                elif kind == "ttm_de":
                                     handled, what = bool(_SF_NOTE.search(x)), "the provider's D/E needs the two-period note"
                                 else:
                                     handled, what = bool(_SF_NEG.search(x)), "a negative-equity D/E must say negative equity"
@@ -817,7 +822,7 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
                                 hit = bool(_SF_DAYS.search(x))
                                 handled, what = False, "receivable or inventory days of a listed company are not quoted"
                             if hit and not handled and where == "table row":
-                                handled = any(_SF_NOTE.search(y) or _SF_NEG.search(y) or _SF_COPY.search(y) or _SF_UNIT.search(y) or _SF_GAP.search(y)
+                                handled = any(_SF_NOTE.search(y) or _SF_NEG.search(y) or _SF_OWN.search(y) or _SF_COPY.search(y) or _SF_UNIT.search(y) or _SF_GAP.search(y)
                                               or _SF_NOT_MEANINGFUL.search(y) for y in named)
                             if hit and not handled:
                                 out.append(f"{s['key']} {part}: {key} ({sym}): {what} (C2's fault lists, 22 Dec 2026): {x[:140]}")
