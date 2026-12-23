@@ -100,7 +100,7 @@ def test_nses_own_list_gives_the_days_filings_with_what_the_feed_stores():
 
 def test_the_verdict_says_plainly_when_it_rests_on_fewer_than_three_days():
     v = FF.verdict([_day("2026-12-19", 1000, 1000, 995), _day("2026-12-18", 1200, 1200, 1200)])
-    assert v["state"] == "complete" and v["basisDays"] == 2 and "on 2 day(s) measured (fewer than 3: FinEdge ends on 20 Dec 2026" in v["text"]
+    assert v["state"] == "complete" and v["basisDays"] == 2 and "on 2 day(s) measured (fewer than 3: FinEdge ends on 22 Jan 2027" in v["text"]
 
 
 # ------------------------------------------------------------------------------------------------ 2. with the real database

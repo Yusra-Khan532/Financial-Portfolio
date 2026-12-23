@@ -1,6 +1,6 @@
 """Part 13 (30 Nov 2026): the switch from FinEdge to the FinLit Data Platform, request by request.
 
-FinEdge stops on 26 Dec 2026 at 23:59 IST (the owner, 21 Dec 2026; jobs/registry.py FINEDGE_ENDS). The platform (data.finlitventures.com) answers the same requests at /compat/finedge/v1/<same path>. Each FinEdge
+FinEdge stops on 22 Jan 2027 at 23:59 IST (the owner, 23 Dec 2026; finedge_end.py). The platform (data.finlitventures.com) answers the same requests at /compat/finedge/v1/<same path>. Each FinEdge
 request belongs to a dataset (profile, statements, prices ...), and each dataset has a mode, switched from Console > Data source without a deploy:
 
     finedge   today's behaviour (the default for every dataset)
@@ -91,7 +91,7 @@ PLATFORM_TIMEOUT = httpx.Timeout(6.0, connect=2.0, pool=20.0)   # a visitor neve
 PLATFORM_CONCURRENCY = 4      # platform requests in flight per client (its own limit, never FinEdge's)
 PLATFORM_WAIT_S = 3.0         # the longest wait for one of those slots
 CONFIRM_EVERY_S = 60.0        # a process checks a FinEdge 401/403 at most once a minute
-# Task #773, corrected by task #923: FinEdge ends on 26 Dec 2026 at 23:59 IST (the owner, 21 Dec). How a provider says "your plan has ended" varies: 401 or 403 (the key), 402
+# Task #773, corrected by task #923: FinEdge's access has an end (finedge_end.py). How a provider says "your plan has ended" varies: 401 or 403 (the key), 402
 # (Payment Required) or 410 (Gone). The safety net counts all four, still only once a second, different request answers the same way, so one
 # endpoint the plan never covered (a 403 on one path) is still not a refused key.
 PLAN_ENDED = (401, 402, 403, 410)

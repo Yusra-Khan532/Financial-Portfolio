@@ -45,7 +45,8 @@ describe("FinLit AI as a pop-up", () => {
     ai.user = { id: "u1" }; ai.plan = "gold"; ai.quota = { enabled: true, limit: 100, used: 40, left: 60, resets: "2026-12-01" };
     const d = openFull();
     const q = d.querySelector(".aif-quota") as HTMLElement;
-    expect(q.textContent).toMatch(/Answers left 60 of 100.*Renews on 1 Dec/);
+    expect(q.textContent).toMatch(/Questions left 60 of 100.*Renews on 1 Dec/);
+    expect(q.getAttribute("aria-label")).toBe("FinLit AI questions left this month");
     expect((q.querySelector("i > i") as HTMLElement).style.width).toBe("60%");
     expect(q.className).not.toMatch(/low/);
     expect(d.querySelector(".aif-pro")).toBeNull();
