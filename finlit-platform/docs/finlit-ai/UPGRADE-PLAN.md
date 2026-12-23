@@ -148,7 +148,7 @@ smaller base beat it, and what is being missed? Measured answer:
 - [ ] L1a registry: Banks pilot (#887, was #870)
 - [ ] L1a registry: the other 16 industries (#887)
 - [ ] L1 ownership and flows per industry; alternate data in industry reports; guidance vs actual (#888)
-- [ ] L2 new aspects (#871): standard 2 in 94 of the 210 deep reports on main before this PR, 106 with it (22 Dec 2026, A12b even batch 2, ranks 42-68: +12; the other A12b batches add their own)
+- [ ] L2 new aspects (#871): standard 2 in 146 of the 232 deep reports with this PR and #2091 (22 Dec 2026, A12b even batches 1 and 4: +12 and +6; batch 3 adds its own)
 - [x] L3 one handle per aspect (#862 step c/f): every writer slot is one aspect's, recorded covered or owed with its reason when assembled; aspect-check errors 3,107 to 0 on 205 fact files (21 Dec)
 - [ ] L4 charts, highlights, filing links, what-changed (#890): step a charts merged (PR #1908, 20 Dec); b (#1909), c filing links (#1913) in CI; d, e next.
   22 Dec (A14): charts per report, measured offline on the 210 reports (207 measurable): 3 before (187 reports), 5 or more after the
