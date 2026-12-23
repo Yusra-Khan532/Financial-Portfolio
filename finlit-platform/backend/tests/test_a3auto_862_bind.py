@@ -1,4 +1,4 @@
-"""For #862 (A3-auto, 23 Dec 2026): the local CPU dry run of the deep writer (the pinned Qwen3 4B on four cores, A-M-financial-services from its
+"""For #862 (A3-auto, 23 Dec 2026): the local CPU dry run of the deep writer (the pinned local model on four cores, A-M-financial-services from its
 stored fact file) held 6 of its first 9 slots. Four were held for "digits typed outside a handle": the model wrote "the top 10 companies hold
 {{g.top10}}", a label the handle itself names ("held by the ten largest"), not a figure of its own. Two were held because a figure it copied
 was the value of two handles ('10.8%' was both HDFC Bank's share of the group and its one-year return), though the sentence said which.
