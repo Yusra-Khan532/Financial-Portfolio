@@ -1078,8 +1078,8 @@ def growth_lines(sym: str, data: Dict[str, Any], metric: str, first: int, last: 
     if rate is None:
         out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; a loss at either end has no compound growth rate {src}."]
     else:
-        out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; over {n} year{'s' if n != 1 else ''}, ({b:g} ÷ {a:g})^(1/{n}) − 1 = "
-               f"{rate:.1f}% a year (in all {(b / a - 1) * 100:.1f}%) {src}."]
+        out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; compound annual growth (CAGR) of {rate:.1f}% a year over {n} "
+               f"year{'s' if n != 1 else ''}, worked as ({b:g} ÷ {a:g})^(1/{n}) − 1 (in all {(b / a - 1) * 100:.1f}%) {src}."]
     if metric == "eps":
         if basis == "reported":
             out.append("- Basis: the EPS the company printed in its own filings, adjusted for each later bonus and split, so both years are on "
