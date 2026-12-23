@@ -2,7 +2,7 @@
 
 *Asked for on 18 Dec 2026: check the workspace and the repo, see whether all of the SEO, AEO, GEO, AIO, AXO and related work is done, and queue whatever is not so that nothing is left or forgotten. Workspace task #783. This file is the one list. It is kept up to date as items close; each item names its workspace task, pull request or browser prompt.*
 
-The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026). The plan is `PLAN.md`, the stage checklist is `PROGRESS.md`, and the browser prompts and their reports are `BROWSER-PROMPTS-2026-12.md`. This file says, for each item, where it stands on 23 Dec 2026, 07:00 IST, and what happens next.
+The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026). The plan is `PLAN.md`, the stage checklist is `PROGRESS.md`, and the browser prompts and their reports are `BROWSER-PROMPTS-2026-12.md`. This file says, for each item, where it stands on 23 Dec 2026, 16:30 IST, and what happens next.
 
 **The words, in one line each:**
 - **SEO:** found and ranked in search results.
@@ -39,18 +39,34 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 
 **Live since then (22 Dec evening to 23 Dec 07:43 IST):** #1760, #2116, #2117, #2128, #2134, #2143, #2146, #2154, #2226, #2228, #2232, #2277, #2283, #2284, #2286, #2303, #2304, #2313, #2316. Checked live: the sitemap index, the six home clips.
 
+**Live since 23 Dec, 15:47 IST (9f52f7c), each checked on the live site between 16:00 and 16:13 IST:**
+
+| PR | What | Seen live |
+|---|---|---|
+| #2328 | The box at the top of a company page keeps its size (#918) | Layout shift 0.0006 to 0.0009 in three loads (0.029 to 0.098 before); desktop only |
+| #2308 | IPO and fund pages keep the room of what is still loading (#918) | 0.019, 0.018 and 0.013 (up to 0.26 before) |
+| #2332 | Filing titles show ₹ and & in place of web codes (#849) | No code in the newest 3,000 filings |
+| #2334 | Dashboard tiles say when results or prices could not be loaded | Tests only: it needs a signed-in member |
+| #2337 | Search says "Sign in to see" where it wrongly said "Not rated" (#879) | Passed signed out; the signed-in look is the owner's |
+| #2340 | A kept page past its five minutes is shown at once and renewed behind it (#720) | Passed; standing in while the server fails is not proven yet |
+| #2345 | Home no longer shows for a moment before the opening logo (#666) | Passed in one filmed first visit on a phone size |
+| #2352 | Four faults from the first "Errors today" list (#672) | One-filing company and results calendar passed; the next lists are the proof of the rest |
+
 **Open:**
 
 | PR | What | When |
 |---|---|---|
-| #2328 | The box at the top of a company page no longer grows while it loads (#918) | 23 Dec, after 14:45 IST (green) |
-| #2332 | Filing titles show ₹ and & in place of web codes; the page cache's times (#673) | 23 Dec, after 14:45 IST |
-| #2334 | Dashboard tiles say when results or prices could not be loaded, and ask again | 23 Dec, after 14:45 IST |
-| #2308 | Less page movement on IPO, fund and learning path pages (#918) | After #2328, before 24 Dec, 15:00 IST |
-| #2152, #2159 | A page per fund house; a page per year of IPOs (#921) | From 26 Dec |
+| #2379 | The search panel's lists and tabs for screen readers (#918) | 24 Dec, before 15:00 IST (green) |
+| #2383 | The browser extension's description, short enough for the Chrome Web Store (#677) | 24 Dec, before 15:00 IST (green) |
+| #2373 | More room for visitors who share one address, a switch that is off; a count of refusals (#720) | 24 Dec, before 15:00 IST (green) |
+| #2366 | The public figures a company page asks for, kept for a minute (#720) | 24 Dec, before 15:00 IST (green); then the owner's Cloudflare rule in `EDGE-CACHE.md` |
+| #2357 | The weekly audit asks one page at a time | Before Monday 28 Dec, 08:11 IST |
+| #2152, #2159, #2369, #2370 | A page per fund house and per year of IPOs; related links; one address per page (#921, #917) | From 26 Dec, in this order; #2370 outside market hours |
 | #2310 | Discover's theme pages; sectors and industries follow | From 26 Dec |
+| #2278 | Moving the server to Mumbai: a page for the owner's decision, docs only (#670) | From 26 Dec |
 | #2287 | Share pictures for each page type | From 26 Dec |
 | #2329 | Plain links on home open inside the site from the first draw (#666) | From 26 Dec |
+| #2380, #2425 | Waits between retries; one bar where there is only one shareholding filing | From 26 Dec |
 | #2291, #2292, #2301 | Second backup, its encryption, the privacy notice's line (#667) | From 26 Dec, after the provider and key holders are chosen |
 
 **Closed without merging:** #2274, a separate style sheet for home: measured twice, no gain a visitor would see. Removing unused style rules is on hold (23 Dec): nothing is removed without the owner's yes.
@@ -61,10 +77,10 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 |---|---|---|
 | robots.txt, AI crawlers allowed on public pages, crawl waste closed (#681) | Done | P12 checks monthly |
 | Cloudflare lets AI crawlers and good bots through (P3) | Done 13 Dec | P12 |
-| Sitemap, submitted to Google and Bing | Done (Success, 11,414 pages, read 21 Dec) | |
+| Sitemap, submitted to Google and Bing | Done (Success in Google, 11,426 pages, read 23 Dec; Bing last read it on 20 Dec, before the split, 11.4K pages, 0 errors) | |
 | IndexNow (S4 part 1, #664) | Works: the whole backlog, about 11,400 addresses, accepted 22 Dec, 22:20 IST; the first run on the new sitemap sent 9 changed addresses (23 Dec, 07:48 IST) | Runs by itself, every three hours |
 | Real `lastmod` dates (S4 part 2) | Live 23 Dec (#2116, #2303): 11,422 addresses, 11,128 dated, at most 9.7% on one day (82% before) | |
-| Sitemap index by page type (S4 part 3) | Live 23 Dec (#2117): four parts, 11,426 addresses, none lost against the flat list | A look at the four parts in Search Console and Bing |
+| Sitemap index by page type (S4 part 3) | Live 23 Dec (#2117): four parts, 11,426 addresses, none lost against the flat list; Google read all four on 23 Dec: 2,568, 5,849, 1,736 and 1,273 pages, Success, no errors | Bing shows the parts after its next read |
 | Soft 404s on company pages not kept ready, 89 pages (#758) | Done; "Validate fix" started 22 Dec | Google's verdict, read in P12 |
 | IPO pages 18–35 s for crawlers (#757) | Done; 5 server errors left, "Validate fix" started 22 Dec | Google's verdict, read in P12 |
 | `/etfs/NIFTYBEES` slow during the memory spell | Indexing requested 22 Dec | P12 |
@@ -122,7 +138,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Knowledge panel | Later (none yet, 18 Dec) | P12 checks; the founder claims it when one appears |
 | Google auto-corrects "finlitventures" to another company's name; Bing ranks FinLit #6 for "FinLit" | Later | Grows with the entity signals above, outreach and mentions; P12 measures |
 | Wikidata | Later | Only after independent press coverage |
-| Extension icons and store pictures on the new logo (S9, #677) | Site download live 22 Dec, version 1.6.0 (#1763) | Founder's side: upload to the Chrome Web Store (`P7-CHROME-STORE.md`), prompt given 22 Dec |
+| Extension icons and store pictures on the new logo (S9, #677) | Site download live 22 Dec, version 1.6.0 (#1763) | Chrome Web Store refused the package on 23 Dec: its description had 178 characters, 132 allowed. Corrected (#2383) and with the founder for a new upload |
 | Website pictures and videos on the 28 Nov logo or the retired FinLit IQ name (#849) | Nine clips recorded again (#2286 and #2316, live and checked) | Market events needs a member session: its own item |
 
 ## E. Named and cited by AI (GEO, AIO)
@@ -162,8 +178,8 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Home 4.5 s, company page 9.4 s and 184 requests (S6, #666) | Two of three aims met (#1773, #1792, #2134, #2304): company page 60 requests or fewer, layout shift under 0.1. Open: home under 2.5 s. Live on a slow phone, first visit, median of 5: home 3.7 s, company 2.7 s, glossary 2.8 s, fund 2.7 s, Screener 2.7 s; home 24 requests (81 before), company 59 (184 before) | Home: what is left is mostly the site's one style sheet; unused rules are removed only with the owner's yes. #2329 from 26 Dec; real visitors' figures in P12 |
 | Real-visitor Core Web Vitals and error counts (L6, #672) | Live 22 Dec (#1786, #1801); the mail now goes out just after midnight (#2284) | Done 23 Dec: the first mail was received and a test report was counted; the first list's four faults are fixed in #2352 |
 | Edge caching of public HTML (L7, #673) | On since 23 Dec, 06:27 IST: Cloudflare keeps public pages for 5 minutes; signed-in and private pages never | Done: about 0.35 s to the first byte before, 0.13 s now (`docs/launch-readiness/EDGE-CACHE.md`, #2332). Next: Cloudflare shows its last copy while the server does not answer |
-| The first screen of 12 entry pages, signed out (#918) | Main faults fixed and live (#2143): `SXO-VISIT-2026-12-22.md` | #2328 and #2308 |
-| Server memory pressure and the deploy cut-off (#720) | Open (deploy work is held by another session) | Reported 18 Dec; on 23 Dec, about 07:06 IST, the site gave no answer for at least 1.5 minutes while a version was switched in. Search merges are timed so that no deploy falls between 09:00 and 15:30 IST |
+| The first screen of 12 entry pages, signed out (#918) | Main faults fixed and live (#2143): `SXO-VISIT-2026-12-22.md` | #2328 and #2308 live and checked 23 Dec; #2379 (search panel, screen readers) on 24 Dec |
+| Server memory pressure and the deploy cut-off (#720) | Open (deploy work is held by another session) | Reported 18 Dec; on 23 Dec, about 07:06 IST, the site gave no answer for at least 1.5 minutes while a version was switched in. Search merges are timed so that no deploy falls between 09:00 and 15:30 IST. The same day, 12:06 IST: no answer for about 90 seconds, the website restarted by itself, cause not proven (memory work: #912); 15:46 to 15:48 IST: no answer for nearly two minutes during a version switch |
 | Server in Mumbai (L4, #670) | Founder decision | |
 
 ## H. Images, video, social search
@@ -211,7 +227,7 @@ Google Business Profile, Bing Places and Apple Business Connect: not eligible (o
 | A 1:1 bonus read as factor 1 in `normalize/events.py` (found by L9, #836) | Merged 20 Dec (#1843) | Run the read-only `scripts/bonus_factor_836.py` on the server |
 | The canary compares FinEdge with FinEdge (found by L9, #837) | Done 20 Dec (#1847) | |
 | Server alerts that reach a person (L8, #674) | Done 23 Dec: alerts by mail live (#2277), outside monitor every 5 minutes with its test mail received, server clock synchronized | None |
-| Data checks: 20 companies against a second source, splits and bonuses, "last updated" (L9, #675) | Live 22 Dec (#1780) | The job has not run yet: it waits for memory behind other jobs. Read its first run |
+| Data checks: 20 companies against a second source, splits and bonuses, "last updated" (L9, #675) | Live 22 Dec (#1780) | First run 23 Dec, 09:19 IST, finished without an error. Its findings stand in Console > Data health: an administrator reads them |
 
 ## Dated steps (each has a reminder)
 
