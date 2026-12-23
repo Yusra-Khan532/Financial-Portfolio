@@ -39,15 +39,19 @@ Per field: shareholders, pledge, share count, lock-in come from `ownershipStruct
 
 Group colours are the five fixed hexes; everything else uses the design tokens. Tone is icon plus word. Bought/Sold only when the share count for the two filings is known and moved less than 0.5%; otherwise Up/Down with a note; a missing count says so. Every chart label is page text (no text inside an SVG). Line charts: own y-scale, at least 4 pts tall, 8% padding, ticks every 1, 2, 5 or 10 (first step with at most four), hollow start dot, filled end dot, Government not charted (the note gives its share). No buy, sell or hold calls. Code: `frontend/src/stock/own/`, `frontend/src/lib/ownView.ts`.
 
-## After FinEdge's feed ends (26 Dec 2026, task #923)
+## After FinEdge's feed ends (22 Jan 2027, tasks #923 and #899)
+
+The end is one setting, `backend/finlit/finedge_end.py` (`ENDS`; the website's copy is `FEED_LAST_DAY` in `frontend/src/lib/providerMark.ts`, and a test
+compares the two): 22 Jan 2027 23:59 IST since the renewal of 23 Dec 2026 (provisional; before it 20 Dec, then 26 Dec 2026).
 
 Both parts above come from FinEdge: the quarterly shareholding (ingest's part `shareholding`, `/shareholdings/pattern/{sym}`) and the premium
-details (pass 2). FinLit keeps no shareholding filings of its own yet, so after 26 Dec 2026 23:59 IST the copy held keeps serving, honestly
+details (pass 2). FinLit keeps no shareholding filings of its own yet, so after that instant the copy held keeps serving, honestly
 (`backend/finlit/provider_end.py`):
 
 * **The quarterly series.** Reg 31(1)(b) gives a quarter's pattern 21 days after its end, so the Dec 2026 quarter is due by 21 Jan 2027, the
   first one the copy will not have. From the day after a quarter is due and missing, the ownership section is served with a `provider` block
-  (`asOf` 2026-12-26, `note` "provider figures as of 26 Dec 2026", `lastQuarter`, `missingQuarters`, `text`), added when served
+  (`asOf` and `note` name the day the figures served were fetched, "provider figures as of 9 Jan 2027", read from the stored section's `meta.providerAsOf`
+  or `meta.generatedAt`; when that day is not known, "provider figures fetched by 22 Jan 2027"; `lastQuarter`, `missingQuarters`, `text`), added when served
   (`api.py serve_hit`), the stored section left as it is. FinLit AI's `get_shareholding` puts that text first in its notes ("say this before
   any figure"), and the index screen (`/api/ownership/screen`, `screen_shareholding`) leads its notes with it when no quarter was asked for.
   Before the end, or while no quarter is due, nothing changes.
