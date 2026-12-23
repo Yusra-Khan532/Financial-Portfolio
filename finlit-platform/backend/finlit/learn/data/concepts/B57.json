@@ -33,7 +33,8 @@
  "questions": [
   "How much of Taiwan's stock market is TSMC?",
   "How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?",
-  "What is Taiwan's central bank doing on rates and the Taiwan dollar?"
+  "What is Taiwan's central bank doing on rates and the Taiwan dollar?",
+  "How would a conflict over Taiwan affect chip supply and markets?"
  ],
  "ai_answers": [
   {
@@ -50,6 +51,11 @@
    "q": "What is Taiwan's central bank doing on rates and the Taiwan dollar?",
    "a": "It raised its discount rate to 2.125% from 18 Dec 2026 against broadening inflation; reserves were US$589.64 bn in Nov.",
    "src": "From Taiwan › The central bank · CBC"
+  },
+  {
+   "q": "How would a conflict over Taiwan affect chip supply and markets?",
+   "a": "FinLit does not forecast it; chips were 36.1% of Taiwan's exports in Nov 2026 and TSMC 42.6% of its stock market at end-2025.",
+   "src": "From Taiwan › Exports · Ministry of Finance, TWSE"
   }
  ],
  "sections": [
@@ -173,11 +179,11 @@
    "access": "free",
    "layer": "primer",
    "lead": "Short answers to what investors ask about Taiwan's exports, TSMC and the central bank.",
-   "body_html": "<details class=\"kd-dd\" open><summary>How much of Taiwan's stock market is TSMC?</summary><div><p>TSMC made up 42.6% of the market value of all companies listed on the Taiwan Stock Exchange at the end of 2025: NT$40.20 trillion of NT$94.36 trillion, more than twelve times the next largest, Hon Hai (TWSE Fact Book 2026). The ten largest companies made up 58.1% and the thirty largest 69.4%; FinLit does not hold Taiwanese share prices, so it has no figure for later dates.</p></div></details><details class=\"kd-dd\"><summary>How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?</summary><div><p>Taiwan's exports grew 44.8% in November 2026 from a year earlier, to US$92.73 billion, and 47.4% in January–November, to US$851.02 billion (Ministry of Finance, 9 Dec 2026). Information, communication and audio-video products, the category that holds servers, were 45.1% of November's exports and grew 47.4%, and electronic parts, mostly chips, were 36.1% and grew 54.8%; the ministry does not split out AI servers.</p></div></details><details class=\"kd-dd\"><summary>What is Taiwan's central bank doing on rates and the Taiwan dollar?</summary><div><p>Taiwan's central bank raised its discount rate by 0.125 points to 2.125% from 18 Dec 2026, by a unanimous vote, to prevent second-round inflation as price pressures broadened; it put CPI inflation at 2.07% for 2026 and 2.02% for 2027 (CBC, 17 Dec 2026). Foreign exchange reserves were US$589.64 billion at end-November 2026, down US$6.80 billion in the month, partly because the bank stepped in to smooth volatile capital flows.</p></div></details><details class=\"kd-dd\"><summary>How fast is Taiwan's economy growing?</summary><div><p>Taiwan's economy grew 14.36% a year in the first three quarters of 2026, and Taiwan's central bank forecast 13.50% for 2026 and 7.08% for 2027, the slower pace reflecting a higher base (CBC, 17 Dec 2026).</p></div></details>",
+   "body_html": "<details class=\"kd-dd\" open><summary>How much of Taiwan's stock market is TSMC?</summary><div><p>TSMC made up 42.6% of the market value of all companies listed on the Taiwan Stock Exchange at the end of 2025: NT$40.20 trillion of NT$94.36 trillion, more than twelve times the next largest, Hon Hai (TWSE Fact Book 2026). The ten largest companies made up 58.1% and the thirty largest 69.4%; FinLit does not hold Taiwanese share prices, so it has no figure for later dates.</p></div></details><details class=\"kd-dd\"><summary>How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?</summary><div><p>Taiwan's exports grew 44.8% in November 2026 from a year earlier, to US$92.73 billion, and 47.4% in January–November, to US$851.02 billion (Ministry of Finance, 9 Dec 2026). Information, communication and audio-video products, the category that holds servers, were 45.1% of November's exports and grew 47.4%, and electronic parts, mostly chips, were 36.1% and grew 54.8%; the ministry does not split out AI servers.</p></div></details><details class=\"kd-dd\"><summary>What is Taiwan's central bank doing on rates and the Taiwan dollar?</summary><div><p>Taiwan's central bank raised its discount rate by 0.125 points to 2.125% from 18 Dec 2026, by a unanimous vote, to prevent second-round inflation as price pressures broadened; it put CPI inflation at 2.07% for 2026 and 2.02% for 2027 (CBC, 17 Dec 2026). Foreign exchange reserves were US$589.64 billion at end-November 2026, down US$6.80 billion in the month, partly because the bank stepped in to smooth volatile capital flows.</p></div></details><details class=\"kd-dd\"><summary>How would a conflict over Taiwan affect chip supply and markets?</summary><div><p>FinLit does not forecast a conflict or its effects. What the figures show is how much depends on Taiwan: electronic parts, mostly chips, were 36.1% of Taiwan's exports in November 2026 (US$33.49 billion), and information, communication and audio-video products, which hold servers, another 45.1%; the US took 35.6% of the exports and mainland China and Hong Kong 21.5% (Ministry of Finance, 9 Dec 2026). TSMC alone was 42.6% of the Taiwan Stock Exchange's market value at end-2025 (TWSE Fact Book 2026). These are the chip supplies and the market weight a disruption to Taiwan would fall on.</p></div></details><details class=\"kd-dd\"><summary>How fast is Taiwan's economy growing?</summary><div><p>Taiwan's economy grew 14.36% a year in the first three quarters of 2026, and Taiwan's central bank forecast 13.50% for 2026 and 7.08% for 2027, the slower pace reflecting a higher base (CBC, 17 Dec 2026).</p></div></details>",
    "blocks": [],
    "lenses": null,
    "lens_notes": null,
-   "words": 278
+   "words": 386
   },
   {
    "no": 10,

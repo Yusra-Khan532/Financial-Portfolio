@@ -30,7 +30,7 @@ DATA = Path(__file__).resolve().parent / "data" / "nse_classification.json"
 QUOTE_PAGES = Path(__file__).resolve().parents[1] / "finlit_technicals" / "data" / "nse_industries.json"
 LEVELS = ("macro_sector", "sector", "industry", "basic_industry")
 LABELS = {"macro_sector": "Macro sector", "sector": "Sector", "industry": "Industry", "basic_industry": "Basic industry"}
-VERSION = 2   # bump when the rules or the lists change: every company is placed again at the next start (2: 22 Dec 2026, the only basic industry of an industry)
+VERSION = 3   # bump when the rules or the lists change: every company is placed again at the next start (2: 22 Dec 2026, the only basic industry of an industry; 3: 23 Dec 2026, a basic industry named in the industry or sector field)
 
 
 def key(name: Any) -> str:
@@ -101,6 +101,13 @@ def _classify(symbol: str, basic: Any = None, industry: Any = None, sector: Any 
     b = t["basic_industry"].get(key(basic))
     if b and (not nse_industry or key(b["industry"]) == key(nse_industry["industry"])):
         return {**_levels(b, "basic_industry"), "source": "basic_industry", "note": None}
+    # 23 Dec 2026 (for #899; CARE Ratings left out of the "Ratings" group): the industry or sector field often names a basic industry itself
+    # ("Ratings"); with no usable sub-industry it is used when it sits inside the company's NSE industry, the same check the sub-industry gets
+    for field, raw in (("industry", industry), ("sector", sector)):
+        f = None if t["industry"].get(key(raw)) else t["basic_industry"].get(key(raw))   # a field naming an industry is at that level (only_basic)
+        if f and (not nse_industry or key(f["industry"]) == key(nse_industry["industry"])):
+            return {**_levels(f, "basic_industry"), "source": "basic_industry_field",
+                    "note": f"Basic industry {f['basic_industry']} from the provider's {field} field, inside NSE's industry {f['industry']}."}
     if nse_industry:
         why = (f"FinEdge's basic industry \"{basic}\" sits in {b['industry']}, but NSE's quote page puts the company in {nse_industry['industry']}"
                if b else f"\"{basic}\" is not one of NSE's 197 basic industries" if basic else "no basic industry is given for this company")
