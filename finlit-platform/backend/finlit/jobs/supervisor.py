@@ -853,7 +853,8 @@ class Supervisor:
     def _between_ok(self, job: Job, plan: Plan, free_mb: float, reserved: Dict[str, float], now: datetime) -> str:
         """"" when a light job may start while plan.alone waits for memory, else the reason it may not (added to the waiting line). It may when:
         it is light; the run-alone job's wait has begun; the job's measured run time (resources.runtime_s: the p95 of its recent good runs plus
-        10%, never a guess) ends before that wait would end; and its weight fits in the memory free now. It never shortens the run-alone job's wait
+        10%, never a guess; before it has three, its own hard limit max_runtime_min) ends before that wait would end; and its weight fits in the
+        memory free now. It never shortens the run-alone job's wait
         or its memory, and nothing it would not do anyway is skipped."""
         if job.cls != "light":
             return " (only light jobs go in the gap)"
@@ -875,7 +876,14 @@ class Supervisor:
             ends = f"the wait ends in {max(0, int(left))} s"
         rt = self.runtimes.get(job.name)
         if rt is None:
-            return " (this job's run time is not measured yet)"
+            # 23 Dec 2026 (for #899, the coordinator: kpi-registry and company-mix, 86 MB, waited all night behind one run-alone turn after another
+            # with one good run each): with no measured run time yet, the job's own hard limit bounds it (the watchdog stops it at max_runtime_min,
+            # never a guess). It goes in only when that limit ends before the gap does and it fits now, as a measured job; from its third good run
+            # the measured time decides
+            cap = float(job.max_runtime_min) * 60.0
+            if cap >= left:
+                return f" (this job's run time is not measured yet; its limit, {int(cap)} s, is not shorter: {ends})"
+            rt = cap
         if rt >= left:
             return f" (this job takes about {int(rt)} s, {ends})"
         if self.weight_mb(job) > free_mb - reserved["mb"]:
