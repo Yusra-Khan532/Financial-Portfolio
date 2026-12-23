@@ -36,7 +36,7 @@
 ## After a deploy
 
 - A kept page can name the previous build's files for up to five minutes. Those files stay on the server for 7 days (`asset_archive.KEEP_DAYS`, task #682), so they still load. The one exception is a server with under 2 GB of disk free: the archive then skips the copy, and an old page's files could be missing for those five minutes.
-- After 300 seconds Cloudflare must ask again (`must-revalidate`); no stale copy is served.
+- After 300 seconds Cloudflare asks again. For how long an older copy may still be shown, see "When the server does not answer" at the end.
 - The "new version" bar, the automatic reload after a missing file and the error card's Reload button ask for the page with `?_fresh=...`, which is never kept, so they always get the new version (`frontend/src/lib/freshReload.ts`; the mark is taken off the address at once).
 
 ## Measured before (22 Dec 2026, from one place in the US, time to first byte)
@@ -120,3 +120,41 @@ FINAL REPORT (plain text): the existing rules found; the new rule word for word;
 ```
 
 After the report, measure the same eight pages again and record the times here.
+
+## When the server does not answer (23 Dec 2026)
+
+At 07:06 IST the site gave no answer for at least 1.5 minutes while a deploy switched versions, and kept pages failed with it. A kept page now also carries a header that only Cloudflare reads; `Cache-Control` stays as it was, so browsers behave as before:
+
+`Cloudflare-CDN-Cache-Control: public, max-age=300, stale-while-revalidate=600, stale-if-error=3600`
+
+| Age of the kept copy | The server answers | The server hangs, fails or cannot be reached |
+|---|---|---|
+| up to 5 minutes | kept copy | kept copy |
+| 5 to 15 minutes | kept copy at once, the new one fetched behind it | kept copy at once |
+| 15 to 65 minutes | the new page, as before | kept copy, but only once Cloudflare has its error: up to 19 s when it cannot connect, about 90 s when Caddy holds the request |
+| over 65 minutes | the new page | the error |
+
+- **What a visitor gets then:** the page's HTML, and its scripts if Cloudflare holds them. Figures the app asks for from `/api` still fail until the server is back. Signed-in people, addresses with a query and pages Cloudflare has no copy of still fail; a page seldom opened may have been dropped or never kept at that Cloudflare location.
+- **How old a figure can be:** the text in the HTML is at most 15 minutes old in normal running and 65 minutes during a failure. Prices and scores on the open page come from `/api`, as before.
+- **A page taken down or corrected:** the old copy can be shown for up to 15 minutes (before: 5), or 65 minutes if the server also fails. If it cannot wait, the owner purges that one address in Cloudflare. A 404 is never hidden by the error rule.
+- **A crawler's 503** (database busy) may be answered with the kept copy, up to 65 minutes old: a real public page, not a wrong 200.
+- **The guard:** Cloudflare puts this header before `Cache-Control`, so next to `private` it would undo it. Only `SharedCacheGuard` writes it, on a 200 HTML page with exactly the public header, no query, no session, no cookie set and no noindex; it takes it off every other answer.
+
+What Cloudflare's documentation says (read 23 Dec 2026):
+- `s-maxage` "Implies `proxy-revalidate` semantics, so shared caches cannot serve stale content", and `must-revalidate` "Prohibits serving stale content" ([Revalidation](https://developers.cloudflare.com/cache/concepts/revalidation/)). `stale-if-error` is ignored next to either ([Cache-Control](https://developers.cloudflare.com/cache/concepts/cache-control/)). So taking out `must-revalidate` alone would not have helped.
+- With `Cloudflare-CDN-Cache-Control`, `Cache-Control` "is proxied as is and does not affect caching decisions made by Cloudflare", and the header itself is not passed on ([CDN-Cache-Control](https://developers.cloudflare.com/cache/concepts/cdn-cache-control/)).
+- Serving the old copy while fetching the new one "is live for all Free, Pro, and Business zones" ([changelog, 26 Feb 2026](https://developers.cloudflare.com/changelog/post/2026-02-26-async-stale-while-revalidate/)).
+- `stale-if-error` "triggers when your origin returns a `5xx` status code (`500`, `502`, `503`, `504`). Other responses such as `404` are not considered errors". An expired copy can be served when the "origin returns a `5xx` error or cannot be reached" ([Invalidate cached content](https://developers.cloudflare.com/cache/guides/invalidate-cache/)).
+- **"If Always Online is enabled, then the `stale-while-revalidate` and `stale-if-error` directives are ignored."** It must stay off (Caching > Configuration). The owner looked on 23 Dec 2026 at about 07:28 IST: **off**. It cannot be seen from outside.
+- **Browser Cache TTL (4 hours here) does not reach these pages.** Site-wide it raises a lower `max-age` to 4 hours, but cache rules "take precedence over website-wide settings on requests they match against" ([Order and priority](https://developers.cloudflare.com/cache/how-to/cache-rules/order/)), and our rule says "Respect origin". The new header does not change that: Browser Cache TTL "only modifies the `Cache-Control` response header", which stays `max-age=0`. Seen live on 23 Dec: `max-age=0` on `HIT` and on `EXPIRED`. An address outside the rule still gets the 4 hours; our private pages say `no-cache` there.
+
+What it does not say: that the rule's "Use cache-control header if present, bypass cache if not" also reads the CDN header (it says so only for a rule that ignores the headers); whether a 524 time-out counts like a 502; what happens to the old copy when the new answer may not be kept. The live check settles the first; the others are only seen in a real failure. If Cloudflare ignored the header, everything would be as before this change.
+
+**Live check after the deploy (a handful of single requests, no load):**
+1. A kept page, with this one line: `curl -sI https://finlitventures.com/about | grep -iE "cache-control|cf-cache-status|^age"`. Ask it in each of the three states, a few minutes apart. **In every one `cache-control` must be `public, max-age=0, s-maxage=300, must-revalidate`, and no `cloudflare-cdn-cache-control` line may show:**
+   - **not kept yet:** `MISS` (a page nobody opened for a while, for example a small company or a glossary term), or `EXPIRED`;
+   - **kept:** ask again within five minutes: `HIT`;
+   - **an old copy while the new one is fetched:** ask again 6 to 14 minutes after the copy was made: **`UPDATING`**, where it said `EXPIRED` before. That proves Cloudflare reads the new header. A few seconds later: `HIT` with a small `age`. If another visitor refreshed it in between, take a quieter page.
+   If any of them shows another `max-age` (14400 is the site-wide setting), the rule's Browser TTL is no longer "Respect origin": tell the owner.
+2. With `-H 'Cookie: __Host-fl_session=made-up'`: `private, no-cache`, never `HIT`, `STALE` or `UPDATING`. The same for `/login` and `/about?x=1` without the cookie.
+3. At the next deploy, one kept page asked for every 10 s: only `HIT`, `UPDATING` or `STALE`.
