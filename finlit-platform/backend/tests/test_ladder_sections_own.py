@@ -75,7 +75,8 @@ def test_the_docs_read_are_the_sub_industries_named_then_the_industry_then_a_sma
 def test_a_sections_lead_becomes_a_cited_line_and_a_locked_one_says_the_page_opens_it_on_a_paid_plan():
     got = ladder.section_pieces([STEEL_DOC], ["risk", "peer"], STEEL)
     assert [p["heading"] for p in got] == ["Risks and who is most exposed", "Scale and peers"]
-    assert got[0]["text"].startswith("Imports (+65.8% in October 2026)") and ladder.LOCKED_NOTE not in got[0]["text"]
+    assert got[0]["text"].startswith("Ferrous Metals, risks and who is most exposed: Imports (+65.8% in October 2026)")    # its subject first
+    assert ladder.LOCKED_NOTE not in got[0]["text"]
     assert got[0]["cite"] == "FinLit Learn: Ferrous Metals › Risks and who is most exposed · 2026-12-18" and got[0]["link"] == FERROUS + "#risk"
     assert got[1]["text"].endswith(ladder.LOCKED_NOTE)                    # the page shows this line to every plan; the rest opens on a paid plan
     assert len(ladder.section_pieces([STEEL_DOC] * 3, ["key", "risk", "peer"], STEEL)) == 3              # one line per lead, however often read
