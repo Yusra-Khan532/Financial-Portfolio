@@ -388,7 +388,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets", "get_shareholding", "get_results_calendar", "get_official_monthly_data", "get_index_levels") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -2470,6 +2470,140 @@ async def monthly_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     return monthly_lines(ask, data if isinstance(data, dict) else None)
 
 
+# OWN-AI (train 25, 23 Dec 2026): Indian index levels and returns with no model. "Where did the Nifty 50 and Sensex close today?" (MKT-01),
+# "What is India VIX now, and what does a high reading mean?" (MKT-21) and "How much has the Nifty returned this year, and over 3, 5 and 10
+# years?" (MKT-02) were "not held", though FinLit's index prices (/api/indices: each index's level, day move and date, Dhan's live level in
+# the session, else FinEdge's close; India VIX among them) and daily closes (/api/indices/<code>/history, five years) are public. Levels with
+# their source and time; returns worked from the closes, price only (dividends are not in an index's level), and a span longer than the history
+# held is said as not held. The distance from a high and the trend stay with the index cards (cards.index_high_ask, index_trend_ask).
+INDEX_NAMES: Tuple[Tuple[str, str, str], ...] = (       # (pattern, code, name), the longer names first
+    (r"\bindia vix\b|\bindia volatility index\b", "INDVIX", "India VIX"), (r"\bbank nifty\b|\bnifty bank\b", "NIFBAN", "Nifty Bank"),
+    (r"\bnifty midcap 100\b|\bnifty mid-?cap\b", "NIFMID100", "Nifty Midcap 100"),
+    (r"\bnifty smallcap 100\b|\bnifty small-?cap\b", "NIFSMA100", "Nifty Smallcap 100"), (r"\bnifty it\b", "NIFIT", "Nifty IT"),
+    (r"\bsensex\b", "SNSXSENSEX", "BSE Sensex"), (r"\bnifty(?: ?50)?\b", "NIF50", "Nifty 50"),
+)
+_INDEX_LEVEL = re.compile(r"\bclos(?:e|ed|ing)\b|\blevels?\b|\bwhere (?:is|are|did|does)\b|\btrading at\b|\bnow\b|\btoday\b|\bcurrent(?:ly)?\b|"
+                          r"\bright now\b|\bat the moment\b", re.I)
+_INDEX_RETURN = re.compile(r"\breturn(?:s|ed)?\b|\bgain(?:s|ed)?\b|\bperform(?:ed|ance)\b|\bup or down\b", re.I)
+_INDEX_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bwould\b|\bforecast\b|\bpredict\w*\b|\bexpect\w*\b|\btarget\b|\bsupport\b|"
+                        r"\bresistance\b|\bwhy\b|\bhigh\b(?! reading)|\btrend\b|\bopen interest\b|\bexpiry\b|\boptions?\b|\bcalls?\b|\bputs?\b|\bagainst\b|"
+                        r"\bgold\b|\bbonds?\b|\breal estate\b|\bfutures?\b|\bcompanies\b|\bstocks?\b|\bfunds?\b|\betfs?\b|\bversus\b|\bvs\.?\b|\bcompare\w*\b|"
+                        r"\bp/?e\b|\bvaluation\b|\bsip\b|\bif\b", re.I)
+
+
+def index_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"kind": "level", "codes", "meaning"} for where up to four Indian indices stand (India VIX too, and what a reading means), or
+    {"kind": "returns", "code", "years", "ytd"} for one index's price return this year and over whole years; None for a high, a trend, a
+    reason, a forecast, a company, a fund or a valuation. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not q or _INDEX_NOT.search(q):
+        return None
+    found: List[Tuple[int, str, str]] = []
+    rest = q
+    for rx, code, name in INDEX_NAMES:
+        m = re.search(rx, rest, re.I)
+        if m:
+            found.append((m.start(), code, name))
+            rest = rest[:m.start()] + " " * (m.end() - m.start()) + rest[m.end():]       # "Nifty Bank" is not also "Nifty"
+    if not found:
+        return None
+    codes = [c for _, c, _ in sorted(found)]
+    if _INDEX_RETURN.search(q):
+        if len(codes) != 1 or codes[0] == "INDVIX":
+            return None
+        years = sorted({int(n) for n in re.findall(r"\b(\d{1,2})[- ]?(?:years?|yrs?)\b", q)} |
+                       {int(n) for n in re.findall(r"\b(\d{1,2})\s*(?:,|and|or)\s*(?=\d{1,2}[ ,]|\d{1,2} ?(?:and|or))", q)} |
+                       ({1} if re.search(r"\b(?:one|1)[- ]year\b|\blast year\b|\bpast year\b|\bover a year\b", q, re.I) else set()))
+        ytd = bool(re.search(r"\bthis year\b|\bytd\b|\byear to date\b|\bso far this year\b", q, re.I))
+        if not years and not ytd:
+            return None
+        return {"kind": "returns", "code": codes[0], "years": years, "ytd": ytd}
+    if not _INDEX_LEVEL.search(q):
+        return None
+    return {"kind": "level", "codes": codes[:4], "meaning": bool("INDVIX" in codes and re.search(r"\bmean\w*\b|\bwhat is a\b|\bhigh reading\b", q, re.I))}
+
+
+VIX_MEANS = ("- What a reading means: India VIX is NSE's volatility index, the swing in the Nifty 50 that its option prices imply over the next "
+             "30 days, as a yearly percentage. A higher reading means options price in larger swings, either way; it describes expectations "
+             "priced in, not a direction.")
+
+
+def index_level_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """Each index asked: its level, day move and date, with where the figure comes from. Pure: tested."""
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+        return ["- FinLit could not read its index prices right now, so no level is given; nothing is guessed. Ask again in a few minutes."]
+    by = {str(x.get("code")): x for x in data["items"] if isinstance(x, dict)}
+    out = ["- From FinLit's index prices (finlitventures.com/indices); they describe the latest levels, not where they go next:"]
+    for code in ask["codes"]:
+        x = by.get(code)
+        name = next((n for _, c, n in INDEX_NAMES if c == code), code)
+        if not x or not isinstance(x.get("close"), (int, float)):
+            out.append(f"- {name}: FinLit's index prices hold no current level; nothing is guessed.")
+            continue
+        mv = ", ".join(v for v in (f"{x['changePct']:+.2f}%" if isinstance(x.get("changePct"), (int, float)) else "",
+                                   f"{x['points']:+,.2f} points" if isinstance(x.get("points"), (int, float)) else "") if v)
+        d = str(x.get("date") or "")[:10]
+        try:
+            dd = _dt.date.fromisoformat(d)
+            day = f"{dd.day} {dd:%b %Y}"
+        except ValueError:
+            day = d
+        live = x.get("source") == "dhan" and x.get("time") and data.get("marketOpen")
+        how = (f"live in the session, Dhan, at {x['time']} IST" if live else
+               ("the day's close, Dhan" if x.get("source") == "dhan" else "close, FinEdge"))
+        out.append(f"- {x.get('name') or name}: {x['close']:,.2f} on {day}" + (f" ({mv} on the day)" if mv else "") + f" ({how}).")
+    if ask.get("meaning"):
+        out.append(VIX_MEANS)
+    return out
+
+
+def index_return_lines(ask: Dict[str, Any], hist: Optional[Dict[str, Any]]) -> List[str]:
+    """One index's price return this year and over each whole span asked, from its daily closes (each from the last close on or before the
+    start); yearly rates for spans over a year; a span longer than the closes held said as not held. Pure: tested."""
+    code = ask["code"]
+    name = next((n for _, c, n in INDEX_NAMES if c == code), code)
+    rows = sorted(((r["d"], float(r["c"])) for r in (hist or {}).get("rows") or [] if isinstance(r, dict) and r.get("d") and isinstance(r.get("c"), (int, float))))
+    if len(rows) < 2:
+        return [f"- FinLit's index history holds no daily closes for {name}; nothing is guessed (finlitventures.com/indices)."]
+    last_d, last_c = rows[-1]
+    end = _dt.date.fromisoformat(last_d)
+
+    def on_or_before(day: _dt.date) -> Optional[Tuple[str, float]]:
+        got = [r for r in rows if r[0] <= day.isoformat()]
+        return got[-1] if got else None
+    out = [f"- {name}'s price return to its close of {last_c:,.2f} on {end.day} {end:%b %Y}, worked from FinLit's daily index closes "
+           "(finlitventures.com/indices); price only, as an index's level leaves out dividends; past returns, not a guide to what comes next:"]
+    if ask.get("ytd"):
+        base = on_or_before(_dt.date(end.year - 1, 12, 31))
+        if base:
+            out.append(f"- This year (from the {base[1]:,.2f} close of {base[0]}): {(last_c / base[1] - 1) * 100:+.2f}%.")
+        else:
+            out.append(f"- This year: FinLit's history holds no close for the end of {end.year - 1}; nothing is guessed.")
+    first = _dt.date.fromisoformat(rows[0][0])
+    for n in ask.get("years") or []:
+        start = end.replace(year=end.year - n) if not (end.month == 2 and end.day == 29) else end.replace(year=end.year - n, day=28)
+        base = on_or_before(start)
+        if not base or (start - first).days < -7:
+            out.append(f"- {n} year{'s' if n > 1 else ''}: FinLit's index history starts on {first.day} {first:%b %Y}, so it holds no close "
+                       f"{n} years back; nothing is guessed.")
+            continue
+        tot = last_c / base[1] - 1
+        rate = f", {((1 + tot) ** (1 / n) - 1) * 100:+.2f}% a year" if n > 1 else ""
+        out.append(f"- {n} year{'s' if n > 1 else ''} (from the {base[1]:,.2f} close of {base[0]}): {tot * 100:+.2f}% in all{rate}.")
+    return out
+
+
+async def index_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The index prices or one index's history, then the lines; a failed read is said, never guessed."""
+    try:
+        if ask["kind"] == "level":
+            return index_level_lines(ask, await gw.json("/api/indices", None, subject="FinLit's index prices"))
+        return index_return_lines(ask, await gw.json(f"/api/indices/{ask['code']}/history", {"years": 5}, subject="FinLit's index history"))
+    except Exception:
+        return (index_level_lines(ask, None) if ask["kind"] == "level" else
+                [f"- FinLit could not read its index history right now, so no return is given; nothing is guessed. Ask again in a few minutes."])
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -2548,6 +2682,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 "error": False}
     if markety:
         jobs.insert(0, ("get_world_markets", {"keys": markety["keys"]}, market_job()))
+    indexy = index_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def index_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_index_levels", "data": {"lines": await index_read(gw, indexy)}}),   # type: ignore[arg-type]
+                "error": False}
+    if indexy:
+        jobs.insert(0, ("get_index_levels", {"kind": indexy["kind"]}, index_job()))
     monthy = monthly_ask(question) if hasattr(gw, "json") and not named else None
 
     async def month_job() -> Dict[str, Any]:
