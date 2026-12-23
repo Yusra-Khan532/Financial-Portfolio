@@ -345,7 +345,10 @@ def test_every_deep_reports_marks_name_their_company_and_period_and_change_no_te
                 assert M._CELL_FIG.match(M._text_of(c["figure"])), c
                 continue
             assert {p[0].isoformat() for p in M.periods(c["sentence"])} == {c["end_date"]}, c
-            assert set(M.named(c["sentence"], keys, words)) == {c["symbol"]}, c
+            if c.get("via") == "heading":                  # a snapshot's own sentence: its heading names the company (test_learn_890_snapshot_marks)
+                assert not M.named(c["sentence"], keys, words), c
+            else:
+                assert set(M.named(c["sentence"], keys, words)) == {c["symbol"]}, c
             assert html.unescape(c["figure"]) in c["sentence"], c
         texts = [_text((s.get("lead") or "") + (s.get("body_html") or "")) for s in secs]
         filings = {(c["symbol"], c["end_date"]): {"link": LINK, "filed": "2026-10-18"} for c in cands}

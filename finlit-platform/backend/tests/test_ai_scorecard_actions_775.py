@@ -40,7 +40,7 @@ async def test_the_scorecard_reads_the_actions_kept_in_the_window(app):  # noqa:
 
     async def numbers():
         body = (await a.get("/api/admin/ai-scorecard")).json()
-        assert [x["key"] for x in body["rows"]][-1] == "actions"
+        assert [x["key"] for x in body["rows"]] == list(SC.TARGETS) and "actions" in SC.TARGETS   # task #867 adds "recheck" after it
         return next(x for x in body["rows"] if x["key"] == "actions")["numbers"]
     before = await numbers()                       # the shared test database may hold other tests' rows: the change is what is checked
     rows = [("watch_add", "done", 1), ("watch_add", "failed", 2), ("alert_set", "proposed", 3), ("screen_save", "done", 40)]   # the last is 40 days old
