@@ -1417,7 +1417,8 @@ async def versus_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
 
 async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
     """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
-    or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead."""
+    or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead; named
+    companies with no ranking word get it side by side, each on its own basis (M6-04), when the registry holds two filed figures."""
     from . import kpicards as KC
     from . import kpitable as KT
     table = KT.asks_table(question)
@@ -1426,6 +1427,14 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
     try:
         names, symbols = await C.load(gw)
         n = len(C.find(question, names, symbols, limit=3))
+        if table and KC.not_comparable(question) and KT.side_by_side_ok(question, n, KT.group_of(question) is not None):
+            try:                                       # M6-04 (23 Dec 2026): named companies, each on its own basis, side by side, never ranked
+                t = await KT.kpi_table_card(conn, question, names, symbols)
+            except Exception as e:                     # not read: the card saying why it is not ranked, as before
+                log.warning("ask cards: the side-by-side KPI table was not read (%s)", type(e).__name__)
+                t = None
+            if t is not None:
+                return passes_guard(t)
         why = KC.not_ranked_card(question, n)          # a KPI each company prints on its own base is never ranked (registry: comparable)
         if why is not None:
             return passes_guard(why)
