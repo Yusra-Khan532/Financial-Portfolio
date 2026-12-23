@@ -19,7 +19,7 @@ const LOCAL = (process.argv[2] || "http://localhost:4710").replace(/\/$/, "");
 const WORK = path.resolve(process.argv[3] || fs.mkdtempSync(path.join(os.tmpdir(), "finlit-clips-")));
 const PICK = process.argv.slice(4);
 const COOKIE_SET = !!process.env.FINLIT_COOKIE;
-const OUT = path.join(FE, "public/landing/golive");
+const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(FE, "public/landing/golive");   // OUT_DIR: a trial folder, to look at before the files are replaced
 const W = 1440, H = 810, LEN = 6.7;
 const { AREAS, CLIPS } = await import(path.join(FE, "src/landing/goliveData.js"));
 const slug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");   // recSlug in src/landing/golive.js
@@ -30,6 +30,11 @@ PATHS["Query builder"] = "/query-builder";
 // the pages that open on a view needing more than a visitor's answers, and a few steps that show the tool at work (run after the cursor reaches the title)
 const AT = { "Sector Pulse": "/sectors?show=industries", "Sector Rotation": "/sectors/rotation?show=industries", "FinLit AI": "/", "Stress Lab": "/research/stress-lab/ASIANPAINT",
   "Superinvestor portfolios": "/superinvestors?tab=all" };   // All named holders: the filings as written (Tracked investors needs a member's own session)
+// set before the preview picture is taken: a topic and its first press release opened in the reader, so the picture never opens on one company's court case
+// or penalty (pressed in the page, so the drawn cursor stays away)
+const business = async (p) => { await p.locator("main button").filter({ hasText: "Orders, deals & business" }).first().evaluate((b) => b.click()); await sleep(900);
+  await p.locator("main").getByText(/^Press release/).first().evaluate((r) => r.click()); await sleep(700); };
+const BEFORE = { "News & filings": business, "News sentiments": business };
 const typeIn = async (p, box, text) => { await click(p, box, 650); await box.pressSequentially(text, { delay: 70 }); await sleep(1600); return true; };
 const STEPS = {
   // the example query is filled in and run (the live site answers a visitor's query too)
@@ -41,6 +46,11 @@ const STEPS = {
   // the assistant opens and a question is typed (not sent: an answer needs a member's own session)
   "FinLit AI": async (p) => { await click(p, p.getByRole("button", { name: /Ask FinLit AI/ }).first(), 700); await sleep(900);
     const box = p.getByPlaceholder(/Ask anything/).first(); await click(p, box, 600); await box.pressSequentially("How has Reliance's profit changed in 5 years?", { delay: 45 }); await sleep(600); return true; },
+  // the biggest companies are picked and the table is read (a visitor's query, answered live)
+  "Stock screener": async (p) => { await click(p, p.getByRole("button", { name: /^Large/ }).first(), 700); await sleep(1100); await scrollTo(p, 420, 1800); await sleep(500); return true; },
+  "Results": async (p) => { await scrollTo(p, 330, 1600); await sleep(300); await moveTo(p, 620, 420, 800); await sleep(500); return true; },
+  // part of News & filings since task #752: the feed narrowed by the tone of the wording
+  "News sentiments": async (p) => { await click(p, p.locator("main button").filter({ hasText: /^\W*Neutral\W*\d/ }).first(), 700); await sleep(900); await scrollTo(p, 420, 1500); await sleep(400); return true; },
   "Compare companies": async (p) => { await scrollTo(p, 520, 1800); await sleep(500); await click(p, p.getByRole("tab", { name: "Financials" }).first(), 700); await sleep(1200); return true; },
 };
 
@@ -56,8 +66,11 @@ async function record(ctx, name, url) {
   await open(page, SITE + url, 2600);
   await page.keyboard.press("Escape").catch(() => {});   // a first-visit guide, if one opened
   for (const b of await page.getByRole("button", { name: /^(Skip tour|Skip|Not now|Close)$/ }).all()) if (await b.isVisible().catch(() => false)) await b.click().catch(() => {});
+  if (BEFORE[name]) await BEFORE[name](page);
   await page.mouse.move(-10, -10); await sleep(400);
-  const shot = path.join(WORK, slug(name) + ".png"); await page.screenshot({ path: shot });   // the preview picture: the page as it opens, no cursor
+  const cursor = (v) => page.evaluate((x) => { const c = document.getElementById("tour-cur"); if (c) c.style.visibility = x; }, v);
+  await cursor("hidden");   // closing a guide above may have left it in view
+  const shot = path.join(WORK, slug(name) + ".png"); await page.screenshot({ path: shot }); await cursor("");   // the preview picture: the page as it opens, no cursor
   const from = (Date.now() - t0) / 1000;
   await moveTo(page, 760, 300, 10);
   const h1 = page.locator("main h1").first();
@@ -71,8 +84,7 @@ async function record(ctx, name, url) {
   await sleep(900);
   const to = (Date.now() - t0) / 1000;
   if (POSTER_AT_END.includes(name)) {   // after the part the clip uses, so the hidden cursor never shows in it
-    const cur = (v) => page.evaluate((x) => { const c = document.getElementById("tour-cur"); if (c) c.style.visibility = x; }, v);
-    await cur("hidden"); await page.screenshot({ path: shot }); await cur("");
+    await cursor("hidden"); await page.screenshot({ path: shot }); await cursor("");
   }
   await sleep(600); const video = page.video(); await page.close();   // a little more than is used, so the end is never cut
   return { raw: await video.path(), from, to, shot };
@@ -97,7 +109,7 @@ for (const name of names) {
   const clip = CLIPS[name] ? path.join(FE, "public", CLIPS[name]) : null;
   if (clip && done.has(clip)) { poster(done.get(clip), path.join(OUT, "posters", slug(name) + ".jpg")); continue; }   // two names share query-builder.mp4
   const c = await record(ctx, name, AT[name] || PATHS[name]);
-  if (clip) { encode(c, clip); done.set(clip, c.shot); }
+  if (clip) { encode(c, path.join(OUT, "clips", path.basename(clip))); done.set(clip, c.shot); }
   poster(c.shot, path.join(OUT, "posters", slug(name) + ".jpg"));
   console.log(name, clip ? path.basename(clip) : "(picture only)", `${(c.to - c.from).toFixed(1)} s`);
 }
