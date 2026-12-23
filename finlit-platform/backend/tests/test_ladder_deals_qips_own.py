@@ -36,12 +36,14 @@ def test_block_deals_are_trades_between_holders_and_qips_are_the_companys_own_wo
     assert lines[3:] == ['- 2026-11-02: DEF Ltd (DEFL): "DEF Ltd closes QIP issue of Rs 1,500 crore" (https://nsearchives.example/def.pdf).']
 
 
-def test_each_empty_store_is_said_by_name_and_an_unread_one_is_left_out():
+def test_each_empty_store_is_said_by_name_and_an_unread_one_as_not_read_right_now():
     ask = ladder.deals_ask(DEA_17, DAY)
     assert ladder.deals_lines(ask, {"deals": []}, {"items": [OLD_QIP]}) == [
         "- FinLit's deals data holds no block deals this quarter (since 1 Oct 2026); nothing is guessed (finlitventures.com/markets/block-bulk-deals).",
         "- FinLit's News & filings holds no exchange filing about a QIP this quarter (since 1 Oct 2026); nothing is guessed (finlitventures.com/news)."]
-    assert ladder.deals_lines(ask, None, None) == []
+    assert ladder.deals_lines(ask, None, None) == [
+        "- FinLit could not read its deals data right now, so no deal is listed; nothing is guessed. Ask again in a few minutes.",
+        "- FinLit could not read its News & filings right now, so no QIP filing is listed; nothing is guessed. Ask again in a few minutes."]
 
 
 async def test_with_no_model_dea_17_is_answered_from_the_deals_and_the_filings_first():

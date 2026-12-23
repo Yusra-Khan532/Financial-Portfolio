@@ -1368,9 +1368,12 @@ def _deal_cr(v: Any) -> str:
 
 
 def deals_lines(ask: Dict[str, Any], deals: Optional[Dict[str, Any]], filings: Optional[Dict[str, Any]]) -> List[str]:
-    """The deals and the QIP filings for the period, each with its date and source; a store read and empty said so; a store not read left out.
+    """The deals and the QIP filings for the period, each with its date and source; a store read and empty said so; a store not read said as
+    not read right now.
     Pure: tested."""
     out: List[str] = []
+    if ask.get("deals") and deals is None:                 # a store not read is said as not read, never as empty
+        out.append("- FinLit could not read its deals data right now, so no deal is listed; nothing is guessed. Ask again in a few minutes.")
     if ask.get("deals") and deals is not None:
         kind = {"block": "Block deals", "bulk": "Bulk deals"}.get(ask["deals"], "Bulk and block deals")
         rows = (deals.get("deals") or [])[:DEALS_SHOWN]
@@ -1385,6 +1388,8 @@ def deals_lines(ask: Dict[str, Any], deals: Optional[Dict[str, Any]], filings: O
                            f"- {r.get('day')}: {r.get('name') or r.get('symbol')} ({r.get('symbol')}), {who}, {_deal_cr(r.get('valueCr'))}{pct}.")
         else:
             out.append(f"- FinLit's deals data holds no {kind.lower()} {ask['period']}; nothing is guessed (finlitventures.com/markets/block-bulk-deals).")
+    if ask.get("qip") and filings is None:
+        out.append("- FinLit could not read its News & filings right now, so no QIP filing is listed; nothing is guessed. Ask again in a few minutes.")
     if ask.get("qip") and filings is not None:
         since = ask["since"].isoformat()
         rows = [r for r in filings.get("items") or [] if str(r.get("date") or "")[:10] >= since
