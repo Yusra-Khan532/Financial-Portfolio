@@ -79,7 +79,7 @@ NEXT_RELEASE = {
     "B43": date(2027, 4, 30),    # RBI Monetary Policy Report, April 2027 (the SDL spread for Oct 2026-Mar 2027)
     "B48": date(2027, 2, 5),     # the RBI's next household and forecasters' survey rounds, with the MPC decision of 5 Feb 2027
     "B50": date(2026, 12, 31),   # IMF COFER for Jul-Sep 2026, end-December
-    "B53": date(2026, 12, 23),   # BEA third GDP estimate for Jul-Sep 2026; then US jobs 8 Jan 2027, CPI 13 Jan 2027
+    "B53": date(2027, 1, 8),     # US jobs for December 8 Jan 2027; then CPI 13 Jan 2027, BEA GDP for Oct-Dec 28 Jan 2027 (third estimate for Jul-Sep came 23 Dec 2026)
     "B54": date(2027, 1, 7),     # Eurostat unemployment for November; then inflation 19 Jan 2027, GDP 5 Mar 2027
     "B55": date(2027, 1, 15),    # the TSE's disclosure list as of end-December (monthly); the BOJ meets 21-22 Jan 2027
     "B56": date(2027, 1, 12),    # NBS China prices for December, January 2027 (November's came on 10 Dec 2026; refresh with the release)
