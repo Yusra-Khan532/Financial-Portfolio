@@ -292,9 +292,9 @@ deep report for one of them also gives the doc its Full report.
 | 274 | auto | `A-B-consumer-durables--consumer-durables--leisure-products` | Leisure Products | sub | 6 | 489 | deep |
 | 275 | auto | `A-B-capital-goods--agricultural-commercial-construction-vehicles--dealers-commercial-vehicles-tractors-construction-vehicles` | Dealers– Commercial Vehicles, Tractors, Construction Vehicles | sub | 3 | 441 | deep |
 | 276 | auto | `A-B-chemicals--chemicals-petrochemicals--printing-inks` | Printing Inks | sub | 1 | 429 | deep |
-| 277 | auto | `A-B-services--commercial-services-supplies--data-processing-services` | Data Processing Services | sub | 2 | 260 |  |
+| 277 | auto | `A-B-services--commercial-services-supplies--data-processing-services` | Data Processing Services | sub | 2 | 260 | deep |
 | 278 | auto | `A-B-forest-materials--paper-forest-jute-products--forest-products` | Forest Products | sub | 3 | 238 | deep |
-| 279 | auto | `A-B-oil-gas-consumable-fuels--consumable-fuels--trading-coal` | Trading - Coal | sub | 3 | 77 |  |
+| 279 | auto | `A-B-oil-gas-consumable-fuels--consumable-fuels--trading-coal` | Trading - Coal | sub | 3 | 77 | deep |
 | 280 | auto | `A-B-utilities--other-utilities--other-utilities` | Other Utilities | sub | 2 | 60 |  |
 | 281 | auto | `A-B-consumer-durables--consumer-durables--cycles` | Cycles | sub | 1 | 56 |  |
 | 282 | auto | `A-B-consumer-services--other-consumer-services--food-storage-facilities` | Food Storage Facilities | sub | 1 | 9 |  |
