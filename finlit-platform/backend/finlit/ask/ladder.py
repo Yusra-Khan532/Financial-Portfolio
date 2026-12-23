@@ -29,6 +29,7 @@ import logging
 import os
 import re
 import time
+import datetime as _dt
 from datetime import datetime
 from typing import Any, Awaitable, Callable, Dict, List, Optional, Sequence, Tuple
 
@@ -387,7 +388,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings", "get_world_driver", "get_world_brief", "get_world_markets") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -2115,6 +2116,125 @@ async def world_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     return world_lines(ask, data if isinstance(data, dict) else None)
 
 
+# OWN-AI B16 (the coordinator's queue, 23 Dec 2026): world market levels with no model. "What is India's 10-year government bond yield today?"
+# (BND-01), "Is the US yield curve inverted now? What is the 2-year vs 10-year spread?" (BND-03), "What is the Brent crude price today, and why
+# did it move?" (CMD-01), "What drives the gold-silver ratio, and where is it now?" (CMD-11) and "What is the price of Bitcoin now?" (ALT-07)
+# were "not held", though the Global Desk's market screen (/api/world/markets, public) keeps each tile's level, its 1-day, 1-week and 1-month
+# moves, source, delay and as-of. The rupee and India's economy figures stay with the India economy card (ask/cards.py economy_ask), which runs
+# first; gold in rupees per 10 grams is not a tile (FinLit's is US$ an ounce, before Indian duty), so it is not worked out.
+MARKET_TILES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (     # (pattern, tile keys), the first match wins
+    (r"\byield curve\b|\b2[- ]?year\b[^?]{0,20}\b10[- ]?year\b[^?]{0,10}\bspread\b|\b10[- ]?year\b[^?]{0,20}\b2[- ]?year\b[^?]{0,10}\bspread\b",
+     ("us2y", "us10y")),
+    (r"\bgold[- /]silver ratio\b", ("gold", "silver")),
+    (r"\bindia(?:'s|n)? (?:10|ten)[- ]?year\b|\b(?:10|ten)[- ]?year (?:indian |india )?(?:government bond|g-?sec|gilt)s? yield\b|\bg-?sec yield\b",
+     ("in10y",)),
+    (r"\b(?:us|u\.s\.|american|treasury) (?:10|ten)[- ]?year\b|\b(?:10|ten)[- ]?year (?:us |u\.s\. )?treasury\b", ("us10y",)),
+    (r"\b(?:us|u\.s\.|treasury) (?:2|two)[- ]?year\b", ("us2y",)),
+    (r"\bbrent\b", ("brent",)), (r"\bwti\b", ("wti",)), (r"\bbitcoin\b|\bbtc\b", ("btc",)), (r"\bether(?:eum)?\b", ("eth",)),
+    (r"\bsilver\b", ("silver",)), (r"\bgold\b", ("gold",)), (r"\bcopper\b", ("copper",)), (r"\b(?:us )?dollar index\b|\bdxy\b", ("dxy_ice",)),
+    (r"(?<!india )(?<!indian )\b(?:us |cboe )?vix\b", ("usvix",)), (r"\bgift nifty\b", ("giftnifty",)), (r"\bhenry hub\b|\bnatural gas price\b", ("natgas",)),
+)
+_MARKET_NOW = re.compile(r"\bnow\b|\btoday\b|\bcurrent(?:ly)?\b|\blatest\b|\bwhere is\b|\bwhere does\b|\bat the moment\b|\bright now\b|\binverted\b|"
+                         r"\bspread\b|\bwhat is the (?:price|level|yield|rate) of\b|\bhow much is\b", re.I)
+_MARKET_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\bwill\b|\bwould\b|\bif\b|\bforecast\b|\bpredict\w*\b|\btarget\b|\bexpect\w*\b|\bnext\b|"
+                         r"\brupees?\b|₹|\binr\b|\bper 10 ?g|\b10 grams?\b|\bmcx\b|\bsgb\b|\bfund\b|\betf\b|\bstocks?\b|\bshares?\b|\bvs\.? (?:equit|stock|nifty)",
+                         re.I)
+_MARKET_WHY = re.compile(r"\bwhy\b|\bwhat (?:drives|drove|moved|moves)\b|\bwhat is driving\b|\breason\b", re.I)
+
+
+def market_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"keys": tile keys, "kind": "level" | "spread" | "ratio", "why": the cause is asked too} for where one world market stands now; None
+    for advice, a forecast, a rupee price, a fund or a stock, two markets the screen does not pair, or no "now". Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not q or _MARKET_NOT.search(q) or not _MARKET_NOW.search(q):
+        return None
+    hits = [keys for rx, keys in MARKET_TILES if re.search(rx, q, re.I)]
+    if not hits:
+        return None
+    keys = hits[0]
+    if len(keys) == 1 and any(h != keys and not set(h) & set(keys) for h in hits[1:]):
+        return None                                      # "gold and Bitcoin": two levels at once is left to the written answer
+    kind = "spread" if keys == ("us2y", "us10y") else ("ratio" if keys == ("gold", "silver") else "level")
+    return {"keys": list(keys), "kind": kind, "why": bool(_MARKET_WHY.search(q))}
+
+
+def _ist_of(t: Dict[str, Any]) -> str:
+    """A tile's as-of as a member reads it: a day, or a day and time in IST."""
+    at = str(t.get("asOf") or "")
+    if t.get("asOfKind") == "time" and at:
+        try:
+            when = datetime.fromisoformat(at).astimezone(_dt.timezone(_dt.timedelta(hours=5, minutes=30)))
+            return f"{when.day} {when:%b %Y}, {when:%H:%M} IST"
+        except ValueError:
+            return at
+    try:
+        d = _dt.date.fromisoformat(at[:10])
+        return f"{d.day} {d:%b %Y}"
+    except ValueError:
+        return at
+
+
+def _level(v: float, unit: str) -> str:
+    if unit == "%":
+        return f"{v:.2f}%"
+    if unit.startswith("US$"):
+        rest = unit[3:].lstrip("/")
+        return f"US${v:,.2f}" + (f" a {'barrel' if rest == 'bbl' else ('troy ounce' if rest == 'oz' else ('pound' if rest == 'lb' else rest))}" if rest else "")
+    return f"{v:,.2f}" + (f" {unit}" if unit else "")
+
+
+def _move(v: Any, unit: str) -> Optional[str]:
+    if not isinstance(v, (int, float)):
+        return None
+    return f"{v:+.2f} percentage points" if unit == "%" else f"{v:+.2f}%"
+
+
+def _tile_line(t: Dict[str, Any]) -> str:
+    unit = str(t.get("unit") or "")
+    if not isinstance(t.get("value"), (int, float)):
+        return (f"- FinLit's market screen holds no current {t.get('label') or t.get('key')} figure"
+                + (f": {str(t['why']).rstrip('.')}" if t.get("why") else "") + "; nothing is guessed (finlitventures.com/world/markets).")
+    src = ", ".join(x for x in (str(t.get("source") or ""), f"as of {_ist_of(t)}" if t.get("asOf") else "", str(t.get("delay") or "").lower(),
+                                "market closed" if t.get("state") == "closed" else "") if x)
+    mv = [f"{name} {m}" for name, m in (("1 day", _move(t.get("d1"), unit)), ("1 week", _move(t.get("w1"), unit)), ("1 month", _move(t.get("m1"), unit))) if m]
+    return f"- {t.get('label')}: {_level(float(t['value']), unit)} ({src})" + (f"; moves: {', '.join(mv)}" if mv else "") + "."
+
+
+def market_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """The tiles market_ask names, each with its source, delay, as-of and moves; for the yield curve, the 10-year minus the 2-year (a negative
+    gap is what "inverted" means); for the gold-silver ratio, gold's price over silver's, both from the same screen. What moved a price is not
+    on a tile, so it is said as not held. Pure: tested."""
+    if not isinstance(data, dict) or not isinstance(data.get("tiles"), list):
+        return ["- FinLit could not read its world market screen right now, so no figure is given; nothing is guessed. Ask again in a few minutes."]
+    by = {t.get("key"): t for t in data["tiles"] if isinstance(t, dict)}
+    tiles = [by.get(k) or {"key": k, "label": k, "value": None} for k in ask["keys"]]
+    out = [f"- Where it stands, from FinLit's world market screen (finlitventures.com/world/markets); it describes the latest figures, not where "
+           "they go next:"]
+    out += [_tile_line(t) for t in tiles]
+    vals = [t.get("value") for t in tiles]
+    if ask["kind"] != "level" and all(isinstance(v, (int, float)) for v in vals):
+        if ask["kind"] == "spread":
+            gap = round(float(vals[1]) - float(vals[0]), 2)
+            out.append(f"- The US 10-year yield minus the 2-year: {gap:+.2f} percentage points. A negative gap is what an inverted curve means; on "
+                       f"these figures the curve is {'inverted' if gap < 0 else ('flat' if gap == 0 else 'not inverted')}.")
+        else:
+            out.append(f"- The gold-silver ratio: {float(vals[0]) / float(vals[1]):,.1f}, the ounces of silver one ounce of gold's price buys "
+                       "(gold's price over silver's, both from the tiles above).")
+    if ask.get("why"):
+        out.append("- What drives or moved it: FinLit's market screen gives the figures and their moves, not their causes; nothing is guessed. The Global Desk's "
+                   "stories are at finlitventures.com/world.")
+    return out
+
+
+async def market_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The public world market screen, then market_lines; a failed read is said, never guessed."""
+    try:
+        data = await gw.json("/api/world/markets", None, subject="FinLit's world market screen")
+    except Exception:
+        data = None
+    return market_lines(ask, data if isinstance(data, dict) else None)
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -2186,6 +2306,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
     if worldy:
         name_ = "get_world_driver" if worldy["kind"] == "driver" else "get_world_brief"
         jobs.insert(0, (name_, {"code": worldy["code"]} if worldy["kind"] == "driver" else {"edition": worldy["edition"]}, world_job()))
+    markety = market_ask(question) if hasattr(gw, "json") and not named and not worldy else None
+
+    async def market_job() -> Dict[str, Any]:
+        return {"text": json.dumps({"tool": "get_world_markets", "data": {"lines": await market_read(gw, markety)}}),   # type: ignore[arg-type]
+                "error": False}
+    if markety:
+        jobs.insert(0, ("get_world_markets", {"keys": markety["keys"]}, market_job()))
     docy = doc_ask(question, named) if hasattr(gw, "json") else None
 
     async def doc_job() -> Dict[str, Any]:
