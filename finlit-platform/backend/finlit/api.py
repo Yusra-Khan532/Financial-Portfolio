@@ -85,6 +85,9 @@ from .store import Store, code_version, refused_key
 from .background import etag_matches, spawn
 from . import ready as ready_mod
 
+# The module's logger for the route handlers inside create_app (23 Dec 2026): the price route's two candle fallbacks called log.exception, but
+# `log` was only defined inside install_error_handlers, so the fallback itself raised NameError (a 500).
+log = logging.getLogger("finlit.api")
 SYMBOL = re.compile(r"^[A-Z0-9&_.\-]{1,24}$")
 FIN_BATCH_MAX = 150     # task #660 (A1c): companies per /api/batch/stocks/financials call (a portfolio and its watchlists)
 CACHE_STOCK = "public, max-age=60, stale-while-revalidate=600"
@@ -421,7 +424,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 await keep_lists_warm()
                 if store is None and os.environ.get("WARM_PATHS", "1") == "1":
                     try:
-                        await ready_mod.warm_paths(app, ready_mod.warm_host(settings.allowed_hosts), ready_mod.warm_list(results_api.today_ist()))
+                        today = results_api.today_ist()
+                        host = ready_mod.warm_host(settings.allowed_hosts)
+                        await ready_mod.warm_paths(app, host)
+                        # the calendar's quarters are built first and waited for: asked at once, the address gives up after 12 s (503) and this process
+                        # said it was ready with the quarter still being built, so the first visitors got that 503 too (22 on 23 Dec 2026)
+                        if await results_api.warm_calendar(app.state.store, ready_mod.calendar_ranges(today)):
+                            await ready_mod.warm_paths(app, host, ready_mod.calendar_paths(today))
                     except Exception:
                         logging.getLogger("finlit.api").exception("page warm-up failed")
             else:
@@ -690,6 +699,7 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(__import__("finlit.dealsapi", fromlist=["router"]).router)   # /api/deals*: bulk, block and short-selling deals (IPO page, Deals view)
     app.include_router(__import__("finlit.brief.api", fromlist=["router"]).router)   # /api/me/brief: the member's own morning briefs (task #831, D10)
     app.include_router(__import__("finlit.altdata.api", fromlist=["router"]).router)   # /api/alt-data*: official alternate data by month (task #826, A9)
+    app.include_router(__import__("finlit.tradepolicy.api", fromlist=["router"]).router)   # /api/trade-policy*: official trade-policy notices (task #884, A8)
     app.include_router(__import__("finlit.insider.api", fromlist=["router"]).router)   # /api/insider*: insider (Form C) and SAST trades as filed (task #820, A10)
     app.include_router(__import__("finlit.filings_desk", fromlist=["router"]).router)   # /api/filings/desk and /items: the News & filings page's one list of facets (task #752)
     app.include_router(intraday.router)   # /api/stocks/{symbol}/intraday: also before the /api/stocks/{symbol}/{section} route
@@ -784,12 +794,13 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
     app.include_router(_mo.router)   # /api/stocks/{symbol}/macro-outlook: before the generic section route too
 
     @app.get("/api/ping")
-    async def ping(ready: int = 0):
+    async def ping(request: Request, ready: int = 0):
         """Always-cheap liveness check: touches no database, so platform health checks and keep-alive pings cannot keep a metered (serverless) database awake.
         `?ready=1` (Caddy's health check and deploy.sh, 11 Dec 2026): 503 until this process has finished its start-up warm-up (ready.py), so visitors
         reach it only once it is warm, and 503 again once deploy.sh marks it as leaving (ready.draining, 13 Dec 2026). Plain /api/ping answers 200 as soon as
         the process listens (the container's healthcheck: alive)."""
         if ready:
+            request.scope[errortrack.SCOPE_PLANNED] = True   # "not yet" and "leaving" are this check's answers, not errors ("errors today", task #672)
             if ready_mod.draining():   # deploy.sh is about to stop this container: Caddy sends new requests to the other one first (#712)
                 return JSONResponse({"ok": True, "ready": False, "draining": True}, status_code=503,
                                     headers={"Cache-Control": "no-store", "Retry-After": "2"})
