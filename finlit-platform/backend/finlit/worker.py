@@ -2668,7 +2668,15 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
         if args.cmd == "score-sentiment":
             from . import sentiment as sentiment_mod
             from .mf import record_run
-            res = await sentiment_mod.score_pending(store, limit=args.limit, max_minutes=args.max_minutes)
+            from .world.offload.sentiment_tasks import server_job_plan
+            # task #899: the offload (GitHub's free machines) scores first; this job is the fallback and skips only while those results are
+            # inside its 30-hour promise and at most one offload run's items wait; with more waiting it scores too, oldest first
+            plan = await server_job_plan(store)
+            if plan["action"] == "skip":
+                await record_run(store, args.cmd, plan["result"])
+                print(json.dumps(plan["result"], default=str)[:3000])
+                return 0
+            res = await sentiment_mod.score_pending(store, limit=args.limit, max_minutes=args.max_minutes, oldest_first=plan["oldestFirst"])
             await record_run(store, args.cmd, res)
             print(json.dumps(res, default=str)[:3000])
             if res.get("status") == "partial":     # the scores are stored; most of a kind read neutral: shown as degraded with the reason, never a failure

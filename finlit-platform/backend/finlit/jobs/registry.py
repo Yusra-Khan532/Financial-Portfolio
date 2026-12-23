@@ -948,9 +948,13 @@ def build_jobs(env: Optional[Mapping[str, str]] = None) -> List[Job]:
                  "company read gets its epsReported block afresh; newest first, 20 documents at a time; database only; resumable"),
         Job("news-sentiment", ("score-sentiment", "--max-minutes", "30", "--limit", "40000"), cls="bulk", priority=44, max_runtime_min=40, weight_mb=350,
             stall_min=20, windows=(W("NIGHT", 20), W("MORNING", 14)), interval_min=180, sla=Sla("hours", 30), resumable=True, catchup=True, max_attempts=5,
+            probe="news-sentiment",
             what="News sentiment (task #365): scores every news item and exchange filing not scored yet with the financial-news language model "
                  "(finlit/sentiment.py: an int8 ONNX DistilRoBERTa, one thread, about 300 MB), newest first, up to 40,000 a run; the score is "
-                 "P(positive) - P(negative) from -1 to +1. Database only; continues where it stopped"),
+                 "P(positive) - P(negative) from -1 to +1. Database only; continues where it stopped. Task #899: the fallback of the offload "
+                 "news-sentiment (GitHub's free machines, the same model): while those results are inside this job's 30-hour promise and at "
+                 "most one offload run (12,000 items) waits, it scores nothing and finishes at once, and its every-3-hours runs are held by its "
+                 "probe; with more waiting it scores too, oldest first (the offload reads newest first)"),
         Job("market-mood", ("refresh-market-mood",), priority=30, max_runtime_min=10, weight_mb=350, stall_min=10,
             interval_min=30, active_hours=(6, 23), sla=Sla("active", 2.0), catchup=False,
             what="Trading Lab Market mood: world headlines from Google News for eight topics that move Indian markets (the Fed, crude, the rupee, "

@@ -156,7 +156,7 @@ def test_the_runner_imports_only_the_standard_library_and_prints_nothing(tmp_pat
     code = "import sys; from finlit.world.offload import client; print(sorted(client.COMPUTE)); print('llama_cpp' in sys.modules)"
     got = subprocess.run([sys.executable, "-I", "-c", "import sys; sys.path.insert(0, '.'); " + code], cwd=tmp_path, capture_output=True, text=True)
     assert got.returncode == 0, got.stderr
-    assert got.stdout.split("\n")[:2] == ["['analog-stats', 'deep-writer', 'factor-betas', 'own-writer', 'world-betas']", "False"]
+    assert got.stdout.split("\n")[:2] == ["['analog-stats', 'deep-writer', 'factor-betas', 'news-sentiment', 'own-writer', 'world-betas']", "False"]
     assert lint.check_quiet(off / "writer.py") == []
     noisy = tmp_path / "noisy.py"
     noisy.write_text("import sys\nsys.stderr.write('x')\n")
