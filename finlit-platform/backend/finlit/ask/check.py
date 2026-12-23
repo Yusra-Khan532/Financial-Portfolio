@@ -333,11 +333,11 @@ async def run(app, run_id: int, style: str, cookie: Tuple[str, str], csrf: str, 
                         "VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9, $10, $11) ON CONFLICT (run_id, qid) DO UPDATE SET kind = EXCLUDED.kind, "
                         "answer = EXCLUDED.answer, score = EXCLUDED.score, checks = EXCLUDED.checks, seconds = EXCLUDED.seconds, "
                         "tokens_in = EXCLUDED.tokens_in, tokens_out = EXCLUDED.tokens_out, error = EXCLUDED.error, at = now() "
-                        f"WHERE ask_check_answers.checks->>'verdict' = '{UNMEASURED}' RETURNING (xmax = 0)",
+                        "WHERE ask_check_answers.checks->>'verdict' = $12 RETURNING (xmax = 0)",
                         run_id, qid, question, kind_expected if qset in ("bank", "iris", "members") else (info.get("kind") or kind_expected), got["text"], score,
                         json.dumps({"fixed": fixed, "grade": g, "expectedKind": kind_expected, "stop": info.get("stop"), "engine": info.get("engine"),
                                     "model": info.get("model"), **({"cardKind": info.get("card")} if info.get("engine") == "card" else {}), **extra}),
-                        seconds, usage.get("input"), usage.get("output"), got["error"])
+                        seconds, usage.get("input"), usage.get("output"), got["error"], UNMEASURED)
                     if score is not None:
                         qbank_pair(qset, qid, question, got["text"], score, info)
                     if new:                     # a first answer counts as asked; a re-ask of a not-measured one was already counted
