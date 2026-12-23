@@ -148,6 +148,15 @@ def _host(settings) -> str:
 
 OWN_ENGINE = "finlit-own"      # a run asked on FinLit's own path (no model): kept apart from a model's run
 RESUME_HOURS = 24              # a job run cut short within this long continues where it stopped
+# 22 Dec 2026 (for #899): a prompt NOT MEASURED (check.unmeasured: the call timed out or the server was busy; run 6 of 22 Dec ran while the host
+# swapped) is asked again at the end of the run, only those, after the memory settles: a pause, then until the container has REASK_FREE_MB free
+# (at most REASK_WAIT_MAX_S), at most REASK_PASSES times. One still not measured stays "unmeasured" (counted apart, never a fail) and a run cut
+# short asks it again with the prompts it had not asked.
+REASK_PASSES = 2
+REASK_PAUSE_S = 120.0
+REASK_FREE_MB = 300
+REASK_WAIT_MAX_S = 600.0
+REASK_POLL_S = 15.0
 
 
 async def resumable(pool, note: str) -> Optional[Dict[str, Any]]:
@@ -161,8 +170,41 @@ async def resumable(pool, note: str) -> Optional[Dict[str, Any]]:
             "< now() - make_interval(mins => $4) ORDER BY r.id DESC LIMIT 1", STARTED_BY, note, RESUME_HOURS, LIVE_MIN)
         if not r:
             return None
-        kept = [x["qid"] for x in await conn.fetch("SELECT qid FROM ask_check_answers WHERE run_id = $1", r["id"])]
+        kept = [x["qid"] for x in await conn.fetch("SELECT qid FROM ask_check_answers WHERE run_id = $1 "      # one not measured is asked again
+                                                   "AND coalesce(checks->>'verdict', '') <> 'unmeasured'", r["id"])]
     return {"id": r["id"], "engine": r["engine"], "kept": kept}
+
+
+async def unmeasured_qids(pool, run_id: int) -> List[str]:
+    """The prompts of a run kept as not measured (check.unmeasured), in the order they were asked."""
+    async with pool.acquire() as conn:
+        return [r["qid"] for r in await conn.fetch("SELECT qid FROM ask_check_answers WHERE run_id = $1 AND checks->>'verdict' = 'unmeasured' "
+                                                    "ORDER BY at", run_id)]
+
+
+async def stopped(pool, run_id: int) -> bool:
+    async with pool.acquire() as conn:
+        return await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id) == "stopped"
+
+
+def free_mb() -> int:
+    from ..jobs.resources import free_memory_mb
+    return int(free_memory_mb()[0])
+
+
+async def settle() -> None:
+    """Before asking again: REASK_PAUSE_S, then until the container has REASK_FREE_MB free, at most REASK_WAIT_MAX_S more (then it asks anyway;
+    an answer that times out again stays not measured, never a fail)."""
+    await asyncio.sleep(REASK_PAUSE_S)
+    waited = 0.0
+    while waited < REASK_WAIT_MAX_S:
+        try:
+            if free_mb() >= REASK_FREE_MB:
+                return
+        except Exception:   # nosec B110 - the reading failed: ask anyway after the pause (bounded, the answer can only be unmeasured again)
+            return
+        await asyncio.sleep(REASK_POLL_S)
+        waited += REASK_POLL_S
 
 
 @_ai_feature("h2h")   # task #794 (F2): its outside AI calls follow this feature's mode
@@ -228,22 +270,34 @@ async def run(settings, store, force: bool = False, now: Optional[datetime] = No
     log.info("%s: run %s, %s prompts%s, %s %s (%s)", JOB, run_id, len(only) if only is not None else len(rows), " left" if only is not None else "",
              eng, style, why if not force else "asked for")
     beat = asyncio.create_task(_progress(pool, run_id, len(rows)))
+    reasked: List[str] = []
     try:
         if only != []:
             await check.run(app, run_id, style, ("ai-h2h-check", ""), ctx.csrf, settings.public_site_url, _host(settings), only,
                             "claude" if own else eng, "iris", cards=own)     # 22 Dec 2026: own path = what a member gets, card first
+        for _ in range(REASK_PASSES):                     # #899: the prompts not measured, asked again once the memory settles
+            left = await unmeasured_qids(pool, run_id)
+            if not left or await stopped(pool, run_id):
+                break
+            await settle()
+            reasked += [q for q in left if q not in reasked]
+            log.info("%s: run %s, asking again %s prompt(s) not measured (%s)", JOB, run_id, len(left), ", ".join(left[:10]))
+            await check.run(app, run_id, style, ("ai-h2h-check", ""), ctx.csrf, settings.public_site_url, _host(settings), left,
+                            "claude" if own else eng, "iris", cards=own)
     finally:
         beat.cancel()
         if saved_modes is not None:
             ai_modes._state.update(saved_modes)
     async with pool.acquire() as conn:
-        if only is not None:      # a resumed run: its score over every answer kept, not only this pass's
+        if only is not None or reasked:      # a resumed run, or one with prompts asked again: its score over every answer kept, not one pass's
             await conn.execute("UPDATE ask_check_runs SET status = CASE WHEN status = 'stopped' THEN 'stopped' ELSE 'done' END, finished_at = now(), "
                                "score = (SELECT round(avg(score)::numeric, 1) FROM ask_check_answers WHERE run_id = $1) WHERE id = $1", run_id)
         st = await conn.fetchval("SELECT status FROM ask_check_runs WHERE id = $1", run_id)
     body = await public(pool)
+    still = await unmeasured_qids(pool, run_id)
     return {"status": "ok" if st == "done" else "failed", "ran": True, "run": run_id, "engine": eng, "reason": why if not force else "asked for",
             "runStatus": st, **({"resumed": len(only)} if only is not None else {}),
+            **({"askedAgain": len(reasked)} if reasked else {}), **({"unmeasured": len(still)} if still else {}),
             "now": (body.get("totals") or {}).get("now"), "baselineSame": (body.get("totals") or {}).get("baselineSame")}
 
 
@@ -274,6 +328,7 @@ async def public(pool) -> Dict[str, Any]:
                       for p in b["prompts"]]
     out["totals"] = {"now": b["now"], "baselineSame": b["baselineSame"], "better": b["better"], "worse": b["worse"], "groups": b["groups"],
                      "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"], "m6": b["m6"], "gaps": b["gaps"], "cards": b["cards"],
+                     "unmeasured": {k: b["unmeasured"][k] for k in ("now", "bank", "m6")},
                      "handRead": {k: b["handRead"][k] for k in ("size", "sample", "read", "agree", "rate", "local", "disagree")}}
     return out
 

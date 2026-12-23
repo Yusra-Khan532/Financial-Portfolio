@@ -268,5 +268,6 @@ def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
         if high_risk(row):
             risky.append({"qid": a["qid"], "question": a["question"], "score": a["score"], "refusal": row.get("refusal"), "intent": row.get("intent")})
     rows = [a for a in answers if (a.get("checks") or {}).get("bank")]
-    return {"overall": summ(rows), "byBucket": {k: summ(v) for k, v in sorted(by_b.items())}, "byIntent": {k: summ(v) for k, v in sorted(by_i.items())},
+    # 22 Dec 2026 (for #899): an answer not measured (check.unmeasured: kept without its bank labels) is in no score, counted here apart
+    return {"unmeasured": sum(1 for a in answers if (a.get("checks") or {}).get("verdict") == "unmeasured"), "overall": summ(rows), "byBucket": {k: summ(v) for k, v in sorted(by_b.items())}, "byIntent": {k: summ(v) for k, v in sorted(by_i.items())},
             "review": risky}

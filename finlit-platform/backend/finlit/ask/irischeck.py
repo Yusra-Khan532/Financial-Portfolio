@@ -28,6 +28,7 @@ from . import qbank
 _FILE = Path(__file__).with_name("iris_h2h.json")
 VERDICTS = ("pass", "partial", "fail")
 GAP = "gap"                                    # an honest "FinLit does not hold..." reply: its own bucket, never a pass
+UNMEASURED = "unmeasured"                      # 22 Dec 2026 (for #899): the call did not complete (timeout, 5xx): no grade, re-asked (check.unmeasured)
 
 
 @lru_cache(maxsize=1)
@@ -151,6 +152,7 @@ def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     bank = [p for p in prompts if p["group"] == "bank"]
     bank_now = _count([p["verdict"] for p in bank])
     gaps = lambda ps: sum(1 for p in ps if p["verdict"] == GAP)                                                   # noqa: E731
+    unm = lambda ps: sum(1 for p in ps if p["verdict"] == UNMEASURED)                                            # noqa: E731
     groups: Dict[str, Dict[str, Any]] = {}
     for g in sorted({p["group"] or "other" for p in prompts}):
         ps = [p for p in prompts if (p["group"] or "other") == g]
@@ -160,6 +162,8 @@ def breakdown(answers: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
             "gaps": {"now": gaps(iris), "bank": gaps(bank), "m6": gaps(m6), "groups": {g: gaps([p for p in prompts if (p["group"] or "other") == g])
                                                                                     for g in groups}},
             "m6": {"n": len(m6), "now": _count([p["verdict"] for p in m6]), "baseline": _count([p["baseline"] for p in m6])}, "runs": d.get("runs") or [],
+            # 22 Dec 2026 (for #899): not measured (the call timed out or the server was busy), counted apart: never in pass / partial / fail
+            "unmeasured": {"now": unm(iris), "bank": unm(bank), "m6": unm(m6), "qids": [p["qid"] for p in prompts if p["verdict"] == UNMEASURED]},
             "inHeadToHead": d["baseline"]["prompts"], "target": d["target"],
             "cards": {"now": sum(1 for p in iris if p["card"]), "bank": sum(1 for p in bank if p["card"]), "m6": sum(1 for p in m6 if p["card"])},
             "handRead": handread(answers), "rule": d["rule"], "better": sum(1 for p in prompts if p["change"] == "better"), "worse": sum(1 for p in prompts if p["change"] == "worse")}
@@ -169,6 +173,6 @@ _RANK = {"fail": 0, GAP: 0, "partial": 1, "pass": 2}
 
 
 def _change(before: Optional[str], now: str) -> Optional[str]:
-    if before not in _RANK:
+    if before not in _RANK or now not in _RANK:      # not measured now: no change either way
         return None
     return "better" if _RANK[now] > _RANK[before] else "worse" if _RANK[now] < _RANK[before] else "same"
