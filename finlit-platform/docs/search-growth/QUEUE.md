@@ -48,7 +48,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | #2332 | Filing titles show ₹ and & in place of web codes (#849) | No code in the newest 3,000 filings |
 | #2334 | Dashboard tiles say when results or prices could not be loaded | Tests only: it needs a signed-in member |
 | #2337 | Search says "Sign in to see" where it wrongly said "Not rated" (#879) | Passed signed out; the signed-in look is the owner's |
-| #2340 | A kept page past its five minutes is shown at once and renewed behind it (#720) | Passed; standing in while the server fails is not proven yet |
+| #2340 | A kept page past its five minutes is shown at once and renewed behind it (#720) | Passed; standing in for a server that gives no answer is proven: 24 Dec, 00:01 to 00:06 IST, /about 32 of 32 |
 | #2345 | Home no longer shows for a moment before the opening logo (#666) | Passed in one filmed first visit on a phone size |
 | #2352 | Four faults from the first "Errors today" list (#672) | One-filing company and results calendar passed; the next lists are the proof of the rest |
 
@@ -56,10 +56,11 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 
 | PR | What | When |
 |---|---|---|
-| #2379 | The search panel's lists and tabs for screen readers (#918) | merged 23 Dec, 19:40 IST; live with the next release |
-| #2383 | The browser extension's description, short enough for the Chrome Web Store (#677) | merged 23 Dec, 19:40 IST; live with the next release |
-| #2373 | More room for visitors who share one address, a switch that is off; a count of refusals (#720) | merged 23 Dec, 19:40 IST; live with the next release |
-| #2366 | The public figures a company page asks for, kept for a minute (#720) | merged 23 Dec, 19:40 IST; live with the next release; then the owner's Cloudflare rule in `EDGE-CACHE.md` |
+| #2379 | The search panel's lists and tabs for screen readers (#918) | Live 24 Dec, 00:06 IST, and checked |
+| #2383 | The browser extension's description, short enough for the Chrome Web Store (#677) | Live 24 Dec, 00:06 IST, and checked |
+| #2373 | More room for visitors who share one address, a switch that is off; a count of refusals (#720) | Live 24 Dec, 00:06 IST, and checked |
+| #2366 | The public figures a company page asks for, kept for a minute (#720) | Live 24 Dec, 00:06 IST, and checked from outside. Open: the owner's Cloudflare rule in `EDGE-CACHE.md`, outside market hours |
+| #2476 | A deploy waits up to 15 minutes for its memory before it restarts the website in place (#720). Cause of the gaps of 24 Dec (5 and 2 minutes): 340 and 389 MB free, 400 needed | On main 24 Dec, 03:32 IST; works from the deploy after the one that brings it |
 | #2357 | The weekly audit asks one page at a time (about 70 minutes), so it starts earlier on Mondays | 26 Dec, before Monday 28 Dec |
 | #2152, #2159, #2369, #2370 | A page per fund house and per year of IPOs; related links; one address per page (#921, #917) | From 26 Dec, in this order; #2370 outside market hours |
 | #2310 | Discover's theme pages; sectors and industries follow | From 26 Dec |
@@ -178,7 +179,7 @@ The full map of what search and AI cover is `COVERAGE-2026-12.md` (12 Dec 2026).
 | Home 4.5 s, company page 9.4 s and 184 requests (S6, #666) | Two of three aims met (#1773, #1792, #2134, #2304): company page 60 requests or fewer, layout shift under 0.1. Open: home under 2.5 s. Live on a slow phone, first visit, median of 5: home 3.7 s, company 2.7 s, glossary 2.8 s, fund 2.7 s, Screener 2.7 s; home 24 requests (81 before), company 59 (184 before) | Home: what is left is mostly the site's one style sheet; unused rules are removed only with the owner's yes. #2329 from 26 Dec; real visitors' figures in P12 |
 | Real-visitor Core Web Vitals and error counts (L6, #672) | Live 22 Dec (#1786, #1801); the mail now goes out just after midnight (#2284) | Done 23 Dec: the first mail was received and a test report was counted; the first list's four faults are fixed in #2352 |
 | Edge caching of public HTML (L7, #673) | On since 23 Dec, 06:27 IST: Cloudflare keeps public pages for 5 minutes; signed-in and private pages never | Done: about 0.35 s to the first byte before, 0.13 s now (`docs/launch-readiness/EDGE-CACHE.md`, #2332). Next: Cloudflare shows its last copy while the server does not answer |
-| The first screen of 12 entry pages, signed out (#918) | Main faults fixed and live (#2143): `SXO-VISIT-2026-12-22.md` | #2328 and #2308 live and checked 23 Dec; #2379 (search panel, screen readers) merged 23 Dec, live check open |
+| The first screen of 12 entry pages, signed out (#918) | Main faults fixed and live (#2143): `SXO-VISIT-2026-12-22.md` | #2328 and #2308 live and checked 23 Dec; #2379 (search panel, screen readers) live and checked 24 Dec: task done, small points for January in its last note |
 | Server memory pressure and the deploy cut-off (#720) | Open (deploy work is held by another session) | Reported 18 Dec; on 23 Dec, about 07:06 IST, the site gave no answer for at least 1.5 minutes while a version was switched in. Search merges are timed so that no deploy falls between 09:00 and 15:30 IST. The same day, 12:06 IST: no answer for about 90 seconds, the website restarted by itself, cause not proven (memory work: #912); 15:46 to 15:48 IST: no answer for nearly two minutes during a version switch |
 | Server in Mumbai (L4, #670) | Founder decision | |
 
