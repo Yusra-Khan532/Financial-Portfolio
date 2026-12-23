@@ -233,6 +233,13 @@ def asked_cover(question: str, title: str) -> float:
     return len(q & t) / len(q) if q else 0.0
 
 
+def is_asked(question: str, heading: str) -> bool:
+    """A documented question that is the one asked, or nearly: alike by FAQ_LEAD with three words shared at least (never "latest quarter" alone).
+    The rule _asked_faq_first leads by; FinLit AI's no-key answer leads such a FAQ's answer with its question (ask/ladder.piece_text). Pure: tested."""
+    shared = {_stem(w) for w in words_of(question)} & {_stem(w) for w in words_of(heading)}
+    return bool(question and heading) and asked_alike(question, heading) >= FAQ_LEAD and len(shared) >= 3
+
+
 async def _asked_faq_first(conn: Any, question: str, fused: List[str]) -> List[str]:
     """The documented questions ("Questions people ask") among the candidates that are the question asked, or nearly (FAQ_LEAD), lead in that
     order, the first one's doc's next best piece after them; the rest keep their places. Whatever the plan opens, so a full-access read never buries the piece written for exactly this question
