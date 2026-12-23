@@ -342,8 +342,9 @@ FINANCE = Industry(
 
 
 def _k(id_: str, name: str, definition: str, unit: str, read: str, extra: str = "", filed: Tuple[str, ...] = (DECK, CALL),
-       comparable: bool = True) -> Kpi:
-    return Kpi(id_, name, definition, unit, filed, read, _OWN + (" " + extra if extra else ""), sources=(id_,), comparable=comparable)
+       comparable: bool = True, applies: Tuple[str, ...] = ()) -> Kpi:
+    return Kpi(id_, name, definition, unit, filed, read, _OWN + (" " + extra if extra else ""), sources=(id_,), comparable=comparable,
+               applies=applies)
 
 
 POWER = Industry(
@@ -442,8 +443,144 @@ RETAIL = Industry(
              "Growth from existing stores, not new ones.", comparable=False)),
 )
 
+# ---------------------------------------------------------------------------------------------------- six more (A13, 23 Dec 2026)
+# The coordinator, 23 Dec 2026 (UPGRADE-PLAN layer 1): the next NSE industries whose companies print quarterly operating figures in their
+# presentation, each KPI limited to the basic industries that print it (a diagnostics lab has no beds, a lubricant maker no refinery).
+_EP, _REF = ("Oil Exploration & Production",), ("Refineries & Marketing",)
+_GAS_SELLERS = ("Gas Transmission/Marketing", "LPG/CNG/PNG/LN G Supplier", "Trading - Gas")    # NSE's own spelling of the city-gas class
+OIL = Industry(
+    key="oil", name="Oil", note="Oil producers print crude oil and gas production and the price realised in the quarterly presentation or press release.",
+    levels=(("industry", "Oil"), ("basic_industry", "Oil Exploration & Production"), ("basic_industry", "Oil Equipment & Services"),
+            ("basic_industry", "Offshore Support Solution Drilling"), ("basic_industry", "Oil Storage & Transportation")),
+    kpis=(_k("crude_mt", "Crude oil production", "Crude oil (with condensate when printed together) produced in the quarter, million tonnes, with "
+             "the share of joint ventures when the company counts it.", "mt", "How much oil the company produced.", applies=_EP),
+          _k("gas_bcm", "Natural gas production", "Natural gas produced in the quarter, billion cubic metres.", "bcm", "How much gas the company "
+             "produced.", applies=_EP),
+          _k("oil_realisation", "Crude oil price realised", "The average price the company received for its crude oil in the quarter, US$ per "
+             "barrel.", "usd_bbl", "What each barrel fetched; it follows world prices and the company's own crude grades and discounts.",
+             comparable=False, applies=_EP)),
+)
+PETROLEUM = Industry(
+    key="petroleum", name="Petroleum Products", note="Refiners print crude throughput, the refining margin and product sales in the quarterly presentation.",
+    levels=(("industry", "Petroleum Products"), ("basic_industry", "Refineries & Marketing"), ("basic_industry", "Lubricants")),
+    kpis=(_k("throughput_mt", "Crude throughput", "Crude oil processed by the company's refineries in the quarter, million tonnes.", "mt",
+             "How much crude the refineries ran.", applies=_REF),
+          _k("grm", "Gross refining margin", "The margin earned on each barrel of crude refined in the quarter, US$ per barrel, as the company "
+             "computes it.", "usd_bbl", "What refining earned per barrel; each refiner computes it on its own crude and product slate.",
+             comparable=False, applies=_REF),
+          _k("sales_mt", "Product sales volume", "Petroleum products sold in the quarter, million tonnes.", "mt", "How much fuel the company sold.",
+             applies=_REF)),
+)
+GAS = Industry(
+    key="gas", name="Gas", note="Gas companies print transmission and sales volumes in the quarterly presentation, in million standard cubic metres a day.",
+    levels=(("industry", "Gas"), ("basic_industry", "Gas Transmission/Marketing"), ("basic_industry", "LPG/CNG/PNG/LN G Supplier"),
+            ("basic_industry", "Trading - Gas")),
+    kpis=(_k("transmission_mmscmd", "Gas transmission volume", "Gas carried through the company's pipelines, million standard cubic metres a day, "
+             "averaged over the quarter.", "mmscmd", "How much gas the pipelines carried.", "Only pipeline owners print it.",
+             applies=("Gas Transmission/Marketing",)),
+          _k("gas_sales_mmscmd", "Gas sales volume", "Gas the company sold, million standard cubic metres a day, averaged over the quarter.",
+             "mmscmd", "How much gas the company sold.", applies=_GAS_SELLERS)),
+)
+COAL = Industry(
+    key="coal", name="Consumable Fuels", note="Coal miners print production and offtake in the quarterly presentation and their monthly production updates.",
+    levels=(("industry", "Consumable Fuels"), ("basic_industry", "Coal")),
+    kpis=(_k("coal_mt", "Coal production", "Coal produced in the quarter, million tonnes.", "mt", "How much coal the mines produced.",
+             applies=("Coal",)),
+          _k("coal_offtake_mt", "Coal offtake", "Coal dispatched to customers in the quarter, million tonnes.", "mt", "How much coal customers took.",
+             applies=("Coal",))),
+)
+HOSPITALS = Industry(
+    key="hospitals", name="Healthcare Services", note="Hospital chains print revenue per occupied bed, occupancy and beds in the quarterly presentation.",
+    levels=(("industry", "Healthcare Services"), ("basic_industry", "Hospital"), ("basic_industry", "Healthcare Service Provider"),
+            ("basic_industry", "Healthcare Research, Analytics & Technology")),
+    kpis=(_k("arpob", "ARPOB", "Average revenue per occupied bed per day, in rupees, as the company computes it.", "rs",
+             "What a bed earns a day on average; chains differ on whether outpatient revenue is in.", comparable=False, applies=("Hospital",)),
+          _k("occupancy_beds", "Bed occupancy", "Occupied beds as a % of operational beds, averaged over the quarter.", "%",
+             "How full the hospitals were; chains count operational or census beds.", comparable=False, applies=("Hospital",)),
+          _k("beds", "Operational beds", "Operational beds at the end of the quarter.", "count", "The size of the hospital network.",
+             applies=("Hospital",))),
+)
+TRANSPORT_INFRA = Industry(
+    key="transport_infra", name="Transport Infrastructure",
+    note="Port operators print cargo handled and airport operators passengers handled, in the quarterly presentation or monthly updates.",
+    levels=(("industry", "Transport Infrastructure"), ("basic_industry", "Port & Port services"), ("basic_industry", "Airport & Airport services"),
+            ("basic_industry", "Road Assets–Toll, Annuity, Hybrid- Annuity")),
+    kpis=(_k("cargo_mt", "Cargo handled", "Cargo handled at the company's ports in the quarter, million tonnes.", "mt",
+             "How much cargo moved through the ports.", applies=("Port & Port services",)),
+          _k("airport_pax", "Airport passengers", "Passengers handled at the company's airports in the quarter.", "count",
+             "How many passengers used the airports.", applies=("Airport & Airport services",))),
+)
+
+# ---------------------------------------------------------------------------------------------------- and six more (A13, 23 Dec 2026)
+# Logistics, cinemas and restaurants are read at their NSE basic industry: their industries (Transport Services, Entertainment, Leisure
+# Services) also hold the airlines and the hotels the registry already reads, and a company is read by one reader only (kpi_rule_reads is
+# keyed by the document).
+CONSTRUCTION = Industry(
+    key="construction", name="Construction", note="Builders and engineering contractors print the order book and the quarter's order inflow in the presentation.",
+    levels=(("industry", "Construction"), ("basic_industry", "Civil Construction")),
+    kpis=(_k("order_book", "Order book", "Orders in hand at the end of the quarter, Rs crore.", "cr", "How much work is booked and not yet done."),
+          _k("order_inflow", "Order inflow", "New orders won in the quarter, Rs crore.", "cr", "How much new work came in."),
+          _k("book_to_bill", "Book-to-bill", "The order book as a multiple of the last twelve months' revenue, as the company prints it.", "x",
+             "How many years of revenue the order book covers.", comparable=False)),
+)
+_AMC, _BROKER, _DEPOSITORY = ("Asset Management Company",), ("Stockbroking & Allied",), ("Depositories, Clearing Houses and Other Intermediaries",)
+CAPMARKETS = Industry(
+    key="capmarkets", name="Capital Markets",
+    note="Asset managers print their average assets under management, brokers their active clients and depositories their demat accounts.",
+    levels=(("industry", "Capital Markets"), ("basic_industry", "Asset Management Company"), ("basic_industry", "Stockbroking & Allied"),
+            ("basic_industry", "Depositories, Clearing Houses and Other Intermediaries"), ("basic_industry", "Exchange and Data Platform"),
+            ("basic_industry", "Financial Products Distributor"), ("basic_industry", "Other Capital Market related Services")),
+    kpis=(_k("amc_aum", "Assets under management", "An asset manager's quarterly average assets under management (QAAUM), Rs crore.", "cr",
+             "How much money the asset manager runs.", applies=_AMC),
+          _k("active_clients", "Active clients", "A broker's active clients at the end of the quarter, on the exchange's count when printed.", "count",
+             "How many clients traded with the broker.", applies=_BROKER),
+          _k("demat_accounts", "Demat accounts", "Demat accounts held with the depository at the end of the quarter.", "count",
+             "How many investors hold shares in electronic form there.", applies=_DEPOSITORY)),
+)
+FERTILIZERS = Industry(
+    key="fertilizers", name="Fertilizers & Agrochemicals", note="Fertiliser makers print the tonnes they sold and produced in the presentation.",
+    levels=(("industry", "Fertilizers & Agrochemicals"), ("basic_industry", "Fertilizers"), ("basic_industry", "Pesticides & Agrochemicals")),
+    kpis=(_k("fert_sales_mt", "Fertiliser sales volume", "Fertiliser sold in the quarter, million tonnes.", "mt", "How much fertiliser the company "
+             "sold.", "A crop-protection company sells no fertiliser.", applies=("Fertilizers",)),
+          _k("fert_production_mt", "Fertiliser production", "Fertiliser produced in the quarter, million tonnes.", "mt",
+             "How much the plants made.", "A company that trades fertiliser makes none.", applies=("Fertilizers",))),
+)
+LOGISTICS = Industry(
+    key="logistics", name="Logistics", note="Logistics companies print containers handled (TEUs) or shipments in the presentation.",
+    levels=(("basic_industry", "Logistics Solution Provider"),),
+    kpis=(_k("teu", "Container volume (TEUs)", "Containers handled in the quarter, in twenty-foot equivalent units.", "count",
+             "How many containers the company moved.", "Only container carriers and terminals print it."),
+          _k("shipments", "Shipments", "Shipments or parcels handled in the quarter.", "count", "How many shipments the company carried.",
+             "Only express and parcel carriers print it.")),
+)
+CINEMAS = Industry(
+    key="cinemas", name="Cinemas", note="Cinema chains print screens, footfalls, the average ticket price and spend per head in the presentation.",
+    levels=(("basic_industry", "Film Production, Distribution & Exhibition"),),
+    kpis=(_k("screens", "Screens", "Cinema screens at the end of the quarter.", "count", "The size of the cinema network.",
+             "A film producer or distributor owns no screens."),
+          _k("footfalls", "Footfalls", "Cinema admissions in the quarter.", "count", "How many people came to the cinemas."),
+          _k("atp", "Average ticket price", "Box office revenue per admission, in rupees.", "rs", "What a ticket cost on average."),
+          _k("sph", "Spend per head", "Food and beverage revenue per admission, in rupees.", "rs", "What each visitor spent on food and drink.")),
+)
+RESTAURANTS = Industry(
+    key="restaurants", name="Restaurants", note="Restaurant chains print their store count and same-store sales growth in the presentation.",
+    levels=(("basic_industry", "Restaurants"),),
+    kpis=(_k("stores", "Stores", "Restaurants at the end of the quarter.", "count", "The size of the restaurant network."),
+          _k("ssg", "Same-store sales growth", "Sales growth of restaurants open a year or more, over a year ago, as the company defines it.", "%",
+             "Growth from existing restaurants, without new openings.", comparable=False)),
+)
+
+MINERALS = Industry(
+    key="minerals", name="Minerals & Mining", note="Miners print ore production and sales in the quarterly presentation or their monthly production updates.",
+    levels=(("industry", "Minerals & Mining"), ("basic_industry", "Industrial Minerals")),
+    kpis=(_k("ore_production_mt", "Ore production", "Iron, manganese or other ore produced in the quarter, million tonnes.", "mt",
+             "How much ore the mines produced."),
+          _k("ore_sales_mt", "Ore sales", "Ore sold in the quarter, million tonnes.", "mt", "How much ore customers took.")),
+)
+
 INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE, FINANCE, POWER, TELECOM, STEEL, NONFERROUS, FMCG, CHEMICALS,
-                                    REALTY, CAPGOODS, AIRLINES, HOTELS, RETAIL)
+                                    REALTY, CAPGOODS, AIRLINES, HOTELS, RETAIL, OIL, PETROLEUM, GAS, COAL, HOSPITALS, TRANSPORT_INFRA,
+                                    CONSTRUCTION, CAPMARKETS, FERTILIZERS, LOGISTICS, CINEMAS, RESTAURANTS, MINERALS)
 
 # the order of the industries still to come (UPGRADE-PLAN.md L1a); each joins INDUSTRIES with its own pull request and measured coverage
 PLANNED: Tuple[str, ...] = ()        # every industry of UPGRADE-PLAN.md L1a is in the registry

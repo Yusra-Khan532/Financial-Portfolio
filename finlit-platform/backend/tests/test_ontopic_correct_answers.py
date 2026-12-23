@@ -96,3 +96,22 @@ def test_the_next_clause_is_read_only_when_the_two_name_the_whole_subject_and_ne
 def test_an_abbreviation_or_a_formula_alone_lets_no_off_topic_question_through():
     assert on_topic("How do I renew my passport?", "SDLs are bonds that state governments issue; they yield more than G-secs.") < ON_TOPIC
     assert on_topic("What is the history of chess?", "ROE = net profit margin × asset turnover × equity multiplier.") < ON_TOPIC
+
+
+def test_an_all_capitals_industry_name_is_no_pronoun():
+    # "IT - Software, the latest quarter in numbers: ..." names the IT industry; "It rose 12%" points at something never named (dry run 2, M6-10)
+    line = "IT - Software, the latest quarter in numbers: Revenue of the 23 largest reporters rose 12.8% to ₹2,45,403 Cr in Jul–Sep 2026."
+    assert on_topic(Q_M6_10, L(line, "IT - Software", "The latest quarter in numbers")) >= ON_TOPIC
+    assert on_topic(Q_M6_10, "It rose 12.8% to ₹2,45,403 Cr in Jul–Sep 2026.") < ON_TOPIC
+
+
+def test_a_period_and_an_exchange_are_no_subject_a_line_must_name():
+    from finlit.ask.ontopic import subject_of
+    q5 = P["Q5"]                                        # "... adjusted for the October 2024 1:1 bonus issue?"
+    assert "october" not in subject_of(q5) and "reliance" in subject_of(q5)
+    assert subject_of("How did HDFC Bank do in FY26 and Q2?") == {"hdfc", "bank"}
+    assert "nse" not in subject_of(P["T1"]) and "dii" not in subject_of(P["T1"])
+    line = ("- RELIANCE EPS: FY21 ₹23.62, FY26 ₹32.40; compound annual growth (CAGR) of 6.5% a year over 5 years, worked as "
+            "(32.4 ÷ 23.62)^(1/5) − 1 (in all 37.2%) (FinLit's financials, finlitventures.com/stocks/RELIANCE).")
+    assert on_topic(q5, line) >= ON_TOPIC
+    assert on_topic(q5, "- RELIANCE's October 2024 AGM was held online.") < ON_TOPIC          # a period alone never carries the answer
