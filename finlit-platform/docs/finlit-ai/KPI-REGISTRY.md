@@ -179,3 +179,46 @@ embedded-value assumptions) and the VNB margin (VNB as a % of APE). The insuranc
 insurers only; VNB and its margin are not comparable across insurers. `kpireg/life_deck.py` (reader `life-deck-1`) reads them with A14's
 `read_deck`, unchanged. Growth, sensitivity, market-share and guidance lines are skipped, and an amount with no rupee unit printed is dropped.
 Premium growth is the APE of a quarter against the same quarter a year before: two cited values, not a figure of its own.
+
+## Six more industries (23 Dec 2026, the coordinator: UPGRADE-PLAN layer 1)
+
+| Industry (NSE) | KPIs | Basic industries they apply to |
+|---|---|---|
+| Oil | crude oil production (mt), natural gas production (bcm), crude price realised (US$/bbl, not comparable) | Oil Exploration & Production |
+| Petroleum Products | crude throughput (mt), gross refining margin (US$/bbl, not comparable), product sales (mt) | Refineries & Marketing |
+| Gas | transmission volume (mmscmd), sales volume (mmscmd) | pipeline owners; gas sellers and city gas |
+| Consumable Fuels | coal production (mt), coal offtake (mt) | Coal |
+| Healthcare Services | ARPOB (Rs, not comparable), bed occupancy (%, not comparable), operational beds | Hospital (never a diagnostics lab) |
+| Transport Infrastructure | cargo handled (mt), airport passengers | Port & Port services; Airport & Airport services |
+
+These use the same A14 presentation reader, with one label set for each industry in `kpireg/deck_more.py` (readers `oil-deck-1`,
+`petroleum-deck-1`, `gas-deck-1`, `coal-deck-1`, `hospitals-deck-1`, `transport-infra-deck-1`). The new units are `usd_bbl`, `mmscmd`
+and `bcm` (ask/kpis.UNITS; `"mmt"` reads as million tonnes). The unit words `mmt`, `bcm`, `mmscmd` and `US$/bbl` let a row's own unit
+win over a "Rs crore" elsewhere on the page. A margin or price printed in rupees is dropped, never converted to dollars. The six NSE
+industries also join ask/kpis.INDUSTRY, so the capped model reader (write-doc-kpis) can fill what the rules miss, within its daily cap.
+
+## And six more (23 Dec 2026)
+
+| Registry entry | NSE level | KPIs | Applies to |
+|---|---|---|---|
+| Construction | industry | order book, order inflow (Rs crore), book-to-bill (not comparable) | every company |
+| Capital Markets | industry | assets under management (QAAUM, Rs crore), active clients, demat accounts | asset managers; brokers; depositories |
+| Fertilizers & Agrochemicals | industry | fertiliser sales, fertiliser production (mt; "LMT" read as lakh tonnes) | fertiliser makers, never crop protection |
+| Logistics | basic industry Logistics Solution Provider | containers (TEUs), shipments | every company |
+| Cinemas | basic industry Film Production, Distribution & Exhibition | screens, footfalls, average ticket price, spend per head | every company |
+| Restaurants | basic industry Restaurants | stores, same-store sales growth (not comparable) | every company |
+
+Logistics, cinemas and restaurants are read at their basic industry. Their NSE industries (Transport Services, Entertainment, Leisure Services)
+also hold the airlines and hotels the registry already reads, and a company is read by one reader only (`kpi_rule_reads` is keyed by the
+document). A test now checks that no two readers select the same companies.
+
+Changed for capital goods too (`deck_more._PCT_LABEL`): the "%" skip is now a % label ("(%)", "(% of revenue)", "% share"), never a % figure.
+An order-book row with a YoY "13%" column after the quarters used to be dropped whole. Now it is read, and the YoY column is read past.
+
+## Minerals & Mining (23 Dec 2026)
+
+Ore production and ore sales (million tonnes; "MT", "MMT", "'000 tonnes" and "LMT" read as printed), reader `minerals-deck-1`. A small
+miner that prints metric tonnes as "MT" ("1,45,000 MT") falls outside the 0.01 to 100 million tonnes range and is dropped, never misread.
+Left out on purpose: Paper (its "MT" means metric tonnes, which the unit table reads as million tonnes, so rows would mostly be dropped),
+IT Services (A14's IT readers; the NSE industry mixes adtech, hardware and engineering services) and Diversified Metals (one company
+prints by business, so one company-level figure would be ambiguous).
