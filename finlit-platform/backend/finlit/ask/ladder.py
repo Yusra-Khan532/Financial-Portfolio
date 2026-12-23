@@ -371,8 +371,23 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
             # the leads of the sections the question's topic names, from the docs of the industry it names: built for the question, so they
             # are not filtered by its words as the open search's pieces are
             got = piece_lines_all(data["sections"])
+            # B7's dry run (23 Dec 2026, M6-01): a section picked only because its lead carries one of the question's words ("capacity" in the
+            # cement risks lead: "... new capacity, slower building ...") is not built for the question. When every section shown is such a
+            # one and the open search holds pieces on the question's subject ("Very. Leaving out Grasim ... the largest five ..."), those
+            # lead and the sections follow them: the first line is the one a reader, and the answer check, read first.
+            first = []
+            if got and all(isinstance(x, dict) and x.get("by_word") for x in data["sections"]):
+                for n2, a2, t2 in reads:
+                    e2 = _env(t2)
+                    d2 = e2.get("data") if e2 else None
+                    if n2 == "search_documents" and isinstance(d2, dict) and not d2.get("sections") and isinstance(d2.get("learn"), list):
+                        first = piece_lines(relevant(plain_pieces(d2["learn"]), question), question or str((a2 or {}).get("query") or ""))
+                        if first:
+                            used.append((n2, a2))
+                        break
             if got:
-                lines += ([""] if lines else []) + ["From FinLit Learn:"] + got
+                shown = set(first)
+                lines += ([""] if lines else []) + ["From FinLit Learn:"] + first + [x for x in got if x not in shown]
                 used.append((name, args))
                 sections_shown = True
         elif name == "search_documents" and isinstance(data.get("learn"), list) and not sections_shown:
@@ -612,8 +627,9 @@ def section_pieces(reads: Sequence[Dict[str, Any]], topics: Sequence[str], quest
         secs = [s for s in doc.get("sections") or [] if isinstance(s, dict) and str(s.get("answer_line") or "").strip()]
         by_key = {str(s.get("key")): s for s in secs}
         picked = [by_key[k] for k in topics if k in by_key]
+        by_topic = len(picked)
         picked += [s for s in secs if s not in picked and asked and any(w in str(s["answer_line"]).lower() for w in asked)]
-        for s in picked:
+        for i, s in enumerate(picked):
             lead = " ".join(html.unescape(str(s["answer_line"])).split())
             if lead in seen:
                 continue
@@ -621,7 +637,8 @@ def section_pieces(reads: Sequence[Dict[str, Any]], topics: Sequence[str], quest
             day = _day(doc.get("as_of"))
             note = (MONTHLY_NOTE if monthly(lead, question) else "") + (LOCKED_NOTE if s.get("not_read") else "")
             out.append({"text": lead + note, "doc": doc.get("doc"), "heading": s.get("section"),
-                        "cite": f"FinLit Learn: {doc.get('doc')} › {s.get('section')}" + (f" · {day}" if day else ""), "link": s.get("link")})
+                        "cite": f"FinLit Learn: {doc.get('doc')} › {s.get('section')}" + (f" · {day}" if day else ""), "link": s.get("link"),
+                        **({"by_word": True} if i >= by_topic else {})})
             if len(out) >= SECTION_LINES:
                 return out
     return out
