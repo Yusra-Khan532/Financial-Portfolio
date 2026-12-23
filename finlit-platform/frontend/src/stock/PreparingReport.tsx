@@ -15,8 +15,9 @@ export function progressText(done?: number, total?: number): string {
 export type PreparingMode = "loading" | "building" | "busy" | "gaveUp" | "failed" | "rejected";
 
 /** The page of a company whose report is not stored yet: its name, the shape of the report as placeholders (so nothing jumps when the real page
- *  arrives), a truthful progress line, and a hard end (failed / gave up) with "Try again" instead of waiting for ever. */
-export function PreparingReport({ symbol, name, sector, mode, done, total, onRetry, elapsed }: { symbol: string; name?: string | null; sector?: string | null; mode: PreparingMode; done?: number; total?: number; onRetry?: () => void; elapsed?: number }) {
+ *  arrives), a truthful progress line, and a hard end (failed / gave up) with "Try again" instead of waiting for ever.
+ *  `textBelow` (task #758): the server's own text about the company follows, so the empty placeholders are left out and the card is only as tall as its words. */
+export function PreparingReport({ symbol, name, sector, mode, done, total, onRetry, elapsed, textBelow = false }: { symbol: string; name?: string | null; sector?: string | null; mode: PreparingMode; done?: number; total?: number; onRetry?: () => void; elapsed?: number; textBelow?: boolean }) {
   // NSE's industry, named (task #192); `sector` from the companies list is the provider's mixed column and is no longer shown
   const industry = useClassification(symbol).data?.industry ?? null;
   void sector;
@@ -24,14 +25,14 @@ export function PreparingReport({ symbol, name, sector, mode, done, total, onRet
   const title = mode === "rejected" ? "We are not showing this report yet" : mode === "failed" ? "We could not build this report right now" : mode === "gaveUp" ? "This is taking longer than usual" : mode === "busy" ? "Many reports are being prepared right now" : mode === "loading" ? "Opening the report" : "Preparing this report";
   const pct = total ? Math.min(100, Math.round(((done ?? 0) / total) * 100)) : 0;
   return (
-    <div className="wrap prep" role="status" aria-live="polite" aria-busy={mode === "building" || mode === "loading"} data-mode={mode}>
+    <div className="wrap prep" role="status" aria-live="polite" aria-busy={mode === "building" || mode === "loading"} data-mode={mode} data-text-below={textBelow ? "" : undefined}>
       <div className="prep-head">
-        <span className="prep-badge skeleton" aria-hidden="true" />
+        {!textBelow && <span className="prep-badge skeleton" aria-hidden="true" />}
         <div className="prep-id">
           <h1 className="prep-name ui-title">{name || symbol}</h1>
           <div className="prep-sub"><b>{symbol}</b>{industry ? <span> · Industry: {industry}</span> : null}</div>
         </div>
-        <div className="prep-price skeleton" aria-hidden="true" />
+        {!textBelow && <div className="prep-price skeleton" aria-hidden="true" />}
       </div>
       <div className="prep-card">
         {(mode === "building" || mode === "loading") && <LogoLoader size="lg" label="Building the report" />}
@@ -39,7 +40,8 @@ export function PreparingReport({ symbol, name, sector, mode, done, total, onRet
         {mode === "rejected" && <p>We built this report, but one of its figures did not pass our own accuracy checks, so we are not showing it rather than show a number we cannot stand behind. The data provider answered and nothing is wrong with your connection. Our team looks at these; try again later.</p>}
         {mode === "failed" && <p>The data provider did not answer for this company. Nothing is wrong with your connection; trying again usually works.</p>}
         {mode === "gaveUp" && <p>The report is still being built. You can keep waiting or check again.</p>}
-        {mode === "busy" && <p>Yours is in the queue and will open by itself.</p>}
+        {/* task #916: the server did not queue it (busy): the page asks again by itself */}
+        {mode === "busy" && <p>Yours starts as soon as there is room. This page asks again by itself, so you can keep it open.</p>}
         {(mode === "building" || mode === "loading") && (
           <>
             <p>{mode === "loading" ? "One moment." : <>{name || symbol} is not one of the companies we keep ready in advance, so we are building its report from the latest filings right now. The first time usually takes under half a minute; after that it stays stored and opens instantly.</>}</p>
@@ -50,11 +52,11 @@ export function PreparingReport({ symbol, name, sector, mode, done, total, onRet
         {(mode === "failed" || mode === "gaveUp") && onRetry && <button type="button" className="btn primary" onClick={onRetry}>Try again</button>}
         {(mode === "failed" || mode === "rejected") && <Link className="btn" to="/research">Browse research</Link>}
       </div>
-      <div className="prep-skel" aria-hidden="true">
+      {!textBelow && <div className="prep-skel" aria-hidden="true">
         <div className="skeleton prep-chart" />
         <div className="prep-grid"><div className="skeleton" /><div className="skeleton" /><div className="skeleton" /></div>
         <div className="skeleton prep-table" />
-      </div>
+      </div>}
     </div>
   );
 }

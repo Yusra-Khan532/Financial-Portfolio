@@ -1,0 +1,261 @@
+{
+ "doc_id": "A-B-oil-gas-consumable-fuels--oil--offshore-support-solution-drilling",
+ "checked_on": "2026-12-22",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "ongc_capex_fy24",
+   "label": "ONGC's capital expenditure (read 22 Dec 2026 04:13 IST)",
+   "period": "FY24",
+   "value": 34551,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "ONGC Ltd 34,551 61,110 34,939 30,000 18,120"
+  },
+  {
+   "measure": "ongc_capex_fy25",
+   "label": "ONGC's capital expenditure (read 22 Dec 2026 04:13 IST)",
+   "period": "FY25",
+   "value": 61110,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "ONGC Ltd 34,551 61,110 34,939 30,000 18,120"
+  },
+  {
+   "measure": "ongc_capex_fy26",
+   "label": "ONGC's capital expenditure (read 22 Dec 2026 04:13 IST)",
+   "period": "FY26",
+   "value": 34939,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "ONGC Ltd 34,551 61,110 34,939 30,000 18,120"
+  },
+  {
+   "measure": "ongc_capex_fy27_target",
+   "label": "ONGC's capital expenditure target (read 22 Dec 2026 04:13 IST)",
+   "period": "FY27",
+   "value": 30000,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "ONGC Ltd 34,551 61,110 34,939 30,000 18,120"
+  },
+  {
+   "measure": "ongc_capex_apr_oct26",
+   "label": "ONGC's capital expenditure, Apr-Oct 2026 (provisional) (read 22 Dec 2026 04:13 IST)",
+   "period": "Apr-Oct 2026",
+   "value": 18120,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "ONGC Ltd 34,551 61,110 34,939 30,000 18,120"
+  },
+  {
+   "measure": "oil_capex_fy26",
+   "label": "Oil India's capital expenditure (read 22 Dec 2026 04:13 IST)",
+   "period": "FY26",
+   "value": 11623,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "Oil India Ltd (OIL) 5,390 7,624 11,623 8,653 6,718"
+  },
+  {
+   "measure": "oil_capex_fy25",
+   "label": "Oil India's capital expenditure (read 22 Dec 2026 04:13 IST)",
+   "period": "FY25",
+   "value": 7624,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "Oil India Ltd (OIL) 5,390 7,624 11,623 8,653 6,718"
+  },
+  {
+   "measure": "oil_capex_apr_oct26",
+   "label": "Oil India's capital expenditure, Apr-Oct 2026 (provisional) (read 22 Dec 2026 04:13 IST)",
+   "period": "Apr-Oct 2026",
+   "value": 6718,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "Oil India Ltd (OIL) 5,390 7,624 11,623 8,653 6,718"
+  },
+  {
+   "measure": "psu_capex_fy26",
+   "label": "Capital expenditure of PSU oil companies, total (read 22 Dec 2026 04:13 IST)",
+   "period": "FY26",
+   "value": 136721,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "Total 1,27,908 1,62,537 1,36,721 1,33,823 75,278"
+  },
+  {
+   "measure": "psu_capex_fy25",
+   "label": "Capital expenditure of PSU oil companies, total (read 22 Dec 2026 04:13 IST)",
+   "period": "FY25",
+   "value": 162537,
+   "unit": "₹ crore",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 41,
+   "quote": "Total 1,27,908 1,62,537 1,36,721 1,33,823 75,278"
+  },
+  {
+   "measure": "crude_prod_fy25",
+   "label": "Indigenous crude oil and condensate production (read 22 Dec 2026 04:13 IST)",
+   "period": "FY25",
+   "value": 28.7,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 12,
+   "quote": "Total Crude Oil & Condensate 28.7 28.0 2.3 2.3 16.5 15.9"
+  },
+  {
+   "measure": "crude_prod_fy26",
+   "label": "Indigenous crude oil and condensate production (read 22 Dec 2026 04:13 IST)",
+   "period": "FY26",
+   "value": 28.0,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 12,
+   "quote": "Total Crude Oil & Condensate 28.7 28.0 2.3 2.3 16.5 15.9"
+  },
+  {
+   "measure": "crude_prod_apr_oct25",
+   "label": "Indigenous crude oil and condensate production, Apr-Oct 2025 (read 22 Dec 2026 04:13 IST)",
+   "period": "Apr-Oct 2025",
+   "value": 16.5,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 12,
+   "quote": "Total Crude Oil & Condensate 28.7 28.0 2.3 2.3 16.5 15.9"
+  },
+  {
+   "measure": "crude_prod_apr_oct26",
+   "label": "Indigenous crude oil and condensate production, Apr-Oct 2026 (read 22 Dec 2026 04:13 IST)",
+   "period": "Apr-Oct 2026",
+   "value": 15.9,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 12,
+   "quote": "Total Crude Oil & Condensate 28.7 28.0 2.3 2.3 16.5 15.9"
+  },
+  {
+   "measure": "domestic_oil_gas_fy25",
+   "label": "Total domestic oil and gas production (read 22 Dec 2026 04:13 IST)",
+   "period": "FY25",
+   "value": 64.8,
+   "unit": "million tonnes of oil equivalent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 12,
+   "quote": "Total domestic production (MMTOE) 64.8 62.7 5.3 5.0 37.1 35.5"
+  },
+  {
+   "measure": "domestic_oil_gas_fy26",
+   "label": "Total domestic oil and gas production (read 22 Dec 2026 04:13 IST)",
+   "period": "FY26",
+   "value": 62.7,
+   "unit": "million tonnes of oil equivalent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 12,
+   "quote": "Total domestic production (MMTOE) 64.8 62.7 5.3 5.0 37.1 35.5"
+  },
+  {
+   "measure": "brent_oct26",
+   "label": "Average Brent crude price (read 22 Dec 2026 04:13 IST)",
+   "period": "Oct 2026",
+   "value": 124.77,
+   "unit": "US$ a barrel",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 5,
+   "quote": "The average Brent crude oil price stood at USD 124.77/bbl during October 2026, compared to USD 116.77/bbl in September 2026 and USD 64.75/bbl in October 2025."
+  },
+  {
+   "measure": "brent_oct25",
+   "label": "Average Brent crude price (read 22 Dec 2026 04:13 IST)",
+   "period": "Oct 2025",
+   "value": 64.75,
+   "unit": "US$ a barrel",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 5,
+   "quote": "The average Brent crude oil price stood at USD 124.77/bbl during October 2026, compared to USD 116.77/bbl in September 2026 and USD 64.75/bbl in October 2025."
+  },
+  {
+   "measure": "basket_sep26",
+   "label": "Average Indian basket crude price (read 22 Dec 2026 04:13 IST)",
+   "period": "Sep 2026",
+   "value": 116.09,
+   "unit": "US$ a barrel",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 5,
+   "quote": "the average Indian Basket crude oil price was USD 119.91/bbl during October 2026, compared to USD 116.09/bbl in September 2026 and USD 65.08/bbl in October 2025."
+  },
+  {
+   "measure": "crude_prod_oct26",
+   "label": "Indigenous crude oil and condensate production (read 22 Dec 2026 04:13 IST)",
+   "period": "Oct 2026",
+   "value": 2.3,
+   "unit": "million tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 5,
+   "quote": "Indigenous crude oil and condensate production achieved at 2.3 MMT during October 2026. Of the total indigenous production, approximately 78.7% of production came from Nomination Fields"
+  },
+  {
+   "measure": "nomination_share_oct26",
+   "label": "Share of indigenous crude production from nomination fields (approximately) (read 22 Dec 2026 04:13 IST)",
+   "period": "Oct 2026",
+   "value": 78.7,
+   "unit": "per cent",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 5,
+   "quote": "Indigenous crude oil and condensate production achieved at 2.3 MMT during October 2026. Of the total indigenous production, approximately 78.7% of production came from Nomination Fields"
+  },
+  {
+   "measure": "import_bill_oct26",
+   "label": "Net import bill for oil and gas (read 22 Dec 2026 04:13 IST)",
+   "period": "Oct 2026",
+   "value": 16.0,
+   "unit": "US$ billion",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 5,
+   "quote": "The net import bill for Oil & Gas increased from USD 10.0 billion in October 2025 to USD 16.0 billion in October 2026."
+  },
+  {
+   "measure": "import_bill_oct25",
+   "label": "Net import bill for oil and gas (read 22 Dec 2026 04:13 IST)",
+   "period": "Oct 2025",
+   "value": 10.0,
+   "unit": "US$ billion",
+   "source_kind": "regulator_table",
+   "link": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20(1).pdf",
+   "page": 5,
+   "quote": "The net import bill for Oil & Gas increased from USD 10.0 billion in October 2025 to USD 16.0 billion in October 2026."
+  }
+ ]
+}

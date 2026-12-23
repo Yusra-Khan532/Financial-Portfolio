@@ -23,8 +23,10 @@ with the same advice check as a written answer, and the figures are FinLit's own
 from __future__ import annotations
 
 import asyncio
+import html
 import json
 import logging
+import os
 import re
 import time
 from datetime import datetime
@@ -62,8 +64,13 @@ REASONS = {
 FALLBACK_SECONDS = 12.0          # the whole no-model rung (its quick reads included) finishes within this
 RETRY_PAUSE = 1.5                # the pause before the same engine is asked once more (a passing fault, no stand-in)
 ALERT_EVERY = 6 * 3600           # a refused key raises the alert at most this often per engine (the Notifier also de-duplicates)
-CARD_READS = 2                   # companies read for a no-model answer when nothing was read yet
+# companies read for a no-model answer when nothing was read yet: every one the question names, up to 5 (the Learn pieces route's own most);
+# 2 read only two of the three cement makers M6-04 asks about (A12b's #873 analysis). The reads run together, each a small page read, within
+# the answer's time left; one not done in time is left out.
+CARD_READS = 5
 PIECES = 3                       # FinLit Learn pieces in a no-model answer
+SECTION_LINES = 5                # FinLit Learn section leads in a no-model answer, from the industry docs the question names (OWN-AI, #873 M6)
+SECTION_DOCS = 4                 # Learn docs read for their section leads: the sub-industries named, the industry, its sub-industries (3 at most)
 TEXT_WORDS = 70                  # words of one Learn piece shown
 DATA_INTRO = "FinLit AI could not write a full answer just now, so here is what FinLit's own data shows on this, each with its source:"
 DATA_INTRO_NO_MODEL = "Here is what FinLit's own data shows on this, each with its source (answered from FinLit's data, without a written answer):"
@@ -240,6 +247,10 @@ def card_lines(data: Dict[str, Any], as_of: Any = None) -> List[str]:
     score = _num(prism.get("score") if prism.get("score") is not None else prism.get("final"))
     if score is not None and prism.get("label"):
         out.append(f"- FinLit Prism: {_fmt(score)} of 100 ({prism['label']})")
+    # every line with a figure names its source beside it, as a Learn line does (A12b's #873 analysis, 22 Dec 2026: a source on the
+    # closing line only left each figure above it unsourced to a reader or grader)
+    cite = f" (FinLit's {sym} company page, finlitventures.com/stocks/{sym})"
+    out = out[:1] + [x + cite for x in out[1:]]
     day = _day(as_of)
     out.append(f"Source: FinLit's {sym} company page (finlitventures.com/stocks/{sym})" + (f", as of {day}" if day else "") + ".")
     return out if len(out) > 2 else []
@@ -261,17 +272,100 @@ def on_topic(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, 
     return sorted([p for p in pieces if isinstance(p, dict)], key=lambda p: -hits(p))
 
 
+def relevant(pieces: Sequence[Dict[str, Any]], question: str) -> List[Dict[str, Any]]:
+    """OWN-AI (docs/finlit-ai/NO-KEY-READINESS.md W1, measured 22 Dec 2026: 330 of 549 no-model piece lists held no piece on the question's
+    own words): the pieces carrying at least half of the question's own words (the same rule the drill measures, drill.on_topic), in their
+    order. A question with no words of its own (or none given) keeps every piece. Pure: tested."""
+    rows = [p for p in pieces if isinstance(p, dict)]
+    words = {w for w in _WORD.findall((question or "").lower()) if w not in _COMMON}
+    if not words:
+        return rows
+    need = (len(words) + 1) // 2
+
+    def hits(p: Dict[str, Any]) -> int:
+        body = f"{p.get('doc') or ''} {p.get('heading') or ''} {p.get('cite') or ''} {p.get('text') or ''}".lower()
+        return sum(1 for w in words if w in body)
+
+    def named_in_title(p: Dict[str, Any]) -> bool:     # the recall check: the question's name or acronym and two of its words in the title
+        title = f"{p.get('doc') or ''} {p.get('heading') or ''}".lower()
+        return (any(re.search(r"\b" + re.escape(a) + r"\b", title) for a in anchors)
+                and sum(1 for w in words if re.search(r"\b" + re.escape(single.get(w, w)), title)) >= 2)
+    anchors = anchors_of(question)
+    single = {a.lower(): a[:-1].lower() for a in _ANCHOR.findall((question or "").strip()) if _PLURAL_ACRONYM.fullmatch(a)}   # "nbfcs" -> "nbfc"
+    return [p for p in rows if hits(p) >= need or named_in_title(p)]
+
+
+_ANCHOR = re.compile(r"\b[A-Z][A-Z&]{1,6}s?\b|(?<!^)\b[A-Z][a-z]{2,}\b")
+_PLURAL_ACRONYM = re.compile(r"[A-Z][A-Z&]{1,6}s")       # an acronym of capitals with a small plural "s": NBFCs, REITs, FIIs, PSUs
+
+
+def anchors_of(question: str) -> set:
+    """The names and acronyms a question carries (RBI, Fed, Nestle; "OMOs" as "omos" and "omo"), lower case; the first word of the question is not taken
+    for a name, nor a common word that opens a later sentence ("What"). Pure: tested."""
+    found = set(_ANCHOR.findall((question or "").strip()))
+    plural = {a[:-1] for a in found if _PLURAL_ACRONYM.fullmatch(a)}     # "NBFCs" also anchors "NBFC" (a title says "NBFC"), never "Banks"
+    return {a.lower() for a in found | plural} - _COMMON - {"how", "why", "who", "can", "the", "and", "are", "for"}
+
+
+# OWN-AI (run 6 of the answer check, 23 Dec 2026): a Learn "questions people ask" piece is stored as its section's intro ("Short answers to what
+# investors ask most about foreign and domestic flows.") then the answer, which often opens on a pronoun ("They bought a net ₹1,35,911.86 Cr in
+# November 2026"). Pasted as it was, its first sentence was the intro, so the line read as about nothing: the on-topic guard and the grader
+# (both read a line by its first sentence) scored MKT-17's exact answer 0 and the member got "not held". The intro is dropped and the piece's
+# question leads, as the signed-in answer writes it (research.learn_lines), when the answer cannot stand without it: one that opens on a pronoun
+# or on a word or three ("They bought ...", "Not directly.", "Mostly from prices."): "**Did foreign investors buy or sell in November 2026?** They
+# bought ...". An answer that names its own subject keeps its own lead, so a question that only shares words with the member's ("What is WPI
+# inflation now?" against "What do inflation expectation surveys show?") lends it no topic it does not have.
+_FAQ_INTRO = re.compile(r"^\s*(?:\d+\s+)?short answers\b[^.]*\.\s*", re.I)
+_NEEDS_QUESTION = re.compile(r"^(?:(?:it|its|they|their|them|these|those|this|that|he|she|both|neither|none|yes|no)\b|(?:\S+\s+){0,2}\S+[.!:](?:\s|$))",
+                             re.I)
+
+
+def piece_text(p: Dict[str, Any]) -> str:
+    """A Learn piece's text as a line opens: the section's intro left out, and an answer that needs its question led by it. Pure: tested."""
+    text = " ".join(str(p.get("text") or "").split())
+    bare = _FAQ_INTRO.sub("", text)
+    heading = " ".join(str(p.get("heading") or "").split())
+    if bare and heading.endswith("?") and heading != str(p.get("section") or "").strip() and _NEEDS_QUESTION.match(bare):
+        return f"**{heading}** {bare}"
+    return bare
+
+
 def piece_lines(pieces: Sequence[Dict[str, Any]], question: str = "") -> List[str]:
     """FinLit Learn pieces (doc, heading, as_of, text, cite, link) as plain lines with their cite, the most on-topic first. Pure: tested."""
     out: List[str] = []
     for p in on_topic(pieces, question)[:PIECES]:
         if not isinstance(p, dict) or not str(p.get("text") or "").strip():
             continue
-        words = str(p["text"]).split()
+        words = piece_text(p).split()
+        if not words:
+            continue
         text = " ".join(words[:TEXT_WORDS]) + ("…" if len(words) > TEXT_WORDS else "")
         cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading"), p.get("as_of")) if x)
         link = str(p.get("link") or "")
         out.append(f"- {text} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")
+    return out
+
+
+def piece_lines_all(pieces: Sequence[Dict[str, Any]]) -> List[str]:
+    """Pieces as Learn lines in their own order, every one (the caller has capped them). Pure: tested."""
+    out: List[str] = []
+    for p in pieces:
+        if isinstance(p, dict) and piece_text(p):
+            link = str(p.get("link") or "")
+            cite = p.get("cite") or " · ".join(str(x) for x in (p.get("doc"), p.get("heading")) if x)
+            out.append(f"- {piece_text(p)} ({cite}" + (f", finlitventures.com{link}" if link.startswith("/") else "") + ")")
+    return out
+
+
+def plain_pieces(pieces: Any) -> List[Any]:
+    """Learn pieces with their text as a reader sees it: some are stored HTML-escaped ("F&amp;O", "Oil &amp; Natural Gas"), which a member saw
+    as written in the no-model answer (83 of 1,081 drilled answers, OWN-AI, 22 Dec 2026) and which hid "F&O" from the relevance gate and the
+    on-topic guard (SEBI's F&O finding, TRD-20, read as off its subject). Unescaped once, here, before either reads them. Pure: tested."""
+    out: List[Any] = []
+    for p in pieces or []:
+        if isinstance(p, dict):
+            p = {k: (html.unescape(v) if isinstance(v, str) and k != "link" else v) for k, v in p.items()}
+        out.append(p)
     return out
 
 
@@ -281,6 +375,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
     lines: List[str] = []
     used: List[Tuple[str, Dict[str, Any]]] = []
     seen_cards: set = set()
+    sections_shown = False
     for name, args, text in reads:
         env = _env(text)
         if not env or not isinstance(env.get("data"), dict):
@@ -292,8 +387,43 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name == "search_documents" and isinstance(data.get("learn"), list):
-            got = piece_lines(data["learn"], question or str((args or {}).get("query") or ""))
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs") and data.get("lines"):
+            # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
+            lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
+            used.append((name, args))
+        elif name == "get_kpis" and data.get("lines"):
+            # the Industry KPI registry's figures, each with its filing, date and page: first, as read
+            lines += ([""] if lines else []) + ["From FinLit's KPI registry (company filings, each with its document and page):"] + \
+                [str(x) for x in data["lines"]]
+            used.append((name, args))
+        elif name == "search_documents" and data.get("sections"):
+            # the leads of the sections the question's topic names, from the docs of the industry it names: built for the question, so they
+            # are not filtered by its words as the open search's pieces are
+            got = piece_lines_all(data["sections"])
+            # B7's dry run (23 Dec 2026, M6-01): a section picked only because its lead carries one of the question's words ("capacity" in the
+            # cement risks lead: "... new capacity, slower building ...") is not built for the question. When every section shown is such a
+            # one and the open search holds pieces on the question's subject ("Very. Leaving out Grasim ... the largest five ..."), those
+            # lead and the sections follow them: the first line is the one a reader, and the answer check, read first.
+            first = []
+            if got and all(isinstance(x, dict) and x.get("by_word") for x in data["sections"]):
+                for n2, a2, t2 in reads:
+                    e2 = _env(t2)
+                    d2 = e2.get("data") if e2 else None
+                    if n2 == "search_documents" and isinstance(d2, dict) and not d2.get("sections") and isinstance(d2.get("learn"), list):
+                        first = piece_lines(relevant(plain_pieces(d2["learn"]), question), question or str((a2 or {}).get("query") or ""))
+                        if first:
+                            used.append((n2, a2))
+                        break
+            if got:
+                shown = set(first)
+                lines += ([""] if lines else []) + ["From FinLit Learn:"] + first + [x for x in got if x not in shown]
+                used.append((name, args))
+                sections_shown = True
+        elif name == "search_documents" and isinstance(data.get("learn"), list) and not sections_shown:
+            # (when the sections of the industry the question names answered it, the open search's nearest pieces are not added beside them)
+            # OWN-AI (NO-KEY-READINESS.md W1): only the pieces on the question's subject; with none, no Learn lines (the next rung says what
+            # FinLit has). Asked without a question (a withdrawn or timed-out written answer), every piece read is kept, as before.
+            got = piece_lines(relevant(plain_pieces(data["learn"]), question), question or str((args or {}).get("query") or ""))
             if got:
                 lines += ([""] if lines else []) + ["From FinLit Learn:"] + got
                 used.append((name, args))
@@ -318,8 +448,45 @@ SUBJECTS: Tuple[Tuple[str, re.Pattern], ...] = tuple((label, re.compile(p, re.I)
     ("solvency ratio", r"\bsolvency\b"),
     ("realisation per tonne", r"\breali[sz]ations?\b|\bper tonne\b"),
     ("electric vehicle share", r"\belectric vehicles?\b|\bev share\b|\bev penetration\b"),
+    # OWN-AI (#873 M6-14, M6-15): the sections an industry question reads may carry other figures; these measures are named when none carries them
+    ("US FDA warning letters or import alerts", r"\bwarning letters?\b|\bimport alerts?\b"),
+    ("the PLI scheme", r"\bpli\b|\bproduction[- ]linked incentives?\b"),
 ))
 UNHELD = "FinLit's data read for this holds nothing on {what}; the nearest facts it has follow."
+
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's group D): what FinLit does not keep at all, checked against its tables,
+# tools and Learn docs (ask/coverage.FAMILIES and the 59 FinLit AI tools), each said by name in place of the general "does not hold a figure"
+# line, so the member learns what is missing and that nothing was guessed. Only what was checked is here: F&O build-up (the Trading Lab's
+# Order Flow), bulk and block deals, index and rupee series and the Global Desk's stories ARE kept and are not listed.
+NOT_KEPT: Tuple[Tuple[str, str, re.Pattern], ...] = tuple((group, what, re.compile(p, re.I)) for group, what, p in (
+    ("estimates", "analysts' estimates, consensus forecasts or target prices",
+     r"\banalysts?\b[^.?]{0,80}\b(?:cover\w*|estimates?|targets?|ratings?)\b|\bconsensus (?:estimates?|forecasts?)\b|\btarget prices?\b|"
+     r"\brange of estimates\b"),
+    ("global indicators", "outside nowcasts such as the Atlanta Fed's GDPNow", r"\bgdpnow\b|\bnowcasts?\b"),
+    ("private deals", "startup and venture funding records (funding rounds, unicorn counts, exits)",
+     r"\bunicorns?\b|\bventure (?:capital|funding)\b|\bstartup funding\b|\bfirst funding\b|\bfunding rounds?\b"),
+    ("private deals", "a list of private equity deals", r"\b(?:largest|biggest|top) (?:pe|private equity) deals?\b|\b(?:pe|private equity|buyout) deals\b"),
+    ("single facts", "freight-rate or shipping-time series", r"\bfreight(?:[- ]rates?)?\b|\bshipping (?:times|costs|rates)\b|\bcontainer rates?\b"),
+    ("single facts", "cement demand split by end use (housing, infrastructure, industry) or India's total cement tonnage; the listed makers' own "
+     "sales volumes, where FinLit holds them, are those companies' volumes, not the market's",
+     r"\bcement\b[^?]{0,80}\bend[- ]uses?\b|\bcement demand by\b"),
+))
+# every gap is bounded ([^?]{0,80}, never [^?]*): an unbounded gap before a word that may not follow is quadratic on a long question
+# a question about what a term means ("What is private equity, and how is it different from venture capital?", "Should I trust a target
+# price?") asks no figure, so it is never told a figure is not kept
+_CONCEPT_ASK = re.compile(r"^\s*(?:what (?:is|are) (?!the\b)(?:a |an )?[a-z' -]{2,40}(?:,|\?| and how)|should i\b|explain\b)|"
+                          r"\bwhat (?:does|do) [^?]{0,40}\bmean\b", re.I)
+NOT_KEPT_LINE = "FinLit does not keep {what}, so this is not answered from its data; nothing is guessed."
+
+
+def not_kept(question: str) -> Optional[str]:
+    """The line naming what FinLit does not keep that the question asks, or None (also for a question about what a term means). Pure:
+    tested."""
+    q = question or ""
+    if _CONCEPT_ASK.search(q):
+        return None
+    hit = next((what for _, what, rx in NOT_KEPT if rx.search(q)), None)
+    return NOT_KEPT_LINE.format(what=hit) if hit else None
 
 
 def unheld(question: str, lines: Sequence[str]) -> Optional[str]:
@@ -339,38 +506,1409 @@ def describe_only(lines: List[str]) -> List[str]:
     return [x for x in lines if not x.strip() or not reads_like_advice(x)]
 
 
-def have_text(question: str, named: Sequence[str]) -> Tuple[str, List[Dict[str, str]]]:
+def asked_about(question: str) -> str:
+    """OWN-AI: what was asked about, named in "what FinLit has" (the question itself, trimmed), so the reply says what it has no figure for
+    and never reads as an answer on another subject. Pure: tested."""
+    q = " ".join((question or "").split())
+    if not q:
+        return ""
+    return f' on "{q[:157] + "…" if len(q) > 160 else q}"'
+
+
+HAVE_AGAIN = "Ask again in a few minutes for a full written answer, or ask about one company, one figure or one period."
+HAVE_NARROW = "Ask about one company, one figure or one period, and FinLit answers from the figures it holds."
+
+
+def have_text(question: str, named: Sequence[str], written: bool = True,
+              nearest: Sequence[Dict[str, str]] = ()) -> Tuple[str, List[Dict[str, str]]]:
     """Rung 4, "what FinLit has on this": says plainly that FinLit holds no figure that answers it, why that can be, and the FinLit pages
-    with the nearest figures (the companies named, the pages the question's words point to, Learn). Never empty. Pure: tested."""
+    with the nearest figures (the companies named, the Learn pages an answer held back by the on-topic guard read (`nearest`, at most 2), the
+    pages the question's words point to, Learn). Never empty. Pure: tested."""
     from . import site_pages
     links: List[Dict[str, str]] = []
     for s in list(dict.fromkeys(x.upper() for x in named if x))[:3]:
         links.append({"to": f"/stocks/{s}", "label": f"{s} company report"})
+    for x in [y for y in nearest if str(y.get("to") or "").startswith("/learn")][:2]:
+        if not any(z["to"] == x["to"] for z in links):
+            links.append({"to": str(x["to"]), "label": str(x.get("label") or "FinLit Learn")})
     for p in site_pages.pages_for(question, 3):
         to = site_pages.link_of(p, {})
         if not any(x["to"] == to for x in links):
             links.append({"to": to, "label": p.title})
     if not any(x["to"].startswith("/learn") for x in links):
         links.append({"to": "/learn", "label": "FinLit Learn (sector, industry and economy documents)"})
-    lines = [f"{HAVE_INTRO}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. Nothing is guessed. "
+    kept = not_kept(question)
+    lines = [f"{kept} The nearest figures FinLit has are on these pages:" if kept else
+             f"{HAVE_INTRO}{asked_about(question)}: it may not be in the filings and data FinLit keeps, or FinLit could not read it just now. "
+             "Nothing is guessed. "
              "The nearest figures FinLit has are on these pages:"]
     lines += [f"- {x['label']}: finlitventures.com{x['to']}" for x in links]
-    lines.append("Ask again in a few minutes for a full written answer, or ask about one company, one figure or one period.")
+    # OWN-AI: "a full written answer in a few minutes" only when one can come (an engine failed for now); with no model (no key, local
+    # mode, a plan without written answers) it never would, so the reply does not promise it
+    lines.append(HAVE_AGAIN if written else HAVE_NARROW)
     return "\n".join(lines), links
+
+
+# A central bank, a development bank or a monetary authority is not the Banks industry (AI-CONTENT's #2188, 22 Dec 2026: "where do central banks
+# think the neutral rate is" (h2h CBK-10) read the Banks doc): their names are taken out before the industry is looked for, so "the RBI's hike and
+# bank margins" still reads the Banks doc.
+_CENTRAL_BANK = re.compile(r"\b(?:central\s+banks?|reserve\s+bank(?:\s+of\s+\w+)?|federal\s+reserve|world\s+bank|people'?s\s+bank\s+of\s+china|"
+                           r"bank\s+of\s+(?:england|japan|canada|korea|russia|international\s+settlements)|european\s+central\s+bank|"
+                           r"(?:asian|african|new)\s+development\s+bank|rbi|fed|fomc|ecb|boj|boe|pboc|mpc|imf)\b", re.I)
+
+
+# A question about another country's economy is not about an Indian industry (AI-CONTENT's routing check, 22 Dec 2026: "How deep is China's
+# property crisis, and how exposed are banks and local governments?" read India's Banks doc ahead of the China doc). "US" counts only in
+# capitals ("us" is a word); a question that also names India ("US tariffs on Indian textiles") keeps its industry.
+_ABROAD = re.compile(r"\b(?:china|chinese|taiwan(?:ese)?|japan(?:ese)?|korea(?:n)?|hong kong|singapore(?:an)?|united states|america(?:n)?|"
+                     r"euro ?(?:area|zone)|europe(?:an)?|germany|german|france|french|britain|british|united kingdom|brazil(?:ian)?|"
+                     r"russia(?:n)?|indonesia(?:n)?|vietnam(?:ese)?|australia(?:n)?|canada|canadian|mexico|mexican|saudi|uae|turkey|turkish|"
+                     r"argentin\w*|south africa(?:n)?|silicon valley|wall street)\b", re.I)
+_ABROAD_CAPS = re.compile(r"\b(?:US|U\.S\.|USA|UK|EU)\b")
+_INDIA = re.compile(r"\b(?:india|indian|indians|nse|bse|sensex|nifty|rbi|sebi|₹|rupees?|crore|lakh)\b", re.I)
+
+
+def abroad_only(question: str) -> bool:
+    """True when the question names another country or region and nothing Indian. Pure: tested."""
+    q = question or ""
+    return bool((_ABROAD.search(q) or _ABROAD_CAPS.search(q)) and not _INDIA.search(q))
 
 
 def industry_doc(question: str) -> Optional[str]:
     """The address of the one industry's FinLit Learn doc the question names (ownreports' industry words, deep report or not), or None (no
-    industry, or two, or no doc published). Pure: tested."""
+    industry, or two, or no doc published). A central bank's name does not name the Banks industry, and a question about another country
+    and nothing Indian names no Indian industry (abroad_only). Pure: tested."""
     from . import ownreports
     from ..learn import tree
-    hit = ownreports.any_industry_of(question)
+    hit = None if abroad_only(question) else ownreports.any_industry_of(_CENTRAL_BANK.sub(" ", question or ""))
     if not hit:
         return None
     d = tree.by_id().get(hit[0])
     if not d or d.get("phase") != 1 or not d.get("slug"):
         return None
     return str(d["slug"])
+
+
+# OWN-AI (A12b's analysis of ai-h2h-check run 6, #873, 22 Dec 2026): an industry question with no model read 3 pieces of the industry's
+# doc, 2 at most from a section, and never its sub-industries' docs, so a figure the docs hold did not reach the answer: steel's five risks
+# (M6-22), cement's margins and fuel costs (M6-03), five years of IT margins (M6-09, in the consulting sub-industry's doc), the electric share
+# of two-wheelers (M6-17, in the 2/3 Wheelers doc), RBI's 2026 changes and the banks' dates ahead (M6-08, M6-29). Each section of a deep
+# report opens with a lead line that states its figure; the question's topic names the section, so its lead is read, from every doc named.
+SECTION_TOPICS: Tuple[Tuple[Tuple[str, ...], re.Pattern], ...] = tuple((keys, re.compile(p, re.I)) for keys, p in (
+    (("risk",), r"\brisks?\b|\bthreats?\b|\bmost exposed\b"),
+    (("policy", "pol"), r"\brules?\b|\bregulat(?:ion|ions|ory|or|ors)\b|\bpolic(?:y|ies)\b|\bcirculars?\b|\bnorms\b|\bguidelines?\b|\bduty\b|"
+                        r"\bduties\b|\bschemes?\b|\bgst\b"),
+    (("watch", "ind"), r"\bwatch\b|\bdata releases?\b|\bupcoming\b|\bdates?\b|\bcalendar\b|\bnext (?:few|two|three|six|\d+) months\b"),
+    (("profit",), r"\bmargins?\b|\bprofitab\w*"),
+    (("quarter", "res"), r"\b(?:latest|last|this|recent|previous) quarter\b|\bgrew (?:revenue|sales|profit)\b"),
+    (("demand",), r"\bmarket size\b|\bhow big\b|\bdemand\b|\bvolumes?\b|\bexports?\b|\bimports?\b(?! alerts?)|\bsales\b|\belectric\b|"
+                  r"\bev share\b|\b(?:deposit|loan|credit) growth\b|\bdeposits? (?:grow|lag)\w*"),
+    (("money",), r"\b(?:make|makes|earn|earns) (?:their |its )?money\b|\bbusiness model\b|\bhow do\b[^?]{0,40}\bearn\b"),
+    (("peer", "cos"), r"\bmarket shares?\b|\bgained or lost\b|\b(?:which|what) companies\b|\bfastest\b|\bleaders?\b|\blead it\b"),
+    (("val",), r"\bvaluations?\b|\bp/?e\b|\bprice[- ]to[- ]\w+"),
+    (("bs",), r"\bbalance sheets?\b|\bnpas?\b|\bbad loans\b|\bnet debt\b|\bleverage\b"),
+))
+# a word the lead of any section may carry where no topic names it (exports in Specialty Chemicals' policy section)
+_SECTION_WORDS = re.compile(r"\b(?:exports?|imports?(?! alerts?)|electric|capacity|realisation|kiln|fuel)\b", re.I)
+# sub-industry docs a question names in other words than their titles
+_SUB_WORDS: Tuple[Tuple[str, re.Pattern], ...] = tuple((slug_end, re.compile(p, re.I)) for slug_end, p in (
+    ("2-3-wheelers", r"\b(?:two|three|2|3)[- ]?wheelers?\b|\bscooters?\b|\bmotorcycles?\b"),
+    ("passenger-cars-utility-vehicles", r"\bpassenger (?:vehicles?|cars?)\b|\butility vehicles?\b|\bsuvs?\b"),
+    ("tractors", r"\btractors?\b"),
+    ("private-sector-bank", r"\bprivate(?:[- ]sector)? banks?\b"),
+    ("public-sector-bank", r"\b(?:public[- ]sector|state[- ]owned|state|psu|government[- ]owned) banks?\b"),
+))
+
+
+# OWN-AI (run 6, the coordinator's B2, 23 Dec 2026): an economy doc the question names, read for its own sections: "What GST rates apply to
+# cement, cars and two-wheelers today, and what changed in the last year?" (M6-27) read only the 2/3 Wheelers doc's policy line, while the GST
+# doc's "Rates on everyday items" lead names all three ("ACs, TVs, small cars and cement fell to 18%; colas and big cars rose to 40%"). Its
+# sections have their own keys, so they are picked for that doc alone (an industry doc's "glance" is a count, not an answer).
+# A doc's sections follow what is asked of it: GST rates ("rates", "glance", "changed") or GST collections as a sign of demand ("read"); a
+# question that names GST for neither reads nothing from it.
+ECONOMY_DOCS: Tuple[Tuple[re.Pattern, str, Tuple[Tuple[re.Pattern, Tuple[str, ...]], ...]], ...] = (
+    (re.compile(r"\bgst\b|\bgoods and services tax\b", re.I), "/learn/economy/gst-rates-and-council", (
+        (re.compile(r"\brates?\b|\bslabs?\b|\bapply to\b|\bcharged on\b|\btax(?:ed)? on\b", re.I), ("rates", "glance", "changed")),
+        # collections only: "what do high-frequency indicators (GST, e-way bills, power) say about demand" (ECO-17) is not answered by how to
+        # read the GST figure (B7's dry run, 23 Dec 2026)
+        (re.compile(r"\bcollections?\b|\bmop[- ]up\b", re.I), ("read",)),
+    )),
+)
+
+
+def economy_docs(question: str) -> List[Tuple[str, Tuple[str, ...]]]:
+    """The economy docs the question names, each with the section keys read from it for what it asks. Pure: tested."""
+    q = question or ""
+    out: List[Tuple[str, Tuple[str, ...]]] = []
+    for rx, slug, asks in ECONOMY_DOCS:
+        if rx.search(q):
+            keys = next((k for ask, k in asks if ask.search(q)), None)
+            if keys:
+                out.append((slug, keys))
+    return out
+
+
+def section_topics(question: str) -> List[str]:
+    """The Learn section keys the question's topic names, in the order of the topics (empty: none). Pure: tested."""
+    out: List[str] = []
+    for keys, rx in SECTION_TOPICS:
+        if rx.search(question or ""):
+            out += [k for k in keys if k not in out]
+    return out
+
+
+def _name_words(name: str) -> List[str]:
+    return [w.rstrip("s") for w in re.findall(r"[a-z]{3,}", (name or "").lower()) if w not in {"and", "other", "the", "products"}]
+
+
+_SPAN = re.compile(r"\b(?:two|three|four|five|ten|several|\d{1,2}) years\b|\bover the years\b|\byear by year\b|\bfy ?\d{2}\b", re.I)
+
+
+def sub_docs(question: str, industry: Optional[str]) -> List[str]:
+    """The addresses of the Learn docs whose section leads answer an industry question: the sub-industries the question names (by their title's
+    words or their plain names; one whose title the industry named already holds is that industry), then the industry named, then, for a span
+    of years (the yearly series are in the sub-industries' reports, M6-09), its sub-industries when it has three or fewer. SECTION_DOCS at most.
+    Pure: tested."""
+    from ..learn import tree
+    q = " ".join((question or "").lower().split())
+    words = {w.rstrip("s") for w in re.findall(r"[a-z]{3,}", q)}
+    parent = next((d for d in tree.phase1() if industry and d.get("slug") == industry), None)
+    held = set(_name_words(str((parent or {}).get("name") or "")))
+    named: List[str] = []
+    for d in tree.phase1():
+        if d.get("level") != "sub" or not d.get("slug") or d.get("canonical"):
+            continue
+        slug = str(d["slug"])
+        nw = _name_words(str(d.get("name") or ""))
+        if nw and set(nw) <= held:
+            continue                                     # "Fertilizers" inside "Fertilizers & Agrochemicals": the industry's doc is read
+        if (nw and all(w in words for w in nw)) or any(slug.endswith("/" + end) and rx.search(q) for end, rx in _SUB_WORDS):
+            named.append(slug)
+    out = list(dict.fromkeys(named))
+    if industry:
+        out.append(industry)
+        if not named and parent and _SPAN.search(q):
+            kids = [str(k["slug"]) for k in tree.phase1() if k.get("parent_id") == parent.get("doc_id") and k.get("slug") and not k.get("canonical")]
+            if len(kids) <= 3:
+                out += kids
+    return list(dict.fromkeys(out))[:SECTION_DOCS]
+
+
+LOCKED_NOTE = " (this is the section's opening line; the full section opens on a paid plan)"
+MONTHLY_NOTE = " (a monthly figure; the question asks about a quarter)"
+_ASKS_QUARTER = re.compile(r"\bquarters?\b|\bq[1-4]\b", re.I)
+_A_MONTH = re.compile(r"\b(?:in|for) (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b")
+_A_QUARTER = re.compile(r"\b(?:Jan|Apr|Jul|Oct)\w*\s*[–-]\s*(?:Mar|Jun|Sep|Dec)\w* \d{4}\b|\bQ[1-4]\b")
+
+
+def monthly(lead: str, question: str) -> bool:
+    """A lead whose figure is one month's (\"registered in November 2026\") given for a question about a quarter (the coordinator, #873 M6-16:
+    monthly data must say it is monthly). Pure: tested."""
+    return bool(_ASKS_QUARTER.search(question or "") and _A_MONTH.search(lead) and not _A_QUARTER.search(lead))
+
+
+def subject_first(lead: str, doc: Any, section: Any) -> str:
+    """A section's lead opening with its subject, in the cited section's own words ("Power, demand and market size: Power use rose ..."), so a
+    reader (and the answer check, B7's dry run of 23 Dec 2026) sees what it is about before the figure; nothing new is said. A lead that
+    already opens with that label is left as it is. Pure: tested."""
+    d, sec = " ".join(str(doc or "").split()), " ".join(str(section or "").split())
+    if sec and not sec[:2].isupper():
+        sec = sec[0].lower() + sec[1:]
+    label = f"{d}, {sec}" if sec else d
+    if not d or lead.lower().startswith(label.lower()):
+        return lead
+    return f"{label}: {lead}"
+
+
+def section_pieces(reads: Sequence[Dict[str, Any]], topics: Sequence[str], question: str = "") -> List[Dict[str, Any]]:
+    """The leads of the sections the question's topic names (and of any section whose lead carries one of its words: exports, electric, ...)
+    from FinLit AI's read of each doc (/api/learn/ai), as Learn pieces, SECTION_LINES at most. A section this member's plan does not open
+    gives the line the page shows every plan, said so (the launch point: never a bare gap, never more than the page shows). Pure: tested."""
+    asked = {m.group(0).lower().rstrip("s") for m in _SECTION_WORDS.finditer(question or "")}
+    out: List[Dict[str, Any]] = []
+    seen: set = set()
+    for doc in reads:
+        if not isinstance(doc, dict) or not doc.get("found"):
+            continue
+        secs = [s for s in doc.get("sections") or [] if isinstance(s, dict) and str(s.get("answer_line") or "").strip()]
+        by_key = {str(s.get("key")): s for s in secs}
+        picked = [by_key[k] for k in topics if k in by_key]
+        by_topic = len(picked)
+        picked += [s for s in secs if s not in picked and asked and any(w in str(s["answer_line"]).lower() for w in asked)]
+        for i, s in enumerate(picked):
+            lead = " ".join(html.unescape(str(s["answer_line"])).split())
+            if lead in seen:
+                continue
+            seen.add(lead)
+            day = _day(doc.get("as_of"))
+            note = (MONTHLY_NOTE if monthly(lead, question) else "") + (LOCKED_NOTE if s.get("not_read") else "")
+            out.append({"text": subject_first(lead, doc.get("doc"), s.get("section")) + note, "doc": doc.get("doc"), "heading": s.get("section"),
+                        "cite": f"FinLit Learn: {doc.get('doc')} › {s.get('section')}" + (f" · {day}" if day else ""), "link": s.get("link"),
+                        **({"by_word": True} if i >= by_topic else {})})
+            if len(out) >= SECTION_LINES:
+                return out
+    return out
+
+
+# OWN-AI (the coordinator's go, 23 Dec 2026; #873): the Industry KPI registry (task #763/#887: each company's KPIs from its filings, each value
+# with its filing, date and page) answers "which private banks have the highest CASA ratio" exactly, once filled. With no model it was never
+# read. When the question names a registry measure and companies or one industry with a registry table, the figures come first, cited.
+KPI_ASK: Tuple[Tuple[str, re.Pattern], ...] = tuple((key, re.compile(p, re.I)) for key, p in (
+    ("casa", r"\bcasa\b|\bcurrent (?:and|&) savings"),
+    ("nim", r"\bnims?\b|\bnet interest margins?\b"),
+    ("gnpa", r"\bgross npas?\b|\bgnpa\b|\bgross non[- ]performing"),
+    ("nnpa", r"\bnet npas?\b|\bnnpa\b|\bnet non[- ]performing"),
+    ("pcr", r"\bprovision(?:ing)? coverage\b|\bpcr\b"),
+    ("credit_cost", r"\bcredit costs?\b"),
+    ("car", r"\bcapital adequacy\b|\bcrar\b"),
+    ("cet1", r"\bcet\s*1\b|\bcommon equity tier\b"),
+    ("realisation", r"\breali[sz]ations?\b"),
+    ("ebitda_per_tonne", r"\bebitda per tonne\b"),
+    ("steel_ebitda_t", r"\bebitda per tonne\b"),
+    ("cc_growth", r"\bconstant currency\b"),
+    ("deal_wins", r"\bdeal wins?\b|\btcv\b|\btotal contract value\b"),
+    ("attrition", r"\battrition\b"),
+    ("headcount", r"\bheadcount\b"),
+    ("anda_filed", r"\bandas?\b"),
+    ("anda_pending", r"\bandas?\b"),
+    ("rnd_pct", r"\br&d\b|\bresearch and development\b"),
+    ("us_revenue", r"\bus (?:revenue|sales|generics)\b"),
+    ("ev_share", r"\belectric vehicles?\b|\bev share\b|\bev penetration\b"),
+    ("plf", r"\bplant load factor\b|\bplf\b"),
+    ("arpu", r"\barpu\b|\baverage revenue per user\b"),
+    ("churn", r"\bchurn\b"),
+    ("order_book", r"\border books?\b"),
+    ("order_inflow", r"\border inflows?\b"),
+    ("presales", r"\bpre[- ]?sales\b|\bbookings\b"),
+    ("occupancy", r"\boccupancy\b"),
+    ("revpar", r"\brevpar\b"),
+    ("ssg", r"\bsame[- ]store\b"),
+    ("load_factor", r"\bload factor\b"),
+    ("export_share", r"\bexport share\b|\bdepend\w* (?:most )?on exports\b"),
+))
+KPI_TOP = 10                     # companies in a ranking from the registry's industry table
+KPI_SERIES = 3                   # of them, read for their periods when the question asks how a measure changed
+_KPI_TREND = re.compile(r"\bchang\w*\b|\btrend\b|\bover the (?:last|past)\b|\bmoved\b|\bgrew\b|\bfell\b|\brose\b", re.I)
+_KPI_LOW = re.compile(r"\blowest\b|\bsmallest\b|\bleast\b|\bweakest\b", re.I)
+_PERIODS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+_PERIODS_ASKED = re.compile(r"\b(?:last|past) (two|three|four|five|six|[2-6]) (?:quarters|years|periods)\b", re.I)
+
+
+def kpi_measures(question: str) -> List[str]:
+    """The registry measures the question names, in the registry's order. Pure: tested."""
+    return [k for k, rx in KPI_ASK if rx.search(question or "")]
+
+
+def kpi_periods(question: str) -> int:
+    """How many periods of each measure to give: those asked ("the last four quarters"), else 4 when it asks how it changed, else 1. Pure."""
+    m = _PERIODS_ASKED.search(question or "")
+    if m:
+        w = m.group(1).lower()
+        return int(w) if w.isdigit() else _PERIODS[w]
+    return 4 if _KPI_TREND.search(question or "") else 1
+
+
+def doc_symbols(slug: str) -> List[str]:
+    """The listed companies a packaged Learn report links to (its /stocks/<symbol> links): a sub-industry's members ("private banks"). Pure
+    over the packaged reports."""
+    from pathlib import Path
+    from ..learn import tree
+    d = next((x for x in tree.phase1() if x.get("slug") == slug), None)
+    f = Path(__file__).resolve().parents[1] / "learn" / "data" / "deep" / f"{(d or {}).get('doc_id')}.json"
+    try:
+        text = html.unescape(f.read_text(encoding="utf-8").replace("\\u0026", "&"))      # "J&amp;KBANK" is J&KBANK
+        return sorted(set(re.findall(r"/stocks/([A-Z][A-Z0-9&-]{1,19})(?![A-Za-z0-9&-])", text)))
+    except OSError:
+        return []
+
+
+def _kpi_value(v: Dict[str, Any]) -> str:
+    from . import kpis
+    try:
+        return kpis.said(v)
+    except Exception:
+        return ""
+
+
+def kpi_company_lines(body: Dict[str, Any], keys: Sequence[str], periods: int) -> List[str]:
+    """One line per measure asked for a company: its latest `periods` values, each with its filing, date and page. Pure: tested."""
+    sym = str(body.get("symbol") or "").upper()
+    out: List[str] = []
+    for m in body.get("measures") or []:
+        if not isinstance(m, dict) or m.get("measure") not in keys:
+            continue
+        vals = [x for x in (_kpi_value(v) for v in (m.get("values") or [])[:periods]) if x]
+        if vals:
+            out.append(f"- {sym}, {m.get('label')}: " + "; ".join(vals) + f" (FinLit's KPI registry, finlitventures.com/stocks/{sym})")
+    return out
+
+
+def kpi_ranking_lines(body: Dict[str, Any], key: str, low: bool = False, only: Sequence[str] = ()) -> Tuple[List[str], List[str]]:
+    """The registry's industry table ranked by one measure (highest first, or lowest), KPI_TOP at most, among `only` when given; each value with
+    its period, filing and page; a company whose latest period is older than most is said so. Returns (lines, symbols ranked). Pure: tested."""
+    rows = []
+    for c in body.get("companies") or []:
+        v = ((c or {}).get("values") or {}).get(key) if isinstance(c, dict) else None
+        if isinstance(v, dict) and isinstance(v.get("value"), (int, float)) and (not only or c.get("symbol") in only):
+            rows.append((str(c.get("symbol")), v))
+    if not rows:
+        return [], []
+    rows.sort(key=lambda r: r[1]["value"], reverse=not low)
+    rows = rows[:KPI_TOP]
+    common = max(set(v.get("period") for _, v in rows), key=lambda p: sum(1 for _, v in rows if v.get("period") == p))
+    label = next((m.get("label") for m in body.get("measures") or [] if isinstance(m, dict) and m.get("measure") == key), key)
+    out = [f"- {i}. {sym}, {label}: {_kpi_value(v)}" + (f" (an earlier period than {common})" if v.get("period") != common else "")
+           + f" (FinLit's KPI registry, finlitventures.com/stocks/{sym})" for i, (sym, v) in enumerate(rows, 1)]
+    return out, [s for s, _ in rows]
+
+
+async def kpi_reads(gw: Any, question: str, named: Sequence[str], industry: Optional[str]) -> Optional[Dict[str, Any]]:
+    """The registry's figures for the measures the question names: the companies named (their tables), or the industry named (its table,
+    ranked; for a question about change, the periods of the first KPI_SERIES), or None when nothing is asked or held. Signed-in members only,
+    the same for every plan (the routes' own rule)."""
+    from . import kpis
+    keys = kpi_measures(question)
+    if not keys or not hasattr(gw, "json"):
+        return None
+    periods = kpi_periods(question)
+    lines: List[str] = []
+    syms = list(dict.fromkeys(x.upper() for x in named if x))[:CARD_READS]
+    ranked: List[str] = []
+    if not syms and industry:
+        from ..learn import tree
+        doc = next((d for d in tree.phase1() if d.get("slug") == industry), None)
+        key = kpis.INDUSTRY.get(str((doc or {}).get("name") or ""))
+        if not key:
+            return None
+        body = await gw.json(f"/api/kpis/industry/{key}", {})
+        held = {m.get("measure") for m in (body or {}).get("measures") or [] if isinstance(m, dict)}
+        subs = [d for d in sub_docs(question, industry) if d != industry]
+        only = sorted({s for d in subs for s in doc_symbols(d)})
+        for k in [k for k in keys if k in held]:
+            got, order = kpi_ranking_lines(body or {}, k, bool(_KPI_LOW.search(question)), only)
+            if got:
+                scope = f" among {', '.join(str(next((d.get('name') for d in tree.phase1() if d.get('slug') == x), x)) for x in subs)}" if only else ""
+                lines += [f"Ranked by {next(m.get('label') for m in body['measures'] if m.get('measure') == k)}{scope}, latest period each:"] + got
+                ranked += [s for s in order if s not in ranked]
+        if periods > 1:
+            syms = ranked[:KPI_SERIES]
+    if syms:
+        got = await asyncio.gather(*(gw.json(f"/api/kpis/company/{s}", {}) for s in syms), return_exceptions=True)
+        for body in got:
+            if isinstance(body, dict):
+                lines += kpi_company_lines(body, keys, periods)
+    return {"lines": lines} if lines else None
+
+
+# OWN-AI (run 6 of the answer check, 23 Dec 2026): "Which Nifty 50 stocks saw FPI ownership fall by more than 1 percentage point between June
+# and September 2026?" (T2), "How did FII ownership change in each Nifty IT stock ...?" (T4), "Which Nifty 500 companies saw promoter pledging
+# rise by more than 5 percentage points in the latest quarter?" (Q9): FinLit's shareholding screen (task #561, GET /api/ownership/screen) answers
+# each exactly from the filings it stores, but only the model's screen_shareholding tool read it; with no model the member got "not held".
+# When the question names an index FinLit keeps, a holder and an ownership change, the screen is read with the question's own conditions and
+# quarters, and its figures come first with the screen's source, date, what it could not check and why.
+OWNER_HOLDERS: Tuple[Tuple[str, re.Pattern], ...] = tuple((h, re.compile(p, re.I)) for h, p in (
+    ("pledge", r"\bpledg\w*"),
+    ("lock_in", r"\block[- ]?ins?\b"),
+    ("promoter", r"\bpromoters?\b(?!'?s? pledg| pledg)"),
+    ("fii", r"\bf[ip]is?\b|\bforeign (?:institution\w*|investors?|portfolio investors?|funds?)\b"),
+    ("dii", r"\bdiis?\b|\bdomestic institution\w*"),
+    ("mf", r"\bmutual funds?\b|\bmfs?\b"),
+    ("public", r"\bretail (?:investors?|holding|ownership|shareholders?|shareholding)\b|\bpublic shareholding\b"),
+    ("government", r"\bgovernment(?:'s)? (?:holding|stake|ownership|shareholding)\b"),
+))
+_OWNERSHIP = re.compile(r"\bownership\b|\bhold(?:ing|ings)?\b|\bstakes?\b|\bpledg|\bshareholding\b|\block[- ]?in", re.I)
+_OWNER_MOVE = re.compile(r"\b(?P<verb>rise|rises|rose|risen|rising|increase[ds]?|increasing|gain(?:ed|s)?|up|raised?|fall|falls|fell|fallen|falling|"
+                         r"drop(?:ped|s)?|decline[ds]?|declining|cut|down|decrease[ds]?|reduced?)\b[^.?;\d]{0,60}"
+                         r"(?P<n>\d{1,3}(?:\.\d{1,2})?) ?(?:percentage points?|pp|pts?|points?|%)", re.I)
+# CodeQL (23 Dec 2026): one bounded gap holding no digit, so "by", "more than" and the spaces need no pattern of their own and the gap and the
+# number can never trade characters; a question is scanned to OWNER_SCAN characters at most
+OWNER_SCAN = 600
+_UP = re.compile(r"^(?:rise|rises|rose|risen|rising|increase[ds]?|increasing|gain(?:ed|s)?|up|raised?)$", re.I)
+_SPAN_Q = re.compile(r"\b(?:between|from) {1,3}([A-Za-z]{3,9})\.?(?: {1,3}(\d{4}))? {1,3}(?:and|to) {1,3}([A-Za-z]{3,9})\.? {1,3}(\d{4})\b", re.I)
+OWNER_SHOWN = 15
+
+
+def _index_names() -> List[Tuple[re.Pattern, str]]:
+    """Each index FinLit keeps as a pattern of its label's words (longest first), with a few common names."""
+    from ..screener.catalog import INDEX_LISTS
+    names = [(label, code) for code, (label, _) in INDEX_LISTS.items()]
+    names += [("Bank Nifty", "NIFTYBANK"), ("Nifty Financial Services", "NIFTYFINSERVICE"), ("Nifty Fifty", "NIFTY50"),
+              ("Nifty Information Technology", "NIFTYIT"), ("Nifty PSU Banks", "NIFTYPSUBANK")]
+    names.sort(key=lambda x: -len(x[0]))
+    return [(re.compile(r"\b" + r"\s*".join(re.escape(w) for w in label.split()) + r"\b", re.I), code) for label, code in names]
+
+
+def ownership_ask(question: str) -> Optional[Dict[str, str]]:
+    """The shareholding screen's parameters a question asks (index, from, to, where, show), or None when it does not name an index FinLit keeps,
+    a holder and an ownership change. Pure: tested."""
+    from ..holdings_screen import quarter_key
+    q = " ".join((question or "")[:OWNER_SCAN].split())   # bounded, and any run of spaces, tabs or newlines read as one space
+    if not _OWNERSHIP.search(q):
+        return None
+    index = next((code for rx, code in _index_names() if rx.search(q)), None)
+    found = [(m.start(), h) for h, rx in OWNER_HOLDERS for m in rx.finditer(q)]
+    if not index or not found:
+        return None
+    found.sort()
+    where: List[str] = []
+    for m in _OWNER_MOVE.finditer(q):
+        before = [h for at, h in found if at < m.start()]
+        if before:
+            n = float(m.group("n"))
+            where.append(f"{before[-1]}>{n:g}" if _UP.match(m.group("verb")) else f"{before[-1]}<-{n:g}")
+    # mutual funds alone are not stored: the screen says so for a condition on them and shows the DII total (which holds them) in their place
+    shown = [("dii" if h == "mf" else h) for _, h in found]
+    out = {"index": index, "show": ",".join(dict.fromkeys(shown)), "where": ",".join(dict.fromkeys(where))}
+    span = _SPAN_Q.search(q)
+    if span:
+        a, b = f"{span.group(1)[:3]} {span.group(2) or span.group(4)}", f"{span.group(3)[:3]} {span.group(4)}"
+        if quarter_key(a) and quarter_key(b):
+            out.update({"from": a, "to": b})
+    return out
+
+
+def _pts(x: float) -> str:
+    return ("+" if x > 0 else "−" if x < 0 else "") + f"{abs(x):.2f} pts"
+
+
+def ownership_lines(d: Dict[str, Any]) -> List[str]:
+    """The screen's answer as lines: what was compared, the companies that met the conditions with each holder's two quarters and the change,
+    what was not applied and why, the move across the index, what could not be checked and why, then the source and date. Pure: tested."""
+    idx, quarters = d.get("index") or {}, d.get("quarters") or {}
+    cols = d.get("columns") or {}
+    short = {h: {"Foreign institutions": "FII/FPI", "Domestic institutions": "DII"}.get(str(v).split(" (")[0], str(v).split(" (")[0]) for h, v in cols.items()}
+    out = [f"FinLit's shareholding screen of the {idx.get('name')} ({idx.get('members')} companies as listed today), {quarters.get('compared')}:",
+           "- Conditions: " + "; ".join(str(c) for c in d.get("conditions") or []) + "."]
+    matches = d.get("matches") or []
+    if not matches:
+        out.append(f"- No company met them ({d.get('checked')} checked).")
+    for m in matches[:OWNER_SHOWN]:
+        figs = []
+        for h in cols:
+            v = m.get(h)
+            figs.append(f"{short[h]} {v[0]:.2f}% → {v[1]:.2f}% ({_pts(v[2])})" if isinstance(v, list) and len(v) == 3
+                        else f"{short[h]}: {v}")
+        out.append(f"- {m.get('name') or m.get('symbol')} ({m.get('symbol')}): " + "; ".join(figs) + f" (finlitventures.com/stocks/{m.get('symbol')})")
+    more = int(d.get("matched") or 0) - min(len(matches), OWNER_SHOWN)
+    if more > 0:
+        out.append(f"- … and {more} more companies met them.")
+    for n in d.get("notApplied") or []:
+        out.append(f"- Not applied: {n.get('condition')}. {n.get('why')}")
+    for h, b in (d.get("acrossTheIndex") or {}).items():
+        if isinstance(b, dict) and b.get("companies"):
+            med = b.get("medianChangePts")
+            out.append(f"- Across the index, {short.get(h, h)}: rose at {b.get('rose')}, fell at {b.get('fell')}, unchanged at {b.get('unchanged')} of "
+                       f"{b.get('companies')} companies" + (f"; median change {_pts(float(med))}" if isinstance(med, (int, float)) else "") + ".")
+    for n in (d.get("noData") or [])[:3]:
+        syms = ", ".join(n.get("symbols") or [])
+        out.append(f"- Not checked: {n.get('count')} ({n.get('reason')})" + (f": {syms}" + (" …" if n.get("notNamed") else "") if syms else "") + ".")
+    notes = [str(x) for x in d.get("notes") or [] if "today's list" in str(x) or "not investment advice" in str(x)]
+    out.append(f"Source: {d.get('source')}; {d.get('asOf')}." + (" " + " ".join(notes) if notes else ""))
+    return out
+
+
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's B1): "Which NSE sectors shifted from weak to broad-based strength during
+# November 2026? Was the move FII- or DII-led?" (T1) and "Which sectors moved into confirmed strength on Sector Pulse in the last week, and on
+# what date did each change?" (N3) are answered by FinLit's Sector Pulse history with NSDL's fortnightly FPI flows by sector (task #562,
+# ask/sector_turns.get_sector_history), but only the model's tool read them; with no model the member got "not held". When the question asks
+# which sectors turned, shifted or moved into strength, that tool's own reading is rendered: each shift with its first day, whether it came
+# from weak, the sector's FPI flow for the fortnight, the market-wide FII and DII figures, and plainly that DII flows by sector are not published.
+_TURN_SUBJECT = re.compile(r"\bsectors?\b|\bindustr(?:y|ies)\b|\bsector pulse\b", re.I)
+_TURN_MOVE = re.compile(r"\bshift(?:ed|s|ing)?\b|\bturn(?:ed|s|ing)?\b|\bmov(?:ed|e|es|ing) into\b|\bbroad[- ]based strength\b|\bconfirmed strength\b|"
+                        r"\brising together\b|\bbounc(?:ed|ing) back\b|\binto strength\b|\bthrust\b", re.I)
+_TURN_CONFIRMED = re.compile(r"\bconfirmed\b|\brising together\b", re.I)
+_TURN_MONTH = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{4})\b", re.I)
+_TURN_WEEKS = re.compile(r"\b(?:last|past)\s+(?:(\d+|two|three|four|six|eight)\s+)?weeks?\b", re.I)
+TURNS_SHOWN = 12
+
+
+def turns_ask(question: str, today: Optional[Any] = None) -> Optional[Dict[str, str]]:
+    """The Sector Pulse history read a question asks (month, or start for "the last week"/"the last N weeks"; industries when it asks about
+    industries alone; confirmed: only moves into Confirmed), or None when it does not ask which sectors turned. Pure: tested."""
+    from datetime import date as _d, timedelta as _td
+    q = question or ""
+    if not (_TURN_SUBJECT.search(q) and _TURN_MOVE.search(q)):
+        return None
+    # the market's breadth reading only: "which sectors ..." or Sector Pulse named, never a business turning ("turned profitable")
+    if not re.search(r"\bwhich (?:nse |indian )?(?:sectors|industries)\b|\bsector pulse\b|\bstrength\b|\bweak\b", q, re.I) or \
+            re.search(r"\bprofit\w*|\bloss(?:es)?\b|\bmargins?\b|\brevenue\b|\bdebt\b|\bearnings\b", q, re.I):
+        return None
+    out: Dict[str, str] = {}
+    if re.search(r"\bindustr", q, re.I) and not re.search(r"\bsectors?\b", q, re.I):
+        out["show"] = "industries"
+    m = _TURN_MONTH.search(q)
+    w = _TURN_WEEKS.search(q)
+    if m:
+        out["month"] = f"{m.group(2)}-{('jan feb mar apr may jun jul aug sep oct nov dec'.split().index(m.group(1).lower()[:3]) + 1):02d}"
+    elif w:
+        n = w.group(1) or "1"
+        n = int(n) if n.isdigit() else {"two": 2, "three": 3, "four": 4, "six": 6, "eight": 8}[n.lower()]
+        day = today or _d.today()
+        out["start"] = (day - _td(days=7 * n)).isoformat()
+    if _TURN_CONFIRMED.search(q):
+        out["confirmed"] = "yes"
+    return out
+
+
+def _cr(v: Any) -> str:
+    return (f"₹{v:,.0f} Cr" if v >= 0 else f"−₹{abs(v):,.0f} Cr") if isinstance(v, (int, float)) else "not stated"
+
+
+def turns_lines(out: Any, confirmed: bool = False) -> List[str]:
+    """get_sector_history's reading as lines: the window, each shift into broad strength (or into Confirmed alone) with its first day, from weak
+    or not, the state at the window's end and the sector's FPI flow for that fortnight, the market-wide FII and DII figures, the DII gap, then
+    the source and date. [] when the history could not be read. Pure: tested."""
+    d = getattr(out, "data", None) or {}
+    if not d.get("window"):
+        return []
+    from datetime import date as _d
+    fmt = lambda x: f"{_d.fromisoformat(x).day} {_d.fromisoformat(x):%b %Y}"    # noqa: E731
+    shifts = [s for s in d.get("shiftsIntoBroadStrength") or [] if not confirmed or s.get("to") == "Confirmed" or s.get("stateAtWindowEnd") == "Confirmed"]
+    what = "into Confirmed (most stocks trending up together)" if confirmed else "into broad-based strength"
+    lines = [f"FinLit's Sector Pulse history, {d['window']['label']} (week closes: {', '.join(d.get('weekCloses') or [])}): {d.get('show')} that moved {what}:"]
+    if not shifts:
+        lines.append(f"- None of the {d.get('show')} moved {what} in this window.")
+    for s in sorted(shifts, key=lambda x: (x.get("firstDay") or "", x.get("group") or ""))[:TURNS_SHOWN]:
+        line = f"- {s.get('group')}: {s.get('from')} to {s.get('to')} on {fmt(s['firstDay'])}"
+        if s.get("fromWeak"):
+            line += f", from weak (last Washout or Fading reading {fmt(s['lastWeakDay'])})" if s.get("lastWeakDay") else ", from weak"
+        if s.get("stateAtWindowEnd") and s.get("stateAtWindowEnd") != s.get("to"):
+            line += f"; {s['stateAtWindowEnd']} at the window's end"
+        cell = s.get("turnFortnightFpi") or {}
+        if cell.get("status") == "ok":
+            pct = cell.get("netAsPctOfFpiHoldings")
+            line += (f"; FPIs' net investment in the sector, NSDL {cell.get('fortnight')}: {_cr(cell.get('fpiEquityNetCr'))}"
+                     + (f" ({pct}% of their holdings)" if pct is not None else "") + (", so FII-led" if (cell.get("fpiEquityNetCr") or 0) > 0 else ""))
+        elif cell:
+            line += f"; FPI flow for {cell.get('fortnight')}: {cell.get('reason')}"
+            before = s.get("fortnightBeforeFpi") or {}
+            if before.get("status") == "ok":
+                line += f" (the fortnight before, {before.get('fortnight')}: {_cr(before.get('fpiEquityNetCr'))})"
+        lines.append(line + ".")
+    if len(shifts) > TURNS_SHOWN:
+        lines.append(f"- … and {len(shifts) - TURNS_SHOWN} more.")
+    if d.get("weakToBroadStrength") and not confirmed:
+        lines.append("- From weak to broad strength: " + ", ".join(d["weakToBroadStrength"]) + ".")
+    mk = d.get("marketWideByFortnight")
+    if isinstance(mk, dict) and mk and "status" not in mk:
+        for label, v in mk.items():
+            if isinstance(v, dict) and v.get("sessions"):
+                lines.append(f"- Market-wide, {label} ({v.get('sessions')} sessions): FIIs net {_cr(v.get('fiiNetCr'))}, DIIs net {_cr(v.get('diiNetCr'))}"
+                             + (f" ({v['basis']})" if v.get("basis") else "") + ".")
+    lines.append("- DII flows by sector are not published by any source, so no move is called DII-led by sector; a move is called FII-led only "
+                 "where FPIs were net buyers of that sector in that fortnight.")
+    for w in d.get("weeksWithNoSession") or []:
+        lines.append(f"- No reading for the {w.get('week')}: {w.get('reason')}.")
+    notes = [str(n) for n in getattr(out, "notes", []) or [] if "six months" in str(n) or "latest session" in str(n) or "could not be read" in str(n)]
+    lines.append(f"Source: {getattr(out, 'source', '')}; history as of {d.get('historyDate')}." + (" " + " ".join(notes) if notes else "")
+                 + " Describes what the data shows; not a recommendation.")
+    return lines
+
+
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's B4): "What is Reliance Industries' 5-year EPS CAGR from FY21 to FY26,
+# adjusted for the October 2024 1:1 bonus issue?" (Q5) and "Compute ITC's EPS growth from FY24 to FY26 ... Show the working." (S4) got "holds
+# nothing on EPS growth" with no model, while FinLit's financials hold every year's EPS: the company's own reported figure adjusted for each
+# later bonus and split where held, else the provider's, already on today's share count (task #896, ask/growth.py). The growth rate is worked
+# out here, with its working, from those figures alone: (last / first)^(1 / years) - 1, never adjusted again for a bonus.
+_GROWTH_ASK = re.compile(r"\bcagr\b|\bcompound(?:ed)? (?:annual )?growth\b|\bgrowth\b|\bgrows?\b|\bgrew\b|\bgrown\b|\bgrowing\b", re.I)
+_LIKE_FOR_LIKE = re.compile(r"\bexcluding\b|\bex[- ](?!dividend)\w+|\blike[- ]for[- ]like\b|\bwithout the\b", re.I)
+GROWTH_READS = 3
+
+
+def growth_ask(question: str) -> Optional[Tuple[str, int, int]]:
+    """(metric, first FY, last FY) when the question asks a growth rate of EPS, revenue or net profit between two named fiscal years; else
+    None. Pure: tested."""
+    from . import growth
+    q = question or ""
+    if not _GROWTH_ASK.search(q):
+        return None
+    metric = growth._metric(q)
+    years = sorted(set(growth._years(q)))
+    if not metric or len(years) < 2:
+        return None
+    return metric, years[0], years[-1]
+
+
+def growth_lines(sym: str, data: Dict[str, Any], metric: str, first: int, last: int, question: str = "") -> List[str]:
+    """A company's growth rate between two fiscal years from its financials (get_financials' data), with the working and the basis of its
+    figures; a year FinLit does not hold is said so, never filled. Pure: tested."""
+    from . import growth
+    rows = growth.series(data)
+    row, basis = rows.get(metric) or {}, ""
+    rep = rows.get("eps_reported") or {} if metric == "eps" else {}
+    if first in rep and last in rep:
+        row, basis = rep, "reported"
+    name = growth.NAME[metric]
+    what = "EPS" if metric == "eps" else name
+    missing = [f"FY{y:02d}" for y in (first, last) if y not in row]
+    src = f"(FinLit's financials, finlitventures.com/stocks/{sym})"
+    if missing:
+        return [f"- {sym} {what}: FinLit's financials hold no figure for {' or '.join(missing)}, so the growth rate is not worked out {src}."]
+    a, b, n = row[first], row[last], last - first
+    amt = (lambda v: f"₹{v:,.2f}") if metric == "eps" else (lambda v: f"₹{v:,.0f} Cr")
+    rate = growth.right_cagr(a, b, n)
+    if rate is None:
+        out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; a loss at either end has no compound growth rate {src}."]
+    else:
+        out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; compound annual growth (CAGR) of {rate:.1f}% a year over {n} "
+               f"year{'s' if n != 1 else ''}, worked as ({b:g} ÷ {a:g})^(1/{n}) − 1 (in all {(b / a - 1) * 100:.1f}%) {src}."]
+    if metric == "eps":
+        if basis == "reported":
+            out.append("- Basis: the EPS the company printed in its own filings, adjusted for each later bonus and split, so both years are on "
+                       "today's share count.")
+        else:
+            prov = str(((data.get("epsBasis") or {}).get("provider")) or "").strip()
+            out.append("- Basis: FinLit's per-share figures, already on today's share count after every later bonus and split; they are never "
+                       "adjusted again." + (f" {prov}" if prov else ""))
+        if re.search(r"\bbonus\b|\bsplit\b", question or "", re.I):
+            out.append("- The bonus is already in these figures: halving the earlier year's EPS again would count it twice.")
+    if _LIKE_FOR_LIKE.search(question or ""):
+        out.append(f"- These are {sym}'s figures as reported; a like-for-like figure that leaves out one business is not in FinLit's data, so none "
+                   "is given.")
+    return out
+
+
+async def _financials(gw: Any, sym: str) -> Dict[str, Any]:
+    from . import tools as T
+    got = await T.BY_NAME["get_financials"].handler(gw, {"symbol": sym, "period": "annual", "limit": 12})
+    return got.data if isinstance(getattr(got, "data", None), dict) else {}
+
+
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's B7): "What is the beta of a portfolio of 40% HDFC Bank, 30% Reliance
+# Industries and 30% Infosys against the Nifty 50?" (N-beta) and "What is the correlation between the Nifty IT index and USD/INR over the last
+# year?" (N-fx) got "not held" with no model, while FinLit keeps the closes and the risk sums (task #563, ask/risk.py: portfolio_risk and
+# get_market_series, hand-checked in tests/test_ask_563.py). The no-key ladder reads those two tools the same way, and says their working, window
+# and source. It describes how the series moved; never a forecast, never a suggestion of weights.
+_BETA_ASK = re.compile(r"(?<!smart-)(?<!smart )\bbeta\b", re.I)     # "smart-beta ETFs" is a kind of fund, not a beta asked
+_CORR_ASK = re.compile(r"\bcorrelat\w*", re.I)
+_WEIGHT = re.compile(r"(?P<w>\d{1,3}(?:\.\d{1,2})?) ?%(?: (?:in|of|is|on))? (?P<name>[^,;?%\d]{2,60})")
+# Where a weighted name ends: the first " and " / " plus " / " & " (or one at the very end), or " against " / " versus " / " vs " / " relative to ".
+# Found with fixed-length patterns and cut with a slice, never "<separator> .*$" in a sub: that retries the scan to the end from every separator
+# when it fails (a line break), quadratic in the length (CodeQL, "polynomial regular expression on uncontrolled data", 23 Dec 2026).
+_WEIGHT_CUT = re.compile(r" (?:and|plus|&)(?: |$)| (?:against|versus|vs\.?|relative to) ", re.I)
+_AGAINST = re.compile(r"\b(?:against|versus|vs\.?|relative to) (?:the )?(?P<b>[A-Za-z0-9&/ ]{2,30})", re.I)
+_PAIR = re.compile(r"\bbetween (?:the )?(?P<a>[A-Za-z0-9&/ ]{2,30}) and (?:the )?(?P<b>[A-Za-z0-9&/ ]{2,30})|"
+                   r"\bof (?:the )?(?P<c>[A-Za-z0-9&/ ]{2,30}) (?:with|and|to) (?:the )?(?P<d>[A-Za-z0-9&/ ]{2,30})", re.I)
+_SERIES_CUT = re.compile(r" (?:index|over|in|during|for|since|across|from|this|last|past)\b", re.I)     # where a series' name ends (as above)
+_RISK_LOOK = ((re.compile(r"\b(?:3|three) years?\b", re.I), "3y"), (re.compile(r"\b(?:2|two) years?\b", re.I), "2y"),
+              (re.compile(r"\b(?:6|six) months?\b|\bhalf[- ]year\b", re.I), "6m"))
+RISK_SCAN = 400
+
+
+def _series(name: str) -> Optional[str]:
+    """The risk tools' code for an index or USD/INR the words name, only when FinLit's own list names it (never a guessed code)."""
+    from . import risk
+    words = _cut(_SERIES_CUT, " ".join((name or "").split())).strip(" .")
+    try:
+        risk.series_code("NIF50")                           # fills the list of names once
+    except Exception:
+        return None
+    return (risk._ALIAS or {}).get(risk._norm(words)) if words else None
+
+
+def _cut(rx: "re.Pattern[str]", text: str) -> str:
+    """text up to the first match of rx (a fixed-length pattern), else all of it: linear in the length. Pure: tested."""
+    m = rx.search(text)
+    return text[:m.start()] if m else text
+
+
+def risk_ask(question: str) -> Optional[Dict[str, Any]]:
+    """What the risk tools are asked by a question: {"kind": "beta", "weights": [(weight, words)], "benchmark", "lookback"} for a beta of named
+    shares, or {"kind": "corr", "series": [code, code], "lookback"} for a correlation of two series FinLit keeps; else None. Pure: tested."""
+    q = " ".join((question or "")[:RISK_SCAN].split())
+    look = next((v for rx, v in _RISK_LOOK if rx.search(q)), "1y")
+    if _CORR_ASK.search(q) and not _BETA_ASK.search(q):
+        m = _PAIR.search(q)
+        if not m:
+            return None
+        a, b = (m.group("a"), m.group("b")) if m.group("a") else (m.group("c"), m.group("d"))
+        codes = [_series(a), _series(b)]
+        if not all(codes) or codes[0] == codes[1]:
+            return None
+        if "USDINR" in codes and codes[0] == "USDINR":
+            codes = codes[::-1]                              # the index first: USD/INR's beta and correlation are read against it
+        return {"kind": "corr", "series": codes, "lookback": look}
+    if not _BETA_ASK.search(q):
+        return None
+    weights = [(float(m.group("w")), _cut(_WEIGHT_CUT, m.group("name")).strip(" .")) for m in _WEIGHT.finditer(q)]
+    m = _AGAINST.search(q)
+    bench = _series(m.group("b")) if m else "NIF50"
+    if not bench or bench == "USDINR":
+        return None
+    return {"kind": "beta", "weights": [(w, n) for w, n in weights if n], "benchmark": bench, "lookback": look}
+
+
+def _pct(v: Any) -> str:
+    return f"{v:+.2f}%" if isinstance(v, (int, float)) else "n/a"
+
+
+def risk_lines(kind: str, data: Dict[str, Any], symbols: Sequence[str] = ()) -> List[str]:
+    """The lines of a risk tool's result (portfolio_risk's or get_market_series' data), with the working, the window and the source. Pure:
+    tested."""
+    says = str((data.get("basis") or {}).get("says") or "")
+    if kind == "beta":
+        pf, bench = data.get("portfolio") or {}, data.get("benchmark") or {}
+        hold = [h for h in data.get("holdings") or [] if h.get("weightPct")]
+        bname = str(bench.get("name") or "the benchmark")
+        mix = ", ".join(f"{h['weightPct']:g}% {h['holding']}" for h in hold)
+        src = "FinLit's market data: NSE daily closes adjusted for splits and bonuses, and FinLit's index levels" + (
+            f", finlitventures.com/stocks/{symbols[0]}" if symbols else "")
+        what = f"the portfolio ({mix})" if len(hold) > 1 else (hold[0]["holding"] if hold else "the holding")
+        out = [f"- Beta of {what} against the {bname}: {pf.get('beta')}, worked as {pf.get('betaWorking')} ({says}) ({src})."]
+        if len(hold) > 1:
+            out.append(f"- Each holding's beta against the {bname}: " + "; ".join(
+                f"{h['holding']} {h.get('beta')} (volatility {h.get('volatilityPct')}% a year, {h.get('shareOfVariancePct')}% of the portfolio's "
+                "variance)" for h in hold) + ".")
+        out.append(f"- Volatility of {what}: {pf.get('volatilityPct')}% a year, correlation with the {bname} {pf.get('correlationWithBenchmark')}; "
+                   f"the {bname}'s own volatility {bench.get('volatilityPct')}% a year.")
+        out.append("- Beta is worked out as the covariance with the benchmark ÷ the benchmark's variance, on simple daily close-to-close returns "
+                   "over the dates every series shares, with the weights held fixed. It describes how these shares moved over this window; it is "
+                   "not a forecast and not a suggestion of weights.")
+        return out
+    rows = data.get("series") or []
+    if len(rows) < 2:
+        return []
+    a, b = rows[0], rows[1]
+    lvl = lambda r: f"{r.get('firstLevel'):,} to {r.get('lastLevel'):,}" if isinstance(r.get("firstLevel"), (int, float)) else "n/a"  # noqa: E731
+    out = [f"- Correlation of the {a['series']}'s daily returns with {b['series']}'s: {b.get('correlationWithFirst')} ({says}) (FinLit's index "
+           "levels and the FBIL reference rate as published by the RBI, finlitventures.com/markets).",
+           f"- Over the same window the {a['series']} moved from {lvl(a)} ({_pct(a.get('changePct'))}), volatility {a.get('volatilityPct')}% a year; "
+           f"{b['series']} from {lvl(b)} ({_pct(b.get('changePct'))}), volatility {b.get('volatilityPct')}% a year; {b['series']}'s beta against the "
+           f"{a['series']} {b.get('betaVsFirst')}."]
+    if "USDINR" in {a.get("code"), b.get("code")}:
+        out.append("- USD/INR is the FBIL reference rate, set at about 1:30 pm IST each working day, so its day is not the same moment as a market "
+                   "close. A correlation describes how the two moved together over this window; it is not a forecast.")
+    return out
+
+
+async def _risk_run(gw: Any, name: str, args: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], str]:
+    """(data, "") from one risk tool, or (None, the tool's own plain-words reason) when it cannot work it out (a short history, a gap)."""
+    from . import tools as T
+    got = await T.run(gw, name, args)
+    if got.get("error"):
+        return None, str(got.get("text") or "")
+    try:
+        return json.loads(got["text"]).get("data") or {}, ""
+    except (ValueError, TypeError):
+        return None, ""
+
+
+# a tool's reason is a finding only when the series were read and were too short ("These series share only 12 daily returns ..."); any other
+# reason (a price being prepared, a load that failed, a timeout) is said as not read just now, never as something FinLit found
+_RISK_FINDING = re.compile(r"^These (?:series|holdings and the benchmark) share only\b")
+
+
+def _risk_why(what: str, why: str) -> List[str]:
+    if not why or why.startswith("Invalid"):
+        return []
+    if _RISK_FINDING.match(why):
+        return [f"- FinLit's {what}: {why}"]
+    return [f"- FinLit could not read the {what} right now, so this is not worked out; nothing is guessed. Ask again in a few minutes."]
+
+
+async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[str]:
+    """The lines for a risk ask: the shares a beta names found in FinLit's list (each weight's own words; one named share alone counts 100%),
+    the tool read, and its lines; a share not found or a series FinLit cannot work out said so, never filled."""
+    from . import companies
+    if ask["kind"] == "corr":
+        data, why = await _risk_run(gw, "get_market_series", {"series": ask["series"], "lookback": ask["lookback"]})
+        if data is None:
+            return _risk_why("index and USD/INR series", why)
+        return risk_lines("corr", data)
+    holdings: List[Dict[str, Any]] = []
+    for w, words in ask["weights"]:
+        found = await companies.named_in(gw, words, limit=1)
+        if not found:
+            return [f"- FinLit's list of companies does not name \"{words}\", so the portfolio's beta is not worked out."]
+        holdings.append({"symbol": found[0], "weight": w})
+    if not holdings:
+        syms = list(dict.fromkeys(x.upper() for x in named if x))
+        if len(syms) != 1:
+            return []                                        # several shares with no weights: equal weights would be a guess
+        holdings = [{"symbol": syms[0], "weight": 100}]
+    data, why = await _risk_run(gw, "portfolio_risk", {"holdings": holdings, "benchmark": ask["benchmark"], "lookback": ask["lookback"]})
+    if data is None:
+        return _risk_why("share and index prices", why)
+    return risk_lines("beta", data, [h["symbol"] for h in holdings])
+
+
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's B6): "Why did Adani group stocks fall sharply today?" (NEW-03) and "What did
+# SEBI change at its latest board meeting?" (NEW-10) got "not held" with no model, while FinLit's Global Desk stores the day's stories (headline,
+# outlets, first seen, lead link; never an article's text; ask/world.py get_world_stories). The no-key ladder reads the stories naming the
+# subject and quotes each as its outlet's headline, with when and its links. A cause is only ever the outlet's own headline, never inferred;
+# no story naming it is said so by name.
+_MOVER = re.compile(r"\bwhy (?:did|is|are|was|were|have|has) (?:the )?(?P<who>[A-Za-z&.' -]{2,40}?)(?: group)?(?: stocks?| shares?)? "
+                    r"(?:fall|fell|falling|drop|dropped|dropping|slump\w*|crash\w*|tank\w*|plunge\w*|sink|sank|rise|rose|rising|rall\w+|jump\w*|"
+                    r"surge\w*|soar\w*|gain\w*)\b", re.I)
+_MARKET_WORDS = re.compile(r"^(?:stock )?markets?$|^(?:nifty|sensex|indian market|stocks|shares|it|they|this stock|the stock)$", re.I)
+_REGULATOR = re.compile(r"\b(?P<who>sebi|rbi|irdai|pfrda)\b[^?]{0,60}\b(?:board meeting|chang\w*|announc\w*|circular|new rules?|decid\w*|approv\w*)\b|"
+                        r"\b(?:chang\w*|announc\w*|decid\w*|approv\w*)\b[^?]{0,40}\b(?P<who2>sebi|rbi|irdai|pfrda)\b", re.I)
+_TODAY = re.compile(r"\btoday\b|\btoday's\b|\bthis morning\b|\bnow\b", re.I)
+# the desk keeps the last 72 hours: only a question about now is asked of it ("What RBI rules changed in 2026", "when did the repo rate last
+# change", "Why did Maruti's margins fall this quarter" are not)
+_RECENT = re.compile(r"\btoday\b|\btoday's\b|\byesterday\b|\bthis (?:morning|week)\b|\bovernight\b|\blatest\b|\bjust\b|\brecently\b|"
+                     r"\bboard meeting\b", re.I)
+STORIES_SHOWN = 5
+
+
+def news_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"words", "hours", "who"} for a question asking why a named company or group moved, or what a regulator changed; else None. Pure:
+    tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _RECENT.search(q):
+        return None
+    m = _MOVER.search(q)
+    if m:
+        who = re.sub(r"(?i)\b(?:group|stocks?|shares?)\b", "", m.group("who")).strip(" .'")
+        if who and "'" not in who and not _MARKET_WORDS.match(who):          # "Maruti's margins" is a figure, not a share's move
+            return {"words": who, "hours": 24 if _TODAY.search(q) else 72, "who": f"{who} group" if " group" in m.group(0).lower() else who}
+        return None
+    m = _REGULATOR.search(q)
+    if m:
+        who = (m.group("who") or m.group("who2")).upper()
+        return {"words": who, "hours": 24 if _TODAY.search(q) else 72, "who": who}
+    return None
+
+
+def news_lines(ask: Dict[str, Any], data: Dict[str, Any]) -> List[str]:
+    """The Global Desk's stories naming the subject, each as its outlet's headline with when and its links; none said so. Pure: tested."""
+    rows = [r for r in data.get("stories") or [] if r.get("title")][:STORIES_SHOWN]
+    window = "the last 24 hours" if ask["hours"] == 24 else f"the last {ask['hours']} hours"
+    if not rows:
+        return [f"- FinLit's Global Desk holds no story naming {ask['who']} in {window}, so no reason is given; nothing is guessed "
+                "(finlitventures.com/world)."]
+    out = [f"- FinLit's Global Desk stories naming {ask['who']} in {window}, as their outlets headlined them; the reason is only what a "
+           "headline itself says, never added by FinLit:"]
+    for r in rows:
+        who = r.get("leadOutlet") or "an outlet"
+        when = f", first reported {r['firstReported']}" if r.get("firstReported") else ""
+        many = f", {r['outlets']}" if r.get("outlets") else ""
+        off = f", official release: {r['officialSource']}" if r.get("official") and r.get("officialSource") else ""
+        link = f"; {r['leadUrl']}" if r.get("leadUrl") else ""
+        out.append(f"- {who}: \"{r['title']}\"{when}{many}{off} (finlitventures.com{r.get('page') or '/world'}{link}).")
+    return out
+
+
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's B9): "Which companies raised money through QIPs and block deals this
+# quarter?" (DEA-17) got "not held" with no model, while FinLit keeps NSE's block and bulk deals (get_bulk_block_deals, market_deals) and the
+# exchange filings in which a company announces a QIP (get_news_and_filings). Both are read for the period asked. A block deal is a trade of
+# existing shares between holders, not money the company raised, and is labelled so; either store empty is said so by name.
+_DEALS_ASK = re.compile(r"\b(?P<qip>qips?|qualified institutional placements?)\b|\b(?P<kind>block|bulk) deals?\b", re.I)
+_DEALS_PERIOD = ((re.compile(r"\btoday\b", re.I), "today"), (re.compile(r"\bthis week\b|\blast 7 days\b", re.I), "week"),
+                 (re.compile(r"\bthis month\b|\blast 30 days\b", re.I), "month"), (re.compile(r"\bthis quarter\b|\blast 3 months\b", re.I), "quarter"),
+                 (re.compile(r"\bthis year\b|\blast 12 months\b", re.I), "year"))
+DEALS_SHOWN = 8
+
+
+def deals_ask(question: str, today: Optional[Any] = None) -> Optional[Dict[str, Any]]:
+    """{"qip", "deals" (block, bulk or None), "since" (a date), "period" (words)} for a question about QIPs or block/bulk deals over a period it
+    names; None for a question about what a term means, or with no period. Pure: tested."""
+    from datetime import date, timedelta
+    q = " ".join((question or "")[:300].split())
+    hits = list(_DEALS_ASK.finditer(q))
+    if not hits or _CONCEPT_ASK.search(q):
+        return None
+    period = next((v for rx, v in _DEALS_PERIOD if rx.search(q)), None)
+    if not period:
+        return None
+    d = today or date.today()
+    since = {"today": d, "week": d - timedelta(days=6), "month": d.replace(day=1), "quarter": date(d.year, 3 * ((d.month - 1) // 3) + 1, 1),
+             "year": date(d.year, 4, 1) if d.month >= 4 else date(d.year - 1, 4, 1)}[period]
+    words = {"today": "today", "week": "the last 7 days", "month": "this month", "quarter": f"this quarter (since {since.day} {since:%b %Y})",
+             "year": f"this financial year (since {since.day} {since:%b %Y})"}[period]
+    kinds = {m.group("kind").lower() for m in hits if m.group("kind")}
+    return {"qip": any(m.group("qip") for m in hits), "deals": ("block" if kinds == {"block"} else "bulk" if kinds == {"bulk"} else "all") if kinds else None,
+            "since": since, "days": max(1, (d - since).days + 1), "period": words}
+
+
+def _deal_cr(v: Any) -> str:
+    return f"₹{v:,.0f} Cr" if isinstance(v, (int, float)) and v >= 10 else (f"₹{v:,.2f} Cr" if isinstance(v, (int, float)) else "")
+
+
+def deals_lines(ask: Dict[str, Any], deals: Optional[Dict[str, Any]], filings: Optional[Dict[str, Any]]) -> List[str]:
+    """The deals and the QIP filings for the period, each with its date and source; a store read and empty said so; a store not read said as
+    not read right now.
+    Pure: tested."""
+    out: List[str] = []
+    if ask.get("deals") and deals is None:                 # a store not read is said as not read, never as empty
+        out.append("- FinLit could not read its deals data right now, so no deal is listed; nothing is guessed. Ask again in a few minutes.")
+    if ask.get("deals") and deals is not None:
+        kind = {"block": "Block deals", "bulk": "Bulk deals"}.get(ask["deals"], "Bulk and block deals")
+        rows = (deals.get("deals") or [])[:DEALS_SHOWN]
+        if rows:
+            out.append(f"- {kind} on NSE {ask['period']}, largest first, from FinLit's deals data (finlitventures.com/markets/block-bulk-deals). These "
+                       "are trades of existing shares between holders, not money the company raised:")
+            for r in rows:
+                who = " ".join(x for x in (str(r.get("client") or ""), str(r.get("side") or "").lower()) if x)
+                pct = f", {r['pctEquity']}% of its equity" if isinstance(r.get("pctEquity"), (int, float)) else ""
+                out.append(f"- {r.get('day')}: {r.get('name') or r.get('symbol')} ({r.get('symbol')}), {who} {r.get('qty'):,} shares at ₹{r.get('price')}, "
+                           f"{_deal_cr(r.get('valueCr'))}{pct}." if isinstance(r.get("qty"), (int, float)) else
+                           f"- {r.get('day')}: {r.get('name') or r.get('symbol')} ({r.get('symbol')}), {who}, {_deal_cr(r.get('valueCr'))}{pct}.")
+        else:
+            out.append(f"- FinLit's deals data holds no {kind.lower()} {ask['period']}; nothing is guessed (finlitventures.com/markets/block-bulk-deals).")
+    if ask.get("qip") and filings is None:
+        out.append("- FinLit could not read its News & filings right now, so no QIP filing is listed; nothing is guessed. Ask again in a few minutes.")
+    if ask.get("qip") and filings is not None:
+        since = ask["since"].isoformat()
+        rows = [r for r in filings.get("items") or [] if str(r.get("date") or "")[:10] >= since
+                and re.search(r"\bqip\b|qualified institution", f"{r.get('title') or ''} {r.get('category') or ''}", re.I)][:DEALS_SHOWN]
+        if rows:
+            out.append(f"- Exchange filings about a QIP {ask['period']}, from FinLit's News & filings (finlitventures.com/news), each in the company's "
+                       "own words:")
+            out += [f"- {str(r.get('date'))[:10]}: {r.get('company') or r.get('symbol')} ({r.get('symbol')}): \"{r.get('title')}\""
+                    + (f" ({r['link']})" if r.get("link") else "") + "." for r in rows]
+        else:
+            out.append(f"- FinLit's News & filings holds no exchange filing about a QIP {ask['period']}; nothing is guessed (finlitventures.com/news).")
+    return out
+
+
+# OWN-AI B8 (the coordinator's go, 23 Dec 2026): "which F&O stocks are seeing long build-up / the biggest OI change today" is answered on the
+# Trading Lab's Order Flow page (lab/flow.py: every few minutes in market hours, each F&O stock's price change, its futures' open interest change
+# against the previous close, and the build-up those two give). With no model it was never read. It is read here AS THE MEMBER: the Lab is open
+# by invitation (lab/access.lab_ctx), so a member with a grant gets the lists, described (price change, OI change, time, source; never a call),
+# and everyone else, signed in or not, gets the line that says the Lab is open by invitation. Nothing is read around the grant.
+_FLOW_KIND = (("long_buildup", r"\blong build[- ]?ups?\b"), ("short_buildup", r"\bshort build[- ]?ups?\b"),
+              ("short_covering", r"\bshort[- ]covering\b"), ("long_unwinding", r"\blong unwinding\b"))
+_FLOW_ASK = re.compile(r"\b(?:long|short) build[- ]?ups?\b|\bshort[- ]covering\b|\blong unwinding\b|\border flow\b|"
+                       r"\b(?:oi|open interest) (?:change|changes|build[- ]?ups?|added|addition|rising|rise|falling|fall|jump\w*|surge\w*)\b|"
+                       r"\b(?:rising|falling|highest|biggest|largest|most) (?:oi|open interest)\b|\boi gainers?\b", re.I)
+FLOW_SHOWN = 8
+FLOW_LABEL = {"long_buildup": "long build-up (price up, open interest up)", "short_buildup": "short build-up (price down, open interest up)",
+              "short_covering": "short covering (price up, open interest down)", "long_unwinding": "long unwinding (price down, open interest down)"}
+FLOW_INVITE = ("- The Trading Lab, where FinLit's Order Flow (open interest and build-up of F&O stocks) is, is open by invitation, and this "
+               "account does not have it, so that is not given here. Ask the FinLit team for access (finlitventures.com/lab).")
+FLOW_UNREAD = "- FinLit could not read its Order Flow right now, so no stock is listed; nothing is guessed. Ask again in a few minutes."
+
+
+def flow_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"kinds": the build-ups it names (none: all)} for a question about F&O stocks' open interest or build-up as the Order Flow shows it; None for a question
+    about what a term means, or about something else. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _FLOW_ASK.search(q) or _CONCEPT_ASK.search(q):
+        return None
+    return {"kinds": [k for k, rx in _FLOW_KIND if re.search(rx, q, re.I)]}
+
+
+def flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], error: str = "") -> List[str]:
+    """The Order Flow's stocks for the question (one build-up, or all), largest open-interest change first, each with its price change, its OI
+    change, the snapshot's time and the source; no grant said as the Lab's invitation, a read that failed as not read. Pure: tested."""
+    if data is None:
+        return [FLOW_INVITE if "open by invitation" in (error or "") else FLOW_UNREAD]
+    if not data.get("ready"):
+        why = " ".join(str(data.get("reason") or "").split())
+        return [f"- FinLit's Order Flow holds no snapshot for today yet; nothing is guessed. {why} (finlitventures.com/lab/flow)"]
+    day, at = str(data.get("tradeDay") or ""), str(data.get("takenAt") or "")[11:16]
+    kinds = list(ask.get("kinds") or [])
+    rows = [r for r in data.get("stocks") or [] if isinstance(r, dict) and isinstance(r.get("oiChangePct"), (int, float))
+            and isinstance(r.get("changePct"), (int, float)) and (not kinds or r.get("buildup") in kinds)]
+    rows.sort(key=lambda r: (-abs(r["oiChangePct"]), str(r.get("symbol"))))
+    what = " or ".join(FLOW_LABEL[k] for k in kinds) if kinds else "the largest open-interest changes"
+    when = f"at {at} IST on {day}" if at else f"on {day}"
+    if not rows:
+        return [f"- FinLit's Order Flow {when} shows no F&O stock in {what}; nothing is guessed (finlitventures.com/lab/flow)."]
+    out = [f"- F&O stocks in {what}, from FinLit's Order Flow {when} (exchange quotes read every few minutes; open interest of the current and "
+           "next futures contracts against the previous close), largest open-interest change first. A description of price and open interest, "
+           "never a call to trade (finlitventures.com/lab/flow):"]
+    for r in rows[:FLOW_SHOWN]:
+        b = str(r.get("buildup") or "").replace("_", " ").replace("buildup", "build-up")
+        out.append(f"- {r.get('name') or r.get('symbol')} ({r.get('symbol')}): price {r['changePct']:+.2f}%, futures open interest "
+                   f"{r['oiChangePct']:+.1f}%" + (f", {b}" if b and len(kinds) != 1 else "") + ".")
+    return out
+
+
+# OWN-AI B10 (the coordinator's go, 23 Dec 2026): "how is my portfolio doing today", "what is on my watchlist" was "not held" with no model,
+# though the member's own lists are on FinLit. They are read here AS THE MEMBER (get_my_portfolio, get_my_watchlists: /api/me/state and
+# /api/portfolio/overview, which applies the plan), so one member can only ever read their own lists. The answer carries a get_my_* tool, so it
+# is marked personal; the no-key answer is never cached or kept (ask/api.data_answer). A plan without the Equity portfolio gets the plan's line,
+# as the honest reply (never counted). Describes, never advises: what is held, its price and day's move, its share of the value; never a verdict.
+_MY_PORTFOLIO = re.compile(r"\bmy (?:equity )?(?:portfolio|holdings|stocks|shares)\b|\bwhat (?:do|did) i (?:own|hold)\b|\bstocks i (?:own|hold)\b", re.I)
+_MY_WATCH = re.compile(r"\bmy watch ?lists?\b|\bon my watch ?list\b", re.I)
+# hypotheticals, advice, verdicts and the measures other rungs answer (risk: B7's portfolio risk; exposure: get_my_exposure)
+_MY_NOT = re.compile(r"\bif\b|\bshould\b|\bwould\b|\bcould\b|\bgood\b|\bbad\b|\bsafe\b|\bmean\b|\bbeta\b|\bsharpe\b|\bsortino\b|\bdrawdown\b|"
+                     r"\bvolatil\w*|\brisk\w*|\bxirr\b|\bfactor\b|\bexposed\b|\bexposure\b|\bdepend\w*|\bprofit\w*|\bsales\b|\brevenue\b|\b(?:19|20)\d\d\b",
+                     re.I)
+MY_SHOWN = 15
+# the plans that open "the shares you own" (auth.entitlements.AREAS "eq": the Equity portfolio and watchlists), in the gate's own words
+# (auth.routes.need_area)
+MY_PLANS = frozenset({"equity", "combined", "gold", "platinum"})
+MY_PLAN_LINE = ("- Your Equity portfolio and watchlists on FinLit are part of the Equity Portfolio, combined, Gold and Platinum plans, so they "
+                "are not read for this account (finlitventures.com/pricing).")
+
+
+def my_ask(question: str) -> Optional[str]:
+    """"portfolio" or "watchlist" for a question about the member's own saved list as it stands; None for a hypothetical, advice, a verdict
+    or a measure another rung answers. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if _MY_NOT.search(q):
+        return None
+    if _MY_WATCH.search(q):
+        return "watchlist"
+    return "portfolio" if _MY_PORTFOLIO.search(q) else None
+
+
+def _inr(x: float) -> str:
+    return f"₹{x:,.2f}" if abs(x) < 1e7 else f"₹{x / 1e7:,.2f} Cr"
+
+
+def my_lines(kind: str, data: Optional[Dict[str, Any]], error: str = "", plan: str = "", admin: bool = False) -> List[str]:
+    """The member's own list, described: each holding with its saved quantity, price, day's move (with its date) and share of the value when
+    quantities are saved; each watchlist with its companies by name. Empty, a plan without it (`plan`: the member's plan key, as /api/auth/me
+    gives it), or a read that failed: each said so. Pure: tested."""
+    if (plan and plan not in MY_PLANS and not admin) or "plan_required" in (error or "") or "part of the Equity Portfolio" in (error or "") \
+            or "not included in this member's plan" in (error or ""):
+        return [MY_PLAN_LINE]
+    if data is None:
+        what = "Equity portfolio" if kind == "portfolio" else "watchlists"
+        return [f"- FinLit could not read your {what} right now, so nothing from it is given; nothing is guessed. Ask again in a few minutes."]
+    if kind == "watchlist":
+        lists = [x for x in data.get("lists") or [] if x.get("companies") or x.get("symbols")]
+        if not lists:
+            return ["- Your watchlists on FinLit hold no companies yet; nothing is guessed (Workspace > Watchlist, finlitventures.com/watchlist)."]
+        out = ["- Your watchlists on FinLit, as you saved them (finlitventures.com/watchlist):"]
+        for x in lists[:MY_SHOWN]:
+            names = [f"{c['name']} ({c['symbol']})" if c.get("name") else str(c.get("symbol") or c.get("code")) for c in x.get("companies") or []]
+            names = names or [str(s) for s in x.get("symbols") or []]
+            out.append(f"- {x.get('name') or 'Watchlist'}: " + ", ".join(names[:MY_SHOWN]) + (f" and {len(names) - MY_SHOWN} more" if len(names) > MY_SHOWN else "") + ".")
+        return out
+    rows = [h for h in data.get("holdings") or [] if h.get("symbol")]
+    if not rows:
+        return ["- Your Equity portfolio on FinLit holds no shares yet; nothing is guessed (Workspace > Equity portfolio, finlitventures.com/holdings)."]
+    vals = {}
+    for h in rows:
+        f = h.get("figures") or {}
+        if isinstance(h.get("quantity"), (int, float)) and isinstance(f.get("price"), (int, float)):
+            vals[h["symbol"]] = h["quantity"] * f["price"]
+    total = sum(vals.values())
+    whole = len(vals) == len(rows) and total > 0
+    head = f"- Your Equity portfolio on FinLit holds {len(rows)} compan{'y' if len(rows) == 1 else 'ies'}"
+    head += (f", worth {_inr(total)} at FinLit's latest prices" if whole else
+             " (quantities are not saved for every holding, so no total or shares of the value are worked out)" if vals or len(rows) else "")
+    out = [head + "; largest first where values are known (finlitventures.com/holdings):"]
+    rows.sort(key=lambda h: (-vals.get(h["symbol"], -1), h["symbol"]))
+    for h in rows[:MY_SHOWN]:
+        f = h.get("figures") or {}
+        name = f.get("name") or h["symbol"]
+        if f.get("status") not in (None, "ready") or not isinstance(f.get("price"), (int, float)):
+            out.append(f"- {name} ({h['symbol']}): " + str(f.get("reason") or "FinLit has no price for it right now.").rstrip(".") + ".")
+            continue
+        bits = [f"{h['quantity']:g} shares" if isinstance(h.get("quantity"), (int, float)) else "no quantity saved", f"price {_inr(f['price'])}"]
+        if isinstance(f.get("changePct"), (int, float)):
+            bits.append(f"{f['changePct']:+.2f}% on the day" + (f" (as of {str(f['priceAsOf'])[:10]})" if f.get("priceAsOf") else ""))
+        if whole:
+            bits.append(f"{vals[h['symbol']] / total * 100:.1f}% of the portfolio's value")
+        out.append(f"- {name} ({h['symbol']}): " + ", ".join(bits) + ".")
+    if len(rows) > MY_SHOWN:
+        out.append(f"- And {len(rows) - MY_SHOWN} more holdings on the Equity portfolio page.")
+    return out
+
+
+# OWN-AI B11 (the coordinator's queue, 23 Dec 2026): mutual funds with no model. "Which flexi-cap funds have the highest 5-year returns?", "the
+# lowest expense ratio large-cap funds", "What is the expense ratio and exit load of Parag Parikh Flexi Cap Fund?" were "not held", though FinLit
+# keeps every scheme (AMFI NAVs, returns worked out by FinLit, expense ratios, size, exit loads). They are read from the fund list's own route
+# (/api/mf: a sub-category and a sort, or a name; Direct plan, Growth option, as the Mutual funds page lists them first) and described: past
+# returns with their date, expense ratio, size, exit load. Never "the best fund", never which to buy.
+FUND_SUBS: Tuple[Tuple[str, str, str], ...] = (
+    (r"\blarge (?:and|&) mid[- ]?caps?\b", "large-mid-cap", "Large & Mid Cap"), (r"\bflexi[- ]?caps?\b", "flexi-cap", "Flexi Cap"),
+    (r"\blarge[- ]?caps?\b", "large-cap", "Large Cap"), (r"\bmid[- ]?caps?\b", "mid-cap", "Mid Cap"), (r"\bsmall[- ]?caps?\b", "small-cap", "Small Cap"),
+    (r"\bmulti[- ]?caps?\b", "multi-cap", "Multi Cap"), (r"\belss\b|\btax[- ]sav(?:er|ing)\b", "elss", "ELSS (Tax Savings)"),
+    (r"\bfocused\b", "focused", "Focused"), (r"\bvalue funds?\b", "value", "Value"), (r"\bcontra\b", "contra", "Contra"),
+    (r"\bdividend yield\b", "dividend-yield", "Dividend Yield"), (r"\bindex funds?\b", "index-funds", "Index Funds"),
+    (r"\bliquid funds?\b", "liquid", "Liquid"), (r"\bovernight funds?\b", "overnight", "Overnight"), (r"\bgilt funds?\b", "gilt", "Gilt"),
+    (r"\barbitrage\b", "arbitrage", "Arbitrage"), (r"\bbalanced advantage\b", "balanced-advantage", "Balanced Advantage / Dynamic Asset Allocation"),
+    (r"\baggressive hybrid\b", "aggressive-hybrid", "Aggressive Hybrid"), (r"\bmulti[- ]asset\b", "multi-asset", "Multi Asset Allocation"),
+    (r"\bcorporate bond\b", "corporate-bond", "Corporate Bond"), (r"\bshort duration\b", "short-duration", "Short Duration"),
+    (r"\bmoney market\b", "money-market", "Money Market"), (r"\bcredit risk\b", "credit-risk", "Credit Risk"),
+    (r"\bbanking (?:and|&) psu\b", "banking-psu", "Banking & PSU"), (r"\bequity savings\b", "equity-savings", "Equity Savings"),
+)
+_FUND_RANK = re.compile(r"\b(?:which|top|highest|lowest|largest|biggest|smallest|cheapest|list|rank\w*|best[- ]performing)\b", re.I)
+# advice, a verdict on one fund for the member, a hypothetical, or a measure the list does not hold (benchmark, rolling returns, tracking error)
+_FUND_NOT = re.compile(r"\bshould\b|\bbuy\b|\binvest in\b|\bfor me\b|\bif\b|\bwould\b|\bbenchmark\b|\brolling\b|\btracking\b|\betfs?\b|\bnfo\b|"
+                       r"\bmanager\b|\bhold(?:s|ing)?\b|\bbought\b|\bsold\b", re.I)
+_FUND_NAMED = re.compile(r"((?:[A-Z][A-Za-z&.'-]*\s+){1,6})(?:Fund|Scheme)\b")
+FUNDS_SHOWN = 8
+
+
+def fund_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"sub", "label", "sort", "dir", "years"} for a ranking of one sub-category, or {"name"} for one scheme named in full ("... Flexi Cap Fund");
+    None for advice, a hypothetical, an ETF, or a measure the fund list does not hold. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if _FUND_NOT.search(q) or not re.search(r"\bfunds?\b|\bschemes?\b|\belss\b", q, re.I):
+        return None
+    m = _FUND_NAMED.search(q)
+    name = " ".join(m.group(1).split()) if m else ""
+    if name and name.split()[0].lower() not in ("which", "what", "the", "top", "list", "best", "is", "are", "how", "show"):
+        return {"name": name}
+    sub = next(((k, label) for rx, k, label in FUND_SUBS if re.search(rx, q, re.I)), None)
+    if not sub or not _FUND_RANK.search(q):
+        return None
+    years = next((n for n, rx in ((1, r"\b(?:1|one)[- ]years?\b|\b1y\b|\blast year\b"), (3, r"\b(?:3|three)[- ]years?\b|\b3y\b"),
+                                  (5, r"\b(?:5|five)[- ]years?\b|\b5y\b")) if re.search(rx, q, re.I)), 5)
+    if re.search(r"\bexpense ratio\b|\bcheapest\b|\blowest cost\b|\bter\b", q, re.I):
+        sort, d = "ter", "asc"
+    elif re.search(r"\blargest\b|\bbiggest\b|\bsize\b|\baum\b|\bassets\b", q, re.I):
+        sort, d = "aum", "desc"
+    else:
+        sort, d = f"r{years}y", "desc"
+    return {"sub": sub[0], "label": sub[1], "sort": sort, "dir": d, "years": years}
+
+
+def _fund_line(f: Dict[str, Any], years: int = 5) -> str:
+    bits = []
+    for n in (1, 3, 5):
+        v = f.get(f"r{n}y")
+        if isinstance(v, (int, float)):
+            bits.append(f"{n}-year return {v:+.2f}%" + (" a year" if n > 1 else ""))
+    if f.get("retDate") and bits:
+        bits[-1] += f" (to {f['retDate']})"
+    if isinstance(f.get("ter"), (int, float)):
+        bits.append(f"expense ratio {f['ter']:.2f}%" + (f" (as of {f['terDate']})" if f.get("terDate") else ""))
+    if isinstance(f.get("aum"), (int, float)):
+        bits.append(f"size ₹{f['aum']:,.0f} Cr" + (f" (as of {f['aumAsOf']})" if f.get("aumAsOf") else ""))
+    ex = ((f.get("x") or {}).get("exit") if isinstance(f.get("x"), dict) else None) or {}
+    if isinstance(ex, dict) and isinstance(ex.get("pct"), (int, float)):
+        bits.append(f"exit load {ex['pct']:g}%" + (f" within {ex['days']} days" if ex.get("days") else ""))
+    elif isinstance(ex, dict) and ex.get("state") == "nil":
+        bits.append("no exit load")
+    held = f" ({', '.join(str(x) for x in f['retHeld'])} return held back while FinLit checks it)" if f.get("retHeld") else ""
+    return f"- {f.get('name')} ({f.get('amc')}): " + ("; ".join(bits) or "no figure held yet") + held + "."
+
+
+def fund_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """A sub-category's schemes in the order asked, or the one scheme named, each with its past returns (dated), expense ratio, size and exit
+    load, from FinLit's fund data; nothing found or a read that failed said so. Pure: tested."""
+    if data is None:
+        return ["- FinLit could not read its mutual fund data right now, so no fund is listed; nothing is guessed. Ask again in a few minutes."]
+    rows = [r for r in data.get("items") or [] if isinstance(r, dict) and r.get("name")]
+    src = "FinLit's mutual fund data (AMFI NAVs; returns are each fund's own past performance, worked out by FinLit)"
+    if ask.get("name"):
+        words = [w.lower() for w in re.findall(r"[A-Za-z0-9]+", ask["name"]) if len(w) > 1]
+        hit = next((r for r in rows if all(w in str(r.get("name") or "").lower() for w in words)), None)
+        if not hit:
+            return [f"- FinLit's fund list holds no scheme named \"{ask['name']} Fund\"; nothing is guessed (finlitventures.com/funds)."]
+        return [f"- {hit.get('name')}, {hit.get('plan') or 'Direct'} plan, from {src} (finlitventures.com/funds/{hit.get('code')}):",
+                _fund_line(hit)]
+    if not rows:
+        return [f"- FinLit's fund list holds no {ask['label']} fund with this figure; nothing is guessed (finlitventures.com/funds)."]
+    by = {"ter": "lowest expense ratio first", "aum": "largest first"}.get(ask["sort"], f"highest {ask['years']}-year return first")
+    out = [f"- {ask['label']} funds, Direct plan, Growth option, {by}, from {src}. Past returns do not say what a fund will do; this is a list, "
+           "not a recommendation (finlitventures.com/funds):"]
+    return out + [_fund_line(r, ask["years"]) for r in rows[:FUNDS_SHOWN]]
+
+
+# OWN-AI B12 (the coordinator's queue, 23 Dec 2026): IPOs with no model. "Which IPOs open this week, and what are their price bands and lot sizes?"
+# (DEA-01), "How have this year's IPOs done after listing?" (DEA-07) and "How many times was the <name> IPO subscribed?" were "not held", though the
+# IPOs page keeps every issue (/api/ipos/history: dates, price band, lot, size with fresh issue and offer for sale, subscription by category,
+# listing gain and the return since, from the exchanges' own files and FinLit's daily closes). Described with dates and sources; never whether to
+# apply. GMP, when given, is said as the informal grey-market figure it is.
+_IPO = re.compile(r"\bipos?\b|\bpublic issues?\b", re.I)
+_IPO_NOT = re.compile(r"\bshould\b|\bapply\b|\bworth\b|\bpriced high\b|\bvaluation\b|\bcompared? with\b|\bpeers?\b|\bthis ipo\b|\bfunding\b|"
+                      r"\bexit\w*\b|\bwhat is an? ipo\b|\bhow (?:do|does|to) (?:i |an? )?(?:ipo|apply|bid)\b|\bif\b", re.I)
+_IPO_SOON = re.compile(r"\b(?:open|opening|upcoming|coming|next|this week|calendar|current|live)\b", re.I)
+_IPO_AFTER = re.compile(r"\bafter listing\b|\blisting gains?\b|\bperformed\b|\bdone after\b|\bhow have\b|\bsince listing\b|\blisted this year\b", re.I)
+_IPO_NAMED = re.compile(r"\b(?:the )?((?:[A-Z][\w&.'-]*\s+){1,5})IPO\b")
+IPOS_SHOWN = 10
+
+
+def ipo_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"kind": "soon"} (open and upcoming; "week": only those open or opening in the next 7 days), {"kind": "after"} (this year's listings and
+    how they did), or {"kind": "one", "name"} (one issue named); "sme" when the question names the SME board. None for advice, a verdict on price,
+    "this IPO" with no name, or a term. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _IPO.search(q) or _IPO_NOT.search(q):
+        return None
+    sme = bool(re.search(r"\bsme\b", q, re.I))
+    m = _IPO_NAMED.search(q)
+    name = " ".join(m.group(1).split()) if m else ""
+    if name and name.split()[0].lower() not in ("which", "what", "how", "the", "sme", "mainboard", "upcoming", "open", "new", "recent", "list", "show"):
+        return {"kind": "one", "name": name, "sme": sme}
+    if _IPO_AFTER.search(q):        # a period is needed (DEA-07 "this year's"); a kind of company ("new-age tech", VCS-16) is not held by kind
+        if re.search(r"\bthis year\b|\bthis year's\b|\brecent(?:ly)?\b", q, re.I) and not re.search(r"\bnew[- ]age\b|\btech\b", q, re.I):
+            return {"kind": "after", "sme": sme}
+        return None
+    if _IPO_SOON.search(q):
+        return {"kind": "soon", "week": bool(re.search(r"\bthis week\b|\bnext (?:7|seven) days\b", q, re.I)), "sme": sme}
+    return None
+
+
+def _ipo_money(x: Any) -> str:
+    return f"₹{x:,.2f} Cr" if isinstance(x, (int, float)) else ""
+
+
+def _ipo_terms(r: Dict[str, Any]) -> str:
+    bits = []
+    lo, hi = r.get("priceLow"), r.get("priceHigh")
+    if isinstance(hi, (int, float)):
+        bits.append(f"price band ₹{lo:,.0f} to ₹{hi:,.0f}" if isinstance(lo, (int, float)) and lo != hi else f"price ₹{hi:,.0f}")
+    if r.get("lotSize"):
+        bits.append(f"lot {r['lotSize']} shares" + (f" (₹{r['minAmount']:,.0f} at the top of the band)" if isinstance(r.get("minAmount"), (int, float)) else ""))
+    if isinstance(r.get("issueSizeCr"), (int, float)):
+        parts = [f"{_ipo_money(r.get('freshCr'))} fresh issue" if isinstance(r.get("freshCr"), (int, float)) and r["freshCr"] else "",
+                 f"{_ipo_money(r.get('ofsCr'))} offer for sale" if isinstance(r.get("ofsCr"), (int, float)) and r["ofsCr"] else ""]
+        parts = [x for x in parts if x]
+        bits.append(f"size {_ipo_money(r['issueSizeCr'])}" + (f" ({', '.join(parts)})" if parts else ""))
+    return ", ".join(bits)
+
+
+def ipo_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], today: Optional[Any] = None) -> List[str]:
+    """The issues the question asks about, each with its dates, terms, subscription and listing figures, from FinLit's IPO record; none found or a
+    read that failed said so. Pure: tested."""
+    from datetime import datetime, timedelta, timezone
+    if data is None:
+        return ["- FinLit could not read its IPO record right now, so no issue is listed; nothing is guessed. Ask again in a few minutes."]
+    d = today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()      # India's date, as the IPO record's own status is worked out
+    src = "FinLit's IPO record (finlitventures.com/ipo)"
+    board = "sme" if ask.get("sme") else "mainboard"
+    rows = [r for r in data.get("items") or [] if isinstance(r, dict) and r.get("name")]
+    if ask["kind"] == "one":
+        words = [w.lower() for w in re.findall(r"[A-Za-z0-9]+", ask["name"]) if len(w) > 1]
+        hits = [r for r in rows if all(w in str(r.get("name") or "").lower() for w in words)]
+        hits.sort(key=lambda r: str(r.get("openDate") or ""), reverse=True)
+        if not hits:
+            return [f"- FinLit's IPO record holds no issue named \"{ask['name']}\"; nothing is guessed (finlitventures.com/ipo)."]
+        r = hits[0]
+        out = [f"- {r['name']} IPO ({r.get('board') or 'mainboard'}), {r.get('status')}: bidding {r.get('openDate')} to {r.get('closeDate')}"
+               + (f", listing {r['listingDate']}" if r.get("listingDate") else "") + (f"; {_ipo_terms(r)}" if _ipo_terms(r) else "")
+               + f"; from {src[:-1]}/{r.get('id')})."]
+        if isinstance(r.get("subscription"), (int, float)):
+            cats = [f"{k} {r[c]:,.2f} times" for k, c in (("QIB", "subQib"), ("NII", "subNii"), ("retail", "subRetail")) if isinstance(r.get(c), (int, float))]
+            out.append(f"- Subscribed {r['subscription']:,.2f} times in all" + (f" ({', '.join(cats)})" if cats else "") + ", as the exchanges' bid book shows.")
+        if isinstance(r.get("listingPct"), (int, float)):
+            out.append(f"- Listed at ₹{r['listingPrice']:,.2f} against the issue price of ₹{r['issuePrice']:,.2f} ({r['listingPct']:+.2f}%)"
+                       + (f"; latest close ₹{r['lastClose']:,.2f} on {r['lastDay']} ({r['sinceIpoPct']:+.2f}% since the issue price)"
+                          if isinstance(r.get("sinceIpoPct"), (int, float)) and r.get("lastDay") else "") + ".")
+        elif isinstance(r.get("gmp"), (int, float)):
+            out.append(f"- The last grey-market premium recorded was ₹{r['gmp']:,.0f}: an informal, unofficial figure, not an exchange price.")
+        return out
+    if ask["kind"] == "soon":
+        till = d + timedelta(days=6)
+        pick = [r for r in rows if r.get("status") in ("open", "upcoming") and str(r.get("board") or "mainboard") == board
+                and (not ask.get("week") or r.get("status") == "open" or str(r.get("openDate") or "9999") <= till.isoformat())]
+        pick.sort(key=lambda r: (r.get("status") != "open", str(r.get("openDate") or "")))
+        when = "open now or opening by " + f"{till.day} {till:%b %Y}" if ask.get("week") else "open now or upcoming"
+        if not pick:
+            return [f"- FinLit's IPO record holds no {board} IPO {when} (as of {d.day} {d:%b %Y}); nothing is guessed (finlitventures.com/ipo)."]
+        out = [f"- {board.capitalize()} IPOs {when}, as of {d.day} {d:%b %Y}, from {src}:"]
+        for r in pick[:IPOS_SHOWN]:
+            out.append(f"- {r['name']}: {r.get('status')}, bidding {r.get('openDate')} to {r.get('closeDate')}" + (f"; {_ipo_terms(r)}" if _ipo_terms(r) else "") + ".")
+        return out
+    year = [r for r in rows if r.get("status") == "listed" and str(r.get("listingDate") or "")[:4] == str(d.year)
+            and str(r.get("board") or "mainboard") == board and isinstance(r.get("listingPct"), (int, float))]
+    if not year:
+        return [f"- FinLit's IPO record holds no {board} IPO listed in {d.year} with its listing figures; nothing is guessed (finlitventures.com/ipo)."]
+    gains = sorted(r["listingPct"] for r in year)
+    mid = gains[len(gains) // 2] if len(gains) % 2 else (gains[len(gains) // 2 - 1] + gains[len(gains) // 2]) / 2
+    since = [r for r in year if isinstance(r.get("sinceIpoPct"), (int, float))]
+    above = sum(1 for r in since if r["sinceIpoPct"] > 0)
+    out = [f"- {len(year)} {board} IPOs listed in {d.year} to {d.day} {d:%b %Y}, from {src}: {sum(1 for g in gains if g > 0)} listed above their "
+           f"issue price and {sum(1 for g in gains if g < 0)} below; the median listing-day gain was {mid:+.2f}%"
+           + (f"; at their latest close, {above} of {len(since)} were above the issue price" if since else "") + ". Past listings do not say how the next will do."]
+    year.sort(key=lambda r: -(r.get("issueSizeCr") or 0))
+    out.append(f"- The largest {min(IPOS_SHOWN, len(year))} by issue size:")
+    for r in year[:IPOS_SHOWN]:
+        out.append(f"- {r['name']} (listed {r.get('listingDate')}, {_ipo_money(r.get('issueSizeCr'))}): listing {r['listingPct']:+.2f}% on the issue price"
+                   + (f", {r['sinceIpoPct']:+.2f}% at the close of {r['lastDay']}" if isinstance(r.get("sinceIpoPct"), (int, float)) and r.get("lastDay") else "") + ".")
+    return out
+
+
+# OWN-AI B13 (the coordinator's queue, 23 Dec 2026): ETFs with no model. "Which Nifty 50 ETF has the lowest expense ratio?" (ETF-06), "Which ETFs
+# give exposure to the Nasdaq 100 from India?" (ETF-10) were "not held", though the ETF page keeps every listed ETF (price, NAV and premium,
+# returns, expense ratio from AMFI's TER file, rupees traded a day). They are read from its own list route (/api/etf: a category or words, and
+# a sort) and described. Tracking error is worked out on each ETF's page against its index, not here: said so, never guessed. Never which to buy.
+ETF_KINDS: Tuple[Tuple[str, str, str, str], ...] = (      # (pattern, category, search words, label)
+    (r"\bnifty next 50\b|\bnext 50\b|\bjunior bees\b", "next50", "", "Nifty Next 50"),
+    (r"\bnifty 50\b|\bnifty fifty\b", "nifty50", "", "Nifty 50"), (r"\bsensex\b", "sensex", "", "Sensex"),
+    (r"\bpsu bank\b", "psu_bank", "", "PSU bank"), (r"\bprivate bank\b", "pvt_bank", "", "Private bank"),
+    (r"\bnifty bank\b|\bbank nifty\b|\bbank(?:ing)? etfs?\b", "bank", "", "Bank"),
+    (r"\bmid ?cap\b", "midcap", "", "Midcap"), (r"\bsmall ?cap\b", "smallcap", "", "Smallcap"),
+    (r"\bgold\b", "gold", "", "Gold"), (r"\bsilver\b", "silver", "", "Silver"), (r"\bliquid\b", "liquid", "", "Liquid / overnight"),
+    (r"\bgilt\b|\bg-?sec\b", "gsec", "", "G-Sec / gilt"), (r"\bnifty it\b|\bit etfs?\b", "it", "", "IT"),
+    (r"\bpharma\b|\bhealthcare\b", "health", "", "Healthcare and pharma"), (r"\bcpse\b|\bpsu etfs?\b", "psu", "", "PSU / PSE"),
+    (r"\bnasdaq(?: 100)?\b", "intl", "nasdaq", "Nasdaq 100"), (r"\bs&p 500\b|\bs ?p 500\b", "intl", "S&P 500", "S&P 500"),
+    (r"\bhang seng\b", "intl", "hang seng", "Hang Seng"), (r"\binternational\b|\bglobal\b|\bus stocks?\b|\bforeign\b", "intl", "", "International"),
+)
+_ETF_RANK = re.compile(r"\b(?:which|top|highest|lowest|largest|cheapest|most|list|rank\w*|give exposure|track(?:s|ing)? the|follow)\b", re.I)
+_ETF_NOT = re.compile(r"\bshould\b|\bbuy\b|\binvest in\b|\bfor me\b|\bif\b|\bwould\b|\bthis etf\b|\bcompare\b|\bversus\b|\bvs\b|\bdifference\b|"
+                      r"\bwhat (?:is|are) (?:an? )?\w*\s?etfs?\b|\bhow (?:does|do|can|is|are)\b|\bsovereign\b|\btaxed\b|\bbitcoin\b|\bin the world\b", re.I)
+ETFS_SHOWN = 8
+
+
+def etf_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"category", "q", "label", "sort", "order", "years", "tracking"} for a list of ETFs on one index or kind, sorted as asked; None for advice,
+    a comparison or a term, "this ETF", or no index or kind named. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not re.search(r"\betfs?\b", q, re.I) or _ETF_NOT.search(q) or not _ETF_RANK.search(q):
+        return None
+    hit = next(((c, w, lab) for rx, c, w, lab in ETF_KINDS if re.search(rx, q, re.I)), None)
+    if not hit:
+        return None
+    years = next((n for n, rx in ((1, r"\b(?:1|one)[- ]years?\b|\blast year\b"), (3, r"\b(?:3|three)[- ]years?\b"), (5, r"\b(?:5|five)[- ]years?\b"))
+                  if re.search(rx, q, re.I)), 0)
+    if re.search(r"\bexpense ratio\b|\bcheapest\b|\blowest cost\b|\bter\b|\bcosts? least\b", q, re.I):
+        sort, order = "ter", "asc"
+    elif years or re.search(r"\breturns?\b|\bperform\w*\b", q, re.I):
+        sort, order = {1: "ret1y", 3: "cagr3y", 5: "cagr5y"}.get(years or 1, "ret1y"), "desc"
+    else:
+        sort, order = "turnover", "desc"                     # the list's own order: the most traded first
+    return {"category": hit[0], "q": hit[1], "label": hit[2], "sort": sort, "order": order, "years": years or 1,
+            "tracking": bool(re.search(r"\btracking (?:error|difference)\b", q, re.I))}
+
+
+def _etf_line(e: Dict[str, Any]) -> str:
+    bits = []
+    if isinstance(e.get("ter"), (int, float)):
+        bits.append(f"expense ratio {e['ter']:.2f}%" + (f" (as of {e['terDate']})" if e.get("terDate") else ""))
+    for k, lab in (("ret1y", "1-year return"), ("cagr3y", "3-year return"), ("cagr5y", "5-year return")):
+        if isinstance(e.get(k), (int, float)):
+            bits.append(f"{lab} {e[k]:+.2f}%" + (" a year" if k != "ret1y" else ""))
+    if isinstance(e.get("avgTurnover"), (int, float)):
+        bits.append(f"about ₹{e['avgTurnover'] / 1e7:,.2f} Cr traded a day")
+    if isinstance(e.get("premium"), (int, float)) and e.get("navDate"):
+        bits.append(f"price {e['premium']:+.2f}% against its NAV of {e['navDate']}")
+    when = f" (prices to {e['priceDate']})" if e.get("priceDate") else ""
+    return f"- {e.get('name')} ({e.get('symbol')}, {e.get('fundHouse') or 'fund house not given'}): " + ("; ".join(bits) or "no figure held yet") + when + "."
+
+
+def etf_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]:
+    """The ETFs on the index or kind asked, in the order asked, each with its expense ratio, returns, trading and premium, from FinLit's ETF data;
+    none, or a read that failed, said so. Pure: tested."""
+    if data is None:
+        return ["- FinLit could not read its ETF data right now, so no ETF is listed; nothing is guessed. Ask again in a few minutes."]
+    rows = [e for e in data.get("items") or [] if isinstance(e, dict) and e.get("symbol")]
+    if ask.get("q"):                                         # words within international: each ETF's own name must carry them
+        words = [w for w in re.findall(r"[a-z0-9]+", ask["q"].lower().replace("&", " ")) if w not in ("s", "p")] or ["500"]
+        rows = [e for e in rows if all(w in str(e.get("name") or "").lower() for w in words)]
+    if not rows:
+        return [f"- FinLit's ETF list holds no {ask['label']} ETF with this figure; nothing is guessed (finlitventures.com/etfs)."]
+    by = {"ter": "lowest expense ratio first", "turnover": "most traded first"}.get(ask["sort"], f"highest {ask['years']}-year return first")
+    out = [f"- {ask['label']} ETFs listed in India, {by}, from FinLit's ETF data (exchange prices, AMFI NAVs and expense ratios"
+           + (f", as of {data['asOf']}" if data.get("asOf") else "") + "). Past returns do not say what an ETF will do; this is a list, not a "
+           "recommendation (finlitventures.com/etfs):"]
+    out += [_etf_line(e) for e in rows[:ETFS_SHOWN]]
+    if ask.get("tracking"):
+        out.append(f"- Tracking error against the index is worked out on each ETF's own page (for example finlitventures.com/etfs/{rows[0]['symbol']}) "
+                   "and at finlitventures.com/etfs/compare-index-funds; it is not worked out here, and nothing is guessed.")
+    return out
+
+
+async def etf_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
+    """The list route read for etf_ask's answer, then etf_lines. A failed read is said, never guessed."""
+    params: Dict[str, Any] = {"category": ask["category"], "sort": ask["sort"], "order": ask["order"], "limit": 40 if ask.get("q") else ETFS_SHOWN}
+    try:
+        data = await gw.json("/api/etf", params, subject="ETFs")
+    except Exception:
+        data = None
+    return etf_lines(ask, data if isinstance(data, dict) else None)
+
+
+async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    from . import tools as T
+    got = await T.run(gw, name, args)
+    if got.get("error"):
+        return None
+    try:
+        return json.loads(got["text"]).get("data") or {}
+    except (ValueError, TypeError):
+        return None
 
 
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
@@ -382,16 +1920,194 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         jobs.append(("get_company_card", {"symbol": s}, T.run(gw, "get_company_card", {"symbol": s})))
 
     doc = None if named else industry_doc(question)
+    search_args: Dict[str, Any] = {"query": question[:200]}
+    grow = growth_ask(question) if named and hasattr(gw, "json") else None
+    risky = risk_ask(question) if hasattr(gw, "json") else None
+
+    async def risk_job() -> Dict[str, Any]:
+        lines = await risk_read(gw, risky, named)              # type: ignore[arg-type]
+        if not lines:
+            return {"error": True}
+        return {"text": json.dumps({"tool": "get_risk", "data": {"lines": lines}}), "error": False}
+    if risky:
+        jobs.insert(0, ("get_risk", {"kind": risky["kind"]}, risk_job()))
+    newsy = news_ask(question) if hasattr(gw, "json") else None
+
+    async def news_job() -> Dict[str, Any]:
+        got = await T.run(gw, "get_world_stories", {"hours": newsy["hours"], "words": newsy["words"][:80], "limit": STORIES_SHOWN})  # type: ignore[index]
+        if got.get("error"):                                # a desk not read is never "no story": said as not read, or closed as the desk says
+            from .world import CLOSED
+            why = str(got.get("text") or "")
+            line = (f"- {why} (finlitventures.com/world)" if why.startswith(CLOSED) else
+                    "- FinLit could not read its Global Desk right now, so no story is given; nothing is guessed. Ask again in a few minutes.")
+            return {"text": json.dumps({"tool": "get_desk_stories", "data": {"lines": [line]}}), "error": False}
+        try:
+            data = json.loads(got["text"]).get("data") or {}
+        except (ValueError, TypeError):
+            return {"error": True}
+        return {"text": json.dumps({"tool": "get_desk_stories", "data": {"lines": news_lines(newsy, data)}}), "error": False}  # type: ignore[arg-type]
+    if newsy:
+        jobs.insert(0, ("get_desk_stories", {"words": newsy["words"]}, news_job()))
+    dealy = deals_ask(question) if hasattr(gw, "json") else None
+
+    async def deals_job() -> Dict[str, Any]:
+        ask: Dict[str, Any] = dealy                          # type: ignore[assignment]
+        deals, filings = await asyncio.gather(
+            _data_of(gw, "get_bulk_block_deals", {"days": min(365, ask["days"]), "kind": ask["deals"], "limit": DEALS_SHOWN}) if ask["deals"]
+            else asyncio.sleep(0, None),
+            _data_of(gw, "get_news_and_filings", {"kind": "news", "query": "QIP", "limit": 30}) if ask["qip"] else asyncio.sleep(0, None))
+        lines = deals_lines(ask, deals, filings)
+        if not lines:
+            return {"error": True}
+        return {"text": json.dumps({"tool": "get_deals_qips", "data": {"lines": lines}}), "error": False}
+    if dealy:
+        jobs.insert(0, ("get_deals_qips", {"period": dealy["period"]}, deals_job()))
+    etfy = etf_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def etf_job() -> Dict[str, Any]:
+        lines = await etf_read(gw, etfy)                     # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "list_etfs", "data": {"lines": lines}}), "error": False}
+    if etfy:
+        jobs.insert(0, ("list_etfs", {"category": etfy["category"]}, etf_job()))
+    ipoy = ipo_ask(question) if hasattr(gw, "json") else None
+
+    async def ipo_job() -> Dict[str, Any]:
+        try:
+            data = await gw.json("/api/ipos/history", subject="The IPO record")
+        except Exception:
+            data = None
+        lines = ipo_lines(ipoy, data if isinstance(data, dict) else None)           # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "get_ipo_calendar", "data": {"lines": lines}}), "error": False}
+    if ipoy:
+        jobs.insert(0, ("get_ipo_calendar", {"kind": ipoy["kind"]}, ipo_job()))
+    fundy = fund_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def funds_job() -> Dict[str, Any]:
+        ask: Dict[str, Any] = fundy                          # type: ignore[assignment]
+        params: Dict[str, Any] = {"plan": "Direct", "extra": "true", "size": FUNDS_SHOWN if not ask.get("name") else 10}
+        if ask.get("name"):
+            params["q"] = ask["name"]
+        else:
+            params.update({"subs": ask["sub"], "sort": ask["sort"], "dir": ask["dir"]})
+        try:
+            data = await gw.json("/api/mf", params, subject="Mutual funds")
+        except Exception:
+            data = None
+        lines = fund_lines(ask, data if isinstance(data, dict) else None)
+        return {"text": json.dumps({"tool": "search_funds", "data": {"lines": lines}}), "error": False}
+    if fundy:
+        jobs.insert(0, ("search_funds", {k: v for k, v in fundy.items() if k in ("sub", "sort", "name")}, funds_job()))
+    mine = my_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def my_job() -> Dict[str, Any]:
+        tool = "get_my_portfolio" if mine == "portfolio" else "get_my_watchlists"
+        me, got = await asyncio.gather(gw.json("/api/auth/me", subject="Your account"), T.run(gw, tool, {}), return_exceptions=True)
+        plan = str((me or {}).get("plan") or "") if isinstance(me, dict) else ""
+        admin = isinstance(me, dict) and str(((me or {}).get("user") or {}).get("role") or "") == "admin"
+        data, err = None, ""
+        if isinstance(got, dict) and not got.get("error"):
+            try:
+                data = json.loads(got["text"]).get("data") or {}
+            except (ValueError, TypeError):
+                data = None
+        else:
+            err = str(got.get("text") if isinstance(got, dict) else got)
+        lines = my_lines(mine, data, err, plan, admin)   # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": tool, "data": {"lines": lines}}), "error": False}
+    if mine:
+        jobs.insert(0, ("get_my_portfolio" if mine == "portfolio" else "get_my_watchlists", {}, my_job()))
+    flowy = flow_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def flow_job() -> Dict[str, Any]:
+        try:                                                 # read as the member: the Lab's own grant check decides, never this code
+            data, err = await gw.json("/api/lab/flow", subject="The Order Flow"), ""
+        except Exception as e:                               # ToolError: no grant (403 open by invitation), or the read failed
+            data, err = None, str(e)
+        lines = flow_lines(flowy, data if isinstance(data, dict) else None, err)   # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "get_order_flow", "data": {"lines": lines}}), "error": False}
+    if flowy:
+        jobs.insert(0, ("get_order_flow", {"kinds": flowy["kinds"]}, flow_job()))
+
+    async def growth_read() -> Dict[str, Any]:
+        metric, first, last = grow                         # type: ignore[misc]
+        syms = list(dict.fromkeys(x.upper() for x in named if x))[:GROWTH_READS]
+        got = await asyncio.gather(*(_financials(gw, x) for x in syms), return_exceptions=True)
+        lines = [ln for x, d in zip(syms, got) if isinstance(d, dict) and d for ln in growth_lines(x, d, metric, first, last, question)]
+        if not lines:
+            return {"error": True}
+        return {"text": json.dumps({"tool": "get_growth", "data": {"lines": lines}}), "error": False}
+    if grow:
+        jobs.insert(0, ("get_growth", {"metric": grow[0], "from": f"FY{grow[1]:02d}", "to": f"FY{grow[2]:02d}"}, growth_read()))
+
+    async def registry() -> Dict[str, Any]:
+        got = await kpi_reads(gw, question, named, doc)
+        if not got:
+            return {"error": True}                       # nothing asked or held: left out, and the measure's honest line comes from unheld()
+        return {"text": json.dumps({"tool": "get_kpis", "data": got}), "error": False}
+    if kpi_measures(question) and hasattr(gw, "json"):
+        jobs.insert(0, ("get_kpis", {"query": question[:200]}, registry()))
+    screen = ownership_ask(question) if hasattr(gw, "json") else None
+
+    async def owners() -> Dict[str, Any]:
+        try:
+            d = await gw.json("/api/ownership/screen", {**(screen or {}), "limit": OWNER_SHOWN}, subject="The shareholding screen")
+        except Exception:
+            return {"error": True}                       # an index not loaded, no filings yet: left out, and the reply says what FinLit has
+        if not isinstance(d, dict) or "matches" not in d:
+            return {"error": True}
+        return {"text": json.dumps({"tool": "screen_shareholding", "data": {"lines": ownership_lines(d)}}), "error": False}
+    if screen:
+        jobs.insert(0, ("screen_shareholding", dict(screen), owners()))
+    turn = turns_ask(question) if hasattr(gw, "json") and not named else None
+
+    async def turns() -> Dict[str, Any]:
+        from . import sector_turns
+        args = {k: v for k, v in (turn or {}).items() if k in ("show", "month", "start")}
+        try:
+            got = turns_lines(await sector_turns.get_sector_history(gw, args), bool((turn or {}).get("confirmed")))
+        except Exception:
+            return {"error": True}                       # the history not loaded or not on the plan: left out, and the reply says what FinLit has
+        if not got:
+            return {"error": True}
+        return {"text": json.dumps({"tool": "get_sector_history", "data": {"lines": got}}), "error": False}
+    if turn is not None:
+        jobs.insert(0, ("get_sector_history", dict(turn), turns()))
 
     async def pieces() -> Dict[str, Any]:
         got = None
         if doc:      # task #866: a question naming one industry reads that industry's own doc first (the open search ranked other docs first)
             got = await gw.json("/api/learn/pieces", {"q": question[:200], "id": doc, "limit": PIECES})
+            if (got or {}).get("pieces"):
+                search_args["industry_doc"] = doc       # read for the industry the question names (no_model: not for the on-topic guard)
         if not (got or {}).get("pieces"):
             got = await gw.json("/api/learn/pieces", {"q": question[:200], "symbols": ",".join(named[:CARD_READS]), "limit": PIECES})
         return {"text": json.dumps({"tool": "search_documents", "data": {"learn": list((got or {}).get("pieces") or [])[:PIECES]}}), "error": False}
-    if len(question.strip()) >= 2 and hasattr(gw, "json"):
-        jobs.append(("search_documents", {"query": question[:200]}, pieces()))
+    topics = section_topics(question) if not named else []
+    docs = sub_docs(question, doc) if topics or (not named and _SECTION_WORDS.search(question or "")) else []
+    econ = dict(economy_docs(question)) if not named else {}
+    docs = list(econ) + [d for d in docs if d not in econ][:max(0, SECTION_DOCS - len(econ))]
+
+    async def sections() -> Dict[str, Any]:
+        # the docs' sections as this member's plan shows them; the question is never sent (it would be kept in the docs' question log), the
+        # sections are picked here by its topic (an economy doc the question names: by that doc's own keys, first)
+        got = await asyncio.gather(*(gw.json("/api/learn/ai", {"id": d, "q": ""}) for d in docs), return_exceptions=True)
+        leads = []
+        for d, g in zip(docs, got):
+            if d in econ and isinstance(g, dict):
+                leads += section_pieces([g], econ[d], question)
+        leads += section_pieces([g for d, g in zip(docs, got) if isinstance(g, dict) and d not in econ], topics, question)
+        leads = leads[:SECTION_LINES]
+        if not leads:
+            return {"error": True}                       # nothing to add: the read is left out, as a read that failed is
+        return {"text": json.dumps({"tool": "search_documents", "data": {"learn": [], "sections": leads}}), "error": False}
+    # a question about the member's own access or lists (the Order Flow behind the Lab's invitation, their portfolio or watchlists) is answered
+    # by that read alone: the open
+    # search's nearest pieces (the Equity portfolio's plan table, an ETF tool) are not about it, and beside a "not open to this account" line
+    # they made the honest reply read as a data answer (and counted it)
+    if len(question.strip()) >= 2 and hasattr(gw, "json") and not flowy and not mine:
+        if docs:         # first: facts_of shows the sections' leads before (and, when they answer, in place of) the open search's pieces
+            jobs.append(("search_documents", {"query": question[:200], "industry_doc": docs[0], "sections": len(docs)}, sections()))
+        jobs.append(("search_documents", search_args, pieces()))
     if not jobs:
         return []
     tasks = [asyncio.ensure_future(j) for _, _, j in jobs]
@@ -427,12 +2143,93 @@ async def _own_answer(gw: Any, question: str, until: float) -> Optional[Dict[str
         return None
 
 
+ON_TOPIC_ENV = "ASK_ONTOPIC"      # "off" stops the serve-time on-topic guard (default on)
+ON_TOPIC_KEY = "ask:ontopic:{day}"
+
+
+def _on_topic_min() -> float:
+    from .ontopic import ON_TOPIC
+    return ON_TOPIC
+
+
+_LEARN_CITE = re.compile(r"\(FinLit Learn: ([^›·()]+?) ›[^()]*?,\s*finlitventures\.com(/learn/[^\s()]+)\)")
+
+
+def learn_pages(lines: Sequence[str]) -> List[Dict[str, str]]:
+    """The Learn pages a no-model answer's lines cite, in order, once each: {"to", "label"}. Pure: tested."""
+    out: List[Dict[str, str]] = []
+    for line in lines:
+        for doc, to in _LEARN_CITE.findall(line or ""):
+            if not any(x["to"] == to for x in out):
+                out.append({"to": to, "label": f"FinLit Learn: {doc.strip()}"})
+    return out
+
+
+def topic_score(question: str, text: str, named: str = "") -> Optional[float]:
+    """OWN-AI, the coordinator's decision of 22 Dec 2026 ("an off-topic excerpt is worse than an honest 'not held'"): how far the best line of a
+    no-model data answer is on the question's subject and topic, by B7's strict test (ask/ontopic.on_topic, the one the head-to-head grades
+    with). None when the guard is off or the test fails, so the answer is served as before. Only the data rung's list of figures and Learn
+    lines goes through it, and only when it holds Learn lines alone: answer cards, our own writer, Learn FAQ answers and a named company's
+    figures are built for their question. Pure apart from the switch: tested."""
+    if (os.environ.get(ON_TOPIC_ENV) or "on").strip().lower() == "off":
+        return None
+    try:
+        from . import ontopic
+        return float(ontopic.on_topic(question, text, named))
+    except Exception:
+        log.warning("ask ladder: the on-topic test failed; the answer is served as it is", exc_info=True)
+        return None
+
+
+async def count_topic(redis: Any, res: Dict[str, Any], tz: Any = None, checking: bool = False) -> None:
+    """Today's guard counts (`ask:ontopic:<day>`: tested, hidden), so a week of member questions gives the hide rate. No question text."""
+    if checking or redis is None or not ("onTopic" in res or "offTopic" in res):
+        return
+    try:
+        key = ON_TOPIC_KEY.format(day=_today(tz))
+        await redis.hincrby(key, "tested", 1)
+        if "offTopic" in res:
+            await redis.hincrby(key, "hidden", 1)
+        await redis.expire(key, KEEP_DAYS * 86400)
+    except Exception:
+        log.warning("ask ladder: the on-topic count could not be kept", exc_info=True)
+
+
+# A question about one company's own figures that names none and comes from no company page ("What is the bank's credit cost trend, and what is
+# management guiding?", BNK-10) is not answered by the industry's lines (B7's dry run, 23 Dec 2026: a generic bank setting was served): it gets
+# the honest reply, which asks for one company.
+_ONE_UNNAMED = re.compile(r"\b(?:the|this) (?:bank|company|stock|firm|lender|insurer|business)'s\b|\bwhat is management guiding\b", re.I)
+
+
+# A line saying a read found nothing or could not be read ("ITC EPS: FinLit's financials hold no figure for FY26 ...", "FinLit could not read
+# its Global Desk right now ...", "FinLit's deals data holds no block deals ..."). When every line an answer has is such a line, it is not a
+# data answer: B7's dry run (23 Dec 2026, the coordinator's (D)) graded N-fx and NEW-10 as fails where main gave the honest reply. The answer
+# becomes the honest reply, with what was found missing said first.
+_NOT_HELD_LINE = re.compile(r"^- (?:[^:]{0,40}: )?(?:FinLit could not read\b|FinLit's [\w&/ ]{1,40}? holds? no\b|FinLit's list of companies does not "
+                            r"name\b|The Global Desk is being prepared\b|The Trading Lab, where FinLit's Order Flow\b|"
+                            r"Your Equity portfolio and watchlists on FinLit are part of\b|Your (?:Equity portfolio|watchlists) on FinLit holds? no\b)")
+
+
+class _OnlyNotHeld(Exception):
+    """Raised inside no_model when every line says a read found nothing or could not be read: the honest reply, with those lines first."""
+
+
+class _Unnamed(Exception):
+    """Raised inside no_model to go straight to the honest reply."""
+
+
+def one_unnamed(question: str, who: Sequence[str]) -> bool:
+    """A question about one company's own figures that names no company (and has no page company). Pure: tested."""
+    return not who and bool(_ONE_UNNAMED.search(question or ""))
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
     """Rungs 3 and 4: an answer without any model. {"text", "rung" ("data" | "have"), "calls", "tools", "pages"}. Never raises, never empty."""
     until = time.monotonic() + seconds
     who = [x for x in [*named, *([symbol] if symbol else [])] if x]
+    hidden: Optional[Dict[str, Any]] = None       # OWN-AI: the data answer the on-topic guard held back (its score and Learn links)
     try:
         if card_hook is not None:                  # B3: the answer cards, when they are in
             try:
@@ -446,6 +2243,8 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
         own = await _own_answer(gw, question, until)    # task #814 part 2 (F6): our own writer's kept answer to this very question
         if own is not None:
             return {"rung": "own", "text": own["text"], "calls": [], "tools": [], "pages": [], "asOf": own.get("asOf")}
+        if one_unnamed(question, who):
+            raise _Unnamed()
         lines, used = facts_of(reads, question)
         quick = False
         if not lines and read_more and gw is not None:
@@ -453,15 +2252,41 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             lines, used = facts_of(more, question)
             quick = True
         lines = describe_only(lines)
+        facts = [x for x in lines if x.startswith("- ")]
+        if facts and all(_NOT_HELD_LINE.match(x) for x in facts):
+            raise _OnlyNotHeld(facts)
         if any(x.strip() and not x.startswith(("Source:", "From FinLit Learn:")) for x in lines):
             from . import pages as P
             links = P.page_links(used) if used else []
             if quick:              # only Learn was searched here, never the filings: no "documents" link
                 links = [x for x in links if x.get("to") != "/documents"]
             gap = unheld(question, lines)
+            kept = not_kept(question)
+            if kept and not gap:
+                gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
             head = [intro, "", gap, ""] if gap else [intro, ""]
-            return {"rung": "data", "text": "\n".join(head + lines).strip(), "calls": used, "tools": [n for n, _ in used], "pages": links}
+            text = "\n".join(head + lines).strip()
+            # a company's figures are read for a company the question named, and the one industry doc the question names (task #866) for
+            # that industry: both are built for the question, so only the open search's Learn lines go through the on-topic guard (train 18,
+            # 22 Dec 2026: the guard hid the Fertilizers doc's excerpt from "Which fertilizer companies grew fastest?")
+            learn_only = all(n == "search_documents" and not (a or {}).get("industry_doc") for n, a in used)
+            score = topic_score(question, text, " ".join(who)) if learn_only else None
+            if score is None or score >= _on_topic_min():
+                return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
+                        **({"onTopic": round(score, 3)} if score is not None else {})}
+            hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
+    except _Unnamed:
+        pass
+    except _OnlyNotHeld as e:
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
+        said = " ".join(x[2:].strip() for x in e.args[0])
+        return {"rung": "have", "text": said + "\n" + text, "calls": [], "tools": [], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
-    text, links = have_text(question, who)
+    if hidden:
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL, nearest=hidden["pages"])
+        if hidden.get("gap") and not text.startswith(hidden["gap"].split(";")[0]):   # said once: have_text may already name what is not kept
+            text = hidden["gap"].split(";")[0].rstrip(".") + ".\n" + text
+        return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links, "offTopic": hidden["score"]}
+    text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
     return {"rung": "have", "text": text, "calls": [], "tools": [], "pages": links}

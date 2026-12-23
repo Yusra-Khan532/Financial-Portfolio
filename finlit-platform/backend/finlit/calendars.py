@@ -16,6 +16,8 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 from zoneinfo import ZoneInfo
 
+from . import finedge_end
+
 log = logging.getLogger("finlit.calendars")
 LIST_KEYS = ("data", "rows", "results", "items", "ipos", "calendar")
 SOURCE_RESULTS = "FinEdge results calendar"
@@ -25,6 +27,27 @@ IST = ZoneInfo("Asia/Kolkata")
 def today_ist() -> date:
     """The Indian calendar day, whatever the server clock's zone is (a one-off `docker compose exec` may not carry TZ)."""
     return datetime.now(IST).date()
+
+
+def now_ist() -> datetime:
+    return datetime.now(IST)
+
+
+# 22 Dec 2026 (for #899, B6 in docs/finlit-ai/FINEDGE-AFTER-26-DEC.md): after FinEdge's access ends, an empty answer or a provider error is the
+# source having ended, not a fault: the part is recorded as skipped with this reason and the calendar keeps what it holds (the job completes)
+ENDED_REASON = f"source ended: FinEdge's access ended on {finedge_end.LAST_DAY_TEXT}, so no new rows come; the calendar keeps the dates it holds"
+
+
+def source_ended() -> bool:
+    from .jobs.registry import FINEDGE_ENDS
+    return now_ist() >= datetime.fromisoformat(FINEDGE_ENDS)
+
+
+def run_status(rep: Dict[str, Any]) -> str:
+    """How a refresh-calendars run is recorded: failed with any error, skipped when its parts were skipped because the source ended, else ok."""
+    if rep.get("errors"):
+        return "failed"
+    return "skipped" if rep.get("skipped") else "ok"
 
 
 def why(exc: BaseException) -> str:
@@ -348,6 +371,11 @@ async def refresh_calendars(client, store, days_back: int = 100, days_ahead: int
     counts = {"results": 0, "ipos": 0}
     rep = report if report is not None else {}
     rep.setdefault("errors", {})
+    ended = source_ended()
+
+    def skip(part: str) -> None:
+        rep.setdefault("skipped", {})[part] = ENDED_REASON
+        log.info("%s calendar: %s", part, ENDED_REASON)
     try:
         payload = await client.get("/results-calendar", {"from_date": (today - timedelta(days=days_back)).isoformat(), "to_date": (today + timedelta(days=days_ahead)).isoformat()}, timeout=40)
         sent = rows_of(payload)
@@ -355,7 +383,9 @@ async def refresh_calendars(client, store, days_back: int = 100, days_ahead: int
         rep["resultsSent"], rep["resultsDropped"] = len(sent), len(sent) - len(rows)
         if sent and len(rows) < len(sent):
             log.warning("results calendar: %d of %d rows had no usable symbol or date and were skipped (first row keys: %s)", len(sent) - len(rows), len(sent), sorted(sent[0])[:12])
-        if not sent:
+        if not sent and ended:
+            skip("results")
+        elif not sent:
             rep["errors"]["results"] = "the provider sent no rows"
             log.warning("results calendar not refreshed: the provider sent no rows for %s to %s", today - timedelta(days=days_back), today + timedelta(days=days_ahead))
         elif not rows:
@@ -374,13 +404,18 @@ async def refresh_calendars(client, store, days_back: int = 100, days_ahead: int
             rep["newestSent"] = max(r[6] for r in rows).isoformat()
             rep["oldestSent"] = min(r[6] for r in rows).isoformat()
     except Exception as exc:
-        rep["errors"]["results"] = why(exc)
-        log.warning("results calendar not refreshed: %s", why(exc))
+        if ended:
+            skip("results")
+        else:
+            rep["errors"]["results"] = why(exc)
+            log.warning("results calendar not refreshed: %s", why(exc))
     try:
         w_from, w_to = today - timedelta(days=ipo_back), today + timedelta(days=days_ahead)
         payload = await client.get("/ipo-calendar", {"from_date": w_from.isoformat(), "to_date": w_to.isoformat()}, timeout=40)
         rep["ipoFields"] = ipo_fields(payload, w_from, w_to)   # what the provider really sends, for /api/results/status
         rows = ipo_rows(payload)
+        if not rows and ended:
+            skip("ipos")
         if rows:
             async with store.pool.acquire() as conn, conn.transaction():
                 # The provider's list is the truth for its window: replace it, so a moved date never leaves a second copy behind.
@@ -394,7 +429,10 @@ async def refresh_calendars(client, store, days_back: int = 100, days_ahead: int
                     "issue_size_cr = COALESCE(EXCLUDED.issue_size_cr, ipos.issue_size_cr), note = EXCLUDED.note, updated_at = now()", rows)
             counts["ipos"] = len(rows)
     except Exception as exc:
-        rep["errors"]["ipos"] = why(exc)
-        log.warning("IPO calendar not refreshed: %s", why(exc))
+        if ended:
+            skip("ipos")
+        else:
+            rep["errors"]["ipos"] = why(exc)
+            log.warning("IPO calendar not refreshed: %s", why(exc))
     log.info("calendars refreshed: %s", counts)
     return counts

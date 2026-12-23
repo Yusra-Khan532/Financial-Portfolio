@@ -5,15 +5,23 @@
 .ck-in { pointer-events: auto; display: flex; align-items: center; gap: 12px 20px; width: 100%; max-width: 980px; box-sizing: border-box; padding: 14px 16px;
   background: var(--s1); color: var(--text); border: 1px solid var(--border-strong, var(--border)); border-radius: var(--r-card, 12px); box-shadow: var(--lift); }
 .ck-text { margin: 0; flex: 1; min-width: 0; max-width: none; font-size: var(--fs-14); line-height: 1.5; color: var(--muted); }
+.ck-text p { display: inline; margin: 0; max-width: none; font: inherit; color: inherit; }
 .ck-text b { color: var(--text); }
 .ck-text a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 .ck-btns { display: flex; gap: 10px; flex: none; }
 .ck-btns .ck-btn { min-width: 112px; height: 44px; }
 @media (max-width: 760px) {
   .ck-banner { left: 8px; right: 8px; bottom: calc(var(--ui-bar-h, 56px) + 9px + env(safe-area-inset-bottom, 0px)); }
-  .ck-in { flex-direction: column; align-items: stretch; padding: 12px; }
-  .ck-text { font-size: var(--fs-13); }
-  .ck-btns .ck-btn { flex: 1; min-width: 0; }
+  /* task #918: the box covered 22.6% of a phone's first screen. The same words and the same two buttons, with the privacy link on the buttons' line
+     in place of a line of its own, and tighter lines and gaps. Where the three do not fit (a narrow phone, larger text), the buttons take the next line */
+  .ck-in { flex-wrap: wrap; gap: 8px 12px; padding: 10px 12px;
+    /* very large text on a small phone: the words scroll inside the box and both buttons stay in view at its foot */
+    max-height: calc(100vh - var(--ui-bar-h, 56px) - 18px - env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; }
+  .ck-text { display: contents; font-size: var(--fs-13); line-height: 1.4; }
+  .ck-text p { flex: 1 0 100%; }
+  .ck-text a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ck-btns { flex: 1 1 auto; position: sticky; bottom: 0; background: var(--s1); }
+  .ck-btns .ck-btn { flex: 1 1 0; min-width: max-content; height: auto; min-height: 44px; }
 }
 @media print { .ck-banner { display: none; } }
 

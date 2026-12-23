@@ -1,0 +1,554 @@
+{
+ "doc_id": "A-B-capital-goods--industrial-products--glass-industrial",
+ "path": "/learn/sectors/capital-goods/industrial-products/glass-industrial",
+ "title": "Glass - Industrial",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's listed makers of solar, laboratory and processed glass earn from furnaces that run nonstop, what their Jul–Sep 2026 results, solar glass gap, duties, debt and valuations show, and the large unlisted glass makers beside them, from FinLit data, filings and ICRA.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-capital-goods--industrial-products--glass-industrial.json",
+ "type": "full",
+ "questions": [
+  "How did Borosil Renewables do in Jul–Sep 2026?",
+  "How big is India's solar glass gap and who is adding capacity?",
+  "What duties apply to glass imports into India?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed industrial glass companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">7,721</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), Borosil Renewables <span class=\"lv\" data-lv=\"c:BORORENEW:share_of_value_pct:1\">70.0</span>% of it; its Jul–Sep 2026 net profit was ₹69 Cr against ₹26 Cr a year earlier, on revenue up 4.7%.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">7,721</span> Cr together (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); <a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a>, India's listed solar glass maker, holds <span class=\"lv\" data-lv=\"c:BORORENEW:share_of_value_pct:1\">70.0</span>% of that value.</span></li><li><b>Results.</b> <span>Borosil Renewables' revenue rose 4.7% to ₹397 Cr in Jul–Sep 2026 and its net profit attributable to shareholders was ₹69 Cr against ₹26 Cr a year earlier; its operating margin was 26.6% against 31.3%, in a quarter when furnace maintenance cut output.</span></li><li><b>Solar glass gap.</b> <span>Borosil Renewables puts India's solar glass capacity at 2,900 TPD (tonnes per day) in 2026 against demand of 10,400 TPD in 2025–26, a gap of 7,500 TPD; it is expanding its own capacity to 1,600 TPD.</span></li><li><b>The fastest grower.</b> <span>Sejal Glass, which processes glass for buildings, raised its revenue 32.8% to ₹138 Cr in Jul–Sep 2026 and its net profit 77.8% to ₹14 Cr; its yearly revenue went from ₹46 Cr in FY23 to ₹396 Cr in FY26.</span></li><li><b>Unlisted float glass.</b> <span>Gold Plus Glass Industry, an unlisted maker of float glass, reported operating income of ₹2,502.6 Cr in FY25 (provisional) and a loss of ₹187.9 Cr, with 2,850 TPD of float glass and 300 TPD of solar glass capacity (ICRA).</span></li><li><b>Three quarters' sums.</b> <span>The 3 companies with five quarters of results reported Jul–Sep 2026 revenue of ₹538 Cr, up 10.8% on a year earlier, and net profit of ₹83 Cr, up 141.9%; profit grew at all 3.</span></li><li><b>Prices over the year.</b> <span>Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−3.0</span>%.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 265
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Overview",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies make solar glass, laboratory glass, processed glass for buildings and toughened glass, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">7,721</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Borosil Renewables holds <span class=\"lv\" data-lv=\"c:BORORENEW:share_of_value_pct:1\">70.0</span>% of that value.",
+   "body_html": "<p>Industrial glass is glass made for other industries rather than for the home: the cover glass of solar panels, glassware and vials for laboratories and drug makers, and toughened, coated and laminated glass for buildings. Glass is made by melting silica sand, soda ash and other minerals in a furnace that runs day and night for years; capacity is measured in TPD, tonnes of molten glass a day, FinLit's Quick view of 11 Dec 2026 explains, and gas and soda ash are the main costs. A furnace cannot be switched off and on like a machine, so a glass maker earns most when its furnaces run full, and loses output for weeks when one is rebuilt.</p><p><b>Who does what.</b> <a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a> makes solar glass, the cover glass on solar panels; its own site lists low-iron textured solar glass, 2 mm fully tempered solar glass, anti-reflective and anti-soiling coated glass and grid-printed back glass for bifacial modules, made in India and Germany. <a class=\"kd-lk2\" href=\"/stocks/BOROSCI\">Borosil Scientific</a> makes laboratory glassware and consumables, laboratory instruments, tubular glass vials and ampoules for drug packaging, and laboratory reactor systems, its own site states. <a class=\"kd-lk2\" href=\"/stocks/SEJALLTD\">Sejal Glass</a> makes architectural glass solutions, processed glass for windows, facades and interiors, under product names that include toughened, insulating, fire-rated and decorative glass, its site shows. <a class=\"kd-lk2\" href=\"/stocks/AGARWALTUF\">Agarwal Toughened Glass India</a>, <a class=\"kd-lk2\" href=\"/stocks/AGARWALFT\">Agarwal Float Glass India</a> and <a class=\"kd-lk2\" href=\"/stocks/530765\">Agarwal Fortune India</a> are smaller companies NSE also places here; FinLit's sources for this report do not describe their products beyond their names, so this report does not.</p><p><b>The value chain.</b> Sand, soda ash, limestone and dolomite go into a furnace fired by natural gas or furnace oil. The melt is either floated on molten tin to make flat (float) glass, rolled and patterned for solar glass, or drawn into tubes for vials and laboratory ware. Processors such as Sejal Glass buy flat glass and toughen, coat, laminate or insulate it for builders. Solar glass goes to solar module makers, laboratory glass to laboratories and drug makers, and processed glass to builders and contractors. Gold Plus Glass Industry, an unlisted float glass maker, states that silica sand and soda ash account for 70-75% of its total raw material costs (ICRA, 23 Dec 2025).</p><p><b>Shape and concentration.</b> The <span class=\"lv\" data-lv=\"a:companies:0\">6</span> companies are worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">7,721</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). <a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a> holds <span class=\"lv\" data-lv=\"c:BORORENEW:share_of_value_pct:1\">70.0</span>% of that value, so the sub-industry's figures are mostly one company's. <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> are worth ₹100 Cr or more. Ranked by value, after Borosil Renewables come Borosil Scientific 13.2%, Sejal Glass 11.9% and Agarwal Toughened Glass 4.6% (prices of 21 Dec 2026); the largest five hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">99.9</span>%.</p><p><b>Where it sits.</b> Glass - Industrial is one of NSE's basic industries inside Industrial Products. FinLit's <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/industrial-products?view=full\">Industrial Products deep report</a> covers the whole industry and is not repeated here; its siblings include the <a class=\"kd-lk2\" href=\"/learn/sectors/capital-goods/industrial-products/electrodes-refractories\">Electrodes &amp; Refractories report</a>. The sub-industry's <span class=\"lv\" data-lv=\"a:companies:0\">6</span> companies, worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">7,721</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), are the glass part of that industry. Glass bottle makers such as AGI Greenpac, which FinLit's Quick view of 11 Dec 2026 discusses beside Borosil Renewables, are classified elsewhere and are in no figure of this report.</p><p><b>Listed and unlisted.</b> Some large glass makers are not listed. Gold Plus Glass Industry calls itself the second-largest float glass maker in India, with 2,850 TPD of float glass capacity (1,600 TPD of it under its subsidiary Gold Plus Float Glass) and 300 TPD of solar glass, and reported operating income of ₹2,502.6 Cr in FY25 (provisional), ICRA's rationale of 23 Dec 2025 states. Avaada Glass, part of the unlisted Avaada Group, is building a 1,200 TPD solar glass plant at Butibori, Nagpur, at an estimated cost of ₹1,815.6 Cr (ICRA, 12 Oct 2026). FinLit holds no official count of all glass makers, listed and unlisted, so no share of the market is worked out; sums, shares of value and medians cover the listed companies only.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th>Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td><span class=\"lv\" data-lv=\"a:companies:0\">6</span></td><td>21 Dec 2026</td><td>FinLit's classification table (NSE basic industry)</td></tr><tr><td>Combined market value</td><td>₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">7,721</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>Listed companies only</td></tr><tr><td>Borosil Renewables' revenue</td><td>₹397 Cr</td><td>Jul–Sep 2026</td><td>+4.7% on a year earlier</td></tr><tr><td>Borosil Renewables' net profit</td><td>₹69 Cr</td><td>Jul–Sep 2026</td><td>₹26 Cr a year earlier</td></tr><tr><td>India's solar glass capacity</td><td>2,900 TPD</td><td>2026</td><td>Per Borosil Renewables</td></tr><tr><td>India's solar glass demand</td><td>10,400 TPD</td><td>2025–26</td><td>Per Borosil Renewables</td></tr><tr><td>Gold Plus float glass capacity</td><td>2,850 TPD</td><td>Dec 2025</td><td>Unlisted; ICRA</td></tr><tr><td>Capital goods output (IIP)</td><td>+22.5%</td><td>Oct 2026</td><td>Equipment demand (MoSPI)</td></tr><tr><td>Consumer durables output (IIP)</td><td>+21.4%</td><td>Oct 2026</td><td>Consumer demand (MoSPI)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 647
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Borosil Renewables puts India's solar glass demand at 10,400 TPD in 2025–26 against capacity of 2,900 TPD in 2026, a gap of 7,500 TPD; capital goods output rose 22.5% in October 2026.",
+   "body_html": "<p>Demand for industrial glass comes from three different markets, one for each of the larger listed companies: solar panel makers buy solar glass, laboratories and drug makers buy laboratory glassware and vials, and builders buy processed flat glass. FinLit holds no official series of India's glass consumption, production or market size, so this section gives the dated figures that are in FinLit's sources: the companies' own statements, ICRA's rationales on two unlisted makers, and MoSPI's index of industrial production.</p><p><b>Solar glass.</b> Borosil Renewables puts India's solar glass capacity at 2,900 TPD in 2026 against demand of 10,400 TPD in 2025–26, a gap of 7,500 TPD, FinLit's Quick view of 11 Dec 2026 records from the company's statements. Demand comes from module makers, who need glass for the front of every panel and, in bifacial glass-to-glass modules, for the back as well, ICRA notes in its rationale on Avaada Glass of 12 Oct 2026, which also states that the industry depends heavily on imports. The new capacity being built shows the same demand: Borosil Renewables is expanding to 1,600 TPD, Gold Plus has a 300 TPD solar glass line, and Avaada Glass is building 1,200 TPD for its group's module plant.</p><p><b>Laboratory and pharmaceutical glass.</b> Borosil Scientific sells laboratory glassware, instruments and tubular glass vials and ampoules for drug packaging, its site states. Its results were not stored in FinLit's data when this report was built, and FinLit holds no official series of laboratory or pharmaceutical glass demand, so no figure for this market is given here.</p><p><b>Flat glass for buildings.</b> Builders and interior fit-outs buy float glass and the processed glass made from it. Sejal Glass's revenue rose 32.8% to ₹138 Cr in Jul–Sep 2026, and its yearly revenue from ₹46 Cr in FY23 to ₹396 Cr in FY26. ICRA's rationale on Gold Plus of 23 Dec 2025 describes the float glass market: domestic capacity grew about 30% over FY2024 and FY2025, around 3,200 TPD of capacity addition, which led to a significant decline in glass prices; imports from Malaysia were around 20% of domestic glass supply in 8M FY2026 (April to November 2025).</p><p><b>Today's activity.</b> Capital goods output rose 22.5% and consumer durables output 21.4% in October 2026 (MoSPI), the closest monthly reads on equipment and household demand in FinLit's sources. Neither index measures glass itself.</p><p><b>Market size.</b> FinLit holds no official market size for glass in rupees. The listed companies' combined revenue gives a scale for the part this report covers: the 3 companies with five quarters of results reported ₹538 Cr in Jul–Sep 2026, and the unlisted Gold Plus alone reported revenue of around ₹2,075 Cr in the eight months to November 2025 (ICRA).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Glass capacity and demand figures in FinLit's sources</caption><thead><tr><th>Measure</th><th>Latest</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>India's solar glass capacity</td><td>2,900 TPD</td><td>2026</td><td>Borosil Renewables (Quick view, 11 Dec 2026)</td></tr><tr><td>India's solar glass demand</td><td>10,400 TPD</td><td>2025–26</td><td>Borosil Renewables</td></tr><tr><td>Gap between the two</td><td>7,500 TPD</td><td>2025–26</td><td>Borosil Renewables</td></tr><tr><td>Borosil Renewables' capacity being expanded to</td><td>1,600 TPD</td><td>Results, 30 Oct 2026</td><td>The company</td></tr><tr><td>Gold Plus float glass capacity</td><td>2,850 TPD</td><td>Dec 2025</td><td>ICRA, 23 Dec 2025</td></tr><tr><td>Gold Plus solar glass capacity</td><td>300 TPD</td><td>Dec 2025</td><td>ICRA, 23 Dec 2025</td></tr><tr><td>Avaada Glass plant being built</td><td>1,200 TPD</td><td>Oct 2026</td><td>ICRA, 12 Oct 2026</td></tr><tr><td>Float glass capacity added in India</td><td>around 3,200 TPD</td><td>FY24–FY25</td><td>ICRA, 23 Dec 2025</td></tr><tr><td>Malaysian imports, share of domestic glass supply</td><td>around 20%</td><td>8M FY26</td><td>ICRA, 23 Dec 2025</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 447
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Borosil Renewables turned ₹397 Cr of Jul–Sep 2026 revenue into ₹105 Cr of operating profit, a 26.6% margin, and ₹69 Cr of net profit; a year earlier ₹379 Cr of revenue gave ₹119 Cr and ₹26 Cr.",
+   "body_html": "<p>A glass maker earns on volume. Its furnaces must run full, because the furnace burns fuel whether it is making saleable glass or not; energy (gas and power) is a large cost; cheap imports press prices, especially of solar glass; and every several years a furnace is rebuilt, cutting output for weeks, FinLit's Quick view of 11 Dec 2026 explains. A processor works differently: it buys flat glass and earns on what it adds by toughening, coating or laminating it, with smaller ovens and lower fixed costs.</p><p><b>A worked example: Borosil Renewables, Jul–Sep 2026.</b> Its revenue from operations, the sales of its main business, was ₹397 Cr, against ₹379 Cr a year earlier, up 4.7%, and ₹406 Cr in Apr–Jun 2026, down 2.2%. Operating profit (EBITDA: before interest, depreciation, other income and tax) was ₹105 Cr against ₹119 Cr, a margin of 26.6% against 31.3%. Other income, such as interest on cash, was ₹11 Cr; total income was ₹408 Cr. After depreciation, interest and tax, net profit attributable to shareholders was ₹69 Cr against ₹26 Cr. The company reported that furnace maintenance cut output in the quarter (30 Oct 2026, as carried in FinLit's Quick view).</p><p><b>Why profit rose while the margin fell.</b> Operating profit was lower than a year earlier, yet net profit was higher. FinLit's results data does not split depreciation, interest, tax or one-off items for the quarter, so this report does not say which line made the difference; the two figures are given as they stand. Over the four quarters to Jul–Sep 2026 its net profit was ₹425 Cr.</p><p><b>The processor's model.</b> Sejal Glass shows the other end: revenue of ₹138 Cr in Jul–Sep 2026, operating profit of ₹24 Cr, a margin of 17.3%, and net profit of ₹14 Cr. Its yearly margin rose from 7.9% in FY23 to 15.5% in FY26 as revenue grew from ₹46 Cr to ₹396 Cr.</p><p><b>Unit economics.</b> FinLit does not hold tonnes sold or the price realised per tonne from the companies' filings, so revenue or profit per tonne is not worked out here. The one per-unit figure in FinLit's sources is a cost: ICRA states that a new float glass line is economically viable at 550-600 TPD, and Avaada Glass's 1,200 TPD solar glass plant is estimated to cost ₹1,815.6 Cr.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Borosil Renewables, from revenue to net profit (₹ Cr)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">379</td><td class=\"kd-r\">406</td><td class=\"kd-r\">397</td></tr><tr><td>Operating profit (EBITDA)</td><td class=\"kd-r\">119</td><td class=\"kd-r\">127</td><td class=\"kd-r\">105</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">31.3%</td><td class=\"kd-r\">31.3%</td><td class=\"kd-r\">26.6%</td></tr><tr><td>Other income</td><td class=\"kd-r\">2</td><td class=\"kd-r\">14</td><td class=\"kd-r\">11</td></tr><tr><td>Total income</td><td class=\"kd-r\">381</td><td class=\"kd-r\">420</td><td class=\"kd-r\">408</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">26</td><td class=\"kd-r\">87</td><td class=\"kd-r\">69</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 382
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The 3 companies with five quarters of results reported Jul–Sep 2026 revenue of ₹538 Cr, up 10.8% on a year earlier and 2.6% on Apr–Jun, and net profit of ₹83 Cr, up 141.9%; Borosil Renewables made ₹397 Cr and ₹69 Cr of it.",
+   "body_html": "<p>Three of the <span class=\"lv\" data-lv=\"a:companies:0\">6</span> companies have all five quarters to Jul–Sep 2026 in FinLit's stored results: Borosil Renewables, Sejal Glass and Agarwal Fortune India. Together they reported revenue of ₹538 Cr in Jul–Sep 2026, against ₹485 Cr a year earlier (+10.8%) and ₹524 Cr in Apr–Jun 2026 (+2.6%). Net profit attributable to shareholders was ₹83 Cr, against ₹34 Cr (+141.9%) and ₹94 Cr (−11.4%). The combined operating margin was 24.0% against 27.9%. Borosil Renewables made most of it, so these sums read largely as its quarter.</p><p><b>Who grew and who fell.</b> Net profit grew at all 3 on a year earlier and fell at none; none was in a loss. Borosil Renewables' revenue rose 4.7% and its net profit 160.8%. Sejal Glass grew fastest in revenue, up 32.8%, with net profit up 77.8%, and its operating margin widened to 17.3% from 16.2%. Agarwal Fortune India's revenue was ₹2.9 Cr, against ₹2.3 Cr a year earlier, with a net profit of less than ₹0.1 Cr.</p><p><b>The companies outside the sums.</b> Borosil Scientific's and Agarwal Float Glass India's results were not stored in FinLit's data when the fact file was built, so they are in no sum here. Agarwal Toughened Glass India has yearly figures in FinLit's data but no quarters: its revenue was ₹95 Cr in FY26 against ₹55 Cr in FY25, and its net profit ₹22 Cr against ₹15 Cr.</p><p><b>Seasonality.</b> Combined revenue was ₹485 Cr, ₹492 Cr, ₹555 Cr, ₹524 Cr and ₹538 Cr over the five quarters: Jan–Mar 2026 was the strongest and Jul–Sep 2025 the weakest. Five quarters are too few to call a season, and Borosil Renewables' furnace maintenance in Jul–Sep 2026 shows that one plant's downtime can move the sums more than the calendar.</p><p><b>What the companies said.</b> Borosil Renewables reported on 30 Oct 2026 revenue of ₹396 Cr (+4.7%) and profit of ₹68.9 Cr against ₹26.4 Cr, and said furnace maintenance cut output; it is expanding solar glass capacity to 1,600 TPD, its results statement says, as carried in FinLit's Quick view of 11 Dec 2026. FinLit reports them and makes no forecast.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Jul–Sep 2026 results, the 3 companies with five quarters (₹ Cr)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Revenue YoY</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Profit YoY</th><th class=\"kd-r\">Op. margin %</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a></td><td class=\"kd-r\">397</td><td class=\"kd-r\"><span class=\"kd-up\">+4.7%</span></td><td class=\"kd-r\">69</td><td class=\"kd-r\"><span class=\"kd-up\">+160.8%</span></td><td class=\"kd-r\">26.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SEJALLTD\">Sejal Glass</a></td><td class=\"kd-r\">138</td><td class=\"kd-r\"><span class=\"kd-up\">+32.8%</span></td><td class=\"kd-r\">14</td><td class=\"kd-r\"><span class=\"kd-up\">+77.8%</span></td><td class=\"kd-r\">17.3%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530765\">Agarwal Fortune India</a></td><td class=\"kd-r\">3</td><td class=\"kd-r\"><span class=\"kd-up\">+27.5%</span></td><td class=\"kd-r\">0</td><td class=\"kd-r\"><span class=\"kd-up\">+100.0%</span></td><td class=\"kd-r\">2.1%</td></tr><tr><td><b>Total, the 3 companies</b></td><td class=\"kd-r\"><b>538</b></td><td class=\"kd-r\"><span class=\"kd-up\">+10.8%</span></td><td class=\"kd-r\"><b>83</b></td><td class=\"kd-r\"><span class=\"kd-up\">+141.9%</span></td><td class=\"kd-r\">24.0%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Combined results of the 3 companies by quarter (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Op. margin %</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">485</td><td class=\"kd-r\">34</td><td class=\"kd-r\">27.9%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">492</td><td class=\"kd-r\">105</td><td class=\"kd-r\">28.0%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">555</td><td class=\"kd-r\">180</td><td class=\"kd-r\">27.9%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">524</td><td class=\"kd-r\">94</td><td class=\"kd-r\">27.4%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">538</td><td class=\"kd-r\">83</td><td class=\"kd-r\">24.0%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 349
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Borosil Renewables has an ROE of 21.8% and debt of 0.07 times its equity; Sejal Glass an ROE of 21.8% and debt of 0.89 times; the unlisted Gold Plus reported FY25 operating income of ₹2,502.6 Cr.",
+   "body_html": "<p>The table sets all <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies side by side, by market value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). P/E is on one basis: market value over the last four quarters' net profit attributable to shareholders; Borosil Scientific, Agarwal Toughened Glass India and Agarwal Float Glass India have none here because four quarters of results are not in FinLit's stored data. ROE, ROCE, operating margin and debt to equity are FinLit's trailing figures.</p><p><b>The solar glass maker.</b> <a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a> has an ROE of 21.8% and an ROCE of 22.7% on FinLit's trailing figures, an operating margin of 26.6% and debt of 0.07 times its equity. Its five-year sales growth is 19.6% a year and its profit growth 23.4%. Its last four quarters' net profit was ₹425 Cr.</p><p><b>The others.</b> <a class=\"kd-lk2\" href=\"/stocks/BOROSCI\">Borosil Scientific</a> has an ROE of 10.1%, an ROCE of 12.1% and almost no debt (0.01 times equity). <a class=\"kd-lk2\" href=\"/stocks/SEJALLTD\">Sejal Glass</a> has an ROE of 21.8% and an ROCE of 17.9%, with debt of 0.89 times its equity, the highest of the companies worth ₹100 Cr or more. <a class=\"kd-lk2\" href=\"/stocks/AGARWALTUF\">Agarwal Toughened Glass India</a> has an ROE of 20.9%, an ROCE of 29.3% and an operating margin of 29.2%. <a class=\"kd-lk2\" href=\"/stocks/AGARWALFT\">Agarwal Float Glass India</a> and <a class=\"kd-lk2\" href=\"/stocks/530765\">Agarwal Fortune India</a> are very small, each worth less than ₹20 Cr. Agarwal Fortune India's debt to equity in the table is the provider's figure, from the latest balance sheet it holds, after March 2026; FinLit's own March 2026 balance sheet gives a different ratio.</p><p><b>Share of revenue.</b> Borosil Renewables' revenue rose 4.7% in Jul–Sep 2026 and Sejal Glass's 32.8%, so Sejal's share of the 3 companies' combined revenue rose over the year; over FY23 to FY26 Borosil Renewables' revenue went from ₹894 Cr to ₹1,556 Cr and Sejal's from ₹46 Cr to ₹396 Cr. These are the only two with long enough records in FinLit's data to compare.</p><p><b>Unlisted players.</b> Two large unlisted glass makers have figures on a source this report may use, both from ICRA's published rating rationales. Gold Plus Glass Industry reported FY25 operating income of ₹2,502.6 Cr, more than Borosil Renewables' FY26 revenue of ₹1,556 Cr, and a loss of ₹187.9 Cr. Avaada Glass has no revenue yet: its 1,200 TPD plant is due to start commercial operations on 1 Apr 2028. Neither has a share price, so neither has a market value, P/E or return, and neither is in any sum or median of this report.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>All listed companies by market value (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BORORENEW:market_cap:0g\">5,402</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BORORENEW:pe_ttm:1\">12.7</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BORORENEW:pb:2\">2.75</span>×</td><td class=\"kd-r\">21.8%</td><td class=\"kd-r\">22.7%</td><td class=\"kd-r\">26.6%</td><td class=\"kd-r\">0.07</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BORORENEW:return_1y:1s\">−26.9</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BOROSCI\">Borosil Scientific</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BOROSCI:market_cap:0g\">1,023</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BOROSCI:pb:2\">2.19</span>×</td><td class=\"kd-r\">10.1%</td><td class=\"kd-r\">12.1%</td><td class=\"kd-r\">11.8%</td><td class=\"kd-r\">0.01</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BOROSCI:return_1y:1s\">−2.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SEJALLTD\">Sejal Glass</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEJALLTD:market_cap:0g\">917</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEJALLTD:pe_ttm:1\">24.3</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEJALLTD:pb:2\">5.39</span>×</td><td class=\"kd-r\">21.8%</td><td class=\"kd-r\">17.9%</td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">0.89</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEJALLTD:return_1y:1s\">−3.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AGARWALTUF\">Agarwal Toughened Glass India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AGARWALTUF:market_cap:0g\">355</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AGARWALTUF:pb:2\">3.02</span>×</td><td class=\"kd-r\">20.9%</td><td class=\"kd-r\">29.3%</td><td class=\"kd-r\">29.2%</td><td class=\"kd-r\">0.20</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AGARWALTUF:return_1y:1s\">+57.3</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AGARWALFT\">Agarwal Float Glass India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AGARWALFT:market_cap:0g\">17</span></td><td class=\"kd-r\">–</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AGARWALFT:pb:2\">0.82</span>×</td><td class=\"kd-r\">6.0%</td><td class=\"kd-r\">15.4%</td><td class=\"kd-r\">4.0%</td><td class=\"kd-r\">0.85</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AGARWALFT:return_1y:1s\">−39.8</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530765\">Agarwal Fortune India</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530765:market_cap:0g\">6</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530765:pe_ttm:1\">91.9</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530765:pb:2\">8.39</span>×</td><td class=\"kd-r\">9.1%</td><td class=\"kd-r\">27.7%</td><td class=\"kd-r\">5.2%</td><td class=\"kd-r\">0.70</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530765:return_1y:1s\">+1.0</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Large unlisted glass makers (reported figures, ₹ Cr; capacity in TPD)</caption><thead><tr><th>Company</th><th>What it makes</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Net profit</th><th class=\"kd-r\">Capacity, TPD</th><th>Source</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828\">Gold Plus Glass Industry</a></td><td>Float and solar glass</td><td class=\"kd-r\">2,502.6 (FY25, provisional)</td><td class=\"kd-r\">−187.9 (FY25)</td><td class=\"kd-r\">2,850 float, 300 solar</td><td>ICRA, 23 Dec 2025</td></tr><tr><td><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146260\">Avaada Glass</a></td><td>Solar glass (plant being built)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">–</td><td class=\"kd-r\">1,200 (being built)</td><td>ICRA, 12 Oct 2026</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 401
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Borosil Renewables' operating margin held between 31.0% and 31.5% for four quarters and fell to 26.6% in Jul–Sep 2026; over five years it went from 16.0% in FY23 to 3.9% in FY24 and FY25 and 28.3% in FY26.",
+   "body_html": "<p>Operating margin is operating profit (before interest, depreciation, other income and tax) as a share of revenue. Borosil Renewables' ran at 31.3% in Jul–Sep 2025, 31.5% in Oct–Dec 2025, 31.0% in Jan–Mar 2026, 31.3% in Apr–Jun 2026 and 26.6% in Jul–Sep 2026, the quarter of its furnace maintenance. Its net profit went from ₹26 Cr to ₹100 Cr, ₹169 Cr, ₹87 Cr and ₹69 Cr. Sejal Glass's margin ran between 14.0% and 17.3%.</p><p><b>Five years.</b> Borosil Renewables' margin was 13.6% in FY19, 16.0% in FY23, 3.9% in FY24, 3.9% in FY25 and 28.3% in FY26. Its net profit was ₹54 Cr, ₹70 Cr, a loss of ₹47 Cr, a loss of ₹70 Cr and a profit of ₹129 Cr. Revenue kept rising through the two loss years, from ₹894 Cr in FY23 to ₹1,369 Cr in FY24 and ₹1,479 Cr in FY25, so the losses came from margins, not from sales. The FY26 net profit of ₹129 Cr is less than the three quarters of FY26 shown here add up to; the fourth, Apr–Jun 2025, is outside the five quarters in FinLit's data, and this report does not guess what it held.</p><p><b>Cycles.</b> The float glass market shows how capacity drives the cycle. ICRA describes the float glass industry as cyclical owing to irregular capacity additions: FY2024 and FY2025 saw about 30% growth in domestic capacity, around 3,200 TPD, which led to a significant decline in glass prices, and a new line takes 18-24 months to set up. Gold Plus's margin fell from 15.4% in FY24 to 11.3% in FY25 and its profit from ₹28.3 Cr to a loss of ₹187.9 Cr in that period. Borosil Renewables' own two weak years, FY24 and FY25, fall in the same years; FinLit's data does not say whether the causes were the same, and this report does not link them.</p><p><b>Input costs and pricing power.</b> Gas, soda ash and power are the main costs (Quick view, 11 Dec 2026). Silica sand and soda ash are 70-75% of Gold Plus's raw material costs, and its lines can switch between natural gas and furnace oil; ICRA notes it has been able to pass on price hikes to customers. Avaada Glass's long-term gas contract has an 85% minimum procurement obligation and Brent-linked pricing. FinLit holds no official price series for soda ash or industrial gas, so this report gives no input price. The history in FinLit's data shows how much margins can move: Borosil Renewables' yearly margin went from 16.0% to 3.9% and back to 28.3% within three years.</p><p><b>Entry barriers.</b> A glass plant needs large capital and a long build. Avaada Glass's 1,200 TPD solar glass plant is estimated at ₹1,815.6 Cr, funded 75:25 by debt and equity, and is due to start on 1 Apr 2028; ICRA states that an economically viable float glass line is 550-600 TPD and takes at least 18-24 months to set up. Since April 2022 glass sold in India has needed BIS certification, ICRA's rationale on Gold Plus notes, which keeps out low-quality imports.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Operating margin by quarter (%)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a></td><td class=\"kd-r\">31.3%</td><td class=\"kd-r\">31.5%</td><td class=\"kd-r\">31.0%</td><td class=\"kd-r\">31.3%</td><td class=\"kd-r\">26.6%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SEJALLTD\">Sejal Glass</a></td><td class=\"kd-r\">16.2%</td><td class=\"kd-r\">14.5%</td><td class=\"kd-r\">15.9%</td><td class=\"kd-r\">14.0%</td><td class=\"kd-r\">17.3%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Borosil Renewables by quarter (₹ Cr)</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Other income</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">379</td><td class=\"kd-r\">119</td><td class=\"kd-r\">2</td><td class=\"kd-r\">26</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">390</td><td class=\"kd-r\">123</td><td class=\"kd-r\">8</td><td class=\"kd-r\">100</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">440</td><td class=\"kd-r\">136</td><td class=\"kd-r\">9</td><td class=\"kd-r\">169</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">406</td><td class=\"kd-r\">127</td><td class=\"kd-r\">14</td><td class=\"kd-r\">87</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">397</td><td class=\"kd-r\">105</td><td class=\"kd-r\">11</td><td class=\"kd-r\">69</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>By year: Borosil Renewables and Sejal Glass (₹ Cr)</caption><thead><tr><th>Company and year</th><th class=\"kd-r\">Revenue</th><th class=\"kd-r\">Operating profit</th><th class=\"kd-r\">Op. margin %</th><th class=\"kd-r\">Net profit</th></tr></thead><tbody><tr><td>Borosil Renewables, FY19</td><td class=\"kd-r\">762</td><td class=\"kd-r\">103</td><td class=\"kd-r\">13.6%</td><td class=\"kd-r\">54</td></tr><tr><td>Borosil Renewables, FY23</td><td class=\"kd-r\">894</td><td class=\"kd-r\">143</td><td class=\"kd-r\">16.0%</td><td class=\"kd-r\">70</td></tr><tr><td>Borosil Renewables, FY24</td><td class=\"kd-r\">1,369</td><td class=\"kd-r\">54</td><td class=\"kd-r\">3.9%</td><td class=\"kd-r\">−47</td></tr><tr><td>Borosil Renewables, FY25</td><td class=\"kd-r\">1,479</td><td class=\"kd-r\">58</td><td class=\"kd-r\">3.9%</td><td class=\"kd-r\">−70</td></tr><tr><td>Borosil Renewables, FY26</td><td class=\"kd-r\">1,556</td><td class=\"kd-r\">441</td><td class=\"kd-r\">28.3%</td><td class=\"kd-r\">129</td></tr><tr><td>Sejal Glass, FY21</td><td class=\"kd-r\">10</td><td class=\"kd-r\">−13</td><td class=\"kd-r\">−126.4%</td><td class=\"kd-r\">−18</td></tr><tr><td>Sejal Glass, FY23</td><td class=\"kd-r\">46</td><td class=\"kd-r\">4</td><td class=\"kd-r\">7.9%</td><td class=\"kd-r\">8</td></tr><tr><td>Sejal Glass, FY24</td><td class=\"kd-r\">164</td><td class=\"kd-r\">20</td><td class=\"kd-r\">12.4%</td><td class=\"kd-r\">3</td></tr><tr><td>Sejal Glass, FY25</td><td class=\"kd-r\">244</td><td class=\"kd-r\">34</td><td class=\"kd-r\">13.9%</td><td class=\"kd-r\">11</td></tr><tr><td>Sejal Glass, FY26</td><td class=\"kd-r\">396</td><td class=\"kd-r\">61</td><td class=\"kd-r\">15.5%</td><td class=\"kd-r\">29</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 505
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median debt to equity of the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies worth ₹100 Cr or more is 0.1; Sejal Glass's is 0.89 and Borosil Renewables' 0.07, while the unlisted Gold Plus had external debt of ₹2,005.6 Cr at 31 Oct 2025.",
+   "body_html": "<p>The listed balance sheets are light. <a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a> has debt of 0.07 times its equity, an ROE of 21.8% and an ROCE of 22.7%. <a class=\"kd-lk2\" href=\"/stocks/BOROSCI\">Borosil Scientific</a> has almost none (0.01), <a class=\"kd-lk2\" href=\"/stocks/AGARWALTUF\">Agarwal Toughened Glass India</a> 0.20 times and <a class=\"kd-lk2\" href=\"/stocks/SEJALLTD\">Sejal Glass</a> 0.89, the highest of the companies worth ₹100 Cr or more. The two smallest, <a class=\"kd-lk2\" href=\"/stocks/AGARWALFT\">Agarwal Float Glass India</a> and <a class=\"kd-lk2\" href=\"/stocks/530765\">Agarwal Fortune India</a>, carry 0.85 and 0.70 times (Agarwal Fortune India's is the provider's figure, from the latest balance sheet it holds, after March 2026; FinLit's own March 2026 balance sheet gives a different ratio). The median debt to equity of the companies worth ₹100 Cr or more is 0.1, their median ROE 21.4% and median ROCE 20.3%.</p><p><b>The unlisted contrast.</b> Gold Plus Glass Industry borrowed to build its Karnataka lines: its gearing rose to 1.8 times in FY2025, from 1.4 times in FY2024 and 0.7 times in FY2023, and its total debt was 7.3 times its operating profit (OPBITDA) in FY2025, ICRA states; its external debt was ₹2,005.6 Cr at 31 Oct 2025. Avaada Glass is funding its plant with a ₹1,362 Cr term loan and promoter equity, of which ₹102.0 Cr had been put in by 11 Sep 2026. This is what new furnace capacity costs a glass maker that funds it with borrowing.</p><p><b>Cash and capital spending.</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much profit turns into cash and how much each spends is not measured from filings. Borosil Renewables states that it is expanding solar glass capacity to 1,600 TPD; FinLit's sources give no rupee figure for the expansion. Its last four quarters' net profit of ₹425 Cr sets the scale of what it earns beside that plan.</p><p><b>The industry's KPIs.</b> Industrial Products companies are judged by the capital goods family's measures: order inflow, order book, book-to-bill and execution. Glass makers sell from running furnaces rather than against orders, and FinLit's Quick view names their own measures: capacity, capacity use, energy cost, price realised, new furnaces and debt. FinLit's KPI registry does not read any of them from the companies' filings for this sub-industry yet, so the table says where FinLit stands on each. Capacity is stated by each company on its own basis and is not ranked across companies here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Debt and returns, listed companies</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt to equity</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Dividend yield</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a></td><td class=\"kd-r\">0.07</td><td class=\"kd-r\">21.8%</td><td class=\"kd-r\">22.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BORORENEW:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/BOROSCI\">Borosil Scientific</a></td><td class=\"kd-r\">0.01</td><td class=\"kd-r\">10.1%</td><td class=\"kd-r\">12.1%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BOROSCI:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/SEJALLTD\">Sejal Glass</a></td><td class=\"kd-r\">0.89</td><td class=\"kd-r\">21.8%</td><td class=\"kd-r\">17.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:SEJALLTD:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AGARWALTUF\">Agarwal Toughened Glass India</a></td><td class=\"kd-r\">0.20</td><td class=\"kd-r\">20.9%</td><td class=\"kd-r\">29.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AGARWALTUF:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/AGARWALFT\">Agarwal Float Glass India</a></td><td class=\"kd-r\">0.85</td><td class=\"kd-r\">6.0%</td><td class=\"kd-r\">15.4%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:AGARWALFT:dividend_yield:2\">0.00</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/530765\">Agarwal Fortune India</a></td><td class=\"kd-r\">0.70</td><td class=\"kd-r\">9.1%</td><td class=\"kd-r\">27.7%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:530765:dividend_yield:2\">0.00</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>Named by</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Order inflow</td><td>Capital goods family</td><td>Not read yet: FinLit's KPI registry does not cover Glass - Industrial yet (the registry's task, UPGRADE-PLAN layer L1a); glass makers sell from furnaces and do not report order inflow in FinLit's sources</td></tr><tr><td>Order book</td><td>Capital goods family</td><td>Not read yet: FinLit's KPI registry does not cover Glass - Industrial yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Book-to-bill</td><td>Capital goods family</td><td>Not read yet: FinLit's KPI registry does not cover Glass - Industrial yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Execution</td><td>Capital goods family</td><td>Not read yet: FinLit's KPI registry does not cover Glass - Industrial yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Capacity (TPD)</td><td>Quick view, 11 Dec 2026</td><td>Borosil Renewables: expanding to 1,600 TPD (results, 30 Oct 2026), as the company states it; per quarter: Not read yet: FinLit's KPI registry does not cover Glass - Industrial yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Capacity use</td><td>Quick view, 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Glass - Industrial yet (the registry's task, UPGRADE-PLAN layer L1a); Borosil Renewables said furnace maintenance cut output in Jul–Sep 2026, with no figure</td></tr><tr><td>Energy cost</td><td>Quick view, 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Glass - Industrial yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Price realised (per tonne)</td><td>Quick view, 11 Dec 2026</td><td>Not read yet: FinLit's KPI registry does not cover Glass - Industrial yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>New furnaces</td><td>Quick view, 11 Dec 2026</td><td>Borosil Renewables' expansion to 1,600 TPD, as stated; Not read yet: FinLit's KPI registry does not cover Glass - Industrial yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Debt (for capex funding)</td><td>Quick view, 11 Dec 2026</td><td>Debt to equity, FinLit's trailing figures: Borosil Renewables 0.07, Sejal Glass 0.89 (table above)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 381
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Solar panel making, import duties, building demand and energy costs drive this sub-industry: Borosil Renewables puts India's solar glass gap at 7,500 TPD, and its net profit was ₹425 Cr over the last four quarters.",
+   "body_html": "<h3>India's solar panel making</h3><p>Solar glass demand follows module making. Borosil Renewables puts India's solar glass capacity at 2,900 TPD in 2026 against demand of 10,400 TPD in 2025–26, and is expanding to 1,600 TPD. ICRA's rationale on Avaada Glass of 12 Oct 2026 links demand to the pace of solar installations, the growth of domestic module making under the ALMM framework (the government's approved list of models and manufacturers) and the shift to bifacial glass-to-glass modules, which use glass on both sides. Avaada's 1,200 TPD plant is being built next to its group's module plant at Butibori. These are the companies' and ICRA's statements; FinLit makes no forecast of how the gap closes.</p><h3>Trade protection against imports</h3><p>Cheap imports press solar glass prices, the Quick view notes, and duties shape the market. ICRA's rationales record anti-dumping duty (ADD) on solar glass from China, imposed from December 2024, and on imports from Vietnam, with a countervailing duty on imports from Malaysia; the ADD framework is scheduled to expire in December 2029. For float glass, ADD on imports from Malaysia was levied in FY2021 and extended till February 2026, and the DGTR recommended a revised duty of $370 a tonne against the prevailing $273, ICRA states, subject to the Ministry of Finance's acceptance. Malaysian imports were around 20% of domestic glass supply in 8M FY2026.</p><h3>Building and laboratory demand</h3><p>Processed glass sells to builders. Sejal Glass's revenue rose 32.8% in Jul–Sep 2026 to ₹138 Cr and its net profit 77.8%; its yearly revenue rose from ₹164 Cr in FY24 to ₹396 Cr in FY26. Agarwal Toughened Glass India's revenue rose from ₹55 Cr in FY25 to ₹95 Cr in FY26. Laboratory and drug-packaging glass sells to laboratories and pharmaceutical companies; Borosil Scientific's results were not stored when this report was built, so FinLit's data shows no trend for it. Capital goods output rose 22.5% and consumer durables output 21.4% in October 2026 (MoSPI).</p><h3>Furnaces, fuel and technology</h3><p>A furnace runs for years and is then rebuilt; Borosil Renewables' maintenance in Jul–Sep 2026 took its operating margin to 26.6% from 31.3% a quarter earlier. The products are changing: Borosil Renewables' site lists 2 mm fully tempered glass, antimony-free glass and anti-reflective and anti-soiling coatings for solar modules, and Avaada plans 2.0-mm ultra-low iron patterned glass for bifacial modules. Fuel matters as much: Gold Plus's lines can switch between natural gas and furnace oil, and Avaada Glass depends on GAIL's gas pipeline, targeted for January 2028, ICRA states.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 415
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Glass sold in India has needed BIS certification since April 2022, and anti-dumping duty on solar glass from China applies from December 2024, with its framework running to December 2029 (ICRA); the DGTR recommended $370 a tonne on Malaysian float glass.",
+   "body_html": "<p>Four kinds of rule shape this sub-industry, FinLit's Quick view of 11 Dec 2026 lists: schemes for domestic solar manufacturing (MNRE), duties on glass imports (Ministry of Commerce and the Ministry of Finance), quality control orders (BIS), and the data on industrial output (MoSPI). The dated details below are as ICRA's rationales on two unlisted glass makers record them; FinLit did not read the notifications themselves for this report.</p><p><b>Trade remedies.</b> The Government levied ADD on float glass imports from Malaysia in FY2021, extended till February 2026; the Directorate General of Trade Remedies (DGTR) recommended extending it at a higher $370 a tonne (around ₹33,500) against the prevailing $273 (around ₹24,500), a recommendation that needs the Ministry of Finance's acceptance (ICRA, 23 Dec 2025). ADD on solar glass from China has applied from December 2024, with ADD on imports from Vietnam and a countervailing duty on imports from Malaysia, and basic customs duty also applies; the ADD framework is scheduled to expire in December 2029 (ICRA, 12 Oct 2026).</p><p><b>Standards and schemes.</b> Glass sold in India has needed BIS certification since April 2022, which restricts the dumping of cheap, low-quality glass (ICRA, 23 Dec 2025); a quality control order for solar glass is proposed (ICRA, 12 Oct 2026). Under the Maharashtra Package Scheme of Incentives, Avaada's integrated solar project at Butibori has anchor-unit status, with a 35% capital subsidy on eligible investment payable over 10 years, plus interest and power tariff subsidies; disbursement had not started. The ALMM framework for solar modules, run by MNRE, supports domestic module making and so domestic glass demand, ICRA notes.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Rules and measures that matter</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>ADD on float glass from Malaysia levied; extended till Feb 2026</td><td>FY2021; extension to Feb 2026</td><td>Float glass makers and processors</td></tr><tr><td>DGTR recommends revised ADD on Malaysian float glass at $370 a tonne</td><td>Recorded 23 Dec 2025</td><td>Float glass makers (Gold Plus) and buyers</td></tr><tr><td>BIS certification for glass sold in India</td><td>From Apr 2022</td><td>All glass makers and importers</td></tr><tr><td>ADD on solar glass from China</td><td>From Dec 2024; framework to Dec 2029</td><td>Borosil Renewables, Gold Plus, Avaada Glass, module makers</td></tr><tr><td>Maharashtra anchor-unit incentives (35% capital subsidy)</td><td>Recorded 12 Oct 2026</td><td>Avaada Glass</td></tr><tr><td>Union Budget (customs duties)</td><td>1 Feb 2027</td><td>Importers and makers</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 266
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">18.5</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Borosil Renewables trades at <span class=\"lv\" data-lv=\"c:BORORENEW:pe_ttm:1\">12.7</span>× its last four quarters' profit of ₹425 Cr.",
+   "body_html": "<p>P/E here is market value over the last four quarters' net profit attributable to shareholders. Among the companies worth ₹100 Cr or more, <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> have four quarters of results and a profit over them; their median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">18.5</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Borosil Scientific is left out of it because its results were not stored, and Agarwal Toughened Glass India because FinLit holds no quarters for it. The median P/B of the <span class=\"lv\" data-lv=\"a:companies_100cr_plus:0\">4</span> companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_pb:1\">2.9</span>×.</p><p><b>Each company against its earnings.</b> <a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a> trades at <span class=\"lv\" data-lv=\"c:BORORENEW:pe_ttm:1\">12.7</span>× its four-quarter profit of ₹425 Cr and <span class=\"lv\" data-lv=\"c:BORORENEW:pb:2\">2.75</span>× its book value. <a class=\"kd-lk2\" href=\"/stocks/SEJALLTD\">Sejal Glass</a> trades at <span class=\"lv\" data-lv=\"c:SEJALLTD:pe_ttm:1\">24.3</span>× its four-quarter profit of ₹38 Cr and <span class=\"lv\" data-lv=\"c:SEJALLTD:pb:2\">5.39</span>× book. <a class=\"kd-lk2\" href=\"/stocks/BOROSCI\">Borosil Scientific</a> trades at <span class=\"lv\" data-lv=\"c:BOROSCI:pb:2\">2.19</span>× book and <a class=\"kd-lk2\" href=\"/stocks/AGARWALTUF\">Agarwal Toughened Glass India</a> at <span class=\"lv\" data-lv=\"c:AGARWALTUF:pb:2\">3.02</span>×. <a class=\"kd-lk2\" href=\"/stocks/530765\">Agarwal Fortune India</a> trades at <span class=\"lv\" data-lv=\"c:530765:pe_ttm:1\">91.9</span>× a four-quarter profit of less than ₹0.1 Cr, which is tiny against its value. These are comparisons of the figures, not a view on any share.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">1</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">4</span> companies worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">3</span> fell; the median moved <span class=\"lv\" data-lv=\"a:median_return_1y:1s\">−3.0</span>%. <a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a> moved <span class=\"lv\" data-lv=\"c:BORORENEW:return_1y:1s\">−26.9</span>%, <a class=\"kd-lk2\" href=\"/stocks/BOROSCI\">Borosil Scientific</a> <span class=\"lv\" data-lv=\"c:BOROSCI:return_1y:1s\">−2.5</span>%, <a class=\"kd-lk2\" href=\"/stocks/SEJALLTD\">Sejal Glass</a> <span class=\"lv\" data-lv=\"c:SEJALLTD:return_1y:1s\">−3.5</span>% and <a class=\"kd-lk2\" href=\"/stocks/AGARWALTUF\">Agarwal Toughened Glass India</a> <span class=\"lv\" data-lv=\"c:AGARWALTUF:return_1y:1s\">+57.3</span>%. Over six months Borosil Renewables moved <span class=\"lv\" data-lv=\"c:BORORENEW:ret_6m:1s\">−35.9</span>% and is <span class=\"lv\" data-lv=\"c:BORORENEW:pct_from_high:1\">45.2</span>% below its high of the past year.</p><p><b>Dividends.</b> <a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Borosil Renewables</a>'s dividend yield is <span class=\"lv\" data-lv=\"c:BORORENEW:dividend_yield:2\">0.00</span>%; the median of the companies worth ₹100 Cr or more is <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%.</p><p><b>Ownership and flows.</b> In the exchange filings FinLit holds, promoters held 56.02% of Borosil Renewables at 30 Sep 2026, against 58.77% at 30 Jun 2026; foreign institutions held 5.88% (from 6.14%) and domestic institutions 2.24% (from 2.62%), while retail and other holders rose to 35.86% from 32.47%. At Sejal Glass promoters held 69.08% (from 69.96%) with 0.15% of promoter shares pledged, and at Agarwal Fortune India 49.32%, unchanged. Weighted by market value over these 3 companies, promoters held 57.91% against 60.38% a quarter earlier. FinLit's data held no Jun 2026 filing for the other three companies.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 359
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Cheap imports, furnace downtime and fuel costs would show first: Borosil Renewables' operating margin fell to 26.6% in the Jul–Sep 2026 quarter of its furnace maintenance, and its yearly margin was 3.9% in FY24 and FY25.",
+   "body_html": "<h3>Imports and the end of duties</h3><p>Cheap imports press solar glass prices, the Quick view notes. The ADD framework on solar glass imports is scheduled to expire in December 2029. ICRA calls its renewal, or otherwise, a key sensitivity for Avaada Glass's realisations. Borosil Renewables, which holds <span class=\"lv\" data-lv=\"c:BORORENEW:share_of_value_pct:1\">70.0</span>% of the group's value (prices of 21 Dec 2026), is the listed company most exposed; in its two years of losses, FY24 and FY25, its operating margin was 3.9%.</p><h3>Furnace downtime</h3><p>A furnace repair cuts output for weeks, and furnaces are rebuilt every several years. Borosil Renewables' furnace maintenance in Jul–Sep 2026 took its operating margin to 26.6% from 31.3% in Apr–Jun, and its revenue fell 2.2% on the quarter. A company with one or few furnaces is the most exposed; ICRA notes that Avaada Glass will run a single furnace at one location.</p><h3>Fuel and raw material costs</h3><p>Gas and soda ash are the main costs. Silica sand and soda ash are 70-75% of Gold Plus's raw material costs, and Avaada Glass's gas contract is Brent-linked with an 85% minimum procurement obligation. A rise in either would show in operating margins first; Borosil Renewables' was 26.6% in Jul–Sep 2026 and Sejal Glass's 17.3%. FinLit holds no gas or soda ash price series to set beside them.</p><h3>New capacity and prices</h3><p>Glass capacity comes in large steps. Float glass capacity grew about 30% over FY2024 and FY2025, around 3,200 TPD, and glass prices fell significantly, ICRA states; Gold Plus went from a profit of ₹28.3 Cr in FY24 to a loss of ₹187.9 Cr in FY25. In solar glass, Borosil Renewables' 1,600 TPD expansion, Gold Plus's 300 TPD line and Avaada's 1,200 TPD plant add capacity against the 7,500 TPD gap the company states.</p><h3>Debt and concentration</h3><p>Sejal Glass carries debt of 0.89 times its equity, the most among the companies worth ₹100 Cr or more, and its promoters had pledged 0.15% of their shares at 30 Sep 2026. Among unlisted makers, Gold Plus's debt was 7.3 times its operating profit in FY2025. Borosil Renewables holds <span class=\"lv\" data-lv=\"c:BORORENEW:share_of_value_pct:1\">70.0</span>% of the group's value (prices of 21 Dec 2026) and made ₹69 Cr of the 3 companies' ₹83 Cr of Jul–Sep 2026 profit, so anything that moves it moves the sub-industry's figures.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 377
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: Oct–Dec 2026 results by 14 Feb 2027, when Borosil Renewables' margin after its furnace maintenance will show; the Union Budget on 1 Feb 2027; and the duty decisions on Malaysian float glass and the solar glass ADD.",
+   "body_html": "<p>The numbers that will show where industrial glass is heading are Borosil Renewables' output and margins after its furnace maintenance, the progress of new solar glass capacity, and the duties on imports. Its Oct–Dec 2026 results, due by 14 Feb 2027, will show whether its operating margin returns towards the 31.3% of Apr–Jun 2026 from 26.6%; Borosil Scientific's results will join FinLit's sums once stored. The Union Budget on 1 Feb 2027 sets customs duties. FinLit makes no forecast; these are the dates and indicators, not a view on them.</p><p><b>What each will show.</b> Borosil Renewables' capacity against its stated 1,600 TPD will show the pace of its expansion; Avaada Glass's progress, about 40% in August 2026, against its scheduled start on 1 Apr 2028, the arrival of new solar glass supply. The monthly index of industrial production, with capital goods output up 22.5% in October 2026, is the closest official read on equipment demand.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Indicators and dates ahead</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Oct–Dec 2026 results</td><td>Margins after furnace maintenance; Sejal's growth</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget</td><td>Customs duties on glass</td><td>1 Feb 2027</td></tr><tr><td>Index of industrial production</td><td>Capital goods and consumer durables output</td><td>Monthly (MoSPI)</td></tr><tr><td>Borosil Renewables' capacity</td><td>Progress to 1,600 TPD</td><td>With each quarter's results</td></tr><tr><td>Avaada Glass's plant</td><td>New solar glass supply of 1,200 TPD</td><td>Scheduled 1 Apr 2028</td></tr><tr><td>Solar glass ADD framework</td><td>Import competition</td><td>Scheduled to expire Dec 2029</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 155
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Borosil Renewables, the listed solar glass maker, holds <span class=\"lv\" data-lv=\"c:BORORENEW:share_of_value_pct:1\">70.0</span>% of the listed value; the unlisted Gold Plus reported FY25 operating income of ₹2,502.6 Cr.",
+   "body_html": "<p>All <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies are profiled, largest first by value (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), then the two unlisted glass makers with figures on a source this report may use. Each listed snapshot is followed by a longer look at what FinLit's sources hold for it.</p><h3>Borosil Renewables</h3><p>Borosil Renewables makes solar glass, the cover glass on solar panels, in India and Germany, its site states. In Jul–Sep 2026 its revenue was ₹397 Cr (+4.7% on a year earlier), its operating margin 26.6% and its net profit ₹69 Cr against ₹26 Cr; furnace maintenance cut output. FY26 revenue was ₹1,556 Cr and net profit ₹129 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:BORORENEW:market_cap:0g\">5,402</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:BORORENEW:pb:2\">2.75</span>×, an ROE of 21.8% and debt to equity of 0.07; the share moved <span class=\"lv\" data-lv=\"c:BORORENEW:return_1y:1s\">−26.9</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:BORORENEW:pe_ttm:1\">12.7</span>×. <a class=\"kd-lk2\" href=\"/stocks/BORORENEW\">Open the Borosil Renewables report</a></p><h3>Borosil Renewables in more detail</h3><p><b>Products and plans.</b> Its site lists low-iron textured solar glass, 2 mm fully tempered glass, antimony-free glass, anti-glare, anti-reflective and anti-soiling coated glass, glass for roof tiles and grid-printed back glass for bifacial modules. It puts India's solar glass capacity at 2,900 TPD against demand of 10,400 TPD and is expanding its own to 1,600 TPD, its statements carried in FinLit's Quick view say.</p><p><b>Five years and shareholders.</b> Its revenue rose from ₹762 Cr in FY19 to ₹1,556 Cr in FY26, a 19.5% yearly rate over FY22 to FY26, with losses in FY24 and FY25. Promoters held 56.02% at 30 Sep 2026 (58.77% a quarter earlier). Over three months the share moved <span class=\"lv\" data-lv=\"c:BORORENEW:ret_3m:1s\">−17.0</span>%.</p><h3>Borosil Scientific</h3><p>Borosil Scientific makes laboratory glassware and consumables, laboratory instruments, tubular glass vials and ampoules for drug packaging and laboratory reactor systems, its site states. Its results were not stored in FinLit's data when this report was built, so it has no quarter or P/E here. On FinLit's trailing figures its operating margin is 11.8%, its five-year sales growth 8.1% a year and its profit growth 21.4%. It is worth ₹<span class=\"lv\" data-lv=\"c:BOROSCI:market_cap:0g\">1,023</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:BOROSCI:pb:2\">2.19</span>×, an ROE of 10.1% and debt to equity of 0.01; the share moved <span class=\"lv\" data-lv=\"c:BOROSCI:return_1y:1s\">−2.5</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/BOROSCI\">Open the Borosil Scientific report</a></p><h3>Borosil Scientific in more detail</h3><p>Its trailing ROCE is 12.1% and its debt 0.01 times its equity. Over six months the share moved <span class=\"lv\" data-lv=\"c:BOROSCI:ret_6m:1s\">−25.9</span>%, and it is <span class=\"lv\" data-lv=\"c:BOROSCI:pct_from_high:1\">36.5</span>% below its high of the past year. FinLit's data held no shareholding filing for it when the fact file was built. It is the one company worth ₹100 Cr or more whose results are left out of this report's sums and medians, until FinLit's refill stores them.</p><h3>Sejal Glass</h3><p>Sejal Glass makes architectural glass solutions, processed glass for windows, facades and interiors, its site shows. In Jul–Sep 2026 its revenue was ₹138 Cr (+32.8%), its operating margin 17.3% and its net profit ₹14 Cr (+77.8%). FY26 revenue was ₹396 Cr and net profit ₹29 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:SEJALLTD:market_cap:0\">917</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:SEJALLTD:pb:2\">5.39</span>×, an ROE of 21.8% and debt to equity of 0.89; the share moved <span class=\"lv\" data-lv=\"c:SEJALLTD:return_1y:1s\">−3.5</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:SEJALLTD:pe_ttm:1\">24.3</span>×. <a class=\"kd-lk2\" href=\"/stocks/SEJALLTD\">Open the Sejal Glass report</a></p><h3>Sejal Glass in more detail</h3><p><b>Growth.</b> Its revenue was ₹10 Cr in FY21, ₹46 Cr in FY23, ₹164 Cr in FY24, ₹244 Cr in FY25 and ₹396 Cr in FY26, and its operating margin rose from 7.9% in FY23 to 15.5%. It had a loss of ₹18 Cr in FY21. Its quarterly revenue rose from ₹104 Cr in Jul–Sep 2025 to ₹138 Cr.</p><p><b>Balance sheet and owners.</b> Its debt is 0.89 times its equity and its ROCE 17.9%. Promoters held 69.08% at 30 Sep 2026, with 0.15% of their shares pledged. Over three months the share moved <span class=\"lv\" data-lv=\"c:SEJALLTD:ret_3m:1s\">+14.8</span>%.</p><h3>Agarwal Toughened Glass India</h3><p>Agarwal Toughened Glass India is classified in Glass - Industrial by NSE; FinLit's sources do not describe its products beyond its name. FinLit holds yearly, not quarterly, figures for it: revenue of ₹95 Cr in FY26 against ₹55 Cr in FY25, an operating margin of 29.6% against 36.4%, and net profit of ₹22 Cr against ₹15 Cr. It is worth ₹<span class=\"lv\" data-lv=\"c:AGARWALTUF:market_cap:0\">355</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:AGARWALTUF:pb:2\">3.02</span>×, an ROE of 20.9% and debt to equity of 0.20; the share moved <span class=\"lv\" data-lv=\"c:AGARWALTUF:return_1y:1s\">+57.3</span>% in a year. It has no P/E here, as quarterly results are not stored. <a class=\"kd-lk2\" href=\"/stocks/AGARWALTUF\">Open the Agarwal Toughened Glass India report</a></p><h3>Agarwal Toughened Glass India in more detail</h3><p>Its trailing ROCE is 29.3% and its five-year sales growth 71.6% a year. Over six months the share moved <span class=\"lv\" data-lv=\"c:AGARWALTUF:ret_6m:1s\">+48.6</span>%, and it is <span class=\"lv\" data-lv=\"c:AGARWALTUF:pct_from_high:1\">9.5</span>% below its high of the past year. FinLit's data held no Jun 2026 shareholding filing for it.</p><h3>Agarwal Float Glass India</h3><p>Agarwal Float Glass India is a small company NSE places here, worth less than ₹20 Cr. Its results were not stored in FinLit's data when this report was built. On FinLit's trailing figures its operating margin is 4.0%, its ROCE 15.4% and its five-year sales growth 10.4% a year. It is worth ₹<span class=\"lv\" data-lv=\"c:AGARWALFT:market_cap:0\">17</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:AGARWALFT:pb:2\">0.82</span>×, an ROE of 6.0% and debt to equity of 0.85; the share moved <span class=\"lv\" data-lv=\"c:AGARWALFT:return_1y:1s\">−39.8</span>% in a year. <a class=\"kd-lk2\" href=\"/stocks/AGARWALFT\">Open the Agarwal Float Glass India report</a></p><h3>Agarwal Fortune India</h3><p>Agarwal Fortune India is the smallest company here. Its revenue was ₹2.9 Cr in Jul–Sep 2026 against ₹2.3 Cr a year earlier, with an operating margin of 2.1% and a net profit of less than ₹0.1 Cr; its yearly revenue was ₹6 Cr in FY26. It is worth ₹<span class=\"lv\" data-lv=\"c:530765:market_cap:0\">6</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>), at a P/B of <span class=\"lv\" data-lv=\"c:530765:pb:2\">8.39</span>×, an ROE of 9.1% and debt to equity of 0.70 (the provider's figure, from the latest balance sheet it holds, after March 2026; FinLit's own March 2026 balance sheet gives a different ratio); the share moved <span class=\"lv\" data-lv=\"c:530765:return_1y:1s\">+1.0</span>% in a year. Its P/E is <span class=\"lv\" data-lv=\"c:530765:pe_ttm:1\">91.9</span>×, on a tiny profit. <a class=\"kd-lk2\" href=\"/stocks/530765\">Open the Agarwal Fortune India report</a></p><h3>Gold Plus Glass Industry (unlisted)</h3><p>Gold Plus Glass Industry, incorporated in 1985, makes clear and tinted float glass for buildings at Roorkee (Uttarakhand) and, through its subsidiary Gold Plus Float Glass, float and solar glass at Kanagala (Karnataka). It has 2,850 TPD of float glass and 300 TPD of solar glass capacity. Its operating income was ₹2,502.6 Cr in FY25 (provisional) against ₹1,789.2 Cr in FY24, and it made a loss of ₹187.9 Cr against a profit of ₹28.3 Cr; in the eight months to November 2025 revenue was around ₹2,075 Cr with a 13.6% operating margin. External debt was ₹2,005.6 Cr at 31 Oct 2025. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828\">ICRA rationale, 23 Dec 2025</a></p><h3>Avaada Glass (unlisted)</h3><p>Avaada Glass, a wholly owned subsidiary of Avaada Ventures, the holding company of the unlisted Avaada Group, is building a 1,200 TPD solar glass plant at Butibori, Nagpur, to make 2.0-mm ultra-low iron patterned glass mainly for its group's module maker, Avaada Electro. The project is estimated at ₹1,815.6 Cr, funded with a ₹1,362 Cr term loan and promoter equity (₹102.0 Cr put in by 11 Sep 2026); physical progress was about 40% in August 2026, against a scheduled start of 1 Apr 2028. It has no revenue yet. <a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146260\">ICRA rationale, 12 Oct 2026</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1235
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eight short answers, each with its figure: Borosil Renewables' Jul–Sep 2026 revenue rose 4.7% to ₹397 Cr.",
+   "body_html": "<details><summary>How did Borosil Renewables do in Jul–Sep 2026?</summary><p>Revenue rose 4.7% to ₹397 Cr and net profit attributable to shareholders was ₹69 Cr against ₹26 Cr a year earlier; its operating margin was 26.6% against 31.3%. The company said furnace maintenance cut output in the quarter.</p></details><details><summary>How big is India's solar glass shortage?</summary><p>Borosil Renewables puts India's solar glass capacity at 2,900 TPD in 2026 against demand of 10,400 TPD in 2025–26, a gap of 7,500 TPD. New capacity being built includes its own expansion to 1,600 TPD and Avaada Glass's 1,200 TPD plant.</p></details><details><summary>What are the main costs of a glass maker?</summary><p>Gas, soda ash and power, FinLit's Quick view states. Silica sand and soda ash are 70-75% of the unlisted Gold Plus's raw material costs, and furnaces run nonstop, so energy is paid for even when output is cut.</p></details><details><summary>Are there anti-dumping duties on glass?</summary><p>Yes. ICRA's rationales record anti-dumping duty on solar glass from China from December 2024, with the framework due to expire in December 2029. There is also duty on float glass from Malaysia, where the DGTR recommended a revised $370 a tonne against $273.</p></details><details><summary>What does TPD mean?</summary><p>Tonnes per day of furnace capacity, the amount of molten glass a furnace can make in a day. Gold Plus, the unlisted float glass maker, has 2,850 TPD of float glass capacity.</p></details><details><summary>Which listed company grew fastest?</summary><p>Sejal Glass: revenue up 32.8% to ₹138 Cr in Jul–Sep 2026 and net profit up 77.8% to ₹14 Cr, among the 3 companies with five quarters of results. Its yearly revenue rose from ₹46 Cr in FY23 to ₹396 Cr in FY26.</p></details><details><summary>How much debt do glass makers carry?</summary><p>Little at the listed ones: Borosil Renewables' debt is 0.07 times its equity and Sejal Glass's 0.89. The unlisted Gold Plus, which borrowed for new lines, had external debt of ₹2,005.6 Cr at 31 Oct 2025.</p></details><details><summary>What is the sub-industry's P/E?</summary><p>The median P/E of the <span class=\"lv\" data-lv=\"a:with_pe_ttm:0\">2</span> companies worth ₹100 Cr or more with four quarters of profit is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">18.5</span>× (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); Borosil Renewables trades at <span class=\"lv\" data-lv=\"c:BORORENEW:pe_ttm:1\">12.7</span>×.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 352
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Eleven terms used in this report, each in plain words; TPD is tonnes of glass a furnace makes in a day.",
+   "body_html": "<dl><dt>Tonnes per day (TPD)</dt><dd>Furnace capacity: the tonnes of molten glass a furnace can make in a day.</dd><dt>Float glass</dt><dd>Flat glass made by floating molten glass on a bath of molten tin; the base of window and building glass.</dd><dt>Solar glass</dt><dd>Low-iron, textured or coated glass used as the cover, and in bifacial modules the back, of solar panels.</dd><dt>Toughened glass</dt><dd>Glass heated and cooled quickly so that it is stronger and breaks into small blunt pieces.</dd><dt>Furnace rebuild</dt><dd>The repair of a glass furnace after years of nonstop running, which stops or cuts its output for weeks.</dd><dt>Soda ash</dt><dd>Sodium carbonate, a main raw material of glass beside silica sand.</dd><dt>Anti-dumping duty (ADD)</dt><dd>An extra customs duty on imports sold below their normal price, set after a DGTR investigation.</dd><dt>ALMM</dt><dd>The government's approved list of models and manufacturers of solar modules.</dd><dt>Operating margin (Op. margin)</dt><dd>Operating profit (EBITDA) as a share of revenue from operations.</dd><dt>Net profit</dt><dd>Consolidated net profit attributable to shareholders, after minority interests.</dd><dt>Price to earnings (P/E)</dt><dd>Market value divided by the last four quarters' net profit attributable to shareholders.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 185
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the <span class=\"lv\" data-lv=\"a:companies:0\">6</span> listed companies, results to Jul–Sep 2026; unlisted makers' figures from ICRA's rationales of 23 Dec 2025 and 12 Oct 2026.",
+   "body_html": "<p><b>Gaps in the data, first.</b> Two companies' statements were not stored in FinLit's data when the fact file was built on 21 Dec 2026, a gap FinLit is refilling: Borosil Scientific, worth ₹100 Cr or more, the 1 such company, and Agarwal Float Glass India, worth less. Their results are not stored, which is not the same as having no results; they are kept out of every results sum and P/E median and will be folded back in after the refill. Agarwal Toughened Glass India has yearly figures for FY25 and FY26 but no quarters in FinLit's data. FinLit has only a Quick view, not a Full report, for this sub-industry, so this report is written at the length its data supports.</p><p><b>What the figures cover.</b> This report covers the 6 listed companies that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Glass - Industrial, in FinLit's data of 21 Dec 2026. Market values, P/E, P/B, dividend yields and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the 4 companies worth ₹100 Cr or more, each median over those with the figure (P/E: the 2 with four quarters of results and a profit over them; one-year return: the 4 with a price record). ROE, ROCE, operating margin, debt to equity and five-year sales and profit growth are FinLit's trailing figures. No company of this sub-industry sits inside another's results in FinLit's list and none has stopped trading. Glass bottle makers are classified elsewhere and are in no figure here.</p><p><b>What each results line means.</b> Revenue is revenue from operations, the sales of the main business; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax (EBITDA); the operating margin is operating profit as a share of revenue. Net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on. A company's own release may give another figure; this report quotes those only as the company's own, as for Borosil Renewables' reported profit of ₹68.9 Cr.</p><p><b>P/E.</b> Every P/E in this report is the market value divided by the last four quarters' profit attributable to shareholders (Oct–Dec 2025 to Jul–Sep 2026), from continuing operations where a quarter had a material gain or loss from discontinued operations, worked out by FinLit from the same results so every company is on one basis. It can differ from the P/E on a company's stock page, which may come from a data provider on its own date; for no company here do the two differ by more than 2%. Companies without four quarters of results have no P/E here.</p><p><b>Results.</b> Quarterly figures are FinLit's results data for the five quarters to Jul–Sep 2026; the combined sums add the own lines of the 3 companies with those quarters: Borosil Renewables, Sejal Glass and Agarwal Fortune India. Yearly figures are those years FinLit holds. A quarter label names the quarter's last month. The companies' statements, the solar glass capacity and demand figures and the dates ahead are from FinLit's analyst-written Quick view of 11 Dec 2026, which cites the companies' filings and the official sources named; the companies' product descriptions are from their own sites, read on 22 Dec 2026 at 03:50 IST.</p><p><b>Unlisted figures.</b> The unlisted makers' figures are from ICRA's published rating rationales, a SEBI-registered rating agency's: Gold Plus Float Glass Private Limited (23 Dec 2025, which takes a consolidated view of Gold Plus Glass Industry and its subsidiary), read on 22 Dec 2026 at 03:43 IST, and Avaada Glass Private Limited (12 Oct 2026), read on 22 Dec 2026 at 03:42 IST. The duties, quality rules and float glass market facts in this report are as those rationales record them about the companies' markets; FinLit did not read the government notifications for this report. No unlisted company is in any sum, share of value or median, and none has a market value, P/E or return. Other large glass makers, such as foreign-owned flat glass companies, are not profiled because FinLit found no figures for them on a source this report may use.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/GetRationalReportFilePdf?id=139828\">ICRA</a>: rating rationale, Gold Plus Float Glass Private Limited (23 Dec 2025)</li><li><a class=\"kd-lk2\" href=\"https://www.icra.in/Rating/ShowRationalReportFilePdfViewer/146260\">ICRA</a>: rating rationale, Avaada Glass Private Limited (12 Oct 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: Borosil Renewables results for Jul–Sep 2026 (30 Oct 2026)</li><li><a class=\"kd-lk2\" href=\"https://mospi.gov.in\">MoSPI</a>: index of industrial production, October 2026 (released Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.borosilrenewables.com/\">Borosil Renewables</a>: products page (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.borosilscientific.com/\">Borosil Scientific</a>: products page (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.sejalglass.co.in/\">Sejal Glass</a>: products page (page read 22 Dec 2026)</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; results to Jul–Sep 2026; shareholding at 30 Sep 2026; Quick view, 11 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights:</b> A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 6 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots</li><li><b>Organised against unorganised:</b> FinLit holds no official count or share of organised against unorganised glass makers and processors; the unlisted makers named here have figures, but no official industry total exists in FinLit's sources</li><li><b>Product split within the industry:</b> No filing or official table in FinLit's sources splits the sub-industry's revenue between solar, laboratory, processed and other glass; each company makes mostly one kind, so the company figures stand in for it</li><li><b>Market size and growth:</b> FinLit holds no official market size or production series for glass in India; solar glass capacity and demand are given in tonnes per day as Borosil Renewables states them, not as an official figure</li><li><b>Exports and imports:</b> FinLit does not yet hold the Ministry of Commerce's (DGCI&amp;S) trade figures for glass; ICRA records that Malaysian imports were around 20% of domestic float glass supply in 8M FY2026, but no official import or export series is in FinLit's sources</li><li><b>Unit economics:</b> FinLit does not yet hold tonnes sold, realisation or EBITDA per tonne from the companies' filings; its KPI registry does not cover Glass - Industrial yet</li><li><b>Working capital and cash conversion:</b> FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured</li><li><b>Capital spending:</b> FinLit's results data does not yet hold the companies' cash-flow statements; Borosil Renewables states it is expanding to 1,600 TPD but FinLit's sources give no rupee figure for the listed companies' spending</li><li><b>Deals, mergers, demergers and IPOs:</b> FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it</li><li><b>Insider and SAST trades:</b> FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Taxes and duties:</b> FinLit's sources give the anti-dumping duties as ICRA records them but no GST rate or basic customs duty rate in force, and FinLit does not yet hold the GST Council's and CBIC's rate tables</li><li><b>Currency and interest rates:</b> FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings</li><li><b>Energy, labour and logistics:</b> FinLit's results data does not split power, fuel, staff or freight costs, and FinLit holds no official industrial gas price series; the fuel facts given are the companies' as ICRA records them</li><li><b>The world:</b> FinLit holds no world glass price, production or trade series; imports from China, Vietnam and Malaysia are named only through the duties ICRA records</li><li><b>Sustainability and ESG disclosures:</b> FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures:</b> FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year</li><li><b>Industry KPI table per company:</b> The Industry KPI registry does not cover Glass - Industrial yet, so no per-company table of capacity, capacity use and realisation for five quarters can be shown; the fact file's kpis hold no rows for this industry</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1376
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "The sub-industry's"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Industrial glass is glass made for other industries"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Sand, soda ash, limestone and dolomite go into a furnace"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "so the sub-industry's figures are mostly one company's"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "are the glass part of that industry"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "reported operating income of ₹2,502.6 Cr in FY25 (provisional), ICRA's rationale"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Capital goods output rose 22.5% and consumer durables output 21.4% in October 2026"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "Borosil Renewables puts India's solar glass capacity at 2,900 TPD in 2026"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Its revenue from operations, the sales of its main business, was ₹397 Cr"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Together they reported revenue of ₹538 Cr"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Net profit grew at all 3"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Combined revenue was ₹485 Cr, ₹492 Cr"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Borosil Renewables reported on 30 Oct 2026 revenue of ₹396 Cr"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "has an ROE of 21.8% and an ROCE of 22.7%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "so Sejal's share of the 3 companies'"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Borosil Renewables' ran at"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Borosil Renewables' margin was 13.6% in FY19"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "FY2024 and FY2025 saw about 30% growth in domestic capacity"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Silica sand and soda ash are 70-75%"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Borosil Renewables' yearly margin went from 16.0% to 3.9%"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "is estimated at ₹1,815.6 Cr, funded 75:25"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "has debt of 0.07 times its equity"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "expanding to 1,600 TPD (results, 30 Oct 2026)"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The products are changing"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "with a 35% capital subsidy on eligible investment"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "recommended extending it at a higher $370 a tonne"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "their median P/E is"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "companies worth ₹100 Cr or more rose and"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "promoters held 56.02% of Borosil Renewables at 30 Sep 2026"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "foreign institutions held 5.88% (from 6.14%)"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "took its operating margin to 26.6% from 31.3% in Apr–Jun"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "due by 14 Feb 2027"
+  },
+  "mid_new": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "FY26 revenue was ₹396 Cr and net"
+  },
+  "named_midsize": {
+   "status": "covered",
+   "section": "cos",
+   "evidence": "revenue of ₹95 Cr in FY26 against ₹55 Cr in FY25"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its 6 listed companies in FinLit's data of 21 Dec 2026 are compared one by one in Scale and peers and Company snapshots"
+  },
+  "organised": {
+   "status": "no_data",
+   "reason": "FinLit holds no official count or share of organised against unorganised glass makers and processors; the unlisted makers named here have figures, but no official industry total exists in FinLit's sources"
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "No filing or official table in FinLit's sources splits the sub-industry's revenue between solar, laboratory, processed and other glass; each company makes mostly one kind, so the company figures stand in for it"
+  },
+  "market_size": {
+   "status": "no_data",
+   "reason": "FinLit holds no official market size or production series for glass in India; solar glass capacity and demand are given in tonnes per day as Borosil Renewables states them, not as an official figure"
+  },
+  "trade": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the Ministry of Commerce's (DGCI&S) trade figures for glass; ICRA records that Malaysian imports were around 20% of domestic float glass supply in 8M FY2026, but no official import or export series is in FinLit's sources"
+  },
+  "unit_economics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold tonnes sold, realisation or EBITDA per tonne from the companies' filings; its KPI registry does not cover Glass - Industrial yet"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements, so how much of their profit turns into cash is not measured"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not yet hold the companies' cash-flow statements; Borosil Renewables states it is expanding to 1,600 TPD but FinLit's sources give no rupee figure for the listed companies' spending"
+  },
+  "deals": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no dated merger, demerger or listing in the sub-industry, and FinLit does not yet hold the exchanges' corporate-action filings for it"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources give the anti-dumping duties as ICRA records them but no GST rate or basic customs duty rate in force, and FinLit does not yet hold the GST Council's and CBIC's rate tables"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series on the rupee and interest rates, nor the companies' foreign-currency exposure from filings"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's results data does not split power, fuel, staff or freight costs, and FinLit holds no official industrial gas price series; the fuel facts given are the companies' as ICRA records them"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit holds no world glass price, production or trade series; imports from China, Vietnam and Malaysia are named only through the duties ICRA records"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the companies' BRSR operating measures (emissions, power, water, waste and safety), so none is given with its year"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "The Industry KPI registry does not cover Glass - Industrial yet, so no per-company table of capacity, capacity use and realisation for five quarters can be shown; the fact file's kpis hold no rows for this industry"
+  }
+ },
+ "standard": 2
+}

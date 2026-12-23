@@ -1,0 +1,1612 @@
+{
+ "doc_id": "A-B-services--transport-services--transport-related-services",
+ "industry": "Transport Services",
+ "path": null,
+ "as_of": "2026-12-23",
+ "fetched_at": "2026-12-23T10:11:58+00:00",
+ "source": "https://finlitventures.com",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank or another lender, lender_by says why: its revenue is its interest earned, its operating profit is after interest and its operating margin is over total income).",
+ "group": {
+  "level": "sub",
+  "word": "sub-industry",
+  "name": "Transport Related Services",
+  "column": "basic_industry",
+  "value": "Transport Related Services",
+  "industry": "Transport Services",
+  "split_by": null,
+  "rule": "The companies are those FinLit's classification table places in this group (learn/groups.py), the same the nightly figures count. Call the group by its word (macro sector, sector, industry, sub-industry)."
+ },
+ "measures": {
+  "revenue": "revenue from operations (sales); other income is not in it",
+  "other_income": "income outside the main business (interest on cash, dividends, gains)",
+  "total_income": "revenue plus other income",
+  "operating_profit": "revenue less operating costs, before interest, depreciation, other income and tax (EBITDA)",
+  "op_margin": "operating profit as a share of revenue",
+  "net_profit": "consolidated net profit attributable to shareholders (after minority interests; the basis EPS is quoted on)",
+  "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
+ },
+ "kpis": {
+  "status": "no values read yet",
+  "source": "https://finlitventures.com/api/kpi-registry/ops/industry/transport-related-services",
+  "reader": "ops-generic-1",
+  "measures": [
+   {
+    "key": "ops_utilisation",
+    "label": "Capacity utilisation"
+   },
+   {
+    "key": "ops_capacity",
+    "label": "Installed capacity"
+   },
+   {
+    "key": "ops_production",
+    "label": "Production"
+   },
+   {
+    "key": "ops_sales_volume",
+    "label": "Sales volume"
+   }
+  ],
+  "companies": [],
+  "rule": "Each figure is the company's own, copied from the document, page and line given with it (never worked out by FinLit), in the unit it was printed in; companies count capacity and volumes their own way, so read each against its own past."
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Transport Related Services",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-21",
+  "companies": [
+   {
+    "symbol": "544981",
+    "name": "Acme India Industries Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "BLACKBUCK",
+    "name": "BLACKBUCK Ltd",
+    "holders": {
+     "promoter": {
+      "from": 25.0,
+      "to": 24.99,
+      "change": -0.01
+     },
+     "fii": {
+      "from": 31.48,
+      "to": 31.0,
+      "change": -0.48
+     },
+     "dii": {
+      "from": 14.38,
+      "to": 14.97,
+      "change": 0.59
+     },
+     "public": {
+      "from": 29.14,
+      "to": 29.04,
+      "change": -0.1
+     },
+     "pledge": {
+      "from": 1.38,
+      "to": 1.38,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "KERNEX",
+    "name": "Kernex Microsystems (India) Ltd",
+    "holders": {
+     "promoter": {
+      "from": 28.73,
+      "to": 28.73,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.48,
+      "to": 1.19,
+      "change": -1.29
+     },
+     "dii": {
+      "from": 0.05,
+      "to": 0.05,
+      "change": 0.0
+     },
+     "public": {
+      "from": 68.68,
+      "to": 69.97,
+      "change": 1.29
+     },
+     "pledge": {
+      "from": 8.87,
+      "to": 8.87,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 2,
+    "rose": 0,
+    "fell": 1,
+    "held": 1,
+    "medianChange": -0.01,
+    "noData": 1
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 2,
+    "rose": 0,
+    "fell": 2,
+    "held": 0,
+    "medianChange": -0.89,
+    "noData": 1
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 2,
+    "rose": 1,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.29,
+    "noData": 1
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 2,
+    "rose": 1,
+    "fell": 1,
+    "held": 0,
+    "medianChange": 0.59,
+    "noData": 1
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 2,
+    "rose": 0,
+    "fell": 0,
+    "held": 2,
+    "medianChange": 0.0,
+    "noData": 1,
+    "withPledge": 2,
+    "ofWithFigures": 2,
+    "medianPledgeAmongPledged": 5.12,
+    "largest": [
+     {
+      "symbol": "KERNEX",
+      "name": "Kernex Microsystems (India) Ltd",
+      "pledgedPctOfPromoterShares": 8.87
+     },
+     {
+      "symbol": "BLACKBUCK",
+      "name": "BLACKBUCK Ltd",
+      "pledgedPctOfPromoterShares": 1.38
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-23 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 25.73,
+    "to": 25.73,
+    "change": -0.01,
+    "companies": 2
+   },
+   "fii": {
+    "from": 25.77,
+    "to": 25.13,
+    "change": -0.64,
+    "companies": 2
+   },
+   "dii": {
+    "from": 11.56,
+    "to": 12.03,
+    "change": 0.47,
+    "companies": 2
+   },
+   "public": {
+    "from": 36.93,
+    "to": 37.1,
+    "change": 0.17,
+    "companies": 2
+   }
+  }
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Services": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -2152.0,
+      "equityHoldingsCr": 199533.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 1719.0,
+      "equityHoldingsCr": 204670.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 2633.0,
+      "equityHoldingsCr": 203796.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": 658.0,
+      "equityHoldingsCr": 186538.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": 262.0,
+      "equityHoldingsCr": 186896.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": 1397.0,
+      "equityHoldingsCr": 191662.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": 4517.0,
+    "netCrSumText": "4,517",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 5,
+    "soldIn": 1,
+    "holdingsCrLatest": 199533.0,
+    "holdingsChangeCr": 7871.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Services sector, of which Transport Related Services is a part; never quote them as Transport Related Services's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
+ "results_not_stored": [],
+ "unlisted": {
+  "doc_id": "A-B-services--transport-services--transport-related-services",
+  "checked_on": "2026-12-23",
+  "note": "Not searched in this pass: the report was written by hand on 23 Dec 2026 from FinLit's stored data and the team's pack. The unlisted players in this space (truck-freight and logistics platforms, and the other suppliers approved for the railway's Kavach system) have no figures here until a source FinLit may use (an annual report, a rating rationale, an offer document, a regulator's table) is checked; the report refers to them only in general terms and quotes no figure of theirs.",
+  "companies": [],
+  "figures": [],
+  "totals": [],
+  "status": "ok",
+  "rule": "Unlisted companies: reported figures only, each with its period and source; never a market value, P/E, P/B or return; listed-only sums and medians stay listed-only and say so; never marked live."
+ },
+ "aggregate": {
+  "listed_twice": [],
+  "companies": 3,
+  "companies_100cr_plus": 3,
+  "total_value_cr": 12366,
+  "total_value_text": "12,366",
+  "top5_share_pct": 100.0,
+  "top10_share_pct": 100.0,
+  "median_pe": 13.7,
+  "median_pb": 4.8,
+  "median_roe": 38.1,
+  "median_roce": 46.8,
+  "median_operating_margin": 27.4,
+  "median_sales_cagr": 52.8,
+  "median_profit_cagr": 62.2,
+  "median_return_1y": 1.3,
+  "median_dividend_yield": 0.0,
+  "median_debt_to_equity": 0.4,
+  "median_pe_ttm": 30.5,
+  "with_pe_ttm": 2,
+  "rose_1y": 1,
+  "fell_1y": 1,
+  "with_return_1y": 2,
+  "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
+  "with_pe": 3,
+  "pe_stored_differs": [
+   {
+    "symbol": "BLACKBUCK",
+    "pe_stored": 51.91,
+    "pe_ttm": 53.39,
+    "differs_pct": -2.8
+   }
+  ],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 2,
+   "revenue": [
+    198.2,
+    244.4,
+    440.0,
+    707.8,
+    777.9
+   ],
+   "net_profit": [
+    35.8,
+    37.7,
+    134.0,
+    152.0,
+    170.4
+   ],
+   "revenue_text": [
+    "198",
+    "244",
+    "440",
+    "708",
+    "778"
+   ],
+   "net_profit_text": [
+    "36",
+    "38",
+    "134",
+    "152",
+    "170"
+   ],
+   "revenue_yoy_pct": 292.5,
+   "revenue_qoq_pct": 9.9,
+   "net_profit_yoy_pct": 376.0,
+   "net_profit_qoq_pct": 12.1,
+   "op_margin_pct": [
+    25.6,
+    25.2,
+    34.1,
+    30.0,
+    31.1
+   ]
+  },
+  "quarter_profit_grew": 2,
+  "quarter_profit_fell": 0,
+  "quarter_in_loss": 0
+ },
+ "companies": [
+  {
+   "symbol": "BLACKBUCK",
+   "isin": "INE0UIZ01018",
+   "name": "BLACKBUCK Ltd",
+   "market_cap": 9664.22,
+   "pe": 51.91,
+   "pb": 6.2,
+   "roe": 11.95,
+   "roce": 11.08,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.01,
+   "sales_cagr": 52.78,
+   "profit_cagr": null,
+   "operating_margin": 20.54,
+   "return_1y": -18.75,
+   "ret_3m": -18.22,
+   "ret_6m": -6.03,
+   "pct_from_high": 24.97,
+   "sector": "Services",
+   "market_cap_text": "9,664",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Services",
+   "nse_industry": "Transport Services",
+   "basic_industry": "Transport Related Services",
+   "ttm_net_profit": 181.02,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 53.39,
+   "pe_stored_vs_ttm_pct": -2.8,
+   "pe_stored_differs": true,
+   "basis": "consolidated",
+   "share_of_value_pct": 78.2
+  },
+  {
+   "symbol": "KERNEX",
+   "isin": "INE202H01019",
+   "name": "Kernex Microsystems (India) Ltd",
+   "market_cap": 2369.3,
+   "pe": 7.57,
+   "pb": 4.78,
+   "roe": 64.29,
+   "roce": 82.61,
+   "dividend_yield": 0.0,
+   "debt_to_equity": 0.73,
+   "sales_cagr": 88.0,
+   "profit_cagr": 111.79,
+   "operating_margin": 34.2,
+   "return_1y": 21.42,
+   "ret_3m": -22.13,
+   "ret_6m": -30.69,
+   "pct_from_high": 45.47,
+   "sector": "Transport Related Services",
+   "market_cap_text": "2,369",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Services",
+   "nse_industry": "Transport Services",
+   "basic_industry": "Transport Related Services",
+   "ttm_net_profit": 313.15,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 7.57,
+   "pe_stored_vs_ttm_pct": 0.0,
+   "pe_stored_differs": false,
+   "basis": "consolidated",
+   "share_of_value_pct": 19.2
+  },
+  {
+   "symbol": "544981",
+   "isin": "INE162701010",
+   "name": "Acme India Industries Ltd",
+   "market_cap": 332.14,
+   "pe": 13.65,
+   "pb": 3.21,
+   "roe": null,
+   "roce": null,
+   "dividend_yield": 0.0,
+   "debt_to_equity": null,
+   "sales_cagr": 11.62,
+   "profit_cagr": 12.54,
+   "operating_margin": null,
+   "return_1y": null,
+   "ret_3m": null,
+   "ret_6m": null,
+   "pct_from_high": 41.65,
+   "sector": "Services",
+   "market_cap_text": "332",
+   "cls_macro": "Services",
+   "cls_sector": "Services",
+   "nse_sector": "Services",
+   "cls_industry": "Transport Services",
+   "nse_industry": "Transport Services",
+   "basic_industry": "Transport Related Services",
+   "ttm_net_profit": null,
+   "ttm_quarters": null,
+   "pe_ttm": null,
+   "pe_stored_vs_ttm_pct": null,
+   "pe_stored_differs": false,
+   "basis": "consolidated",
+   "share_of_value_pct": 2.7
+  }
+ ],
+ "results_top": [
+  {
+   "symbol": "BLACKBUCK",
+   "name": "BLACKBUCK Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    151.1,
+    171.8,
+    185.4,
+    204.2,
+    235.3
+   ],
+   "operating_profit": [
+    36.5,
+    44.8,
+    45.1,
+    49.7,
+    50.6
+   ],
+   "net_profit": [
+    29.2,
+    31.7,
+    65.7,
+    42.2,
+    41.4
+   ],
+   "other_income": [
+    16.1,
+    16.5,
+    14.1,
+    16.3,
+    17.8
+   ],
+   "total_income": [
+    167.2,
+    188.3,
+    199.6,
+    220.5,
+    253.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 55.7,
+   "revenue_qoq_pct": 15.3,
+   "net_profit_yoy_pct": 41.8,
+   "op_margin_pct": [
+    24.2,
+    26.1,
+    24.3,
+    24.3,
+    21.5
+   ],
+   "revenue_text": [
+    "151",
+    "172",
+    "185",
+    "204",
+    "235"
+   ],
+   "net_profit_text": [
+    "29",
+    "32",
+    "66",
+    "42",
+    "41"
+   ],
+   "other_income_text": [
+    "16",
+    "16",
+    "14",
+    "16",
+    "18"
+   ],
+   "total_income_text": [
+    "167",
+    "188",
+    "200",
+    "220",
+    "253"
+   ],
+   "total_income_yoy_pct": 51.4,
+   "years": [
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    427,
+    652
+   ],
+   "net_profit_yearly": [
+    -9,
+    160
+   ],
+   "operating_profit_yearly": [
+    93,
+    167
+   ],
+   "op_margin_yearly_pct": [
+    21.8,
+    25.6
+   ],
+   "ttm_net_profit": 181.02,
+   "pe_ttm": 53.39,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       17.7,
+       18.2
+      ],
+      "reserves": [
+       null,
+       null,
+       1219.8,
+       1403.7
+      ],
+      "total_equity": [
+       352.7,
+       311.3,
+       1237.5,
+       1421.9
+      ],
+      "borrowings": [
+       null,
+       null,
+       29.7,
+       25.9
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       165.6,
+       288.6
+      ],
+      "total_liabilities": [
+       301.6,
+       343.0,
+       195.3,
+       314.4
+      ],
+      "total_assets": [
+       654.2,
+       654.3,
+       1432.8,
+       1736.3
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       38.0,
+       86.0
+      ],
+      "cwip": [
+       null,
+       null,
+       0.0,
+       2.3
+      ],
+      "investments": [
+       null,
+       null,
+       56.8,
+       50.1
+      ],
+      "receivables": [
+       null,
+       null,
+       27.4,
+       27.4
+      ],
+      "cash": [
+       null,
+       null,
+       104.5,
+       91.6
+      ],
+      "current_assets": [
+       null,
+       null,
+       897.1,
+       870.3
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       164.7,
+       261.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       58.3,
+       169.4
+      ],
+      "investing": [
+       -466.5,
+       -170.9
+      ],
+      "financing": [
+       383.7,
+       -11.5
+      ],
+      "net_cash_flow": [
+       -24.5,
+       -12.9
+      ],
+      "capex": [
+       -43.6,
+       null
+      ],
+      "free_cash_flow": [
+       14.7,
+       null
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      105.7
+     ],
+     "finance_costs": [
+      4.1,
+      5.5
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      4.3
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      10.2,
+      null
+     ],
+     "net_debt_cash_only": [
+      -74.8,
+      -65.7
+     ],
+     "receivable_days": [
+      23,
+      15
+     ],
+     "inventory_days": [
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex 111.9 is larger than the year-end fixed assets plus capital work in progress 88.3: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex 111.9 is larger than the year-end fixed assets plus capital work in progress 88.3: not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "KERNEX",
+   "name": "Kernex Microsystems (India) Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    47.1,
+    72.6,
+    254.6,
+    503.6,
+    542.6
+   ],
+   "operating_profit": [
+    14.3,
+    16.8,
+    105.1,
+    162.8,
+    191.3
+   ],
+   "net_profit": [
+    6.6,
+    6.0,
+    68.3,
+    109.8,
+    129.0
+   ],
+   "other_income": [
+    0.5,
+    0.5,
+    0.9,
+    0.5,
+    0.8
+   ],
+   "total_income": [
+    47.6,
+    73.1,
+    255.5,
+    504.1,
+    543.4
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 1051.6,
+   "revenue_qoq_pct": 7.8,
+   "net_profit_yoy_pct": 1863.6,
+   "op_margin_pct": [
+    30.3,
+    23.1,
+    41.3,
+    32.3,
+    35.3
+   ],
+   "revenue_text": [
+    "47",
+    "73",
+    "255",
+    "504",
+    "543"
+   ],
+   "net_profit_text": [
+    "7",
+    "6",
+    "68",
+    "110",
+    "129"
+   ],
+   "other_income_text": [
+    "0",
+    "0",
+    "1",
+    "0",
+    "1"
+   ],
+   "total_income_text": [
+    "48",
+    "73",
+    "256",
+    "504",
+    "543"
+   ],
+   "total_income_yoy_pct": 1041.6,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    7,
+    4,
+    20,
+    190,
+    430
+   ],
+   "net_profit_yearly": [
+    -17,
+    -20,
+    -27,
+    50,
+    88
+   ],
+   "operating_profit_yearly": [
+    -9,
+    -17,
+    -21,
+    41,
+    149
+   ],
+   "op_margin_yearly_pct": [
+    -141.8,
+    -423.8,
+    -105.9,
+    21.5,
+    34.6
+   ],
+   "revenue_cagr_4y_pct": 183.6,
+   "ttm_net_profit": 313.15,
+   "pe_ttm": 7.57,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       12.5,
+       15.5,
+       16.8,
+       16.8,
+       16.8
+      ],
+      "reserves": [
+       35.7,
+       66.7,
+       89.8,
+       141.2,
+       231.3
+      ],
+      "total_equity": [
+       48.2,
+       82.2,
+       106.6,
+       157.9,
+       248.1
+      ],
+      "minority_interest": [
+       0.1,
+       -0.1,
+       -0.4,
+       -0.6,
+       -0.7
+      ],
+      "borrowings": [
+       18.1,
+       10.7,
+       28.0,
+       40.3,
+       162.1
+      ],
+      "other_liabilities": [
+       11.2,
+       8.9,
+       24.5,
+       38.8,
+       509.6
+      ],
+      "total_liabilities": [
+       29.2,
+       19.6,
+       52.5,
+       79.1,
+       671.7
+      ],
+      "total_assets": [
+       77.5,
+       101.6,
+       158.7,
+       236.4,
+       919.1
+      ],
+      "fixed_assets": [
+       25.5,
+       23.7,
+       23.7,
+       25.0,
+       27.2
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       7.2,
+       12.2,
+       71.7,
+       52.6,
+       371.3
+      ],
+      "receivables": [
+       10.8,
+       9.2,
+       6.2,
+       23.6,
+       316.3
+      ],
+      "cash": [
+       6.6,
+       0.3,
+       3.9,
+       15.0,
+       1.5
+      ],
+      "current_assets": [
+       49.3,
+       73.0,
+       121.8,
+       184.5,
+       856.6
+      ],
+      "current_liabilities": [
+       28.2,
+       17.6,
+       51.2,
+       74.4,
+       652.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -4.6,
+       -27.4,
+       -71.6,
+       14.6,
+       -99.7
+      ],
+      "investing": [
+       6.3,
+       -0.7,
+       -4.6,
+       -8.8,
+       -7.6
+      ],
+      "financing": [
+       0.0,
+       28.4,
+       64.8,
+       5.4,
+       93.8
+      ],
+      "net_cash_flow": [
+       1.7,
+       0.3,
+       -11.4,
+       11.1,
+       -13.6
+      ],
+      "capex": [
+       -0.2,
+       -0.7,
+       -2.5,
+       -8.8,
+       -14.6
+      ],
+      "free_cash_flow": [
+       -4.8,
+       -28.1,
+       -74.1,
+       5.7,
+       -114.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      null,
+      null,
+      29.1,
+      -113.7
+     ],
+     "finance_costs": [
+      3.3,
+      0.8,
+      2.4,
+      6.9,
+      28.1
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null,
+      24.6
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY23: no tax rate, profit before tax was nil or a loss",
+      "FY24: no tax rate, profit before tax was nil or a loss",
+      "FY25: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      3.0,
+      17.3,
+      12.8,
+      4.6,
+      3.4
+     ],
+     "net_debt_cash_only": [
+      11.5,
+      10.4,
+      24.1,
+      25.3,
+      160.6
+     ],
+     "receivable_days": [
+      593,
+      831,
+      115,
+      45,
+      268
+     ],
+     "inventory_days": [
+      395,
+      1102,
+      1335,
+      101,
+      315
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  },
+  {
+   "symbol": "544981",
+   "name": "Acme India Industries Ltd",
+   "unit": "₹ Cr",
+   "lender": false,
+   "quarters": [],
+   "revenue": [],
+   "operating_profit": [],
+   "net_profit": [],
+   "other_income": [],
+   "total_income": [],
+   "years": [
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    215,
+    213,
+    268
+   ],
+   "net_profit_yearly": [
+    19,
+    16,
+    24
+   ],
+   "operating_profit_yearly": [],
+   "op_margin_yearly_pct": null,
+   "ttm_net_profit": null,
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "total_equity": [
+       35.8,
+       55.4,
+       103.6
+      ],
+      "total_liabilities": [
+       181.8,
+       217.0,
+       278.1
+      ],
+      "total_assets": [
+       217.6,
+       272.4,
+       381.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -6.1,
+       24.0,
+       -11.5
+      ],
+      "investing": [
+       -17.1,
+       -28.5,
+       -4.0
+      ],
+      "financing": [
+       23.1,
+       4.7,
+       15.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -31.8,
+      146.3,
+      -47.3
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements",
+      "FY26: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
+  }
+ ],
+ "pack": {
+  "quick": {
+   "as_of": "2026-12-11",
+   "sections": [
+    {
+     "key": "glance",
+     "title": "At a glance",
+     "lead": "BlackBuck's revenue rose 56% and Kernex's more than elevenfold in Jul–Sep 2026; FinLit has not yet assigned companies to this sub-industry.",
+     "text": "Listed companies 3 In the exchanges' classification Confirmed in FinLit 0 Group totals appear once assigned Largest listed name BlackBuck Trucking platform Results covered Jul–Sep 2026 Reported Oct–Nov 2026"
+    },
+    {
+     "key": "changed",
+     "title": "What changed",
+     "lead": "BlackBuck's revenue rose 55.7% and profit 42%; Kernex's revenue jumped to ₹543 Cr from ₹47 Cr.",
+     "text": "29 Oct BlackBuck : revenue ₹235.3 Cr (+55.7%); profit ₹41.4 Cr (+41.8%), helped by a lower tax charge. 14 Nov Kernex Microsystems : revenue ₹542.6 Cr against ₹47.1 Cr; profit ₹129 Cr. 4 Nov Railway freight loading hit an October record of 145.07 million tonnes, +8.3%. AIR"
+    },
+    {
+     "key": "what",
+     "title": "What this business is",
+     "lead": "Companies that serve transport operators rather than carry goods themselves: truck-operator apps, tolling and railway safety systems.",
+     "text": "BlackBuck runs an app for truck operators that handles toll payments, vehicle tracking and load finding. Kernex Microsystems makes railway safety systems, including Kavach i and anti-collision equipment, for Indian Railways. Revenue follows truck activity on highways and the pace of railway safety spending."
+    },
+    {
+     "key": "inside",
+     "title": "Who is in it",
+     "lead": "The exchanges list 3 transport-related services companies; FinLit keeps them without a sub-industry. BlackBuck and Kernex are checked against their reported results.",
+     "text": "Listed transport-related services companies, Jul–Sep 2026 Company Revenue, Jul–Sep 2026 Profit or loss What it does Figures BlackBuck ₹235.3 Cr, +55.7% ₹41.4 Cr, +41.8% Trucking app: tolls, tracking, loads 29 Oct Kernex Microsystems ₹542.6 Cr (₹47.1 Cr a year earlier) ₹129 Cr (₹6.6 Cr) Railway safety systems, Kavach 14 Nov Sources: company results, Oct–Nov 2026, on NSE . FinLit has not yet confirmed which listed companies belong to this sub-industry, so this page shows no group totals. Figures marked FinLit are each company's own Jul–Sep 2026 quarter against a year earlier; figures marked with a date are as the company reported them."
+    },
+    {
+     "key": "demand",
+     "title": "Market size and demand",
+     "lead": "Freight loading hit an October record and BlackBuck's newer businesses grew 166%; Kernex has commissioned Kavach 4.0 on a 207 km section.",
+     "text": "Measure Latest Period What it tells you Railway freight loading 145.07 million tonnes (+8.3%) Oct 2026 Freight activity BlackBuck revenue ₹235.3 Cr (+55.7%) Jul–Sep 2026 Truck-operator services BlackBuck newer businesses ₹73.9 Cr (+166%) Jul–Sep 2026 Loads and finance Kernex revenue ₹542.6 Cr Jul–Sep 2026 ₹47.1 Cr a year earlier Sources: Ministry of Railways (AIR) ; company results."
+    },
+    {
+     "key": "money",
+     "title": "How it makes money",
+     "lead": "BlackBuck earns fees on payments, tracking and loads for truck operators; Kernex earns on Kavach i supply and installation contracts with Indian Railways.",
+     "text": "Platform fees. Tolls, tracking and payments. New services. Load matching and vehicle finance. Railway contracts. Safety systems by route length. Execution. Revenue follows installation."
+    },
+    {
+     "key": "read",
+     "title": "How to read a transport services company",
+     "lead": "These firms are judged on users or orders, revenue growth, margins and cash.",
+     "text": "Check What it tells you Users and transactions Platform reach Order book Railway work to come Margins Pricing Cash Funding growth Tax One-off effects"
+    },
+    {
+     "key": "q",
+     "title": "This quarter's big question",
+     "lead": "Can BlackBuck's newer businesses keep growing? They rose 166%, but expenses rose 64% and pre-tax profit only 10%.",
+     "text": "Supporting Pressuring Revenue +55.7% Expenses +64% Kavach roll-out Lumpy railway orders Record freight Competition What would answer it: revenue and margins in Oct–Dec."
+    },
+    {
+     "key": "drivers",
+     "title": "Key growth drivers",
+     "lead": "Revenue jumped: truck activity, new services, Kavach orders and freight drive this group.",
+     "text": "Driver What it means for companies here The evidence so far Truck activity Highway freight BlackBuck New services Loads, finance +166% Kavach Railway safety Kernex Freight Record October +8.3%"
+    },
+    {
+     "key": "guide",
+     "title": "What management said",
+     "lead": "Neither company gave numeric guidance in its results shown here.",
+     "text": "Company What management said When BlackBuck Investing in customer acquisition for newer businesses; no numeric guidance. Results, 29 Oct 2026 Kernex Microsystems Kavach version 4.0 commissioned on a 207 km section; no numeric guidance. Company filings, 2026 As reported in company filings and calls on NSE . FinLit reports them and makes no forecast."
+    },
+    {
+     "key": "pol",
+     "title": "Policy and regulation",
+     "lead": "Highway tolling rules, railway safety spending and freight policy shape this group.",
+     "text": "Rule What it does Source Highways Tolling and FASTag. NHAI Road transport Truck rules. Ministry of Road Transport and Highways Railways Safety systems and freight. Ministry of Railways Budget Railway capex. Union Budget"
+    },
+    {
+     "key": "risk",
+     "title": "Risks and shocks",
+     "lead": "Slower trucking, delays in railway orders and rising costs would show first.",
+     "text": "Risk The number that would show it early Trucking activity Platform revenue Railway orders Kernex revenue Costs Margins Competition Fees"
+    },
+    {
+     "key": "cal",
+     "title": "Dates ahead",
+     "lead": "Next: railway freight data for December in early January; Oct–Dec results by 14 Feb 2027.",
+     "text": "Early Jan 2027 Railway freight loading for December · Ministry of Railways Freight demand. By 14 Feb 2027 Oct–Dec results · Companies Growth and margins. Mon 1 Feb 2027 Union Budget · Ministry of Finance Taxes and spending."
+    },
+    {
+     "key": "faq",
+     "title": "Questions people ask",
+     "lead": "3 short answers, each taken from a section above.",
+     "text": "How did BlackBuck do in Jul–Sep 2026? Revenue +55.7% to ₹235.3 Cr; profit +41.8% to ₹41.4 Cr. What does Kernex make? Railway safety systems, including Kavach. What is Kavach? India's own automatic train protection system."
+    },
+    {
+     "key": "src",
+     "title": "Sources and dates",
+     "lead": "Official data and company filings to December 2026; FinLit data to 11 Dec.",
+     "text": "Ministry of Railways NHAI BlackBuck and Kernex Microsystems results for Jul–Sep 2026 Company results filings on NSE FinLit company data: results to Jul–Sep 2026; market values 11 Dec 2026"
+    }
+   ]
+  }
+ }
+}

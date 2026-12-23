@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("../lib/title", () => ({ useDocTitle: () => undefined }));
 vi.mock("../components/PageFaqs", () => ({ PageFaqs: ({ inline }: { inline?: boolean }) => (inline ? <section aria-label="Questions about this page" /> : null) }));
 import { GlossaryPage, PAGE_FW } from "./Glossary";
+import "../lib/glossary";   // the whole Glossary is in before the page draws, as App.tsx has it for /glossary (S6, task #666: lib/glossaryStore primeGlossary)
 
 afterEach(cleanup);
 const open = (path = "/glossary") => render(<MemoryRouter initialEntries={[path]}><Routes><Route path="/glossary" element={<GlossaryPage />} /><Route path="/glossary/:id" element={<GlossaryPage />} /></Routes></MemoryRouter>);
@@ -19,13 +20,13 @@ describe("Glossary, as the pack draws it", () => {
     open();
     expect(within(screen.getByRole("navigation", { name: "Breadcrumb" })).getByText("Glossary")).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1, name: "Glossary" })).toBeTruthy();
-    expect(screen.getByText("1,273 investing terms in plain words: what each means, why it matters, how to use it, and its formula.")).toBeTruthy();   // one line (founder, 22 Nov 2026)
+    expect(screen.getByText("1,274 investing terms in plain words: what each means, why it matters, how to use it, and its formula.")).toBeTruthy();   // one line (founder, 22 Nov 2026)
     for (const l of ["FAQs →", "Company report →"]) expect(screen.getByRole("link", { name: l })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Insights & blog →" }).getAttribute("href")).toBe("/blog");   // founder, 6 Dec 2026: always listed, with or without posts
-    expect(screen.getByPlaceholderText('Search 1,273 terms, for example "P/E", "Below trend" or "Company size"')).toBeTruthy();
+    expect(screen.getByPlaceholderText('Search 1,274 terms, for example "P/E", "Below trend" or "Company size"')).toBeTruthy();
     expect(screen.getByText("Ctrl K")).toBeTruthy();
     const tile = (k: string) => screen.getByText(k, { selector: ".gp-tile > span" }).parentElement!.textContent;
-    expect([tile("Terms"), tile("Topics"), tile("New this update"), tile("Rewritten this update")]).toEqual(["Terms1,273from A to Z", "Topics20pick one on the left", "New this update832including the team's 1,000-term glossary", "Rewritten this update54renamed or rewritten"]);
+    expect([tile("Terms"), tile("Topics"), tile("New this update"), tile("Rewritten this update")]).toEqual(["Terms1,274from A to Z", "Topics20pick one on the left", "New this update833including the team's 1,000-term glossary", "Rewritten this update54renamed or rewritten"]);
     expect(screen.getByText("For education only; not investment, tax or legal advice.")).toBeTruthy();
     expect(screen.getByText("Definitions are for education only. FinLit Ventures is a technology company and is not registered with SEBI as an investment adviser or research analyst.")).toBeTruthy();
     expect(screen.getByRole("region", { name: "Questions about this page" })).toBeTruthy();
@@ -59,7 +60,7 @@ describe("Glossary, as the pack draws it", () => {
   it("lists the topics with their counts, and a topic narrows the letters", () => {
     open();
     const side = screen.getByRole("complementary", { name: "Topics" });
-    expect(within(side).getByRole("button", { name: "All topics 1,273", pressed: true })).toBeTruthy();
+    expect(within(side).getByRole("button", { name: "All topics 1,274", pressed: true })).toBeTruthy();
     expect(within(side).getByRole("button", { name: "Mutual funds, ETFs, bonds and derivatives 101" })).toBeTruthy();
     fireEvent.click(within(side).getByRole("button", { name: "Banks and lenders 88" }));
     expect(screen.getAllByRole("listitem").filter((li) => li.classList.contains("gp-row")).every((li) => li.textContent?.includes("Banks and lenders"))).toBe(true);
@@ -69,7 +70,7 @@ describe("Glossary, as the pack draws it", () => {
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^FinLit words/ }));
     expect(screen.getByText("35 terms · Select a term to open it")).toBeTruthy();
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^New and updated/ }));
-    expect(screen.getByText("886 terms · Select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34; task #843: 12 new
+    expect(screen.getByText("887 terms · Select a term to open it")).toBeTruthy();   // task #381: 812 new and 20 updated join board 03's 7 and 34; task #843: 12 new; 2 and 20 (22 Dec 2026)
     const names = screen.getAllByRole("listitem").filter((li) => li.classList.contains("gp-row")).map((li) => li.querySelector(".gp-badge")?.textContent);
     expect(names).toHaveLength(50);   // task #660 (35-d4): 50 at a time (all 874 drew an 83,448 px page)
     expect(names.every((b) => b === undefined)).toBe(true);   // task #542 item 17: no New tag on a row; this view lists them, new ones first
@@ -78,9 +79,9 @@ describe("Glossary, as the pack draws it", () => {
     open();
     fireEvent.click(within(screen.getByRole("group", { name: "Views" })).getByRole("button", { name: /^New and updated/ }));
     const count = () => document.querySelectorAll(".gp-list > li").length;
-    expect(count()).toBe(50); expect(screen.getByText("Showing 50 of 886")).toBeTruthy();
+    expect(count()).toBe(50); expect(screen.getByText("Showing 50 of 887")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Show 50 more" }));
-    expect(count()).toBe(100); expect(screen.getByText("Showing 100 of 886")).toBeTruthy();
+    expect(count()).toBe(100); expect(screen.getByText("Showing 100 of 887")).toBeTruthy();
     // the letter bar: one letter's new and updated terms, again 50 at a time
     const bar = screen.getByRole("group", { name: "Jump to a letter in New and updated" });
     fireEvent.click(within(bar).getByRole("button", { name: "B" }));
@@ -107,10 +108,18 @@ describe("Glossary, as the pack draws it", () => {
     open("/glossary/company-size-bands-mega-cap-to-nano-cap");   // a renamed term keeps its old address, so links already shared still open it
     // task #660 (35-1): the term is the page's h1 (it was the h2 under an h1 "Glossary"); the h2 says what follows
     expect(screen.getByRole("heading", { level: 1, name: "Company size (Large, Mid, Small, Micro)" })).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: "What it means" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Why it matters and how to use it" })).toBeTruthy();
     expect(screen.queryByRole("heading", { level: 1, name: "Glossary" })).toBeNull();
+    // task #918: the meaning is right under the name, on the first screen; the glossary's counts are not on this page
+    expect(document.querySelector(".gp-head .gp-desc")!.textContent).toMatch(/^FinLit sorts every listed company/);
+    expect(screen.getAllByText(/^FinLit sorts every listed company/)).toHaveLength(1);        // said once
+    expect(document.querySelector(".gp-row .gp-topic")!.textContent).not.toBe("");
     expect(screen.getByText(/FinLit does not use mega or nano labels\./)).toBeTruthy();
-    expect(screen.getByRole("link", { name: "All 1,273 glossary terms" })).toBeTruthy();
+    expect(document.querySelector(".gp-tile")).toBeNull();
+    const at = (sel: string) => [...document.querySelectorAll("*")].indexOf(document.querySelector(sel)!);
+    expect(at(".gp-main")).toBeLessThan(at(".gp-side"));     // the term comes before the topics and the views
+    expect(at(".gp-side")).toBeLessThan(at(".gp-tabs"));
+    expect(screen.getByRole("link", { name: "All 1,274 glossary terms" })).toBeTruthy();
   });
 });
 void rows;

@@ -1,6 +1,6 @@
 # FinEdge → FinLit Data Platform: the cut-over (Part 13)
 
-FinEdge stops on **20 Dec 2026**. FinLit switches to the FinLit Data Platform (`data.finlitventures.com/compat/finedge/v1`) around **13–14 Dec**, after the shadow checks. Every dataset starts on **FinEdge** (no change for visitors).
+FinEdge stops on **22 Jan 2027, 23:59 IST** (renewed on 23 Dec 2026, provisional; `backend/finlit/finedge_end.py`; the dates in the steps below are those of the first plan, for 20 Dec 2026). FinLit switches to the FinLit Data Platform (`data.finlitventures.com/compat/finedge/v1`) around **13–14 Dec**, after the shadow checks. Every dataset starts on **FinEdge** (no change for visitors).
 
 ## Where it is
 - **Console > Data source** (admins with the authenticator sign-in): the main switch, each dataset's switch, the ready-to-switch summary, the compare view (CSV) and the switch log with undo.
@@ -22,9 +22,26 @@ FinEdge stops on **20 Dec 2026**. FinLit switches to the FinLit Data Platform (`
 | FinLit Data | The platform. Where it has nothing: FinLit's stored copy. |
 | Frozen | FinLit's stored copy (the raw FinEdge capture). Where there is none: the platform. |
 
-**Safety net:** if FinEdge refuses the key on two different requests (401 or 403; since 20 Dec 2026 also 402 Payment Required or 410 Gone, the ways a provider may say its plan has ended), every dataset still on FinEdge or Shadow uses the platform, then the stored copy, within a minute in every process.
+**Safety net:** if FinEdge refuses the key on two different requests (401 or 403; since task #773 also 402 Payment Required or 410 Gone, the ways a provider may say its plan has ended), every dataset still on FinEdge or Shadow uses the platform, then the stored copy, within a minute in every process.
 - One admin alert goes out (`finedge:fallback`), and no error page is shown.
-- "FinEdge answers again" in the Console, or a successful canary, steps back.
+- "FinEdge answers again" in the Console, or a successful canary (since task #923: a quote that comes back with figures; an empty answer never counts), steps back.
+- **FinEdge gone dark (task #923, 22 Dec 2026).** FinEdge may stop without ever refusing the key: timeouts, refused connections, 5xx, or 404 or
+  empty answers on the core datasets (profile, quote, statements, ratios, daily prices). The net starts for that too.
+  - The trigger: 12 bad answers in a row from those datasets in one process, spread over at least 2 minutes (`DARK_STREAK`, `DARK_MIN_S`); any
+    answer with figures resets the count. Then each of three probes (TCS and INFY profiles, the RELIANCE quote) must answer badly as well, so one
+    blip never flips it.
+  - What the owner sees: Console > Data source shows "FinEdge stopped answering (since ...: the reason)", the alert says the same, the switch
+    log gets a row from "safety net (FinEdge dark)", and the server log has "FinEdge went dark (...)".
+  - It clears by itself: while dark, one process asks the three probes every 10 minutes; when all three come back with figures the flag is
+    removed (Postgres first, then Redis) with a row from "safety net (FinEdge answers again)". A refused key is still cleared in the Console only.
+- **Empty platform answers (task #923).** For the datasets where an empty answer means "missing" (profile, quote, statements, segments, ratios,
+  metrics, daily prices, price ratios, shareholding, peers, indices, symbols), an empty platform answer goes to the stored copy first and is served
+  only when the copy has nothing either. An empty list of dividends, corporate actions, announcements, calendar entries or transcripts is a real
+  answer and is served as it is.
+- **A rebuild never overwrites with less (task #923).** When a core part comes back as a 404 or empty and the new report would lack a price, the
+  profile, the yearly P&L, the balance sheet, the quarterly P&L or the ratios that the stored report has, the stored report is kept whole. The
+  run is recorded as failed with "kept the stored report: this load had no ...", the reason is noted in Redis (`ingest:kept:<symbol>:<statement>`,
+  3 days) and logged. A company never stored is built as before.
 - site-api moves to the platform by itself after 3 different refused requests, or at once with `FINEDGE_ROUTE=platform`.
 
 ## Order of the cut-over

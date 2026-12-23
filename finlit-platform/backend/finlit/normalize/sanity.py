@@ -19,6 +19,10 @@ no factor is guessed, a doubtful figure is served blank with its reason, and the
        multiplies the crore lines but not EPS, which is in rupees per share; a real acquisition or merger moves profit and EPS together. Without EPS
        and shares for that period an edge period is never flagged.
    Such a period is shown blank (every row of the column, EPS included) with its reason, in the table's `withheld` list.
+   THE SAME SLIP THE OTHER WAY (22 Dec 2026, found by A3-odd-2): a period about ONE HUNDREDTH of the periods beside it (1/250 to 1/40, the same
+   band turned over), judged by exactly the same tests. IMPAL's Apr-Jun 2026 quarter was served at 2.34 Cr of revenue and 0.22 Cr of profit
+   between 210.72 Cr and 221.70 Cr, every line (and its EPS, 0.17 against 26.81 and 22.17) about 1/100, while the company's own results filing
+   shows a full quarter. Its reason says "about one hundredth"; nothing is multiplied back.
 2. A NEGATIVE REVENUE (yearly or quarterly; the coordinator's decision on the PR, 21 Dec 2026): the revenue is SHOWN as reported (Rrp
    Semiconductor's -6.82 Cr is what its own results filing printed, by the reports read on 21 Dec 2026), and so are total income and operating
    profit. The period carries a note, NEGATIVE_NOTE ("negative revenue as reported by the company"), in the table's `flagged` list (never in
@@ -60,6 +64,7 @@ NEIGHBOURS = 2                       # periods looked at on each side
 STALE_MONTHS = 9                     # three quarters or more behind the latest quarter with results due
 
 SLIP_REASON = "Figures about 100 times the {kind} beside it; being checked"
+SLIP_REASON_LOW = "Figures about one hundredth of the {kind} beside it; being checked"   # the same slip the other way (IMPAL, Apr-Jun 2026)
 NEGATIVE_NOTE = "negative revenue as reported by the company"
 NOT_MEANINGFUL = "not meaningful with negative revenue"
 # Ratio-view keys built on revenue (or on total income, which a negative revenue drags with it): blanked for a negative-revenue year
@@ -97,8 +102,11 @@ def _ratio(x: Optional[float], base: List[float]) -> Optional[float]:
     return abs(x) / m if m > 0 else None
 
 
-def _in_band(r: Optional[float]) -> bool:
-    return r is not None and SLIP_LOW <= r <= SLIP_HIGH
+def _in_band(r: Optional[float], down: bool = False) -> bool:
+    """Is the ratio "about 100 times" (or, with `down`, "about one hundredth": 1/250 to 1/40, the same band turned over)?"""
+    if r is None:
+        return False
+    return 1 / SLIP_HIGH <= r <= 1 / SLIP_LOW if down else SLIP_LOW <= r <= SLIP_HIGH
 
 
 def _side(series: List[Optional[float]], i: int, step: int) -> List[float]:
@@ -115,7 +123,15 @@ def _around(series: List[Optional[float]], i: int) -> List[float]:
 
 
 def slip_columns(table: Dict[str, Any]) -> List[int]:
-    """The indexes of the columns of a profit and loss table that rule 1 calls a likely unit slip (oldest first)."""
+    """The indexes of the columns of a profit and loss table that rule 1 calls a likely unit slip (oldest first), either way."""
+    return [i for i, _ in slip_directions(table)]
+
+
+def slip_directions(table: Dict[str, Any]) -> List[Tuple[int, bool]]:
+    """[(index, down)] for each column rule 1 calls a likely unit slip, oldest first: down is True for a column about one hundredth of the periods
+    beside it (22 Dec 2026, A3-odd-2: IMPAL's Apr-Jun 2026 quarter was stored at 2.34 Cr of revenue between 210.72 and 221.70, every line and its
+    EPS about 1/100), False for one about 100 times them (a lakh filing read as crore). Both ways are judged by the same tests: the neighbours
+    agree, revenue and expenses and most money lines are in the band, and the period reverses (or, at an edge, its EPS contradicts it)."""
     rows = (table or {}).get("rows") or {}
     n = len((table or {}).get("periods") or [])
     if n < 3:
@@ -123,7 +139,7 @@ def slip_columns(table: Dict[str, Any]) -> List[int]:
     cols = {k: _col(rows, k, n) for k in MONEY}
     eps, shares = _col(rows, "eps", n), _col(rows, "diluted_shares_cr", n)
     scale = "revenue" if any(cols["revenue"]) else "total_income"
-    out: List[int] = []
+    out: List[Tuple[int, bool]] = []
     for i in range(n):
         s = cols[scale]
         left, right = _side(s, i, -1), _side(s, i, 1)
@@ -132,7 +148,9 @@ def slip_columns(table: Dict[str, Any]) -> List[int]:
             continue
         if max(abs(b) for b in both) > NEIGHBOUR_SPREAD * min(abs(b) for b in both):
             continue     # the neighbours themselves swing (or one of them is a slip): no steady size to judge against
-        if not _in_band(_ratio(s[i], both)) or not _in_band(_ratio(cols["expenses"][i], _around(cols["expenses"], i))):
+        r0 = _ratio(s[i], both)
+        down = _in_band(r0, True)
+        if not _in_band(r0, down) or not _in_band(_ratio(cols["expenses"][i], _around(cols["expenses"], i)), down):
             continue
         compared = agree = 0
         for k in MONEY:
@@ -140,16 +158,16 @@ def slip_columns(table: Dict[str, Any]) -> List[int]:
             if r is None:
                 continue
             compared += 1
-            agree += _in_band(r)
+            agree += _in_band(r, down)
         if compared < 3 or agree < SLIP_SHARE * compared:
             continue
         if left and right:       # isolated: in the band against each side on its own, so the period after it is back at the old size
-            ok = _in_band(_ratio(s[i], left)) and _in_band(_ratio(s[i], right))
+            ok = _in_band(_ratio(s[i], left), down) and _in_band(_ratio(s[i], right), down)
         else:                    # the newest (or oldest) period: its own EPS must contradict its money lines
             np_, e, sh = cols["net_profit"][i], eps[i], shares[i]
-            ok = bool(np_ and e and sh) and _in_band(abs(np_) / abs(e * sh))
+            ok = bool(np_ and e and sh) and _in_band(abs(np_) / abs(e * sh), down)
         if ok:
-            out.append(i)
+            out.append((i, down))
     return out
 
 
@@ -171,7 +189,8 @@ def guard_pl(table: Any) -> Tuple[Any, List[Dict[str, Any]]]:
     if not isinstance(table, dict) or not table.get("periods") or not isinstance(table.get("rows"), dict):
         return table, []
     kind = "quarters" if table.get("period") == "quarterly" else "years"
-    slips = slip_columns(table)
+    found = slip_directions(table)
+    slips = [i for i, _ in found]
     have = {str(e.get("periodEnd")) for e in table.get("flagged") or [] if isinstance(e, dict) and e.get("rule") == "negative_revenue"}
     ends = table.get("periodEnds") or []
     negs = [i for i in negative_revenue_columns(table) if i not in slips and str(ends[i] if i < len(ends) else None) not in have]
@@ -179,11 +198,11 @@ def guard_pl(table: Any) -> Tuple[Any, List[Dict[str, Any]]]:
         return table, []
     rows = {k: (list(v) if isinstance(v, list) else v) for k, v in table["rows"].items()}
     added: List[Dict[str, Any]] = []
-    for i in slips:
+    for i, down in found:
         for v in rows.values():
             if isinstance(v, list) and i < len(v):
                 v[i] = None
-        added.append(_entry(table, i, "unit_slip", SLIP_REASON.format(kind=kind), "all"))
+        added.append(_entry(table, i, "unit_slip", (SLIP_REASON_LOW if down else SLIP_REASON).format(kind=kind), "all"))
     flags = [{"period": (table.get("periods") or [None] * (i + 1))[i], "periodEnd": ends[i] if i < len(ends) else None, "rule": "negative_revenue",
               "note": NEGATIVE_NOTE, "ratios": NOT_MEANINGFUL} for i in negs]
     out = {**table, "rows": rows}
@@ -193,6 +212,156 @@ def guard_pl(table: Any) -> Tuple[Any, List[Dict[str, Any]]]:
         out["flagged"] = list(table.get("flagged") or []) + flags
     log.warning("%s profit and loss: %s", table.get("period"), "; ".join(describe(added + flags)))
     return out, added + flags
+
+
+# ------------------------------------------------------------------------------------------------ rule 4: a balance-sheet year in the wrong unit
+# 22 Dec 2026 (a read of every stored report: 52 balance-sheet years of 24 companies, every line of the year scaled up together, so nothing inside
+# the year disagrees): Everest Organics' FY19-FY21 total assets 1.07 to 1.35 crore crore against 178-240 Cr since, Lotus Chocolate's FY19-FY22
+# 21-27 lakh Cr against 15-276 Cr, Tamilnadu Telecommunication's FY20-FY24 about 18,000 Cr between 20.63 and 16.71. A lakh or rupee filing read
+# as crore. THE RULE: the latest year and every year within BS_AGREE times its total assets are the anchor (at least two years, the latest among
+# them, so the latest year is never itself the one judged); a year whose total assets are BS_OFF times the anchor's or more is withheld, unless
+# that year's revenue grew with it (its revenue to total assets within BS_TURN times the anchor's), which is a real change of size. Only a year
+# far ABOVE the anchor: tiny early years of a shell that later grew can be real (a year far below is never judged).
+BS_AGREE = 5.0
+BS_OFF = 300.0
+BS_TURN = 100.0
+BS_REASON = "Balance sheet about {times} times the years beside it; being checked"
+
+
+def bs_slip_columns(bs: Dict[str, Any], pl: Optional[Dict[str, Any]] = None) -> List[Tuple[int, int]]:
+    """[(index, times)] of the yearly balance-sheet columns rule 4 withholds, oldest first; `times` rounded for the reason."""
+    rows = (bs or {}).get("rows") or {}
+    periods = (bs or {}).get("periods") or []
+    ta = _col(rows, "total_assets", len(periods))
+    idx = [i for i, v in enumerate(ta) if v is not None and v > 0]
+    if len(idx) < 3:
+        return []
+    last = idx[-1]
+    anchor = [i for i in idx if max(ta[i], ta[last]) <= BS_AGREE * min(ta[i], ta[last])]
+    if len(anchor) < 2:
+        return []
+    base = sorted(ta[i] for i in anchor)[len(anchor) // 2]
+    revenue = dict(zip((pl or {}).get("periods") or [], _col((pl or {}).get("rows") or {}, "revenue", len((pl or {}).get("periods") or []))))
+    rev = [revenue.get(p) for p in periods]
+    turns = sorted(rev[i] / ta[i] for i in anchor if rev[i] and rev[i] > 0)
+    out: List[Tuple[int, int]] = []
+    for i in idx:
+        if i in anchor or ta[i] < BS_OFF * base:
+            continue
+        if rev[i] and rev[i] > 0 and turns:
+            t0, t = turns[len(turns) // 2], rev[i] / ta[i]
+            if max(t, t0) / min(t, t0) < BS_TURN:
+                continue
+        times = ta[i] / base
+        out.append((i, int(float(f"{times:.1g}"))))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ rule 4b: the LATEST balance-sheet year in the wrong unit
+# 23 Dec 2026 (for #899; A3-odd-2's check of the live batch, then a read of every stored report): rule 4 never judges the latest year (it is the
+# anchor). Navneet Education's FY26 was stored at about one hundredth of FY25 (share capital 0.44 against 44.24 Cr, total assets 25.66 against
+# 2,353.87, its profit and loss too: revenue 17.21 against 1,785.72) while its quarters are in crore; East Coast Steel's, Hittco Tools' and Team24
+# Consumer's FY26 about 100 times (capital 539.65 against 5.40 for a company worth 9 Cr). THE RULE: the latest year is withheld when its share
+# capital, its total assets and (both years above zero) its equity are each SLIP_LOW to SLIP_HIGH times the year before's, or each 1/SLIP_HIGH to
+# 1/SLIP_LOW of it, all the same way. Share capital is the witness: a real merger or share issue that moves the balance sheet 100 times does not
+# move the paid-up capital, the assets and the equity by the same factor together. The read found exactly those 4 years (each checked against
+# its market value). The same year's profit and loss is withheld too when its revenue is in the same band against the year before's
+# (guard_latest_pl): Navneet and East Coast Steel; Hittco's revenue (8.10 against 6.95) and Team24's (from 0.23) stay.
+BS_LATEST_REASON = "Balance sheet about 100 times the year before, share capital too; being checked"
+BS_LATEST_REASON_LOW = "Balance sheet about one hundredth of the year before, share capital too; being checked"
+PL_LATEST_REASON = "Figures about 100 times the year before, as is that year's balance sheet; being checked"
+PL_LATEST_REASON_LOW = "Figures about one hundredth of the year before, as is that year's balance sheet; being checked"
+
+
+def _band(r: Optional[float]) -> Optional[bool]:
+    """True for about 100 times, False for about one hundredth, None for neither."""
+    if r is None:
+        return None
+    if SLIP_LOW <= r <= SLIP_HIGH:
+        return True
+    if 1 / SLIP_HIGH <= r <= 1 / SLIP_LOW:
+        return False
+    return None
+
+
+def bs_latest_slip(bs: Dict[str, Any]) -> Optional[Tuple[int, bool]]:
+    """(index, up) of the latest yearly balance-sheet column rule 4b withholds, or None. `up` is True for about 100 times the year before."""
+    rows = (bs or {}).get("rows") or {}
+    n = len((bs or {}).get("periods") or [])
+    cap, ta, eq = _col(rows, "equity_capital", n), _col(rows, "total_assets", n), _col(rows, "total_equity", n)
+    idx = [i for i in range(n) if ta[i] is not None and ta[i] > 0]
+    if len(idx) < 2:
+        return None
+    last, prev = idx[-1], idx[-2]
+    if not (cap[last] and cap[prev] and cap[last] > 0 and cap[prev] > 0):
+        return None
+    ways = [_band(cap[last] / cap[prev]), _band(ta[last] / ta[prev])]
+    if eq[last] is not None and eq[prev] is not None and eq[last] > 0 and eq[prev] > 0:
+        ways.append(_band(eq[last] / eq[prev]))
+    if ways[0] is None or any(w is not ways[0] for w in ways):
+        return None
+    return last, ways[0]
+
+
+def guard_bs(bs: Any, pl: Any = None) -> Tuple[Any, List[Dict[str, Any]]]:
+    """A yearly balance-sheet table with rules 4 and 4b applied: (table, the newly withheld entries); the same object when nothing is found."""
+    if not isinstance(bs, dict) or not bs.get("periods") or not isinstance(bs.get("rows"), dict):
+        return bs, []
+    found = bs_slip_columns(bs, pl if isinstance(pl, dict) else None)
+    done = any(isinstance(e, dict) and e.get("latest") for e in bs.get("withheld") or [])   # judged once: never the year before it next
+    latest = None if done else bs_latest_slip(bs)
+    if latest and any(i == latest[0] for i, _ in found):
+        latest = None
+    if not found and not latest:
+        return bs, []
+    rows = {k: (list(v) if isinstance(v, list) else v) for k, v in bs["rows"].items()}
+    added: List[Dict[str, Any]] = []
+    for i, times in found:
+        for v in rows.values():
+            if isinstance(v, list) and i < len(v):
+                v[i] = None
+        added.append(_entry(bs, i, "unit_slip_bs", BS_REASON.format(times=f"{times:,}"), "all"))
+    if latest:
+        i, up = latest
+        for v in rows.values():
+            if isinstance(v, list) and i < len(v):
+                v[i] = None
+        added.append({**_entry(bs, i, "unit_slip_bs", BS_LATEST_REASON if up else BS_LATEST_REASON_LOW, "all"), "latest": "up" if up else "down"})
+    log.warning("yearly balance sheet: %s", "; ".join(describe(added)))
+    return {**bs, "rows": rows, "withheld": list(bs.get("withheld") or []) + added}, added
+
+
+def guard_latest_pl(pl: Any, bs: Any) -> Tuple[Any, List[Dict[str, Any]]]:
+    """Rule 4b on the yearly profit and loss: the year whose balance sheet rule 4b withheld (its entry carries "latest") is withheld too when its
+    revenue is in the same band against the year before's. (table, the newly withheld entries); the same object when nothing is found."""
+    if not isinstance(pl, dict) or not pl.get("periods") or not isinstance(pl.get("rows"), dict) or not isinstance(bs, dict):
+        return pl, []
+    marks = [e for e in bs.get("withheld") or [] if isinstance(e, dict) and e.get("latest") in ("up", "down")]
+    if not marks:
+        return pl, []
+    ends = list(pl.get("periodEnds") or [])
+    n = len(pl.get("periods") or [])
+    rev = _col(pl["rows"], "revenue", n)
+    rows, added = None, []
+    for m in marks:
+        if m.get("periodEnd") not in ends:
+            continue
+        i = ends.index(m["periodEnd"])
+        before = [j for j in range(i) if rev[j] is not None and rev[j] > 0]
+        if rev[i] is None or rev[i] <= 0 or not before:
+            continue
+        up = m["latest"] == "up"
+        if _band(rev[i] / rev[before[-1]]) is not up:
+            continue
+        rows = rows or {k: (list(v) if isinstance(v, list) else v) for k, v in pl["rows"].items()}
+        for v in rows.values():
+            if isinstance(v, list) and i < len(v):
+                v[i] = None
+        added.append(_entry(pl, i, "unit_slip", PL_LATEST_REASON if up else PL_LATEST_REASON_LOW, "all"))
+    if not added:
+        return pl, []
+    log.warning("yearly profit and loss: %s", "; ".join(describe(added)))
+    return {**pl, "rows": rows, "withheld": list(pl.get("withheld") or []) + added}, added
 
 
 def describe(entries: Sequence[Dict[str, Any]]) -> List[str]:
@@ -281,6 +450,18 @@ def guard_financials(section: Any, today: date) -> Tuple[Any, bool]:
             if not changed:
                 out, changed = {**out}, True
             out[part] = {**out[part], "pl": table}
+    year = out.get("yearly")
+    if isinstance(year, dict) and isinstance(year.get("bs"), dict):   # rule 4: a balance-sheet year in the wrong unit
+        bs, added = guard_bs(year["bs"], year.get("pl"))
+        if added:
+            if not changed:
+                out, changed = {**out}, True
+            out["yearly"] = {**out["yearly"], "bs": bs}
+        pl, more = guard_latest_pl(out["yearly"].get("pl"), bs)   # rule 4b: the same year's profit and loss
+        if more:
+            if not changed:
+                out, changed = {**out}, True
+            out["yearly"] = {**out["yearly"], "pl": pl}
     return out, changed
 
 
@@ -292,6 +473,10 @@ def withheld_of(section: Any, key: str = "withheld") -> List[Dict[str, Any]]:
         for e in (t or {}).get(key) or [] if isinstance(t, dict) else []:
             if isinstance(e, dict):
                 out.append({"table": part, **e})
+    bs = ((section or {}).get("yearly") or {}).get("bs") if isinstance(section, dict) and isinstance(section.get("yearly"), dict) else None
+    for e in (bs or {}).get(key) or [] if isinstance(bs, dict) else []:   # rule 4
+        if isinstance(e, dict):
+            out.append({"table": "yearly balance sheet", **e})
     return out
 
 
