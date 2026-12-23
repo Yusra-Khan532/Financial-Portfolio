@@ -23,6 +23,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B72": {"MAC-10": "Are emerging markets expected to do better than developed markets next year?"},
     "B71": {"PEQ-17": "How do listed managers like Blackstone and KKR make money, and how are they valued?"},
     "B70": {"VCS-10": "How do I value a pre-revenue startup?"},
     "B69": {"PFT-10": "How much term life cover do I need?"},
@@ -89,6 +90,7 @@ NEXT_RELEASE = {
     "B66": date(2027, 1, 15),    # DGCI&S's November 2026 trade data, about mid-January 2027
     "B68": date(2027, 1, 15),    # FinLit re-reads the Nifty 50 P/E and B04's 10-year G-sec yield monthly
     "B71": date(2027, 3, 5),    # Blackstone and KKR annual reports (Form 10-K) for 2026, about late Feb 2027
+    "B72": date(2027, 1, 31),    # IMF World Economic Outlook Update, about late January 2027
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
