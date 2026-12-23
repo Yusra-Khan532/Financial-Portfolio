@@ -7,7 +7,6 @@
  "eb": "Sub-industry · Deep report",
  "sub": "How India's 110 listed IT-enabled services companies earn from engineering design, US healthcare billing, AI servers and cloud: the Jul–Sep 2026 results, L&T Technology Services' lead, the AI-hardware jump and the unlisted AGS Health and 24/7 Customer.",
  "as_of": "2026-12-20",
- "standard": 2,
  "reviewed": null,
  "facts": "docs/learn-deep/facts/A-B-information-technology--it-services--it-enabled-services.json",
  "type": "full",
@@ -35,7 +34,7 @@
     "fund",
     "new"
    ],
-   "words": 311
+   "words": 318
   },
   {
    "no": 2,
@@ -139,7 +138,7 @@
     "analyst",
     "new"
    ],
-   "words": 617
+   "words": 440
   },
   {
    "no": 8,
@@ -260,7 +259,7 @@
     "analyst",
     "active"
    ],
-   "words": 2420
+   "words": 1864
   },
   {
    "no": 15,
@@ -308,7 +307,7 @@
    "lenses": [
     "analyst"
    ],
-   "words": 1211
+   "words": 1043
   }
  ],
  "aspects": {

@@ -44,6 +44,7 @@ import { dayMonth, firstName, greetingWord, istHour, istToday } from "../lib/das
 import { dayWord } from "../lib/dashPack";
 import { Card } from "../components/dashboard/parts";
 import { MyStocks, Signals, type Followed } from "../components/dashboard/MyStocks";
+import { DashProviderMarks } from "../components/dashboard/DashProviderMarks";   // task #923
 import { MarketToday } from "../components/dashboard/MarketToday";
 import { Snapshot, Sectors } from "../components/dashboard/Snapshot";
 import { MarketRead } from "../components/dashboard/MarketRead";
@@ -301,6 +302,7 @@ export function Dashboard() {
         onPerson={(k) => setL(k === "own" ? { ...L, person: "own" } : fdPreset(k, L))} onDensity={(d) => setL({ ...L, density: d })} onCustomise={() => setPanel("cust")} onTour={() => setTour(true)}
         setup={<SetupChip steps={setup.steps} n={setup.n} />} />
       <FiveFigures money={tileMoney} alerts={{ nNew: al.nNew, own: al.own, month: alMonth, ready: al.ready, failed: al.failed }} follow={symbols} shown={shownFd} onGo={jump} />
+      <DashProviderMarks followed={followed} />{/* task #923: results due and not in FinLit's data after the feed ended */}
       {rowsFd.length > 0 && <SectionBar list={rowsFd} onJump={jump} onAll={() => setPanel("all")} />}
       <HiddenRestore />
       <div className="fd-grid" id="dsh-grid">

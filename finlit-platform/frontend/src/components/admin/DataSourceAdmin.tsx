@@ -15,7 +15,7 @@ type Ready = { dataset: string; label: string; cleanNights: number; needed: numb
   compared: number; failed: number; liveMatchRate: number | null };
 type LogRow = { id: number; at: string; actor: string | null; dataset: string; from_mode: string; to_mode: string; via: string; undo_of: number | null };
 type Diff = { night: string; source: string; req_key: string; symbol: string | null; field: string; finedge: string | null; platform: string | null; diff_pct: number | null };
-export type DataSourceState = { datasets: Dataset[]; live: string; refused: { since?: string; status?: number } | null; platformKeySet: boolean; platformUrl: string;
+export type DataSourceState = { datasets: Dataset[]; live: string; refused: { since?: string; status?: number | null; kind?: string; reason?: string } | null; platformKeySet: boolean; platformUrl: string;
   readyNights: number; readiness: Ready[]; log: LogRow[]; worstDiffs: Record<string, Diff[]>; replaces: { job: string; what: string }[] };
 // Part 13R: each row's category (same / differs / missing on our side / only on our side / lagging) and its reason, each part's newest period on
 // both sides, the section grid and the parts where the platform lags (finlit/compare_classify.py). Optional: an answer without them still renders.
@@ -92,7 +92,9 @@ export function DataSourceAdmin() {
         </div>
         {r.refused && (
           <div className="ds-alert" role="alert">
-            FinEdge refused the key (HTTP {r.refused.status}, since {when(r.refused.since ?? null)}). Datasets on FinEdge now use the FinLit Data platform, then FinLit's stored copy. Visitors see no error page.
+            {r.refused.kind === "dark"
+              ? <>FinEdge stopped answering (since {when(r.refused.since ?? null)}: {r.refused.reason}). Datasets on FinEdge now use the FinLit Data platform, then FinLit's stored copy. Visitors see no error page. This clears by itself once FinEdge answers with figures again (checked every 10 minutes).</>
+              : <>FinEdge refused the key (HTTP {r.refused.status}, since {when(r.refused.since ?? null)}). Datasets on FinEdge now use the FinLit Data platform, then FinLit's stored copy. Visitors see no error page.</>}
             <button type="button" onClick={() => ok.mutate()} disabled={ok.isPending}>FinEdge answers again</button>
           </div>
         )}

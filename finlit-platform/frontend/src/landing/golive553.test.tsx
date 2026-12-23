@@ -308,7 +308,7 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
     const v = vm.querySelector("video")!;
     expect(["autoplay", "muted", "loop", "playsinline", "controls"].map((a) => v.hasAttribute(a))).toEqual([true, true, true, true, true]);
     expect(v.muted).toBe(true);
-    expect([v.getAttribute("src"), v.getAttribute("poster")]).toEqual(["/landing/golive/clips/sharpe-ratio-calculator.mp4?v=849", "/landing/golive/posters/sharpe-ratio-calculator.jpg?v=849"]);
+    expect([v.getAttribute("src"), v.getAttribute("poster")]).toEqual(["/landing/golive/clips/sharpe-ratio-calculator.mp4?v=849c", "/landing/golive/posters/sharpe-ratio-calculator.jpg?v=849c"]);
     const t = AREAS[2].tools.find((x) => x[1] === "Sharpe ratio calculator")!;
     expect(vm.querySelector(".fl-vm-b p")!.textContent).toBe(t[3]);
     act(() => { row.click(); });   // the explorer's own button for this tool, to compare
@@ -328,7 +328,7 @@ describe("task #553 points 46, 66-69, 78: a video for every tool, and the player
     expect(vm.querySelector(".fl-vm-k")!.textContent).toBe("From the FinLit tour");
     expect([vm.querySelector(".fl-vm-go")!.textContent, vm.querySelector(".fl-vm-go")!.getAttribute("href")]).toEqual(["See what Gold includes →", "/plans"]);
     const v = vm.querySelector("video")!;
-    expect([v.getAttribute("src"), v.hasAttribute("loop"), v.hasAttribute("controls")]).toEqual(["/landing/finlit-tour-light-720p.mp4?v=849", false, true]);
+    expect([v.getAttribute("src"), v.hasAttribute("loop"), v.hasAttribute("controls")]).toEqual(["/landing/finlit-tour-light-720p.mp4?v=849c", false, true]);
     act(() => { v.dispatchEvent(new Event("loadedmetadata")); });
     expect(v.currentTime).toBeCloseTo(0.9);   // the segment's start, past the tour's first fade
     stop();

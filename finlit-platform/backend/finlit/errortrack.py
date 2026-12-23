@@ -14,7 +14,7 @@ hashes a day (errs:day / errs:info / errs:last), kept DAYS_KEPT days, at most MA
 error storm cannot fill memory. No address with its query, no IP address, no browser string, no member id, no e-mail address is ever kept.
 
 GET /api/admin/errors?day=YYYY-MM-DD    administrators: that day's list, most frequent first, and the last 14 days' totals (Console > Monitoring).
-`errors-mail` (finlit/jobs/registry.py, daily at 23:45 IST): the day's list mailed to the team's address (ERRORS_NOTIFY_EMAIL, else the same
+`errors-mail` (finlit/jobs/registry.py, daily from 00:10 IST): the list of the day that just ended, mailed to the team's address (ERRORS_NOTIFY_EMAIL, else the same
 mailbox as the page queries, FEEDBACK_NOTIFY_EMAIL), one message a day, through the site's existing mail sender (mailpolicy.py)."""
 from __future__ import annotations
 
@@ -273,8 +273,10 @@ def mail_to(settings: Any) -> str:
 
 
 async def send_daily(redis: Any, mailer: Any, to: str, site_url: str, today: Optional[date] = None) -> Dict[str, Any]:
-    """The `errors-mail` job: today's list to the team's address. One message; an empty address sends nothing."""
-    day = (today or datetime.now(IST).date()).isoformat()
+    """The `errors-mail` job: yesterday's whole list (India day) to the team's address. One message; an empty address sends nothing. It runs just after
+    midnight, so the job has the whole next day to find a free moment: from 23:45 it had 15 minutes, and its first mail (22 Dec 2026) was never sent
+    because one long job held the queue from 23:27 to 00:18."""
+    day = ((today or datetime.now(IST).date()) - timedelta(days=1)).isoformat()
     rows = await read_day(redis, day)
     if not to:
         return {"day": day, "sent": False, "why": "no address set (ERRORS_NOTIFY_EMAIL / FEEDBACK_NOTIFY_EMAIL)", **totals(rows)}

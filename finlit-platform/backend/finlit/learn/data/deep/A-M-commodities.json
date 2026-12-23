@@ -7,7 +7,6 @@
  "eb": "Macro map · Deep report",
  "sub": "How India's 575 listed commodity companies, from steel and zinc to cement, chemicals and paper, earn and are valued: the Jul–Sep 2026 results, the official figures since and the largest companies side by side.",
  "as_of": "2026-12-18",
- "standard": 2,
  "reviewed": null,
  "facts": "docs/learn-deep/facts/A-M-commodities.json",
  "type": "full",
@@ -487,7 +486,7 @@
     "analyst",
     "active"
    ],
-   "words": 2979
+   "words": 2666
   },
   {
    "no": 15,
@@ -535,7 +534,7 @@
    "lenses": [
     "analyst"
    ],
-   "words": 1038
+   "words": 1025
   }
  ]
 }
