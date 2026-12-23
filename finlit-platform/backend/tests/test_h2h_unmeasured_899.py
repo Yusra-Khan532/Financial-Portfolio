@@ -193,3 +193,25 @@ def test_the_own_to_own_comparison_never_regrades_an_unmeasured_answer_as_a_fail
     assert b["now"]["fail"] + b["baselineSame"]["fail"] == sum(1 for p in b["prompts"] if p["verdict"] == "fail") + \
         sum(1 for p in b["prompts"] if p["baseline"] == "fail")
     assert b["unmeasured"]["now"] == 1 and b["comparison"]["kind"] == "own"
+
+
+@pg
+async def test_a_re_ask_never_replaces_an_answer_that_was_measured(app, quick, monkeypatch):  # noqa: F811
+    """The INSERT ... ON CONFLICT ... DO UPDATE replaces a row only WHERE its verdict is "unmeasured" (a bound parameter): a prompt asked again by
+    mistake, or twice, keeps its measured answer, and is not counted twice."""
+    st = await _setup(app, "h2h-unm4@example.com", monkeypatch)
+    a = quick[0]["id"]
+    real = irisjob.unmeasured_qids
+    calls = {"n": 0}
+
+    async def once(pool, run_id):                              # the first pass names a MEASURED prompt as if it were not measured
+        calls["n"] += 1
+        return [a] if calls["n"] == 1 else await real(pool, run_id)
+    monkeypatch.setattr(irisjob, "unmeasured_qids", once)
+    used = _script(monkeypatch, {a: ["real", "timeout"]})       # answered the first time; the stray re-ask would time out
+    res = await irisjob.run(st, app.state.store, force=True, own_fallback=True)
+    assert used[a] == 2 and res["runStatus"] == "done", res      # it was asked again ...
+    got, run = await _rows(app, res["run"])
+    assert got[a]["checks"]["verdict"] != "unmeasured" and got[a]["score"] is not None and not got[a]["error"]   # ... and its answer was kept
+    assert run["done"] == run["questions"] == len(quick)                                                          # counted once
+    await clean(app)
