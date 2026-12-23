@@ -101,7 +101,7 @@ KINDS = (
                             r"buying|selling)\b")),
     ("holders", re.compile(r"\b(?:fiis?|fpis?|foreign (?:institutions?|investors?|portfolio investors?)|diis?|domestic institutions?|mutual funds?|"
                            r"institutions?|institutional investors?)\b.*\b(?:buy\w*|sell\w*|bought|sold|stake|holding|holds?|added|cut|increas\w*|"
-                           r"decreas\w*)\b")),
+                           r"decreas\w*|own|owns|owned)\b")),
     ("range52", re.compile(r"\b52[- ]?(?:week|wk)s?\b|\bvolatil\w*\b|\bbeta\b|\b(?:1|one)[- ]year (?:high|low|range)\b")),
     ("dividends", re.compile(r"\bdividends?\b|\bpayout(?: ratio| history)?\b")),
 )
@@ -127,7 +127,9 @@ POINTS = re.compile(r"\b(?:this|the) (?:stock|share|company|business)\b|\bits\b|
 
 # A name FinLit's index does not resolve on its own ("Adani's", "Tata's", "HDFC's"): a capitalised possessive other than the page's own words
 # ("the company's", "the bank's", "its") names another subject, so the page's company never answers it (B3's check layer, 22 Dec 2026).
-OTHER_NAME = re.compile(r"\b(?!(?:It|Its|The|This|That|Company|Bank|Lender|Business|Stock|Management|Board|Group)(?:'|’))[A-Z][A-Za-z&.\-]+(?:'s|’s)(?=\s|$|[?,.!])")
+# "What's", "Who's", "Here's" are not a company's name (B3's launch pass, 23 Dec 2026: "What's its 52-week range?" on a page got no card).
+OTHER_NAME = re.compile(r"\b(?!(?:It|Its|The|This|That|Company|Bank|Lender|Business|Stock|Management|Board|Group|What|Who|Where|When|How|Why|"
+                        r"Which|There|Here|Let)(?:'|’))[A-Z][A-Za-z&.\-]+(?:'s|’s)(?=\s|$|[?,.!])")
 
 
 def norm(question: str) -> str:
@@ -193,6 +195,23 @@ def doc_ask(question: str) -> Optional[Tuple[str, Tuple[str, ...], str]]:
         if rx.search(q):
             return sec, kinds, words
     return None
+
+
+def asks_holders(question: str) -> bool:
+    """Institutions' holding of a company asked (FIIs, DIIs, mutual funds: their stake, buying or selling), whoever the company is: the page's
+    ("this stock", page_card) or one named (cards.holders_card, B3 23 Dec 2026). Never a list of funds, a pledge, a market-wide flow, a month's
+    trades, a view or the member's own. Pure: tested."""
+    q = norm(question)
+    if not q or NOT.search(q) or ELSEWHERE.search(q) or wrong_subject(question):
+        return False
+    return bool(dict(KINDS)["holders"].search(q))
+
+
+def doc_first(question: str) -> bool:
+    """On a company page, the company's own documents before the Glossary: a document question pointing at the company ("What are the
+    contingent liabilities?", "its", "their"); a definition ("What are contingent liabilities?") stays the Glossary card (B3's launch pass,
+    23 Dec 2026). Pure: tested."""
+    return asks_page(question) == "doc" and bool(re.search(r"\b(?:its|their|the|this)\b", norm(question)))
 
 
 def asks_page(question: str) -> Optional[str]:
