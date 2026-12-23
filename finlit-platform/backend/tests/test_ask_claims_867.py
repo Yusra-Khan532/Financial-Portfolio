@@ -4,6 +4,7 @@ never reconciled."""
 import inspect
 
 from finlit.ask import api, claims
+from own_cpu import own_cpu
 
 
 def test_unchanged_beside_two_different_amounts_loses_the_claim():
@@ -53,9 +54,9 @@ def test_figures_that_add_up_or_are_not_capacities_get_no_note():
 def test_a_long_table_of_capacities_is_read_quickly():
     import time
     big = "\n".join(f"- Plant {i}: {100 + i * 7.3:.1f} MW" for i in range(2000))
-    started = time.thread_time()        # this thread's own CPU time, not the wall clock: a busy CI runner cannot fail it, a slow (polynomial) pattern still does
-    claims.parts_and_total(big)
-    assert time.thread_time() - started < 0.5
+    with own_cpu() as took:             # this thread's own user CPU time, collector paused (tests/own_cpu.py): neither a busy runner nor other tests' garbage can fail it
+        claims.parts_and_total(big)
+    assert took() < 0.5
 
 
 def test_both_run_on_every_answer():

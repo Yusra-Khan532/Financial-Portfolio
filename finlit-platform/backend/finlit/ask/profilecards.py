@@ -29,6 +29,8 @@ BUSINESS = re.compile(r"\b(?:business |operating |reportable )?segments?\b|\brev
 GEOGRAPHY = re.compile(r"\b(?:revenue|sales|income)? ?(?:by|across) (?:geography|geographies|region|regions|country|countries|markets?)\b|"
                        r"\bgeographic(?:al)? (?:mix|split|breakdown|revenue|segments?|spread)\b|\bgeography (?:mix|split|wise)\b|"
                        r"\bwhere does .+? (?:earn|make|get) (?:its |their )?(?:money|revenue|sales)\b")
+# "Where does it sell?" is where its revenue is earned (its geography), never "sell" the advice word (B3's launch pass, 23 Dec 2026).
+SELLS = re.compile(r"\bwhere (?:does|do) (.+?) sell\b(?: (?:its|their) (?:products|goods|services|wares))?")
 # "Where does its revenue come from?": the revenue mix (by segment, the way the company is managed).
 REVENUE_FROM = re.compile(r"\bwhere (?:does|do) (?:most of )?.+? (?:revenues?|sales|income) come from\b|\b(?:revenues?|sales) comes? from\b")
 # Anything beyond describing the company as its filings print it goes to the written answer.
@@ -48,7 +50,7 @@ def norm(question: str) -> str:
 def asks_profile(question: str) -> Optional[str]:
     """What the question asks, so a card answers all of it (B3's launch run, 22 Dec 2026: never half a card): 'about', 'business', 'geography',
     'both' (segment and geography), 'about+business' or 'about+geography'; None for anything else. Pure: tested."""
-    q = norm(question)
+    q = SELLS.sub(r"where does \1 earn revenue", norm(question))
     if not q or OTHER.search(q):
         return None
     geo, bus, about = bool(GEOGRAPHY.search(q)), bool(BUSINESS.search(q) or REVENUE_FROM.search(q)), bool(ABOUT.search(q))
@@ -194,13 +196,29 @@ def combined_card(first: Optional[Dict[str, Any]], second: Optional[Dict[str, An
             "sources": sorted(set(first.get("sources") or []) | set(second.get("sources") or []))}
 
 
-async def profile_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
-    """The profile card for a question naming one company, or None (another ask, not one company, no published brief, no segment table)."""
+# On a company page, "the company", "it" or "this business" is the page's company (B3's launch pass, 23 Dec 2026: "What does the company do and
+# where does it sell?" asked on a page got no card).
+POINTS = re.compile(r"\b(?:it|its|(?:the|this) (?:company|business|firm|bank|lender|stock|group)'?s?)\b")
+
+
+def page_subject(question: str, page_symbol: Optional[str]) -> Optional[str]:
+    """The page's company, when the question points at it and names no other (even one the index does not resolve). Pure: tested."""
+    from .pagecards import OTHER_NAME, wrong_subject
+    if not page_symbol or not POINTS.search(norm(question)) or OTHER_NAME.search(question or "") or wrong_subject(question):
+        return None
+    return page_symbol.upper()
+
+
+async def profile_card(gw: Any, question: str, page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    """The profile card for a question naming one company (or pointing at the page's company), or None (another ask, not one company, no
+    published brief, no segment table)."""
     kind = asks_profile(question)
     if kind is None:
         return None
     names, symbols = await C.load(gw)
     found = C.find(question, names, symbols, limit=2)
+    if not found and page_subject(question, page_symbol):
+        found = [page_subject(question, page_symbol)]
     if len(found) != 1:
         return None
     sym = found[0]
