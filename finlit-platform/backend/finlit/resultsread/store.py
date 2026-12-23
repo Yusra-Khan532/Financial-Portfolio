@@ -14,12 +14,14 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import resource
 import time
 from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from ..kpireg import bank_pl as BPL
+from ..kpireg import insurer_pl as IPL
 from ..kpireg import nbfc_pl as NPL
 from . import bs as BS
 from . import cf as CF
@@ -38,24 +40,33 @@ STATEMENT = "pl_quarterly"
 # Their documents carry their own reader version, so a lender reader's new version reads only the lenders' filings again.
 JOB_READER_BANK = f"{JOB_READER}+{BPL.READER}"
 JOB_READER_NBFC = f"{JOB_READER}+{NPL.READER}"
+# an insurer's results filing prints IRDAI's life or general insurer format (kpireg/insurer_pl.py). Its version is written into the query as a
+# constant (letters, digits, "-", "+" and "." only, checked below), so the query keeps its five parameters and every caller stays as it is.
+JOB_READER_INS = f"{JOB_READER}+{IPL.READER}"
+if not re.fullmatch(r"[A-Za-z0-9.+-]+", JOB_READER_INS):
+    raise ValueError(f"reader version not safe as a query constant: {JOB_READER_INS!r}")
 PENDING = ("FROM document_pages d LEFT JOIN filing_statement_reads r ON r.link = d.link "
            "LEFT JOIN company_classification c ON c.symbol = d.symbol "
            "WHERE d.kind = $1 AND (r.link IS NULL OR r.reader IS DISTINCT FROM "
-           "(CASE c.industry WHEN 'Banks' THEN $4 WHEN 'Finance' THEN $5 ELSE $2 END))")   # $3: the batch size (LIMIT)
+           "(CASE c.industry WHEN 'Banks' THEN $4 WHEN 'Finance' THEN $5 "
+           f"WHEN 'Insurance' THEN '{JOB_READER_INS}' ELSE $2 END))")   # $3: the batch size (LIMIT)
 
 
 def reader_for(industry: Optional[str]) -> str:
     """The reader version a company's results filing is read by, from its NSE industry. Pure."""
-    return {"Banks": JOB_READER_BANK, "Finance": JOB_READER_NBFC}.get(industry or "", JOB_READER)
+    return {"Banks": JOB_READER_BANK, "Finance": JOB_READER_NBFC, "Insurance": JOB_READER_INS}.get(industry or "", JOB_READER)
 
 
 def tables_for(industry: Optional[str], pages: Sequence[Any], filed: Optional[date] = None) -> List[Dict[str, Any]]:
     """The profit and loss tables of one filing: a bank's by the bank format, a lender's by Division III, any other's by pl.read. A Finance
-    company whose filing holds no Division III table (a holding company that files Division II) is read by pl.read. Pure."""
+    company whose filing holds no Division III table (a holding company that files Division II) is read by pl.read; an insurer's by IRDAI's
+    formats, and an Insurance company without them by pl.read. Pure."""
     if industry == "Banks":
         return BPL.bank_tables(pages, filed=filed) or PL.read(pages)
     if industry == "Finance":
         return NPL.nbfc_tables(pages, filed=filed) or PL.read(pages)
+    if industry == "Insurance":
+        return IPL.insurer_tables(pages, filed=filed) or PL.read(pages)     # a broker or a claims administrator files Division II
     return PL.read(pages)
 # the fields behind each line of the quarterly table that an override may change (never EPS; never a line worked out from others)
 OVERRIDABLE = {"revenue": ("revenueFromOperations",), "other_income": ("otherIncome",), "total_income": ("income",), "expenses": ("expenses",),

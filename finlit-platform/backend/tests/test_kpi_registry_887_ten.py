@@ -20,7 +20,7 @@ TEN = (R.POWER, R.TELECOM, R.STEEL, R.NONFERROUS, R.FMCG, R.CHEMICALS, R.REALTY,
 
 def test_every_industry_of_the_plan_is_in_the_registry():
     assert R.PLANNED == ()
-    assert len(R.INDUSTRIES) == 31 and len({i.key for i in R.INDUSTRIES}) == 31          # 18, and twice six more on 23 Dec (_six, _services)
+    assert len(R.INDUSTRIES) == 36 and len({i.key for i in R.INDUSTRIES}) == 36          # 18, twice six more, minerals and five more on 23 Dec
     for i in R.INDUSTRIES:                                                      # one vocabulary across the registry and ask/kpis.py
         assert set(i.kpi_ids) <= set(K.ALL_KEYS) | {k for k in i.kpi_ids if i.key in ("banks", "insurance", "nbfc")}, i.key
 
@@ -44,9 +44,9 @@ def test_sectors_and_basic_industries_route_each_company_to_one_set():
     assert R.for_classification("Personal Products", "Personal Care", "Fast Moving Consumer Goods") is R.FMCG
     assert R.for_classification("Electrical Equipment", "Heavy Electrical Equipment", "Capital Goods") is R.CAPGOODS
     assert R.for_classification("Transport Services", "Airline", "Services") is R.AIRLINES
-    assert R.for_classification("Transport Services", "Shipping", "Services") is None             # a shipping company: not an airline
+    assert R.for_classification("Transport Services", "Shipping", "Services") is R.SHIPPING       # a shipping company: not an airline (_five)
     assert R.for_classification("Leisure Services", "Hotels & Resorts", "Consumer Services") is R.HOTELS
-    assert K.key_of("Transport Services", "Airline") == "airlines" and K.key_of("Transport Services", "Shipping") is None
+    assert K.key_of("Transport Services", "Airline") == "airlines" and K.key_of("Transport Services", "Shipping") == "shipping"
     assert K.key_of("Diversified FMCG", None) == "fmcg" and K.INDUSTRY_NAME["fmcg"] == "Fast Moving Consumer Goods"
     assert R.find("fast-moving-consumer-goods")[1:] == ("sector", "Fast Moving Consumer Goods") and R.find("airline")[0] is R.AIRLINES
 

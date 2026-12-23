@@ -18,6 +18,8 @@ a measure FinLit does not record yet says so and why, never a guess:
                 ask/drill.py: the question bank with every outside engine off)
   10. actions   task #775 (plan D16): requests read as an action and questions asked back (ask:served), and every proposal's outcome by kind
                 (ask_actions: done, undone, cancelled, failed, waiting); met when no confirmed action failed
+  11. recheck   task #867: the newest run of the Answer check's set "recheck" (ask/recheck867.py): the owner's recheck checks that need no member's
+                own data, each graded by code; met when a whole run passes every check, with the checks left to the owner named on the row
 
 One measure that cannot be read never hides the others: each is worked out on its own and a fault is said plainly on its row.
 """
@@ -56,11 +58,12 @@ TARGETS = {
     "unanswered": "0 questions without an answer",
     "families": "every data family FinLit holds: FinLit AI reads it, a document carries it, it is fresh",
     "actions": "every action a member confirms is carried out (0 failed); asking back only when a question reads two ways",
+    "recheck": "every check of the owner's recheck that needs no member data passes after each deploy (Answer check, set \"recheck\")",
 }
 NAMES = {"untraced": "Figures without a source", "correct": "Correct figures", "pagehit": "Right page in the first 6", "h2h": "Head-to-head",
          "fresh": "Freshness", "coverage": "Coverage", "cost": "Cost", "speed": "Speed",
          "feed": "Filing feed", "unanswered": "Unanswered", "families": "Everything covered",
-         "actions": "Actions and asking back"}
+         "actions": "Actions and asking back", "recheck": "Owner recheck"}
 STATUS = ("met", "short", "partial", "not_measured", "error")   # met the target / measured, below it / part measured / not recorded yet / not read
 
 
@@ -490,6 +493,50 @@ def actions_row(served: Dict[str, int], served_days: int, outcomes: Dict[str, Di
                 "cancelled": by_status.get("cancelled", 0), "waiting": by_status.get("proposed", 0), "asked": asked, "clarify": back})
 
 
+def recheck_row(run: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """`run`: the newest "recheck" run's breakdown (ask/recheck867.breakdown) with its id and day, or None. Pure: tested."""
+    from . import recheck867
+    src = "ask_check_runs and ask_check_answers, set \"recheck\" (ask/recheck867.py: each answer graded by code against the recheck prompt's rule)"
+    owner = f"Left to the owner's signed-in check: {', '.join(recheck867.MEMBER_ONLY)} (their own watchlists, portfolio, pages and past chats)."
+    if not run:
+        return row("recheck", "not_measured", "No owner recheck run yet",
+                   ["Start one in Console > FinLit AI > Answer check: questions \"Owner recheck (#867)\"; it asks "
+                    f"{len(recheck867.SET_ROWS)} questions as the administrator and uses no member's allowance.", owner], None, src, {"run": None})
+    by = run.get("byCheck") or {}
+    failed = [c for c in recheck867.LABELS if by.get(c) == "FAIL"]
+    n, met = len(by), sum(1 for v in by.values() if v == "PASS")
+    asked, total = int(run.get("asked") or 0), len(recheck867.SET_ROWS)
+    lines = []
+    if failed:
+        first = {}
+        for f in run.get("fails") or []:
+            first.setdefault(f.get("check"), f.get("why") or "")
+        lines.append("Fails: " + "; ".join(f"{c} ({recheck867.LABELS[c]}): {first.get(c, '')}" for c in failed) + ".")
+    if run.get("unmeasured"):
+        lines.append(f"{run['unmeasured']} answer{'s' if run['unmeasured'] != 1 else ''} not measured (the call did not complete); re-run to measure.")
+    if asked < total:
+        lines.append(f"{asked} of the set's {total} questions asked in this run.")
+    lines.append(owner)
+    status = "short" if failed else "partial" if (asked < total or run.get("unmeasured")) else "met"
+    return row("recheck", status, f"{met} of {n} checks pass (run {run.get('id')}, {asked} questions)", lines, run.get("day"), src,
+               {"run": run.get("id"), "asked": asked, "checks": n, "passed": met, "failed": failed, "unmeasured": int(run.get("unmeasured") or 0)})
+
+
+async def _recheck_run(conn: Any) -> Optional[Dict[str, Any]]:
+    from . import recheck867
+    r = await conn.fetchrow("SELECT id, finished_at FROM ask_check_runs WHERE qset = 'recheck' AND status IN ('done', 'stopped') AND done > 0 "
+                            "ORDER BY id DESC LIMIT 1")
+    if not r:
+        return None
+    answers = []
+    for a in await conn.fetch("SELECT qid, question, checks FROM ask_check_answers WHERE run_id = $1 ORDER BY at", r["id"]):
+        c = a["checks"]
+        answers.append({"qid": a["qid"], "question": a["question"], "checks": json.loads(c) if isinstance(c, str) else (c or {})})
+    out = recheck867.breakdown(answers)
+    out.update(id=r["id"], day=r["finished_at"].date().isoformat() if r["finished_at"] else None)
+    return out
+
+
 async def _action_outcomes(conn: Any, days: int = WINDOW_DAYS) -> Dict[str, Dict[str, int]]:
     out: Dict[str, Dict[str, int]] = {}
     for r in await conn.fetch("SELECT kind, status, count(*) AS n FROM ask_actions WHERE created_at >= now() - make_interval(days => $1) "
@@ -810,9 +857,13 @@ async def build(app) -> Dict[str, Any]:
         async with store.pool.acquire() as conn:
             return actions_row(served, served_days, await _action_outcomes(conn))
 
+    async def m_recheck() -> Dict[str, Any]:
+        async with store.pool.acquire() as conn:
+            return recheck_row(await _recheck_run(conn))
+
     for key, make in (("untraced", m_untraced), ("correct", m_correct), ("pagehit", m_pagehit), ("h2h", m_h2h), ("fresh", m_fresh),
                       ("coverage", m_coverage), ("cost", m_cost), ("speed", m_speed), ("feed", m_feed), ("unanswered", m_unanswered), ("families", m_families),
-                      ("actions", m_actions)):
+                      ("actions", m_actions), ("recheck", m_recheck)):
         await safe(key, make)
     counts = {s: sum(1 for r in rows if r["status"] == s) for s in STATUS}
     return {"rows": rows, "counts": counts, "today": today.isoformat(), "windowDays": WINDOW_DAYS, "freshDays": FRESH_DAYS,
