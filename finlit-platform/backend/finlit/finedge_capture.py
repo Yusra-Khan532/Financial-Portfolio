@@ -36,6 +36,7 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 from urllib.parse import quote as urlquote
 from zoneinfo import ZoneInfo
 
+from . import finedge_end
 from .finedge import FinEdgeError, STATEMENT_KEYS, _has_rows   # noqa: F401  (STATEMENT_KEYS: the same basis-dependent set the site uses)
 
 log = logging.getLogger("finlit.finedge_capture")
@@ -58,7 +59,7 @@ LIMIT_DAY_RE = re.compile(r"\b(daily|per[\s-]day|today|for\s+the\s+day|24[\s-]?h
 LIMIT_WORD_RE = re.compile(r"\b(limit|quota|exhausted|exceeded|reached|used\s+up)\b", re.I)
 LIMIT_STATUSES = (402, 403, 429)
 KEY_QUIET = timedelta(hours=6)
-# Task #899: FinEdge's plan ends on 26 Dec 2026 at 23:59 IST (the owner, 21 Dec 2026; first thought to be 20 Dec, corrected by task #923). From then on a run that meets the plan-ended refusal (dataplatform.PLAN_ENDED:
+# Task #899: FinEdge's plan ends on 22 Jan 2027 at 23:59 IST (the owner, 23 Dec 2026, provisional; the date lives in finedge_end.py). A run that meets the plan-ended refusal (dataplatform.PLAN_ENDED:
 # 401, 402, 403 or 410 on the market-wide company list, or 401/403 on a request) ends at once and is recorded as a completed run with this note:
 # nothing is captured, nothing is marked failed, and finedge_raw is left as it is. It does not read the whole store for the report (about 1 GB),
 # so the run takes seconds. Retiring the job is the owner's decision (in writing); until then it asks once after each KEY_QUIET and says so.
@@ -91,6 +92,7 @@ _FROM_DEFAULT: Dict[str, int] = {"daily-quotes": 2013, "daily-price-ratios": DAI
 CLAMPED_FROM = 2018
 META_GAP = "finedge-capture:from-gap"
 FROM_YEAR_TEXT = "invalid from year"
+REFUSED_AGAIN = "FinEdge refused this year again when asked a second time, although it holds an earlier year of the series"
 _FROM_FLOOR: Dict[str, int] = {}           # endpoint -> the earliest from year FinEdge accepts, as learned from its answers (this run)
 REPLAN_BATCH = 2000                         # rows closed per statement (each well inside the job's 120 s command timeout)
 BEYOND_HISTORY = "beyond FinEdge's history: FinEdge serves this series from {floor} only (it refuses an older from year with 'invalid from year')"
@@ -114,24 +116,32 @@ from .jobs.resources import DISK_STOP_WRITES_PCT as DISK_STOP_PCT   # the disk l
 RECHECK_EVERY = timedelta(days=7)
 RECHECK_SHARE = 0.01
 PLAN_EVERY = timedelta(days=7)              # new listings join the plan once a week
-# 13 Dec 2026: FinEdge was then expected to stop on 20 Dec 2026 23:59 IST (since 21 Dec: 26 Dec, jobs/registry.py FINEDGE_ENDS). From 18 Dec 00:00 IST a tier still being captured (tier 5, the daily series) is exported as
-# it is, marked partial, so the FinLit Data platform can load what is held; the full export follows when the tier is finished.
-PARTIAL_FROM = datetime(2026, 12, 18, 0, 0, tzinfo=IST)
+# The dates below follow FinEdge's end (finedge_end.py; moved from Dec 2026 on 23 Dec 2026 for #899, when the owner renewed FinEdge for a month).
+# PARTIAL_FROM: from then on a tier in PARTIAL_TIERS still being captured (the daily series) is exported by itself as it is, marked partial, so what
+# is held is on disk before the end; the full export follows when the tier is finished.
+PARTIAL_FROM = datetime(2027, 1, 20, 0, 0, tzinfo=IST)
 PARTIAL_TIERS = (5,)
-# 13 Dec 2026, the final pass: every held answer that can still change (the weekly re-check found 156 of 2,024 changed, 7.7%: new quarters,
-# results, prices) is fetched once more before FinEdge stops, so the copy is current at the cut-off. It starts when nothing else is left to
-# capture, and at the latest on FINAL_LATEST; FINAL_EARLIEST keeps it close to the cut-off. A pass row is a re-check (recheck = true): it never
-# makes a finished tier unfinished, and its answer is stored as a new version only when it changed. Same pace, throttle and daily-limit rules.
-FINAL_EARLIEST = datetime(2026, 12, 15, 0, 0, tzinfo=IST)
-FINAL_LATEST = datetime(2026, 12, 17, 0, 0, tzinfo=IST)
-FINEDGE_ENDS = datetime(2026, 12, 20, 23, 59, tzinfo=IST)
+# The final pass: held answers that can still change (new quarters, results, prices) are fetched once more before FinEdge stops, so the copy is
+# current at the cut-off. It starts at FINAL_EARLIEST once nothing else is left to capture, and at FINAL_LATEST in any case. A pass row is a re-check
+# (recheck = true): it never makes a finished tier unfinished, and its answer is stored as a new version only when it changed. Same pace, throttle
+# and daily-limit rules. Measured on 23 Dec 2026: the pass of 15 Dec put 237,203 answers back and 146,119 were still waiting eight days later, at about
+# 355 calls an hour. So a second whole pass cannot finish, and rows left waiting would block the final export: the pass now takes only what fits in
+# the days left at the measured pace (final_pass_room), the prices first. From FINAL_EARLIEST the weekly refresh and the weekly re-check stop
+# adding rows; the pass takes their place.
+FINAL_EARLIEST = datetime(2027, 1, 17, 0, 0, tzinfo=IST)
+FINAL_LATEST = datetime(2027, 1, 19, 20, 0, tzinfo=IST)
+FINAL_ROOM = 0.8                             # the share of the calls expected until the end that the final pass may fill
+FINEDGE_ENDS = finedge_end.ENDS_AT
+CAPTURE_STOPS_AT = finedge_end.CAPTURE_STOPS_AT   # no capture request goes out from here on (the owner, 23 Dec 2026: 22 Jan 2027 23:30 IST at the latest)
+STOP_MARGIN_S = 90.0                         # the last request starts this long before it, so its answer (60 s at most) is in by then
+CAPTURE_OVER = f"the capture ended at 23:30 IST on {finedge_end.LAST_DAY_TEXT}, before FinEdge's access does: no request is sent any more; the stored copy is unchanged"
 META_FINAL = "finedge-capture:final-pass"
-# 17 Dec 2026: the final pass picked 237,203 answers on 15 Dec, but the capture makes about 7,000 to 27,000 calls a day (prism and the site come
-# first), so it cannot finish by FINEDGE_ENDS, and its order (lowest tier first) would leave the daily prices for last, never refreshed. The prices
-# are what still changes: from FINAL_PRICES_FROM (Friday 18 Dec, after the market's last close before the cut-off; 19 and 20 Dec are a weekend) the
-# final re-checks of FINAL_PRICES go first (lane -1), about 23,000 calls, so FinLit's copy ends with the last trading day.
-FINAL_PRICES_FROM = datetime(2026, 12, 18, 20, 0, tzinfo=IST)
+# Its order (lowest tier first) would leave the daily prices for last. The prices are what still changes, so from FINAL_PRICES_FROM (the evening of
+# Tuesday 19 Jan 2027, three evenings before the end) the final re-checks of FINAL_PRICES go first (lane -1), about 23,000 calls.
+FINAL_PRICES_FROM = datetime(2027, 1, 19, 20, 0, tzinfo=IST)
 FINAL_PRICES = ("daily-quotes", "daily-price-ratios", "quote")
+# Requests the operator asked for again (finedge_ask_again.py, 23 Dec 2026 for #899): meta `reask` while waiting, asked before everything else
+REASK_LANE = -2
 META_CLASSIFY = "finedge-capture:classifications"   # when the stock-search classification requests were last planned from the held profiles
 EXPORT_DIR = os.getenv("FINEDGE_CAPTURE_EXPORT_DIR", "/data/exports/finedge_capture")
 DUTY_DAY, DUTY_NIGHT = 25 / 30, 50 / 55   # minutes working of every run plus its 5-minute gap
@@ -515,7 +525,7 @@ async def build_plan(store, client, today: Optional[date] = None) -> Dict[str, A
     payload = json.loads(body)
     symbols = payload if isinstance(payload, list) else (payload or {}).get("data") or []
     async with store.pool.acquire() as conn:
-        refreshed = await refresh_volatile(conn) if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan)") else 0
+        refreshed = await refresh_volatile(conn) if datetime.now(IST) < FINAL_EARLIEST and await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan)") else 0
         ranks = await _ranks(conn)
         big = len(ranks) + 1
         market = market_rows(today)
@@ -780,23 +790,24 @@ VERIFY_BANK_INDEX = "NIFTYBANK"
 async def mark_verification(conn, now: Optional[datetime] = None) -> Dict[str, int]:
     """Owner, 3 Dec 2026: the platform's NIFTY 500 verification set is captured first: VERIFY_ENDPOINTS of every NIFTY 500 company (both bases)
     and the statements (financials:*) of its banks and lenders (FinLit's own isBank, or NIFTY Bank). They get lane 0. 22 Dec 2026 (for #899, the
-    coordinator: whatever is not captured by 26 Dec 23:59 IST must be the least valuable): every other request of a NIFTY 500 company or of a
+    coordinator: whatever is not captured by FinEdge's end must be the least valuable): every other request of a NIFTY 500 company or of a
     company a member follows or has opened (user_companies) lane 1; the rest lane 2.
     Nothing is skipped or removed and the tiers stay as they are: only the order in which pending requests are asked changes (lane, then tier,
     then rank). Without the index list (NSE's file not loaded) nothing is marked and the order is the tiers' own. Returns the set's counts.
-    From FINAL_PRICES_FROM the final pass's re-checks of FINAL_PRICES get lane -1, ahead of everything (17 Dec 2026)."""
+    From FINAL_PRICES_FROM the final pass's re-checks of FINAL_PRICES get lane -1, ahead of everything (17 Dec 2026)
+    except the requests the operator asked for again (meta `reask`), which keep REASK_LANE until they are answered (23 Dec 2026)."""
     prices = (now or datetime.now(IST)) >= FINAL_PRICES_FROM
     banks = await conn.fetch(
         "SELECT DISTINCT upper(symbol) AS s FROM snapshots WHERE section = 'summary' AND (body::jsonb #>> '{dataQuality,isBank}') = 'true' "
         "UNION SELECT upper(symbol) FROM index_members WHERE index_code = $1", VERIFY_BANK_INDEX)
     await conn.execute(
         "WITH n AS (SELECT upper(symbol) AS s FROM index_members WHERE index_code = $1), "
-        "want AS (SELECT p.req_key, CASE WHEN $4 AND p.state = 'pending' AND p.recheck AND p.meta ? 'final' AND p.endpoint = ANY($5::text[]) THEN -1 "
+        "want AS (SELECT p.req_key, CASE WHEN p.state = 'pending' AND p.meta ? 'reask' THEN $6::int WHEN $4 AND p.state = 'pending' AND p.recheck AND p.meta ? 'final' AND p.endpoint = ANY($5::text[]) THEN -1 "
         "WHEN p.symbol IN (SELECT s FROM n) AND (p.endpoint = ANY($2::text[]) OR "
         "(p.endpoint LIKE 'financials:%' AND p.symbol = ANY($3::text[]))) THEN 0 "
         "WHEN p.symbol IN (SELECT s FROM n) OR p.symbol IN (SELECT upper(symbol) FROM user_companies) THEN 1 ELSE 2 END AS lane FROM finedge_plan p) "
         "UPDATE finedge_plan p SET lane = w.lane FROM want w WHERE w.req_key = p.req_key AND p.lane IS DISTINCT FROM w.lane",
-        VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks], prices, list(FINAL_PRICES))
+        VERIFY_INDEX, list(VERIFY_ENDPOINTS), [r["s"] for r in banks], prices, list(FINAL_PRICES), REASK_LANE)
     r = await conn.fetchrow("SELECT count(*) AS planned, count(*) FILTER (WHERE state = 'pending') AS pending, "
                             "count(*) FILTER (WHERE state IN ('ok', 'empty')) AS done FROM finedge_plan WHERE lane = 0")
     return {"planned": int(r["planned"]), "pending": int(r["pending"]), "done": int(r["done"])}
@@ -820,7 +831,7 @@ async def _claim(conn, skip: Optional[List[str]] = None) -> Optional[Dict[str, A
 
 
 async def _finish(conn, row: Dict[str, Any], state: str, status: Optional[int], reason: Optional[str]) -> None:
-    await conn.execute("UPDATE finedge_plan SET state = $2, last_status = $3, reason = $4, done_at = now(), recheck = false WHERE req_key = $1",
+    await conn.execute("UPDATE finedge_plan SET state = $2, last_status = $3, reason = $4, done_at = now(), recheck = false, meta = meta - 'reask' WHERE req_key = $1",
                        row["req_key"], state, status, (redact(reason)[:300] if reason else None))
 
 
@@ -837,7 +848,7 @@ async def recheck_answer(conn, row: Dict[str, Any], status: Optional[int], body:
         stats["final_" + result.replace("recheck_", "")] = stats.get("final_" + result.replace("recheck_", ""), 0) + 1
     else:
         stats[result] += 1
-    await conn.execute("UPDATE finedge_plan SET state = 'ok', recheck = false, attempts = 0, done_at = CASE WHEN $2 THEN now() ELSE done_at END "
+    await conn.execute("UPDATE finedge_plan SET state = 'ok', recheck = false, attempts = 0, meta = meta - 'reask', done_at = CASE WHEN $2 THEN now() ELSE done_at END "
                        "WHERE req_key = $1", row["req_key"], final and status == 200)
     return result
 
@@ -951,6 +962,10 @@ async def _from_year(conn, row: Dict[str, Any], status: int, body: bytes, err: O
     floor = max(a + 1, from_floor(row["endpoint"]) or a + 1)
     if status != 200 or body:
         await store_answer(conn, row, status, body, "capture")
+    if m.get("pricegap") and a == b:           # asked again because FinEdge holds an earlier year (finedge_ask_again.py): not "beyond its history"
+        await _finish(conn, row, "empty", status, f"HTTP {status}: {_said(err, body, 80)}; {REFUSED_AGAIN}")
+        stats["empty"] += 1
+        return "empty"
     if floor > b:
         await _finish(conn, row, "empty", status, BEYOND_HISTORY.format(floor=floor))
         stats["empty"] += 1
@@ -1026,7 +1041,7 @@ async def replan_from_year(conn, budget_s: float = REPLAN_BUDGET_S, clock=time.m
                 else:
                     rows = await conn.fetch(
                         "SELECT req_key, tier, rank, endpoint, path, params, symbol, basis, volatile, meta FROM finedge_plan "
-                        "WHERE tier = ANY($1::int[]) AND endpoint = $2 AND state = 'pending' AND NOT recheck AND meta ->> 'fmt' = 'year' "
+                        "WHERE tier = ANY($1::int[]) AND endpoint = $2 AND state = 'pending' AND NOT recheck AND meta ->> 'fmt' = 'year'AND NOT (meta ? 'reask') "
                         "AND (params ->> (meta ->> 'from_key')) ~ '^[0-9]{4}$' AND (params ->> (meta ->> 'from_key')) < $3 "
                         "AND NOT (req_key = ANY($4::text[])) LIMIT $5", PLAN_TIERS, ep, str(floor), skip, REPLAN_BATCH)
                 if not rows:
@@ -1144,6 +1159,8 @@ async def start_recheck(conn, now: datetime) -> Optional[int]:
     from .flows import get_meta, set_meta
     last = await get_meta(conn, META_RECHECK)
     at = datetime.fromisoformat(last["at"]) if last and last.get("at") else None
+    if now >= FINAL_EARLIEST:                         # the final pass takes its place: nothing is added that the days left cannot hold
+        return None
     if at and now - at < RECHECK_EVERY:
         return None
     ok = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'ok' AND NOT volatile")
@@ -1167,28 +1184,48 @@ async def _add_final_counts(conn, what: str) -> None:
     await set_meta(conn, META_FINAL, m)
 
 
+async def final_pass_room(conn, now: datetime) -> int:
+    """How many more requests fit before CAPTURE_STOPS_AT: the calls of an average day (the last 7 finished IST days in META_DAILY, a day without a
+    run counting as 0; the planned pace when nothing was measured) times the days left, FINAL_ROOM of it, less what is already waiting."""
+    from .flows import get_meta
+    m, today = await get_meta(conn, META_DAILY) or {}, now.astimezone(IST).date()
+    days = [(today - timedelta(days=i)).isoformat() for i in range(1, 8)]
+    a_day = sum(int((m.get(d) or {}).get("calls") or 0) for d in days) / 7 if any(d in m for d in days) else calls_per_hour() * 24
+    left = max(0.0, (CAPTURE_STOPS_AT - now).total_seconds() / 86400)
+    return int(a_day * left * FINAL_ROOM) - int(await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'pending'") or 0)
+
+
 async def start_final_pass(conn, now: datetime, skip: Optional[List[str]] = None) -> Optional[int]:
-    """Once (13 Dec 2026): from FINAL_EARLIEST, as soon as no request is left to capture (or at FINAL_LATEST in any case), every ok answer that
-    can still change is put back in the queue as a re-check: everything except a window that ended before this year (an old window does not
-    change). Lowest tier first, so the daily series (tier 5) come last, nearest the cut-off. Returns how many, or None when not due."""
+    """Once before FinEdge's end: from FINAL_EARLIEST, as soon as no request is left to capture (or at FINAL_LATEST in any case), the ok answers that
+    can still change are put back in the queue as re-checks: everything except a window that ended before this year (an old window does not
+    change), but only as many as fit before the end (final_pass_room), the prices first, then the order of the queue. With no room it is not
+    recorded, and the next run looks again. A pass of an earlier end date (15 Dec 2026) does not count as this one; its counts are kept under
+    `previous`. Returns how many, or None when not due."""
     from .flows import get_meta, set_meta
-    if now < FINAL_EARLIEST or await get_meta(conn, META_FINAL):
+    last = await get_meta(conn, META_FINAL)
+    if now < FINAL_EARLIEST or (last and datetime.fromisoformat(last["at"]) >= FINAL_EARLIEST):
         return None
     waiting = await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_plan WHERE state = 'pending' AND NOT recheck AND NOT (path LIKE ANY($1::text[])))",
                                   list(skip or []))
     if waiting and now < FINAL_LATEST:
         return None
+    room = await final_pass_room(conn, now)
+    if room <= 0:
+        return None
     year = str(now.astimezone(IST).year)
     keys = [r["req_key"] for r in await conn.fetch(
         "SELECT req_key FROM finedge_plan WHERE state = 'ok' AND NOT recheck AND NOT (path LIKE ANY($1::text[])) "
-        "AND (NOT (meta ? 'to_key') OR NOT (params ? (meta ->> 'to_key')) OR left(params ->> (meta ->> 'to_key'), 4) >= $2)", list(skip or []), year)]
+        "AND (NOT (meta ? 'to_key') OR NOT (params ? (meta ->> 'to_key')) OR left(params ->> (meta ->> 'to_key'), 4) >= $2) "
+        "ORDER BY (endpoint = ANY($3::text[])) DESC, lane, tier, rank, req_key", list(skip or []), year, list(FINAL_PRICES))]
+    wanted, keys = len(keys), keys[:room]
     n = 0
     for i in range(0, len(keys), REPLAN_BATCH):          # in batches: each statement short (the job's 120 s command timeout)
         n += int(await conn.fetchval(
             "WITH u AS (UPDATE finedge_plan SET state = 'pending', recheck = true, attempts = 0, next_try_at = now(), meta = meta || '{\"final\": 1}'::jsonb "
             "WHERE req_key = ANY($1::text[]) AND state = 'ok' AND NOT recheck RETURNING 1) SELECT count(*) FROM u", keys[i:i + REPLAN_BATCH]) or 0)
     await set_meta(conn, META_FINAL, {"at": now.isoformat(timespec="seconds"), "picked": n, "same": 0, "changed": 0, "unanswered": 0,
-                                      "startedWithCaptureLeft": bool(waiting)})
+                                      "leftOut": wanted - len(keys), "startedWithCaptureLeft": bool(waiting),
+                                      "previous": {k: last.get(k) for k in ("at", "picked", "same", "changed", "unanswered")} if last else None})
     return n
 
 
@@ -1297,7 +1334,7 @@ async def report(conn) -> Dict[str, Any]:
 
 async def progress_line(conn, pending: int, now: Optional[datetime] = None) -> Dict[str, Any]:
     """22 Dec 2026 (for #899, the coordinator): the requests pending, the requests finished in the last hour, and the finish projected at that rate,
-    against the end of FinEdge's access (jobs.registry.FINEDGE_ENDS, 26 Dec 23:59 IST). No request finished in the last hour: no projection."""
+    against the end of FinEdge's access (jobs.registry.FINEDGE_ENDS). No request finished in the last hour: no projection."""
     from .jobs.registry import FINEDGE_ENDS as ENDS
     now = now or datetime.now(timezone.utc)
     done = int(await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE done_at > $1 AND state <> 'pending'", now - timedelta(hours=1)) or 0)
@@ -1314,6 +1351,8 @@ def _reason_kind(state: str, reason: Optional[str]) -> str:
     if state == "empty":
         if "beyond finedge's history" in r or "older than finedge keeps" in r:
             return "out of range (FinEdge's history does not go back that far)"
+        if REFUSED_AGAIN.lower() in r:
+            return "refused twice, although an earlier year is held"
         if r.startswith("covered by") or "copied market-wide" in r:
             return "covered by another request"
         if "404" in r:
@@ -1631,12 +1670,18 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     client.routed = False                       # Part 13: FinEdge itself, never the data source modes
     host = finedge_host(client)
     now_ist = now_ist or (lambda: datetime.now(IST))
-    started, deadline = clock(), clock() + max_minutes * 60
     started_ist = now_ist()
+    to_stop = (CAPTURE_STOPS_AT - started_ist).total_seconds() - STOP_MARGIN_S
+    started, deadline = clock(), clock() + min(max_minutes * 60, to_stop)   # no request starts after the capture's own end, whatever the time box
     today = today or datetime.now(IST).date()
     stats = {"calls": 0, "ok": 0, "empty": 0, "failed": 0, "split": 0, "derived": 0, "throttled": 0, "retry_later": 0, "recheck_same": 0,
              "recheck_changed": 0, "recheck_unanswered": 0, "pauses": 0}
     stop, plan_info, recheck = "queue empty", None, None
+    if to_stop <= 0:                            # over: no request at all, not even the check of a refused key
+        async with store.pool.acquire() as conn:
+            prev = await get_meta(conn, META_LAST) or {}
+            await set_meta(conn, META_LAST, {**prev, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "stop": CAPTURE_OVER, "seconds": 0, "run": stats})
+        return {"status": "capture-over", "stop": CAPTURE_OVER, "run": stats}
     if host not in FINEDGE_HOSTS and getattr(client.settings, "finedge_mode", "live") != "fixtures":
         # Part 13 safety rule: FINEDGE_BASE_URL points somewhere else (the platform, a proxy): nothing is captured, and the reason is recorded
         stats["skippedHost"] = host or "none"
@@ -1652,7 +1697,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
     async with store.pool.acquire() as conn:
         before = await get_meta(conn, META_KEY)
     if before:
-        # FinEdge refused before (its plan ends on 26 Dec 2026): one request for the market-wide list first, before any planning or the report
+        # FinEdge refused before (its plan has ended): one request for the market-wide list first, before any planning or the report
         from .dataplatform import PLAN_ENDED
         stats["calls"] += 1
         try:
@@ -1778,7 +1823,7 @@ async def run(store, client, max_minutes: float = 25.0, today: Optional[date] = 
 
 
 def plan_ended(summary: Dict[str, Any]) -> Optional[str]:
-    """The run's note when FinEdge refused it (its plan ends on 26 Dec 2026): the job records a completed run with it, else None. Pure: tested."""
+    """The run's note when FinEdge refused it (its plan has ended; no date is involved): the job records a completed run with it, else None. Pure: tested."""
     if summary.get("status") == "plan-ended" or (summary.get("run") or {}).get("key_refused"):
         return f"finedge capture: {summary.get('stop') or PLAN_ENDED_NOTE}"
     return None
@@ -1809,17 +1854,36 @@ def _sha_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _is_interim(manifest: Path) -> bool:
+    """A tier manifest written while requests were still left to capture (partial: true, finished: false). An unreadable one counts as interim,
+    so it never makes a complete export look superseded."""
+    try:
+        return json.loads(manifest.read_text()).get("partial") is True
+    except (OSError, ValueError, AttributeError):
+        return True
+
+
+def _tier_files(out: Path, tier: Any, stamp: str) -> List[Path]:
+    """One tier export's parts and plan file."""
+    return [*out.glob(f"finedge_tier{tier}_p*_{stamp}.ndjson.gz"), out / f"finedge_plan_tier{tier}_{stamp}.ndjson.gz"]
+
+
 def _prune_exports(out: Path, keep: int = EXPORTS_KEPT) -> None:
-    """Per tier, keep the newest `keep` complete exports (a tier manifest and its files); remove older ones and any half-written file."""
+    """Per tier, keep the newest `keep` complete exports (a tier manifest, its answer files and its plan file); remove older ones and any
+    half-written file. An interim export (23 Dec 2026) never counts as a complete one: it is kept only while it is the newest interim export and newer
+    than the newest complete one, and it never removes a complete export."""
     for part in out.glob("*.part"):
         part.unlink(missing_ok=True)
-    by_tier: Dict[str, List[str]] = {}
+    by_tier: Dict[str, List[Tuple[str, bool]]] = {}
     for m in out.glob("manifest_tier*_*.json"):
         tier, _, stamp = m.name[len("manifest_tier"):-len(".json")].partition("_")
-        by_tier.setdefault(tier, []).append(stamp)
-    for tier, stamps in by_tier.items():
-        for old in sorted(stamps, reverse=True)[keep:]:
-            for f in list(out.glob(f"finedge_tier{tier}_p*_{old}.ndjson.gz")) + [out / f"manifest_tier{tier}_{old}.json"]:
+        by_tier.setdefault(tier, []).append((stamp, _is_interim(m)))
+    for tier, found in by_tier.items():
+        full = sorted((x for x, interim in found if not interim), reverse=True)
+        interim = sorted((x for x, i in found if i), reverse=True)
+        kept = set(full[:keep]) | {x for x in interim[:1] if not full or x > full[0]}
+        for old in [x for x, _ in found if x not in kept]:
+            for f in _tier_files(out, tier, old) + [out / f"manifest_tier{tier}_{old}.json"]:
                 f.unlink(missing_ok=True)
 
 
@@ -1900,27 +1964,76 @@ async def _tier_manifest(conn, tier: int, t: Dict[str, Any], stamp: str) -> Dict
     hosts = {r["h"] or "unknown": int(r["n"]) for r in await conn.fetch(
         "SELECT r.source_host AS h, count(*) AS n FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id <= $2 GROUP BY 1",
         tier, t["max_id"])}
-    plan = {r["state"]: int(r["n"]) for r in await conn.fetch("SELECT state, count(*) AS n FROM finedge_plan WHERE tier = $1 GROUP BY state", tier)}
+    plan = dict(t["states"])                  # counted with the plan file, so the two always agree
     skip = await _skipped_prefixes(conn)
     not_captured = int(await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE tier = $1 AND state = 'pending' AND path LIKE ANY($2::text[])", tier, skip) or 0)
     return {"source": "FinEdge (finedgeapi.com), raw answers as received; for FinLit's own use only, not for resale",
             "format": "gzipped NDJSON, one answer a line; each line has source_host and fetched_at; sha256 is of body_text encoded as UTF-8 (or of the bytes in body_b64)",
             "tier": tier, "what": TIER_NAMES.get(tier), "stamp": stamp, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "files": [{"file": x["file"], "lines": x["lines"], "sha256": x["sha256"], "bytes": x["bytes"]} for x in t["parts"]],
+            "planFiles": [dict(t["plan"])],
             "lines": t["lines"], "expected": t["expected"], "finished": t["finished"], "countsMatch": t["finished"] and t["lines"] == t["expected"],
             "sourceHosts": hosts, "fetchedFrom": stats["first"].isoformat() if stats["first"] else None,
             "fetchedTo": stats["last"].isoformat() if stats["last"] else None, "plan": plan,
             "notCapturedPlatformMode": not_captured, **await mode_left_at(conn)}
 
 
+class NotFinal(Exception):
+    """A final export was asked of a tier that still has pending requests (`counts`)."""
+
+    def __init__(self, tier: int, counts: Dict[str, int]):
+        super().__init__(f"tier {tier} still has {counts['pending']} pending requests ({counts['toCapture']} left to capture, {counts['refreshing']} "
+                         f"refreshes of answers already held, {counts['platform']} in platform mode, which the capture does not ask)")
+        self.tier, self.counts = tier, counts
+
+
+async def tier_counts(conn, tier: int, skip: List[str]) -> Dict[str, int]:
+    """A tier's pending requests: all of them, those left to capture (what tiers_ready counts), refreshes of answers already held, platform mode."""
+    r = await conn.fetchrow(
+        "SELECT count(*) AS pending, count(*) FILTER (WHERE path LIKE ANY($2::text[])) AS platform, "
+        "count(*) FILTER (WHERE recheck AND NOT (path LIKE ANY($2::text[]))) AS refreshing, "
+        "count(*) FILTER (WHERE NOT recheck AND NOT (path LIKE ANY($2::text[]))) AS capture FROM finedge_plan WHERE tier = $1 AND state = 'pending'", tier, skip)
+    return {"pending": int(r["pending"]), "toCapture": int(r["capture"]), "refreshing": int(r["refreshing"]), "platform": int(r["platform"])}
+
+
+async def _snapshot(conn, out: Path, tier: int, t: Dict[str, Any], prefix: str) -> None:
+    """The moment a tier export describes, read in one database snapshot (23 Dec 2026, for #899): the newest answer (max_id), how many answers there are
+    (expected), what is still pending, and the plan file: every finedge_plan row of the tier, whatever its state, one JSON line each
+    {req_key, endpoint, basis, state, reason}, with the plan's own state and reason unchanged. The answers' parts follow from max_id, so the plan and
+    the answers are of the same moment. Raises NotFinal for a final export of a tier with anything pending."""
+    name = f"{prefix.replace('tier', 'plan_tier')}{tier}_{t['stamp']}.ndjson.gz"
+    tmp, lines, states = out / (name + ".part"), 0, {}
+    skip = await _skipped_prefixes(conn)
+    async with conn.transaction(isolation="repeatable_read", readonly=True):
+        counts = await tier_counts(conn, tier, skip)
+        if t.get("kind") == "final" and counts["pending"]:
+            raise NotFinal(tier, counts)
+        max_id = int(await conn.fetchval("SELECT coalesce(max(r.id), 0) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1", tier))
+        expected = int(await conn.fetchval("SELECT count(*) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id <= $2",
+                                           tier, max_id))
+        with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=6) as fh:
+            async for r in conn.cursor("SELECT req_key, endpoint, basis, state, reason FROM finedge_plan WHERE tier = $1 ORDER BY req_key", tier, prefetch=2000):
+                fh.write(json.dumps({"req_key": r["req_key"], "endpoint": r["endpoint"], "basis": r["basis"], "state": r["state"], "reason": r["reason"] or ""},
+                                    ensure_ascii=False) + "\n")
+                lines += 1
+                states[r["state"]] = states.get(r["state"], 0) + 1
+    os.replace(tmp, out / name)
+    t.update(max_id=max_id, expected=expected, counts=counts, states=states,
+             plan={"file": name, "lines": lines, "sha256": _sha_file(out / name), "bytes": (out / name).stat().st_size})
+
+
 async def _write_tier(conn, out: Path, tier: int, t: Dict[str, Any], save, deadline: Optional[float], clock, disk_bytes, prefix: str) -> Optional[Dict[str, Any]]:
-    """Writes the parts of one tier export (`t`, resumable) until it is finished. None when finished, else the stop ({"status": "continues" | "disk"})."""
-    if t.get("max_id") is None:
-        t["max_id"] = int(await conn.fetchval("SELECT coalesce(max(r.id), 0) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1", tier))
-        t["expected"] = int(await conn.fetchval("SELECT count(*) FROM finedge_raw r JOIN finedge_plan p ON p.req_key = r.req_key WHERE p.tier = $1 AND r.id <= $2",
-                                                tier, t["max_id"]))
-    if t["parts"] and not all((out / x["file"]).is_file() for x in t["parts"]):     # the folder was wiped: write the tier again
+    """Writes the plan file and the parts of one tier export (`t`, resumable) until it is finished. None when finished, else the stop
+    ({"status": "continues" | "disk"}). A run without its plan file (begun before 23 Dec 2026), or whose files are gone, starts from a new snapshot."""
+    if not t.get("plan") or not all((out / x["file"]).is_file() for x in [t["plan"], *t["parts"]]):
+        for x in t["parts"]:                                  # an unfinished export's own parts (no manifest names them)
+            (out / x["file"]).unlink(missing_ok=True)
         t.update({"parts": [], "lines": 0, "last_id": 0, "finished": False})
+        d = disk_bytes()
+        if d and d["used"] / d["total"] * 100 >= DISK_STOP_PCT:
+            return {"status": "disk", "tier": tier, "reason": f"the disk is at {DISK_STOP_PCT:.0f}% or more, so tier {tier} was not started"}
+        await _snapshot(conn, out, tier, t, prefix)
+        await save()
     while not t["finished"]:
         if deadline and clock() >= deadline:
             await save()
@@ -1944,23 +2057,42 @@ async def _write_tier(conn, out: Path, tier: int, t: Dict[str, Any], save, deadl
     return None
 
 
-def _new_tier_run(tier: int) -> Dict[str, Any]:
-    return {"what": TIER_NAMES.get(tier), "stamp": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"), "parts": [], "lines": 0, "last_id": 0, "finished": False}
+def _new_tier_run(tier: int, kind: str = "full") -> Dict[str, Any]:
+    return {"kind": kind, "what": TIER_NAMES.get(tier), "stamp": datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"), "parts": [], "lines": 0, "last_id": 0, "finished": False}
+
+
+EXPORT_LOCK = "finedge-export"
 
 
 async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock=time.monotonic, disk_bytes=_disk_bytes,
-                 partial: Optional[Iterable[int]] = None) -> Dict[str, Any]:
-    """Each tier as soon as it has nothing left to capture (tiers_ready), on its own: its gzipped NDJSON parts (at most PART_LINES answers each)
-    and manifest_tier<t>_<stamp>.json (files with lines and sha256, lines, expected, finished, countsMatch, source hosts, fetched times,
-    finedge_mode_left_at). Lowest tier first. A tier is exported again when it holds answers newer than its last export (at most daily).
-    Resumable mid-tier (META_EXPORT_RUN); each tier exports the answers held when it started (its `max_id`), so the counts are exact. Before
-    each part the disk must stay under DISK_STOP_PCT (85%) with it added. Keeps the last EXPORTS_KEPT exports of each tier.
-    Then the partial exports (export_partial) of the tiers in `partial`, or due by PARTIAL_FROM (13 Dec 2026)."""
+                 partial: Optional[Iterable[int]] = None, force: Optional[Iterable[int]] = None, final: bool = False) -> Dict[str, Any]:
+    """Each tier as soon as it has nothing left to capture (tiers_ready), on its own: its gzipped NDJSON parts (at most PART_LINES answers each),
+    its plan file (planFiles: one line for every request of the tier) and manifest_tier<t>_<stamp>.json (files with lines and sha256, lines, expected,
+    finished, countsMatch, source hosts, fetched times, finedge_mode_left_at). Lowest tier first. A tier is exported again when it holds answers
+    newer than its last export (at most daily). Resumable mid-tier (META_EXPORT_RUN); each tier exports the answers held when it started (its
+    `max_id`), so the counts are exact. Before each part the disk must stay under DISK_STOP_PCT (85%) with it added. Keeps the last EXPORTS_KEPT exports of
+    each tier. Then the partial exports (export_partial) of the tiers in `partial`, or due by PARTIAL_FROM (13 Dec 2026).
+
+    `force` (23 Dec 2026, for #899): exactly these tiers, now, due or not. A tier with requests left to capture is written as it is and says so: partial:
+    true, finished: false, pendingAtExport (an interim export: the FinLit Data platform's uploader takes it, expected = the answers held). `final` with
+    `force`: the last export: final: true, refused for a tier with anything pending (the others are still written). One export at a time (EXPORT_LOCK)."""
+    async with store.pool.acquire() as lock_conn:
+        if not await lock_conn.fetchval("SELECT pg_try_advisory_lock(hashtext($1))", EXPORT_LOCK):
+            return {"status": "busy", "reason": "another export is running", "written": []}
+        try:
+            return await _export(store, out_dir, max_minutes, clock, disk_bytes, partial, None if force is None else sorted(set(force)), final)
+        finally:
+            await lock_conn.execute("SELECT pg_advisory_unlock(hashtext($1))", EXPORT_LOCK)
+
+
+async def _export(store, out_dir: str, max_minutes: Optional[float], clock, disk_bytes, partial: Optional[Iterable[int]], force: Optional[List[int]],
+                  final: bool) -> Dict[str, Any]:
     from .flows import get_meta, set_meta
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     deadline = clock() + max_minutes * 60 if max_minutes else None
     written: List[Dict[str, Any]] = []
+    refused: List[Dict[str, Any]] = []
     async with store.pool.acquire() as conn:
         run = await get_meta(conn, META_EXPORT_RUN) or {}
         if "done" in run or "stamp" in run:                   # an unfinished export of the earlier whole-capture format: started again per tier
@@ -1970,37 +2102,70 @@ async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock
             summary = {"tiers": {}}
         for part in out.glob("*.part"):
             part.unlink(missing_ok=True)
-        todo = sorted({int(x) for x in run} | set(await _due_tiers(conn, summary)))   # lowest tier first, a half-way one included
+
+        async def save_run() -> None:
+            if run:
+                await set_meta(conn, META_EXPORT_RUN, run)
+            else:
+                await conn.execute("DELETE FROM flows_meta WHERE key = $1", META_EXPORT_RUN)
+
+        # lowest tier first, a half-way one included
+        todo = force if force is not None else sorted({int(x) for x in run} | set(await _due_tiers(conn, summary)))
         for tier in todo:
             key = str(tier)
-            t = run.get(key) or _new_tier_run(tier)
+            kind = ("final" if final else "forced") if force is not None else None
+            t = run.get(key)
+            if t and kind and t.get("kind", "full") != kind:       # half-way with another kind of export: this one starts afresh, its unnamed files go
+                for f in _tier_files(out, tier, t["stamp"]):
+                    f.unlink(missing_ok=True)
+                t = None
+            t = t or _new_tier_run(tier, kind or "full")
             stamp = t["stamp"]
 
             async def save() -> None:
                 run[key] = t
                 await set_meta(conn, META_EXPORT_RUN, run)
 
-            stopped = await _write_tier(conn, out, tier, t, save, deadline, clock, disk_bytes, "finedge_tier")
+            try:
+                stopped = await _write_tier(conn, out, tier, t, save, deadline, clock, disk_bytes, "finedge_tier")
+            except NotFinal as exc:
+                refused.append({"tier": tier, "why": str(exc), **exc.counts})
+                if run.pop(key, None):
+                    await save_run()
+                continue
             if stopped:
-                return {**stopped, "written": written}
+                return {**stopped, "written": written, **({"refused": refused} if refused else {})}
             manifest = await _tier_manifest(conn, tier, t, stamp)
+            left = t["counts"]
+            interim = left["toCapture"] > 0
+            if interim:
+                manifest.update(finished=False, partial=True, pendingAtExport=left["pending"], leftToCapture=left["toCapture"],
+                                note=(f"INTERIM: {left['toCapture']} requests of tier {tier} were still to be captured when this was written, and {left['refreshing']} "
+                                      "answers already held were waiting to be refreshed. It holds every answer of the tier stored at that moment, with matching "
+                                      "counts; planFiles gives each request's state. A complete export follows once nothing is left to capture."))
+            if t.get("kind") == "final":
+                manifest["final"] = True
             mname = f"manifest_tier{tier}_{stamp}.json"
             (out / (mname + ".part")).write_text(json.dumps(manifest, indent=1))
             os.replace(out / (mname + ".part"), out / mname)
             summary = await get_meta(conn, META_EXPORT) or summary
-            summary.setdefault("tiers", {})[key] = {"manifest": mname, "created_at": manifest["created_at"], "lines": manifest["lines"],
-                                                    "expected": manifest["expected"], "countsMatch": manifest["countsMatch"], "max_id": t["max_id"],
-                                                    "files": [x["file"] for x in manifest["files"]], "finedge_mode_left_at": manifest["finedge_mode_left_at"]}
-            summary.update(created_at=manifest["created_at"], countsMatch=all(v["countsMatch"] for v in summary["tiers"].values()))
+            entry = {"manifest": mname, "created_at": manifest["created_at"], "lines": manifest["lines"], "expected": manifest["expected"],
+                     "countsMatch": manifest["countsMatch"], "max_id": t["max_id"], "files": [x["file"] for x in manifest["files"]],
+                     "planFiles": [x["file"] for x in manifest["planFiles"]], "finedge_mode_left_at": manifest["finedge_mode_left_at"]}
+            if interim:                                       # never counted as the tier's export: that one is still due (_due_tiers reads `tiers`)
+                summary.setdefault("interim", {})[key] = {**entry, "partial": True, "pendingAtExport": left["pending"], "leftToCapture": left["toCapture"]}
+            else:
+                summary.setdefault("tiers", {})[key] = {**entry, **({"final": True} if manifest.get("final") else {})}
+                summary.get("interim", {}).pop(key, None)
+                summary.update(created_at=manifest["created_at"], countsMatch=all(v["countsMatch"] for v in summary["tiers"].values()))
             await set_meta(conn, META_EXPORT, summary)
             run.pop(key, None)
-            if run:
-                await set_meta(conn, META_EXPORT_RUN, run)
-            else:
-                await conn.execute("DELETE FROM flows_meta WHERE key = $1", META_EXPORT_RUN)
-            written.append({"tier": tier, "manifest": mname, **{k: manifest[k] for k in ("lines", "expected", "countsMatch", "finedge_mode_left_at")}})
+            await save_run()
+            written.append({"tier": tier, "manifest": mname, **{k: manifest[k] for k in ("lines", "expected", "countsMatch", "finedge_mode_left_at")},
+                            "planLines": t["plan"]["lines"], "pending": left["pending"], **({"interim": True} if interim else {}),
+                            **({"final": True} if manifest.get("final") else {})})
     _prune_exports(out)
-    want = sorted(set(partial or []) | set(await partial_due(store)))
+    want = sorted(set(partial or []) | (set(await partial_due(store)) if force is None else set()))
     for tier in want:
         left = (deadline - clock()) / 60 if deadline else None
         if left is not None and left <= 0:
@@ -2010,12 +2175,29 @@ async def export(store, out_dir: str, max_minutes: Optional[float] = None, clock
             written.append(res["written"])
         elif res.get("status") in ("continues", "disk"):
             return {**res, "written": written}
+    if refused:
+        return {"status": "refused", "reason": "; ".join(x["why"] for x in refused), "refused": refused, "written": written}
     return {"status": "done" if written else "nothing due", "written": written}
 
 
+async def export_preview(store, tiers: Iterable[int], final: bool = False) -> List[str]:
+    """What a forced export of these tiers would be now, one line a tier: counts only, nothing written (the command's --dry-run)."""
+    out = []
+    async with store.pool.acquire() as conn:
+        skip = await _skipped_prefixes(conn)
+        for tier in sorted(set(tiers)):
+            c = await tier_counts(conn, tier, skip)
+            planned = int(await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE tier = $1", tier) or 0)
+            what = ("REFUSED: requests are pending" if c["pending"] else "final: true") if final else \
+                   ("interim (partial: true, finished: false)" if c["toCapture"] else "complete (finished: true)")
+            out.append(f"tier {tier}: {planned} requests in the plan, {c['pending']} pending ({c['toCapture']} left to capture, {c['refreshing']} refreshes, "
+                       f"{c['platform']} in platform mode): {what}")
+    return out + ["dry run: nothing was written"]
+
+
 async def export_partial(store, out_dir: str, tier: int, max_minutes: Optional[float] = None, clock=time.monotonic, disk_bytes=_disk_bytes) -> Dict[str, Any]:
-    """A PARTIAL export of a tier still being captured (13 Dec 2026, so the FinLit Data platform can load what is held before FinEdge stops on
-    20 Dec): every answer of the tier held when it starts, as partial_manifest_tier<t>_<stamp>.json and finedge_partial_tier<t>_p<nnn>_<stamp>.ndjson.gz.
+    """A PARTIAL export of a tier still being captured (13 Dec 2026, so the FinLit Data platform can load what is held before FinEdge stops):
+    every answer of the tier held when it starts, as partial_manifest_tier<t>_<stamp>.json and finedge_partial_tier<t>_p<nnn>_<stamp>.ndjson.gz.
     The manifest says partial: true, complete: false and how many requests were still pending; its counts match the answers it holds. It never
     replaces, and is never removed by, the full tier export (manifest_tier<t>_...), which follows once the tier has nothing left to capture.
     Resumable (META_EXPORT_PARTIAL_RUN). The newest partial of each tier is recorded in the export summary under `partial`."""
@@ -2061,7 +2243,7 @@ async def export_partial(store, out_dir: str, tier: int, max_minutes: Optional[f
 
 async def partial_due(store, now: Optional[datetime] = None) -> List[int]:
     """Tiers whose partial export is due by itself: a partial export half-way, or, from PARTIAL_FROM on, a tier in PARTIAL_TIERS that still has
-    requests left to capture, holds answers and has no partial export yet (one automatic partial a tier; a later one only by hand, --partial)."""
+    requests left to capture, holds answers and has no partial export since then (one automatic partial a tier; a later one only by hand, --partial)."""
     from .flows import get_meta
     now = now or datetime.now(timezone.utc)
     async with store.pool.acquire() as conn:
@@ -2071,7 +2253,8 @@ async def partial_due(store, now: Optional[datetime] = None) -> List[int]:
             summary = await get_meta(conn, META_EXPORT) or {}
             ready = set(await tiers_ready(conn))
             for tier in PARTIAL_TIERS:
-                if tier in ready or str(tier) in (summary.get("partial") or {}):
+                last = (summary.get("partial") or {}).get(str(tier))
+                if tier in ready or (last and datetime.fromisoformat(last["created_at"]) >= PARTIAL_FROM):
                     continue
                 if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM finedge_raw w JOIN finedge_plan p ON p.req_key = w.req_key WHERE p.tier = $1)", tier):
                     due.add(tier)
@@ -2154,6 +2337,8 @@ async def has_work(store) -> bool:
     Quiet for KEY_QUIET after FinEdge refused the key (one try then, not one every few minutes)."""
     from .flows import get_meta
     now = datetime.now(timezone.utc)
+    if (CAPTURE_STOPS_AT - now).total_seconds() <= STOP_MARGIN_S:      # the capture is over: nothing is asked any more
+        return False
     async with store.pool.acquire() as conn:
         refused = await get_meta(conn, META_KEY)
         if refused and now - datetime.fromisoformat(refused["at"]) < KEY_QUIET:
@@ -2173,4 +2358,4 @@ async def has_work(store) -> bool:
         if (not plan or now - datetime.fromisoformat(plan["at"]) >= PLAN_EVERY) and "symbols" not in skips:   # the plan reads FinEdge's symbols
             return True
         rc = await get_meta(conn, META_RECHECK)
-        return bool(not rc or now - datetime.fromisoformat(rc["at"]) >= RECHECK_EVERY)
+        return bool(now < FINAL_EARLIEST and (not rc or now - datetime.fromisoformat(rc["at"]) >= RECHECK_EVERY))

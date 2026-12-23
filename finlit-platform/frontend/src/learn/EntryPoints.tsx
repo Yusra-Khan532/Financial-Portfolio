@@ -26,9 +26,15 @@ export function DocLine({ e }: { e: Found }) {
 }
 
 /** E1: the doc of a company's sub-industry (or the nearest published doc above it). */
-export function useCompanyDoc(symbol: string): Found | null {
-  const e = useLearnEntity({ symbol }).data;
-  return found(e) ? e : null;
+export function useCompanyDoc(symbol: string): { doc: Found | null; waiting: boolean } {
+  const q = useLearnEntity({ symbol });
+  return { doc: found(q.data) ? q.data : null, waiting: q.isLoading };
+}
+
+/** Task #915: the line's room while the doc is read, for a company whose industry has one, so what is under it does not move when it comes. */
+export function DocLineRoom() {
+  return <p className="lk-eline hx-room" aria-hidden="true"><span className="lk-etag" data-room="Doc" /><span data-room="Losing steam" />
+    <span className="lk-echg" data-room={"Changed 30 Nov 2026: " + "a change line of the usual length ".repeat(3)} /><b data-room="Open the 2-minute view ›" /></p>;
 }
 
 const key = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
