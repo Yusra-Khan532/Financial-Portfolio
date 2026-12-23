@@ -387,7 +387,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar", "list_etfs", "search_company_filings") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1900,6 +1900,111 @@ async def etf_read(gw: Any, ask: Dict[str, Any]) -> List[str]:
     return etf_lines(ask, data if isinstance(data, dict) else None)
 
 
+# OWN-AI B14 (the coordinator's queue, 23 Dec 2026): what a company said, quoted from its own documents with no model. "What did management say
+# about demand on the last earnings call?" (COM-29), "What is the company's capex plan ... ?" (COM-17), "What guidance did management give for
+# revenue and margins?" (EST-16), "What does the company's BRSR report disclose on water, waste and employees?" (ESG-02) were "not held" for one
+# company, though FinLit keeps its filings, presentations, call transcripts and annual reports, every page searchable. They are found by FinLit's
+# own search (Postgres keywords, and FinLit's own question vector where the server has it; never an outside service, never a reranker), narrowed
+# to that one company (never another), and quoted as filed with document, date and page. Nothing is added, summed up or judged.
+DOC_TOPICS: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (     # (pattern, label, words a quoted passage must carry one of)
+    (r"\bdemand\b", "demand", ("demand",)),
+    (r"\bguidance\b|\bguided?\b|\boutlook\b", "guidance and outlook", ("guidance", "guide", "outlook", "expect", "target")),
+    (r"\bcapex\b|\bcapital expenditure\b|\bexpansion plans?\b|\bcapacity (?:addition|expansion)\b", "capex",
+     ("capex", "capital expenditure", "expansion", "capacity")),
+    (r"\border ?book\b|\border inflows?\b|\border pipeline\b", "the order book", ("order book", "orderbook", "order inflow", "orders")),
+    (r"\bmargins?\b", "margins", ("margin",)), (r"\bdebt reduction\b|\bdeleverag\w*\b|\bdebt repayment\b", "debt reduction",
+                                                ("debt", "deleverag", "repay")),
+    (r"\bbrsr\b|\bwater\b|\bwaste\b|\bemissions?\b", "its BRSR disclosures", ("water", "waste", "emission", "employee", "brsr")),
+)
+# the company's own voice: "say" alone is not it ("What do high-frequency indicators say about demand?", ECO-17; "What does TSMC's monthly
+# revenue say about AI demand?", CTY-TW-03: on a company page those are not that company's words)
+_DOC_SAID = re.compile(r"\bmanagement\b|\bthe company\b|\bcompany's\b|\b(?:ceo|cfo|chairman|promoters?)\b|\bcommentary\b|\bguidance\b|"
+                       r"\bguided\b|\bcon-?call\b|\bearnings call\b|\bcall\b|\btranscript\b|\bannual report\b|\bpresentation\b|"
+                       r"\bplans?\b|\bdisclos\w*\b|\bbrsr\b", re.I)
+_DOC_NOT = re.compile(r"\bshould\b|\bbuy\b|\bsell\b|\btarget price\b|\bfair value\b|\bundervalued\b|\bovervalued\b|\bred flags?\b|\banalysts?\b|"
+                      r"\bconsensus\b|\bforecast\b|\bif\b|\bwould\b|\bcompare\w*\b|\bversus\b|\bvs\b|\bpeers?\b|\bnvidia\b", re.I)
+DOC_SHOWN = 3
+DOC_EXCERPT = 340
+
+
+def doc_ask(question: str, who: Sequence[str]) -> Optional[Dict[str, Any]]:
+    """{"symbol", "label", "words"} for what one company said or disclosed on a topic (demand, guidance, capex, order book, margins, debt
+    reduction, BRSR), to be quoted from its own documents; None for no company or two, advice, a verdict, analysts' views or a comparison.
+    Pure: tested."""
+    syms = list(dict.fromkeys(str(x).upper() for x in who if x))
+    q = " ".join((question or "")[:300].split())
+    if len(syms) != 1 or _DOC_NOT.search(q) or not _DOC_SAID.search(q):
+        return None
+    hit = next(((lab, words) for rx, lab, words in DOC_TOPICS if re.search(rx, q, re.I)), None)
+    if not hit:
+        return None
+    return {"symbol": syms[0], "label": hit[0], "words": list(hit[1])}
+
+
+def _quote(text: str, words: Sequence[str]) -> str:
+    """The stretch of a page from the start of the sentence holding the first of the topic's words, as one line: whitespace collapsed, tags,
+    angle brackets and backticks dropped (a filing's text never becomes markup), at most DOC_EXCERPT characters, cut at word ends. Pure: tested."""
+    t = re.sub(r"[<>`]", "", re.sub(r"<[^<>]{0,80}>", " ", " ".join(str(text or "").split())))     # tags out whole, then stray brackets
+    t = " ".join(t.split())
+    low = t.lower()
+    at = min((low.find(w) for w in words if low.find(w) >= 0), default=-1)
+    if at < 0:
+        return ""
+    sentence = max(t.rfind(". ", 0, at), t.rfind("? ", 0, at), t.rfind("! ", 0, at))
+    whole = sentence >= 0 and at - sentence <= DOC_EXCERPT // 2
+    if whole:
+        start = sentence + 2                                 # the sentence holding the word, from its start (no "…" before a whole sentence)
+    else:
+        start = max(0, at - DOC_EXCERPT // 3)
+        start = t.rfind(" ", 0, start) + 1 if start else 0
+    end = min(len(t), start + DOC_EXCERPT)
+    end = t.find(" ", end) if end < len(t) and t.find(" ", end) > 0 else len(t)
+    return ("…" if start and not whole else "") + t[start:end].strip() + ("…" if end < len(t) else "")
+
+
+def doc_lines(ask: Dict[str, Any], got: Optional[Dict[str, Any]], narrowed: Optional[Dict[str, Any]] = None) -> List[str]:
+    """The company's own words on the topic: up to DOC_SHOWN pages, each quoted as filed with its document, date and page; a widened search said
+    so; none, or a read that failed, said so. Pure: tested."""
+    sym, lab = ask["symbol"], ask["label"]
+    if got is None:
+        return ["- FinLit could not read its kept documents right now, so nothing is quoted; nothing is guessed. Ask again in a few minutes."]
+    out: List[str] = []
+    for p in (got.get("pages") or []):
+        if not isinstance(p, dict) or str(p.get("symbol") or "").upper() != sym:
+            continue                                         # never another company's page
+        q = _quote(str(p.get("text") or ""), ask["words"])
+        if not q:
+            continue                                         # a page found without the topic's words is not quoted
+        doc = str(p.get("title") or p.get("document") or "document").strip()
+        link = str(p.get("link") or "")
+        out.append(f"- \"{q}\" ({doc}, filed {p.get('filed') or 'date not given'}, p.{p.get('page')}"
+                   + (f"; {link}" if link.startswith("https://") else "") + ").")
+        if len(out) >= DOC_SHOWN:
+            break
+    if not out:
+        return [f"- FinLit's kept documents of {sym} hold no passage on {lab}; nothing is guessed (finlitventures.com/documents)."]
+    head = [f"- What {sym} itself said on {lab}, quoted as filed from its own documents (found by FinLit's own search; nothing added, summed up or "
+            "judged; finlitventures.com/documents):"]
+    widened = list((narrowed or {}).get("widened") or [])
+    if widened:
+        asked = " and ".join({"period": "the period asked", "document": "the kind of document asked"}.get(w, w) for w in widened)
+        head.append(f"- Nothing matched within {asked}, so these passages come from other documents of {sym}, each with its own date.")
+    return head + out
+
+
+async def doc_read(gw: Any, ask: Dict[str, Any], question: str) -> List[str]:
+    """The company's kept pages for the question, by FinLit's own search only (no outside key, no reranker), then doc_lines."""
+    from . import docstore, passages
+    store = docstore.store_of(gw)
+    if store is None:
+        return doc_lines(ask, None)
+    try:
+        got, narrowed = await passages.funnel_search(store, question[:300], {"symbol": ask["symbol"]}, key="", k=6, rerank_key="")
+    except Exception:
+        return doc_lines(ask, None)
+    return doc_lines(ask, got, narrowed)
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -1962,6 +2067,13 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_deals_qips", "data": {"lines": lines}}), "error": False}
     if dealy:
         jobs.insert(0, ("get_deals_qips", {"period": dealy["period"]}, deals_job()))
+    docy = doc_ask(question, named) if hasattr(gw, "json") else None
+
+    async def doc_job() -> Dict[str, Any]:
+        lines = await doc_read(gw, docy, question)            # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "search_company_filings", "data": {"lines": lines}}), "error": False}
+    if docy:
+        jobs.insert(0, ("search_company_filings", {"symbol": docy["symbol"]}, doc_job()))
     etfy = etf_ask(question) if hasattr(gw, "json") and not named else None
 
     async def etf_job() -> Dict[str, Any]:
