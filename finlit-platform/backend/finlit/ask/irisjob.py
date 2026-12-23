@@ -231,7 +231,7 @@ async def run(settings, store, force: bool = False, now: Optional[datetime] = No
     try:
         if only != []:
             await check.run(app, run_id, style, ("ai-h2h-check", ""), ctx.csrf, settings.public_site_url, _host(settings), only,
-                            "claude" if own else eng, "iris")
+                            "claude" if own else eng, "iris", cards=own)     # 22 Dec 2026: own path = what a member gets, card first
     finally:
         beat.cancel()
         if saved_modes is not None:
@@ -270,10 +270,11 @@ async def public(pool) -> Dict[str, Any]:
     out["run"] = {"id": r["id"], "by": "job" if r["started_by"] == STARTED_BY else "Console", "style": r["style"], "engine": r["engine"],
                   "model": r["model"], "startedAt": r["started_at"], "finishedAt": r["finished_at"], "asked": r["done"], "of": r["questions"],
                   "score": r["score"], "status": r["status"]}
-    out["prompts"] = [{k: p[k] for k in ("qid", "question", "group", "task", "wording", "baseline", "verdict", "score", "change", "notes")}
+    out["prompts"] = [{k: p[k] for k in ("qid", "question", "group", "task", "wording", "baseline", "verdict", "score", "change", "notes", "card")}
                       for p in b["prompts"]]
     out["totals"] = {"now": b["now"], "baselineSame": b["baselineSame"], "better": b["better"], "worse": b["worse"], "groups": b["groups"],
-                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"], "m6": b["m6"], "gaps": b["gaps"]}
+                     "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"], "m6": b["m6"], "gaps": b["gaps"], "cards": b["cards"],
+                     "handRead": {k: b["handRead"][k] for k in ("size", "sample", "read", "agree", "rate", "local", "disagree")}}
     return out
 
 
