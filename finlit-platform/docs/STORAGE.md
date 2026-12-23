@@ -297,7 +297,7 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 | The website container `app` (about 870 MB: 434 MB of its own memory in RAM and its whole 500 MB of swap) | restarted at 09:41 IST with `deploy.sh restart app` (a zero-downtime handover, ready after 59 s); it came back on the image already marked current, build 774ec79, whose changes against 0abe85c are Learn files only (no migration) | the same container, about 200 MB after the start | nothing to undo (`deploy.sh rollback` goes back a build) |
 | Automatic deploys | paused at 09:34 IST by someone else; every deploy since 06:44 IST was stopped by systemd after 45 minutes (`TimeoutStartSec`) while its database backup was still running in the swap; resumed by the owner at 09:59 IST | `/opt/finlit/state` (`auto_paused` removed) | `auto-deploy.sh pause` |
 | What the website loads at start | pandas, scipy (#1730), the AI libraries and numpy (#1733) on first use only: 278 MB to 134 MB at start, measured locally | the code | revert the PRs |
-| The website's own memory | every host sample now carries it (`webRssMb`, `webSwapMb`, `webCgMb`, `webCgSwapMb`, `webAnonMb`, `pyBlocksK`, `webUpMin`) and, hourly, its 12 biggest in-memory holders by code name (`/api/jobs/status` "webMemory", Redis `hostwatch:holders`, 48 snapshots, a few KB), to find what grows (finlit/webmem.py) | Redis (a cache) | revert the PR; `DEL hostwatch:holders` |
+| The website's own memory | every host sample now carries it (`webRssMb`, `webSwapMb`, `webCgMb`, `webCgSwapMb`, `webAnonMb`, `pyBlocksK`, `webUpMin`) and, since 23 Dec 2026, the website's last heap trim (`trimFreedMb`, `trimMs`, `trimTotalMb`, `trims`; finlit/memtrim.py, nothing stored besides these figures) and, hourly, its 12 biggest in-memory holders by code name (`/api/jobs/status` "webMemory", Redis `hostwatch:holders`, 48 snapshots, a few KB), to find what grows (finlit/webmem.py) | Redis (a cache) | revert the PR; `DEL hostwatch:holders` |
 
 **21 Dec 2026, where the website's memory lives** (the owner's readings at 22:12 UTC: the website 434.5 of its 500 MiB in RAM plus about 400 MB in swap, so about 800 MB in all; compressed swap `zram0` 874 MB of pages in 271 MB of RAM, 892 of 953 MB full; the swap file 516 MB used. The hourly holders name under 100 MB of it. Read-only figures, nothing removed or moved):
 
@@ -384,6 +384,13 @@ growing after 30 days). Above 50 MB a month at about 130 answers a day, so it st
 |---|---|---|---|
 | `alt_point` (migration `308_alt_data.sql`): one value per series and month (GST collections, vehicle registrations, mutual fund flows, and since task #894 CEA's power generation, capacity and peak demand) with its official link, date and the line it was read from; a revised value adds a row and marks the old one superseded | new table; about 15 series x 12 months a year, a few hundred rows a year (kilobytes); a first live run stored 78. Task #894 adds 28 CEA series: 28 rows a month, about 340 a year (each row under 1 KB with its quoted line: well under 1 MB a year). Task #893 adds FADA's tractor growth and the listed makers' retail units and shares (54 maker series, family "vehicles"; no new table or migration): at most 55 rows a month, 53 in November 2026, about 660 a year (each row under 1 KB with its quoted table row: under 1 MB a year) | the database | `DROP TABLE alt_point` and revert the PR |
 | `alt_source` (same migration): each family's state (ok, refused with the reason, ...) and the release links already read | new table; four rows | the database | `DROP TABLE alt_source` |
+
+**20 Dec 2026, task #884** (FinLit AI plan A8 gap, trade policy and tariffs: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `trade_notice` (migration `323_trade_policy.sql`): one row per official trade-policy notice (DGFT's notifications, public notices and trade notices): family, number and year, title as published, date of issue, official link, the HS codes and chapters its title states and the Learn industries they map to, first seen, the SHA-256 of the row's source; never changed in place (a trigger refuses an UPDATE); a corrigendum is its own row linked to the notice it corrects | new table; measured on the test database with DGFT's two saved lists of 20 Dec 2026: 403 rows, 376 KB with its indexes (481 bytes a row on average); DGFT lists about 230 notifications and 180 public notices over three years, so a few hundred rows a year. Nothing is removed | the database | `DROP TABLE trade_notice; DROP FUNCTION trade_notice_no_update()` and revert the PR (take a copy first with `pg_dump -t trade_notice` and check its checksum) |
+| `trade_source` (same migration): each family's state (ok, refused with the reason, ...), last try and success, the list pages read, the rows listed and refused | new table; four rows (32 KB with its index) | the database | `DROP TABLE trade_source` |
 
 **18 Dec 2026, task #820** (FinLit AI plan A10, insider and SAST trades: two new tables, nothing removed or moved; created at the first deploy of this change, `worker migrate`):
 
@@ -498,6 +505,13 @@ days is only left out of counts, sums, medians and screens, and comes back the n
 | What | Done | Where it is now | Undo |
 |---|---|---|---|
 | `doc_facts` (migration 260): each Learn doc with a Full report, its facts worked out every night from FinLit's own database (`finlit/learn/nightfacts.py`), the fingerprint of the figures a report writes in words, and what moved | new table; one row per doc (227 at most), a few KB of JSON each (not measured live yet: read `GET /api/admin/learn/facts` after the first night); the step runs inside `learn-docs` with a 4-minute budget, the docs worked out longest ago first | the database | drop the table and remove migration 260 with the PR (nothing else reads it) |
+
+**Task #720** (new Redis keys and one row, nothing removed or moved; written from the first deploy of this change):
+
+| What | Done | Where it is now | Undo |
+|---|---|---|---|
+| `mg:day:YYYY-MM-DD` and `mg:seen:YYYY-MM-DD:<kind>` (`finlit/guardcount.py`): how often the model guard turned a reader away, by kind of reader and reason, and a HyperLogLog estimate of how many addresses; no address can be read back | new keys, written only when somebody is refused; each expires 100 days after its last write; at most 10 fields and five estimates of 12 KB a day (Redis's fixed largest size), so 100 days is at most about 6 MB, and far less while few are refused | Redis (counts only; nothing is lost elsewhere if they are emptied) | revert the PR; the keys expire by themselves |
+| `feature_flags` row `guard_visitor_room` (migration 338), off | one new row | the database | delete the row with the PR's revert |
 
 **23 Dec 2026, task #899** (FinEdge renewed to 22 Jan 2027: more files in the FinEdge export folder; nothing removed or moved by this change, no migration):
 

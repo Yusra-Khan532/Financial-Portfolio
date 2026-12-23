@@ -1,0 +1,40 @@
+"""Task #887 (the coordinator, 23 Dec 2026; #873 M6-05): the bank KPIs a bank prints only in its investor presentation, read by rules (no model).
+
+SEBI's analytical ratios in the results filing (bank_results.py) hold capital adequacy, CET1, gross and net NPA and return on assets. The CASA
+ratio, the net interest margin, the provision coverage ratio, the credit cost and the return on equity are printed in the quarterly investor
+presentation instead, each bank on its own layout. This module gives A14's presentation reader (deck_results.read_deck: a row under a head of
+periods, or one figure for the quarter the document reports on; the unit checked, the range checked, two different figures for one quarter
+drop both) the bank labels. It changes nothing in that reader.
+
+The labels keep to the registry's definitions: the CASA ratio at the end of the quarter (an average CASA ratio, the CASA deposits in rupees
+and a growth figure are other numbers, skipped); the margin, the credit cost and the return on equity as printed (a guidance or target line
+is skipped); the provision coverage ratio as the bank labels it, with technical write-offs when it prints both (the line "excluding" them is
+skipped, so the two never clash). Pure functions: no database, no network.
+"""
+from __future__ import annotations
+
+from datetime import date
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from .deck_results import Spec, _p, labels, read_deck
+
+READER = "bank-deck-1"
+_AHEAD = r"guidance|outlook|target|expect|aspir|going\s+forward"
+# a qualifier in brackets right after the label ("(%)", "(annualised, %)", "(% of total deposits)", "(incl. TWO)") is part of the label, so the
+# row check sees the figures only (read_deck's period pattern would otherwise take the "(%" and leave the words)
+_Q = r"(?:\s*\([^()\d]{0,40}\))?"
+SPECS: Tuple[Spec, ...] = (
+    Spec("casa", _p(r"\bcasa\s*(?:ratio|share|mix|%)?" + _Q), "%", 5.0, 75.0,
+         skip=_p(r"average|\bavg\b|grow|grew|\by-?o-?y\b|increase|addition|\bcasa\s+deposits?\b|\bcasa\s+(?:balance|book)|" + _AHEAD)),
+    Spec("nim", _p(r"(?:net\s+interest\s+margins?|\bnims?\b)" + _Q), "%", 0.5, 9.0, skip=_p(_AHEAD)),
+    Spec("pcr", _p(r"(?:provision(?:ing)?\s+coverage(?:\s+ratio)?|\bpcr\b)" + _Q), "%", 20.0, 100.0,
+         skip=_p(r"\bexcl|excluding|without|w/o|" + _AHEAD)),
+    Spec("credit_cost", _p(r"credit\s+costs?(?:\s+ratio)?" + _Q), "%", -2.0, 10.0, skip=_p(_AHEAD)),
+    Spec("roe", _p(r"(?:return\s+on\s+(?:average\s+)?equity|\broae?\b)" + _Q), "%", -40.0, 45.0, skip=_p(r"tangible|\brotce\b|" + _AHEAD)),
+)
+LABELS = labels(SPECS)
+
+
+def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    """A bank's presentation: (values, checks), in deck_results.read_deck's shape. Pure: tested."""
+    return read_deck(pages, filed, SPECS)
