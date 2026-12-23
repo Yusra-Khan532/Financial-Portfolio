@@ -26,6 +26,9 @@
 #   "run" only after #2206 (prune keeps what the FinEdge capture does not hold) is live in the jobs container, or the next prune removes the
 #   restored companies outside the top 2,500 again; and not across the 20:30 UTC nightly backup (its offsite step thins the backups folder).
 #
+# Both "check" and "run" refuse (step 0 below, before anything is read or written) outside the quiet gap 16:00-17:30 UTC (21:30-23:00 IST;
+# FORCE=yes overrides the time only), when the host has under MIN_AVAIL_MB (400) MB available, and while a long job runs (job_runs); they print
+# the host's MemAvailable and swap first, and run at the lowest CPU (and idle disk) priority.
 # "check" never writes to the LIVE database, but it is not free: on this same 2 GB server it creates a scratch database (SCRATCH_DB,
 # finlit_restore), fills it with the dump's snapshots table (its size is printed first, measured by reading the dump) and drops it on exit; it
 # stops before that unless the backups disk (the database's disk here) has twice that size free.
@@ -65,6 +68,45 @@ die() { log "$*" >&2; exit 1; }
 mb() { echo "$(( $1 / 1048576 )) MB"; }
 case "$MODE" in check|run) ;; *) echo "usage: restore-lost-reports.sh check|run [CUTOFF, default 2026-12-21T21:10:00Z]" >&2; exit 2 ;; esac
 case "$LISTED_DAYS$MAX_RANK$DUMP_BYTES$PRICE_DAYS" in *[!0-9]*) die "LISTED_DAYS, MAX_RANK, DUMP_BYTES and PRICE_DAYS must be whole numbers" ;; esac
+
+# 0. the host first (23 Dec 2026, for #899: the site stopped answering from about 01:30 UTC on 23 Dec, with the host swapping and the jobs' own
+# ticks stalled; a scratch restore reads the whole dump twice and writes the table and its WAL into the shared database, so it must never run on
+# a busy host). Nothing is read from a dump or written anywhere before these pass:
+#   * the quiet gap: check and run go only QUIET_FROM-QUIET_TO UTC (16:00-17:30, i.e. 21:30-23:00 IST, the owner's rule for disruptive steps);
+#     FORCE=yes lets it go outside the gap (said in the output). NOW_HHMM is for the tests only;
+#   * the host's MemAvailable (MEMINFO, the host's /proc/meminfo inside the container) at least MIN_AVAIL_MB (400): never overridden;
+#   * no long job running (bulk or audit class: LONG_JOBS, pinned to the registry by backend/tests/test_restore_guard_jobs.py), read from the
+#     database's job_runs (status running, started in the last 6 hours: an older row is a leftover), never from the site: never overridden.
+# Then this script, and every pg_restore and psql it starts, runs at the lowest CPU priority (renice 19) and, where ionice exists, the idle disk
+# class. The database server's own work (the backend doing the COPY) is not lowered by this: the gap and the two refusals are the protection.
+QUIET_FROM="${QUIET_FROM:-1600}"
+QUIET_TO="${QUIET_TO:-1730}"
+MIN_AVAIL_MB="${MIN_AVAIL_MB:-400}"
+MEMINFO="${MEMINFO:-/proc/meminfo}"
+LONG_JOBS="backfill-dii backfill-history backfill-mf backtest-leadership breadth candles commodity-history company-brief coverage data-checks data-shadow discovery doc-history earnings-calls finedge-capture finedge-export fund-checks ingest ingest-day ingest-flagship integrity lab-scanner leadership mf-flags mf-screen news-sentiment own-embed peer-labels portfolios presets price-sections prism prune rebuild-metrics rotation-sets score score-mf sectors short-history stress technicals"
+case "$QUIET_FROM$QUIET_TO$MIN_AVAIL_MB" in *[!0-9]*) die "QUIET_FROM, QUIET_TO (HHMM, UTC) and MIN_AVAIL_MB must be whole numbers" ;; esac
+memkb() { awk -v k="$1:" '$1 == k { print $2; exit }' "$MEMINFO" 2>/dev/null || true; }
+avail_kb="$(memkb MemAvailable)"
+[ -n "$avail_kb" ] || die "cannot read MemAvailable from $MEMINFO: stopped before reading or writing anything"
+swap_total="$(memkb SwapTotal)"; swap_free="$(memkb SwapFree)"
+avail=$(( avail_kb / 1024 )); swap=$(( (${swap_total:-0} - ${swap_free:-0}) / 1024 ))
+log "host memory: MemAvailable $avail MB, swap in use $swap MB (it stops under $MIN_AVAIL_MB MB available)"
+now_hhmm="${NOW_HHMM:-$(date -u +%H%M)}"
+if [ "$now_hhmm" \< "$QUIET_FROM" ] || ! [ "$now_hhmm" \< "$QUIET_TO" ]; then
+  if [ "${FORCE:-}" = yes ]; then
+    log "outside the quiet gap ($QUIET_FROM-$QUIET_TO UTC, 21:30-23:00 IST): FORCE=yes, going on"
+  else
+    die "outside the quiet gap: it is $now_hhmm UTC, and check and run go only $QUIET_FROM-$QUIET_TO UTC (21:30-23:00 IST) on a quiet host (FORCE=yes overrides the time only). Nothing was read or written"
+  fi
+fi
+[ "$avail" -ge "$MIN_AVAIL_MB" ] || die "only $avail MB available on the host (swap in use $swap MB); it stops under $MIN_AVAIL_MB MB so the website keeps its memory. Nothing was read or written"
+long_now="$(psql -d "$LIVE" -At -v ON_ERROR_STOP=1 -c "SELECT coalesce(string_agg(DISTINCT job, ' ' ORDER BY job), '') FROM job_runs WHERE status = 'running' AND finished_at IS NULL AND started_at > now() - interval '6 hours' AND job = ANY (string_to_array('$LONG_JOBS', ' '))")" \
+  || die "cannot read job_runs to see whether a long job is running: stopped before reading or writing anything"
+[ -z "$long_now" ] || die "a long job is running ($long_now, from job_runs): check and run wait for a moment with none running (/api/jobs/status). Nothing was read or written"
+low="lowest CPU priority"
+renice -n 19 -p $$ >/dev/null 2>&1 || low="normal CPU priority (renice failed)"
+if command -v ionice >/dev/null 2>&1 && ionice -c 3 -p $$ >/dev/null 2>&1; then low="$low, idle disk class"; fi
+log "this script, pg_restore and psql run at $low (the database server's own work is not lowered)"
 # finlit-YYYY-MM-DD_HHMMSS.dump sorts by its UTC start time; the cutoff in the same form
 cut="$(printf '%s' "$CUTOFF" | sed -E 's/^([0-9]{4}-[0-9]{2}-[0-9]{2})[T _]([0-9]{2}):?([0-9]{2}):?([0-9]{2}).*$/\1_\2\3\4/')"
 printf '%s' "$cut" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{6}$' || die "CUTOFF not understood: $CUTOFF"

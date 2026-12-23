@@ -40,9 +40,12 @@ def test_three_checks_and_gaps():
 
 
 def test_no_tool_no_job_and_private_data():
-    trade = next(f for f in C.FAMILIES if f.key == "trade")       # a Learn hub only (until task #884); schemes had this role until A6 (#825)
-    r = C.check_family(trade, C.tool_names(), {}, {}, {}, {}, NOW)
+    orders = next(f for f in C.FAMILIES if f.key == "orders")     # a Learn hub only; trade had this role until task #884, schemes until A6 (#825)
+    r = C.check_family(orders, C.tool_names(), {}, {}, {}, {}, NOW)
     assert "FinLit AI has no tool that reads it." in r["gaps"] and "No job keeps it up to date." in r["gaps"] and not r["covered"]
+    trade = next(f for f in C.FAMILIES if f.key == "trade")       # task #884: its tool and its job
+    t = C.check_family(trade, C.tool_names(), {("T11", "us"): 2}, {}, {"trade-policy": NOW}, {}, NOW)
+    assert t["read"] == "yes" and t["fresh"] == "yes" and t["covered"], t["gaps"]
     schemes = next(f for f in C.FAMILIES if f.key == "schemes")   # A6 (task #825): its tool and its job
     s = C.check_family(schemes, C.tool_names(), {("T1", "pol"): 3}, {}, {"gov-schemes": NOW}, {}, NOW)
     assert s["read"] == "yes" and s["fresh"] == "yes" and s["covered"], s["gaps"]
