@@ -1649,7 +1649,10 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         if not leads:
             return {"error": True}                       # nothing to add: the read is left out, as a read that failed is
         return {"text": json.dumps({"tool": "search_documents", "data": {"learn": [], "sections": leads}}), "error": False}
-    if len(question.strip()) >= 2 and hasattr(gw, "json"):
+    # a question about the member's own access or lists (the Order Flow behind the Lab's invitation) is answered by that read alone: the open
+    # search's nearest pieces (the Equity portfolio's plan table, an ETF tool) are not about it, and beside a "not open to this account" line
+    # they made the honest reply read as a data answer (and counted it)
+    if len(question.strip()) >= 2 and hasattr(gw, "json") and not flowy:
         if docs:         # first: facts_of shows the sections' leads before (and, when they answer, in place of) the open search's pieces
             jobs.append(("search_documents", {"query": question[:200], "industry_doc": docs[0], "sections": len(docs)}, sections()))
         jobs.append(("search_documents", search_args, pieces()))
