@@ -807,14 +807,15 @@ def stored_faults(doc: Dict[str, Any], facts: Any, lists: Any = None) -> List[st
                                 handled, what = bool(_SF_NOT_MEANINGFUL.search(x)), "an insurer's D/E is not quoted (not meaningful for an insurer)"
                             elif kind in ("ttm_de", "neg_de", "own_de"):
                                 vals = _sf_values(val) or (["0.00", "0.0", "0"] if kind == "own_de" else [])   # a stored 0.00 is a figure here
-                                num = lambda v, t: re.search(r"(?<![\d.])" + re.escape(v) + r"(?![\d%])(?!\s*%)", t)   # a "%" figure is never a ratio
+                                num = lambda v, t: re.search(r"(?<![\d.])" + re.escape(v) + r"(?![\d%])(?!\.\d)(?!\s*%)"     # a "%" figure is never a ratio; "0" of "0.2" is not 0
+                                                             r"(?!\s*(?:×|x\b|times\b)\s*(?:a year's\s+)?(?:operating profit|EBITDA|profit|earnings))", t)   # a net-debt multiple is not a D/E
                                 if where == "table row":     # only the D/E column of a table with one
                                     hit = x in de_cell and any(num(v, de_cell[x]) for v in vals)
                                 else:                        # the figure in the same clause as a D/E word
                                     hit = any(num(v, x[max(0, m.start() - 40):m.end() + 160]) for m in _SF_DE.finditer(x) for v in vals)
                                     if not hit and kind in ("ttm_de", "own_de"):     # or the listed figure written as a bare ratio ("0.76×") that is no other ratio
                                         for v in vals:
-                                            for m in re.finditer(r"(?<![\d.])" + re.escape(v) + r"\s*(?:×|x\b|times\b)", x):
+                                            for m in re.finditer(r"(?<![\d.])" + re.escape(v) + r"(?!\.\d)\s*(?:×|x\b|times\b)(?!\s*(?:a year's\s+)?(?:operating profit|EBITDA|profit|earnings))", x):
                                                 if not _SF_OTHER_AFTER.search(x[m.end():m.end() + 30]) and not _SF_OTHER_BEFORE.search(x[max(0, m.start() - 40):m.start()]):
                                                     hit = True
                                 if kind == "own_de":
