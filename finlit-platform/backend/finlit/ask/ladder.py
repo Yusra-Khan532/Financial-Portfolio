@@ -1468,13 +1468,12 @@ FLOW_UNREAD = "- FinLit could not read its Order Flow right now, so no stock is 
 
 
 def flow_ask(question: str) -> Optional[Dict[str, Any]]:
-    """{"kind": a build-up or None} for a question about F&O stocks' open interest or build-up as the Order Flow shows it; None for a question
+    """{"kinds": the build-ups it names (none: all)} for a question about F&O stocks' open interest or build-up as the Order Flow shows it; None for a question
     about what a term means, or about something else. Pure: tested."""
     q = " ".join((question or "")[:300].split())
     if not _FLOW_ASK.search(q) or _CONCEPT_ASK.search(q):
         return None
-    kinds = [k for k, rx in _FLOW_KIND if re.search(rx, q, re.I)]
-    return {"kind": kinds[0] if len(kinds) == 1 else None}
+    return {"kinds": [k for k, rx in _FLOW_KIND if re.search(rx, q, re.I)]}
 
 
 def flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], error: str = "") -> List[str]:
@@ -1486,11 +1485,11 @@ def flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], error: str =
         why = " ".join(str(data.get("reason") or "").split())
         return [f"- FinLit's Order Flow holds no snapshot for today yet; nothing is guessed. {why} (finlitventures.com/lab/flow)"]
     day, at = str(data.get("tradeDay") or ""), str(data.get("takenAt") or "")[11:16]
-    kind = ask.get("kind")
+    kinds = list(ask.get("kinds") or [])
     rows = [r for r in data.get("stocks") or [] if isinstance(r, dict) and isinstance(r.get("oiChangePct"), (int, float))
-            and isinstance(r.get("changePct"), (int, float)) and (not kind or r.get("buildup") == kind)]
+            and isinstance(r.get("changePct"), (int, float)) and (not kinds or r.get("buildup") in kinds)]
     rows.sort(key=lambda r: (-abs(r["oiChangePct"]), str(r.get("symbol"))))
-    what = FLOW_LABEL[kind] if kind else "the largest open-interest changes"
+    what = " or ".join(FLOW_LABEL[k] for k in kinds) if kinds else "the largest open-interest changes"
     when = f"at {at} IST on {day}" if at else f"on {day}"
     if not rows:
         return [f"- FinLit's Order Flow {when} shows no F&O stock in {what}; nothing is guessed (finlitventures.com/lab/flow)."]
@@ -1500,7 +1499,7 @@ def flow_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], error: str =
     for r in rows[:FLOW_SHOWN]:
         b = str(r.get("buildup") or "").replace("_", " ").replace("buildup", "build-up")
         out.append(f"- {r.get('name') or r.get('symbol')} ({r.get('symbol')}): price {r['changePct']:+.2f}%, futures open interest "
-                   f"{r['oiChangePct']:+.1f}%" + (f", {b}" if b and not kind else "") + ".")
+                   f"{r['oiChangePct']:+.1f}%" + (f", {b}" if b and len(kinds) != 1 else "") + ".")
     return out
 
 
@@ -1576,7 +1575,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         lines = flow_lines(flowy, data if isinstance(data, dict) else None, err)   # type: ignore[arg-type]
         return {"text": json.dumps({"tool": "get_order_flow", "data": {"lines": lines}}), "error": False}
     if flowy:
-        jobs.insert(0, ("get_order_flow", {"kind": flowy["kind"]}, flow_job()))
+        jobs.insert(0, ("get_order_flow", {"kinds": flowy["kinds"]}, flow_job()))
 
     async def growth_read() -> Dict[str, Any]:
         metric, first, last = grow                         # type: ignore[misc]
