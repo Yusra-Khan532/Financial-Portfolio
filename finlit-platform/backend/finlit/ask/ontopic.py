@@ -118,7 +118,8 @@ _NOT_LEAD = re.compile(r"^(?:#|\||>|q\s*[:.]\s|\(finlit learn)|\bsources?\s*:|:\
                        r"^[\w ,&']{0,40}\b(?:are|is|come|comes) (?:all )?(?:taken )?from\b|^\d*\s*short answers\b|"
                        r"^[\w ,&']{0,40}\b(?:are|is) [\w ]{0,30}'s (?:circulars?|notifications?|releases?|data|reports?)\b|"
                        # a lead that opens on a pronoun points at something the answer never named ("Its net profit rose 5.6%...")
-                       r"^(?:its|it|they|their|these|those|this(?! (?:month|week|year|quarter|financial|fiscal|calendar)\b))\b|"
+                       # (in its own case: "IT - Software, the latest quarter ..." names the IT industry, never the pronoun "it": M6-10, dry run 2)
+                       r"^(?-i:(?:[Ii]ts|[Ii]t|[Tt]hey|[Tt]heir|[Tt]hese|[Tt]hose|[Tt]his(?! (?:month|week|year|quarter|financial|fiscal|calendar)\b)))\b|"
                        # a fragment of a longer text: an enumeration or a continuation ("Third, rates rose:", "SEBI also cut..."), or a list's intro
                        r"^(?:first|second|third|fourth|fifth|finally|also|and|but|so|then|moreover|besides)\b|^\S+ also\b|^\d+ (?:short )?answers\b|"
                        r"^(?:plain |short )?definitions? of\b", re.I)
@@ -158,7 +159,7 @@ _GENERIC = {"world", "largest", "biggest", "smallest", "most", "best", "highest"
             "earn", "return", "doing", "learn", "plan", "free", "day", "month", "week", "hour", "real", "true", "type", "unit", "size",
             "trade", "develop", "has", "have", "had", "does", "did", "get", "got", "give", "take", "show", "tell", "know", "need", "want",
             "go", "come", "see", "look", "find", "keep", "calculate", "calculation", "compute", "mean", "define", "explain", "balance"}
-_NOT_SUBJECT = {"india", "indian", "i"}
+_NOT_SUBJECT = {"india", "indian", "i", "nse", "bse"}       # the exchange is where, never what: "NSE sectors" (T1)
 _GENERIC_SUBJECT = {"bank", "banks", "life", "insurance", "financ", "finance", "fund", "funds", "group", "ltd", "limited", "industri", "industries",
                     "motor", "motors", "company", "corporation", "corp", "services", "servic",
                     # capitalised words that name no one on their own ("the President of the United States" is not "states" in a line)
@@ -249,14 +250,23 @@ def _words(text: str) -> set:
     return out
 
 
+# a period is when, never what: "the October 2024 bonus", "FY21", "Q2" are no subject a line must name (Q5, dry run 2: "October" made the
+# answer that worked Reliance's EPS CAGR read as off its subject)
+_PERIOD = re.compile(r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|"
+                     r"dec(?:ember)?|fy'?\d{2,4}|cy\d{2,4}|q[1-4]|h[12])", re.I)
+
+
+_LED = re.compile(r"-(?:led|based|linked|backed|owned|focused)$", re.I)
+
+
 def subject_of(question: str) -> set:
     """The question's subject words: the ones written with a capital (a company, index, scheme, agency or named concept), not the sentence's
     first word and not "India". Pure: tested."""
     out = set()
     question = re.sub(r"\b[Pp]\s*/\s*([EeBb])\b", lambda m: "P" + m.group(1).upper(), question or "")   # "P/E" is one measure, not "P" and "E"
     for i, w in enumerate(re.findall(r"[A-Za-z][\w'&.-]*", question)):
-        if i and (w[0].isupper() or any(c.isupper() for c in w[1:])):
-            out |= _words(w)
+        if i and (w[0].isupper() or any(c.isupper() for c in w[1:])) and not _PERIOD.fullmatch(w):
+            out |= _words(_LED.sub("", w))      # "DII-led" names the DIIs (T1)
     return {w for w in out if len(w) > 1} - _NOT_SUBJECT - _MEASURES
 
 
