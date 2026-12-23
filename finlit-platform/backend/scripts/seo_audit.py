@@ -6,7 +6,8 @@ Run it after any redesign, new logo, page move or new page type, and once a mont
     .venv/bin/python scripts/seo_audit.py --json out.json       # the raw findings too
     .venv/bin/python scripts/seo_audit.py --base http://localhost:8000 --sample 3 --at-once 4 --pause 0     # a local server: fast
 
-Read-only and polite: GET only, one request at a time with a pause of 2 s after each, a few hundred requests in all, so it takes 15 to 40 minutes.
+Read-only and polite: GET only, one request at a time with a pause of 2 s after each. Most of the time goes into the links (1,458 on 23 Dec 2026), so
+a run takes about 70 minutes (68 that evening, the live site at 0.4 to 1.0 s an answer nearly all the time).
 On 23 Dec 2026 four at once slowed the live site to 6.6 s an answer within 49 seconds (workspace task #720): not on the live site. It checks:
 - the site files (robots.txt, sitemap.xml, llms.txt, favicon.ico, security.txt, the web manifest and its icons) and the hosts (www, http, app.);
 - for every page type (home, company, fund, glossary, tools, sectors, learn, news, legal...): the status, title, description, canonical, robots,
