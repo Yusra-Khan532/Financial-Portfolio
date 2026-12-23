@@ -610,7 +610,9 @@ _SUB_WORDS: Tuple[Tuple[str, re.Pattern], ...] = tuple((slug_end, re.compile(p, 
 ECONOMY_DOCS: Tuple[Tuple[re.Pattern, str, Tuple[Tuple[re.Pattern, Tuple[str, ...]], ...]], ...] = (
     (re.compile(r"\bgst\b|\bgoods and services tax\b", re.I), "/learn/economy/gst-rates-and-council", (
         (re.compile(r"\brates?\b|\bslabs?\b|\bapply to\b|\bcharged on\b|\btax(?:ed)? on\b", re.I), ("rates", "glance", "changed")),
-        (re.compile(r"\bcollections?\b|\bindicators?\b|\bdemand\b|\brevenue\b|\bmop[- ]up\b", re.I), ("read",)),
+        # collections only: "what do high-frequency indicators (GST, e-way bills, power) say about demand" (ECO-17) is not answered by how to
+        # read the GST figure (B7's dry run, 23 Dec 2026)
+        (re.compile(r"\bcollections?\b|\bmop[- ]up\b", re.I), ("read",)),
     )),
 )
 
@@ -686,6 +688,19 @@ def monthly(lead: str, question: str) -> bool:
     return bool(_ASKS_QUARTER.search(question or "") and _A_MONTH.search(lead) and not _A_QUARTER.search(lead))
 
 
+def subject_first(lead: str, doc: Any, section: Any) -> str:
+    """A section's lead opening with its subject, in the cited section's own words ("Power, demand and market size: Power use rose ..."), so a
+    reader (and the answer check, B7's dry run of 23 Dec 2026) sees what it is about before the figure; nothing new is said. A lead that
+    already opens with that label is left as it is. Pure: tested."""
+    d, sec = " ".join(str(doc or "").split()), " ".join(str(section or "").split())
+    if sec and not sec[:2].isupper():
+        sec = sec[0].lower() + sec[1:]
+    label = f"{d}, {sec}" if sec else d
+    if not d or lead.lower().startswith(label.lower()):
+        return lead
+    return f"{label}: {lead}"
+
+
 def section_pieces(reads: Sequence[Dict[str, Any]], topics: Sequence[str], question: str = "") -> List[Dict[str, Any]]:
     """The leads of the sections the question's topic names (and of any section whose lead carries one of its words: exports, electric, ...)
     from FinLit AI's read of each doc (/api/learn/ai), as Learn pieces, SECTION_LINES at most. A section this member's plan does not open
@@ -707,7 +722,7 @@ def section_pieces(reads: Sequence[Dict[str, Any]], topics: Sequence[str], quest
             seen.add(lead)
             day = _day(doc.get("as_of"))
             note = (MONTHLY_NOTE if monthly(lead, question) else "") + (LOCKED_NOTE if s.get("not_read") else "")
-            out.append({"text": lead + note, "doc": doc.get("doc"), "heading": s.get("section"),
+            out.append({"text": subject_first(lead, doc.get("doc"), s.get("section")) + note, "doc": doc.get("doc"), "heading": s.get("section"),
                         "cite": f"FinLit Learn: {doc.get('doc')} › {s.get('section')}" + (f" · {day}" if day else ""), "link": s.get("link")})
             if len(out) >= SECTION_LINES:
                 return out
@@ -1114,8 +1129,8 @@ def growth_lines(sym: str, data: Dict[str, Any], metric: str, first: int, last: 
     if rate is None:
         out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; a loss at either end has no compound growth rate {src}."]
     else:
-        out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; over {n} year{'s' if n != 1 else ''}, ({b:g} ÷ {a:g})^(1/{n}) − 1 = "
-               f"{rate:.1f}% a year (in all {(b / a - 1) * 100:.1f}%) {src}."]
+        out = [f"- {sym} {what}: FY{first:02d} {amt(a)}, FY{last:02d} {amt(b)}; compound annual growth (CAGR) of {rate:.1f}% a year over {n} "
+               f"year{'s' if n != 1 else ''}, worked as ({b:g} ÷ {a:g})^(1/{n}) − 1 (in all {(b / a - 1) * 100:.1f}%) {src}."]
     if metric == "eps":
         if basis == "reported":
             out.append("- Basis: the EPS the company printed in its own filings, adjusted for each later bonus and split, so both years are on "
@@ -1248,6 +1263,19 @@ async def _risk_run(gw: Any, name: str, args: Dict[str, Any]) -> Tuple[Optional[
         return None, ""
 
 
+# a tool's reason is a finding only when the series were read and were too short ("These series share only 12 daily returns ..."); any other
+# reason (a price being prepared, a load that failed, a timeout) is said as not read just now, never as something FinLit found
+_RISK_FINDING = re.compile(r"^These (?:series|holdings and the benchmark) share only\b")
+
+
+def _risk_why(what: str, why: str) -> List[str]:
+    if not why or why.startswith("Invalid"):
+        return []
+    if _RISK_FINDING.match(why):
+        return [f"- FinLit's {what}: {why}"]
+    return [f"- FinLit could not read the {what} right now, so this is not worked out; nothing is guessed. Ask again in a few minutes."]
+
+
 async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[str]:
     """The lines for a risk ask: the shares a beta names found in FinLit's list (each weight's own words; one named share alone counts 100%),
     the tool read, and its lines; a share not found or a series FinLit cannot work out said so, never filled."""
@@ -1255,7 +1283,7 @@ async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[
     if ask["kind"] == "corr":
         data, why = await _risk_run(gw, "get_market_series", {"series": ask["series"], "lookback": ask["lookback"]})
         if data is None:
-            return [f"- FinLit's index and USD/INR series could not give this correlation: {why}"] if why and not why.startswith("Invalid") else []
+            return _risk_why("index and USD/INR series", why)
         return risk_lines("corr", data)
     holdings: List[Dict[str, Any]] = []
     for w, words in ask["weights"]:
@@ -1270,7 +1298,7 @@ async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[
         holdings = [{"symbol": syms[0], "weight": 100}]
     data, why = await _risk_run(gw, "portfolio_risk", {"holdings": holdings, "benchmark": ask["benchmark"], "lookback": ask["lookback"]})
     if data is None:
-        return [f"- FinLit's prices could not give this beta: {why}"] if why and not why.startswith("Invalid") else []
+        return _risk_why("share and index prices", why)
     return risk_lines("beta", data, [h["symbol"] for h in holdings])
 
 
@@ -1439,8 +1467,12 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
 
     async def news_job() -> Dict[str, Any]:
         got = await T.run(gw, "get_world_stories", {"hours": newsy["hours"], "words": newsy["words"][:80], "limit": STORIES_SHOWN})  # type: ignore[index]
-        if got.get("error"):
-            return {"error": True}                          # a desk not read is never "no story"
+        if got.get("error"):                                # a desk not read is never "no story": said as not read, or closed as the desk says
+            from .world import CLOSED
+            why = str(got.get("text") or "")
+            line = (f"- {why} (finlitventures.com/world)" if why.startswith(CLOSED) else
+                    "- FinLit could not read its Global Desk right now, so no story is given; nothing is guessed. Ask again in a few minutes.")
+            return {"text": json.dumps({"tool": "get_desk_stories", "data": {"lines": [line]}}), "error": False}
         try:
             data = json.loads(got["text"]).get("data") or {}
         except (ValueError, TypeError):
@@ -1626,6 +1658,33 @@ async def count_topic(redis: Any, res: Dict[str, Any], tz: Any = None, checking:
         log.warning("ask ladder: the on-topic count could not be kept", exc_info=True)
 
 
+# A question about one company's own figures that names none and comes from no company page ("What is the bank's credit cost trend, and what is
+# management guiding?", BNK-10) is not answered by the industry's lines (B7's dry run, 23 Dec 2026: a generic bank setting was served): it gets
+# the honest reply, which asks for one company.
+_ONE_UNNAMED = re.compile(r"\b(?:the|this) (?:bank|company|stock|firm|lender|insurer|business)'s\b|\bwhat is management guiding\b", re.I)
+
+
+# A line saying a read found nothing or could not be read ("ITC EPS: FinLit's financials hold no figure for FY26 ...", "FinLit could not read
+# its Global Desk right now ...", "FinLit's deals data holds no block deals ..."). When every line an answer has is such a line, it is not a
+# data answer: B7's dry run (23 Dec 2026, the coordinator's (D)) graded N-fx and NEW-10 as fails where main gave the honest reply. The answer
+# becomes the honest reply, with what was found missing said first.
+_NOT_HELD_LINE = re.compile(r"^- (?:[^:]{0,40}: )?(?:FinLit could not read\b|FinLit's [\w&/ ]{1,40}? holds? no\b|FinLit's list of companies does not "
+                            r"name\b|The Global Desk is being prepared\b)")
+
+
+class _OnlyNotHeld(Exception):
+    """Raised inside no_model when every line says a read found nothing or could not be read: the honest reply, with those lines first."""
+
+
+class _Unnamed(Exception):
+    """Raised inside no_model to go straight to the honest reply."""
+
+
+def one_unnamed(question: str, who: Sequence[str]) -> bool:
+    """A question about one company's own figures that names no company (and has no page company). Pure: tested."""
+    return not who and bool(_ONE_UNNAMED.search(question or ""))
+
+
 async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol: Optional[str] = None,
                    reads: Sequence[Tuple[str, Dict[str, Any], Any]] = (), intro: str = DATA_INTRO, seconds: float = FALLBACK_SECONDS,
                    read_more: bool = True) -> Dict[str, Any]:
@@ -1646,6 +1705,8 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
         own = await _own_answer(gw, question, until)    # task #814 part 2 (F6): our own writer's kept answer to this very question
         if own is not None:
             return {"rung": "own", "text": own["text"], "calls": [], "tools": [], "pages": [], "asOf": own.get("asOf")}
+        if one_unnamed(question, who):
+            raise _Unnamed()
         lines, used = facts_of(reads, question)
         quick = False
         if not lines and read_more and gw is not None:
@@ -1653,6 +1714,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             lines, used = facts_of(more, question)
             quick = True
         lines = describe_only(lines)
+        facts = [x for x in lines if x.startswith("- ")]
+        if facts and all(_NOT_HELD_LINE.match(x) for x in facts):
+            raise _OnlyNotHeld(facts)
         if any(x.strip() and not x.startswith(("Source:", "From FinLit Learn:")) for x in lines):
             from . import pages as P
             links = P.page_links(used) if used else []
@@ -1673,6 +1737,12 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
                 return {"rung": "data", "text": text, "calls": used, "tools": [n for n, _ in used], "pages": links,
                         **({"onTopic": round(score, 3)} if score is not None else {})}
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
+    except _Unnamed:
+        pass
+    except _OnlyNotHeld as e:
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
+        said = " ".join(x[2:].strip() for x in e.args[0])
+        return {"rung": "have", "text": said + "\n" + text, "calls": [], "tools": [], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     if hidden:
