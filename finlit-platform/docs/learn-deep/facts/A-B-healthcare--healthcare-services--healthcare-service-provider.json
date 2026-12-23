@@ -1927,7 +1927,307 @@
    ],
    "revenue_cagr_4y_pct": 7.3,
    "ttm_net_profit": 583.5,
-   "pe_ttm": 58.0
+   "pe_ttm": 58.0,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       83.3,
+       83.4,
+       83.5,
+       83.6,
+       167.6
+      ],
+      "reserves": [
+       1424.7,
+       1582.9,
+       1765.8,
+       2089.1,
+       2340.6
+      ],
+      "total_equity": [
+       1508.0,
+       1666.3,
+       1849.3,
+       2172.7,
+       2508.2
+      ],
+      "minority_interest": [
+       35.5,
+       33.2,
+       36.1,
+       33.8,
+       33.1
+      ],
+      "borrowings": [
+       345.7,
+       236.6,
+       83.3,
+       0.0,
+       0.0
+      ],
+      "other_liabilities": [
+       464.0,
+       449.4,
+       487.3,
+       510.3,
+       604.7
+      ],
+      "total_liabilities": [
+       809.7,
+       686.0,
+       570.6,
+       510.3,
+       604.7
+      ],
+      "total_assets": [
+       2353.2,
+       2385.5,
+       2456.0,
+       2716.8,
+       3146.0
+      ],
+      "fixed_assets": [
+       415.4,
+       401.0,
+       343.0,
+       335.8,
+       483.8
+      ],
+      "cwip": [
+       14.4,
+       3.0,
+       4.0,
+       3.5,
+       5.5
+      ],
+      "investments": [
+       65.5,
+       149.9,
+       113.8,
+       326.7,
+       422.6
+      ],
+      "inventories": [
+       52.4,
+       33.8,
+       37.3,
+       36.1,
+       43.9
+      ],
+      "receivables": [
+       85.4,
+       70.8,
+       77.4,
+       88.1,
+       110.7
+      ],
+      "cash": [
+       378.2,
+       263.7,
+       360.9,
+       292.6,
+       242.8
+      ],
+      "current_assets": [
+       899.8,
+       973.0,
+       1126.7,
+       1363.5,
+       1566.6
+      ],
+      "current_liabilities": [
+       500.0,
+       469.8,
+       465.2,
+       402.5,
+       450.7
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       446.7,
+       456.0,
+       535.4,
+       568.8,
+       635.7
+      ],
+      "investing": [
+       -449.2,
+       -287.3,
+       -24.3,
+       -303.1,
+       -421.9
+      ],
+      "financing": [
+       136.4,
+       -283.2,
+       -413.9,
+       -334.0,
+       -263.6
+      ],
+      "net_cash_flow": [
+       133.9,
+       -114.5,
+       97.2,
+       -68.3,
+       -49.8
+      ],
+      "capex": [
+       null,
+       -44.6,
+       -57.5,
+       -53.9,
+       -173.4
+      ],
+      "free_cash_flow": [
+       null,
+       411.4,
+       477.9,
+       514.9,
+       462.3
+      ],
+      "dividends_paid": [
+       -116.7,
+       -103.0,
+       -201.2,
+       -207.3,
+       -222.6
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      129.6,
+      190.9,
+      149.7,
+      116.8,
+      125.9
+     ],
+     "finance_costs": [
+      30.2,
+      37.5,
+      29.4,
+      22.3,
+      22.8
+     ],
+     "effective_tax_rate_pct": [
+      26.2,
+      29.9,
+      28.3,
+      21.2,
+      23.8
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      2.2,
+      2.6,
+      2.2,
+      6.3
+     ],
+     "net_debt_cash_only": [
+      -32.5,
+      -27.1,
+      -277.6,
+      -292.6,
+      -242.8
+     ],
+     "receivable_days": [
+      15,
+      13,
+      13,
+      13,
+      15
+     ],
+     "inventory_days": [
+      9,
+      6,
+      6,
+      5,
+      6
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex 476.1 is larger than the year-end fixed assets plus capital work in progress 429.8: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex 476.1 is larger than the year-end fixed assets plus capital work in progress 429.8: not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "VIJAYA",
@@ -2053,7 +2353,293 @@
    ],
    "revenue_cagr_4y_pct": 15.2,
    "ttm_net_profit": 203.68,
-   "pe_ttm": 80.09
+   "pe_ttm": 80.09,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       10.2,
+       10.2,
+       10.2,
+       10.3,
+       10.3
+      ],
+      "reserves": [
+       458.0,
+       534.5,
+       647.0,
+       785.5,
+       946.9
+      ],
+      "total_equity": [
+       468.2,
+       544.7,
+       657.2,
+       795.7,
+       957.1
+      ],
+      "minority_interest": [
+       1.3,
+       1.9,
+       2.7,
+       3.4,
+       0.0
+      ],
+      "borrowings": [
+       0.6,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "other_liabilities": [
+       243.3,
+       306.8,
+       322.8,
+       474.5,
+       549.9
+      ],
+      "total_liabilities": [
+       243.9,
+       306.8,
+       322.8,
+       474.5,
+       549.9
+      ],
+      "total_assets": [
+       713.5,
+       853.4,
+       982.8,
+       1273.6,
+       1507.0
+      ],
+      "fixed_assets": [
+       363.8,
+       294.0,
+       602.2,
+       723.7,
+       929.6
+      ],
+      "cwip": [
+       34.1,
+       249.4,
+       8.2,
+       70.3,
+       34.3
+      ],
+      "investments": [
+       54.3,
+       139.0,
+       109.2,
+       184.6,
+       228.4
+      ],
+      "inventories": [
+       4.3,
+       2.0,
+       5.2,
+       4.9,
+       4.9
+      ],
+      "receivables": [
+       9.8,
+       9.5,
+       16.2,
+       14.8,
+       20.9
+      ],
+      "cash": [
+       11.1,
+       24.2,
+       22.2,
+       12.8,
+       39.7
+      ],
+      "current_assets": [
+       269.9,
+       275.7,
+       211.3,
+       307.2,
+       321.9
+      ],
+      "current_liabilities": [
+       66.1,
+       66.2,
+       72.9,
+       162.6,
+       123.9
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       158.0,
+       164.6,
+       183.3,
+       224.5,
+       270.6
+      ],
+      "investing": [
+       -123.1,
+       -109.6,
+       -142.3,
+       -181.9,
+       -174.2
+      ],
+      "financing": [
+       -30.6,
+       -41.9,
+       -44.5,
+       -52.0,
+       -69.5
+      ],
+      "net_cash_flow": [
+       4.4,
+       13.1,
+       -3.6,
+       -9.4,
+       26.9
+      ],
+      "capex": [
+       -122.3,
+       -124.8,
+       -88.0,
+       -95.5,
+       -182.7
+      ],
+      "free_cash_flow": [
+       35.6,
+       39.8,
+       95.3,
+       128.9,
+       87.9
+      ],
+      "dividends_paid": [
+       0.0,
+       -10.2,
+       -10.2,
+       -10.3,
+       -20.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      144.1,
+      194.5,
+      154.3,
+      156.9,
+      156.4
+     ],
+     "finance_costs": [
+      16.4,
+      20.9,
+      24.0,
+      26.7,
+      33.2
+     ],
+     "effective_tax_rate_pct": [
+      24.9,
+      24.9,
+      24.6,
+      25.6,
+      25.7
+     ],
+     "capex_to_revenue_pct": [
+      26.5,
+      27.2,
+      16.1,
+      14.0,
+      22.4
+     ],
+     "net_debt_cash_only": [
+      -10.5,
+      -24.2,
+      -22.2,
+      -12.8,
+      -39.7
+     ],
+     "receivable_days": [
+      8,
+      8,
+      11,
+      8,
+      9
+     ],
+     "inventory_days": [
+      3,
+      2,
+      3,
+      3,
+      2
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "METROPOLIS",
@@ -2179,7 +2765,286 @@
    ],
    "revenue_cagr_4y_pct": 7.6,
    "ttm_net_profit": 224.3,
-   "pe_ttm": 58.73
+   "pe_ttm": 58.73,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       10.2,
+       10.2,
+       10.2,
+       10.4,
+       41.5
+      ],
+      "reserves": [
+       876.0,
+       978.0,
+       1085.9,
+       1320.6,
+       1471.7
+      ],
+      "total_equity": [
+       886.2,
+       988.2,
+       1096.2,
+       1331.0,
+       1513.2
+      ],
+      "minority_interest": [
+       2.0,
+       2.5,
+       3.1,
+       3.7,
+       11.4
+      ],
+      "borrowings": [
+       258.6,
+       79.0,
+       0.0,
+       14.2,
+       18.7
+      ],
+      "other_liabilities": [
+       383.6,
+       431.9,
+       455.8,
+       518.5,
+       594.8
+      ],
+      "total_liabilities": [
+       642.1,
+       510.9,
+       455.8,
+       532.7,
+       613.5
+      ],
+      "total_assets": [
+       1530.3,
+       1501.6,
+       1555.1,
+       1867.3,
+       2138.1
+      ],
+      "fixed_assets": [
+       139.2,
+       137.2,
+       155.9,
+       190.3,
+       215.3
+      ],
+      "investments": [
+       15.5,
+       14.8,
+       54.8,
+       71.0,
+       142.4
+      ],
+      "inventories": [
+       51.1,
+       44.6,
+       38.7,
+       47.8,
+       45.5
+      ],
+      "receivables": [
+       135.5,
+       121.9,
+       126.3,
+       147.9,
+       170.3
+      ],
+      "cash": [
+       66.0,
+       68.8,
+       62.6,
+       39.5,
+       54.8
+      ],
+      "current_assets": [
+       393.1,
+       302.7,
+       315.8,
+       345.9,
+       468.6
+      ],
+      "current_liabilities": [
+       301.6,
+       265.0,
+       245.9,
+       294.3,
+       334.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       253.3,
+       247.1,
+       264.1,
+       262.8,
+       350.7
+      ],
+      "investing": [
+       -735.0,
+       46.8,
+       -89.4,
+       -201.1,
+       -223.1
+      ],
+      "financing": [
+       162.5,
+       -292.3,
+       -181.2,
+       -86.6,
+       -115.3
+      ],
+      "net_cash_flow": [
+       -320.6,
+       2.9,
+       -6.2,
+       -24.0,
+       15.3
+      ],
+      "capex": [
+       -30.7,
+       -52.6,
+       -63.8,
+       -68.6,
+       -149.2
+      ],
+      "free_cash_flow": [
+       222.6,
+       194.5,
+       200.3,
+       194.1,
+       201.5
+      ],
+      "dividends_paid": [
+       -40.9,
+       -41.0,
+       -20.5,
+       -18.5,
+       -20.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      118.3,
+      172.9,
+      206.6,
+      181.3,
+      184.6
+     ],
+     "finance_costs": [
+      19.7,
+      26.8,
+      22.5,
+      18.6,
+      24.5
+     ],
+     "effective_tax_rate_pct": [
+      26.8,
+      23.5,
+      26.5,
+      23.8,
+      26.2
+     ],
+     "capex_to_revenue_pct": [
+      2.5,
+      4.6,
+      5.3,
+      5.2,
+      9.1
+     ],
+     "net_debt_cash_only": [
+      192.6,
+      10.2,
+      -62.6,
+      -25.3,
+      -36.1
+     ],
+     "receivable_days": [
+      40,
+      39,
+      38,
+      41,
+      38
+     ],
+     "inventory_days": [
+      15,
+      14,
+      12,
+      13,
+      10
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "THYROCARE",
@@ -2305,7 +3170,319 @@
    ],
    "revenue_cagr_4y_pct": 8.9,
    "ttm_net_profit": 144.21,
-   "pe_ttm": 57.12
+   "pe_ttm": 57.12,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       52.9,
+       52.9,
+       53.0,
+       53.0,
+       159.2
+      ],
+      "reserves": [
+       473.7,
+       481.4,
+       473.8,
+       493.8,
+       426.3
+      ],
+      "total_equity": [
+       526.6,
+       534.3,
+       526.8,
+       546.8,
+       585.5
+      ],
+      "minority_interest": [
+       0.0,
+       0.9,
+       0.9,
+       0.3,
+       0.5
+      ],
+      "borrowings": [
+       0.0,
+       0.0,
+       21.6,
+       0.0,
+       0.0
+      ],
+      "other_liabilities": [
+       81.1,
+       97.5,
+       94.7,
+       145.7,
+       161.2
+      ],
+      "total_liabilities": [
+       81.1,
+       97.5,
+       116.2,
+       145.7,
+       161.2
+      ],
+      "total_assets": [
+       607.7,
+       632.7,
+       643.9,
+       692.8,
+       747.2
+      ],
+      "fixed_assets": [
+       149.6,
+       157.4,
+       168.4,
+       148.7,
+       205.6
+      ],
+      "cwip": [
+       3.0,
+       1.6,
+       2.5,
+       14.2,
+       3.1
+      ],
+      "investments": [
+       159.5,
+       128.6,
+       136.8,
+       137.4,
+       151.5
+      ],
+      "inventories": [
+       24.5,
+       27.7,
+       47.5,
+       46.5,
+       48.5
+      ],
+      "receivables": [
+       93.2,
+       85.1,
+       43.5,
+       73.0,
+       73.9
+      ],
+      "cash": [
+       13.6,
+       17.8,
+       9.3,
+       17.7,
+       38.3
+      ],
+      "current_assets": [
+       279.9,
+       272.9,
+       278.5,
+       337.7,
+       372.3
+      ],
+      "current_liabilities": [
+       64.5,
+       77.1,
+       90.5,
+       121.8,
+       109.9
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       267.0,
+       129.3,
+       167.6,
+       191.3,
+       213.2
+      ],
+      "investing": [
+       -119.7,
+       -39.0,
+       -91.3,
+       -52.5,
+       -23.0
+      ],
+      "financing": [
+       -146.8,
+       -86.2,
+       -84.8,
+       -130.4,
+       -169.6
+      ],
+      "net_cash_flow": [
+       0.4,
+       4.1,
+       -8.4,
+       8.4,
+       20.6
+      ],
+      "capex": [
+       null,
+       null,
+       -69.6,
+       -44.9,
+       -20.9
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       98.1,
+       146.4,
+       192.4
+      ],
+      "dividends_paid": [
+       -79.3,
+       -79.3,
+       -95.3,
+       -95.3,
+       -148.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      151.6,
+      200.5,
+      236.9,
+      209.0,
+      130.8
+     ],
+     "finance_costs": [
+      2.4,
+      2.4,
+      4.2,
+      3.0,
+      2.8
+     ],
+     "effective_tax_rate_pct": [
+      22.6,
+      27.7,
+      27.7,
+      37.2,
+      23.7
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      12.2,
+      6.5,
+      2.5
+     ],
+     "net_debt_cash_only": [
+      -13.6,
+      -17.8,
+      12.3,
+      -17.7,
+      -38.3
+     ],
+     "receivable_days": [
+      58,
+      59,
+      28,
+      39,
+      33
+     ],
+     "inventory_days": [
+      15,
+      19,
+      30,
+      25,
+      21
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex 212.7 is larger than the year-end fixed assets plus capital work in progress 152.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex 212.7 is larger than the year-end fixed assets plus capital work in progress 152.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex 228.4 is larger than the year-end fixed assets plus capital work in progress 159.0: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex 228.4 is larger than the year-end fixed assets plus capital work in progress 159.0: not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "NEPHROPLUS",
@@ -2398,7 +3575,286 @@
    "operating_profit_yearly": [],
    "op_margin_yearly_pct": null,
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       15.7,
+       15.7,
+       16.1,
+       16.1,
+       16.2
+      ],
+      "reserves": [
+       668.7,
+       723.0,
+       793.7,
+       866.6,
+       964.2
+      ],
+      "total_equity": [
+       684.4,
+       738.7,
+       809.8,
+       882.8,
+       980.4
+      ],
+      "borrowings": [
+       41.0,
+       32.5,
+       159.8,
+       203.5,
+       534.3
+      ],
+      "other_liabilities": [
+       150.8,
+       138.7,
+       202.3,
+       195.3,
+       309.0
+      ],
+      "total_liabilities": [
+       191.7,
+       171.2,
+       362.1,
+       398.8,
+       843.3
+      ],
+      "total_assets": [
+       876.1,
+       909.9,
+       1171.9,
+       1281.6,
+       1823.7
+      ],
+      "fixed_assets": [
+       383.4,
+       467.9,
+       644.7,
+       667.4,
+       651.6
+      ],
+      "cwip": [
+       28.3,
+       25.5,
+       9.8,
+       3.0,
+       208.1
+      ],
+      "investments": [
+       0.3,
+       0.3,
+       0.3,
+       31.5,
+       57.4
+      ],
+      "inventories": [
+       9.2,
+       25.1,
+       35.8,
+       29.5,
+       26.7
+      ],
+      "receivables": [
+       57.9,
+       73.1,
+       176.3,
+       277.8,
+       295.5
+      ],
+      "cash": [
+       88.5,
+       22.7,
+       2.4,
+       3.9,
+       30.2
+      ],
+      "current_assets": [
+       334.1,
+       225.8,
+       421.2,
+       414.5,
+       738.3
+      ],
+      "current_liabilities": [
+       148.8,
+       99.2,
+       281.5,
+       305.4,
+       275.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       128.4,
+       76.3,
+       24.3,
+       87.3,
+       143.1
+      ],
+      "investing": [
+       -240.6,
+       -108.9,
+       -128.9,
+       -99.6,
+       -396.0
+      ],
+      "financing": [
+       176.0,
+       -33.1,
+       84.2,
+       13.8,
+       279.3
+      ],
+      "net_cash_flow": [
+       63.8,
+       -65.7,
+       -20.3,
+       1.5,
+       26.4
+      ],
+      "capex": [
+       -132.2,
+       -141.4,
+       -193.9,
+       -126.6,
+       -219.3
+      ],
+      "free_cash_flow": [
+       -3.8,
+       -65.1,
+       -169.5,
+       -39.3,
+       -76.2
+      ],
+      "dividends_paid": [
+       0.0,
+       -7.8,
+       -8.6,
+       -8.1,
+       -8.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      187.7,
+      122.8,
+      42.8,
+      112.5,
+      141.1
+     ],
+     "finance_costs": [
+      18.5,
+      7.7,
+      16.5,
+      24.6,
+      34.4
+     ],
+     "effective_tax_rate_pct": [
+      20.9,
+      22.6,
+      18.8,
+      24.4,
+      22.2
+     ],
+     "capex_to_revenue_pct": [
+      29.0,
+      29.0,
+      31.3,
+      17.7,
+      28.4
+     ],
+     "net_debt_cash_only": [
+      -47.5,
+      9.8,
+      157.4,
+      199.6,
+      504.1
+     ],
+     "receivable_days": [
+      46,
+      55,
+      104,
+      141,
+      140
+     ],
+     "inventory_days": [
+      7,
+      19,
+      21,
+      15,
+      13
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "SURAKSHA",
@@ -2518,7 +3974,265 @@
     30.7
    ],
    "ttm_net_profit": 41.82,
-   "pe_ttm": 38.61
+   "pe_ttm": 38.61,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       10.4,
+       10.4
+      ],
+      "reserves": [
+       null,
+       null,
+       200.8,
+       234.4
+      ],
+      "total_equity": [
+       155.5,
+       179.2,
+       211.2,
+       244.8
+      ],
+      "minority_interest": [
+       null,
+       null,
+       -1.0,
+       -1.4
+      ],
+      "borrowings": [
+       null,
+       null,
+       5.8,
+       1.7
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       117.5,
+       202.9
+      ],
+      "total_liabilities": [
+       125.7,
+       121.0,
+       123.3,
+       204.6
+      ],
+      "total_assets": [
+       281.2,
+       300.2,
+       333.5,
+       448.1
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       147.1,
+       193.6
+      ],
+      "cwip": [
+       null,
+       null,
+       10.1,
+       35.1
+      ],
+      "investments": [
+       null,
+       null,
+       1.0,
+       0.0
+      ],
+      "inventories": [
+       null,
+       null,
+       8.1,
+       8.1
+      ],
+      "receivables": [
+       null,
+       null,
+       13.8,
+       22.8
+      ],
+      "cash": [
+       null,
+       null,
+       2.2,
+       3.2
+      ],
+      "current_assets": [
+       null,
+       null,
+       47.1,
+       62.6
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       42.7,
+       59.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       44.1,
+       60.5,
+       63.4,
+       81.8
+      ],
+      "investing": [
+       -20.8,
+       -35.0,
+       -39.6,
+       -52.2
+      ],
+      "financing": [
+       -24.3,
+       -25.1,
+       -24.1,
+       -28.7
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       -0.3,
+       1.0
+      ],
+      "capex": [
+       null,
+       null,
+       -42.0,
+       -67.3
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       21.3,
+       14.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      726.5,
+      261.6,
+      199.2,
+      254.1
+     ],
+     "finance_costs": [
+      null,
+      null,
+      8.4,
+      12.6
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      25.2,
+      29.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      16.7,
+      21.7
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      3.6,
+      -1.5
+     ],
+     "receivable_days": [
+      null,
+      null,
+      20,
+      27
+     ],
+     "inventory_days": [
+      null,
+      null,
+      12,
+      10
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "3BBLACKBIO",
@@ -2644,7 +4358,319 @@
    ],
    "revenue_cagr_4y_pct": 15.2,
    "ttm_net_profit": 58.62,
-   "pe_ttm": 19.18
+   "pe_ttm": 19.18,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       7.5,
+       7.5,
+       8.6,
+       8.6,
+       8.6
+      ],
+      "reserves": [
+       145.5,
+       163.7,
+       214.5,
+       259.9,
+       315.8
+      ],
+      "total_equity": [
+       153.0,
+       171.2,
+       223.1,
+       268.4,
+       324.4
+      ],
+      "minority_interest": [
+       19.1,
+       24.7,
+       2.4,
+       2.6,
+       7.3
+      ],
+      "borrowings": [
+       2.5,
+       2.0,
+       0.8,
+       0.3,
+       3.1
+      ],
+      "other_liabilities": [
+       17.5,
+       16.1,
+       21.8,
+       24.4,
+       43.2
+      ],
+      "total_liabilities": [
+       20.0,
+       18.1,
+       22.6,
+       24.7,
+       46.4
+      ],
+      "total_assets": [
+       192.1,
+       214.1,
+       248.1,
+       295.7,
+       378.0
+      ],
+      "fixed_assets": [
+       6.6,
+       7.8,
+       7.4,
+       7.2,
+       27.6
+      ],
+      "cwip": [
+       0.1,
+       0.1,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       92.6,
+       91.7,
+       117.3,
+       156.3,
+       157.7
+      ],
+      "inventories": [
+       7.4,
+       8.0,
+       8.4,
+       8.7,
+       18.4
+      ],
+      "receivables": [
+       30.0,
+       33.9,
+       36.2,
+       36.5,
+       50.1
+      ],
+      "cash": [
+       3.3,
+       6.0,
+       13.6,
+       12.5,
+       38.3
+      ],
+      "current_assets": [
+       81.5,
+       114.2,
+       123.4,
+       132.2,
+       192.7
+      ],
+      "current_liabilities": [
+       16.9,
+       14.2,
+       17.5,
+       18.6,
+       36.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       37.3,
+       22.9,
+       26.9,
+       43.4,
+       52.5
+      ],
+      "investing": [
+       -28.4,
+       12.1,
+       -20.3,
+       -33.9,
+       -23.6
+      ],
+      "financing": [
+       -15.1,
+       -5.0,
+       -3.6,
+       -3.2,
+       -0.5
+      ],
+      "net_cash_flow": [
+       -6.2,
+       30.3,
+       2.9,
+       6.7,
+       31.8
+      ],
+      "capex": [
+       null,
+       -0.9,
+       null,
+       -0.9,
+       -31.2
+      ],
+      "free_cash_flow": [
+       null,
+       22.0,
+       null,
+       42.5,
+       21.2
+      ],
+      "dividends_paid": [
+       -15.5,
+       -4.4,
+       -2.2,
+       -2.6,
+       -3.4
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      132.3,
+      101.0,
+      82.2,
+      91.1,
+      89.6
+     ],
+     "finance_costs": [
+      0.1,
+      0.2,
+      0.1,
+      0.1,
+      0.2
+     ],
+     "effective_tax_rate_pct": [
+      25.5,
+      26.5,
+      27.6,
+      25.5,
+      22.1
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      1.5,
+      null,
+      0.9,
+      22.0
+     ],
+     "net_debt_cash_only": [
+      -0.8,
+      -4.0,
+      -12.8,
+      -12.2,
+      -35.2
+     ],
+     "receivable_days": [
+      136,
+      200,
+      178,
+      138,
+      129
+     ],
+     "inventory_days": [
+      33,
+      47,
+      41,
+      33,
+      47
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex 36.1 is larger than the year-end fixed assets plus capital work in progress 6.7: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex 36.1 is larger than the year-end fixed assets plus capital work in progress 6.7: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 20.3: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 20.3: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "HEALTHX",
@@ -2770,7 +4796,318 @@
    ],
    "revenue_cagr_4y_pct": 20.2,
    "ttm_net_profit": -18.54,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       31.8,
+       31.8,
+       31.8,
+       31.8,
+       31.8
+      ],
+      "reserves": [
+       876.4,
+       721.6,
+       730.6,
+       638.1,
+       609.1
+      ],
+      "total_equity": [
+       908.2,
+       753.4,
+       762.4,
+       669.9,
+       640.9
+      ],
+      "minority_interest": [
+       299.3,
+       240.2,
+       237.2,
+       194.7,
+       124.4
+      ],
+      "borrowings": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       22.1
+      ],
+      "other_liabilities": [
+       70.3,
+       212.3,
+       150.1,
+       109.8,
+       148.4
+      ],
+      "total_liabilities": [
+       70.3,
+       212.3,
+       150.1,
+       109.8,
+       170.5
+      ],
+      "total_assets": [
+       1277.8,
+       1205.8,
+       1149.6,
+       974.4,
+       935.8
+      ],
+      "fixed_assets": [
+       57.2,
+       68.1,
+       71.6,
+       63.4,
+       78.2
+      ],
+      "cwip": [
+       0.4,
+       1.0,
+       0.3,
+       10.2,
+       1.2
+      ],
+      "investments": [
+       666.0,
+       512.8,
+       676.1,
+       575.4,
+       518.7
+      ],
+      "inventories": [
+       113.5,
+       180.8,
+       115.8,
+       110.3,
+       144.7
+      ],
+      "receivables": [
+       21.2,
+       35.1,
+       42.6,
+       10.0,
+       7.7
+      ],
+      "cash": [
+       13.0,
+       31.7,
+       33.6,
+       12.4,
+       30.2
+      ],
+      "current_assets": [
+       349.4,
+       415.5,
+       209.3,
+       139.8,
+       193.0
+      ],
+      "current_liabilities": [
+       51.0,
+       81.0,
+       45.1,
+       64.2,
+       91.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -331.0,
+       -104.5,
+       38.2,
+       -17.3,
+       -73.8
+      ],
+      "investing": [
+       343.4,
+       124.1,
+       -33.9,
+       -1.1,
+       171.2
+      ],
+      "financing": [
+       -11.4,
+       -0.9,
+       -2.4,
+       -0.4,
+       -79.6
+      ],
+      "net_cash_flow": [
+       1.0,
+       18.7,
+       1.9,
+       -18.9,
+       17.8
+      ],
+      "capex": [
+       null,
+       null,
+       -14.2,
+       -10.4,
+       -14.9
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       23.9,
+       -27.7,
+       -88.8
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -46.7,
+      null,
+      430.2,
+      null,
+      -6254.2
+     ],
+     "finance_costs": [
+      1.6,
+      0.9,
+      1.0,
+      0.2,
+      0.8
+     ],
+     "effective_tax_rate_pct": [
+      11.8,
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: no tax rate, profit before tax was nil or a loss",
+      "FY24: no tax rate, the tax line is a credit",
+      "FY25: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      1.0,
+      0.9,
+      1.1
+     ],
+     "net_debt_cash_only": [
+      -13.0,
+      -31.7,
+      -33.6,
+      -12.4,
+      -8.1
+     ],
+     "receivable_days": [
+      12,
+      12,
+      11,
+      3,
+      2
+     ],
+     "inventory_days": [
+      66,
+      63,
+      31,
+      36,
+      40
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY22",
+      "reason": "capex 922.3 is larger than the year-end fixed assets plus capital work in progress 57.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY22",
+      "reason": "free cash flow is worked from that capex: capex 922.3 is larger than the year-end fixed assets plus capital work in progress 57.6: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex 429.7 is larger than the year-end fixed assets plus capital work in progress 69.1: not the company's capex as stored"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex 429.7 is larger than the year-end fixed assets plus capital work in progress 69.1: not the company's capex as stored"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "CREDENT",
@@ -2795,7 +5132,93 @@
    "operating_profit_yearly": [],
    "op_margin_yearly_pct": null,
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "total_equity": [
+       43.8
+      ],
+      "total_liabilities": [
+       37.8
+      ],
+      "total_assets": [
+       81.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -6.6
+      ],
+      "investing": [
+       -10.8
+      ],
+      "financing": [
+       18.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -35.9
+     ],
+     "finance_costs": [
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null
+     ],
+     "net_debt_cash_only": [
+      null
+     ],
+     "receivable_days": [
+      null
+     ],
+     "inventory_days": [
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "ONEGLOBAL",
@@ -2814,7 +5237,290 @@
    "operating_profit_yearly": [],
    "op_margin_yearly_pct": null,
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       7.1,
+       7.1,
+       7.1,
+       19.5,
+       19.5
+      ],
+      "reserves": [
+       -1.2,
+       0.2,
+       7.3,
+       52.2,
+       121.7
+      ],
+      "total_equity": [
+       5.9,
+       7.3,
+       14.4,
+       71.7,
+       141.2
+      ],
+      "borrowings": [
+       0.3,
+       0.3,
+       0.3,
+       0.3,
+       0.0
+      ],
+      "other_liabilities": [
+       2.2,
+       5.2,
+       17.1,
+       37.9,
+       114.0
+      ],
+      "total_liabilities": [
+       2.6,
+       5.5,
+       17.4,
+       38.2,
+       114.1
+      ],
+      "total_assets": [
+       8.5,
+       12.8,
+       31.8,
+       109.9,
+       255.3
+      ],
+      "fixed_assets": [
+       1.0,
+       0.9,
+       0.7,
+       2.4,
+       1.8
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "investments": [
+       2.8,
+       2.8,
+       2.8,
+       0.2,
+       0.5
+      ],
+      "inventories": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "receivables": [
+       4.0,
+       8.1,
+       26.2,
+       57.6,
+       216.6
+      ],
+      "cash": [
+       0.1,
+       0.0,
+       1.2,
+       27.1,
+       15.7
+      ],
+      "current_assets": [
+       4.5,
+       9.0,
+       28.2,
+       88.6,
+       234.4
+      ],
+      "current_liabilities": [
+       2.2,
+       5.2,
+       17.1,
+       37.9,
+       114.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       0.5,
+       0.1,
+       1.2,
+       14.4,
+       2.8
+      ],
+      "investing": [
+       -0.5,
+       -0.2,
+       -0.0,
+       0.1,
+       -0.3
+      ],
+      "financing": [
+       0.0,
+       0.0,
+       0.0,
+       0.7,
+       -0.3
+      ],
+      "net_cash_flow": [
+       -0.0,
+       -0.0,
+       1.2,
+       15.3,
+       2.1
+      ],
+      "capex": [
+       -0.5,
+       -0.2,
+       -0.0,
+       -0.1,
+       -0.0
+      ],
+      "free_cash_flow": [
+       -0.0,
+       -0.0,
+       1.2,
+       14.3,
+       2.7
+      ],
+      "dividends_paid": [
+       0.0,
+       0.0,
+       0.0,
+       0.7,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      47.6,
+      7.2,
+      16.9,
+      77.2,
+      4.0
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      25.2,
+      25.1,
+      25.1
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, the tax line is a credit",
+      "FY23: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      8.2,
+      1.1,
+      0.0,
+      0.1,
+      0.0
+     ],
+     "net_debt_cash_only": [
+      0.2,
+      0.3,
+      -0.9,
+      -26.8,
+      -15.7
+     ],
+     "receivable_days": [
+      240,
+      163,
+      152,
+      143,
+      159
+     ],
+     "inventory_days": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "GAUDIUMIVF",
@@ -2888,7 +5594,260 @@
     36.1
    ],
    "ttm_net_profit": 23.18,
-   "pe_ttm": 28.99
+   "pe_ttm": 28.99,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       null,
+       36.4
+      ],
+      "reserves": [
+       null,
+       null,
+       null,
+       115.9
+      ],
+      "total_equity": [
+       22.7,
+       33.3,
+       46.3,
+       152.3
+      ],
+      "borrowings": [
+       null,
+       null,
+       null,
+       23.1
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       null,
+       17.7
+      ],
+      "total_liabilities": [
+       13.9,
+       24.0,
+       42.2,
+       40.8
+      ],
+      "total_assets": [
+       36.6,
+       57.3,
+       88.5,
+       193.1
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       null,
+       7.5
+      ],
+      "investments": [
+       null,
+       null,
+       null,
+       5.0
+      ],
+      "inventories": [
+       null,
+       null,
+       null,
+       3.5
+      ],
+      "receivables": [
+       null,
+       null,
+       null,
+       53.4
+      ],
+      "cash": [
+       null,
+       null,
+       null,
+       8.8
+      ],
+      "current_assets": [
+       null,
+       null,
+       null,
+       73.3
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       null,
+       38.5
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       23.9,
+       3.4,
+       8.7,
+       7.2
+      ],
+      "investing": [
+       -15.6,
+       -5.4,
+       -15.2,
+       -87.7
+      ],
+      "financing": [
+       5.2,
+       -1.2,
+       1.8,
+       82.0
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       null,
+       1.6
+      ],
+      "capex": [
+       null,
+       null,
+       null,
+       -6.7
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       null,
+       0.5
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      176.8,
+      32.9,
+      45.4,
+      29.4
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      3.5
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      23.9
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      6.4
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      14.3
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      187
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      12
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "CHANDAN",
@@ -2952,7 +5911,209 @@
     19.0
    ],
    "ttm_net_profit": 37.22,
-   "pe_ttm": 14.77
+   "pe_ttm": 14.77,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       24.4,
+       24.4
+      ],
+      "reserves": [
+       null,
+       null,
+       98.2,
+       146.5
+      ],
+      "total_equity": [
+       30.1,
+       43.6,
+       122.6,
+       171.0
+      ],
+      "minority_interest": [
+       null,
+       null,
+       3.8,
+       5.3
+      ],
+      "borrowings": [
+       null,
+       null,
+       48.2,
+       53.8
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       36.0,
+       59.5
+      ],
+      "total_liabilities": [
+       68.1,
+       74.5,
+       84.2,
+       113.2
+      ],
+      "total_assets": [
+       98.1,
+       118.1,
+       210.6,
+       289.5
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       71.9,
+       96.8
+      ],
+      "cwip": [
+       null,
+       null,
+       4.1,
+       12.0
+      ],
+      "investments": [
+       null,
+       null,
+       1.1,
+       20.0
+      ],
+      "inventories": [
+       null,
+       null,
+       31.4,
+       33.7
+      ],
+      "receivables": [
+       null,
+       null,
+       46.7,
+       86.4
+      ],
+      "cash": [
+       null,
+       null,
+       6.2,
+       3.6
+      ],
+      "current_assets": [
+       null,
+       null,
+       110.3,
+       164.7
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       56.9,
+       77.3
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -29.1,
+       16.2
+      ],
+      "investing": [
+       -35.8,
+       -39.9
+      ],
+      "financing": [
+       67.1,
+       21.1
+      ],
+      "net_cash_flow": [
+       2.3,
+       -2.6
+      ],
+      "capex": [
+       -38.7,
+       -42.6
+      ],
+      "free_cash_flow": [
+       -67.8,
+       -26.4
+      ],
+      "dividends_paid": [
+       -3.0,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -131.3,
+      59.9
+     ],
+     "finance_costs": [
+      4.6,
+      5.9
+     ],
+     "effective_tax_rate_pct": [
+      26.7,
+      25.4
+     ],
+     "capex_to_revenue_pct": [
+      16.8,
+      15.4
+     ],
+     "net_debt_cash_only": [
+      42.0,
+      50.2
+     ],
+     "receivable_days": [
+      74,
+      114
+     ],
+     "inventory_days": [
+      50,
+      45
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "PRAMODINI",
@@ -2983,7 +6144,183 @@
    "operating_profit_yearly": [],
    "op_margin_yearly_pct": null,
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "total_equity": [
+       19.7,
+       27.0,
+       35.8,
+       53.1
+      ],
+      "total_liabilities": [
+       29.8,
+       22.8,
+       20.7,
+       40.5
+      ],
+      "total_assets": [
+       49.6,
+       49.8,
+       56.5,
+       93.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       11.9,
+       9.8,
+       22.1,
+       25.4
+      ],
+      "investing": [
+       -12.1,
+       -1.4,
+       -14.7,
+       -30.6
+      ],
+      "financing": [
+       2.8,
+       -10.8,
+       -2.4,
+       5.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      null,
+      137.3,
+      198.4,
+      146.1
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements",
+      "FY26: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "receivable_days": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY23",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY26",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "540788",
@@ -3264,7 +6601,272 @@
    ],
    "revenue_cagr_4y_pct": 11.2,
    "ttm_net_profit": 2.09,
-   "pe_ttm": 51.64
+   "pe_ttm": 51.64,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       7.0,
+       7.0,
+       7.0,
+       7.0,
+       7.0
+      ],
+      "reserves": [
+       10.9,
+       14.1,
+       15.2,
+       16.6,
+       18.6
+      ],
+      "total_equity": [
+       17.9,
+       21.1,
+       22.2,
+       23.6,
+       25.6
+      ],
+      "borrowings": [
+       34.8,
+       30.4,
+       29.3,
+       28.1,
+       30.2
+      ],
+      "other_liabilities": [
+       11.8,
+       8.9,
+       10.5,
+       13.7,
+       16.2
+      ],
+      "total_liabilities": [
+       46.6,
+       39.3,
+       39.7,
+       41.7,
+       46.4
+      ],
+      "total_assets": [
+       64.5,
+       60.4,
+       62.0,
+       65.3,
+       71.9
+      ],
+      "fixed_assets": [
+       44.2,
+       43.0,
+       42.2,
+       46.4,
+       47.4
+      ],
+      "cwip": [
+       1.6,
+       0.0,
+       2.7,
+       0.0,
+       0.4
+      ],
+      "inventories": [
+       0.2,
+       0.2,
+       0.4,
+       0.6,
+       0.2
+      ],
+      "receivables": [
+       10.3,
+       10.7,
+       10.4,
+       11.3,
+       14.7
+      ],
+      "cash": [
+       0.4,
+       0.3,
+       0.7,
+       0.6,
+       0.2
+      ],
+      "current_assets": [
+       14.1,
+       13.9,
+       14.6,
+       16.3,
+       18.9
+      ],
+      "current_liabilities": [
+       15.6,
+       12.5,
+       18.9,
+       23.9,
+       23.1
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       7.9,
+       8.2,
+       11.6,
+       11.8,
+       8.6
+      ],
+      "investing": [
+       -2.7,
+       -0.7,
+       -6.8,
+       -7.6,
+       -7.8
+      ],
+      "financing": [
+       -5.1,
+       -7.6,
+       -4.4,
+       -4.2,
+       -1.2
+      ],
+      "net_cash_flow": [
+       0.1,
+       -0.1,
+       0.3,
+       -0.0,
+       -0.4
+      ],
+      "capex": [
+       -1.2,
+       -4.1,
+       -4.4,
+       -7.7,
+       -7.8
+      ],
+      "free_cash_flow": [
+       6.7,
+       4.1,
+       7.1,
+       4.1,
+       0.8
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      3761.9,
+      255.5,
+      1045.0,
+      776.3,
+      438.8
+     ],
+     "finance_costs": [
+      3.2,
+      3.5,
+      3.0,
+      2.6,
+      2.8
+     ],
+     "effective_tax_rate_pct": [
+      43.2,
+      13.7,
+      33.1,
+      29.3,
+      38.6
+     ],
+     "capex_to_revenue_pct": [
+      4.0,
+      11.9,
+      12.0,
+      18.4,
+      17.0
+     ],
+     "net_debt_cash_only": [
+      34.4,
+      30.1,
+      28.6,
+      27.5,
+      30.0
+     ],
+     "receivable_days": [
+      125,
+      113,
+      103,
+      99,
+      117
+     ],
+     "inventory_days": [
+      2,
+      2,
+      4,
+      5,
+      2
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "INVICTA",
@@ -3308,7 +6910,216 @@
     30.2
    ],
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       null,
+       null,
+       12.6
+      ],
+      "reserves": [
+       null,
+       null,
+       37.4
+      ],
+      "total_equity": [
+       11.1,
+       13.6,
+       49.9
+      ],
+      "borrowings": [
+       null,
+       null,
+       3.7
+      ],
+      "other_liabilities": [
+       null,
+       null,
+       6.7
+      ],
+      "total_liabilities": [
+       4.7,
+       7.6,
+       10.3
+      ],
+      "total_assets": [
+       15.8,
+       21.2,
+       60.2
+      ],
+      "fixed_assets": [
+       null,
+       null,
+       19.2
+      ],
+      "investments": [
+       null,
+       null,
+       6.2
+      ],
+      "inventories": [
+       null,
+       null,
+       0.6
+      ],
+      "receivables": [
+       null,
+       null,
+       0.6
+      ],
+      "cash": [
+       null,
+       null,
+       22.2
+      ],
+      "current_assets": [
+       null,
+       null,
+       34.3
+      ],
+      "current_liabilities": [
+       null,
+       null,
+       7.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       4.2,
+       6.6,
+       2.9
+      ],
+      "investing": [
+       -10.0,
+       -5.2,
+       -13.7
+      ],
+      "financing": [
+       7.1,
+       -0.5,
+       30.8
+      ],
+      "net_cash_flow": [
+       null,
+       null,
+       20.1
+      ],
+      "capex": [
+       null,
+       null,
+       -14.8
+      ],
+      "free_cash_flow": [
+       null,
+       null,
+       -11.9
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      110.2,
+      133.9,
+      59.1
+     ],
+     "finance_costs": [
+      null,
+      null,
+      0.2
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      30.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      null,
+      45.7
+     ],
+     "net_debt_cash_only": [
+      null,
+      null,
+      -18.5
+     ],
+     "receivable_days": [
+      null,
+      null,
+      7
+     ],
+     "inventory_days": [
+      null,
+      null,
+      7
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY24",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     },
+     {
+      "table": "worked_out",
+      "row": "net_debt_cash_only",
+      "year": "FY25",
+      "reason": "borrowings are not stated in the stored balance sheet: not zero, so no net debt"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "544673",
@@ -3337,7 +7148,124 @@
     15.1
    ],
    "ttm_net_profit": null,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       15.1
+      ],
+      "reserves": [
+       43.5
+      ],
+      "total_equity": [
+       58.5
+      ],
+      "borrowings": [
+       37.1
+      ],
+      "other_liabilities": [
+       22.9
+      ],
+      "total_liabilities": [
+       60.0
+      ],
+      "total_assets": [
+       118.6
+      ],
+      "fixed_assets": [
+       46.5
+      ],
+      "investments": [
+       17.0
+      ],
+      "inventories": [
+       7.1
+      ],
+      "receivables": [
+       15.8
+      ],
+      "cash": [
+       9.4
+      ],
+      "current_assets": [
+       43.4
+      ],
+      "current_liabilities": [
+       43.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY26"
+     ],
+     "year_ends": [
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       3.8
+      ],
+      "investing": [
+       -40.3
+      ],
+      "financing": [
+       45.1
+      ],
+      "net_cash_flow": [
+       8.6
+      ],
+      "capex": [
+       -22.6
+      ],
+      "free_cash_flow": [
+       -18.8
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      72.4
+     ],
+     "finance_costs": [
+      2.4
+     ],
+     "effective_tax_rate_pct": [
+      12.4
+     ],
+     "capex_to_revenue_pct": [
+      27.2
+     ],
+     "net_debt_cash_only": [
+      27.7
+     ],
+     "receivable_days": [
+      69
+     ],
+     "inventory_days": [
+      31
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "526301",
@@ -3463,7 +7391,258 @@
    ],
    "revenue_cagr_4y_pct": -6.3,
    "ttm_net_profit": 2.15,
-   "pe_ttm": 20.43
+   "pe_ttm": 20.43,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY21",
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2021-03-31",
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       10.0,
+       10.0,
+       10.0,
+       10.0,
+       10.0
+      ],
+      "reserves": [
+       -17.1,
+       -16.8,
+       -15.1,
+       -13.1,
+       -11.2
+      ],
+      "total_equity": [
+       -7.2,
+       -6.8,
+       -5.1,
+       -3.1,
+       -1.2
+      ],
+      "minority_interest": [
+       -0.3,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "borrowings": [
+       4.5,
+       6.4,
+       5.8,
+       5.0,
+       5.0
+      ],
+      "other_liabilities": [
+       7.4,
+       4.9,
+       3.9,
+       3.5,
+       3.2
+      ],
+      "total_liabilities": [
+       11.9,
+       11.2,
+       9.6,
+       8.5,
+       8.2
+      ],
+      "total_assets": [
+       4.4,
+       4.4,
+       4.5,
+       5.4,
+       6.9
+      ],
+      "fixed_assets": [
+       1.9,
+       1.5,
+       1.5,
+       1.6,
+       1.9
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.5
+      ],
+      "inventories": [
+       0.1,
+       0.2,
+       0.1,
+       0.1,
+       0.1
+      ],
+      "receivables": [
+       0.8,
+       0.5,
+       0.7,
+       0.4,
+       0.6
+      ],
+      "cash": [
+       0.3,
+       0.6,
+       0.8,
+       1.9,
+       1.9
+      ],
+      "current_assets": [
+       1.9,
+       2.1,
+       1.7,
+       2.6,
+       4.2
+      ],
+      "current_liabilities": [
+       8.0,
+       5.2,
+       3.6,
+       3.3,
+       3.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31"
+     ],
+     "rows": {
+      "operating": [
+       1.8,
+       2.0,
+       2.7,
+       2.5
+      ],
+      "investing": [
+       -1.8,
+       -0.3,
+       -0.2,
+       -1.9
+      ],
+      "financing": [
+       0.3,
+       -1.4,
+       -1.3,
+       -0.6
+      ],
+      "net_cash_flow": [
+       0.2,
+       0.2,
+       1.1,
+       -0.0
+      ],
+      "capex": [
+       -0.2,
+       -0.4,
+       -0.2,
+       -0.5
+      ],
+      "free_cash_flow": [
+       1.6,
+       1.6,
+       2.5,
+       2.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      79.3,
+      119.8,
+      135.0,
+      131.6
+     ],
+     "finance_costs": [
+      0.5,
+      0.6,
+      0.6,
+      0.5
+     ],
+     "effective_tax_rate_pct": [
+      15.0,
+      12.1,
+      12.3,
+      24.0
+     ],
+     "capex_to_revenue_pct": [
+      1.5,
+      4.0,
+      2.0,
+      5.1
+     ],
+     "net_debt_cash_only": [
+      5.8,
+      5.0,
+      3.1,
+      3.1
+     ],
+     "receivable_days": [
+      14,
+      26,
+      14,
+      22
+     ],
+     "inventory_days": [
+      6,
+      4,
+      4,
+      4
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "530897",
@@ -3589,7 +7768,279 @@
    ],
    "revenue_cagr_4y_pct": -2.9,
    "ttm_net_profit": 2.19,
-   "pe_ttm": 15.3
+   "pe_ttm": 15.3,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       3.4,
+       3.4,
+       3.4,
+       3.4,
+       3.4
+      ],
+      "reserves": [
+       20.6,
+       24.9,
+       32.8,
+       35.2,
+       30.2
+      ],
+      "total_equity": [
+       23.9,
+       28.2,
+       36.1,
+       38.5,
+       33.6
+      ],
+      "borrowings": [
+       0.5,
+       0.6,
+       1.2,
+       1.8,
+       1.6
+      ],
+      "other_liabilities": [
+       2.7,
+       1.9,
+       2.6,
+       1.3,
+       0.3
+      ],
+      "total_liabilities": [
+       3.2,
+       2.5,
+       3.8,
+       3.1,
+       1.9
+      ],
+      "total_assets": [
+       27.1,
+       30.7,
+       39.9,
+       41.6,
+       35.5
+      ],
+      "fixed_assets": [
+       5.6,
+       5.2,
+       5.6,
+       5.6,
+       5.1
+      ],
+      "investments": [
+       16.1,
+       22.3,
+       28.9,
+       31.9,
+       26.0
+      ],
+      "inventories": [
+       2.8,
+       0.7,
+       0.6,
+       0.8,
+       0.8
+      ],
+      "receivables": [
+       0.8,
+       0.1,
+       0.1,
+       0.4,
+       0.5
+      ],
+      "cash": [
+       1.4,
+       1.7,
+       2.4,
+       2.3,
+       1.4
+      ],
+      "current_assets": [
+       5.2,
+       3.0,
+       5.0,
+       4.0,
+       2.9
+      ],
+      "current_liabilities": [
+       1.7,
+       1.9,
+       1.7,
+       2.4,
+       0.3
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -1.7,
+       3.2,
+       -1.0,
+       1.8,
+       1.0
+      ],
+      "investing": [
+       1.3,
+       -1.7,
+       2.2,
+       -1.2,
+       -0.5
+      ],
+      "financing": [
+       0.2,
+       -1.1,
+       -0.6,
+       -0.6,
+       -1.4
+      ],
+      "net_cash_flow": [
+       -0.2,
+       0.3,
+       0.6,
+       -0.0,
+       -0.9
+      ],
+      "capex": [
+       -0.8,
+       -0.2,
+       -1.1,
+       -0.7,
+       -3.5
+      ],
+      "free_cash_flow": [
+       -2.5,
+       3.0,
+       -2.1,
+       1.1,
+       -2.5
+      ],
+      "dividends_paid": [
+       0.0,
+       -1.2,
+       -1.2,
+       -1.2,
+       -1.2
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -65.1,
+      38.5,
+      -19.9,
+      23.3,
+      57.8
+     ],
+     "finance_costs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1
+     ],
+     "effective_tax_rate_pct": [
+      21.4,
+      13.8,
+      14.0,
+      15.3,
+      19.1
+     ],
+     "capex_to_revenue_pct": [
+      4.3,
+      1.1,
+      6.5,
+      4.2,
+      21.4
+     ],
+     "net_debt_cash_only": [
+      -0.9,
+      -1.1,
+      -1.2,
+      -0.5,
+      0.2
+     ],
+     "receivable_days": [
+      16,
+      2,
+      2,
+      9,
+      11
+     ],
+     "inventory_days": [
+      55,
+      14,
+      13,
+      18,
+      18
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "524602",
@@ -3709,7 +8160,261 @@
     4.6
    ],
    "ttm_net_profit": 0.78,
-   "pe_ttm": 41.22
+   "pe_ttm": 41.22,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       3.0,
+       12.0,
+       12.0,
+       18.0
+      ],
+      "reserves": [
+       0.1,
+       0.3,
+       0.7,
+       8.8
+      ],
+      "total_equity": [
+       3.1,
+       12.3,
+       12.7,
+       26.8
+      ],
+      "minority_interest": [
+       2.0,
+       2.8,
+       3.2,
+       4.6
+      ],
+      "borrowings": [
+       14.2,
+       12.2,
+       17.1,
+       23.9
+      ],
+      "other_liabilities": [
+       0.8,
+       4.8,
+       5.9,
+       20.6
+      ],
+      "total_liabilities": [
+       15.0,
+       17.0,
+       23.1,
+       44.5
+      ],
+      "total_assets": [
+       20.2,
+       32.1,
+       38.9,
+       75.9
+      ],
+      "fixed_assets": [
+       5.0,
+       4.5,
+       4.0,
+       9.4
+      ],
+      "investments": [
+       0.0,
+       0.0,
+       1.4,
+       0.0
+      ],
+      "inventories": [
+       2.7,
+       6.5,
+       8.5,
+       12.9
+      ],
+      "receivables": [
+       6.6,
+       14.5,
+       18.8,
+       31.4
+      ],
+      "cash": [
+       0.2,
+       0.0,
+       0.1,
+       0.7
+      ],
+      "current_assets": [
+       15.1,
+       26.1,
+       30.9,
+       57.0
+      ],
+      "current_liabilities": [
+       7.3,
+       12.2,
+       14.0,
+       34.3
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       -1.1,
+       -4.1,
+       -4.9,
+       -4.9
+      ],
+      "investing": [
+       -5.3,
+       -1.6,
+       -0.1,
+       0.0
+      ],
+      "financing": [
+       4.5,
+       5.6,
+       5.1,
+       5.5
+      ],
+      "net_cash_flow": [
+       -1.9,
+       -0.1,
+       0.1,
+       0.6
+      ],
+      "capex": [
+       null,
+       -1.6,
+       -0.1,
+       0.0
+      ],
+      "free_cash_flow": [
+       null,
+       -5.7,
+       -5.0,
+       -4.9
+      ],
+      "dividends_paid": [
+       0.0,
+       0.0,
+       -0.1,
+       0.0
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      -423.1,
+      -422.7,
+      -494.9,
+      -890.9
+     ],
+     "finance_costs": [
+      0.4,
+      0.9,
+      0.6,
+      1.5
+     ],
+     "effective_tax_rate_pct": [
+      21.2,
+      18.5,
+      24.2,
+      36.4
+     ],
+     "capex_to_revenue_pct": [
+      null,
+      4.7,
+      0.3,
+      0.0
+     ],
+     "net_debt_cash_only": [
+      14.0,
+      12.2,
+      17.0,
+      23.2
+     ],
+     "receivable_days": [
+      129,
+      155,
+      186,
+      182
+     ],
+     "inventory_days": [
+      53,
+      70,
+      84,
+      75
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY23",
+      "reason": "capex is stored as 0.0 beside an investing outflow of 5.3: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY23",
+      "reason": "free cash flow is worked from that capex: capex is stored as 0.0 beside an investing outflow of 5.3: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "524548",
@@ -3835,7 +8540,275 @@
    ],
    "revenue_cagr_4y_pct": 20.5,
    "ttm_net_profit": 1.13,
-   "pe_ttm": 26.51
+   "pe_ttm": 26.51,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       4.2,
+       4.2,
+       4.2,
+       4.2,
+       4.2
+      ],
+      "reserves": [
+       5.4,
+       6.4,
+       7.1,
+       8.3,
+       9.6
+      ],
+      "total_equity": [
+       9.6,
+       10.6,
+       11.2,
+       12.5,
+       13.7
+      ],
+      "borrowings": [
+       4.3,
+       8.3,
+       5.0,
+       2.3,
+       7.3
+      ],
+      "other_liabilities": [
+       5.1,
+       4.8,
+       8.9,
+       12.9,
+       11.9
+      ],
+      "total_liabilities": [
+       9.5,
+       13.1,
+       13.9,
+       15.2,
+       19.2
+      ],
+      "total_assets": [
+       19.1,
+       23.7,
+       25.2,
+       27.7,
+       32.9
+      ],
+      "fixed_assets": [
+       6.8,
+       9.1,
+       7.7,
+       9.4,
+       8.4
+      ],
+      "investments": [
+       1.9,
+       0.0,
+       2.0,
+       2.0,
+       2.0
+      ],
+      "inventories": [
+       0.5,
+       0.5,
+       0.7,
+       3.2,
+       3.2
+      ],
+      "receivables": [
+       3.4,
+       4.3,
+       2.6,
+       6.5,
+       11.4
+      ],
+      "cash": [
+       0.3,
+       0.7,
+       0.5,
+       0.5,
+       0.5
+      ],
+      "current_assets": [
+       10.0,
+       11.8,
+       7.1,
+       14.5,
+       20.3
+      ],
+      "current_liabilities": [
+       7.6,
+       11.3,
+       12.5,
+       13.8,
+       18.4
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       2.0,
+       1.3,
+       -1.1,
+       6.7,
+       -3.9
+      ],
+      "investing": [
+       -2.1,
+       -3.6,
+       5.2,
+       -3.3,
+       -0.7
+      ],
+      "financing": [
+       -1.8,
+       2.8,
+       -4.2,
+       -3.5,
+       4.5
+      ],
+      "net_cash_flow": [
+       -1.9,
+       0.7,
+       -0.2,
+       -0.1,
+       0.0
+      ],
+      "capex": [
+       -2.1,
+       -3.6,
+       -1.6,
+       -3.8,
+       -0.8
+      ],
+      "free_cash_flow": [
+       -0.1,
+       -2.4,
+       -2.7,
+       2.9,
+       -4.7
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      294.1,
+      134.0,
+      -166.7,
+      540.3,
+      -314.5
+     ],
+     "finance_costs": [
+      0.7,
+      1.2,
+      0.9,
+      0.7,
+      0.5
+     ],
+     "effective_tax_rate_pct": [
+      18.1,
+      null,
+      34.0,
+      12.1,
+      20.5
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: no tax rate, the tax line is a credit"
+     ],
+     "capex_to_revenue_pct": [
+      12.3,
+      17.4,
+      8.6,
+      12.7,
+      2.2
+     ],
+     "net_debt_cash_only": [
+      4.0,
+      7.6,
+      4.5,
+      1.8,
+      6.8
+     ],
+     "receivable_days": [
+      73,
+      76,
+      51,
+      79,
+      116
+     ],
+     "inventory_days": [
+      11,
+      9,
+      14,
+      39,
+      33
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "539428",
@@ -3961,7 +8934,279 @@
    ],
    "revenue_cagr_4y_pct": -4.0,
    "ttm_net_profit": 1.51,
-   "pe_ttm": 19.2
+   "pe_ttm": 19.2,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       10.2,
+       10.2,
+       10.2,
+       10.2,
+       10.2
+      ],
+      "reserves": [
+       9.9,
+       11.6,
+       13.4,
+       15.8,
+       17.0
+      ],
+      "total_equity": [
+       20.1,
+       21.8,
+       23.6,
+       25.9,
+       27.1
+      ],
+      "minority_interest": [
+       0.5,
+       0.7,
+       0.6,
+       0.5,
+       0.5
+      ],
+      "borrowings": [
+       6.3,
+       5.9,
+       4.1,
+       0.6,
+       0.0
+      ],
+      "other_liabilities": [
+       2.7,
+       2.9,
+       3.0,
+       3.2,
+       2.4
+      ],
+      "total_liabilities": [
+       9.0,
+       8.8,
+       7.2,
+       3.9,
+       2.4
+      ],
+      "total_assets": [
+       29.6,
+       31.2,
+       31.4,
+       30.3,
+       30.1
+      ],
+      "fixed_assets": [
+       11.9,
+       19.9,
+       19.7,
+       19.1,
+       18.3
+      ],
+      "cwip": [
+       8.1,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       0.7,
+       0.7,
+       0.8,
+       0.8,
+       0.8
+      ],
+      "receivables": [
+       0.6,
+       1.6,
+       0.5,
+       1.9,
+       2.2
+      ],
+      "cash": [
+       1.5,
+       1.0,
+       1.7,
+       1.8,
+       1.9
+      ],
+      "current_assets": [
+       4.9,
+       6.2,
+       6.4,
+       5.9,
+       5.3
+      ],
+      "current_liabilities": [
+       1.7,
+       1.6,
+       1.5,
+       1.1,
+       0.6
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       9.2,
+       2.1,
+       4.0,
+       0.4,
+       1.7
+      ],
+      "investing": [
+       -10.6,
+       -1.4,
+       -1.0,
+       3.5,
+       -0.3
+      ],
+      "financing": [
+       1.6,
+       -1.2,
+       -2.3,
+       -3.9,
+       -1.2
+      ],
+      "net_cash_flow": [
+       0.2,
+       -0.5,
+       0.7,
+       0.0,
+       0.2
+      ],
+      "capex": [
+       -9.2,
+       -0.9,
+       -0.8,
+       -0.5,
+       -0.5
+      ],
+      "free_cash_flow": [
+       0.0,
+       1.2,
+       3.2,
+       -0.1,
+       1.2
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      327.4,
+      125.0,
+      227.3,
+      17.2,
+      138.2
+     ],
+     "finance_costs": [
+      0.5,
+      0.6,
+      0.6,
+      0.4,
+      0.1
+     ],
+     "effective_tax_rate_pct": [
+      25.3,
+      25.1,
+      25.6,
+      30.1,
+      28.5
+     ],
+     "capex_to_revenue_pct": [
+      72.6,
+      7.7,
+      6.6,
+      3.9,
+      4.6
+     ],
+     "net_debt_cash_only": [
+      4.8,
+      4.9,
+      2.4,
+      -1.2,
+      -1.9
+     ],
+     "receivable_days": [
+      17,
+      50,
+      15,
+      54,
+      74
+     ],
+     "inventory_days": [
+      20,
+      22,
+      24,
+      23,
+      27
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   },
   {
    "symbol": "523489",
@@ -4087,7 +9332,276 @@
    ],
    "revenue_cagr_4y_pct": 4.3,
    "ttm_net_profit": -0.85,
-   "pe_ttm": null
+   "pe_ttm": null,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       7.5,
+       7.5,
+       7.5,
+       7.5,
+       7.5
+      ],
+      "reserves": [
+       -8.2,
+       -7.3,
+       -7.8,
+       -9.4,
+       -10.5
+      ],
+      "total_equity": [
+       -0.8,
+       0.1,
+       -0.3,
+       -1.9,
+       -3.1
+      ],
+      "borrowings": [
+       10.6,
+       10.6,
+       11.4,
+       10.6,
+       10.6
+      ],
+      "other_liabilities": [
+       11.5,
+       11.7,
+       11.7,
+       13.8,
+       13.7
+      ],
+      "total_liabilities": [
+       22.2,
+       22.4,
+       23.1,
+       24.4,
+       24.3
+      ],
+      "total_assets": [
+       21.4,
+       22.5,
+       22.8,
+       22.5,
+       21.2
+      ],
+      "fixed_assets": [
+       14.1,
+       13.9,
+       14.7,
+       13.8,
+       12.8
+      ],
+      "cwip": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "inventories": [
+       0.4,
+       0.4,
+       0.4,
+       0.4,
+       0.4
+      ],
+      "receivables": [
+       0.9,
+       1.2,
+       0.6,
+       0.8,
+       0.9
+      ],
+      "cash": [
+       3.2,
+       4.5,
+       2.8,
+       2.6,
+       0.6
+      ],
+      "current_assets": [
+       7.1,
+       8.3,
+       6.9,
+       6.5,
+       8.2
+      ],
+      "current_liabilities": [
+       10.7,
+       10.8,
+       10.7,
+       12.2,
+       12.2
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       4.0,
+       3.0,
+       2.1,
+       2.2,
+       0.4
+      ],
+      "investing": [
+       -2.2,
+       -0.9,
+       -1.9,
+       -0.8,
+       -1.6
+      ],
+      "financing": [
+       -1.6,
+       -0.8,
+       0.0,
+       -1.6,
+       -0.7
+      ],
+      "net_cash_flow": [
+       0.1,
+       1.3,
+       0.3,
+       -0.1,
+       -2.0
+      ],
+      "capex": [
+       -2.4,
+       -1.1,
+       -2.2,
+       -1.0,
+       -0.1
+      ],
+      "free_cash_flow": [
+       1.6,
+       1.9,
+       -0.1,
+       1.1,
+       0.3
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      100.3,
+      337.1,
+      null,
+      null,
+      null
+     ],
+     "finance_costs": [
+      1.0,
+      0.9,
+      0.9,
+      0.9,
+      0.9
+     ],
+     "effective_tax_rate_pct": [
+      0.0,
+      30.5,
+      530.0,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY25: no tax rate, profit before tax was nil or a loss",
+      "FY26: no tax rate, profit before tax was nil or a loss"
+     ],
+     "capex_to_revenue_pct": [
+      7.7,
+      3.9,
+      5.8,
+      2.9,
+      0.3
+     ],
+     "net_debt_cash_only": [
+      7.4,
+      6.1,
+      8.6,
+      8.0,
+      10.0
+     ],
+     "receivable_days": [
+      10,
+      15,
+      6,
+      8,
+      9
+     ],
+     "inventory_days": [
+      5,
+      5,
+      4,
+      4,
+      4
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   }
  ],
  "pack": {
@@ -4317,5 +9831,1265 @@
     }
    ]
   }
+ },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "no central scheme in FinLit's scheme table names this group's industry",
+  "source": "https://finlitventures.com/api/schemes"
+ },
+ "ownership": {
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Healthcare Service Provider",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-23",
+  "companies": [
+   {
+    "symbol": "3BBLACKBIO",
+    "name": "3B Blackbio Dx Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "516110",
+    "name": "Family Care Hospitals Ltd",
+    "holders": {
+     "promoter": {
+      "from": 17.47,
+      "to": 13.29,
+      "change": -4.18
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.09,
+      "to": 0.09,
+      "change": 0.0
+     },
+     "public": {
+      "from": 82.44,
+      "to": 86.62,
+      "change": 4.18
+     },
+     "pledge": {
+      "from": 65.47,
+      "to": 86.07,
+      "change": 20.6
+     }
+    }
+   },
+   {
+    "symbol": "523031",
+    "name": "Ads Diagnostics Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "523489",
+    "name": "Chennai Meenakshi Multispeciality Hospital Ltd",
+    "holders": {
+     "promoter": {
+      "from": 57.1,
+      "to": 57.1,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.14,
+      "to": 0.14,
+      "change": 0.0
+     },
+     "public": {
+      "from": 42.76,
+      "to": 42.76,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "524548",
+    "name": "Sharma East India Hospitals & Res",
+    "holders": {
+     "promoter": {
+      "from": 53.63,
+      "to": 53.63,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 46.37,
+      "to": 46.37,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "524602",
+    "name": "Bandaram Pharma Packtech Ltd",
+    "holders": {
+     "promoter": {
+      "from": 62.66,
+      "to": 62.66,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 37.33,
+      "to": 37.33,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "526301",
+    "name": "Medinova Diagnostic Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Sep 2025)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Jun 2018 to Sep 2025)"
+     }
+    }
+   },
+   {
+    "symbol": "526504",
+    "name": "Dolphin Medical Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Jun 2026)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Sep 2026 (on file: Jun 2018 to Jun 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "526546",
+    "name": "Choksi Laboratories Ltd",
+    "holders": {
+     "promoter": {
+      "from": 31.48,
+      "to": 31.48,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 7.02,
+      "to": 10.01,
+      "change": 2.99
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 61.5,
+      "to": 58.51,
+      "change": -2.99
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "530897",
+    "name": "Ngindustries Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.5,
+      "to": 74.5,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 25.5,
+      "to": 25.5,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531043",
+    "name": "Dhanvantri Jeevan Rekha Ltd",
+    "holders": {
+     "promoter": {
+      "from": 19.65,
+      "to": 19.65,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 80.35,
+      "to": 80.35,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "531458",
+    "name": "Boston Commerce Ltd",
+    "holders": {
+     "promoter": {
+      "from": 2.14,
+      "to": 2.14,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 1.7,
+      "to": 2.13,
+      "change": 0.43
+     },
+     "public": {
+      "from": 96.15,
+      "to": 95.73,
+      "change": -0.42
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Jun 2018 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "534422",
+    "name": "Looks Health Services Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no shareholding filing in FinLit's data yet"
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "539428",
+    "name": "Tejnaksh Healthcare Ltd",
+    "holders": {
+     "promoter": {
+      "from": 73.83,
+      "to": 73.83,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "public": {
+      "from": 26.17,
+      "to": 26.17,
+      "change": 0.0
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "541299",
+    "name": "Dr Lalchandani Labs Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "542248",
+    "name": "Deccan Health Care Ltd",
+    "holders": {
+     "promoter": {
+      "from": 19.46,
+      "to": 18.88,
+      "change": -0.58
+     },
+     "fii": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     },
+     "dii": {
+      "from": 5.68,
+      "to": 5.77,
+      "change": 0.09
+     },
+     "public": {
+      "from": 74.86,
+      "to": 75.35,
+      "change": 0.49
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "542918",
+    "name": "Gian Life Care Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Dec 2025)"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Dec 2025)"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Dec 2025)"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Sep 2026 filing in FinLit's data yet (latest Dec 2025)"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "These details come from the data provider and are fetched overnight for each company; they appear here after the next run."
+     }
+    }
+   },
+   {
+    "symbol": "544220",
+    "name": "Clinitech Laboratory Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "544673",
+    "name": "Modern Diagnostic & Research Centre Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "CHANDAN",
+    "name": "Chandan Healthcare Ltd",
+    "holders": {
+     "promoter": {
+      "from": 49.61,
+      "to": 47.2,
+      "change": -2.41
+     },
+     "fii": {
+      "from": 0.01,
+      "to": 0.0,
+      "change": -0.01
+     },
+     "dii": {
+      "from": 5.09,
+      "to": 6.49,
+      "change": 1.4
+     },
+     "public": {
+      "from": 45.29,
+      "to": 46.32,
+      "change": 1.03
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "CREDENT",
+    "name": "Credent Connect N Care Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "GAUDIUMIVF",
+    "name": "Gaudium IVF & Women Health Ltd",
+    "holders": {
+     "promoter": {
+      "from": 71.29,
+      "to": 71.29,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 3.02,
+      "to": 1.19,
+      "change": -1.83
+     },
+     "dii": {
+      "from": 2.22,
+      "to": 2.22,
+      "change": 0.0
+     },
+     "public": {
+      "from": 23.47,
+      "to": 25.29,
+      "change": 1.82
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "HEALTHX",
+    "name": "Health X Platform Ltd",
+    "holders": {
+     "promoter": {
+      "from": 74.07,
+      "to": 74.07,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 2.29,
+      "to": 2.32,
+      "change": 0.03
+     },
+     "dii": {
+      "from": 2.6,
+      "to": 2.61,
+      "change": 0.01
+     },
+     "public": {
+      "from": 21.04,
+      "to": 21.0,
+      "change": -0.04
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "INVICTA",
+    "name": "Invicta Diagnostic Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no Jun 2026 filing in FinLit's data"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no pledge figure for Jun 2026 (on file: Sep 2026 to Sep 2026)"
+     }
+    }
+   },
+   {
+    "symbol": "KRSNAA",
+    "name": "Krsnaa Diagnostics Ltd",
+    "holders": {
+     "promoter": {
+      "from": 27.11,
+      "to": 27.11,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 4.28,
+      "to": 3.84,
+      "change": -0.44
+     },
+     "dii": {
+      "from": 14.51,
+      "to": 14.5,
+      "change": -0.01
+     },
+     "public": {
+      "from": 54.09,
+      "to": 54.54,
+      "change": 0.45
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "LALPATHLAB",
+    "name": "Dr Lal Path Labs Ltd",
+    "holders": {
+     "promoter": {
+      "from": 53.19,
+      "to": 52.93,
+      "change": -0.26
+     },
+     "fii": {
+      "from": 17.36,
+      "to": 18.73,
+      "change": 1.37
+     },
+     "dii": {
+      "from": 21.59,
+      "to": 21.58,
+      "change": -0.01
+     },
+     "public": {
+      "from": 7.47,
+      "to": 6.35,
+      "change": -1.12
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "METROPOLIS",
+    "name": "Metropolis Healthcare Ltd",
+    "holders": {
+     "promoter": {
+      "from": 48.86,
+      "to": 47.82,
+      "change": -1.04
+     },
+     "fii": {
+      "from": 11.03,
+      "to": 11.67,
+      "change": 0.64
+     },
+     "dii": {
+      "from": 35.12,
+      "to": 35.49,
+      "change": 0.37
+     },
+     "public": {
+      "from": 4.99,
+      "to": 5.02,
+      "change": 0.03
+     },
+     "pledge": {
+      "from": 1.18,
+      "to": 1.21,
+      "change": 0.03
+     }
+    }
+   },
+   {
+    "symbol": "ONEGLOBAL",
+    "name": "One Global Service Provider Ltd",
+    "holders": {
+     "promoter": {
+      "from": 68.4,
+      "to": 66.01,
+      "change": -2.39
+     },
+     "fii": {
+      "from": 7.72,
+      "to": 6.86,
+      "change": -0.86
+     },
+     "dii": {
+      "from": 0.01,
+      "to": 0.01,
+      "change": 0.0
+     },
+     "public": {
+      "from": 23.87,
+      "to": 27.11,
+      "change": 3.24
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "PRAMODINI",
+    "name": "Pramodini Medicare Ltd",
+    "holders": {
+     "promoter": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "fii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "dii": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "public": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "no filing / new listing: first filing Sep 2026"
+     },
+     "pledge": {
+      "from": null,
+      "to": null,
+      "change": null,
+      "why": "pledge and lock-in figures not fetched for this company yet (FinLit fetches them overnight)"
+     }
+    }
+   },
+   {
+    "symbol": "SURAKSHA",
+    "name": "Suraksha Diagnostic Ltd",
+    "holders": {
+     "promoter": {
+      "from": 49.1,
+      "to": 49.1,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 13.47,
+      "to": 13.97,
+      "change": 0.5
+     },
+     "dii": {
+      "from": 23.23,
+      "to": 21.56,
+      "change": -1.67
+     },
+     "public": {
+      "from": 14.21,
+      "to": 15.37,
+      "change": 1.16
+     },
+     "pledge": {
+      "from": 0.1,
+      "to": 0.1,
+      "change": 0.0
+     }
+    }
+   },
+   {
+    "symbol": "THYROCARE",
+    "name": "Thyrocare Technologies Ltd",
+    "holders": {
+     "promoter": {
+      "from": 60.92,
+      "to": 51.02,
+      "change": -9.9
+     },
+     "fii": {
+      "from": 5.44,
+      "to": 9.37,
+      "change": 3.93
+     },
+     "dii": {
+      "from": 20.92,
+      "to": 25.92,
+      "change": 5.0
+     },
+     "public": {
+      "from": 12.72,
+      "to": 13.7,
+      "change": 0.98
+     },
+     "pledge": {
+      "from": 100.0,
+      "to": 0.0,
+      "change": -100.0
+     }
+    }
+   },
+   {
+    "symbol": "VIJAYA",
+    "name": "Vijaya Diagnostic Centre Ltd",
+    "holders": {
+     "promoter": {
+      "from": 52.47,
+      "to": 52.46,
+      "change": -0.01
+     },
+     "fii": {
+      "from": 11.65,
+      "to": 10.66,
+      "change": -0.99
+     },
+     "dii": {
+      "from": 31.58,
+      "to": 32.5,
+      "change": 0.92
+     },
+     "public": {
+      "from": 4.31,
+      "to": 4.38,
+      "change": 0.07
+     },
+     "pledge": {
+      "from": 1.96,
+      "to": 1.96,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 20,
+    "rose": 0,
+    "fell": 8,
+    "held": 12,
+    "medianChange": 0.0,
+    "noData": 12
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 20,
+    "rose": 6,
+    "fell": 5,
+    "held": 9,
+    "medianChange": 0.0,
+    "noData": 12
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 20,
+    "rose": 7,
+    "fell": 3,
+    "held": 10,
+    "medianChange": 0.0,
+    "noData": 12
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 20,
+    "rose": 10,
+    "fell": 4,
+    "held": 6,
+    "medianChange": 0.01,
+    "noData": 12
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 21,
+    "rose": 2,
+    "fell": 1,
+    "held": 18,
+    "medianChange": 0.0,
+    "noData": 11,
+    "withPledge": 4,
+    "ofWithFigures": 21,
+    "medianPledgeAmongPledged": 1.58,
+    "largest": [
+     {
+      "symbol": "516110",
+      "name": "Family Care Hospitals Ltd",
+      "pledgedPctOfPromoterShares": 86.07
+     },
+     {
+      "symbol": "VIJAYA",
+      "name": "Vijaya Diagnostic Centre Ltd",
+      "pledgedPctOfPromoterShares": 1.96
+     },
+     {
+      "symbol": "METROPOLIS",
+      "name": "Metropolis Healthcare Ltd",
+      "pledgedPctOfPromoterShares": 1.21
+     },
+     {
+      "symbol": "SURAKSHA",
+      "name": "Suraksha Diagnostic Ltd",
+      "pledgedPctOfPromoterShares": 0.1
+     }
+    ]
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-20 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 52.97,
+    "to": 51.59,
+    "change": -1.38,
+    "companies": 20
+   },
+   "fii": {
+    "from": 12.92,
+    "to": 13.81,
+    "change": 0.89,
+    "companies": 20
+   },
+   "dii": {
+    "from": 24.99,
+    "to": 25.75,
+    "change": 0.75,
+    "companies": 20
+   },
+   "public": {
+    "from": 8.95,
+    "to": 8.67,
+    "change": -0.28,
+    "companies": 20
+   }
+  }
+ },
+ "refreshed": {
+  "statements": "2026-12-23T07:51:48+00:00",
+  "macro": "2026-12-23T07:51:48+00:00",
+  "schemes": "2026-12-23T07:51:48+00:00",
+  "ownership": "2026-12-23T07:51:48+00:00"
  }
 }
