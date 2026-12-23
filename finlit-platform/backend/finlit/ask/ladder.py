@@ -881,10 +881,13 @@ OWNER_HOLDERS: Tuple[Tuple[str, re.Pattern], ...] = tuple((h, re.compile(p, re.I
 ))
 _OWNERSHIP = re.compile(r"\bownership\b|\bhold(?:ing|ings)?\b|\bstakes?\b|\bpledg|\bshareholding\b|\block[- ]?in", re.I)
 _OWNER_MOVE = re.compile(r"\b(?P<verb>rise|rises|rose|risen|rising|increase[ds]?|increasing|gain(?:ed|s)?|up|raised?|fall|falls|fell|fallen|falling|"
-                         r"drop(?:ped|s)?|decline[ds]?|declining|cut|down|decrease[ds]?|reduced?)\b[^.?;]{0,45}?(?:\bby\s+)?(?:more than|over|above|at least)?"
-                         r"\s*(?P<n>\d+(?:\.\d+)?)\s*(?:percentage points?|pp|pts?|points?|%)", re.I)
+                         r"drop(?:ped|s)?|decline[ds]?|declining|cut|down|decrease[ds]?|reduced?)\b[^.?;\d]{0,60}"
+                         r"(?P<n>\d{1,3}(?:\.\d{1,2})?) ?(?:percentage points?|pp|pts?|points?|%)", re.I)
+# CodeQL (23 Dec 2026): one bounded gap holding no digit, so "by", "more than" and the spaces need no pattern of their own and the gap and the
+# number can never trade characters; a question is scanned to OWNER_SCAN characters at most
+OWNER_SCAN = 600
 _UP = re.compile(r"^(?:rise|rises|rose|risen|rising|increase[ds]?|increasing|gain(?:ed|s)?|up|raised?)$", re.I)
-_SPAN_Q = re.compile(r"\b(?:between|from)\s+([A-Za-z]{3,9})\.?(?:\s+(\d{4}))?\s+(?:and|to)\s+([A-Za-z]{3,9})\.?\s+(\d{4})\b", re.I)
+_SPAN_Q = re.compile(r"\b(?:between|from) {1,3}([A-Za-z]{3,9})\.?(?: {1,3}(\d{4}))? {1,3}(?:and|to) {1,3}([A-Za-z]{3,9})\.? {1,3}(\d{4})\b", re.I)
 OWNER_SHOWN = 15
 
 
@@ -902,7 +905,7 @@ def ownership_ask(question: str) -> Optional[Dict[str, str]]:
     """The shareholding screen's parameters a question asks (index, from, to, where, show), or None when it does not name an index FinLit keeps,
     a holder and an ownership change. Pure: tested."""
     from ..holdings_screen import quarter_key
-    q = question or ""
+    q = " ".join((question or "")[:OWNER_SCAN].split())   # bounded, and any run of spaces, tabs or newlines read as one space
     if not _OWNERSHIP.search(q):
         return None
     index = next((code for rx, code in _index_names() if rx.search(q)), None)
