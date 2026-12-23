@@ -188,14 +188,12 @@ async def _robots_ok(http, url):
     return None
 
 
-async def test_cbic_is_recorded_as_refused_without_turning_verification_off():
-    r = await job.read_cbic(_Http())
+async def test_cbic_is_a_static_not_covered_row_and_nothing_asks_cbic_gov_in():
+    """The coordinator's decision (23 Dec 2026): CBIC is recorded as not covered (its TLS chain does not verify from FinLit's network and
+    verification is never turned off) without any request, so nothing touches www.cbic.gov.in nightly."""
+    r = job.read_cbic()
     assert r.state == "refused" and "TLS certificate verification" in r.why and "never turns verification off" in r.why
-
-    class Verifies(_Http):
-        async def get(self, url, conditional=True, **kw):
-            raise NoAnswer("answered HTTP 404", status=404)       # an answer at all means the certificate verified
-    assert (await job.read_cbic(Verifies())).state == "waiting"
+    assert r.links == [] and r.notices == []
     assert cbic.FAMILY in FAMILIES and FAMILIES[cbic.FAMILY]["page"] is None
 
 
@@ -225,7 +223,7 @@ async def test_the_job_keeps_new_notices_once_links_corrigenda_and_is_partial_wh
     assert fam["dgft_public_notice"]["state"] == "ok" and fam["dgft_public_notice"]["added"] == 176 and fam["dgft_public_notice"]["refusedRows"] == 1
     assert fam["dgft_public_notice"]["held"] == 1          # 40/2024-25 is listed twice (uploaded again on 30 Sep 2025): kept once
     assert fam["dgft_trade_notice"]["state"] == "refused" and "403" in fam["dgft_trade_notice"]["why"]
-    assert fam["cbic_customs"]["state"] == "refused"
+    assert fam["cbic_customs"]["state"] == "refused" and not any("cbic" in u for u in h.asked)     # recorded, never asked (23 Dec 2026)
     assert out["status"] == "partial" and "dgft_trade_notice" in out["why"] and "cbic_customs" not in out["why"]    # CBIC is a known refusal
     assert out["added"] == 403 and sum(1 for u in h.asked if "dgft" in u) == 3
 

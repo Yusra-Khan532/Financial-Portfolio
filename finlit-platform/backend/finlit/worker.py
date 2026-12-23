@@ -1447,7 +1447,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_mb.add_argument("--max-minutes", type=float, default=15.0, help="start no new member after this many minutes; the next run continues")
     p_ad = sub.add_parser("alt-data", help="nightly: official alternate data by month: GST collections, vehicle registrations, mutual fund flows, CEA's power generation, capacity and peak demand; UPI recorded as refused (tasks #826, #894; finlit/altdata/)")
     p_ad.add_argument("--family", action="append", choices=("gst", "vehicles", "amfi", "upi", "cea"), help="only this family (repeatable)")
-    p_tp = sub.add_parser("trade-policy", help="nightly: official trade-policy notices: DGFT's notifications, public notices and trade notices, new ones kept with their links; CBIC recorded as refused (task #884; finlit/tradepolicy/)")
+    p_tp = sub.add_parser("trade-policy", help="nightly: official trade-policy notices: DGFT's notifications, public notices and trade notices, new ones kept with their links; CBIC recorded as not covered, never asked (task #884; finlit/tradepolicy/)")
     p_tp.add_argument("--family", action="append", choices=("dgft_notification", "dgft_public_notice", "dgft_trade_notice", "cbic_customs"), help="only this family (repeatable)")
     sub.add_parser("learn-tell-me", help="nightly, after learn-docs: tells each member, once, what changed in the Learn docs, companies and topics they follow (task #845, plan C4; finlit/learn/tellme.py)")
     p_it = sub.add_parser("insider-trades", help="nightly: the insider-trading (Form C) and SAST (Regulation 29) filings in the feed, read from their PDFs by rules and checked by their own sums (task #820; finlit/insider/)")

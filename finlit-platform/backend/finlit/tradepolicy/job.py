@@ -65,14 +65,11 @@ async def read_dgft(http, family: str) -> Reading:
     return r
 
 
-async def read_cbic(http) -> Reading:
-    try:
-        await http.get(cbic.ROBOTS, conditional=False)
-    except Exception as e:
-        st = _status(e)
-        if st is None or st >= 500:              # no TLS handshake that verifies (or no answer): the known refusal stands
-            return Reading(cbic.FAMILY, "refused", f"{cbic.REFUSAL}; this run: {str(e)[:200] or type(e).__name__}")
-    return Reading(cbic.FAMILY, "waiting", cbic.NOW_VERIFIES)
+def read_cbic() -> Reading:
+    """CBIC is a static "not covered" row (the coordinator's decision, 23 Dec 2026): its TLS chain does not verify from FinLit's network and
+    verification is never turned off, so nothing asks www.cbic.gov.in, not even its robots.txt. Turning it on again is a code change, made when
+    CBIC's chain is known to verify."""
+    return Reading(cbic.FAMILY, "refused", cbic.REFUSAL)
 
 
 async def run(st, families: Optional[Sequence[str]] = None, http=None, clock=time.monotonic) -> Dict[str, Any]:
@@ -97,7 +94,7 @@ async def run(st, families: Optional[Sequence[str]] = None, http=None, clock=tim
                         if r.state == "refused":
                             host_refused[host] = r.why or "refused"
                 elif fam == cbic.FAMILY:
-                    r = await read_cbic(http)
+                    r = read_cbic()
                 else:
                     continue
             except Exception as e:                 # one family failing never stops the others
