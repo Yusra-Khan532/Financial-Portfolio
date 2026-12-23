@@ -1,6 +1,6 @@
 import { feedEnded, isMark, markLine, marksLine, PAGE_NOTE } from "../lib/providerMark";
 
-/** Task #923: one company's "provider figures as of 26 Dec 2026" line, shown only when the backend sent the block. */
+/** Task #923: one company's "provider figures as of <the day they were fetched>" line, shown only when the backend sent the block. */
 export function ProviderMark({ mark, className }: { mark?: unknown; className?: string }) {
   if (!isMark(mark)) return null;
   return <p className={"provider-mark" + (className ? ` ${className}` : "")} role="note">{markLine(mark)}</p>;

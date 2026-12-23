@@ -3,6 +3,8 @@ index with USD/INR (N-fx) are read from FinLit's own risk tools (task #563), wit
 does not name, or a series too short, said so, never filled; several shares with no weights never given equal weights."""
 from __future__ import annotations
 
+import re
+
 import pytest
 
 from finlit.ask import companies, ladder
@@ -84,3 +86,36 @@ async def test_with_no_model_n_fx_is_answered_from_the_risk_tool_first():
     gw = Gw({"/api/indices/NIFIT/history": index(A, name="Nifty IT"), "/api/macro/usdinr/daily": fx(M), "/api/learn/pieces": {"pieces": []}})
     got = await ladder.no_model(gw, N_FX, intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "data" and "Correlation of the Nifty IT's daily returns with USD/INR's: 1.0" in got["text"], got["text"]
+
+
+# ------------------------------------------------------------------------------------------------ CodeQL (23 Dec 2026): linear on any input
+_OLD_WEIGHT_END = re.compile(r" (?:and|plus|&)$| (?:and|plus|&) .*$| against .*$| versus .*$| vs\.? .*$| relative to .*$", re.I)
+_OLD_SERIES_END = re.compile(r" (?:index|over|in|during|for|since|across|from|this|last|past)\b.*$", re.I)
+
+
+@pytest.mark.parametrize("name", ["Reliance", "HDFC Bank and 30% Infosys", "TCS plus 20% ITC", "Infosys & 10% Wipro", "ITC and", "Wipro &",
+                                  "HDFC Bank against the Nifty 50", "SBI versus Sensex", "SBI vs. Nifty Bank", "TCS vs Nifty IT",
+                                  "Infosys relative to the Nifty 50", "Andhra Paper", "Sandur Manganese", "M&M", "Bharti Airtel overall"])
+def test_the_weighted_names_cut_is_the_old_patterns_cut_on_one_line(name):
+    assert ladder._cut(ladder._WEIGHT_CUT, name) == _OLD_WEIGHT_END.sub("", name)
+
+
+@pytest.mark.parametrize("name", ["Nifty 50", "Nifty 50 index over the last year", "gold over 3 years", "USD/INR in 2026", "Sensex since March",
+                                  "Nifty Bank this year", "crude oil for the past year", "Nifty Midcap 150 across years", "Nifty IT from 2024", "Indigo"])
+def test_the_series_names_cut_is_the_old_patterns_cut_on_one_line(name):
+    assert ladder._cut(ladder._SERIES_CUT, name) == _OLD_SERIES_END.sub("", name)
+
+
+@pytest.mark.parametrize("rx, unit", [(ladder._WEIGHT_CUT, " & "), (ladder._WEIGHT_CUT, " and"), (ladder._SERIES_CUT, " over")])
+def test_the_cuts_are_linear_on_many_repetitions_of_a_separator_that_the_old_patterns_took_quadratic_time_on(rx, unit):
+    import time
+    text = unit * 20000 + "\nx"                       # the old ".*$" failed at the line break and rescanned from every separator: seconds here
+    t = time.perf_counter()
+    for _ in range(5):
+        ladder._cut(rx, text)
+    assert time.perf_counter() - t < 0.05
+    t = time.perf_counter()
+    for _ in range(20):
+        ladder.risk_ask("What is the beta of 10% Reliance" + unit * 5000)       # and the whole parse, past the scan cap and at it
+        ladder.risk_ask(("What is the beta of 10% Reliance" + unit * 5000)[:ladder.RISK_SCAN])
+    assert time.perf_counter() - t < 0.5

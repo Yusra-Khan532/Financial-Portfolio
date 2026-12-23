@@ -1437,7 +1437,9 @@ async def card_lookup(request: Request, st, store, ctx: Ctx, body: AskIn, questi
                        origin=request.headers.get("origin") or f"{request.url.scheme}://{request.headers.get('host', 'localhost')}",
                        view_as=request.headers.get(VIEW_AS_HEADER))
     try:
-        return await asyncio.wait_for(cards.card_for(store, gw, question, access_levels(doc_plan(ctx)), body.symbol), cards.LOOKUP_SECONDS)
+        from ..sector_api import opens_sectors      # B3 (23 Dec 2026): the breadth card behind Sector Pulse's plan gate, not the old page's switch
+        return await asyncio.wait_for(cards.card_for(store, gw, question, access_levels(doc_plan(ctx)), body.symbol, sector_ok=opens_sectors(ctx)),
+                                      cards.LOOKUP_SECONDS)
     except asyncio.TimeoutError:
         log.info("ask: no answer card within %ss; the written answer runs", cards.LOOKUP_SECONDS)
     except Exception:

@@ -82,12 +82,34 @@ async def test_a_granted_member_gets_the_stocks_and_gold_and_free_members_withou
     assert (await admin.put("/api/admin/lab/grants", json={"email": "lab-granted@example.com"})).status_code == 200
     gold = await signed_in(app, "lab-gold@example.com", plan="gold")
     free = await signed_in(app, "lab-free@example.com", plan="free")
-    texts = {}
+    texts, dones = {}, {}
     for who, c in (("granted", granted), ("gold", gold), ("free", free)):
         r, ev = await ask(c, LONG)
         assert r.status_code == 200, (who, r.text[:300])
         texts[who] = "".join(d["text"] for e, d in ev if e == "text")
+        dones[who] = ev[-1][1]
     assert "- State Bank of India (SBIN): price +1.10%, futures open interest +11.8%." in texts["granted"], texts["granted"][:1500]
     for who in ("gold", "free"):
         assert ladder.FLOW_INVITE[2:] in texts[who], (who, texts[who][:1500])
+        assert dones[who]["fallback"] == "have" and dones[who]["counted"] is False, (who, texts[who][:1500])   # the honest reply, never counted
+        assert "From FinLit Learn:" not in texts[who]
         assert "SBIN" not in texts[who] and "TATASTEEL" not in texts[who]          # nothing from the Lab around the grant
+
+
+class InviteOnly:
+    """A member without a grant: the Lab refuses (as lab_ctx does), and Learn holds a piece on order flow and build-ups."""
+    async def json(self, path, params=None, **k):
+        if path == "/api/lab/flow":
+            from finlit.mcp.gateway import ToolError
+            raise ToolError("The Trading Lab is open by invitation. Ask the FinLit team for access. It is not included in this member's plan.")
+        if path == "/api/learn/pieces":
+            return {"pieces": [{"doc": "Trading Lab", "heading": "Order flow", "text": "Order flow shows long build-up and short covering in F&O "
+                                "stocks: open interest change against price change, every few minutes.", "cite": "FinLit Learn: Trading Lab › Order flow",
+                                "link": "/learn/tools/trading-lab#flow"}]}
+        return {}
+
+
+async def test_without_a_grant_the_invitation_is_the_honest_reply_alone_never_a_data_answer_with_learn_beside_it():
+    got = await ladder.no_model(InviteOnly(), LONG, intro=ladder.DATA_INTRO_NO_MODEL)
+    assert got["rung"] == "have" and got["text"].startswith(ladder.FLOW_INVITE[2:]), got["text"]
+    assert "From FinLit Learn:" not in got["text"]
