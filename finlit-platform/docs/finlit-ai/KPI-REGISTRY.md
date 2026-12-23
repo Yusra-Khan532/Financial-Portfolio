@@ -137,3 +137,22 @@ required ratios never wait behind its decks.
 
 Known gap (A14's head reader): a head of periods that starts with a unit ("(%) Q2FY26 Q1FY27 Q2FY27") reads the unit as one more column, so
 its rows are dropped ("3 figures for 4 columns"), never misread. Sent to A14.
+
+## Lenders' staging (23 Dec 2026, the run 6 gap S10)
+
+Under Ind AS a lender sorts its loans into Stage 1 (performing), Stage 2 (a significant rise in credit risk) and Stage 3 (credit-impaired),
+and holds an expected credit loss (ECL) against them. The results filing gives gross and net Stage 3 and the coverage (`nbfc-results`). The
+Stage 1 and Stage 2 shares and the total ECL are printed only in the presentation. The lenders' registry now holds `stage1_pct`,
+`stage2_pct` and `ecl_pct` (ECL not comparable: loans or AUM as the base, each lender its own). `kpireg/nbfc_deck.py` (reader `nbfc-deck-1`)
+reads them, plus the presentation's gross and net Stage 3 and Stage 3 coverage, from the lenders' presentations, with A14's
+`read_deck` unchanged. Lines in rupees are skipped, and so are a coverage of Stage 1 or Stage 2 and guidance. A results filing's Stage 3
+figures come before the presentation's.
+
+## Life insurers' new business (23 Dec 2026, the run 6 gap S3)
+
+IRDAI's results format gives a life insurer's solvency ratio, persistency and expense ratio (`insurance-results`). Its new business is printed
+only in the presentation: the APE (regular premium plus a tenth of single premium), the value of new business (VNB, on the insurer's own
+embedded-value assumptions) and the VNB margin (VNB as a % of APE). The insurance registry now holds `ape`, `vnb` and `vnb_margin`, for life
+insurers only; VNB and its margin are not comparable across insurers. `kpireg/life_deck.py` (reader `life-deck-1`) reads them with A14's
+`read_deck`, unchanged. Growth, sensitivity, market-share and guidance lines are skipped, and an amount with no rupee unit printed is dropped.
+Premium growth is the APE of a quarter against the same quarter a year before: two cited values, not a figure of its own.
