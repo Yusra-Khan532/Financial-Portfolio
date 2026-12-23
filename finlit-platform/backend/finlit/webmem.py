@@ -146,7 +146,7 @@ def _attrs(obj: Any) -> List[Any]:
 
 
 def holders(modules: Optional[Dict[str, Any]] = None, top: int = HOLDERS_TOP, prefix: str = "finlit",
-            roots: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+            roots: Optional[Dict[str, Any]] = None, keep: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
     """The biggest holders of FinLit's modules and of the watched roots: [{"name": "module.attr", "mb": estimate, "n": entries}], biggest
     first; an object of a FinLit class found in a root (the Store, say) is looked into one level more, attribute by attribute."""
     found: List[Dict[str, Any]] = []
@@ -175,6 +175,8 @@ def holders(modules: Optional[Dict[str, Any]] = None, top: int = HOLDERS_TOP, pr
         mb = approx_size(v) / MB
         if mb >= 0.05:
             found.append({"name": name, "mb": round(mb, 1), "n": _length(v)})
+            if keep is not None:            # deep_holders(): the objects themselves, to be measured exactly
+                keep[name] = v
 
     mods = sys.modules if modules is None else modules
     for mname, mod in list(mods.items()):
@@ -249,6 +251,9 @@ def snapshot(now: Optional[float] = None, with_census: bool = True) -> Dict[str,
     if objects is not None:
         out["objects"] = objects
         out["censusMs"] = round((time.perf_counter() - t1) * 1000)
+    out["heavy"] = heavy_loaded()          # 21 Dec 2026: which heavy libraries a feature has loaded since the start (names only)
+    out["modules"] = len(sys.modules)
+    out["heavyBy"] = heavy_by()            # 22 Dec 2026: the route (template only) and FinLit module that first loaded each one
     try:                                   # where the memory lives (21 Dec 2026): smaps by kind and Python's pools, a few ms
         sm = breakdown()
         if sm is not None:                 # numbers only: /api/jobs/status shows these snapshots publicly, so the mapped files' names stay
@@ -438,3 +443,156 @@ async def trace(seconds: float, top: int = TRACE_TOP, sleep: Any = None, now: An
                   "rssMbBefore": before.get("webRssMb"), "rssMbAfter": after.get("webRssMb"),
                   "swapMbBefore": before.get("webSwapMb"), "swapMbAfter": after.get("webSwapMb")})
     return dict(TRACE)
+
+
+# ------------------------------------------------------------------ exact sizes of the biggest holders (21 Dec 2026, memory headroom)
+# approx_size() samples SAMPLE_N entries per level and stops DEPTH levels down, counting anything deeper as its shallow size: a cache of parsed JSON
+# files or of row dicts is undercounted many times over (the hourly holders named under 100 MB while the website held about 800 MB). And a tracemalloc
+# window (trace) sees only what is allocated inside it, while these caches fill at the start, before any window can open. deep_holders() measures the
+# biggest holders EXACTLY: every object each one reaches (gc.get_referents), each counted once across all of them (one shared "seen" set, the
+# biggest estimate first), never into modules, classes, functions, code or frames (shared program objects, not data). Capped at DEEP_LIMIT objects
+# in all; admin only and on demand (GET /api/admin/memory?deep=1), in a thread.
+DEEP_LIMIT = 3_000_000
+DEEP_TOP = 12
+
+
+def _skip_types() -> tuple:
+    import types
+    return (ModuleType, type, types.FunctionType, types.BuiltinFunctionType, types.MethodType, types.CodeType, types.FrameType,
+            types.CoroutineType, types.GeneratorType, types.AsyncGeneratorType)
+
+
+def deep_size(obj: Any, seen: set, budget: List[int]) -> Dict[str, Any]:
+    """{"bytes", "objects", "capped"}: every object reachable from obj not in `seen` (added to it), getsizeof each; budget[0] is how many objects
+    may still be visited (shared across calls; at 0 the walk stops and says capped)."""
+    import gc
+    skip = _skip_types()
+    total = count = 0
+    stack = [obj]
+    while stack:
+        o = stack.pop()
+        i = id(o)
+        if i in seen:
+            continue
+        seen.add(i)
+        if isinstance(o, skip):
+            continue
+        if budget[0] <= 0:
+            return {"bytes": total, "objects": count, "capped": True}
+        budget[0] -= 1
+        try:
+            total += sys.getsizeof(o)
+        except TypeError:
+            total += 64
+        count += 1
+        stack.extend(gc.get_referents(o))
+    return {"bytes": total, "objects": count, "capped": False}
+
+
+def deep_holders(top: int = DEEP_TOP, limit: int = DEEP_LIMIT, modules: Optional[Dict[str, Any]] = None,
+                 roots: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """{"holders": [{"name", "estMb", "mb", "objects", "capped"}], "objects", "ms"}: the `top` biggest holders by estimate, each measured exactly,
+    biggest exact size first. Code names and sizes only."""
+    t0 = time.perf_counter()
+    keep: Dict[str, Any] = {}
+    est = holders(modules=modules, top=top, roots=roots, keep=keep)
+    seen: set = {id(keep), id(est)}
+    budget = [limit]
+    out = []
+    for h in est:
+        obj = keep.get(h["name"])
+        if obj is None:
+            continue
+        d = deep_size(obj, seen, budget)
+        out.append({"name": h["name"], "estMb": h["mb"], "mb": round(d["bytes"] / MB, 1), "objects": d["objects"], "capped": d["capped"]})
+    out.sort(key=lambda r: -r["mb"])
+    return {"holders": out, "objects": limit - budget[0], "ms": round((time.perf_counter() - t0) * 1000)}
+
+
+# ------------------------------------------------------------------ heavy libraries loaded since the start (21 Dec 2026, memory headroom)
+# The website starts at about 134 MB with the heavy libraries left out (#1730, #1733: loaded on first use, finlit/lazymod.py), yet it held about
+# 800 MB an hour later. Its hourly snapshots 10 and 70 minutes after a start showed functions 32k -> 69k and class descriptors 3.8k -> 9k while
+# every data cache stayed flat: modules imported after the start, by the first member who touches a feature, and never released. The snapshot now
+# names which of these are loaded (module names only; a placeholder from lazymod that was never used does not count) and how many modules there are.
+HEAVY = ("numpy", "pandas", "scipy", "sklearn", "onnxruntime", "tokenizers", "anthropic", "openai", "google.genai", "google.generativeai",
+         "reportlab", "pdfplumber", "matplotlib", "PIL", "lxml")
+
+
+def heavy_loaded(modules: Optional[Dict[str, Any]] = None) -> List[str]:
+    mods = sys.modules if modules is None else modules
+    return sorted(n for n in HEAVY if n in mods and mods[n] is not None and type(mods[n]).__name__ != "_LazyModule")
+
+
+# ------------------------------------------------------------------ which route loaded each heavy library (22 Dec 2026, memory headroom)
+# The 22 Dec snapshots showed numpy and pandas loaded between two hourly readings (modules 1,442 -> 1,874), at night, with no way to tell which
+# request did it: several member and public paths reach pandas. watch_heavy() adds a finder to sys.meta_path that only looks: on the first import
+# of a heavy library's own submodule (numpy._core, pandas.core: the moment the library really loads; lazymod's placeholder at the start only asks
+# for the top-level name, so it is not counted) it keeps the route being answered (looplag.route_of: the route template, never a symbol, a query or
+# who asked), the first FinLit module on the stack (a module name, never a file) and the time. It always returns None, so no import changes.
+HEAVY_BY: Dict[str, Dict[str, Any]] = {}
+_SKIP_VIA = ("finlit.webmem", "finlit.lazymod")
+
+
+def _heavy_of(fullname: str) -> Optional[str]:
+    for n in HEAVY:
+        if fullname.startswith(n + "."):
+            return n
+    return None
+
+
+def _loading(name: str) -> bool:
+    """True while `name` is not yet loaded in full: absent, lazymod's placeholder, or in the middle of its own first import (a later submodule of a
+    library that was already loaded must not be credited to the request that happens to ask for it)."""
+    mod = sys.modules.get(name)
+    if mod is None or type(mod).__name__ == "_LazyModule":
+        return True
+    return bool(getattr(getattr(mod, "__spec__", None), "_initializing", False))
+
+
+def _via(frame: Any) -> Optional[str]:
+    while frame is not None:
+        name = frame.f_globals.get("__name__") or ""
+        if name.startswith("finlit.") and not name.startswith(_SKIP_VIA):
+            return name
+        frame = frame.f_back
+    return None
+
+
+def _route() -> Optional[str]:
+    try:
+        from .looplag import current_scope, route_of
+        return route_of(current_scope.get())
+    except Exception:   # noqa: BLE001     # a route that cannot be read is left blank
+        return None
+
+
+class _HeavyWatch:
+    """A meta-path finder that never finds anything: it notes which route first loaded each heavy library (see HEAVY_BY above)."""
+
+    busy = False
+
+    def find_spec(self, fullname: str, path: Any = None, target: Any = None) -> None:
+        if _HeavyWatch.busy:
+            return None
+        name = _heavy_of(fullname)
+        if name is None or name in HEAVY_BY or not _loading(name):
+            return None
+        _HeavyWatch.busy = True
+        try:
+            HEAVY_BY[name] = {"route": _route(), "via": _via(sys._getframe(1)), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                              "upMin": round((time.time() - STARTED) / 60)}
+        except Exception:   # noqa: BLE001  # nosec B110 - never stand in the way of an import
+            pass
+        finally:
+            _HeavyWatch.busy = False
+        return None
+
+
+def watch_heavy() -> None:
+    """Start noting which route loads each heavy library (once; the website's start calls it next to watch_root)."""
+    if not any(isinstance(f, _HeavyWatch) for f in sys.meta_path):
+        sys.meta_path.insert(0, _HeavyWatch())
+
+
+def heavy_by() -> Dict[str, Dict[str, Any]]:
+    return {n: dict(v) for n, v in sorted(HEAVY_BY.items())}

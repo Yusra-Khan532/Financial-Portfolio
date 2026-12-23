@@ -13,7 +13,7 @@ import pytest
 from fastapi import FastAPI
 
 from finlit import datastory, etf, p2a_flags, seo, seo_lists
-from finlit.learn import tree
+from finlit.learn import pack, tree
 from finlit.learn.api import related
 from finlit.web import mount_frontend
 from test_seo import BASE, INDEX
@@ -127,6 +127,10 @@ async def test_no_doc_is_listed_while_the_learn_switch_is_off(monkeypatch):
     assert await seo_lists.of(app_of(), "learn") == ""
 
 
+# /learn lists the pack's 372 published pages and every repo concept doc (learn/data/concepts/, B42 onwards)
+LEARN_LISTED = 372 + len(pack.concept_files())
+
+
 async def test_the_pages_are_served_with_their_lists_and_without_them_when_not_at_hand(tmp_path):
     (tmp_path / "index.html").write_text(INDEX)
     app = FastAPI()
@@ -134,7 +138,7 @@ async def test_the_pages_are_served_with_their_lists_and_without_them_when_not_a
     app.state.store = app_of(Redis(etf._pack_rows(rows(5)))).state.store
     assert mount_frontend(app, tmp_path)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
-        for path, a, n in (("/etfs", "/etfs/ZETF004", 5), ("/superinvestors", "/superinvestors/radhakishan-damani", 26), ("/learn", "/learn/tools/", 372)):
+        for path, a, n in (("/etfs", "/etfs/ZETF004", 5), ("/superinvestors", "/superinvestors/radhakishan-damani", 26), ("/learn", "/learn/tools/", LEARN_LISTED)):
             r = await c.get(path)
             assert r.status_code == 200 and a in r.text, path
             kinds = [x for x in links(r.text) if (tree.by_slug().get(x) if path == "/learn" else x.startswith(path + "/"))]

@@ -37,7 +37,7 @@ from urllib.parse import urlparse
 from .. import aspects as aspects_mod
 from .. import checks, figures, measures
 from ...kpireg import report as kpi_report
-from .handles import Registry, quarter_label, short_name
+from .handles import Registry, inr, quarter_label, short_name
 
 # key, title (the group's word goes in {w}), short, access, least words of prose (STANDARD.md "Sections"; scripts/deep_report_audit.py)
 SECTIONS: Tuple[Tuple[str, str, str, str, int], ...] = (
@@ -422,7 +422,9 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
                               aspects=("working_capital", "capex")))]
     ev: Dict[str, str] = {}
     if L:
-        fy = next((r.get("years") or [None])[-1] for r in f.get("results_top") or [] if r.get("years")) if f.get("results_top") else None
+        # a fact file built before yearly results were stored (pig iron, insurance distributors: results_top without "years") has no
+        # year to name: the table says "last year" instead of stopping the whole report (StopIteration, found 22 Dec 2026)
+        fy = next(((r.get("years") or [None])[-1] for r in f.get("results_top") or [] if r.get("years")), None)
         rows = []
         for x in L:
             s = x["symbol"]
@@ -437,6 +439,9 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
         cap = f"Balance sheets and returns of the {len(L)} largest, FinLit data, {reg.day}"
         blocks.append(Block(html=table(cap, head, rows, wide=True)))
         ev["debt"] = cap
+    sb, sev = _statement_blocks(f, lender)        # the companies' own cash flow, capex and working capital (#2084's statements)
+    blocks += sb
+    ev.update(sev)
     k = f.get("kpis") or {}
     kb, kev = _kpi_blocks(f, w)
     if kb:
@@ -460,6 +465,63 @@ def _bs(f, reg, c, w) -> Tuple[List[Block], Dict[str, str]]:
             cap = f"The {w}'s own measures (KPIs), from the companies' filings"
             blocks.append(Block(html=table(cap, ["Company", "Measure", "Figure", "Period", "Document"], rows[:40], wide=True)))
             ev["kpis"] = cap
+    return blocks, ev
+
+
+def _statement_blocks(f: Dict[str, Any], lender: bool) -> Tuple[List[Block], Dict[str, str]]:
+    """The companies' own cash flow, capital spending and working capital, their latest fiscal year, from the statements the fact builder carries
+    (results_top[*].statements: FinLit's stored balance sheet and cash flow, #2084) and the figures it worked out from them only. Every figure
+    is the fact file's own (the audit traces each); a blank says why. Nothing when no company has its statements in the fact file."""
+    rows_cf, rows_wc = [], []
+    year = None
+
+    def last(xs: Any) -> Optional[float]:
+        return xs[-1] if isinstance(xs, list) and xs and isinstance(xs[-1], (int, float)) else None
+
+    def cell(v: Optional[float], unit: str = "") -> str:
+        if v is None:
+            return dash("not in the company's stored statements for that year, or withheld (see the fact file's reason)")
+        return esc(f"{inr(v)}{unit}") if unit != "%" else esc(f"{v:.1f}%")
+
+    for r in f.get("results_top") or []:
+        st = r.get("statements") or {}
+        cf, bs, wk = st.get("cash_flow") or {}, st.get("balance_sheet") or {}, st.get("worked_out") or {}
+        if not cf.get("years"):
+            continue
+        y = cf["years"][-1]
+        changed = next((p_ for p_ in st.get("periods") or [] if p_.get("year") == y and p_.get("changed")), None)
+        ylabel = esc(f"{y} (period to {changed['end']}, not a full year)") if changed else esc(y)
+        year = year or y
+        name = link(r["symbol"], short_name(r.get("name") or r["symbol"]))
+        cr = cf.get("rows") or {}
+        row = [name, ylabel, cell(last(cr.get("operating"))), cell(last(cr.get("capex"))), cell(last(cr.get("free_cash_flow"))),
+               cell(last(wk.get("capex_to_revenue_pct")), "%")]
+        if not lender:
+            row.append(cell(last(wk.get("cash_conversion_pct")), "%"))
+        rows_cf.append(row)
+        if not lender and bs.get("years"):
+            br = bs.get("rows") or {}
+            rows_wc.append([name, ylabel, cell(last(wk.get("receivable_days")), " days"), cell(last(wk.get("inventory_days")), " days"),
+                            cell(last(wk.get("net_debt_cash_only"))), cell(last(br.get("borrowings")))])
+    if not rows_cf:
+        return [], {}
+    blocks, ev = [], {}
+    cap = f"Cash flow and capital spending of the largest companies, latest fiscal year ({year}), FinLit's stored statements, ₹ Cr"
+    head = ["Company", "Year", "Cash from operations", "Capital spending", "Free cash flow", "Capex / revenue"] + ([] if lender else ["Cash conversion"])
+    blocks.append(Block(html=table(cap, head, rows_cf, wide=True)))
+    ev["capex"] = cap
+    if rows_wc:
+        cap2 = f"Working capital and debt of the largest companies, latest fiscal year ({year}), FinLit's stored statements, ₹ Cr"
+        blocks.append(Block(html=table(cap2, ["Company", "Year", "Receivable days", "Inventory days", "Net debt (cash only)", "Borrowings"], rows_wc, wide=True)))
+        ev["working_capital"] = cap2
+    blocks.append(Block(html=("<p>Capital spending is shown as the cash flow statement prints it (spending is negative); capex over revenue is "
+                              "worked out from the company's own stored statements only. A bank's cash flow moves with its deposits and loans, so no "
+                              "conversion ratio or working capital is shown for it.</p>") if lender else
+                        ("<p>Capital spending is shown as the cash flow statement prints it (spending is negative). Cash conversion is cash "
+                         "from operations over net profit; receivable and inventory days are the year-end balance over the year's revenue, times "
+                         "365; net debt (cash only) is borrowings less cash, as the stored balance sheet holds no current investments. Each is worked out from the "
+                         "company's own stored statements only; a blank says why (a figure the stored statements do not hold, or one withheld as "
+                         "not the company's own).</p>")))
     return blocks, ev
 
 

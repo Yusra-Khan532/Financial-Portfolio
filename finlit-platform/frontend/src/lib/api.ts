@@ -1,5 +1,6 @@
 // Typed client for the FinLit API. Every stock section is a small precomputed JSON document,
 // served with an ETag; React Query caches them per stock and section.
+import { takeEarly } from "./earlyStore";
 import { viewAsHeader } from "./adminView";
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 
@@ -48,7 +49,7 @@ export type PillarInput = { key: string; label: string; value: number | null; sc
 export type Ratios = {
   meta: Meta; notes: string[]; latest: Record<string, RatioEntry>;
   groups: { id: string; label: string; pillar: string; keys: string[] }[];
-  history: { periods: string[]; rows: Record<string, Series> };
+  history: { periods: string[]; rows: Record<string, Series>; periodEnds?: (string | null)[] };   // periodEnds: #899, each year's end (absent on older reports)
   valuationHistory: { periods: string[]; rows: Record<"pe" | "pb" | "ps" | "average_price", Series> };
   /** Task #283 PR C: no longer sent (the retired overall score's pillar drawer). */
   score?: { model: string; overall: number | null; band: Band; pillars: (PillarSummary & { inputs: PillarInput[] })[] };
@@ -64,6 +65,8 @@ export type Announcement = { date: string; time: string | null; category: string
 export type Events = {
   meta: Meta; actions: Action[]; dividendYieldTtm: number | null; announcements: Announcement[];
   dividendsByFY: { periods: string[]; dps: number[]; dpsUnadjusted: number[]; basis: string; partial?: string[]; endedFY?: string };
+  // #899: from 27 Dec 2026, splits and bonuses after FinEdge's end are not in the data; a fall no recorded action explains is named
+  actionsNote?: string; unadjustedFalls?: { from: string; fromClose: number; day: string; close: number; fall: number }[];
 };
 export type Segment = { name: string; revenue: number | null; ebit: number | null; sharePct: number | null; growthPct: number | null; includes?: string[] };
 export type SegmentTrend = "growing" | "declining" | "steady" | "new" | "discontinued" | "short";
@@ -203,6 +206,8 @@ export async function apiSend<T = { status?: string }>(method: "POST" | "PUT" | 
 }
 
 export async function apiGet<T>(path: string, init?: RequestInit): Promise<T> {
+  const early = init ? null : takeEarly(path);   // S6 (task #666): already asked for as the site started
+  if (early) return early as Promise<T>;
   const res = await fetch(apiUrl(path), { credentials: API_BASE ? "include" : "same-origin", ...init, headers: { Accept: "application/json", ...viewAsHeader(), ...(init?.headers as Record<string, string> | undefined) } });
   if (res.status === 202 || !res.ok) {
     let body: ApiError["body"] = {};

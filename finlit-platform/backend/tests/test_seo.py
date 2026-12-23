@@ -94,12 +94,25 @@ def test_private_pages_are_noindex_and_have_no_canonical_or_social_tags():
     assert not seo.is_private("screener") and not seo.is_private("stocks/TCS")
 
 
-def test_the_sitemap_lists_each_canonical_page_once_with_a_date():
+async def every_sitemap(client) -> str:
+    """The sitemap index and every part it lists, as one text (task #664 part 3: /sitemap.xml is an index of one sitemap per page type)."""
+    from html import unescape
+    from urllib.parse import urlsplit
+    idx = await client.get("/sitemap.xml")
+    parts = [urlsplit(unescape(u)).path for u in re.findall(r"<loc>([^<]+)</loc>", idx.text)]
+    out = [idx.text]
+    for p in parts:
+        out.append((await client.get(p)).text)
+    return "".join(out)
+
+
+def test_the_sitemap_lists_each_canonical_page_once_and_dates_it_by_its_own_change():
     from datetime import date
     xml = seo.sitemap_xml(BASE, [("TCS", date(2026, 11, 9)), ("BAD SYMBOL!", None), ("TCS", None)], date(2026, 11, 10))
     locs = re.findall(r"<loc>(.*?)</loc>", xml)
     assert len(locs) == len(set(locs)) and f"{BASE}/stocks/TCS" in locs and f"{BASE}/pricing" not in locs and f"{BASE}/plans" in locs
-    assert all("BAD" not in x for x in locs) and any("/glossary/" in x for x in locs) and xml.count("<lastmod>") == len(locs)
+    assert all("BAD" not in x for x in locs) and any("/glossary/" in x for x in locs)
+    assert f"<loc>{BASE}/stocks/TCS</loc><lastmod>2026-11-09</lastmod>" in xml and "2026-11-10" not in re.findall(r"<lastmod>(.*?)</lastmod>", xml)   # task #664: no page is dated today for want of a day
     assert f"{BASE}/account" not in locs and f"{BASE}/dashboard" not in locs
 
 
@@ -119,8 +132,9 @@ def site(tmp_path):
 
         async def fetch(self, q, *a):
             if "mf_schemes" in q:
-                return [{"code": 119551}] + ([{"code": 140084}] if "etf_funds" not in q else [])   # task #542: an ETF's scheme code is left out of the sitemap
-            return [{"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "sector": "Information Technology", "updated_at": None}, {"symbol": "3MINDIA", "name": "3M India Ltd", "sector": None, "updated_at": None}]
+                return [{"code": 119551, "day": None}] + ([{"code": 140084, "day": None}] if "etf_funds" not in q else [])   # task #542: an ETF's scheme code is left out of the sitemap
+            return [{"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "sector": "Information Technology", "changed": None, "results": None},
+                    {"symbol": "3MINDIA", "name": "3M India Ltd", "sector": None, "changed": None, "results": None}]
 
     class Acq:
         async def __aenter__(self):
@@ -160,12 +174,15 @@ async def test_the_server_answers_each_kind_of_address_correctly(site):
     assert (await site.get("/glossary/52-week-high-and-low")).status_code == 200 and (await site.get("/glossary/not-a-term")).status_code == 404
     acct = await site.get("/account/profile")
     assert acct.status_code == 200 and acct.headers["x-robots-tag"].startswith("noindex") and 'content="noindex, nofollow"' in acct.text
-    assert "default-src 'self'" in tcs.headers["content-security-policy"] and tcs.headers["cache-control"] == "no-cache"
+    assert "default-src 'self'" in tcs.headers["content-security-policy"] and tcs.headers["cache-control"] == "public, max-age=0, s-maxage=300, must-revalidate"   # task #673
 
 
 async def test_the_sitemap_and_api_404(site):
     s = await site.get("/sitemap.xml")
-    assert s.status_code == 200 and s.headers["content-type"].startswith("application/xml") and f"{BASE}/stocks/TCS" in s.text
+    assert s.status_code == 200 and s.headers["content-type"].startswith("application/xml") and "<sitemapindex" in s.text
+    part = await site.get("/sitemaps/stocks.xml")
+    assert part.status_code == 200 and part.headers["content-type"].startswith("application/xml") and f"{BASE}/stocks/TCS" in part.text
+    assert (await site.get("/sitemaps/nothing.xml")).status_code == 404
     r = await site.get("/api/nothing")
     assert r.status_code == 404 and r.json() == {"status": "not_found"}
 
@@ -207,7 +224,7 @@ async def test_the_company_directory_lists_every_company_under_its_letter(site):
     assert empty.status_code == 200 and empty.headers.get("x-robots-tag") == "noindex, nofollow"      # a letter with no company: not offered to search engines
     assert (await site.get("/companies/zz")).status_code == 404
     assert (await site.get("/companies/t/x")).status_code == 404
-    sm = (await site.get("/sitemap.xml")).text
+    sm = (await every_sitemap(site))
     assert f"{BASE}/companies</loc>" in sm and f"{BASE}/companies/t</loc>" in sm and f"{BASE}/companies/q</loc>" not in sm
 
 
@@ -234,7 +251,7 @@ async def test_a_fund_page_has_its_own_head_and_facts_and_only_active_funds_are_
     seo._cache.clear()
     gone = await site.get("/funds/42")                       # the stand-in database answers every code; an inactive scheme is kept out of search engines
     assert gone.status_code == 200 and gone.headers.get("x-robots-tag") == "noindex, nofollow"
-    assert f"{BASE}/funds/119551</loc>" in (await site.get("/sitemap.xml")).text
+    assert f"{BASE}/funds/119551</loc>" in (await every_sitemap(site))
 
 
 async def test_an_etfs_fund_address_moves_for_good_to_its_one_etf_page(site):
@@ -246,7 +263,7 @@ async def test_an_etfs_fund_address_moves_for_good_to_its_one_etf_page(site):
     seo._cache.clear()
     assert (await site.get("/funds/140084", follow_redirects=False)).headers["location"] == "/etfs/NIFTYBEES"
     assert (await site.get("/funds/119551", follow_redirects=False)).status_code == 200      # a mutual fund keeps its page
-    assert f"{BASE}/funds/140084</loc>" not in (await site.get("/sitemap.xml")).text
+    assert f"{BASE}/funds/140084</loc>" not in (await every_sitemap(site))
     assert seo.render_fund(BASE, 1, {"etf": "A&B"}).location == "/etfs/A%26B"
 
 

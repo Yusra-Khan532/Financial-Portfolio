@@ -111,6 +111,19 @@ def fiscal_year_label(period_end: Any, fallback_year: Any = None) -> Optional[st
     return None
 
 
+def year_end_label(period_end: Any, fallback_year: Any = None) -> Optional[str]:
+    """#899 (22 Dec 2026, the coordinator's decision): a company's year named by the calendar year it ends in, as the company names it: the year
+    to Sep 2026 -> 'FY26', to Jun 2026 -> 'FY26', to Dec 2024 -> 'FY24'; to Mar 2026 -> 'FY26' as before. The statement tables and the ratio
+    history use it (statements.year_labels); fiscal_year_label (the April-March year) stays for what is April-March by design, such as the year
+    a dividend was paid in."""
+    parsed = parse_date(period_end)
+    if parsed:
+        return f"FY{parsed.year % 100:02d}"
+    if fallback_year:
+        return f"FY{int(fallback_year) % 100:02d}"
+    return None
+
+
 def quarter_label(period_end: Any) -> Optional[str]:
     """'2026-06-30' -> 'Jun 2026' (quarter-end month), the convention Indian investors read."""
     return month_label(period_end)
