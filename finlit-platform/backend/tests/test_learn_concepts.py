@@ -23,6 +23,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B83": {"ECO-03": "What does the Atlanta Fed GDPNow estimate say for this quarter?"},
     "B82": {"PFT-17": "Old or new tax regime: which is better for my salary and deductions?"},
     "B81": {"FIS-10": "Why do credit rating agencies care about a country's fiscal deficit?"},
     "B80": {"CMD-03": "Do the IEA, OPEC and EIA expect a surplus or deficit in the oil market next year?"},
@@ -111,6 +112,7 @@ NEXT_RELEASE = {
     "B80": date(2027, 1, 12),    # EIA Short-Term Energy Outlook
     "B81": date(2027, 2, 1),    # Union Budget 2027-28
     "B82": date(2027, 2, 1),    # Union Budget 2027-28
+    "B83": date(2027, 1, 4),    # GDPNow update
 }
 UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70", "B76", "B79"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)

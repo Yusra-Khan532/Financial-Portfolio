@@ -490,6 +490,22 @@ def not_kept(question: str) -> Optional[str]:
     return NOT_KEPT_LINE.format(what=hit) if hit else None
 
 
+def faq_answers(question: str, lines: Sequence[str]) -> bool:
+    """AI-CONTENT (23 Dec 2026, h2h ECO-03): a line shown is a Learn FAQ written for this very question (its citation ends "› Questions people ask
+    › <the question>", case and spacing aside), so FinLit does hold the answer and the NOT_KEPT line ("FinLit does not keep outside nowcasts
+    ...") is not said above it. Pure: tested."""
+    def norm(x: str) -> str:
+        return " ".join(str(x or "").lower().split()).rstrip("?").strip()
+    q = norm(question)
+    if not q:
+        return False
+    for line in lines:
+        for got in re.findall(r"› Questions people ask › ([^·()]+?)\s*(?:·|\))", line or ""):
+            if norm(got) == q:
+                return True
+    return False
+
+
 def unheld(question: str, lines: Sequence[str]) -> Optional[str]:
     """The line said first when the question names a measure (SUBJECTS) that no line shown carries; None when every measure named is there.
     Pure: tested."""
@@ -2937,7 +2953,7 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             if quick:              # only Learn was searched here, never the filings: no "documents" link
                 links = [x for x in links if x.get("to") != "/documents"]
             gap = unheld(question, lines)
-            kept = not_kept(question)
+            kept = None if faq_answers(question, lines) else not_kept(question)
             if kept and not gap:
                 gap = kept.replace("; nothing is guessed.", "; the nearest facts it has follow.")
             head = [intro, "", gap, ""] if gap else [intro, ""]
