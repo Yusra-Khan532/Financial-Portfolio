@@ -211,6 +211,21 @@ async def seed(conn) -> int:
     return n
 
 
+NOT_STATED = "not stated"   # an outlay or period no official release FinLit has read states (22 Dec 2026)
+
+
+async def sync_seed(pool) -> int:
+    """22 Dec 2026 (A3-auto: /api/schemes answered 0 schemes; the job had never run, and the seed went in only inside its run): the scheme list into
+    gov_schemes once per release, from Store.migrate's seed syncs, whether or not the job runs. Outlay and period stay blank (null) until an
+    official release states them. Never raises."""
+    try:
+        async with pool.acquire() as conn:
+            return await seed(conn)
+    except Exception:
+        log.exception("schemes: the scheme list was not synced (the job seeds it again at its run)")
+        return 0
+
+
 async def has_work(store) -> bool:
     async with store.pool.acquire() as conn:
         last = await conn.fetchval("SELECT COALESCE(max(value::bigint), 0) FROM gov_scheme_state WHERE key = 'last_item'") or 0
@@ -273,7 +288,8 @@ async def listing(conn, industry: str = "", q: str = "", recent: int = 3) -> Lis
         js = lambda v: (json.loads(v) if isinstance(v, str) else v) if v else None  # noqa: E731
         out.append({"key": r["key"], "name": r["name"], "ministry": r["ministry"], "what": r["what"], "industries": list(r["industries"]),
                     "outlayCrore": float(r["outlay_cr"]) if r["outlay_cr"] is not None else None, "outlaySource": js(r["outlay_source"]),
-                    "period": r["period"], "periodSource": js(r["period_source"]),
+                    "outlayText": None if r["outlay_cr"] is not None else NOT_STATED,
+                    "period": r["period"], "periodSource": js(r["period_source"]), "periodText": r["period"] or NOT_STATED,
                     "releases": [{"date": x["published_at"].date().isoformat(), "title": x["title"], "url": x["url"]} for x in rel]})
     return out
 
@@ -320,7 +336,9 @@ def tool() -> Any:
         params = {k: str(args.get(k) or "")[:80] for k in ("industry", "q") if args.get(k)}
         body = await gw.json("/api/schemes", params, subject="The government schemes")
         return Out(data=body, as_of=(body.get("status") or {}).get("lastRead"), source=SOURCE, routes=["/api/schemes"],
-                   notes=["Outlays and periods are only those an official release states, with that release; describe the scheme, never advise."])
+                   notes=["Outlays and periods are only those an official release states, with that release; describe the scheme, never advise.",
+                          f"A blank outlay or period (outlayText or periodText '{NOT_STATED}') means no official release FinLit has read states it: "
+                          f"say '{NOT_STATED}', never an amount or a period from elsewhere."])
 
     return Tool("get_government_schemes", "Government schemes",
                 "Central government schemes and policy from official releases (PIB): each scheme's ministry, what it pays for, the industries it "
