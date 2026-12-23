@@ -1298,6 +1298,18 @@ async def count_topic(redis: Any, res: Dict[str, Any], tz: Any = None, checking:
 _ONE_UNNAMED = re.compile(r"\b(?:the|this) (?:bank|company|stock|firm|lender|insurer|business)'s\b|\bwhat is management guiding\b", re.I)
 
 
+# A line saying a read found nothing or could not be read ("ITC EPS: FinLit's financials hold no figure for FY26 ...", "FinLit could not read
+# its Global Desk right now ...", "FinLit's deals data holds no block deals ..."). When every line an answer has is such a line, it is not a
+# data answer: B7's dry run (23 Dec 2026, the coordinator's (D)) graded N-fx and NEW-10 as fails where main gave the honest reply. The answer
+# becomes the honest reply, with what was found missing said first.
+_NOT_HELD_LINE = re.compile(r"^- (?:[^:]{0,40}: )?(?:FinLit could not read\b|FinLit's [\w&/ ]{1,40}? holds? no\b|FinLit's list of companies does not "
+                            r"name\b|The Global Desk is being prepared\b)")
+
+
+class _OnlyNotHeld(Exception):
+    """Raised inside no_model when every line says a read found nothing or could not be read: the honest reply, with those lines first."""
+
+
 class _Unnamed(Exception):
     """Raised inside no_model to go straight to the honest reply."""
 
@@ -1336,6 +1348,9 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             lines, used = facts_of(more, question)
             quick = True
         lines = describe_only(lines)
+        facts = [x for x in lines if x.startswith("- ")]
+        if facts and all(_NOT_HELD_LINE.match(x) for x in facts):
+            raise _OnlyNotHeld(facts)
         if any(x.strip() and not x.startswith(("Source:", "From FinLit Learn:")) for x in lines):
             from . import pages as P
             links = P.page_links(used) if used else []
@@ -1355,6 +1370,10 @@ async def no_model(gw: Any, question: str, *, named: Sequence[str] = (), symbol:
             hidden = {"score": round(score, 3), "pages": learn_pages(lines) + links, "gap": gap}      # no line on the question's subject and topic: the honest reply instead
     except _Unnamed:
         pass
+    except _OnlyNotHeld as e:
+        text, links = have_text(question, who, written=intro != DATA_INTRO_NO_MODEL)
+        said = " ".join(x[2:].strip() for x in e.args[0])
+        return {"rung": "have", "text": said + "\n" + text, "calls": [], "tools": [], "pages": links}
     except Exception:
         log.warning("ask ladder: the no-model answer from FinLit's data failed; saying what FinLit has", exc_info=True)
     if hidden:

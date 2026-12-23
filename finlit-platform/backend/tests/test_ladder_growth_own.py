@@ -62,3 +62,14 @@ async def test_q5_with_no_model_answers_the_growth_first_and_no_longer_says_eps_
     got = await ladder.no_model(GW(), Q5, named=["RELIANCE"], intro=ladder.DATA_INTRO_NO_MODEL)
     assert got["rung"] == "data" and "compound annual growth (CAGR) of 9.3% a year" in got["text"], got["text"]
     assert "holds nothing on EPS growth" not in got["text"]
+
+
+async def test_a_growth_read_that_holds_neither_year_is_the_honest_reply_with_that_said_first(monkeypatch):
+    """B7's dry run (the coordinator's (D)): an answer whose only line says a read found nothing is the honest reply, never a data answer."""
+    async def financials(gw, sym):
+        return fin([16.4, 15.1], periods=("FY24", "FY25"))
+    monkeypatch.setattr(ladder, "_financials", financials)
+    got = await ladder.no_model(GW(), S4, named=["ITC"], intro=ladder.DATA_INTRO_NO_MODEL)
+    assert got["rung"] == "have", got["text"]
+    assert got["text"].startswith("ITC EPS: FinLit's financials hold no figure for FY26, so the growth rate is not worked out")
+    assert ladder.HAVE_INTRO in got["text"]
