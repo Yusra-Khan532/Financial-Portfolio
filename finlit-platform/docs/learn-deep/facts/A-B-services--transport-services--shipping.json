@@ -5762,7 +5762,7 @@
   "rule": "An outlay or a period is quoted only with the release that states it (outlay_source, period_source)."
  },
  "refreshed": {
-  "statements": "2026-12-23T07:59:02+00:00",
+  "statements": "2026-12-23T12:38:24+00:00",
   "macro": "2026-12-23T07:59:02+00:00",
   "schemes": "2026-12-23T07:59:02+00:00",
   "ownership": "2026-12-23T08:21:00+00:00"
