@@ -53,6 +53,7 @@ def _p(rx: str) -> Pattern[str]:
 
 
 # ---------------------------------------------------------------------------------------------------- the three industries' labels
+_VERTICAL = _p(r"vertical|industr(?:y|ies)|segment|revenue\s+(?:by|mix|split|share)|% of revenue")
 _GEO = _p(r"geograph|region|revenue\s+(?:by|mix|split|share)|by\s+market|% of revenue|revenue\s+%|market\s+mix")
 IT_SPECS: Tuple[Spec, ...] = (
     Spec("cc_growth", _p(r"constant\s+currency|\bcc\s+(?:terms|basis|growth|revenue)|\bin\s+cc\b"), "%", -30.0, 40.0,
@@ -68,6 +69,10 @@ IT_SPECS: Tuple[Spec, ...] = (
          skip=_p(r"latin|south\s+america")),
     Spec("geo_europe", _p(r"\beurope\b|continental\s+europe|\bemea\b"), "%", 0.5, 100.0, context=_GEO, rows_only=True),
     Spec("geo_india", _p(r"\bindia\b"), "%", 0.2, 100.0, context=_GEO, rows_only=True, skip=_p(r"rest\s+of|ex[-\s]india|outside")),
+    # A13's ask (23 Dec 2026, M6-11): the BFSI share from the presentation's revenue-by-vertical block, for the companies whose results
+    # segments are not verticals (TCS and Infosys: the segment table); never a "Financial Services Software" product line
+    Spec("vertical_bfsi", _p(r"\bbfsi\b|banking,?\s+financial\s+services(?:,?\s+(?:and|&amp;|&)\s+insurance)?|financial\s+services(?:\s+(?:and|&amp;|&)\s+insurance)?"),
+         "%", 2.0, 80.0, context=_VERTICAL, rows_only=True, skip=_p(r"software|products?|platforms?")),
 )
 
 _MARKET = _p(r"revenue|sales|formulations|business|market")
@@ -92,6 +97,10 @@ CEMENT_SPECS: Tuple[Spec, ...] = (
     Spec("capacity", _p(r"(?:installed|grinding|cement)\s+capacity"), "mtpa", 0.5, 400.0, skip=_p(r"utili[sz]ation|addition|expansion|under\s+construction"
                                                                                                  r"|planned|upcoming|commissioned\s+during")),
     Spec("ebitda_per_tonne", _p(r"ebitda\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b"), "rs_t", -3000.0, 6000.0, implied="rs/t"),
+    # A13's ask (23 Dec 2026, M6-04): the printed total cost per tonne (service.derive_cost works it out only when it is not printed); a
+    # component's cost per tonne (power and fuel, freight, raw material, employees, other) is never the total
+    Spec("cost_per_tonne", _p(r"(?:total\s+)?(?:operating\s+)?cost\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b"), "rs_t", 2000.0, 9000.0, implied="rs/t",
+         skip=_p(r"power|fuel|freight|logistics|raw\s+material|employee|other")),
     Spec("realisation", _p(r"(?:net\s+)?(?:sales\s+)?reali[sz]ations?\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b|\bnsr\b|net\s+sales\s+reali[sz]ation"),
          "rs_t", 1500.0, 15000.0, skip=_p(r"growth|grew"), implied="rs/t"),
 )
@@ -353,7 +362,7 @@ def labels(specs: Sequence[Spec]) -> Tuple[Tuple[str, Pattern[str], float, float
     return tuple((s.kpi, s.label, s.lo, s.hi) for s in specs)
 
 
-IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-1", "pharma-deck-1", "cement-deck-1"
+IT_READER, PHARMA_READER, CEMENT_READER = "it-deck-2", "pharma-deck-1", "cement-deck-2"   # v2: vertical_bfsi, cost_per_tonne (23 Dec)
 IT_LABELS, PHARMA_LABELS, CEMENT_LABELS = labels(IT_SPECS), labels(PHARMA_SPECS), labels(CEMENT_SPECS)
 
 

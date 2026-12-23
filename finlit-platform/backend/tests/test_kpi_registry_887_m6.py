@@ -38,7 +38,7 @@ def test_cost_per_tonne_and_bfsi_are_in_the_registry_on_their_own_basis():
     r = R.CEMENT.kpis[R.CEMENT.kpi_ids.index("realisation")]
     assert r.comparable is False                                                 # still never ranked across companies
     b = R.IT.kpis[R.IT.kpi_ids.index("vertical_bfsi")]
-    assert b.unit == "%" and b.comparable is False and b.filed == (R.RESULTS,) and b.segment and b.segment[0] == "business"
+    assert b.unit == "%" and b.comparable is False and b.filed == (R.RESULTS, R.DECK) and b.segment and b.segment[0] == "business"   # the deck reader too (A14, agreed)
     assert "segment" in b.not_filed.lower()
     for ind in (R.CEMENT, R.IT):                                                 # one vocabulary with ask/kpis.py
         assert set(ind.kpi_ids) == {m.key for m in K.MEASURES[ind.key]}, ind.key

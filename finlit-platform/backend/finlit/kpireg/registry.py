@@ -148,11 +148,11 @@ IT = Industry(
         # the coordinator, 23 Dec 2026 (M6-11): TCS and Infosys report their Reg 33 segments by industry vertical, so the BFSI share is the
         # segment's share in the results filing's segment table (company-mix, #889); each company names and bounds its vertical itself
         Kpi("vertical_bfsi", "Revenue share: BFSI", "Share of revenue from banking, financial services and insurance clients, as the segment the "
-            "company reports them in (its share of the segments' total).", "%", (RESULTS,),
+            "company reports them in (its share of the segments' total).", "%", (RESULTS, DECK),
             "How much of the revenue comes from banks, insurers and other financial firms; each company draws the vertical its own way.",
             "Read from the results filing's segment table only when the company's reportable segments are its industry verticals (as TCS and "
-            "Infosys report them); companies whose segments are places or service lines print the share, if at all, in the investor "
-            "presentation, which FinLit does not read for it yet.",
+            "Infosys report them), else from the investor presentation's revenue-by-vertical block (kpireg/deck_results.py); a company that "
+            "prints neither has no figure.",
             sources=("vertical_bfsi",), comparable=False,
             segment=("business", r"(?:banking,? financial services,? (?:and|&) insurance|bfsi|financial services(?: (?:and|&) insurance)?)"
                                  r"(?: \(bfsi\))?")),
