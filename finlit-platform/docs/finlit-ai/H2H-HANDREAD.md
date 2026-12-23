@@ -150,6 +150,30 @@ at ..."; "the value of the Indian stock market" answered "Listed Indian companie
 answered "sold 41.2% of India's passenger vehicles"): a word test cannot see them without a list of synonyms, and they are named in the test so
 any change shows. On the 41 hand reads the guard hides none of the 7 good answers and shows 2 of 26 weak ones (M6-25, M6-29: their words are truly asked).
 
+## Correct answers the rule failed (23 Dec 2026, A12b's fixtures for #873)
+
+tests/test_ontopic_correct_answers.py: 12 correct lines A12b wrote for 8 head-to-head prompts (M6-10, M6-12, M6-18, T4, N3, BND-10, EDU-10)
+scored 0 to 0.083, below ON_TOPIC; 7 that passed are kept as guards. Four causes, each fixed without touching the threshold:
+
+* A member of the asked group stands for the group: a company listed in FinLit's Learn report of the asked industry (the packaged deep reports'
+  company links, the industry found by its Learn title or ask/ownreports' industry words), a stock of the named NSE sector index (Nifty IT:
+  the IT companies), or a sector by its Learn title for "sectors". A name counts only as a proper noun ("Persistent", never "persistent"),
+  and a one-word name that is also an ordinary or industry word ("Steel ...") never counts. A member of another group never stands for it
+  (Sona BLW is no IT company; Sun Pharma is no Nifty IT stock): ask/ontopic_groups.py.
+* A subject's abbreviation is its name (SDL = state development loan; also G-sec, T-bill, CP, CD, NCD, ROE, ROCE, EPS, NAV, AUM, NIM, NPA,
+  CAGR); a concept's formula names it (margin x asset turnover x equity multiplier is the DuPont breakdown).
+* A lead's next clause or sentence is read with it when the two together name every word of the question's subject or a member of its group
+  ("Indian IT companies bill in dollars. The rupee fell ..."; "SDLs are bonds states issue; they yield more than G-secs"), never a flattened
+  table, a ticker, a source or a question; a compound asked is asked part by part ("rupee-dollar").
+
+| | probe off-topic shown | finance refused | real answers hidden | off-subject real shown | hand reads | A12b's must-pass |
+|---|---|---|---|---|---|---|
+| main (#2270) | 0 of 207 · 0 of 50 | 3 of 200 · 0 of 50 | 0 of 60 | 32 of 65 | 0 of 7 good hidden, 2 of 26 weak shown | 0 of 12 |
+| now | 0 of 207 · 0 of 50 | 3 of 200 · 0 of 50 | 0 of 60 | 32 of 65 | 0 of 7 good hidden, 3 of 26 weak shown | 12 of 12 |
+
+The one more weak answer shown, M6-03 (cement makers' fuel costs), is on its subject: its line names UltraTech, ACC and Ambuja and their fuel
+costs, a methods note rather than the figures asked; the on-topic test judges the subject, the grader's other checks judge the answer.
+
 ## Known limits
 
 * The on-topic check is lexical (the question's capitalised subject and its content words, on any line's first sentence): a related line can
