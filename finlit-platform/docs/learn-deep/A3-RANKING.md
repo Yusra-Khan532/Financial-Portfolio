@@ -252,7 +252,7 @@ deep report for one of them also gives the doc its Full report.
 | 234 | auto | `A-B-chemicals--chemicals-petrochemicals--dyes-and-pigments` | Dyes And Pigments | sub | 18 | 20,296 | deep |
 | 235 | auto | `A-B-capital-goods--industrial-manufacturing--railway-wagons` | Railway Wagons | sub | 3 | 18,792 |  |
 | 236 | auto | `A-B-consumer-services--retailing--pharmacy-retail` | Pharmacy Retail | sub | 3 | 15,258 | deep |
-| 237 | auto | `A-B-services--transport-services--transport-related-services` | Transport Related Services | sub | 3 | 12,086 |  |
+| 237 | auto | `A-B-services--transport-services--transport-related-services` | Transport Related Services | sub | 3 | 12,086 | deep |
 | 238 | auto | `A-B-consumer-services--other-consumer-services--education` | Education | sub | 31 | 11,941 |  |
 | 239 | auto | `A-B-utilities--other-utilities--waste-management` | Waste Management | sub | 16 | 11,292 | deep |
 | 240 | auto | `A-B-services--engineering-services--dredging` | Dredging | sub | 2 | 11,124 |  |

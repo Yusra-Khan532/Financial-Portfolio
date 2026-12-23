@@ -1,0 +1,565 @@
+{
+ "doc_id": "A-B-services--transport-services--transport-related-services",
+ "path": null,
+ "title": "Transport Related Services",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "",
+ "as_of": "2026-12-23",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-services--transport-services--transport-related-services.json",
+ "type": "full",
+ "questions": [],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The three listed transport-related services companies were worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,366</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, and their combined revenue reached ₹778 Cr in Jul–Sep 2026, against ₹198 Cr a year earlier.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>3 listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,366</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>.</span></li><li><b>Largest.</b> <span>BLACKBUCK holds 78.2% of the sub-industry's value (prices of 23 Dec 2026).</span></li><li><b>Concentration.</b> <span>The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of the value and the ten largest <span class=\"lv\" data-lv=\"a:top10_share_pct:1\">100.0</span>%.</span></li><li><b>Latest quarter.</b> <span>Revenue of the 2 companies with five quarters of results rose 292.5% on a year earlier to ₹778 Cr in Jul–Sep 2026.</span></li><li><b>Profit.</b> <span>Their net profit attributable to shareholders rose 376.0% to ₹170 Cr.</span></li><li><b>Spread.</b> <span>Net profit grew at 2 companies and fell at 0 in Jul–Sep 2026.</span></li><li><b>Valuation.</b> <span>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">30.5</span>× across the 2 companies worth ₹100 Cr or more with a profit over the last four quarters.</span></li><li><b>The year.</b> <span>1 of the 2 companies worth ₹100 Cr or more rose over the year and 1 fell.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 135
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "BLACKBUCK holds <span class=\"lv\" data-lv=\"c:BLACKBUCK:share_of_value_pct:1\">78.2</span>% of the sub-industry's market value of ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,366</span> Cr, with Kernex Microsystems (India) at <span class=\"lv\" data-lv=\"c:KERNEX:share_of_value_pct:1\">19.2</span>% and Acme India Industries at <span class=\"lv\" data-lv=\"c:544981:share_of_value_pct:1\">2.7</span>%.",
+   "body_html": "<p>Transport related services, as the exchanges classify it, gathers the businesses that keep goods and passengers moving without owning the main fleet or the track themselves. In India's listed market the sub-industry holds 3 companies, and they could hardly be more different from one another.</p><p>BLACKBUCK runs a mobile platform for truck operators: it sells them electronic toll tags and fuel payments, vehicle tracking, a marketplace that matches loads with trucks, and loans for buying vehicles. Kernex Microsystems (India) designs and installs safety electronics for the railways, above all the train collision avoidance system the Indian Railways calls Kavach, along with level-crossing protection.</p><p>Acme India Industries, listed on the BSE under its code, is the smallest of the three; FinLit holds its yearly accounts but no quarterly results, so it appears in the tables by its annual figures only.</p><p>What ties them together is the customer. Every one of these companies sells to the people and institutions that operate transport rather than to the travelling public: fleet owners and drivers in one case, the railway administration in another. Their revenue therefore follows freight volumes, the pace of highway and railway spending, and how quickly operators adopt digital tools, rather than consumer demand.</p><p>Together the group was worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,366</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>. Because there are only 3 listed names, the group's medians and sums describe these few businesses, not a wide industry; each figure in this report is read with that in mind, and where a company's own disclosure says more than the group figure, the report uses the company's own number.</p><p>The value chain differs for each of the two larger companies, so it is easiest to follow them one at a time.</p><p>For road freight, the chain starts with shippers, the manufacturers, traders and e-commerce firms that need goods moved. They hire transporters and brokers, who in turn hire trucks, most of them owned by small operators with a handful of vehicles. Every trip creates payments along the way: tolls collected electronically on national highways, diesel bought at fuel stations, and fees for permits and maintenance.</p><p>BLACKBUCK sits in that payment and information layer. Operators load money onto the toll tags and fuel cards it issues, use its tracking devices and app to watch their trucks, find return loads through its marketplace, and in some cases borrow through it to buy a truck. The company earns fees and margins on these services rather than on the freight itself, which keeps its own fixed assets small.</p><p>For railway safety, the chain runs from the Ministry of Railways and its research and standards body, which approves designs, to the railway zones that tender for equipment on particular routes, to approved suppliers such as Kernex Microsystems (India), which design the electronics, supply the locomotive and trackside units, and install and commission them on the section.</p><p>Payment depends on milestones of supply, installation and testing, which is why the company's revenue can rise sharply in the quarters when large sections are commissioned. Below the suppliers sit makers of radios, processors, cabling and towers.</p><p>The road side of this sub-industry is crowded with small operators. Most of India's trucks belong to owners with a few vehicles, and a large part of the payments they make still pass through cash and informal brokers. That is the opening the digital platforms work in: the larger the share of tolls, fuel and loads that move through organised, recorded channels, the more transactions a platform can serve.</p><p>Electronic toll collection on national highways is now universal, which pushed every truck onto a tag, but load matching and truck financing remain largely informal, served by local brokers and lenders.</p><p>The railway side is the opposite. There is one buyer, the Indian Railways, and safety equipment can be supplied only by companies whose designs the railway's standards body has approved, so the field of suppliers is small and organised by design. Among listed companies, Kernex Microsystems (India) is the one whose business in this sub-industry is focused on that work.</p><p>In market value the group is led by BLACKBUCK at ₹9,664 Cr, followed by Kernex Microsystems (India) at ₹2,369 Cr and Acme India Industries at ₹332 Cr; the top three, which here is every company, hold 100.0% of the value (prices of 23 Dec 2026).</p><p>Large unlisted businesses also work in both halves of the field, from freight platforms and logistics start-ups to the other approved suppliers of railway safety systems, so the listed names are a narrow window on a wider industry.</p><p>This sub-industry sits inside transport services in the exchanges' classification, alongside the companies that own and run fleets and logistics networks. Its fortunes are linked to theirs but not identical. When freight volumes rise, truck operators drive more kilometres, pay more tolls and spend more on fuel, which lifts the transaction volumes BLACKBUCK serves; when the railways spend more on safety and signalling, suppliers such as Kernex Microsystems (India) receive larger orders.</p><p>Neither company carries the freight itself, so neither earns the freight rate directly.</p><p>Further up, the group belongs to the services sector, and its demand leans on public spending on highways and railways and on the movement of goods across the economy. That links it to the government's capital budget, to fuel prices that shape operators' costs, and to the credit conditions that decide how easily small operators can buy trucks.</p><p>The group is small in market value, ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,366</span> Cr in all, so it carries little weight in the sector's totals, but its two larger companies offer a direct view of two large trends: the digitisation of road freight payments and the roll-out of automatic train protection across the rail network.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th class=\"kd-r\">Date</th><th class=\"kd-r\">What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\">3</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td class=\"kd-r\">every company FinLit's classification places in the sub-industry</td></tr><tr><td>Combined market value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,366</span> Cr</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td class=\"kd-r\">the value of all their shares</td></tr><tr><td>Five largest companies' share</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td class=\"kd-r\">how concentrated the value is</td></tr><tr><td>Ten largest companies' share</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:top10_share_pct:1\">100.0</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td class=\"kd-r\">the same, for the ten largest</td></tr><tr><td>Median P/E</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">30.5</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"d\">23 Dec 2026</span></td><td class=\"kd-r\">market value over the last four quarters' profit, the middle company</td></tr><tr><td>Median return on equity</td><td class=\"kd-r\">38.1%</td><td class=\"kd-r\">the last year</td><td class=\"kd-r\">profit as a share of shareholders' money, the middle company</td></tr><tr><td>Median operating margin</td><td class=\"kd-r\">27.4%</td><td class=\"kd-r\">the last year</td><td class=\"kd-r\">operating profit as a share of revenue, the middle company</td></tr><tr><td>Latest quarter's revenue</td><td class=\"kd-r\">₹778 Cr</td><td class=\"kd-r\">Jul–Sep 2026</td><td class=\"kd-r\">the 2 companies with five quarters of results, added up</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 951
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Combined revenue of the 2 companies with quarterly results reached ₹778 Cr in Jul–Sep 2026, up 292.5% on a year earlier.",
+   "body_html": "<p>Demand in this sub-industry comes from two quite separate end markets, and the quarter's figures show both expanding.</p><p>The first is India's road freight. Truck operators need toll tags, fuel cards, tracking and loads every day they run, so the volume of freight moving on highways sets the ceiling for BlackBuck, the truck-operator platform.</p><p>The team's pack records its revenue at ₹235.3 Cr in Sep 2026, +55.7% on a year earlier, and its newer businesses, loads and vehicle finance, at ₹73.9 Cr, +166%: the newer services grew faster than the payments and tracking that make up most of its revenue.</p><p>The second is railway safety. The Indian Railways is installing automatic train protection across its network, and suppliers are paid as sections are equipped and commissioned. Kernex's revenue was ₹542.6 Cr in Sep 2026, against ₹47.1 Cr a year earlier; the pack notes that the company has commissioned Kavach version 4.0 on a 207 kilometre section.</p><p>That is demand driven by a public programme, so it arrives in large steps tied to orders and milestones rather than in a smooth line.</p><p>Behind both sits the overall movement of goods. The pack cites the Ministry of Railways' figure of 145.07 million tonnes of railway freight loaded in Oct 2026, +8.3% on a year earlier, a sign of freight activity in the economy that also moves on the roads. Together, the 2 companies with quarterly results earned ₹778 Cr in Jul–Sep 2026, up 292.5% on ₹198 Cr a year earlier.</p><p>No single official figure measures the market this sub-industry serves, because its companies sell into different pools. For the road platform, the relevant pool is the money truck operators spend on tolls, fuel and other trip costs, a very large sum of which only a fraction passes through any one platform.</p><p>A platform's revenue measures the fees it keeps, not the far larger value of the payments it processes, so BlackBuck's revenue of ₹235.3 Cr in Sep 2026 is a small slice of what its users spend through it.</p><p>For railway safety, the pool is the Indian Railways' spending on train protection and signalling, which depends on how many route kilometres are equipped each year. Kernex's revenue of ₹542.6 Cr in Sep 2026, against ₹47.1 Cr a year earlier, shows how quickly a supplier's share of that spending can grow once a programme moves from trials to large-scale installation.</p><p>Taken together, the 2 companies with quarterly results earned ₹778 Cr in Jul–Sep 2026, against ₹198 Cr a year earlier and ₹708 Cr in Apr–Jun 2026. The group's combined market value was ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,366</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>. Those sums are the size of the listed group's business, not of the markets around it, and they move far more with one company's orders than a broad industry total would.</p><p>The pack gives no official estimate of either pool, so this report does not size them.</p><p>International trade touches this sub-industry mainly through freight volumes rather than through exports by the companies themselves. A large part of the goods that move on India's highways are inputs and products of manufacturing and trade, including the cargo that runs to and from the ports.</p><p>When exports and imports pick up, container and bulk traffic on the roads rises, and with it the trips, tolls and fuel purchases that a truck platform serves; when trade slows, operators run fewer loaded kilometres.</p><p>Neither of the two larger companies reports significant export revenue in the figures FinLit holds. BlackBuck serves operators within India. Kernex sells to the Indian Railways, though its equipment uses imported electronic components, so a weaker rupee can raise its costs. The pack records no trade measure for the group beyond the railway freight data, which showed 145.07 million tonnes loaded in Oct 2026, +8.3% on a year earlier.</p><p>Freight that moves by rail competes with road haulage on long routes, so a shift of bulk cargo to rail can reduce truck kilometres even as total trade grows; the balance between the two modes is one of the slower forces behind this group's road business.</p><p>Capacity here does not mean factories. For BlackBuck, the useful measures are how many truck operators use its services, how many toll tags and tracking devices are active, and how many loads pass through its marketplace. Those reach far beyond its own assets: the company owns no trucks, and its spending goes mainly on technology, sales and the working capital of its payments and lending.</p><p>The operator and device counts appear in the company's own filings and presentations rather than in the figures FinLit stores, so this report reads its activity through revenue, which the pack records at ₹235.3 Cr in Sep 2026.</p><p>For Kernex, capacity is the ability to manufacture locomotive and trackside units and to field engineering teams that install and test them on many sections at once. A supplier that wins orders faster than it can commission them builds up a backlog and a large balance of work in progress.</p><p>The commissioning of Kavach version 4.0 on a 207 kilometre section, which the pack records, is the kind of step that turns that capacity into billing. The railway's own capacity to approve, test and accept sections also sets the pace, since a section is paid for only after it is commissioned.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Demand: the dated official figures</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Latest</th><th class=\"kd-r\">Period</th><th class=\"kd-r\">What it tells you</th></tr></thead><tbody><tr><td>Railway freight loading</td><td class=\"kd-r\">145.07 million tonnes (+8.3%)</td><td class=\"kd-r\">Oct 2026</td><td class=\"kd-r\">freight activity across the economy</td></tr><tr><td>BlackBuck revenue</td><td class=\"kd-r\">₹235.3 Cr (+55.7%)</td><td class=\"kd-r\">Sep 2026</td><td class=\"kd-r\">truck-operator services</td></tr><tr><td>BlackBuck newer businesses</td><td class=\"kd-r\">₹73.9 Cr (+166%)</td><td class=\"kd-r\">Sep 2026</td><td class=\"kd-r\">loads and vehicle finance</td></tr><tr><td>Kernex revenue</td><td class=\"kd-r\">₹542.6 Cr</td><td class=\"kd-r\">Sep 2026</td><td class=\"kd-r\">Kavach installations, against ₹47.1 Cr a year earlier</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 885
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Kernex Microsystems (India) earned an operating margin of 35.3% in Jul–Sep 2026, against 21.5% for BLACKBUCK.",
+   "body_html": "<p>The two larger companies make money in different ways, and the difference shows in their margins.</p><p>BLACKBUCK earns small amounts on a very large number of transactions. When an operator recharges a toll tag or buys fuel through its card, the company keeps a fee or a share of the margin; tracking devices bring a subscription; the load marketplace charges for matches; and vehicle loans earn interest.</p><p>Its costs are mostly people, technology and marketing to win operators, so as the number of transactions grows, more of each rupee of revenue can reach profit. In Jul–Sep 2026 its revenue was ₹235 Cr, its operating profit ₹51 Cr and its operating margin 21.5%, against 24.2% a year earlier, as spending on the newer businesses rose faster than revenue.</p><p>It also earned ₹18 Cr of other income, mostly on its cash, which added to profit.</p><p>Kernex Microsystems (India) earns on contracts. It designs, supplies, installs and commissions safety systems, and its revenue follows milestones on each section. Its margin depends on the price it won the contract at and on the cost of electronics and field work. In Jul–Sep 2026 its revenue was ₹543 Cr, operating profit ₹191 Cr and operating margin 35.3%, against 30.3% a year earlier.</p><p>That model brings large swings: revenue can multiply in a year of heavy commissioning and fall back when a programme pauses.</p><p>The unit that matters differs for each company. For BLACKBUCK, it is the revenue and margin earned from each active truck operator over a year, set against the cost of acquiring that operator. An operator who uses tolls, fuel, tracking, loads and a loan through the same app brings several streams of revenue for one acquisition cost, which is why the company is pushing its newer services.</p><p>The pack's big question for the quarter turns on that trade-off: the newer businesses grew 166%, but expenses rose 64% and pre-tax profit only 10%. In FinLit's figures, revenue rose 55.7% on a year earlier while net profit rose 41.8%, so costs absorbed part of the growth.</p><p>For Kernex Microsystems (India), the unit is a route kilometre equipped with train protection, and the economics depend on the price per kilometre in each contract, the cost of the locomotive and trackside equipment, and how quickly field teams can commission a section.</p><p>In Jul–Sep 2026 the company turned revenue of ₹543 Cr into net profit of ₹129 Cr, against ₹7 Cr a year earlier, which shows how much of each contract rupee reached profit at the current scale. FinLit does not hold per-kilometre prices or operator counts; those appear in the companies' filings and tender documents, and the report cites only the figures stored here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Worked example: from revenue to net profit, Jul–Sep 2026</caption><thead><tr><th>Line, Jul–Sep 2026</th><th class=\"kd-r\">BLACKBUCK</th><th class=\"kd-r\">Kernex Microsystems (India)</th></tr></thead><tbody><tr><td>Revenue</td><td class=\"kd-r\">₹235 Cr</td><td class=\"kd-r\">₹543 Cr</td></tr><tr><td>Other income</td><td class=\"kd-r\">₹18 Cr</td><td class=\"kd-r\">₹1 Cr</td></tr><tr><td>Total income</td><td class=\"kd-r\">₹253 Cr</td><td class=\"kd-r\">₹543 Cr</td></tr><tr><td>Operating profit</td><td class=\"kd-r\">₹51 Cr</td><td class=\"kd-r\">₹191 Cr</td></tr><tr><td>Operating margin</td><td class=\"kd-r\">21.5%</td><td class=\"kd-r\">35.3%</td></tr><tr><td>Net profit attributable to shareholders</td><td class=\"kd-r\">₹41 Cr</td><td class=\"kd-r\">₹129 Cr</td></tr><tr><td>Net profit a year earlier</td><td class=\"kd-r\">₹29 Cr</td><td class=\"kd-r\">₹7 Cr</td></tr><tr><td>Net profit, change on a year earlier</td><td class=\"kd-r\"><span class=\"kd-up\">+41.8%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+1863.6%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 447
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Combined net profit of the 2 companies with quarterly results was ₹170 Cr in Jul–Sep 2026, against ₹36 Cr in Jul–Sep 2025.",
+   "body_html": "<p>The latest quarter, Jul–Sep 2026, shows both larger companies growing, but at very different speeds and for different reasons.</p><p>Combined revenue of the 2 companies with quarterly results was ₹778 Cr, against ₹198 Cr a year earlier, a change of 292.5%, and up 9.9% on ₹708 Cr in Apr–Jun 2026. Combined net profit was ₹170 Cr, against ₹36 Cr, and the combined operating margin 31.1%, against 25.6% a year earlier and 30.0% the quarter before.</p><p>Those sums are dominated by Kernex, whose revenue jumped to ₹543 Cr from ₹47 Cr as Kavach installations were billed; without it, the group's growth would read very differently.</p><p>BlackBuck's revenue rose 55.7% to ₹235 Cr, and its net profit 41.8% to ₹41 Cr. Its operating margin was 21.5%, below 24.2% a year earlier and 24.3% the quarter before. The pack notes that profit was helped by a lower tax charge. Of the companies with results, 2 grew their net profit on a year earlier and 0 reported a loss.</p><p>Neither of the two larger companies gave numeric guidance with the quarter's results, as the team's pack records. BlackBuck, reporting on 29 Oct 2026, said it was investing in acquiring customers for its newer businesses, the load marketplace and vehicle finance, and the quarter's figures show that spending: its operating margin was 21.5%, against 24.2% a year earlier, while revenue grew 55.7%.</p><p>Kernex pointed to the commissioning of Kavach version 4.0 on a 207 kilometre section, the step that turns installation work into billing. Its revenue of ₹543 Cr in Jul–Sep 2026, against ₹47 Cr a year earlier, reflects that progress.</p><p>The company gave no figure for the orders still to be executed in the pack's record, so the size of the work ahead is read from its filings and the railway's announcements rather than from management's own forecast.</p><p>Acme India Industries reports only annual accounts in FinLit's store, so the quarter carries no comment from it here. FinLit records what management said as it was reported in filings and calls on the exchange, and quotes no forecast that the companies did not give.</p><p>Seasonality differs between the two halves of this sub-industry. Road freight in India usually slows during the monsoon months, when construction, mining and some farm movements ease and highways in some regions are disrupted, and it picks up after the monsoon with the festival season and the harvest.</p><p>A truck platform's transaction volumes tend to follow that pattern, so the Jul–Sep 2026 quarter, which covers the monsoon, is usually not the strongest of the year for activity. BlackBuck's revenue still rose up 15.3% on the quarter before, a sign that growth in its newer services outweighed the season.</p><p>Railway safety contracts follow the railway's own calendar. Orders, approvals and commissioning tend to cluster towards the end of the financial year, when zones complete their works, so a supplier's January to March quarter is often the largest. Kernex's revenue was ₹543 Cr in Jul–Sep 2026, up 7.8% on the quarter before, after a sharp rise through the year as installations reached scale.</p><p>With five quarters of history for two companies, the pattern is read from the businesses' nature and the railway's calendar rather than from a long run of the group's own figures.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The 2 companies with five quarters of results combined, five quarters</caption><thead><tr><th>Quarter</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Operating margin</th></tr></thead><tbody><tr><td>Jul–Sep 2025</td><td class=\"kd-r\">198</td><td class=\"kd-r\">36</td><td class=\"kd-r\">25.6%</td></tr><tr><td>Oct–Dec 2025</td><td class=\"kd-r\">244</td><td class=\"kd-r\">38</td><td class=\"kd-r\">25.2%</td></tr><tr><td>Jan–Mar 2026</td><td class=\"kd-r\">440</td><td class=\"kd-r\">134</td><td class=\"kd-r\">34.1%</td></tr><tr><td>Apr–Jun 2026</td><td class=\"kd-r\">708</td><td class=\"kd-r\">152</td><td class=\"kd-r\">30.0%</td></tr><tr><td>Jul–Sep 2026</td><td class=\"kd-r\">778</td><td class=\"kd-r\">170</td><td class=\"kd-r\">31.1%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Jul–Sep 2026, company by company: the 2 largest with five quarters of results</caption><thead><tr><th>Company</th><th class=\"kd-r\">Revenue ₹ Cr</th><th class=\"kd-r\">YoY</th><th class=\"kd-r\">QoQ</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Net profit ₹ Cr</th><th class=\"kd-r\">Profit YoY</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BLACKBUCK\">BLACKBUCK</a></td><td class=\"kd-r\">235</td><td class=\"kd-r\"><span class=\"kd-up\">+55.7%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+15.3%</span></td><td class=\"kd-r\">21.5%</td><td class=\"kd-r\">41</td><td class=\"kd-r\"><span class=\"kd-up\">+41.8%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KERNEX\">Kernex Microsystems (India)</a></td><td class=\"kd-r\">543</td><td class=\"kd-r\"><span class=\"kd-up\">+1051.6%</span></td><td class=\"kd-r\"><span class=\"kd-up\">+7.8%</span></td><td class=\"kd-r\">35.3%</td><td class=\"kd-r\">129</td><td class=\"kd-r\"><span class=\"kd-up\">+1863.6%</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 541
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Kernex Microsystems (India) earned a return on equity of 64.3%, against 11.9% for BLACKBUCK and a group median of 38.1%.",
+   "body_html": "<p>The peer table compares three companies that share a classification but little else, so the differences say more about their business models than about who is ahead.</p><p>Kernex Microsystems (India) shows the highest returns of the group: a return on equity of 64.3% and a return on capital employed of 82.6%, with an operating margin of 34.2% for the year. Those returns reflect a year in which revenue rose many times over on a modest capital base, and its five-year sales growth of 88.0% a year starts from a very small base.</p><p>BLACKBUCK earned a return on equity of 11.9% and an operating margin of 20.5%, with five-year sales growth of 52.8% a year; it carries a large cash balance from its listing, which lowers its return on equity. Acme India Industries shows five-year sales growth of 11.6% a year in FinLit's data; its return ratios are not stored.</p><p>Over the year, value moved towards the railway supplier. Kernex Microsystems (India)'s shares <span class=\"lv\" data-lv=\"w:c:KERNEX:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:KERNEX:return_1y:1\">21.4</span>% while BLACKBUCK's <span class=\"lv\" data-lv=\"w:c:BLACKBUCK:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:BLACKBUCK:return_1y:1\">18.8</span>%, so Kernex Microsystems (India) ended with <span class=\"lv\" data-lv=\"c:KERNEX:share_of_value_pct:1\">19.2</span>% of the group's value and BLACKBUCK with <span class=\"lv\" data-lv=\"c:BLACKBUCK:share_of_value_pct:1\">78.2</span>%.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>The 3 largest companies by market value, FinLit data, 23 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value ₹ Cr</th><th class=\"kd-r\">Share</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Op. margin</th><th class=\"kd-r\">Sales 5-yr</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BLACKBUCK\">BLACKBUCK</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BLACKBUCK:market_cap:0g\">9,664</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BLACKBUCK:share_of_value_pct:1\">78.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BLACKBUCK:pe_ttm:1\">53.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BLACKBUCK:pb:2\">6.20</span>×</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\">11.1%</td><td class=\"kd-r\">20.5%</td><td class=\"kd-r\"><span class=\"kd-up\">+52.8%</span></td><td class=\"kd-r\"><span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:BLACKBUCK:return_1y:1s\">−18.8</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KERNEX\">Kernex Microsystems (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KERNEX:market_cap:0g\">2,369</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KERNEX:share_of_value_pct:1\">19.2</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KERNEX:pe_ttm:1\">7.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KERNEX:pb:2\">4.78</span>×</td><td class=\"kd-r\">64.3%</td><td class=\"kd-r\">82.6%</td><td class=\"kd-r\">34.2%</td><td class=\"kd-r\"><span class=\"kd-up\">+88.0%</span></td><td class=\"kd-r\"><span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:KERNEX:return_1y:1s\">+21.4</span>%</span></td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544981\">Acme India Industries</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544981:market_cap:0g\">332</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544981:share_of_value_pct:1\">2.7</span>%</td><td class=\"kd-r\"><span title=\"a loss, or under four quarters of profit, over the last four quarters\">–</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544981:pb:2\">3.21</span>×</td><td class=\"kd-r\"><span title=\"not in FinLit&#x27;s data\">–</span></td><td class=\"kd-r\"><span title=\"not in FinLit&#x27;s data\">–</span></td><td class=\"kd-r\"><span title=\"not in FinLit&#x27;s data\">–</span></td><td class=\"kd-r\"><span class=\"kd-up\">+11.6%</span></td><td class=\"kd-r\"><span title=\"not in FinLit&#x27;s data\">–</span></td></tr><tr><td><b>Median, companies worth ₹100 Cr or more</b></td><td class=\"kd-r\"></td><td class=\"kd-r\"></td><td class=\"kd-r\">30.5×</td><td class=\"kd-r\">4.8×</td><td class=\"kd-r\">38.1%</td><td class=\"kd-r\">46.8%</td><td class=\"kd-r\">27.4%</td><td class=\"kd-r\"><span class=\"kd-up\">+52.8%</span></td><td class=\"kd-r\">1.3%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 187
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The combined operating margin of the 2 companies with quarterly results was 31.1% in Jul–Sep 2026, against 25.6% a year earlier.",
+   "body_html": "<p>Margins moved in opposite directions for the two larger companies over the year to Jul–Sep 2026.</p><p>BlackBuck's operating margin was 21.5% in Jul–Sep 2026, against 24.2% a year earlier and 24.3% in the quarter before. The company has said it is spending to win customers for its newer businesses, loads and vehicle finance, and those costs rose faster than revenue: its operating profit was ₹51 Cr, against ₹36 Cr a year earlier, while revenue rose 55.7%.</p><p>Kernex's operating margin was 35.3%, against 30.3% a year earlier and 32.3% the quarter before. A contract supplier's margin depends on the price of each order and on how fully its engineering teams are used; as Kavach installations reached scale, fixed costs were spread over far more revenue, and operating profit rose to ₹191 Cr from ₹14 Cr.</p><p>Combined, the group's operating margin was 31.1%, against 25.6% a year earlier and 30.0% in Apr–Jun 2026. The rise is the result of mix, Kernex's larger and higher-margin revenue weighing more in the sum, rather than of both companies widening their margins.</p><p>The two larger companies buy very different inputs. Kernex's main material costs are electronic components, processors, radio equipment, cables and the hardware fitted on locomotives and beside the track. Many of these are imported or priced in dollars, so their cost moves with global component prices and with the rupee.</p><p>The team's pack gives no official price series for them, so this report cannot chart them; what it can show is the outcome, an operating margin of 35.3% in Jul–Sep 2026 against 30.3% a year earlier, which suggests the company's contract prices covered its component costs over the year.</p><p>BlackBuck has almost no raw materials. Its direct costs are the fees it pays to banks and toll and fuel networks for each transaction, the cost of the tracking devices it supplies, and the interest it pays to fund vehicle loans. Those costs scale with volume, so they shape the margin on each service rather than the company's total margin, which depends more on employee and marketing spending.</p><p>Its operating margin was 21.5% in Jul–Sep 2026.</p><p>Energy matters to this group through its customers rather than its own costs. Diesel is the largest running cost for a truck operator, so when fuel prices rise, operators' margins shrink and some trips become uneconomic; that can slow the transactions a platform such as BlackBuck serves, even though the company itself buys little fuel.</p><p>Labour is the main cost for both larger companies. BlackBuck employs engineers, product teams and a large sales and service force to sign up and support operators, and its operating profit of ₹51 Cr in Jul–Sep 2026 is what remained after that spending.</p><p>Kernex needs skilled engineers and field crews to install and test equipment on railway sections across the country; their pay, travel and the time a section takes to commission all affect its margin, which was 35.3% in the latest quarter.</p><p>Logistics in the usual sense, moving goods to customers, is a small cost for both: one sells a digital service, the other ships equipment to railway sites in project batches. The pack gives no official series for wages or energy specific to the group, so these costs are described from the companies' business models and results rather than measured here.</p><p>Five years of margins tell two very different stories, and FinLit's stored history is shorter for one of the companies.</p><p>Kernex's yearly figures run from FY22 to FY26. Its revenue was ₹7 Cr in FY22 and ₹430 Cr in FY26, and it moved from losses in the early years to a net profit of ₹88 Cr in FY26. Over that span the margin story is one of operating leverage: a small company with fixed engineering costs earned losses while orders were few and wide margins once large orders arrived.</p><p>BlackBuck's stored yearly figures cover FY25 and FY26. Its revenue rose to ₹652 Cr in FY26 from ₹427 Cr, and it reported a net profit of ₹160 Cr in FY26 after a loss the year before. Two years are too few to describe a five-year trend, so the report reads its margins from the five quarters instead: 24.2% a year ago and 21.5% in the latest quarter.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Operating margin (operating profit as a share of revenue), five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BLACKBUCK\">BLACKBUCK</a></td><td class=\"kd-r\">24.2%</td><td class=\"kd-r\">26.1%</td><td class=\"kd-r\">24.3%</td><td class=\"kd-r\">24.3%</td><td class=\"kd-r\">21.5%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KERNEX\">Kernex Microsystems (India)</a></td><td class=\"kd-r\">30.3%</td><td class=\"kd-r\">23.1%</td><td class=\"kd-r\">41.3%</td><td class=\"kd-r\">32.3%</td><td class=\"kd-r\">35.3%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Net profit attributable to shareholders, ₹ Cr, five quarters</caption><thead><tr><th>Company</th><th class=\"kd-r\">Jul–Sep 2025</th><th class=\"kd-r\">Oct–Dec 2025</th><th class=\"kd-r\">Jan–Mar 2026</th><th class=\"kd-r\">Apr–Jun 2026</th><th class=\"kd-r\">Jul–Sep 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BLACKBUCK\">BLACKBUCK</a></td><td class=\"kd-r\">29</td><td class=\"kd-r\">32</td><td class=\"kd-r\">66</td><td class=\"kd-r\">42</td><td class=\"kd-r\">41</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KERNEX\">Kernex Microsystems (India)</a></td><td class=\"kd-r\">7</td><td class=\"kd-r\">6</td><td class=\"kd-r\">68</td><td class=\"kd-r\">110</td><td class=\"kd-r\">129</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 705
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheets",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "BLACKBUCK carried debt of 0.01 times its equity, against 0.73 for Kernex Microsystems (India) and a group median of 0.4.",
+   "body_html": "<p>The two larger companies' balance sheets reflect their models. BLACKBUCK is almost free of borrowing at the company level, with debt of 0.01 times equity, and holds a large cash balance raised at its listing; that cash earns interest, which is why its other income is significant, and it funds the growth of the newer services.</p><p>Its return on capital employed was 11.1% and its return on equity 11.9%, figures held down by the unused cash.</p><p>Kernex Microsystems (India) carries more debt, 0.73 times equity, which is typical of a contract supplier: it buys components and pays field teams before the railway pays for a commissioned section, so it needs working capital, and its receivables and work in progress rise with its order book.</p><p>Its returns were high, a return on capital employed of 82.6% and a return on equity of 64.3%, because profits rose much faster than the capital tied up.</p><p>The group's median debt to equity was 0.4 and its median return on capital employed 46.8%. For Acme India Industries, FinLit stores no debt or return figures, so it is not part of these medians where they are missing. Cash conversion, how much of profit turns into operating cash, is the figure to watch for the contract supplier, because rapid growth on milestone billing can leave profit tied up in unpaid bills.</p><p>Neither of the two larger companies is capital-heavy. BLACKBUCK spends mainly on software, data and the tracking devices it supplies to operators; it owns no trucks and needs no plants, so its capital spending is small beside its revenue, and its larger use of money is the working capital of payments and the loans of its finance arm.</p><p>That leaves its return on capital employed, 11.1%, shaped more by its cash balance than by fixed assets.</p><p>Kernex Microsystems (India) needs assembly and testing facilities for its electronics and the equipment to field installation teams. As orders multiplied, the company expanded its capacity to produce locomotive and trackside units, but the larger demand on its money is working capital, the components and labour paid for before a section is commissioned and billed. Its debt of 0.73 times equity funds that cycle rather than heavy plant.</p><p>FinLit's fact file for this group does not yet carry the companies' cash flow statements, so this report gives no capital spending figure; when the statements are stored, capital spending and free cash flow will appear here as figures with their years.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Balance sheets and returns of the 3 largest, FinLit data, 23 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">Debt / equity</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">Net profit FY26 ₹ Cr</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BLACKBUCK\">BLACKBUCK</a></td><td class=\"kd-r\">0.01</td><td class=\"kd-r\">11.1%</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BLACKBUCK:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">160</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KERNEX\">Kernex Microsystems (India)</a></td><td class=\"kd-r\">0.73</td><td class=\"kd-r\">82.6%</td><td class=\"kd-r\">64.3%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KERNEX:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\">88</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544981\">Acme India Industries</a></td><td class=\"kd-r\"><span title=\"not in FinLit&#x27;s data\">–</span></td><td class=\"kd-r\"><span title=\"not in FinLit&#x27;s data\">–</span></td><td class=\"kd-r\"><span title=\"not in FinLit&#x27;s data\">–</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544981:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span title=\"not among the largest 25 with results in the fact file\">–</span></td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Cash flow and capital spending of the largest companies, latest fiscal year (FY26), FinLit's stored statements, ₹ Cr</caption><thead><tr><th>Company</th><th class=\"kd-r\">Year</th><th class=\"kd-r\">Cash from operations</th><th class=\"kd-r\">Capital spending</th><th class=\"kd-r\">Free cash flow</th><th class=\"kd-r\">Capex / revenue</th><th class=\"kd-r\">Cash conversion</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BLACKBUCK\">BLACKBUCK</a></td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">169</td><td class=\"kd-r\"><span title=\"not in the company&#x27;s stored statements for that year, or withheld (see the fact file&#x27;s reason)\">–</span></td><td class=\"kd-r\"><span title=\"not in the company&#x27;s stored statements for that year, or withheld (see the fact file&#x27;s reason)\">–</span></td><td class=\"kd-r\"><span title=\"not in the company&#x27;s stored statements for that year, or withheld (see the fact file&#x27;s reason)\">–</span></td><td class=\"kd-r\">105.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KERNEX\">Kernex Microsystems (India)</a></td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">−100</td><td class=\"kd-r\">−15</td><td class=\"kd-r\">−114</td><td class=\"kd-r\">3.4%</td><td class=\"kd-r\">-113.7%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544981\">Acme India Industries</a></td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">−12</td><td class=\"kd-r\"><span title=\"not in the company&#x27;s stored statements for that year, or withheld (see the fact file&#x27;s reason)\">–</span></td><td class=\"kd-r\"><span title=\"not in the company&#x27;s stored statements for that year, or withheld (see the fact file&#x27;s reason)\">–</span></td><td class=\"kd-r\"><span title=\"not in the company&#x27;s stored statements for that year, or withheld (see the fact file&#x27;s reason)\">–</span></td><td class=\"kd-r\">-47.3%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Working capital and debt of the largest companies, latest fiscal year (FY26), FinLit's stored statements, ₹ Cr</caption><thead><tr><th>Company</th><th class=\"kd-r\">Year</th><th class=\"kd-r\">Receivable days</th><th class=\"kd-r\">Inventory days</th><th class=\"kd-r\">Net debt (cash only)</th><th class=\"kd-r\">Borrowings</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BLACKBUCK\">BLACKBUCK</a></td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">15 days</td><td class=\"kd-r\"><span title=\"not in the company&#x27;s stored statements for that year, or withheld (see the fact file&#x27;s reason)\">–</span></td><td class=\"kd-r\">−66</td><td class=\"kd-r\">26</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KERNEX\">Kernex Microsystems (India)</a></td><td class=\"kd-r\">FY26</td><td class=\"kd-r\">268 days</td><td class=\"kd-r\">315 days</td><td class=\"kd-r\">161</td><td class=\"kd-r\">162</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544981\">Acme India Industries</a></td><td class=\"kd-r\">FY26</td><td class=\"kd-r\"><span title=\"not in the company&#x27;s stored statements for that year, or withheld (see the fact file&#x27;s reason)\">–</span></td><td class=\"kd-r\"><span title=\"not in the company&#x27;s stored statements for that year, or withheld (see the fact file&#x27;s reason)\">–</span></td><td class=\"kd-r\"><span title=\"not in the company&#x27;s stored statements for that year, or withheld (see the fact file&#x27;s reason)\">–</span></td><td class=\"kd-r\"><span title=\"not in the company&#x27;s stored statements for that year, or withheld (see the fact file&#x27;s reason)\">–</span></td></tr></tbody></table></div><p>Capital spending is shown as the cash flow statement prints it (spending is negative). Cash conversion is cash from operations over net profit; receivable and inventory days are the year-end balance over the year's revenue, times the days in the year; net debt (cash only) is borrowings less cash, as the stored balance sheet holds no current investments. Each is worked out from the company's own stored statements only; a blank says why (a figure the stored statements do not hold, or one withheld as not the company's own).</p>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 499
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Railway freight loading reached +8.3% on a year earlier in the record month the team's pack records, while BlackBuck's newer services grew +166%.",
+   "body_html": "<p>Four drivers shape this group: the volume of road freight, the digitisation of truck operators' payments and services, the railway's safety programme, and the credit available to small fleet owners. The quarter's figures show each one at work in at least one company.</p><h3>Road freight volumes</h3><p>The more goods move on India's highways, the more trips truck operators run and the more tolls, fuel and services they pay for. BlackBuck's revenue follows that activity: the pack records it at ₹235.3 Cr in Sep 2026, +55.7% on a year earlier. Freight demand comes from manufacturing, construction, farming and trade, so a broad pick-up in the economy lifts it, and a slowdown or a weak monsoon season dampens it.</p><p>The railway's freight figure, 145.07 million tonnes in Oct 2026, is the official monthly series closest to it.</p><h3>Digital services for operators</h3><p>Truck operators are moving from cash and brokers to apps for tolls, fuel, tracking and finding loads. Each service an operator adds raises the revenue a platform earns from one customer. The pack records that BlackBuck's newer businesses, loads and vehicle finance, grew +166% in the latest quarter, much faster than the company's revenue as a whole, which rose +55.7%.</p><p>Whether that growth can continue without costs rising as fast is the question the pack poses for the quarter: expenses rose 64%.</p><h3>The railway's Kavach roll-out</h3><p>The Indian Railways is installing Kavach, its automatic train protection system, across its network, and only approved suppliers can build it. Kernex is one of them, and its revenue rose to ₹542.6 Cr in Sep 2026 from ₹47.1 Cr a year earlier as installations were commissioned. The pack records that the company has commissioned version 4.0 on a 207 kilometre section.</p><p>The pace of the programme depends on the railway's budget and on how quickly sections can be tested and accepted.</p><h3>Credit for small fleet owners</h3><p>Most trucks in India belong to owners with a few vehicles, who need loans to buy new or used trucks and working capital to cover fuel and tolls before they are paid for a trip. A platform that sees an operator's trips and payments can lend against that record, which is the logic behind BlackBuck's vehicle finance, one of the newer businesses the pack says grew +166%.</p><p>Credit conditions therefore matter twice: they set how many trucks operators can add, and they set the cost and risk of the platform's own lending.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Yearly revenue, ₹ Cr, FY25 to FY26</caption><thead><tr><th>Company</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">FY26</th><th class=\"kd-r\">4-yr growth a year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BLACKBUCK\">BLACKBUCK</a></td><td class=\"kd-r\">427</td><td class=\"kd-r\">652</td><td class=\"kd-r\"><span title=\"not in FinLit&#x27;s data\">–</span></td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 403
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The Union Budget on 1 Feb 2027 is the next policy date the team's pack lists for this group, setting railway and highway spending for the year ahead.",
+   "body_html": "<p>Policy reaches this group through public spending and through the rules that govern road freight and railway safety.</p><p>For railway safety, the decisive policy is the Ministry of Railways' programme to fit automatic train protection across the network. The railway's research and standards organisation approves the designs, and only approved suppliers can bid, so approval status is itself a barrier that shapes who can earn from the programme.</p><p>The money comes through the railway's capital budget, set each year in the Union Budget, which the pack lists for 1 Feb 2027.</p><p>For road freight, the rules that matter are those on electronic toll collection, which made a toll tag compulsory for vehicles on national highways, on vehicle tracking, and on digital payments and lending. A platform that issues toll tags and fuel cards and lends to operators works under the payment and lending rules of the Reserve Bank of India, through its partner banks and its own finance arm.</p><p>Changes to toll policy, such as new forms of tolling by distance, can change how operators pay and what a platform earns.</p><p>No central production-linked incentive scheme covers this group's main businesses in the facts FinLit holds; the scheme table FinLit reads from official pages lists none for transport-related services. The public programmes that matter are spending programmes rather than incentive schemes. The railway's safety programme, under which Kavach is being installed, is funded from the railway's own capital budget.</p><p>The national highway programme, which extends the toll network and raises the volume of truck traffic on tolled roads, is funded through the road ministry and its highway authority.</p><p>For both, the date that sets the money for the year ahead is the Union Budget, which the team's pack lists for 1 Feb 2027. Allocations for railway safety and for highway construction, read against the year before, are the clearest signal of how fast these programmes will move. When FinLit's scheme table carries an entry for these programmes, with its outlay and period from the official release, it will appear here.</p><p>Goods and services tax applies across this group's businesses. A platform's fees for payments, tracking and load matching carry GST, as do the equipment and installation services a safety supplier sells to the railways; the rates are set by the GST Council and can differ by service. Road transport services provided through goods transport agencies have their own treatment under GST, which shapes how operators and brokers bill each other.</p><p>Customs duty matters to the railway supplier, whose electronics include imported components; a change in duty on those parts can raise or lower its costs. Fuel taxes matter to the road business through its customers: excise and state taxes make up a large part of the price of diesel, so a change in them moves truck operators' costs and, through them, freight activity.</p><p>The pack records no tax change specific to the group in the latest period; the next date on which central taxes and duties can change is the Union Budget, listed for 1 Feb 2027.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules that matter</caption><thead><tr><th>Measure</th><th class=\"kd-r\">Date</th><th class=\"kd-r\">Who it affects</th><th class=\"kd-r\">Source</th></tr></thead><tbody><tr><td>Union Budget</td><td class=\"kd-r\">1 Feb 2027</td><td class=\"kd-r\">railway and highway spending, taxes and duties</td><td class=\"kd-r\">Ministry of Finance</td></tr><tr><td>Railway freight loading for December</td><td class=\"kd-r\">Jan 2027</td><td class=\"kd-r\">freight demand</td><td class=\"kd-r\">Ministry of Railways</td></tr><tr><td>Oct–Dec results</td><td class=\"kd-r\">by 14 Feb 2027</td><td class=\"kd-r\">growth and margins of all three companies</td><td class=\"kd-r\">company filings</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 507
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The median P/E of the companies with a profit was <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">30.5</span>× on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, and the median price to book <span class=\"lv\" data-lv=\"a:median_pb:1\">4.8</span>×.",
+   "body_html": "<p>With only 3 companies, the group's medians sit between two very different valuations. BLACKBUCK traded at <span class=\"lv\" data-lv=\"c:BLACKBUCK:pe_ttm:1\">53.4</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:BLACKBUCK:pb:2\">6.20</span>× its book value, while Kernex Microsystems (India) traded at <span class=\"lv\" data-lv=\"c:KERNEX:pe_ttm:1\">7.6</span>× its profit and <span class=\"lv\" data-lv=\"c:KERNEX:pb:2\">4.78</span>× its book value; the median P/E of the 2 companies with a profit was <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">30.5</span>×. Acme India Industries traded at <span class=\"lv\" data-lv=\"c:544981:pb:2\">3.21</span>× its book value.</p><p>Set beside their own figures, Kernex Microsystems (India)'s P/E sits against a return on equity of 64.3% and a year in which profit rose many times over from a small base, while BLACKBUCK's P/E sits against a return on equity of 11.9% and five-year sales growth of 52.8% a year. None of the three paid a dividend: the median dividend yield was <span class=\"lv\" data-lv=\"a:median_dividend_yield:1\">0.0</span>%.</p><p>FinLit records foreign portfolio flows by sector, not by sub-industry, so this report has no flow figure for these three companies alone. Ownership is read company by company, from the quarterly shareholding patterns each files on the exchanges: the split between promoters, institutions and the public, and its change from one quarter to the next.</p><p>BLACKBUCK is the more recently listed of the two larger companies, so the holdings of its pre-listing investors are the ones most likely to change. The group's combined value of ₹12,366 Cr on 23 Dec 2026 is small, so a single large investor's purchase or sale can move a share price more than it would in a larger group.</p><p>Against history, the two larger companies offer little to compare: BLACKBUCK has traded for a short time, and Kernex Microsystems (India)'s earnings changed so much in a year that its past P/E figures describe a different business. On the latest figures, BLACKBUCK traded at <span class=\"lv\" data-lv=\"c:BLACKBUCK:pe_ttm:1\">53.4</span>× its profit and Kernex Microsystems (India) at <span class=\"lv\" data-lv=\"c:KERNEX:pe_ttm:1\">7.6</span>×, around a median of <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">30.5</span>×; on book value, <span class=\"lv\" data-lv=\"c:BLACKBUCK:pb:2\">6.20</span>× and <span class=\"lv\" data-lv=\"c:KERNEX:pb:2\">4.78</span>× against a median of <span class=\"lv\" data-lv=\"a:median_pb:1\">4.8</span>×.</p><p>Share prices sit well below their highs of the past year: BLACKBUCK's was <span class=\"lv\" data-lv=\"c:BLACKBUCK:pct_from_high:1\">25.0</span>% below its fifty-two-week high and Kernex Microsystems (India)'s <span class=\"lv\" data-lv=\"c:KERNEX:pct_from_high:1\">45.5</span>%, while Acme India Industries's was <span class=\"lv\" data-lv=\"c:544981:pct_from_high:1\">41.6</span>% below. Those gaps describe how far prices have moved, not where they will go.</p><p>Breadth in a group of 3 is simple to read. Of the 2 companies with a full year of share prices, 1 rose and 1 fell: Kernex Microsystems (India)'s shares <span class=\"lv\" data-lv=\"w:c:KERNEX:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:KERNEX:return_1y:1\">21.4</span>% over the year and BLACKBUCK's <span class=\"lv\" data-lv=\"w:c:BLACKBUCK:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:BLACKBUCK:return_1y:1\">18.8</span>%. The median one-year return of the companies worth ₹100 Cr or more was <span class=\"lv\" data-lv=\"a:median_return_1y:1\">1.3</span>%.</p><p>Over shorter spans, BLACKBUCK's shares <span class=\"lv\" data-lv=\"w:c:BLACKBUCK:ret_6m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:BLACKBUCK:ret_6m:1\">6.0</span>% over six months and <span class=\"lv\" data-lv=\"w:c:BLACKBUCK:ret_3m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:BLACKBUCK:ret_3m:1\">18.2</span>% over three, and Kernex Microsystems (India)'s <span class=\"lv\" data-lv=\"w:c:KERNEX:ret_6m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:KERNEX:ret_6m:1\">30.7</span>% and <span class=\"lv\" data-lv=\"w:c:KERNEX:ret_3m:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:KERNEX:ret_3m:1\">22.1</span>%. With so few companies, these figures describe the three shares themselves rather than a broad movement in the market.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><caption>Valuation against returns and growth, the 3 largest, 23 Dec 2026</caption><thead><tr><th>Company</th><th class=\"kd-r\">P/E</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">Profit 5-yr</th><th class=\"kd-r\">Dividend yield</th><th class=\"kd-r\">Below the year's high</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/BLACKBUCK\">BLACKBUCK</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BLACKBUCK:pe_ttm:1\">53.4</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BLACKBUCK:pb:2\">6.20</span>×</td><td class=\"kd-r\">11.9%</td><td class=\"kd-r\"><span title=\"not in FinLit&#x27;s data\">–</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BLACKBUCK:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:BLACKBUCK:pct_from_high:1\">25.0</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/KERNEX\">Kernex Microsystems (India)</a></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KERNEX:pe_ttm:1\">7.6</span>×</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KERNEX:pb:2\">4.78</span>×</td><td class=\"kd-r\">64.3%</td><td class=\"kd-r\"><span class=\"kd-up\">+111.8%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KERNEX:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:KERNEX:pct_from_high:1\">45.5</span>%</td></tr><tr><td><a class=\"kd-lk2\" href=\"/stocks/544981\">Acme India Industries</a></td><td class=\"kd-r\"><span title=\"a loss, or under four quarters of profit, over the last four quarters\">–</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544981:pb:2\">3.21</span>×</td><td class=\"kd-r\"><span title=\"not in FinLit&#x27;s data\">–</span></td><td class=\"kd-r\"><span class=\"kd-up\">+12.5%</span></td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544981:dividend_yield:2\">0.00</span>%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:544981:pct_from_high:1\">41.6</span>%</td></tr><tr><td><b>Median, companies worth ₹100 Cr or more</b></td><td class=\"kd-r\">30.5×</td><td class=\"kd-r\">4.8×</td><td class=\"kd-r\">38.1%</td><td class=\"kd-r\"><span class=\"kd-up\">+62.2%</span></td><td class=\"kd-r\">0.0%</td><td class=\"kd-r\"></td></tr></tbody></table></div><p class=\"kd-cf\">Over the year to <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, 1 of the 2 companies worth ₹100 Cr or more rose and 1 fell; their median return was <span class=\"kd-up\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+1.3</span>%</span>.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 499
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Kernex's revenue rose to ₹543 Cr from ₹47 Cr a year earlier, so the group's figures now hang on how steadily the railway's safety orders continue.",
+   "body_html": "<p>These risks would show first in the quarterly figures: in BlackBuck's operating margin and the growth of its newer services, and in Kernex's revenue and receivables from one quarter to the next.</p><h3>Lumpy railway orders</h3><p>Kernex's revenue depends on a single buyer, the Indian Railways, and on the pace at which sections are commissioned. Its revenue rose to ₹543 Cr from ₹47 Cr a year earlier as installations reached scale. A pause in orders, a delay in testing or a change in the programme's priorities would show quickly in its quarterly revenue and in its receivables, which grow when the railway pays late.</p><p>The pack lists lumpy railway orders among the pressures on the group.</p><h3>Fuel, rupee and interest rates</h3><p>A rise in diesel prices squeezes truck operators and can cut the trips and payments a platform serves. A weaker rupee raises the cost of the imported electronics a railway supplier uses. Higher interest rates raise the cost of funding vehicle loans and the risk that small operators fall behind on them, which matters to BlackBuck's finance business.</p><p>Kernex, which carries more debt, also pays more to fund its working capital when rates rise.</p><h3>Governance and safety standards</h3><p>For a safety supplier, the gravest risk is a failure of its equipment in service, which could bring penalties, delays to approval or the loss of approved status. For a platform that handles payments and data for many small operators, the risks are data security, fair treatment of borrowers and compliance with payment and lending rules.</p><p>Environmental exposure is small for both, though the shift of freight from road to rail, partly driven by emissions goals, is a slow force on road volumes.</p><h3>Rising costs in new services</h3><p>BlackBuck is spending to win customers for loads and vehicle finance. The pack records that its newer businesses grew 166% in the latest quarter but expenses rose 64% and pre-tax profit only 10%. If spending keeps outpacing revenue, the margin would narrow further, and loans to small operators could bring credit losses that the payments business does not carry.</p><h3>Competition and small breadth</h3><p>Both larger companies face rivals: other apps, fuel companies and banks offering toll tags and tracking to operators, and other approved suppliers bidding for railway safety work. The group itself has only three listed names, so the group's figures move with one company's results, and a single quarter of lower results can change its sums and medians sharply.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 407
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The next results for all three companies, for the October to December quarter, are due by 14 Feb 2027.",
+   "body_html": "<p>The numbers that will show where the group is heading arrive on a clear calendar. The railway's freight loading for December comes out in early January, the pack notes for Jan 2027, and it is the monthly sign of freight activity. The Union Budget on 1 Feb 2027 will set the railway's spending on safety and the road ministry's spending on highways for the year ahead.</p><p>Results for the October to December quarter are due by 14 Feb 2027.</p><p>In those results, the figures to read are BlackBuck's operating margin and the growth of its newer services against its expenses, which the pack frames as the quarter's big question, and Kernex's revenue and receivables, which will show whether the pace of commissioning held after a quarter of ₹542.6 Cr in revenue. Railway announcements on new Kavach sections and orders will show the work ahead.</p><p>The exchanges publish insider-trading and substantial-acquisition disclosures whenever promoters, directors or large holders buy or sell shares, and these filings are among the first signs of a change in ownership. FinLit's fact file for this group holds no such disclosure for the three companies in the latest period, so the report records none.</p><p>For BlackBuck, a recent listing, the end of lock-in periods for pre-listing investors is the date when larger sales by early investors become possible; for Kernex and Acme India Industries, changes in promoter holdings appear in the quarterly shareholding patterns. When disclosures are filed, they appear on the exchanges' insider-trading pages with the date, the person, the number of shares and the price, and FinLit quotes them with that date.</p><p>The next dates the pack lists are the results due by 14 Feb 2027 and the Union Budget on 1 Feb 2027.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch and when</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Why it matters</th><th class=\"kd-r\">When</th></tr></thead><tbody><tr><td>Railway freight loading</td><td class=\"kd-r\">the monthly sign of freight demand</td><td class=\"kd-r\">early each month</td></tr><tr><td>Union Budget</td><td class=\"kd-r\">railway safety and highway spending</td><td class=\"kd-r\">February</td></tr><tr><td>Quarterly results</td><td class=\"kd-r\">margins, newer services, commissioning pace</td><td class=\"kd-r\">within six weeks of each quarter's end</td></tr><tr><td>Kavach orders and commissioning</td><td class=\"kd-r\">the safety supplier's work ahead</td><td class=\"kd-r\">as announced</td></tr><tr><td>Shareholding patterns</td><td class=\"kd-r\">promoter and investor holdings</td><td class=\"kd-r\">each quarter</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 289
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "BLACKBUCK is the largest of the three companies by market value, at ₹9,664 Cr on 23 Dec 2026.",
+   "body_html": "<p>The 3 largest companies by market value, each with its latest quarter and its ratios. Figures are FinLit data: market values and ratios of 23 Dec 2026, results as each company reported them.</p><h3>BLACKBUCK</h3><p class=\"kd-cf\"><a class=\"kd-lk2\" href=\"/stocks/BLACKBUCK\">BLACKBUCK</a>: worth ₹<span class=\"lv\" data-lv=\"c:BLACKBUCK:market_cap:0g\">9,664</span> Cr; P/E <span class=\"lv\" data-lv=\"c:BLACKBUCK:pe_ttm:1\">53.4</span>×; ROE 11.9%; one year <span class=\"kd-dn\"><span class=\"lv\" data-lv=\"c:BLACKBUCK:return_1y:1s\">−18.8</span>%</span>; Jul–Sep 2026 revenue ₹235 Cr (<span class=\"kd-up\">+55.7%</span> on a year earlier); net profit ₹41 Cr.</p><p>BLACKBUCK runs a mobile platform for India's truck operators, most of whom own a handful of vehicles. Through one app it sells electronic toll tags and fuel payment cards, vehicle tracking devices and subscriptions, a marketplace that matches loads with trucks, and loans for buying vehicles through its finance arm. It earns fees and margins on these services, not freight charges, and owns no trucks.</p><p>It was worth ₹9,664 Cr on 23 Dec 2026, 78.2% of the group's value, the largest of the three.</p><p>In Jul–Sep 2026 its revenue was ₹235 Cr, up 55.7% on ₹151 Cr a year earlier and up 15.3% on the quarter before. Operating profit was ₹51 Cr and the operating margin 21.5%, against 24.2% a year earlier, as spending to win customers for the newer businesses rose faster than revenue. Net profit was ₹41 Cr, up 41.8% on a year earlier; other income of ₹18 Cr, mostly interest on its cash, added to it.</p><p>Over the full year FY26, revenue was ₹652 Cr and net profit ₹160 Cr.</p><p>Its balance sheet carries almost no debt, 0.01 times equity, and a large cash balance from its listing, which holds its return on equity at 11.9% and its return on capital employed at 11.1%, below the group's medians of 38.1% and 46.8%. Its operating margin for the year was 20.5%, against a group median of 27.4%, and its five-year sales growth 52.8% a year.</p><p>The shares traded at <span class=\"lv\" data-lv=\"c:BLACKBUCK:pe_ttm:1\">53.4</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:BLACKBUCK:pb:2\">6.20</span>× its book value, against group medians of <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">30.5</span>× and <span class=\"lv\" data-lv=\"a:median_pb:1\">4.8</span>×; they <span class=\"lv\" data-lv=\"w:c:BLACKBUCK:return_1y:rose/fell\">fell</span> <span class=\"lv\" data-lv=\"c:BLACKBUCK:return_1y:1\">18.8</span>% over the year and stood <span class=\"lv\" data-lv=\"c:BLACKBUCK:pct_from_high:1\">25.0</span>% below their fifty-two-week high. It pays no dividend.</p><p>What stands out is the balance between growth and cost in its newer services, loads and vehicle finance. They are growing far faster than the payments business, and they bring credit risk that tolls and fuel cards do not; the next quarters' margins will show whether the spending behind them turns into profit.</p><p><a class=\"kd-lk2\" href=\"/stocks/BLACKBUCK\">BLACKBUCK: the company report</a></p><h3>Kernex Microsystems (India)</h3><p class=\"kd-cf\"><a class=\"kd-lk2\" href=\"/stocks/KERNEX\">Kernex Microsystems (India)</a>: worth ₹<span class=\"lv\" data-lv=\"c:KERNEX:market_cap:0g\">2,369</span> Cr; P/E <span class=\"lv\" data-lv=\"c:KERNEX:pe_ttm:1\">7.6</span>×; ROE 64.3%; one year <span class=\"kd-up\"><span class=\"lv\" data-lv=\"c:KERNEX:return_1y:1s\">+21.4</span>%</span>; Jul–Sep 2026 revenue ₹543 Cr (<span class=\"kd-up\">+1051.6%</span> on a year earlier); net profit ₹129 Cr.</p><p>Kernex Microsystems (India), based in Hyderabad, designs, makes and installs safety electronics for the railways. Its main business today is Kavach, the train collision avoidance system the Indian Railways is fitting across its network, for which it is one of the approved suppliers; it also supplies level-crossing protection and related signalling equipment. It sells almost entirely to the railway, on contracts paid as sections are supplied, installed and commissioned.</p><p>It was worth ₹<span class=\"lv\" data-lv=\"c:KERNEX:market_cap:0g\">2,369</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, <span class=\"lv\" data-lv=\"c:KERNEX:share_of_value_pct:1\">19.2</span>% of the group's value.</p><p>Its results changed scale within a year. In Jul–Sep 2026 revenue was ₹543 Cr, against ₹47 Cr a year earlier, and up 7.8% on the quarter before. Operating profit was ₹191 Cr, against ₹14 Cr, and the operating margin 35.3%, against 30.3% a year earlier and 32.3% the quarter before. Net profit was ₹129 Cr, against ₹7 Cr a year earlier.</p><p>Over five years the change is starker: revenue was ₹7 Cr in FY22 and ₹430 Cr in FY26, when net profit reached ₹88 Cr after losses in the early years.</p><p>Its returns are the highest in the group: a return on equity of 64.3% and a return on capital employed of 82.6%, against medians of 38.1% and 46.8%, with an operating margin of 34.2% for the year and five-year sales growth of 88.0% a year from a very small base.</p><p>It carries debt of 0.73 times equity, more than the group's median of 0.4, to fund the components and field work it pays for before the railway pays. The shares traded at <span class=\"lv\" data-lv=\"c:KERNEX:pe_ttm:1\">7.6</span>× its last four quarters' profit and <span class=\"lv\" data-lv=\"c:KERNEX:pb:2\">4.78</span>× its book value, <span class=\"lv\" data-lv=\"w:c:KERNEX:return_1y:rose/fell\">rose</span> <span class=\"lv\" data-lv=\"c:KERNEX:return_1y:1\">21.4</span>% over the year and stood <span class=\"lv\" data-lv=\"c:KERNEX:pct_from_high:1\">45.5</span>% below their fifty-two-week high. It pays no dividend.</p><p>What stands out is the dependence on one programme and one buyer. The commissioning pace, the size of new orders and how quickly the railway pays for finished sections will decide whether the latest quarters' revenue is a new level or a peak. Its receivables and the cash its operations generate, in the yearly statements, are where a delay in the railway's payments would show first.</p><p><a class=\"kd-lk2\" href=\"/stocks/KERNEX\">Kernex Microsystems (India): the company report</a></p><h3>Acme India Industries</h3><p class=\"kd-cf\"><a class=\"kd-lk2\" href=\"/stocks/544981\">Acme India Industries</a>: worth ₹<span class=\"lv\" data-lv=\"c:544981:market_cap:0g\">332</span> Cr.</p><p>Acme India Industries is listed on the BSE under its code and classified by the exchange in transport-related services. It is the smallest of the three companies, worth ₹332 Cr on 23 Dec 2026, 2.7% of the group's value.</p><p>FinLit holds its yearly accounts but not its quarterly results, so this report has no figure for its latest quarter, and its return on equity, return on capital employed, operating margin and debt are not in FinLit's stored data; it therefore stays out of the group's medians where those figures are missing, and out of the quarter's sums.</p><p>What FinLit does hold describes a business growing steadily rather than in steps: five-year sales growth of 11.6% a year and five-year profit growth of 12.5% a year. Its shares traded at <span class=\"lv\" data-lv=\"c:544981:pb:2\">3.21</span>× its book value, against a group median of <span class=\"lv\" data-lv=\"a:median_pb:1\">4.8</span>×, and stood <span class=\"lv\" data-lv=\"c:544981:pct_from_high:1\">41.6</span>% below their fifty-two-week high on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>. It pays no dividend in FinLit's records.</p><p>The company's own filings on the BSE give its business lines, customers and latest results; FinLit quotes none of them here until they are in its stored data, so this snapshot is shorter than the other two by design rather than by omission.</p><p><a class=\"kd-lk2\" href=\"/stocks/544981\">Acme India Industries: the company report</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1023
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "BlackBuck's revenue rose +55.7% to ₹235.3 Cr in Sep 2026, and its profit +41.8% to ₹41.4 Cr.",
+   "body_html": "<details><summary>How big is the sub-industry?</summary><p>It counts 3 listed companies worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,366</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>. The five largest hold <span class=\"lv\" data-lv=\"a:top5_share_pct:1\">100.0</span>% of that value.</p></details><details><summary>Which is the largest company in the sub-industry?</summary><p>BLACKBUCK, worth ₹9,664 Cr on 23 Dec 2026, 78.2% of the sub-industry's value.</p></details><details><summary>How did the sub-industry do in Jul–Sep 2026?</summary><p>The 2 companies with five quarters of results reported revenue of ₹778 Cr, <span class=\"kd-up\">+292.5%</span> on a year earlier, and net profit attributable to shareholders of ₹170 Cr, <span class=\"kd-up\">+376.0%</span>.</p></details><details><summary>What P/E does the sub-industry trade at?</summary><p>The median P/E is <span class=\"lv\" data-lv=\"a:median_pe_ttm:1\">30.5</span>×: market value over the last four quarters' profit attributable to shareholders, across the 2 companies worth ₹100 Cr or more with a profit.</p></details><details><summary>How many shares rose over the year?</summary><p>1 of the 2 companies worth ₹100 Cr or more rose and 1 fell; the median return was <span class=\"kd-up\"><span class=\"lv\" data-lv=\"a:median_return_1y:1s\">+1.3</span>%</span>.</p></details><details><summary>How profitable are the companies?</summary><p>The median return on equity is 38.1% and the median operating margin 27.4%, across the companies worth ₹100 Cr or more.</p></details><details><summary>Why are these three companies in one group?</summary><p>The exchanges classify businesses that serve transport operators without running the main fleet or track as transport-related services. The group was worth ₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">12,366</span> Cr on <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, and its 3 companies serve very different customers.</p></details><details><summary>How did the group's profit change in the latest quarter?</summary><p>Combined net profit of the 2 companies with quarterly results was ₹170 Cr in Jul–Sep 2026, against ₹36 Cr a year earlier. Most of the rise came from the railway safety supplier.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 264
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "The terms below explain the measures this report uses for a group of 3 companies, from operating margin to return on capital employed.",
+   "body_html": "<dl><dt>Market value</dt><dd>the price of one share times the number of shares, in ₹ crore (Cr).</dd><dt>Price to earnings (P/E)</dt><dd>market value divided by the last four quarters' profit attributable to shareholders.</dd><dt>Price to book (P/B)</dt><dd>market value divided by the shareholders' money on the balance sheet (book value).</dd><dt>Return on equity (ROE)</dt><dd>the year's net profit as a share of the shareholders' money.</dd><dt>Return on capital employed (ROCE)</dt><dd>operating profit as a share of the shareholders' money plus borrowings.</dd><dt>Operating margin</dt><dd>operating profit as a share of revenue.</dd><dt>Net profit attributable to shareholders</dt><dd>the profit that belongs to the company's own shareholders, after minority interests.</dd><dt>Year on year (YoY)</dt><dd>against the same quarter a year earlier.</dd><dt>Quarter on quarter (QoQ)</dt><dd>against the quarter just before.</dd><dt>Debt to equity</dt><dd>borrowings divided by the shareholders' money.</dd><dt>Dividend yield</dt><dd>the dividends of the last year as a share of the share price.</dd><dt>Median</dt><dd>the middle company when they are put in order; half are above it and half below.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 167
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "This report is built from FinLit's stored data for 3 companies, market figures of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>, and the team's dated pack of official figures.",
+   "body_html": "<p><b>What the figures cover.</b> The sub-industry is the 3 listed companies FinLit's classification table (NSE Indices) places in it. Market values, P/E, P/B, dividend yields and one-year returns are FinLit data of <span class=\"lv\" data-lv=\"d\">23 Dec 2026</span>; medians and rose and fell counts cover the companies worth ₹100 Cr or more. Ratios (ROE, ROCE, margins, growth) are the latest year's, from the companies' financial statements.</p><p><b>The quarter's sums.</b> The 2 companies with five complete quarters of results, Jul–Sep 2025 to Jul–Sep 2026, added up quarter by quarter. Net profit is consolidated net profit attributable to shareholders.</p><p><b>P/E.</b> Market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations); a company with a loss over the last four quarters has no P/E.</p><p><b>Sources.</b></p><ul><li><a href=\"https://www.nseindia.com\" rel=\"noopener\">NSE: company filings and the indices' classification</a> (page read 23 Dec 2026)</li><li><a href=\"https://www.bseindia.com\" rel=\"noopener\">BSE: company filings</a> (page read 23 Dec 2026)</li><li><a href=\"https://www.sebi.gov.in\" rel=\"noopener\">SEBI: rules for listed companies</a> (page read 23 Dec 2026)</li><li><a href=\"https://finlitventures.com\" rel=\"noopener\">FinLit Ventures: the screener's figures and each company report</a> (page read 23 Dec 2026)</li></ul><h4>Not covered here, and why</h4><ul><li><b>Currency and interest rates</b> the writer's text for this part is held by the checks (no sentence with a figure); the section's code-filled tables and figures stand.</li><li><b>Sustainability and ESG disclosures</b> the writer's text for this part is held by the checks (no sentence with a figure); the section's code-filled tables and figures stand.</li><li><b>Parts and their weights</b> the group split by the next level down, counts and values adding up: from aggregate.split, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>Mid-size and new listings</b> the next largest and the recently listed: from companies, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>Unlisted and foreign-owned players</b> the largest unlisted players (private, foreign-owned, government, cooperative, subsidiaries of listed groups, IPO candidates) with their reported figures, period and source; never a price figure: from docs/learn-deep/unlisted (regulators, industry bodies, offer documents, annual reports, rating rationales), which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>The sub-industry's own measures</b> the companies' own operating figures from their filings: no values read yet.</li><li><b>Product split within the industry</b> the industry's revenue or volume by product (for cement: grey, white, ready-mix), from filings or official data, with its period: from filings, official data, kpis, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>Entry barriers</b> what keeps new players out or lets them in (licences, capital needed, scale, brands, distribution, approvals), each with the figure or rule that shows it: from filings, official sources, companies, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>ESG operating measures</b> the companies' own reported operating measures (emissions intensity, green power share, water, waste, safety, and the industry's own: clinker factor for cement, TSR for metals) from their BRSR, each with its year: from SEBI BRSR filings, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li><li><b>Industry KPI table per company</b> the companies' own operating figures from their filings: no values read yet.</li><li><b>Named mid-size companies</b> snapshots of the next companies by value beyond the top 15, each with its figures and period: from companies, results_top, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it.</li></ul><p>Describes the companies' financial health from their filings and prices; not a recommendation. Information only, not investment advice.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 566
+  }
+ ],
+ "standard": 2,
+ "aspects": {
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "The 2 companies with five quarters of results combined, five quarters"
+  },
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "listed companies worth"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Five largest companies' share"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Worked example: from revenue to net profit, Jul–Sep 2026"
+  },
+  "seasonality": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "The 2 companies with five quarters of results combined, five quarters"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "Jul–Sep 2026, company by company: the 2 largest with five quarters of results"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "The 3 largest companies by market value, FinLit data, 23 Dec 2026"
+  },
+  "five_quarters": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Operating margin (operating profit as a share of revenue), five quarters"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Balance sheets and returns of the 3 largest, FinLit data, 23 Dec 2026"
+  },
+  "capex": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Cash flow and capital spending of the largest companies, latest fiscal year (FY26), FinLit's stored statements, ₹ Cr"
+  },
+  "working_capital": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "Working capital and debt of the largest companies, latest fiscal year (FY26), FinLit's stored statements, ₹ Cr"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Yearly revenue, ₹ Cr, FY25 to FY26"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "Valuation against returns and growth, the 3 largest, 23 Dec 2026"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "or more rose and"
+  },
+  "sub_split": {
+   "status": "no_data",
+   "reason": "the group split by the next level down, counts and values adding up: from aggregate.split, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "mid_new": {
+   "status": "no_data",
+   "reason": "the next largest and the recently listed: from companies, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "unlisted": {
+   "status": "no_data",
+   "reason": "the largest unlisted players (private, foreign-owned, government, cooperative, subsidiaries of listed groups, IPO candidates) with their reported figures, period and source; never a price figure: from docs/learn-deep/unlisted (regulators, industry bodies, offer documents, annual reports, rating rationales), which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "kpis": {
+   "status": "no_data",
+   "reason": "the companies' own operating figures from their filings: no values read yet."
+  },
+  "product_split": {
+   "status": "no_data",
+   "reason": "the industry's revenue or volume by product (for cement: grey, white, ready-mix), from filings or official data, with its period: from filings, official data, kpis, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "entry_barriers": {
+   "status": "no_data",
+   "reason": "what keeps new players out or lets them in (licences, capital needed, scale, brands, distribution, approvals), each with the figure or rule that shows it: from filings, official sources, companies, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "the companies' own reported operating measures (emissions intensity, green power share, water, waste, safety, and the industry's own: clinker factor for cement, TSR for metals) from their BRSR, each with its year: from SEBI BRSR filings, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "the companies' own operating figures from their filings: no values read yet."
+  },
+  "named_midsize": {
+   "status": "no_data",
+   "reason": "snapshots of the next companies by value beyond the top 15, each with its figures and period: from companies, results_top, which FinLit's data for this report does not hold yet; the fact builder adds it when FinLit holds it."
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "Transport related services, as the exchanges classify it, gathers the businesses"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain differs for each of the two larger companies, so it is easiest t"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "In market value the group is led by BLACKBUCK at ₹9,664 Cr, followed by Kernex M"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The group is small in market value, ₹ 12,366 Cr in all, so it carries little wei"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "The team's pack records its revenue at ₹235.3 Cr in Sep 2026, +55.7% on a year e"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "A platform's revenue measures the fees it keeps, not the far larger value of the"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "The pack records no trade measure for the group beyond the railway freight data,"
+  },
+  "capacity": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "The operator and device counts appear in the company's own filings and presentat"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "The pack's big question for the quarter turns on that trade-off: the newer busin"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "BlackBuck, reporting on 29 Oct 2026, said it was investing in acquiring customer"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "Kernex Microsystems (India) shows the highest returns of the group: a return on"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Margins moved in opposite directions for the two larger companies over the year"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "The team's pack gives no official price series for them, so this report cannot c"
+  },
+  "energy_labour": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "BlackBuck employs engineers, product teams and a large sales and service force t"
+  },
+  "margins_5y": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Kernex's yearly figures run from FY22 to FY26."
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The pack records that BlackBuck's newer businesses, loads and vehicle finance, g"
+  },
+  "world": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Kernex is one of them, and its revenue rose to ₹542.6 Cr in Sep 2026 from ₹47.1"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Credit for small fleet owners Most trucks in India belong to owners with a few v"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "The money comes through the railway's capital budget, set each year in the Union"
+  },
+  "schemes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "For both, the date that sets the money for the year ahead is the Union Budget, w"
+  },
+  "taxes": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "The pack records no tax change specific to the group in the latest period; the n"
+  },
+  "ownership": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "With only 3 companies, the group's medians sit between two very different valuat"
+  },
+  "flows": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "The group's combined value of ₹12,366 Cr on 23 Dec 2026 is small, so a single la"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "Its revenue rose to ₹543 Cr from ₹47 Cr a year earlier as installations reached"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "the writer's text for this part is held by the checks (no sentence with a figure); the section's code-filled tables and figures stand."
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "the writer's text for this part is held by the checks (no sentence with a figure); the section's code-filled tables and figures stand."
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The railway's freight loading for December comes out in early January, the pack"
+  },
+  "insider": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "The next dates the pack lists are the results due by 14 Feb 2027 and the Union B"
+  }
+ },
+ "writer": {
+  "by": "hand (the A3-auto session), on the pipeline's code-filled skeleton",
+  "held": []
+ },
+ "data_period": {
+  "prices": "2026-12-23",
+  "quarter": "Jul–Sep 2026"
+ },
+ "written": "2026-12-23"
+}
