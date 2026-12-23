@@ -387,7 +387,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk", "get_desk_stories", "get_deals_qips", "get_order_flow", "get_my_portfolio", "get_my_watchlists", "search_funds", "get_ipo_calendar") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1695,6 +1695,121 @@ def fund_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]]) -> List[str]
     return out + [_fund_line(r, ask["years"]) for r in rows[:FUNDS_SHOWN]]
 
 
+# OWN-AI B12 (the coordinator's queue, 23 Dec 2026): IPOs with no model. "Which IPOs open this week, and what are their price bands and lot sizes?"
+# (DEA-01), "How have this year's IPOs done after listing?" (DEA-07) and "How many times was the <name> IPO subscribed?" were "not held", though the
+# IPOs page keeps every issue (/api/ipos/history: dates, price band, lot, size with fresh issue and offer for sale, subscription by category,
+# listing gain and the return since, from the exchanges' own files and FinLit's daily closes). Described with dates and sources; never whether to
+# apply. GMP, when given, is said as the informal grey-market figure it is.
+_IPO = re.compile(r"\bipos?\b|\bpublic issues?\b", re.I)
+_IPO_NOT = re.compile(r"\bshould\b|\bapply\b|\bworth\b|\bpriced high\b|\bvaluation\b|\bcompared? with\b|\bpeers?\b|\bthis ipo\b|\bfunding\b|"
+                      r"\bexit\w*\b|\bwhat is an? ipo\b|\bhow (?:do|does|to) (?:i |an? )?(?:ipo|apply|bid)\b|\bif\b", re.I)
+_IPO_SOON = re.compile(r"\b(?:open|opening|upcoming|coming|next|this week|calendar|current|live)\b", re.I)
+_IPO_AFTER = re.compile(r"\bafter listing\b|\blisting gains?\b|\bperformed\b|\bdone after\b|\bhow have\b|\bsince listing\b|\blisted this year\b", re.I)
+_IPO_NAMED = re.compile(r"\b(?:the )?((?:[A-Z][\w&.'-]*\s+){1,5})IPO\b")
+IPOS_SHOWN = 10
+
+
+def ipo_ask(question: str) -> Optional[Dict[str, Any]]:
+    """{"kind": "soon"} (open and upcoming; "week": only those open or opening in the next 7 days), {"kind": "after"} (this year's listings and
+    how they did), or {"kind": "one", "name"} (one issue named); "sme" when the question names the SME board. None for advice, a verdict on price,
+    "this IPO" with no name, or a term. Pure: tested."""
+    q = " ".join((question or "")[:300].split())
+    if not _IPO.search(q) or _IPO_NOT.search(q):
+        return None
+    sme = bool(re.search(r"\bsme\b", q, re.I))
+    m = _IPO_NAMED.search(q)
+    name = " ".join(m.group(1).split()) if m else ""
+    if name and name.split()[0].lower() not in ("which", "what", "how", "the", "sme", "mainboard", "upcoming", "open", "new", "recent", "list", "show"):
+        return {"kind": "one", "name": name, "sme": sme}
+    if _IPO_AFTER.search(q):        # a period is needed (DEA-07 "this year's"); a kind of company ("new-age tech", VCS-16) is not held by kind
+        if re.search(r"\bthis year\b|\bthis year's\b|\brecent(?:ly)?\b", q, re.I) and not re.search(r"\bnew[- ]age\b|\btech\b", q, re.I):
+            return {"kind": "after", "sme": sme}
+        return None
+    if _IPO_SOON.search(q):
+        return {"kind": "soon", "week": bool(re.search(r"\bthis week\b|\bnext (?:7|seven) days\b", q, re.I)), "sme": sme}
+    return None
+
+
+def _ipo_money(x: Any) -> str:
+    return f"₹{x:,.2f} Cr" if isinstance(x, (int, float)) else ""
+
+
+def _ipo_terms(r: Dict[str, Any]) -> str:
+    bits = []
+    lo, hi = r.get("priceLow"), r.get("priceHigh")
+    if isinstance(hi, (int, float)):
+        bits.append(f"price band ₹{lo:,.0f} to ₹{hi:,.0f}" if isinstance(lo, (int, float)) and lo != hi else f"price ₹{hi:,.0f}")
+    if r.get("lotSize"):
+        bits.append(f"lot {r['lotSize']} shares" + (f" (₹{r['minAmount']:,.0f} at the top of the band)" if isinstance(r.get("minAmount"), (int, float)) else ""))
+    if isinstance(r.get("issueSizeCr"), (int, float)):
+        parts = [f"{_ipo_money(r.get('freshCr'))} fresh issue" if isinstance(r.get("freshCr"), (int, float)) and r["freshCr"] else "",
+                 f"{_ipo_money(r.get('ofsCr'))} offer for sale" if isinstance(r.get("ofsCr"), (int, float)) and r["ofsCr"] else ""]
+        parts = [x for x in parts if x]
+        bits.append(f"size {_ipo_money(r['issueSizeCr'])}" + (f" ({', '.join(parts)})" if parts else ""))
+    return ", ".join(bits)
+
+
+def ipo_lines(ask: Dict[str, Any], data: Optional[Dict[str, Any]], today: Optional[Any] = None) -> List[str]:
+    """The issues the question asks about, each with its dates, terms, subscription and listing figures, from FinLit's IPO record; none found or a
+    read that failed said so. Pure: tested."""
+    from datetime import datetime, timedelta, timezone
+    if data is None:
+        return ["- FinLit could not read its IPO record right now, so no issue is listed; nothing is guessed. Ask again in a few minutes."]
+    d = today or datetime.now(timezone(timedelta(hours=5, minutes=30))).date()      # India's date, as the IPO record's own status is worked out
+    src = "FinLit's IPO record (finlitventures.com/ipo)"
+    board = "sme" if ask.get("sme") else "mainboard"
+    rows = [r for r in data.get("items") or [] if isinstance(r, dict) and r.get("name")]
+    if ask["kind"] == "one":
+        words = [w.lower() for w in re.findall(r"[A-Za-z0-9]+", ask["name"]) if len(w) > 1]
+        hits = [r for r in rows if all(w in str(r.get("name") or "").lower() for w in words)]
+        hits.sort(key=lambda r: str(r.get("openDate") or ""), reverse=True)
+        if not hits:
+            return [f"- FinLit's IPO record holds no issue named \"{ask['name']}\"; nothing is guessed (finlitventures.com/ipo)."]
+        r = hits[0]
+        out = [f"- {r['name']} IPO ({r.get('board') or 'mainboard'}), {r.get('status')}: bidding {r.get('openDate')} to {r.get('closeDate')}"
+               + (f", listing {r['listingDate']}" if r.get("listingDate") else "") + (f"; {_ipo_terms(r)}" if _ipo_terms(r) else "")
+               + f"; from {src[:-1]}/{r.get('id')})."]
+        if isinstance(r.get("subscription"), (int, float)):
+            cats = [f"{k} {r[c]:,.2f} times" for k, c in (("QIB", "subQib"), ("NII", "subNii"), ("retail", "subRetail")) if isinstance(r.get(c), (int, float))]
+            out.append(f"- Subscribed {r['subscription']:,.2f} times in all" + (f" ({', '.join(cats)})" if cats else "") + ", as the exchanges' bid book shows.")
+        if isinstance(r.get("listingPct"), (int, float)):
+            out.append(f"- Listed at ₹{r['listingPrice']:,.2f} against the issue price of ₹{r['issuePrice']:,.2f} ({r['listingPct']:+.2f}%)"
+                       + (f"; latest close ₹{r['lastClose']:,.2f} on {r['lastDay']} ({r['sinceIpoPct']:+.2f}% since the issue price)"
+                          if isinstance(r.get("sinceIpoPct"), (int, float)) and r.get("lastDay") else "") + ".")
+        elif isinstance(r.get("gmp"), (int, float)):
+            out.append(f"- The last grey-market premium recorded was ₹{r['gmp']:,.0f}: an informal, unofficial figure, not an exchange price.")
+        return out
+    if ask["kind"] == "soon":
+        till = d + timedelta(days=6)
+        pick = [r for r in rows if r.get("status") in ("open", "upcoming") and str(r.get("board") or "mainboard") == board
+                and (not ask.get("week") or r.get("status") == "open" or str(r.get("openDate") or "9999") <= till.isoformat())]
+        pick.sort(key=lambda r: (r.get("status") != "open", str(r.get("openDate") or "")))
+        when = "open now or opening by " + f"{till.day} {till:%b %Y}" if ask.get("week") else "open now or upcoming"
+        if not pick:
+            return [f"- FinLit's IPO record holds no {board} IPO {when} (as of {d.day} {d:%b %Y}); nothing is guessed (finlitventures.com/ipo)."]
+        out = [f"- {board.capitalize()} IPOs {when}, as of {d.day} {d:%b %Y}, from {src}:"]
+        for r in pick[:IPOS_SHOWN]:
+            out.append(f"- {r['name']}: {r.get('status')}, bidding {r.get('openDate')} to {r.get('closeDate')}" + (f"; {_ipo_terms(r)}" if _ipo_terms(r) else "") + ".")
+        return out
+    year = [r for r in rows if r.get("status") == "listed" and str(r.get("listingDate") or "")[:4] == str(d.year)
+            and str(r.get("board") or "mainboard") == board and isinstance(r.get("listingPct"), (int, float))]
+    if not year:
+        return [f"- FinLit's IPO record holds no {board} IPO listed in {d.year} with its listing figures; nothing is guessed (finlitventures.com/ipo)."]
+    gains = sorted(r["listingPct"] for r in year)
+    mid = gains[len(gains) // 2] if len(gains) % 2 else (gains[len(gains) // 2 - 1] + gains[len(gains) // 2]) / 2
+    since = [r for r in year if isinstance(r.get("sinceIpoPct"), (int, float))]
+    above = sum(1 for r in since if r["sinceIpoPct"] > 0)
+    out = [f"- {len(year)} {board} IPOs listed in {d.year} to {d.day} {d:%b %Y}, from {src}: {sum(1 for g in gains if g > 0)} listed above their "
+           f"issue price and {sum(1 for g in gains if g < 0)} below; the median listing-day gain was {mid:+.2f}%"
+           + (f"; at their latest close, {above} of {len(since)} were above the issue price" if since else "") + ". Past listings do not say how the next will do."]
+    year.sort(key=lambda r: -(r.get("issueSizeCr") or 0))
+    out.append(f"- The largest {min(IPOS_SHOWN, len(year))} by issue size:")
+    for r in year[:IPOS_SHOWN]:
+        out.append(f"- {r['name']} (listed {r.get('listingDate')}, {_ipo_money(r.get('issueSizeCr'))}): listing {r['listingPct']:+.2f}% on the issue price"
+                   + (f", {r['sinceIpoPct']:+.2f}% at the close of {r['lastDay']}" if isinstance(r.get("sinceIpoPct"), (int, float)) and r.get("lastDay") else "") + ".")
+    return out
+
+
 async def _data_of(gw: Any, name: str, args: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     from . import tools as T
     got = await T.run(gw, name, args)
@@ -1757,6 +1872,17 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_deals_qips", "data": {"lines": lines}}), "error": False}
     if dealy:
         jobs.insert(0, ("get_deals_qips", {"period": dealy["period"]}, deals_job()))
+    ipoy = ipo_ask(question) if hasattr(gw, "json") else None
+
+    async def ipo_job() -> Dict[str, Any]:
+        try:
+            data = await gw.json("/api/ipos/history", subject="The IPO record")
+        except Exception:
+            data = None
+        lines = ipo_lines(ipoy, data if isinstance(data, dict) else None)           # type: ignore[arg-type]
+        return {"text": json.dumps({"tool": "get_ipo_calendar", "data": {"lines": lines}}), "error": False}
+    if ipoy:
+        jobs.insert(0, ("get_ipo_calendar", {"kind": ipoy["kind"]}, ipo_job()))
     fundy = fund_ask(question) if hasattr(gw, "json") and not named else None
 
     async def funds_job() -> Dict[str, Any]:
