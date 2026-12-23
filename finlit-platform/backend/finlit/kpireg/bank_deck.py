@@ -18,7 +18,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .deck_results import Spec, _p, labels, read_deck
 
-READER = "bank-deck-1"
+READER = "bank-deck-2"   # 2 (23 Dec): A14's head reader reads a head that starts with a unit ("(%) Q2FY26 Q1FY27 Q2FY27") and keeps
+#                         "(% of total deposits)" with its label, so the decks read by bank-deck-1 are read again
 _AHEAD = r"guidance|outlook|target|expect|aspir|going\s+forward"
 # a qualifier in brackets right after the label ("(%)", "(annualised, %)", "(% of total deposits)", "(incl. TWO)") is part of the label, so the
 # row check sees the figures only (read_deck's period pattern would otherwise take the "(%" and leave the words)
