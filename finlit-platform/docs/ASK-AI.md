@@ -1221,6 +1221,13 @@ fix what FinLit missed. To re-run the prompts after those fixes in one click, Co
   newest finished head-to-head run, the job's or a Console one: each prompt's verdict and score next to FinLit's 6 Dec grade, the change, the totals,
   whether the set is due and why; never an answer's text or who started a run. While the set is due and no other check is asking, the job's probe starts it at any hour (at most every 30 minutes); a Console run cut short by a deploy (marked running, no answer for 10 minutes) no longer blocks it. `run-h2h-check --force` runs it at once. Tests:
   `tests/test_ask_566_job.py`.
+- **Like with like (task #873, 23 Dec 2026):** run 6 (22 Dec) was asked on FinLit's own no-model path (`finlit-own`) and graded by code, yet its
+  "28 worse" was read against the 20 Dec grades, which were answers a model wrote on the live site, graded by a person. That is two changes at once.
+  `totals.comparison` now says what a run is compared with. An own-path run with an earlier own-path run of the set is compared with that run
+  (`kind: own`, `againstRun`), both graded again by today's code (`irischeck.regrade`, so a grader fix such as #2314's citations applies to both
+  sides), the question bank included (`totals.bank.baseline`). The first own-path run keeps the 20 Dec grades, labelled `cross-engine` (not like
+  for like). A model's run is compared with them as `model`. Run 6 is the own path's first baseline. The grader also counts the own path's Learn
+  citations, "(FinLit Learn: … , finlitventures.com/…)", as a named source (#2314). Tests: `tests/test_ask_873_engines.py`, `tests/test_ask_873_cite.py`.
 
 **B8, the head-to-head again (task #799, 18 Dec 2026).** The newest job run (11 Dec, run 2, Claude Haiku) passed 10 of the 13 prompts in the file
 (2 partial, 1 fail) against FinLit's 1 pass of the same 13 on 6 Dec; the other 13 of the 26 are not in the repository (the team's file

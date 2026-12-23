@@ -32,7 +32,10 @@ _MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
 DATE = re.compile(r"\b(?:\d{1,2} " + _MONTH + r"\.? ?(?:20\d\d)?|" + _MONTH + r"\.? 20\d\d|20\d\d|fy ?\d{2,4}|q[1-4] ?(?:fy)?\d{0,4}|as of|today|yesterday|"
                   r"this (?:week|month|quarter|year)|last (?:week|month|quarter|year)|\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|ist)\b", re.I)
 FIG = re.compile(r"(?:₹\s?[\d,]+(?:\.\d+)?|\$\s?[\d,]+(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:%|×|x\b|crore|cr\b|lakh|bps|billion|bn\b|trillion|pts?\b|points?))", re.I)
-CITE = re.compile(r"\[[^\]\n]{3,140}\]|^\s*sources?\s*:|\((?:source|data)[^)]*\)|\b(?:according to|reported by|as per)\b", re.I | re.M)
+# Task #873 (22 Dec 2026): FinLit's own no-model answers cite each Learn line in round brackets, "(FinLit Learn: Cement › Key highlights ·
+# 22 Dec 2026, finlitventures.com/learn/...)" (ask/ladder.piece_lines); brackets that name FinLit Learn or link a FinLit page name a source
+CITE = re.compile(r"\[[^\]\n]{3,140}\]|^\s*sources?\s*:|\((?:source|data)[^)]*\)|\b(?:according to|reported by|as per)\b"
+                  r"|\([^()\n]{0,200}?(?:\bFinLit Learn:|finlitventures\.com/)[^()\n]{0,200}\)", re.I | re.M)
 SITE = re.compile(r"\b(?:[a-z0-9-]+\.)+(?:gov\.in|gov|nic\.in|org|org\.in|in|com|co\.in|int)\b|\b(?:sebi|rbi|nse|bse|amfi|incometax|scores|npci|"
                   r"mospi|imf|world bank|oecd)\b", re.I)
 STEPS = re.compile(r"^\s*(?:\d{1,2}[.)]|step \d)\s+\S", re.I | re.M)

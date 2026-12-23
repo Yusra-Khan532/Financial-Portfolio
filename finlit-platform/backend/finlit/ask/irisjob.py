@@ -308,9 +308,17 @@ async def public(pool) -> Dict[str, Any]:
         r = await conn.fetchrow("SELECT id, style, engine, model, started_by, started_at, finished_at, questions, done, score, status FROM ask_check_runs "
                                 "WHERE qset = 'iris' AND status IN ('done', 'stopped') AND done > 0 ORDER BY id DESC LIMIT 1")
         answers: List[Dict[str, Any]] = []
+        prior: Optional[List[Dict[str, Any]]] = None
+        prior_id: Optional[int] = None
         if r:
             answers = [dict(a) for a in await conn.fetch("SELECT qid, question, answer, score, checks, error FROM ask_check_answers WHERE run_id = $1 "
                                                           "ORDER BY at", r["id"])]
+            if r["engine"] == OWN_ENGINE:     # task #873: an own-path run is compared with the earlier own-path run of the set, never a model's
+                prior_id = await conn.fetchval("SELECT id FROM ask_check_runs WHERE qset = 'iris' AND engine = $1 AND status IN ('done', 'stopped') "
+                                               "AND done > 0 AND id < $2 ORDER BY id DESC LIMIT 1", OWN_ENGINE, r["id"])
+                if prior_id is not None:
+                    prior = [dict(a) for a in await conn.fetch("SELECT qid, question, answer, score, checks, error FROM ask_check_answers "
+                                                                "WHERE run_id = $1", prior_id)]
     ok, why = await due(pool)
     out: Dict[str, Any] = {"job": JOB, "task": "#566", "set": {"hash": set_hash(), "prompts": len(irischeck.rows()),
                                                                 "inHeadToHead": irischeck.data()["baseline"]["prompts"]},
@@ -318,9 +326,9 @@ async def public(pool) -> Dict[str, Any]:
     if not r:
         out["run"] = None
         return out
-    for a in answers:
+    for a in answers + (prior or []):
         a["checks"] = json.loads(a["checks"]) if isinstance(a["checks"], str) else (a["checks"] or {})
-    b = irischeck.breakdown(answers)
+    b = irischeck.breakdown(answers, engine=r["engine"], prior=prior, prior_run=prior_id)
     out["run"] = {"id": r["id"], "by": "job" if r["started_by"] == STARTED_BY else "Console", "style": r["style"], "engine": r["engine"],
                   "model": r["model"], "startedAt": r["started_at"], "finishedAt": r["finished_at"], "asked": r["done"], "of": r["questions"],
                   "score": r["score"], "status": r["status"]}
@@ -329,7 +337,7 @@ async def public(pool) -> Dict[str, Any]:
     out["totals"] = {"now": b["now"], "baselineSame": b["baselineSame"], "better": b["better"], "worse": b["worse"], "groups": b["groups"],
                      "rule": {k: b["rule"][k] for k in ("pass", "partial")}, "bank": b["bank"], "m6": b["m6"], "gaps": b["gaps"], "cards": b["cards"],
                      "unmeasured": {k: b["unmeasured"][k] for k in ("now", "bank", "m6")},
-                     "handRead": {k: b["handRead"][k] for k in ("size", "sample", "read", "agree", "rate", "local", "disagree")}}
+                     "handRead": {k: b["handRead"][k] for k in ("size", "sample", "read", "agree", "rate", "local", "disagree")}, "comparison": b["comparison"]}
     return out
 
 

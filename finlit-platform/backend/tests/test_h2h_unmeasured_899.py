@@ -170,3 +170,26 @@ async def test_the_re_ask_waits_for_the_memory_but_never_longer_than_its_bound(m
     monkeypatch.setattr(irisjob, "free_mb", lambda: 50)                                      # never frees: it asks anyway at the bound
     await irisjob.settle()
     assert slept[0] == irisjob.REASK_PAUSE_S and sum(slept[1:]) == irisjob.REASK_WAIT_MAX_S
+
+
+def test_the_own_to_own_comparison_never_regrades_an_unmeasured_answer_as_a_fail():
+    """#2314's comparison grades both own-path runs again by today's code (irischeck.regrade): a not-measured row (no text, a timeout) would come
+    out a fail there. It stays not measured, in this run and in the earlier one, and makes no better / worse."""
+    rows = [r for r in irischeck.rows() if r["group"] != "bank" and r.get("set") != "M6"][:3]
+    t = {"verdict": "unmeasured", "unmeasured": "ReadTimeout", "engine": "finlit-own", "fixed": {"score": None, "notes": ["not measured: ReadTimeout"]}}
+    ok = {"verdict": "pass", "engine": "finlit-own"}
+    r0 = irischeck.regrade({"qid": rows[0]["id"], "answer": "", "error": "ReadTimeout", "checks": t}, rows[0])
+    assert r0 == {"verdict": "unmeasured", "score": None, "notes": ["not measured: ReadTimeout"]}
+    now = [{"qid": rows[0]["id"], "question": rows[0]["question"], "answer": "", "score": None, "error": "ReadTimeout", "checks": t},
+           {"qid": rows[1]["id"], "question": rows[1]["question"], "answer": "An answer.", "score": 50, "error": None, "checks": ok}]
+    prior = [{"qid": rows[0]["id"], "question": rows[0]["question"], "answer": "An answer.", "score": 50, "error": None, "checks": ok},
+             {"qid": rows[1]["id"], "question": rows[1]["question"], "answer": "", "score": None, "error": "HTTP 503",
+              "checks": {**t, "unmeasured": "HTTP 503"}}]
+    b = irischeck.breakdown(now, engine=irischeck.OWN_ENGINE, prior=prior, prior_run=5)
+    by = {p["qid"]: p for p in b["prompts"]}
+    assert by[rows[0]["id"]]["verdict"] == "unmeasured" and by[rows[0]["id"]]["score"] is None and by[rows[0]["id"]]["change"] is None
+    assert by[rows[1]["id"]]["baseline"] == "unmeasured" and by[rows[1]["id"]]["change"] is None      # not measured in the earlier run: no change
+    assert sum(b["now"].values()) == 1 and sum(b["baselineSame"].values()) == 1                         # neither counted as a fail on either side
+    assert b["now"]["fail"] + b["baselineSame"]["fail"] == sum(1 for p in b["prompts"] if p["verdict"] == "fail") + \
+        sum(1 for p in b["prompts"] if p["baseline"] == "fail")
+    assert b["unmeasured"]["now"] == 1 and b["comparison"]["kind"] == "own"
