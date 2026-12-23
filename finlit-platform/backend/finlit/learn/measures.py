@@ -184,7 +184,7 @@ OVERLAP: List[Dict[str, str]] = [
                "accounts of the AVTL will continue to be consolidated with the Company'): "
                "https://aegisindia.com/wp-content/uploads/2025/07/Aegis-AR-2024-25_C2C_Final.pdf (read 21 Dec 2026)"},
     {"leave_out": "NACLIND", "inside": "COROMANDEL",
-     "why": "NACL Industries is a subsidiary of Coromandel International (Coromandel bought 53.08% on 8 Aug 2025): Coromandel's consolidated results and "
+     "why": "NACL Industries is a subsidiary of Coromandel International (53.08% since 8 Aug 2025): Coromandel's consolidated results and "
             "its market value include NACL's.",
      "source": "Crisil Ratings' rationale on NACL Industries of 7 Nov 2025 ('NACL became subsidary of Coromandel International Limited (CIL) "
                "post CIL acquiring 53.08% stake in NACL On August 8, 2025'): https://www.crisil.com/mnt/winshare/Ratings/RatingList/RatingDocs/"

@@ -253,8 +253,8 @@ def table(ind: R.Industry, companies: Sequence[Dict[str, Any]], values: Sequence
 
 # ---------------------------------------------------------------------------------------------------- the database
 async def _companies(conn: Any, level: str, nse: str, symbols: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
-    col = "basic_industry" if level == "basic_industry" else "industry"
-    sql = (f"SELECT c.symbol, coalesce(co.name, c.symbol) AS name, c.basic_industry FROM company_classification c "   # nosec B608 - col is one of two constants
+    col = {"basic_industry": "basic_industry", "sector": "sector"}.get(level, "industry")
+    sql = (f"SELECT c.symbol, coalesce(co.name, c.symbol) AS name, c.basic_industry FROM company_classification c "   # nosec B608 - col is one of three constants
            f"LEFT JOIN companies co ON co.symbol = c.symbol WHERE c.{col} = $1 ORDER BY c.symbol")
     rows = [dict(r) for r in await conn.fetch(sql, nse)]
     return [r for r in rows if symbols is None or r["symbol"] in symbols]
@@ -304,8 +304,8 @@ async def industry_table(conn: Any, ind: R.Industry, level: str, nse: str, today
 
 
 async def company_table(conn: Any, symbol: str, today: Optional[date] = None) -> Dict[str, Any]:
-    c = await conn.fetchrow("SELECT industry, basic_industry FROM company_classification WHERE symbol = $1", symbol)
-    ind = R.for_classification(c["industry"], c["basic_industry"]) if c else None
+    c = await conn.fetchrow("SELECT sector, industry, basic_industry FROM company_classification WHERE symbol = $1", symbol)
+    ind = R.for_classification(c["industry"], c["basic_industry"], c["sector"]) if c else None
     if ind is None:
         return {"symbol": symbol, "industry": None,
                 "why": "FinLit's KPI registry does not cover this company's industry yet (the industries follow one by one, "
@@ -449,6 +449,22 @@ async def registry_industry(request: Request, name: str) -> Response:
     return _resp(body)
 
 
+@router.get("/ops/industry/{name}")
+async def registry_ops_industry(request: Request, name: str) -> Response:
+    """The operating figures (installed capacity, production, sales volume, capacity utilisation) of an industry or basic industry's companies
+    that no registry reader covers (kpireg/ops_results.py, task #887): per company, each figure's newest period with its document, page and line."""
+    from . import ops_results as OPS
+    async with request.app.state.store.pool.acquire() as conn:
+        level, nse, syms = await OPS.group_symbols(conn, name)
+        if nse is None:
+            return _resp({"industry": None, "why": "Not an NSE industry or basic industry FinLit classifies."}, 404)
+        skip = await OPS.covered(conn)
+        rest = [s for s in syms if s not in skip]
+        names = {r["symbol"]: r["name"] for r in await conn.fetch("SELECT symbol, coalesce(name, symbol) AS name FROM companies WHERE symbol = ANY($1::text[])", rest)}
+        body = await OPS.table(conn, rest, names)
+    return _resp({"nseName": nse, "level": level, "companies_in_group": len(syms), "coveredByRegistry": len(syms) - len(rest), **body})
+
+
 @router.get("/company/{symbol}")
 async def registry_company(request: Request, symbol: str) -> Response:
     """One company's KPI block (a bank's NIM, CASA, GNPA...): five quarters, each with its document, page and date or the reason it is blank."""
@@ -468,10 +484,14 @@ async def registry_reader_sample(request: Request, reason: str = "no column date
     n = max(1, min(int(n), 3))
     labels = {BR.READER: BR.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, DR.IT_READER: DR.IT_LABELS, DR.PHARMA_READER: DR.PHARMA_LABELS,
               DR.CEMENT_READER: DR.CEMENT_LABELS}.get(reader)
+    if reader == "ops-generic-1":
+        from . import ops_results as OPS
+        labels = OPS.LABELS
     if labels is None:
         return _resp({"detail": "unknown reader", "readers": [r for _, r, _, _ in READERS]}, 400)
     async with request.app.state.store.pool.acquire() as conn:
-        rows = await conn.fetch("SELECT r.link, r.symbol, r.checks, d.filed, d.pages FROM kpi_rule_reads r JOIN document_pages d ON d.link = r.link "
+        reads = "ops_reads" if reader == "ops-generic-1" else "kpi_rule_reads"      # the generic reader keeps its own read log (task #887)
+        rows = await conn.fetch(f"SELECT r.link, r.symbol, r.checks, d.filed, d.pages FROM {reads} r JOIN document_pages d ON d.link = r.link "   # nosec B608
                                 "WHERE r.reader = $1 AND r.checks ? $2 ORDER BY d.filed DESC NULLS LAST LIMIT $3", reader, reason[:120], n)
     out = []
     for r in rows:
