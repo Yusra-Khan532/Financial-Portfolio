@@ -162,7 +162,8 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
 
     async def own_embed() -> Optional[bool]:
         from ..ask import ownvec     # task #759: the model is in the image and a Learn section or a passage waits for our vector
-        return await ownvec.has_work(store)
+        from ..world.offload.embed_tasks import server_job_plan   # task #899: the free pieces the offload covers do not count
+        return await ownvec.has_work(store, (await server_job_plan(store))["learnMode"])
 
     async def promise_tracker() -> Optional[bool]:
         from ..ask import promises   # task #839: the promise tracker did not run in the last 20 hours

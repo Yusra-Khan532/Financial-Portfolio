@@ -2820,7 +2820,11 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             from .ask import ownvec
             from .mf import record_run
             try:
-                res = await ownvec.run(store, max_minutes=args.max_minutes, limit=args.limit)
+                # task #899: the free Learn pieces are made on GitHub's free machines too; this job leaves them out only while those results
+                # are inside their promise and at most one offload run's pieces wait (embed_tasks.server_job_plan); passages always here
+                from .world.offload.embed_tasks import server_job_plan
+                plan = await server_job_plan(store)
+                res = await ownvec.run(store, max_minutes=args.max_minutes, limit=args.limit, learn_mode=plan["learnMode"])
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
