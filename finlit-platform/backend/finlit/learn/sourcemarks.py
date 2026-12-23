@@ -39,7 +39,7 @@ import logging
 import re
 import time
 from datetime import date, timedelta
-from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
+from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Set, Tuple
 
 from . import sources
 
@@ -121,6 +121,45 @@ GENERIC = {"india", "indian", "state", "bank", "union", "central", "national", "
            "enterprises", "trust", "cables", "wires", "systems", "services", "share"}
 
 
+class Alias(NamedTuple):
+    brand: str          # as the company writes it; matched as a whole word, in this case
+    symbol: str
+    words: str          # the company's own words with the brand in them
+    where: str          # the filing FinLit stores (the exchange's file) or the company's website
+    on: str             # the filing's date, or the day the website was read
+
+
+# Task #890 (A14; the coordinator's go of 23 Dec 2026): a company the reports name by its brand. Each brand is taken from the company's own words,
+# a filing FinLit stores or its website, and names that one listed company only; tests/test_learn_890_brand_aliases.py checks that no brand is
+# another company's symbol or name or a word the reports write in lower case. Left out: a brand two listed companies use (Airtel: Bharti Airtel
+# and Bharti Hexacom), a brand that is another listed company's first word (Zee: Zee Media), and a brand with no such source found yet.
+ALIASES: Tuple[Alias, ...] = (
+    Alias("IndiGo", "INDIGO", 'press release "IndiGo and CFM sign MoU"',
+          "https://nsearchives.nseindia.com/corporate/Indigo1_20072026203321_PressRelease20072026.pdf", "2026-07-20"),
+    Alias("L&T", "LT", "L&T Corporate | EPC, Hi-Tech Manufacturing, Services", "https://www.larsentoubro.com/", "2026-12-23"),
+    Alias("SBI", "SBIN", "Presentation: SBI Investor Day 15.09.2026",
+          "https://nsearchives.nseindia.com/corporate/SBIN_14092026190750_BSE_NSE_InvestorMeet_Intimation_15092026.pdf", "2026-09-14"),
+    Alias("DMart", "DMART", "DMart", "https://www.dmartindia.com/", "2026-12-23"),
+    Alias("Sun Pharma", "SUNPHARMA", "Sun Pharma Establishes Endowed Professorship at Mount Sinai",
+          "https://nsearchives.nseindia.com/corporate/SUNSEC_06102026182517_SEintimationPRforMSP.pdf", "2026-10-06"),
+    Alias("Nykaa", "NYKAA", "Nykaa Quarterly Revenue Update Q2 FY2027",
+          "https://nsearchives.nseindia.com/corporate/NYKAA_04102026182957_NykaaQ2FY27Revenueupdate.pdf", "2026-10-04"),
+    Alias("Paytm", "PAYTM", "update on Block Market Trade by Resilient in Paytm shares",
+          "https://nsearchives.nseindia.com/corporate/PAYTM_02122026183608_SEDisclosureNRCESOPAllotmentandUpdateonBlockMarketTradesd.pdf", "2026-12-02"),
+    Alias("MedPlus", "MEDPLUS", "Allotment of equity shares under the MedPlus Employee Stock Option Plan, 2021",
+          "https://nsearchives.nseindia.com/corporate/MEDPLUS_27102026183834_ESOP_outcome_-_10_c__intimation.pdf", "2026-10-27"),
+    Alias("HCLTech", "HCLTECH", "Rapidus and HCLTech announce partnership for next-generation semiconductor tech",
+          "https://nsearchives.nseindia.com/corporate/HCLTECH_26102026123553_Release26October2026.pdf", "2026-10-26"),
+    Alias("Royal Enfield", "EICHERMOT", 'press release "Royal Enfield at EICMA 2026"',
+          "https://nsearchives.nseindia.com/corporate/rahulrathore_royalenfield_com_03112026133859_Press_Release_03-11-2026_EICMA_Himalayan_750_Signed.pdf",
+          "2026-11-03"),
+    Alias("Naukri", "NAUKRI", "Company Update on Naukri Jobspeak Report",
+          "https://nsearchives.nseindia.com/corporate/NAUKRI2_01122026160809_IEIL_JobSpeak_IntimationNovember_2026.pdf", "2026-12-01"),
+    Alias("KFintech", "KFINTECH", 'press release "KFintech Redefines"',
+          "https://nsearchives.nseindia.com/corporate/KFINTECHNSE_02092026125451_Intimation.pdf", "2026-09-02"),
+)
+
+
 def short_name(name: str) -> str:
     n = re.sub(r"\s+(?:Ltd|Limited|Ltd\.)$", "", (name or "").strip(), flags=re.I)
     return re.sub(r"^The\s+", "", n, flags=re.I)
@@ -145,6 +184,13 @@ def company_keys(names: Dict[str, str], lower_words: Optional[Set[str]] = None) 
             keys.append((True, words[0]))
         for k in keys:
             by.setdefault(k, set()).add(sym)
+    for a in ALIASES:                                   # a brand is its own company's only: never another's first word or first two words
+        for k in [k for k in by if k[1] == (a.brand if k[0] else a.brand.lower())]:
+            by[k] &= {a.symbol}
+            if not by[k]:
+                del by[k]
+        if a.symbol in names:
+            by.setdefault((True, a.brand), set()).add(a.symbol)
     return by
 
 
