@@ -26,7 +26,8 @@ def test_the_hours_are_15_45_to_09_00_every_day_until_finedge_ends():
     f = Supervisor._off_market_first
     assert f(j, ist(2026, 12, 22, 15, 45)) and f(j, ist(2026, 12, 23, 0, 30)) and f(j, ist(2026, 12, 23, 8, 59))
     assert not f(j, ist(2026, 12, 23, 9, 0)) and not f(j, ist(2026, 12, 24, 15, 44))                 # a weekday's day hours: as before
-    assert not f(j, ist(2026, 12, 25, 11, 0)) and not f(j, ist(2026, 12, 26, 12, 0))                 # the holiday and Saturday by day: as before
+    assert not f(j, ist(2026, 12, 25, 11, 0))                                                         # launch day by day: as before
+    assert f(j, ist(2026, 12, 26, 12, 0))         # 23 Dec (CAPTURE_ALL_DAY): 26 Dec, FinEdge's last day, all day (test_capture_first_26dec_899.py)
     assert f(j, ist(2026, 12, 25, 20, 0)) and f(j, ist(2026, 12, 26, 23, 58))                         # their evenings, to the end
     assert not f(j, ist(2026, 12, 27, 0, 0)) and not f(j, ist(2026, 12, 28, 2, 0))                   # FinEdge has ended: gone, no switch
     live = {x.name: x for x in build_jobs()}
