@@ -1,6 +1,7 @@
 """The FinEdge capture (finlit/finedge_capture.py). No test calls the network: answers come from the recorded fixtures (fixture_transport) or from a
 small mock that adds throttles, refusals and an echoed key on purpose. Every test checks the key never reaches a stored row, a summary or a log."""
 import asyncio
+import inspect
 import gzip
 import json
 import logging
@@ -418,21 +419,163 @@ def test_the_time_left_follows_the_new_pace():
     assert abs(fc.calls_per_hour() - per_week / 168) < 1e-6 and 5400 < fc.calls_per_hour() < 5600
 
 
-async def _paced_run(store, first_status, n_first=1, minutes=0.1):  # noqa: F811
-    """A run off market hours (Sunday 20:00 IST) whose first `n_first` answers are `first_status`; returns the request start times and the summary."""
+async def _paced_run(store, first_status, n_first=1, minutes=0.1, vt=None):  # noqa: F811
+    """A run off market hours (Sunday 20:00 IST) whose first `n_first` answers are `first_status`; returns the request start times and the summary.
+    With `vt` (a VirtualTime the test installed), on simulated time: the same paces and gaps, measured on the run's own clock, not waited out."""
     await _reset(store)
     starts, seen = [], {"n": 0}
+    clock = vt.time if vt is not None else __import__("time").monotonic
 
     def extra(request, path):
         if path == "/stock-symbols":
             return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
-        starts.append(__import__("time").monotonic())
+        starts.append(clock())
         seen["n"] += 1
         return httpx.Response(first_status, json={"message": "slow down"}) if seen["n"] <= n_first else None
     handler, _ = _symbols_and_fixtures(extra)
-    async with _client(handler) as client:
-        res = await fc.run(store, client, max_minutes=minutes, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    async with _client(handler, clock=clock) as client:
+        res = await fc.run(store, client, max_minutes=minutes, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), clock=clock)
     return starts, res
+
+
+_QUERY = ("fetch", "fetchrow", "fetchval", "execute", "executemany", "copy_records_to_table", "copy_to_table", "copy_from_table", "copy_from_query")
+
+
+def _counted(vt, call):
+    async def counted(*a, **k):
+        vt.busy += 1
+        try:
+            return await call(*a, **k)
+        finally:
+            vt.busy -= 1
+    return counted
+
+
+class _CountedTransaction:
+    def __init__(self, tx, vt):
+        self._tx, self._vt = tx, vt
+
+    async def __aenter__(self):
+        return await _counted(self._vt, self._tx.__aenter__)()
+
+    async def __aexit__(self, *exc):
+        return await _counted(self._vt, self._tx.__aexit__)(*exc)
+
+
+class _CountedConn:
+    """A connection whose queries (and a transaction's BEGIN and COMMIT) count as database work in progress while they are awaited: a connection
+    merely held (the run's advisory lock is held for the whole run) is not work."""
+
+    def __init__(self, conn, vt):
+        self._conn, self._vt = conn, vt
+
+    def __getattr__(self, name):
+        real = getattr(self._conn, name)
+        return _counted(self._vt, real) if name in _QUERY else real
+
+    def transaction(self, *a, **k):
+        return _CountedTransaction(self._conn.transaction(*a, **k), self._vt)
+
+
+class _CountedPool:
+    """store.pool, counting the database work in progress for VirtualTime: getting and giving back a connection, and each query while awaited."""
+
+    def __init__(self, pool, vt):
+        self._pool, self._vt = pool, vt
+
+    def __getattr__(self, name):
+        real = getattr(self._pool, name)
+        return _counted(self._vt, real) if name in _QUERY else real
+
+    def acquire(self, *a, **k):
+        vt, ctx = self._vt, self._pool.acquire(*a, **k)
+
+        class Counted:
+            async def __aenter__(self):
+                return _CountedConn(await _counted(vt, ctx.__aenter__)(), vt)
+
+            async def __aexit__(self, *exc):
+                return await _counted(vt, ctx.__aexit__)(*exc)
+        return Counted()
+
+
+class _CountedRedis:
+    """store.redis (the run's progress mark, PROGRESS_KEY), each awaited call counting as work in progress for VirtualTime."""
+
+    def __init__(self, redis, vt):
+        self._redis, self._vt = redis, vt
+
+    def __getattr__(self, name):
+        real = getattr(self._redis, name)
+        if not callable(real):
+            return real
+
+        def call(*a, **k):
+            got = real(*a, **k)
+            if not inspect.isawaitable(got):
+                return got
+
+            async def counted():
+                self._vt.busy += 1
+                try:
+                    return await got
+                finally:
+                    self._vt.busy -= 1
+            return counted()
+        return call
+
+
+class VirtualTime:
+    """The test's event loop on simulated time (CI speed, 22 Dec 2026): loop.time() is a clock that moves only when nothing is ready to run and no
+    database, Redis or thread work is in progress; then the loop jumps straight to its next timer instead of sleeping until it. Every sleep, pace,
+    asyncio.wait timeout and run deadline of the capture (given `clock=vt.time`) happens in the same order and at the same simulated times as on
+    the server, without the test sitting through them, and a slow or busy runner cannot stretch a measured gap (the work between two timers takes
+    no simulated time; while database work is in progress the loop waits for it in real time). The capture's code is unchanged: the tests only
+    hand it this clock (fc.run's and FinEdgeClient's `clock`; their sleeps are asyncio.sleep)."""
+
+    def __init__(self):
+        self.offset, self.busy = 0.0, 0
+
+    def install(self, store):
+        loop = asyncio.get_running_loop()
+        real_time, sel, real_executor = loop.time, loop._selector, loop.run_in_executor
+        real_select, real_pool, real_redis = sel.select, store.pool, store.redis
+
+        base = real_time()
+
+        def vtime():                                            # simulated time moves only by the jumps below: a busy runner cannot stretch it
+            return base + self.offset
+
+        def select(timeout=None):
+            if self.busy or timeout is None or timeout <= 0:
+                return real_select(timeout)                     # database or thread work in progress, or nothing scheduled: wait in real time
+            ready = real_select(0)
+            if ready:
+                return ready
+            self.offset += timeout                              # idle until the next timer: jump to it
+            return []
+
+        def run_in_executor(executor, func, *args):             # work in a thread (asyncio.to_thread) counts as work in progress too
+            fut = real_executor(executor, func, *args)
+            self.busy += 1
+            fut.add_done_callback(lambda _f: setattr(self, "busy", self.busy - 1))
+            return fut
+        loop.time, sel.select, loop.run_in_executor = vtime, select, run_in_executor
+        store.pool, store.redis = _CountedPool(real_pool, self), _CountedRedis(real_redis, self)
+
+        def uninstall():                                        # before the store closes: its pool's close timeout runs on real time again
+            del loop.time, loop.run_in_executor
+            sel.select = real_select
+            store.pool, store.redis = real_pool, real_redis
+        self.time, self.uninstall = vtime, uninstall
+        return self
+
+
+@pytest.fixture
+async def vt(store):  # noqa: F811
+    v = VirtualTime().install(store)
+    yield v
+    v.uninstall()
 
 
 def _gaps(starts):
@@ -441,12 +584,12 @@ def _gaps(starts):
 
 @pytest.mark.integration
 @pytest.mark.parametrize("status", [429, 503])
-async def test_a_single_throttle_drops_the_run_to_one_call_a_second(store, status):  # noqa: F811
-    starts, res = await _paced_run(store, status)
+async def test_a_single_throttle_drops_the_run_to_one_call_a_second(store, status, vt):  # noqa: F811
+    starts, res = await _paced_run(store, status, vt=vt)
     assert res["run"]["throttled"] == 1 and res["run"]["throttledRun"] is True
     after = _gaps(starts)
     assert after and min(after) >= 0.95                                      # 1 a second from the throttle on, the gap right after it included
-    starts, res = await _paced_run(store, 200, n_first=0)                    # no throttle: 2 a second
+    starts, res = await _paced_run(store, 200, n_first=0, vt=vt)             # no throttle: 2 a second
     gaps = _gaps(starts)
     assert res["run"]["throttled"] == 0 and gaps and min(gaps) >= 0.45 and sum(gaps) / len(gaps) < 0.8
 
@@ -460,8 +603,8 @@ def test_throttles_in_a_row_back_off_to_eight_seconds_and_one_at_a_time():
 
 
 @pytest.mark.integration
-async def test_throttles_in_a_row_widen_the_gap_each_time(store):  # noqa: F811
-    starts, res = await _paced_run(store, 429, n_first=3, minutes=0.25)
+async def test_throttles_in_a_row_widen_the_gap_each_time(store, vt):  # noqa: F811
+    starts, res = await _paced_run(store, 429, n_first=3, minutes=0.25, vt=vt)
     gaps = _gaps(starts)
     assert res["run"]["throttled"] == 3 and len(gaps) >= 3
     assert gaps[0] >= 0.95 and gaps[1] >= 1.95 and gaps[2] >= 3.9                           # 1, 2, then 4 seconds
@@ -516,8 +659,10 @@ async def test_visitors_still_go_first(store):  # noqa: F811
     assert res["run"]["calls"] > 1 and asked["n"] >= res["run"]["calls"]     # every request asks whether a visitor is waiting first
 
 
-def _slow(extra_status=None, delay=1.0):
-    """FinEdge answering after `delay` seconds (it takes about 1.8 s live), counting how many requests are in flight at once."""
+def _slow(extra_status=None, delay=1.0, clock=None):
+    """FinEdge answering after `delay` seconds (it takes about 1.8 s live), counting how many requests are in flight at once. `clock`: what the
+    request start times are read from (the run's own clock; the wall clock when not given)."""
+    clock = clock or __import__("time").monotonic
     fixtures = fixture_transport()
     st = {"inflight": 0, "max": 0, "starts": []}
 
@@ -525,7 +670,7 @@ def _slow(extra_status=None, delay=1.0):
         path = request.url.path.replace("/api/v1", "")
         if path == "/stock-symbols":
             return httpx.Response(200, json=[{"symbol": "RELIANCE"}])
-        st["starts"].append(__import__("time").monotonic())
+        st["starts"].append(clock())
         st["inflight"] += 1
         st["max"] = max(st["max"], st["inflight"])
         try:
@@ -537,11 +682,11 @@ def _slow(extra_status=None, delay=1.0):
 
 
 @pytest.mark.integration
-async def test_slow_answers_overlap_up_to_four_while_starts_stay_paced(store):  # noqa: F811
+async def test_slow_answers_overlap_up_to_four_while_starts_stay_paced(store, vt):  # noqa: F811
     await _reset(store)
-    handler, st = _slow(delay=1.0)
-    async with _client(handler) as client:
-        res = await fc.run(store, client, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    handler, st = _slow(delay=1.0, clock=vt.time)
+    async with _client(handler, clock=vt.time) as client:
+        res = await fc.run(store, client, clock=vt.time, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
     gaps = _gaps(st["starts"])
     assert 2 <= st["max"] <= fc.MAX_INFLIGHT                                # requests overlap, never more than 4
     assert min(gaps) >= 0.45 and sum(gaps) / len(gaps) < 0.7                 # 2 starts a second although each answer takes 1 s
@@ -556,16 +701,16 @@ def test_one_request_at_a_time_in_market_hours_and_two_once_throttled():
 
 
 @pytest.mark.integration
-async def test_market_hours_keep_one_request_in_flight(store):  # noqa: F811
+async def test_market_hours_keep_one_request_in_flight(store, vt):  # noqa: F811
     await _reset(store)
-    handler, st = _slow(delay=1.0)
-    async with _client(handler) as client:
-        await fc.run(store, client, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 30, 11, 0))
+    handler, st = _slow(delay=1.0, clock=vt.time)
+    async with _client(handler, clock=vt.time) as client:
+        await fc.run(store, client, clock=vt.time, max_minutes=0.1, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 30, 11, 0))
     assert st["max"] == 1 and len(st["starts"]) >= 2 and min(_gaps(st["starts"])) >= 1.95   # one at a time, 1 every 2 s at most
 
 
 @pytest.mark.integration
-async def test_after_a_throttle_at_most_two_requests_are_in_flight(store):  # noqa: F811
+async def test_after_a_throttle_at_most_two_requests_are_in_flight(store, vt):  # noqa: F811
     await _reset(store)
     fixtures = fixture_transport()
     st = {"n": 0, "inflight": 0, "after": 0, "throttled": False}
@@ -585,20 +730,20 @@ async def test_after_a_throttle_at_most_two_requests_are_in_flight(store):  # no
             return fixtures.handle_request(request)
         finally:
             st["inflight"] -= 1
-    async with _client(handler) as client:
-        res = await fc.run(store, client, max_minutes=0.15, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
+    async with _client(handler, clock=vt.time) as client:
+        res = await fc.run(store, client, clock=vt.time, max_minutes=0.15, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0))
     assert st["throttled"] and res["run"]["throttledRun"] and st["after"] == 2   # never more than 2 at once for the rest of the run
 
 
 @pytest.mark.integration
-async def test_a_run_crossing_16_00_switches_pace_mid_run(store):  # noqa: F811
+async def test_a_run_crossing_16_00_switches_pace_mid_run(store, vt):  # noqa: F811
     await _reset(store)
     import time as _t
-    t0 = _t.monotonic()
-    handler, st = _slow(delay=0.05)
-    async with _client(handler) as client:
-        res = await fc.run(store, client, max_minutes=0.12, today=TODAY, disk=lambda: 40.0,
-                           now_ist=lambda: _ist(2026, 11, 30, 15, 59) + __import__("datetime").timedelta(seconds=57 + (_t.monotonic() - t0)))
+    t0 = vt.time()
+    handler, st = _slow(delay=0.05, clock=vt.time)
+    async with _client(handler, clock=vt.time) as client:
+        res = await fc.run(store, client, clock=vt.time, max_minutes=0.12, today=TODAY, disk=lambda: 40.0,
+                           now_ist=lambda: _ist(2026, 11, 30, 15, 59) + __import__("datetime").timedelta(seconds=57 + (vt.time() - t0)))
     gaps = _gaps(st["starts"])
     assert gaps[0] >= 1.95                                                    # 15:59:57 Monday: 1 every 2 seconds
     assert min(gaps[3:]) >= 0.45 and max(gaps[3:]) < 0.8                     # from 16:00: 2 a second, in the same run
@@ -756,9 +901,9 @@ async def set_meta_plan(conn):
 
 
 @pytest.mark.integration
-async def test_a_run_ends_at_once_when_prism_starts_and_the_requests_in_flight_finish(store):  # noqa: F811
+async def test_a_run_ends_at_once_when_prism_starts_and_the_requests_in_flight_finish(store, vt):  # noqa: F811
     await _reset(store)
-    handler, st = _slow(delay=1.0)
+    handler, st = _slow(delay=1.0, clock=vt.time)
     state = {"prism": False}
 
     async def busy():
@@ -767,17 +912,17 @@ async def test_a_run_ends_at_once_when_prism_starts_and_the_requests_in_flight_f
     async def flip():
         await asyncio.sleep(2.0)
         state["prism"] = True
-    t0 = __import__("time").monotonic()
-    async with _client(handler) as client:
+    t0 = vt.time()
+    async with _client(handler, clock=vt.time) as client:
         flipper = asyncio.ensure_future(flip())
         orig = fc.BUSY_CHECK_S
         fc.BUSY_CHECK_S = 0.2
         try:
-            res = await fc.run(store, client, max_minutes=1.0, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=busy)
+            res = await fc.run(store, client, clock=vt.time, max_minutes=1.0, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=busy)
         finally:
             fc.BUSY_CHECK_S = orig
             await flipper
-    took = __import__("time").monotonic() - t0
+    took = vt.time() - t0
     assert "prism is running" in res["stop"] and res["run"]["yielded"] == "prism"
     assert took < 10 and st["inflight"] == 0                                   # ended within seconds, not the minute it had; nothing left running
     assert all(t - t0 < 2.0 + 0.3 + 0.6 for t in st["starts"])                 # nothing new started after prism did (one check interval of slack)
@@ -803,14 +948,14 @@ async def test_prism_already_running_means_no_request_at_all(store):  # noqa: F8
 
 
 @pytest.mark.integration
-async def test_a_failing_prism_check_never_fails_the_run(store):  # noqa: F811
+async def test_a_failing_prism_check_never_fails_the_run(store, vt):  # noqa: F811
     await _reset(store)
-    handler, st = _slow(delay=0.05)
+    handler, st = _slow(delay=0.05, clock=vt.time)
 
     async def broken():
         raise RuntimeError("database blinked")
-    async with _client(handler) as client:
-        res = await fc.run(store, client, max_minutes=0.05, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=broken)
+    async with _client(handler, clock=vt.time) as client:
+        res = await fc.run(store, client, clock=vt.time, max_minutes=0.05, today=TODAY, disk=lambda: 40.0, now_ist=lambda: _ist(2026, 11, 29, 20, 0), busy=broken)
     assert res["run"]["calls"] > 1 and "yielded" not in res["run"]
 
 
