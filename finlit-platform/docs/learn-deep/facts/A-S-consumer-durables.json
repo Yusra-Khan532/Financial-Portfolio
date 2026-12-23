@@ -12317,6 +12317,20 @@
       -16.4,
       110.2
      ],
+     "finance_costs": [
+      218.0,
+      300.0,
+      619.0,
+      953.0,
+      1180.0
+     ],
+     "effective_tax_rate_pct": [
+      24.3,
+      26.4,
+      24.4,
+      26.4,
+      25.4
+     ],
      "capex_to_revenue_pct": [
       0.8,
       1.1,
@@ -12715,6 +12729,20 @@
       120.6,
       163.9
      ],
+     "finance_costs": [
+      95.4,
+      144.4,
+      205.2,
+      227.0,
+      195.4
+     ],
+     "effective_tax_rate_pct": [
+      26.5,
+      26.7,
+      24.8,
+      28.1,
+      27.6
+     ],
      "capex_to_revenue_pct": [
       1.9,
       4.2,
@@ -13053,6 +13081,23 @@
       110.2,
       75.1,
       102.1
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null,
+      40.6
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      26.7
+     ],
+     "effective_tax_rate_blank": [
+      "FY23: tax or profit before tax not in the stored statements",
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -13469,6 +13514,20 @@
       105.0,
       123.9
      ],
+     "finance_costs": [
+      44.2,
+      60.6,
+      74.7,
+      154.3,
+      137.5
+     ],
+     "effective_tax_rate_pct": [
+      25.3,
+      26.1,
+      24.6,
+      21.7,
+      20.8
+     ],
      "capex_to_revenue_pct": [
       3.9,
       3.8,
@@ -13866,6 +13925,20 @@
       221.4,
       169.2,
       97.6
+     ],
+     "finance_costs": [
+      322.4,
+      302.6,
+      323.2,
+      359.5,
+      432.9
+     ],
+     "effective_tax_rate_pct": [
+      25.0,
+      24.4,
+      24.4,
+      25.6,
+      25.1
      ],
      "capex_to_revenue_pct": [
       0.8,
@@ -14265,6 +14338,20 @@
       102.9,
       93.0
      ],
+     "finance_costs": [
+      53.4,
+      33.6,
+      45.7,
+      43.2,
+      37.3
+     ],
+     "effective_tax_rate_pct": [
+      25.5,
+      25.9,
+      25.6,
+      26.1,
+      23.9
+     ],
      "capex_to_revenue_pct": [
       1.9,
       3.5,
@@ -14662,6 +14749,20 @@
       136.2,
       107.5,
       136.7
+     ],
+     "finance_costs": [
+      50.7,
+      99.2,
+      78.2,
+      63.3,
+      57.6
+     ],
+     "effective_tax_rate_pct": [
+      25.8,
+      25.7,
+      25.5,
+      25.2,
+      25.1
      ],
      "capex_to_revenue_pct": [
       8.8,
@@ -15075,6 +15176,20 @@
       -26.6,
       18.9
      ],
+     "finance_costs": [
+      25.9,
+      29.6,
+      55.9,
+      62.1,
+      86.8
+     ],
+     "effective_tax_rate_pct": [
+      23.7,
+      40.0,
+      38.1,
+      27.1,
+      27.2
+     ],
      "capex_to_revenue_pct": [
       0.6,
       1.9,
@@ -15473,6 +15588,20 @@
       116.4,
       29.1
      ],
+     "finance_costs": [
+      46.4,
+      54.7,
+      58.1,
+      48.8,
+      72.1
+     ],
+     "effective_tax_rate_pct": [
+      33.2,
+      27.9,
+      25.7,
+      24.6,
+      25.0
+     ],
      "capex_to_revenue_pct": [
       3.6,
       4.5,
@@ -15863,6 +15992,20 @@
       726.1,
       291.9,
       135.2
+     ],
+     "finance_costs": [
+      46.4,
+      111.8,
+      167.0,
+      208.7,
+      284.4
+     ],
+     "effective_tax_rate_pct": [
+      27.8,
+      25.4,
+      26.8,
+      29.7,
+      25.8
      ],
      "capex_to_revenue_pct": [
       9.8,
@@ -16266,6 +16409,20 @@
       170.2,
       137.3
      ],
+     "finance_costs": [
+      12.7,
+      22.3,
+      21.1,
+      20.0,
+      22.6
+     ],
+     "effective_tax_rate_pct": [
+      25.0,
+      25.1,
+      24.9,
+      28.1,
+      28.2
+     ],
      "capex_to_revenue_pct": [
       7.3,
       5.3,
@@ -16656,6 +16813,20 @@
       161.1,
       118.2,
       132.8
+     ],
+     "finance_costs": [
+      16.9,
+      17.9,
+      17.9,
+      16.9,
+      15.9
+     ],
+     "effective_tax_rate_pct": [
+      24.2,
+      22.3,
+      18.0,
+      21.9,
+      23.7
      ],
      "capex_to_revenue_pct": [
       21.3,
@@ -17048,6 +17219,20 @@
       -26.6,
       33.7
      ],
+     "finance_costs": [
+      22.5,
+      47.9,
+      51.7,
+      88.8,
+      101.6
+     ],
+     "effective_tax_rate_pct": [
+      23.7,
+      20.6,
+      22.4,
+      20.2,
+      23.2
+     ],
      "capex_to_revenue_pct": [
       14.3,
       7.2,
@@ -17410,6 +17595,18 @@
       -341.2,
       -205.9,
       -16.3
+     ],
+     "finance_costs": [
+      10.8,
+      20.5,
+      44.4,
+      78.8
+     ],
+     "effective_tax_rate_pct": [
+      25.6,
+      25.2,
+      23.9,
+      25.7
      ],
      "capex_to_revenue_pct": [
       0.2,
@@ -17826,6 +18023,20 @@
       58.8,
       151.7
      ],
+     "finance_costs": [
+      28.6,
+      29.0,
+      29.2,
+      31.2,
+      32.3
+     ],
+     "effective_tax_rate_pct": [
+      28.0,
+      26.2,
+      24.7,
+      24.9,
+      27.7
+     ],
      "capex_to_revenue_pct": [
       3.4,
       1.6,
@@ -18006,6 +18217,21 @@
       -5.0,
       79.2,
       -39.4
+     ],
+     "finance_costs": [
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY24: tax or profit before tax not in the stored statements",
+      "FY25: tax or profit before tax not in the stored statements",
+      "FY26: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       null,
@@ -18392,6 +18618,27 @@
       null,
       -109.5,
       -10.8
+     ],
+     "finance_costs": [
+      437.4,
+      492.0,
+      504.6,
+      51.3,
+      132.9
+     ],
+     "effective_tax_rate_pct": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY22: no tax rate, profit before tax was nil or a loss",
+      "FY23: no tax rate, profit before tax was nil or a loss",
+      "FY24: no tax rate, profit before tax was nil or a loss",
+      "FY25: no tax rate, the tax line is a credit",
+      "FY26: no tax rate, the tax line is a credit"
      ],
      "capex_to_revenue_pct": [
       0.2,
@@ -18791,6 +19038,20 @@
       -1.5,
       174.0
      ],
+     "finance_costs": [
+      11.4,
+      17.0,
+      30.8,
+      69.0,
+      113.5
+     ],
+     "effective_tax_rate_pct": [
+      33.1,
+      25.0,
+      25.9,
+      32.9,
+      24.9
+     ],
      "capex_to_revenue_pct": [
       9.3,
       13.5,
@@ -19188,6 +19449,23 @@
       191.7,
       132.6,
       null
+     ],
+     "finance_costs": [
+      35.3,
+      109.2,
+      79.2,
+      48.0,
+      44.0
+     ],
+     "effective_tax_rate_pct": [
+      23.0,
+      22.2,
+      22.9,
+      25.4,
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: no tax rate, profit before tax was nil or a loss"
      ],
      "capex_to_revenue_pct": [
       3.2,
@@ -19587,6 +19865,20 @@
       152.0,
       148.7
      ],
+     "finance_costs": [
+      7.9,
+      16.2,
+      39.5,
+      24.5,
+      12.4
+     ],
+     "effective_tax_rate_pct": [
+      22.3,
+      26.1,
+      24.3,
+      24.2,
+      24.4
+     ],
      "capex_to_revenue_pct": [
       3.6,
       2.5,
@@ -19955,6 +20247,20 @@
       72.4,
       4.7
      ],
+     "finance_costs": [
+      14.5,
+      14.1,
+      12.5,
+      9.8,
+      12.1
+     ],
+     "effective_tax_rate_pct": [
+      20.9,
+      26.5,
+      25.6,
+      24.6,
+      16.6
+     ],
      "capex_to_revenue_pct": [
       2.0,
       2.7,
@@ -20274,6 +20580,15 @@
      "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
      "cash_conversion_pct": [
       -1341.6
+     ],
+     "finance_costs": [
+      210.4
+     ],
+     "effective_tax_rate_pct": [
+      null
+     ],
+     "effective_tax_rate_blank": [
+      "FY26: tax or profit before tax not in the stored statements"
      ],
      "capex_to_revenue_pct": [
       4.1
@@ -20622,6 +20937,20 @@
       268.1,
       -357.2,
       91.7
+     ],
+     "finance_costs": [
+      26.2,
+      34.9,
+      36.3,
+      41.1,
+      67.7
+     ],
+     "effective_tax_rate_pct": [
+      25.9,
+      26.1,
+      25.3,
+      25.8,
+      25.0
      ],
      "capex_to_revenue_pct": [
       0.7,
@@ -21014,6 +21343,20 @@
       159.1,
       101.4
      ],
+     "finance_costs": [
+      15.9,
+      15.0,
+      30.2,
+      44.8,
+      45.5
+     ],
+     "effective_tax_rate_pct": [
+      13.0,
+      24.6,
+      27.0,
+      26.0,
+      25.5
+     ],
      "capex_to_revenue_pct": [
       2.7,
       2.7,
@@ -21341,6 +21684,6 @@
   }
  },
  "refreshed": {
-  "statements": "2026-12-22T12:44:45+00:00"
+  "statements": "2026-12-23T12:49:35+00:00"
  }
 }

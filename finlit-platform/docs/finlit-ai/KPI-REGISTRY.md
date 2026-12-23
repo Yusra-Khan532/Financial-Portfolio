@@ -224,6 +224,29 @@ Left out on purpose: Paper (its "MT" means metric tonnes, which the unit table r
 IT Services (A14's IT readers; the NSE industry mixes adtech, hardware and engineering services) and Diversified Metals (one company
 prints by business, so one company-level figure would be ambiguous).
 
+## And five more (23 Dec 2026, the coordinator: the NSE industries with no entry)
+
+| Registry entry | NSE level | KPIs | Applies to | Reader |
+|---|---|---|---|---|
+| Consumer Durables | industry | stores; volume growth (%, not comparable) | jewellers and footwear chains; paint makers | `durables-deck-1` (the retailers' stores label, the consumer goods makers' volume growth label) |
+| Shipping | basic industry Shipping | vessels in the fleet | every company | `shipping-deck-1` |
+| Paper & Paper Products | basic industry Paper & Paper Products | paper sales, paper production (million tonnes) | every company | `paper-deck-1` |
+| Financial Technology (Fintech) | industry | gross merchandise value (Rs crore), monthly transacting users (both not comparable: each platform defines them) | payment platforms | `fintech-deck-1` |
+| IT Enabled Services | basic industry IT Enabled Services | employees (headcount) | every company | `ites-deck-1` (the IT companies' headcount label) |
+
+Every value keeps its document, page, period and filing date, as every registry value does.
+
+- **Paper**, left out earlier: it is now read only where the tonnes are printed as "'000 tonnes" or "lakh tonnes". A bare "MT", which a paper
+  maker uses for metric tonnes, falls outside the 0.001 to 5 million tonnes range and is dropped (a test checks this), never misread.
+- **IT Enabled Services** is read on its own basic industry, with headcount only. The IT - Software readers (A14's) are unchanged.
+- **Read at the basic industry:** shipping, paper and IT-enabled services. Their NSE industries also hold the airline and logistics companies
+  (Transport Services) and forest and jute products. A company is read by one reader only.
+- **Units:** "Rs lakh crore" and "₹ lakh cr" are now one unit (`ask/kpis.UNITS`), as a payment platform prints its GMV.
+- **A vessel count** takes no unit from the page ("Rs crore" at the top of a slide is not a unit of the fleet). Vessels on order, additions,
+  sales, deadweight and gross tonnage are skipped.
+- **Still with no entry:** Auto Components, Textiles, Media and Entertainment, Healthcare Equipment, Diversified, the trading, utility and
+  public-service industries. None of them prints one operating figure that most of its companies share.
+
 ## Each reader takes its turn (23 Dec 2026, from the live run of 22:42Z)
 
 The job reads at most `--limit` documents a run across all its readers (`service.run`). Until now they were taken results-first and

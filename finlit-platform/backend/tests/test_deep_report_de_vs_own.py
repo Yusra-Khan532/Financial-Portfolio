@@ -92,3 +92,16 @@ def test_the_own_statement_ratio_from_cs_list_is_a_known_figure_for_the_reports_
     assert not [b for b in a.audit_numbers(doc, facts) if "4.13" in b]
     doc["sections"][0]["body_html"] = "<p>Another company's own ratio is 7.77.</p>"
     assert [b for b in a.audit_numbers(doc, facts) if "7.77" in b]
+
+
+def test_a_net_debt_multiple_or_the_start_of_a_decimal_is_not_the_stored_de():
+    """23 Dec 2026, from the sweep: a stored 0.00 matched the 0 of "0.2× EBITDA", and Coforge's 0.25 (as 0.2) matched MphasiS's net
+    debt of 0.2 times a year's operating profit in a sentence that also names Coforge."""
+    lists = {"de_vs_statements": [["COFORGE", 0.25, 0.04, "FY26"], ["FRACTAL", 0.0, 0.09, "FY26"]]}
+    facts = {"companies": [{"symbol": "COFORGE", "name": "Coforge Ltd"}, {"symbol": "FRACTAL", "name": "Fractal Analytics Ltd"}]}
+    a = _audit()
+    run = lambda h: a.stored_faults({"sections": [{"key": "bs", "lead": "", "body_html": h}]}, facts, lists)
+    assert not run("<p>Fractal Analytics (net debt 0.2× EBITDA) follows.</p>")
+    assert not run("<p>MphasiS's net debt was 0.2 times a year's operating profit, while Coforge still held more cash than debt.</p>")
+    assert run("<p>Coforge's debt to equity is 0.25.</p>")
+    assert run("<p>Fractal Analytics carries no debt: debt to equity 0.00.</p>")

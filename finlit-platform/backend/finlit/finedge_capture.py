@@ -143,6 +143,59 @@ FINAL_LATEST = datetime(2027, 1, 19, 20, 0, tzinfo=IST)
 FINAL_ROOM = 0.8                             # the share of the calls expected until the end that the final pass may fill
 FINEDGE_ENDS = finedge_end.ENDS_AT
 CAPTURE_STOPS_AT = finedge_end.CAPTURE_STOPS_AT   # no capture request goes out from here on (the owner, 23 Dec 2026: 22 Jan 2027 23:30 IST at the latest)
+
+# ------------------------------------------------------------------------------------------------ the pace line and the capture's own lane rule
+# 23 Dec 2026 (for #899; the coordinator's decisions of 23 Dec): the capture is paced to the coordinator's earlier pacing date, PACE_LINE_DONE_AT
+# (finedge_end's later end is margin, never a reason to slow down): the line falls PACE_LINE_RATE requests a working hour over the capture-first
+# hours, 15:45 to 09:00 IST (10:15Z to 03:30Z, as supervisor.CAPTURE_DAY_FROM/TO), and reaches 0 at PACE_LINE_DONE_AT (09:00 IST that day). Its
+# checkpoints: at most 105,000 pending at 09:00 IST on 24 Dec, 53,000 a day later, 0 a day after that. The lead is how many working hours the pending
+# requests are below the line. When it falls under CAPTURE_LANE_FLOOR_H the capture may run beside a job already in the audit lane (data-shadow
+# re-runs back to back and held the lane for hours on the night of 23 Dec), if the memory gate lets it (Job.behind_probe, Supervisor._blocker).
+# Nothing running is stopped, paused or shortened for it. After PACE_LINE_DONE_AT a capture with work left counts as behind.
+PACE_LINE_RATE = 3050
+PACE_LINE_DONE_AT = datetime(2026, 12, 26, 3, 30, tzinfo=timezone.utc)
+CAPTURE_LANE_FLOOR_H = 3.0
+_CAPTURE_FROM_UTC = (10, 15)     # 15:45 IST
+_CAPTURE_TO_UTC = (3, 30)        # 09:00 IST
+
+
+def pace_hours_left(now: datetime, done_at: datetime = PACE_LINE_DONE_AT) -> float:
+    """The capture-first hours (10:15Z to 03:30Z each night) from `now` to `done_at`. Pure: tested."""
+    now = now.astimezone(timezone.utc)
+    if now >= done_at:
+        return 0.0
+    total, day = 0.0, (now - timedelta(days=1)).date()
+    while True:
+        start = datetime(day.year, day.month, day.day, *_CAPTURE_FROM_UTC, tzinfo=timezone.utc)
+        end = datetime(day.year, day.month, day.day, *_CAPTURE_TO_UTC, tzinfo=timezone.utc) + timedelta(days=1)
+        if start >= done_at:
+            return total
+        lo, hi = max(start, now), min(end, done_at)
+        if hi > lo:
+            total += (hi - lo).total_seconds() / 3600
+        day += timedelta(days=1)
+
+
+def pace_lead_hours(pending: int, now: datetime) -> float:
+    """Working hours the pending requests are below the pace line (negative: behind it). Pure: tested."""
+    return (pace_hours_left(now) * PACE_LINE_RATE - max(0, int(pending))) / PACE_LINE_RATE
+
+
+def behind_line(pending: int, now: datetime) -> bool:
+    """Is the capture's lead under CAPTURE_LANE_FLOOR_H (with work left)? Pure: tested."""
+    return int(pending) > 0 and pace_lead_hours(pending, now) < CAPTURE_LANE_FLOOR_H
+
+
+async def behind(store) -> Optional[bool]:
+    """The supervisor's probe finedge-capture-behind: True while the capture is behind its pace line by the floor and still has work to ask
+    (has_work's own end applies: nothing once the capture is over). None when it cannot be read (the lane rule then changes nothing)."""
+    now = datetime.now(timezone.utc)
+    if (CAPTURE_STOPS_AT - now).total_seconds() <= STOP_MARGIN_S:
+        return False
+    async with store.pool.acquire() as conn:
+        pending = await conn.fetchval("SELECT count(*) FROM finedge_plan WHERE state = 'pending'")
+    return behind_line(int(pending or 0), now)
+
 STOP_MARGIN_S = 90.0                         # the last request starts this long before it, so its answer (60 s at most) is in by then
 CAPTURE_OVER = f"the capture ended at 23:30 IST on {finedge_end.LAST_DAY_TEXT}, before FinEdge's access does: no request is sent any more; the stored copy is unchanged"
 META_FINAL = "finedge-capture:final-pass"
