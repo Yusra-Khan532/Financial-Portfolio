@@ -247,6 +247,10 @@ def card_lines(data: Dict[str, Any], as_of: Any = None) -> List[str]:
     score = _num(prism.get("score") if prism.get("score") is not None else prism.get("final"))
     if score is not None and prism.get("label"):
         out.append(f"- FinLit Prism: {_fmt(score)} of 100 ({prism['label']})")
+    # every line with a figure names its source beside it, as a Learn line does (A12b's #873 analysis, 22 Dec 2026: a source on the
+    # closing line only left each figure above it unsourced to a reader or grader)
+    cite = f" (FinLit's {sym} company page, finlitventures.com/stocks/{sym})"
+    out = out[:1] + [x + cite for x in out[1:]]
     day = _day(as_of)
     out.append(f"Source: FinLit's {sym} company page (finlitventures.com/stocks/{sym})" + (f", as of {day}" if day else "") + ".")
     return out if len(out) > 2 else []
@@ -1178,11 +1182,14 @@ async def _financials(gw: Any, sym: str) -> Dict[str, Any]:
 _BETA_ASK = re.compile(r"(?<!smart-)(?<!smart )\bbeta\b", re.I)     # "smart-beta ETFs" is a kind of fund, not a beta asked
 _CORR_ASK = re.compile(r"\bcorrelat\w*", re.I)
 _WEIGHT = re.compile(r"(?P<w>\d{1,3}(?:\.\d{1,2})?) ?%(?: (?:in|of|is|on))? (?P<name>[^,;?%\d]{2,60})")
-_WEIGHT_END = re.compile(r" (?:and|plus|&)$| (?:and|plus|&) .*$| against .*$| versus .*$| vs\.? .*$| relative to .*$", re.I)
+# Where a weighted name ends: the first " and " / " plus " / " & " (or one at the very end), or " against " / " versus " / " vs " / " relative to ".
+# Found with fixed-length patterns and cut with a slice, never "<separator> .*$" in a sub: that retries the scan to the end from every separator
+# when it fails (a line break), quadratic in the length (CodeQL, "polynomial regular expression on uncontrolled data", 23 Dec 2026).
+_WEIGHT_CUT = re.compile(r" (?:and|plus|&)(?: |$)| (?:against|versus|vs\.?|relative to) ", re.I)
 _AGAINST = re.compile(r"\b(?:against|versus|vs\.?|relative to) (?:the )?(?P<b>[A-Za-z0-9&/ ]{2,30})", re.I)
 _PAIR = re.compile(r"\bbetween (?:the )?(?P<a>[A-Za-z0-9&/ ]{2,30}) and (?:the )?(?P<b>[A-Za-z0-9&/ ]{2,30})|"
                    r"\bof (?:the )?(?P<c>[A-Za-z0-9&/ ]{2,30}) (?:with|and|to) (?:the )?(?P<d>[A-Za-z0-9&/ ]{2,30})", re.I)
-_SERIES_END = re.compile(r" (?:index|over|in|during|for|since|across|from|this|last|past)\b.*$", re.I)
+_SERIES_CUT = re.compile(r" (?:index|over|in|during|for|since|across|from|this|last|past)\b", re.I)     # where a series' name ends (as above)
 _RISK_LOOK = ((re.compile(r"\b(?:3|three) years?\b", re.I), "3y"), (re.compile(r"\b(?:2|two) years?\b", re.I), "2y"),
               (re.compile(r"\b(?:6|six) months?\b|\bhalf[- ]year\b", re.I), "6m"))
 RISK_SCAN = 400
@@ -1191,12 +1198,18 @@ RISK_SCAN = 400
 def _series(name: str) -> Optional[str]:
     """The risk tools' code for an index or USD/INR the words name, only when FinLit's own list names it (never a guessed code)."""
     from . import risk
-    words = _SERIES_END.sub("", " ".join((name or "").split())).strip(" .")
+    words = _cut(_SERIES_CUT, " ".join((name or "").split())).strip(" .")
     try:
         risk.series_code("NIF50")                           # fills the list of names once
     except Exception:
         return None
     return (risk._ALIAS or {}).get(risk._norm(words)) if words else None
+
+
+def _cut(rx: "re.Pattern[str]", text: str) -> str:
+    """text up to the first match of rx (a fixed-length pattern), else all of it: linear in the length. Pure: tested."""
+    m = rx.search(text)
+    return text[:m.start()] if m else text
 
 
 def risk_ask(question: str) -> Optional[Dict[str, Any]]:
@@ -1217,7 +1230,7 @@ def risk_ask(question: str) -> Optional[Dict[str, Any]]:
         return {"kind": "corr", "series": codes, "lookback": look}
     if not _BETA_ASK.search(q):
         return None
-    weights = [(float(m.group("w")), _WEIGHT_END.sub("", m.group("name")).strip(" .")) for m in _WEIGHT.finditer(q)]
+    weights = [(float(m.group("w")), _cut(_WEIGHT_CUT, m.group("name")).strip(" .")) for m in _WEIGHT.finditer(q)]
     m = _AGAINST.search(q)
     bench = _series(m.group("b")) if m else "NIF50"
     if not bench or bench == "USDINR":

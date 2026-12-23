@@ -1,4 +1,4 @@
-"""Task #923, B5 (22 Dec 2026): FinEdge's feed ends on 26 Dec 2026. The Gold market and fundamentals pages keep a day-long copy of each answer;
+"""Task #923, B5 (22 Dec 2026): FinEdge's feed has an end (finlit/finedge_end.py). The Gold market and fundamentals pages keep a day-long copy of each answer;
 once that has expired and the provider no longer answers, a member gets the last copy FinLit kept, labelled with its date, never an error
 (finlit/premium.py keep / serve_kept). Only a view never fetched before gets the friendly error, which says no earlier copy is held."""
 import gzip

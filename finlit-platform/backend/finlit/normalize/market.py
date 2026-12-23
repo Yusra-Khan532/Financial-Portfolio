@@ -118,7 +118,7 @@ def newest_quote(live: dict, held: Optional[dict], history: dict) -> Tuple[dict,
     """Task #923, B2 (22 Dec 2026): the quote a report build uses, and why it is not the bundle's own (None when it is).
 
     1. The quote the stored report already holds (`held`, its summary's quote: the quote job keeps it current from Dhan) wins when the bundle's
-       quote is older or has no time. After FinEdge ends the bundle's quote is the stored copy's or the platform's, the 26 Dec price, and a rebuild
+       quote is older or has no time. After FinEdge ends the bundle's quote is the stored copy's or the platform's, the last day's price, and a rebuild
        must never put it back over a newer one.
     2. A quote whose day is before the last official daily candle gives way to that candle's close (its previous close the candle before; the
        market cap moves with the price), dated with the candle's day.

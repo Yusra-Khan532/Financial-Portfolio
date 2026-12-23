@@ -35,6 +35,8 @@ class Kpi:
     applies: Tuple[str, ...] = ()  # the NSE basic industries it applies to (empty: every company of the industry); others show "not applicable"
     comparable: bool = True        # False: each company prints it on its own base (NIM, PCR, credit cost), so it is read against the company's own
                                    # past and never ranked or compared across companies (the coordinator, 21 Dec; with data-even's #1954 bases)
+    segment: Tuple[str, str] = ()  # (segment kind, pattern): also kept from the Reg 33 segment table the company-mix job reads (#889,
+                                   # company_segment_values), as that segment's share; the pattern must match the whole printed segment name
 
 
 @dataclass(frozen=True)
@@ -143,6 +145,17 @@ IT = Industry(
             "Where the revenue comes from.", _OWN, sources=("geo_europe",), comparable=False),
         Kpi("geo_india", "Revenue share: India", "Share of revenue from India.", "%", (DECK,), "Where the revenue comes from.", _OWN,
             sources=("geo_india",)),
+        # the coordinator, 23 Dec 2026 (M6-11): TCS and Infosys report their Reg 33 segments by industry vertical, so the BFSI share is the
+        # segment's share in the results filing's segment table (company-mix, #889); each company names and bounds its vertical itself
+        Kpi("vertical_bfsi", "Revenue share: BFSI", "Share of revenue from banking, financial services and insurance clients, as the segment the "
+            "company reports them in (its share of the segments' total).", "%", (RESULTS,),
+            "How much of the revenue comes from banks, insurers and other financial firms; each company draws the vertical its own way.",
+            "Read from the results filing's segment table only when the company's reportable segments are its industry verticals (as TCS and "
+            "Infosys report them); companies whose segments are places or service lines print the share, if at all, in the investor "
+            "presentation, which FinLit does not read for it yet.",
+            sources=("vertical_bfsi",), comparable=False,
+            segment=("business", r"(?:banking,? financial services,? (?:and|&) insurance|bfsi|financial services(?: (?:and|&) insurance)?)"
+                                 r"(?: \(bfsi\))?")),
     ),
 )
 
@@ -181,6 +194,14 @@ CEMENT = Industry(
             "Profit on each tonne; companies differ on whether other operating income is in.", _OWN, sources=("ebitda_per_tonne",), comparable=False),
         Kpi("realisation", "Realisation per tonne", "Net sales revenue per tonne sold.", "rs_t", (DECK, CALL),
             "The price received for each tonne, after discounts.", _OWN, sources=("realisation",), comparable=False),
+        # the coordinator, 23 Dec 2026 (M6-04): as the company prints it, or its realisation less its EBITDA per tonne when both are printed in
+        # one document for one quarter on one basis (service.derive_cost), said so; never compared across companies (tonnes with or without
+        # clinker, freight in or out, grey cement or the whole group)
+        Kpi("cost_per_tonne", "Cost per tonne", "Total operating cost per tonne sold, as the company prints it; otherwise its realisation per "
+            "tonne less its EBITDA per tonne, both printed in the same document for the same quarter.", "rs_t", (DECK, CALL),
+            "What making and selling each tonne cost; companies differ on what is in it (freight, other operating income).",
+            _OWN + " When the company prints neither its cost per tonne nor both its realisation and EBITDA per tonne, there is no figure.",
+            sources=("cost_per_tonne",), comparable=False),
     ),
 )
 
@@ -206,15 +227,17 @@ AUTOS = Industry(
         Kpi("vol_export", "Vehicles exported", "Vehicles exported in the quarter.", "units", (DECK, CALL), "Sales outside India.", _OWN,
             sources=("vol_export",)),
         Kpi("asp", "Average selling price", "Revenue per vehicle, as the company prints it.", "rs", (DECK, CALL),
-            "The average price per vehicle; it moves with the mix of models.", _OWN, sources=("asp",)),
+            "The average price per vehicle; it moves with the mix of models.", _OWN, sources=("asp",), comparable=False),
         Kpi("ev_share", "Electric vehicles, share of volume", "Electric vehicles as a % of vehicles sold.", "%", (DECK, CALL),
-            "How much of the volume is electric.", _OWN, sources=("ev_share",)),
+            "How much of the volume is electric.", _OWN, sources=("ev_share",), comparable=False),
     ),
 )
 
 # ---------------------------------------------------------------------------------------------------- Insurance (task #887, group 3)
 IRDAI_FORMAT = "IRDAI's format for a listed insurer's quarterly results (its analytical ratios)"
 LIFE, GENERAL = ("Life Insurance",), ("General Insurance",)
+_LIFE_NB = ("Not in IRDAI's results format: a life insurer prints its new business (APE, VNB and the VNB margin), if at all, in its investor "
+            "presentation or call; general insurers have no such figures.")
 _IRDAI = "Every listed insurer must print it in its results filing (" + IRDAI_FORMAT + "); a blank here is FinLit's, never the insurer's."
 
 INSURANCE = Industry(
@@ -248,6 +271,16 @@ INSURANCE = Industry(
         Kpi("net_commission", "Net commission ratio", "Commission paid, net of commission received from reinsurers, as a % of net written "
             "premium.", "%", (RESULTS,), "What the insurer pays its distributors, against the premium it keeps.", _IRDAI,
             sources=("net_commission",), required=True, applies=GENERAL),
+        # the run 6 gap S3 (the coordinator, 23 Dec 2026): a life insurer's new business, printed in its presentation (kpireg/life_deck.py)
+        Kpi("ape", "Annualised premium equivalent (APE)", "New business premium in the quarter: regular premium plus a tenth of single premium.",
+            "cr", (DECK, CALL), "How much new business the life insurer wrote, single and regular premium put on one footing.", _LIFE_NB,
+            sources=("ape",), applies=LIFE),
+        Kpi("vnb", "Value of new business (VNB)", "The present value of the profit the insurer expects from the quarter's new policies, on its "
+            "own embedded-value assumptions.", "cr", (DECK, CALL), "What the quarter's new business is worth to the shareholders.", _LIFE_NB,
+            sources=("vnb",), applies=LIFE, comparable=False),
+        Kpi("vnb_margin", "VNB margin", "Value of new business as a % of APE, on the insurer's own embedded-value assumptions.", "%", (DECK, CALL),
+            "How profitable each rupee of new business is; it depends on the product mix and on each insurer's assumptions.", _LIFE_NB,
+            sources=("vnb_margin",), applies=LIFE, comparable=False),
         Kpi("ronw", "Return on net worth", "Profit as a % of average net worth; the filing says whether the quarter's figure is annualised.",
             "%", (RESULTS, DECK), "Profit earned on the shareholders' money in the insurer.", _IRDAI, sources=("ronw",), required=True,
             applies=GENERAL),
@@ -259,6 +292,9 @@ REG52 = "the ratios SEBI's listing rules (Regulation 52(4)) make a company with 
 LENDERS = ("Non Banking Financial Company (NBFC)", "Housing Finance Company", "Microfinance Institutions", "Financial Institution")
 _R52 = ("Printed with the results by every lender with listed debt (" + REG52 + "); a lender with no listed debt may print it only in its "
         "presentation, and a blank says which.")
+
+_STAGES = ("Not in the results format: a lender under Ind AS prints its loans by stage and its expected credit loss, if at all, in its "
+           "investor presentation; lenders that do not report under Ind AS have no stages.")
 
 FINANCE = Industry(
     key="nbfc", name="Finance (NBFC and housing finance)",
@@ -281,6 +317,17 @@ FINANCE = Industry(
         Kpi("lcr", "Liquidity coverage ratio", "High-quality liquid assets as a % of the net cash outflow of the next 30 days of stress.", "%",
             (RESULTS, DECK), "Whether the lender holds enough cash and liquid securities for a month of stress; RBI sets the minimum.", _R52,
             sources=("lcr",), applies=LENDERS),
+        # the run 6 gap S10 (the coordinator, 23 Dec 2026): the Ind AS staging a lender prints in its presentation (kpireg/nbfc_deck.py)
+        Kpi("stage1_pct", "Stage 1 loans", "Stage 1 (performing) loans as a % of gross loans (or of AUM, as the lender prints it), at the end "
+            "of the quarter.", "%", (DECK, CALL), "The share of the loan book with no significant rise in credit risk.", _STAGES,
+            sources=("stage1_pct",), applies=LENDERS),
+        Kpi("stage2_pct", "Stage 2 loans", "Stage 2 loans (a significant rise in credit risk, not yet impaired) as a % of gross loans (or of "
+            "AUM, as the lender prints it), at the end of the quarter.", "%", (DECK, CALL),
+            "The loans the lender watches most closely: they may slip into Stage 3.", _STAGES, sources=("stage2_pct",), applies=LENDERS),
+        Kpi("ecl_pct", "Expected credit loss", "The total expected credit loss (ECL) provision held against all stages, as a % of gross loans "
+            "or AUM, as the lender prints it, at the end of the quarter.", "%", (DECK, CALL),
+            "How much of the book the lender has set aside for losses it expects; each lender states its own base.", _STAGES,
+            sources=("ecl_pct",), applies=LENDERS, comparable=False),
         Kpi("debt_equity", "Debt to equity", "Borrowings as a multiple of net worth, at the end of the quarter.", "x", (RESULTS,),
             "How much of the lending is funded by borrowing rather than the shareholders' money.", _R52, sources=("debt_equity",),
             applies=LENDERS),
@@ -289,11 +336,14 @@ FINANCE = Industry(
 
 # ---------------------------------------------------------------------------------------------------- the other ten (task #887, group 5)
 # No regulator's format holds these: each company prints its operating figures in its presentation, press release or call, on its own
-# definitions. The ids are the measure keys of ask/kpis.py (read by task #805's local rules first, the capped model only as the fallback).
+# definitions. A KPI the company defines for itself (a per-unit figure on its own mix, a growth or share on its own base, a ratio on its own
+# capacity or portfolio) is comparable=False: read against the company's own past, never ranked or charted side by side (the coordinator,
+# 22 Dec 2026, as A14 did for IT, Pharma and Cement). The ids are the measure keys of ask/kpis.py (read by task #805's local rules first, the capped model only as the fallback).
 
 
-def _k(id_: str, name: str, definition: str, unit: str, read: str, extra: str = "", filed: Tuple[str, ...] = (DECK, CALL)) -> Kpi:
-    return Kpi(id_, name, definition, unit, filed, read, _OWN + (" " + extra if extra else ""), sources=(id_,))
+def _k(id_: str, name: str, definition: str, unit: str, read: str, extra: str = "", filed: Tuple[str, ...] = (DECK, CALL),
+       comparable: bool = True) -> Kpi:
+    return Kpi(id_, name, definition, unit, filed, read, _OWN + (" " + extra if extra else ""), sources=(id_,), comparable=comparable)
 
 
 POWER = Industry(
@@ -313,8 +363,8 @@ TELECOM = Industry(
     key="telecom", name="Telecom - Services", note="Telecom companies print customers and revenue per user in the quarterly fact sheet; tower companies print towers.",
     levels=(("industry", "Telecom - Services"), ("basic_industry", "Telecom - Cellular & Fixed line services"), ("basic_industry", "Telecom - Infrastructure")),
     kpis=(_k("subscribers", "Subscribers", "Customers at the end of the quarter.", "count", "The size of the customer base.", "A tower company has none."),
-          _k("arpu", "ARPU", "Average revenue per user per month, in rupees.", "rs", "What each customer pays a month on average.", "A tower company has none."),
-          _k("churn", "Monthly churn", "Customers leaving in a month, as a % of customers.", "%", "How many customers leave.", "Several operators do not print it."),
+          _k("arpu", "ARPU", "Average revenue per user per month, in rupees.", "rs", "What each customer pays a month on average.", "A tower company has none.", comparable=False),
+          _k("churn", "Monthly churn", "Customers leaving in a month, as a % of customers.", "%", "How many customers leave.", "Several operators do not print it.", comparable=False),
           _k("towers", "Towers", "Towers (sites) at the end of the quarter.", "count", "The size of a tower company's network.", "Only tower companies print it.")),
 )
 STEEL = Industry(
@@ -322,7 +372,7 @@ STEEL = Industry(
     levels=(("industry", "Ferrous Metals"), ("basic_industry", "Iron & Steel")),
     kpis=(_k("steel_sales", "Steel sales volume", "Steel sold in the quarter, million tonnes.", "mt", "How much steel the company sold."),
           _k("steel_production", "Crude steel production", "Crude steel produced in the quarter, million tonnes.", "mt", "How much steel the plants made."),
-          _k("steel_ebitda_t", "EBITDA per tonne", "Operating profit (EBITDA) per tonne of steel sold.", "rs_t", "Profit on each tonne sold."),
+          _k("steel_ebitda_t", "EBITDA per tonne", "Operating profit (EBITDA) per tonne of steel sold.", "rs_t", "Profit on each tonne sold.", comparable=False),
           _k("steel_capacity", "Steel capacity", "Installed crude steel capacity, million tonnes a year.", "mtpa", "How much steel the plants can make in a year.")),
 )
 NONFERROUS = Industry(
@@ -331,22 +381,22 @@ NONFERROUS = Industry(
     kpis=(_k("metal_production", "Metal production", "Metal produced in the quarter, thousand tonnes.", "kt", "How much metal the plants made."),
           _k("metal_sales", "Metal sales volume", "Metal sold in the quarter, thousand tonnes.", "kt", "How much metal the company sold."),
           _k("nf_ebitda_t", "EBITDA per tonne", "Operating profit (EBITDA) per tonne of metal sold.", "rs_t", "Profit on each tonne sold.",
-             "Few producers print it.")),
+             "Few producers print it.", comparable=False)),
 )
 FMCG = Industry(
     key="fmcg", name="Fast Moving Consumer Goods", note="Consumer goods companies print volume growth and margins in the presentation or the call, each on its own basis.",
     levels=(("sector", "Fast Moving Consumer Goods"), ("industry", "Diversified FMCG"), ("industry", "Personal Products"), ("industry", "Food Products"),
             ("industry", "Household Products"), ("industry", "Beverages")),
     kpis=(_k("volume_growth", "Underlying volume growth", "Growth in the quantity sold over the same quarter a year ago, as the company prints it.", "%",
-             "Growth from selling more, not from prices.", "Many companies say it only in words."),
-          _k("gross_margin", "Gross margin", "Revenue less the cost of materials, as a % of revenue.", "%", "What is left after the cost of materials."),
+             "Growth from selling more, not from prices.", "Many companies say it only in words.", comparable=False),
+          _k("gross_margin", "Gross margin", "Revenue less the cost of materials, as a % of revenue.", "%", "What is left after the cost of materials.", comparable=False),
           _k("ad_spend_pct", "Advertising and promotion, % of revenue", "Advertising and promotion spend as a % of revenue.", "%",
-             "How much the company spends on its brands.")),
+             "How much the company spends on its brands.", comparable=False)),
 )
 CHEMICALS = Industry(
     key="chemicals", name="Chemicals & Petrochemicals", note="Chemical makers print plant utilisation and export share in the presentation, when they print them.",
     levels=(("industry", "Chemicals & Petrochemicals"), ("basic_industry", "Specialty Chemicals"), ("basic_industry", "Commodity Chemicals")),
-    kpis=(_k("capacity_utilisation", "Capacity utilisation", "Production as a % of the plants' capacity.", "%", "How full the plants ran."),
+    kpis=(_k("capacity_utilisation", "Capacity utilisation", "Production as a % of the plants' capacity.", "%", "How full the plants ran.", comparable=False),
           _k("export_share", "Export share of revenue", "Exports as a % of revenue.", "%", "How much of the business is sold abroad.")),
 )
 REALTY = Industry(
@@ -365,7 +415,7 @@ CAPGOODS = Industry(
              "A company selling from stock has none."),
           _k("order_inflow", "Order inflow", "New orders received in the quarter.", "cr", "New work won in the quarter."),
           _k("book_to_bill", "Book-to-bill", "Order book as a multiple of the last twelve months' revenue, as printed.", "x",
-             "How many years of revenue the orders in hand cover.")),
+             "How many years of revenue the orders in hand cover.", comparable=False)),
 )
 AIRLINES = Industry(
     key="airlines", name="Airline", note="Airlines print passengers, load factor and fleet in the quarterly presentation.",
@@ -377,9 +427,9 @@ AIRLINES = Industry(
 HOTELS = Industry(
     key="hotels", name="Hotels & Resorts", note="Hotel companies print occupancy, room rates and RevPAR in the quarterly presentation, for the hotels they count.",
     levels=(("basic_industry", "Hotels & Resorts"),),
-    kpis=(_k("occupancy", "Occupancy", "Rooms sold as a % of rooms available.", "%", "How full the hotels were."),
-          _k("arr", "Average room rate", "Average price of a room sold, in rupees.", "rs", "The price per room night."),
-          _k("revpar", "RevPAR", "Room revenue per available room, in rupees.", "rs", "Occupancy and price together."),
+    kpis=(_k("occupancy", "Occupancy", "Rooms sold as a % of rooms available.", "%", "How full the hotels were.", comparable=False),
+          _k("arr", "Average room rate", "Average price of a room sold, in rupees.", "rs", "The price per room night.", comparable=False),
+          _k("revpar", "RevPAR", "Room revenue per available room, in rupees.", "rs", "Occupancy and price together.", comparable=False),
           _k("rooms", "Rooms", "Rooms operated (owned, leased and managed) at the end of the quarter.", "count", "The size of the hotel portfolio.")),
 )
 RETAIL = Industry(
@@ -389,7 +439,7 @@ RETAIL = Industry(
           _k("retail_area", "Retail area", "Retail area at the end of the quarter, million square feet.", "msf", "The size of the stores together.",
              "An online retailer has none."),
           _k("ssg", "Same-store sales growth", "Sales growth of stores open a year ago and now, over the same quarter a year ago.", "%",
-             "Growth from existing stores, not new ones.")),
+             "Growth from existing stores, not new ones.", comparable=False)),
 )
 
 INDUSTRIES: Tuple[Industry, ...] = (BANKS, IT, PHARMA, CEMENT, AUTOS, INSURANCE, FINANCE, POWER, TELECOM, STEEL, NONFERROUS, FMCG, CHEMICALS,

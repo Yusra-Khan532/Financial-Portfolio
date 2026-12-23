@@ -1,0 +1,157 @@
+"""Task #887 (UPGRADE-PLAN.md L1a, A13): the operating KPIs of Autos and the ten industries added in group 5, read by rules (no model) with
+A14's presentation reader (kpireg/deck_results.py: read_deck and its Spec). Each industry gets its labels here; the reader's rules are A14's
+and unchanged: a row under a head of periods with one figure per head, or a single figure for the quarter the document reports on; the unit
+converted explicitly (a value whose unit is not clear is dropped); a plausible range per KPI; consolidated before standalone; every drop
+counted.
+
+The labels are written so a line about another figure is never read as the KPI: growth rates, shares, guidance and targets are skipped where
+they would be mistaken for an amount, and a count is never taken from a line naming a money unit. KPI ids are the registry's (kpireg/registry.py)
+and ask/kpis.py's measure keys: one vocabulary. Pure: no database, no network.
+"""
+from __future__ import annotations
+
+from datetime import date
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+from .deck_results import Spec, _p, labels, read_deck
+
+_GUIDE = r"guidance|outlook|target|expect|plan(?:ned|s)?\b|aspir"
+_MOVE = r"growth|grew|declin|\bup\b|\bdown\b|y\s*-?o\s*-?y|q\s*-?o\s*-?q|change|market\s+share|share\s+of\s+industry"
+
+AUTOS_SPECS: Tuple[Spec, ...] = (
+    Spec("vol_total", _p(r"total\s+(?:sales|volumes?|vehicles?\s+sold|units\s+sold|dispatch(?:es)?|wholesales?)|(?:vehicle|unit)\s+sales\b|"
+                         r"sales\s+volumes?|total\s+\(\s*domestic\s*\+\s*exports?\s*\)"), "units", 100.0, 20_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|revenue|₹|rs\.?\s|crore|value"), implied="units"),
+    Spec("vol_pv", _p(r"passenger\s+vehicles?|\bpvs?\b|cars?\s+(?:and|&)\s+(?:utility\s+vehicles|u\.?vs?)"), "units", 100.0, 10_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|crore|industry"), implied="units"),
+    Spec("vol_cv", _p(r"commercial\s+vehicles?|\bcvs?\b(?!\s*[&+]\s*pv)"), "units", 50.0, 5_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|crore|industry|\blcv\b|m\s*&\s*hcv"), implied="units"),
+    Spec("vol_2w", _p(r"two[-\s]?wheelers?|\b2\s*w(?:heelers?)?\b"), "units", 100.0, 15_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|crore|industry|electric|\bev\b"), implied="units"),
+    Spec("vol_3w", _p(r"three[-\s]?wheelers?|\b3\s*w(?:heelers?)?\b"), "units", 10.0, 3_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|crore|industry|electric|\bev\b"), implied="units"),
+    Spec("vol_tractor", _p(r"\btractors?\b"), "units", 10.0, 1_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|crore|industry|implements?"), implied="units"),
+    Spec("vol_export", _p(r"\bexports?\b(?:\s+(?:volumes?|sales|units|dispatch(?:es)?))?"), "units", 10.0, 5_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|crore|earnings|incentive|\bmix\b|%"), implied="units"),
+    Spec("asp", _p(r"average\s+selling\s+price|\basp\b|(?:average\s+)?realisation\s+per\s+(?:vehicle|unit)|revenue\s+per\s+(?:vehicle|unit)"),
+         "rs", 20_000.0, 20_000_000.0, skip=_p(_MOVE + r"|" + _GUIDE), implied="rs"),
+    Spec("ev_share", _p(r"\bevs?\b[^.%\n]{0,30}(?:share|penetration|mix|contribution)|electric\s+vehicles?[^.%\n]{0,30}(?:share|penetration|mix)"),
+         "%", 0.0, 100.0, skip=_p(_GUIDE + r"|market\s+share|industry")),
+)
+
+POWER_SPECS: Tuple[Spec, ...] = (
+    Spec("capacity_mw", _p(r"(?:installed|operational|operating|commissioned|total|generation|gross)\s+capacity"), "mw", 10.0, 400_000.0,
+         skip=_p(r"under\s+(?:construction|development|implementation)|pipeline|addition|added|planned|utili[sz]|\bplf\b|" + _GUIDE)),
+    Spec("plf", _p(r"\bplf\b|plant\s+load\s+factor"), "%", 3.0, 100.0, skip=_p(_GUIDE + r"|national|all[-\s]india|industry")),
+    Spec("generation_mu", _p(r"(?:gross\s+|net\s+|power\s+|total\s+)?generation\b|energy\s+generated|units\s+generated"), "mu", 10.0, 500_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|cost|revenue")),
+    Spec("renewable_share", _p(r"(?:(?:renewable|green|clean|non[-\s]fossil)\s+(?:energy\s+)?(?:share|capacity\s+share|portfolio\s+share)|"
+                               r"share\s+of\s+(?:renewables?|green|clean|non[-\s]fossil))"
+                               r"(?:\s+(?:of|in)\s+(?:total\s+|installed\s+)?(?:capacity|portfolio))?"), "%", 0.0, 100.0, skip=_p(_GUIDE)),
+)
+
+TELECOM_SPECS: Tuple[Spec, ...] = (
+    Spec("subscribers", _p(r"(?:total\s+)?(?:subscribers?|customer\s+base)\b|total\s+customers|^customers\b"), "count", 10_000.0, 2_000_000_000.0,
+         skip=_p(r"net\s+add|addition|added|\barpu\b|churn|per\s+|data\s+|postpaid|prepaid|4g|5g|broadband|fibre|fiber|homes?|enterprise|"
+                 + _MOVE)),
+    Spec("arpu", _p(r"\barpu\b|average\s+revenue\s+per\s+user"), "rs", 20.0, 3_000.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|postpaid|prepaid|"
+                                                                                               r"enterprise|broadband|home"), implied="rs"),
+    Spec("churn", _p(r"\bchurn\b"), "%", 0.0, 20.0, skip=_p(_GUIDE + r"|postpaid|enterprise")),
+    Spec("towers", _p(r"(?:total\s+|number\s+of\s+)?towers\b|tower\s+count|(?:macro\s+)?sites\b"), "count", 100.0, 2_000_000.0,
+         skip=_p(r"tenanc|ratio|per\s+|added|addition|net\s+add|" + _MOVE)),
+)
+
+STEEL_SPECS: Tuple[Spec, ...] = (
+    Spec("steel_sales", _p(r"(?:steel\s+|saleable\s+steel\s+)?sales\s+volumes?|(?:steel\s+)?deliveries|(?:steel\s+)?sales\s+\(\s*(?:mt|mnt|million)"),
+         "mt", 0.01, 40.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|production|realis|ebitda|revenue|₹|crore|value")),
+    Spec("steel_production", _p(r"crude\s+steel\s+production|(?:steel|hot\s+metal|crude\s+steel)\s+(?:production|output)|production\s+\(\s*(?:mt|mnt)"),
+         "mt", 0.01, 40.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|sales|deliver|cost")),
+    Spec("steel_ebitda_t", _p(r"ebitda\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b"), "rs_t", -10_000.0, 40_000.0, skip=_p(_GUIDE), implied="rs/t"),
+    Spec("steel_capacity", _p(r"(?:installed|crude\s+steel|steel[-\s]?making|total)\s+capacity"), "mtpa", 0.1, 100.0,
+         skip=_p(r"utili[sz]|expansion|addition|planned|under\s+construction|brownfield|greenfield|" + _GUIDE)),
+)
+
+NONFERROUS_SPECS: Tuple[Spec, ...] = (
+    Spec("metal_production", _p(r"(?:metal|aluminium|aluminum|copper|cathode|refined\s+zinc|zinc|lead|mined\s+metal)\s+(?:production|output)"),
+         "kt", 0.1, 10_000.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|cost|silver|power|alumina")),
+    Spec("metal_sales", _p(r"(?:metal|aluminium|aluminum|copper|zinc|lead)\s+sales\s+(?:volumes?)?|sales\s+volumes?"), "kt", 0.1, 10_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|₹|crore|value|silver|alumina")),
+    Spec("nf_ebitda_t", _p(r"ebitda\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b"), "rs_t", -50_000.0, 300_000.0, skip=_p(_GUIDE), implied="rs/t"),
+)
+
+FMCG_SPECS: Tuple[Spec, ...] = (
+    Spec("volume_growth", _p(r"(?:underlying\s+|domestic\s+)?volume\s+growth|\buvg\b|volumes?\s+grew"), "%", -50.0, 60.0, skip=_p(_GUIDE + r"|industry|market")),
+    Spec("gross_margin", _p(r"gross\s+(?:profit\s+)?margins?"), "%", 5.0, 90.0, skip=_p(_GUIDE + r"|expan|contract|change|bps|basis\s+points")),
+    Spec("ad_spend_pct", _p(r"(?:a\s*&\s*p|a\s*&\s*sp|advertising(?:\s+(?:and|&)\s+(?:sales\s+)?promotion)?|ad(?:vertisement)?\s+spends?)"
+                            r"[^.\n]{0,30}?(?:%|percentage|per\s*cent)\s+(?:of|to)\s+(?:sales|revenue|turnover)"), "%", 0.3, 40.0, skip=_p(_GUIDE)),
+)
+
+CHEMICALS_SPECS: Tuple[Spec, ...] = (
+    Spec("capacity_utilisation", _p(r"capacity\s+utili[sz]ation|(?:plant|asset)\s+utili[sz]ation"), "%", 5.0, 100.0, skip=_p(_GUIDE + r"|industry")),
+    Spec("export_share", _p(r"exports?\s+(?:share|contribution)|exports?\s+(?:as\s+(?:a\s+)?)?(?:%|percentage)\s+of|share\s+of\s+exports|"
+                            r"export\s+revenue\s+share"), "%", 0.0, 100.0, skip=_p(_GUIDE)),
+)
+
+REALTY_SPECS: Tuple[Spec, ...] = (
+    Spec("presales", _p(r"pre[-\s]?sales|sales\s+bookings?|bookings?\s+value|value\s+of\s+(?:sales|bookings)|new\s+sales\s+value"), "cr", 1.0, 100_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|area|msf|sq\.?\s*ft|units|%")),
+    Spec("collections", _p(r"(?:customer\s+|total\s+)?collections?\b"), "cr", 1.0, 100_000.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|efficiency|%|ratio")),
+    Spec("area_sold", _p(r"area\s+(?:sold|booked)|(?:sales|booking)s?\s+(?:volume|area)|volume\s+(?:sold|booked)"), "msf", 0.01, 50.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|value|₹|crore|%")),
+)
+
+CAPGOODS_SPECS: Tuple[Spec, ...] = (
+    Spec("order_book", _p(r"order\s+(?:book|backlog)|unexecuted\s+orders?|orders?\s+in\s+hand|outstanding\s+orders?"), "cr", 1.0, 1_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|to\s+bill|inflow|intake|ratio|\btimes\b|cover|%")),
+    Spec("order_inflow", _p(r"order\s+(?:inflows?|intake|wins?|bookings?)|new\s+orders?(?:\s+(?:received|won))?"), "cr", 1.0, 500_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|pipeline|prospect|%")),
+    Spec("book_to_bill", _p(r"book[-\s]to[-\s]bill|order\s+book\s*(?:/|to)\s*(?:revenue|sales)|order\s+book\s+cover"), "x", 0.1, 20.0,
+         skip=_p(_GUIDE), implied="x"),
+)
+
+AIRLINE_SPECS: Tuple[Spec, ...] = (
+    Spec("passengers", _p(r"passengers?\s+(?:carried|flown|numbers?)|(?:total\s+)?passengers\b|\bpax\b"), "count", 10_000.0, 1_000_000_000.0,
+         skip=_p(r"yield|revenue|per\s+|\bkm\b|rpk|ask\b|load|ancillary|" + _MOVE)),
+    Spec("load_factor", _p(r"(?:passenger\s+)?load\s+factor|\bplf\b"), "%", 30.0, 100.0, skip=_p(_GUIDE + r"|industry|cargo")),
+    Spec("fleet", _p(r"(?:total\s+)?fleet(?:\s+(?:size|count|strength))?|aircraft\s+(?:in\s+(?:the\s+)?fleet|count)|number\s+of\s+aircraft"),
+         "count", 1.0, 3_000.0, skip=_p(r"\bage\b|utili[sz]|orders?|delivery|deliveries|induct|lease|grounded|" + _MOVE)),
+)
+
+HOTEL_SPECS: Tuple[Spec, ...] = (
+    Spec("occupancy", _p(r"occupancy"), "%", 5.0, 100.0, skip=_p(_GUIDE + r"|industry|change|bps|basis\s+points")),
+    Spec("arr", _p(r"\barr\b|average\s+(?:room|daily)\s+rate|\badr\b"), "rs", 500.0, 200_000.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|us\$|usd"), implied="rs"),
+    Spec("revpar", _p(r"revpar|revenue\s+per\s+available\s+room"), "rs", 200.0, 200_000.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|us\$|usd"), implied="rs"),
+    Spec("rooms", _p(r"(?:total\s+|operational\s+|operating\s+)?(?:rooms|keys|room\s+inventory)\b"), "count", 10.0, 200_000.0,
+         skip=_p(r"nights|revenue|rate|per\s+|sold|occupancy|pipeline|signed|under\s+development|added|addition|" + _MOVE)),
+)
+
+RETAIL_SPECS: Tuple[Spec, ...] = (
+    Spec("stores", _p(r"(?:total\s+|number\s+of\s+)?stores\b|store\s+count|store\s+network"), "count", 1.0, 100_000.0,
+         skip=_p(r"added|addition|new|opened|closed|clos(?:ure|ing)|per\s+|sq\.?\s*ft|area|sales|revenue|" + _MOVE)),
+    Spec("retail_area", _p(r"(?:retail|total|trading)\s+(?:area|space)|area\s+under\s+operation"), "msf", 0.01, 200.0,
+         skip=_p(r"added|addition|" + _MOVE + r"|" + _GUIDE)),
+    Spec("ssg", _p(r"same[-\s]store\s+sales(?:\s+growth)?|like[-\s]for[-\s]like(?:\s+(?:sales|growth))?|\blfl\b|\bsssg\b|\bssg\b"), "%", -60.0, 100.0,
+         skip=_p(_GUIDE)),
+)
+
+# (registry key, reader version, specs)
+SETS: Tuple[Tuple[str, str, Tuple[Spec, ...]], ...] = (
+    ("autos", "autos-deck-1", AUTOS_SPECS), ("power", "power-deck-1", POWER_SPECS), ("telecom", "telecom-deck-1", TELECOM_SPECS),
+    ("steel", "steel-deck-1", STEEL_SPECS), ("nonferrous", "nonferrous-deck-1", NONFERROUS_SPECS), ("fmcg", "fmcg-deck-1", FMCG_SPECS),
+    ("chemicals", "chemicals-deck-1", CHEMICALS_SPECS), ("realty", "realty-deck-1", REALTY_SPECS), ("capgoods", "capgoods-deck-1", CAPGOODS_SPECS),
+    ("airlines", "airlines-deck-1", AIRLINE_SPECS), ("hotels", "hotels-deck-1", HOTEL_SPECS), ("retail", "retail-deck-1", RETAIL_SPECS),
+)
+SPECS = {key: specs for key, _, specs in SETS}
+READER = {key: rid for key, rid, _ in SETS}
+LABELS = {key: labels(specs) for key, _, specs in SETS}
+
+
+def reader_for(key: str):
+    """The read(pages, filed) function of an industry's specs. Pure."""
+    specs = SPECS[key]
+
+    def read(pages: Sequence[Any], filed: Optional[date] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+        return read_deck(pages, filed, specs)
+    read.__name__ = f"read_{key}"
+    return read

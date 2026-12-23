@@ -419,7 +419,7 @@ async def ownership_screen(request: Request, index: str = Query(..., max_length=
     if any(h in ("pledge", "lock_in") for h in [*(c["holder"] for c in conds), *extra]):
         notes.insert(1, ENCUMBRANCE_NOTE)
     mark = provider_end.shareholding_mark(quarter_label(b), provider_end.today_ist())
-    if mark and not to:   # task #923: the newest quarter held is older than one now due (FinEdge's feed ended on 26 Dec 2026)
+    if mark and not to:   # task #923: the newest quarter held is older than one now due (FinEdge's feed has ended, finedge_end.py)
         notes.insert(0, mark["text"])
     payload = {"index": {"code": code, "name": label, "members": len(syms), "listRefreshed": listed}, **out,
                **({"provider": mark} if mark and not to else {}),
