@@ -36,7 +36,7 @@ import os
 import re
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from ..report_format import day_text, fmt_unit, time_ist
@@ -1337,6 +1337,9 @@ async def library_card(conn: Any, question: str, levels: Sequence[str]) -> Optio
     own = await sums_card(conn, question, levels)
     if own is not None:
         return passes_guard(own)
+    cyc = await cyclical_card(conn, question)          # M6-21: the industries' profit swings over the quarters FinLit holds
+    if cyc is not None:
+        return passes_guard(cyc)
     lib = await library(conn)
     p = faq_match(question, lib, levels)
     if p is not None:
@@ -1616,3 +1619,84 @@ async def has_work(store: Any) -> Optional[bool]:
         return True
     return datetime.now(timezone.utc) - at > timedelta(hours=20)
 
+
+
+# M6-21 (h2h run 6, an honest gap): "Which industries are most cyclical, and how did their profits behave in the last downturn?" FinLit's nightly
+# industry facts (learn/nightfacts.py, table doc_facts) hold five quarters of each industry's combined profit, from its largest companies'
+# results; not a full cycle, and nothing from the last downturn. The card says exactly that: the industries whose combined profit (continuing
+# operations, one-offs out) swung most over the quarters held, each with its low and high quarter, and a plain line that the last downturn is
+# not held. Never called "the most cyclical": five quarters cannot show a cycle.
+_CYCLICAL = re.compile(r"\bcyclical(?:s|ity)?\b|\b(?:last|previous|recent|past)\s+downturns?\b|\bbusiness cycles?\b|\bboom and bust\b", re.I)
+_CYC_GROUP = re.compile(r"\b(?:industr(?:y|ies)|sectors?)\b", re.I)
+CYC_MIN_CR = 500.0          # an industry's combined profit must average this much a quarter (Rs Cr): smaller sums swing on one company
+CYC_TOP = 5
+
+
+def cyclical_ask(question: str) -> bool:
+    """A question about which industries or sectors are cyclical, or how they fared in a downturn. Pure: tested."""
+    q = " ".join((question or "").split())
+    return bool(q) and len(q) <= 200 and bool(_CYCLICAL.search(q)) and bool(_CYC_GROUP.search(q))
+
+
+def _swing(row: Dict[str, Any]) -> Optional[Tuple[float, int, int]]:
+    """(swing as a share of the average, index of the low quarter, index of the high quarter) of one industry's combined profit, or None."""
+    qs = row.get("quarter_sums") or {}
+    p = qs.get("net_profit_continuing") or qs.get("net_profit")
+    quarters = qs.get("quarters") or []
+    if not isinstance(p, list) or len(p) < 4 or len(p) != len(quarters) or any(not isinstance(x, (int, float)) for x in p):
+        return None
+    avg = sum(p) / len(p)
+    if avg < CYC_MIN_CR:
+        return None
+    lo, hi = min(range(len(p)), key=lambda i: p[i]), max(range(len(p)), key=lambda i: p[i])
+    return (p[hi] - p[lo]) / avg, lo, hi
+
+
+def _cr(v: float) -> str:
+    from ..learn.figures import inr
+    return ("−" if v < 0 else "") + f"₹{inr(v)} Cr"
+
+
+def cyclical_lines(rows: Sequence[Dict[str, Any]], top: int = CYC_TOP) -> Optional[List[str]]:
+    """The card's lines from the industries' nightly facts ([{name, as_of, quarter_sums}]), or None when fewer than three can be read. Pure: tested."""
+    from ..learn.figures import inr
+    got = []
+    for r in rows:
+        s = _swing(r)
+        if s is not None:
+            got.append((s, r))
+    if len(got) < 3:
+        return None
+    got.sort(key=lambda x: (-x[0][0], str(x[1].get("name") or "")))
+    quarters = (got[0][1]["quarter_sums"]).get("quarters") or []
+    span = f"{quarters[0]} to {quarters[-1]}" if quarters else "the quarters held"
+    as_of = max(str(r.get("as_of") or "") for _, r in got)
+    out = [f"FinLit's industry figures hold {len(quarters)} quarters of each industry's combined profit ({span}), not a full business cycle, so "
+           f"they cannot say which industries are cyclical. Among the {len(got)} industries whose largest companies earned ₹{inr(CYC_MIN_CR)} Cr "
+           f"or more a quarter, these had the widest swing in combined net profit (continuing operations) over those quarters:"]
+    for (sw, lo, hi), r in got[:top]:
+        qs = r["quarter_sums"]
+        p = qs.get("net_profit_continuing") or qs.get("net_profit")
+        q = qs.get("quarters")
+        src = f"FinLit Learn: {r.get('name')}, nightly industry figures" + (f", {day_text(date.fromisoformat(str(r['as_of'])))}" if r.get("as_of") else "")
+        out.append(f"- {r.get('name')}: from {_cr(p[lo])} in {q[lo]} to {_cr(p[hi])} in {q[hi]}, a swing of {sw * 100:.0f}% of its "
+                   f"quarterly average ({qs.get('companies')} largest companies) [{src}]")
+    out.append("FinLit does not hold industry profits through the last downturn (2020–21), so how these industries' profits behaved then is not "
+               "answered here." + (f" Figures as of {day_text(date.fromisoformat(as_of))}." if as_of else ""))
+    return out
+
+
+async def cyclical_card(conn: Any, question: str) -> Optional[Dict[str, Any]]:
+    """M6-21's card from the industries' nightly facts (doc_facts, industry level), or None."""
+    if not cyclical_ask(question):
+        return None
+    rows = await conn.fetch(
+        "SELECT f.as_of, f.facts -> 'quarter_sums' AS qs, d.name, d.slug FROM doc_facts f JOIN doc d ON d.doc_id = f.doc_id "
+        "WHERE f.level = 'industry' AND d.status = 'live'")
+    data = [{"name": r["name"], "slug": r["slug"], "as_of": r["as_of"].isoformat() if r["as_of"] else None,
+             "quarter_sums": (json.loads(r["qs"]) if isinstance(r["qs"], str) else r["qs"]) or {}} for r in rows]
+    lines = cyclical_lines(data)
+    if not lines:
+        return None
+    return {"kind": "cyclical", "text": "\n".join(lines), "pages": [{"to": "/learn/sectors", "label": "Learn: industries"}],
+            "sources": ["read_finlit_page"], "shared": True, "subject": {"kind": "market", "id": "industry-profit-swings"}}
