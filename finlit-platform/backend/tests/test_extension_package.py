@@ -1,7 +1,11 @@
 """The browser extension package (extension/): a minimal manifest, the glossary in step with the site, and the privacy rules written into the code."""
+import importlib.util
 import json
 import re
+import zipfile
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 EXT = ROOT / "extension"
@@ -26,6 +30,29 @@ def test_manifest_asks_for_the_least_it_needs():
         assert (EXT / rel).is_file() and int(size) in (16, 32, 48, 128)
     for rel in ("background.js", "popup.html", "popup.js", "popup.css", "data/glossary.json", "lib/text.js", "lib/glossary.js", "lib/companies.js", "lib/format.js"):
         assert (EXT / rel).is_file(), rel
+
+
+def test_the_store_takes_the_description_and_the_build_refuses_a_longer_one(tmp_path, monkeypatch):
+    """The Chrome Web Store refused version 1.6.0 on 23 Dec 2026: "The description field in manifest is too long: 178. It exceeds maximum size limit of 132
+    characters." The package on the website is the one that is uploaded, so its own manifest is read too."""
+    with zipfile.ZipFile(ROOT / "frontend" / "public" / "extension" / "finlit-extension.zip") as z:
+        packed = json.loads(z.read("manifest.json"))
+    for m in (manifest(), packed):
+        assert 0 < len(m["description"]) <= 132, len(m["description"])
+    spec = importlib.util.spec_from_file_location("extension_build", EXT / "build.py")
+    build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build)
+    monkeypatch.setattr(build, "HERE", tmp_path)
+    monkeypatch.setattr(build, "SHIP", ["manifest.json"])
+    for n, ok in ((132, True), (133, False), (0, False)):
+        (tmp_path / "manifest.json").write_text(json.dumps({"description": "x" * n}))
+        out = tmp_path / f"{n}.zip"
+        if ok:
+            build.pack(out)
+        else:
+            with pytest.raises(SystemExit):
+                build.pack(out)
+        assert out.exists() is ok, n
 
 
 def test_the_extension_glossary_is_the_site_glossary():

@@ -419,7 +419,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
             <SearchSvg />
             <span className="gsp-sr">Search</span>
             <input ref={input} className="gsp-q" type="search" value={q} placeholder="Company, ticker, fund, ETF, index or page" autoComplete="off" autoCorrect="off" spellCheck={false} enterKeyHint="search"
-              role="combobox" aria-expanded={items.length > 0} aria-controls="gspList" aria-autocomplete="list" aria-activedescendant={cur ? `gsp-o-${Math.min(act, items.length - 1)}` : undefined}
+              role="combobox" aria-expanded={items.length > 0} aria-controls={items.length ? sections.filter((s) => s.items.length).map((s) => listId(s.id)).join(" ") : "gspList"} aria-autocomplete="list" aria-activedescendant={cur ? `gsp-o-${Math.min(act, items.length - 1)}` : undefined}
               onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} />
             {D.busy && q && <span className="gsp-spin" aria-hidden="true" />}
             <button type="button" className="gsp-clear" aria-label="Clear search" onClick={() => { setQ(""); input.current?.focus(); }}><XSvg /></button>
@@ -436,7 +436,7 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
               </button>
             );
           })}
-          <button type="button" className="gsp-tab t-gl" disabled title="Global markets search is coming soon">Global <span className="t-soon">Soon</span></button>
+          <button type="button" role="tab" aria-selected={false} tabIndex={-1} className="gsp-tab t-gl" disabled title="Global markets search is coming soon">Global <span className="t-soon">Soon</span></button>
         </div>
         {(tab === "stock" || tab === "fund" || tab === "etf") && (
           <div className="gsp-filters">
@@ -465,7 +465,8 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
           </div>
         )}
         <div className={`gsp-body${pv ? "" : " nopv"}`}>
-          <div className="gsp-list" id="gspList" role="listbox" aria-label="Search results" ref={list} onScroll={onScroll}>
+          {/* the choices are the rows alone: each section's rows are a listbox of their own, its heading and buttons stand beside it */}
+          <div className="gsp-list" id="gspList" role="group" aria-label="Search results" tabIndex={tab === "learn" || tab === "news" || tab === "index" ? 0 : undefined /* no button in it: the keyboard scrolls the list itself */} ref={list} onScroll={onScroll}>
             {recentRow}
             {BrowseChip}
             {intentNote}
@@ -478,8 +479,8 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
                   {s.tiles ? <RvControls n={s.items.length} onClear={() => visits.clear()} />
                     : s.more && tab === "all" ? <button type="button" className="gsp-more" onClick={() => switchTab(s.more!.tab)}>See all {s.more.n.toLocaleString("en-IN")} →</button> : null}
                 </div>
-                {s.tiles ? <RvStrip many={s.items.length > 4}>{s.items.map(tile)}</RvStrip>
-                  : <>{s.head && <TableHead kind={s.head} />}{s.items.map(row)}</>}
+                {s.tiles ? <RvStrip id={listId(s.id)} label={s.aria} many={s.items.length > 4}>{s.items.map(tile)}</RvStrip>
+                  : <>{s.head && <TableHead kind={s.head} />}{s.items.length > 0 && <div className={`gsp-opts${s.more && tab !== "all" ? " has-more" : ""}`} role="listbox" id={listId(s.id)} aria-label={s.aria}>{s.items.map(row)}</div>}</>}
                 {s.more && tab !== "all" && <div className="loadmore"><button type="button" onClick={() => setLimit((x) => x + PAGE)}>Show 40 more · {s.more.n.toLocaleString("en-IN")} left</button></div>}
               </section>
             ))}
@@ -518,6 +519,9 @@ export function SearchOverlay({ open, onClose, startTab = "all", req = 0 }: { op
   );
 }
 
+/** The id of a section's listbox, named by the search box as what it controls. */
+const listId = (id: string) => "gsp-l-" + id.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 /** A filter drop-down as a pill; gold when set. `keep` shows it on a phone too (funds and ETFs have no Filters sheet). */
 function Sel({ on, label, value, onChange, all, options, keep }: { on: boolean; label: string; value: string; onChange: (v: string) => void; all: string; options: readonly (readonly [string, string])[]; keep?: boolean }) {
   return (
@@ -552,7 +556,7 @@ function scrollStrip(e: React.MouseEvent, d: number) {
   const st = (e.currentTarget as HTMLElement).closest(".gsp-sec")?.querySelector<HTMLElement>(".rv-strip");
   st?.scrollBy?.({ left: d * st.clientWidth * 0.9, behavior: "smooth" });
 }
-function RvStrip({ many, children }: { many: boolean; children: React.ReactNode }) {
+function RvStrip({ id, label, many, children }: { id: string; label: string; many: boolean; children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
   useEffect(() => {
@@ -570,7 +574,7 @@ function RvStrip({ many, children }: { many: boolean; children: React.ReactNode 
     st.addEventListener("scroll", upd, { passive: true });
     return () => st.removeEventListener("scroll", upd);
   }, [children]);
-  return <div className={`rv-wrap${many ? " many" : ""}${edge.start ? " at-start" : ""}${edge.end ? " at-end" : ""}`}><div className="rv-strip" ref={ref}>{children}</div></div>;
+  return <div className={`rv-wrap${many ? " many" : ""}${edge.start ? " at-start" : ""}${edge.end ? " at-end" : ""}`}><div className="rv-strip" role="listbox" aria-orientation="horizontal" id={id} aria-label={label} ref={ref}>{children}</div></div>;
 }
 
 /** The phone's filter sheet: every company filter in one place, applied together. */
