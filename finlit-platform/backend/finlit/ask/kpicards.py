@@ -235,13 +235,28 @@ def card(block: Dict[str, Any], kpis: Sequence[str]) -> Optional[Dict[str, Any]]
             "sources": ["search_documents"], "shared": False, "subject": {"kind": "company", "id": sym}}
 
 
+async def with_kpi(conn: Any, question: str, syms: Sequence[str], names: List[Tuple[str, str, bool]]) -> List[str]:
+    """The named companies classified into a registry industry that has a KPI the question asks, in the order given (S2, B7's dry run of
+    23 Dec 2026: "HDFC Bank's NIM bridge ... in basis points" also matched a listed "Basis Points" name; a stray word is not a second bank)."""
+    from ..kpireg import registry as R
+    rows = await conn.fetch("SELECT symbol, industry, basic_industry FROM company_classification WHERE symbol = ANY($1::text[])", list(syms))
+    keep = set()
+    for r in rows:
+        ind = R.for_classification(r["industry"], r["basic_industry"])
+        if ind is not None and kpis_asked(question, ind.kpi_ids, _without_names(question, r["symbol"], names)):
+            keep.add(r["symbol"])
+    return [s for s in syms if s in keep]
+
+
 async def kpi_card(conn: Any, question: str, names: List[Tuple[str, str, bool]], symbols: set,
                    today: Optional[date] = None) -> Optional[Dict[str, Any]]:
     """The KPI card for a question naming one company, or None (no KPI word, another ask, not one company, an industry the registry does not
     cover yet, or no filed value)."""
     if not asks_kpi(question):
         return None
-    found = C.find(question, names, symbols, limit=2)
+    found = C.find(question, names, symbols, limit=3)
+    if len(found) > 1:                     # S2: a stray word naming a listed company is not a second company with the KPI asked
+        found = await with_kpi(conn, question, found, names)
     if len(found) != 1:
         return None
     sym = found[0]

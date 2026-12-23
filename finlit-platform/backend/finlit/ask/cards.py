@@ -1239,6 +1239,10 @@ def breadth_lines(b: Dict[str, Any], crossed: bool) -> Optional[List[str]]:
         net = f": the count rose by a net {t['a200'] - p['a200']:,}." if p and isinstance(p.get("a200"), int) and t["a200"] >= p["a200"] else \
             (f": the count fell by a net {p['a200'] - t['a200']:,}." if p and isinstance(p.get("a200"), int) else ".")
         lines.append("- FinLit's breadth counts do not name the stocks, so which ones crossed above the 200-day average is not held" + net)
+        # B3 (23 Dec 2026, TRD-03): where the stocks above a 200-day average are listed now, and that it is another average, never the crossers
+        lines.append("- The Stock screener lists the stocks now above their 200-day exponential average (its \"Price against 200-day average\" "
+                     "filter above 0), a different average from the simple one counted above; it keeps no record of the day each stock crossed. "
+                     "[FinLit Stock screener]")
     return lines
 
 
@@ -1410,6 +1414,18 @@ async def page_figures_card(gw: Any, question: str, page_symbol: Optional[str]) 
     return passes_guard(figures_card(rows, settled)) if settled is not None else None
 
 
+async def versus_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+    """CMD-10: a commodity against an index over the span FinLit holds both (ask/versuscards.py); never kept (prices move)."""
+    from . import versuscards as VC
+    if VC.versus_ask(question) is None:
+        return None
+    try:
+        return passes_guard(await VC.versus_card(gw, question))
+    except Exception as e:       # a history not read: the ladder goes on
+        log.warning("ask cards: the versus card was not read (%s)", type(e).__name__)
+        return None
+
+
 async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
     """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
     or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead; named
@@ -1421,7 +1437,13 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
         return None
     try:
         names, symbols = await C.load(gw)
-        n = len(C.find(question, names, symbols, limit=3))
+        found = C.find(question, names, symbols, limit=3)
+        n = len(found)
+        if n >= 2 and conn is not None and not KC.RANK.search(KC.norm(question)):
+            try:                                       # S2 (23 Dec 2026): counted only the companies with the KPI asked, so one bank's own NIM
+                n = len(await KC.with_kpi(conn, question, found, names))        # over time is never taken for a cross-company ask
+            except Exception as e:                     # not read: counted as named, as before
+                log.warning("ask cards: the companies' industries were not read (%s)", type(e).__name__)
         if table and KC.not_comparable(question) and KT.side_by_side_ok(question, n, KT.group_of(question) is not None):
             try:                                       # M6-04 (23 Dec 2026): named companies, each on its own basis, side by side, never ranked
                 t = await KT.kpi_table_card(conn, question, names, symbols)
@@ -1557,6 +1579,9 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         if card is not None:
             words = (PG.doc_ask(question) or ("", (), ""))[2]
             card = with_meaning(card, glossary_card(question) or (glossary_card(f"What is {words}?") if words else None))
+    if card is None:                          # B3 (23 Dec 2026, PFT-17): old against new tax regime, the formula and the steps (ask/taxcards.py)
+        from .taxcards import regime_card
+        card = passes_guard(regime_card(question))
     if card is None:
         card = glossary_card(question)
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
@@ -1569,6 +1594,8 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         except Exception as e:       # a route that does not answer: the ladder goes on
             log.warning("ask cards: the page figures were not read (%s)", type(e).__name__)
             card = None
+    if card is None:                          # B3 (23 Dec 2026, CMD-10): gold or silver against the Nifty, over the span FinLit holds both
+        card = await versus_card(gw, question)
     if card is None:                          # B3 (22 Dec 2026): a company's latest quarterly results, figures and the filing's checked words
         card = await results_card(gw, store, question, page_symbol)
     if card is None:                          # B3 (22 Dec 2026): debt, one measure against peers, P/E against its own past (ask/valuecards.py)
