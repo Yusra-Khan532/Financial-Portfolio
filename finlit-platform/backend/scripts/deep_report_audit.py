@@ -112,6 +112,11 @@ def is_label(tok: str) -> bool:
 
 def audit_numbers(doc: Dict[str, Any], facts: Any) -> List[str]:
     known = fact_numbers(facts)
+    syms = {c.get("symbol") for c in (facts or {}).get("companies") or []} if isinstance(facts, dict) else set()
+    for row in (fault_lists().get("de_vs_statements") or []) if syms else []:     # C2's dated D/E list: a stored and an own-statement ratio
+        if row and row[0] in syms:                                                 # of a company in this report are FinLit's own figures
+            for v in row[1:3]:
+                known |= variants(abs(float(v)))
     bad: List[str] = []
     for s in doc["sections"]:
         if s["key"] in ("gloss",):
