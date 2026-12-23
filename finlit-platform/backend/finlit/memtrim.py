@@ -1,8 +1,9 @@
 """Give the website's freed heap back to the server (23 Dec 2026, memory headroom on the 2 GB server, workspace task #912).
 
 What was seen live: the container's own limit killed the website at 06:35:28 UTC on 23 Dec (dmesg: oom-kill, constraint MEMCG, the website's
-python with 468 MB of anonymous memory in RAM and its swap at the cap). The process that followed grew from 419 MB (RSS+swap, 10 min) to 674 MB
-(109 min) with no heavy library loaded and 1,451 -> 1,453 modules. Between its 10 and 70 minute snapshots, glibc's heap grew 138 -> 206 MB and
+python with 468 MB of anonymous memory in RAM and its swap at the cap). The process that followed grew from 419 MB (RSS+swap, 10 min) to 562 MB
+(70 min) with no heavy library loaded and 1,451 -> 1,453 modules, then held at 561-562 MB until a member's portfolio visit loaded numpy, pandas,
+scipy and the Anthropic SDK at 84 min (657 MB within the minute). Between its 10 and 70 minute snapshots, glibc's heap grew 138 -> 206 MB and
 Python's pymalloc arenas 251 -> 333 MB, while the bytes in use grew only 224 -> 248 MB and the tracked objects about 7 MB: memory freed by the
 program and held by the allocator, not data kept.
 

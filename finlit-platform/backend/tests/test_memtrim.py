@@ -1,6 +1,6 @@
 """finlit/memtrim.py (23 Dec 2026, memory headroom, workspace task #912): the website gives its heap's free pages back to the server.
 
-Live, the container's own limit killed the website at 06:35 UTC on 23 Dec, and the next process grew 419 -> 674 MB (RSS+swap) in 109 minutes
+Live, the container's own limit killed the website at 06:35 UTC on 23 Dec, and the next process grew 419 -> 562 MB (RSS+swap) in its first 70 minutes
 with no new module, while its snapshots showed glibc's heap +67 MB and pymalloc's arenas +82 MB against only +24 MB in use: freed memory the
 allocator kept. What must hold: a trim returns such pages (measured here on a heap full of holes); it changes no value the program holds; it
 does nothing where the C library has no malloc_trim; the host watch runs it at its cadence in a worker thread and records the result in every
