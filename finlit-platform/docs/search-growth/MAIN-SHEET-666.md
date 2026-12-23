@@ -1,8 +1,10 @@
 # The site's one main style sheet: what is used, and what splitting or trimming would save (task #666, 23 Dec 2026)
 
+**On hold since 23 Dec 2026: nothing is removed without the owner's yes.**
+
 Measured only; nothing in the product changed. Build of `main` 3c3ee539. The sheet: 810 KB, 116 KB as Brotli, 8,892 rules; every page waits for it.
 
-**Recommendation: remove the 2,141 rules nothing can use, and do not split the sheet.** On a slow phone's first visit that alone shows the company page, a fund and the Screener 0.2 to 0.26 s sooner, as early as a perfect split would. Home does not gain. Its picture was *reported* about 0.2 s later in the trial, but is not seen later (below).
+**Finding: the gain is in the 2,141 rules nothing can use, not in splitting the sheet.** On a slow phone's first visit that alone shows the company page, a fund and the Screener 0.2 to 0.26 s sooner, as early as a perfect split would. Home does not gain. Its picture was *reported* about 0.2 s later in the trial, but is not seen later (below).
 
 ## Used on each page
 Chrome's rule coverage: phone and desktop, light and dark, scrolled to the end, signed out. Menus, pop-ups, hover and signed-in views were not opened, so real use is somewhat higher.
@@ -49,7 +51,7 @@ On a first visit the browser reported home's picture (largest contentful paint) 
 - The landing script is not the cause: holding it back until the page's fade-in had ended changed nothing (3.18 s), so that was not kept. The reported time falls next to the load event with today's sheet and at the end of the fade with the lighter one; most likely the browser counts the picture at its next repaint.
 - What remains: speed tools and Google's field data go by the reported time, so home's figure on first visits may read up to about 0.2 s higher.
 
-## If it is done
+## If the owner says yes
 Delete from the source, one group per pull request, `golive.css` first; each with screenshots before and after (phone and desktop, light and dark, signed in too), and a search of the database's stored content for the group's prefix.
 
-Group 1, `golive.css`: 583 rules, 46 KB of the built sheet (6 KB as Brotli), prepared on 23 Dec 2026 as a draft pull request with the script that finds them (`frontend/scripts/unused-css.mjs`). Stored articles cannot carry class names (they are stripped on the server and in the browser); Learn docs can, and those are in the database.
+Stored articles cannot carry class names (they are stripped on the server and in the browser); Learn docs can, and those are in the database.
