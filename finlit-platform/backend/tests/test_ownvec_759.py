@@ -110,6 +110,34 @@ async def _clean(store, keep_learn_vectors=False):
         await conn.execute("DELETE FROM document_pages WHERE link LIKE 'https://test759/%'")
         await conn.execute("DELETE FROM ai_piece WHERE doc_id = 'T759'")
         await conn.execute("DELETE FROM doc WHERE doc_id = 'T759'")
+    if keep_learn_vectors:
+        await _bring_back_learn_vectors(store)
+
+
+_KEPT_LEARN_VECTORS = {}   # fingerprint of the Learn pieces -> the fake encoder's rows for them, for this test session
+
+
+async def _bring_back_learn_vectors(store):
+    """Since every test gets a new database copied from the template (#2281), no Learn vector survives from an earlier test: the template holds
+    the ~13,000 Learn pieces that migrate() loads but no vectors, so each keep_learn_vectors test made them all again (test_ownvec_759 went from
+    283 to 584 s on CI, test_own_question_vector_808 from 127 to 451 s). The fake encoder's rows are therefore kept for the session in memory,
+    keyed by a fingerprint of every Learn piece's id and embed_sha, and copied back into a database that has none; the first test of a session
+    makes them with OV.run itself. Rows are used only for exactly the same pieces, and OV.run still remakes a piece whose embed_sha changed and
+    prunes a gone one, so the end state equals a rebuild from no vectors: test_kept_learn_vectors_equal_a_fresh_rebuild proves it row for row."""
+    async with store.pool.acquire() as conn:
+        if await conn.fetchval("SELECT EXISTS (SELECT 1 FROM own_vectors WHERE src = 'learn' AND model = $1)", FakeEncoder.version):
+            return                                                    # the old drop-and-migrate store (TEST_DB_TEMPLATE=0) kept them already
+        key = await conn.fetchval("SELECT md5(coalesce(string_agg(piece_id || ':' || coalesce(embed_sha, ''), ',' ORDER BY piece_id), '')) "
+                                  "FROM ai_piece")
+        rows = _KEPT_LEARN_VECTORS.get(key)
+        if rows:
+            await conn.copy_records_to_table("own_vectors", records=rows, columns=["src", "ref", "win", "model", "sha", "emb"])
+            await conn.execute("ANALYZE own_vectors")   # a new copy's statistics say the table is empty: without this, pending_learn's
+            return                                      # NOT EXISTS reads the whole table once per piece and passes asyncpg's time limit
+    await OV.run(store, enc=FakeEncoder(), free=lambda: 4000, limit=1_000_000)   # no passages are left (deleted above): only the Learn pieces
+    async with store.pool.acquire() as conn:
+        _KEPT_LEARN_VECTORS[key] = [tuple(r) for r in await conn.fetch(
+            "SELECT src, ref, win, model, sha, emb FROM own_vectors WHERE src = 'learn' AND model = $1", FakeEncoder.version)]
 
 
 async def _learn(store, piece_id, text):

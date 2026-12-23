@@ -1,0 +1,162 @@
+{
+ "doc_id": "B48",
+ "path": "/learn/economy/inflation-expectations-surveys",
+ "title": "Inflation expectations surveys",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Inflation",
+ "sub": "What households and professional forecasters expect inflation to be, from the RBI's own surveys, and how to read the gap between them.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>RBI household survey, November 2026</b>, released 4 Dec 2026</span><span>Next release <b>Next survey round, Feb 2027</b></span><span>Source: RBI</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Inflation",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-22",
+ "reviewed": "2026-12-22",
+ "glossary": {
+  "Inflation expectations": "What households, firms or forecasters think inflation will be over a coming period; central banks watch them because they feed into wages and prices.",
+  "Median": "The middle answer when all answers are ranked; half the answers are above it and half below.",
+  "Survey of Professional Forecasters": "The RBI's survey of economists at banks, research firms and others, asking for their forecasts of growth, inflation and other figures."
+ },
+ "questions": [
+  "What do inflation expectation surveys show?",
+  "Why do households expect much higher inflation than economists?"
+ ],
+ "ai_answers": [
+  {
+   "q": "What do inflation expectation surveys show?",
+   "a": "Households: 8.4% now, 10.0% in three months, 10.2% in a year (median, Nov 2026); forecasters: 6.1% CPI inflation in Oct–Dec 2026, 5.2% for 2026-27.",
+   "src": "From Inflation expectations surveys › What the surveys show · RBI"
+  },
+  {
+   "q": "Why do households expect much higher inflation than economists?",
+   "a": "They report the inflation they perceive in their own purchases: 8.4% in November 2026, against measured CPI inflation of 6.09% in October.",
+   "src": "From Inflation expectations surveys › How to read it · RBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Households expect 10.2% inflation a year ahead (median, Nov 2026), up from 10.0%; forecasters expect CPI inflation of 6.1% in Oct–Dec 2026.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Households, now</small><b>8.4%</b><span>Median, Nov 2026 · RBI</span></div><div class=\"kd-tile\"><small>Households, 3 months</small><b>10.0%</b><span>Median, Nov 2026 · RBI</span></div><div class=\"kd-tile\"><small>Households, 1 year</small><b>10.2%</b><span>Median, Nov 2026 · RBI</span></div><div class=\"kd-tile\"><small>Forecasters, Oct–Dec 2026</small><b>6.1%</b><span>CPI inflation · RBI</span></div><div class=\"kd-tile\"><small>Forecasters, 2026-27</small><b>5.2%</b><span>CPI inflation · RBI</span></div><div class=\"kd-tile\"><small>Actual CPI, Oct 2026</small><b>6.09%</b><span>Provisional · MoSPI</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 49
+  },
+  {
+   "no": 2,
+   "key": "changed",
+   "title": "What changed",
+   "short": null,
+   "access": "free",
+   "layer": "event",
+   "lead": "In November 2026 households' expectations rose 0.1 point for three months ahead and 0.2 point for a year ahead; forecasters raised their CPI path by 0.2–0.3 point a quarter.",
+   "body_html": "<ul class=\"kd-chg\"><li><time>4 Dec 2026</time><span>Household survey: perception unchanged at 8.4%; three months ahead 10.0% (+0.1), one year ahead 10.2% (+0.2). <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/scripts/PublicationsView.aspx?id=24133\" target=\"_blank\" rel=\"noopener\">RBI</a></span></li><li><time>4 Dec 2026</time><span>Forecasters' 103rd round: CPI inflation 6.1% in Oct–Dec 2026 (+0.2), 5.8% in Jan–Mar 2027 (+0.3). <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/scripts/PublicationsView.aspx?id=24131\" target=\"_blank\" rel=\"noopener\">RBI</a></span></li><li><time>4 Dec 2026</time><span>The RBI raised the repo rate to 6.00% and its 2026-27 inflation forecast to 5.3%. <a class=\"kd-lk2\" href=\"/learn/economy/rbi-monetary-policy\">FinLit: RBI monetary policy</a></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 61
+  },
+  {
+   "no": 3,
+   "key": "what",
+   "title": "What the surveys show",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Two RBI surveys every two months: households in 19 cities say what inflation they feel and expect; professional forecasters give their CPI forecasts quarter by quarter.",
+   "body_html": "<p>The Inflation Expectations Survey of Households asks people in 19 major cities what inflation they see now and expect in three months and in a year; the November 2026 round ran 5–17 Nov with 6,037 responses. The <span class=\"kd-term\">Survey of Professional Forecasters</span><button type=\"button\" class=\"kd-i\" data-g=\"Survey of Professional Forecasters\" aria-label=\"What is Survey of Professional Forecasters?\">i</button> asked 43 panellists in November 2026. Both report the <span class=\"kd-term\">Median</span><button type=\"button\" class=\"kd-i\" data-g=\"Median\" aria-label=\"What is Median?\">i</button> answer, and the RBI says the results are the respondents' views, not its own.</p><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Household survey, median</th><th>Nov 2025</th><th>May 2026</th><th>Sep 2026</th><th>Nov 2026</th></tr></thead><tbody><tr><td>Current perception</td><td>6.6%</td><td>7.8%</td><td>8.4%</td><td>8.4%</td></tr><tr><td>Three months ahead</td><td>7.6%</td><td>9.3%</td><td>9.9%</td><td>10.0%</td></tr><tr><td>One year ahead</td><td>8.0%</td><td>9.3%</td><td>10.0%</td><td>10.2%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Forecasters, CPI inflation (median)</th><th>Oct–Dec 2026</th><th>Jan–Mar 2027</th><th>Apr–Jun 2027</th><th>Jul–Sep 2027</th></tr></thead><tbody><tr><td>103rd round, Nov 2026</td><td>6.1%</td><td>5.8%</td><td>5.6%</td><td>5.0%</td></tr><tr><td>Core, excluding food and fuel</td><td>4.5%</td><td>4.3%</td><td>4.3%</td><td>4.2%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 127
+  },
+  {
+   "no": 4,
+   "key": "share",
+   "title": "Who expects prices to rise",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "82.9% of households expected general prices to rise over the next three months in November 2026, up from 74.6% a year earlier.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Three months ahead, share of households</th><th>Nov 2025</th><th>Nov 2026</th></tr></thead><tbody><tr><td>Prices will rise</td><td>74.6%</td><td>82.9%</td></tr><tr><td>Rise faster than now</td><td>50.7%</td><td>61.7%</td></tr><tr><td>Food prices will rise</td><td>74.9%</td><td>86.3%</td></tr><tr><td>Housing costs will rise</td><td>77.4%</td><td>79.2%</td></tr><tr><td>Services costs will rise</td><td>63.8%</td><td>69.9%</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 39
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read it",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "Read households' numbers as the direction of sentiment, not a forecast: in November 2026 their median of 8.4% for current inflation stood well above measured CPI inflation of 6.09%.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>Why it matters</th></tr></thead><tbody><tr><td>Direction</td><td>Rising <span class=\"kd-term\">Inflation expectations</span><button type=\"button\" class=\"kd-i\" data-g=\"Inflation expectations\" aria-label=\"What is Inflation expectations?\">i</button> can feed into wage demands and prices, which is why the MPC watches them</td></tr><tr><td>Level</td><td>Households' 8.4% against measured 6.09% in late 2026: the change from round to round says more than the level</td></tr><tr><td>Forecasters' path</td><td>A path that falls quarter by quarter shows where economists expect inflation to head</td></tr><tr><td>Whose view</td><td>Both surveys give respondents' views, not the RBI's</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 69
+  },
+  {
+   "no": 6,
+   "key": "next",
+   "title": "What to watch next",
+   "short": null,
+   "access": "paid",
+   "layer": "live",
+   "lead": "November's CPI inflation was due on 14 Dec 2026; the next survey rounds come with the RBI's decision on 5 Feb 2027.",
+   "body_html": "<ul class=\"kd-chg kd-cal\"><li><time>14 Dec 2026</time><span>CPI inflation for November <span class=\"kd-mut kd-sm\">· MoSPI</span></span></li><li><time>5 Feb 2027</time><span>MPC decision with the next household and forecasters' surveys <span class=\"kd-mut kd-sm\">· RBI</span></span></li></ul>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 23
+  },
+  {
+   "no": 7,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about inflation expectations surveys.",
+   "body_html": "<details class=\"kd-dd\" open><summary>What do inflation expectation surveys show?</summary><div><p>In the RBI's November 2026 survey of households in 19 cities, the median household put current inflation at 8.4% and expected 10.0% three months ahead and 10.2% a year ahead, up from 9.9% and 10.0% in September. Professional forecasters surveyed by the RBI in November expect retail inflation of 6.1% in Oct–Dec 2026, easing to 5.0% by Jul–Sep 2027, and 5.2% for 2026-27 as a whole. Actual retail inflation was 6.09% in October 2026.</p></div></details><details class=\"kd-dd\"><summary>Why do households expect much higher inflation than economists?</summary><div><p>Households report the inflation they perceive in their own purchases, while CPI measures a fixed national basket. In November 2026 the median household put current inflation at 8.4%, against measured CPI inflation of 6.09% in October and forecasters' 6.1% for Oct–Dec 2026 (RBI).</p></div></details><details class=\"kd-dd\"><summary>How often does the RBI survey inflation expectations?</summary><div><p>Every two months, for both the household survey (IESH) and the Survey of Professional Forecasters. The November 2026 rounds were released on 4 Dec 2026, the day of the MPC decision; the round before on 7 Oct 2026.</p></div></details><details class=\"kd-dd\"><summary>What share of households expect prices to rise?</summary><div><p>82.9% expected general prices to rise over the next three months in November 2026, and 61.7% expected them to rise faster than now, against 74.6% and 50.7% a year earlier (RBI).</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 217
+  },
+  {
+   "no": 8,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The figures are the RBI's household survey and Survey of Professional Forecasters, both released on 4 Dec 2026; actual inflation is from FinLit's CPI doc.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/scripts/PublicationsView.aspx?id=24133\" target=\"_blank\" rel=\"noopener\">RBI</a>: Households' Inflation Expectations Survey, November 2026 round, 4 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/scripts/PublicationsView.aspx?id=24131\" target=\"_blank\" rel=\"noopener\">RBI</a>: Survey of Professional Forecasters on Macroeconomic Indicators, 103rd round, 4 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64123\" target=\"_blank\" rel=\"noopener\">RBI</a>: RBI releases the results of Forward Looking Surveys, press release 2026-2027/1646, 4 Dec 2026</li><li><a class=\"kd-lk2\" href=\"/learn/economy/cpi-inflation\">FinLit: CPI inflation (retail)</a>: October 2026 CPI inflation, released 12 Nov 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 55
+  }
+ ]
+}
