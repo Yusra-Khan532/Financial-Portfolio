@@ -204,7 +204,8 @@ def build(store: Any) -> Dict[str, Callable[[], Awaitable[Optional[bool]]]]:
 
     async def kpi_registry() -> Optional[bool]:
         from ..kpireg import service as kpireg   # task #887: a kept bank results filing not read by this reader version
-        return await kpireg.has_work(store)
+        from ..kpireg import ops_results as kpiops   # task #887 (A14): or a document of a company no registry reader covers
+        return await kpireg.has_work(store) or await kpiops.has_work(store)
 
     async def company_mix() -> Optional[bool]:
         from ..kpireg import mix as kpimix   # task #889: a kept results filing not read by this segment reader version

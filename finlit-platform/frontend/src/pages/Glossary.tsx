@@ -6,16 +6,22 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { PageFaqs } from "../components/PageFaqs";
 import { Icon } from "../lib/icons";
-import { LETTERS, TERMS, TOPICS, search, type Term } from "../lib/glossary";
-import { DESC, EDU, FINLIT_WORDS, FOOT, SEARCH_HINT, badge, fmtCount, countLine, counts, firstLetter, letterCounts, pick, tabs, tiles, type Tab } from "../lib/glossaryPack";
+import type { Term } from "../lib/glossary";
+import { loadWhole, termInPart, useWhole } from "../lib/glossaryStore";
+import { COUNTS as C, TOPICS } from "virtual:glossary-summary";
+import { preloadWhenIdle } from "../lib/idle";
+import { usePrefs } from "../lib/prefs";
+import { Waiting } from "../components/LoadState";
+import { DESC, EDU, FINLIT_WORDS, FOOT, LETTERS, SEARCH_HINT, badge, fmtCount, countLine, firstLetter, letterCounts, pick, tabs, tiles, type Tab } from "../lib/glossaryPack";
 import { useDocTitle } from "../lib/title";
 import { GlossParts } from "../p1/gloss/GlossParts";
 import { EXAMPLE_TERMS, GlossExamples } from "../p1/gloss/GlossExamples";
 import { YourBookmarks } from "../components/dashboard/NewsBlocks";
+import { PathsStrip, pathOf } from "../learnpaths/paths";
 import "../styles/sectors-pack.css";
 import "../styles/glossary-pack.css";
 
-const C = counts(TERMS, TOPICS);
+const NONE: Term[] = [];   // until the whole Glossary is in (S6, task #666: a term's own page draws from the term's small part, lib/glossaryStore)
 
 /** One term as a row that opens: the name, its topic, New or Updated, and the meaning; open, the other parts. */
 function Row({ t, open, onToggle, solo }: { t: Term; open: boolean; onToggle: () => void; solo?: boolean }) {
@@ -52,11 +58,20 @@ const ONE_HEAD = "What it means";
 
 export function GlossaryPage() {
   const { id } = useParams();                                   // /glossary/<term>: one term on its own address (searchable and shareable)
-  const one = id ? TERMS.find((t) => t.id === id) : undefined;
-  useDocTitle(one ? `${one.term}: meaning and formula` : "Glossary", one ? one.meaning.slice(0, 155) : `FinLit Glossary: ${fmtCount(TERMS.length)} investing terms in plain words, from A to Z, with formulas and how FinLit measures them.`);
+  const whole = useWhole(), TERMS = whole?.TERMS ?? NONE;
+  const one = id ? TERMS.find((t) => t.id === id) ?? termInPart(id) : undefined;
+  // the whole Glossary: at once where the page lists terms or a bookmark needs its name; on a term's own page once someone is there
+  const marked = usePrefs().wordBookmarks.length > 0, want = !whole && (!one || marked);
+  useEffect(() => {
+    if (whole) return;
+    if (want) { void loadWhole().catch(() => {}); return; }
+    return preloadWhenIdle(() => import("../lib/glossary"), 0);   // ahead of need: a failure here is silent, the page asks again when it needs it
+  }, [whole, want]);
+  const inPath = one ? pathOf(one.id) : null;   // task #786: the learning path this term is a step of
+  useDocTitle(one ? `${one.term}: meaning and formula` : "Glossary", one ? one.meaning.slice(0, 155) : `FinLit Glossary: ${fmtCount(C.terms)} investing terms in plain words, from A to Z, with formulas and how FinLit measures them.`);
   const nav = useNavigate();
   const [tab, setTab] = useState<Tab>("az"), [q, setQ] = useState(""), [topic, setTopic] = useState(""), [changed, setChanged] = useState(false);
-  const counted = useMemo(() => letterCounts(TERMS, LETTERS, { topic, changed }), [topic, changed]);
+  const counted = useMemo(() => letterCounts(TERMS, LETTERS, { topic, changed }), [TERMS, topic, changed]);
   // task #660 (35-g1): the chosen letter is kept in the address (?l=C), so a reload or a shared link opens on it; the pack opens on A (0–9 holds one term)
   const [params, setParams] = useSearchParams();
   const [letter, setLetter] = useState(() => { const l = (params.get("l") || "").toUpperCase(); return LETTERS.includes(l) ? l : "A"; });
@@ -65,7 +80,7 @@ export function GlossaryPage() {
   // task #660 (35-d4): a view draws PAGE terms, then "Show more"; the New and updated view has its own letter bar ("" = every letter)
   const [pages, setPages] = useState(1), [nuLetter, setNuLetter] = useState("");
   const box = useRef<HTMLInputElement>(null);
-  useEffect(() => { if (!counted[letter]) setLetter(firstLetter(counted, LETTERS)); }, [counted, letter]);
+  useEffect(() => { if (whole && !counted[letter]) setLetter(firstLetter(counted, LETTERS)); }, [whole, counted, letter]);
   useEffect(() => {   // Ctrl K (or Cmd K) puts the cursor in the search box
     const k = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); box.current?.focus(); } };
     addEventListener("keydown", k); return () => removeEventListener("keydown", k);
@@ -74,24 +89,24 @@ export function GlossaryPage() {
     const h = decodeURIComponent(location.hash.slice(1)), t = TERMS.find((x) => x.id === h);
     if (h === "your-bookmarks") setTimeout(() => document.getElementById(h)?.scrollIntoView?.({ block: "start" }), 60);
     if (t) { setLetter(t.letter); setOpened(new Set([t.id])); setPages(TERMS.length); setTimeout(() => document.getElementById(t.id)?.scrollIntoView?.({ block: "start" }), 60); }
-  }, []);
+  }, [TERMS]);
 
   const query = q.trim();
   const list = useMemo(() => {
     if (one) return [one];
-    if (query) return search(query, TERMS.filter((t) => (!topic || t.topic === topic) && (tab !== "nu" || !!t.change)));   // in New and updated, the search looks in that list
+    if (query) return !whole ? NONE : whole.search(query, TERMS.filter((t) => (!topic || t.topic === topic) && (tab !== "nu" || !!t.change)));   // in New and updated, the search looks in that list
     if (tab === "fw") return pick(TERMS, { topic: FINLIT_WORDS });
     if (tab === "nu") { const ch = pick(TERMS, { changed: true }).filter((t) => !nuLetter || t.letter === nuLetter); return [...ch.filter((t) => t.change === "new"), ...ch.filter((t) => t.change === "updated")]; }
     return pick(TERMS, { letter, topic, changed });
-  }, [one, query, tab, topic, letter, changed, nuLetter]);
-  const nuCounts = useMemo(() => letterCounts(TERMS, LETTERS, { changed: true }), []);
+  }, [whole, TERMS, one, query, tab, topic, letter, changed, nuLetter]);
+  const nuCounts = useMemo(() => letterCounts(TERMS, LETTERS, { changed: true }), [TERMS]);
   const size = tab === "az" && !query ? PAGE_AZ : tab === "fw" && !query ? PAGE_FW : PAGE, shown = one ? list : list.slice(0, pages * size);
   const shownOpen = opened ?? new Set(list[0] && !query ? [list[0].id] : []);
   const isOpen = (t: Term) => !!one || shownOpen.has(t.id);
   const toggle = (t: Term) => { const n = new Set(shownOpen); if (n.has(t.id)) n.delete(t.id); else n.add(t.id); setOpened(n); };
   const fresh = () => { setOpened(null); setPages(1); };
   const heading = one ? one.term : query ? `Results for “${query}”${tab === "nu" ? " in New and updated" : ""}` : tab === "fw" ? FINLIT_WORDS : tab === "nu" ? `New and updated${nuLetter ? `: ${nuLetter}` : ""}` : letter;
-  const sub = query ? `${list.length} term${list.length === 1 ? "" : "s"} match` : countLine(list.length);
+  const sub = !whole ? "" : query ? `${list.length} term${list.length === 1 ? "" : "s"} match` : countLine(list.length);
 
   return (
     <div className="wrap gp sp">
@@ -99,7 +114,7 @@ export function GlossaryPage() {
       <header className="gp-head card" aria-labelledby="gp-title">
         <div className="gp-head-top">
           <div><p className="gp-eyebrow">{one ? "Learn · Glossary" : "Learn"}</p><h1 id="gp-title" className="ui-title ui-title--read">{one ? one.term : "Glossary"}</h1><p className="gp-desc">{DESC(C.terms)}</p></div>
-          <nav className="gp-links" aria-label="Related pages"><Link to="/blog">Insights &amp; blog →</Link><Link to="/faq">FAQs →</Link><Link to="/stocks/RELIANCE">Company report →</Link></nav>
+          <nav className="gp-links" aria-label="Related pages"><Link to="/blog">Insights &amp; blog →</Link><Link to="/faq">FAQs →</Link><Link to="/learn/paths">Learning paths →</Link><Link to="/stocks/RELIANCE">Company report →</Link></nav>
         </div>
         <label className="gp-search"><Icon name="search" /><input ref={box} type="search" value={q} onChange={(e) => { setQ(e.target.value); fresh(); if (one) nav("/glossary"); }} placeholder={SEARCH_HINT(C.terms)} aria-label="Search the glossary" /><kbd>Ctrl K</kbd></label>
         <div className="gp-tiles">{tiles(C).map((x) => <div key={x.k} className="gp-tile"><span>{x.k}</span><b>{fmtCount(x.v)}</b><small>{x.s}</small></div>)}</div>
@@ -114,17 +129,17 @@ export function GlossaryPage() {
         <aside className="gp-side" aria-label="Topics">
           <p className="gp-k">Topic</p>
           <label className="gp-topsel"><span className="sr-only">Topic</span><select value={topic} onChange={(e) => { setTopic(e.target.value); setTab("az"); fresh(); if (one) nav("/glossary"); }}>
-            <option value="">All topics ({fmtCount(C.terms)})</option>{TOPICS.map((tp) => <option key={tp} value={tp}>{tp} ({TERMS.filter((t) => t.topic === tp).length})</option>)}</select></label>
+            <option value="">All topics ({fmtCount(C.terms)})</option>{TOPICS.map(({ name: tp, count }) => <option key={tp} value={tp}>{tp} ({count})</option>)}</select></label>
           <ul>
             <li><button type="button" aria-pressed={!topic} onClick={() => { setTopic(""); setTab("az"); fresh(); if (one) nav("/glossary"); }}><span>All topics</span><b>{fmtCount(C.terms)}</b></button></li>
-            {TOPICS.map((tp) => <li key={tp}><button type="button" aria-pressed={topic === tp} onClick={() => { setTopic(tp); setTab("az"); fresh(); if (one) nav("/glossary"); }}><span>{tp}</span><b>{TERMS.filter((t) => t.topic === tp).length}</b></button></li>)}
+            {TOPICS.map(({ name: tp, count }) => <li key={tp}><button type="button" aria-pressed={topic === tp} onClick={() => { setTopic(tp); setTab("az"); fresh(); if (one) nav("/glossary"); }}><span>{tp}</span><b>{count}</b></button></li>)}
           </ul>
           {/* task #748: "Your bookmark" (task #315) moved here from the dashboard's old Learn section, which the 16 Dec pack removed; the Word of the Day link opens it */}
           <div id="your-bookmarks" className="gp-bms"><YourBookmarks terms={TERMS} /></div>
         </aside>
 
         <section className="gp-main" aria-labelledby="gp-h">
-          {one ? <p className="gp-back"><Link to="/glossary">All {fmtCount(C.terms)} glossary terms</Link></p> : tab === "az" && !query && (<>
+          {one ? <p className="gp-back"><Link to="/glossary">All {fmtCount(C.terms)} glossary terms</Link>{inPath && <span className="lpath-in"> · Learning path: <Link to={`/learn/paths/${inPath.path.slug}`}>{inPath.path.title}</Link>, step {inPath.step} of {inPath.of}</span>}</p> : tab === "az" && !query && (<>
             <div className="gp-letters" role="group" aria-label="Letters">{LETTERS.map((l) => <button key={l} type="button" aria-pressed={letter === l} disabled={!counted[l]} onClick={() => { pickLetter(l); fresh(); }}>{l}</button>)}</div>
             <div className="gp-chips" role="group" aria-label="Show">
               <button type="button" className="gp-chip" aria-pressed={!changed} onClick={() => { setChanged(false); fresh(); }}>All terms</button>
@@ -137,6 +152,7 @@ export function GlossaryPage() {
             </div>)}
           <div className="gp-lh"><h2 id="gp-h">{one ? ONE_HEAD : heading}</h2>{!one && <span>{sub}</span>}</div>
           {list.length ? <ul className="gp-list">{shown.map((t) => <Row key={t.id} t={t} open={isOpen(t)} onToggle={() => toggle(t)} solo={!!one} />)}</ul>
+            : !whole ? <Waiting className="gp-empty" role="status">Loading the terms…</Waiting>
             : <p className="gp-empty">No matching terms. Try a different word, or choose All topics.</p>}
           {shown.length < list.length && (
             <p className="gp-more"><span>Showing {fmtCount(shown.length)} of {fmtCount(list.length)}</span>
@@ -148,6 +164,7 @@ export function GlossaryPage() {
         </section>
       </div>
 
+      {!one && <PathsStrip />}{/* task #786: the five learning paths, linked from /glossary */}
       <PageFaqs inline />
       <p className="gp-foot">{FOOT}</p>
     </div>

@@ -258,29 +258,29 @@
  },
  "aggregate": {
   "listed_twice": [],
-  "companies": 14,
-  "companies_100cr_plus": 9,
-  "total_value_cr": 16235,
-  "total_value_text": "16,235",
-  "top5_share_pct": 93.5,
-  "top10_share_pct": 99.3,
-  "median_pe": 16.6,
-  "median_pb": 2.2,
+  "companies": 13,
+  "companies_100cr_plus": 8,
+  "total_value_cr": 15834,
+  "total_value_text": "15,834",
+  "top5_share_pct": 95.4,
+  "top10_share_pct": 99.7,
+  "median_pe": 24.8,
+  "median_pb": 2.3,
   "median_roe": 10.8,
-  "median_roce": 13.7,
-  "median_operating_margin": 8.1,
-  "median_sales_cagr": 11.6,
-  "median_profit_cagr": 5.4,
+  "median_roce": 13.0,
+  "median_operating_margin": 7.4,
+  "median_sales_cagr": 12.6,
+  "median_profit_cagr": 5.8,
   "median_return_1y": -25.5,
   "median_dividend_yield": 0.0,
-  "median_debt_to_equity": 0.2,
-  "median_pe_ttm": 35.7,
-  "with_pe_ttm": 4,
+  "median_debt_to_equity": 0.3,
+  "median_pe_ttm": 55.1,
+  "with_pe_ttm": 3,
   "rose_1y": 2,
   "fell_1y": 4,
   "with_return_1y": 6,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
-  "with_pe": 7,
+  "with_pe": 6,
   "pe_stored_differs": [],
   "quarter_sums": {
    "quarters": [
@@ -333,7 +333,16 @@
   },
   "quarter_profit_grew": 3,
   "quarter_profit_fell": 4,
-  "quarter_in_loss": 4
+  "quarter_in_loss": 4,
+  "no_longer_listed": [
+   {
+    "symbol": "WIMPLAST",
+    "into": "",
+    "why": "Wim Plast has not traded since 8 Jun 2026, its last close (₹334.15) in FinLit's prices; FinLit's stored history ends that day and its stored results stop at Oct-Dec 2025. The cause is not known here (the exchange archive refuses automated reads), so no merger or delisting is named; the provider's list still carries it, so FinLit's not-trading rule (#789) does not yet catch it.",
+    "source": "FinLit's own price store: /api/stocks/WIMPLAST (last close 2026-06-08, quote asOf empty) and /api/stocks/WIMPLAST/price-1Y (read 21 Dec 2026): https://finlitventures.com/api/stocks/WIMPLAST; found by A3-odd-2"
+   }
+  ],
+  "no_longer_listed_rule": "These symbols are still on FinLit's list but no longer trade (merged and delisted): left out of every count, median and sum; the method names them with the source."
  },
  "companies": [
   {
@@ -372,7 +381,7 @@
    "pe_ttm": 55.07,
    "pe_stored_vs_ttm_pct": -0.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 52.6
+   "share_of_value_pct": 53.9
   },
   {
    "symbol": "VIPIND",
@@ -410,7 +419,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 19.7
+   "share_of_value_pct": 20.2
   },
   {
    "symbol": "NILKAMAL",
@@ -448,7 +457,7 @@
    "pe_ttm": 16.39,
    "pe_stored_vs_ttm_pct": 1.0,
    "pe_stored_differs": false,
-   "share_of_value_pct": 16.0
+   "share_of_value_pct": 16.4
   },
   {
    "symbol": "544670",
@@ -481,45 +490,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.6
-  },
-  {
-   "symbol": "WIMPLAST",
-   "isin": null,
-   "name": "Wim Plast Ltd",
-   "market_cap": 401.09,
-   "pe": 6.69,
-   "pb": 0.73,
-   "roe": 10.84,
-   "roce": 14.11,
-   "dividend_yield": 2.99,
-   "debt_to_equity": 0.0,
-   "sales_cagr": 2.7,
-   "profit_cagr": 4.92,
-   "operating_margin": 20.29,
-   "return_1y": null,
-   "ret_3m": null,
-   "ret_6m": null,
-   "pct_from_high": 13.27,
-   "sector": "Consumer Durables",
-   "market_cap_text": "401",
-   "cls_macro": "Consumer Discretionary",
-   "cls_sector": "Consumer Durables",
-   "nse_sector": "Consumer Discretionary",
-   "cls_industry": "Consumer Durables",
-   "nse_industry": "Consumer Durables",
-   "basic_industry": "Plastic Products - Consumer",
-   "ttm_net_profit": 59.95,
-   "ttm_quarters": [
-    "Mar 2025",
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025"
-   ],
-   "pe_ttm": 6.69,
-   "pe_stored_vs_ttm_pct": 0.0,
-   "pe_stored_differs": false,
-   "share_of_value_pct": 2.5
+   "share_of_value_pct": 2.7
   },
   {
    "symbol": "ESFL",
@@ -557,7 +528,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 2.0
+   "share_of_value_pct": 2.1
   },
   {
    "symbol": "544812",
@@ -590,7 +561,7 @@
    "pe_ttm": null,
    "pe_stored_vs_ttm_pct": null,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.3
+   "share_of_value_pct": 1.4
   },
   {
    "symbol": "PILITA",
@@ -628,7 +599,7 @@
    "pe_ttm": 72.76,
    "pe_stored_vs_ttm_pct": -1.5,
    "pe_stored_differs": false,
-   "share_of_value_pct": 1.0
+   "share_of_value_pct": 1.1
   },
   {
    "symbol": "530589",
@@ -1256,132 +1227,6 @@
    ],
    "ttm_net_profit": null,
    "pe_ttm": null
-  },
-  {
-   "symbol": "WIMPLAST",
-   "name": "Wim Plast Ltd",
-   "unit": "₹ Cr",
-   "lender": false,
-   "quarters": [
-    "Dec 2024",
-    "Mar 2025",
-    "Jun 2025",
-    "Sep 2025",
-    "Dec 2025"
-   ],
-   "revenue": [
-    93.1,
-    105.8,
-    89.9,
-    84.3,
-    83.2
-   ],
-   "operating_profit": [
-    15.6,
-    19.7,
-    14.0,
-    13.6,
-    12.8
-   ],
-   "net_profit": [
-    13.5,
-    17.7,
-    16.9,
-    12.6,
-    12.8
-   ],
-   "other_income": [
-    5.5,
-    7.1,
-    10.7,
-    5.6,
-    7.5
-   ],
-   "total_income": [
-    98.5,
-    112.9,
-    100.6,
-    89.9,
-    90.8
-   ],
-   "latest_quarter": "Dec 2025",
-   "revenue_yoy_pct": -10.6,
-   "revenue_qoq_pct": -1.3,
-   "net_profit_yoy_pct": -5.5,
-   "op_margin_pct": [
-    16.8,
-    18.6,
-    15.6,
-    16.2,
-    15.3
-   ],
-   "revenue_text": [
-    "93",
-    "106",
-    "90",
-    "84",
-    "83"
-   ],
-   "net_profit_text": [
-    "14",
-    "18",
-    "17",
-    "13",
-    "13"
-   ],
-   "other_income_text": [
-    "5",
-    "7",
-    "11",
-    "6",
-    "8"
-   ],
-   "total_income_text": [
-    "99",
-    "113",
-    "101",
-    "90",
-    "91"
-   ],
-   "total_income_yoy_pct": -7.9,
-   "years": [
-    "FY21",
-    "FY22",
-    "FY23",
-    "FY24",
-    "FY25"
-   ],
-   "revenue_yearly": [
-    268,
-    319,
-    331,
-    343,
-    367
-   ],
-   "net_profit_yearly": [
-    32,
-    35,
-    42,
-    56,
-    57
-   ],
-   "operating_profit_yearly": [
-    53,
-    52,
-    59,
-    61,
-    64
-   ],
-   "op_margin_yearly_pct": [
-    19.9,
-    16.4,
-    17.8,
-    17.8,
-    17.4
-   ],
-   "revenue_cagr_4y_pct": 8.2,
-   "ttm_net_profit": 59.95,
-   "pe_ttm": 6.69
   },
   {
    "symbol": "ESFL",

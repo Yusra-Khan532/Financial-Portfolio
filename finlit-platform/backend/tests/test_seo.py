@@ -35,7 +35,7 @@ def test_every_route_in_the_app_is_classified_so_none_is_a_soft_404_by_accident(
     # task #662 (search S2): a value must look like one, so these routes are tried with a value of the right shape (a fund and an IPO are numbers;
     # a lesson and a legal document are fixed lists)
     sample = {"funds/:id": "funds/119551", "funds/:id/similar": "funds/119551/similar", "ipo/:id": "ipo/1913", "learn/fno-academy/:slug": "learn/fno-academy/delta",
-              "legal/:doc": "legal/terms", "research/data/:slug": "research/data/debt-free-listed-companies-india-december-2026"}   # task #787: a real story
+              "legal/:doc": "legal/terms", "research/data/:slug": "research/data/debt-free-listed-companies-india-december-2026", "learn/paths/:slug": "learn/paths/financial-ratios"}   # task #787: a real story; #786: the learning paths are a fixed list
     for raw in paths:
         if raw == "*":
             continue
@@ -94,12 +94,13 @@ def test_private_pages_are_noindex_and_have_no_canonical_or_social_tags():
     assert not seo.is_private("screener") and not seo.is_private("stocks/TCS")
 
 
-def test_the_sitemap_lists_each_canonical_page_once_with_a_date():
+def test_the_sitemap_lists_each_canonical_page_once_and_dates_it_by_its_own_change():
     from datetime import date
     xml = seo.sitemap_xml(BASE, [("TCS", date(2026, 11, 9)), ("BAD SYMBOL!", None), ("TCS", None)], date(2026, 11, 10))
     locs = re.findall(r"<loc>(.*?)</loc>", xml)
     assert len(locs) == len(set(locs)) and f"{BASE}/stocks/TCS" in locs and f"{BASE}/pricing" not in locs and f"{BASE}/plans" in locs
-    assert all("BAD" not in x for x in locs) and any("/glossary/" in x for x in locs) and xml.count("<lastmod>") == len(locs)
+    assert all("BAD" not in x for x in locs) and any("/glossary/" in x for x in locs)
+    assert f"<loc>{BASE}/stocks/TCS</loc><lastmod>2026-11-09</lastmod>" in xml and "2026-11-10" not in re.findall(r"<lastmod>(.*?)</lastmod>", xml)   # task #664: no page is dated today for want of a day
     assert f"{BASE}/account" not in locs and f"{BASE}/dashboard" not in locs
 
 
@@ -119,8 +120,9 @@ def site(tmp_path):
 
         async def fetch(self, q, *a):
             if "mf_schemes" in q:
-                return [{"code": 119551}] + ([{"code": 140084}] if "etf_funds" not in q else [])   # task #542: an ETF's scheme code is left out of the sitemap
-            return [{"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "sector": "Information Technology", "updated_at": None}, {"symbol": "3MINDIA", "name": "3M India Ltd", "sector": None, "updated_at": None}]
+                return [{"code": 119551, "day": None}] + ([{"code": 140084, "day": None}] if "etf_funds" not in q else [])   # task #542: an ETF's scheme code is left out of the sitemap
+            return [{"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "sector": "Information Technology", "changed": None, "results": None},
+                    {"symbol": "3MINDIA", "name": "3M India Ltd", "sector": None, "changed": None, "results": None}]
 
     class Acq:
         async def __aenter__(self):
@@ -160,7 +162,7 @@ async def test_the_server_answers_each_kind_of_address_correctly(site):
     assert (await site.get("/glossary/52-week-high-and-low")).status_code == 200 and (await site.get("/glossary/not-a-term")).status_code == 404
     acct = await site.get("/account/profile")
     assert acct.status_code == 200 and acct.headers["x-robots-tag"].startswith("noindex") and 'content="noindex, nofollow"' in acct.text
-    assert "default-src 'self'" in tcs.headers["content-security-policy"] and tcs.headers["cache-control"] == "no-cache"
+    assert "default-src 'self'" in tcs.headers["content-security-policy"] and tcs.headers["cache-control"] == "public, max-age=0, s-maxage=300, must-revalidate"   # task #673
 
 
 async def test_the_sitemap_and_api_404(site):

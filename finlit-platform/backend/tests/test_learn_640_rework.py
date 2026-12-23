@@ -26,7 +26,7 @@ from test_auth import new_client, signed_in  # noqa: F401
 from test_auth import app  # noqa: F401  (fixture)
 from test_earnings_api import admin_client
 from test_integration import ingested, store  # noqa: F401
-from test_learn_640 import _seed
+from test_learn_640 import _seed, team_written_doc
 
 PSB, AD = content.PSB, content.AD
 PSB_PATH = "/learn/sectors/financial-services/banks/private-sector-bank"
@@ -43,9 +43,23 @@ def checked(doc_id, view="quick"):
 
 HELD_KEYS = ("money", "ind", "read", "buy")
 # the doc whose team-written Quick view is given held sections: one that is not a deep report, since a deep report's Quick view is composed
-# from its Full report (#1923) and the team's text, held or not, no longer stands in (Private Sector Bank became a deep report in A3 batch 2,
-# Metals & Mining in A3 even batch 4, task #857; Forest Materials, rank 204, has no deep report in any open batch)
-HELD, HELD_PATH = "A-S-forest-materials", "/learn/sectors/forest-materials"
+# from its Full report (#1923) and the team's text, held or not, no longer stands in. A named doc kept becoming one (Private Sector Bank in A3
+# batch 2, Metals & Mining in A3 even batch 4, Forest Materials in A3 even batch 9, #2049), so it is chosen by a rule: the first doc with a
+# team-written Quick view holding all four HELD_KEYS and the results section the chips test points at (test_learn_640.team_written_doc)
+HELD, HELD_PATH = team_written_doc(HELD_KEYS + ("res",), allow_deep=True)
+# A3 batch 10 (22 Dec 2026) made the last such doc a deep report; then HELD is a deep report whose team-written Quick view the pack still
+# holds, and every test here serves that text by leaving HELD out of deep_ids() (the held-section checks themselves are unchanged)
+HELD_WAS_DEEP = HELD in pack.deep_ids()
+_DEEP_IDS = pack.deep_ids
+
+
+@pytest.fixture(autouse=True)
+def _held_is_team_written(monkeypatch):
+    if HELD_WAS_DEEP:
+        monkeypatch.setattr(pack, "deep_ids", lambda: tuple(x for x in _DEEP_IDS() if x != HELD))
+    yield
+
+
 _STORED = content.stored
 
 
@@ -213,7 +227,7 @@ async def test_3_the_hub_links_every_page(app):  # noqa: F811
                 nodes.append(i)
                 nodes += i["subs"]
     assert len(nodes) == 290 and all(n["to"] and not n["coming"] for n in nodes)
-    assert h["published"] == {"industries": 290, "economy": 41, "indices": 7, "tools": 44, "coming": 0}   # 21 Dec 2026: D45 unpublished (tree.UNPUBLISHED)
+    assert h["published"] == {"industries": 290, "economy": 43, "indices": 7, "tools": 44, "coming": 0}   # 21 Dec 2026: D45 unpublished (tree.UNPUBLISHED)
 
 
 # ------------------------------------------------------------------------------------------------ 4. a sector doc reads its own group
@@ -383,6 +397,6 @@ async def test_6_the_hub_reads_the_economic_calendar(app):  # noqa: F811
 
 def test_2_finlit_ai_citation_chips_never_point_at_a_held_section(held_psb):
     chips = learn_api.chips({"id": HELD_PATH, "query": "Explain 'How it makes money' in plain words"})
-    assert chips == [{"to": HELD_PATH, "label": "From Forest Materials"}]
+    assert chips == [{"to": HELD_PATH, "label": f"From {tree.by_id()[HELD]['name']}"}]
     shown = learn_api.chips({"id": HELD_PATH, "query": "Explain 'Latest results season' in plain words"})
     assert shown[0]["to"] == HELD_PATH + "#res"
