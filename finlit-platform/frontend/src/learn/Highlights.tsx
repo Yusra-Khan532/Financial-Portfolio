@@ -1,5 +1,5 @@
 // Task #890 (FinLit AI A14, UPGRADE-PLAN.md L4, step b): the Key highlights box at the top of a deep report. The server builds it by code from the
-// night's figures and facts (backend finlit/learn/highlights.py): five to seven figures (eight for banks, with their NII), each with its period and source; nothing here computes a
+// night's figures and facts (backend finlit/learn/highlights.py): five to seven figures (eight in a bank box, with its net interest income), each with its period and source; nothing here computes a
 // figure. A list of terms and values, so a screen reader reads each figure with its label and period. Styles: styles/learn890b.css (lkh-).
 import { day } from "./learnApi";
 import "../styles/learn890b.css";

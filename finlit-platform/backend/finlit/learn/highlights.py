@@ -1,7 +1,7 @@
 """Task #890 (FinLit AI A14, UPGRADE-PLAN.md layer L4, step b): the Key highlights box at the top of a deep report, built by code from the figures
 FinLit keeps for the report. No model writes it and nothing is estimated.
 
-Five to seven figures, each with its period and source, from two stores the nightly learn-docs run already fills:
+Five to seven figures (eight in a bank box, with its net interest income), each with its period and source, from two stores the nightly learn-docs run already fills:
   - `doc_figures` (learn/figures.py): how many listed companies, their market value together, the five largest's share, the median P/E on the
     report's own basis (last four quarters' profit attributable to shareholders), how many rose over a year, and, for lenders, how many trade
     below book value. Prices of the figures' date.

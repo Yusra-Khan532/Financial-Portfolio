@@ -1,5 +1,5 @@
 """Task #890 (FinLit AI A14, step b): the Key highlights box, built by code from the night's figures and facts (finlit/learn/highlights.py).
-Five to seven figures, each with its period and source; a figure the stores do not hold is left out; fewer than five, no box."""
+Five to seven figures (eight in a bank box, with its net interest income), each with its period and source; a figure the stores do not hold is left out; fewer than five, no box."""
 import asyncio
 import json
 from pathlib import Path
@@ -28,11 +28,15 @@ def test_quarter_and_day_words():
     assert highlights.day_words("2026-12-17") == "17 Dec 2026"
 
 
-def test_banks_box_has_seven_figures_each_with_period_and_source():
+def test_banks_box_has_eight_figures_each_with_period_and_source():
     figs, facts = stores("A-I-financial-services--banks")
+    # the report's fact file holds no interest expended, so its NII is worked out here from the five banks' own results below (M6-07);
+    # interest earned and net profit stay the report's written figures, and the NII is the sum of the banks that filed interest expended
+    facts = {**facts, "quarter_sums": {**facts["quarter_sums"], **{k: v for k, v in nightfacts.quarter_sums(bank_results(), []).items()
+                                                               if k in ("net_interest_income", "nii_companies", "nii_left_out")}}}
     items = highlights.build(figs, facts, "all")
-    assert 5 <= len(items) <= 7
-    assert [i["key"] for i in items] == ["size", "top5", "revenue", "profit", "pe", "rose", "book"]
+    assert len(items) == 8 == highlights.MAX_ITEMS + 1
+    assert [i["key"] for i in items] == ["size", "top5", "revenue", "nii", "profit", "pe", "rose", "book"]
     for i in items:
         assert i["label"] and i["value"] and i["period"] and i["source"]
     by = {i["key"]: i for i in items}
@@ -49,7 +53,7 @@ def test_a_non_lender_gets_revenue_and_no_below_book_line():
     figs, facts = stores("A-I-construction-materials--cement-cement-products")
     items = highlights.build(figs, facts, "")
     keys = [i["key"] for i in items]
-    assert "book" not in keys and keys[2] == "revenue"
+    assert "book" not in keys and "nii" not in keys and keys[2] == "revenue" and len(items) <= highlights.MAX_ITEMS == 7
     assert items[2]["label"] == "Revenue in the latest quarter"
 
 
