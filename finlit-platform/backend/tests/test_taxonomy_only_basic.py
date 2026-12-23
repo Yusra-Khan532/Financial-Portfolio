@@ -27,7 +27,7 @@ def test_seventeen_industries_have_one_basic_industry_and_a_full_placement_is_un
     assert sum(1 for v in kids.values() if len(v) == 1) == 17 and len(kids) == 59
     assert all(t.only_basic(i) == next(iter(v)) for i, v in kids.items() if len(v) == 1)
     assert t.classify("RELIANCE", "Refineries & Marketing", None, None, None)["source"] == "basic_industry"
-    assert t.VERSION == 2                                                 # every company is placed again at the next start
+    assert t.VERSION == 3                                                 # every company is placed again at the next start (3 since 23 Dec 2026)
 
 
 def test_no_industry_means_nothing_is_filled():

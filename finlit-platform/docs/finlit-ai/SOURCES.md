@@ -53,6 +53,15 @@ Every figure the fact builder emits can carry a `src`:
   the 210 reports: 835 of 2,706 sections with a mark (579 from sentences alone), about 4,000 marks.
   A3-auto's new reports are served through the same path and get the same marks; a writer's own `sources.mark` comes first (a marked figure is
   never marked again).
+  Brands (23 Dec 2026, `sourcemarks.ALIASES`): a company the reports name by its brand (IndiGo, L&T, SBI, DMart, Sun Pharma, Nykaa, Paytm,
+  MedPlus, HCLTech, Royal Enfield, Naukri, KFintech) is named by it, matched as a whole word in its own case. Each brand is in the table with
+  the company's own words that use it, from a filing FinLit stores or the company's website, with the link and the date. A brand names its one
+  company only: never another company's first word or first two words (SBI is State Bank, not SBI Life; Sun Pharma is not Sun Pharma Advanced
+  Research), and a capitalised word after it that is not the company's own still names the other company (SBI Life, L&T Finance). Left out: a
+  brand two listed companies use (Airtel), one that is another listed company's first word (Zee), and one with no such source found yet.
+  `tests/test_learn_890_brand_aliases.py` checks the sources and that no brand is another company's symbol or name or a word the reports write
+  in lower case. Measured on the 255 reports: 16,340 to 16,349 figures that can take a mark, 1,309 to 1,318 sections; the airline report goes
+  from none to 6; 4 Sun Pharma figures that named Sun Pharma Advanced Research now name Sun Pharma.
 
 ## The label
 `sources.label(src)`: "HDFC Bank, results for Jul–Sep 2026, 18 Oct 2026, page 5". It names the document and never says what to do.
