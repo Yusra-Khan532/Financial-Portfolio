@@ -127,7 +127,9 @@ POINTS = re.compile(r"\b(?:this|the) (?:stock|share|company|business)\b|\bits\b|
 
 # A name FinLit's index does not resolve on its own ("Adani's", "Tata's", "HDFC's"): a capitalised possessive other than the page's own words
 # ("the company's", "the bank's", "its") names another subject, so the page's company never answers it (B3's check layer, 22 Dec 2026).
-OTHER_NAME = re.compile(r"\b(?!(?:It|Its|The|This|That|Company|Bank|Lender|Business|Stock|Management|Board|Group)(?:'|’))[A-Z][A-Za-z&.\-]+(?:'s|’s)(?=\s|$|[?,.!])")
+# "What's", "Who's", "Here's" are not a company's name (B3's launch pass, 23 Dec 2026: "What's its 52-week range?" on a page got no card).
+OTHER_NAME = re.compile(r"\b(?!(?:It|Its|The|This|That|Company|Bank|Lender|Business|Stock|Management|Board|Group|What|Who|Where|When|How|Why|"
+                        r"Which|There|Here|Let)(?:'|’))[A-Z][A-Za-z&.\-]+(?:'s|’s)(?=\s|$|[?,.!])")
 
 
 def norm(question: str) -> str:
@@ -193,6 +195,13 @@ def doc_ask(question: str) -> Optional[Tuple[str, Tuple[str, ...], str]]:
         if rx.search(q):
             return sec, kinds, words
     return None
+
+
+def doc_first(question: str) -> bool:
+    """On a company page, the company's own documents before the Glossary: a document question pointing at the company ("What are the
+    contingent liabilities?", "its", "their"); a definition ("What are contingent liabilities?") stays the Glossary card (B3's launch pass,
+    23 Dec 2026). Pure: tested."""
+    return asks_page(question) == "doc" and bool(re.search(r"\b(?:its|their|the|this)\b", norm(question)))
 
 
 def asks_page(question: str) -> Optional[str]:

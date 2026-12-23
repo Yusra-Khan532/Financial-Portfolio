@@ -74,6 +74,16 @@ def _mf_clock(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _capture_not_over(monkeypatch):
+    """The FinEdge capture sends nothing from finedge_end.CAPTURE_STOPS_AT on (#899). Its tests use the real clock, so they see an end far ahead and
+    still pass after that day; the stop itself is tested with an explicit instant (tests/test_finedge_plan_files_899.py)."""
+    from datetime import datetime, timezone
+    from finlit import finedge_capture
+    monkeypatch.setattr(finedge_capture, "CAPTURE_STOPS_AT", datetime(2099, 1, 1, tzinfo=timezone.utc))
+    monkeypatch.setattr(finedge_capture, "FINAL_EARLIEST", datetime(2098, 1, 1, tzinfo=timezone.utc))
+
+
+@pytest.fixture(autouse=True)
 def _no_instant_fill(monkeypatch):
     """Adding a fund starts a background fill of its returns from the public mirror; no test may reach the network."""
     try:
