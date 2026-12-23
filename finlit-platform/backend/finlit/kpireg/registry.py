@@ -35,6 +35,8 @@ class Kpi:
     applies: Tuple[str, ...] = ()  # the NSE basic industries it applies to (empty: every company of the industry); others show "not applicable"
     comparable: bool = True        # False: each company prints it on its own base (NIM, PCR, credit cost), so it is read against the company's own
                                    # past and never ranked or compared across companies (the coordinator, 21 Dec; with data-even's #1954 bases)
+    segment: Tuple[str, str] = ()  # (segment kind, pattern): also kept from the Reg 33 segment table the company-mix job reads (#889,
+                                   # company_segment_values), as that segment's share; the pattern must match the whole printed segment name
 
 
 @dataclass(frozen=True)
@@ -143,6 +145,17 @@ IT = Industry(
             "Where the revenue comes from.", _OWN, sources=("geo_europe",), comparable=False),
         Kpi("geo_india", "Revenue share: India", "Share of revenue from India.", "%", (DECK,), "Where the revenue comes from.", _OWN,
             sources=("geo_india",)),
+        # the coordinator, 23 Dec 2026 (M6-11): TCS and Infosys report their Reg 33 segments by industry vertical, so the BFSI share is the
+        # segment's share in the results filing's segment table (company-mix, #889); each company names and bounds its vertical itself
+        Kpi("vertical_bfsi", "Revenue share: BFSI", "Share of revenue from banking, financial services and insurance clients, as the segment the "
+            "company reports them in (its share of the segments' total).", "%", (RESULTS,),
+            "How much of the revenue comes from banks, insurers and other financial firms; each company draws the vertical its own way.",
+            "Read from the results filing's segment table only when the company's reportable segments are its industry verticals (as TCS and "
+            "Infosys report them); companies whose segments are places or service lines print the share, if at all, in the investor "
+            "presentation, which FinLit does not read for it yet.",
+            sources=("vertical_bfsi",), comparable=False,
+            segment=("business", r"(?:banking,? financial services,? (?:and|&) insurance|bfsi|financial services(?: (?:and|&) insurance)?)"
+                                 r"(?: \(bfsi\))?")),
     ),
 )
 
@@ -181,6 +194,14 @@ CEMENT = Industry(
             "Profit on each tonne; companies differ on whether other operating income is in.", _OWN, sources=("ebitda_per_tonne",), comparable=False),
         Kpi("realisation", "Realisation per tonne", "Net sales revenue per tonne sold.", "rs_t", (DECK, CALL),
             "The price received for each tonne, after discounts.", _OWN, sources=("realisation",), comparable=False),
+        # the coordinator, 23 Dec 2026 (M6-04): as the company prints it, or its realisation less its EBITDA per tonne when both are printed in
+        # one document for one quarter on one basis (service.derive_cost), said so; never compared across companies (tonnes with or without
+        # clinker, freight in or out, grey cement or the whole group)
+        Kpi("cost_per_tonne", "Cost per tonne", "Total operating cost per tonne sold, as the company prints it; otherwise its realisation per "
+            "tonne less its EBITDA per tonne, both printed in the same document for the same quarter.", "rs_t", (DECK, CALL),
+            "What making and selling each tonne cost; companies differ on what is in it (freight, other operating income).",
+            _OWN + " When the company prints neither its cost per tonne nor both its realisation and EBITDA per tonne, there is no figure.",
+            sources=("cost_per_tonne",), comparable=False),
     ),
 )
 
@@ -215,6 +236,8 @@ AUTOS = Industry(
 # ---------------------------------------------------------------------------------------------------- Insurance (task #887, group 3)
 IRDAI_FORMAT = "IRDAI's format for a listed insurer's quarterly results (its analytical ratios)"
 LIFE, GENERAL = ("Life Insurance",), ("General Insurance",)
+_LIFE_NB = ("Not in IRDAI's results format: a life insurer prints its new business (APE, VNB and the VNB margin), if at all, in its investor "
+            "presentation or call; general insurers have no such figures.")
 _IRDAI = "Every listed insurer must print it in its results filing (" + IRDAI_FORMAT + "); a blank here is FinLit's, never the insurer's."
 
 INSURANCE = Industry(
@@ -248,6 +271,16 @@ INSURANCE = Industry(
         Kpi("net_commission", "Net commission ratio", "Commission paid, net of commission received from reinsurers, as a % of net written "
             "premium.", "%", (RESULTS,), "What the insurer pays its distributors, against the premium it keeps.", _IRDAI,
             sources=("net_commission",), required=True, applies=GENERAL),
+        # the run 6 gap S3 (the coordinator, 23 Dec 2026): a life insurer's new business, printed in its presentation (kpireg/life_deck.py)
+        Kpi("ape", "Annualised premium equivalent (APE)", "New business premium in the quarter: regular premium plus a tenth of single premium.",
+            "cr", (DECK, CALL), "How much new business the life insurer wrote, single and regular premium put on one footing.", _LIFE_NB,
+            sources=("ape",), applies=LIFE),
+        Kpi("vnb", "Value of new business (VNB)", "The present value of the profit the insurer expects from the quarter's new policies, on its "
+            "own embedded-value assumptions.", "cr", (DECK, CALL), "What the quarter's new business is worth to the shareholders.", _LIFE_NB,
+            sources=("vnb",), applies=LIFE, comparable=False),
+        Kpi("vnb_margin", "VNB margin", "Value of new business as a % of APE, on the insurer's own embedded-value assumptions.", "%", (DECK, CALL),
+            "How profitable each rupee of new business is; it depends on the product mix and on each insurer's assumptions.", _LIFE_NB,
+            sources=("vnb_margin",), applies=LIFE, comparable=False),
         Kpi("ronw", "Return on net worth", "Profit as a % of average net worth; the filing says whether the quarter's figure is annualised.",
             "%", (RESULTS, DECK), "Profit earned on the shareholders' money in the insurer.", _IRDAI, sources=("ronw",), required=True,
             applies=GENERAL),
@@ -259,6 +292,9 @@ REG52 = "the ratios SEBI's listing rules (Regulation 52(4)) make a company with 
 LENDERS = ("Non Banking Financial Company (NBFC)", "Housing Finance Company", "Microfinance Institutions", "Financial Institution")
 _R52 = ("Printed with the results by every lender with listed debt (" + REG52 + "); a lender with no listed debt may print it only in its "
         "presentation, and a blank says which.")
+
+_STAGES = ("Not in the results format: a lender under Ind AS prints its loans by stage and its expected credit loss, if at all, in its "
+           "investor presentation; lenders that do not report under Ind AS have no stages.")
 
 FINANCE = Industry(
     key="nbfc", name="Finance (NBFC and housing finance)",
@@ -281,6 +317,17 @@ FINANCE = Industry(
         Kpi("lcr", "Liquidity coverage ratio", "High-quality liquid assets as a % of the net cash outflow of the next 30 days of stress.", "%",
             (RESULTS, DECK), "Whether the lender holds enough cash and liquid securities for a month of stress; RBI sets the minimum.", _R52,
             sources=("lcr",), applies=LENDERS),
+        # the run 6 gap S10 (the coordinator, 23 Dec 2026): the Ind AS staging a lender prints in its presentation (kpireg/nbfc_deck.py)
+        Kpi("stage1_pct", "Stage 1 loans", "Stage 1 (performing) loans as a % of gross loans (or of AUM, as the lender prints it), at the end "
+            "of the quarter.", "%", (DECK, CALL), "The share of the loan book with no significant rise in credit risk.", _STAGES,
+            sources=("stage1_pct",), applies=LENDERS),
+        Kpi("stage2_pct", "Stage 2 loans", "Stage 2 loans (a significant rise in credit risk, not yet impaired) as a % of gross loans (or of "
+            "AUM, as the lender prints it), at the end of the quarter.", "%", (DECK, CALL),
+            "The loans the lender watches most closely: they may slip into Stage 3.", _STAGES, sources=("stage2_pct",), applies=LENDERS),
+        Kpi("ecl_pct", "Expected credit loss", "The total expected credit loss (ECL) provision held against all stages, as a % of gross loans "
+            "or AUM, as the lender prints it, at the end of the quarter.", "%", (DECK, CALL),
+            "How much of the book the lender has set aside for losses it expects; each lender states its own base.", _STAGES,
+            sources=("ecl_pct",), applies=LENDERS, comparable=False),
         Kpi("debt_equity", "Debt to equity", "Borrowings as a multiple of net worth, at the end of the quarter.", "x", (RESULTS,),
             "How much of the lending is funded by borrowing rather than the shareholders' money.", _R52, sources=("debt_equity",),
             applies=LENDERS),

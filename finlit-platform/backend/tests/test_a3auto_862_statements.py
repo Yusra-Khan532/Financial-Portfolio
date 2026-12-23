@@ -111,6 +111,8 @@ def test_a_bank_report_shows_cash_flow_but_no_cash_conversion_or_working_capital
     f, doc, bs = _report(BANKS, lender_syms=("HDFCBANK",))
     assert "Cash flow and capital spending" in bs and "Cash conversion" not in bs and "Working capital and debt" not in bs
     f2 = json.loads((ROOT / "docs" / "learn-deep" / "facts" / f"{BANKS}.json").read_text(encoding="utf-8"))
+    # a fact file with no statements (the Banks file carries them since its statements refresh, #2297, 22 Dec 2026): the same file without them
+    f2 = dict(f2, results_top=[{k: v for k, v in r.items() if k != "statements"} for r in f2.get("results_top") or []])
     from finlit.learn.autowrite import handles, sections
     blocks, ev = sections._statement_blocks(f2, lender=True)
     assert blocks == [] and ev == {}                                                               # no statements in the file: no table

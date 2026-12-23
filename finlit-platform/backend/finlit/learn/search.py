@@ -209,6 +209,52 @@ def cite_of(title: str, section: str, heading: str, as_of: Any) -> str:
     return f"FinLit Learn: {where}" + (f" · {day}" if day else "")
 
 
+VISITOR_LEAD = 2  # a full-access read keeps a visitor's best this many pieces first
+GENUINE_PAID = 0.75  # a Full report piece whose doc, section and heading hold this share of the question's words still leads a full-access read
+FAQ_LEAD = 0.6     # a documented question this alike to the one asked (shared words over all words of both) leads the answer
+
+
+def _stem(w: str) -> str:
+    return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
+
+
+def asked_alike(question: str, heading: str) -> float:
+    """How alike a documented question is to the one asked: the words both hold over the words either holds (plural or not); 1.0 when it is
+    the question asked. Pure: tested."""
+    q = {_stem(w) for w in words_of(question)}
+    h = {_stem(w) for w in words_of(heading)}
+    return len(q & h) / len(q | h) if q and h else 0.0
+
+
+def asked_cover(question: str, title: str) -> float:
+    """The share of the question's search words a title holds (plural or not). Pure: tested."""
+    q = {_stem(w) for w in words_of(question)}
+    t = {_stem(w) for w in words_of(title)}
+    return len(q & t) / len(q) if q else 0.0
+
+
+async def _asked_faq_first(conn: Any, question: str, fused: List[str]) -> List[str]:
+    """The documented questions ("Questions people ask") among the candidates that are the question asked, or nearly (FAQ_LEAD), lead in that
+    order, the first one's doc's next best piece after them; the rest keep their places. Whatever the plan opens, so a full-access read never buries the piece written for exactly this question
+    (#873, 23 Dec 2026)."""
+    if not fused:
+        return fused
+    rows = await conn.fetch("SELECT piece_id, heading FROM ai_piece WHERE piece_id = ANY($1::text[]) AND section_key = 'faq'", fused[:CANDIDATES * 2])
+    alike = sorted(((asked_alike(question, r["heading"] or ""), r["piece_id"]) for r in rows), key=lambda x: (-x[0], fused.index(x[1])))
+    heads = {r["piece_id"]: r["heading"] or "" for r in rows}
+    shared = {ref: len({_stem(w) for w in words_of(question)} & {_stem(w) for w in words_of(heads[ref])}) for _, ref in alike}
+    first = [ref for a, ref in alike if a >= FAQ_LEAD and shared[ref] >= 3]      # three words at least: never "latest quarter" alone
+    if not first:
+        return fused
+    # the doc written for the question asked comes next: its best other piece follows its question ("How can I buy government bonds through
+    # RBI Retail Direct?" is followed by the doc's Retail Direct section with the steps)
+    def doc_of(ref: str) -> str:          # 'B43#faq~2' (an economy doc) and 'A-I-...:full#cos~3' (an industry doc's view) alike
+        return ref.split("#", 1)[0].split(":", 1)[0]
+    same = next((r for r in fused if r not in first and doc_of(r) == doc_of(first[0])), None)
+    first += [same] if same else []
+    return first + [r for r in fused if r not in first]
+
+
 async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence[str]] = None, limit: int = 6, qv: Any = None,
                  model: Optional[str] = None, symbols: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
     levels = access_levels(plan)
@@ -260,6 +306,24 @@ async def search(conn: Any, question: str, plan: str, doc_ids: Optional[Sequence
         # company's piece could fall behind other industries' pieces that merely share the question's words)
         mine = set(about)
         fused = [r for r in fused if r in mine] + [r for r in fused if r not in mine]
+    if "paid" in levels and "free" in levels:
+        # a full-access read only adds to what a visitor reads: the visitor's best pieces keep the lead and the Full report's follow (#873,
+        # 23 Dec 2026: for a Gold reader, Diversified Retail's paid sections buried the Retail Direct FAQ, Realty's policy section the neutral-rate
+        # FAQ, and a REIT's "tenant exits" the exit-load answer; a Gold reader got a worse answer than a visitor)
+        # (keywords and companies: the vector list is searched once, above, over everything this plan opens)
+        free = [p["piece"] for p in await search(conn, question, "free", doc_ids, VISITOR_LEAD, None, None, symbols)]
+        # ... unless a Full report piece is the genuine match: about the company the question names, or titled for it (its doc, section and
+        # heading alike to the question, GENUINE_PAID): "How did TCS do?" -> TCS's snapshot; "tenant exit risks for REITs" -> REITs › Tenant exits
+        mine = set(about)
+        rows = await conn.fetch(
+            "SELECT p.piece_id, d.title, coalesce(s.title, p.section_key) AS section, p.heading FROM ai_piece p JOIN doc d ON d.doc_id = p.doc_id "
+            "LEFT JOIN doc_section s ON s.doc_id = p.doc_id AND s.view = p.view AND s.section_key = p.section_key AND s.is_current "
+            "WHERE p.piece_id = ANY($1::text[]) AND p.access = 'paid'", fused[:20])
+        titled = {r["piece_id"]: asked_cover(question, f"{r['title']} {r['section']} {r['heading'] or ''}") for r in rows}
+        genuine = [r for r in fused[:20] if r not in free and (r in mine and r in titled or titled.get(r, 0.0) >= GENUINE_PAID)][:VISITOR_LEAD]
+        free = genuine + [r for r in free if r not in genuine]
+        fused = free + [r for r in fused if r not in free]
+    fused = await _asked_faq_first(conn, question, fused)
     picked = spread(fused, limit)
     if not picked:
         return []
