@@ -142,12 +142,16 @@ def _secs(rows) -> List[Dict[str, Any]]:
 
 
 async def _filled(conn, doc_id: str, out: Dict[str, Any], built: Dict[str, Any]) -> Dict[str, Any]:
+    figs = None
     if figures.has_marks(out):      # task #764 (plan A5): a deep report's price-moved figures from the night's figures (the ones FinLit AI read)
         figs = await figures.read(conn, doc_id)
         figures.fill_doc(out, figs, built.get("as_of"))
         # task #766 (the team's comparison, point 2: "Data as of 16 Dec" over figures dated 17 Dec): the page's date is the date of the figures it
         # shows, the night's when they were filled, else the date they were written on
         out["figures_as_of"] = (figs or {}).get("as_of") or built.get("as_of")
+    if doc_id in pack.deep_ids():   # task #890 (A14, L4): statement figures linked to the company's own results filing (learn/sourcemarks.py)
+        from . import sourcemarks
+        await sourcemarks.add(conn, out, figs if figs is not None else await figures.read(conn, doc_id))      # never raises: unmarked on error
     return out
 
 
@@ -945,6 +949,15 @@ async def admin_versions(request: Request, ctx: Ctx = Depends(admin_ctx)):
                   "figures": [{"docId": r["doc_id"], "industry": r["industry"], "asOf": r["as_of"].isoformat() if r["as_of"] else None,
                                "madeAt": r["made_at"].isoformat(), "companies": r["companies"]} for r in figs]},
                  headers={"Cache-Control": "no-store"})
+
+
+# ------------------------------------------------------------------------------------------------------------------------ task #890 (A14, L4)
+@admin.get("/source-marks")
+async def admin_source_marks(request: Request, ctx: Ctx = Depends(admin_ctx)):
+    """The deep reports' filing marks in this website process (learn/sourcemarks.py): report views served, those with marks, the marks added,
+    the views served unmarked because of an error (fail-open) with the last error, and the last view's time."""
+    from . import sourcemarks
+    return _json(dict(sourcemarks.STATS, cachedViews=len(sourcemarks._CANDS), cachedGroups=len(sourcemarks._NAMES)), headers={"Cache-Control": "no-store"})
 
 
 # ------------------------------------------------------------------------------------------------------------------------ task #766 (point 7)

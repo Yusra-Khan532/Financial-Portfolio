@@ -1335,8 +1335,8 @@ FEED_COLS = "kind, title, symbol, company, source, link, item_date, category, pe
 
 
 def feed_json(r: Any) -> Dict[str, Any]:
-    from ..feed import topic_of
-    return {"id": r["id"], "kind": r["kind"], "title": r["title"], "symbol": r["symbol"], "company": r["company"], "source": r["source"], "link": r["link"],
+    from ..feed import shown_title, topic_of
+    return {"id": r["id"], "kind": r["kind"], "title": shown_title(r["title"], r["category"]), "symbol": r["symbol"], "company": r["company"], "source": r["source"], "link": r["link"],
             "date": r["item_date"].isoformat(), "category": r["category"], "period": r["period"], "summary": r["summary"], "auto": r["auto"],
             "topic": r["topic"] or topic_of(r["kind"], r["category"], r["title"]), "sentiment": _sentiment_json(r), "notScored": _not_scored_json(r),
             **_line_json(r)}
@@ -1345,7 +1345,7 @@ def feed_json(r: Any) -> Dict[str, Any]:
 def _line_json(r: Any) -> Dict[str, Any]:
     """Task #793 (plan C5): the filing's one-line summary and its kind, made by rules from its own text (finlit/filing_lines.py); a filing the job
     has not reached yet gets the same line made now, so a line is never missing. Only exchange filings get one (news and calendar rows do not)."""
-    from ..feed import FILING_SOURCE
+    from ..feed import FILING_SOURCE, shown_title
     keys = set(r.keys()) if hasattr(r, "keys") else set()
     if r["source"] != FILING_SOURCE:
         return {}
@@ -1354,7 +1354,7 @@ def _line_json(r: Any) -> Dict[str, Any]:
     if not line:
         from ..filing_lines import line_of
         line, kind = line_of(r["category"], r["title"])
-    return {"line": line, "lineKind": kind}
+    return {"line": shown_title(line), "lineKind": kind}
 
 
 def _not_scored_json(r: Any) -> Optional[Dict[str, Any]]:

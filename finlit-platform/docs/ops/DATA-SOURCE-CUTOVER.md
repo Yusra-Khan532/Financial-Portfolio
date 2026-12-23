@@ -1,6 +1,6 @@
 # FinEdge → FinLit Data Platform: the cut-over (Part 13)
 
-FinEdge stops on **20 Dec 2026**. FinLit switches to the FinLit Data Platform (`data.finlitventures.com/compat/finedge/v1`) around **13–14 Dec**, after the shadow checks. Every dataset starts on **FinEdge** (no change for visitors).
+FinEdge stops on **22 Jan 2027, 23:59 IST** (renewed on 23 Dec 2026, provisional; `backend/finlit/finedge_end.py`; the dates in the steps below are those of the first plan, for 20 Dec 2026). FinLit switches to the FinLit Data Platform (`data.finlitventures.com/compat/finedge/v1`) around **13–14 Dec**, after the shadow checks. Every dataset starts on **FinEdge** (no change for visitors).
 
 ## Where it is
 - **Console > Data source** (admins with the authenticator sign-in): the main switch, each dataset's switch, the ready-to-switch summary, the compare view (CSV) and the switch log with undo.
