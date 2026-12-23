@@ -1,0 +1,155 @@
+# The results reader (task #923, RESULTS-READER)
+
+FinLit's own reader of company results filings. It uses rules only (no model) and ties every figure to the filing's own totals.
+
+## Why
+
+- FinLit's access to FinEdge ends on **26 Dec 2026, 23:59 IST**.
+- The owner's read-only check on 22 Dec showed that the FinLit Data platform answers statements, ratios, metrics, shareholding, dividends and segments from a stored copy of FinEdge (`X-FDP-Source: finedge-copy`).
+- So from 27 Dec every financial figure would freeze at its last stored period.
+- The first new figures members expect are the Oct–Dec 2026 quarterly results, from about 10 Jan 2027, then the Dec 2026 shareholding by about 21 Jan.
+- Target: live by **5 Jan 2027**, quarterly profit and loss first.
+
+## Sources (the plan the coordinator approved, 22 Dec 2026)
+
+| Source | Format | How it is read | Status |
+|---|---|---|---|
+| Results filings FinLit already keeps | Page text in `document_pages` | The reader reads stored text only and fetches nothing. | Reader v1 (this step) |
+| NSE Integrated Filing (Financials) | XBRL | Second input, added after reader v1 passes the proof. It is fetched only through the existing `earnings/transcripts.Fetcher` path, under its caps, with no new host. It is scoped like doc-history (top 500, latest quarters), and the extra request count is measured before it is switched on. | Later |
+| Companies' investor-relations sites | Results PDF | Test fixtures and the 50-company proof only. robots.txt obeyed, one request per 5 s per host, stop at the first 403 or 429, no relay. | Fixtures |
+
+How the filings reach `document_pages`:
+
+- doc-history and filing-day fetch them from the exchange archive with the polite fetcher.
+- NSE refuses the server's AWS address. That fetcher then asks again through the owner-approved Cloudflare relay (`deploy/amfi-relay`, 7 Nov 2026).
+- The coordinator decided on 22 Dec that the reader reads `document_pages` whatever fetched the text, and adds no fetch path of its own.
+
+Closed hosts (never fetched; the coordinator holds the full list): bseindia.com, acuite.in, indiaratings.co.in, pib.gov.in, crisil.com and the rest of that list. On 22 Dec www.infosys.com, www.tcs.com and www.nestle.in refused robots.txt (403) and were not asked again.
+
+## Measured on 22 Dec 2026, from the session's container
+
+- NSE dropped every request at connect (HTTP/2 stream reset; nothing over HTTP/1.1). That covers both archive hosts, the results API and the home page. Nothing more was sent.
+- The repository had no XBRL reader and no NSE results load.
+
+## Reader v1: `backend/finlit/resultsread/pl.py` (pure functions, no database, no network)
+
+What it reads:
+
+- Each statement of results in a filing's pages, standalone and consolidated. A statement that runs onto the next page is read with that page appended.
+- **Columns** come from the table's head and must make SEBI's shape: the quarter, the previous quarter and the same quarter a year ago; then the half year or nine months of this year and last year; then the last full year. A fourth-quarter filing has this year and the year before.
+- Dates are read in every form `kpireg/bank_results.header_dates` reads, plus dates a PDF split in two: the month and day of each column on one line, and the years on the lines after.
+- **Unit** comes from the head: crore, lakh, million, billion or thousand. Rupees count only when the head says so in words; a bare "(₹)" is the EPS line's unit.
+- A page with no unit takes the filing's unit only when every page of the filing that names one names the same unit. Otherwise the table keeps nothing.
+- **Basis** comes from the statement's title anywhere on the page, because pypdf often puts the title last. A statement that never says "consolidated" is standalone.
+- **Rows** need exactly one figure per column. Wrapped labels and figure-only lines are joined, and a leading note number is dropped. A row FinLit saw but could not read is listed in `notRead`, and the ties it is part of are not run.
+- Rows whose label the PDF lost are named by their place, only where the format fixes it:
+  - the row right after total expenses is the profit before exceptional items;
+  - the row right after the share of associates printed after tax is the profit for the period.
+- An unnamed or unlabelled line between "Expenses" and "Total expenses" counts in the expenses tie.
+
+### The ties
+
+Each tie is checked column by column. Within rounding means (n + 1) units of the last printed decimal for a sum of n figures.
+
+| Tie | Check |
+|---|---|
+| income | revenue + other income = total income |
+| expenses | every expense line = total expenses |
+| before_exc | total income − total expenses = profit before exceptional items and tax |
+| pbt | that profit (or income − expenses) + exceptional items (+ share of associates) = profit before tax |
+| tax | current + deferred + earlier years = total tax |
+| pat | profit before tax − tax (+ discontinued operations) = profit for the period (or the profit before the share of associates, then + that share = the total) |
+| owners | owners' share + non-controlling interests = profit for the period |
+| eps | profit ÷ (paid-up capital ÷ face value) = basic EPS, within 3%. It bears out the EPS and the capital, never the profit. |
+
+How figures are kept or dropped:
+
+- A figure is kept when at least one tie it is part of holds.
+- A figure that is only in failing ties is dropped, with the reason, and counted.
+- A column where a tie fails although each of its figures holds elsewhere is inconsistent: every figure in it is dropped.
+- Nothing is guessed.
+
+### Output
+
+- FinEdge's field names, in rupees, with EPS in rupees per share: `revenueFromOperations`, `otherIncome`, `income`, the expense lines, `expenses`, `financeCosts`, `depreciationAndAmortisation`, `exceptionalItemsBeforeTax`, `profitOrLossOfAssociates`, `profitBeforeTax`, `taxExpense`, `profitLossForPeriod`, `profitOrLossAttributableToOwners`, `nonControllingInterests`, `profitLossFromDiscontinuedOperationsAfterTax`, `eps`, `dilutedEps`, `paidUpEquityShareCapital`, `faceValue`, `shares`.
+- `quarter_rows()` gives the quarter columns per basis with `period_end` as FinEdge stores it. These go through the site's own normalisation (`normalize/statements.profit_and_loss`) and guards (`duplicates.py`, `sanity.py`) unchanged.
+
+### Tests
+
+`backend/tests/test_results_reader_923.py` covers:
+
+- synthetic Schedule III tables in crore and in lakh;
+- each tie failing on its own;
+- an unreadable row;
+- an inconsistent column;
+- no unit;
+- real filings: Cipla's Jun 2026 and M&M's Mar 2026 consolidated pages (`cipla_jun2026_cons_page.json`, `mm_mar2026_cons_page.json`, from the companies' own sites, with the PDF's sha256), and L&T's Sep 2026 quarter results from investors.larsentoubro.com, page text extracted with pypdf as production does (`tests/fixtures/results_reader_923/lt_sep2026_pages.json`). Both statements tie in all 6 columns: 198 figures kept, 0 dropped.
+
+### Layouts met in 20 real filings (22 Dec 2026) and what the reader does
+
+- The tax printed as negative figures that the profit adds (M&M: "Profit after tax (7 + 8)"): the pat tie is tried with the tax added, and the tax is then stored as the positive cost FinEdge stores.
+- A label wrapped onto the line of its figures (M&M): joined back into one row.
+- "Profit before tax" that includes the share of associates (M&M, Eicher, Hindalco, Tata Steel): stored as the profit before that share, because FinEdge's `profitBeforeTax` is (the site's own check: pat = pbt − tax + associates).
+- The profit after tax printed before the share of associates (Cipla, Tata Consumer): kept only as a tie member, never stored as the period's profit; the group total after the share is the period's profit. When no total after the share is read, no profit is stored.
+- "Non - controlling interest", a brace for a bracket in a scan, dashes for blank cells before a label, "*10.67" (not annualised), "Total exceptional items", "Current tax in relation to earlier years": all read.
+- A count's unit ("No. of two wheelers sold (In Lakhs)") is not taken for the amounts' unit.
+- A note's summary of a few items ("the specified items of the standalone results") is not a statement and is not read.
+- Column dates as a line of months over a line of days and years (Wipro), a doubled dash in a date (Titan), Roman serials with a full stop ("II. Other income"), revenue printed as parts with no total (Titan: summed, kept only when it makes total income).
+- Stray labels at a page's end never reopen the expense block after its total (L&T Jun 2026). Only continuation text is joined to the label above it, never a row with its own serial.
+- Profit before tax that includes a share of associates which no tie bears out (Titan consolidated, whose exceptional row cannot be read) is dropped with the reason, never stored on a mixed basis.
+- A layout printed column by column (Hero MotoCorp standalone) or a scan with broken words fails its ties, and its figures are dropped with the reason.
+
+### The proof: `backend/finlit/resultsread/proof.py` (pure)
+
+`compare(symbol, readings, section)` puts every line of a company's last 4 stored quarters (revenue to EPS, through the site's own `statements.profit_and_loss`) beside the reader's. A quarter is taken from its own filing first, else from a later filing's comparative column. Each difference gets a cause:
+
+- `restated`: read from a later filing's comparative column;
+- `eps_more_shares` / `eps_issued_shares`: the same profit divided by more shares in the store (issued shares with an employee trust's treasury shares); the filing's EPS is over the weighted shares net of them;
+- `eps_adjusted`: the store's EPS adjusted for a later bonus or split;
+- `zero_fill` / `zero_fill_figure`: 0 on one side, a figure on the other;
+- `basis`: stored expenses that include the exceptional items;
+- `derived`: operating profit, worked out from other lines;
+- `unexplained`.
+
+A dash in the filing against 0 in the store counts as the same.
+
+Measured on 22 Dec 2026 (17 NIFTY 50 companies, one filing each, from their own investor sites, against the stored figures fetched the same day through the batch route):
+
+- 165 lines compared, 160 the same (97.0%).
+- All 5 differences are EPS where the store divides the same profit by more shares (M&M, Hindalco, Eicher). The filing prints 41.77 for M&M's Mar 2026 quarter; the store has 37.53. Apart from that store convention, every line the reader kept matches.
+- The proof compares only lines whose own figures the reader kept, never a line the site's normalisation works out from others (revenue from total income, operating profit from four lines).
+- The same: L&T 36/36, Cipla 24/24, Tata Steel 16/16, Tata Consumer 9/9, Titan 8/8.
+- Companies whose filing has no table the reader finds yet (Airtel, ITC, Reliance's integrated filing, Sun Pharma, Titan, Wipro, Tech Mahindra consolidated, ONGC, UltraTech consolidated, Adani Enterprises) count as missing, not as compared.
+- The 99% target is measured on the server's own `document_pages` with the read-only check below.
+
+### The check on the server: `results-reader-check` (`backend/finlit/resultsread/check.py`)
+
+`bash /opt/finlit/src/finlit-platform/deploy/aws/deploy.sh compose exec -T jobs python -m finlit.worker results-reader-check` (the owner runs it once the coordinator sends it; not a session).
+
+- It reads the results filings FinLit already keeps (`document_pages`), the newest 6 per company, one filing's pages in memory at a time.
+- It compares them with the stored quarters (the same `proof.compare`) and prints one JSON: the coverage, the summary, each company's counts, up to 200 differences with their causes, the peak memory (`peakMb`) and `writes: 0`.
+- Coverage and match rate are reported apart, so layouts the reader does not read yet stay visible. `coverage` gives filings read / filings stored, the figures kept and dropped, the rows named by their place (`labelInferred`) and the filings not read. `summary` gives lines the same / lines compared.
+- The stored quarters come from the snapshots table (`store.get_section`): no provider call, and a company with no stored section is skipped with that reason.
+- Read-only: no migration, nothing written to the database or the cache, no fetch.
+- Defaults: the 20 companies with the most results filings kept, at most 10 minutes (a few minutes in practice; never past 20). `--companies 50` checks 50; naming companies checks those (`results-reader-check LT CIPLA`); `--filings`, `--quarters`, `--max-minutes` and `--show` are its other knobs.
+
+### Rows whose label the PDF lost (the coordinator's rule of 22 Dec 2026)
+
+A single tie can hold even when two unlabelled lines are swapped, so a row named only by its place is kept only when its identity is fixed, in one of two ways:
+- the layout: the filing's other table (the other basis), or the company's previous filing (`read(pages, known=...)`), prints that label at that position, after the same labelled row;
+- the arithmetic: in every column the row sits in two or more ties that hold, and no tie it is in has another row named by its place.
+
+Otherwise its figures are dropped with the reason "a row whose label the PDF lost, at a position no labelled row of this filing fixes". Each kept one is counted (`counts.labelInferred`, and `labelInferredBy` layout or ties) and the check reports the total. L&T prints its profit before exceptional items and its profit after associates without labels; both are fixed by two ties each.
+
+## Build order (approved 22 Dec 2026)
+
+1. 23 Dec: reader v1 (this file), PR 1.
+2. 24 Dec: the proof, a read-only `results-reader-check`. It compares against the stored figures for NIFTY 50 × the last 4 quarters and must reach at least 99% of lines, with every mismatch explained.
+3. 26–29 Dec: the store path.
+   - Migration 333 holds the read log and the change log.
+   - Rows are stored with source "filing", the filing's date and link, through the guards and `faults_of`.
+   - A stored FinEdge period is never overwritten unless the filing ties and differs, and every such change is logged.
+   - The 7 copied periods are filled: TIMKEN Mar 2026 quarter, FY26 balance sheet and cash flow; NATIONALUM FY20 balance sheet; 512065 Jun 2026 quarter; MMTC Jun 2025 quarter; 504346 FY23 P&L.
+4. 30 Dec – 2 Jan: the job `results-reader` (light, streamed, peak memory measured, a row on `/api/jobs/status`).
+5. 3–5 Jan: a dry run on the stored Sep 2026 quarter filings, then live.
+6. Then the half-yearly balance sheet, cash flow and shareholding patterns. Banks, NBFCs and insurers get their own P&L formats (reader 1b).

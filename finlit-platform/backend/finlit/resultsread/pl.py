@@ -1,0 +1,933 @@
+"""Task #923 (RESULTS-READER, step 2): the profit and loss of a quarterly results filing, read by rules (no model) from its page text.
+
+Why: FinLit's statements were a stored copy of FinEdge, whose access ends on 26 Dec 2026; from 27 Dec every figure would freeze at its last
+stored period. A company's own results filing (SEBI LODR Regulation 33, Schedule III / Ind AS layout) prints the figures; this module reads
+them, the way task #887's bank reader reads the analytical ratios (kpireg/bank_results.py, whose date and figure helpers it shares).
+
+What is read, per table (a standalone or a consolidated statement of results, on one page or running onto the next):
+- the columns from the table's head: SEBI's shape (the quarter, the previous quarter, the same quarter a year ago, then the half year or nine
+  months of this and last year, then the last full year; a fourth-quarter filing has the year and the year before), else the table is not read;
+- the unit from the head ("₹ in crore", "Rs. in lakhs", "in million", ...); a table without a stated unit is not read;
+- each row: its label (wrapped labels joined, a row whose figures the PDF put on lines of their own joined), exactly one figure per column
+  ("-" and "NIL" are a column without a figure), else the row is not used;
+- the rows FinLit stores: revenue from operations, other income, total income, each expense line, total expenses, exceptional items, the share
+  of associates and joint ventures, profit before tax, the tax lines, profit for the period, discontinued operations, the owners' and the
+  non-controlling interests' shares, paid-up equity capital and its face value, basic and diluted EPS.
+
+How a figure is kept: only when the filing's own totals bear it out, column by column, within rounding (each tie tested,
+tests/test_results_reader_923.py):
+  income      revenue + other income = total income
+  expenses    the expense lines (every line printed between "Expenses" and "Total expenses", named or not) = total expenses
+  before_exc  total income - total expenses = profit before exceptional items and tax
+  pbt         that profit (or total income - total expenses) + exceptional items + share of associates = profit before tax
+  tax         current + deferred + earlier years' tax = total tax expense (when the filing prints both)
+  pat         profit before tax - tax (+ discontinued operations, + share of associates when printed after tax) = profit for the period
+  owners      owners' share + non-controlling interests = profit for the period
+  eps         profit (the owners' share) / (paid-up capital / face value) = basic EPS, within 3% (a weighted count differs from the
+              year-end count by the shares issued or bought back in the period); it bears out the EPS and the capital, never the profit
+A figure is kept when at least one tie it is part of holds. A figure that is only in ties that fail is dropped with the reason and counted. A
+column where a tie fails although every one of its figures holds in another tie is inconsistent: all its figures are dropped. Never guessed.
+Rounding: a sum of n printed figures may be off by up to (n + 1) units of the last printed decimal.
+
+The output row uses FinEdge's field names, in rupees (EPS in rupees per share), so it goes through the same normalisation and guards
+(normalize/statements.py, duplicates.py, sanity.py) as every stored period. Pure functions: no database, no network.
+"""
+from __future__ import annotations
+
+import re
+from datetime import date
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
+
+from ..kpireg import bank_results as BR
+
+READER = "results-pl-1"
+
+# ------------------------------------------------------------------------------------------------ units
+_UNITS: Tuple[Tuple["re.Pattern[str]", float, str], ...] = (
+    (re.compile(r"\bcrores?\b|(?:₹|rs\.?|inr)\s*(?:in\s*)?cr\b\.?|\bin\s+cr\b\.?", re.I), 1e7, "crore"),
+    (re.compile(r"\blakhs?\b|\blacs?\b|\blac\b", re.I), 1e5, "lakh"),
+    (re.compile(r"\bmillions?\b|\bmn\b", re.I), 1e6, "million"),
+    (re.compile(r"\bbillions?\b|\bbn\b", re.I), 1e9, "billion"),
+    (re.compile(r"\bthousands?\b|'000|’000", re.I), 1e3, "thousand"),
+    # rupees only when the head says so in words: a bare "(₹)" is the EPS line's unit, never the table's
+    (re.compile(r"(?:amounts?|figures)\s+(?:are\s+)?in\s+(?:₹|rs\.?|inr|rupees)\s*(?:\)|$|\n)", re.I), 1.0, "rupee"),
+)
+
+
+def unit_of(head: str) -> Optional[Tuple[float, str]]:
+    """The unit the table's amounts are printed in, from its head: (rupees per printed unit, name), or None when the head names none. The first
+    unit named wins (a note further down the page may name another). Pure."""
+    best: Optional[Tuple[int, float, str]] = None
+    # a count's unit is not the amounts' unit: "No. of two wheelers sold (In Lakhs)", "Sales volume (million tonnes)"
+    head = "\n".join(ln for ln in (head or "").splitlines()
+                     if not re.search(r"\b(?:no\.?\s+of|number\s+of|sold|volumes?|quantity|tonnes?|units\b|vehicles)", ln, re.I))
+    for pat, mult, name in _UNITS:
+        m = pat.search(head)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), mult, name)
+    return (best[1], best[2]) if best else None
+
+
+# ------------------------------------------------------------------------------------------------ rows
+_PIECE = re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?\)?|[-–—]|nil|NIL|Nil")
+
+
+_OCR_NEG = re.compile(r"\(\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\)")
+
+
+def _is_fig(piece: str) -> bool:
+    if _PIECE.fullmatch(piece) and piece.startswith("(") != piece.endswith(")"):
+        # a bracket the scan lost ("(1,390", "(107"): a negative figure when it has two digits or more; "4)" closes a label's "(refer note 4)"
+        return bool(_OCR_NEG.fullmatch(piece)) and sum(ch.isdigit() for ch in piece) >= 2
+    if not _PIECE.fullmatch(piece):
+        return False
+    if re.fullmatch(r"\(?\d{1,2}\)?", piece) is not None:      # "1", "(2)": a serial or note number unless decimals follow (decided by caller)
+        return True
+    if "," in piece and not re.fullmatch(r"\(?-?\d{1,3}(?:,\d{2,3})*(?:\.\d+)?\)?", piece):
+        return False
+    return True
+
+
+def split_row(line: str) -> Tuple[str, List[str]]:
+    """A line split into its label and its trailing figures (the pieces after the last word). "(c) Changes in inventories (45.20) 30.15" ->
+    ("(c) Changes in inventories", ["(45.20)", "30.15"]). A number inside the label ("(3+4)", "note 4") is part of the label. Pure."""
+    parts = (line or "").split()
+    k = len(parts)
+    while k > 0 and _is_fig(parts[k - 1]):
+        k -= 1
+    # "(Refer note 10) (43.89) ..." split at "note": the "10)" closes the label's bracket, it is not a figure the scan lost an opening bracket of
+    if k < len(parts) and re.fullmatch(r"\d{1,3}\)", parts[k]) and re.search(r"\((?:refer\s+)?notes?\s*(?:no\.?)?$", " ".join(parts[:k]), re.I):
+        k += 1
+    return " ".join(parts[:k]), parts[k:]
+
+
+def value_of(piece: str) -> Tuple[Optional[float], int]:
+    """A printed figure as (value, decimals): "(45.20)" -> (-45.2, 2), "5,10,230.00" -> (510230.0, 2), "-" or "NIL" -> (None, 0). Pure."""
+    t = piece.strip()
+    if re.fullmatch(r"[-–—]|nil", t, re.I):
+        return None, 0
+    neg = t.startswith("(") or t.endswith(")")        # "(1,390" from a scan that lost the closing bracket is still negative
+    t = t.strip("()").replace(",", "")
+    try:
+        v = float(t)
+    except ValueError:
+        return None, 0
+    dec = len(t.split(".")[1]) if "." in t else 0
+    return (-abs(v) if neg else v), dec
+
+
+_BRACKET = re.compile(r"\(([^()]*)\)")
+_PREFIX = re.compile(r"^\s*(?:\d{1,2}\s+)?(?:\(?[ivxlc]{1,5}\)|[ivxlc]{1,5}\s?\.(?=\s)|\(?[a-h]\)|[a-h]\.|\d{1,2}[.)])?\s*", re.I)
+
+
+_ROMAN = re.compile(r"^\s*(?:XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)\s+(?=[A-Za-z(])")
+
+
+def clean_label(label: str) -> str:
+    """The label without its serial ("1", "(a)", "ii)", "3.") and without bracketed references ("(1-2)", "(refer note 4)"). Pure."""
+    s = (label or "").replace("{", "(").replace("}", ")")       # a scan's brace for a bracket: "Net Profit/ {Loss)"
+    s = re.sub(r"^(?:\s*[-–—]\s+)+", "", s)
+    s = _ROMAN.sub("", s, count=1)                                 # "IV EXPENSES", "III Total income (I+II)": a bare upper-case Roman serial          # "- - 12. Paid-up equity ...": blank cells of a column printed before the label
+    s = _PREFIX.sub("", s, count=1)
+    # each bracket's inside is matched by a linear pattern, then judged in code (no pattern that backtracks over the inside: CodeQL, #887)
+    s = _BRACKET.sub(lambda m: " " if (any(ch.isdigit() for ch in m.group(1)) or m.group(1).strip().lower().startswith(("refer", "note")))
+                     else m.group(0), s)
+    return re.sub(r"\s+", " ", s).strip(" :-–").lower()
+
+
+# (key, FinEdge field or None, label pattern, role): role "line" is an expense line, "taxpart" a tax line, others their own
+_LAB = re.compile
+FIELDS: Tuple[Tuple[str, Optional[str], "re.Pattern[str]"], ...] = (
+    ("revenue", "revenueFromOperations", _LAB(r"^(?:net\s+)?(?:revenue|income|sales)\s*(?:/\s*income\s*)?from\s+operations\b(?!.*\btotal\b)|^net\s+sales\b|^revenue\s+from\s+contracts?\s+with\s+customers")),
+    ("other_income", "otherIncome", _LAB(r"^other\s+income\b")),
+    ("revenue", "revenueFromOperations", _LAB(r"^total\s+(?:net\s+)?revenue\s+from\s+operations")),
+    ("total_income", "income", _LAB(r"^total\s+(?:income|revenue)\b(?!.*comprehensive)")),
+    ("materials", "costOfMaterialsConsumed", _LAB(r"^cost\s+of\s+(?:raw\s+)?materials?\s+(?:and\s+components\s+)?consumed")),
+    ("purchases", "purchasesOfStockInTrade", _LAB(r"^purchases?\s+(?:of\s+)?(?:stock|traded\s+goods)")),
+    ("inventories", "changesInInventories", _LAB(r"^(?:\(?increase\)?\s*/\s*decrease|changes?)\s+in\s+inventor")),
+    ("employee", "employeeBenefitExpense", _LAB(r"^employees?\s+(?:benefits?\s+)?(?:expenses?|costs?)")),
+    ("finance", "financeCosts", _LAB(r"^financ(?:e|ial)\s+(?:costs?|expenses?|charges)\s*(?:\(net\))?$")),
+    ("depreciation", "depreciationAndAmortisation", _LAB(r"^depreciation")),
+    ("other_expenses", "otherExpenses", _LAB(r"^other\s+expenses?\b")),
+    ("total_expenses", "expenses", _LAB(r"^total\s+expenses?\b|^total\s+expenditure\b")),
+    ("pre_exc", None, _LAB(r"^(?:net\s+)?profit\s*(?:/\s*\(?loss\)?\s*)?(?:from\s+ordinary\s+activities\s+)?before\s+(?:exceptional|share)")),
+    ("exceptional", "exceptionalItemsBeforeTax", _LAB(r"^(?:total\s+)?exceptional\s+(?:items?|income|expenses?|gains?|loss(?:es)?|\(?(?:income|gain|loss)\)?\s*/)\b(?!.*\btax\b.*\bafter\b)")),
+    ("associates", "profitOrLossOfAssociates", _LAB(r"^share\s+(?:in\s+|of\s+)(?:net\s+)?(?:profit|loss|\(loss\)|\(profit\)|results?)")),
+    ("pbt", "profitBeforeTax", _LAB(r"^(?:net\s+)?profit\s*(?:/\s*\(?loss\)?\s*)?(?:from\s+ordinary\s+activities\s+)?before\s+tax\b")),
+    ("tax_total", "taxExpense", _LAB(r"^(?:total\s+)?tax\s+expenses?\b|^total\s+tax\b|^provision\s+for\s+tax")),
+    ("tax_earlier", None, _LAB(r"^(?:current\s+|income\s+)?tax\b[^\n]{0,60}?\b(?:earlier|prior|previous)\s+(?:years?|periods?)")),
+    ("tax_current", None, _LAB(r"^current\s+tax")),
+    ("tax_deferred", None, _LAB(r"^deferred\s+tax")),
+    ("tax_earlier", None, _LAB(r"^(?:tax\s+(?:adjustments?\s+)?(?:for|of|relating\s+to)\s+(?:earlier|prior)|(?:short|excess)\s+provision|earlier\s+years?)")),
+    ("pat_cont", None, _LAB(r"^(?:net\s+)?profit\s*(?:/\s*\(?loss\)?\s*)?(?:for\s+the\s+(?:period|quarter|year)\s+)?from\s+continuing")),
+    ("discontinued", "profitLossFromDiscontinuedOperationsAfterTax", _LAB(r"^(?:net\s+)?(?:profit|loss|\(loss\))\s*(?:/\s*\(?loss\)?\s*)?(?:after\s+tax\s+)?from\s+discontinued")),
+    ("pat", "profitLossForPeriod", _LAB(r"^(?:net\s+)?profit\s*(?:/\s*\(?loss\)?\s*)?(?:after\s+tax|for\s+the\s+(?:period|quarter|year))\b"
+                                        r"|^group\s+(?:consolidated\s+)?net\s+profit\b|^consolidated\s+net\s+profit\b")),
+    ("owners", "profitOrLossAttributableToOwners", _LAB(r"^(?:equity\s+)?(?:share)?holders\s+of\s+the\s+(?:company|parent)|^owners?\s+(?:of\s+the\s+)?(?:company|parent|holding)|^shareholders\s+of\s+the\s+company")),
+    ("nci", "nonControllingInterests", _LAB(r"^non\s*[-–]?\s*controlling\s+interests?|^minority\s+interests?")),
+    ("capital", None, _LAB(r"^paid[-\s]*up\s+(?:equity\s+)?(?:share\s+)?capital|^equity\s+share\s+capital")),
+    ("eps_basic", "eps", _LAB(r"^basic\b(?!.*diluted)|^basic\s*(?:and|&|/)\s*diluted")),
+    ("eps_diluted", "dilutedEps", _LAB(r"^diluted\b")),
+)
+FIELD_OF = {k: f for k, f, _ in FIELDS}
+EXPENSE_LINES = ("materials", "purchases", "inventories", "employee", "finance", "depreciation", "other_expenses")
+TAX_PARTS = ("tax_current", "tax_deferred", "tax_earlier")
+_NOT_PAT = re.compile(r"comprehensive|before|attributable|continuing|discontinued|share\s+of|margin|%|per\s+share", re.I)
+_FACE = (re.compile(r"face\s+value[^0-9\n]{0,25}?(\d+(?:\.\d+)?)\s*(?:/-|each|per\b|\))", re.I),
+         re.compile(r"face\s+value[^\n]{0,80}?(?<![\d,.])(\d{1,3}(?:\.\d+)?)\s*/-", re.I),      # a scan put the figures between: "... 222 222 1/- per share"
+         re.compile(r"face\s+value[^0-9\n]{0,25}?(\d+(?:\.\d+)?)", re.I),
+         re.compile(r"(?:₹|rs\.?|re\.?|inr)\s*(\d+(?:\.\d+)?)\s*(?:/-\s*)?(?:each|per\s+share)", re.I))
+_EPS_HEAD = re.compile(r"earnings?\s+per\s+(?:equity\s+)?share|\beps\b", re.I)
+
+
+def classify(label: str) -> Optional[str]:
+    """The key of a cleaned label, or None for a row FinLit does not store (other comprehensive income, other equity, ...). Pure."""
+    low = clean_label(label)
+    rest = re.sub(r"^.*?attributable\s+to\s*:?\s*", "", low)
+    if rest != low and re.match(r"(?:the\s+)?(?:owners?|equity|shareholders|non\s*[-–]?\s*controlling|minority)", rest):
+        low = re.sub(r"^the\s+", "", rest)            # "Attributable to: Owners of the Company"
+    if not low:
+        return None
+    for key, _f, pat in FIELDS:
+        if pat.search(low):
+            if key == "pat" and re.search(r"\bbefore\s+(?:the\s+)?share\s+(?:of|in)\b", low) and not re.search(r"comprehensive|before\s+tax", low):
+                return "pat_pre"       # "Net profit after tax before share of profit/(loss) from associates": the associates' share follows
+            if key == "pat" and _NOT_PAT.search(low):
+                continue
+            if key in ("eps_basic", "eps_diluted") and re.search(r"weighted|number", low):
+                continue
+            return key
+    return None
+
+
+def face_value(text: str) -> Optional[float]:
+    for pat in _FACE:
+        m = pat.search(text or "")
+        if m:
+            v = float(m.group(1))
+            if 0 < v <= 1000:
+                return v
+    return None
+
+
+# ------------------------------------------------------------------------------------------------ one table
+_MD = re.compile(r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b|"
+                 r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b", re.I)
+_YEAR = re.compile(r"(?<![\d./-])(20\d{2})(?![\d./-])")
+_FIRST_ROW = re.compile(r"(?im)^\s*(?:\d{1,2}\s+)?(?:\(?[a-z]\)\s*)?(?:income|revenue|total\s+income|net\s+sales|interest\s+earned)\b")
+
+
+def split_dates(head: str) -> List[Tuple[int, date]]:
+    """Column dates a PDF split in two: the month and day of each column on one line ("September 30, June 30, ... March 31,") and the years on
+    the lines after ("2026 [Reviewed] 2026 ..."), or each column's month and day and year on lines of their own. The i-th month and day is paired
+    with the i-th year printed after the first of them, only when the counts are equal. Each date's position is its year's. Pure."""
+    mds = [(m.start(), m) for m in _MD.finditer(head or "")]
+    if len(mds) < 3:
+        return []
+    years = [(m.start(), int(m.group(1))) for m in _YEAR.finditer(head) if m.start() > mds[0][0]]
+    if len(years) != len(mds):
+        return []
+    out: List[Tuple[int, date]] = []
+    for (_, m), (pos, y) in zip(mds, years):
+        mon, day = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
+        d = BR._valid(int(day), BR._MON[mon[:3].lower()], y)
+        if not d:
+            return []
+        out.append((pos, d))
+    return out
+
+
+_MONTHS_LINE = re.compile(r"(?im)^[^\S\n]*(?:particulars[^\S\n]+)?((?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[^\S\n]+){2,}"
+                          r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?)[^\S\n]*$")
+_DAY_YEAR = re.compile(r"(?<![\d.])(\d{1,2})[^\S\n]*,[^\S\n]*(20\d{2})(?!\d)")
+
+
+def month_line_dates(head: str) -> List[Tuple[int, date]]:
+    """Column dates printed as a line of months ("September June September September September March") over a line of days and years
+    ("30, 2026 30,2026 30, 2025 ..."), as Wipro prints them: paired in order, only when the next line has as many. Pure."""
+    for m in _MONTHS_LINE.finditer(head or ""):
+        months = re.findall(r"[a-z]+", m.group(1).lower())
+        nl = head.find("\n", m.end())
+        if nl < 0:
+            continue
+        end = head.find("\n", nl + 1)
+        line = head[nl + 1: end if end >= 0 else len(head)]
+        dys = list(_DAY_YEAR.finditer(line))
+        if len(dys) != len(months) or len(months) < 3:
+            continue
+        out = []
+        for mon, dy in zip(months, dys):
+            d = BR._valid(int(dy.group(1)), BR._MON.get(mon[:3], 0), int(dy.group(2)))
+            if not d:
+                break
+            out.append((nl + 1 + dy.start(), d))
+        else:
+            return out
+    return []
+
+
+def _norm(text: str) -> str:
+    """Scan quirks fixed before reading: a doubled dash in a date ("30--09-2026"). Pure."""
+    return re.sub(r"(?<=\d)-{2,}(?=\d)", "-", text or "")
+
+
+def _head_and_columns(text: str) -> Optional[Tuple[int, List[date]]]:
+    """(offset where the rows start, columns) when the text's head makes SEBI's column shape. The rows start after the line that holds the last
+    column date. Dates as printed whole (30.09.2026, September 30, 2026, Sep'26, Q2FY27) first, then dates a PDF split in two. Pure."""
+    head = text[:4000]
+    first = _FIRST_ROW.search(head)
+    for found in (BR.header_dates(head), split_dates(head[:first.start()] if first else head), month_line_dates(head)):
+        if len(found) < 3:
+            continue
+        for i in range(len(found) - 2):
+            cols = BR.columns([d for _, d in found[i:]])
+            if cols:
+                positions = [p for p, _ in found[i:i + len(cols)]]
+                end = text.find("\n", positions[-1])
+                return (end + 1 if end >= 0 else len(text)), cols
+    return None
+
+
+_DASH = re.compile(r"[-–—]")
+
+
+def segments(line: str, ncols: int) -> List[Tuple[str, List[str]]]:
+    """The rows on one line. Usually one: (label, trailing figures). A scanned page sometimes puts two rows on one line ("Employee benefits
+    expense - 826 740 ... Power and fuel - 2,409 ...") or words after a row's figures ("... (2,429 (2,656 (3,525) in-trade"): then every run of
+    exactly one figure per column is a row, labelled by the words before it (a lone leader dash before a full run of figures is dropped), and
+    words after the last run are added to its label. A line with no such run keeps the plain split. Pure."""
+    parts = (line or "").split()
+    runs: List[Tuple[bool, List[str]]] = []
+    for pc in parts:
+        f = _is_fig(pc)
+        if runs and runs[-1][0] == f:
+            runs[-1][1].append(pc)
+        else:
+            runs.append((f, [pc]))
+    if not runs or (runs[-1][0] and len([r for r in runs if r[0]]) == 1):
+        return [split_row(line)]
+    out: List[Tuple[str, List[str]]] = []
+    words: List[str] = []
+    for is_fig, pcs in runs:
+        if not is_fig:
+            words += pcs
+            continue
+        fs = pcs
+        if len(fs) == ncols + 1 and _DASH.fullmatch(fs[0]) and all(not _DASH.fullmatch(x) for x in fs[1:]):
+            fs = fs[1:]
+        if len(fs) == ncols:
+            out.append((" ".join(words), fs))
+            words = []
+        else:
+            words += pcs                       # a number inside the label ("note 4"), or a run that is not one figure per column
+    if not out:
+        return [split_row(line)]
+    if words:
+        lab, fs = out[-1]
+        out[-1] = (f"{lab} {' '.join(words)}".strip(), fs)
+    return out
+
+
+def rows_of(body: str, ncols: int) -> List[Tuple[str, List[str]]]:
+    """The table's rows: (label, figures) with exactly the columns' number of figures, or fewer for a heading. A label with no figures is joined
+    to the next line when that line is not a row of its own, and to the figure-only lines after it (at most four), so a wrapped PDF row is one
+    row again. A leading serial or note number that makes one figure too many is dropped. Pure."""
+    out: List[Tuple[str, List[str]]] = []
+    label = ""
+    figs: List[str] = []
+
+    def flush() -> None:
+        nonlocal label, figs
+        if label or figs:
+            out.append((label, figs))
+        label, figs = "", []
+
+    for raw in (body or "").splitlines():
+        ln = re.sub(r"[ \t]+", " ", raw).strip()
+        ln = re.sub(r"(?:(?<=\s)|^)\*(?=\(?\d)", "", ln)       # "*10.67": a figure marked not annualised
+        if not ln:
+            continue
+        segs = segments(ln, ncols)
+        if len(segs) > 1:
+            flush()
+            out.extend(segs)
+            continue
+        lab, fs = segs[0]
+        if lab and fs and label and not figs and classify(label) is not None and classify(lab) is None and len(label) < 160 \
+                and (lab[0].islower() or lab[0] in "-–•") and not _PREFIX.match(lab).group(0).strip():
+            # continuation text only ("joint ventures and tax (1 - 2) 6,361.27", "- Associate and joint venture (1) 2 ..."), never a row of its own
+            lab, label = f"{label} {lab}", ""           # "3. Profit before exceptional items, share of ..." + "joint ventures and tax (1 - 2) 6,361.27 ..."
+        if len(fs) == ncols + 1 and re.fullmatch(r"\d{1,2}", fs[0]) and any("." in f for f in fs[1:]):
+            fs = fs[1:]            # "Basic 30 76.40 ...": a note column
+        if lab and not fs:
+            if label and not figs and classify(lab) is None and classify(label) is not None and len(label) < 160:
+                label = f"{label} {lab}"            # "(c) Changes in inventories of finished goods," + "work-in-progress and stock-in-trade"
+                continue
+            if label and not figs and classify(label) is None and classify(lab) is None and len(label) < 160:
+                label = f"{label} {lab}"
+                continue
+            flush()
+            label = lab
+            continue
+        if not lab and fs:
+            if label and len(figs) + len(fs) <= ncols:
+                figs += fs
+                if len(figs) == ncols:
+                    flush()
+                continue
+            flush()
+            out.append(("", fs))
+            continue
+        flush()
+        out.append((lab, fs))
+    flush()
+    return out
+
+
+_TITLE = re.compile(r"statement\s+of\s+(?:the\s+)?(?:(?:un)?audited\s+|reviewed\s+|financial\s+)*(standalone|consolidated)", re.I)
+
+
+def _basis(head: str, whole: str = "") -> str:
+    """Standalone or consolidated: from the statement's title anywhere on the page (a PDF's text often puts the title last), else from the
+    head's words; a statement that never says "consolidated" is standalone. Pure."""
+    m = _TITLE.search(whole or "") or _TITLE.search(head or "")
+    if m:
+        return m.group(1).lower()
+    low = (head or "").lower()
+    c, s = low.find("consolidated"), low.find("standalone")
+    if c >= 0 and (s < 0 or c < s):
+        return "consolidated"
+    return "standalone"
+
+
+def _period_kind(cols: List[date]) -> List[str]:
+    """Each column's kind: Q (quarter), H1, 9M or FY. From SEBI's shape: the first three are quarters; a pair repeating the quarter's dates is
+    the year to date (H1 for September, 9M for December, FY for March), and a last 31 March after it the full year. Pure."""
+    kinds = ["Q", "Q", "Q"]
+    rest = cols[3:]
+    ytd = {9: "H1", 12: "9M", 3: "FY"}.get(cols[0].month, "YTD")
+    if len(rest) >= 2 and rest[0] == cols[0]:
+        kinds += [ytd, ytd]
+        rest = rest[2:]
+    kinds += ["FY"] * len(rest)
+    return kinds
+
+
+def _tol(decs: Sequence[int], n: int) -> float:
+    d = max([x for x in decs if x is not None] or [0])
+    return (n + 1) * (10 ** -d) + 1e-9
+
+
+def read_table(text: str, default_unit: Optional[Tuple[float, str]] = None, own_page: Optional[str] = None,
+               infer: Optional[set] = None) -> Optional[Dict[str, Any]]:
+    """One statement of results (its page text, the next page appended when the table runs over): the columns, the basis, the unit, every
+    figure kept (by FinEdge field, in rupees) per column, and every figure dropped with its reason. None when the text has no results table
+    (no SEBI column shape, or no profit before tax row). Pure."""
+    text = _norm(text)
+    own_page = _norm(own_page) if own_page is not None else None
+    hc = _head_and_columns(text)
+    if not hc:
+        return None
+    start, cols = hc
+    head = text[:start]
+    unit = unit_of(text[:start + 600]) or unit_of(text) or default_unit
+    ncols = len(cols)
+    rows = rows_of(text[start:], ncols)
+    got: Dict[str, List[Tuple[Optional[float], int]]] = {}
+    extra_lines: List[Tuple[str, List[Tuple[Optional[float], int]]]] = []
+    labels: Dict[str, str] = {}
+    face = face_value(text)
+    in_exp, attr, eps_mode = False, None, False
+    prev: Optional[str] = None
+    owners_taken = False
+    skipped: List[str] = []
+    unread: set = set()
+    partial: List[Tuple[str, str, List[str]]] = []         # rows printed with blank cells: (key or "x", label, figures)
+    income_block, rev_cands = True, []
+    exc_parts: List[Tuple[str, List[Tuple[Optional[float], int]]]] = []
+    assoc_after_pat = False      # a share of associates row (read or not) printed after the profit after tax
+    seq: List[str] = []                 # the keys of the labelled rows with figures, in order: what fixes a position (read())
+    inferred: List[Tuple[str, str]] = []  # rows named by their place: (the key before, the key given)
+    unnamed: List[Tuple[str, List[str]]] = []
+    seq_done = False
+    for lab, fs in rows:
+        key = classify(lab) if lab else None
+        if key and fs and seq and seq[-1].startswith("eps") and not key.startswith("eps"):
+            seq_done = True                 # rows after the EPS lines (notes, segments) fix no position of the statement
+        if key and fs and not seq_done:
+            seq.append(key)
+        if key == "associates" and "pat" in got and "pat_pre" not in got:
+            assoc_after_pat = True
+        low = clean_label(lab)
+        if key in ("total_expenses", "pre_exc", "exceptional", "associates", "pbt", "tax_total", "tax_current", "pat_pre", "pat"):
+            in_exp = False                                          # the expense block ends at its total, or at the first row after it
+        if (low.startswith("expenses") or low in ("expenditure", "expenses:", "total expenditure")) and key is None and "total_expenses" not in got:
+            in_exp = True                     # the expenses heading; never after their total ("Expenses towards New Labour Code" is exceptional)
+        if "attributable" in low:
+            attr = "tci" if "comprehensive" in low else ("profit" if not owners_taken else "tci")
+        elif "comprehensive" in low and key is None:
+            attr = "tci" if owners_taken or attr == "profit" else attr
+        if _EPS_HEAD.search(lab or ""):
+            eps_mode = True
+        if income_block and (key in (None, "revenue")) and len(fs) == ncols and low:
+            rev_cands.append((lab, [value_of(f) for f in fs]))      # revenue, its parts, or its total: the income tie picks
+        if key in ("total_income", "total_expenses") or key in EXPENSE_LINES or low.startswith("expenses") or low.startswith("expenditure"):
+            income_block = False
+        if key is None and fs and len(fs) != ncols and low and "pre_exc" in got and "pbt" not in got and not in_exp:
+            unread.add("exceptional")      # "Expenses towards New Labour Code - 119.00": an exceptional line with blank cells; placed by the pbt tie
+            skipped.append(f"exceptional: line '{lab[:40]}': {len(fs)} figures for {ncols} columns")
+            if "exceptional" not in got:
+                partial.append(("exceptional", lab, fs))
+            continue
+        if key is None and len(fs) == ncols and low and "pre_exc" in got and "pbt" not in got and not in_exp:
+            exc_parts.append((lab, [value_of(f) for f in fs]))      # "8. Exceptional item" / "Impact of Labour Codes": its lines
+            continue
+        if key is None and in_exp and "total_expenses" not in got and fs and len(fs) != ncols and low and not re.fullmatch(r"[\d\s()+\-]*", low):
+            unread.add("x:any")                                     # an expense line with blank cells: the expenses tie cannot be checked
+            partial.append(("x", lab, fs))
+            skipped.append(f"expense line '{lab[:40]}': {len(fs)} figures for {ncols} columns")
+            continue
+        if key is None and len(fs) == ncols and in_exp and "total_expenses" not in got:
+            extra_lines.append((lab, [value_of(f) for f in fs]))   # an expense line the list does not name ("Power and fuel"), or whose label the PDF lost
+            continue
+        if key is None and len(fs) == ncols and not low:
+            # a row whose label the PDF lost: named by its place only where the format fixes it, and kept only if its tie holds
+            if prev == "total_expenses" and "pre_exc" not in got:
+                key = "pre_exc"
+            elif prev == "associates" and "pat" in got and "pat_pre" not in got:
+                key = "pat"
+            if key is not None:
+                if infer is not None and (prev or "", key) not in infer:
+                    # the filing prints no labelled row at this position anywhere else: its identity is not fixed, so it is not named
+                    unnamed.append((key, fs))
+                    key = None
+                else:
+                    inferred.append((prev or "", key))
+        if key is None:
+            if lab or fs:
+                prev = None if fs else prev
+            continue
+        if key == "pat" and (prev == "associates" or assoc_after_pat) and "pat" in got and "pat_pre" not in got and len(fs) == ncols:
+            got["pat_pre"] = got.pop("pat")                        # profit after tax, then the share of associates, then the total
+            labels["pat_pre"] = labels.pop("pat", "")
+        if key == "total_expenses":
+            in_exp = False
+        if key in EXPENSE_LINES and not in_exp and key not in got and "total_expenses" not in got:
+            in_exp = in_exp or key == "materials"      # never after the expenses' total (a page's stray labels printed at its end)
+        if key in ("owners", "nci"):
+            if attr != "profit" and not re.search(r"profit", low):
+                continue
+            if key == "owners":
+                owners_taken = True
+        if key in ("eps_basic", "eps_diluted") and not eps_mode and not _EPS_HEAD.search(lab):
+            continue
+        if key == "capital":
+            face = face or face_value(lab)
+        if len(fs) != ncols:
+            if fs and key not in got:
+                skipped.append(f"{key}: {len(fs)} figures for {ncols} columns")
+                unread.add(key)
+                partial.append((key, lab, fs))
+            continue
+        if key in unread and key not in got:
+            unread.discard(key)        # a heading with stray figures, then its full total ("6 Exceptional items: a) ...", "Total exceptional items")
+            partial = [p for p in partial if p[0] != key]
+        if key in got:
+            continue            # the first row of a key wins (a second "Basic" belongs to a discontinued-operations block)
+        got[key] = [value_of(f) for f in fs]
+        labels[key] = lab or "(label not in the PDF text; named by its place)"
+        prev = key
+        if key in EXPENSE_LINES and not in_exp and "total_expenses" not in got:
+            in_exp = True
+    order = list(got.keys())
+    if "pat" in got and "pat_pre" not in got and (assoc_after_pat or "associates" in got and order.index("associates") > order.index("pat")):
+        # the share of associates printed after the profit after tax, and no total after it read: that profit is before the share, never
+        # the period's profit (it is kept only as the pat tie's member)
+        got["pat_pre"] = got.pop("pat")
+        labels["pat_pre"] = labels.pop("pat", "")
+    _pick_revenue(got, labels, rev_cands, ncols)
+    if exc_parts and "exceptional" not in got:
+        # the exceptional items printed as a heading and its lines: their sum is the exceptional items (checked by the pbt tie)
+        got["exceptional"] = [(sum((v[i][0] or 0.0) for _, v in exc_parts), max(v[i][1] for _, v in exc_parts)) for i in range(ncols)]
+        labels["exceptional"] = "; ".join(lab for lab, _ in exc_parts)
+    _place_partial(cols, got, extra_lines, labels, unread, skipped, partial)
+    if "pbt" not in got and "pat" not in got:
+        return None
+    if not any(k in got for k in ("total_income", "total_expenses")) and sum(k in got for k in EXPENSE_LINES) < 3:
+        return None      # a summary of a few items ("the specified items of the standalone results") or a segment table: not the statement
+    res = _tie(cols, _basis(head, own_page if own_page is not None else text), unit, face, got, extra_lines, labels, skipped, unread)
+    res["counts"]["labelInferred"] = len(inferred)
+    res["counts"]["labelInferredBy"] = {"layout": 0, "ties": 0}
+    res["_inferred"], res["_seq"] = inferred, seq
+    for key, fs in unnamed:
+        for c, f in zip(cols, fs):
+            v = value_of(f)[0]
+            if v is None:
+                continue
+            res["dropped"].append({"column": c.isoformat(), "field": FIELD_OF.get(key) or key, "label": "", "value": v,
+                                   "reason": "a row whose label the PDF lost, at a position no labelled row of this filing fixes"})
+            res["counts"]["dropped"] += 1
+    return res
+
+
+def place(figs: Sequence[Tuple[Optional[float], int]], residual: Sequence[Optional[float]], tol: float) -> Optional[List[Tuple[Optional[float], int]]]:
+    """A row printed with blank cells, placed by the filing's own totals: `residual` is, per column, what the row must be for its tie to hold
+    (the total less every other part). Every way of putting the row's figures, in order, into that many columns is tried (blank columns count
+    as 0); a placement is kept only when it alone leaves every column within rounding (`tol`): if none does, or two do, None (the row stays
+    unread). Pure."""
+    from itertools import combinations
+    if any(r is None for r in residual):
+        return None
+    vals = [v for v, _ in figs]                    # a "-" is a column printed without a figure: 0 in its tie
+    n, k = len(residual), len(vals)
+    if k == 0 or k > n:
+        return None
+    fits = []
+    for idx in combinations(range(n), k):
+        row = [0.0] * n
+        for i, v in zip(idx, vals):
+            row[i] = v or 0.0
+        errs = [abs(residual[i] - row[i]) for i in range(n)]
+        if max(errs) <= tol:
+            fits.append((sum(errs), idx, row))
+    if not fits:
+        return None
+    fits.sort(key=lambda f: f[0])
+    best = fits[0][2]
+    if any(max(abs(a - b) for a, b in zip(best, f[2])) > tol for f in fits[1:]):
+        return None                                 # two placements giving figures beyond rounding of each other: never chosen between
+    fits = [fits[0][1]]
+    d = max([dd for _, dd in figs] or [0])
+    out: List[Tuple[Optional[float], int]] = [(None, d)] * n
+    for i, f in zip(fits[0], figs):
+        out[i] = f
+    return out
+
+
+def _place_partial(cols: List[date], got: Dict[str, Any], extra: List[Tuple[str, List[Tuple[Optional[float], int]]]], labels: Dict[str, str],
+                   unread: set, skipped: List[str], partial: List[Tuple[str, str, List[str]]]) -> None:
+    """Rows with blank cells placed by their tie (place()): one expense line among the others and the total expenses, or the exceptional items
+    between profit before exceptional items and profit before tax. A placed row is read as printed (blank = no figure) and its ties run."""
+    n = len(cols)
+
+    def col(k: str, i: int) -> Optional[float]:
+        v = got[k][i][0] if k in got else None
+        return v
+
+    def decs(keys: Sequence[str]) -> int:
+        return max([d for k in keys if k in got for _, d in got[k]] or [0])
+
+    xs = [p for p in partial if p[0] == "x"]
+    if len(xs) == 1 and "total_expenses" in got:
+        _, lab, fs = xs[0]
+        lines = [k for k in EXPENSE_LINES if k in got]
+        resid = []
+        for i in range(n):
+            t = col("total_expenses", i)
+            resid.append(None if t is None else t - sum((col(k, i) or 0.0) for k in lines) - sum((e[1][i][0] or 0.0) for e in extra))
+        d = decs(["total_expenses"] + lines)
+        placed = place([value_of(f) for f in fs], resid, 2 * 10 ** -d + 1e-9)   # tighter than a tie: a blank must not hide a figure
+        if placed:
+            extra.append((lab, [(v if v is not None else 0.0, dd) for v, dd in placed]))
+            unread.discard("x:any")
+            skipped[:] = [x for x in skipped if not x.startswith("expense line")]
+    for key, lab, fs in partial:
+        if key == "nci" and "pat" in got and "owners" in got:
+            resid = [None if col("pat", i) is None or col("owners", i) is None else col("pat", i) - col("owners", i) for i in range(n)]
+            placed = place([value_of(f) for f in fs], resid, 2 * 10 ** -decs(["pat", "owners"]) + 1e-9)
+            if placed:
+                got["nci"] = placed
+                labels["nci"] = lab
+                unread.discard("nci")
+                skipped[:] = [x for x in skipped if not x.startswith("nci:")]
+        if key == "exceptional" and "pbt" in got and "pre_exc" in got:
+            resid = [None if col("pbt", i) is None or col("pre_exc", i) is None else col("pbt", i) - col("pre_exc", i) - (col("associates", i) or 0.0)
+                     for i in range(n)]
+            tol = 2 * 10 ** -decs(["pbt", "pre_exc"]) + 1e-9
+            placed = place([value_of(f) for f in fs], resid, tol)
+            if not placed and re.search(r"expense|provision|impairment|loss|write|cost", lab, re.I) and not re.search(r"income|gain|profit", lab, re.I):
+                # an exceptional expense printed as a positive figure under a "(5-6)" total: the same placement with the figures as costs
+                placed = place([(-v if v is not None else None, d) for v, d in (value_of(f) for f in fs)], resid, tol)
+            if placed and sum(1 for p in partial if p[0] == "exceptional") == 1:
+                got["exceptional"] = placed
+                labels["exceptional"] = lab
+                unread.discard("exceptional")
+                skipped[:] = [x for x in skipped if not x.startswith("exceptional:")]
+
+
+def _pick_revenue(got: Dict[str, Any], labels: Dict[str, str], cands: List[Tuple[str, List[Tuple[Optional[float], int]]]], ncols: int) -> None:
+    """Revenue from operations when the filing prints its parts and its total ("Revenue from contract with customers", "Other operating
+    revenue", "Total revenue from operations"; or "Revenue from operations", "Income from investments ...", "Income from operations"): the row
+    of the income block that, with other income, makes total income in every column, the last such row first (a total comes after its parts).
+    When none does, the revenue row as read stays, and the income tie drops it."""
+    if "total_income" not in got or not cands:
+        return
+
+    def ties_income(vals: List[Tuple[Optional[float], int]], slack: int) -> bool:
+        for i in range(ncols):
+            t, r = got["total_income"][i][0], vals[i][0]
+            o = got["other_income"][i][0] if "other_income" in got else 0.0
+            d = max(got["total_income"][i][1], vals[i][1])
+            if t is None or r is None or abs((r or 0.0) + (o or 0.0) - t) > slack * 10 ** -d + 1e-9:
+                return False
+        return True
+
+    for lab, vals in reversed(cands):
+        if ties_income(vals, 3):
+            got["revenue"] = vals
+            labels["revenue"] = lab
+            return
+    if 2 <= len(cands) <= 4:
+        # the parts printed with no total of their own ("Sale of products/ services", "Other operating revenue"): their sum, kept only when it
+        # makes total income with other income in every column
+        summed = [(sum((v[i][0] or 0.0) for _, v in cands),
+                   max(v[i][1] for _, v in cands)) for i in range(ncols)]
+        if ties_income(summed, len(cands) + 2):
+            got["revenue"] = summed
+            labels["revenue"] = "sum of: " + "; ".join(lab for lab, _ in cands)
+
+
+def _v(got: Dict[str, List[Tuple[Optional[float], int]]], key: str, i: int) -> Tuple[Optional[float], int]:
+    return got[key][i] if key in got else (None, 0)
+
+
+def _tie(cols: List[date], basis: str, unit: Optional[Tuple[float, str]], face: Optional[float], got: Dict[str, Any],
+         extra: List[Tuple[str, List[Tuple[Optional[float], int]]]], labels: Dict[str, str], skipped: List[str],
+         unread: Optional[set] = None) -> Dict[str, Any]:
+    kinds = _period_kind(cols)
+    out: Dict[str, Any] = {"reader": READER, "basis": basis, "unit": unit[1] if unit else None, "faceValue": face,
+                           "columns": [], "dropped": [], "counts": {"kept": 0, "dropped": 0}, "notRead": list(skipped)}
+    if unit is None:
+        out["dropped"].append({"column": None, "field": None, "reason": "the table states no unit"})
+        out["counts"]["dropped"] += sum(1 for k in got for _ in cols)
+        return out
+    mult = unit[0]
+    for i, end in enumerate(cols):
+        ties: List[Tuple[str, List[str], bool]] = []
+
+        def val(k: str) -> Optional[float]:
+            return _v(got, k, i)[0]
+
+        def dec(k: str) -> int:
+            return _v(got, k, i)[1]
+
+        def check(name: str, parts: List[Tuple[str, float]], total: str) -> None:
+            """sum(sign * part) = total, all present (a part printed "-" counts as 0). A tie with a row FinLit saw but could not read (its
+            figures did not make one per column) is not run: it would fail for FinLit's reason, not the filing's."""
+            if unread and (total in unread or any(k in unread for k, _ in parts)
+                           or ("x:any" in unread and any(k.startswith("x:") or k in EXPENSE_LINES for k, _ in parts))):
+                return
+            if total not in got or val(total) is None and total != "pbt":
+                return
+            present = [(k, s) for k, s in parts if k in got or k.startswith("x:")]
+            if not present:
+                return
+            s = 0.0
+            decs = [dec(total)]
+            for k, sign in present:
+                if k.startswith("x:"):
+                    v, d = extra[int(k[2:])][1][i]
+                else:
+                    v, d = _v(got, k, i)
+                s += sign * (v or 0.0)
+                decs.append(d)
+            ok = abs(s - (val(total) or 0.0)) <= _tol(decs, len(present))
+            ties.append((name, [k for k, _ in present] + [total], ok))
+
+        check("income", [("revenue", 1), ("other_income", 1)], "total_income")
+        exp_parts = [(k, 1) for k in EXPENSE_LINES if k in got] + [(f"x:{j}", 1) for j in range(len(extra))]
+        if exp_parts:
+            check("expenses", exp_parts, "total_expenses")
+        if "total_expenses" in got:
+            check("before_exc", [("total_income", 1), ("total_expenses", -1)], "pre_exc")
+        elif exp_parts:
+            check("before_exc", [("total_income", 1)] + [(k, -1) for k, _ in exp_parts], "pre_exc")
+        base = [("pre_exc", 1)] if "pre_exc" in got else ([("total_income", 1), ("total_expenses", -1)] if "total_expenses" in got else [])
+        assoc_in_pbt = False
+        if base:
+            n0 = len(ties)
+            check("pbt", base + [("exceptional", 1), ("associates", 1)], "pbt")
+            if len(ties) > n0 and ties[-1][2] and "associates" in got:
+                assoc_in_pbt = True
+            elif len(ties) > n0 and not ties[-1][2] and "associates" in got:
+                ties.pop()
+                check("pbt", base + [("exceptional", 1)], "pbt")
+            elif len(ties) == n0 + 1 and "associates" in got:
+                assoc_in_pbt = True
+        if any(k in got for k in TAX_PARTS) and "tax_total" in got:
+            check("tax", [(k, 1) for k in TAX_PARTS], "tax_total")
+        tax_key = "tax_total" if "tax_total" in got else None
+        if tax_key is None and any(k in got for k in TAX_PARTS):
+            tax_parts = [(k, -1) for k in TAX_PARTS]
+        else:
+            tax_parts = [(tax_key, -1)] if tax_key else []
+        tax_sign = 1.0
+        if "pat_pre" in got:
+            check("pat", [("pbt", 1)] + tax_parts + [("discontinued", 1)], "pat_pre")
+            check("pat_assoc", [("pat_pre", 1), ("associates", 1)], "pat")
+        elif "pbt" in got and "pat" in got:
+            n0 = len(ties)
+            pat_parts = [("pbt", 1)] + tax_parts + [("discontinued", 1)]
+            check("pat", pat_parts, "pat")
+            if len(ties) > n0 and not ties[-1][2] and "associates" in got and not assoc_in_pbt:
+                ties.pop()
+                check("pat", pat_parts + [("associates", 1)], "pat")
+            if len(ties) > n0 and not ties[-1][2] and tax_parts:
+                # a filing that prints the tax as a negative figure to be added ("8. Tax expense  a. Current tax (1,804.11)", "9. Profit after
+                # tax (7 + 8)"): the same tie with the tax added; the tax is then stored as the cost it is (positive), as FinEdge stores it
+                ties.pop()
+                check("pat", [("pbt", 1)] + [(k, 1) for k, _ in tax_parts] + [("discontinued", 1)], "pat")
+                if ties[-1][2]:
+                    tax_sign = -1.0
+        if "owners" in got and "nci" in got:
+            check("owners", [("owners", 1), ("nci", 1)], "pat")
+        # EPS: profit / (capital / face value)
+        prof_key = "owners" if val("owners") is not None else "pat"
+        eps_ok = None
+        if face and val("capital") and val("eps_basic") is not None and val(prof_key) is not None:
+            shares = val("capital") * mult / face
+            implied = val(prof_key) * mult / shares if shares else None
+            e = val("eps_basic")
+            if implied is not None:
+                eps_ok = abs(e - implied) <= max(0.03 * abs(implied), 10 ** -dec("eps_basic") * 1.01 + 0.005)
+                ties.append(("eps", ["eps_basic", "capital"], bool(eps_ok)))     # a weak tie (3%): it bears out the EPS, never the profit
+                if val("eps_diluted") is not None:
+                    d_ok = bool(eps_ok) and (val("eps_diluted") <= e + 1e-9 if e >= 0 else val("eps_diluted") >= e - 1e-9 or True)
+                    ties.append(("eps_diluted", ["eps_diluted", "eps_basic"], d_ok))
+        passed = {k for _, ks, ok in ties if ok for k in ks}
+        order = list(got.keys())
+        pbt_tied = any(n == "pbt" and ok for n, _, ok in ties)
+        assoc_unsure = ("associates" in got and "pbt" in got and order.index("associates") < order.index("pbt") and not pbt_tied
+                        and (val("associates") or 0.0) != 0.0)
+        failed = [(n, ks) for n, ks, ok in ties if not ok]
+        inconsistent = [n for n, ks in failed if all(k in passed for k in ks)]
+        col: Dict[str, Any] = {"periodEnd": end.isoformat(), "kind": kinds[i], "ties": {n: ok for n, _, ok in ties}, "row": {},
+                               "_members": [(n, list(ks), ok) for n, ks, ok in ties]}
+        for key in list(got.keys()):
+            v = val(key)
+            fe = FIELD_OF.get(key)
+            if inconsistent:
+                reason = f"the {', '.join(inconsistent)} tie fails although its figures hold elsewhere: the column is inconsistent"
+            elif key == "pbt" and assoc_unsure and key in passed:
+                reason = ("includes the share of associates printed above it, which no tie bears out; FinEdge's profit before tax is before "
+                          "that share")
+            elif key in passed:
+                reason = None
+            else:
+                fails = [n for n, ks in failed if key in ks]
+                reason = (f"does not tie ({', '.join(fails)})" if fails else "no total of the filing bears it out")
+            if reason is None:
+                if fe is None or v is None and key not in ("exceptional", "associates", "discontinued", "other_income", "nci"):
+                    continue
+                if key in ("eps_basic", "eps_diluted"):
+                    col["row"][fe] = v
+                else:
+                    sign = tax_sign if key == "tax_total" or key in TAX_PARTS else 1.0
+                    amt = (v or 0.0)
+                    if key == "pbt" and assoc_in_pbt and "associates" in passed:
+                        # FinEdge's profitBeforeTax is before the share of associates (the site's check: pat = pbt - tax + associates);
+                        # a filing whose "Profit before tax" includes that share is stored the same way, so both read alike
+                        amt -= (val("associates") or 0.0)
+                    col["row"][fe] = round(amt * mult * sign, 2)
+                out["counts"]["kept"] += 1
+            else:
+                if v is None:
+                    continue
+                out["dropped"].append({"column": end.isoformat(), "kind": kinds[i], "field": fe or key, "label": labels.get(key, ""),
+                                       "value": v, "reason": reason})
+                out["counts"]["dropped"] += 1
+        if not inconsistent and "tax_total" not in got and "taxExpense" not in col["row"] and all(k in passed for k in TAX_PARTS if k in got) and any(k in got for k in TAX_PARTS):
+            col["row"]["taxExpense"] = round(sum((val(k) or 0.0) for k in TAX_PARTS) * mult * tax_sign, 2)
+        if "owners" not in got and "profitLossForPeriod" in col["row"] and basis == "standalone":
+            col["row"]["profitOrLossAttributableToOwners"] = col["row"]["profitLossForPeriod"]
+        if face and "capital" in passed and val("capital") and not inconsistent:
+            col["row"]["paidUpEquityShareCapital"] = round(val("capital") * mult, 2)
+            col["row"]["faceValue"] = face
+            col["row"]["shares"] = round(val("capital") * mult / face)
+        out["columns"].append(col)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ a whole filing
+def page_text(p: Any) -> str:
+    if isinstance(p, dict):
+        return str(p.get("text") or p.get("body") or "")
+    return str(p or "")
+
+
+def read(pages: Sequence[Any], known: Optional[Sequence[Sequence[str]]] = None) -> List[Dict[str, Any]]:
+    """Every statement of results in a filing's pages (standalone and consolidated), each with its page number. A table that runs over is read
+    with the next page appended (the next page's own head, when it has one, starts a table of its own). The first table of each basis wins.
+    Pure."""
+    texts = [_norm(page_text(p)) for p in pages]
+    units = {u for u in (unit_of(t) for t in texts) if u}
+    default_unit = next(iter(units)) if len(units) == 1 else None    # a page without a unit takes the filing's, only when every page agrees
+    out: List[Dict[str, Any]] = []
+    seen = set()
+    for i, t in enumerate(texts):
+        if not _head_and_columns(t):
+            continue
+        joined = t
+        if i + 1 < len(texts) and not _head_and_columns(texts[i + 1]):
+            joined = t + "\n" + texts[i + 1]
+        tab = read_table(joined, default_unit, own_page=t)
+        if not tab or tab["basis"] in seen:
+            continue
+        seen.add(tab["basis"])
+        tab["page"] = i + 1
+        tab["_text"] = (joined, t)
+        out.append(tab)
+    # a row named by its place stays named only when another table of the same filing prints that label at that position (after the same
+    # labelled row); otherwise the table is read again without naming it, and its figures are dropped with the reason
+    for k, tab in enumerate(out):
+        if tab.get("_inferred"):
+            others = [x.get("_seq") or [] for j, x in enumerate(out) if j != k] + [list(sq) for sq in (known or [])]
+            fixed = set()
+            for a, b in tab["_inferred"]:
+                if any((a, b) in zip(sq, sq[1:]) for sq in others):
+                    fixed.add((a, b))
+                    tab["counts"]["labelInferredBy"]["layout"] += 1
+                elif _fixed_by_ties(tab, b, {y for _, y in tab["_inferred"]} - {b}):
+                    fixed.add((a, b))
+                    tab["counts"]["labelInferredBy"]["ties"] += 1
+            if len(fixed) < len(tab["_inferred"]):
+                again = read_table(tab["_text"][0], default_unit, own_page=tab["_text"][1], infer=fixed)
+                if again:
+                    again["page"] = tab["page"]
+                    again["counts"]["labelInferredBy"] = dict(tab["counts"]["labelInferredBy"])
+                    out[k] = again
+    for tab in out:
+        tab["labelled"] = list(tab.get("_seq") or [])      # the labelled rows' keys in order: `known` for the company's next filing
+        for priv in ("_inferred", "_seq", "_text"):
+            tab.pop(priv, None)
+        for col in tab.get("columns") or []:
+            col.pop("_members", None)
+    return out
+
+
+def _fixed_by_ties(tab: Dict[str, Any], key: str, other_unlabelled: set) -> bool:
+    """A row named by its place whose identity the arithmetic fixes: in every column it has a figure, it is in two or more ties that hold, and no
+    tie it is in has another row named by its place (two such rows in one tie could be swapped and still tie). Pure."""
+    seen = False
+    for col in tab.get("columns") or []:
+        mine = [(n, ks, ok) for n, ks, ok in col.get("_members") or [] if key in ks]
+        if not mine:
+            continue
+        seen = True
+        if sum(1 for _, _, ok in mine if ok) < 2 or any(other_unlabelled & set(ks) for _, ks, _ in mine):
+            return False
+    return seen
+
+
+def quarter_rows(tables: Iterable[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
+    """FinEdge-shaped quarterly rows per basis from the read tables: the quarter columns only, each with its period_end (YYYYMMDD, as FinEdge
+    stores it). Pure."""
+    out: Dict[str, List[Dict[str, Any]]] = {}
+    for tab in tables:
+        for col in tab.get("columns", []):
+            if col["kind"] != "Q" or not col["row"]:
+                continue
+            row = dict(col["row"])
+            row["period_end"] = int(col["periodEnd"].replace("-", ""))
+            out.setdefault(tab["basis"], []).append(row)
+    return out
