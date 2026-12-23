@@ -23,6 +23,7 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B67": {"MKT-24": "How often does the market fall 10% or more in a year?"},
     "B66": {"XIM-10": "Which markets are growing fastest for Indian engineering goods?"},
     "B65": {"M6-14": "Which Indian pharma companies received USFDA warning letters or import alerts in 2026?"},
     "B64": {"ECO-17": "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?"},
@@ -83,7 +84,7 @@ NEXT_RELEASE = {
     "B65": date(2027, 1, 31),    # FDA has no release calendar; FinLit re-reads the warning letter list and Import Alert 66-40 monthly
     "B66": date(2027, 1, 15),    # DGCI&S's November 2026 trade data, about mid-January 2027
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49", "B52", "B58", "B59", "B60", "B61", "B62", "B63"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ
