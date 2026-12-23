@@ -284,6 +284,16 @@ filings (FY columns).
   borrowings of 2,186.2 crore (the series' basis, with leases), the filing's own 69.6 crore beside; Adani's restated March column fills
   nothing. The job reads 120 filings in 12.6 s at a peak of 72.7 MB (65.1 MB for the worker's imports).
 
+## SME half-yearly filings (23 Dec 2026)
+
+A company on the SME platform files its results half-yearly (SEBI LODR Reg 33). Its table's columns are the half year, the previous half year,
+the same half year a year ago and the year (with the March half: the year and the year before), and its head says "half year". C2 found the
+reader read none of them (Rajesh Power, 544291). `pl.half_columns` reads that shape when the quarterly shape is not there. The columns are
+`H1` (six months to 30 September), `H2` (six months to 31 March) and `FY`, with every tie of the quarterly reader. None is `Q`, so the store,
+the proof and the XBRL check, which take quarters only, are unchanged, and quarterly reading is untouched (it is tried first). Storing
+half-years (a statement of their own in filing_statement_rows, a migration) and the reader version bump that re-reads filings come with that
+step. The fixtures (`abc_sme_h1fy27`, `abc_sme_h2fy26`) are SYNTHETIC until a real kept SME filing confirms the layout.
+
 ## The check against the exchange's XBRL: `backend/finlit/resultsread/xbrlcmp.py` (23 Dec 2026)
 
 The coordinator asked for a read-only check of the reader against the XBRL that companies file with their Reg 33 results. The XBRL is on the
