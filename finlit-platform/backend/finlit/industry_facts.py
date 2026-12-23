@@ -2,6 +2,7 @@
 
     GET /api/industry-facts/ownership?level=industry&name=Banks[&from=Jun 2026&to=Sep 2026]
     GET /api/industry-facts/insider?level=industry&name=Banks[&days=90]     (step c, below)
+    GET /api/industry-facts/esg?level=industry&name=Cement%20%26%20Cement%20Products   (ESG from the BRSR, below)
 
 For every company NSE classifies at that level (company_classification: macro_sector, sector, industry or basic_industry), the holdings of the
 last two quarters most of them have filed (or the two asked), each with its change:
@@ -179,6 +180,43 @@ async def industry_insider(request: Request, level: str = Query("industry", max_
     started = time.perf_counter()
     status, body = await insider(request.app.state.store.pool, level, name, days)
     raw = jsonx.dumps(body)
+    headers = {"Cache-Control": CACHE if status == 200 else "no-store", "ETag": '"' + hashlib.sha1(raw).hexdigest()[:20] + '"',   # nosec B324 - cache validator
+               "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}"}
+    return Response(content=raw, media_type="application/json", status_code=status, headers=headers)
+
+
+# ---------------------------------------------------------------------------------------------------- ESG: the companies' BRSR figures
+async def esg(pool: Any, level: str, name: str) -> Tuple[int, Dict[str, Any]]:
+    """An industry's ESG block from the BRSR figures read by rules (kpireg/esg.py): the newest year most companies printed, per measure the
+    companies, their sum or median and each company's figure with its report, page and year; the others named with their reason."""
+    from .kpireg import brsr as B
+    from .kpireg import esg as E
+    col = LEVELS.get(level)
+    if not col:
+        return 400, {"detail": f"level is one of: {', '.join(sorted(set(LEVELS)))}"}
+    async with pool.acquire() as conn:
+        cos = await conn.fetch(f"SELECT c.symbol, co.name FROM company_classification c LEFT JOIN companies co ON co.symbol = c.symbol "   # nosec B608 - col is one of four constants
+                               f"WHERE c.{col} = $1", name)
+        syms = [r["symbol"] for r in cos]
+        if not syms:
+            return 404, {"detail": f"No company is classified under {name!r} at the {col.replace('_', ' ')} level."}
+        names = {r["symbol"]: r["name"] for r in cos if r["name"]}
+        values = [dict(r) for r in await conn.fetch(
+            "SELECT symbol, kpi, period, period_end, value, unit, link, filed, page, quote FROM kpi_rule_values "
+            "WHERE reader = $1 AND symbol = ANY($2::text[])", B.READER, syms)]
+        kept = {r["symbol"]: r["filed"] for r in await conn.fetch(
+            "SELECT symbol, max(filed) AS filed FROM document_pages WHERE kind = $1 AND symbol = ANY($2::text[]) GROUP BY symbol", E.ANNUAL, syms)}
+    return 200, {"level": col, "name": name, **E.summary(syms, names, values, kept), "source": "BRSR in each company's annual report",
+                 "disclaimer": H.DESCRIBE_NOTE}
+
+
+@router.get("/api/industry-facts/esg")
+async def industry_esg(request: Request, level: str = Query("industry", max_length=20), name: str = Query(..., min_length=2, max_length=120)) -> Response:
+    """An industry's ESG figures from its companies' BRSR: energy (with the renewable share), Scope 1 and 2 emissions, water, employees and the
+    share of women, each with its report, page and year."""
+    started = time.perf_counter()
+    status, body = await esg(request.app.state.store.pool, level, name)
+    raw = jsonx.dumps(body, default=str)
     headers = {"Cache-Control": CACHE if status == 200 else "no-store", "ETag": '"' + hashlib.sha1(raw).hexdigest()[:20] + '"',   # nosec B324 - cache validator
                "Server-Timing": f"app;dur={(time.perf_counter() - started) * 1000:.2f}"}
     return Response(content=raw, media_type="application/json", status_code=status, headers=headers)
