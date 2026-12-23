@@ -1,0 +1,551 @@
+{
+ "doc_id": "A-B-power--power--power-trading",
+ "path": "/learn/sectors/power/power/power-trading",
+ "title": "Power Trading",
+ "level": "sub",
+ "view": "full",
+ "eb": "Sub-industry · Deep report",
+ "sub": "How India's licensed power traders earn a few paise a unit, from PTC India, the one listed trader, to NTPC's and Tata Power's trading companies: CERC's margin cap, the exchanges' rise, the Jul–Sep 2026 quarter, debt and valuation.",
+ "as_of": "2026-12-21",
+ "reviewed": null,
+ "facts": "docs/learn-deep/facts/A-B-power--power--power-trading.json",
+ "type": "full",
+ "questions": [
+  "How does a power trader like PTC India make money?",
+  "What is CERC's cap on the trading margin?",
+  "Are power exchanges taking business from traders?"
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "key",
+   "title": "Key highlights",
+   "short": "Highlights",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/PTC\">PTC India</a>, the only listed power trader, is worth ₹<span class=\"lv\" data-lv=\"c:PTC:market_cap:0g\">3,955</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); it traded 32.46 billion units in Jul–Sep 2026 (+24%), and held 31.80% of the volume CERC's licensed traders handled in FY25.",
+   "body_html": "<ol class=\"kd-kf\"><li><b>Size.</b> <span>The sub-industry has <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company, <a class=\"kd-lk2\" href=\"/stocks/PTC\">PTC India</a>, worth ₹<span class=\"lv\" data-lv=\"c:PTC:market_cap:0g\">3,955</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); its share price moved <span class=\"lv\" data-lv=\"c:PTC:return_1y:1s\">−15.1</span>% over the year.</span></li><li><b>Volume.</b> <span>PTC India traded 32.46 billion units of power in Jul–Sep 2026, 24% more than a year earlier, while its standalone profit fell to ₹113 Cr from ₹134 Cr, the company reported on 2 Nov 2026; FinLit's own basis, net profit attributable to shareholders, could not be read because its statements were not stored.</span></li><li><b>Market share.</b> <span>PTC India handled 31.80% of all the power traded by CERC's trading licensees in FY25 and 31.16% in March 2026; the top five licensees held 81.19% in FY25.</span></li><li><b>Thin margins.</b> <span>Traders charged a weighted average trading margin of ₹0.019 a unit (kWh) in FY25 and ₹0.013 in March 2026, against a cap of 7 paise a unit set by CERC's regulations of 2020.</span></li><li><b>Exchanges grow, traders shrink.</b> <span>Power traded on the exchanges rose to 143.75 billion units in FY25, while power traded through traders was 26.25 billion units, down from 41.02 billion units in FY24 (CERC).</span></li><li><b>Market size.</b> <span>India's short-term power market and deviation (DSM) volume was 238.35 billion units in FY25, about 13.03% of the electricity generated; the part through traders and exchanges was worth about ₹89,681 crore.</span></li><li><b>Demand.</b> <span>India's power use rose 21.9% to 159.8 billion units in October 2026, and IEX's volume rose 16.5% to 13.1 billion units.</span></li></ol>",
+   "blocks": [],
+   "lenses": [
+    "all",
+    "long",
+    "active",
+    "analyst",
+    "fund",
+    "new"
+   ],
+   "words": 235
+  },
+  {
+   "no": 2,
+   "key": "overview",
+   "title": "The sub-industry today",
+   "short": "Sub-industry today",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "<span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company, <a class=\"kd-lk2\" href=\"/stocks/PTC\">PTC India</a>, makes up the sub-industry (₹<span class=\"lv\" data-lv=\"c:PTC:market_cap:0g\">3,955</span> Cr, <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>); CERC counted 664 inter-state trading licensees on 31 Mar 2025, of which 44 traded in FY25.",
+   "body_html": "<p>A power trader buys electricity from a seller, usually a generating company or a state utility with power to spare, and sells it to a buyer, usually a state distribution utility or a large industrial user, on contracts from a day to a year or more. The trader holds a licence from the Central Electricity Regulatory Commission (CERC) for trade between states, and earns a small margin on each unit it passes on, plus, in PTC India's description of its own business, a late-payment surcharge when a utility pays late. Power exchanges such as Indian Energy Exchange (IEX) run the other half of the short-term market: auctions for the next day and the next hour where buyers and sellers meet without a trader. Traders also trade on the exchanges for their clients.</p><p><b>The shape.</b> FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company in Power Trading: <a class=\"kd-lk2\" href=\"/stocks/PTC\">PTC India Ltd</a>, worth ₹<span class=\"lv\" data-lv=\"c:PTC:market_cap:0g\">3,955</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). It is therefore <span class=\"lv\" data-lv=\"c:PTC:share_of_value_pct:1\">100.0</span>% of the sub-industry's listed value, and the top-five and top-ten shares of value are the same company. The listed share of the trading market is far smaller than that: by CERC's count, 664 companies held an inter-state trading licence on 31 Mar 2025, 44 of them traded in FY25, and the one listed trader, PTC India, handled 31.80% of the volume that all licensees traded that year. The rest went through unlisted traders and through the trading arms of listed groups, such as NTPC Vidyut Vyapar Nigam (NTPC) and Tata Power Trading (Tata Power), whose figures sit inside their parents' results and in no sum here. It is concentrated: the top five licensees handled 81.19% of the traded volume in FY25 and 79.59% in March 2026, and CERC rates its concentration index (HHI) of 0.1760 for FY25 as moderate.</p><p><b>Where it sits.</b> Power Trading is the trading part of the Power industry; PTC India, worth ₹<span class=\"lv\" data-lv=\"c:PTC:market_cap:0g\">3,955</span> Cr, is the industry's only listed company in this sub-industry. The industry's generators, transmission and distribution companies, and the industry's own figures, are in the <a class=\"kd-lk2\" href=\"/learn/sectors/power/power?view=full\">Power industry deep report</a>, which this report links to and does not repeat.</p><p><b>The channels.</b> The value chain runs from the power plant to the buyer through one of three routes. Of the 238.35 billion units of short-term power and deviation volume in FY25, 143.75 billion units went through the three power exchanges, 26.25 billion units through traders on bilateral contracts, and 36.21 billion units in direct bilateral deals between a seller and a buyer; the rest was the deviation settlement volume, the power a utility or plant drew or injected away from its schedule. Most of India's power never enters this market: the short-term market was about 13.03% of the electricity generated in FY25, and distribution utilities procure the rest mainly on long-term contracts.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The sub-industry at a glance</caption><thead><tr><th>Indicator</th><th class=\"kd-r\">Latest</th><th>Date</th><th>What it means</th></tr></thead><tbody><tr><td>Listed companies</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"a:companies:0\">1</span> (PTC India)</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>The sub-industry's listed value is one company's</td></tr><tr><td>Listed value</td><td class=\"kd-r\">₹<span class=\"lv\" data-lv=\"a:total_value_cr:0g\">3,955</span> Cr</td><td><span class=\"lv\" data-lv=\"d\">21 Dec 2026</span></td><td>PTC India's market value</td></tr><tr><td>Inter-state trading licensees</td><td class=\"kd-r\">664</td><td>31 Mar 2025</td><td>CERC's count of licence holders</td></tr><tr><td>Licensees that traded</td><td class=\"kd-r\">44</td><td>FY25</td><td>Most licence holders did not trade</td></tr><tr><td>PTC India's share of traded volume</td><td class=\"kd-r\">31.80%</td><td>FY25</td><td>The largest licensee (CERC)</td></tr><tr><td>Top five licensees' share</td><td class=\"kd-r\">81.19%</td><td>FY25</td><td>A concentrated market</td></tr><tr><td>Short-term market and DSM</td><td class=\"kd-r\">238.35 billion units</td><td>FY25</td><td>About 13.03% of generation</td></tr><tr><td>Weighted average trading margin</td><td class=\"kd-r\">₹0.019 a unit</td><td>FY25</td><td>Below the 7 paise cap</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 470
+  },
+  {
+   "no": 3,
+   "key": "demand",
+   "title": "Demand and market size",
+   "short": "Demand",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "India's short-term power market and DSM volume grew about 9.2% to 238.35 billion units in FY25 (CERC); in October 2026 power use rose 21.9% to 159.8 billion units and IEX's volume 16.5%.",
+   "body_html": "<p>A trader's volume depends on how much power changes hands outside long-term contracts, and on how much of that passes through a trader rather than an exchange or a direct deal. CERC's market monitoring reports measure both. In FY25 the short-term market and the deviation volume together came to 238.35 billion units, up from 218.22 billion units in FY24, an annual growth of about 9.2%. That was about 13.03% of the electricity generated in India that year. Leaving out the deviation volume and direct deals between entities, 170.0 billion units were traded through traders and exchanges, worth about ₹89,681 crore.</p><p><b>Who buys and when.</b> Utilities and industry buy short-term power when their own contracts fall short of demand: in a heat wave, a season of low hydro or wind output, or when a plant trips. Of the power bought from traders on bilateral contracts in FY25, 86.4% was round-the-clock power, 11.7% was for periods other than the round-the-clock and peak blocks, and 1.9% was for peak hours alone, so traders mostly supply steady blocks of power for weeks or months. The latest demand figures in FinLit's sources are monthly: India's power use rose 21.9% to 159.8 billion units in October 2026, and IEX's volume rose 16.5% to 13.1 billion units, with its real-time market up 23.7% to 5.67 billion units (IEX's monthly update, government consumption data).</p><p><b>The traders' slice is shrinking.</b> The volume through traders has not grown with the market. CERC's table shows 26.72 billion units through traders in FY10, a peak of 47.32 billion units in FY19, 41.02 billion units in FY24 and 26.25 billion units in FY25. Over FY10 to FY25 the traders' volume changed at a compound rate of -0.1% a year, while the exchanges' volume grew 22.1% a year, to 143.75 billion units. The traders' share of the short-term and deviation volume fell from 40.50% in FY10 to 18.80% in FY24 and 11.01% in FY25. CERC notes that volumes from FY24 on follow a new regime (the General Network Access rules from 1 Oct 2023) and are not strictly comparable with earlier years.</p><p><b>Across borders.</b> CERC's annual report says India imports electricity from Bhutan and exports it to Bangladesh, Nepal and Myanmar, and has been a net exporter since FY17. In March 2026 neighbouring countries, including Nepal and Bhutan, bought 411.92 million units in IEX's day-ahead market and sold none there (CERC); PTC India lists cross-border power trade among its business lines.</p><p><b>A single month.</b> In March 2026, the latest monthly report on CERC's site, the short-term and deviation volume was 23,819.33 million units, 17.71% of generation; the power exchanges' collective market carried 54.36% of it, and bilateral deals (through traders, the exchanges' term contracts and direct) 7,653.13 million units.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Short-term power market, FY24 against FY25 (CERC)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">FY24</th><th class=\"kd-r\">FY25</th></tr></thead><tbody><tr><td>Short-term market and DSM volume (billion units)</td><td class=\"kd-r\">218.22</td><td class=\"kd-r\">238.35</td></tr><tr><td>Through traders (billion units)</td><td class=\"kd-r\">41.02</td><td class=\"kd-r\">26.25</td></tr><tr><td>Traders' share of short-term and DSM volume</td><td class=\"kd-r\">18.80%</td><td class=\"kd-r\">11.01%</td></tr><tr><td>Through power exchanges (billion units)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">143.75</td></tr><tr><td>Direct bilateral (billion units)</td><td class=\"kd-r\">–</td><td class=\"kd-r\">36.21</td></tr><tr><td>Price through traders (₹ a unit)</td><td class=\"kd-r\">7.33</td><td class=\"kd-r\">7.17</td></tr><tr><td>Price on the exchanges (₹ a unit)</td><td class=\"kd-r\">5.82</td><td class=\"kd-r\">4.93</td></tr><tr><td>Bilateral trader market (₹ crore)</td><td class=\"kd-r\">30,061</td><td class=\"kd-r\">18,822</td></tr><tr><td>Power exchange market (₹ crore)</td><td class=\"kd-r\">70,669</td><td class=\"kd-r\">70,860</td></tr></tbody></table></div><p>A dash marks a figure CERC's report gives only for FY25 in the parts read for this report.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 473
+  },
+  {
+   "no": 4,
+   "key": "money",
+   "title": "How companies here make money",
+   "short": "Business model",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PTC India's revenue was ₹5,812 Cr in Jul–Sep 2026 and its standalone profit ₹113 Cr: a trader's revenue is the full price of the power it resells, and traders charged ₹0.019 a unit on average in FY25.",
+   "body_html": "<p>A trader's revenue counts the whole value of the power it sells, not just its fee. When PTC India buys a unit from a generator and sells it to a utility, the sale price is its revenue and the purchase price its main cost, so revenue is large and the margin over it is thin. The trading margin, the difference the trader keeps on each unit, is capped by CERC at 7 paise a unit (kWh) under its regulations of 2020, and the weighted average margin traders actually charged on bilateral deals was ₹0.019 a unit in FY25 and ₹0.013 a unit in March 2026. At the FY25 average price through traders of ₹7.17 a unit, the margin is a very small part of what the buyer pays.</p><p><b>A worked example: PTC India in Jul–Sep 2026.</b> FinLit had not stored PTC India's statements when this report's fact file was built, so the steps below use the figures in FinLit's analyst-written Quick view and the company's own results of 2 Nov 2026. Revenue from operations was ₹5,812 Cr, 6.5% more than a year earlier. Volume rose faster than revenue: PTC India traded 32.46 billion units, 24% more. Its standalone profit, as the company reported it, fell to ₹113 Cr from ₹134 Cr, about 15% lower, and its consolidated profit was ₹159 Cr. FinLit's own basis for net profit is profit attributable to shareholders (after minority interests); that figure could not be read for this quarter because the statements were not stored. Revenue rising 6.5% while volume rose 24% means the average value of each unit traded was lower than a year earlier; the company's filing in FinLit's sources does not split the change between prices and mix, and this report does not guess it.</p><p><b>One deal, unit by unit.</b> Every licensee files a monthly Form IV with CERC listing each short-term deal. Powerpulse Trading Solutions, Adani Energy Solutions' trading company, published its June 2026 form on its parent's site. Its first round-the-clock deal that month moved 240.98020 million units from Adani Power's Raipur plant in Chhattisgarh to Gujarat Urja Vikas Nigam, Gujarat's power purchaser, from 1 to 30 Jun 2026: Powerpulse paid the seller ₹6.0375 a unit, charged the buyer ₹6.0400 and kept a trading margin of ₹0.0025 a unit. Almost all of the sale value passes through to the generator; the trader's revenue is large and its margin a sliver of it.</p><p><b>Where else money comes from.</b> FinLit's Quick view names four parts of a trader's economics: the trading margin of a few paise a unit; the surcharge, interest a utility pays when it settles its bills late; volume, since more units earn more margin; and credit risk, since state utilities can pay late. FinLit's trailing figures put PTC India's operating margin, operating profit over revenue, at 5.2%. The exchanges earn differently: a fee on each unit traded, with no purchase cost, so IEX's profit of ₹139 Cr in Jul–Sep 2026 was most of its ₹167 Cr of revenue. IEX is a capital-markets company in FinLit's classification and is not part of this sub-industry; its figures are given to show the other model.</p><p>PTC India said on its results call of 3 Nov 2026 that growth would come through volume rather than margin expansion, as competition is intense. The CERC figures above show why margin expansion is hard: the margin charged has stayed well under the cap for years.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>PTC India's quarter, Jul–Sep 2026 (the company's figures)</caption><thead><tr><th>Line</th><th class=\"kd-r\">Jul–Sep 2026</th><th class=\"kd-r\">Change on a year earlier</th><th>Basis</th></tr></thead><tbody><tr><td>Revenue from operations</td><td class=\"kd-r\">₹5,812 Cr</td><td class=\"kd-r\"><span class=\"kd-up\">+6.5%</span></td><td>FinLit's Quick view</td></tr><tr><td>Power traded</td><td class=\"kd-r\">32.46 billion units</td><td class=\"kd-r\"><span class=\"kd-up\">+24%</span></td><td>Company results, 2 Nov 2026</td></tr><tr><td>Standalone profit</td><td class=\"kd-r\">₹113 Cr</td><td class=\"kd-r\"><span class=\"kd-dn\">−15%</span></td><td>Company results (₹134 Cr a year earlier)</td></tr><tr><td>Consolidated profit</td><td class=\"kd-r\">₹159 Cr</td><td class=\"kd-r\">–</td><td>Company results</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>One trader's deal, June 2026 (Powerpulse Trading Solutions' Form IV)</caption><thead><tr><th>Item</th><th class=\"kd-r\">Figure</th></tr></thead><tbody><tr><td>Scheduled volume</td><td class=\"kd-r\">240.98020 million units</td></tr><tr><td>Rate paid to the seller (Adani Power, Raipur)</td><td class=\"kd-r\">₹6.0375 a unit</td></tr><tr><td>Rate charged to the buyer (Gujarat Urja Vikas Nigam)</td><td class=\"kd-r\">₹6.0400 a unit</td></tr><tr><td>Trading margin kept</td><td class=\"kd-r\">₹0.0025 a unit</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "long",
+    "analyst"
+   ],
+   "words": 569
+  },
+  {
+   "no": 5,
+   "key": "quarter",
+   "title": "The latest quarter in numbers",
+   "short": "Latest quarter",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "In Jul–Sep 2026 the sub-industry's one listed trader, PTC India, traded 32.46 billion units (+24%) on revenue of ₹5,812 Cr (+6.5%), while its standalone profit fell 15% to ₹113 Cr.",
+   "body_html": "<p>FinLit's quarter sums add each company's own lines from its stored results. For Power Trading there is nothing to add: the sub-industry has <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company, and its statements were not stored when the fact file was built. So the quarter here is PTC India's, from the company's results of 2 Nov 2026 and FinLit's Quick view, and no FinLit sum, growth rate or count of companies that grew is given.</p><p><b>What the quarter showed.</b> Volume grew strongly: PTC India traded 32.46 billion units in Jul–Sep 2026, 24% more than in Jul–Sep 2025. Revenue grew more slowly, 6.5% to ₹5,812 Cr. Standalone profit fell from ₹134 Cr to ₹113 Cr, about 15% lower. FinLit's Quick view put the quarter's question plainly: can volume growth lift profit, when the trader's volume rose 24% but its standalone profit fell 15%? The company's own filing in FinLit's sources does not give the reasons for the fall, and this report does not offer one.</p><p><b>Who grew and who fell.</b> With one listed company there is no spread across companies to count. Against its own year-earlier quarter, PTC India's volume and revenue rose while its standalone profit fell. The exchange beside it moved differently: IEX's revenue rose 8.6% to ₹167 Cr and its profit 12.9% to ₹139 Cr in the same quarter, as FinLit's data shows.</p><p><b>The market around the quarter.</b> The demand figures FinLit holds are for October 2026, the month after the quarter: power use up 21.9% to 159.8 billion units, IEX's volume up 16.5% to 13.1 billion units, and IEX's day-ahead price at ₹6.66 a unit, a sign of tight supply in FinLit's Quick view. CERC's latest monthly market report on its site is for March 2026, when traders' weighted average sale price was ₹5.83 a unit, ₹8.93 in peak hours, and the trading margin ₹0.013 a unit.</p><p><b>Management's words.</b> On its results call of 3 Nov 2026 PTC India said growth would come through volume rather than margin expansion, with competition intense (as FinLit's Quick view records it).</p><p><b>Seasonality.</b> FinLit holds no run of quarterly results for PTC India in this fact file, so which quarter is usually strongest is not measured here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The quarter and the market around it</caption><thead><tr><th>Measure</th><th>Figure</th><th>Period</th><th>Source</th></tr></thead><tbody><tr><td>PTC India: power traded</td><td>32.46 billion units (+24%)</td><td>Jul–Sep 2026</td><td>Company results</td></tr><tr><td>PTC India: revenue</td><td>₹5,812 Cr (+6.5%)</td><td>Jul–Sep 2026</td><td>FinLit's Quick view</td></tr><tr><td>PTC India: standalone profit</td><td>₹113 Cr (₹134 Cr a year earlier)</td><td>Jul–Sep 2026</td><td>Company results</td></tr><tr><td>IEX: revenue</td><td>₹167 Cr (+8.6%)</td><td>Jul–Sep 2026</td><td>FinLit</td></tr><tr><td>IEX: profit</td><td>₹139 Cr (+12.9%)</td><td>Jul–Sep 2026</td><td>FinLit</td></tr><tr><td>India's power use</td><td>159.8 billion units (+21.9%)</td><td>Oct 2026</td><td>IEX monthly update</td></tr><tr><td>IEX day-ahead price</td><td>₹6.66 a unit</td><td>Oct 2026</td><td>IEX monthly update</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 362
+  },
+  {
+   "no": 6,
+   "key": "peer",
+   "title": "Scale and peers",
+   "short": "Peers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/PTC\">PTC India</a> (₹3,955 Cr, prices of 21 Dec 2026) is the only listed trader; among unlisted traders NTPC Vidyut Vyapar Nigam held 17.30% of licensees' traded volume in FY25 and Tata Power Trading 8.62% (CERC).",
+   "body_html": "<p>The listed peer table has one row. <a class=\"kd-lk2\" href=\"/stocks/PTC\">PTC India Ltd</a> trades at <span class=\"lv\" data-lv=\"c:PTC:pb:2\">0.74</span>× its book value, earns a return on equity (ROE) of 8.6% and a return on capital employed (ROCE) of 12.9% on FinLit's trailing figures, with an operating margin of 5.2%; its sales fell 1.8% a year over five years while its profit grew 6.2% a year. No P/E is given on this report's basis, the market value over the last four quarters' profit attributable to shareholders, because FinLit had not stored PTC India's quarterly results when the fact file was built.</p><p><b>The traders by CERC's count.</b> The real peer set is CERC's list of licensees, most of them unlisted or inside listed groups. CERC gives each licensee's share of the volume all licensees traded (bilateral deals and trades on the exchanges together). In FY25 PTC India had 31.80%, NTPC Vidyut Vyapar Nigam (NVVN), NTPC's wholly owned trading company, 17.30%, Powerpulse Trading Solutions 17.13%, Tata Power Trading, Tata Power's wholly owned trading company, 8.62%, and Manikaran Power fifth; JSW Power Trading, JSW Energy's trading company, had 2.73%. Powerpulse is Adani Energy Solutions' wholly owned trading company. In March 2026 CERC named the top five as PTC India, Powerpulse Trading Solutions, NVVN, Manikaran Power and JSW Power Trading, with PTC India at 31.16%, NVVN at 15.15% and Tata Power Trading seventh at 4.07%.</p><p><b>Share moves.</b> Between FY25 and March 2026 PTC India's share moved from 31.80% to 31.16%, NVVN's from 17.30% to 15.15%, Tata Power Trading's from 8.62% to 4.07%, Powerpulse's from 17.13% to 21.19% and JSW Power Trading's from 2.73% to 5.09%. A single month against a full year is not a like-for-like comparison, and CERC gives no reason for the moves, so they show only where volume sat in each period. PTC India stayed the largest licensee in both.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The listed trader (prices of 21 Dec 2026)</caption><thead><tr><th>Company</th><th class=\"kd-r\">Value (₹ Cr)</th><th class=\"kd-r\">P/B</th><th class=\"kd-r\">ROE</th><th class=\"kd-r\">ROCE</th><th class=\"kd-r\">Operating margin</th><th class=\"kd-r\">Sales growth (5 yr a year)</th><th class=\"kd-r\">1 year</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/PTC\">PTC India Ltd</a></td><td class=\"kd-r\">3,955</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PTC:pb:2\">0.74</span>×</td><td class=\"kd-r\">8.6%</td><td class=\"kd-r\">12.9%</td><td class=\"kd-r\">5.2%</td><td class=\"kd-r\">−1.8%</td><td class=\"kd-r\"><span class=\"lv\" data-lv=\"c:PTC:return_1y:1s\">−15.1</span>%</td></tr></tbody></table></div><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Licensees' share of the volume traded by all trading licensees (CERC)</caption><thead><tr><th>Licensee</th><th>Listed or owner</th><th class=\"kd-r\">FY25</th><th class=\"kd-r\">March 2026</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/stocks/PTC\">PTC India Ltd</a></td><td>Listed</td><td class=\"kd-r\">31.80%</td><td class=\"kd-r\">31.16%</td></tr><tr><td>NTPC Vidyut Vyapar Nigam</td><td>NTPC (100%)</td><td class=\"kd-r\">17.30%</td><td class=\"kd-r\">15.15%</td></tr><tr><td>Powerpulse Trading Solutions</td><td>Adani Energy Solutions (wholly owned)</td><td class=\"kd-r\">17.13%</td><td class=\"kd-r\">21.19%</td></tr><tr><td>Tata Power Trading</td><td>Tata Power (wholly owned)</td><td class=\"kd-r\">8.62%</td><td class=\"kd-r\">4.07%</td></tr><tr><td>JSW Power Trading</td><td>JSW Energy</td><td class=\"kd-r\">2.73%</td><td class=\"kd-r\">5.09%</td></tr><tr><td><b>Top five licensees together</b></td><td>–</td><td class=\"kd-r\">81.19%</td><td class=\"kd-r\">79.59%</td></tr></tbody></table></div><p>The top-five row is CERC's own figure for its five largest licensees in each period, not a sum of the rows above.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst",
+    "fund",
+    "long"
+   ],
+   "words": 325
+  },
+  {
+   "no": 7,
+   "key": "profit",
+   "title": "Profitability and margins",
+   "short": "Margins",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Traders' weighted average margin fell from ₹0.040 a unit in FY10 to ₹0.019 in FY25 under a 7 paise cap (CERC); PTC India's trailing operating margin is 5.2% and its standalone profit fell 15% in Jul–Sep 2026.",
+   "body_html": "<p>A trader's profitability rests on two thin numbers: the margin per unit, and the surcharge and interest it earns on money owed to it. FinLit does not hold PTC India's five quarters or five years of results in this fact file, so its margin path cannot be drawn from FinLit's data. What FinLit holds is its trailing operating margin, 5.2%, its five-year sales growth of -1.8% a year and profit growth of 6.2% a year, and the Jul–Sep 2026 quarter in which revenue rose 6.5% and standalone profit fell to ₹113 Cr from ₹134 Cr.</p><p><b>The industry's margin over fifteen years.</b> CERC publishes the weighted average trading margin that licensees charged on inter-state deals each year. It was ₹0.040 a unit in FY10, ₹0.035 in FY22, ₹0.029 in FY24 and ₹0.019 in FY25, and ₹0.013 in March 2026. Margins held below the cap of 7 paise a unit in every year: CERC writes that, because of stiff competition among licensees, the margin charged was always less than the ceiling. That is the pricing power of the business in one series: the regulator sets a ceiling, and competition sets the margin below it.</p><p><b>The input.</b> The trader's main input is the power it buys. CERC's weighted average price of power sold through traders was ₹7.33 a unit in FY24 and ₹7.17 in FY25, against ₹5.82 and ₹4.93 on the exchanges. CERC explains part of the gap: traders mostly deliver at the state's boundary and contract weeks or months ahead, while the exchanges deliver at the regional boundary a day ahead. Because the trader passes the price on and keeps a margin, a higher purchase price lifts its revenue more than its profit.</p><p><b>Entry barriers.</b> Entry is by CERC licence: 664 companies held an inter-state trading licence on 31 Mar 2025, but only 44 traded in FY25, and the top five handled 81.19% of the volume. Tata Power's description of its trading company says a Category I licence lets a trader deal in unlimited volumes. The licence itself is not the barrier; scale, credit standing with utilities and long contracts are what the share figures reward.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>Weighted average trading margin charged by licensees (CERC)</caption><thead><tr><th>Period</th><th class=\"kd-r\">Margin (₹ a unit)</th></tr></thead><tbody><tr><td>FY10</td><td class=\"kd-r\">0.040</td></tr><tr><td>FY22</td><td class=\"kd-r\">0.035</td></tr><tr><td>FY24</td><td class=\"kd-r\">0.029</td></tr><tr><td>FY25</td><td class=\"kd-r\">0.019</td></tr><tr><td>March 2026</td><td class=\"kd-r\">0.013</td></tr><tr><td>Cap since 31 Jan 2020</td><td class=\"kd-r\">7 paise a unit</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "new"
+   ],
+   "words": 354
+  },
+  {
+   "no": 8,
+   "key": "bs",
+   "title": "Balance sheet and quality",
+   "short": "Balance sheet",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PTC India's debt is 0.26× its equity and its return on capital employed 12.9% on FinLit's trailing figures; FinLit's KPI registry does not cover Power Trading yet, so volume and share come from the company and CERC.",
+   "body_html": "<p>A trader's balance sheet is mostly money owed to it and money it owes: receivables from the utilities it sells to, payables to the generators it buys from, and the borrowing that bridges the two when buyers pay late. FinLit's trailing figures put PTC India's debt at 0.26 times its equity, its ROE at 8.6% and its ROCE at 12.9%. FinLit does not hold PTC India's cash-flow statement or its receivable days in this fact file, so how much of its profit turns into cash, and how long utilities take to pay, are not measured here. FinLit's Quick view names receivables as the credit-risk check for a power trader.</p><p><b>The KPIs.</b> The Power family's KPIs in FinLit's aspect map are capacity, generation, plant load factor and receivable days; FinLit's Quick view adds the trader's own checks: volume, margin per unit, surcharge, receivables and the exchanges' share. The table gives each one with the figure an allowed source states, and says where FinLit has not read it. A trader owns no plants, so capacity, generation and plant load factor describe the sellers it buys from, not the trader.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The industry's KPIs and where FinLit stands</caption><thead><tr><th>KPI</th><th>PTC India</th><th>Industry (CERC)</th><th>Where FinLit stands</th></tr></thead><tbody><tr><td>Volume traded</td><td>32.46 billion units, Jul–Sep 2026 (+24%)</td><td>26.25 billion units through traders, FY25</td><td>From the company's results and CERC; the registry has not read it</td></tr><tr><td>Share of licensees' traded volume</td><td>31.80% FY25; 31.16% March 2026</td><td>Top five: 81.19% FY25</td><td>From CERC's reports</td></tr><tr><td>Trading margin per unit</td><td>–</td><td>₹0.019 a unit, FY25</td><td>Not read yet: FinLit's KPI registry does not cover Power Trading yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Surcharge income</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Power Trading yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Receivable days</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Power Trading yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Capacity (MW)</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Power Trading yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Generation</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Power Trading yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Plant load factor</td><td>–</td><td>–</td><td>Not read yet: FinLit's KPI registry does not cover Power Trading yet (the registry's task, UPGRADE-PLAN layer L1a)</td></tr><tr><td>Exchanges' share of short-term power</td><td>–</td><td>54.36% of short-term and DSM volume, March 2026</td><td>From CERC's report</td></tr></tbody></table></div><p><b>Reading the KPI table.</b> Two of the KPIs are read for PTC India from allowed sources: its volume, from its own results, and its share of licensees' volume, from CERC. Each company's share is on CERC's one definition (bilateral deals and trades on the exchanges, as a share of all licensees' volume), so the shares compare across companies; a trader's own volume figure in its results may count differently, and is not ranked against CERC's. The margin per unit is CERC's industry average, not PTC India's: one Powerpulse deal in June 2026 earned ₹0.0025 a unit, but no source gives PTC India's own average margin.</p><p><b>Debt and capital spending.</b> A trading business needs little fixed capital; FinLit holds no capital-spending figure for PTC India in this fact file. Its debt of 0.26 times equity is FinLit's trailing figure and covers the consolidated company, which FinLit's data does not split by business.</p>",
+   "blocks": [],
+   "lenses": [
+    "fund",
+    "long",
+    "analyst"
+   ],
+   "words": 338
+  },
+  {
+   "no": 9,
+   "key": "drivers",
+   "title": "Growth drivers",
+   "short": "Drivers",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Four things drive traders: power demand (+21.9% in October 2026), the exchanges' pull (143.75 billion units in FY25), the margin cap and competition (₹0.019 a unit in FY25), and utilities' payments.",
+   "body_html": "<h3>Power demand and short supply</h3><p>Short-term trade rises when demand runs ahead of contracted supply. India's power use rose 21.9% to 159.8 billion units in October 2026, and IEX's day-ahead price was ₹6.66 a unit that month, which FinLit's Quick view reads as tight supply. Over the longer run the short-term market and deviation volume grew at a compound 8.9% a year from FY10 to FY25 against 5.8% for generation, reaching 238.35 billion units in FY25 (CERC). A trader's volume follows that market only for the share that does not go to the exchanges.</p><h3>The exchanges taking the short-term market</h3><p>The largest change in the market is the shift to the exchanges. Their volume grew 22.1% a year from FY10 to FY25, to 143.75 billion units, while the traders' volume moved at -0.1% a year, ending at 26.25 billion units. The exchanges' share of the short-term and deviation volume rose from about 10.9% in FY10 to 60.3% in FY25, and was 54.36% for the collective market in March 2026. Traders take part in this too, buying on the exchanges for clients, which CERC counts in each licensee's share. Technology is part of the shift: the exchanges run day-ahead, real-time (delivery within the hour) and green markets, and IEX's real-time market volume rose 23.7% in October 2026.</p><h3>Margins, competition and cycles</h3><p>The margin is capped at 7 paise a unit, and competition keeps it well below: ₹0.050 a unit in FY11, ₹0.035 in FY22 and ₹0.019 in FY25. The traders' volume has run in cycles: 26.72 billion units in FY10, 47.32 billion units in FY19, 29.95 in FY20, 39.47 in FY22, 41.02 in FY24 and 26.25 in FY25 (CERC; FY24 on is under the new access rules and not strictly comparable). PTC India said on 3 Nov 2026 that its growth would come through volume rather than margin expansion. The traders' ranks also move through corporate actions: CERC approved on 3 Oct 2024 the transfer of Adani Enterprises' trading licence to a new Adani Energy Solutions company, renamed Powerpulse Trading Solutions by CERC's order of 25 Nov 2024, which then handled 17.13% of licensees' volume in FY25; and in 2018 CERC allowed JSW Energy to move its trading licence between two of its wholly owned companies, the one later renamed JSW Power Trading Company.</p><h3>Utilities' payments</h3><p>A trader sells mostly to state distribution utilities, and how they pay decides its surcharge income and its credit risk. FinLit's Quick view names utility dues and the surcharge on late payment as a driver; FinLit holds no figure for PTC India's receivables or surcharge income in this fact file. CERC's report gives the utilities' own position: from FY09 to FY24 their average cost of supply rose from ₹3.40 to ₹7.09 a unit, and average revenue without subsidy from ₹2.63 to ₹5.54, so revenue covered roughly 77% to 80% of cost over the last five years of that span.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "fund"
+   ],
+   "words": 484
+  },
+  {
+   "no": 10,
+   "key": "policy",
+   "title": "Policy and regulation",
+   "short": "Policy",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "CERC caps the trading margin at 0 to 7 paise a unit under its trading licence regulations of 2020 (from 31 Jan 2020); it had fixed 4 paise from 26 Jan 2006 and set a 7 paise ceiling in 2010.",
+   "body_html": "<p>CERC licenses inter-state traders and sets the margin they may charge; the Ministry of Power sets the wider market rules; CEA publishes monthly power market reports (FinLit's Quick view). The margin rule has changed three times. Traders charged 5 paise a unit or less on their own at first, but margins rose in 2005 and CERC fixed the margin at 4 paise a unit by its regulations notified on 26 Jan 2006. Its Fixation of Trading Margin Regulations, 2010, allowed up to 7 paise a unit where the sale price exceeded ₹3 a unit and 4 paise where it was ₹3 or less. Some traders then charged negative margins to win volume, and CERC's trading licence regulations of 2020 set a margin of not less than 0 and not more than 7 paise a unit from 31 Jan 2020, with separate rules for short-term, long-term, banking, back-to-back and cross-border contracts.</p><p><b>Access rules.</b> CERC's General Network Access regulations took effect on 1 Oct 2023; CERC notes that volumes from then on are not strictly comparable with earlier years, which matters when reading the fall in the traders' volume from 41.02 to 26.25 billion units between FY24 and FY25.</p><p><b>Who is affected.</b> Every licensee, listed or not, works under the same cap, so the rule does not favour PTC India against NVVN or Tata Power Trading. The cap has not bound in practice: the weighted average margin was ₹0.019 a unit in FY25 (CERC).</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>The rules that shape power trading</caption><thead><tr><th>Measure</th><th>Date</th><th>Who it affects</th></tr></thead><tbody><tr><td>Trading margin fixed at 4 paise a unit (CERC)</td><td>26 Jan 2006</td><td>All inter-state traders</td></tr><tr><td>Margin up to 7 paise (sale price above ₹3) or 4 paise (₹3 or less)</td><td>2010 regulations</td><td>All inter-state traders</td></tr><tr><td>Margin of 0 to 7 paise a unit; no negative margins (CERC trading licence regulations)</td><td>31 Jan 2020</td><td>All inter-state traders</td></tr><tr><td>General Network Access regulations in force</td><td>1 Oct 2023</td><td>Traders, exchanges and utilities; volumes since not strictly comparable</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "analyst",
+    "active"
+   ],
+   "words": 242
+  },
+  {
+   "no": 11,
+   "key": "val",
+   "title": "Valuation in context",
+   "short": "Valuation",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "PTC India trades at <span class=\"lv\" data-lv=\"c:PTC:pb:2\">0.74</span>× its book value with a dividend yield of <span class=\"lv\" data-lv=\"c:PTC:dividend_yield:2\">23.58</span>% in FinLit's data; its share price moved <span class=\"lv\" data-lv=\"c:PTC:return_1y:1s\">−15.1</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>.",
+   "body_html": "<p>With <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company, the sub-industry's valuation is PTC India's. It trades at <span class=\"lv\" data-lv=\"c:PTC:pb:2\">0.74</span>× its book value, the shareholders' funds in its balance sheet, and FinLit's data gives a dividend yield of <span class=\"lv\" data-lv=\"c:PTC:dividend_yield:2\">23.58</span>%, dividends paid over the trailing period as a share of the price; FinLit's figure is shown as its data holds it, and its sources do not say which payments it counts. No P/E is given on this report's basis, because FinLit had not stored the last four quarters of PTC India's results.</p><p><b>Returns and breadth.</b> Over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, <span class=\"lv\" data-lv=\"a:rose_1y:0\">0</span> of the <span class=\"lv\" data-lv=\"a:with_return_1y:0\">1</span> company worth ₹100 Cr or more rose and <span class=\"lv\" data-lv=\"a:fell_1y:0\">1</span> fell: PTC India's price moved <span class=\"lv\" data-lv=\"c:PTC:return_1y:1s\">−15.1</span>%, <span class=\"lv\" data-lv=\"c:PTC:ret_3m:1s\">−14.3</span>% over three months and <span class=\"lv\" data-lv=\"c:PTC:ret_6m:1s\">−29.1</span>% over six months, and it was <span class=\"lv\" data-lv=\"c:PTC:pct_from_high:1\">41.8</span>% below its one-year high.</p><p><b>Against its own figures.</b> The valuation sits beside an ROE of 8.6%, an ROCE of 12.9% and five-year sales growth of -1.8% a year against profit growth of 6.2% a year, all FinLit's trailing figures. A price below book value with an ROE in single digits is a description, not a verdict.</p><p><b>Ownership and flows.</b> FinLit's data holds no shareholding filing for PTC India yet, so promoters', foreign and domestic institutions' holdings and their changes are not given here.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>PTC India's valuation and returns (prices of 21 Dec 2026)</caption><thead><tr><th>Measure</th><th class=\"kd-r\">PTC India</th></tr></thead><tbody><tr><td>Market value</td><td class=\"kd-r\">₹3,955 Cr</td></tr><tr><td>Price to book</td><td class=\"kd-r\">0.74×</td></tr><tr><td>Dividend yield (FinLit's data)</td><td class=\"kd-r\">23.58%</td></tr><tr><td>1-year return</td><td class=\"kd-r\">−15.1%</td></tr><tr><td>6-month return</td><td class=\"kd-r\">−29.1%</td></tr><tr><td>Below its high of the past year</td><td class=\"kd-r\">41.8%</td></tr><tr><td>P/E (last four quarters)</td><td class=\"kd-r\">– (results not stored)</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst"
+   ],
+   "words": 217
+  },
+  {
+   "no": 12,
+   "key": "risk",
+   "title": "Risks and who is most exposed",
+   "short": "Risks",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "The risks are thin margins (₹0.019 a unit in FY25), the exchanges taking share (143.75 billion units against 26.25), late payments by utilities, the margin cap and a concentrated customer base; PTC India carries all five.",
+   "body_html": "<h3>Thin margins</h3><p>A trader keeps a few paise of each unit, so a small change in volume or margin moves profit a lot. PTC India's volume rose 24% in Jul–Sep 2026 while its standalone profit fell 15% to ₹113 Cr, and the industry's margin fell to ₹0.019 a unit in FY25 from ₹0.029 in FY24 (CERC). PTC India is the most exposed listed company because it is the only one; unlisted traders face the same arithmetic.</p><h3>The exchanges taking share</h3><p>Power that clears on an exchange needs no trader. The traders' share of the short-term and deviation volume fell from 18.80% in FY24 to 11.01% in FY25, while the exchanges carried 143.75 billion units. A trader keeps the business it brings to the exchanges for clients, but the bilateral trader market shrank from ₹30,061 crore to ₹18,822 crore between FY24 and FY25 (CERC).</p><h3>Late payments</h3><p>State utilities are the main buyers, and CERC's report shows their revenue covered roughly 77% to 80% of their cost of supply over five years to FY24. A trader that has paid the generator waits for the utility. FinLit's Quick view says late payments would show first in cash; FinLit holds no receivables figure for PTC India in this fact file.</p><h3>Regulation</h3><p>CERC sets the margin between 0 and 7 paise a unit, and has changed the rule three times since 2006. A lower cap or new rules on how traders deal on the exchanges would apply to every licensee. The market's access rules changed on 1 Oct 2023, and CERC says volumes since are not strictly comparable.</p><h3>Concentration of volume</h3><p>The top five licensees handled 81.19% of the volume in FY25 and three of them, NVVN, Tata Power Trading and JSW Power Trading, belong to groups that own power plants. PTC India, with 31.80% of the volume in FY25 and 31.16% in March 2026, has the largest share to defend; CERC gives no reason for the moves between periods.</p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 325
+  },
+  {
+   "no": 13,
+   "key": "watch",
+   "title": "What to watch next",
+   "short": "Watch next",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "Next: IEX's December volumes in early January 2027, PTC India's Oct–Dec 2026 results by 14 Feb 2027, the Union Budget on 1 Feb 2027 and CERC's monthly short-term market reports.",
+   "body_html": "<p>The numbers that will show where trading is heading are the volume and price on the exchanges each month, PTC India's quarterly volume and profit, and CERC's monthly share of each licensee. FinLit's Quick view names the next dates; CERC's reports have no fixed release date on its site, so they are watched as they appear. None of these is a forecast.</p><p><b>What each will show.</b> IEX's monthly volumes and its day-ahead and real-time prices show how much short-term power is clearing without a trader, against IEX's 13.1 billion units and ₹6.66 a unit of October 2026. PTC India's Oct–Dec 2026 results will show whether its volume growth of 24% in Jul–Sep 2026 carries into profit, against a standalone ₹113 Cr in Jul–Sep. CERC's monthly reports give each licensee's share and the industry's margin, last ₹0.013 a unit in March 2026; the licensees' own Form IV disclosures give each deal's margin month by month.</p><div class=\"kd-tw\"><table class=\"kd-t\"><caption>What to watch</caption><thead><tr><th>Indicator</th><th>Why it matters</th><th>When</th></tr></thead><tbody><tr><td>Power exchange volumes for December (IEX)</td><td>Short-term trade and prices</td><td>Early Jan 2027</td></tr><tr><td>PTC India's Oct–Dec 2026 results</td><td>Whether volume growth lifts profit; margin per unit</td><td>By 14 Feb 2027</td></tr><tr><td>Union Budget (Ministry of Finance)</td><td>Taxes and spending</td><td>1 Feb 2027</td></tr><tr><td>CERC monthly short-term market report</td><td>Licensees' shares, trading margin, prices through traders</td><td>As CERC publishes (latest on its site: March 2026)</td></tr><tr><td>Licensees' monthly Form IV disclosures</td><td>Deal-by-deal volumes, rates and margins</td><td>Monthly, on each licensee's site</td></tr><tr><td>CERC annual short-term market report for FY26</td><td>The year's traders' volume against 26.25 billion units in FY25</td><td>As CERC publishes</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": [
+    "active",
+    "fund",
+    "long"
+   ],
+   "words": 154
+  },
+  {
+   "no": 14,
+   "key": "cos",
+   "title": "Company snapshots",
+   "short": "Companies",
+   "access": "paid",
+   "layer": "quarterly",
+   "lead": "<a class=\"kd-lk2\" href=\"/stocks/PTC\">PTC India</a> (₹3,955 Cr, prices of 21 Dec 2026) is the only listed trader; four unlisted trading arms of listed groups follow, from NTPC Vidyut Vyapar Nigam (17.30% of licensees' volume in FY25) to JSW Power Trading (2.73%).",
+   "body_html": "<p>The sub-industry has <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company, profiled first; then four unlisted traders that sit inside listed groups and whose shares CERC publishes, in order of their FY25 share. Other licensees, Manikaran Power among them, are left without a snapshot because no source allowed for this report states who owns them (see the method).</p><h3><a class=\"kd-lk2\" href=\"/stocks/PTC\">PTC India Ltd</a></h3><p><b>What it is.</b> PTC India is a power trader holding a CERC Category I licence, worth ₹<span class=\"lv\" data-lv=\"c:PTC:market_cap:0g\">3,955</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Its own page says it was born in April 1999 out of the need for an institution that would provide credit risk mitigation to private power project developers, that the Government initiated it when no private player would, and that it calls itself a public-private partnership. It started trading power on a sustainable basis in July 2001 and trades both long term, power from large projects, and short term, where supply and demand do not match between regions. Its client base, the page says, covers all the state utilities of the country and some utilities in neighbouring countries; its site lists cross-border power trade, retail supply, consultancy, energy efficiency, renewable energy and project financing among its business lines, and a separate page for its subsidiaries.</p><p><b>Its place in the market.</b> CERC's tables make it the largest licensee: 31.80% of the volume all licensees traded in FY25 and 31.16% in March 2026, ahead of Powerpulse Trading Solutions and NVVN. Those shares are on CERC's one definition, so they compare across licensees.</p><p><b>The latest quarter.</b> In Jul–Sep 2026 it traded 32.46 billion units, 24% more than a year earlier, on revenue of ₹5,812 Cr (+6.5%). Its standalone profit fell to ₹113 Cr from ₹134 Cr, and its consolidated profit was ₹159 Cr, the company reported on 2 Nov 2026. On its results call of 3 Nov 2026 it said growth would come through volume rather than margin expansion, with competition intense. Its results were not stored when this report was built, so FinLit gives no quarter series, no profit attributable to shareholders and no P/E for it.</p><p><b>Ratios and balance sheet.</b> FinLit's trailing figures give an operating margin of 5.2%, an ROE of 8.6%, an ROCE of 12.9% and debt of 0.26 times equity; over five years its sales fell 1.8% a year and its profit grew 6.2% a year. FinLit holds no receivable days or cash-flow figures for it, the measures its Quick view names for a trader's credit risk.</p><p><b>Valuation and returns.</b> It trades at <span class=\"lv\" data-lv=\"c:PTC:pb:2\">0.74</span>× its book value, with a dividend yield of <span class=\"lv\" data-lv=\"c:PTC:dividend_yield:2\">23.58</span>% in FinLit's data. Its price moved <span class=\"lv\" data-lv=\"c:PTC:return_1y:1s\">−15.1</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> and <span class=\"lv\" data-lv=\"c:PTC:ret_6m:1s\">−29.1</span>% over six months. FinLit holds no shareholding filing for it yet.</p><p><b>Where it is exposed.</b> As the only listed trader it carries each risk in this report: a margin that CERC caps at 7 paise a unit and competition holds far lower; the exchanges' rise, which took the traders' share of short-term and deviation volume to 11.01% in FY25; and buyers among state utilities whose revenue covered roughly 77% to 80% of their cost of supply in the five years to FY24 (CERC). Its own page names all the state utilities as clients, so their payments reach its cash first; FinLit holds no receivables figure to show how long they take.</p><p><b>What stands out.</b> The largest trader by CERC's count, in a market where the traders' volume fell from 41.02 to 26.25 billion units between FY24 and FY25 and the margin charged fell to ₹0.019 a unit, reported volume up 24% in Jul–Sep 2026 and standalone profit down 15%. <a class=\"kd-lk2\" href=\"/stocks/PTC\">PTC India company report</a></p><h3><a class=\"kd-lk2\" href=\"https://ntpc.co.in/business-development/joint-ventures-and-subsidiaries-various-sectors\">NTPC Vidyut Vyapar Nigam Limited (unlisted, NTPC)</a></h3><p>NVVN is NTPC's wholly owned power trading company, incorporated on 1 Nov 2002 for the purchase and sale of all forms of electrical power, NTPC's subsidiaries page says. It holds a CERC Category I licence. CERC's tables give it 17.30% of the volume traded by all licensees in FY25, second to PTC India, and 15.15% in March 2026, third that month. Its results sit inside NTPC's, a listed company in the Power Generation sub-industry, so it is in no sum here and has no market value. <a class=\"kd-lk2\" href=\"https://cercind.gov.in/2025/market_monitoring/Annual-Report-2024-25.pdf\">Source: CERC, 2024-25</a></p><h3><a class=\"kd-lk2\" href=\"https://www.adani.com/newsroom/media-releases/adani-energy-solutions-receives-loa-for-2500-mw-renewable-round-the-clock-power-supply-to-wbsedcl\">Powerpulse Trading Solutions Limited (unlisted, Adani Energy Solutions)</a></h3><p>Powerpulse is Adani Energy Solutions' wholly owned power trading company, Adani said on 21 Nov 2026, when it announced a long-term award from West Bengal's distribution company for round-the-clock renewable power. It holds the trading licence CERC first granted to Adani Export on 9 Jun 2004; CERC approved its transfer from Adani Enterprises on 3 Oct 2024 and the new name on 25 Nov 2024. CERC gives it 17.13% of licensees' traded volume in FY25, third, and 21.19% in March 2026, second. Its results sit inside its listed parent's, so it is in no sum here. <a class=\"kd-lk2\" href=\"https://cercind.gov.in/2024/orders/476-MP-2024-F.pdf\">Source: CERC order, 25 Nov 2024</a></p><h3><a class=\"kd-lk2\" href=\"https://www.tatapower.com/power-trading-company\">Tata Power Trading Company Limited (unlisted, Tata Power)</a></h3><p>Tata Power Trading (TPTCL) was founded in 2003 and is a wholly owned subsidiary of Tata Power; Tata Power's page calls it India's first power trading company and says it received CERC's first Category I licence in 2004, which lets it trade unlimited volumes. CERC's tables give it 8.62% of licensees' traded volume in FY25, fourth, and 4.07% in March 2026, seventh. Its results sit inside Tata Power's, so it is in no sum here and has no market value. <a class=\"kd-lk2\" href=\"https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf\">Source: CERC, March 2026</a></p><h3><a class=\"kd-lk2\" href=\"https://www.jswenergy.in/businesses/power-trading-transmission\">JSW Power Trading Company Limited (unlisted, JSW Energy)</a></h3><p>JSW Power Trading (JSWPTC) is JSW Energy's trading company: licensed by CERC, it trades power from JSW Energy's own plants and from third-party producers, and deals on IEX, PXIL and HPX, JSW Energy's page says. CERC's order of 1 Feb 2018 records the earlier trading company and the company that took over its licence as 100% subsidiaries of JSW Energy. CERC gives JSWPTC 2.73% of licensees' traded volume in FY25, eighth, and 5.09% in March 2026, fifth. Its results sit inside JSW Energy's, so it is in no sum here and has no market value. <a class=\"kd-lk2\" href=\"https://cercind.gov.in/2018/orders/75.pdf\">Source: CERC order, 1 Feb 2018</a></p>",
+   "blocks": [],
+   "lenses": [
+    "long",
+    "fund",
+    "analyst",
+    "active"
+   ],
+   "words": 1015
+  },
+  {
+   "no": 15,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": "FAQ",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "PTC India traded 32.46 billion units in Jul–Sep 2026; eight common questions on power traders, their margins, the exchanges, market shares, debt and valuation.",
+   "body_html": "<details><summary>Which power trading companies are listed in India?</summary><p>FinLit's classification table places <span class=\"lv\" data-lv=\"a:companies:0\">1</span> listed company in Power Trading: PTC India, worth ₹<span class=\"lv\" data-lv=\"c:PTC:market_cap:0g\">3,955</span> Cr (<span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>). Large traders such as NTPC Vidyut Vyapar Nigam and Tata Power Trading are unlisted subsidiaries of listed groups. CERC counted 664 inter-state trading licensees on 31 Mar 2025, of which 44 traded in FY25.</p></details><details><summary>How does a power trader make money?</summary><p>It buys power from a seller and resells it, keeping a trading margin of a few paise a unit, plus a surcharge when a utility pays late. CERC caps the margin at 7 paise a unit; the weighted average charged was ₹0.019 a unit in FY25. Its revenue counts the full resale value, so PTC India's revenue was ₹5,812 Cr in Jul–Sep 2026.</p></details><details><summary>What is the trading margin cap?</summary><p>Under CERC's trading licence regulations of 2020, in force from 31 Jan 2020, a licensee may charge between 0 and 7 paise a unit. Before that, the 2010 regulations allowed up to 7 paise where the sale price exceeded ₹3 a unit, and the 2006 regulations fixed 4 paise.</p></details><details><summary>How did PTC India do in Jul–Sep 2026?</summary><p>It traded 32.46 billion units, 24% more than a year earlier, on revenue of ₹5,812 Cr (+6.5%), but its standalone profit fell to ₹113 Cr from ₹134 Cr; consolidated profit was ₹159 Cr. The company said growth would come through volume rather than margin expansion.</p></details><details><summary>Are power exchanges taking business from traders?</summary><p>Volume on the exchanges grew 22.1% a year from FY10 to FY25, to 143.75 billion units, while volume through traders moved at -0.1% a year to 26.25 billion units, and the traders' share of short-term and deviation volume fell to 11.01% in FY25 (CERC). Traders also trade on the exchanges for clients.</p></details><details><summary>What is PTC India's market share?</summary><p>CERC gives PTC India 31.80% of the volume all licensees traded in FY25 and 31.16% in March 2026, the largest share in both. The top five licensees held 81.19% in FY25.</p></details><details><summary>How much debt does PTC India carry?</summary><p>FinLit's trailing figures give debt of 0.26 times equity and a return on capital employed of 12.9%. FinLit holds no receivables figure for it in this report's data.</p></details><details><summary>What is PTC India's valuation?</summary><p>It trades at <span class=\"lv\" data-lv=\"c:PTC:pb:2\">0.74</span>× book value, with a dividend yield of <span class=\"lv\" data-lv=\"c:PTC:dividend_yield:2\">23.58</span>% in FinLit's data, and its price moved <span class=\"lv\" data-lv=\"c:PTC:return_1y:1s\">−15.1</span>% over the year to <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>. No P/E is given because FinLit had not stored its last four quarters of results.</p></details>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "all",
+    "long"
+   ],
+   "words": 423
+  },
+  {
+   "no": 16,
+   "key": "gloss",
+   "title": "The terms used here",
+   "short": "Terms",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "11 terms, from trading licensee and trading margin to the day-ahead and real-time markets, DSM, HHI and price to book, explained.",
+   "body_html": "<dl><dt>Trading licensee</dt><dd>A company licensed by CERC to trade electricity between states.</dd><dt>Trading margin</dt><dd>What a trader keeps on each unit it resells, in rupees or paise a unit (kWh); CERC caps it at 7 paise.</dd><dt>Unit (kWh)</dt><dd>One kilowatt-hour of electricity; a billion units is a billion kWh.</dd><dt>Bilateral contract</dt><dd>A deal between one seller and one buyer, often through a trader, for days to a year or more.</dd><dt>Power exchange</dt><dd>A market such as IEX, PXIL or HPX where buyers and sellers bid and the price clears without a trader in between.</dd><dt>Day-ahead market (DAM)</dt><dd>The exchanges' auction for power to be delivered the next day.</dd><dt>Real-time market (RTM)</dt><dd>The exchanges' market for power traded for delivery within the hour.</dd><dt>Deviation settlement mechanism (DSM)</dt><dd>The charges a utility or plant pays or earns for drawing or injecting power away from its schedule.</dd><dt>Herfindahl-Hirschman Index (HHI)</dt><dd>A measure of market concentration; CERC reads 0.15 to 0.25 as moderate.</dd><dt>Surcharge</dt><dd>Interest a utility pays a trader or generator for settling its bills late.</dd><dt>Price to book (P/B)</dt><dd>The market value over the shareholders' funds in the balance sheet; a P/B under one means the market values the company at less than its book value.</dd></dl>",
+   "blocks": [],
+   "lenses": [
+    "new",
+    "analyst"
+   ],
+   "words": 204
+  },
+  {
+   "no": 17,
+   "key": "meth",
+   "title": "Method and sources",
+   "short": "Method",
+   "access": "free",
+   "layer": "quarterly",
+   "lead": "Company figures are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span> for the one listed company, whose results FinLit had not stored; the market from CERC's monitoring reports; unlisted traders' shares from CERC.",
+   "body_html": "<p><b>The gap first.</b> PTC India, the sub-industry's only listed company and worth ₹<span class=\"lv\" data-lv=\"c:PTC:market_cap:0g\">3,955</span> Cr in FinLit's data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>, had no stored statements when the fact file was built (single-company calls were off during a prune of stored copies; the refill is under way). Its results are therefore not stored: there is no FinLit quarter sum, no five-quarter or five-year series and no P/E on this report's basis. The quarter is given from the company's own results of 2 Nov 2026 and FinLit's Quick view of 11 Dec 2026, and PTC India is folded back into FinLit's results figures after the refill. FinLit has only a Quick view for this sub-industry, so the report is shorter than FinLit's deep reports for larger groups: nothing has been added that FinLit's data, the company and the regulator do not state.</p><p><b>What the figures cover.</b> This report covers the 1 listed company that FinLit's classification table (NSE Indices, July 2023) places in the sub-industry Power Trading, in FinLit's data of 21 Dec 2026: PTC India. Market value, P/B, dividend yield and returns are FinLit data of <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; returns are price changes without dividends. Medians and rose/fell counts cover the companies worth ₹100 Cr or more, which here is PTC India alone. ROE, ROCE, operating margin, debt to equity and five-year growth are FinLit's trailing figures. No company here sits inside another's results in FinLit's list and none has stopped trading.</p><p><b>What each results line means.</b> Revenue is revenue from operations; other income (interest on cash, dividends, gains) is not in it, and total income is the two together. Operating profit is revenue less operating costs, before interest, depreciation, other income and tax; the operating margin is operating profit over revenue. FinLit's net profit is consolidated net profit attributable to shareholders, after minority interests, the basis earnings per share are quoted on; the profits quoted for Jul–Sep 2026 are PTC India's own standalone and consolidated figures, named as such.</p><p><b>P/E.</b> FinLit's P/E is the market value divided by the last four quarters' profit attributable to shareholders, from continuing operations where a quarter had a material gain or loss from discontinued operations. PTC India has no P/E here because its four quarters were not stored; the P/E on its stock page may come from a data provider on its own date and is not quoted.</p><p><b>PTC India's own page.</b> Its history and business lines are from its About Us page on ptcindia.com, read on 22 Dec 2026; no figure is taken from it.</p><p><b>Official and unlisted figures.</b> Market figures are from CERC's Report on Short-term Power Market in India, 2024-25, and its monthly report for March 2026, the latest monthly report on CERC's site, both read on 22 Dec 2026 at 03:49 IST. CERC's licensee shares are each licensee's share of the volume all licensees traded, bilateral and on the exchanges. NVVN's ownership is from NTPC's subsidiaries page, Tata Power Trading's from Tata Power's page, Powerpulse's from Adani's release of 21 Nov 2026 and CERC's order of 25 Nov 2024, and JSW Power Trading's from JSW Energy's page and CERC's order of 1 Feb 2018, all read on 22 Dec 2026 (the exact times are in the unlisted file). Powerpulse's June 2026 deal is from its CERC Form IV disclosure on Adani Energy Solutions' site. All four sit inside listed parents' results and are in no sum. Manikaran Power and the other licensees are left out of the snapshots: no allowed source read for this report states their owners, and NVVN's own site refused the request, so NVVN's own results are not given. The demand figures for October 2026 and IEX's figures are from FinLit's Quick view, which cites IEX's monthly update and the companies' filings.</p><h4>Sources</h4><ol><li><a class=\"kd-lk2\" href=\"https://cercind.gov.in/2025/market_monitoring/Annual-Report-2024-25.pdf\">CERC</a>: Report on Short-term Power Market in India, 2024-25 (FY25; page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://cercind.gov.in/2026/market_monitoring/MMC%20Report%20on%20Short%20term%20market%20for%20March%202026.pdf\">CERC</a>: Monthly Report on Short-term Transactions of Electricity, March 2026 (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://ntpc.co.in/business-development/joint-ventures-and-subsidiaries-various-sectors\">NTPC</a>: Joint venture and subsidiary companies (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.ptcindia.com/about-us/\">PTC India</a>: About Us (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.tatapower.com/power-trading-company\">Tata Power</a>: Tata Power Trading Company (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.adani.com/newsroom/media-releases/adani-energy-solutions-receives-loa-for-2500-mw-renewable-round-the-clock-power-supply-to-wbsedcl\">Adani</a>: media release on Powerpulse Trading Solutions' award from WBSEDCL (21 Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.adanienergysolutions.com/-/media/project/transmission/regulatory-tabs/powerpulse-trading-solutions-limited/cerc-form-4-2026-27/june-26-form-iv.pdf\">Adani Energy Solutions</a>: Powerpulse Trading Solutions, CERC Form IV for June 2026 (Jun 2026)</li><li><a class=\"kd-lk2\" href=\"https://cercind.gov.in/2024/orders/476-MP-2024-F.pdf\">CERC</a>: order on the change of name to Powerpulse Trading Solutions (25 Nov 2024)</li><li><a class=\"kd-lk2\" href=\"https://cercind.gov.in/2018/orders/75.pdf\">CERC</a>: order on JSW Energy's trading licence (1 Feb 2018)</li><li><a class=\"kd-lk2\" href=\"https://www.jswenergy.in/businesses/power-trading-transmission\">JSW Energy</a>: Power Trading and Transmission (page read 22 Dec 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.nseindia.com/companies-listing/corporate-filings-financial-results\">NSE</a>: PTC India, results for Jul–Sep 2026 (2 Nov 2026)</li><li><a class=\"kd-lk2\" href=\"https://www.iexindia.com\">IEX</a>: monthly update for October 2026 (Nov 2026)</li><li>FinLit company data: market values and ratios <span class=\"lv\" data-lv=\"d\">21 Dec 2026</span>; FinLit's Quick view for Power Trading, 11 Dec 2026</li></ol><h4>Not covered here, and why</h4><ul><li><b>Parts and their weights</b>: A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its one listed company in FinLit's data of 21 Dec 2026 is profiled in full</li><li><b>Named mid-size companies</b>: The sub-industry has one listed company in FinLit's data of 21 Dec 2026, with a full snapshot, so there are no companies beyond the top 15 to name</li><li><b>Mid-size and new listings</b>: The sub-industry has one listed company in FinLit's data of 21 Dec 2026 and no recent listing, so there is no mid-size or newly listed company to show</li><li><b>Capacity and its use</b>: A power trader owns no generating plant; its size is the volume it trades, given under demand, peers and the KPIs</li><li><b>Seasonality</b>: FinLit had not stored PTC India's quarterly results when the fact file was built, so no run of quarters shows which is usually strongest</li><li><b>Five quarters</b>: FinLit had not stored PTC India's statements when the fact file was built, so its last five quarters cannot be shown; the latest quarter is given from the company's own results</li><li><b>Margins over five years</b>: FinLit had not stored PTC India's yearly results when the fact file was built, so its operating and net margins for five years cannot be shown; the industry's trading margin from CERC is given instead</li><li><b>Energy, labour and logistics</b>: FinLit's data does not split PTC India's staff and other costs out of its operating costs, and its statements were not stored</li><li><b>Working capital and cash conversion</b>: FinLit does not yet hold PTC India's cash-flow statement or receivable days, so how much profit turns into cash is not measured</li><li><b>Capital spending</b>: FinLit does not yet hold PTC India's cash-flow statement or capital spending from filings</li><li><b>Industry KPI table per company</b>: FinLit's KPI registry does not cover Power Trading yet, so a five-quarter table of each company's KPIs cannot be shown; the figures allowed sources give are in the KPI table in Balance sheet and quality</li><li><b>Ownership</b>: No shareholding filing of PTC India is in FinLit's data yet, so promoters' and institutions' holdings are not given</li><li><b>Fund flows</b>: FinLit holds no foreign or domestic fund flow figures for PTC India, and no shareholding filing of it yet</li><li><b>Insider and SAST trades</b>: FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)</li><li><b>Government schemes</b>: FinLit's sources for this report name no central government scheme for power traders, and FinLit does not yet hold the ministries' scheme pages</li><li><b>Taxes and duties</b>: FinLit's sources for this report give no tax rule specific to power trading, and FinLit does not yet hold the GST Council's and CBIC's tables</li><li><b>The world</b>: FinLit's sources for this report give no foreign power prices or foreign traders' figures</li><li><b>Currency and interest rates</b>: FinLit does not yet hold RBI and FBIL series on the rupee and interest rates for this report, nor PTC India's borrowing costs from filings</li><li><b>Sustainability and ESG disclosures</b>: FinLit does not yet hold PTC India's BRSR sustainability disclosures under SEBI's rules</li><li><b>ESG operating measures</b>: FinLit does not yet hold PTC India's BRSR operating measures (emissions, green power share, water, waste and safety), so none is given with its year</li></ul><p>FinLit makes no forecast and no recommendation.</p>",
+   "blocks": [],
+   "lenses": [
+    "analyst"
+   ],
+   "words": 1365
+  }
+ ],
+ "aspects": {
+  "highlights": {
+   "status": "covered",
+   "section": "key",
+   "evidence": "PTC India traded 32.46 billion units of power"
+  },
+  "business": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "A power trader buys electricity from a seller"
+  },
+  "value_chain": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The value chain runs from the power plant to the buyer"
+  },
+  "product_split": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "143.75 billion units went through the three power exchanges"
+  },
+  "organised": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "The listed share of the trading market is far smaller than that"
+  },
+  "concentration": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "the top five licensees handled 81.19% of the traded volume"
+  },
+  "links_up": {
+   "status": "covered",
+   "section": "overview",
+   "evidence": "is the industry's only listed company in this sub-industry"
+  },
+  "market_size": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "the short-term market and the deviation volume together came to 238.35 billion units"
+  },
+  "end_markets": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "86.4% was round-the-clock power"
+  },
+  "trade": {
+   "status": "covered",
+   "section": "demand",
+   "evidence": "bought 411.92 million units in IEX's"
+  },
+  "model": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "Revenue from operations was ₹5,812 Cr"
+  },
+  "unit_economics": {
+   "status": "covered",
+   "section": "money",
+   "evidence": "kept a trading margin of"
+  },
+  "quarter": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "PTC India traded 32.46 billion units in Jul–Sep 2026, 24% more"
+  },
+  "spread": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "IEX's revenue rose 8.6%"
+  },
+  "mgmt_words": {
+   "status": "covered",
+   "section": "quarter",
+   "evidence": "On its results call of 3 Nov 2026 PTC India said"
+  },
+  "leaders": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "earns a return on equity (ROE) of 8.6%"
+  },
+  "share_moves": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "PTC India's share moved from 31.80% to 31.16%"
+  },
+  "unlisted": {
+   "status": "covered",
+   "section": "peer",
+   "evidence": "NTPC Vidyut Vyapar Nigam (NVVN), NTPC's wholly owned trading company, 17.30%"
+  },
+  "pricing_power": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "below the cap of 7 paise a unit in every year"
+  },
+  "inputs": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "CERC's weighted average price of power sold through traders was ₹7.33"
+  },
+  "entry_barriers": {
+   "status": "covered",
+   "section": "profit",
+   "evidence": "Entry is by CERC licence: 664 companies held"
+  },
+  "debt": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "FinLit's trailing figures put PTC India's debt at"
+  },
+  "kpis": {
+   "status": "covered",
+   "section": "bs",
+   "evidence": "one Powerpulse deal in June 2026 earned"
+  },
+  "cycles": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "The traders' volume has run in cycles: 26.72 billion units in FY10"
+  },
+  "technology": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "Technology is part of the shift"
+  },
+  "deals": {
+   "status": "covered",
+   "section": "drivers",
+   "evidence": "which then handled 17.13% of licensees' volume in FY25"
+  },
+  "policy": {
+   "status": "covered",
+   "section": "policy",
+   "evidence": "CERC fixed the margin at 4 paise a unit by its regulations notified on 26 Jan 2006"
+  },
+  "val_history": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "It trades at"
+  },
+  "index_breadth": {
+   "status": "covered",
+   "section": "val",
+   "evidence": "company worth ₹100 Cr or more rose"
+  },
+  "risks": {
+   "status": "covered",
+   "section": "risk",
+   "evidence": "the industry's margin fell to ₹0.019 a unit in FY25"
+  },
+  "watch": {
+   "status": "covered",
+   "section": "watch",
+   "evidence": "By 14 Feb 2027"
+  },
+  "sub_split": {
+   "status": "not_applicable",
+   "reason": "A sub-industry is NSE's lowest level of classification, so it has no parts below it to split by; its one listed company in FinLit's data of 21 Dec 2026 is profiled in full"
+  },
+  "named_midsize": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has one listed company in FinLit's data of 21 Dec 2026, with a full snapshot, so there are no companies beyond the top 15 to name"
+  },
+  "mid_new": {
+   "status": "not_applicable",
+   "reason": "The sub-industry has one listed company in FinLit's data of 21 Dec 2026 and no recent listing, so there is no mid-size or newly listed company to show"
+  },
+  "capacity": {
+   "status": "not_applicable",
+   "reason": "A power trader owns no generating plant; its size is the volume it trades, given under demand, peers and the KPIs"
+  },
+  "seasonality": {
+   "status": "no_data",
+   "reason": "FinLit had not stored PTC India's quarterly results when the fact file was built, so no run of quarters shows which is usually strongest"
+  },
+  "five_quarters": {
+   "status": "no_data",
+   "reason": "FinLit had not stored PTC India's statements when the fact file was built, so its last five quarters cannot be shown; the latest quarter is given from the company's own results"
+  },
+  "margins_5y": {
+   "status": "no_data",
+   "reason": "FinLit had not stored PTC India's yearly results when the fact file was built, so its operating and net margins for five years cannot be shown; the industry's trading margin from CERC is given instead"
+  },
+  "energy_labour": {
+   "status": "no_data",
+   "reason": "FinLit's data does not split PTC India's staff and other costs out of its operating costs, and its statements were not stored"
+  },
+  "working_capital": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold PTC India's cash-flow statement or receivable days, so how much profit turns into cash is not measured"
+  },
+  "capex": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold PTC India's cash-flow statement or capital spending from filings"
+  },
+  "kpi_table": {
+   "status": "no_data",
+   "reason": "FinLit's KPI registry does not cover Power Trading yet, so a five-quarter table of each company's KPIs cannot be shown; the figures allowed sources give are in the KPI table in Balance sheet and quality"
+  },
+  "ownership": {
+   "status": "no_data",
+   "reason": "No shareholding filing of PTC India is in FinLit's data yet, so promoters' and institutions' holdings are not given"
+  },
+  "flows": {
+   "status": "no_data",
+   "reason": "FinLit holds no foreign or domestic fund flow figures for PTC India, and no shareholding filing of it yet"
+  },
+  "insider": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold the exchanges' insider-trading and substantial-acquisition (SAST) disclosures (plan A10)"
+  },
+  "schemes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report name no central government scheme for power traders, and FinLit does not yet hold the ministries' scheme pages"
+  },
+  "taxes": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no tax rule specific to power trading, and FinLit does not yet hold the GST Council's and CBIC's tables"
+  },
+  "world": {
+   "status": "no_data",
+   "reason": "FinLit's sources for this report give no foreign power prices or foreign traders' figures"
+  },
+  "currency_rates": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold RBI and FBIL series on the rupee and interest rates for this report, nor PTC India's borrowing costs from filings"
+  },
+  "esg": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold PTC India's BRSR sustainability disclosures under SEBI's rules"
+  },
+  "esg_metrics": {
+   "status": "no_data",
+   "reason": "FinLit does not yet hold PTC India's BRSR operating measures (emissions, green power share, water, waste and safety), so none is given with its year"
+  }
+ },
+ "standard": 2
+}

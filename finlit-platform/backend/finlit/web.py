@@ -8,6 +8,7 @@ Unknown paths fall back to the app shell so client-side routes (/stocks/TCS) wor
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import mimetypes
 import time
@@ -318,7 +319,7 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         return seo.render_generic(base, p)
 
     async def sitemap_build(request: Request, last_xml: Optional[str], days_try_s: float) -> tuple:
-        """(the sitemap, the page types that could not be read). Those take their rows from the last good copy; without one they are left out, and the
+        """(the sitemap index and its parts as one JSON text, the page types that could not be read). Those take their rows from the last good copy; without one they are left out, and the
         list of companies itself then raises."""
         store, missed, last = request.app.state.store, [], sitemapdays.listed(last_xml)
 
@@ -383,8 +384,9 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         stories = await part("data stories", read_stories, kept_stories)
         learn = await part("learn", read_learn, kept_learn)
         from . import content_dates
-        return seo.sitemap_xml(base_of(request), companies, datetime.now(timezone.utc).date(), letters, funds, journal, learn, etfs, ipos, stories,
-                               content_dates.dated()), missed
+        base = base_of(request)
+        return json.dumps(seo.sitemap_set(base, seo.sitemap_rows(base, companies, datetime.now(timezone.utc).date(), letters, funds, journal, learn, etfs,
+                                                                 ipos, stories, content_dates.dated()))), missed
 
     async def sitemap_new(request: Request, last: Optional[str], days_try_s: float) -> str:
         """Build the sitemap and keep it: an hour when it is whole, SITEMAP_AGAIN_S when a page type could not be read. The last good copy is replaced by
@@ -411,8 +413,12 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
         except Exception:
             log.warning("sitemap: not rebuilt; the last good copy stays", exc_info=True)
 
+    async def sitemap_files(request: Request) -> dict:
+        """The sitemap index and its parts (seo.sitemap_set), always from one and the same build."""
+        return json.loads(await sitemap_copy(request))
+
     async def sitemap_copy(request: Request) -> str:
-        """The hour's copy; else, at once, the last good one while the new one is built behind it. Only when there is neither is it built in the request."""
+        """The hour's copy (JSON); else, at once, the last good one while the new one is built behind it. Only when there is neither is it built in the request."""
         redis = request.app.state.store.redis
 
         async def kept(key: str) -> Optional[str]:
@@ -422,7 +428,14 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
                 return None
             return v.decode() if isinstance(v, bytes) else v
 
-        body = await kept(seo.SITEMAP_KEY)
+        async def whole(key: str) -> Optional[str]:
+            v = await kept(key)
+            try:
+                return v if v and "index" in json.loads(v) else None
+            except (ValueError, TypeError):   # a damaged copy counts as none
+                return None
+
+        body = await whole(seo.SITEMAP_KEY)
         if body:
             try:   # a copy made before there was a last good one (the first hour after the deploy) becomes it, if it was kept as a whole one
                 if not await redis.exists(seo.SITEMAP_LAST_KEY) and await redis.ttl(seo.SITEMAP_KEY) > SITEMAP_AGAIN_S:
@@ -430,21 +443,29 @@ def mount_frontend(app: FastAPI, dist: Path, archive: Optional[Path] = None) -> 
             except Exception:   # nosec B110 - the next reader tries again
                 pass
             return body
-        last = await kept(seo.SITEMAP_LAST_KEY)
+        last = await whole(seo.SITEMAP_LAST_KEY)
         if last:
             task = asyncio.create_task(sitemap_behind(request, last))
             behind.add(task)
             task.add_done_callback(behind.discard)
             return last
         async with first_build:   # readers who come together wait for one build
-            return await kept(seo.SITEMAP_KEY) or await sitemap_new(request, None, sitemapdays.WEB_TRY_S)
+            return await whole(seo.SITEMAP_KEY) or await sitemap_new(request, await kept(seo.SITEMAP_FLAT_LAST_KEY), sitemapdays.WEB_TRY_S)
 
     behind: set = set()   # a running task is held here, or it could be collected before it ends
     first_build = asyncio.Lock()
 
     @app.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
     async def sitemap(request: Request):
-        return Response(await sitemap_copy(request), media_type="application/xml", headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
+        """The sitemap index (task #664 part 3): one sitemap per page type, at /sitemaps/<part>.xml."""
+        return Response((await sitemap_files(request))["index"], media_type="application/xml", headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
+
+    @app.api_route("/sitemaps/{part}.xml", methods=["GET", "HEAD"], include_in_schema=False)
+    async def sitemap_part(request: Request, part: str):
+        body = (await sitemap_files(request)).get(part) if part in seo.SITEMAP_PARTS else None
+        if body is None:
+            return Response("Not found", status_code=404, media_type="text/plain", headers={"X-Robots-Tag": "noindex"})
+        return Response(body, media_type="application/xml", headers={"Cache-Control": "public, max-age=3600", **SITE_HEADERS})
 
     async def page(request: Request, path: str) -> Response:
         """A page of the app: the shell with this address's head and crawler text in it (the plain shell when a lookup failed; for a crawler whose
