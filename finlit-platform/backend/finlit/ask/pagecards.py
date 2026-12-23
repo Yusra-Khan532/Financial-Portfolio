@@ -101,7 +101,7 @@ KINDS = (
                             r"buying|selling)\b")),
     ("holders", re.compile(r"\b(?:fiis?|fpis?|foreign (?:institutions?|investors?|portfolio investors?)|diis?|domestic institutions?|mutual funds?|"
                            r"institutions?|institutional investors?)\b.*\b(?:buy\w*|sell\w*|bought|sold|stake|holding|holds?|added|cut|increas\w*|"
-                           r"decreas\w*)\b")),
+                           r"decreas\w*|own|owns|owned)\b")),
     ("range52", re.compile(r"\b52[- ]?(?:week|wk)s?\b|\bvolatil\w*\b|\bbeta\b|\b(?:1|one)[- ]year (?:high|low|range)\b")),
     ("dividends", re.compile(r"\bdividends?\b|\bpayout(?: ratio| history)?\b")),
 )
@@ -195,6 +195,16 @@ def doc_ask(question: str) -> Optional[Tuple[str, Tuple[str, ...], str]]:
         if rx.search(q):
             return sec, kinds, words
     return None
+
+
+def asks_holders(question: str) -> bool:
+    """Institutions' holding of a company asked (FIIs, DIIs, mutual funds: their stake, buying or selling), whoever the company is: the page's
+    ("this stock", page_card) or one named (cards.holders_card, B3 23 Dec 2026). Never a list of funds, a pledge, a market-wide flow, a month's
+    trades, a view or the member's own. Pure: tested."""
+    q = norm(question)
+    if not q or NOT.search(q) or ELSEWHERE.search(q) or wrong_subject(question):
+        return False
+    return bool(dict(KINDS)["holders"].search(q))
 
 
 def doc_first(question: str) -> bool:
