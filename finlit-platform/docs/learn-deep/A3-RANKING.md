@@ -248,16 +248,16 @@ deep report for one of them also gives the doc its Full report.
 | 230 | auto | `A-B-capital-goods--industrial-products--packaging` | Packaging | sub | 102 | 52,346 | deep |
 | 231 | auto | `A-B-capital-goods--industrial-products--aluminium-copper-zinc-products` | Aluminium, Copper & Zinc Products | sub | 25 | 25,208 | deep |
 | 232 | auto | `A-B-utilities--other-utilities--water-supply-management` | Water Supply & Management | sub | 9 | 22,128 | deep |
-| 233 | auto | `A-B-metals-mining--metals-minerals-trading--trading-metals` | Trading - Metals | sub | 10 | 21,455 |  |
+| 233 | auto | `A-B-metals-mining--metals-minerals-trading--trading-metals` | Trading - Metals | sub | 10 | 21,455 | deep |
 | 234 | auto | `A-B-chemicals--chemicals-petrochemicals--dyes-and-pigments` | Dyes And Pigments | sub | 18 | 20,296 | deep |
 | 235 | auto | `A-B-capital-goods--industrial-manufacturing--railway-wagons` | Railway Wagons | sub | 3 | 18,792 |  |
 | 236 | auto | `A-B-consumer-services--retailing--pharmacy-retail` | Pharmacy Retail | sub | 3 | 15,258 | deep |
 | 237 | auto | `A-B-services--transport-services--transport-related-services` | Transport Related Services | sub | 3 | 12,086 | deep |
 | 238 | auto | `A-B-consumer-services--other-consumer-services--education` | Education | sub | 31 | 11,941 | deep |
 | 239 | auto | `A-B-utilities--other-utilities--waste-management` | Waste Management | sub | 16 | 11,292 | deep |
-| 240 | auto | `A-B-services--engineering-services--dredging` | Dredging | sub | 2 | 11,124 |  |
-| 241 | auto | `A-I-services--engineering-services` | Engineering Services | industry | 2 | 11,124 |  |
-| 242 | auto | `A-B-fast-moving-consumer-goods--household-products--household-products` | Household Products | sub | 10 | 10,875 |  |
+| 240 | auto | `A-B-services--engineering-services--dredging` | Dredging | sub | 2 | 11,124 | deep |
+| 241 | auto | `A-I-services--engineering-services` | Engineering Services | industry | 2 | 11,124 | deep |
+| 242 | auto | `A-B-fast-moving-consumer-goods--household-products--household-products` | Household Products | sub | 10 | 10,875 | deep |
 | 243 | auto | `A-B-metals-mining--non-ferrous-metals--precious-metals` | Precious Metals | sub | 3 | 10,598 | deep |
 | 244 | auto | `A-B-capital-goods--industrial-products--rubber` | Rubber | sub | 15 | 9,641 | deep |
 | 245 | auto | `A-B-financial-services--capital-markets--ratings` | Ratings | sub | 2 | 9,310 | deep |
