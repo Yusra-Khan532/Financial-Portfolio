@@ -7,7 +7,7 @@ from statistics import median
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
-from .common import iso, parse_date, rnd, to_number
+from .common import DATE_MAX_YEAR, DATE_MIN_YEAR, _bad, iso, parse_date, rnd, to_number
 
 
 # ---------------------------------------------------------------- profile
@@ -58,6 +58,8 @@ def ist_timestamp(value: Any) -> Optional[str]:
     if not match:
         return None
     stamp, zone = match.groups()
+    if not DATE_MIN_YEAR <= int(stamp[:4]) <= DATE_MAX_YEAR:   # 23 Dec 2026 (for #899): a placeholder time (0001-01-01T00:00:00) is no time
+        return _bad(value)
     if zone and zone != "Z":
         return stamp + zone  # an explicit offset is trusted as sent
     return stamp + "+05:30"
@@ -98,6 +100,10 @@ def _moment(value: Any) -> Optional[datetime]:
         dt = datetime.fromisoformat(text)
     except ValueError:
         return None
+    if not DATE_MIN_YEAR <= dt.year <= DATE_MAX_YEAR:
+        # 23 Dec 2026 (for #899; the owner's traceback: MIDHANI and GPPL failed whole at newest_quote's astimezone, "date value out of range"): a
+        # placeholder time, here or in a report stored before ist_timestamp refused it, is no time
+        return _bad(value)
     if len(text) == 10:
         dt = dt.replace(hour=15, minute=30)
     return dt if dt.tzinfo else dt.replace(tzinfo=_IST)
