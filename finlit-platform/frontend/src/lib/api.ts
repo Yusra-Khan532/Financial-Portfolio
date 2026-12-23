@@ -1,5 +1,6 @@
 // Typed client for the FinLit API. Every stock section is a small precomputed JSON document,
 // served with an ETag; React Query caches them per stock and section.
+import type { ProviderMark } from "./providerMark";   // task #923
 import { takeEarly } from "./earlyStore";
 import { viewAsHeader } from "./adminView";
 import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
@@ -42,7 +43,7 @@ export type Summary = {
   score?: { overall: number | null; band: Band; model: string; pillars: PillarSummary[] };
   thesis?: string | null; strengths: Note[]; watchouts: Note[]; keyMetrics: KeyMetric[]; returns: Return[]; dataQuality: DataQuality;
 };
-export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table } };
+export type Financials = { meta: Meta; unit: string; yearly: { pl: Table; bs: Table; cf: Table }; quarterly: { pl: Table }; provider?: ProviderMark };   // task #923: results due and missing after the feed ended
 export type RatioEntry = { value: number; period: string; label: string; unit: string | null; better: "higher" | "lower" | null; group: string | null; note?: string; basis?: string };
 export type Glossary = { key: string; label: string; unit?: string; better?: string | null; group?: string; term?: string; what?: string; why?: string; read?: string; formula?: string; note?: string; lines?: (string | { k: string; t: string })[] };   // task #509: a line may lead with a bold label (k)
 export type PillarInput = { key: string; label: string; value: number | null; score: number | null; thresholds: number[]; lowerIsBetter: boolean };
@@ -59,6 +60,7 @@ export type Ratios = {
 export type Ownership = {
   meta: Meta; periods: string[]; asOf: string | null; comparedWith: string | null; series: Record<string, Series>;
   latest: { key: string; label: string; value: number | null; change1yPts: number | null }[];
+  provider?: ProviderMark;   // task #923: a shareholding filing due and missing after the feed ended
 };
 export type Action = { date: string; type: string; title: string; amount: number | null; adjustedAmount: number | null; ratio: string | null; paidInFY: string | null; forFY: string | null };
 export type Announcement = { date: string; time: string | null; category: string; description: string; link: string | null };
@@ -132,7 +134,7 @@ export const API_BASE: string = (import.meta.env.VITE_API_BASE as string | undef
 export const apiUrl = (path: string) => (path.startsWith("/") ? API_BASE + path : path);
 
 export class ApiError extends Error {
-  constructor(public status: number, public body: { status?: string; detail?: string; retryAfter?: number; plan?: string; done?: number; total?: number; company?: { name?: string | null; sector?: string | null } }) {
+  constructor(public status: number, public body: { status?: string; detail?: string; reason?: string; retryAfter?: number; plan?: string; done?: number; total?: number; company?: { name?: string | null; sector?: string | null } }) {
     super(body.detail || body.status || `HTTP ${status}`);
   }
 }
