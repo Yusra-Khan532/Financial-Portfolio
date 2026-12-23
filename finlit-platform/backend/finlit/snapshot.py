@@ -32,6 +32,7 @@ from .report_format import day_text
 # rebuilds those of lenders that are not banks (NBFCs, financial institutions, housing finance), in its own batches, without a SNAPSHOT_VERSION
 # bump that would rebuild every company (store.pending_symbols).
 LENDER_OP = 1
+LENDER_RULE = 2   # 22 Dec 2026 (#899): built with the lender-by-kind rule (statements.financier); normalize/lender_basis.py keeps the same number
 SNAPSHOT_VERSION = 6   # 6: weekly candles with open, high and low on 3Y, 5Y and MAX, and the 9-day and 20-day average series on every range (task 64, 12 Nov): reports built before are rebuilt when opened and by the nightly refresh. 5: FinEdge's own market cap (quote, else profile: one on the whole page), P/E, P/B, P/S and P/FCF are shown as sent; ours only as a labelled fallback. 4: since-listing return, profitability ratios filled on the provider's definitions, discontinued-operations profit kept out of P/E, ROE and margins. 3: profit and equity attributable to shareholders, lender handling, calendar return windows, one EV. Older reports are rebuilt first.
 SECTIONS = ("summary", "financials", "ratios", "price", "ownership", "events", "segments", "peers", "stats")
 # Chart ranges are cut at ingest time so the API only ever streams stored bytes.
@@ -88,16 +89,25 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
 
     # ---------------------------------------------------------------- statements
     pl_rows = _rows(bundle.get("pl_annual"))
+    pl_q_rows = _rows(bundle.get("pl_quarterly"))
+    # 22 Dec 2026 (for #899): a lender by its kind (IRFC: lease income, not "interest earned") has its rows marked, so its operating profit is
+    # struck after interest like any lender's (statements.financier, lender_row)
+    if statements.financier(((bundle.get("profile") or {}) if isinstance(bundle.get("profile"), dict) else {}).get("sector"), pl_rows or pl_q_rows):
+        pl_rows = [{**r, "_lender": True} if isinstance(r, dict) else r for r in pl_rows]
+        pl_q_rows = [{**r, "_lender": True} if isinstance(r, dict) else r for r in pl_q_rows]
     pl = statements.profit_and_loss(pl_rows, "yearly")
     bs = statements.balance_sheet(_rows(bundle.get("bs_annual")), "yearly")
     bs = sanity.guard_bs(bs, pl)[0]   # 22 Dec 2026, rule 4: a balance-sheet year in the wrong unit is withheld with its reason (normalize/sanity.py)
     cf = statements.cash_flow(_rows(bundle.get("cf_annual")), "yearly")
-    pl_q = statements.profit_and_loss(_rows(bundle.get("pl_quarterly")), "quarterly")
+    pl_q = statements.profit_and_loss(pl_q_rows, "quarterly")
 
     # ---------------------------------------------------------------- market
     prof = market.profile(bundle.get("profile"), bundle.get("symbol_row"))
-    live = market.quote(bundle.get("quote"), symbol)
     history = market.price_history(bundle.get("daily_quotes"))
+    # task #923, B2: never an older price than the stored report holds, nor one older than the last official candle (market.newest_quote)
+    live, quote_from = market.newest_quote(market.quote(bundle.get("quote"), symbol), bundle.get("heldQuote"), history)
+    if quote_from:
+        logging.getLogger("finlit.snapshot").info("%s: the quote is the %s one (the provider's was older or had no time)", symbol, "stored report's" if quote_from == "held" else "last candle's")
     price = live.get("price") or market.latest_close(history)
     live_day = parse_date(live.get("asOf"))
     if live_day and live_day.year < 1990:  # FinEdge sends 0001-01-01 for quotes it has no date for
@@ -235,7 +245,7 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         logging.getLogger("finlit.snapshot").warning("consolidated vs standalone revenue differ >1%% for %s: %s", symbol, quality["basisGaps"])
 
     meta = {"symbol": symbol, "statement": statement, "generatedAt": generated_at,
-            "version": SNAPSHOT_VERSION, "scoreModel": score["model"], "lenderOp": LENDER_OP}
+            "version": SNAPSHOT_VERSION, "scoreModel": score["model"], "lenderOp": LENDER_OP, "lenderRule": LENDER_RULE}
 
     one_year = market.slice_since(history, f"{(last_day or date.today()).year - 1}-{(last_day or date.today()):%m-%d}")
     spark = market.weekly(one_year)

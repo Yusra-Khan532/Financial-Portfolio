@@ -460,12 +460,15 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             from .looplag import LoopWatch
             loop_watch = LoopWatch(redis=app.state.store.redis).start()   # holds of 0.5 s or more are kept for /api/admin/monitoring ("eventLoop")
         app.state.loop_watch = loop_watch
-        host_watch = None
+        host_watch = host_alerts = None
         if store is None:   # task #542 rework (18 Dec 2026): the server's memory, swap, CPU and disk waits once a minute, for /api/admin/monitoring ("host")
             from . import hostwatch
             if hostwatch.enabled():
                 hostwatch.webmem.watch_root("app.state", app.state)   # what the website holds outside its modules (finlit/webmem.py)
+                hostwatch.webmem.watch_heavy()                        # which route first loads numpy, pandas, an AI SDK... (finlit/webmem.py)
                 host_watch = asyncio.create_task(hostwatch.run(app.state.store.redis))
+                from . import hostalerts   # task #674: one mail to the team when memory or disk runs short, one when it is over
+                host_alerts = asyncio.create_task(hostalerts.run(app))
         db_warm = asyncio.create_task(keep_warm(app.state.store.pool)) if store is None and warm_db else None   # sign-in never waits for a new connection
         from . import ai_modes   # task #794 (F2): the AI modes read once a minute; local mode never reaches an outside AI host
         ai_modes.install()
@@ -490,6 +493,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
             ai_modes_keep.cancel()
         if host_watch:
             host_watch.cancel()
+        if host_alerts:
+            host_alerts.cancel()
         if loop_watch:
             loop_watch.stop()
         lists.cancel()
@@ -1070,6 +1075,8 @@ def create_app(settings: Optional[Settings] = None, store: Optional[Store] = Non
                 return sym, await store.get_section(sym, statement, "financials")
 
         hits = await asyncio.gather(*(one(x) for x in syms))
+        today = provider_end.today_ist()   # task #923: each company carries the results mark (Reg 33) as the single route does (serve_hit)
+        hits = [(sym, provider_end.mark_hit("financials", hit, today) if hit else None) for sym, hit in hits]
         # "financials" is the same for every plan and carries no retired score (entitlements.varies_by_plan, RETIRED_SECTIONS): the stored bytes go out as they are
         body = b'{"items":{' + b",".join(jsonx.dumps(sym) + b":" + (bytes(hit[0]) if hit else b"null") for sym, hit in hits) + b"}}"
         etag = '"' + hashlib.sha1(b"|".join((sym.encode() + b"=" + (hit[1].encode() if hit else b"-")) for sym, hit in hits)).hexdigest()[:20] + '"'  # nosec B324 - cache validator

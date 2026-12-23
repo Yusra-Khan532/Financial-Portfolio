@@ -14,12 +14,14 @@ export function CookieBanner() {
   return (
     <section className="ck-banner" aria-label="Cookie choice">
       <div className="ck-in">
-        <p className="ck-text">
+        <div className="ck-text">
+          <p>
           <b>May we use analytics cookies?</b> If you accept, Google Analytics shows us which pages people use, so we can improve them. Nothing
-          is sent to Google unless you choose Accept. You can change your choice at any time under Cookie settings at the foot of every page.{" "}
-          <Link to="/legal/privacy#google-analytics">Privacy notice</Link>
+          is sent to Google unless you choose Accept. You can change your choice at any time under Cookie settings at the foot of every page.
           {choice && <span className="ck-now"> Your choice now: {choice === "accepted" ? "Accepted" : "Declined"}.</span>}
-        </p>
+          </p>{" "}
+          <Link to="/legal/privacy#google-analytics">Privacy notice</Link>
+        </div>
         <div className="ck-btns">
           <button ref={first} type="button" className="btn ck-btn" onClick={() => choose("accepted")}>Accept</button>
           <button type="button" className="btn ck-btn" onClick={() => choose("declined")}>Decline</button>
