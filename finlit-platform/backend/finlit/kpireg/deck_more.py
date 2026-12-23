@@ -17,6 +17,8 @@ from .deck_results import Spec, _p, labels, read_deck
 
 _GUIDE = r"guidance|outlook|target|expect|plan(?:ned|s)?\b|aspir"
 _MOVE = r"growth|grew|declin|\bup\b|\bdown\b|y\s*-?o\s*-?y|q\s*-?o\s*-?q|change|market\s+share|share\s+of\s+industry"
+# a % LABEL ("(%)", "(% of revenue)", "% share"), never a % FIGURE: a YoY column printed after the quarters ("... 5,10,000 13%") is read past
+_PCT_LABEL = r"\(\s*%|%\s*\)|%\s*(?:of|share|mix)"
 
 AUTOS_SPECS: Tuple[Spec, ...] = (
     Spec("vol_total", _p(r"total\s+(?:sales|volumes?|vehicles?\s+sold|units\s+sold|dispatch(?:es)?|wholesales?)|(?:vehicle|unit)\s+sales\b|"
@@ -103,9 +105,9 @@ REALTY_SPECS: Tuple[Spec, ...] = (
 
 CAPGOODS_SPECS: Tuple[Spec, ...] = (
     Spec("order_book", _p(r"order\s+(?:book|backlog)|unexecuted\s+orders?|orders?\s+in\s+hand|outstanding\s+orders?"), "cr", 1.0, 1_000_000.0,
-         skip=_p(_MOVE + r"|" + _GUIDE + r"|to\s+bill|inflow|intake|ratio|\btimes\b|cover|%")),
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|to\s+bill|inflow|intake|ratio|\btimes\b|cover|" + _PCT_LABEL)),
     Spec("order_inflow", _p(r"order\s+(?:inflows?|intake|wins?|bookings?)|new\s+orders?(?:\s+(?:received|won))?"), "cr", 1.0, 500_000.0,
-         skip=_p(_MOVE + r"|" + _GUIDE + r"|pipeline|prospect|%")),
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|pipeline|prospect|" + _PCT_LABEL)),
     Spec("book_to_bill", _p(r"book[-\s]to[-\s]bill|order\s+book\s*(?:/|to)\s*(?:revenue|sales)|order\s+book\s+cover"), "x", 0.1, 20.0,
          skip=_p(_GUIDE), implied="x"),
 )
@@ -179,6 +181,41 @@ TRANSPORT_INFRA_SPECS: Tuple[Spec, ...] = (
          skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|per\s+|load\s+factor|capacity|yield|aircraft" + _NOT_RS)),
 )
 
+CAPMARKET_SPECS: Tuple[Spec, ...] = (
+    Spec("amc_aum", _p(r"\bqaaum\b|(?:quarterly\s+)?average\s+(?:assets\s+under\s+management|aum)|\baaum\b|\baum\b"), "cr", 100.0, 5_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|equity\s+share|mix|yield|bps|basis\s+points|revenue|" + _PCT_LABEL), implied="cr"),
+    Spec("active_clients", _p(r"(?:nse\s+)?active\s+(?:clients|customers|users)"), "count", 1000.0, 100_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|per\s+|" + _PCT_LABEL)),
+    Spec("demat_accounts", _p(r"demat\s+accounts?|(?:total\s+)?(?:bo|beneficial\s+owner)\s+accounts?"), "count", 10_000.0, 500_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|opened|added|new|revenue|per\s+|" + _PCT_LABEL)),
+)
+FERTILIZER_SPECS: Tuple[Spec, ...] = (
+    Spec("fert_sales_mt", _p(r"(?:fertili[sz]er|total|nutrient|product)\s+sales(?:\s+volumes?)?|sales\s+volumes?"), "mt", 0.001, 40.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|value|subsidy|crop\s+protection|pesticide" + _NOT_RS), implied="mt"),
+    Spec("fert_production_mt", _p(r"(?:fertili[sz]er|total)\s+production|\bproduction\b"), "mt", 0.001, 40.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|capacity|cost|value|utili[sz]ation" + _NOT_RS), implied="mt"),
+)
+LOGISTICS_SPECS: Tuple[Spec, ...] = (
+    Spec("teu", _p(r"\bteus?\b(?:\s+handled)?|container\s+(?:volumes?|throughput)"), "count", 100.0, 50_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|per\s+teu|realis|capacity|" + _PCT_LABEL + _NOT_RS)),
+    Spec("shipments", _p(r"shipments?(?:\s+(?:volumes?|delivered|handled))?|parcels?\s+(?:shipped|delivered|handled)"), "count", 1000.0, 5_000_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|revenue|per\s+|" + _PCT_LABEL + r"|weight|tonnes?" + _NOT_RS)),
+)
+CINEMA_SPECS: Tuple[Spec, ...] = (
+    Spec("screens", _p(r"(?:total\s+|operational\s+|operating\s+)?screens?\b"), "count", 1.0, 20_000.0,
+         skip=_p(r"added|addition|new|pipeline|opened|clos(?:ed|ure|ing)|signed|per\s+|revenue|occupancy|" + _MOVE + r"|" + _GUIDE)),
+    Spec("footfalls", _p(r"footfalls?|admits|admissions|tickets\s+sold"), "count", 1000.0, 1_000_000_000.0,
+         skip=_p(_MOVE + r"|" + _GUIDE + r"|occupancy|per\s+|revenue|" + _PCT_LABEL)),
+    Spec("atp", _p(r"\batp\b|average\s+ticket\s+price"), "rs", 30.0, 1000.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|us\$|usd"), implied="rs"),
+    Spec("sph", _p(r"\bsph\b|spends?\s+per\s+head"), "rs", 10.0, 1000.0, skip=_p(_MOVE + r"|" + _GUIDE + r"|us\$|usd"), implied="rs"),
+)
+RESTAURANT_SPECS: Tuple[Spec, ...] = (
+    Spec("stores", _p(r"(?:total\s+|number\s+of\s+)?(?:stores|restaurants|outlets)\b|store\s+count|network\s+size"), "count", 1.0, 50_000.0,
+         skip=_p(r"added|addition|new|opened|clos(?:ed|ure|ing)|per\s+|sq\.?\s*ft|area|sales|revenue|" + _MOVE)),
+    Spec("ssg", _p(r"same[-\s]store\s+sales(?:\s+growth)?|like[-\s]for[-\s]like(?:\s+(?:sales|growth))?|\blfl\b|\bsssg\b|\bssg\b"), "%", -60.0, 100.0,
+         skip=_p(_GUIDE)),
+)
+
 # (registry key, reader version, specs)
 SETS: Tuple[Tuple[str, str, Tuple[Spec, ...]], ...] = (
     ("autos", "autos-deck-1", AUTOS_SPECS), ("power", "power-deck-1", POWER_SPECS), ("telecom", "telecom-deck-1", TELECOM_SPECS),
@@ -188,6 +225,9 @@ SETS: Tuple[Tuple[str, str, Tuple[Spec, ...]], ...] = (
     ("oil", "oil-deck-1", OIL_SPECS), ("petroleum", "petroleum-deck-1", PETROLEUM_SPECS), ("gas", "gas-deck-1", GAS_SPECS),
     ("coal", "coal-deck-1", COAL_SPECS), ("hospitals", "hospitals-deck-1", HOSPITAL_SPECS),
     ("transport_infra", "transport-infra-deck-1", TRANSPORT_INFRA_SPECS),
+    ("construction", "construction-deck-1", CAPGOODS_SPECS), ("capmarkets", "capmarkets-deck-1", CAPMARKET_SPECS),
+    ("fertilizers", "fertilizers-deck-1", FERTILIZER_SPECS), ("logistics", "logistics-deck-1", LOGISTICS_SPECS),
+    ("cinemas", "cinemas-deck-1", CINEMA_SPECS), ("restaurants", "restaurants-deck-1", RESTAURANT_SPECS),
 )
 SPECS = {key: specs for key, _, specs in SETS}
 READER = {key: rid for key, rid, _ in SETS}

@@ -93,7 +93,8 @@ def test_a_kpi_on_each_companys_own_base_is_never_compared_across_companies():
                    ("chemicals", "capacity_utilisation"), ("capgoods", "book_to_bill"), ("hotels", "occupancy"), ("hotels", "arr"),
                    ("hotels", "revpar"), ("retail", "ssg"),
                    # six more industries (A13, 23 Dec): each company computes these its own way
-                   ("oil", "oil_realisation"), ("petroleum", "grm"), ("hospitals", "arpob"), ("hospitals", "occupancy_beds")}
+                   ("oil", "oil_realisation"), ("petroleum", "grm"), ("hospitals", "arpob"), ("hospitals", "occupancy_beds"),
+                   ("construction", "book_to_bill"), ("restaurants", "ssg")}
     pub = {k["id"]: k["comparableAcrossCompanies"] for k in R.public(R.BANKS)["kpis"]}
     assert pub["nim"] is False and pub["gnpa"] is True
     assert not any("margin" in k.id for k in R.FINANCE.kpis)            # no lender margin KPI here: #1954's basis does not mix in

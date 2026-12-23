@@ -75,8 +75,12 @@ BASIC = {"Airline": "airlines", "Hotels & Resorts": "hotels"}
 # task #887 (A13, 23 Dec 2026): six more NSE industries in the registry
 INDUSTRY.update({"Oil": "oil", "Petroleum Products": "petroleum", "Gas": "gas", "Consumable Fuels": "coal", "Healthcare Services": "hospitals",
                  "Transport Infrastructure": "transport_infra"})
+INDUSTRY.update({"Construction": "construction", "Capital Markets": "capmarkets", "Fertilizers & Agrochemicals": "fertilizers"})
+BASIC.update({"Logistics Solution Provider": "logistics", "Film Production, Distribution & Exhibition": "cinemas", "Restaurants": "restaurants"})
 INDUSTRY_NAME = {v: k for k, v in INDUSTRY.items()}
 INDUSTRY_NAME.update({"fmcg": "Fast Moving Consumer Goods", "capgoods": "Capital Goods", "airlines": "Airline", "hotels": "Hotels & Resorts"})
+INDUSTRY_NAME.update({"logistics": "Logistics Solution Provider", "cinemas": "Film Production, Distribution & Exhibition",
+                      "restaurants": "Restaurants"})
 
 
 def key_of(industry: Optional[str], basic_industry: Optional[str] = None) -> Optional[str]:
@@ -232,6 +236,34 @@ MEASURES: Dict[str, Tuple[Measure, ...]] = {
         Measure("cargo_mt", "Cargo handled", "mt", "cargo handled at the ports in the period, million tonnes"),
         Measure("airport_pax", "Airport passengers", "count", "passengers handled at the airports in the period"),
     ),
+    "construction": (
+        Measure("order_book", "Order book", "cr", "order book (orders in hand) at the end of the period"),
+        Measure("order_inflow", "Order inflow", "cr", "new orders received in the period"),
+        Measure("book_to_bill", "Book-to-bill", "x", "order book as a multiple of the last twelve months' revenue, as printed"),
+    ),
+    "capmarkets": (
+        Measure("amc_aum", "Assets under management", "cr", "an asset manager's quarterly average assets under management (QAAUM)"),
+        Measure("active_clients", "Active clients", "count", "a broker's active clients (on the exchange's count when printed)"),
+        Measure("demat_accounts", "Demat accounts", "count", "demat accounts held with the depository at the end of the period"),
+    ),
+    "fertilizers": (
+        Measure("fert_sales_mt", "Fertiliser sales volume", "mt", "fertiliser sold in the period, million tonnes"),
+        Measure("fert_production_mt", "Fertiliser production", "mt", "fertiliser produced in the period, million tonnes"),
+    ),
+    "logistics": (
+        Measure("teu", "Container volume (TEUs)", "count", "containers handled in the period, twenty-foot equivalent units"),
+        Measure("shipments", "Shipments", "count", "shipments or parcels handled in the period"),
+    ),
+    "cinemas": (
+        Measure("screens", "Screens", "count", "cinema screens at the end of the period"),
+        Measure("footfalls", "Footfalls", "count", "cinema admissions in the period"),
+        Measure("atp", "Average ticket price", "rs", "average ticket price, in rupees"),
+        Measure("sph", "Spend per head", "rs", "food and beverage spend per head, in rupees"),
+    ),
+    "restaurants": (
+        Measure("stores", "Stores", "count", "restaurants at the end of the period"),
+        Measure("ssg", "Same-store sales growth", "%", "same-store (like-for-like) sales growth over a year ago"),
+    ),
     "all": (
         Measure("cfo", "Cash flow from operations", "cr", "net cash generated from operating activities"),
         Measure("capex", "Capital expenditure", "cr", "capital expenditure (purchase of property, plant and equipment), as a positive amount"),
@@ -265,7 +297,7 @@ UNITS: Dict[str, Dict[str, float]] = {
     "usd_mn": {"usd mn": 1, "us$ mn": 1, "$ mn": 1, "usd million": 1, "us$ million": 1, "$ million": 1, "mn usd": 1, "usd bn": 1000,
                "us$ bn": 1000, "$ bn": 1000, "usd billion": 1000, "us$ billion": 1000, "$ billion": 1000, "bn usd": 1000},
     "%": {"%": 1, "per cent": 1, "percent": 1, "pct": 1, "bps": 0.01, "basis points": 0.01},
-    "mt": {"mt": 1, "mmt": 1, "mn t": 1, "mnt": 1, "mn tonnes": 1, "million tonnes": 1, "million tons": 1, "mtpa": 1, "lakh tonnes": 0.1, "lakh t": 0.1,
+    "mt": {"mt": 1, "mmt": 1, "lmt": 0.1, "mn t": 1, "mnt": 1, "mn tonnes": 1, "million tonnes": 1, "million tons": 1, "mtpa": 1, "lakh tonnes": 0.1, "lakh t": 0.1,
            "tonnes": 1e-6, "tons": 1e-6, "t": 1e-6, "'000 tonnes": 1e-3, "000 tonnes": 1e-3, "thousand tonnes": 1e-3},
     "mtpa": {"mtpa": 1, "mt": 1, "mn t": 1, "million tonnes": 1, "million tonnes per annum": 1, "mnt": 1, "lakh tonnes": 0.1, "lakh tpa": 0.1},
     "rs_t": {"rs": 1, "inr": 1, "rs/t": 1,   # a bare ₹ on a per-tonne line ("EBITDA/t (₹)"): the label says per tonne
