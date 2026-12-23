@@ -27,7 +27,7 @@ import httpx
 from . import jsonx
 from fastapi import APIRouter, Query, Request, Response
 
-from . import provider_end
+from . import finedge_end, provider_end
 from .background import etag_matches, spawn
 from .premium import gateway_token
 from .store import Store
@@ -47,8 +47,8 @@ REASON_PENDING = "These details come from the data provider and are fetched over
 REASON_NOT_CONNECTED = "The data provider connection for these details is not set up on this server."
 REASON_NONE = "The data provider has no shareholder, pledge, share-count or lock-in figures for this company."
 REASON_FAILED = "The data provider did not answer the last time we asked; it is tried again automatically."
-# task #923: FinEdge's feed ended on 26 Dec 2026; after it the premium call is not made, the last figures fetched stay, labelled with their date
-REASON_ENDED = ("These details came from the data provider, whose feed ended on 26 Dec 2026, and were not fetched for this company before then; "
+# task #923: FinEdge's feed ends (finedge_end.py); after it the premium call is not made, the last figures fetched stay, labelled with their date
+REASON_ENDED = (f"These details came from the data provider, whose feed ended on {finedge_end.LAST_DAY_TEXT}, and were not fetched for this company before then; "
                 "they return once FinLit reads them from the exchange filings.")
 
 
@@ -101,16 +101,14 @@ def build_view(symbol: str, ownership_body: dict, extra: Optional[dict]) -> dict
 
 def premium_block(state: str, reason: Optional[str], extra: Optional[dict], fetched_at: Optional[datetime] = None,
                   today: Optional[Any] = None) -> Dict[str, Any]:
-    """Where the premium part stands. After FinEdge's feed ended (26 Dec 2026), figures kept from before are still shown, labelled with the
+    """Where the premium part stands. After FinEdge's feed ended (finedge_end.py), figures kept from before are still shown, labelled with the
     date they were fetched ("provider figures as of ..."): never blanked, never an error."""
     out = {"state": state, "reason": None if state == "ok" else reason,
            "has": {"structure": bool(extra and extra.get("structure")), "holders": bool(extra and extra.get("holders"))}}
     day = today or provider_end.today_ist()
     if state == "ok" and provider_end.ended(day):
-        when = provider_end.today_ist(fetched_at) if fetched_at else provider_end.PROVIDER_ENDED
-        when = min(when, provider_end.PROVIDER_ENDED)
-        out["asOf"] = when.isoformat()
-        out["note"] = f"provider figures as of {when.day} {when.strftime('%b %Y')}"
+        served = provider_end.today_ist(fetched_at) if fetched_at else None
+        out["asOf"], out["note"] = provider_end.as_of(served), provider_end.note(served)
     return out
 
 
