@@ -184,9 +184,11 @@ def head_columns(line: str) -> Optional[List[Optional[date]]]:
 
 # ---------------------------------------------------------------------------------------------------- units
 _UNIT_WORDS = re.compile(
+    r"\b(?:mw|gw|mu|bu|msf|mt|kt)\b|million\s+units|lakh\s+units|'?000\s+units|(?:mn|million|lakh)\s+sq\.?\s*ft|\bsq\.?\s*ft\b|\bunits\b|"
+    r"\bnos\b\.?|\btimes\b|(?<=\()x(?=\))|"   # A13 (Autos and the ten industries): power, metals, realty, autos, capital goods
     r"(?:₹|rs\.?|inr|us\$|usd|\$)?\s*(?:lakh\s+crore|lakh\s+cr|crores?|cr\b|lakhs?|lacs?\b|mn\b|million|bn\b|billion)(?:\s+tonnes?|\s+tons?|\s+t\b)?"
     r"(?:\s+per\s+annum)?|mtpa|mnt\b|mn\s*t\b|lakh\s+tonnes?|'?000\s+tonnes|thousand\s+tonnes|(?:rs\.?|inr|₹)\s*(?:/|per)\s*(?:tonne|ton|t|mt)\b|"
-    r"per\s+tonne|bps|basis\s+points|%|per\s*cent", re.I)
+    r"per\s+tonne|bps|basis\s+points|%|per\s*cent|(?:₹|\brs\b\.?|\binr\b)", re.I)   # a lone rupee sign last: "Rs crore" stays one unit
 
 
 _LAC = re.compile(r"\blacs?\b(?=\s+(?:tonnes?|tons?|t)\b)", re.I)     # "Lac Tonnes": lakh tonnes

@@ -69,8 +69,11 @@ async def public_status(request: Request):
 def _export_view(ex: Dict[str, Any]) -> Dict[str, Any]:
     return {"created_at": ex.get("created_at"), "countsMatch": ex.get("countsMatch"),
             "lines": sum(int(v.get("lines") or 0) for v in (ex.get("tiers") or {}).values()),
-            "tiers": {k: {x: v.get(x) for x in ("created_at", "manifest", "files", "lines", "expected", "countsMatch", "finedge_mode_left_at")}
+            "tiers": {k: {x: v.get(x) for x in ("created_at", "manifest", "files", "planFiles", "final", "lines", "expected", "countsMatch", "finedge_mode_left_at")}
                       for k, v in sorted((ex.get("tiers") or {}).items())},
+            # 23 Dec 2026 (#899): a tier forced out while requests were still left to capture (manifest_tier<t>_..., partial: true, finished: false)
+            "interim": {k: {x: v.get(x) for x in ("created_at", "manifest", "files", "planFiles", "lines", "expected", "countsMatch", "pendingAtExport", "leftToCapture")}
+                        for k, v in sorted((ex.get("interim") or {}).items())},
             # a tier still being captured, exported as held (marked partial) so the platform can load it; the full export above supersedes it
             "partial": {k: {x: v.get(x) for x in ("created_at", "manifest", "files", "lines", "expected", "countsMatch", "pendingAtExport", "partial")}
                         for k, v in sorted((ex.get("partial") or {}).items())}}

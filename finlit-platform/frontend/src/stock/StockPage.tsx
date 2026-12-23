@@ -115,7 +115,7 @@ export function StockPage() {
   const fin = useSection<Financials>(symbol, "financials", ready).data;
   const own = useSection<Ownership>(symbol, "ownership", ready).data;
   const ownIns = useSection<OwnInsights>(symbol, "ownership-insights", ready);   // the stored ownership insights: this page never calls the slow premium endpoint
-  const ownInsWhy = ownIns.error ? (ownIns.error.status === 404 ? "The shareholding filings for this company have not been loaded yet." : "The short readings could not be loaded just now; the numbers below are unaffected.") : null;
+  const ownInsWhy = ownIns.error ? (ownIns.error.status === 404 ? ownIns.error.body.reason || "The shareholding filings for this company have not been loaded yet." : "The short readings could not be loaded just now; the numbers below are unaffected.") : null;
   const peers = useSection<Peers>(symbol, "peers", ready).data;
   const seg = useSection<Segments>(symbol, "segments", ready).data;
   const events = useSection<Events>(symbol, "events", ready).data;

@@ -24,9 +24,13 @@ from fastapi import APIRouter, Request
 from fastapi.responses import Response
 
 from .. import jsonx
+from . import bank_deck as BD
 from . import bank_results as BR
+from . import deck_more as DM
 from . import deck_results as DR
 from . import insurance_results as IR
+from . import life_deck as LD
+from . import nbfc_deck as ND
 from . import nbfc_results as NR
 from . import registry as R
 
@@ -394,14 +398,28 @@ async def company_table(conn: Any, symbol: str, today: Optional[date] = None) ->
 # presentation, the results press release (filed as the results) or the call (deck_results.py, task #887, A14). Each company is in one
 # industry, so each document is read by one reader (kpi_rule_reads is keyed by the document's link).
 DECK_KINDS = (R.RESULTS, R.DECK, "Investor day", R.CALL)
+# A13's readers (kpireg/deck_more.py): each registry industry's NSE name at the level it is matched (its first level)
+_NSE_OF = {i.key: (i.levels[0][1] if i.levels[0][0] == "industry" else f"{i.levels[0][0]}:{i.levels[0][1]}") for i in R.INDUSTRIES}
 READERS: Tuple[Tuple[str, str, Any, Tuple[str, ...]], ...] = (
-    ("Banks", BR.READER, BR.read, (R.RESULTS,)), ("Insurance", IR.READER, IR.read, (R.RESULTS,)), ("Finance", NR.READER, NR.read, (R.RESULTS,)),
+    ("Banks", BR.READER, BR.read, (R.RESULTS,)),
+    # a bank's CASA, NIM, PCR, credit cost and RoE are in its presentation, not in SEBI's ratios (the coordinator, 23 Dec; #873 M6-05)
+    ("Banks", BD.READER, BD.read, (R.DECK, "Investor day")),
+    ("Insurance", IR.READER, IR.read, (R.RESULTS,)), ("Finance", NR.READER, NR.read, (R.RESULTS,)),
+    # a lender's Stage 1 and 2 loans and its ECL are in its presentation (the coordinator, 23 Dec; the run 6 gap S10)
+    ("Finance", ND.READER, ND.read, (R.DECK, "Investor day")),
+    # a life insurer's APE, VNB and VNB margin are in its presentation (the coordinator, 23 Dec; the run 6 gap S3)
+    ("Insurance", LD.READER, LD.read, (R.DECK, "Investor day")),
     ("IT - Software", DR.IT_READER, DR.read_it, DECK_KINDS), ("Pharmaceuticals & Biotechnology", DR.PHARMA_READER, DR.read_pharma, DECK_KINDS),
-    ("Cement & Cement Products", DR.CEMENT_READER, DR.read_cement, DECK_KINDS))
+    ("Cement & Cement Products", DR.CEMENT_READER, DR.read_cement, DECK_KINDS),
+    *((_NSE_OF[key], DM.READER[key], DM.reader_for(key), DECK_KINDS) for key, _, _ in DM.SETS))
 
 
 async def _symbols(conn: Any, industry: str) -> List[str]:
-    return [r["symbol"] for r in await conn.fetch("SELECT symbol FROM company_classification WHERE industry = $1", industry)]
+    """The companies a reader reads: an NSE industry name, or "sector:<name>" / "basic_industry:<name>" for the registry industries matched at
+    those levels (FMCG and Capital goods by sector; Airline and Hotels & Resorts by basic industry)."""
+    level, _, name = industry.rpartition(":")
+    col = {"sector": "sector", "basic_industry": "basic_industry"}.get(level, "industry")
+    return [r["symbol"] for r in await conn.fetch(f"SELECT symbol FROM company_classification WHERE {col} = $1", name)]   # nosec B608 - col is one of three constants
 
 
 PENDING = ("FROM document_pages d LEFT JOIN kpi_rule_reads r ON r.link = d.link "
@@ -415,6 +433,12 @@ async def has_work(store: Any) -> bool:
             if syms and await conn.fetchval(f"SELECT EXISTS (SELECT 1 {PENDING})", list(kinds), syms, reader):   # nosec B608 - a constant fragment
                 return True
     return False
+
+
+def order(todo: Sequence[Tuple[Any, str, Any]]) -> List[Tuple[Any, str, Any]]:
+    """The run's reading order: results filings first (the ratios a regulator's format requires), then the presentations and calls; each newest
+    first, a document without a filing date last. Pure: tested."""
+    return sorted(todo, key=lambda x: (x[0]["kind"] != R.RESULTS, -(x[0]["filed"] or date.min).toordinal()))
 
 
 async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[str, Any]:
@@ -434,8 +458,7 @@ async def run(store: Any, max_minutes: float = 10.0, limit: int = 200) -> Dict[s
                                     list(kinds), syms, reader, limit)
             todo += [(t, reader, fn) for t in rows]
             res["byIndustry"][industry] = len(rows)
-    todo.sort(key=lambda x: x[0]["filed"] or date.min, reverse=True)
-    for t, reader, fn in todo[:limit]:
+    for t, reader, fn in order(todo)[:limit]:
         if time.monotonic() - started > max_minutes * 60:
             res["status"] = "partial (time)"
             break
@@ -547,14 +570,18 @@ async def registry_company(request: Request, symbol: str) -> Response:
     return _resp(body)
 
 
+SAMPLE_LABELS = {BR.READER: BR.LABELS, BD.READER: BD.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, ND.READER: ND.LABELS, LD.READER: LD.LABELS, DR.IT_READER: DR.IT_LABELS,
+                 DR.PHARMA_READER: DR.PHARMA_LABELS, DR.CEMENT_READER: DR.CEMENT_LABELS,
+                 **{DM.READER[k]: DM.LABELS[k] for k in DM.SPECS}}
+
+
 @router.get("/readers/sample")
 async def registry_reader_sample(request: Request, reason: str = "no column dates", reader: str = BR.READER, n: int = 1) -> Response:
     """For fixing a rule reader (task #887): up to three filings a reader read where a value was dropped for `reason` ("no column dates",
     "car: 0 figures for 5 columns"...), each with its link and, from the page holding a ratio label, that page's text and the head of the page
     before it. The exchanges' own public filing text, as FinLit stores it; no other data."""
     n = max(1, min(int(n), 3))
-    labels = {BR.READER: BR.LABELS, IR.READER: IR.LABELS, NR.READER: NR.LABELS, DR.IT_READER: DR.IT_LABELS, DR.PHARMA_READER: DR.PHARMA_LABELS,
-              DR.CEMENT_READER: DR.CEMENT_LABELS}.get(reader)
+    labels = SAMPLE_LABELS.get(reader)
     if reader == "ops-generic-1":
         from . import ops_results as OPS
         labels = OPS.LABELS
