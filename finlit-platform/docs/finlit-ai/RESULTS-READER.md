@@ -141,6 +141,20 @@ A single tie can hold even when two unlabelled lines are swapped, so a row named
 
 Otherwise its figures are dropped with the reason "a row whose label the PDF lost, at a position no labelled row of this filing fixes". Each kept one is counted (`counts.labelInferred`, and `labelInferredBy` layout or ties) and the check reports the total. L&T prints its profit before exceptional items and its profit after associates without labels; both are fixed by two ties each.
 
+## The store path and the job (step 4): `backend/finlit/resultsread/store.py`, migration 333
+
+- `plan()` (pure) turns one filing's reading into rows per basis and quarter, each in FinEdge's field names with its role. The role is current (the filing's own quarter, its first column) or comparative (an earlier quarter printed beside it, possibly restated).
+- For a quarter the stored provider copy already holds, only the filing's own column can change it. A field changes only when it differs beyond rounding (the proof's `same()`), and each such field is an override and a logged change (`filing_statement_changes`).
+- EPS is never changed: the store divides the same profit by its own share count, and the reported EPS is shown beside it by task #896. A line the site works out from others (operating profit) is never an override.
+- `keep()` writes `filing_statement_rows`.
+  - Rows are never updated in place: a new reading supersedes the old row.
+  - A current reading is never replaced by a comparative one, nor a comparative by an older filing's.
+  - The overrides of an unchanged row only grow, so the figure never flips back after a merge.
+- `merge()` (pure) and `supplement()`, called in `worker._build_sections` before the build: a quarter the provider copy lacks is added whole, and a held quarter changes only in its overrides. The site's own normalisation and guards (duplicates, sanity) then read the rows as they read the provider's. `summary.dataQuality.filingQuarters` lists the quarters filled and changed. `supplement()` never raises.
+- The job `results-reader` (registry, probe, `docs/JOBS.md`) reads each kept results filing once per reader version, newest first, 10 at a time, one filing's pages in memory at a time, and records each read in `filing_statement_reads`. Measured: 120 filings in 5.1 s, peak 67.8 MB with the worker's imports (64.6 MB without reading).
+- The floor (the coordinator, 22 Dec 2026): from 27 Dec 2026, every quarter still from the provider copy (not filled, and not replaced whole, by a filing) is listed in `summary.dataQuality.filingQuarters.providerQuarters`, with `providerNote` "provider figures as of 26 Dec 2026" and `providerAsOf` 2026-12-26. Provider figures are never shown as fresh. This applies also to a company with no filing quarter at all (`store.provider_mark`).
+- A company's report picks up its filing quarters at its next build: the results-day refresh, the routine refresh, or anyone opening it. After 26 Dec the build reads the provider copy (frozen) and the filing quarters together, with no outside call.
+
 ## Build order (approved 22 Dec 2026)
 
 1. 23 Dec: reader v1 (this file), PR 1.

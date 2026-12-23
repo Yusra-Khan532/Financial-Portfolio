@@ -140,6 +140,10 @@ async def _build_sections(client: FinEdgeClient, store: Store, symbol: str, bund
                 await up.aclose()
         except Exception:
             log.exception("secondary source skipped for %s", symbol)
+    # task #923: the quarters FinLit read from the company's own results filings (finlit/resultsread): a quarter the provider copy lacks is filled,
+    # a quarter it holds changes only in the fields logged as the filing's own figures (never raises)
+    from .resultsread import store as filing_rows
+    await filing_rows.supplement(store, symbol, bundle)
     if company:
         bundle["symbol_row"] = {"symbol": company["symbol"], "name": company["name"], "nse_code": company["nse_code"],
                                 "bse_code": company["bse_code"], "consolidated_ind": company["has_consolidated"]}
@@ -1518,6 +1522,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_kr = sub.add_parser("kpi-registry", help="the Industry KPI registry's rule readers (task #887, UPGRADE-PLAN.md L1a; finlit/kpireg): the analytical ratios of each kept bank results filing, no model, newest first")
     p_kr.add_argument("--limit", type=int, default=200, help="documents read in this run")
     p_kr.add_argument("--max-minutes", type=float, default=10.0, help="start no new document after this many minutes; the next run continues")
+    p_rj = sub.add_parser("results-reader", help="task #923: the quarterly profit and loss of each kept results filing read by rules (finlit/resultsread), "
+                          "kept in filing_statement_rows and merged at every report build; no model, database only, newest first")
+    p_rj.add_argument("--limit", type=int, default=120, help="documents read in this run")
+    p_rj.add_argument("--batch", type=int, default=10, help="documents fetched from the store at a time")
+    p_rj.add_argument("--max-minutes", type=float, default=8.0, help="start no new document after this many minutes; the next run continues")
     p_rr = sub.add_parser("results-reader-check", help="task #923: the rule reader of results filings (finlit/resultsread) run on the kept filings "
                           "(document_pages) and compared with the stored quarters, every difference with its cause; read-only, nothing written, no fetch")
     p_rr.add_argument("symbols", nargs="*", help="companies to check; none: the companies with the most results filings kept")
@@ -3023,6 +3032,17 @@ async def main(argv: Optional[List[str]] = None, settings: Optional[Settings] = 
             try:
                 res = await kpimix.run(store, max_minutes=args.max_minutes, limit=args.limit)
             except Exception as e:     # recorded so /api/mf/status shows why, then failed
+                await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+                raise
+            await record_run(store, args.cmd, res)
+            print(json.dumps(res, default=str)[:3000])
+            return 0
+        if args.cmd == "results-reader":
+            from .mf import record_run
+            from .resultsread import store as rstore
+            try:
+                res = await rstore.run(store, max_minutes=args.max_minutes, limit=args.limit, batch=args.batch)
+            except Exception as e:     # recorded so the jobs status shows why, then failed
                 await record_run(store, args.cmd, {"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
                 raise
             await record_run(store, args.cmd, res)
