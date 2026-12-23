@@ -1515,8 +1515,11 @@ _MY_NOT = re.compile(r"\bif\b|\bshould\b|\bwould\b|\bcould\b|\bgood\b|\bbad\b|\b
                      r"\bvolatil\w*|\brisk\w*|\bxirr\b|\bfactor\b|\bexposed\b|\bexposure\b|\bdepend\w*|\bprofit\w*|\bsales\b|\brevenue\b|\b(?:19|20)\d\d\b",
                      re.I)
 MY_SHOWN = 15
-MY_PLAN_LINE = ("- Your Equity portfolio on FinLit, and FinLit AI's reading of it, are part of every paid plan, so it is not read for this "
-                "account (finlitventures.com/pricing).")
+# the plans that open "the shares you own" (auth.entitlements.AREAS "eq": the Equity portfolio and watchlists), in the gate's own words
+# (auth.routes.need_area)
+MY_PLANS = frozenset({"equity", "combined", "gold", "platinum"})
+MY_PLAN_LINE = ("- Your Equity portfolio and watchlists on FinLit are part of the Equity Portfolio, combined, Gold and Platinum plans, so they "
+                "are not read for this account (finlitventures.com/pricing).")
 
 
 def my_ask(question: str) -> Optional[str]:
@@ -1534,10 +1537,12 @@ def _inr(x: float) -> str:
     return f"₹{x:,.2f}" if abs(x) < 1e7 else f"₹{x / 1e7:,.2f} Cr"
 
 
-def my_lines(kind: str, data: Optional[Dict[str, Any]], error: str = "", plan: str = "") -> List[str]:
+def my_lines(kind: str, data: Optional[Dict[str, Any]], error: str = "", plan: str = "", admin: bool = False) -> List[str]:
     """The member's own list, described: each holding with its saved quantity, price, day's move (with its date) and share of the value when
-    quantities are saved; each watchlist with its companies by name. Empty, a plan without it, or a read that failed: each said so. Pure: tested."""
-    if kind == "portfolio" and (plan in ("basic", "free") or "plan" in (error or "").lower()):
+    quantities are saved; each watchlist with its companies by name. Empty, a plan without it (`plan`: the member's plan key, as /api/auth/me
+    gives it), or a read that failed: each said so. Pure: tested."""
+    if (plan and plan not in MY_PLANS and not admin) or "plan_required" in (error or "") or "part of the Equity Portfolio" in (error or "") \
+            or "not included in this member's plan" in (error or ""):
         return [MY_PLAN_LINE]
     if data is None:
         what = "Equity portfolio" if kind == "portfolio" else "watchlists"
@@ -1652,6 +1657,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         tool = "get_my_portfolio" if mine == "portfolio" else "get_my_watchlists"
         me, got = await asyncio.gather(gw.json("/api/auth/me", subject="Your account"), T.run(gw, tool, {}), return_exceptions=True)
         plan = str((me or {}).get("plan") or "") if isinstance(me, dict) else ""
+        admin = isinstance(me, dict) and str(((me or {}).get("user") or {}).get("role") or "") == "admin"
         data, err = None, ""
         if isinstance(got, dict) and not got.get("error"):
             try:
@@ -1660,7 +1666,7 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
                 data = None
         else:
             err = str(got.get("text") if isinstance(got, dict) else got)
-        lines = my_lines(mine, data, err, plan)          # type: ignore[arg-type]
+        lines = my_lines(mine, data, err, plan, admin)   # type: ignore[arg-type]
         return {"text": json.dumps({"tool": tool, "data": {"lines": lines}}), "error": False}
     if mine:
         jobs.insert(0, ("get_my_portfolio" if mine == "portfolio" else "get_my_watchlists", {}, my_job()))
@@ -1855,7 +1861,7 @@ _ONE_UNNAMED = re.compile(r"\b(?:the|this) (?:bank|company|stock|firm|lender|ins
 # becomes the honest reply, with what was found missing said first.
 _NOT_HELD_LINE = re.compile(r"^- (?:[^:]{0,40}: )?(?:FinLit could not read\b|FinLit's [\w&/ ]{1,40}? holds? no\b|FinLit's list of companies does not "
                             r"name\b|The Global Desk is being prepared\b|The Trading Lab, where FinLit's Order Flow\b|"
-                            r"Your Equity portfolio on FinLit, and FinLit AI's reading\b|Your (?:Equity portfolio|watchlists) on FinLit holds? no\b)")
+                            r"Your Equity portfolio and watchlists on FinLit are part of\b|Your (?:Equity portfolio|watchlists) on FinLit holds? no\b)")
 
 
 class _OnlyNotHeld(Exception):
