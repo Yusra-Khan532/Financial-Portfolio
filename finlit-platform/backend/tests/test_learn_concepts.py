@@ -23,6 +23,25 @@ pg = pytest.mark.integration
 
 # the head-to-head prompt each concept doc answers (ask/irischeck.rows: the bank questions of iris_h2h.json)
 ASKED = {
+    "B75": {"CUR-17": "What is purchasing power parity, and does it predict exchange rates?"},
+    "B74": {"CTY-US-03": "What are the Magnificent Seven, and how much of the index's return came from them?"},
+    "B73": {"CTY-EU-02": "Why are European stocks cheaper than US stocks?"},
+    "B72": {"MAC-10": "Are emerging markets expected to do better than developed markets next year?"},
+    "B71": {"PEQ-17": "How do listed managers like Blackstone and KKR make money, and how are they valued?"},
+    "B70": {"VCS-10": "How do I value a pre-revenue startup?"},
+    "B69": {"PFT-10": "How much term life cover do I need?"},
+    "B68": {"MKT-10": "What is the equity risk premium, and what does it say about valuations now?"},
+    "B67": {"MKT-24": "How often does the market fall 10% or more in a year?"},
+    "B66": {"XIM-10": "Which markets are growing fastest for Indian engineering goods?"},
+    "B65": {"M6-14": "Which Indian pharma companies received USFDA warning letters or import alerts in 2026?"},
+    "B64": {"ECO-17": "What do high-frequency indicators (GST, e-way bills, power, fuel) say about demand?"},
+    "B63": {"PFT-03": "How much do I need to retire at 50, given my expenses and inflation?"},
+    "B62": {"ESG-03": "Why do two ESG rating agencies give the same company very different scores?"},
+    "B61": {"TRD-17": "Why do option sellers lose money in a sudden spike in volatility?"},
+    "B60": {"PEQ-03": "What are the \"2 and 20\" fees, hurdle rate and carried interest?"},
+    "B59": {"PRT-17": "What happens to returns if you miss the 10 best days in the market?"},
+    "B58": {"PRT-03": "How much international exposure should an Indian investor have, and why?",
+            "ETF-10": "Which ETFs give exposure to the Nasdaq 100 from India?"},
     "B42": {"CBK-03": "When is the next RBI MPC, FOMC and ECB meeting?",
             "CBK-10": "What is the neutral interest rate, and where do central banks think it is?"},
     "B43": {"BND-10": "What are state development loans, and why do they yield more than G-secs?",
@@ -48,7 +67,8 @@ ASKED = {
             "CTY-CN-02": "How deep is China's property crisis, and how exposed are banks and local governments?"},
     "B57": {"CTY-TW-01": "How much of Taiwan's stock market is TSMC?",
             "CTY-TW-02": "How fast are Taiwan's exports growing, and how much is driven by AI servers and chips?",
-            "CTY-TW-05": "What is Taiwan's central bank doing on rates and the Taiwan dollar?"},
+            "CTY-TW-05": "What is Taiwan's central bank doing on rates and the Taiwan dollar?",
+            "MAC-24": "How would a conflict over Taiwan affect chip supply and markets?"},
 }
 KEYS = {"doc_id", "path", "title", "level", "view", "eb", "sub", "meta", "bc", "type", "as_of", "reviewed", "glossary", "questions", "ai_answers",
         "sections"}
@@ -58,18 +78,28 @@ NO_NAMES = re.compile(r"\b(claude|anthropic|openai|chatgpt|gpt-?\d|gemini|perple
 # When each concept doc's dated figures are next due (its meta "Next release"; None for rules and history with no schedule). Past that day, plus
 # GRACE to publish the new figure, the doc is stale: test_no_concept_doc_serves_figures_past_their_next_release fails until it is refreshed.
 NEXT_RELEASE = {
+    "B49": date(2027, 10, 31),   # DICGC Annual Report 2026-27 (end-March 2027 coverage figures), about October 2027
     "B42": date(2027, 1, 27),    # FOMC decision (then ECB 4 Feb, RBI MPC 5 Feb 2027); the Fed's next projections 17 Mar 2027
     "B43": date(2027, 4, 30),    # RBI Monetary Policy Report, April 2027 (the SDL spread for Oct 2026-Mar 2027)
     "B48": date(2027, 2, 5),     # the RBI's next household and forecasters' survey rounds, with the MPC decision of 5 Feb 2027
     "B50": date(2026, 12, 31),   # IMF COFER for Jul-Sep 2026, end-December
-    "B53": date(2026, 12, 23),   # BEA third GDP estimate for Jul-Sep 2026; then US jobs 8 Jan 2027, CPI 13 Jan 2027
+    "B53": date(2027, 1, 8),     # US jobs for December 8 Jan 2027; then CPI 13 Jan 2027, BEA GDP for Oct-Dec 28 Jan 2027 (third estimate for Jul-Sep came 23 Dec 2026)
     "B54": date(2027, 1, 7),     # Eurostat unemployment for November; then inflation 19 Jan 2027, GDP 5 Mar 2027
     "B55": date(2027, 1, 15),    # the TSE's disclosure list as of end-December (monthly); the BOJ meets 21-22 Jan 2027
     "B56": date(2027, 1, 12),    # NBS China prices for December, January 2027 (November's came on 10 Dec 2026; refresh with the release)
     "B57": date(2027, 1, 8),     # Taiwan's trade figures for December (Ministry of Finance, 16:00 Taipei)
     "B51": date(2027, 3, 31),    # RBI balance of payments for Oct-Dec 2026, end-March 2027 (the reserves figure is dated; the weekly one is in B14)
+    "B64": date(2027, 1, 1),    # December's GST, power and UPI figures (fuel and vehicle sales follow in early January)
+    "B65": date(2027, 1, 31),    # FDA has no release calendar; FinLit re-reads the warning letter list and Import Alert 66-40 monthly
+    "B66": date(2027, 1, 15),    # DGCI&S's November 2026 trade data, about mid-January 2027
+    "B68": date(2027, 1, 15),    # FinLit re-reads the Nifty 50 P/E and B04's 10-year G-sec yield monthly
+    "B71": date(2027, 3, 5),    # Blackstone and KKR annual reports (Form 10-K) for 2026, about late Feb 2027
+    "B72": date(2027, 1, 31),    # IMF World Economic Outlook Update, about late January 2027
+    "B73": date(2027, 5, 31),    # ECB Financial Stability Review, May 2027
+    "B74": date(2027, 5, 31),    # ECB Financial Stability Review, May 2027
+    "B75": date(2027, 7, 31),    # World Bank WDI update (PPP and exchange-rate series)
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49", "B52"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B52", "B58", "B59", "B60", "B61", "B62", "B63", "B67", "B69", "B70"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # A question that is one part of a wider doc holds fewer of the six places, though its answer still comes first. "Costs and taxes" draws in
 # tax and cost pieces of other docs, and the tax rules are not written (the tax sites refused the fetcher on 22 Dec 2026): measured, the FAQ

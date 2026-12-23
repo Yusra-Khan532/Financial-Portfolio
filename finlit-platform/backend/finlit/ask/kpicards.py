@@ -44,6 +44,9 @@ WORDS: Dict[str, str] = {
     "geo_north_america": r"(?:revenue (?:share )?(?:from|of) )?(?:north america|the americas|the us|usa)(?: revenue)?(?: share)?",
     "geo_europe": r"(?:revenue (?:share )?(?:from|of) )?europe(?:an)?(?: revenue)?(?: share)?",
     "geo_india": r"(?:revenue (?:share )?(?:from|of) )?india(?:n)? (?:revenue|business)(?: share)?|revenue (?:share )?from india",
+    # M6-11 (B3, 23 Dec 2026; A13's #2320 registry entry): the BFSI vertical's share
+    "vertical_bfsi": r"(?:revenue (?:share )?(?:from|of) )?(?:bfsi|banking,? financial services,? (?:and|&) insurance)(?: clients?| vertical| customers?)?"
+                     r"(?: revenue)?(?: share)?",
     # pharma
     "us_revenue": r"us (?:revenue|sales|business)|us formulations?|north america (?:revenue|sales)",
     "india_revenue": r"india (?:revenue|sales|business)|domestic (?:formulations?|revenue|sales|business)|branded generics",
@@ -81,6 +84,18 @@ WORDS: Dict[str, str] = {
     "debt_equity": r"debt[- ]to[- ]equity(?: ratio)?|debt[- ]equity(?: ratio)?|d ?/? ?e ratio|gearing",
 }
 _RX = {k: re.compile(rf"(?<![a-z0-9])(?:{v})(?![a-z0-9])") for k, v in WORDS.items()}
+# A place or a client group is a revenue share only when the question asks about revenue (BND-03, 23 Dec 2026: "Is the US yield curve
+# inverted?" is not the IT companies' North America revenue share).
+REVENUE_ASK = re.compile(r"\b(?:revenues?|shares?|sales|business(?:es)?|clients?|customers?|geograph\w*|earns?|comes? from|get from)\b")
+NEEDS_REVENUE = ("geo_north_america", "geo_europe", "geo_india", "vertical_bfsi")
+
+
+def _rx_hit(k: str, q: str) -> Optional[Any]:
+    """The KPI's words in the (normalised, space-padded) question, with the revenue condition for a share by place or client group."""
+    rx = _RX.get(k)
+    if rx is None or (k in NEEDS_REVENUE and not REVENUE_ASK.search(q)):
+        return None
+    return rx.search(q)
 ANY = re.compile(r"(?<![a-z0-9])(?:" + "|".join(WORDS.values()) + r")(?![a-z0-9])")
 
 # A question that asks more than the figure: the model answers it (with this same block among its reads).
@@ -106,21 +121,18 @@ def asks_kpi(question: str) -> bool:
     return bool(q) and len(question) <= 160 and ANY.search(q) is not None and OTHER.search(q) is None
 
 
-def kpis_asked(question: str, kpi_ids: Sequence[str], names_removed: str = "") -> List[str]:
+def kpis_asked(question: str, kpi_ids: Sequence[str], names_removed: str = "", most: int = 2) -> List[str]:
     """The registry KPIs of one industry a question asks, in the industry's order, the longest words first so "net npa" is not also "npa"; at
-    most two. Pure: tested."""
+    most `most` (two; three for a side-by-side table, M6-11), else none. Pure: tested."""
     q = f" {names_removed or norm(question)} "
     found: List[Tuple[int, str]] = []
     for k in kpi_ids:
-        rx = _RX.get(k)
-        if rx is None:
-            continue
-        m = rx.search(q)
+        m = _rx_hit(k, q)
         if m:
             found.append((m.start(), k))
             q = q[:m.start()] + " " * (m.end() - m.start()) + q[m.end():]       # each word answers one KPI
     found.sort()
-    return [k for _, k in found][:2] if len(found) <= 2 else []
+    return [k for _, k in found][:most] if len(found) <= most else []
 
 
 def _without_names(question: str, sym: str, names: List[Tuple[str, str, bool]]) -> str:
@@ -292,10 +304,9 @@ def not_comparable(question: str) -> List[Tuple[str, List[Any]]]:
     at: Dict[str, int] = {}
     for ind in R.INDUSTRIES:
         for k in ind.kpis:
-            rx = _RX.get(k.id)
-            if getattr(k, "comparable", True) or rx is None:
+            if getattr(k, "comparable", True):
                 continue
-            m = rx.search(q)
+            m = _rx_hit(k.id, q)
             if m:
                 out.setdefault(k.id, []).append((ind, k))
                 at.setdefault(k.id, m.start())

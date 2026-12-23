@@ -100,6 +100,8 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
     bs = sanity.guard_bs(bs, pl)[0]   # 22 Dec 2026, rule 4: a balance-sheet year in the wrong unit is withheld with its reason (normalize/sanity.py)
     pl = sanity.guard_latest_pl(pl, bs)[0]   # 23 Dec 2026, rule 4b: the latest year's profit and loss, when its balance sheet was withheld with it
     cf = statements.cash_flow(_rows(bundle.get("cf_annual")), "yearly")
+    pl = sanity.guard_far_years(pl, bs)[0]   # 23 Dec 2026, rule 5: years in a far unit (Glittek's FY19-FY21, about 100,000 times) in every table
+    cf = sanity.guard_far_years(cf, bs)[0]
     pl_q = statements.profit_and_loss(pl_q_rows, "quarterly")
 
     # ---------------------------------------------------------------- market
@@ -224,6 +226,12 @@ def build(bundle: Dict[str, Any], now: Optional[datetime] = None) -> Dict[str, d
         # Sections filled from the secondary data source because the main provider had none ({} = everything is from the main provider)
         "secondarySource": bundle.get("_source") or {},
         "sourceDisagreements": bundle.get("_reconcile") or [],
+        # task #923: quarters read from the company's own results filings: {"filled": [period ends the provider copy lacked], "changed": ["period
+        # end: fields" the filing's own column gave differently, each logged in filing_statement_changes]} ({} = none)
+        "filingQuarters": bundle.get("_filing") or {},
+        # and the years of the balance sheet ("bs") and cash flow ("cf") read from them: {"filled", "replaced", "borrowingsBasis", "definition",
+        # "providerYears" once the provider's feed has ended} ({} = none)
+        "filingYears": bundle.get("_filingYears") or {},
         # Years where consolidated and standalone revenue differ by more than 1% (the worker fetches the other basis when it can)
         "basisGaps": statements.basis_gaps(pl_rows, _rows(bundle.get("pl_annual_standalone"))) if statement == "consolidated" and bundle.get("pl_annual_standalone") else [],
         # task #789 (data faults): figures shown blank with their reason (a likely unit slip), periods noted "negative revenue as reported by the

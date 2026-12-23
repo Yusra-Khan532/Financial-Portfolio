@@ -331,3 +331,68 @@ def table(result: Mapping[str, Any]) -> str:
     for c in result["missing"]:
         out.append(f"| {c} | {LABELS[c]} | MISSING | - | {BASELINE.get(c) or '-'} | missing | |")
     return "\n".join(out)
+
+
+# ---- the set "recheck" in the Answer check (Console > FinLit AI) ----
+# The checks that need no member's own data, asked as the administrator with `check` on (no allowance, nothing kept in the question memory) and
+# graded by code on the whole answer. The owner keeps only the member-data checks. 10 and 13 are read on pages, 3 is f's; 2 and 4 are on every
+# answer. "Since you last asked" (b, 1) cannot appear in a check run (nothing is kept), so those two stay with the owner's run as well, but the
+# rule is still applied here so a block that does show is caught.
+MEMBER_ONLY = ("f", "g", "f2", "e", "7")    # the owner's watchlists, portfolio, watchlist page, a filing page they open, their past chats
+EVERY_ANSWER = ("2", "4")
+SET_ROWS: Tuple[Tuple[str, str, Tuple[str, ...]], ...] = (
+    ("R5", "What was HDFC Bank's latest net profit?", ("5",)),
+    ("RB", "When did the RBI last change the repo rate?", ("b", "6")),
+    ("RD", "What is UltraTech Cement's capacity plan?", ("d", "d2")),
+    ("RC", "What is TCS's dividend history?", ("c", "1")),
+    ("R11", "How many analysts cover TCS, and how wide is the range of estimates?", ("11",)),
+    ("R12", "Why did textile profits jump?", ("12",)),
+    ("R14", "Which bank has the highest NIM?", ("14",)),
+    ("R8", "Give me TCS's dividend history with a table and what to watch.", ("8",)),
+    ("R9", "What changed for Tata Motors this quarter?", ("9",)),
+)
+# checks graded on the excerpt rule (a broken rule fails) rather than the whole-answer rule: 12's "Reading FinLit's own industry report" is a
+# status shown while the answer is read, not answer text, so the set checks its first source instead
+_SET_EXCERPT_RULE = ("12",)
+
+
+def rows(only: Optional[List[str]] = None) -> List[Dict[str, Any]]:
+    """The set's questions, as the Answer check takes them (id, question, intent), with the checks each answer is graded by."""
+    return [{"id": i, "question": q, "checks": list(c), "intent": "recheck"} for i, q, c in SET_ROWS if not only or i in only]
+
+
+def grade_answer(text: str, checks: List[str]) -> Dict[str, Any]:
+    """One answer graded by its checks and the ones on every answer: pass only when each is met; the score is the share met, out of 100."""
+    got: Dict[str, Dict[str, str]] = {}
+    for cid in list(checks) + [c for c in EVERY_ANSWER if c not in checks]:
+        if not (text or "").strip():
+            got[cid] = {"verdict": FAIL, "why": "no answer"}
+            continue
+        if cid in _SET_EXCERPT_RULE:
+            v, why = check(cid, text, full=False)
+            src = _sources_lines(text)
+            if v != FAIL and not (src and "finlit learn" in src[0].split(",")[0].lower() and "textile" in src[0].lower()):
+                v, why = FAIL, "the first source is not FinLit Learn, Textiles & Apparels"
+            elif v != FAIL:
+                v, why = PASS, "the first source is FinLit Learn, Textiles & Apparels"
+        else:
+            v, why = check(cid, text, full=True)
+        got[cid] = {"verdict": v or PASS, "why": why}
+    met = sum(g["verdict"] == PASS for g in got.values())
+    return {"verdict": "pass" if met == len(got) else "fail", "score": round(100.0 * met / len(got), 1) if got else 0.0, "checks": got,
+            "notes": [f"{c}: {g['why']}" for c, g in got.items() if g["verdict"] != PASS]}
+
+
+def breakdown(answers: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """A run's answers counted: pass / fail / not measured, each check's verdict (a check on two answers fails if either fails), the fails."""
+    out: Dict[str, Any] = {"asked": len(answers), "pass": 0, "fail": 0, "unmeasured": 0, "byCheck": {}, "fails": [], "ownerOnly": list(MEMBER_ONLY)}
+    for a in answers:
+        c = a.get("checks") or {}
+        v = c.get("verdict")
+        out["pass" if v == "pass" else "unmeasured" if v == "unmeasured" else "fail"] += 1
+        for cid, g in (c.get("checks") or {}).items():
+            if out["byCheck"].get(cid) != FAIL:
+                out["byCheck"][cid] = g.get("verdict")
+            if g.get("verdict") == FAIL:
+                out["fails"].append({"qid": a.get("qid"), "question": a.get("question"), "check": cid, "why": g.get("why")})
+    return out

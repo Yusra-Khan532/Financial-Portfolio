@@ -3,9 +3,9 @@
  "industry": "Power",
  "path": null,
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T22:14:04+00:00",
+ "fetched_at": "2026-12-23T15:23:09+00:00",
  "source": "https://finlitventures.com",
- "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank: its revenue is its interest earned).",
+ "rules": "Every number a deep report quotes must appear here (figures, display texts or the pack text). Companies in results_not_stored had no stored statements when the file was built: their results are left out of every sum and median and the report says so by name; they never count as companies with no results. Quarter labels name the quarter's last month (Sep 2026 = Jul-Sep 2026). market_cap and all ₹ figures are ₹ crore. FinLit describes, never advises. 'measures' says what each results line means for this group: use its words (a result item marked 'lender' is a bank or another lender, lender_by says why: its revenue is its interest earned, its operating profit is after interest and its operating margin is over total income).",
  "group": {
   "level": "sub",
   "word": "sub-industry",
@@ -26,19 +26,644 @@
   "pe": "market value divided by the last four quarters' profit attributable to shareholders (from continuing operations where a quarter had a material gain or loss from discontinued operations)"
  },
  "kpis": {
-  "status": "no KPI list for this industry yet (task #763 covers banks, cement, IT, pharma and autos)"
+  "status": "no values read yet",
+  "source": "https://finlitventures.com/api/kpi-registry/industry/power-trading",
+  "registry": [
+   {
+    "id": "capacity_mw",
+    "name": "Installed capacity",
+    "definition": "Generation capacity installed at the end of the quarter, MW.",
+    "unit": "mw",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "How much power the plants can make.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. A transmission, distribution or trading company owns little or no generation.",
+    "requiredByFormat": false,
+    "appliesTo": [],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "plf",
+    "name": "Plant load factor",
+    "definition": "Power generated as a % of what the plants could make running all the time.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "How hard the plants ran; thermal and renewable plants are read apart.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. A company without thermal plants often prints none.",
+    "requiredByFormat": false,
+    "appliesTo": [],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "generation_mu",
+    "name": "Electricity generated",
+    "definition": "Electricity generated in the quarter, million units (MU).",
+    "unit": "mu",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "The power actually produced.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call. A company without generation has none.",
+    "requiredByFormat": false,
+    "appliesTo": [],
+    "comparableAcrossCompanies": true
+   },
+   {
+    "id": "renewable_share",
+    "name": "Renewable share of capacity",
+    "definition": "Solar, wind and hydro capacity as a % of total capacity.",
+    "unit": "%",
+    "filedIn": [
+     "Investor presentation",
+     "Call transcript"
+    ],
+    "howRead": "How much of the capacity is renewable.",
+    "whenNotFiled": "Not in the results format: the company prints it, if at all, in its investor presentation, press release or call.",
+    "requiredByFormat": false,
+    "appliesTo": [],
+    "comparableAcrossCompanies": true
+   }
+  ],
+  "note": "Power companies print capacity, generation and plant load factor in the presentation; each says which plants it counts.",
+  "quarters": [
+   {
+    "quarter": "Q2 FY27",
+    "periodEnd": "2026-09-30"
+   },
+   {
+    "quarter": "Q1 FY27",
+    "periodEnd": "2026-06-30"
+   },
+   {
+    "quarter": "Q4 FY26",
+    "periodEnd": "2026-03-31"
+   },
+   {
+    "quarter": "Q3 FY26",
+    "periodEnd": "2025-12-31"
+   },
+   {
+    "quarter": "Q2 FY26",
+    "periodEnd": "2025-09-30"
+   }
+  ],
+  "measures": [
+   {
+    "measure": "capacity_mw",
+    "label": "Installed capacity",
+    "unit": "mw"
+   },
+   {
+    "measure": "plf",
+    "label": "Plant load factor",
+    "unit": "%"
+   },
+   {
+    "measure": "generation_mu",
+    "label": "Electricity generated",
+    "unit": "mu"
+   },
+   {
+    "measure": "renewable_share",
+    "label": "Renewable share of capacity",
+    "unit": "%"
+   }
+  ],
+  "companies": [],
+  "table": [
+   {
+    "symbol": "PTC",
+    "name": "PTC India Ltd",
+    "basicIndustry": "Power Trading",
+    "kpis": {
+     "capacity_mw": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 02 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-02",
+        "link": "https://nsearchives.nseindia.com/corporate/PTC_02112026182003_Investorpresentationsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-10",
+        "link": "https://nsearchives.nseindia.com/corporate/PTC_10082026182606_letterfortranscriptinvestorcall.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "plf": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 02 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-02",
+        "link": "https://nsearchives.nseindia.com/corporate/PTC_02112026182003_Investorpresentationsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-10",
+        "link": "https://nsearchives.nseindia.com/corporate/PTC_10082026182606_letterfortranscriptinvestorcall.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "generation_mu": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 02 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-02",
+        "link": "https://nsearchives.nseindia.com/corporate/PTC_02112026182003_Investorpresentationsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-10",
+        "link": "https://nsearchives.nseindia.com/corporate/PTC_10082026182606_letterfortranscriptinvestorcall.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ],
+     "renewable_share": [
+      {
+       "quarter": "Q2 FY27",
+       "value": null,
+       "reason": "not_read",
+       "why": "The investor presentation of 02 Nov 2026 is kept but not read for its KPIs yet.",
+       "document": {
+        "kind": "Investor presentation",
+        "filed": "2026-11-02",
+        "link": "https://nsearchives.nseindia.com/corporate/PTC_02112026182003_Investorpresentationsigned.pdf"
+       }
+      },
+      {
+       "quarter": "Q1 FY27",
+       "value": null,
+       "reason": "not_read",
+       "document": {
+        "kind": "Call transcript",
+        "filed": "2026-08-10",
+        "link": "https://nsearchives.nseindia.com/corporate/PTC_10082026182606_letterfortranscriptinvestorcall.pdf"
+       }
+      },
+      {
+       "quarter": "Q4 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q3 FY26",
+       "value": null,
+       "reason": "no_document"
+      },
+      {
+       "quarter": "Q2 FY26",
+       "value": null,
+       "reason": "no_document"
+      }
+     ]
+    }
+   }
+  ],
+  "coverage": {
+   "companies": 1,
+   "cells": 20,
+   "filled": 0,
+   "notFilled": 20,
+   "companiesWithAValue": 0,
+   "asOf": "2026-12-23"
+  },
+  "rule": "Each figure is the company's own, from the document, page and line given with it; quote it with its quarter and source. A blank keeps its reason (never 0.00, never worked out). Describes the companies' filings; not a recommendation."
  },
  "ownership": {
-  "status": "No shareholding filing of these companies is in FinLit's data yet.",
-  "source": "https://finlitventures.com/api/industry-facts/ownership?level=sub&name=Power%20Trading"
- },
- "results_not_stored": [
-  {
-   "symbol": "PTC",
-   "name": "PTC India Ltd",
-   "why": "not in FinLit's stored copies when the file was built (single-company calls are off)"
+  "status": "ok",
+  "source": "Each company's quarterly shareholding pattern filed with the exchanges, as stored by FinLit (the same figures as the Ownership section of finlitventures.com/stocks/<symbol>); promoter pledge and lock-in from the provider's ownership structure kept by FinLit's nightly ownership job; index members from NSE Indices' published constituent lists",
+  "level": "basic_industry",
+  "name": "Power Trading",
+  "from": "Jun 2026",
+  "to": "Sep 2026",
+  "readAt": "2026-12-22",
+  "companies": [
+   {
+    "symbol": "PTC",
+    "name": "PTC India Ltd",
+    "holders": {
+     "promoter": {
+      "from": 16.22,
+      "to": 16.22,
+      "change": 0.0
+     },
+     "fii": {
+      "from": 28.88,
+      "to": 24.19,
+      "change": -4.69
+     },
+     "dii": {
+      "from": 8.95,
+      "to": 7.95,
+      "change": -1.0
+     },
+     "public": {
+      "from": 42.58,
+      "to": 48.27,
+      "change": 5.69
+     },
+     "pledge": {
+      "from": 0.0,
+      "to": 0.0,
+      "change": 0.0
+     }
+    }
+   }
+  ],
+  "summary": {
+   "promoter": {
+    "label": "Promoters",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 0
+   },
+   "fii": {
+    "label": "Foreign institutions (FII/FPI)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 1,
+    "held": 0,
+    "medianChange": -4.69,
+    "noData": 0
+   },
+   "dii": {
+    "label": "Domestic institutions (DII: mutual funds, insurers, banks, pension funds)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 1,
+    "held": 0,
+    "medianChange": -1.0,
+    "noData": 0
+   },
+   "public": {
+    "label": "Retail & others",
+    "companies": 1,
+    "rose": 1,
+    "fell": 0,
+    "held": 0,
+    "medianChange": 5.69,
+    "noData": 0
+   },
+   "pledge": {
+    "label": "Promoter shares pledged (% of promoter shares)",
+    "companies": 1,
+    "rose": 0,
+    "fell": 0,
+    "held": 1,
+    "medianChange": 0.0,
+    "noData": 0,
+    "withPledge": 0,
+    "ofWithFigures": 1,
+    "medianPledgeAmongPledged": null,
+    "largest": []
+   }
+  },
+  "mutualFunds": "Mutual funds alone are not in FinLit's data yet (task #892 adds each scheme's holdings): the filings' domestic institutions (DII) total holds mutual funds, insurers, banks and pension funds together, and is shown under its own name.",
+  "weighting": "Holdings weighted by company size need market values: the fact builder works them out with its own prices and says which day; here each company counts once.",
+  "notes": [
+   "Pledge and lock-in are two separate figures of the filing: shares under lock-in (after a share issue or a listing) are never counted as pledged. Non-disposal undertakings and other encumbrances are not in FinLit's data and are not counted as pledges.",
+   "A category a company's filings do not show at all (for example no promoter group) is 0% of the filing, a real figure; a quarter with no filing is never read as 0 and is listed under noData with its reason."
+  ],
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice.",
+  "weighted": {
+   "basis": "weighted by market value at the prices of 2026-12-21 (the same weights for both quarters), over the companies with both quarters' figures",
+   "from": "Jun 2026",
+   "to": "Sep 2026",
+   "promoter": {
+    "from": 16.22,
+    "to": 16.22,
+    "change": 0.0,
+    "companies": 1
+   },
+   "fii": {
+    "from": 28.88,
+    "to": 24.19,
+    "change": -4.69,
+    "companies": 1
+   },
+   "dii": {
+    "from": 8.95,
+    "to": 7.95,
+    "change": -1.0,
+    "companies": 1
+   },
+   "public": {
+    "from": 42.58,
+    "to": 48.27,
+    "change": 5.69,
+    "companies": 1
+   }
   }
- ],
+ },
+ "fpi_flows": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/flows/sectors",
+  "nsdlSource": "https://www.fpi.nsdl.co.in/web/Reports/FPI_Fortnightly_Selection.aspx",
+  "sectors": {
+   "Power": {
+    "fortnights": [
+     {
+      "fortnight": "1–15 Dec 2026",
+      "end": "2026-12-15",
+      "equityNetCr": -18414.0,
+      "equityHoldingsCr": 215616.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Dec152026.html"
+     },
+     {
+      "fortnight": "16–30 Nov 2026",
+      "end": "2026-11-30",
+      "equityNetCr": 1210.0,
+      "equityHoldingsCr": 244835.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov302026.html"
+     },
+     {
+      "fortnight": "1–15 Nov 2026",
+      "end": "2026-11-15",
+      "equityNetCr": 705.0,
+      "equityHoldingsCr": 243954.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Nov152026.html"
+     },
+     {
+      "fortnight": "16–31 Oct 2026",
+      "end": "2026-10-31",
+      "equityNetCr": -765.0,
+      "equityHoldingsCr": 236637.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct312026.html"
+     },
+     {
+      "fortnight": "1–15 Oct 2026",
+      "end": "2026-10-15",
+      "equityNetCr": -1732.0,
+      "equityHoldingsCr": 235832.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Oct152026.html"
+     },
+     {
+      "fortnight": "16–30 Sep 2026",
+      "end": "2026-09-30",
+      "equityNetCr": -570.0,
+      "equityHoldingsCr": 242762.0,
+      "url": "https://www.fpi.nsdl.co.in/web/StaticReports/Fortnightly_Sector_wise_FII_Investment_Data/FIIInvestSector_Sep302026.html"
+     }
+    ],
+    "netCrSum": -19566.0,
+    "netCrSumText": "−19,566",
+    "period": "16–30 Sep 2026 to 1–15 Dec 2026",
+    "boughtIn": 2,
+    "soldIn": 4,
+    "holdingsCrLatest": 215616.0,
+    "holdingsChangeCr": -27146.0
+   }
+  },
+  "missing": [],
+  "dii": "Domestic institutions (DIIs) are not reported by sector by any official source: NSDL's DII report is one market-wide figure a day, and AMFI's monthly mutual fund data is by scheme category, not by sector. So no DII figure by sector is shown, never estimated.",
+  "scope": "NSDL reports FPI investment by sector only: these are the figures of the Power sector, of which Power Trading is a part; never quote them as Power Trading's own.",
+  "rule": "Net investment is what FPIs bought minus what they sold in the fortnight (Rs crore, as NSDL prints it); holdings are the market value of FPIs' shares at the fortnight's end, so their change includes price moves, not only buying."
+ },
+ "macro": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/macro",
+  "as_of": "2026-12-22T21:51:25+00:00",
+  "series": {
+   "usdinr": {
+    "label": "Rupee per US dollar",
+    "unit": "₹",
+    "source": "RBI / FBIL",
+    "source_url": "https://www.fbil.org.in",
+    "latest": {
+     "date": "2026-12-22",
+     "value": 92.6505
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 90.0913
+    },
+    "change_pct": 2.8
+   },
+   "repo": {
+    "label": "RBI repo rate",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-23",
+     "value": 6.0
+    },
+    "year_ago": {
+     "date": "2025-12-31",
+     "value": 5.25
+    },
+    "change_pp": 0.75
+   },
+   "real_rate": {
+    "label": "Real repo rate",
+    "unit": "pp",
+    "source": "Derived: RBI repo rate minus CPI inflation",
+    "source_url": null,
+    "latest": {
+     "date": "2026-11-30",
+     "value": -0.67
+    },
+    "year_ago": {
+     "date": "2025-11-30",
+     "value": 5.01
+    },
+    "change_pp": -5.68
+   },
+   "fx_reserves": {
+    "label": "Forex reserves",
+    "unit": "US$ bn",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-12-11",
+     "value": 702.042
+    },
+    "year_ago": {
+     "date": "2025-12-12",
+     "value": 688.95
+    },
+    "change_pct": 1.9
+   },
+   "credit_yoy": {
+    "label": "Bank credit growth",
+    "unit": "%",
+    "source": "RBI",
+    "source_url": "https://www.rbi.org.in",
+    "latest": {
+     "date": "2026-11-30",
+     "value": 20.3
+    },
+    "year_ago": null
+   }
+  },
+  "inputs": [],
+  "rule": "Each value is the series' own on its date; the change is worked out here from the two dated points shown. A commodity is listed only where COMMODITIES names it for this group, with why."
+ },
+ "schemes": {
+  "status": "ok",
+  "source": "https://finlitventures.com/api/schemes",
+  "schemes": [
+   {
+    "key": "green-hydrogen",
+    "name": "National Green Hydrogen Mission",
+    "ministry": "Ministry of New and Renewable Energy",
+    "what": "Support for making green hydrogen and electrolysers in India, and for their use in industry.",
+    "industries": [
+     "Power Generation",
+     "Heavy Electrical Equipment",
+     "Fertilizers"
+    ],
+    "releases": []
+   },
+   {
+    "key": "pli-solar",
+    "name": "PLI scheme for high efficiency solar PV modules",
+    "ministry": "Ministry of New and Renewable Energy",
+    "what": "A production-linked incentive for integrated manufacturing of high efficiency solar photovoltaic modules in India.",
+    "industries": [
+     "Heavy Electrical Equipment",
+     "Power Generation"
+    ],
+    "releases": []
+   },
+   {
+    "key": "pm-surya-ghar",
+    "name": "PM Surya Ghar: Muft Bijli Yojana (rooftop solar)",
+    "ministry": "Ministry of New and Renewable Energy",
+    "what": "Subsidy for rooftop solar on homes.",
+    "industries": [
+     "Power Generation",
+     "Heavy Electrical Equipment"
+    ],
+    "releases": []
+   },
+   {
+    "key": "pm-kusum",
+    "name": "PM-KUSUM (solar pumps for farmers)",
+    "ministry": "Ministry of New and Renewable Energy",
+    "what": "Support for solar pumps and small solar plants on farms.",
+    "industries": [
+     "Power Generation",
+     "Industrial Products"
+    ],
+    "releases": []
+   }
+  ],
+  "rule": "An outlay or a period is quoted only with the release that states it (outlay_source, period_source)."
+ },
+ "results_not_stored": [],
+ "insider": {
+  "status": "no insider or SAST trade read for these companies in the period",
+  "source": "https://finlitventures.com/api/industry-facts/insider?level=sub&name=Power%20Trading&days=90",
+  "level": "basic_industry",
+  "name": "Power Trading",
+  "from": "2026-09-24",
+  "to": "2026-12-23",
+  "days": 90,
+  "readerSince": "2026-12-03",
+  "forms": {
+   "pit_form_c": "Insider trade (Form C)",
+   "sast_29_1": "Holding crossed 5% (Regulation 29(1))",
+   "sast_29_2": "Change of 2% or more in a holding of 5% or more (Regulation 29(2))"
+  },
+  "trades": 0,
+  "companiesWithTrades": 0,
+  "companies": 1,
+  "byForm": {},
+  "promoters": {
+   "acquired": 0,
+   "disposed": 0
+  },
+  "valueAsFiledRs": {
+   "acquired": 0,
+   "disposed": 0,
+   "tradesWithAValue": 0
+  },
+  "most": [],
+  "note": "Insider trades (SEBI's Form C: promoters, directors, key managerial persons) and changes in large holdings under the takeover regulations (Regulation 29), as filed with the exchanges and read by FinLit (task #820): each row checked by the form's own sum. Values are the ones the filers wrote, added as written; FinLit works out nothing from a price. Counts cover only the filings FinLit has read (the reader's start date is given).",
+  "disclaimer": "Describes what the filings show; not a recommendation. Information only, not investment advice."
+ },
  "unlisted": {
   "doc_id": "A-B-power--power--power-trading",
   "checked_on": "2026-12-22",
@@ -1038,14 +1663,66 @@
   "median_return_1y": -15.1,
   "median_dividend_yield": 23.6,
   "median_debt_to_equity": 0.3,
-  "median_pe_ttm": null,
-  "with_pe_ttm": 0,
+  "median_pe_ttm": 8.6,
+  "with_pe_ttm": 1,
   "rose_1y": 0,
   "fell_1y": 1,
   "with_return_1y": 1,
   "scope": "Medians and rose/fell counts: companies worth ₹100 Cr or more; each median over those with the figure (P/E: those with a profit over the last four quarters).",
   "with_pe": 1,
-  "pe_stored_differs": []
+  "pe_stored_differs": [],
+  "quarter_sums": {
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "companies": 1,
+   "revenue": [
+    5458.7,
+    3405.4,
+    3897.5,
+    4773.8,
+    5812.1
+   ],
+   "net_profit": [
+    191.2,
+    114.0,
+    105.3,
+    98.0,
+    143.7
+   ],
+   "revenue_text": [
+    "5,459",
+    "3,405",
+    "3,898",
+    "4,774",
+    "5,812"
+   ],
+   "net_profit_text": [
+    "191",
+    "114",
+    "105",
+    "98",
+    "144"
+   ],
+   "revenue_yoy_pct": 6.5,
+   "revenue_qoq_pct": 21.7,
+   "net_profit_yoy_pct": -24.8,
+   "net_profit_qoq_pct": 46.6,
+   "op_margin_pct": [
+    5.0,
+    5.1,
+    3.7,
+    3.2,
+    2.5
+   ]
+  },
+  "quarter_profit_grew": 0,
+  "quarter_profit_fell": 1,
+  "quarter_in_loss": 0
  },
  "companies": [
   {
@@ -1074,11 +1751,17 @@
    "cls_industry": "Power",
    "nse_industry": "Power",
    "basic_industry": "Power Trading",
-   "ttm_net_profit": null,
-   "ttm_quarters": null,
-   "pe_ttm": null,
-   "pe_stored_vs_ttm_pct": null,
+   "ttm_net_profit": 461.06,
+   "ttm_quarters": [
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "pe_ttm": 8.58,
+   "pe_stored_vs_ttm_pct": 0.1,
    "pe_stored_differs": false,
+   "basis": "consolidated",
    "share_of_value_pct": 100.0
   }
  ],
@@ -1088,19 +1771,424 @@
    "name": "PTC India Ltd",
    "unit": "₹ Cr",
    "lender": false,
-   "quarters": [],
-   "revenue": [],
-   "operating_profit": [],
-   "net_profit": [],
-   "other_income": [],
-   "total_income": [],
-   "years": [],
-   "revenue_yearly": [],
-   "net_profit_yearly": [],
-   "operating_profit_yearly": [],
-   "op_margin_yearly_pct": null,
-   "ttm_net_profit": null,
-   "pe_ttm": null
+   "quarters": [
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026",
+    "Jun 2026",
+    "Sep 2026"
+   ],
+   "revenue": [
+    5458.7,
+    3405.4,
+    3897.5,
+    4773.8,
+    5812.1
+   ],
+   "operating_profit": [
+    275.4,
+    174.1,
+    145.0,
+    150.5,
+    142.8
+   ],
+   "net_profit": [
+    191.2,
+    114.0,
+    105.3,
+    98.0,
+    143.7
+   ],
+   "other_income": [
+    126.5,
+    72.3,
+    74.5,
+    53.6,
+    146.2
+   ],
+   "total_income": [
+    5585.2,
+    3477.7,
+    3972.1,
+    4827.4,
+    5958.2
+   ],
+   "latest_quarter": "Sep 2026",
+   "revenue_yoy_pct": 6.5,
+   "revenue_qoq_pct": 21.7,
+   "net_profit_yoy_pct": -24.8,
+   "op_margin_pct": [
+    5.0,
+    5.1,
+    3.7,
+    3.2,
+    2.5
+   ],
+   "revenue_text": [
+    "5,459",
+    "3,405",
+    "3,898",
+    "4,774",
+    "5,812"
+   ],
+   "net_profit_text": [
+    "191",
+    "114",
+    "105",
+    "98",
+    "144"
+   ],
+   "other_income_text": [
+    "126",
+    "72",
+    "75",
+    "54",
+    "146"
+   ],
+   "total_income_text": [
+    "5,585",
+    "3,478",
+    "3,972",
+    "4,827",
+    "5,958"
+   ],
+   "total_income_yoy_pct": 6.7,
+   "years": [
+    "FY22",
+    "FY23",
+    "FY24",
+    "FY25",
+    "FY26"
+   ],
+   "revenue_yearly": [
+    16856,
+    15971,
+    16763,
+    16241,
+    16771
+   ],
+   "net_profit_yearly": [
+    506,
+    446,
+    477,
+    900,
+    606
+   ],
+   "operating_profit_yearly": [
+    1575,
+    1352,
+    1062,
+    1130,
+    883
+   ],
+   "op_margin_yearly_pct": [
+    9.3,
+    8.5,
+    6.3,
+    7.0,
+    5.3
+   ],
+   "revenue_cagr_4y_pct": -0.1,
+   "ttm_net_profit": 461.06,
+   "pe_ttm": 8.58,
+   "statements": {
+    "balance_sheet": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "equity_capital": [
+       296.0,
+       296.0,
+       296.0,
+       296.0,
+       296.0
+      ],
+      "reserves": [
+       4427.5,
+       4722.7,
+       4845.9,
+       5509.1,
+       5684.8
+      ],
+      "total_equity": [
+       4723.5,
+       5018.7,
+       5141.9,
+       5805.1,
+       5980.8
+      ],
+      "minority_interest": [
+       792.2,
+       854.8,
+       888.4,
+       963.9,
+       1077.8
+      ],
+      "borrowings": [
+       9764.5,
+       6520.6,
+       4304.9,
+       2945.6,
+       1757.2
+      ],
+      "other_liabilities": [
+       4601.9,
+       4235.5,
+       4787.7,
+       3201.3,
+       3815.0
+      ],
+      "total_liabilities": [
+       14366.3,
+       10756.1,
+       9092.6,
+       6146.9,
+       5572.2
+      ],
+      "total_assets": [
+       19882.0,
+       16629.6,
+       15123.0,
+       12915.9,
+       12630.7
+      ],
+      "fixed_assets": [
+       1691.5,
+       1588.8,
+       42.7,
+       19.9,
+       30.5
+      ],
+      "investments": [
+       768.0,
+       316.6,
+       271.2,
+       377.1,
+       925.0
+      ],
+      "receivables": [
+       7185.5,
+       5676.7,
+       5755.9,
+       4762.0,
+       4380.6
+      ],
+      "cash": [
+       1246.7,
+       970.5,
+       860.0,
+       1709.8,
+       275.3
+      ],
+      "current_assets": [
+       11570.5,
+       8880.8,
+       9033.2,
+       9363.6,
+       10141.6
+      ],
+      "current_liabilities": [
+       8264.2,
+       5867.1,
+       5176.2,
+       4320.6,
+       4530.0
+      ]
+     }
+    },
+    "cash_flow": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "year_ends": [
+      "2022-03-31",
+      "2023-03-31",
+      "2024-03-31",
+      "2025-03-31",
+      "2026-03-31"
+     ],
+     "rows": {
+      "operating": [
+       3049.2,
+       3575.1,
+       2450.5,
+       1920.5,
+       2817.0
+      ],
+      "investing": [
+       46.1,
+       167.7,
+       -504.3,
+       869.8,
+       -823.7
+      ],
+      "financing": [
+       -2787.7,
+       -4019.0,
+       -2042.3,
+       -1940.6,
+       -3427.8
+      ],
+      "net_cash_flow": [
+       307.6,
+       -276.2,
+       -96.0,
+       849.8,
+       -1434.5
+      ],
+      "capex": [
+       -9.9,
+       -1.4,
+       null,
+       -5.5,
+       null
+      ],
+      "free_cash_flow": [
+       3039.3,
+       3573.8,
+       null,
+       1915.1,
+       null
+      ],
+      "dividends_paid": [
+       -222.0,
+       -171.7,
+       -253.4,
+       -230.9,
+       -435.1
+      ]
+     }
+    },
+    "worked_out": {
+     "years": [
+      "FY22",
+      "FY23",
+      "FY24",
+      "FY25",
+      "FY26"
+     ],
+     "rule": "worked out here from the stored rows above only (FinLit's statements), never estimated",
+     "cash_conversion_pct": [
+      602.4,
+      802.3,
+      513.9,
+      213.3,
+      465.1
+     ],
+     "finance_costs": [
+      751.5,
+      599.6,
+      423.6,
+      348.4,
+      310.4
+     ],
+     "effective_tax_rate_pct": [
+      25.9,
+      25.4,
+      26.2,
+      23.6,
+      22.5
+     ],
+     "capex_to_revenue_pct": [
+      0.1,
+      0.0,
+      null,
+      0.0,
+      null
+     ],
+     "net_debt_cash_only": [
+      8517.8,
+      5550.1,
+      3444.9,
+      1235.8,
+      1481.9
+     ],
+     "receivable_days": [
+      156,
+      130,
+      125,
+      107,
+      95
+     ],
+     "inventory_days": [
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "periods": [
+     {
+      "year": "FY22",
+      "end": "2022-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY23",
+      "end": "2023-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY24",
+      "end": "2024-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY25",
+      "end": "2025-03-31",
+      "changed": false
+     },
+     {
+      "year": "FY26",
+      "end": "2026-03-31",
+      "changed": false
+     }
+    ],
+    "withheld": [
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY24",
+      "reason": "capex is stored as 2.9 beside an investing outflow of 504.3: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY24",
+      "reason": "free cash flow is worked from that capex: capex is stored as 2.9 beside an investing outflow of 504.3: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "capex",
+      "year": "FY26",
+      "reason": "capex is stored as 4.2 beside an investing outflow of 823.7: not stated, never zero"
+     },
+     {
+      "table": "cash_flow",
+      "row": "free_cash_flow",
+      "year": "FY26",
+      "reason": "free cash flow is worked from that capex: capex is stored as 4.2 beside an investing outflow of 823.7: not stated, never zero"
+     }
+    ],
+    "source": "FinLit's stored financials (/api/batch/stocks/financials, consolidated), ₹ crore, fiscal years"
+   }
   }
  ],
  "pack": {
@@ -1199,5 +2287,9 @@
     }
    ]
   }
+ },
+ "refreshed": {
+  "statements": "2026-12-23T15:25:10+00:00",
+  "insider": "2026-12-23T15:25:10+00:00"
  }
 }

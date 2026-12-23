@@ -45,9 +45,9 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 | Industry (NSE) | Levels | KPIs | Source of figures |
 |---|---|---|---|
 | Banks | Banks; Private Sector Bank, Public Sector Bank, Other Bank | casa, nim, gnpa, nnpa, pcr, credit_cost, car, cet1, roa, roe | rules (results filing: car, cet1, gnpa, nnpa, roa); task #763 reader (the rest) |
-| IT - Software | IT - Software; Computers - Software & Consulting, Software Products | cc_growth, deal_wins, headcount, attrition, utilisation, geo_north_america, geo_europe, geo_india | rules (`kpireg/deck_results.py`, reader `it-deck-1`: presentations, results releases, calls); task #763 reader |
-| Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | rules (`deck_results.py`, reader `pharma-deck-1`); task #763 reader |
-| Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation | rules (`deck_results.py`, reader `cement-deck-1`); task #763 reader |
+| IT - Software | IT - Software; Computers - Software & Consulting, Software Products | cc_growth, deal_wins, headcount, attrition, utilisation, geo_north_america, geo_europe, geo_india, vertical_bfsi | rules (`kpireg/deck_results.py`, reader `it-deck-2`: presentations, results releases, calls; vertical_bfsi from the revenue-by-vertical block, after the results filing's segment table); task #763 reader |
+| Pharmaceuticals & Biotechnology | the industry; Pharmaceuticals, Biotechnology | us_revenue, india_revenue, rnd_spend, rnd_pct, anda_filed, anda_pending | rules (`deck_results.py`, reader `pharma-deck-2`); task #763 reader |
+| Cement & Cement Products | the industry and its one basic industry | volume, capacity, ebitda_per_tonne, realisation, cost_per_tonne | rules (`deck_results.py`, reader `cement-deck-2`; cost_per_tonne the printed total, never a component's, else derived in service.derive_cost); task #763 reader |
 | Insurance | Insurance; Life Insurance, General Insurance | life: solvency, expense_ratio, persistency_13m, persistency_61m, conservation; general: solvency, expense_ratio, combined_ratio, net_retention, net_commission, ronw (each KPI says which insurer it is for; others show `not_applicable`) | rules (IRDAI's results format, `kpireg/insurance_results.py`) |
 | Finance (NBFC and housing finance) | Finance; NBFC, Housing Finance Company, Microfinance Institutions | gnpa, nnpa, car, pcr, lcr, debt_equity (for lenders; holding and investment companies show `not_applicable`) | rules (Regulation 52(4) ratios with the results, `kpireg/nbfc_results.py`) |
 | Automobiles | the industry; Passenger Cars & Utility Vehicles, 2/3 Wheelers, Auto Dealer | vol_total, vol_pv, vol_cv, vol_2w, vol_3w, vol_tractor, vol_export, asp, ev_share | task #763 reader (quarterly; monthly sales reports are not in this table) |
@@ -67,14 +67,14 @@ figure not filed; never a figure worked out by FinLit. Describes the companies' 
 Every industry of UPGRADE-PLAN.md L1a is in the registry (`registry.PLANNED` is empty). Coverage is measured per industry from the live table
 (`/api/kpi-registry/industry/<slug>` -> `coverage`) once the readers have run.
 
-Not comparable across companies (each prints it on its own basis; read against the company's own past, never ranked or charted side by side):
+Not comparable across companies (each prints it on its own basis; read against the company's own past, never ranked or charted across companies; a card may show them side by side for companies the member names, each with its own definition and basis):
 banks nim, pcr, credit_cost; IT cc_growth, deal_wins, attrition, utilisation, geo_north_america, geo_europe; pharma us_revenue, india_revenue,
 rnd_pct, anda_filed; cement volume, ebitda_per_tonne, realisation (task #887, A14, 22 Dec 2026). The deep report's KPI trend chart draws the
 first comparable one: IT headcount, pharma R&D spend, cement installed capacity.
 
 
 Not comparable across companies in Autos and the ten group-5 industries (each company defines the measure for itself; read against its own
-past, never ranked or charted side by side; the coordinator, 22 Dec 2026): autos asp, ev_share; telecom arpu, churn; steel steel_ebitda_t;
+past, never ranked or charted across companies; the coordinator, 22 Dec 2026): autos asp, ev_share; telecom arpu, churn; steel steel_ebitda_t;
 non-ferrous nf_ebitda_t; FMCG volume_growth, gross_margin, ad_spend_pct; chemicals capacity_utilisation; capital goods book_to_bill; hotels
 occupancy, arr, revpar; retail ssg. Industry-standard measures stay comparable (plant load factor, airline load factor, renewable share,
 export share, and the amounts and counts).
@@ -148,7 +148,7 @@ presentation, the investor day and the call transcript (`DECK_KINDS`).
 
 SEBI's analytical ratios in a bank's results filing have no CASA ratio, net interest margin, provision coverage ratio, credit cost or return on
 equity. Banks print those in the quarterly investor presentation. Until now no rule reader read a bank's presentation, so the private banks'
-CASA cells were 0 of 95 live (55 kept but not read). `kpireg/bank_deck.py` (reader `bank-deck-1`) gives A14's presentation reader
+CASA cells were 0 of 95 live (55 kept but not read). `kpireg/bank_deck.py` (reader `bank-deck-1`; `bank-deck-2` from 23 Dec, so the decks are read again with A14's head fixes) gives A14's presentation reader
 (`deck_results.read_deck`, unchanged) the bank labels. The job reads a bank's presentations (`Investor presentation`, `Investor day`) with it.
 Each label keeps to the registry's definition:
 - CASA: the ratio at quarter end. Average CASA, CASA deposits in rupees and growth lines are skipped.
@@ -159,7 +159,8 @@ The run now reads every reader's results filings first, newest first, then the p
 required ratios never wait behind its decks.
 
 Known gap (A14's head reader): a head of periods that starts with a unit ("(%) Q2FY26 Q1FY27 Q2FY27") reads the unit as one more column, so
-its rows are dropped ("3 figures for 4 columns"), never misread. Sent to A14.
+its rows are dropped ("3 figures for 4 columns"), never misread. Sent to A14; A14's `-2` readers read a unit before the periods as no
+column (`head_columns`).
 
 ## Lenders' staging (23 Dec 2026, the run 6 gap S10)
 
@@ -179,3 +180,58 @@ embedded-value assumptions) and the VNB margin (VNB as a % of APE). The insuranc
 insurers only; VNB and its margin are not comparable across insurers. `kpireg/life_deck.py` (reader `life-deck-1`) reads them with A14's
 `read_deck`, unchanged. Growth, sensitivity, market-share and guidance lines are skipped, and an amount with no rupee unit printed is dropped.
 Premium growth is the APE of a quarter against the same quarter a year before: two cited values, not a figure of its own.
+
+## Six more industries (23 Dec 2026, the coordinator: UPGRADE-PLAN layer 1)
+
+| Industry (NSE) | KPIs | Basic industries they apply to |
+|---|---|---|
+| Oil | crude oil production (mt), natural gas production (bcm), crude price realised (US$/bbl, not comparable) | Oil Exploration & Production |
+| Petroleum Products | crude throughput (mt), gross refining margin (US$/bbl, not comparable), product sales (mt) | Refineries & Marketing |
+| Gas | transmission volume (mmscmd), sales volume (mmscmd) | pipeline owners; gas sellers and city gas |
+| Consumable Fuels | coal production (mt), coal offtake (mt) | Coal |
+| Healthcare Services | ARPOB (Rs, not comparable), bed occupancy (%, not comparable), operational beds | Hospital (never a diagnostics lab) |
+| Transport Infrastructure | cargo handled (mt), airport passengers | Port & Port services; Airport & Airport services |
+
+These use the same A14 presentation reader, with one label set for each industry in `kpireg/deck_more.py` (readers `oil-deck-1`,
+`petroleum-deck-1`, `gas-deck-1`, `coal-deck-1`, `hospitals-deck-1`, `transport-infra-deck-1`). The new units are `usd_bbl`, `mmscmd`
+and `bcm` (ask/kpis.UNITS; `"mmt"` reads as million tonnes). The unit words `mmt`, `bcm`, `mmscmd` and `US$/bbl` let a row's own unit
+win over a "Rs crore" elsewhere on the page. A margin or price printed in rupees is dropped, never converted to dollars. The six NSE
+industries also join ask/kpis.INDUSTRY, so the capped model reader (write-doc-kpis) can fill what the rules miss, within its daily cap.
+
+## And six more (23 Dec 2026)
+
+| Registry entry | NSE level | KPIs | Applies to |
+|---|---|---|---|
+| Construction | industry | order book, order inflow (Rs crore), book-to-bill (not comparable) | every company |
+| Capital Markets | industry | assets under management (QAAUM, Rs crore), active clients, demat accounts | asset managers; brokers; depositories |
+| Fertilizers & Agrochemicals | industry | fertiliser sales, fertiliser production (mt; "LMT" read as lakh tonnes) | fertiliser makers, never crop protection |
+| Logistics | basic industry Logistics Solution Provider | containers (TEUs), shipments | every company |
+| Cinemas | basic industry Film Production, Distribution & Exhibition | screens, footfalls, average ticket price, spend per head | every company |
+| Restaurants | basic industry Restaurants | stores, same-store sales growth (not comparable) | every company |
+
+Logistics, cinemas and restaurants are read at their basic industry. Their NSE industries (Transport Services, Entertainment, Leisure Services)
+also hold the airlines and hotels the registry already reads, and a company is read by one reader only (`kpi_rule_reads` is keyed by the
+document). A test now checks that no two readers select the same companies.
+
+Changed for capital goods too (`deck_more._PCT_LABEL`): the "%" skip is now a % label ("(%)", "(% of revenue)", "% share"), never a % figure.
+An order-book row with a YoY "13%" column after the quarters used to be dropped whole. Now it is read, and the YoY column is read past.
+
+## Minerals & Mining (23 Dec 2026)
+
+Ore production and ore sales (million tonnes; "MT", "MMT", "'000 tonnes" and "LMT" read as printed), reader `minerals-deck-1`. A small
+miner that prints metric tonnes as "MT" ("1,45,000 MT") falls outside the 0.01 to 100 million tonnes range and is dropped, never misread.
+Left out on purpose: Paper (its "MT" means metric tonnes, which the unit table reads as million tonnes, so rows would mostly be dropped),
+IT Services (A14's IT readers; the NSE industry mixes adtech, hardware and engineering services) and Diversified Metals (one company
+prints by business, so one company-level figure would be ambiguous).
+
+## The deck readers' first live run (23 Dec 2026, 10:03Z, A13's samples)
+
+`it-deck-1` read 69 files and kept 2 values, `pharma-deck-1` 75 and 13, `cement-deck-1` 16 and 0. Most of the dropped counts are documents
+that are not presentations: the readers also read the company's "Results filing" kind, which holds clarification letters, a board meeting's
+outcome and call intimations, and on those "no geography heading" or "not a row" is the right answer. What the samples showed, and the
+`-2` readers do with it:
+- A head of month ranges ("July-Sept, 26  July-Sept, 25  Apr-Sept, 26"): three months are that quarter, a longer range a column read past.
+- A decimal the PDF's text split ("61 .69") is one figure, and "Lac Tonnes" is lakh tonnes (JK Lakshmi's results release: 2.983 mt in
+  Jul–Sep 2026).
+- A tile page ("9.7 MTPA / Grinding capacity / 6.1 MTPA / Clinker capacity", Star Cement's and NCL's presentations) stays unread: a figure
+  sits above and below the label, and the text alone does not say which is its own. Reading tiles needs the page's layout, not its text.

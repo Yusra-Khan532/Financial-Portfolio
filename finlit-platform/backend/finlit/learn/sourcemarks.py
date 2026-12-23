@@ -39,7 +39,7 @@ import logging
 import re
 import time
 from datetime import date, timedelta
-from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
+from typing import Any, Dict, Iterable, List, NamedTuple, Optional, Set, Tuple
 
 from . import sources
 
@@ -56,6 +56,11 @@ _HALF = re.compile(r"\b(?:H[12]\s?FY|9M\s?FY|nine months|half[- ]year|first half
 # company expects (a figure the results filing does not hold)
 _NOT_FILED = re.compile(r"\b(?:over|across|in) (?:the )?(?:last )?(?:four|4|five|5|eight|8) quarters|\bfour quarters\b|\btrailing\b|\bTTM\b|"
                         r"twelve months|12 months|not a full year|\bperiod to\b|\bsums?\b|\badd(?:s|ed)? up\b|\b(?:two|three|five|ten|\d+)[- ]year\b|\bCAGR\b|\bexpect|\bguid|\btarget|\baims?\b|\bplans?\b|\bforecast|\boutlook|\bestimate|\bwill\b", re.I)
+# sentences only (a table's caption may say "over five years" of its columns): growth a year over several years ("grew 15.7% a year over five
+# years"), and a figure the sentence itself says differs from the company's own ("23.6% in FinLit's data, 27.4% as the company reported it")
+_NOT_ONE_PERIOD = re.compile(r"\b(?:a|per) year (?:over|for) (?:the )?(?:last |past )?(?:two|three|four|five|six|seven|eight|nine|ten|\d+) years\b|"
+                             r"\b(?:grew|grown|rose|risen|growth|fell|declined)\b[^;]{0,40}?\bover (?:the )?(?:last |past )?"
+                             r"(?:two|three|four|five|six|seven|eight|nine|ten|\d+) years\b|\bas the company reported\b", re.I)
 # a sentence that refers back to a company named before it ("Its margin ...") names no company of its own
 _REFERS_BACK = re.compile(r"^\W*(?:it|its|it's|their|they|this|these|those|the company|the bank|both|each|the same)\b", re.I)
 # words between a company's name and a figure that make the figure another's: a group of companies, a total, a median
@@ -121,6 +126,45 @@ GENERIC = {"india", "indian", "state", "bank", "union", "central", "national", "
            "enterprises", "trust", "cables", "wires", "systems", "services", "share"}
 
 
+class Alias(NamedTuple):
+    brand: str          # as the company writes it; matched as a whole word, in this case
+    symbol: str
+    words: str          # the company's own words with the brand in them
+    where: str          # the filing FinLit stores (the exchange's file) or the company's website
+    on: str             # the filing's date, or the day the website was read
+
+
+# Task #890 (A14; the coordinator's go of 23 Dec 2026): a company the reports name by its brand. Each brand is taken from the company's own words,
+# a filing FinLit stores or its website, and names that one listed company only; tests/test_learn_890_brand_aliases.py checks that no brand is
+# another company's symbol or name or a word the reports write in lower case. Left out: a brand two listed companies use (Airtel: Bharti Airtel
+# and Bharti Hexacom), a brand that is another listed company's first word (Zee: Zee Media), and a brand with no such source found yet.
+ALIASES: Tuple[Alias, ...] = (
+    Alias("IndiGo", "INDIGO", 'press release "IndiGo and CFM sign MoU"',
+          "https://nsearchives.nseindia.com/corporate/Indigo1_20072026203321_PressRelease20072026.pdf", "2026-07-20"),
+    Alias("L&T", "LT", "L&T Corporate | EPC, Hi-Tech Manufacturing, Services", "https://www.larsentoubro.com/", "2026-12-23"),
+    Alias("SBI", "SBIN", "Presentation: SBI Investor Day 15.09.2026",
+          "https://nsearchives.nseindia.com/corporate/SBIN_14092026190750_BSE_NSE_InvestorMeet_Intimation_15092026.pdf", "2026-09-14"),
+    Alias("DMart", "DMART", "DMart", "https://www.dmartindia.com/", "2026-12-23"),
+    Alias("Sun Pharma", "SUNPHARMA", "Sun Pharma Establishes Endowed Professorship at Mount Sinai",
+          "https://nsearchives.nseindia.com/corporate/SUNSEC_06102026182517_SEintimationPRforMSP.pdf", "2026-10-06"),
+    Alias("Nykaa", "NYKAA", "Nykaa Quarterly Revenue Update Q2 FY2027",
+          "https://nsearchives.nseindia.com/corporate/NYKAA_04102026182957_NykaaQ2FY27Revenueupdate.pdf", "2026-10-04"),
+    Alias("Paytm", "PAYTM", "update on Block Market Trade by Resilient in Paytm shares",
+          "https://nsearchives.nseindia.com/corporate/PAYTM_02122026183608_SEDisclosureNRCESOPAllotmentandUpdateonBlockMarketTradesd.pdf", "2026-12-02"),
+    Alias("MedPlus", "MEDPLUS", "Allotment of equity shares under the MedPlus Employee Stock Option Plan, 2021",
+          "https://nsearchives.nseindia.com/corporate/MEDPLUS_27102026183834_ESOP_outcome_-_10_c__intimation.pdf", "2026-10-27"),
+    Alias("HCLTech", "HCLTECH", "Rapidus and HCLTech announce partnership for next-generation semiconductor tech",
+          "https://nsearchives.nseindia.com/corporate/HCLTECH_26102026123553_Release26October2026.pdf", "2026-10-26"),
+    Alias("Royal Enfield", "EICHERMOT", 'press release "Royal Enfield at EICMA 2026"',
+          "https://nsearchives.nseindia.com/corporate/rahulrathore_royalenfield_com_03112026133859_Press_Release_03-11-2026_EICMA_Himalayan_750_Signed.pdf",
+          "2026-11-03"),
+    Alias("Naukri", "NAUKRI", "Company Update on Naukri Jobspeak Report",
+          "https://nsearchives.nseindia.com/corporate/NAUKRI2_01122026160809_IEIL_JobSpeak_IntimationNovember_2026.pdf", "2026-12-01"),
+    Alias("KFintech", "KFINTECH", 'press release "KFintech Redefines"',
+          "https://nsearchives.nseindia.com/corporate/KFINTECHNSE_02092026125451_Intimation.pdf", "2026-09-02"),
+)
+
+
 def short_name(name: str) -> str:
     n = re.sub(r"\s+(?:Ltd|Limited|Ltd\.)$", "", (name or "").strip(), flags=re.I)
     return re.sub(r"^The\s+", "", n, flags=re.I)
@@ -145,6 +189,13 @@ def company_keys(names: Dict[str, str], lower_words: Optional[Set[str]] = None) 
             keys.append((True, words[0]))
         for k in keys:
             by.setdefault(k, set()).add(sym)
+    for a in ALIASES:                                   # a brand is its own company's only: never another's first word or first two words
+        for k in [k for k in by if k[1] == (a.brand if k[0] else a.brand.lower())]:
+            by[k] &= {a.symbol}
+            if not by[k]:
+                del by[k]
+        if a.symbol in names:
+            by.setdefault((True, a.brand), set()).add(a.symbol)
     return by
 
 
@@ -282,6 +333,8 @@ def _figure(sent: str, base: int, at: List[Tuple[int, int, bool]], where: List[T
             continue                                    # the near end of a range
         if m.end() <= p0 and any(m.end() <= f.start() and f.end() <= p0 for f in figs):
             continue                                    # another figure sits between this one and the period
+        if m.end() <= p0 and re.search(r",\s+and\b", sent[m.end():p0]):
+            continue                                    # the period opens the next clause ("…a ₹339 Cr charge, and in Apr–Jun 2026 it booked…")
         lo_, hi_ = (m.end(), p0) if m.end() <= p0 else (p1, m.start())
         if ";" in sent[lo_:hi_] or (m.end() <= p0 and _GROUP.search(sent[lo_:hi_])):
             continue                                    # the period is in another part of the sentence, or about a group
@@ -311,6 +364,7 @@ def candidates(sections: List[Dict[str, Any]], names: Dict[str, str]) -> List[Di
             h = s.get(field) or ""
             if not h or not re.search(r"\d", h):
                 continue
+            heads = _headings(h, names, keys, words) if field == "body_html" else []
             tables = [(m.start(), m.end()) for m in _TABLE.finditer(h)]
             blocks = list(_BLOCK.finditer(h)) if "<p" in h or "<li" in h else []
             parts = [(b.start(2), b.group(2)) for b in blocks] if blocks else [(0, h)]
@@ -320,7 +374,7 @@ def candidates(sections: List[Dict[str, Any]], names: Dict[str, str]) -> List[Di
                 plain, at = _tokens(inner)
                 for sm in _SENTENCE.finditer(plain):
                     sent = sm.group(0)
-                    if _HALF.search(sent) or _NOT_FILED.search(sent) or _REFERS_BACK.match(sent):
+                    if _HALF.search(sent) or _NOT_FILED.search(sent) or _NOT_ONE_PERIOD.search(sent):
                         continue
                     spans = period_spans(sent)
                     ps = {(p[2], p[3]) for p in spans}
@@ -328,6 +382,12 @@ def candidates(sections: List[Dict[str, Any]], names: Dict[str, str]) -> List[Di
                     if len(ends) != 1:
                         continue
                     who = named(sent, keys, words)
+                    via = ""
+                    if not who:             # a company snapshot's own sentence: "In Jul–Sep 2026 its revenue was ₹38,280 Cr" under its heading
+                        who = _heading_company(sent, h, off + at[sm.start()][0] if sm.start() < len(at) else off, heads, names, keys, words)
+                        via = "heading" if who else ""
+                    elif _REFERS_BACK.match(sent):
+                        continue
                     if len(who) != 1:
                         continue
                     sym, end = next(iter(who)), next(iter(ends))
@@ -342,11 +402,52 @@ def candidates(sections: List[Dict[str, Any]], names: Dict[str, str]) -> List[Di
                     said = sorted(p[1] for p in ps if p[0] == end)[0]
                     seen.add((sym, end))
                     out.append({"section": si, "field": field, "start": off + hs, "end": off + he, "symbol": sym, "end_date": end.isoformat(),
-                                "period": said, "figure": inner[hs:he], "sentence": sent.strip()})
+                                "period": said, "figure": inner[hs:he], "sentence": sent.strip(), **({"via": via} if via else {})})
             for tm in _TABLE.finditer(h):
                 out.extend(dict(c, section=si, field=field, start=tm.start() + c["start"], end=tm.start() + c["end"])
                            for c in table_candidates(tm.group(0)))
     return out
+
+
+# ------------------------------------------------------------------------------------------------------------------------------ snapshots
+# Task #890 (A14, train 24): a company snapshot (an <h3> that names one company, then its paragraphs) writes "its revenue" and "It earned", not
+# the name again. Such a sentence is the heading's company's when: the heading names exactly one company of the group (its /stocks/ link or its
+# name); no other company is named between the heading and the sentence (else "its" could be either); the sentence says "its" or "It" before
+# the figure and names no company, industry, sector, group or peers. The next <h2> or <h3> ends the snapshot.
+_HEAD = re.compile(r"<h3\b[^>]*>([\s\S]*?)</h3>|<h2\b", re.I)
+_PRONOUN = re.compile(r"(?<![A-Za-z])(?:[Ii]ts|It)(?![A-Za-z'’])")
+_ABOUT_MANY = re.compile(r"\bindustry\b|\bindustries\b|\bsector\b|\bsub-industry\b|\bgroup\b|\bpeers?\b|\brivals?\b|\bcompanies\b|"
+                         r"\bmarket\b|\bcountry\b|\bindia's\b|\bthe economy\b", re.I)
+
+
+def _stock_links(h: str) -> Set[str]:
+    return {htmlmod.unescape(x) for x in re.findall(r'href="/stocks/([^"/?#]+)', h)}
+
+
+def _headings(h: str, names: Dict[str, str], keys: Dict[Tuple[bool, str], Set[str]], words: Dict[str, Set[str]]) -> List[Tuple[int, int, Optional[str]]]:
+    """The body's snapshot headings, in order: (start, end, the one company it names or None). An <h2> is a heading naming none. Pure."""
+    out: List[Tuple[int, int, Optional[str]]] = []
+    for m in _HEAD.finditer(h):
+        if m.group(1) is None:
+            out.append((m.start(), m.end(), None))
+            continue
+        syms = (_stock_links(m.group(1)) | set(named(_text_of(m.group(1)), keys, words))) & set(names)
+        out.append((m.start(), m.end(), next(iter(syms)) if len(syms) == 1 else None))
+    return out
+
+
+def _heading_company(sent: str, h: str, at_html: int, heads: List[Tuple[int, int, Optional[str]]], names: Dict[str, str],
+                     keys: Dict[Tuple[bool, str], Set[str]], words: Dict[str, Set[str]]) -> Dict[str, List[Tuple[int, int]]]:
+    """{symbol: the pronoun's spans} when the sentence is its snapshot's company's own (rules above), else {}. Pure."""
+    head = next((x for x in reversed(heads) if x[0] < at_html), None)
+    if head is None or head[2] is None or _ABOUT_MANY.search(sent):
+        return {}
+    where = [(m.start(), m.end()) for m in _PRONOUN.finditer(sent)]
+    if not where:
+        return {}
+    between = h[head[1]:at_html]
+    others = (_stock_links(between) | set(named(_text_of(between), keys, words))) - {head[2]}
+    return {} if others else {head[2]: where}
 
 
 # ------------------------------------------------------------------------------------------------------------------------------ tables

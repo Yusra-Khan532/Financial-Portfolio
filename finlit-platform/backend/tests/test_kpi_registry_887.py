@@ -298,7 +298,7 @@ async def test_the_job_reads_the_banks_results_filings_by_rules_and_never_calls_
     assert n == 16 and st == {"https://x/zza-q2.pdf": "ok", "https://x/zzb-q2.pdf": "none", "https://x/zza-deck.pdf": "ok"}
     async with store.pool.acquire() as c:
         casa = await c.fetchrow("SELECT value, reader, period, page FROM kpi_rule_values WHERE symbol = 'ZZABANK' AND kpi = 'casa'")
-    assert dict(casa) == {"value": 34.1, "reader": "bank-deck-1", "period": "Q2 FY27", "page": 1}
+    assert dict(casa) == {"value": 34.1, "reader": "bank-deck-2", "period": "Q2 FY27", "page": 1}
     assert await S.has_work(store) is False                                                   # nothing read twice
     again = await S.run(store)
     assert again["read"] == 0
@@ -336,4 +336,4 @@ async def test_the_public_routes_give_the_table_and_a_banks_block(app):  # noqa:
         assert rd[__import__("finlit.kpireg.insurance_results", fromlist=["READER"]).READER]["values"]["rows"] == 0
         assert (await out.get("/api/kpi-registry/industry/textiles-apparels")).status_code == 404
         assert (await out.get("/api/kpi-registry/company/bad%20sym")).status_code == 400
-        assert (await out.get("/api/kpi-registry/company/RELIANCE")).json()["industry"] is None
+        assert (await out.get("/api/kpi-registry/company/ZZNOTCLASSIFIED")).json()["industry"] is None           # no NSE industry kept
