@@ -7,7 +7,6 @@
  "eb": "Macro map · Deep report",
  "sub": "How India's healthcare economy is paid for and how its 350 listed drugmakers, hospitals, labs and device makers stand: the official health spending figures, the Jul–Sep 2026 results by industry, and the largest companies, listed and unlisted.",
  "as_of": "2026-12-18",
- "standard": 2,
  "reviewed": null,
  "facts": "docs/learn-deep/facts/A-M-healthcare.json",
  "type": "full",
@@ -53,7 +52,7 @@
     "analyst",
     "fund"
    ],
-   "words": 704
+   "words": 721
   },
   {
    "no": 3,
@@ -173,7 +172,7 @@
     "analyst",
     "fund"
    ],
-   "words": 540
+   "words": 541
   },
   {
    "no": 10,
@@ -207,7 +206,7 @@
     "fund",
     "analyst"
    ],
-   "words": 388
+   "words": 400
   },
   {
    "no": 12,
@@ -277,7 +276,7 @@
     "all",
     "long"
    ],
-   "words": 321
+   "words": 323
   },
   {
    "no": 16,
@@ -540,5 +539,6 @@
    "status": "no_data",
    "reason": "FinLit does not yet hold the companies' BRSR operating measures"
   }
- }
+ },
+ "standard": 2
 }

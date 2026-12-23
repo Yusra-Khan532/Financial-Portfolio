@@ -1,0 +1,217 @@
+{
+ "doc_id": "A-B-chemicals--chemicals-petrochemicals--printing-inks",
+ "checked_on": "2026-12-23",
+ "companies": [],
+ "figures": [],
+ "totals": [
+  {
+   "measure": "dp_capacity",
+   "label": "Installed capacity of dyes and pigments in India, FY25 ('000 tonnes) (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY25",
+   "value": 647,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 88,
+   "quote": "2024-25 647 372 55 536"
+  },
+  {
+   "measure": "dp_production",
+   "label": "Production of dyes and pigments in India, FY25 ('000 tonnes) (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY25",
+   "value": 372,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 88,
+   "quote": "2024-25 647 372 55 536"
+  },
+  {
+   "measure": "dp_import_qty",
+   "label": "Imports of dyes and pigments, FY25 ('000 tonnes) (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY25",
+   "value": 55,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 88,
+   "quote": "2024-25 647 372 55 536"
+  },
+  {
+   "measure": "dp_export_qty",
+   "label": "Exports of dyes and pigments, FY25 ('000 tonnes) (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY25",
+   "value": 536,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 88,
+   "quote": "2024-25 647 372 55 536"
+  },
+  {
+   "measure": "dp_capacity_fy24",
+   "label": "Installed capacity of dyes and pigments, FY24 ('000 tonnes) (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY24",
+   "value": 590,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 88,
+   "quote": "2023-24 590 345 50 493"
+  },
+  {
+   "measure": "dp_production_fy24",
+   "label": "Production of dyes and pigments, FY24 ('000 tonnes) (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY24",
+   "value": 345,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 88,
+   "quote": "2023-24 590 345 50 493"
+  },
+  {
+   "measure": "dp_capacity_fy21",
+   "label": "Installed capacity of dyes and pigments, FY21 ('000 tonnes) (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY21",
+   "value": 532,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 88,
+   "quote": "2020-21 532 327 45 514"
+  },
+  {
+   "measure": "dp_production_fy21",
+   "label": "Production of dyes and pigments, FY21 ('000 tonnes) (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY21",
+   "value": 327,
+   "unit": "thousand tonnes",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 88,
+   "quote": "2020-21 532 327 45 514"
+  },
+  {
+   "measure": "dp_capacity_cagr",
+   "label": "Growth of dyes and pigments capacity a year, FY21 to FY25 (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY21 to FY25",
+   "value": 5.0,
+   "unit": "% a year",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 88,
+   "quote": "CAGR (%) 5.0 3.3 4.9 1.0"
+  },
+  {
+   "measure": "dp_production_cagr",
+   "label": "Growth of dyes and pigments production a year, FY21 to FY25 (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY21 to FY25",
+   "value": 3.3,
+   "unit": "% a year",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 88,
+   "quote": "CAGR (%) 5.0 3.3 4.9 1.0"
+  },
+  {
+   "measure": "dp_import_value",
+   "label": "Value of dyes and pigments imports, FY25 (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY25",
+   "value": 3192,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 89,
+   "quote": "2024-25 3192 20895 17703"
+  },
+  {
+   "measure": "dp_export_value",
+   "label": "Value of dyes and pigments exports, FY25 (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY25",
+   "value": 20895,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 89,
+   "quote": "2024-25 3192 20895 17703"
+  },
+  {
+   "measure": "dp_net_export",
+   "label": "Net exports of dyes and pigments, FY25 (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY25",
+   "value": 17703,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 89,
+   "quote": "2024-25 3192 20895 17703"
+  },
+  {
+   "measure": "dp_import_value_fy21",
+   "label": "Value of dyes and pigments imports, FY21 (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY21",
+   "value": 2527,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 89,
+   "quote": "2020-21 2527 17704 15177"
+  },
+  {
+   "measure": "dp_export_value_fy21",
+   "label": "Value of dyes and pigments exports, FY21 (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY21",
+   "value": 17704,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 89,
+   "quote": "2020-21 2527 17704 15177"
+  },
+  {
+   "measure": "nic2022_output_fy23",
+   "label": "Total output (factory sector) of NIC 2022, paints, varnishes and similar coatings, printing ink and mastics, FY23 (Annual Survey of Industries, as DCPC prints it) (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY23",
+   "value": 104134,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 36,
+   "quote": "2022 Manufacture of paints, varnishes and 104134 similar coatings, printing ink and mastics 90442"
+  },
+  {
+   "measure": "nic2022_output_fy24",
+   "label": "Total output (factory sector) of NIC 2022, paints, varnishes and similar coatings, printing ink and mastics, FY24 (Annual Survey of Industries, as DCPC prints it) (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY24",
+   "value": 90442,
+   "unit": "rupees crore",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 36,
+   "quote": "2022 Manufacture of paints, varnishes and 104134 similar coatings, printing ink and mastics 90442"
+  },
+  {
+   "measure": "dyestuff_world_share",
+   "label": "India's share of global dyestuff production (about) (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "2025 edition",
+   "value": 16,
+   "unit": "% of world production",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 27,
+   "quote": "holding about a 16% share of global dyestuff production"
+  },
+  {
+   "measure": "dp_share_production",
+   "label": "Dyes and pigments' share of the production of major chemicals, FY25 (DCPC, Chemical and Petrochemical Statistics at a Glance 2025; read 23 Dec 2026 14:53 IST)",
+   "period": "FY25",
+   "value": 3,
+   "unit": "% of production",
+   "source_kind": "regulator_table",
+   "link": "https://chemicals.gov.in/sites/default/files/inline-files/Glance-2025_1.pdf",
+   "page": 93,
+   "quote": "Dyes & Pigments make up 3%"
+  }
+ ]
+}

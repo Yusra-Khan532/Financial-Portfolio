@@ -1,0 +1,155 @@
+{
+ "doc_id": "B58",
+ "path": "/learn/economy/investing-outside-india-routes-and-limits",
+ "title": "Investing outside India: the routes and the limits",
+ "level": "economy",
+ "view": "quick",
+ "eb": "Economy · Rules for investors",
+ "sub": "The ways a resident of India can invest abroad, the limits on each, and the ETFs listed in India that track foreign indices.",
+ "meta": "<span><span class=\"kd-dot\"></span>Latest: <b>FinLit ETF list</b>, prices of 22 Dec 2026</span><span>Next release <b>When the rules change</b></span><span>Source: SEBI, RBI, FinLit</span>",
+ "bc": [
+  {
+   "name": "Learn",
+   "to": "/learn"
+  },
+  {
+   "name": "Economy",
+   "to": "/learn/economy"
+  },
+  {
+   "name": "Rules for investors",
+   "to": "/learn/economy"
+  }
+ ],
+ "type": "quick",
+ "as_of": "2026-12-23",
+ "reviewed": "2026-12-23",
+ "glossary": {
+  "Liberalised Remittance Scheme": "The RBI's scheme under which a resident individual can send money abroad, for investing among other uses, up to a yearly limit.",
+  "Exchange traded fund": "A fund whose units trade on a stock exchange like shares; most track an index.",
+  "Fund of funds": "A mutual fund that invests in other funds, such as a foreign fund or an ETF listed abroad.",
+  "Currency risk": "The change in an investment's value in rupees that comes from the exchange rate rather than the investment itself."
+ },
+ "questions": [
+  "How much international exposure should an Indian investor have, and why?",
+  "Which ETFs give exposure to the Nasdaq 100 from India?",
+  "What limits apply to Indian mutual funds investing abroad?"
+ ],
+ "ai_answers": [
+  {
+   "q": "How much international exposure should an Indian investor have, and why?",
+   "a": "No rule sets a share; the routes have limits: US$250,000 a year per person under LRS, US$7 bn for all mutual funds overseas.",
+   "src": "From Investing outside India › The routes · SEBI, RBI"
+  },
+  {
+   "q": "Which ETFs give exposure to the Nasdaq 100 from India?",
+   "a": "One ETF in FinLit's list of 369 tracks the Nasdaq-100: Motilal Oswal Nasdaq 100 ETF (MON100); MONQ50 tracks a different index.",
+   "src": "From Investing outside India › ETFs listed in India · FinLit"
+  },
+  {
+   "q": "What limits apply to Indian mutual funds investing abroad?",
+   "a": "US$7 bn for the industry overseas (US$1 bn per fund house); US$1 bn in overseas ETFs (US$300 mn per fund house).",
+   "src": "From Investing outside India › Mutual fund limits · SEBI"
+  }
+ ],
+ "sections": [
+  {
+   "no": 1,
+   "key": "glance",
+   "title": "At a glance",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "An Indian investor can get international exposure directly, up to US$250,000 a year, or through Indian funds, which share an industry limit of US$7 billion.",
+   "body_html": "<div class=\"kd-tiles\"><div class=\"kd-tile\"><small>Per person, a year</small><b>US$250,000</b><span>LRS · RBI</span></div><div class=\"kd-tile\"><small>Mutual funds overseas</small><b>US$7 bn</b><span>Industry · SEBI</span></div><div class=\"kd-tile\"><small>Per fund house</small><b>US$1 bn</b><span>Overseas · SEBI</span></div><div class=\"kd-tile\"><small>Into overseas ETFs</small><b>US$1 bn</b><span>Industry · SEBI</span></div><div class=\"kd-tile\"><small>ETFs on foreign indices</small><b>6 of 369</b><span>22 Dec 2026 · FinLit</span></div><div class=\"kd-tile\"><small>Nasdaq-100 ETFs</small><b>1</b><span>MON100 · FinLit</span></div></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 50
+  },
+  {
+   "no": 2,
+   "key": "what",
+   "title": "The routes to international exposure",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "An Indian investor has three routes to international exposure: shares or funds abroad under LRS, an Indian fund investing abroad, or an ETF on a foreign index.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Route</th><th>Limit</th><th>Who sets it</th></tr></thead><tbody><tr><td>Shares or funds abroad, through the <span class=\"kd-term\">Liberalised Remittance Scheme</span><button type=\"button\" class=\"kd-i\" data-g=\"Liberalised Remittance Scheme\" aria-label=\"What is Liberalised Remittance Scheme?\">i</button></td><td>US$250,000 per person per financial year, for all uses together</td><td>RBI</td></tr><tr><td>An Indian mutual fund or <span class=\"kd-term\">Fund of funds</span><button type=\"button\" class=\"kd-i\" data-g=\"Fund of funds\" aria-label=\"What is Fund of funds?\">i</button> investing abroad</td><td>US$7 bn for all funds; US$1 bn per fund house</td><td>SEBI</td></tr><tr><td>An <span class=\"kd-term\">Exchange traded fund</span><button type=\"button\" class=\"kd-i\" data-g=\"Exchange traded fund\" aria-label=\"What is Exchange traded fund?\">i</button> listed in India on a foreign index</td><td>Its fund house's share of the US$1 bn for overseas ETFs; US$300 mn per fund house</td><td>SEBI</td></tr></tbody></table></div><p>More on LRS: <a class=\"kd-lk2\" href=\"/learn/economy/liberalised-remittance-scheme\">Liberalised Remittance Scheme</a> and <a class=\"kd-lk2\" href=\"/learn/economy/us-economy-growth-jobs-and-housing\">the US economy and investing there from India</a>. Sources: <a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115\" target=\"_blank\" rel=\"noopener\">RBI</a>, LRS FAQ, updated 6 Apr 2023; <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1772431735367.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>, SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 115
+  },
+  {
+   "no": 3,
+   "key": "mf",
+   "title": "Mutual fund limits",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "SEBI caps Indian mutual funds' overseas investment at US$7 billion together and US$1 billion per fund house, with a separate US$1 billion for overseas ETFs.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Limit (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19)</th><th>All funds together</th><th>Per fund house</th></tr></thead><tbody><tr><td>Overseas investments</td><td>US$7 billion</td><td>US$1 billion</td></tr><tr><td>Overseas ETFs</td><td>US$1 billion</td><td>US$300 million</td></tr></tbody></table></div><p>A fund house's own limit sits inside the industry's: a scheme document filed with SEBI notes that a fund may not be able to use its US$1 billion when the US$7 billion is used up. Funds that reach their limit can stop taking new money into overseas schemes. Source: <a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1772431735367.pdf\" target=\"_blank\" rel=\"noopener\">scheme document filed with SEBI</a>, dated 12 Dec 2025, quoting the circular.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 92
+  },
+  {
+   "no": 4,
+   "key": "etf",
+   "title": "ETFs listed in India on foreign indices",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "Six of the 369 ETFs in FinLit's list on 22 Dec 2026 track a foreign index; one, MON100, tracks the Nasdaq-100.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>ETF</th><th>NSE symbol</th><th>ISIN</th><th>Index it tracks</th></tr></thead><tbody><tr><td><a class=\"kd-lk2\" href=\"/etfs/MON100\">Motilal Oswal Nasdaq 100 ETF</a></td><td>MON100</td><td>INF247L01AP3</td><td>Nasdaq-100</td></tr><tr><td><a class=\"kd-lk2\" href=\"/etfs/MONQ50\">Motilal Oswal Nasdaq Q50 ETF</a></td><td>MONQ50</td><td>INF247L01AU3</td><td>Nasdaq Q-50 (the fifty companies next in size after the Nasdaq-100)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/etfs/MASPTOP50\">Mirae Asset S&P 500 Top 50 ETF</a></td><td>MASPTOP50</td><td>INF769K01HP3</td><td>S&P 500 Top 50</td></tr><tr><td><a class=\"kd-lk2\" href=\"/etfs/MAFANG\">Mirae Asset NYSE FANG+ ETF</a></td><td>MAFANG</td><td>INF769K01HF4</td><td>NYSE FANG+</td></tr><tr><td><a class=\"kd-lk2\" href=\"/etfs/HNGSNGBEES\">Nippon India ETF Hang Seng BeES</a></td><td>HNGSNGBEES</td><td>INF204KB19I1</td><td>Hang Seng (Hong Kong)</td></tr><tr><td><a class=\"kd-lk2\" href=\"/etfs/MAHKTECH\">Mirae Asset Hang Seng TECH ETF</a></td><td>MAHKTECH</td><td>INF769K01HS7</td><td>Hang Seng TECH (Hong Kong)</td></tr></tbody></table></div><p>Source: FinLit's ETF list, prices of 22 Dec 2026. An ETF on a foreign index carries <span class=\"kd-term\">Currency risk</span><button type=\"button\" class=\"kd-i\" data-g=\"Currency risk\" aria-label=\"What is Currency risk?\">i</button>: its value in rupees moves with the exchange rate as well as the index.</p>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 114
+  },
+  {
+   "no": 5,
+   "key": "read",
+   "title": "How to read international exposure",
+   "short": null,
+   "access": "paid",
+   "layer": "primer",
+   "lead": "For international exposure, an Indian investor can check which index a fund tracks, which route it uses, and whether that route's limit is close to used.",
+   "body_html": "<div class=\"kd-tw\"><table class=\"kd-t kd-wide\"><thead><tr><th>Check</th><th>What it tells you</th></tr></thead><tbody><tr><td>The index named</td><td>Nasdaq-100 and Nasdaq Q-50 are different baskets</td></tr><tr><td>The route</td><td>Each route has its own limit</td></tr><tr><td>Whether new money is taken</td><td>A used limit can pause a fund</td></tr><tr><td>The rupee</td><td>Part of the return is the exchange rate</td></tr></tbody></table></div>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 45
+  },
+  {
+   "no": 6,
+   "key": "faq",
+   "title": "Questions people ask",
+   "short": null,
+   "access": "free",
+   "layer": "primer",
+   "lead": "Short answers to what investors ask about investing outside India and the ETFs that track foreign indices.",
+   "body_html": "<details class=\"kd-dd\" open><summary>How much international exposure should an Indian investor have, and why?</summary><div><p>No Indian rule or regulator sets a share of savings to hold abroad. What holding abroad changes is what returns depend on: the rupee's exchange rate, and companies and industries that India's market holds little of. The rules limit the routes: a resident individual can send up to US$250,000 a financial year abroad under the RBI's Liberalised Remittance Scheme (RBI LRS FAQ), and Indian mutual funds together can invest up to US$7 billion overseas, at most US$1 billion each (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19). The share is each investor's own decision.</p></div></details><details class=\"kd-dd\"><summary>Which ETFs give exposure to the Nasdaq 100 from India?</summary><div><p>Of the 369 ETFs in FinLit's list on 22 Dec 2026, one tracks the Nasdaq-100: the Motilal Oswal Nasdaq 100 ETF (NSE: MON100, ISIN INF247L01AP3). The Motilal Oswal Nasdaq Q50 ETF (MONQ50) tracks a different index, the fifty Nasdaq companies next in size after the Nasdaq-100. Indian mutual funds can put at most US$1 billion together into overseas ETFs, at most US$300 million each (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19), so a fund can stop taking new money when its limit is used.</p></div></details><details class=\"kd-dd\"><summary>What limits apply to Indian mutual funds investing abroad?</summary><div><p>Indian mutual funds can invest up to US$7 billion overseas as an industry, at most US$1 billion per fund house, and up to US$1 billion in overseas ETFs, at most US$300 million per fund house (SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19, as quoted in a scheme document filed with SEBI in Dec 2025). A fund house may not be able to use its own limit when the industry's is used up.</p></div></details>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 291
+  },
+  {
+   "no": 7,
+   "key": "src",
+   "title": "Sources and dates",
+   "short": null,
+   "access": "free",
+   "layer": "live",
+   "lead": "The limits are SEBI's and the RBI's, and the ETF list is FinLit's own, each dated.",
+   "body_html": "<ol class=\"kd-src\"><li><a class=\"kd-lk2\" href=\"https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1772431735367.pdf\" target=\"_blank\" rel=\"noopener\">SEBI</a>: SEBI Master Circular for Mutual Funds, 27 Jun 2024, para 12.19, as quoted in a scheme information document dated 12 Dec 2025, read 23 Dec 2026</li><li><a class=\"kd-lk2\" href=\"https://www.rbi.org.in/Scripts/FAQView.aspx?Id=115\" target=\"_blank\" rel=\"noopener\">RBI</a>: Liberalised Remittance Scheme, Frequently Asked Questions, updated 6 Apr 2023, read 23 Dec 2026</li><li>FinLit: ETF list, 369 ETFs, prices of 22 Dec 2026</li></ol>",
+   "blocks": [],
+   "lenses": null,
+   "lens_notes": null,
+   "words": 54
+  }
+ ]
+}
