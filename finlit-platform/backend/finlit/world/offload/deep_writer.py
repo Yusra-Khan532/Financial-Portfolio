@@ -131,9 +131,49 @@ def _named(sentence: str, names: Dict[str, str]) -> set:
     return {x for x in out if x}
 
 
+# A label number the slot's handles name in words ("held by the ten largest"): the model writes "the top 10 companies hold {{g.top10}}", a
+# label, not a figure of its own (23 Dec 2026, the CPU dry run: 4 of its first 9 slots held for it). It is written as the handle's word.
+NUM_WORDS = {"2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten",
+             "12": "twelve", "15": "fifteen", "20": "twenty", "25": "twenty-five", "50": "fifty", "100": "hundred"}
+RANK_WORDS = r"largest|biggest|smallest|top|bottom"
+STOP = frozenset("a an the of in on to and or its it is was by for at as from with over under a year's company's group's".split()) - {"group's"}
+
+
+def label_words(slot: Dict[str, Any]) -> Dict[str, str]:
+    """{digit: word} for the numbers the slot's handles name as labels ("the five largest", "top ten"). Pure: tested."""
+    means = " ".join(str(h.get("means") or "") for h in slot.get("handles") or []).lower()
+    return {d: w for d, w in NUM_WORDS.items() if re.search(rf"\b(?:{RANK_WORDS})\s+{w}\b|\b{w}\s+(?:{RANK_WORDS})\b", means)}
+
+
+def labels_in_words(text: str, slot: Dict[str, Any]) -> str:
+    lw = label_words(slot)
+    if not lw:
+        return text
+    text = re.sub(rf"\b({RANK_WORDS})\s+(\d+)\b", lambda m: f"{m.group(1)} {lw[m.group(2)]}" if m.group(2) in lw else m.group(0), text)
+    return re.sub(rf"\b(\d+)\s+({RANK_WORDS})\b", lambda m: f"{lw[m.group(1)]} {m.group(2)}" if m.group(1) in lw else m.group(0), text)
+
+
+def _terms(s: str) -> set:
+    return {w for w in re.findall(r"[a-z][a-z'\-]*", (s or "").lower()) if len(w) > 2 and w not in STOP}
+
+
+def by_meaning(sentence: str, cands: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Handles that share one value, narrowed to the one whose meaning's own words (those the others' meanings lack) the sentence uses;
+    all of them when none or more than one does. Pure: tested."""
+    said = _terms(HANDLE.sub(" ", sentence))
+    own = []
+    for h in cands:
+        others = set().union(*[_terms(o.get("means") or "") for o in cands if o is not h])
+        own.append(len((_terms(h.get("means") or "") - others) & said))
+    best = max(own) if own else 0
+    hits = [h for h, n in zip(cands, own) if n == best]
+    return hits if best > 0 and len(hits) == 1 else cands
+
+
 def bind(text: str, slot: Dict[str, Any]) -> Tuple[str, List[str]]:
     """The model's text with every figure it copied from its handle list put back as that handle; a figure that is no handle's, or that two
     handles share with nothing in the sentence to tell them apart, stays and is reported (the slot is then written again or held)."""
+    text = labels_in_words(text or "", slot)
     keys = _handle_keys(slot)
     names = _names(slot)
     problems: List[str] = []
@@ -151,6 +191,8 @@ def bind(text: str, slot: Dict[str, Any]) -> Tuple[str, List[str]]:
                 mine = [h for h in cands if _subject(h["id"]) in named] or \
                        ([h for h in cands if not _subject(h["id"])] if not named or GROUP_WORDS.search(sent) else [])
                 cands = mine if mine else cands
+            if len(cands) > 1:
+                cands = by_meaning(sent, cands)        # the sentence's own words settle it ("of the group's value", "one-year return")
             if len(cands) > 1 and all(h["id"].startswith("p.") for h in cands):
                 cands = cands[:1]                  # the same figure of the team's pack in two places (a label, no live mark): either is the pack's
             if len({(h["id"]) for h in cands}) != 1:
