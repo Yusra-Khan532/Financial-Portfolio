@@ -383,6 +383,10 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
+        elif name == "screen_shareholding" and data.get("lines"):
+            # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
+            lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
+            used.append((name, args))
         elif name == "get_kpis" and data.get("lines"):
             # the Industry KPI registry's figures, each with its filing, date and page: first, as read
             lines += ([""] if lines else []) + ["From FinLit's KPI registry (company filings, each with its document and page):"] + \
@@ -798,6 +802,110 @@ async def kpi_reads(gw: Any, question: str, named: Sequence[str], industry: Opti
     return {"lines": lines} if lines else None
 
 
+# OWN-AI (run 6 of the answer check, 23 Dec 2026): "Which Nifty 50 stocks saw FPI ownership fall by more than 1 percentage point between June
+# and September 2026?" (T2), "How did FII ownership change in each Nifty IT stock ...?" (T4), "Which Nifty 500 companies saw promoter pledging
+# rise by more than 5 percentage points in the latest quarter?" (Q9): FinLit's shareholding screen (task #561, GET /api/ownership/screen) answers
+# each exactly from the filings it stores, but only the model's screen_shareholding tool read it; with no model the member got "not held".
+# When the question names an index FinLit keeps, a holder and an ownership change, the screen is read with the question's own conditions and
+# quarters, and its figures come first with the screen's source, date, what it could not check and why.
+OWNER_HOLDERS: Tuple[Tuple[str, re.Pattern], ...] = tuple((h, re.compile(p, re.I)) for h, p in (
+    ("pledge", r"\bpledg\w*"),
+    ("lock_in", r"\block[- ]?ins?\b"),
+    ("promoter", r"\bpromoters?\b(?!'?s? pledg| pledg)"),
+    ("fii", r"\bf[ip]is?\b|\bforeign (?:institution\w*|investors?|portfolio investors?|funds?)\b"),
+    ("dii", r"\bdiis?\b|\bdomestic institution\w*"),
+    ("mf", r"\bmutual funds?\b|\bmfs?\b"),
+    ("public", r"\bretail (?:investors?|holding|ownership|shareholders?|shareholding)\b|\bpublic shareholding\b"),
+    ("government", r"\bgovernment(?:'s)? (?:holding|stake|ownership|shareholding)\b"),
+))
+_OWNERSHIP = re.compile(r"\bownership\b|\bhold(?:ing|ings)?\b|\bstakes?\b|\bpledg|\bshareholding\b|\block[- ]?in", re.I)
+_OWNER_MOVE = re.compile(r"\b(?P<verb>rise|rises|rose|risen|rising|increase[ds]?|increasing|gain(?:ed|s)?|up|raised?|fall|falls|fell|fallen|falling|"
+                         r"drop(?:ped|s)?|decline[ds]?|declining|cut|down|decrease[ds]?|reduced?)\b[^.?;]{0,45}?(?:\bby\s+)?(?:more than|over|above|at least)?"
+                         r"\s*(?P<n>\d+(?:\.\d+)?)\s*(?:percentage points?|pp|pts?|points?|%)", re.I)
+_UP = re.compile(r"^(?:rise|rises|rose|risen|rising|increase[ds]?|increasing|gain(?:ed|s)?|up|raised?)$", re.I)
+_SPAN_Q = re.compile(r"\b(?:between|from)\s+([A-Za-z]{3,9})\.?(?:\s+(\d{4}))?\s+(?:and|to)\s+([A-Za-z]{3,9})\.?\s+(\d{4})\b", re.I)
+OWNER_SHOWN = 15
+
+
+def _index_names() -> List[Tuple[re.Pattern, str]]:
+    """Each index FinLit keeps as a pattern of its label's words (longest first), with a few common names."""
+    from ..screener.catalog import INDEX_LISTS
+    names = [(label, code) for code, (label, _) in INDEX_LISTS.items()]
+    names += [("Bank Nifty", "NIFTYBANK"), ("Nifty Financial Services", "NIFTYFINSERVICE"), ("Nifty Fifty", "NIFTY50"),
+              ("Nifty Information Technology", "NIFTYIT"), ("Nifty PSU Banks", "NIFTYPSUBANK")]
+    names.sort(key=lambda x: -len(x[0]))
+    return [(re.compile(r"\b" + r"\s*".join(re.escape(w) for w in label.split()) + r"\b", re.I), code) for label, code in names]
+
+
+def ownership_ask(question: str) -> Optional[Dict[str, str]]:
+    """The shareholding screen's parameters a question asks (index, from, to, where, show), or None when it does not name an index FinLit keeps,
+    a holder and an ownership change. Pure: tested."""
+    from ..holdings_screen import quarter_key
+    q = question or ""
+    if not _OWNERSHIP.search(q):
+        return None
+    index = next((code for rx, code in _index_names() if rx.search(q)), None)
+    found = [(m.start(), h) for h, rx in OWNER_HOLDERS for m in rx.finditer(q)]
+    if not index or not found:
+        return None
+    found.sort()
+    where: List[str] = []
+    for m in _OWNER_MOVE.finditer(q):
+        before = [h for at, h in found if at < m.start()]
+        if before:
+            n = float(m.group("n"))
+            where.append(f"{before[-1]}>{n:g}" if _UP.match(m.group("verb")) else f"{before[-1]}<-{n:g}")
+    # mutual funds alone are not stored: the screen says so for a condition on them and shows the DII total (which holds them) in their place
+    shown = [("dii" if h == "mf" else h) for _, h in found]
+    out = {"index": index, "show": ",".join(dict.fromkeys(shown)), "where": ",".join(dict.fromkeys(where))}
+    span = _SPAN_Q.search(q)
+    if span:
+        a, b = f"{span.group(1)[:3]} {span.group(2) or span.group(4)}", f"{span.group(3)[:3]} {span.group(4)}"
+        if quarter_key(a) and quarter_key(b):
+            out.update({"from": a, "to": b})
+    return out
+
+
+def _pts(x: float) -> str:
+    return ("+" if x > 0 else "−" if x < 0 else "") + f"{abs(x):.2f} pts"
+
+
+def ownership_lines(d: Dict[str, Any]) -> List[str]:
+    """The screen's answer as lines: what was compared, the companies that met the conditions with each holder's two quarters and the change,
+    what was not applied and why, the move across the index, what could not be checked and why, then the source and date. Pure: tested."""
+    idx, quarters = d.get("index") or {}, d.get("quarters") or {}
+    cols = d.get("columns") or {}
+    short = {h: {"Foreign institutions": "FII/FPI", "Domestic institutions": "DII"}.get(str(v).split(" (")[0], str(v).split(" (")[0]) for h, v in cols.items()}
+    out = [f"FinLit's shareholding screen of the {idx.get('name')} ({idx.get('members')} companies as listed today), {quarters.get('compared')}:",
+           "- Conditions: " + "; ".join(str(c) for c in d.get("conditions") or []) + "."]
+    matches = d.get("matches") or []
+    if not matches:
+        out.append(f"- No company met them ({d.get('checked')} checked).")
+    for m in matches[:OWNER_SHOWN]:
+        figs = []
+        for h in cols:
+            v = m.get(h)
+            figs.append(f"{short[h]} {v[0]:.2f}% → {v[1]:.2f}% ({_pts(v[2])})" if isinstance(v, list) and len(v) == 3
+                        else f"{short[h]}: {v}")
+        out.append(f"- {m.get('name') or m.get('symbol')} ({m.get('symbol')}): " + "; ".join(figs) + f" (finlitventures.com/stocks/{m.get('symbol')})")
+    more = int(d.get("matched") or 0) - min(len(matches), OWNER_SHOWN)
+    if more > 0:
+        out.append(f"- … and {more} more companies met them.")
+    for n in d.get("notApplied") or []:
+        out.append(f"- Not applied: {n.get('condition')}. {n.get('why')}")
+    for h, b in (d.get("acrossTheIndex") or {}).items():
+        if isinstance(b, dict) and b.get("companies"):
+            med = b.get("medianChangePts")
+            out.append(f"- Across the index, {short.get(h, h)}: rose at {b.get('rose')}, fell at {b.get('fell')}, unchanged at {b.get('unchanged')} of "
+                       f"{b.get('companies')} companies" + (f"; median change {_pts(float(med))}" if isinstance(med, (int, float)) else "") + ".")
+    for n in (d.get("noData") or [])[:3]:
+        syms = ", ".join(n.get("symbols") or [])
+        out.append(f"- Not checked: {n.get('count')} ({n.get('reason')})" + (f": {syms}" + (" …" if n.get("notNamed") else "") if syms else "") + ".")
+    notes = [str(x) for x in d.get("notes") or [] if "today's list" in str(x) or "not investment advice" in str(x)]
+    out.append(f"Source: {d.get('source')}; {d.get('asOf')}." + (" " + " ".join(notes) if notes else ""))
+    return out
+
+
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
     """Reads made now, without a model, when nothing usable was read yet: the companies named (their cards) and FinLit Learn's pieces on the
     question's words (keywords and FinLit's own vectors; no outside API). Within the time left; a read not done in time is left out."""
@@ -816,6 +924,18 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
         return {"text": json.dumps({"tool": "get_kpis", "data": got}), "error": False}
     if kpi_measures(question) and hasattr(gw, "json"):
         jobs.insert(0, ("get_kpis", {"query": question[:200]}, registry()))
+    screen = ownership_ask(question) if hasattr(gw, "json") else None
+
+    async def owners() -> Dict[str, Any]:
+        try:
+            d = await gw.json("/api/ownership/screen", {**(screen or {}), "limit": OWNER_SHOWN}, subject="The shareholding screen")
+        except Exception:
+            return {"error": True}                       # an index not loaded, no filings yet: left out, and the reply says what FinLit has
+        if not isinstance(d, dict) or "matches" not in d:
+            return {"error": True}
+        return {"text": json.dumps({"tool": "screen_shareholding", "data": {"lines": ownership_lines(d)}}), "error": False}
+    if screen:
+        jobs.insert(0, ("screen_shareholding", dict(screen), owners()))
 
     async def pieces() -> Dict[str, Any]:
         got = None
