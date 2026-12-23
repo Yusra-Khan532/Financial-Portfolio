@@ -31,6 +31,10 @@ ASKED = {
     "B45": {"ALT-17": "What is peer-to-peer lending, and what are the RBI's rules for it?"},
     "B46": {"REG-10": "When must a company get a credit rating or appoint independent directors?"},
     "B47": {"PFT-24": "How much can a resident Indian send abroad each year under LRS, and what TCS applies?"},
+    "B48": {"ECO-10": "What do inflation expectation surveys show?"},
+    "B49": {"BNK-17": "What caused past bank failures like Silicon Valley Bank, and could it happen here?"},
+    "B50": {"CUR-10": "What share of world reserves is held in dollars, and is it falling?"},
+    "B51": {"EDU-24": "What causes a balance-of-payments crisis, with India's 1991 crisis as the example?"},
 }
 KEYS = {"doc_id", "path", "title", "level", "view", "eb", "sub", "meta", "bc", "type", "as_of", "reviewed", "glossary", "questions", "ai_answers",
         "sections"}
@@ -42,8 +46,11 @@ NO_NAMES = re.compile(r"\b(claude|anthropic|openai|chatgpt|gpt-?\d|gemini|perple
 NEXT_RELEASE = {
     "B42": date(2027, 1, 27),    # FOMC decision (then ECB 4 Feb, RBI MPC 5 Feb 2027); the Fed's next projections 17 Mar 2027
     "B43": date(2027, 4, 30),    # RBI Monetary Policy Report, April 2027 (the SDL spread for Oct 2026-Mar 2027)
+    "B48": date(2027, 2, 5),     # the RBI's next household and forecasters' survey rounds, with the MPC decision of 5 Feb 2027
+    "B50": date(2026, 12, 31),   # IMF COFER for Jul-Sep 2026, end-December
+    "B51": date(2027, 3, 31),    # RBI balance of payments for Oct-Dec 2026, end-March 2027 (the reserves figure is dated; the weekly one is in B14)
 }
-UNSCHEDULED = {"B44", "B45", "B46", "B47"}     # rules and history: no scheduled release; their sources carry the date they were read
+UNSCHEDULED = {"B44", "B45", "B46", "B47", "B49"}     # rules and history: no scheduled release; their sources carry the date they were read
 GRACE = timedelta(days=14)
 # Dated meeting schedules a doc lists ("Meeting calendar"): every date is written in the doc; once all have passed, the year's schedule is spent
 CALENDARS = {
