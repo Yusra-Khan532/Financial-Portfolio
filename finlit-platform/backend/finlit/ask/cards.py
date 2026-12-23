@@ -154,6 +154,9 @@ _DEFINE = [re.compile(p, re.I) for p in (
     r"^what\s+does\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s+(?:mean|stand\s+for)\s*\??$",
     r"^(?:define|definition\s+of|meaning\s+of|explain\s+(?:the\s+)?(?:term|concept|meaning\s+of)|explain)\s+(?:an?\s+|the\s+)?(?P<t>[^?]{2,60}?)\s*\??$",
     r"^(?P<t>[^?]{2,60}?)\s+(?:meaning|definition|kya\s+(?:hota|hoti)\s+(?:hai|h)|kya\s+(?:hai|h))\s*\??$",
+    # EST-11 (AI-CONTENT, 23 Dec 2026): "Should I trust a target price? What does it actually mean?": the term the first sentence names, its
+    # meaning asked in the second (the advice gate lets only this through for no company; a decision asked beside it is refused there)
+    r"^[^?]{0,80}\b(?:an?|any|the)\s+(?P<t>[^?]{2,40}?)\s*\?\s*what\s+does\s+(?:it|that|this)\s+(?:actually\s+|really\s+|exactly\s+)?mean\s*\??$",
 )]
 _TERMS = [re.compile(p, re.I) for p in (
     r"^(?:what(?:'s|\s+is)\s+|explain\s+)?(?:the\s+)?difference\s+between\s+(?:an?\s+|the\s+)?(?P<a>[^?]{2,50}?)\s+and\s+(?:an?\s+|the\s+)?(?P<b>[^?]{2,50}?)\s*\??$",
@@ -1345,11 +1348,41 @@ def passes_guard(card: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     return card
 
 
+def define_guard(t: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """A Glossary definition card through the advice guard, judged with the term's own name and aliases taken out (AI-CONTENT's EST-11 blocker,
+    23 Dec 2026: the guard holds "target price" itself, so the definition of a target price, which says FinLit gives none, was dropped whole,
+    though the advice gate answers "What is a target price?" by design). When the name alone tripped the guard, the card is served without its
+    worked example (a company's target is a target, whatever explains it) and never when it names a company; a definition whose other words
+    advise is dropped as before. Pure over the data file: tested."""
+    from .service import reads_like_advice
+    card = define_card(t)
+    if not reads_like_advice(card["text"]):
+        return card
+    names = sorted({str(x) for x in [t.get("term"), *(t.get("aliases") or [])] if x and len(str(x)) >= 3}, key=len, reverse=True)
+    if not names:
+        return None
+    name_rx = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in names) + r")s?\b", re.I)
+    bare = define_card(dict(t, example=None))
+    body = re.sub(r"\[[^\]]*\]", " ", bare["text"])                # the Glossary source tag names the term too
+    if reads_like_advice(name_rx.sub(" the term ", body)) or _names_a_company(body):
+        return None
+    return bare
+
+
+def _names_a_company(text: str) -> bool:
+    """A company named in a definition: "Ltd" or "Limited", or a ticker in capitals that is no measure or agency (EPS, P/E, SEBI, RBI). Pure."""
+    from .ontopic import _AGENCIES, _MEASURES
+    if re.search(r"\b(?:Ltd|Limited|Inc)\b", text):
+        return True
+    return any(w.lower() not in _MEASURES | _AGENCIES | {"us", "uk", "eu", "fii", "dii", "fpi", "ipo", "nav", "kyc"}
+               for w in re.findall(r"\b[A-Z]{2,}\b", text))
+
+
 def glossary_card(question: str) -> Optional[Dict[str, Any]]:
     """A card from the Glossary alone (the same for every member): define or terms. Pure over the data file: tested."""
     t = define_term(question)
     if t:
-        return passes_guard(define_card(t))
+        return define_guard(t)
     pair = two_terms(question)
     if pair:
         return passes_guard(define_card(pair[0]) if pair[0].get("id") == pair[1].get("id") else terms_card(*pair))
