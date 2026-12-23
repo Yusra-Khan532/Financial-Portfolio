@@ -383,7 +383,7 @@ def facts_of(reads: Sequence[Tuple[str, Dict[str, Any], Any]], question: str = "
                 seen_cards.add(str(data.get("symbol") or ""))
                 lines += ([""] if lines else []) + got
                 used.append((name, args))
-        elif name in ("screen_shareholding", "get_sector_history", "get_growth") and data.get("lines"):
+        elif name in ("screen_shareholding", "get_sector_history", "get_growth", "get_risk") and data.get("lines"):
             # the shareholding screen's figures for the index and holders asked, with what it could not check: first, as read
             lines += ([""] if lines else []) + [str(x) for x in data["lines"]]
             used.append((name, args))
@@ -1138,6 +1138,142 @@ async def _financials(gw: Any, sym: str) -> Dict[str, Any]:
     return got.data if isinstance(getattr(got, "data", None), dict) else {}
 
 
+# OWN-AI (run 6 of the answer check, 23 Dec 2026, the coordinator's B7): "What is the beta of a portfolio of 40% HDFC Bank, 30% Reliance
+# Industries and 30% Infosys against the Nifty 50?" (N-beta) and "What is the correlation between the Nifty IT index and USD/INR over the last
+# year?" (N-fx) got "not held" with no model, while FinLit keeps the closes and the risk sums (task #563, ask/risk.py: portfolio_risk and
+# get_market_series, hand-checked in tests/test_ask_563.py). The no-key ladder reads those two tools the same way, and says their working, window
+# and source. It describes how the series moved; never a forecast, never a suggestion of weights.
+_BETA_ASK = re.compile(r"(?<!smart-)(?<!smart )\bbeta\b", re.I)     # "smart-beta ETFs" is a kind of fund, not a beta asked
+_CORR_ASK = re.compile(r"\bcorrelat\w*", re.I)
+_WEIGHT = re.compile(r"(?P<w>\d{1,3}(?:\.\d{1,2})?) ?%(?: (?:in|of|is|on))? (?P<name>[^,;?%\d]{2,60})")
+_WEIGHT_END = re.compile(r" (?:and|plus|&)$| (?:and|plus|&) .*$| against .*$| versus .*$| vs\.? .*$| relative to .*$", re.I)
+_AGAINST = re.compile(r"\b(?:against|versus|vs\.?|relative to) (?:the )?(?P<b>[A-Za-z0-9&/ ]{2,30})", re.I)
+_PAIR = re.compile(r"\bbetween (?:the )?(?P<a>[A-Za-z0-9&/ ]{2,30}) and (?:the )?(?P<b>[A-Za-z0-9&/ ]{2,30})|"
+                   r"\bof (?:the )?(?P<c>[A-Za-z0-9&/ ]{2,30}) (?:with|and|to) (?:the )?(?P<d>[A-Za-z0-9&/ ]{2,30})", re.I)
+_SERIES_END = re.compile(r" (?:index|over|in|during|for|since|across|from|this|last|past)\b.*$", re.I)
+_RISK_LOOK = ((re.compile(r"\b(?:3|three) years?\b", re.I), "3y"), (re.compile(r"\b(?:2|two) years?\b", re.I), "2y"),
+              (re.compile(r"\b(?:6|six) months?\b|\bhalf[- ]year\b", re.I), "6m"))
+RISK_SCAN = 400
+
+
+def _series(name: str) -> Optional[str]:
+    """The risk tools' code for an index or USD/INR the words name, only when FinLit's own list names it (never a guessed code)."""
+    from . import risk
+    words = _SERIES_END.sub("", " ".join((name or "").split())).strip(" .")
+    try:
+        risk.series_code("NIF50")                           # fills the list of names once
+    except Exception:
+        return None
+    return (risk._ALIAS or {}).get(risk._norm(words)) if words else None
+
+
+def risk_ask(question: str) -> Optional[Dict[str, Any]]:
+    """What the risk tools are asked by a question: {"kind": "beta", "weights": [(weight, words)], "benchmark", "lookback"} for a beta of named
+    shares, or {"kind": "corr", "series": [code, code], "lookback"} for a correlation of two series FinLit keeps; else None. Pure: tested."""
+    q = " ".join((question or "")[:RISK_SCAN].split())
+    look = next((v for rx, v in _RISK_LOOK if rx.search(q)), "1y")
+    if _CORR_ASK.search(q) and not _BETA_ASK.search(q):
+        m = _PAIR.search(q)
+        if not m:
+            return None
+        a, b = (m.group("a"), m.group("b")) if m.group("a") else (m.group("c"), m.group("d"))
+        codes = [_series(a), _series(b)]
+        if not all(codes) or codes[0] == codes[1]:
+            return None
+        if "USDINR" in codes and codes[0] == "USDINR":
+            codes = codes[::-1]                              # the index first: USD/INR's beta and correlation are read against it
+        return {"kind": "corr", "series": codes, "lookback": look}
+    if not _BETA_ASK.search(q):
+        return None
+    weights = [(float(m.group("w")), _WEIGHT_END.sub("", m.group("name")).strip(" .")) for m in _WEIGHT.finditer(q)]
+    m = _AGAINST.search(q)
+    bench = _series(m.group("b")) if m else "NIF50"
+    if not bench or bench == "USDINR":
+        return None
+    return {"kind": "beta", "weights": [(w, n) for w, n in weights if n], "benchmark": bench, "lookback": look}
+
+
+def _pct(v: Any) -> str:
+    return f"{v:+.2f}%" if isinstance(v, (int, float)) else "n/a"
+
+
+def risk_lines(kind: str, data: Dict[str, Any], symbols: Sequence[str] = ()) -> List[str]:
+    """The lines of a risk tool's result (portfolio_risk's or get_market_series' data), with the working, the window and the source. Pure:
+    tested."""
+    says = str((data.get("basis") or {}).get("says") or "")
+    if kind == "beta":
+        pf, bench = data.get("portfolio") or {}, data.get("benchmark") or {}
+        hold = [h for h in data.get("holdings") or [] if h.get("weightPct")]
+        bname = str(bench.get("name") or "the benchmark")
+        mix = ", ".join(f"{h['weightPct']:g}% {h['holding']}" for h in hold)
+        src = "FinLit's market data: NSE daily closes adjusted for splits and bonuses, and FinLit's index levels" + (
+            f", finlitventures.com/stocks/{symbols[0]}" if symbols else "")
+        what = f"the portfolio ({mix})" if len(hold) > 1 else (hold[0]["holding"] if hold else "the holding")
+        out = [f"- Beta of {what} against the {bname}: {pf.get('beta')}, worked as {pf.get('betaWorking')} ({says}) ({src})."]
+        if len(hold) > 1:
+            out.append(f"- Each holding's beta against the {bname}: " + "; ".join(
+                f"{h['holding']} {h.get('beta')} (volatility {h.get('volatilityPct')}% a year, {h.get('shareOfVariancePct')}% of the portfolio's "
+                "variance)" for h in hold) + ".")
+        out.append(f"- Volatility of {what}: {pf.get('volatilityPct')}% a year, correlation with the {bname} {pf.get('correlationWithBenchmark')}; "
+                   f"the {bname}'s own volatility {bench.get('volatilityPct')}% a year.")
+        out.append("- Beta is worked out as the covariance with the benchmark ÷ the benchmark's variance, on simple daily close-to-close returns "
+                   "over the dates every series shares, with the weights held fixed. It describes how these shares moved over this window; it is "
+                   "not a forecast and not a suggestion of weights.")
+        return out
+    rows = data.get("series") or []
+    if len(rows) < 2:
+        return []
+    a, b = rows[0], rows[1]
+    lvl = lambda r: f"{r.get('firstLevel'):,} to {r.get('lastLevel'):,}" if isinstance(r.get("firstLevel"), (int, float)) else "n/a"  # noqa: E731
+    out = [f"- Correlation of the {a['series']}'s daily returns with {b['series']}'s: {b.get('correlationWithFirst')} ({says}) (FinLit's index "
+           "levels and the FBIL reference rate as published by the RBI, finlitventures.com/markets).",
+           f"- Over the same window the {a['series']} moved from {lvl(a)} ({_pct(a.get('changePct'))}), volatility {a.get('volatilityPct')}% a year; "
+           f"{b['series']} from {lvl(b)} ({_pct(b.get('changePct'))}), volatility {b.get('volatilityPct')}% a year; {b['series']}'s beta against the "
+           f"{a['series']} {b.get('betaVsFirst')}."]
+    if "USDINR" in {a.get("code"), b.get("code")}:
+        out.append("- USD/INR is the FBIL reference rate, set at about 1:30 pm IST each working day, so its day is not the same moment as a market "
+                   "close. A correlation describes how the two moved together over this window; it is not a forecast.")
+    return out
+
+
+async def _risk_run(gw: Any, name: str, args: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], str]:
+    """(data, "") from one risk tool, or (None, the tool's own plain-words reason) when it cannot work it out (a short history, a gap)."""
+    from . import tools as T
+    got = await T.run(gw, name, args)
+    if got.get("error"):
+        return None, str(got.get("text") or "")
+    try:
+        return json.loads(got["text"]).get("data") or {}, ""
+    except (ValueError, TypeError):
+        return None, ""
+
+
+async def risk_read(gw: Any, ask: Dict[str, Any], named: Sequence[str]) -> List[str]:
+    """The lines for a risk ask: the shares a beta names found in FinLit's list (each weight's own words; one named share alone counts 100%),
+    the tool read, and its lines; a share not found or a series FinLit cannot work out said so, never filled."""
+    from . import companies
+    if ask["kind"] == "corr":
+        data, why = await _risk_run(gw, "get_market_series", {"series": ask["series"], "lookback": ask["lookback"]})
+        if data is None:
+            return [f"- FinLit's index and USD/INR series could not give this correlation: {why}"] if why and not why.startswith("Invalid") else []
+        return risk_lines("corr", data)
+    holdings: List[Dict[str, Any]] = []
+    for w, words in ask["weights"]:
+        found = await companies.named_in(gw, words, limit=1)
+        if not found:
+            return [f"- FinLit's list of companies does not name \"{words}\", so the portfolio's beta is not worked out."]
+        holdings.append({"symbol": found[0], "weight": w})
+    if not holdings:
+        syms = list(dict.fromkeys(x.upper() for x in named if x))
+        if len(syms) != 1:
+            return []                                        # several shares with no weights: equal weights would be a guess
+        holdings = [{"symbol": syms[0], "weight": 100}]
+    data, why = await _risk_run(gw, "portfolio_risk", {"holdings": holdings, "benchmark": ask["benchmark"], "lookback": ask["lookback"]})
+    if data is None:
+        return [f"- FinLit's prices could not give this beta: {why}"] if why and not why.startswith("Invalid") else []
+    return risk_lines("beta", data, [h["symbol"] for h in holdings])
+
+
 async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: float) -> List[Tuple[str, Dict[str, Any], Any]]:
     """Reads made now, without a model, when nothing usable was read yet: the companies named (their cards) and FinLit Learn's pieces on the
     question's words (keywords and FinLit's own vectors; no outside API). Within the time left; a read not done in time is left out."""
@@ -1149,6 +1285,15 @@ async def _quick_reads(gw: Any, question: str, named: Sequence[str], until: floa
     doc = None if named else industry_doc(question)
     search_args: Dict[str, Any] = {"query": question[:200]}
     grow = growth_ask(question) if named and hasattr(gw, "json") else None
+    risky = risk_ask(question) if hasattr(gw, "json") else None
+
+    async def risk_job() -> Dict[str, Any]:
+        lines = await risk_read(gw, risky, named)              # type: ignore[arg-type]
+        if not lines:
+            return {"error": True}
+        return {"text": json.dumps({"tool": "get_risk", "data": {"lines": lines}}), "error": False}
+    if risky:
+        jobs.insert(0, ("get_risk", {"kind": risky["kind"]}, risk_job()))
 
     async def growth_read() -> Dict[str, Any]:
         metric, first, last = grow                         # type: ignore[misc]
