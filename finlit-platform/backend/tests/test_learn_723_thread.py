@@ -41,7 +41,18 @@ from finlit.learn import live, pack  # noqa: E402
 from test_learn_640 import _seed, pg  # noqa: E402,F401
 from test_integration import ingested, store  # noqa: E402,F401
 
-DOCS = 393          # what the loader writes: the pack's 383 pages and the repo's 10 concept docs (B42-B51)
+# What the loader writes, from the pack itself (no count kept here to go stale): one doc for each page of the team's pack (its manifest) and one
+# for each concept doc written in the repo (learn/data/concepts/, B42 onwards)
+PACK_IDS = {page["doc_id"] for page in pack.manifest()["page"].values()}
+DOCS = len(PACK_IDS) + len(pack.concept_files())
+
+
+def test_the_loader_writes_each_pack_page_and_each_concept_doc_and_nothing_else():
+    from finlit.learn import tree
+    ids = [d["doc_id"] for d in tree.doc_list()]
+    concepts = set(pack.concept_files())
+    assert PACK_IDS and concepts and not PACK_IDS & concepts                  # a concept doc is never also a pack page
+    assert len(ids) == len(set(ids)) == DOCS and set(ids) == PACK_IDS | concepts
 
 
 def test_pack_numbers_compare_as_numbers():
