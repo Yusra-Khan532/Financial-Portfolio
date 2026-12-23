@@ -31,6 +31,10 @@ const GUARDED = new Set(["serious", "critical"]);
 export const PAGES = [
   ["home", "/"],
   ["company", "/stocks/RELIANCE"],
+  // the same report on a day the price rose and with no alert set: the saved sample's last day is a fall and the demo starts with alerts, so the green
+  // chip by the price and the "Set alert" button were never audited (22 Dec 2026)
+  ["company-up", "/stocks/RELIANCE", { store: { "finlit-alerts-demo-v1": { alerts: [], notices: [], seq: 1, seeded: true, drift: {} } },
+    sample: { file: "RELIANCE/summary.json", change: (s) => { s.quote.change = 14.5; s.quote.changePct = 1.21; s.quote.price = 1213; } } }],
   ["screener", "/screener"],
   ["fund", "/funds/112277"],
   ["etf", "/etfs/GOLDBEES"],
@@ -48,6 +52,12 @@ export const PAGES = [
   ["data-sources", "/data-sources"],
   ["data-stories", "/research/data"],
   ["data-story", "/research/data/debt-free-listed-companies-india-december-2026"],
+  ["learning-paths", "/learn/paths"],
+  ["path-basics", "/learn/paths/investing-basics"],
+  ["path-statements", "/learn/paths/reading-financial-statements"],
+  ["path-ratios", "/learn/paths/financial-ratios"],
+  ["path-valuation", "/learn/paths/valuation-basics"],
+  ["path-funds", "/learn/paths/mutual-funds-basics"],
   ["login", "/login", { api: true }],   // the demo build has no accounts and sends /login to the dashboard: a normal build, /api mocked as a signed-out visitor
 ];
 const THEMES = ["light", "dark"];
@@ -85,6 +95,12 @@ async function audit([name, p, opt], theme, [w, h]) {
     const u = new URL(route.request().url()).pathname;
     return route.fulfill({ status: u.endsWith("/auth/me") ? 401 : 404, contentType: "application/json", body: JSON.stringify({ detail: "Not signed in." }) });
   });
+  if (opt?.sample) await ctx.route(`**/demo/${opt.sample.file}`, async (route) => {   // one saved sample answer in another state
+    const res = await route.fetch(), body = await res.json();
+    opt.sample.change(body);
+    return route.fulfill({ response: res, json: body });
+  });
+  if (opt?.store) await ctx.addInitScript((o) => { for (const [k, v] of Object.entries(o)) try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } }, opt.store);
   await ctx.addInitScript((t) => {
     try { localStorage.setItem("finlit-theme", t); sessionStorage.setItem("finlit-splash", "1"); } catch { /* storage blocked */ }
   }, theme);

@@ -207,7 +207,7 @@ function Cycles({ list, years, sel, setSel }: { list: ListItem[]; years: number[
   const pick = sel && rows.some((r) => r.code === sel) ? sel : rows.find((r) => r.code === "NIFPSUBAN")?.code ?? rows[0]?.code ?? "";
   const one = rows.find((r) => r.code === pick);
   const chart = useRef<HTMLElement>(null);
-  const choose = (code: string) => { setSel(code); requestAnimationFrame(() => chart.current?.scrollIntoView({ block: "center", behavior: "smooth" })); };
+  const choose = (code: string) => { setSel(code); requestAnimationFrame(() => chart.current?.scrollIntoView?.({ block: "center", behavior: "smooth" })); };
   const pickList = useMemo(() => list.filter((x) => rows.some((r) => r.code === x.code)), [list, rows]);
   if (!c) return <section className="p1-c"><p className="p1-sm p1-mut" aria-busy="true">{q.isError ? "The year-by-year ranks are not available right now." : "Reading the year-by-year ranks…"}</p></section>;
   return <>
