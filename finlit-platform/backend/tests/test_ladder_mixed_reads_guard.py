@@ -63,3 +63,22 @@ def test_the_learn_block_of_the_open_search_is_dropped_whole_and_others_are_unto
     block = lines[2:]
     assert ladder.without_block(lines, block) == ["- Correlation: 1.0 (x)."]
     assert ladder.without_block(lines, []) == lines
+
+
+def _env(tool, data):
+    import json
+    return json.dumps({"tool": tool, "data": data, "source": "FinLit", "asOf": "2026-12-23"})
+
+
+async def test_another_readers_not_held_line_beside_an_off_topic_block_is_the_honest_reply():
+    # OWN-AI's ask (23 Dec 2026): its new rungs write not-held lines ("FinLit's ownership records hold no ..."); beside an off-topic open
+    # search block, the answer is the honest reply led by that line, never the block
+    # the block passes the open search's word filter (Nifty, five, change) and is off the question (on-topic 0.00), as N-fx's was
+    q = "How did FII ownership in Nifty 50 companies change over the last five years?"
+    assert ladder.relevant([BEST_DAYS], q)
+    reads = [("screen_shareholding", {"index": "NIF50"},
+              _env("screen_shareholding", {"lines": ["- FinLit's ownership records hold no FII holdings for the Nifty 50 before September 2025."]})),
+             ("search_documents", {"query": q}, _env("search_documents", {"learn": [BEST_DAYS]}))]
+    got = await ladder.no_model(None, q, reads=reads, intro=ladder.DATA_INTRO_NO_MODEL, read_more=False)
+    assert "trading days out" not in got["text"], got["text"]
+    assert got["rung"] == "have" and got["text"].startswith("FinLit's ownership records hold no FII holdings"), got["text"]
