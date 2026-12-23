@@ -4,7 +4,7 @@ import asyncio
 import gzip
 import json
 import logging
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from types import SimpleNamespace
 
 import httpx
@@ -1284,7 +1284,7 @@ async def test_the_final_refresh_of_the_prices_goes_first_after_the_last_close(s
 
 
 @pytest.mark.integration
-async def test_a_partial_tier_5_export_then_the_full_one_both_kept_with_matching_counts(store, tmp_path):  # noqa: F811
+async def test_a_partial_tier_5_export_then_the_full_one_both_kept_with_matching_counts(store, tmp_path, monkeypatch):  # noqa: F811
     await _reset(store)
     roomy = lambda: {"total": 10**12, "used": 10**11, "free": 9 * 10**11}   # noqa: E731
     rows = [fc._row(5, i, "daily-quotes", f"/daily-quotes/S{i}", {"from": "2018", "to": "2026"}, f"S{i}", volatile=True,
@@ -1297,7 +1297,7 @@ async def test_a_partial_tier_5_export_then_the_full_one_both_kept_with_matching
     async with store.pool.acquire() as conn:
         assert 5 not in await fc.tiers_ready(conn)                               # one request still waiting: no full export yet
     assert await fc.partial_due(store, now=fc.PARTIAL_FROM - timedelta(minutes=1)) == []
-    assert await fc.partial_due(store, now=fc.PARTIAL_FROM) == [5]                # from 18 Dec, by itself
+    assert await fc.partial_due(store, now=fc.PARTIAL_FROM) == [5]                # from PARTIAL_FROM, by itself
     res = await fc.export(store, str(tmp_path), max_minutes=40, disk_bytes=roomy, partial=[5])
     assert [w["tier"] for w in res["written"]] == [5] and res["written"][0]["partial"]
     pm = json.loads(next(tmp_path.glob("partial_manifest_tier5_*.json")).read_text())
@@ -1305,7 +1305,9 @@ async def test_a_partial_tier_5_export_then_the_full_one_both_kept_with_matching
     assert pm["countsMatch"] and pm["lines"] == pm["expected"] == 2 and not list(tmp_path.glob("manifest_tier5_*.json"))
     for f in pm["files"]:
         assert f["file"].startswith("finedge_partial_tier5_") and f["sha256"] == fc._sha_file(tmp_path / f["file"])
-    assert await fc.partial_due(store, now=fc.PARTIAL_FROM) == []                 # one automatic partial a tier
+    assert await fc.partial_due(store, now=fc.PARTIAL_FROM) == [5]                # written before PARTIAL_FROM: due once more from then on
+    monkeypatch.setattr(fc, "PARTIAL_FROM", datetime.now(fc.IST) - timedelta(hours=1))
+    assert await fc.partial_due(store) == []                                      # one automatic partial a tier
     # tier 5 finished: the full export with its own manifest; the partial is kept beside it
     async with store.pool.acquire() as conn:
         await fc.store_answer(conn, rows[2], 404, b"", "capture")
@@ -1332,12 +1334,15 @@ async def test_a_partial_tier_5_export_then_the_full_one_both_kept_with_matching
 
 # ------------------------------------------------------------------------------------------------ nothing missing at the cut-off (13 Dec 2026)
 @pytest.mark.integration
-async def test_the_final_pass_refreshes_what_can_change_once_and_never_unfinishes_a_tier(store):  # noqa: F811
+async def test_the_final_pass_refreshes_what_can_change_once_and_never_unfinishes_a_tier(store, monkeypatch):  # noqa: F811
+    from finlit import finedge_end
     await _reset(store)
+    monkeypatch.setattr(fc, "FINAL_EARLIEST", datetime(2027, 1, 17, tzinfo=fc.IST))            # the real dates (conftest puts them far ahead)
+    monkeypatch.setattr(fc, "CAPTURE_STOPS_AT", finedge_end.CAPTURE_STOPS_AT)
     old = fc._row(3, 1, "x:old", "/x", {"from_date": "2019-01-01", "to_date": "2019-12-31"}, "A", meta={"fmt": "date", "from_key": "from_date", "to_key": "to_date"})
     cur = fc._row(2, 1, "financials:pl:quarterly", "/financials/A", {"statement_type": "c", "statement_code": "pl", "period": "quarterly"}, "A", "c")
-    win = fc._row(5, 1, "daily-quotes", "/daily-quotes/A", {"from": "2018", "to": "2026"}, "A", volatile=True, meta={"fmt": "year", "from_key": "from", "to_key": "to"})
-    waiting = fc._row(5, 2, "daily-quotes", "/daily-quotes/B", {"from": "2018", "to": "2026"}, "B", volatile=True, meta={"fmt": "year", "from_key": "from", "to_key": "to"})
+    win = fc._row(5, 1, "daily-quotes", "/daily-quotes/A", {"from": "2018", "to": "2027"}, "A", volatile=True, meta={"fmt": "year", "from_key": "from", "to_key": "to"})
+    waiting = fc._row(5, 2, "daily-quotes", "/daily-quotes/B", {"from": "2018", "to": "2027"}, "B", volatile=True, meta={"fmt": "year", "from_key": "from", "to_key": "to"})
     async with store.pool.acquire() as conn:
         await fc.insert_rows(conn, [old, cur, win, waiting])
         for r in (old, cur, win):
@@ -1429,7 +1434,7 @@ async def test_nifty_500_and_followed_companies_go_before_the_rest_statements_fi
 
 async def test_the_progress_line_projects_the_finish_at_the_last_hours_rate(store):  # noqa: F811
     """22 Dec 2026 (for #899, the coordinator): /api/jobs/finedge-capture shows the pending requests, those finished in the last hour and the
-    finish projected at that rate against the end of FinEdge's access (26 Dec 23:59 IST)."""
+    finish projected at that rate against the end of FinEdge's access (finedge_end.py)."""
     from datetime import datetime as dt, timezone as tz
     await _reset(store)
     async with store.pool.acquire() as conn:
@@ -1443,7 +1448,7 @@ async def test_the_progress_line_projects_the_finish_at_the_last_hours_rate(stor
         p = await fc.progress_line(conn, pending, now)
         assert p["doneLastHour"] == 10 and p["pending"] == pending
         assert p["projectedFinish"] == (now + timedelta(hours=pending / 10)).isoformat(timespec="minutes")
-        assert p["finedgeEnds"] == "2026-12-26T23:59:59+05:30" and p["onTrack"] == (now + timedelta(hours=pending / 10) <= dt.fromisoformat(p["finedgeEnds"]))
+        assert p["finedgeEnds"] == "2027-01-22T23:59:00+05:30" and p["onTrack"] == (now + timedelta(hours=pending / 10) <= dt.fromisoformat(p["finedgeEnds"]))
         idle = await fc.progress_line(conn, pending, now + timedelta(hours=5))
         assert idle["doneLastHour"] == 0 and idle["projectedFinish"] is None and idle["onTrack"] is None   # nothing in the last hour: no guess
         assert "progress" in await fc.report(conn)
