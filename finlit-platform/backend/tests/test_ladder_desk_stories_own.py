@@ -57,5 +57,6 @@ async def test_an_empty_desk_says_no_story_and_an_unread_desk_never_does():
     unread = await ladder.no_model(Gw({"/api/learn/pieces": {"pieces": []}}), NEW_03, intro=ladder.DATA_INTRO_NO_MODEL)
     assert "holds no story" not in unread["text"]
     # B7's dry run (the coordinator's (D)): a desk that could not be read is said honestly, as not read right now
-    assert ("- FinLit could not read its Global Desk right now, so no story is given; nothing is guessed. Ask again in a few minutes."
-            in unread["text"]), unread["text"]
+    assert unread["rung"] == "have" and unread["text"].startswith(
+        "FinLit could not read its Global Desk right now, so no story is given; nothing is guessed. Ask again in a few minutes."), unread["text"]
+    assert got["rung"] == "have" and got["text"].startswith("FinLit's Global Desk holds no story naming Adani group")      # empty: the same
