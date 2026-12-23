@@ -133,6 +133,35 @@ Measured on 22 Dec 2026 (17 NIFTY 50 companies, one filing each, from their own 
 - Read-only: no migration, nothing written to the database or the cache, no fetch.
 - Defaults: the 20 companies with the most results filings kept, at most 10 minutes (a few minutes in practice; never past 20). `--companies 50` checks 50; naming companies checks those (`results-reader-check LT CIPLA`); `--filings`, `--quarters`, `--max-minutes` and `--show` are its other knobs.
 
+### Columns the text gives in blocks (Reliance, 22 Dec 2026)
+
+Reliance's integrated filing prints the usual six columns, but its text layer gives the labels with the first two columns, then each further block of columns apart: a line of short dates ("30th Seo'25 30th Sep'26", OCR'd), then one line of figures per row. `stitch_blocks()` puts a block back beside the rows only when its line count equals the number of rows carrying figures in the first block exactly. The first block ends at the page footer: the first run of four lines without figures.
+- A block that does not match is left out, and its columns stay unread.
+- On the statement's next page (EPS, ratios) such a block's cells stay blank ("-"), never shifted: Reliance's year column there has one row more than the others.
+- Short dates take the month's last day, OCR'd months are mapped (Seo, Sec to Sep), and OCR'd brackets ("{8,421)", "(5,554}") and split figures ("(4,1 40)") are mended first.
+- The stitch is tried before the usual head finder, which would otherwise pair dates of separate blocks.
+- Every figure still has to tie. Reliance Sep 2026: consolidated 106 figures kept, 0 dropped, all six columns tied; standalone 75 kept, 0 dropped (its EPS heading prints the face value as "1 Of-"; the capital line's clean "10/· each" is read first). Against the stored quarters: 22 of 22 lines the same.
+- "Profit After Tax and Share of Profit/(Loss) of Associates and Joint Ventures" is the profit after tax; the "Profit After Tax" above it is the figure before that share.
+
+### Scan damage mended without changing a digit (Tata Consumer, Tata Steel, 22 Dec 2026)
+
+- A space a scan put inside a word ("Cost of Materia ls Consumed", "Non Controll ing Interest"): the label is tried with each single space removed, and named only when every reading that names it agrees.
+- Decimals split off a figure, on a line whose other figures carry two decimals:
+  - "406. 70" becomes "406.70";
+  - a lone ".18" in the label, with the line's last figure printed without decimals, joins that figure ("79" becomes "79.18").
+- Letters a scan confused ("Defen-ed" for Deferred, "fo," for for, "ExcepUonal"), each swap tried alone, under the same agreement rule.
+- A face value printed cleanly ("10/- each", "10/· each") is read before a scan's "f 101-".
+- Separators a scan misread, digits unchanged, on lines whose figures carry two decimals: "2.414.26" becomes "2,414.26", "2,017,60" becomes "2,017.60", and a space before a separator ("32 ,923.98") is joined. Adani Enterprises consolidated: 27 kept, where no table was read before; Tata Consumer consolidated: 86 kept; Titan standalone: 96 kept, 0 dropped.
+- Every figure still has to tie. UltraTech standalone now reads fully: 84 kept, 0 dropped (it was 66 and 24). Tata Steel consolidated went from 102 kept and 12 dropped to 120 and 0; Tata Consumer consolidated from 18 kept to 54. The local proof stays at 194 of 199 lines the same (the 5 differences are the known EPS share-count convention).
+
+### Grouped cells (Hero, 22 Dec 2026)
+
+Hero prints some rows as one grouped cell: the group's labels one to a line ("[a] Cost of raw materials consumed" to "[g] Other expenses", or "Current tax" and "Deferred tax charge/(credit)"), then the group's figures column after column. `_grouped_cells()` puts them back as one row per label.
+- It acts only when the figures number exactly labels × columns and at least one line holds figures alone.
+- A first label that makes the count fail is tried as the group's heading ("7 Tax expense").
+- A line starting lowercase continues the label above it.
+- Every figure still has to tie. Hero standalone went from 27 kept to 67 (1 dropped); Hero consolidated from 52 to 76 (0 dropped).
+
 ### Rows whose label the PDF lost (the coordinator's rule of 22 Dec 2026)
 
 A single tie can hold even when two unlabelled lines are swapped, so a row named only by its place is kept only when its identity is fixed, in one of two ways:

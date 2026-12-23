@@ -117,7 +117,7 @@ def value_of(piece: str) -> Tuple[Optional[float], int]:
 
 
 _BRACKET = re.compile(r"\(([^()]*)\)")
-_PREFIX = re.compile(r"^\s*(?:\d{1,2}\s+)?(?:\(?[ivxlc]{1,5}\)|[ivxlc]{1,5}\s?\.(?=\s)|\(?[a-h]\)|[a-h]\.|\d{1,2}[.)])?\s*", re.I)
+_PREFIX = re.compile(r"^\s*(?:\d{1,2}\s+)?(?:\(?[ivxlc]{1,5}\)|[ivxlc]{1,5}\s?\.(?=\s)|\(?[a-h]\)|\[[a-h]\]|[a-h]\.|\d{1,2}[.)])?\s*", re.I)
 
 
 _ROMAN = re.compile(r"^\s*(?:XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)\s+(?=[A-Za-z(])")
@@ -175,13 +175,44 @@ TAX_PARTS = ("tax_current", "tax_deferred", "tax_earlier")
 _NOT_PAT = re.compile(r"comprehensive|before|attributable|continuing|discontinued|share\s+of|margin|%|per\s+share", re.I)
 _FACE = (re.compile(r"face\s+value[^0-9\n]{0,25}?(\d+(?:\.\d+)?)\s*(?:/-|each|per\b|\))", re.I),
          re.compile(r"face\s+value[^\n]{0,80}?(?<![\d,.])(\d{1,3}(?:\.\d+)?)\s*/-", re.I),      # a scan put the figures between: "... 222 222 1/- per share"
+         re.compile(r"(?<![\d,.])(\d{1,4}(?:\.\d+)?)\s*/\s*[-·]\s*each", re.I),     # "(of ₹ 10/- each)" printed cleanly elsewhere: before a scan's "f 101-"
          re.compile(r"face\s+value[^0-9\n]{0,25}?(\d+(?:\.\d+)?)", re.I),
          re.compile(r"(?:₹|rs\.?|re\.?|inr)\s*(\d+(?:\.\d+)?)\s*(?:/-\s*)?(?:each|per\s+share)", re.I))
 _EPS_HEAD = re.compile(r"earnings?\s+per\s+(?:equity\s+)?share|\beps\b", re.I)
 
 
 def classify(label: str) -> Optional[str]:
-    """The key of a cleaned label, or None for a row FinLit does not store (other comprehensive income, other equity, ...). Pure."""
+    """The key of a cleaned label, or None for a row FinLit does not store (other comprehensive income, other equity, ...). A label a scan put a
+    space inside a word of ("Cost of Materia ls Consumed", "Non Controll ing Interest") is tried with each one space removed, and named only
+    when every reading that names it agrees. Pure."""
+    key = _classify(label)
+    if key is not None or not label:
+        return key
+    words = label.split()
+    if len(words) > 12:
+        return None
+    found = set()
+    for i in range(1, len(words)):
+        if words[i][:1].islower() or len(words[i - 1]) <= 2 or len(words[i]) <= 2:
+            k = _classify(" ".join(words[:i - 1] + [words[i - 1] + words[i]] + words[i + 1:]))
+            if k is not None:
+                found.add(k)
+    if not found:
+        # letters a scan confused ("Defen-ed" for Deferred, "fo," for for, "ExcepUonal" for Exceptional): each swap tried alone, the same rule
+        for bad, good in _OCR_SWAPS:
+            alt = re.sub(bad, good, label)
+            if alt != label:
+                k = _classify(alt)
+                if k is not None:
+                    found.add(k)
+    return found.pop() if len(found) == 1 else None
+
+
+_OCR_SWAPS = ((r"(?<=[a-z])n-(?=[a-z])", "rr"), (r"\bfo,", "for"), (r"(?<=[a-z])U(?=[a-z])", "ti"), (r"(?<=[a-z])rn(?=[a-z])", "m"),
+              (r"(?<=[a-z])1(?=[a-z])", "l"), (r"(?<=[a-z])0(?=[a-z])", "o"), (r"(?<=[A-Za-z])~(?=[a-z])", "e"))
+
+
+def _classify(label: str) -> Optional[str]:
     low = clean_label(label)
     rest = re.sub(r"^.*?attributable\s+to\s*:?\s*", "", low)
     if rest != low and re.match(r"(?:the\s+)?(?:owners?|equity|shareholders|non\s*[-–]?\s*controlling|minority)", rest):
@@ -192,6 +223,9 @@ def classify(label: str) -> Optional[str]:
         if pat.search(low):
             if key == "pat" and re.search(r"\bbefore\s+(?:the\s+)?share\s+(?:of|in)\b", low) and not re.search(r"comprehensive|before\s+tax", low):
                 return "pat_pre"       # "Net profit after tax before share of profit/(loss) from associates": the associates' share follows
+            if key == "pat" and re.search(r"\band\s+(?:the\s+)?share\s+(?:of|in)\b[^\n]{0,40}\b(?:associates?|joint\s+ventures?)", low) \
+                    and not re.search(r"comprehensive|before|attributable|margin|%|per\s+share", low):
+                return "pat"           # "Profit After Tax and Share of Profit/(Loss) of Associates and Joint Ventures": the profit after that share
             if key == "pat" and _NOT_PAT.search(low):
                 continue
             if key in ("eps_basic", "eps_diluted") and re.search(r"weighted|number", low):
@@ -271,6 +305,138 @@ def _norm(text: str) -> str:
     return re.sub(r"(?<=\d)-{2,}(?=\d)", "-", text or "")
 
 
+_OCR_MON = {"seo": "sep", "sec": "sep", "scp": "sep", "jim": "jun", "jnn": "jun", "mai": "mar", "dcc": "dec"}
+_BLOCK_DATE = re.compile(r"(?<![\d])([0-3]\d?)[^\sA-Za-z']{0,5}(?:st|nd|rd|th|lh|1h|h)?\s*([A-Za-z]{3})[a-z]*\s*'\s*(\d{2})(?!\d)", re.I)
+_FULL_DATE = re.compile(r"(?<![\d.])([0-3]?\d)\s?\.\s?([01]?\d)\s?\.\s?(20\d{2})(?!\d)")
+_FIGTOK = re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?\)?|[-–—.]|nil")
+
+
+def _block_dates(line: str) -> List[date]:
+    """The column dates of one line printed short ("30th Sep'26", OCR'd "30111 Seo'26", "301h Jun'26"): the month's last day, since a results
+    column ends a month. [] unless the line is dates and nothing else but headings. Pure."""
+    out: List[date] = []
+    full = list(_FULL_DATE.finditer(line))
+    if full:
+        for m in full:
+            d = BR._valid(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+            if not d:
+                return []
+            out.append(d)
+        return [] if re.search(r"\d", _FULL_DATE.sub("", line)) else out
+    for m in _BLOCK_DATE.finditer(line):
+        mon = m.group(2).lower()
+        mon = _OCR_MON.get(mon, mon)
+        if mon not in BR._MON:
+            return []
+        y, mo = 2000 + int(m.group(3)), BR._MON[mon]
+        nxt = date(y + (mo == 12), mo % 12 + 1, 1)
+        out.append(date.fromordinal(nxt.toordinal() - 1))
+    rest = _BLOCK_DATE.sub("", line)
+    if out and re.search(r"\d", rest):
+        return []
+    return out
+
+
+def _cell(x: str) -> bool:
+    return _is_fig(x) or x in (".", "-", "–", "—")
+
+
+def _fig_run(line: str, n: int) -> Optional[Tuple[str, List[str]]]:
+    """A line with exactly one run of n figures (at its end, or with the label's wrapped words after it): (label, figures). Pure."""
+    parts = line.split()
+    runs = [i for i in range(len(parts) - n + 1) if all(_cell(x) for x in parts[i:i + n])
+            and (i == 0 or not _cell(parts[i - 1])) and (i + n == len(parts) or not _cell(parts[i + n]))]
+    if len(runs) != 1 or runs[0] == 0:
+        return None
+    i = runs[0]
+    return " ".join(parts[:i] + parts[i + n:]), parts[i:i + n]
+
+
+def stitch_blocks(text: str, want: Optional[Sequence[date]] = None) -> Optional[Tuple[str, List[date]]]:
+    """A statement whose PDF text gives the labels with the first columns and then each further block of columns apart ("30th Seo'25
+    30th Sep'26" then one line of figures a row), as Reliance's text layer does: the blocks put back beside the rows, but only a block whose line
+    count equals the number of rows carrying figures in the first block exactly; any other block is left out (its columns unread). The result
+    is plain text the reader reads as any other (every figure still has to tie). With `want` (the columns of the statement this page continues),
+    a block left out gives blank cells ("-") in its columns, never figures, so the rows keep the statement's column count. Returns (text, its
+    columns), or None when the text is not of that shape. Pure."""
+    text = re.sub(r"(?<=\d)\}", ")", re.sub(r"\{(?=\d)", "(", text))       # OCR'd brackets: "{8,421)", "(5,554}"
+    text = re.sub(r"(\(?\d{1,3},\d{1,2}) (\d{1,2}\)?)(?=\s)", lambda m: m.group(1) + m.group(2)
+                  if len(re.sub(r"\D", "", m.group(1).split(",")[-1] + m.group(2))) == 3 else m.group(0), text)
+    # spaces a scan put inside a figure ("61 ,41 9.2", "1,401 .7", "58,813. 0", "50,1 99.4"): joined, no digit changed
+    for _ in range(2):
+        text = re.sub(r"(?<=\d) (?=[,.]\d)|(?<=\d[,.]) (?=\d)", "", text)
+        text = re.sub(r"(?<=,\d) (?=\d{2}(?:\.\d+)?\)?(?:\s|$))|(?<=,\d\d) (?=\d(?:\.\d+)?\)?(?:\s|$))", "", text)
+    lines = text.splitlines()
+    head = next((k for k, ln in enumerate(lines[:30]) if len(_block_dates(ln)) >= 1), None)
+    if head is None:
+        return None
+    main = _block_dates(lines[head])
+    n = len(main)
+    blocks: List[Tuple[int, List[date], List[List[str]]]] = []
+    k = head + 1
+    while k < len(lines):
+        ds = _block_dates(lines[k]) if k > head + 3 else []
+        if ds:
+            figs: List[List[str]] = []
+            j = k + 1
+            while j < len(lines):
+                toks = lines[j].split()
+                if len(toks) == len(ds) and all(_FIGTOK.fullmatch(x) and x.startswith("(") == x.endswith(")") for x in toks):
+                    # a cell with one bracket ("(79 3)" split by a scan) ends the block: it is never read as two figures
+                    figs.append(toks)
+                    j += 1
+                else:
+                    break
+            if figs:
+                blocks.append((k, ds, figs))
+                k = j
+                continue
+        k += 1
+    if not blocks:
+        return None
+    end = blocks[0][0]
+    body = lines[head + 1:end]
+    rows = [(i, _fig_run(ln, n)) for i, ln in enumerate(body)]
+    gap, cut = 0, len(body)
+    for i, r in rows:                     # the statement ends at the first run of 4 lines without figures (the page's footer, an address)
+        gap = 0 if r else gap + 1
+        if gap >= 4 and any(rr for _, rr in rows[:i]):
+            cut = i - 3
+            break
+    rows = [(i, r if i < cut else None) for i, r in rows]
+    fig_rows = [i for i, r in rows if r]
+    use = [(ds, figs) for _, ds, figs in blocks if len(figs) == len(fig_rows)]
+    if not use and not want:
+        return None
+    have = main + [d for ds, _ in use for d in ds]
+    dates = list(want) if want else have
+    slots: List[int] = []                 # where each printed column goes among `dates` (two columns can share a date: the quarter and the half)
+    j = 0
+    for d in have:
+        while j < len(dates) and dates[j] != d:
+            j += 1
+        if j == len(dates):
+            return None                   # the printed columns are not those of the statement continued, in its order
+        slots.append(j)
+        j += 1
+    if slots[:n] != list(range(n)):
+        return None
+    out = lines[:head] + [" ".join(d.strftime("%d.%m.%Y") for d in dates)]
+    pos = {i: r for i, r in rows if r}
+    for i, ln in enumerate(body):
+        if i in pos:
+            lab, figs = pos[i]
+            r = fig_rows.index(i)
+            printed = list(figs) + [x for _, fb in use for x in fb[r]]
+            cells = ["-"] * len(dates)
+            for slot, x in zip(slots, printed):
+                cells[slot] = x
+            out.append(" ".join([lab] + cells))
+        else:
+            out.append(ln)
+    return "\n".join(out), dates
+
+
 def _head_and_columns(text: str) -> Optional[Tuple[int, List[date]]]:
     """(offset where the rows start, columns) when the text's head makes SEBI's column shape. The rows start after the line that holds the last
     column date. Dates as printed whole (30.09.2026, September 30, 2026, Sep'26, Q2FY27) first, then dates a PDF split in two. Pure."""
@@ -328,6 +494,89 @@ def segments(line: str, ncols: int) -> List[Tuple[str, List[str]]]:
     return out
 
 
+def _mend_decimals(ln: str) -> str:
+    """A scan that split a figure's decimals off, mended without changing a digit, only on a line whose other figures carry two decimals:
+    "406. 70" -> "406.70"; and a lone ".18" in the label with the line's last figure printed without decimals ("Other Income .18 38.57 ... 79")
+    -> that figure "79.18". Pure."""
+    parts = ln.split()
+    two = sum(1 for x in parts if re.fullmatch(r"\(?-?[\d,]+\.\d{2}\)?", x))
+    if two < 2:
+        return ln
+    ln = re.sub(r"(?<!\S)(\(?\d[\d,]*\.) (\d{2}\)?)(?!\S)", r"\1\2", ln)
+    # a space inside a figure before its separator ("32 ,923.98", "6,532 .10"): joined
+    ln = re.sub(r"(?<!\S)(\(?\d[\d,]*) (?=[,.]\d)", r"\1", ln)
+    # separators a scan misread, digits unchanged: "2.414.26" -> "2,414.26"; "2,017,60" (no decimal point, two digits after the last comma)
+    # -> "2,017.60"; only here, where the line's figures carry two decimals
+    ln = re.sub(r"(?<!\S)(\(?\d{1,3})\.(\d{3})\.(\d{2}\)?)(?!\S)", r"\1,\2.\3", ln)
+    ln = re.sub(r"(?<!\S)(\(?\d{1,3}(?:,\d{2,3})*),(\d{2}\)?)(?!\S)", lambda m: m.group(1) + "." + m.group(2), ln)
+    parts = ln.split()
+    frac = [i for i, x in enumerate(parts) if re.fullmatch(r"\.\d{2}", x)]
+    if len(frac) == 1 and parts and re.fullmatch(r"\(?\d[\d,]*\)?", parts[-1]) and frac[0] < len(parts) - 1 \
+            and all(_is_fig(x) for x in parts[frac[0] + 1:]):
+        last = parts[-1]
+        mended = last[:-1] + parts[frac[0]] + ")" if last.endswith(")") else last + parts[frac[0]]
+        parts = parts[:frac[0]] + parts[frac[0] + 1:-1] + [mended]
+        ln = " ".join(parts)
+    return ln
+
+
+_CELL_MARK = re.compile(r"(?:(?<=\s)|^)[\[(][a-h][\])](?=\s)")
+
+
+def _grouped_cells(body: str, ncols: int) -> str:
+    """Rows printed as one grouped cell, as Hero prints them: the labels of a group, one to a line ("[a] Cost of raw materials consumed" ...
+    "[g] Other expenses", or "Current tax", "Deferred tax charge/(credit)"), followed by the group's figures column after column, one or a
+    few to a line. Put back as one line per label, only when the group's figures number exactly (labels x columns) and at least one line
+    holds figures alone; the first column's figures of every label come first. A first label that makes the count fail is tried as the
+    group's heading ("7 Tax expense"). A line starting lowercase continues the label above it. Every figure still has to tie. Pure."""
+    lines = (body or "").splitlines()
+    out: List[str] = []
+    i = 0
+    while i < len(lines):
+        items: List[str] = []
+        figs: List[str] = []
+        j = i
+        while j < len(lines):
+            lab, fs = split_row(lines[j].strip())
+            if not lab:
+                break
+            if items and (lab[:1].islower() or lab[:1] in "-–") and not _CELL_MARK.match(lab) and not fs:
+                items[-1] = f"{items[-1]} {lab}"
+            else:
+                items.append(lab)
+            j += 1
+            if fs:
+                figs.extend(fs)
+                break
+        alone = 0
+        while j < len(lines):
+            lab, fs = split_row(lines[j].strip())
+            if lab or not fs:
+                break
+            figs.extend(fs)
+            alone += 1
+            j += 1
+        fit = None
+        if alone and len(items) >= 2:
+            for head in (0, 1):
+                k = len(items) - head
+                if k >= 2 and len(figs) == k * ncols:
+                    fit = head
+                    break
+        if fit is None:
+            out.append(lines[i])
+            i += 1
+            continue
+        if fit:
+            out.append(items[0])
+        group = items[fit:]
+        k = len(group)
+        for n, sub in enumerate(group):
+            out.append(" ".join([sub] + [figs[c * k + n] for c in range(ncols)]))
+        i = j
+    return "\n".join(out)
+
+
 def rows_of(body: str, ncols: int) -> List[Tuple[str, List[str]]]:
     """The table's rows: (label, figures) with exactly the columns' number of figures, or fewer for a heading. A label with no figures is joined
     to the next line when that line is not a row of its own, and to the figure-only lines after it (at most four), so a wrapped PDF row is one
@@ -342,11 +591,12 @@ def rows_of(body: str, ncols: int) -> List[Tuple[str, List[str]]]:
             out.append((label, figs))
         label, figs = "", []
 
-    for raw in (body or "").splitlines():
+    for raw in _grouped_cells(body, ncols).splitlines():
         ln = re.sub(r"[ \t]+", " ", raw).strip()
         ln = re.sub(r"(?:(?<=\s)|^)\*(?=\(?\d)", "", ln)       # "*10.67": a figure marked not annualised
         if not ln:
             continue
+        ln = _mend_decimals(ln)
         segs = segments(ln, ncols)
         if len(segs) > 1:
             flush()
@@ -860,6 +1110,20 @@ def read(pages: Sequence[Any], known: Optional[Sequence[Sequence[str]]] = None) 
     with the next page appended (the next page's own head, when it has one, starts a table of its own). The first table of each basis wins.
     Pure."""
     texts = [_norm(page_text(p)) for p in pages]
+    prev_cols: Optional[List[date]] = None
+    for i, t in enumerate(texts):
+        # tried first: a date finder over the whole head would pair dates of separate blocks; the stitch's exact line counts are the stronger sign
+        st = stitch_blocks(t, want=prev_cols if prev_cols and not _FIRST_ROW.search(t) else None)
+        if not st or not _head_and_columns(st[0]):
+            prev_cols = None
+            continue
+        if _FIRST_ROW.search(st[0]):
+            texts[i], prev_cols = st[0], st[1]
+        elif prev_cols:
+            # the statement's next page (EPS, ratios), put back the same way: read as its continuation, so its head line goes
+            lines = st[0].splitlines()
+            texts[i] = "\n".join(ln for ln in lines if not _block_dates(ln) and not re.fullmatch(r"(?:\d{2}\.\d{2}\.\d{4}\s*)+", ln.strip()))
+            prev_cols = None
     units = {u for u in (unit_of(t) for t in texts) if u}
     default_unit = next(iter(units)) if len(units) == 1 else None    # a page without a unit takes the filing's, only when every page agrees
     out: List[Dict[str, Any]] = []
