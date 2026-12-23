@@ -1375,6 +1375,30 @@ async def live_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+# "the bank's", "its", "this company's": the page's company (B3's launch pass, 23 Dec 2026: "What is the bank's debt to equity?" asked on a bank's
+# page got no card, where the same question naming the bank gets the lender line).
+PAGE_POINT = re.compile(r"\b(?:its|(?:the|this) (?:company|bank|stock|business|lender|firm|nbfc)(?:'s|s'|')?)(?=[\s?,.!]|$)", re.I)
+
+
+async def page_figures_card(gw: Any, question: str, page_symbol: Optional[str]) -> Optional[Dict[str, Any]]:
+    """The figures card for the page's company when the question points at it ("What is its ROE?") and names no other company, the member, a
+    regulator, a related company or another period; the same card, lender lines and all, as the question naming the company gets."""
+    from . import pagecards as PG
+    q = (question or "").replace("\u2019", "'")
+    if not page_symbol or not PAGE_POINT.search(q) or PG.OTHER_NAME.search(q) or PG.wrong_subject(q):
+        return None
+    names, symbols = await C.load(gw)
+    sym = page_symbol.upper()
+    if sym not in symbols or C.find(q, names, symbols, limit=1):
+        return None
+    ask = figures_ask(PAGE_POINT.sub(f" {sym} ", q), names, symbols)
+    if ask is None or ask.symbols != [sym]:
+        return None
+    rows = [await company_figures(gw, sym, ask.metrics)]
+    settled = settle(ask, rows)
+    return passes_guard(figures_card(rows, settled)) if settled is not None else None
+
+
 async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]]:
     """Task #868 part 3: one company's KPI from FinLit's KPI registry, filed cells only (ask/kpicards.py); never kept (the figures move). A ranking
     or comparison across companies of a KPI the registry marks not comparable (NIM, PCR, credit cost) gets the card saying why instead."""
@@ -1401,17 +1425,30 @@ async def kpi_card(gw: Any, conn: Any, question: str) -> Optional[Dict[str, Any]
         return None
 
 
-async def profile_card(gw: Any, question: str) -> Optional[Dict[str, Any]]:
+async def profile_card(gw: Any, question: str, page_symbol: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """COM: one company's profile (what it does, from its published brief) or its revenue mix by segment or geography (from its own results
     filings), ask/profilecards.py; never kept (a brief is republished, a new quarter is filed)."""
     from . import profilecards as PC
     if PC.asks_profile(question) is None:
         return None
     try:
-        return passes_guard(await PC.profile_card(gw, question))
+        return passes_guard(await PC.profile_card(gw, question, page_symbol))
     except Exception as e:       # a route that does not answer: the ladder goes on
         log.warning("ask cards: the profile card was not read (%s)", type(e).__name__)
         return None
+
+
+def with_meaning(card: Dict[str, Any], gloss: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """The company's own card with the Glossary's meaning as its last line ("- What a contingent liability is: ..."), or the card as it was when
+    the Glossary has no entry. Pure: tested."""
+    first = ((gloss or {}).get("text") or "").split("\n", 1)[0]
+    term, _, meaning = first.partition(": ")
+    if not term or not meaning:
+        return card
+    shown = term[0].lower() + term[1:] if term[1:2].islower() else term
+    article = "an" if shown[0].lower() in "aeiou" else "a"
+    return dict(card, text=card["text"] + f"\n- What {article} {shown} is: {meaning}",
+                pages=(card.get("pages") or []) + [p for p in (gloss or {}).get("pages") or [] if p not in (card.get("pages") or [])])
 
 
 def with_page_figure(card: Dict[str, Any], question: str, page_symbol: Optional[str]) -> Optional[str]:
@@ -1482,12 +1519,24 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
     fresh = card is None
     if card is None:
         card = passes_guard(_calc_card(question))
+    from . import pagecards as PG
+    if card is None and page_symbol and PG.doc_first(question):    # B3 (23 Dec 2026): "What are the contingent liabilities?" on a page
+        card = await page_card(gw, question, page_symbol, store)
+        if card is not None:
+            words = (PG.doc_ask(question) or ("", (), ""))[2]
+            card = with_meaning(card, glossary_card(question) or (glossary_card(f"What is {words}?") if words else None))
     if card is None:
         card = glossary_card(question)
     if card is None and page_symbol:          # B3 (22 Dec 2026): figures FinLit holds only for a company, for the page's company (ask/pagecards.py)
         card = await page_card(gw, question, page_symbol, store)
     if card is None:
         card = await live_card(gw, question)
+    if card is None and page_symbol:          # B3 (23 Dec 2026): a figure asked of the page's company ("What is the bank's debt to equity?")
+        try:
+            card = await page_figures_card(gw, question, page_symbol)
+        except Exception as e:       # a route that does not answer: the ladder goes on
+            log.warning("ask cards: the page figures were not read (%s)", type(e).__name__)
+            card = None
     if card is None:                          # B3 (22 Dec 2026): a company's latest quarterly results, figures and the filing's checked words
         card = await results_card(gw, store, question, page_symbol)
     if card is None:                          # B3 (22 Dec 2026): debt, one measure against peers, P/E against its own past (ask/valuecards.py)
@@ -1496,7 +1545,7 @@ async def card_for(store: Any, gw: Any, question: str, levels: Sequence[str], pa
         async with store.pool.acquire() as conn:
             card = await kpi_card(gw, conn, question)
             if card is None:
-                card = await profile_card(gw, question)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
+                card = await profile_card(gw, question, page_symbol)      # COM (B3, 22 Dec 2026): what a company does, its revenue mix
             if card is None:
                 card = await library_card(conn, question, levels)
     if fresh and card is not None and card.get("shared"):
